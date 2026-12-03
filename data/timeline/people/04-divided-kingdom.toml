@@ -1,0 +1,233 @@
+# From the split of the kingdom (997 BCE) to the fall of Jerusalem (607 BCE).
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. Prophets' active periods reuse the "time covered" column of the
+# nwtsty Table of the Books of the Bible where it gives one.
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "rehoboam"
+name = { en = "Rehoboam", it = "Roboamo" }
+parents = ["solomon"]
+region = "judah"
+refs = ["1 Ki 12:1-24", "1 Ki 14:21-31", "2 Chr 10-12"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+region = "judah"
+when = "997-980 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+
+[[people]]
+id = "jeroboam"
+name = { en = "Jeroboam (son of Nebat)", it = "Geroboamo (figlio di Nebat)" }
+region = "samaria"
+refs = ["1 Ki 11:26-14:20"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "997-976 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+
+[[people]]
+id = "ahab"
+name = { en = "Ahab", it = "Acab" }
+region = "samaria"
+refs = ["1 Ki 16:29-22:40"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 940 BCE - c. 920 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+
+[[people]]
+id = "jonah"
+name = { en = "Jonah", it = "Giona" }
+region = "samaria"
+refs = ["2 Ki 14:25", "Jonah 1-4"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "assyria"
+place = "nineveh"
+when = "c. 844 BCE"
+role = "prophesied"
+label = { en = "Preaches in Nineveh", it = "Predica a Ninive" }
+
+[[people]]
+id = "joel"
+name = { en = "Joel", it = "Gioele" }
+region = "judah"
+refs = ["Joel 1:1"]
+tags = ["prophet", "writer"]
+
+[[people]]
+id = "amos"
+name = { en = "Amos", it = "Amos" }
+region = "judah"
+refs = ["Amos 1:1", "Amos 7:10-17"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 804 BCE"
+role = "prophesied"
+notes = "From Tekoa in Judah, sent to the northern kingdom (Amos 1:1; 7:14-15)."
+
+[[people]]
+id = "hosea"
+name = { en = "Hosea", it = "Osea" }
+region = "samaria"
+refs = ["Hos 1:1"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "samaria"
+when = "before 804 BCE - after 745 BCE"
+role = "prophesied"
+
+[[people]]
+id = "isaiah"
+name = { en = "Isaiah", it = "Isaia" }
+region = "judah"
+refs = ["Isa 1:1", "Isa 6"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "judah"
+when = "c. 778 BCE - after 732 BCE"
+role = "prophesied"
+
+[[people]]
+id = "micah"
+name = { en = "Micah", it = "Michea" }
+region = "judah"
+refs = ["Mic 1:1"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "judah"
+when = "c. 777-717 BCE"
+role = "prophesied"
+
+[[people]]
+id = "hezekiah"
+name = { en = "Hezekiah", it = "Ezechia" }
+region = "judah"
+refs = ["2 Ki 18-20", "2 Chr 29-32", "Isa 36-39"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+region = "judah"
+when = "745-717 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+
+[[people]]
+id = "josiah"
+name = { en = "Josiah", it = "Giosia" }
+region = "judah"
+refs = ["2 Ki 22:1-23:30", "2 Chr 34-35"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+region = "judah"
+when = "659-629 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+
+[[people]]
+id = "nahum"
+name = { en = "Nahum", it = "Naum" }
+region = "judah"
+refs = ["Nah 1:1"]
+tags = ["prophet", "writer"]
+
+[[people]]
+id = "zephaniah"
+name = { en = "Zephaniah", it = "Sofonia" }
+region = "judah"
+refs = ["Zeph 1:1"]
+tags = ["prophet", "writer"]
+
+[[people]]
+id = "habakkuk"
+name = { en = "Habakkuk", it = "Abacuc" }
+region = "judah"
+refs = ["Hab 1:1"]
+tags = ["prophet", "writer"]
+
+[[people]]
+id = "jeremiah"
+name = { en = "Jeremiah", it = "Geremia" }
+region = "judah"
+refs = ["Jer 1:1-3", "Jer 43:5-7"]
+tags = ["prophet", "writer"]
+
+[[people.periods]]
+region = "judah"
+when = "647-607 BCE"
+role = "prophesied"
+
+[[people.periods]]
+region = "egypt"
+when = { from = "607 BCE" }
+role = "prophesied"
+label = { en = "Taken to Egypt by the remnant", it = "Portato in Egitto dal rimanente" }
+notes = "Arrival in Egypt was shortly after 607 BCE (Jer 43:5-7); end date unknown."
+
+[[people]]
+id = "jehoiakim"
+name = { en = "Jehoiakim", it = "Ioiachim" }
+parents = ["josiah"]
+region = "judah"
+refs = ["2 Ki 23:34-24:6", "Jer 36"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+region = "judah"
+when = "628-618 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+
+[[people]]
+id = "zedekiah"
+name = { en = "Zedekiah", it = "Sedechia" }
+parents = ["josiah"]
+region = "judah"
+refs = ["2 Ki 24:17-25:7", "Jer 52:1-11"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+region = "judah"
+when = "617-607 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+
+[[people]]
+id = "nebuchadnezzar"
+name = { en = "Nebuchadnezzar", it = "Nabucodonosor" }
+region = "babylonia"
+refs = ["2 Ki 24-25", "Dan 1-4"]
+tags = ["king", "foreign-ruler"]
+
+[[people.periods]]
+region = "babylonia"
+when = "625-582 BCE"
+role = "reigned"
+of = "babylonian-empire"
+confidence = "low"
+notes = "Accession year 625 BCE is the 4th year of Jehoiakim (Jer 25:1); the end year is from memory."
+
+[[people]]
+id = "obadiah"
+name = { en = "Obadiah", it = "Abdia" }
+region = "judah"
+refs = ["Obad 1"]
+tags = ["prophet", "writer"]

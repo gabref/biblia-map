@@ -1,0 +1,72 @@
+# Eras: named stretches of the axis, drawn as bands behind the lanes (`kind = "era"`).
+# These are editorial groupings, not statements from a publication; each one is bounded by
+# anchor dates of the chronology that are recorded as events in the other files.
+# Schema: docs/timeline/data-model.md#events
+
+[defaults]
+confidence = "medium"
+
+[[events]]
+id = "era-adam-to-flood"
+title = { en = "From Adam to the Flood", it = "Da Adamo al Diluvio" }
+kind = "era"
+when = "4026-2370 BCE"
+region = "mesopotamia"
+
+[[events]]
+id = "era-patriarchs"
+title = { en = "Patriarchs", it = "Patriarchi" }
+kind = "era"
+when = "2370-1728 BCE"
+region = ["mesopotamia", "canaan"]
+notes = "From the Flood to Jacob's move to Egypt."
+
+[[events]]
+id = "era-israel-in-egypt"
+title = { en = "Israel in Egypt", it = "Israele in Egitto" }
+kind = "era"
+when = "1728-1513 BCE"
+region = "egypt"
+
+[[events]]
+id = "era-exodus-to-judges"
+title = { en = "Exodus, conquest and judges", it = "Esodo, conquista e giudici" }
+kind = "era"
+when = "1513-1117 BCE"
+region = ["sinai", "canaan"]
+
+[[events]]
+id = "era-united-kingdom"
+title = { en = "United kingdom", it = "Regno unito" }
+kind = "era"
+when = "1117-997 BCE"
+region = "canaan"
+
+[[events]]
+id = "era-divided-kingdom"
+title = { en = "Divided kingdom", it = "Regno diviso" }
+kind = "era"
+when = "997-607 BCE"
+region = ["judah", "samaria"]
+
+[[events]]
+id = "era-exile"
+title = { en = "Exile in Babylon", it = "Esilio a Babilonia" }
+kind = "era"
+when = "607-537 BCE"
+region = ["babylonia", "judah"]
+
+[[events]]
+id = "era-restoration"
+title = { en = "Return and restoration", it = "Ritorno e restaurazione" }
+kind = "era"
+when = "537 BCE - after 443 BCE"
+region = "judah"
+notes = "Ends with the completion of the Hebrew Scriptures (Nehemiah, Malachi after 443 BCE)."
+
+[[events]]
+id = "era-first-century"
+title = { en = "First century", it = "Primo secolo" }
+kind = "era"
+when = "2 BCE - c. 100 CE"
+region = ["canaan", "greco-roman-world"]

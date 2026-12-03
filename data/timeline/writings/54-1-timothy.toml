@@ -1,0 +1,11 @@
+# 1 Timothy · 1 Timoteo
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 54
+writers = ["paul"]
+place = { region = "greece", name = { en = "Macedonia", it = "Macedonia" } }
+written = "between 61 and 64 CE"
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

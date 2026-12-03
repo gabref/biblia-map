@@ -76,6 +76,16 @@ cd frontend
 npm run dev
 ```
 
+## Timeline Data
+
+Hand-edited TOML for the upcoming Timeline page lives in `data/timeline/` (regions, places, groups, people, events, prophecies with their fulfilments, and one writing file per Bible book). Check it after every edit:
+
+```sh
+cargo timeline-check --strict
+```
+
+The format, date conventions and workflow are in `docs/timeline/data-model.md`; the page brief is in `docs/timeline/design-brief.md`. Agents turning pasted research notes into entries follow `.claude/skills/timeline-ingest/SKILL.md`. `docs/timeline/demo-data.json` is fake data for design mock-ups only.
+
 ## Static Deployment
 
 The production container is a static Nginx frontend. Local Docker verification:

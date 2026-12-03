@@ -1,0 +1,11 @@
+# Song of Solomon · Cantico dei Cantici
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 22
+writers = ["solomon"]
+place = "jerusalem"
+written = "c. 1020 BCE"
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

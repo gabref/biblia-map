@@ -24,9 +24,9 @@ rusqlite = { version = "=0.43.0", features = [ "bundled" ] }
 scraper = "=0.29.0"
 serde = { version = "=1.0.229", features = [ "derive" ] }
 serde_json = "=1.0.154"
-serde-saphyr = { version = "=2.1.1", default-features = false, features = [ "deserialize" ] }
 sha2 = "=0.11.2"
 tempfile = "=3.27.0"
 thiserror = "=2.0.21"
+toml = { version = "=1.2.1", default-features = false, features = [ "parse", "serde", "std" ] }
 zip = "=9.8.2"
 reqwest = { version = "=0.13.5", default-features = false, features = [ "blocking", "rustls" ] }

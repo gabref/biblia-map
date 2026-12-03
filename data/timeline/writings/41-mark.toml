@@ -1,0 +1,12 @@
+# Mark · Marco
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 41
+writers = ["mark"]
+place = "rome"
+written = "between 60 and 65 CE"
+refersTo = [{ when = "29-33 CE", region = "canaan" }]
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

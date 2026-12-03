@@ -1,0 +1,45 @@
+# Proverbs · Proverbi
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 20
+writers = ["solomon", "agur", "lemuel"]
+place = "jerusalem"
+written = "c. 717 BCE"
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]
+
+[composed]
+from = "1037 BCE"
+to = "c. 717 BCE"
+confidence = "low"
+notes = "From the start of Solomon’s reign to the copying by Hezekiah’s men (Prov 25:1)."
+
+[[overrides]]
+chapters = "1-24"
+writers = ["solomon"]
+confidence = "medium"
+
+[overrides.written]
+between = ["1037 BCE", "998 BCE"]
+label = { en = "During Solomon’s reign", it = "Durante il regno di Salomone" }
+
+[[overrides]]
+chapters = "25-29"
+writers = ["solomon"]
+confidence = "high"
+sources = ["Prov 25:1"]
+notes = "Solomon's proverbs copied by the men of Hezekiah; the book's c. 717 BCE completion matches this."
+
+[[overrides]]
+chapters = 30
+writers = ["agur"]
+confidence = "high"
+sources = ["Prov 30:1"]
+
+[[overrides]]
+chapters = 31
+writers = ["lemuel"]
+confidence = "high"
+sources = ["Prov 31:1"]

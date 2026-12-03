@@ -1,4 +1,4 @@
-//! Timeline data for BibliaMap: the schema of the hand-edited YAML files under `data/timeline/`,
+//! Timeline data for BibliaMap: the schema of the hand-edited TOML files under `data/timeline/`,
 //! and the validator that CI runs over them. See `docs/timeline/data-model.md`.
 
 pub mod bible_ref;

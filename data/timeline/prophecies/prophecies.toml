@@ -1,0 +1,158 @@
+# Prophecies and their fulfilments.
+# A prophecy is written in one place (`refs`) and can be fulfilled more than once: each
+# `[[prophecies.fulfilments]]` is one fulfilment, dated by an event, by its own `when`, or
+# marked `future = true`.
+#
+# Seed entries typed from general knowledge of how JW publications explain these passages; not
+# yet checked against Insight or the Daniel / Isaiah / Jeremiah books — hence "unverified".
+# Facts only (verses, years, who, where): never copy explanations from the publications.
+# Schema: docs/timeline/data-model.md#prophecies
+
+[defaults]
+confidence = "unverified"
+
+# ---------------------------------------------------------------------------------------------
+# Daniel
+
+[[prophecies]]
+id = "tree-dream"
+title = { en = "The great tree cut down for seven times", it = "Il grande albero abbattuto per sette tempi" }
+refs = ["Dan 4:10-17", "Dan 4:20-26"]
+by = ["daniel"]
+place = "babylon"
+importance = "major"
+tags = ["kingdom", "seven-times"]
+
+[[prophecies.fulfilments]]
+id = "tree-dream-nebuchadnezzar"
+kind = "partial"
+label = { en = "Nebuchadnezzar loses his sanity for seven years", it = "Nabucodonosor perde la ragione per sette anni" }
+when = { between = ["624 BCE", "582 BCE"] }
+people = ["nebuchadnezzar"]
+place = "babylon"
+refs = ["Dan 4:28-37"]
+notes = "Seven years somewhere within his reign; Daniel does not say which."
+
+[[prophecies.fulfilments]]
+id = "tree-dream-gentile-times"
+kind = "major"
+extends = "tree-dream-nebuchadnezzar"
+label = { en = "Seven times: 2,520 years", it = "Sette tempi: 2.520 anni" }
+when = "607 BCE - 1914 CE"
+refs = ["Luke 21:24", "Ezek 21:25-27", "Rev 12:6", "Rev 12:14"]
+confidence = "medium"
+notes = "607 BCE + 2,520 years (no year 0) = 1914 CE. A day for a year: Num 14:34; Ezek 4:6."
+
+[[prophecies]]
+id = "image-of-world-powers"
+title = { en = "The image of four metals", it = "La statua di quattro metalli" }
+refs = ["Dan 2:31-45"]
+spoken = { between = ["606 BCE", "605 BCE"], label = { en = "2nd year of Nebuchadnezzar", it = "2° anno di Nabucodonosor" } }
+by = ["daniel"]
+place = "babylon"
+importance = "major"
+tags = ["kingdom", "world-powers"]
+sources = ["Dan 2:1"]
+notes = "The second year is counted from the destruction of Jerusalem in 607 BCE."
+
+[[prophecies.fulfilments]]
+id = "image-head-of-gold"
+label = { en = "Head of gold: Babylon", it = "Testa d’oro: Babilonia" }
+when = { to = "539 BCE" }
+groups = ["babylonian-empire"]
+refs = ["Dan 2:37-38"]
+
+[[prophecies.fulfilments]]
+id = "image-silver-medo-persia"
+label = { en = "Breast and arms of silver: Medo-Persia", it = "Petto e braccia d’argento: Media-Persia" }
+when = "539-331 BCE"
+groups = ["medo-persian-empire"]
+refs = ["Dan 2:39", "Dan 5:28"]
+
+[[prophecies.fulfilments]]
+id = "image-copper-greece"
+label = { en = "Belly and thighs of copper: Greece", it = "Ventre e cosce di rame: Grecia" }
+when = { from = "331 BCE", to = "30 BCE" }
+region = "greece"
+refs = ["Dan 2:39", "Dan 8:21"]
+notes = "From Gaugamela (event `alexander-defeats-persia`) to Rome’s conquest of Egypt."
+
+[[prophecies.fulfilments]]
+id = "image-iron-rome"
+label = { en = "Legs of iron: Rome", it = "Gambe di ferro: Roma" }
+when = { from = "30 BCE" }
+region = "italy"
+refs = ["Dan 2:40"]
+
+[[prophecies.fulfilments]]
+id = "image-stone"
+label = { en = "The stone crushes the image", it = "La pietra frantuma la statua" }
+future = true
+refs = ["Dan 2:44-45"]
+
+# ---------------------------------------------------------------------------------------------
+# Isaiah
+
+[[prophecies]]
+id = "cyrus-named"
+title = { en = "Cyrus named as Babylon’s conqueror", it = "Ciro indicato per nome come conquistatore di Babilonia" }
+refs = ["Isa 44:28", "Isa 45:1-2"]
+by = ["isaiah"]
+region = "judah"
+importance = "major"
+notes = "Written about two centuries before Cyrus (Isaiah was completed after 732 BCE)."
+
+[[prophecies.fulfilments]]
+id = "cyrus-takes-babylon"
+event = "fall-of-babylon"
+people = ["cyrus"]
+refs = ["Dan 5:30-31"]
+
+[[prophecies.fulfilments]]
+id = "cyrus-frees-the-jews"
+event = "return-from-exile"
+people = ["cyrus"]
+refs = ["Ezra 1:1-4", "2 Chr 36:22-23"]
+
+# ---------------------------------------------------------------------------------------------
+# Jeremiah
+
+[[prophecies]]
+id = "seventy-years"
+title = { en = "Seventy years of desolation", it = "Settant’anni di desolazione" }
+refs = ["Jer 25:11-12", "Jer 29:10"]
+spoken = { year = "625 BCE", label = { en = "4th year of Jehoiakim", it = "4° anno di Ioiachim" } }
+by = ["jeremiah"]
+place = "jerusalem"
+importance = "major"
+confidence = "medium"
+sources = ["Jer 25:1"]
+
+[[prophecies.fulfilments]]
+id = "seventy-years-desolation"
+event = "babylonian-exile"
+refs = ["2 Chr 36:20-21", "Dan 9:2"]
+
+[[prophecies.fulfilments]]
+id = "seventy-years-babylon-judged"
+label = { en = "Babylon called to account", it = "Babilonia chiamata a rendere conto" }
+event = "fall-of-babylon"
+refs = ["Jer 25:12"]
+
+# ---------------------------------------------------------------------------------------------
+# Micah
+
+[[prophecies]]
+id = "ruler-from-bethlehem"
+title = { en = "A ruler to come out of Bethlehem", it = "Da Betlemme uscirà un governante" }
+refs = ["Mic 5:2"]
+by = ["micah"]
+region = "judah"
+importance = "major"
+confidence = "medium"
+
+[[prophecies.fulfilments]]
+id = "jesus-born-in-bethlehem"
+event = "jesus-born"
+people = ["jesus"]
+refs = ["Matt 2:1-6", "John 7:42"]

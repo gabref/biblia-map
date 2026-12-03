@@ -1,4 +1,4 @@
-//! `bibliamap-timeline check [DIR]`: validates the Timeline YAML files.
+//! `bibliamap-timeline check [DIR]`: validates the Timeline TOML files.
 
 use std::{path::PathBuf, process::ExitCode};
 
@@ -32,7 +32,7 @@ fn main() -> Result<ExitCode> {
    let sources = load_dir(&dir)?;
 
    if sources.is_empty() {
-      eprintln!("no YAML files found under {}", dir.display());
+      eprintln!("no TOML files found under {}", dir.display());
       return Ok(ExitCode::FAILURE);
    }
 
@@ -48,13 +48,15 @@ fn main() -> Result<ExitCode> {
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} places, {} groups, {} people, {} events, {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} people, {} events, {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
       sources.len(),
       stats.regions,
       stats.places,
       stats.groups,
       stats.people,
       stats.events,
+      stats.prophecies,
+      stats.fulfilments,
       stats.books,
       stats.overrides,
       stats.overridden_chapters,

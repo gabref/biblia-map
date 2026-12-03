@@ -1,0 +1,11 @@
+# Zephaniah · Sofonia
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 36
+writers = ["zephaniah"]
+place = { region = "judah", name = { en = "Judah", it = "Giuda" } }
+written = "before 648 BCE"
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

@@ -1,4 +1,4 @@
-//! Serde shapes of the hand-edited YAML files: this module *is* the schema.
+//! Serde shapes of the hand-edited TOML files: this module *is* the schema.
 //!
 //! The shapes are deliberately permissive where hand editing benefits (a field may hold a string
 //! shorthand or a full object, one item or a list) and strict everywhere else: unknown fields are
@@ -11,7 +11,7 @@ use serde::{
    Deserialize, Deserializer,
    de::{self, MapAccess, SeqAccess, Visitor, value::MapAccessDeserializer},
 };
-use serde_saphyr::Spanned;
+use toml::Spanned;
 
 use crate::date::{Precision, Qualifier};
 
@@ -20,8 +20,8 @@ use crate::date::{Precision, Qualifier};
 
 /// A scalar (string or integer) or a list of scalars, read as strings.
 ///
-/// `region: judah` and `region: [judah, egypt]` are both accepted; so are `chapters: 90` and
-/// `refs: [24025001, Jer 26:1]`.
+/// `region = "judah"` and `region = ["judah", "egypt"]` are both accepted; so are
+/// `chapters = 90` and `refs = [24025001, "Jer 26:1"]`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ScalarList(pub Vec<String>);
 
@@ -211,7 +211,7 @@ pub enum Scope {
 pub struct WhenObj {
    /// `607 BCE`, `c. 1450 BCE` …
    pub year: Option<String>,
-   /// `[60 CE, 65 CE]`: some time in this window.
+   /// `["60 CE", "65 CE"]`: some time in this window.
    pub between: Option<Vec<String>>,
    pub qualifier: Option<Qualifier>,
    pub precision: Option<Precision>,
@@ -250,7 +250,7 @@ pub struct Defaults {
    pub scope: Option<Scope>,
 }
 
-/// `regions/*.yaml`
+/// `regions/*.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RegionsFile {
@@ -280,7 +280,7 @@ pub struct Region {
    pub notes: Option<String>,
 }
 
-/// `places/*.yaml`: points on the map, finer than regions.
+/// `places/*.toml`: points on the map, finer than regions.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PlacesFile {
@@ -331,7 +331,7 @@ pub struct Place {
    pub notes: Option<String>,
 }
 
-/// `groups/*.yaml`: nations, kingdoms, empires, tribes, dynasties, sects.
+/// `groups/*.toml`: nations, kingdoms, empires, tribes, dynasties, sects.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct GroupsFile {
@@ -358,7 +358,7 @@ pub enum GroupKind {
 }
 
 /// A collective that lasts in time: people hold offices in it (`periods[].of`), belong to it
-/// (`groups`), and events involve it. Empires on the World lane are groups with `scope: world`.
+/// (`groups`), and events involve it. Empires on the World lane are groups with `scope = "world"`.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Group {
@@ -391,7 +391,7 @@ pub struct Group {
    pub notes: Option<String>,
 }
 
-/// `people/*.yaml`
+/// `people/*.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PeopleFile {
@@ -499,7 +499,7 @@ pub struct Period {
    pub place: ScalarList,
    pub when: When,
    pub role: Option<Role>,
-   /// The group the office belongs to: `role: reigned, of: kingdom-of-judah`.
+   /// The group the office belongs to: `role = "reigned"`, `of = "kingdom-of-judah"`.
    pub of: Option<String>,
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
@@ -508,7 +508,7 @@ pub struct Period {
    pub notes: Option<String>,
 }
 
-/// `events/*.yaml`
+/// `events/*.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct EventsFile {
@@ -539,7 +539,7 @@ pub struct Event {
    #[serde(default)]
    pub kind: EventKind,
    pub when: When,
-   /// Absent = not filled in yet (warned); `region: []` = known to be unknown.
+   /// Absent = not filled in yet (warned); `region = []` = known to be unknown.
    pub region: Option<ScalarList>,
    #[serde(default)]
    pub place: ScalarList,
@@ -561,7 +561,103 @@ pub struct Event {
    pub notes: Option<String>,
 }
 
-/// `writings/NN-slug.yaml`: one Bible book.
+/// `prophecies/*.toml`
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PropheciesFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   #[serde(default)]
+   pub notes: Option<String>,
+   pub prophecies: Vec<Prophecy>,
+}
+
+/// A prophecy and the ways it was, is being or will be fulfilled.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Prophecy {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub title: Text,
+   /// Where it is written. The first reference names the chapter its curves start from.
+   #[serde(default)]
+   pub refs: ScalarList,
+   /// When it was uttered. Omitted = the date of that chapter.
+   pub spoken: Option<When>,
+   /// Who uttered it (person ids). Omitted = the writers of that chapter.
+   #[serde(default)]
+   pub by: ScalarList,
+   #[serde(default)]
+   pub region: ScalarList,
+   #[serde(default)]
+   pub place: ScalarList,
+   #[serde(default)]
+   pub tags: ScalarList,
+   pub importance: Option<Importance>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+   #[serde(default)]
+   pub fulfilments: Vec<Fulfilment>,
+}
+
+/// What kind of fulfilment this is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum FulfilmentKind {
+   /// The plain, direct fulfilment.
+   #[default]
+   Literal,
+   /// A first or limited fulfilment, with a larger one to come.
+   Partial,
+   /// The larger or final fulfilment.
+   Major,
+   /// A person or event that prefigures something greater. It may predate the prophecy.
+   Type,
+   /// What a type prefigured; `extends` names the type.
+   Antitype,
+}
+
+/// One fulfilment: dated (`when`), tied to an event (`event`), or still to come (`future`).
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Fulfilment {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   #[serde(default)]
+   pub kind: FulfilmentKind,
+   pub label: Option<Text>,
+   /// The event that fulfils it; its date and place are the fulfilment's.
+   pub event: Option<String>,
+   pub when: Option<When>,
+   /// `true`: not yet fulfilled, no date on the axis.
+   pub future: Option<bool>,
+   /// Position among future fulfilments (1 = first to come), when an order is known.
+   pub order: Option<u32>,
+   /// The earlier fulfilment this one repeats on a larger scale: the type of an antitype, the
+   /// partial fulfilment behind a major one. Chains are allowed.
+   pub extends: Option<String>,
+   #[serde(default)]
+   pub people: ScalarList,
+   #[serde(default)]
+   pub groups: ScalarList,
+   #[serde(default)]
+   pub region: ScalarList,
+   #[serde(default)]
+   pub place: ScalarList,
+   /// Where Scripture records the fulfilment.
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// `writings/NN-slug.toml`: one Bible book.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct WritingFile {

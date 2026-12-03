@@ -1,0 +1,12 @@
+# Ezekiel · Ezechiele
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 26
+writers = ["ezekiel"]
+place = "babylon"
+written = "c. 591 BCE"
+refersTo = [{ when = "613 BCE - c. 591 BCE", region = "babylonia" }]
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

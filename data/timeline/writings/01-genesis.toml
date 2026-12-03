@@ -1,0 +1,15 @@
+# Genesis · Genesi
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 1
+writers = ["moses"]
+place = { region = "sinai", name = { en = "Wilderness", it = "Deserto" } }
+written = "1513 BCE"
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]
+
+[[refersTo]]
+when = { to = "1657 BCE" }
+label = { en = "From “the beginning” to 1657 BCE", it = "Dal “principio” al 1657 a.E.V." }

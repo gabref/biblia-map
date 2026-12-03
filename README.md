@@ -78,7 +78,7 @@ npm run dev
 
 ## Timeline Data
 
-Hand-edited YAML for the upcoming Timeline page lives in `data/timeline/` (regions, places, groups, people, events, and one writing file per Bible book). Check it after every edit:
+Hand-edited TOML for the upcoming Timeline page lives in `data/timeline/` (regions, places, groups, people, events, prophecies with their fulfilments, and one writing file per Bible book). Check it after every edit:
 
 ```sh
 cargo timeline-check --strict

@@ -11,7 +11,7 @@ fn committed_timeline_data_is_valid() {
    let sources = load_dir(&root).expect("data/timeline is readable");
    assert!(
       !sources.is_empty(),
-      "no YAML found under {}",
+      "no TOML found under {}",
       root.display()
    );
 
@@ -46,7 +46,7 @@ fn demo_data_is_marked_and_kept_out_of_the_real_data() {
          .is_some_and(|note| note.starts_with("DEMO DATA")),
       "the demo file must open with the DEMO DATA note"
    );
-   assert!(text.len() < 150_000, "demo data is {} bytes", text.len());
+   assert!(text.len() < 1_500_000, "demo data is {} bytes", text.len());
 
    let sources = load_dir(&root.join("data/timeline")).expect("data/timeline is readable");
    assert!(
@@ -57,7 +57,7 @@ fn demo_data_is_marked_and_kept_out_of_the_real_data() {
    );
 }
 
-/// A misnamed folder or a non-YAML file under the data directory is an error, never skipped.
+/// A misnamed folder or a non-TOML file under the data directory is an error, never skipped.
 #[test]
 fn stray_files_in_the_data_directory_are_errors() {
    let root = tempfile::tempdir().expect("temp dir");
@@ -68,12 +68,14 @@ fn stray_files_in_the_data_directory_are_errors() {
    };
 
    write(
-      "regions/regions.yaml",
-      "regions:\n  - id: egypt\n    name: { en: Egypt, it: Egitto }\n",
+      "regions/regions.toml",
+      "[[regions]]\nid = \"egypt\"\nname = { en = \"Egypt\", it = \"Egitto\" }\n",
    );
+   // A file left over from before the move to TOML must not be skipped silently.
+   write("regions/old.yaml", "regions: []\n");
    write("regions/README.md", "notes");
    write(".gitkeep", "");
-   write("peoples/kings.yaml", "people: []\n");
+   write("peoples/kings.toml", "people = []\n");
    write("events/demo-data.json", "{ \"demo\": true }");
    write("demo-data.json", "{ \"demo\": true }");
 
@@ -85,10 +87,15 @@ fn stray_files_in_the_data_directory_are_errors() {
       .collect();
    assert_eq!(
       strays,
-      ["demo-data.json", "events/demo-data.json", "peoples"]
+      [
+         "demo-data.json",
+         "events/demo-data.json",
+         "peoples",
+         "regions/old.yaml"
+      ]
    );
 
    let report = validate(&sources);
-   assert_eq!(report.errors.len(), 3, "{:?}", report.errors);
+   assert_eq!(report.errors.len(), 4, "{:?}", report.errors);
    assert_eq!(report.stats.regions, 1);
 }

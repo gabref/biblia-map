@@ -1,0 +1,81 @@
+# Jesus' life and the first-century congregation.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-genesis-to-judges.toml.
+
+[defaults]
+confidence = "medium"
+
+[[events]]
+id = "jesus-born"
+title = { en = "Jesus born in Bethlehem", it = "Gesù nasce a Betlemme" }
+when = "2 BCE"
+place = "bethlehem"
+people = ["jesus"]
+refs = ["Luke 2:1-20", "Matt 2:1"]
+
+[[events]]
+id = "jesus-baptized"
+title = { en = "Jesus baptized", it = "Gesù viene battezzato" }
+when = "29 CE"
+region = "canaan"
+people = ["jesus"]
+refs = ["Matt 3:13-17", "Luke 3:1-3", "Luke 3:21-23"]
+tags = ["anchor"]
+notes = "15th year of Tiberius (Luke 3:1); at the Jordan."
+
+[[events]]
+id = "jesus-ministry"
+title = { en = "Jesus’ earthly ministry", it = "Il ministero terreno di Gesù" }
+when = "29-33 CE"
+region = ["galilee", "judah", "samaria"]
+people = ["jesus", "peter", "apostle-john", "matthew"]
+refs = ["Matt 4:17", "John 2:13"]
+
+[[events]]
+id = "jesus-death"
+title = { en = "Jesus’ death and resurrection", it = "Morte e risurrezione di Gesù" }
+when = "33 CE"
+region = "judah"
+people = ["jesus"]
+refs = ["Matt 27-28", "John 19-20"]
+tags = ["anchor"]
+
+[[events]]
+id = "pentecost-33"
+title = { en = "Holy spirit poured out at Pentecost", it = "Spirito santo versato alla Pentecoste" }
+when = "33 CE"
+place = "jerusalem"
+people = ["peter"]
+refs = ["Acts 2:1-41"]
+
+[[events]]
+id = "cornelius-baptized"
+title = { en = "Cornelius, first uncircumcised Gentile convert", it = "Cornelio, primo gentile incirconciso convertito" }
+when = "36 CE"
+region = "canaan"
+people = ["peter"]
+refs = ["Acts 10"]
+
+[[events]]
+id = "paul-missionary-tours"
+title = { en = "Paul's missionary tours", it = "I viaggi missionari di Paolo" }
+when = "c. 47-c. 56 CE"
+region = ["asia-minor", "greece", "aram"]
+people = ["paul", "luke"]
+refs = ["Acts 13-21"]
+
+[[events]]
+id = "jerusalem-destroyed-70"
+title = { en = "Rome destroys Jerusalem", it = "Roma distrugge Gerusalemme" }
+when = "70 CE"
+place = "jerusalem"
+refs = ["Luke 19:41-44", "Luke 21:20-24"]
+tags = ["anchor"]
+
+[[events]]
+id = "john-on-patmos"
+title = { en = "John receives the Revelation on Patmos", it = "Giovanni riceve la Rivelazione a Patmos" }
+when = "c. 96 CE"
+place = "patmos"
+people = ["apostle-john"]
+refs = ["Rev 1:9"]

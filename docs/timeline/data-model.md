@@ -7,9 +7,9 @@ yet. Data lives in [`data/timeline/`](../../data/timeline), the schema and valid
 [`.claude/skills/timeline-ingest/SKILL.md`](../../.claude/skills/timeline-ingest/SKILL.md).
 
 The data is typed by hand or by an agent from pasted research, a little at a time, over months of
-personal study. Every choice below follows from that: small files, comments allowed, short
-spellings for common cases, a full object form for the rare cases, room for "I only know this
-much", and a validator that points at the line you got wrong.
+personal study. Every choice below follows from that: small files, comments allowed, no
+indentation to get wrong, short spellings for common cases, a full table form for the rare cases,
+room for "I only know this much", and a validator that points at the line you got wrong.
 
 ## Contents
 
@@ -17,11 +17,12 @@ much", and a validator that points at the line you got wrong.
 2. [Conventions shared by every file](#2-conventions-shared-by-every-file)
 3. [Dates](#3-dates)
 4. [Regions](#regions) · [Places](#places) · [Groups](#groups) · [People](#people) ·
-   [Events](#events) · [Writings](#writings)
-5. [Validation](#8-validation)
-6. [Workflow: adding data](#9-workflow-adding-data)
-7. [Compiled form for the frontend](#10-compiled-form-for-the-frontend)
-8. [Decisions and open questions](#11-decisions-and-open-questions)
+   [Events](#events) · [Prophecies](#prophecies) · [Writings](#writings)
+5. [Validation](#5-validation)
+6. [Workflow: adding data](#6-workflow-adding-data)
+7. [Compiled form for the frontend](#7-compiled-form-for-the-frontend) (incl. the
+   [extended axis](#the-extended-axis-modern-era-and-future))
+8. [Decisions and open questions](#8-decisions-and-open-questions)
 
 ---
 
@@ -29,67 +30,197 @@ much", and a validator that points at the line you got wrong.
 
 ```text
 data/timeline/
-  regions/regions.yaml                 17 regions (9 top-level groups + children): the lanes
-  places/places.yaml                   cities, mountains, sites: points inside a region
-  groups/groups.yaml                   kingdoms, empires, nations, tribes, sects
-  people/01-patriarchs.yaml            one file per era, ~10-20 people each
-  people/…                             06-first-century.yaml
-  events/00-eras.yaml                  named bands of the axis (kind: era)
-  events/01-genesis-to-judges.yaml     one file per era
-  events/…                             04-first-century.yaml
-  events/world/01-world-powers.yaml    secular history (defaults: scope: world)
-  writings/01-genesis.yaml             one file per Bible book, NN-slug.yaml
-  writings/…                           66-revelation.yaml
+  regions/regions.toml                 17 regions (9 top-level groups + children): the lanes
+  places/places.toml                   cities, mountains, sites: points inside a region
+  groups/groups.toml                   kingdoms, empires, nations, tribes, sects
+  people/01-patriarchs.toml            one file per era, ~10-20 people each
+  people/…                             06-first-century.toml
+  events/00-eras.toml                  named bands of the axis (kind = "era")
+  events/01-genesis-to-judges.toml     one file per era
+  events/…                             04-first-century.toml
+  events/world/01-world-powers.toml    secular history ([defaults] scope = "world")
+  prophecies/prophecies.toml           prophecies and their fulfilments
+  writings/01-genesis.toml             one file per Bible book, NN-slug.toml
+  writings/…                           66-revelation.toml
 ```
 
 The **directory decides the schema** (`regions/`, `places/`, `groups/`, `people/`, `events/`,
-`writings/`); file names inside the first five are free and sub-folders are allowed
-(`events/world/`, `people/world/`). Writing files must be named `NN-<slug>.yaml` after the book
+`prophecies/`, `writings/`); file names inside the first six are free and sub-folders are allowed
+(`events/world/`, `people/world/`). Writing files must be named `NN-<slug>.toml` after the book
 (the validator warns otherwise). Ids are global, so moving an entry between files never breaks a
 link. Split a file when it passes ~40 entries; the split is free.
 
-Anything else under `data/timeline/` is an **error**: an unknown folder (`peoples/`), a `.json`
-or `.txt` file. Only Markdown notes and hidden files are ignored. A misnamed folder is therefore
-never skipped silently, and demo or scratch data cannot hide next to the real data.
+Anything else under `data/timeline/` is an **error**: an unknown folder (`peoples/`), a `.json`,
+`.txt` or leftover `.yaml` file. Only Markdown notes and hidden files are ignored. A misnamed
+folder is therefore never skipped silently, and demo or scratch data cannot hide next to the real
+data.
 
-**Why YAML.** Compared with the alternatives already in reach of the repo:
+### Why TOML
 
-| | YAML | JSON | TOML |
+The files are [TOML](https://toml.io) (1.0). The first draft used YAML and was dropped: YAML
+gives meaning to indentation, and one space too many or too few silently moves a field to another
+record. In TOML **indentation means nothing**; structure is spelled out by `[[headers]]`.
+
+| | TOML | YAML | JSON |
 | --- | --- | --- | --- |
-| Comments (`# Ps 90: superscription`) | yes | no | yes |
-| Hand typing (no quotes, no trailing-comma errors) | best | worst | good |
-| Lists of nested records (people with periods) | natural | verbose | awkward (`[[people.periods]]`) |
+| Comments (`# Ps 90: superscription`) | yes | yes | no |
+| Indentation carries meaning | **no** | yes | no |
+| A typo can silently change the structure | rarely (one rule, below) | often | no |
+| Strings | always quoted | quoted "when needed" | always quoted |
+| Lists of records (people, overrides) | `[[people]]` blocks | natural | verbose |
 | Line-level git diffs | good | good | good |
-| Already in the toolchain | no (1 small crate) | yes | no |
 
-YAML costs one dependency: [`serde-saphyr`](https://crates.io/crates/serde-saphyr) (pure Rust,
-YAML 1.2, no `!tag` code execution, panic-free parser, reports line/column), pinned in the
-workspace with only its `deserialize` feature. YAML 1.2 means `no`, `on`, `yes` stay strings.
+It costs one dependency: the [`toml`](https://crates.io/crates/toml) crate, pinned to an exact
+version in the workspace with only its `parse`, `serde` and `std` features. It reports the line of
+every error and of every entry.
 
-**YAML gotchas worth knowing** (the validator catches all of them, with a line number):
+### TOML in five minutes
 
-- Inside `{ … }` or `[ … ]` a comma ends the value. Quote text that contains a comma:
-  `title: { en: "Cornelius, first Gentile convert", it: "…" }`.
-- A value that starts with `[`, `{`, `*`, `&`, `!`, `|`, `>`, `'`, `"`, `%` or `@` needs quotes.
-- `Jer 25:1` and `1657-1512 BCE` need no quotes.
-- Typos in field names are errors (`refrsTo` → "unknown field `refrsTo`, expected one of …").
+```toml
+# A comment.
+[defaults]                       # a table: the keys below belong to it
+confidence = "medium"
+
+[[people]]                       # double brackets: ONE MORE person in the list `people`
+id = "abraham"                   # text is always in "quotes"
+born = "2018 BCE"                # dates are text too
+lat = 31.78                      # numbers and true/false are not quoted
+aliases = ["Abram", "Abramo"]    # a list
+name = { en = "Abraham", it = "Abraamo" }    # an inline table: a small record on one line
+
+[[people.periods]]               # one more period OF THE PERSON ABOVE
+region = "canaan"
+when = "1943-1843 BCE"
+```
+
+Four things to remember (the validator reports all of them with a line number):
+
+1. **Text is always quoted**: `region = "judah"`, `when = "607 BCE"`, `refs = ["Jer 25:1"]`.
+   `when = 607 BCE` is a syntax error and `when = 607` is "no era". Numbers stay bare:
+   `book = 24`, `chapters = 25`, `lat = 31.78`, `future = true`.
+2. **Plain keys first, sub-tables after.** Once a header such as `[[people.periods]]` or
+   `[events.when]` appears, every following `key = value` belongs to *it* until the next header.
+   So write `refs`, `tags`, `notes`, `sources` of a person **before** the first
+   `[[people.periods]]`. (A `notes` line after it is still valid: it becomes the note of the
+   period. Unknown keys are caught: a period has no `refs`.)
+3. **An inline table `{ … }` stays on one line.** When one gets long, or needs a list of records
+   inside, turn it into a sub-table: `when = { year = "607 BCE" }` is the same as a `[events.when]`
+   block with `year = "607 BCE"` under it. Lists `[ … ]` may span several lines. (The parser also
+   accepts TOML 1.1's multi-line inline tables; editors and formatters often do not, so the files
+   stay with the 1.0 rule.)
+4. **A key appears once per entry.** Two `refs` lines in one person are a syntax error (in YAML
+   the second silently won).
+
+Typos in field names are errors (`refrsTo` → "unknown field `refrsTo`, expected one of …").
+
+### Canonical layout of each file kind
+
+Every file may start with comments and a `[defaults]` table (see
+[assertion metadata](#assertion-metadata-confidence-sources-notes)). Then:
+
+```toml
+# regions/*.toml
+[[regions]]
+id = "judah"
+name = { en = "Judah", it = "Giuda" }
+parent = "canaan"
+```
+
+```toml
+# places/*.toml
+[[places]]
+id = "jerusalem"
+name = { en = "Jerusalem", it = "Gerusalemme" }
+region = "judah"
+```
+
+```toml
+# groups/*.toml
+[[groups]]
+id = "kingdom-of-judah"
+name = { en = "Kingdom of Judah", it = "Regno di Giuda" }
+kind = "kingdom"
+when = "997-607 BCE"
+place = "jerusalem"
+```
+
+```toml
+# people/*.toml
+[[people]]
+id = "josiah"
+name = { en = "Josiah", it = "Giosia" }
+refs = ["2 Ki 22:1-23:30"]               # every plain key of the person first…
+
+[[people.periods]]                       # …then one block per period
+place = "jerusalem"
+when = "659-629 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+```
+
+```toml
+# events/*.toml
+[[events]]
+id = "fall-of-jerusalem"
+title = { en = "Babylon destroys Jerusalem", it = "Babilonia distrugge Gerusalemme" }
+when = "607 BCE"                         # short date: a string or an inline table
+place = "jerusalem"
+
+# A date that needs alternatives is easier to read as sub-tables:
+# [events.when]
+# year = "607 BCE"
+#
+# [[events.when.alternatives]]
+# year = "587 BCE"
+# chronology = "secular"
+```
+
+```toml
+# prophecies/*.toml
+[[prophecies]]
+id = "seventy-years"
+title = { en = "Seventy years of desolation", it = "Settant’anni di desolazione" }
+refs = ["Jer 25:11-12"]
+by = ["jeremiah"]
+
+[[prophecies.fulfilments]]               # one block per fulfilment
+id = "seventy-years-desolation"
+event = "babylonian-exile"
+```
+
+```toml
+# writings/NN-slug.toml
+book = 24                                # 1. the book's own keys, before any header
+writers = ["jeremiah"]
+written = "580 BCE"
+refersTo = [{ when = "647-580 BCE", region = "judah" }]
+
+[defaults]                               # 2. optional tables: [defaults], [composed]
+confidence = "medium"
+
+[[overrides]]                            # 3. one block per override, general ranges first
+chapters = 25
+written = "625 BCE"
+refersTo = ["babylonian-exile"]
+```
 
 ## 2. Conventions shared by every file
 
 ### Ids
 
-Stable, kebab-case, unique across the whole dataset (a region, a place, a group, a person and an
-event cannot share an id): `abraham`, `jerusalem`, `kingdom-of-judah`, `fall-of-jerusalem`,
-`apostle-john`, `james-brother-of-jesus`. Ids are never shown to readers; rename the `name`,
-never the id. Disambiguate homonyms with a suffix (`zechariah` the prophet; a later
-`zechariah-son-of-jehoiada`). An id that is also a place name gets a suffix on the rarer one
-(`samaria` the region, `samaria-city` the place).
+Stable, kebab-case, unique across the whole dataset (a region, a place, a group, a person, an
+event, a prophecy and a fulfilment cannot share an id): `abraham`, `jerusalem`,
+`kingdom-of-judah`, `fall-of-jerusalem`, `apostle-john`, `james-brother-of-jesus`. Ids are never
+shown to readers; rename the `name`, never the id. Disambiguate homonyms with a suffix
+(`zechariah` the prophet; a later `zechariah-son-of-jehoiada`). An id that is also a place name
+gets a suffix on the rarer one (`samaria` the region, `samaria-city` the place).
 
 **Renames.** When an id really must change, keep the old one in `formerIds`:
 
-```yaml
-- id: zechariah-the-prophet
-  formerIds: [zechariah]
+```toml
+[[people]]
+id = "zechariah-the-prophet"
+formerIds = ["zechariah"]
 ```
 
 Former ids stay reserved (nothing else may take them), a reference that still uses one is an
@@ -97,19 +228,20 @@ error that names the new id, and the compile step exports them so pinned URLs ke
 
 ### Bilingual text
 
-`name`, `title`, `label` and `writersLabel` take `{ en: …, it: … }`. A plain string is accepted and
-read as English, but the validator warns until the Italian is added. Use the NWT (EN) and TNM (IT)
-spellings: `{ en: Jehoiakim, it: Ioiachim }`.
+`name`, `title`, `label` and `writersLabel` take `{ en = "…", it = "…" }`. A plain string is
+accepted and read as English, but the validator warns until the Italian is added. Use the NWT (EN)
+and TNM (IT) spellings: `{ en = "Jehoiakim", it = "Ioiachim" }`.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
-Every record (region, place, group, person, period, relation, event, writing, override, refersTo
-item, writer, writing place, and any date written in object form) may carry:
+Every record (region, place, group, person, period, relation, event, prophecy, fulfilment,
+writing, override, refersTo item, writer, writing place, and any date written in table form) may
+carry:
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `confidence` | `high` \| `medium` \| `low` \| `unverified` | How sure the claim is (below). |
-| `sources` | string or list of strings | Free-text citations: `nwtsty Table of the Books of the Bible`, `it-1 p. 460`, `Jer 25:1`. |
+| `confidence` | `"high"` \| `"medium"` \| `"low"` \| `"unverified"` | How sure the claim is (below). |
+| `sources` | string or list of strings | Free-text citations: `"nwtsty Table of the Books of the Bible"`, `"it-1 p. 460"`, `"Jer 25:1"`. |
 | `notes` | string | Your own words: reasoning, alternatives, to-dos. Not shown as prose to readers. |
 
 | Level | Use it when |
@@ -120,25 +252,26 @@ item, writer, writing place, and any date written in object form) may carry:
 | `unverified` | Typed from memory, not yet checked. |
 
 **Fallback rule.** A value without `confidence`/`sources` takes them from the record that contains
-it (a date inside an event → the event), then from the file's `defaults:` block, then
-`unverified` / none. Overrides in a writing file are their own assertions: they do **not** inherit
-the book-level `confidence`/`sources`, only the file's `defaults:`.
+it (a date inside an event → the event; a fulfilment → its prophecy), then from the file's
+`[defaults]` table, then `unverified` / none. Overrides in a writing file are their own
+assertions: they do **not** inherit the book-level `confidence`/`sources`, only the file's
+`[defaults]`.
 
-```yaml
-defaults:            # top of any file
-  confidence: medium
-  sources: Insight “Chronology”      # one string, or a list of strings
+```toml
+[defaults]                            # top of any file (in a writing file: after the book's keys)
+confidence = "medium"
+sources = "Insight “Chronology”"      # one string, or a list of strings
 ```
 
-**`high` needs a source.** A record that is `high` (by itself or through `defaults:`) with no
+**`high` needs a source.** A record that is `high` (by itself or through `[defaults]`) with no
 `sources` of its own, of its container or of the file is a warning: `high` means "checked there",
 so say where.
 
 **Provenance per field.** There is no separate provenance structure: wherever a single value
-needs its own source or confidence, write that value in its object form (a date as
-`{ year: …, sources: … }`, a writer as `{ person: …, confidence: … }`, a place as
-`{ place: …, confidence: … }`, a refersTo item, a period, a relation). Citations are free text in
-a fixed spelling so they stay searchable: publication symbol + locator (`it-1 p. 460`,
+needs its own source or confidence, write that value in its table form (a date as
+`{ year = "…", sources = "…" }`, a writer as `{ person = "…", confidence = "…" }`, a place as
+`{ place = "…", confidence = "…" }`, a refersTo item, a period, a relation). Citations are free
+text in a fixed spelling so they stay searchable: publication symbol + locator (`it-1 p. 460`,
 `w15 1/1 p. 12`, `si p. 124 par. 3`, `nwtsty App. A7`), or a Bible reference (`Jer 25:1`).
 
 **Copyright.** Store facts (dates, names, places, short labels such as "4th year of Jehoiakim"),
@@ -148,18 +281,19 @@ never prose from jw.org publications. `notes` are for your own words.
 
 | Field | Values | Meaning |
 | --- | --- | --- |
-| `scope` | `bible` (default) \| `world` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `defaults: { scope: world }`. |
-| `importance` | `major` \| `normal` (default) \| `minor` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly (anchor events, the best-known people). |
+| `scope` | `"bible"` (default) \| `"world"` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `scope = "world"` under `[defaults]`. |
+| `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly (anchor events, the best-known people). Prophecies take `importance` too. |
 
 ### Where: `region` and `place`
 
 Every "where" is a **region** (a lane: `judah`, `egypt`) and/or a **place** (a point:
-`jerusalem`, `tahpanhes`). Periods, events, groups, refersTo items and writings all take both:
+`jerusalem`, `tahpanhes`). Periods, events, groups, prophecies, fulfilments, refersTo items and
+writings all take both:
 
-```yaml
-place: jerusalem          # the city is known: the region (judah) comes from the place
-region: judah             # only the land is known
-region: [judah, egypt]    # several
+```toml
+place = "jerusalem"            # the city is known: the region (judah) comes from the place
+region = "judah"               # only the land is known
+region = ["judah", "egypt"]    # several
 ```
 
 Give `place` whenever the source names the city or site, and add the place to
@@ -169,37 +303,38 @@ tree) is a warning.
 
 ### Bible references (`refs`, and anywhere a verse is cited in a check)
 
-One string or a list. Each item is one of:
+One string or a list of strings. Each item is one of:
 
 | Form | Example | Parsed to (inclusive verse ids) |
 | --- | --- | --- |
-| verse | `Jer 25:1` | `24025001` |
-| verse range | `Jer 25:1-14`, `Gen 11:26-25:10` | `24025001–24025014`, `1011026–1025010` |
-| whole chapter(s) | `Ps 90`, `Josh 1-24` | `19090000`, `6001000–6024000` (verse `000` = whole chapter) |
-| single-chapter book | `Jude 3`, `Obad 1-4` | verse numbers |
-| raw id / id range | `24025001`, `24025001-24025014` | as written (BBCCCVVV) |
+| verse | `"Jer 25:1"` | `24025001` |
+| verse range | `"Jer 25:1-14"`, `"Gen 11:26-25:10"` | `24025001–24025014`, `1011026–1025010` |
+| whole chapter(s) | `"Ps 90"`, `"Josh 1-24"` | `19090000`, `6001000–6024000` (verse `000` = whole chapter) |
+| single-chapter book | `"Jude 3"`, `"Obad 1-4"` | verse numbers |
+| raw id / id range | `24025001`, `"24025001-24025014"` | as written (BBCCCVVV) |
 
 Book names: English full names or the English/Italian abbreviations of
 `bibliamap_core::aliases` (`Gen`, `1 Sam`, `Ps`, `Ger.`). A reference must stay inside one book;
-list two references for Moses' life (`[Ex 2, Deut 34]`). Chapters are checked against
+list two references for Moses' life (`["Ex 2", "Deut 34"]`). Chapters are checked against
 `bibliamap_core::BOOKS`; verse numbers only for being >= 1 (verse counts are not in core).
 
 ## 3. Dates
 
 ### Representation: explicit era in files, astronomical years in output
 
-In the YAML every year carries its era: `607 BCE`, `29 CE`. There are **no signed numbers and no
-year 0** in source files:
+In the files every year is a string that carries its era: `"607 BCE"`, `"29 CE"`. There are **no
+signed numbers and no year 0** in source files:
 
 - It is how JW publications write dates (B.C.E./C.E., TNM: a.E.V./E.V.), so values can be copied
   from a table without conversion and read back at a glance.
 - Sign mistakes are impossible, and the classic off-by-one (607 BCE ≠ -607 astronomically) never
   reaches a human. `0 BCE` / `0 CE` are rejected: 1 BCE is followed by 1 CE.
-- A bare number (`607`) is an error, so an era is never guessed.
+- A bare number (`607` or `"607"`) is an error, so an era is never guessed.
 
 The parser converts to **astronomical years** (1 BCE = 0, 2 BCE = -1, 607 BCE = -606, 1 CE = 1),
 the form the frontend gets. Durations are then a subtraction: 607 → 537 BCE is
-`-536 - (-606) = 70`; 2 BCE → 29 CE is `29 - (-1) = 30`.
+`-536 - (-606) = 70`; 2 BCE → 29 CE is `29 - (-1) = 30`; 607 BCE → 1914 CE is
+`1914 - (-606) = 2520`.
 
 Accepted era spellings (case and dots ignored): `BCE`, `B.C.E.`, `BC`, `a.E.V.`, `a.C.` /
 `CE`, `C.E.`, `AD`, `E.V.`, `d.C.`.
@@ -220,102 +355,115 @@ A `When` field accepts one moment (**instant**) or a period (**span**).
 
 | Write | Meaning | Parsed (astronomical lo … hi) |
 | --- | --- | --- |
-| `1513 BCE` | that year | -1512 … -1512 |
-| `c. 1450 BCE` (`ca.`, `circa`, `~`) | about that year | -1449 … -1449, qualifier `circa` |
-| `before 1000 BCE` (`b.`, `prima del`) | no earliest bound | open … -999 |
-| `after 443 BCE` (`a.`, `dopo il`) | no latest bound | -442 … open |
-| `between 60 and 65 CE` | one moment, somewhere in the window | 60 … 65, qualifier `between` |
-| `1657-1512 BCE` (`-`, `–`, `—`, ` to `) | a period from … to | span from -1656 to -1511 |
-| `c. 1450 BCE - c. 1120 BCE` | period with fuzzy ends | each end keeps its own qualifier |
-| `2 BCE - 33 CE` | period across the eras | |
-| `{ to: 1657 BCE }` | period with unknown start | open start |
-| `{ from: 607 BCE }` | period with unknown end | open end |
+| `"1513 BCE"` | that year | -1512 … -1512 |
+| `"c. 1450 BCE"` (`ca.`, `circa`, `~`) | about that year | -1449 … -1449, qualifier `circa` |
+| `"before 1000 BCE"` (`b.`, `prima del`) | no earliest bound | open … -999 |
+| `"after 443 BCE"` (`a.`, `dopo il`) | no latest bound | -442 … open |
+| `"between 60 and 65 CE"` or `{ between = ["60", "65 CE"] }` | one moment, somewhere in the window | 60 … 65, qualifier `between` |
+| `"1657-1512 BCE"` (`-`, `–`, `—`, ` to `) | a period from … to | span from -1656 to -1511 |
+| `"c. 1450 BCE - c. 1120 BCE"` | period with fuzzy ends | each end keeps its own qualifier |
+| `"2 BCE - 33 CE"`, `"607 BCE - 1914 CE"` | period across the eras | |
+| `{ to = "1657 BCE" }` | period with unknown start | open start |
+| `{ from = "607 BCE" }` | period with unknown end | open end |
 
-In a span or `between`, the first year may omit its era and borrows the second's: `647-580 BCE`.
-A span that crosses the eras therefore needs both written out: `2 BCE - 33 CE` (`2-33 CE` would
-start in 2 CE).
-Qualifiers apply only where written: `c. 1450-1120 BCE` is circa 1450 to exactly 1120.
+In a span or `between`, the first year may omit its era and borrows the second's: `"647-580 BCE"`.
+A span that crosses the eras therefore needs both written out: `"2 BCE - 33 CE"` (`"2-33 CE"`
+would start in 2 CE).
+Qualifiers apply only where written: `"c. 1450-1120 BCE"` is circa 1450 to exactly 1120.
 
 **Instant vs. window vs. span.** "Mark was written c. 60-65" is one moment we cannot pin down →
-`between 60 and 65 CE`. "Jesus' ministry 29-33 CE" lasted the whole time → `29-33 CE`. Rendering
-differs (a fuzzy tick vs. a bar), so pick the one that is true.
+`"between 60 and 65 CE"`. "Jesus' ministry 29-33 CE" lasted the whole time → `"29-33 CE"`.
+Rendering differs (a fuzzy tick vs. a bar), so pick the one that is true.
 
-### Object form
+### Table form
 
 Use it to add a label, a precision or assertion metadata to a date. Exactly one of `year`,
-`between`, or `from`/`to`:
+`between`, or `from`/`to`. Short ones fit an inline table:
 
-```yaml
-written:
-  year: 625 BCE                      # may include a qualifier: "c. 625 BCE"
-  qualifier: circa                   # exact | circa | before | after (optional)
-  precision: year                    # year | decade | century — how wide to draw the fuzz
-  label: { en: 4th year of Jehoiakim, it: 4° anno di Ioiachim }
-  chronology: jw                     # jw (default) | secular
-  alternatives: []                   # other datings, see below
-  confidence: medium
-  sources: [Jer 25:1]
-
-written: { between: [1107 BCE, 1037 BCE], label: { en: During David’s lifetime, it: … } }
-
-refersTo:
-  - when: { from: c. 1180 BCE, to: before 1078 BCE, label: { en: …, it: … } }
+```toml
+# three separate examples
+written = { year = "625 BCE", label = { en = "4th year of Jehoiakim", it = "4° anno di Ioiachim" } }
+# …
+written = { between = ["1107 BCE", "1037 BCE"], confidence = "low" }
+# …
+when = { from = "c. 1180 BCE", to = "before 1078 BCE" }
 ```
+
+Longer ones read better as a sub-table (same thing, one key per line):
+
+```toml
+[overrides.written]
+year = "625 BCE"                     # may include a qualifier: "c. 625 BCE"
+qualifier = "circa"                  # exact | circa | before | after (optional)
+precision = "year"                   # year | decade | century — how wide to draw the fuzz
+label = { en = "4th year of Jehoiakim", it = "4° anno di Ioiachim" }
+chronology = "jw"                    # jw (default) | secular
+confidence = "medium"
+sources = ["Jer 25:1"]
+```
+
+The header names the path to the field: `[events.when]` for the `when` of the event above,
+`[people.born]`, `[overrides.written]`, `[composed]` for a book's `composed`,
+`[prophecies.spoken]`, `[prophecies.fulfilments.when]`.
 
 ### Alternative datings
 
 One value is always the **preferred** one: the one drawn, sorted and linked. Other datings of the
-same thing go in `alternatives` on the object form, each with its own provenance:
+same thing go in `alternatives` on the table form, each with its own provenance:
 
-```yaml
-when:
-  year: 607 BCE
-  alternatives:
-    - year: 587 BCE
-      chronology: secular            # jw (default) | secular
-      notes: Most secular historians date the destruction to 587 (or 586) BCE.
+```toml
+[events.when]
+year = "607 BCE"
+
+[[events.when.alternatives]]
+year = "587 BCE"
+chronology = "secular"               # jw (default) | secular
+notes = "Most secular historians date the destruction to 587 (or 586) BCE."
 ```
 
-- An alternative is any date (instant, window or span) in **object form**, and must carry at
+or, when it fits on a line:
+`when = { year = "607 BCE", alternatives = [{ year = "587 BCE", chronology = "secular" }] }`.
+
+- An alternative is any date (instant, window or span) in **table form**, and must carry at
   least one of `sources`, `notes`, `chronology` — a bare year would not say where it comes from.
 - Alternatives do not nest. They may sit on one end of a span
-  (`from: { year: 659 BCE, alternatives: [...] }`).
-- `chronology: secular` may also mark a *preferred* value, for world-history entries that JW
-  publications do not date (`when: { year: 753 BCE, chronology: secular }`).
+  (`from = { year = "659 BCE", alternatives = [{ … }] }`).
+- `chronology = "secular"` may also mark a *preferred* value, for world-history entries that JW
+  publications do not date (`when = { year = "753 BCE", chronology = "secular" }`).
 - New research that disagrees with a stored date is **added as an alternative**, never written
   over it; swapping preferred and alternative is the owner's decision.
 
 ### Within a year
 
 Years are the resolution of the axis. A day or month goes in the date's `label`
-(`{ year: 33 CE, label: { en: Nisan 14, it: 14 nisan } }`); entries of the same year keep their
-**file order**, so write them in the order they happened.
+(`{ year = "33 CE", label = { en = "Nisan 14", it = "14 nisan" } }`); entries of the same year
+keep their **file order**, so write them in the order they happened.
 
 ### Checks
 
 Errors: missing era, year 0, year > 9999, unknown qualifier/era, a span whose known start is
-after its known end (`after 600 BCE - 650 BCE`), a window `between 65 and 60 CE`, born after died,
-a period where a single year is required (`born`, `died`), a span nested in `from`/`to`, an
+after its known end (`"after 600 BCE - 650 BCE"`), a window `"between 65 and 60 CE"`, born after
+died, a period where a single year is required (`born`, `died`), a span nested in `from`/`to`, an
 alternative without provenance or with alternatives of its own.
-Warnings: a year before 4026 BCE or after 2100 CE (a typo: `6070 BCE`), a person's period
+Warnings: a year before 4026 BCE or after 2100 CE (a typo: `"6070 BCE"`), a person's period
 starting before birth or ending after death, and the cross-checks listed in
-[Validation](#8-validation), which give `c.` years a few years of slack.
+[Validation](#5-validation), which give `c.` years a few years of slack.
 
 ---
 
 ## Regions
 
-`regions/regions.yaml`. Lanes group by top-level region; child regions refine filters and labels.
-Regions are lands, not points: a city goes in [`places/`](#places).
+`regions/regions.toml`, entries `[[regions]]`. Lanes group by top-level region; child regions
+refine filters and labels. Regions are lands, not points: a city goes in [`places/`](#places).
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
-| `id` | yes | id | `judah`, `asia-minor` |
+| `id` | yes | id | `"judah"`, `"asia-minor"` |
 | `formerIds` | | list | See [Ids](#ids). Accepted on every entry that has an `id`. |
-| `name` | yes | text | `{ en: Judah (Judea), it: Giuda (Giudea) }` |
+| `name` | yes | text | `{ en = "Judah (Judea)", it = "Giuda (Giudea)" }` |
 | `parent` | | region id | `judah` → `canaan`. Cycles are errors. |
 | `lat`, `lon` | | number | Rough centroid for a future map; both or neither. |
-| `aliases` | | list | Search helpers: `[Chaldea, Shinar]`. |
+| `aliases` | | list | Search helpers: `["Chaldea", "Shinar"]`. |
 | `confidence`, `sources`, `notes` | | | |
 
 Seed groups: `egypt`, `sinai`, `midian`, `canaan` (› `judah`, `samaria`, `galilee`),
@@ -324,76 +472,78 @@ Seed groups: `egypt`, `sinai`, `midian`, `canaan` (› `judah`, `samaria`, `gali
 
 ## Places
 
-`places/*.yaml`, top-level key `places:`. A place is a point finer than a region: a city, a
+`places/*.toml`, entries `[[places]]`. A place is a point finer than a region: a city, a
 mountain, a river, a building. It belongs to **exactly one region**, which decides the lane it is
 drawn in; its coordinates feed the map.
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
-| `id` | yes | id | `jerusalem`, `mount-sinai`, `samaria-city` |
+| `id` | yes | id | `"jerusalem"`, `"mount-sinai"`, `"samaria-city"` |
 | `name` | yes | text | |
-| `aliases` | | list | `[Salem, Zion, Sion, Jebus]` |
-| `kind` | | `city` (default) \| `mountain` \| `water` \| `island` \| `site` \| `area` | `city` = any settlement; `water` = river, sea, spring; `site` = a building or spot (the temple, a cave); `area` = a district smaller than a region (Goshen). |
+| `aliases` | | list | `["Salem", "Zion", "Sion", "Jebus"]` |
+| `kind` | | `"city"` (default) \| `"mountain"` \| `"water"` \| `"island"` \| `"site"` \| `"area"` | `city` = any settlement; `water` = river, sea, spring; `site` = a building or spot (the temple, a cave); `area` = a district smaller than a region (Goshen). |
 | `region` | yes | region id | One region, the most specific that fits. |
 | `lat`, `lon` | | number | Both or neither. |
 | `refs` | | refs | |
-| `confidence`, `sources`, `notes` | | | An uncertain identification is `confidence: low` plus a note. |
+| `confidence`, `sources`, `notes` | | | An uncertain identification is `confidence = "low"` plus a note. |
 
-```yaml
-- id: tahpanhes
-  name: { en: Tahpanhes, it: Tahpanes }
-  region: egypt
-  lat: 30.86
-  lon: 32.17
+```toml
+[[places]]
+id = "tahpanhes"
+name = { en = "Tahpanhes", it = "Tahpanes" }
+region = "egypt"
+lat = 30.86
+lon = 32.17
 ```
 
 ## Groups
 
-`groups/*.yaml`, top-level key `groups:`. A group is a collective that lasts in time: a nation,
-a kingdom, an empire, a tribe, a dynasty, a sect. People hold offices in it
-(`periods[].of`), belong to it (`groups:`), events involve it (`groups:`). Empires on the World
-lane are groups with `scope: world`; their rulers are people whose reign is `of:` the empire.
+`groups/*.toml`, entries `[[groups]]`. A group is a collective that lasts in time: a nation, a
+kingdom, an empire, a tribe, a dynasty, a sect. People hold offices in it (a period's `of`),
+belong to it (`groups`), events and fulfilments involve it (`groups`). Empires on the World lane
+are groups with `scope = "world"`; their rulers are people whose reign is `of` the empire.
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
-| `id` | yes | id | `kingdom-of-judah`, `babylonian-empire`, `tribe-of-levi`, `pharisees` |
+| `id` | yes | id | `"kingdom-of-judah"`, `"babylonian-empire"`, `"tribe-of-levi"`, `"pharisees"` |
 | `name` | yes | text | |
 | `aliases` | | list | |
-| `kind` | | `nation` (default) \| `kingdom` \| `empire` \| `tribe` \| `dynasty` \| `sect` \| `congregation` \| `other` | |
+| `kind` | | `"nation"` (default) \| `"kingdom"` \| `"empire"` \| `"tribe"` \| `"dynasty"` \| `"sect"` \| `"congregation"` \| `"other"` | |
 | `parent` | | group id | Tribe → nation, dynasty → empire. Cycles are errors. |
-| `when` | | when | When it existed or, for a world power, dominated. Open ends are fine: `{ to: 539 BCE }`. |
+| `when` | | when | When it existed or, for a world power, dominated. Open ends are fine: `{ to = "539 BCE" }`. |
 | `region`, `place` | | | Territory; `place` is the capital or seat. |
 | `refs`, `tags` | | | |
 | `scope`, `importance` | | | See [Scope and importance](#scope-and-importance-people-events-groups). |
 | `confidence`, `sources`, `notes` | | | |
 
-```yaml
-- id: kingdom-of-judah
-  name: { en: Kingdom of Judah (two tribes), it: Regno di Giuda (due tribù) }
-  kind: kingdom
-  when: 997-607 BCE
-  region: judah
-  place: jerusalem
+```toml
+[[groups]]
+id = "kingdom-of-judah"
+name = { en = "Kingdom of Judah (two tribes)", it = "Regno di Giuda (due tribù)" }
+kind = "kingdom"
+when = "997-607 BCE"
+region = "judah"
+place = "jerusalem"
 ```
 
 ## People
 
-`people/*.yaml`, top-level key `people:`.
+`people/*.toml`, entries `[[people]]`, each followed by its `[[people.periods]]`.
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | |
 | `name` | yes | text | |
-| `aliases` | | list | Other names in either language: `[Abram, Abramo]`. |
-| `born`, `died` | | instant | Each independently uncertain: `born: c. 1560 BCE`, `died: before 1078 BCE`. |
+| `aliases` | | list | Other names in either language: `["Abram", "Abramo"]`. |
+| `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |
 | `periods` | | list | Where the person was and what offices they held, see below. |
 | `parents`, `spouses` | | person ids | Children are derived; a lineage is the chain of `parents`. |
-| `relations` | | list | Other ties: `{ person: jeremiah, kind: servant }`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
-| `groups` | | group ids | Belonging: tribe, nation, sect. Offices go in `periods[].of`. |
+| `relations` | | list | Other ties: `[{ person = "jeremiah", kind = "servant" }]`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
+| `groups` | | group ids | Belonging: tribe, nation, sect. Offices go in a period's `of`. |
 | `refs` | | refs | Main passages. |
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
-| `scope`, `importance` | | | `scope: world` for rulers known only from secular history. |
+| `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
 
 **Periods** — people move (Abraham: Ur → Haran → Canaan → Egypt) and hold offices (Josiah: king
@@ -404,96 +554,211 @@ of Judah 659–629). One list covers both; periods may overlap (a reign inside a
 | `region`, `place` | one of them | Where. See [Where](#where-region-and-place). |
 | `when` | yes | span, instant or window |
 | `role` | | `lived` (default) \| `reigned` \| `judged` \| `prophesied` \| `served` \| `ministered` \| `governed` \| `led` \| `exiled` \| `imprisoned` \| `travelled`. `served` = any other office (priest, cupbearer, scribe): say which in `label`. `governed` = ruled under a higher power. `led` = led without a throne (Moses, Joshua). |
-| `of` | | group id: whose office it is. `role: reigned, of: kingdom-of-judah` is what makes someone a king of Judah; the list of its kings is every such period, by date. |
-| `label` | | `{ en: King of Judah at Hebron, it: … }` |
+| `of` | | group id: whose office it is. `role = "reigned"` with `of = "kingdom-of-judah"` is what makes someone a king of Judah; the list of its kings is every such period, by date. |
+| `label` | | `{ en = "King of Judah at Hebron", it = "…" }` |
 | `confidence`, `sources`, `notes` | | |
 
-```yaml
-- id: abraham
-  name: { en: Abraham, it: Abraamo }
-  aliases: [Abram, Abramo]
-  born: 2018 BCE
-  died: 1843 BCE
-  spouses: [sarah]
-  region: canaan
-  periods:
-    - place: ur
-      when: { from: 2018 BCE, to: before 1943 BCE }
-    - region: canaan
-      when: 1943-1843 BCE
-  refs: [Gen 11:26-25:10]
+```toml
+[[people]]
+id = "abraham"
+name = { en = "Abraham", it = "Abraamo" }
+aliases = ["Abram", "Abramo"]
+born = "2018 BCE"
+died = "1843 BCE"
+spouses = ["sarah"]
+region = "canaan"
+refs = ["Gen 11:26-25:10"]
 
-- id: josiah
-  name: { en: Josiah, it: Giosia }
-  parents: [amon]
-  periods:
-    - place: jerusalem
-      when: 659-629 BCE
-      role: reigned
-      of: kingdom-of-judah
+[[people.periods]]
+place = "ur"
+when = { from = "2018 BCE", to = "before 1943 BCE" }
+
+[[people.periods]]
+region = "canaan"
+when = "1943-1843 BCE"
+
+[[people]]
+id = "josiah"
+name = { en = "Josiah", it = "Giosia" }
+parents = ["amon"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "659-629 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
 ```
+
+A single short period also fits inline: `periods = [{ region = "judah", when = "647-580 BCE" }]`.
 
 A person with no `born`, `died`, `periods` *and* no writings gets a warning ("cannot be placed").
 Writers with no other data (Joel, Agur) are placed through their writings. An office held
-outside the dates of its group (`of:`) is a warning.
+outside the dates of its group (`of`) is a warning.
 
 ## Events
 
-`events/*.yaml`, top-level key `events:`. An event is anything a chapter can point at, from one
-day (Pentecost 33) to an era (the seventy years).
+`events/*.toml`, entries `[[events]]`. An event is anything a chapter can point at, from one day
+(Pentecost 33) to an era (the seventy years).
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | |
 | `title` | yes | text | Short factual title, not prose. |
-| `kind` | | `event` (default) \| `era` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.yaml`. |
+| `kind` | | `"event"` (default) \| `"era"` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.toml`. |
 | `when` | yes | when | Instant or span. |
-| `region`, `place` | | | Warned when both are missing; `region: []` says "location not known". |
+| `region`, `place` | | | Warned when both are missing; `region = []` says "location not known". |
 | `people` | | person ids | |
 | `groups` | | group ids | Kingdoms, empires, nations involved. |
 | `partOf` | | event id | A larger event or era this is a step of (a plague → the ten plagues). Lets the page fold details away; the child's dates must fall inside the parent's (warning). Cycles are errors. |
 | `refs` | | refs | |
 | `tags` | | list | `anchor` marks the fixed points of the chronology (1513, 607, 537, 29…). |
-| `scope`, `importance` | | | `scope: world` = World lane. |
+| `scope`, `importance` | | | `scope = "world"` = World lane. |
 | `confidence`, `sources`, `notes` | | | |
 
-```yaml
-- id: fall-of-jerusalem
-  title: { en: Babylon destroys Jerusalem and the temple, it: Babilonia distrugge Gerusalemme e il tempio }
-  when:
-    year: 607 BCE
-    alternatives:
-      - { year: 587 BCE, chronology: secular, notes: Usual secular date (587 or 586 BCE). }
-  place: jerusalem
-  people: [zedekiah, nebuchadnezzar, jeremiah]
-  groups: [kingdom-of-judah, babylonian-empire]
-  refs: [2 Ki 25:1-21, Jer 39:1-10, Jer 52:1-30]
-  tags: [anchor]
+```toml
+[[events]]
+id = "fall-of-jerusalem"
+title = { en = "Babylon destroys Jerusalem and the temple", it = "Babilonia distrugge Gerusalemme e il tempio" }
+place = "jerusalem"
+people = ["zedekiah", "nebuchadnezzar", "jeremiah"]
+groups = ["kingdom-of-judah", "babylonian-empire"]
+refs = ["2 Ki 25:1-21", "Jer 39:1-10", "Jer 52:1-30"]
+tags = ["anchor"]
+
+[events.when]
+year = "607 BCE"
+
+[[events.when.alternatives]]
+year = "587 BCE"
+chronology = "secular"
+notes = "Usual secular date (587 or 586 BCE)."
 ```
 
 **World history** lives in `events/world/` (and, when needed, `people/world/`), in files that
-start with `defaults: { scope: world }`. A world event is dated on the same chronology as
+start with `[defaults]` and `scope = "world"`. A world event is dated on the same chronology as
 everything else, so it lines up with the Bible lanes; the secular date goes in `alternatives`.
-Entries that JW publications do not date at all take `chronology: secular` on the date itself.
+Entries that JW publications do not date at all take `chronology = "secular"` on the date itself.
+
+## Prophecies
+
+`prophecies/*.toml`, entries `[[prophecies]]`, each followed by its
+`[[prophecies.fulfilments]]`. A prophecy is written **once** (its `refs`) and may be fulfilled
+**several times**: on a small scale and then a large one, in Bible times and again in modern
+times, or not yet. The Timeline draws one curve from the prophecy's chapter to each fulfilment.
+
+| Field | Req. | Type | Notes |
+| --- | --- | --- | --- |
+| `id` | yes | id | `"seventy-years"`, `"tree-dream"` |
+| `title` | yes | text | Short factual title. |
+| `refs` | yes | refs | Where the prophecy is written. The **first** reference decides the chapter the curves start from. |
+| `spoken` | | when | When it was uttered or seen, if known apart from the chapter (`"625 BCE"`, with a `label` such as "4th year of Jehoiakim"). Left out, the date of the chapter is used. |
+| `by` | | person ids | Who uttered or recorded it. |
+| `region`, `place` | | | Where it was given. |
+| `importance`, `tags` | | | |
+| `confidence`, `sources`, `notes` | | | Fulfilments inherit `confidence`/`sources` from the prophecy. |
+
+**Fulfilments** — `[[prophecies.fulfilments]]`:
+
+| Field | Req. | Notes |
+| --- | --- | --- |
+| `id` | yes | Global id like any other (`"tree-dream-gentile-times"`), so another fulfilment can `extends` it and a URL can pin it. |
+| `kind` | | See the vocabulary below. Default `literal`. |
+| `event` \| `when` \| `future = true` | exactly one | **When it happened.** `event`: an entry of `events/` (date, place and people come from it). `when`: its own date or period, on or beyond the main axis (`"1914 CE"`, `"607 BCE - 1914 CE"`). `future = true`: not yet fulfilled, no date. |
+| `order` | | Whole number, only with `future = true`: the sequence of future fulfilments (1 happens before 2). Unordered ones come last. |
+| `extends` | | Id of the **earlier** fulfilment this one repeats on a larger scale: the type of an antitype, the partial fulfilment of a major one. Chains are allowed (a → b → c); loops are errors. |
+| `label` | | Text saying what was fulfilled, when the event's title does not (`"Head of gold: Babylon"`). |
+| `people`, `groups`, `region`, `place` | | Who and where, beyond what the linked event already says. |
+| `refs` | | Verses that record or explain the fulfilment (`"Matt 2:1-6"`). |
+| `confidence`, `sources`, `notes` | | |
+
+**Kinds** — five words, each with one meaning:
+
+| `kind` | Meaning | Example |
+| --- | --- | --- |
+| `literal` (default) | The fulfilment the words plainly point to; or one part of a prophecy with several parts. | Cyrus takes Babylon (Isa 45:1). |
+| `partial` | A first, smaller-scale fulfilment that does not exhaust the prophecy. | The tree dream on Nebuchadnezzar. |
+| `major` | The larger fulfilment. `extends` names the partial one when there is one. | The seven times, 607 BCE – 1914 CE. |
+| `type` | A person, event or arrangement that pictures something greater. The only kind that may be dated **before** the prophecy was given. | |
+| `antitype` | The greater reality a type pictured. **Must** have `extends` = the type. | |
+
+```toml
+[[prophecies]]
+id = "tree-dream"
+title = { en = "The great tree cut down for seven times", it = "Il grande albero abbattuto per sette tempi" }
+refs = ["Dan 4:10-17", "Dan 4:20-26"]
+by = ["daniel"]
+place = "babylon"
+importance = "major"
+
+[[prophecies.fulfilments]]
+id = "tree-dream-nebuchadnezzar"
+kind = "partial"
+when = { between = ["624 BCE", "582 BCE"] }
+people = ["nebuchadnezzar"]
+refs = ["Dan 4:28-37"]
+
+[[prophecies.fulfilments]]
+id = "tree-dream-gentile-times"
+kind = "major"
+extends = "tree-dream-nebuchadnezzar"
+when = "607 BCE - 1914 CE"
+refs = ["Luke 21:24"]
+
+[[prophecies]]
+id = "image-of-world-powers"
+title = { en = "The image of four metals", it = "La statua di quattro metalli" }
+refs = ["Dan 2:31-45"]
+spoken = { between = ["606 BCE", "605 BCE"], label = { en = "2nd year of Nebuchadnezzar", it = "2° anno di Nabucodonosor" } }
+
+[[prophecies.fulfilments]]
+id = "image-silver-medo-persia"
+label = { en = "Breast and arms of silver: Medo-Persia", it = "Petto e braccia d’argento: Media-Persia" }
+when = "539-331 BCE"
+groups = ["medo-persian-empire"]
+
+[[prophecies.fulfilments]]
+id = "image-stone"
+label = { en = "The stone crushes the image", it = "La pietra frantuma la statua" }
+future = true
+```
+
+**Where a fulfilment lands.** By its date: on the main axis (to 100 CE), in the compressed
+**modern** segment (1914, 1919…), or in the open **future** zone when `future = true`. See
+[the extended axis](#the-extended-axis-modern-era-and-future).
+
+**Checks.** `refs` required; exactly one of `event` / `when` / `future = true`; `order` only with
+`future = true`; every id resolves (`event`, `people`, `groups`, places, `extends` → a
+fulfilment); `extends` chains have no loop; an antitype names its type; a dated fulfilment cannot
+`extends` a future one, nor end before the one it extends begins; and a dated fulfilment cannot
+end before the prophecy was given unless it is a `type`. "Given" is `spoken`, or else the date of
+the first reference's chapter **when that chapter is dated by an override**: the year a book was
+completed proves nothing about when its words were spoken.
+
+**Prophecy or `refersTo`?** A chapter's [`refersTo`](#semantics) with `mode = "foretells"` is the
+light form: "this chapter looks ahead to that event". Write a prophecy when there is more than
+one fulfilment, a fulfilment in modern times or still future, a type and its antitype, or when
+the verses matter more than the chapter. Both may exist for the same passage: the compile step
+tags the `refersTo` item with the prophecy's id so the page draws one curve, not two.
 
 ## Writings
 
-`writings/NN-slug.yaml`, one per book. The top level holds the **book defaults**; `overrides`
-refine chapters, chapter ranges, or (with `verses`) a section of one chapter.
+`writings/NN-slug.toml`, one per book. The keys at the top of the file are the **book
+defaults**; `[[overrides]]` refine chapters, chapter ranges, or (with `verses`) a section of one
+chapter.
 
 | Field | Book | Override | Type | Notes |
 | --- | --- | --- | --- | --- |
 | `book` | req. | | 1-66 | |
-| `chapters` | | req. | selector | `90`, `1-41`, `[3, 51, 120-134]` |
-| `verses` | | ✓ | `1-18`, `20` | Makes the override a [section](#sections-below-chapter-level) of the one chapter it selects. |
-| `writers` | ✓ | ✓ | list | Person ids, or `{ person: asaph, confidence: medium, sources: … }`. `[]` = unnamed writer. |
+| `chapters` | | req. | selector | `90`, `"1-41"`, `[3, 51, "120-134"]` (a number, a `"range"`, or a list of both) |
+| `verses` | | ✓ | `"1-18"`, `20` | Makes the override a [section](#sections-below-chapter-level) of the one chapter it selects. |
+| `writers` | ✓ | ✓ | list | Person ids, or `{ person = "asaph", confidence = "medium", sources = "…" }`. `[]` = unnamed writer. |
 | `writersLabel` | ✓ | ✓ | text | Display text when ids are not enough: "David and others", "The sons of Korah". |
-| `place` | ✓ | ✓ | where | A region or place id (`sinai`, `rome`), or `{ region: [judah, egypt], place: tahpanhes, name: { en: Judah; Egypt, it: … }, confidence: low }`. `name` is only for wording an id cannot give ("Ephesus, or near"). |
+| `place` | ✓ | ✓ | where | A region or place id (`"sinai"`, `"rome"`), or `{ region = ["judah", "egypt"], place = "tahpanhes", name = { en = "Judah; Egypt", it = "…" }, confidence = "low" }`. `name` is only for wording an id cannot give ("Ephesus, or near"). |
 | `written` | ✓ | ✓ | when | See semantics below. |
 | `composed` | ✓ | | span or window | The period over which the book's parts originated. |
 | `refersTo` | ✓ | ✓ | list | What the text is about. See below. |
 | `confidence`, `sources`, `notes` | ✓ | ✓ | | |
-| `defaults` | ✓ | | | File-wide fallback for overrides. |
+| `[defaults]` | ✓ | | | File-wide fallback for overrides. |
 
 ### Semantics
 
@@ -510,19 +775,20 @@ refine chapters, chapter ranges, or (with `verses`) a section of one chapter.
 
   | Target | Write | Meaning |
   | --- | --- | --- |
-  | event | `- fall-of-jerusalem` or `- { event: fall-of-jerusalem, … }` | Date and place come from the event. |
-  | person | `- { person: abraham }` or `- { person: david, when: 1077-1070 BCE }` | The person's life, or the part of it given by `when`. |
-  | period | `- { when: 647-580 BCE, region: judah, label: … }` | A plain date or span, with optional `region`/`place`. |
-  | future | `- { future: true, label: … }` | Something not yet fulfilled: no date on the axis. |
+  | event | `"fall-of-jerusalem"` or `{ event = "fall-of-jerusalem", … }` | Date and place come from the event. |
+  | person | `{ person = "abraham" }` or `{ person = "david", when = "1077-1070 BCE" }` | The person's life, or the part of it given by `when`. |
+  | period | `{ when = "647-580 BCE", region = "judah", label = { … } }` | A plain date or span, with optional `region`/`place`. |
+  | future | `{ future = true, label = { … } }` | Something not yet fulfilled: no date on the axis. |
 
   Prefer an event or a person when one exists: a link carries the place, the people and every
   other chapter pointing at the same thing. Use a bare `when` for "the time covered". A date
-  beyond the axis is still a date (`when: 1914 CE`).
+  beyond the axis is still a date (`when = "1914 CE"`). A passage with several fulfilments
+  belongs in [`prophecies/`](#prophecies).
 
   Every item may add `label`, `confidence`, `sources`, `notes`, and:
 
   - `refs` — the verses of this book that make the reference, when it is only part of the
-    chapter (`refs: Ps 78:12-53`);
+    chapter (`refs = "Ps 78:12-53"`);
   - `mode` — `narrates` (tells the story of it) \| `recalls` (looks back on it) \| `foretells`
     (announces it beforehand). Omitted = unknown; the page can still tell forward from backward
     by comparing dates, but only `mode` tells a prophecy uttered before the event from a record
@@ -530,9 +796,13 @@ refine chapters, chapter ranges, or (with `verses`) a section of one chapter.
 
   Three states of the list itself, deliberately distinct:
   - **absent** — not researched yet (renders as "unknown", e.g. hollow);
-  - **`refersTo: []`** — refers to no other time: *the writing itself is the event* (David's
+  - **`refersTo = []`** — refers to no other time: *the writing itself is the event* (David's
     prayer in Ps 86), anchored at `written` and `place`;
   - **a list** — the curves to draw.
+
+  Short lists go on one line (`refersTo = ["babylonian-exile"]`), or one item per line inside
+  the brackets. An item too long for a line becomes a `[[overrides.refersTo]]` block (at book
+  level: `[[refersTo]]`).
 
   At book level, `refersTo` is the table's "time covered" column.
 
@@ -542,19 +812,28 @@ For chapter *c* of a book: start from the book defaults, then apply **every** ch
 (no `verses`) whose `chapters` contains *c*, **in file order**, field by field (a field set later
 wins; a field not set leaves the earlier value). Write general ranges first and exceptions after:
 
-```yaml
-overrides:
-  - chapters: [3-9, 11-32, 34-41, 51-65]      # superscription "of David"
-    writers: [david]
-    written: { between: [1107 BCE, 1037 BCE], label: { en: During David’s lifetime, it: … }, confidence: low }
-    confidence: high
-  - chapters: 3                                # refines only what it sets
-    written: { between: [1070 BCE, 1037 BCE], label: { en: While fleeing from Absalom, it: … } }
-    refersTo: []
+```toml
+[[overrides]]                                   # superscription "of David"
+chapters = ["3-9", "11-32", "34-41", "51-65"]
+writers = ["david"]
+confidence = "high"
+
+[overrides.written]
+between = ["1107 BCE", "1037 BCE"]
+label = { en = "During David’s lifetime", it = "Durante la vita di Davide" }
+confidence = "low"
+
+[[overrides]]                                   # refines only what it sets
+chapters = 3
+refersTo = []
+
+[overrides.written]
+between = ["1070 BCE", "1037 BCE"]
+label = { en = "While fleeing from Absalom", it = "Mentre fuggiva da Absalom" }
 ```
 
-Chapter 3 ends with `writers: [david]` (from the first override), its own `written` and
-`refersTo: []`. Chapter 10 (no superscription) keeps the book defaults.
+Chapter 3 ends with `writers = ["david"]` (from the first override), its own `written` and
+`refersTo = []`. Chapter 10 (no superscription) keeps the book defaults.
 
 **The chapter's date** is then the first of: an override's `written` (origin `chapter`); a
 window over the book's `composed` (origin `composed`: "some time in 1513–460 BCE"); the book's
@@ -566,11 +845,11 @@ origin so the page can draw the three differently.
 An override with `verses` describes **part of one chapter** (John 1:1-18, Ps 72:20, the last
 verses of Deuteronomy 34):
 
-```yaml
-  - chapters: 1
-    verses: 1-18
-    refersTo:
-      - { when: { to: 4026 BCE }, label: { en: “In the beginning”, it: “In principio” }, mode: recalls }
+```toml
+[[overrides]]
+chapters = 1
+verses = "1-18"
+refersTo = [{ when = { to = "4026 BCE" }, mode = "recalls", label = { en = "“In the beginning”", it = "“In principio”" } }]
 ```
 
 A section does not take part in the cascade: the chapter keeps one resolved value (one mark on
@@ -581,7 +860,7 @@ verses refer to* differs, `refs` on a `refersTo` item is lighter.
 
 ---
 
-## 8. Validation
+## 5. Validation
 
 ```sh
 cargo timeline-check                  # = cargo run -q -p bibliamap-timeline -- check data/timeline
@@ -590,31 +869,34 @@ cargo test -p bibliamap-timeline      # unit tests + "committed seed is valid" (
 ```
 
 CI already runs `cargo test --workspace`, which includes the seed test, so a broken edit fails the
-build — **and so does a warning**: the committed data must be clean. Messages carry `file:line`:
+build — **and so does a warning**: the committed data must be clean. Messages carry `file:line`
+(the line of the entry's `id`, or of the syntax error):
 
 ```text
-error: events/03-exile-and-return.yaml:16: unknown region `babylon`
-error: events/03-exile-and-return.yaml:16: `babylon` is a place, not a region
-error: people/04-divided-kingdom.yaml:137: bad Bible reference: Jeremiah has chapters 1-52, not 53
-error: people/04-divided-kingdom.yaml:140: person `zechariah` was renamed: use `zechariah-the-prophet`
-error: writings/24-jeremiah.yaml:11: unknown field `writen`, expected one of defaults, book, …
-error: peoples: does not belong here: timeline data is `.yaml` files under regions/, places/, …
+error: events/03-exile-and-return.toml:20: unknown region `babylon`
+error: events/03-exile-and-return.toml:20: `babylon` is a place, not a region
+error: people/04-divided-kingdom.toml:137: bad Bible reference: Jeremiah has chapters 1-52, not 53
+error: people/04-divided-kingdom.toml:140: person `zechariah` was renamed: use `zechariah-the-prophet`
+error: writings/24-jeremiah.toml:11: unknown field `writen`, expected one of defaults, book, …
+error: prophecies/prophecies.toml:31: fulfilment `x` ends (700 BCE) before the prophecy was given (625 BCE); only `kind = "type"` may come first
+error: peoples: does not belong here: timeline data is `.toml` files under regions/, places/, …
 ```
 
 | Errors | Warnings |
 | --- | --- |
-| YAML syntax; unknown or missing fields; wrong types | Text without Italian (or English) |
+| TOML syntax; unknown or missing fields; wrong types | Text without Italian (or English) |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
 | Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
-| Unknown region / place / group / person / event; an id of the wrong kind; a renamed id | Period before birth / after death |
-| Cycle in `parent` (regions, groups) or `partOf` (events) | `confidence: high` without any source |
+| Unknown region / place / group / person / event / fulfilment; an id of the wrong kind; a renamed id | Period before birth / after death |
+| Cycle in `parent` (regions, groups), `partOf` (events) or `extends` (fulfilments) | `confidence = "high"` without any source |
 | Book outside 1-66; book described twice; chapter out of range | Place outside the regions given next to it |
-| Bad Bible reference (book, chapter, reversed range, cross-book) | Office (`of:`) outside the group's dates |
+| Bad Bible reference (book, chapter, reversed range, cross-book) | Office (`of`) outside the group's dates |
 | Date errors (§3), alternatives without provenance | Event outside the dates of its `partOf` |
 | `refersTo` without a target or with two; `refs` of another book | Year before 4026 BCE or after 2100 CE |
 | `era` with a single year; `composed` with a single year | `composed` ending after `written` |
 | `verses` on several chapters, malformed, or overlapping another section | A named writer dead (or not yet born) when the chapter originated |
-| `defaults.scope` outside people, events, groups | Writing file misnamed; book without `written`; override that changes nothing; books with no file |
+| `scope` under `[defaults]` outside people, events, groups | Writing file misnamed; book without `written`; override that changes nothing; books with no file |
+| Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
 
 The schema is the set of Rust types in
 [`crates/bibliamap-timeline/src/raw.rs`](../../crates/bibliamap-timeline/src/raw.rs) (strict:
@@ -624,21 +906,22 @@ grammar in `bible_ref.rs`.
 Not checked on purpose: people listed in an event being alive at its date (visions,
 resurrections and posthumous mentions are legitimate), and overlapping reigns (co-regencies are).
 
-## 9. Workflow: adding data
+## 6. Workflow: adding data
 
 The usual path is pasting research notes to an agent, which follows
 [`timeline-ingest`](../../.claude/skills/timeline-ingest/SKILL.md): it reads this page, finds the
-entries the notes touch, writes YAML, records disagreements as alternatives, runs the validator
+entries the notes touch, writes TOML, records disagreements as alternatives, runs the validator
 and reports what it added, changed and could not place. By hand the steps are the same:
 
 1. **Pick the file.** A person → the era file in `people/`; an event → `events/`; a city →
-   `places/`; a kingdom or empire → `groups/`; a chapter fact → the book's
-   `writings/NN-slug.yaml`, as a new item under `overrides:` (exceptions go *below* the ranges
-   they refine).
-2. **Write what you know, mark what you don't.** Unknown start? `{ to: … }`. Only bounds?
-   `between …`. Guessing? `confidence: low` and a `notes:` line. Typed from memory?
-   `unverified`. Missing data is better than invented data: leave `refersTo` absent until studied.
-3. **Cite.** Add `sources:` as you go (`it-2 p. 1234`, `Jer 36:1`). When you verify an entry,
+   `places/`; a kingdom or empire → `groups/`; a prophecy with its fulfilments → `prophecies/`;
+   a chapter fact → the book's `writings/NN-slug.toml`, as a new `[[overrides]]` block
+   (exceptions go *below* the ranges they refine).
+2. **Write what you know, mark what you don't.** Unknown start? `{ to = "…" }`. Only bounds?
+   `{ between = ["…", "…"] }`. Guessing? `confidence = "low"` and a `notes` line. Typed from
+   memory? `unverified`. Missing data is better than invented data: leave `refersTo` absent
+   until studied.
+3. **Cite.** Add `sources` as you go (`"it-2 p. 1234"`, `"Jer 36:1"`). When you verify an entry,
    raise its confidence — `high` requires a source.
 4. **Never overwrite a date you disagree with.** Add the new one under `alternatives`, with its
    source; decide later which one is preferred.
@@ -648,11 +931,12 @@ and reports what it added, changed and could not place. By hand the steps are th
    the target before the link (or in the same commit).
 
 Good next steps for the seed: the remaining dated chapters of Ezekiel, Daniel, Haggai and
-Zechariah; kings of Judah and Israel (reigns `of:` their kingdom); the world powers and their
+Zechariah; kings of Judah and Israel (reigns `of` their kingdom); the world powers and their
 rulers (`groups/`, `events/world/`); Acts chapter ranges by missionary tour; Psalms
-superscriptions that name an occasion (Ps 34, 52, 54, 56, 57, 59, 60, 63, 142).
+superscriptions that name an occasion (Ps 34, 52, 54, 56, 57, 59, 60, 63, 142); the prophecies of
+Daniel 7-12 and Matthew 24 with their fulfilments.
 
-## 10. Compiled form for the frontend
+## 7. Compiled form for the frontend
 
 Not implemented yet; the parsing and normalization it needs are (`convert_when`, `parse_ref`).
 Plan: a `bibliamap-timeline compile` subcommand writing
@@ -665,8 +949,9 @@ resolved. [`demo-data.json`](demo-data.json) is a fake dataset in exactly this s
 
 ```jsonc
 {
-  "version": 1,
-  "axis": { "start": -4025, "end": 100 },          // astronomical years
+  "version": 2,
+  "axis": { "start": -4025, "end": 100,            // astronomical years: the main axis
+            "zones": [ /* main, gap, modern, future: see below */ ] },
   "redirects": { "<former id>": "<current id>" }, // from formerIds, for old pinned URLs
   "regions":  [{ "id", "name": { "en", "it" }, "parent", "lat", "lon" }],   // file order = lane order
   "places":   [{ "id", "name", "kind", "region", "lat", "lon" }],
@@ -677,10 +962,15 @@ resolved. [`demo-data.json`](demo-data.json) is a fake dataset in exactly this s
                  "groups", "tags", "refs", "writings", "confidence", "sources" }],
   "events":   [{ "id", "title", "kind", "scope", "importance", "when", "regions", "places",
                  "people", "groups", "partOf", "refs", "tags", "confidence", "sources" }],
+  "prophecies": [{ "id", "title", "refs", "chapters", "spoken", "spokenFrom", "by", "regions", "places",
+                 "importance", "tags", "confidence", "sources",
+                 "fulfilments": [{ "id", "kind", "event", "when", "future", "order", "zone", "zoneEnd",
+                                   "beforeWriting", "extends", "extendedBy", "label", "people", "groups",
+                                   "regions", "places", "refs", "confidence", "sources" }] }],
   "books":    [{ "book", "slug", "name", "chapters", "written", "composed", "writers", "writersLabel",
                  "regions", "places", "placeName", "refersTo", "confidence", "sources" }],
   "chapters": [{ "id", "book", "chapter", "written", "writtenFrom", "writers", "writersLabel",
-                 "regions", "places", "placeName", "refersTo", "sections", "confidence", "sources" }]
+                 "regions", "places", "placeName", "refersTo", "prophecies", "sections", "confidence", "sources" }]
 }
 ```
 
@@ -699,8 +989,17 @@ resolved. [`demo-data.json`](demo-data.json) is a fake dataset in exactly this s
   `{ event }`, `{ person, when? }`, `{ when, regions, places }` or `{ future: true }`, each with
   `mode` (`narrates | recalls | foretells | null`), `forward` (derived: the target starts after
   the chapter was written; `null` when it cannot be told), `confidence`, and optional `label`,
-  `refs`.
+  `refs`, and `prophecy` (the id of a prophecy that already draws this curve: skip the item when
+  the prophecy lane is on).
 - **`sections`**: `[{ "verses": [from, to], …only the fields that differ from the chapter }]`.
+- **Prophecies.** `chapters` are the chapter ids of `refs` (the first is where curves start);
+  each chapter lists its `prophecies` back. `spoken` is always filled: the prophecy's own date
+  (`spokenFrom: "prophecy"`), else the chapter's (`"chapter" | "composed" | "book"`, as
+  `writtenFrom`). A fulfilment has exactly one of `event` (id; `when` is then copied from the
+  event so the row can be drawn alone), `when`, or `future: true` (with `order`, `null` =
+  unordered). `zone` / `zoneEnd`: see the extended axis. `beforeWriting: true` for a `type` that
+  predates the prophecy (the curve runs backward). `extends` is the id it builds on,
+  `extendedBy` the derived reverse list, so a chain can be walked both ways.
 - **Derived**: `children` and `writings` (book numbers) on people; `forward` on refersTo; refs as
   `[start, end]` verse-id pairs (BBCCCVVV, verse `000` = whole chapter); `redirects` from
   `formerIds`.
@@ -711,44 +1010,87 @@ Row objects with string ids are deliberate: ~1,189 chapter rows gzip to a few te
 file stays inspectable. If it ever needs to shrink, switch `chapters` to a column layout behind
 the loader, without touching the components.
 
-## 11. Decisions and open questions
+### The extended axis: modern era and future
 
-Settled in this revision (each was an open question of the first draft):
+Bible history ends around 100 CE, but fulfilments do not: some are dated in modern times
+(1914 CE, 1919 CE) and some are still future. The axis therefore has four **zones**, left to
+right, and only the first is to scale with the rest of the page:
+
+```jsonc
+"zones": [
+  { "id": "main",   "from": -4025, "to": 100,  "scale": "linear" },   // the Timeline proper
+  { "id": "gap",    "from": 100,   "to": 1870, "scale": "break" },    // collapsed: a fixed-width "⋯ 1,770 years ⋯" notch
+  { "id": "modern", "from": 1870,  "to": 2050, "scale": "linear" },   // its own, much denser scale (≈ one screen column)
+  { "id": "future", "from": null,  "to": null, "scale": "ordinal" }   // no years: slots in `order`
+]
+```
+
+| Zone | What lands there | How it is drawn |
+| --- | --- | --- |
+| `main` | Everything up to 100 CE. | Linear, zoomable: the axis described in the design brief. |
+| `gap` | Nothing by design. A date that does fall here (rare: 455 CE, 1799 CE) is pinned to the notch with its year written out. | A fixed-width break; never zooms. |
+| `modern` | Fulfilments dated 1870–2050 CE. | A short linear segment with its own ticks (decades). Fixed width; years are legible, distances are **not** comparable with the main axis. |
+| `future` | `future = true`. | An open-ended area after "today", no ticks. Fulfilments take evenly spaced slots by `order`, unordered ones after them. |
+
+Rules the compile step applies, so that every renderer agrees:
+
+- A fulfilment's `zone` is the zone of its start (of its end when the start is open); `zoneEnd`
+  is set only when a period ends in another zone (607 BCE – 1914 CE: `zone: "main"`,
+  `zoneEnd: "modern"`; its bar runs through the gap).
+- A curve leaves the prophecy's chapter on the Writing lane and lands on the fulfilment's start;
+  for a period that crosses zones it lands on the **end** (the year the prophecy points to).
+- `today` is not stored: the boundary between `modern` and `future` is drawn at the current year
+  by the page.
+- The zone bounds are constants of the compile step; data outside them is still valid data (the
+  validator only warns after 2100 CE).
+
+## 8. Decisions and open questions
+
+Settled (each was an open question of an earlier draft):
 
 1. **Below chapter level → `verses` sections and `refs` on refersTo.** The chapter stays the unit
    of the Writing lane (one mark, one resolved value); sections attach the exceptions.
 2. **Undated chapters of compilations → book-level `composed`.** They are drawn "somewhere in the
    window", not at the completion year, and the compiled `writtenFrom` says which case applies.
 3. **Default confidence stays `unverified`.** Nothing looks checked by omission; files set
-   `defaults:`; `high` now requires a source.
+   `[defaults]`; `high` requires a source.
 4. **Secular dating → `alternatives` + `chronology`, and a World lane.** One chronology (JW) is
    drawn so every lane lines up; the secular date is one click away, never a second axis.
-   World history is `scope: world` on events, people and groups.
+   World history is `scope = "world"` on events, people and groups.
 5. **People grouping → both, from the same data.** `periods` are the truth (a bar per region the
    person lived in, hopping lanes); `region` is only the home lane for the collapsed view and for
    sorting. No schema change.
 6. **Genealogy depth → `parents`, `spouses`, plus light `relations`.** A lineage (Adam → Jesus) is
    the chain of `parents`, so a genealogy view needs entries, not a new structure.
-7. **Editor support → not now.** A generated JSON Schema cannot express the string shorthands, and
+7. **Source format → TOML.** No significant indentation; see [Why TOML](#why-toml).
+8. **Prophecies → first-class entries with several fulfilments,** chained by `extends`, and an
+   axis that extends into a modern segment and a future zone. Dates beyond the main axis are
+   drawn there, not hidden.
+9. **Editor support → not now.** A generated JSON Schema cannot express the string shorthands, and
    the validator already reports line numbers; revisit only if hand editing becomes the main path.
+   (Any TOML plugin gives syntax highlighting; `taplo` can format, but leave alignment to taste.)
 
 Still open, for the owner:
 
-1. **Seed verification.** People, events, groups and world entries were typed from general
-   knowledge of JW chronology (`medium`/`low`/`unverified`, no page citations). Only the
+1. **Seed verification.** People, events, groups, world entries and prophecies were typed from
+   general knowledge of JW chronology (`medium`/`low`/`unverified`, no page citations). Only the
    book-level writing data and the psalm superscriptions were read from the nwtsty `.jwpub`.
    Check the rest against *Insight* and raise confidence entry by entry.
 2. **Italian spellings.** Names follow TNM as remembered; worth a pass against the Italian
    publications (Ioiachim/Ioiachin, Asaf, Eman, Etan).
 3. **Days and months.** Dates stop at the year; "Nisan 14" is a label and order within a year is
    file order. If the page should ever zoom into 33 CE day by day, add a structured
-   `{ month: nisan, day: 14 }` to the date object then (the Hebrew year straddles two Julian years,
-   so it needs its own ordering rule).
-4. **Which prophecies are `future: true`,** and whether dates beyond the axis (1914 CE) should be
-   drawn as an off-axis marker or hidden behind a toggle: a presentation choice with doctrinal
-   weight, left to the owner.
-5. **Era bands.** `events/00-eras.yaml` is an editorial first cut (nine bands bounded by anchor
+   `{ month = "nisan", day = 14 }` to the date table then (the Hebrew year straddles two Julian
+   years, so it needs its own ordering rule).
+4. **Which fulfilments to record, and their kind.** Which prophecies have a modern or future
+   fulfilment, and whether one is a `type`/`antitype` or `partial`/`major` pair, is doctrine, not
+   data design: the seed holds five well-known examples as `unverified`/`medium`. The current
+   understanding in the publications decides; an older explanation can be kept as a fulfilment
+   with `confidence = "low"` and a note, or left out.
+5. **Zone bounds.** `modern` = 1870–2050 CE is a first guess that fits 1914 and 1919 with room on
+   both sides; change the constants once real entries exist.
+6. **Era bands.** `events/00-eras.toml` is an editorial first cut (nine bands bounded by anchor
    dates); rename, merge or split freely — nothing depends on their ids except pinned URLs.
-6. **A sources registry.** Citations are free text in a fixed spelling. If filtering by
-   publication becomes useful, add `sources/publications.yaml` (symbol → title, language) and have
+7. **A sources registry.** Citations are free text in a fixed spelling. If filtering by
+   publication becomes useful, add `sources/publications.toml` (symbol → title, language) and have
    the validator check the symbol; not needed until then.

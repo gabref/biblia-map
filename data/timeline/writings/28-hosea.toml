@@ -1,0 +1,12 @@
+# Hosea · Osea
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book = 28
+writers = ["hosea"]
+place = { region = "samaria", name = { en = "Samaria (District)", it = "Samaria (regione)" } }
+written = "after 745 BCE"
+refersTo = [{ when = "before 804 BCE - after 745 BCE", region = "samaria" }]
+confidence = "high"
+sources = ["nwtsty Table of the Books of the Bible"]

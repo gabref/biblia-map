@@ -1,0 +1,97 @@
+# The kings: from Saul to the fall of Jerusalem.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-genesis-to-judges.toml.
+
+[defaults]
+confidence = "medium"
+
+[[events]]
+id = "saul-anointed"
+title = { en = "Saul anointed king", it = "Saul unto re" }
+when = "1117 BCE"
+region = "canaan"
+people = ["saul", "samuel"]
+refs = ["1 Sam 10:1", "1 Sam 10:17-24"]
+
+[[events]]
+id = "david-king-of-judah"
+title = { en = "David becomes king over Judah at Hebron", it = "Davide diventa re di Giuda a Ebron" }
+when = "1077 BCE"
+region = "judah"
+people = ["david"]
+refs = ["2 Sam 2:1-4"]
+
+[[events]]
+id = "jerusalem-becomes-capital"
+title = { en = "David king over all Israel; Jerusalem captured", it = "Davide re di tutto Israele; presa di Gerusalemme" }
+when = "1070 BCE"
+place = "jerusalem"
+people = ["david"]
+refs = ["2 Sam 5:1-10"]
+
+[[events]]
+id = "temple-built"
+title = { en = "Solomon builds the temple", it = "Salomone costruisce il tempio" }
+when = "1034-1027 BCE"
+place = "jerusalem"
+people = ["solomon"]
+refs = ["1 Ki 6:1", "1 Ki 6:37-38"]
+
+[[events]]
+id = "kingdom-divided"
+title = { en = "The kingdom splits into Judah and Israel", it = "Il regno si divide in Giuda e Israele" }
+when = "997 BCE"
+region = ["judah", "samaria"]
+people = ["rehoboam", "jeroboam"]
+refs = ["1 Ki 12:16-20"]
+tags = ["anchor"]
+
+[[events]]
+id = "fall-of-samaria"
+title = { en = "Samaria falls to Assyria", it = "Samaria cade per mano dell’Assiria" }
+when = "740 BCE"
+region = ["samaria", "assyria"]
+refs = ["2 Ki 17:5-6"]
+tags = ["anchor"]
+
+[[events]]
+id = "sennacherib-invades-judah"
+title = { en = "Sennacherib invades Judah", it = "Sennacherib invade Giuda" }
+when = "732 BCE"
+region = ["judah", "assyria"]
+people = ["hezekiah", "isaiah"]
+refs = ["2 Ki 18:13-19:37", "Isa 36-37"]
+
+[[events]]
+id = "battle-of-carchemish"
+title = { en = "Nebuchadnezzar defeats Egypt at Carchemish", it = "Nabucodonosor sconfigge l’Egitto a Carchemis" }
+when = "625 BCE"
+region = "aram"
+people = ["nebuchadnezzar"]
+refs = ["Jer 46:2"]
+notes = "4th year of Jehoiakim (Jer 46:2), 1st year of Nebuchadnezzar (Jer 25:1)."
+
+[[events]]
+id = "jehoiachin-exiled"
+title = { en = "Jehoiachin and the first exiles taken to Babylon", it = "Ioiachin e i primi esiliati portati a Babilonia" }
+when = "617 BCE"
+region = ["judah", "babylonia"]
+people = ["nebuchadnezzar", "ezekiel", "daniel"]
+refs = ["2 Ki 24:10-16"]
+
+[[events]]
+id = "fall-of-jerusalem"
+title = { en = "Babylon destroys Jerusalem and the temple", it = "Babilonia distrugge Gerusalemme e il tempio" }
+place = "jerusalem"
+people = ["zedekiah", "nebuchadnezzar", "jeremiah"]
+groups = ["kingdom-of-judah", "babylonian-empire"]
+refs = ["2 Ki 25:1-21", "Jer 39:1-10", "Jer 52:1-30"]
+tags = ["anchor"]
+
+[events.when]
+year = "607 BCE"
+
+[[events.when.alternatives]]
+year = "587 BCE"
+chronology = "secular"
+notes = "Most secular historians date the destruction to 587 (or 586) BCE; JW publications count the seventy years back from 537 BCE."

@@ -14,6 +14,7 @@ people:
       - region: canaan
         when: 1117-1078 BCE
         role: reigned
+        of: united-kingdom-of-israel
     refs: [1 Sam 9-31]
     tags: [king, king-of-israel]
 
@@ -25,14 +26,17 @@ people:
     periods:
       - region: judah
         when: 1107-1077 BCE
-        label: { en: Bethlehem; flight from Saul, it: Betleem; fuga da Saul }
+        label: { en: Bethlehem; flight from Saul, it: Betlemme; fuga da Saul }
       - region: judah
+        place: hebron
         when: 1077-1070 BCE
         role: reigned
         label: { en: King of Judah at Hebron, it: Re di Giuda a Ebron }
       - region: judah
+        place: jerusalem
         when: 1070-1037 BCE
         role: reigned
+        of: united-kingdom-of-israel
         label: { en: King of all Israel in Jerusalem, it: Re di tutto Israele a Gerusalemme }
     refs: [1 Sam 16-31, 2 Sam 1-24, 1 Ki 1:1-2:11]
     tags: [king, writer]
@@ -46,6 +50,7 @@ people:
       - region: judah
         when: 1037-998 BCE
         role: reigned
+        of: united-kingdom-of-israel
     refs: [1 Ki 1-11, 2 Chr 1-9]
     tags: [king, writer]
 

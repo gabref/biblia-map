@@ -15,6 +15,7 @@ people:
       - region: judah
         when: 997-980 BCE
         role: reigned
+        of: kingdom-of-judah
     refs: [1 Ki 12:1-24, 1 Ki 14:21-31, 2 Chr 10-12]
     tags: [king, king-of-judah]
 
@@ -25,6 +26,7 @@ people:
       - region: samaria
         when: 997-976 BCE
         role: reigned
+        of: kingdom-of-israel
     refs: [1 Ki 11:26-14:20]
     tags: [king, king-of-israel]
 
@@ -35,6 +37,7 @@ people:
       - region: samaria
         when: c. 940 BCE - c. 920 BCE
         role: reigned
+        of: kingdom-of-israel
     refs: [1 Ki 16:29-22:40]
     tags: [king, king-of-israel]
 
@@ -43,6 +46,7 @@ people:
     region: samaria
     periods:
       - region: assyria
+        place: nineveh
         when: c. 844 BCE
         role: prophesied
         label: { en: Preaches in Nineveh, it: Predica a Ninive }
@@ -103,6 +107,7 @@ people:
       - region: judah
         when: 745-717 BCE
         role: reigned
+        of: kingdom-of-judah
     refs: [2 Ki 18-20, 2 Chr 29-32, Isa 36-39]
     tags: [king, king-of-judah]
 
@@ -113,6 +118,7 @@ people:
       - region: judah
         when: 659-629 BCE
         role: reigned
+        of: kingdom-of-judah
     refs: [2 Ki 22:1-23:30, 2 Chr 34-35]
     tags: [king, king-of-judah]
 
@@ -157,6 +163,7 @@ people:
       - region: judah
         when: 628-618 BCE
         role: reigned
+        of: kingdom-of-judah
     refs: [2 Ki 23:34-24:6, Jer 36]
     tags: [king, king-of-judah]
 
@@ -168,6 +175,7 @@ people:
       - region: judah
         when: 617-607 BCE
         role: reigned
+        of: kingdom-of-judah
     refs: [2 Ki 24:17-25:7, Jer 52:1-11]
     tags: [king, king-of-judah]
 
@@ -178,6 +186,7 @@ people:
       - region: babylonia
         when: 625-582 BCE
         role: reigned
+        of: babylonian-empire
         confidence: low
         notes: Accession year 625 BCE is the 4th year of Jehoiakim (Jer 25:1); the end year is from memory.
     refs: [2 Ki 24-25, Dan 1-4]

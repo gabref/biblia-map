@@ -5,9 +5,7 @@
 
 book: 46
 writers: [paul]
-place:
-  region: asia-minor
-  name: { en: Ephesus, it: Efeso }
+place: ephesus
 written: c. 55 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

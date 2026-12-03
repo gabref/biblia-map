@@ -7,6 +7,11 @@ book: 19
 writers: []
 writersLabel: { en: David and others, it: Davide e altri }
 written: c. 460 BCE
+composed:
+  from: 1513 BCE
+  to: c. 460 BCE
+  confidence: low
+  notes: From Moses (Ps 90, in the wilderness) to the completion of the collection. Psalms without their own date are placed somewhere in this window.
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]
 

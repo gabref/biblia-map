@@ -5,9 +5,7 @@
 
 book: 44
 writers: [luke]
-place:
-  region: italy
-  name: { en: Rome, it: Roma }
+place: rome
 written: c. 61 CE
 refersTo:
   - when: 33 CE - c. 61 CE

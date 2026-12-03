@@ -5,9 +5,7 @@
 
 book: 59
 writers: [james-brother-of-jesus]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: before 62 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

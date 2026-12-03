@@ -5,9 +5,7 @@
 
 book: 22
 writers: [solomon]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: c. 1020 BCE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

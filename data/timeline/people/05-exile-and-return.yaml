@@ -42,6 +42,7 @@ people:
       - region: [persia, babylonia]
         when: 539-530 BCE
         role: reigned
+        of: medo-persian-empire
         label: { en: Ruler of Babylon after its fall, it: Sovrano di Babilonia dopo la sua caduta }
     refs: [Isa 44:28-45:1, Ezra 1:1-4, Dan 6:28]
     tags: [king, foreign-ruler]
@@ -71,6 +72,7 @@ people:
     region: persia
     periods:
       - region: persia
+        place: shushan
         when: 493 BCE - c. 475 BCE
         label: { en: Shushan, it: Susa }
     refs: [Esth 2:5-7, Esth 10:3]
@@ -105,6 +107,7 @@ people:
     region: judah
     periods:
       - region: persia
+        place: shushan
         when: { to: 455 BCE }
         role: served
         label: { en: Cupbearer at Shushan, it: Coppiere a Susa }

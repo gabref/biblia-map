@@ -5,9 +5,7 @@
 
 book: 26
 writers: [ezekiel]
-place:
-  region: babylonia
-  name: { en: Babylon, it: Babilonia }
+place: babylon
 written: c. 591 BCE
 refersTo:
   - when: 613 BCE - c. 591 BCE

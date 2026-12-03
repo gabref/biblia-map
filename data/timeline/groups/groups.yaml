@@ -1,0 +1,54 @@
+# Groups: kingdoms, empires, nations, tribes, dynasties, sects.
+# People hold offices in a group (`periods: [{ role: reigned, of: kingdom-of-judah, … }]`) or
+# belong to one (`groups: [...]`); events may list the groups involved. Empires that belong on
+# the World lane carry `scope: world`.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. Raise to `high` with `sources` once checked.
+# Schema: docs/timeline/data-model.md#groups
+
+defaults:
+  confidence: medium
+
+groups:
+  - id: united-kingdom-of-israel
+    name: { en: United kingdom of Israel, it: Regno unito d’Israele }
+    kind: kingdom
+    when: 1117-997 BCE
+    region: canaan
+    refs: [1 Sam 10:1, 1 Ki 12:16-20]
+
+  - id: kingdom-of-judah
+    name: { en: Kingdom of Judah (two tribes), it: Regno di Giuda (due tribù) }
+    kind: kingdom
+    when: 997-607 BCE
+    region: judah
+    place: jerusalem
+    refs: [1 Ki 12:21-24, 2 Ki 25:1-21]
+
+  - id: kingdom-of-israel
+    name: { en: Kingdom of Israel (ten tribes), it: Regno d’Israele (dieci tribù) }
+    kind: kingdom
+    when: 997-740 BCE
+    region: samaria
+    refs: [1 Ki 12:20, 2 Ki 17:6]
+
+  - id: babylonian-empire
+    name: { en: Babylonian Empire, it: Impero babilonese }
+    kind: empire
+    scope: world
+    importance: major
+    when: { to: 539 BCE }
+    region: babylonia
+    place: babylon
+    refs: [Dan 2:37-38, Dan 5:30-31]
+    notes: Start left open until checked; Nebuchadnezzar's reign begins in 625 BCE.
+
+  - id: medo-persian-empire
+    name: { en: Medo-Persian Empire, it: Impero medo-persiano }
+    kind: empire
+    scope: world
+    importance: major
+    when: { from: 539 BCE }
+    region: persia
+    refs: [Dan 5:28, Dan 8:20]
+    notes: End left open until checked (fall to Greece under Alexander).

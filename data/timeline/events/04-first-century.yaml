@@ -7,9 +7,9 @@ defaults:
 
 events:
   - id: jesus-born
-    title: { en: Jesus born in Bethlehem, it: Gesù nasce a Betleem }
+    title: { en: Jesus born in Bethlehem, it: Gesù nasce a Betlemme }
     when: 2 BCE
-    region: judah
+    place: bethlehem
     people: [jesus]
     refs: [Luke 2:1-20, Matt 2:1]
 
@@ -40,7 +40,7 @@ events:
   - id: pentecost-33
     title: { en: Holy spirit poured out at Pentecost, it: Spirito santo versato alla Pentecoste }
     when: 33 CE
-    region: judah
+    place: jerusalem
     people: [peter]
     refs: [Acts 2:1-41]
 
@@ -61,13 +61,13 @@ events:
   - id: jerusalem-destroyed-70
     title: { en: Rome destroys Jerusalem, it: Roma distrugge Gerusalemme }
     when: 70 CE
-    region: judah
+    place: jerusalem
     refs: [Luke 19:41-44, Luke 21:20-24]
     tags: [anchor]
 
   - id: john-on-patmos
     title: { en: John receives the Revelation on Patmos, it: Giovanni riceve la Rivelazione a Patmos }
     when: c. 96 CE
-    region: asia-minor
+    place: patmos
     people: [apostle-john]
     refs: [Rev 1:9]

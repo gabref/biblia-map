@@ -15,7 +15,7 @@ struct Args {
 
 #[derive(Debug, Subcommand)]
 enum Command {
-   /// Validate schema, ids, references, chapters and dates.
+   /// Validate schema, ids, references, chapters, dates and provenance.
    Check {
       /// Timeline data directory.
       #[arg(default_value = "data/timeline")]
@@ -48,14 +48,17 @@ fn main() -> Result<ExitCode> {
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} people, {} events, {} books ({} overrides covering {} chapters); {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} people, {} events, {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
       sources.len(),
       stats.regions,
+      stats.places,
+      stats.groups,
       stats.people,
       stats.events,
       stats.books,
       stats.overrides,
       stats.overridden_chapters,
+      stats.sections,
       report.errors.len(),
       report.warnings.len()
    );

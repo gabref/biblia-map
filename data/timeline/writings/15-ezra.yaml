@@ -5,9 +5,7 @@
 
 book: 15
 writers: [ezra]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: c. 460 BCE
 refersTo:
   - when: 537 BCE - c. 467 BCE

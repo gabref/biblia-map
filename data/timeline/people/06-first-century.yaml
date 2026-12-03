@@ -13,13 +13,15 @@ people:
     region: galilee
     periods:
       - region: judah
+        place: bethlehem
         when: 2 BCE
-        label: { en: Born in Bethlehem, it: Nato a Betleem }
+        label: { en: Born in Bethlehem, it: Nato a Betlemme }
       - region: egypt
         when: c. 1 BCE
         label: { en: Flight to Egypt, it: Fuga in Egitto }
         confidence: low
       - region: galilee
+        place: nazareth
         when: c. 1 BCE - 29 CE
         label: { en: Nazareth, it: Nazaret }
       - region: [galilee, judah, samaria]
@@ -55,6 +57,7 @@ people:
         when: 29-33 CE
         role: ministered
       - region: asia-minor
+        place: patmos
         when: c. 96 CE
         role: exiled
         label: { en: Patmos, it: Patmos }
@@ -103,6 +106,7 @@ people:
         role: travelled
         label: { en: Third missionary tour, it: Terzo viaggio missionario }
       - region: italy
+        place: rome
         when: c. 59-c. 61 CE
         role: exiled
         label: { en: First imprisonment in Rome, it: Prima prigionia a Roma }

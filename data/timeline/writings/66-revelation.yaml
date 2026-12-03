@@ -5,9 +5,7 @@
 
 book: 66
 writers: [apostle-john]
-place:
-  region: asia-minor
-  name: { en: Patmos, it: Patmos }
+place: patmos
 written: c. 96 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

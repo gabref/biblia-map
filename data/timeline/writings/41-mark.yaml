@@ -5,9 +5,7 @@
 
 book: 41
 writers: [mark]
-place:
-  region: italy
-  name: { en: Rome, it: Roma }
+place: rome
 written: between 60 and 65 CE
 refersTo:
   - when: 29-33 CE

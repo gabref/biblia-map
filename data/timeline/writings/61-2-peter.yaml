@@ -6,8 +6,7 @@
 book: 61
 writers: [peter]
 place:
-  region: babylonia
-  name: { en: Babylon, it: Babilonia }
+  place: babylon
   confidence: low
 written: c. 64 CE
 confidence: high

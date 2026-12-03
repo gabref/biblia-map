@@ -5,9 +5,7 @@
 
 book: 42
 writers: [luke]
-place:
-  region: canaan
-  name: { en: Caesarea, it: Cesarea }
+place: caesarea
 written: between 56 and 58 CE
 refersTo:
   - when: 3 BCE - 33 CE

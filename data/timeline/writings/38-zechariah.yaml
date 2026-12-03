@@ -5,9 +5,7 @@
 
 book: 38
 writers: [zechariah]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: 518 BCE
 refersTo:
   - when: 520-518 BCE

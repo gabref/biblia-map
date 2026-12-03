@@ -171,6 +171,8 @@ dependencies = [
  "clap",
  "serde",
  "serde-saphyr",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

@@ -5,10 +5,13 @@
 
 book: 20
 writers: [solomon, agur, lemuel]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: c. 717 BCE
+composed:
+  from: 1037 BCE
+  to: c. 717 BCE
+  confidence: low
+  notes: From the start of Solomon’s reign to the copying by Hezekiah’s men (Prov 25:1).
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]
 

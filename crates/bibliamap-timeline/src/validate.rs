@@ -1,8 +1,8 @@
 //! Loads `data/timeline` and checks it: schema (via `raw`), unique ids, dangling references,
-//! Bible book/chapter bounds, and date sanity.
+//! Bible book/chapter bounds, date sanity and a few cross-entity consistency rules.
 
 use std::{
-   collections::{BTreeSet, HashMap},
+   collections::{BTreeMap, BTreeSet, HashMap},
    fmt, fs,
    path::{Path, PathBuf},
 };
@@ -12,22 +12,31 @@ use bibliamap_core::{BOOK_COUNT, book_by_number};
 
 use crate::{
    bible_ref::{parse_chapter_range, parse_ref},
-   date::{self, DisplayYear, Instant, Qualifier, When, check_order, parse_instant, parse_when},
-   raw::{self, ScalarList, StrOr},
+   date::{
+      self, DisplayYear, Instant, Precision, Qualifier, When, check_order, parse_instant,
+      parse_when,
+   },
+   raw::{self, Confidence, ScalarList, StrOr},
 };
 
 /// Which schema a file follows; decided by its top-level directory.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FileKind {
    Regions,
+   Places,
+   Groups,
    People,
    Events,
    Writing,
+   /// A file that does not belong in the data directory (wrong folder, wrong extension).
+   Stray,
 }
 
 impl FileKind {
-   pub const DIRECTORIES: [(&'static str, FileKind); 4] = [
+   pub const DIRECTORIES: [(&'static str, FileKind); 6] = [
       ("regions", FileKind::Regions),
+      ("places", FileKind::Places),
+      ("groups", FileKind::Groups),
       ("people", FileKind::People),
       ("events", FileKind::Events),
       ("writings", FileKind::Writing),
@@ -63,10 +72,14 @@ impl fmt::Display for Diagnostic {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Stats {
    pub regions: usize,
+   pub places: usize,
+   pub groups: usize,
    pub people: usize,
    pub events: usize,
    pub books: usize,
    pub overrides: usize,
+   /// Overrides with `verses`: sections of a chapter.
+   pub sections: usize,
    /// Chapters covered by at least one override.
    pub overridden_chapters: usize,
 }
@@ -84,9 +97,14 @@ impl Report {
    }
 }
 
-/// Reads every `*.yaml` / `*.yml` file under `root/{regions,people,events,writings}`.
+/// Reads every `*.yaml` / `*.yml` file under `root/{regions,places,groups,people,events,writings}`.
+///
+/// Anything else found under `root` (an unknown folder such as `peoples/`, a `.json` file) comes
+/// back as a [`FileKind::Stray`] source, which [`validate`] reports as an error: a misnamed folder
+/// must not be skipped silently. Markdown and hidden files are ignored.
 pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
    let mut sources = Vec::new();
+   let mut strays = Vec::new();
 
    for (directory, kind) in FileKind::DIRECTORIES {
       let directory = root.join(directory);
@@ -96,38 +114,94 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
       }
 
       let mut files = Vec::new();
-      collect_yaml(&directory, &mut files)?;
+      collect_files(&directory, &mut files, &mut strays)?;
       files.sort();
 
       for file in files {
          let text = fs::read_to_string(&file)
             .with_context(|| format!("failed to read {}", file.display()))?;
-         let path = file
-            .strip_prefix(root)
-            .unwrap_or(&file)
-            .display()
-            .to_string();
 
-         sources.push(Source { path, kind, text });
+         sources.push(Source {
+            path: relative(root, &file),
+            kind,
+            text,
+         });
       }
    }
+
+   if root.is_dir() {
+      for entry in
+         fs::read_dir(root).with_context(|| format!("failed to list {}", root.display()))?
+      {
+         let path = entry?.path();
+         let name = file_name(&path);
+         let known = FileKind::DIRECTORIES
+            .iter()
+            .any(|(directory, _)| *directory == name);
+
+         if !(is_ignorable(&path) || path.is_dir() && known) {
+            strays.push(path);
+         }
+      }
+   }
+
+   strays.sort();
+   sources.extend(strays.into_iter().map(|path| Source {
+      path: relative(root, &path),
+      kind: FileKind::Stray,
+      text: String::new(),
+   }));
 
    Ok(sources)
 }
 
-fn collect_yaml(directory: &Path, files: &mut Vec<PathBuf>) -> Result<()> {
+fn relative(root: &Path, path: &Path) -> String {
+   path
+      .strip_prefix(root)
+      .unwrap_or(path)
+      .display()
+      .to_string()
+}
+
+fn file_name(path: &Path) -> &str {
+   path
+      .file_name()
+      .and_then(|name| name.to_str())
+      .unwrap_or_default()
+}
+
+fn extension(path: &Path) -> &str {
+   path
+      .extension()
+      .and_then(|extension| extension.to_str())
+      .unwrap_or_default()
+}
+
+/// Hidden files (`.gitkeep`, `.DS_Store`) and Markdown notes may sit next to the data.
+fn is_ignorable(path: &Path) -> bool {
+   file_name(path).starts_with('.') || (path.is_file() && extension(path) == "md")
+}
+
+fn collect_files(
+   directory: &Path,
+   files: &mut Vec<PathBuf>,
+   strays: &mut Vec<PathBuf>,
+) -> Result<()> {
    for entry in
       fs::read_dir(directory).with_context(|| format!("failed to list {}", directory.display()))?
    {
       let path = entry?.path();
 
+      if is_ignorable(&path) {
+         continue;
+      }
+
       if path.is_dir() {
-         collect_yaml(&path, files)?;
-      } else if matches!(
-         path.extension().and_then(|extension| extension.to_str()),
-         Some("yaml" | "yml")
-      ) {
+         collect_files(&path, files, strays)?;
+      } else if matches!(extension(&path), "yaml" | "yml") {
          files.push(path);
+      } else {
+         strays.push(path);
       }
    }
 
@@ -140,14 +214,99 @@ struct Declaration {
    kind: &'static str,
    path: String,
    line: u64,
+   /// For a former id: the id the entry has now.
+   renamed_to: Option<String>,
+}
+
+/// Effective `confidence`/`sources` of a record after the fallback rule (own value, else the
+/// containing record, else the file's `defaults`).
+#[derive(Debug, Clone, Copy, Default)]
+struct Meta {
+   confidence: Option<Confidence>,
+   sourced: bool,
+}
+
+impl Meta {
+   fn defaults(defaults: &raw::Defaults) -> Self {
+      Self {
+         confidence: defaults.confidence,
+         sourced: !defaults.sources.is_empty(),
+      }
+   }
+
+   fn child(self, confidence: Option<Confidence>, sources: &ScalarList) -> Self {
+      Self {
+         confidence: confidence.or(self.confidence),
+         sourced: self.sourced || !sources.is_empty(),
+      }
+   }
+}
+
+/// Earliest and latest year something can have happened; `None` = unknown or open.
+type Bounds = (Option<i32>, Option<i32>);
+
+/// The chronology starts with Adam's creation in 4026 BCE; an earlier year is a typo.
+const EARLIEST_YEAR: i32 = -4025;
+/// Nothing in the data is later than this (1914 CE fits); a later year is a typo.
+const LATEST_YEAR: i32 = 2100;
+/// Longest chapter (Psalm 119).
+const MAX_VERSE: u16 = 176;
+
+/// How far a fuzzy year may be from the truth before a cross-check complains: a `c.` year gets
+/// five years, a year known to the decade or century gets that much.
+fn slack(instant: &Instant) -> i32 {
+   match (instant.qualifier, instant.precision) {
+      (_, Precision::Century) => 100,
+      (_, Precision::Decade) => 10,
+      (Qualifier::Circa, Precision::Year) => 5,
+      (_, Precision::Year) => 0,
+   }
+}
+
+fn lower_of(instant: &Instant) -> Option<i32> {
+   instant.lo.map(|year| year - slack(instant))
+}
+
+fn upper_of(instant: &Instant) -> Option<i32> {
+   instant.hi.map(|year| year + slack(instant))
+}
+
+/// Hard bounds of a value: an open end (`before …`, `{ to: … }`) gives `None`.
+fn bounds(when: &When) -> Bounds {
+   match when {
+      When::Instant(instant) => (lower_of(instant), upper_of(instant)),
+      When::Span { from, to } => (
+         from.as_ref().and_then(lower_of),
+         to.as_ref().and_then(upper_of),
+      ),
+   }
+}
+
+fn instants(when: &When) -> impl Iterator<Item = Instant> {
+   let (first, second) = match when {
+      When::Instant(instant) => (Some(*instant), None),
+      When::Span { from, to } => (*from, *to),
+   };
+
+   first.into_iter().chain(second)
 }
 
 struct Checker {
    report: Report,
    declarations: HashMap<String, Declaration>,
+   /// Region → parent.
    regions: HashMap<String, Option<String>>,
+   /// Place → region.
+   places: HashMap<String, String>,
+   /// Group → parent.
+   groups: HashMap<String, Option<String>>,
    people: BTreeSet<String>,
-   events: BTreeSet<String>,
+   /// Event → `partOf`.
+   events: HashMap<String, Option<String>>,
+   /// Person → (born, died) bounds, for "was the writer alive?" checks.
+   lifespans: HashMap<String, Bounds>,
+   event_bounds: HashMap<String, Bounds>,
+   group_bounds: HashMap<String, Bounds>,
    /// People named as writers anywhere; their writings place them on the time axis.
    writers: BTreeSet<String>,
 }
@@ -176,7 +335,7 @@ impl Checker {
       });
    }
 
-   fn declare(&mut self, id: &str, kind: &'static str, at: At) {
+   fn declare(&mut self, id: &str, kind: &'static str, renamed_to: Option<&str>, at: At) {
       if !is_kebab_case(id) {
          self.error(
             at,
@@ -199,8 +358,40 @@ impl Checker {
             kind,
             path: at.path.to_string(),
             line: at.line,
+            renamed_to: renamed_to.map(str::to_string),
          },
       );
+   }
+
+   /// Declares an entry and the ids it used to have.
+   fn declare_entry(&mut self, id: &str, former: &ScalarList, kind: &'static str, at: At) {
+      self.declare(id, kind, None, at);
+
+      for old in former.iter() {
+         self.declare(old, "former id", Some(id), at);
+      }
+   }
+
+   /// Checks that `id` names an entry of the given kind; explains renames and mixed-up kinds.
+   fn check_id(&mut self, id: &str, kind: &'static str, at: At) -> bool {
+      let message = match self.declarations.get(id) {
+         Some(declaration) if declaration.kind == kind => return true,
+         Some(Declaration {
+            renamed_to: Some(current),
+            ..
+         }) => format!("{kind} `{id}` was renamed: use `{current}`"),
+         Some(declaration) => format!("`{id}` is a {}, not a {kind}", declaration.kind),
+         None => format!("unknown {kind} `{id}`"),
+      };
+
+      self.error(at, message);
+      false
+   }
+
+   fn check_ids(&mut self, ids: &ScalarList, kind: &'static str, at: At) {
+      for id in ids.iter() {
+         self.check_id(id, kind, at);
+      }
    }
 
    fn check_text(&mut self, text: &raw::Text, what: &str, at: At) {
@@ -229,23 +420,94 @@ impl Checker {
       }
    }
 
-   fn check_regions(&mut self, ids: &ScalarList, at: At) {
-      for id in ids.iter() {
-         if !self.regions.contains_key(id) {
-            self.error(at, format!("unknown region `{id}`"));
+   fn check_optional_text(&mut self, text: &Option<raw::Text>, what: &str, at: At) {
+      if let Some(text) = text {
+         self.check_text(text, what, at);
+      }
+   }
+
+   /// Applies the fallback rule and enforces "`high` means checked against a source".
+   ///
+   /// `top` is true for entries (a person, an event, an override…), which are checked even when
+   /// their `high` comes from the file's `defaults`; nested records are checked only when they
+   /// set `confidence` themselves, so one missing source is reported once.
+   fn check_meta(
+      &mut self,
+      parent: Meta,
+      confidence: Option<Confidence>,
+      sources: &ScalarList,
+      top: bool,
+      what: &str,
+      at: At,
+   ) -> Meta {
+      let meta = parent.child(confidence, sources);
+
+      if (top || confidence.is_some()) && meta.confidence == Some(Confidence::High) && !meta.sourced
+      {
+         self.warn(
+            at,
+            format!(
+               "{what} is `confidence: high` but cites no source; add `sources:` or use `medium`"
+            ),
+         );
+      }
+
+      meta
+   }
+
+   fn check_tags(&mut self, tags: &ScalarList, at: At) {
+      for tag in tags.iter() {
+         if !is_kebab_case(tag) {
+            self.error(at, format!("tag `{tag}` must be kebab-case"));
          }
       }
    }
 
-   fn check_people(&mut self, ids: &ScalarList, at: At) {
-      for id in ids.iter() {
-         self.check_person(id, at);
+   fn is_within(&self, region: &str, ancestor: &str) -> bool {
+      let mut current = Some(region.to_string());
+      let mut steps = 0;
+
+      while let Some(id) = current {
+         if id == ancestor {
+            return true;
+         }
+
+         if steps > self.regions.len() {
+            return false;
+         }
+
+         current = self.regions.get(&id).cloned().flatten();
+         steps += 1;
       }
+
+      false
    }
 
-   fn check_person(&mut self, id: &str, at: At) {
-      if !self.people.contains(id) {
-         self.error(at, format!("unknown person `{id}`"));
+   /// Checks `region:` and `place:` ids, and that a place lies in (or around) the regions given.
+   fn check_location(&mut self, regions: &ScalarList, places: &ScalarList, at: At) {
+      self.check_ids(regions, "region", at);
+
+      for place in places.iter() {
+         if !self.check_id(place, "place", at) || regions.is_empty() {
+            continue;
+         }
+
+         let Some(home) = self.places.get(place).cloned() else {
+            continue;
+         };
+         let related = regions
+            .iter()
+            .any(|region| self.is_within(&home, region) || self.is_within(region, &home));
+
+         if !related {
+            self.warn(
+               at,
+               format!(
+                  "place `{place}` is in `{home}`, not in `{}`; drop `region` (it comes from the place) or fix one of them",
+                  regions.0.join("`, `")
+               ),
+            );
+         }
       }
    }
 
@@ -257,15 +519,96 @@ impl Checker {
       }
    }
 
-   fn check_when(&mut self, when: &raw::When, what: &str, at: At) -> Option<When> {
-      if let StrOr::Obj(object) = when
-         && let Some(label) = &object.label
-      {
-         self.check_text(label, &format!("{what} label"), at);
+   /// Labels, provenance and alternative datings of a date in object form (recursively).
+   fn check_when_extras(
+      &mut self,
+      when: &raw::When,
+      what: &str,
+      at: At,
+      parent: Meta,
+      alternative: bool,
+   ) {
+      let StrOr::Obj(object) = when else {
+         if alternative {
+            self.error(at, format!(
+               "{what}: write it as an object with its own `sources`, `notes` or `chronology`, so it is clear where it comes from"
+            ));
+         }
+
+         return;
+      };
+
+      self.check_optional_text(&object.label, &format!("{what} label"), at);
+      let meta = self.check_meta(parent, object.confidence, &object.sources, false, what, at);
+
+      if alternative {
+         if !object.alternatives.is_empty() {
+            self.error(
+               at,
+               format!("{what}: an alternative cannot have alternatives of its own"),
+            );
+         }
+
+         if object.sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
+            self.error(
+               at,
+               format!("{what} needs its own `sources`, `notes` or `chronology`"),
+            );
+         }
+      } else {
+         let name = format!("{what} alternative");
+
+         for other in &object.alternatives {
+            match convert_when(other).and_then(|when| check_order(&when).map(|()| when)) {
+               Ok(when) => self.check_plausible(&when, &name, at),
+               Err(message) => self.error(at, format!("{name}: {message}")),
+            }
+
+            self.check_when_extras(other, &name, at, Meta::default(), true);
+         }
       }
 
+      for endpoint in [&object.from, &object.to].into_iter().flatten() {
+         self.check_when_extras(endpoint, what, at, meta, alternative);
+      }
+   }
+
+   fn check_plausible(&mut self, when: &When, what: &str, at: At) {
+      for instant in instants(when) {
+         for year in [instant.lo, instant.hi].into_iter().flatten() {
+            if year < EARLIEST_YEAR {
+               self.warn(
+                  at,
+                  format!(
+                     "{what}: {} is before 4026 BCE, where this chronology starts",
+                     DisplayYear(year)
+                  ),
+               );
+            } else if year > LATEST_YEAR {
+               self.warn(
+                  at,
+                  format!(
+                     "{what}: {} is suspiciously late; check the year",
+                     DisplayYear(year)
+                  ),
+               );
+            } else {
+               continue;
+            }
+
+            return;
+         }
+      }
+   }
+
+   fn check_when(&mut self, when: &raw::When, what: &str, at: At, meta: Meta) -> Option<When> {
+      self.check_when_extras(when, what, at, meta, false);
+
       match convert_when(when).and_then(|when| check_order(&when).map(|()| when)) {
-         Ok(when) => Some(when),
+         Ok(when) => {
+            self.check_plausible(&when, what, at);
+            Some(when)
+         }
          Err(message) => {
             self.error(at, format!("{what}: {message}"));
             None
@@ -273,8 +616,14 @@ impl Checker {
       }
    }
 
-   fn check_instant(&mut self, when: &raw::When, what: &str, at: At) -> Option<Instant> {
-      match self.check_when(when, what, at)? {
+   fn check_instant(
+      &mut self,
+      when: &raw::When,
+      what: &str,
+      at: At,
+      meta: Meta,
+   ) -> Option<Instant> {
+      match self.check_when(when, what, at, meta)? {
          When::Instant(instant) => Some(instant),
          When::Span { .. } => {
             self.error(at, format!("{what} must be a single year, not a period"));
@@ -283,69 +632,173 @@ impl Checker {
       }
    }
 
-   fn check_refers_to(&mut self, items: &[raw::RefersTo], at: At) {
+   fn check_refers_to(&mut self, items: &[raw::RefersTo], book: u8, at: At, meta: Meta) {
       for item in items {
-         match item {
-            StrOr::Str(event) => self.check_event(event, at),
-            StrOr::Obj(object) => {
-               match (&object.event, &object.when) {
-                  (Some(event), None) => {
-                     self.check_event(event, at);
+         let object = match item {
+            StrOr::Str(event) => {
+               self.check_id(event, "event", at);
+               continue;
+            }
+            StrOr::Obj(object) => object,
+         };
+         let meta = self.check_meta(
+            meta,
+            object.confidence,
+            &object.sources,
+            false,
+            "refersTo",
+            at,
+         );
+         let has_place = !object.region.is_empty() || !object.place.is_empty();
 
-                     if !object.region.is_empty() {
-                        self.error(
-                           at,
-                           format!("refersTo `{event}`: the region comes from the event"),
-                        );
-                     }
-                  }
-                  (None, Some(when)) => {
-                     self.check_when(when, "refersTo", at);
-                     self.check_regions(&object.region, at);
-                  }
-                  (Some(_), Some(_)) => {
-                     self.error(at, "refersTo: use either `event` or `when`, not both")
-                  }
-                  (None, None) => self.error(at, "refersTo: needs `event` or `when`"),
-               }
+         if object.future == Some(false) {
+            self.error(at, "refersTo: write `future: true` or drop `future`");
+         }
 
-               if let Some(label) = &object.label {
-                  self.check_text(label, "refersTo label", at);
+         match (
+            &object.event,
+            &object.person,
+            &object.when,
+            object.future == Some(true),
+         ) {
+            (Some(event), None, None, false) => {
+               self.check_id(event, "event", at);
+
+               if has_place {
+                  self.error(
+                     at,
+                     format!("refersTo `{event}`: the region comes from the event"),
+                  );
                }
             }
+            (Some(_), _, Some(_), _) => {
+               self.error(at, "refersTo: use either `event` or `when`, not both")
+            }
+            (None, person, when, false) if person.is_some() || when.is_some() => {
+               if let Some(person) = person {
+                  self.check_id(person, "person", at);
+               }
+
+               if let Some(when) = when {
+                  self.check_when(when, "refersTo", at, meta);
+               }
+
+               self.check_location(&object.region, &object.place, at);
+            }
+            (None, None, None, true) => {
+               if has_place {
+                  self.error(at, "refersTo: `future: true` takes no region or place");
+               }
+            }
+            (None, None, None, false) => self.error(
+               at,
+               "refersTo: needs `event`, `person`, `when` or `future: true`",
+            ),
+            _ => self.error(
+               at,
+               "refersTo: use one target per item: `event`, `person` (with an optional `when`), `when`, or `future: true`",
+            ),
          }
+
+         for reference in object.refs.iter() {
+            match parse_ref(reference) {
+               Ok(parsed) if parsed.start / 1_000_000 != i32::from(book) => self.error(
+                  at,
+                  format!("refersTo refs `{reference}` must be verses of this book"),
+               ),
+               Ok(_) => {}
+               Err(message) => self.error(at, format!("bad Bible reference: {message}")),
+            }
+         }
+
+         self.check_optional_text(&object.label, "refersTo label", at);
       }
    }
 
-   fn check_event(&mut self, id: &str, at: At) {
-      if !self.events.contains(id) {
-         self.error(at, format!("unknown event `{id}`"));
-      }
-   }
-
-   fn check_writers(&mut self, writers: &[raw::Writer], at: At) {
+   fn check_writers(&mut self, writers: &[raw::Writer], at: At, meta: Meta) {
       for writer in writers {
          match writer {
-            StrOr::Str(id) => self.check_person(id, at),
-            StrOr::Obj(object) => self.check_person(&object.person, at),
+            StrOr::Str(id) => {
+               self.check_id(id, "person", at);
+            }
+            StrOr::Obj(object) => {
+               self.check_id(&object.person, "person", at);
+               self.check_meta(
+                  meta,
+                  object.confidence,
+                  &object.sources,
+                  false,
+                  "writer",
+                  at,
+               );
+            }
          }
       }
    }
 
-   fn check_place(&mut self, place: &raw::Place, at: At) {
+   fn check_writing_place(&mut self, place: &raw::WritingPlace, at: At, meta: Meta) {
       match place {
-         StrOr::Str(region) => self.check_regions(&ScalarList(vec![region.clone()]), at),
-         StrOr::Obj(object) => {
-            if object.region.is_empty() {
-               self.error(at, "place needs a `region`");
-            }
+         StrOr::Str(id) => {
+            let kind = self
+               .declarations
+               .get(id)
+               .map(|declaration| declaration.kind);
 
-            self.check_regions(&object.region, at);
-
-            if let Some(name) = &object.name {
-               self.check_text(name, "place name", at);
+            if !matches!(kind, Some("region" | "place")) {
+               // Reports "unknown", "renamed" or "is a person, not a region".
+               self.check_id(id, "region", at);
             }
          }
+         StrOr::Obj(object) => {
+            if object.region.is_empty() && object.place.is_empty() {
+               self.error(at, "place needs a `region` or a `place`");
+            }
+
+            self.check_location(&object.region, &object.place, at);
+            self.check_optional_text(&object.name, "place name", at);
+            self.check_meta(meta, object.confidence, &object.sources, false, "place", at);
+         }
+      }
+   }
+
+   fn check_coordinates(&mut self, lat: Option<f64>, lon: Option<f64>, at: At) {
+      if let Some(lat) = lat
+         && !(-90.0..=90.0).contains(&lat)
+      {
+         self.error(at, format!("lat {lat} is out of range"));
+      }
+
+      if let Some(lon) = lon
+         && !(-180.0..=180.0).contains(&lon)
+      {
+         self.error(at, format!("lon {lon} is out of range"));
+      }
+
+      if lat.is_some() != lon.is_some() {
+         self.error(at, "give both `lat` and `lon`, or neither");
+      }
+   }
+
+   /// Reports a parent chain (`parent:`, `partOf:`) that loops back to `id`.
+   fn check_no_cycle(
+      &mut self,
+      id: &str,
+      parent: &str,
+      parents: impl Fn(&Self, &str) -> Option<String>,
+      what: &str,
+      at: At,
+   ) {
+      let mut current = Some(parent.to_string());
+      let mut steps = 0;
+
+      while let Some(next) = current {
+         if next == id || steps > self.declarations.len() {
+            self.error(at, format!("{what} `{id}` is its own ancestor"));
+            return;
+         }
+
+         current = parents(self, &next);
+         steps += 1;
       }
    }
 }
@@ -373,6 +826,9 @@ fn is_kebab_case(id: &str) -> bool {
 }
 
 /// Converts a raw date (string or object form) into a normalized [`When`].
+///
+/// Only the preferred value is converted; `alternatives` are checked by the validator and
+/// carried through by the compile step.
 pub fn convert_when(raw: &raw::When) -> Result<When, String> {
    let object = match raw {
       StrOr::Str(text) => return parse_when(text),
@@ -446,8 +902,17 @@ pub fn convert_when(raw: &raw::When) -> Result<When, String> {
    })
 }
 
+/// Bounds of a raw date, or "unknown" when it does not parse (the error is reported elsewhere).
+fn raw_bounds(when: Option<&raw::When>) -> Bounds {
+   when
+      .and_then(|when| convert_when(when).ok())
+      .map_or((None, None), |when| bounds(&when))
+}
+
 struct Parsed {
    regions: Vec<(String, raw::RegionsFile)>,
+   places: Vec<(String, raw::PlacesFile)>,
+   groups: Vec<(String, raw::GroupsFile)>,
    people: Vec<(String, raw::PeopleFile)>,
    events: Vec<(String, raw::EventsFile)>,
    writings: Vec<(String, raw::WritingFile)>,
@@ -473,6 +938,8 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
 
    let mut parsed = Parsed {
       regions: Vec::new(),
+      places: Vec::new(),
+      groups: Vec::new(),
       people: Vec::new(),
       events: Vec::new(),
       writings: Vec::new(),
@@ -481,9 +948,16 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
    for source in sources {
       match source.kind {
          FileKind::Regions => parsed.regions.extend(parse(source, report)),
+         FileKind::Places => parsed.places.extend(parse(source, report)),
+         FileKind::Groups => parsed.groups.extend(parse(source, report)),
          FileKind::People => parsed.people.extend(parse(source, report)),
          FileKind::Events => parsed.events.extend(parse(source, report)),
          FileKind::Writing => parsed.writings.extend(parse(source, report)),
+         FileKind::Stray => report.errors.push(Diagnostic {
+            path: source.path.clone(),
+            line: 0,
+            message: "does not belong here: timeline data is `.yaml` files under regions/, places/, groups/, people/, events/ and writings/".to_string(),
+         }),
       }
    }
 
@@ -498,8 +972,13 @@ pub fn validate(sources: &[Source]) -> Report {
       report,
       declarations: HashMap::new(),
       regions: HashMap::new(),
+      places: HashMap::new(),
+      groups: HashMap::new(),
       people: BTreeSet::new(),
-      events: BTreeSet::new(),
+      events: HashMap::new(),
+      lifespans: HashMap::new(),
+      event_bounds: HashMap::new(),
+      group_bounds: HashMap::new(),
       writers: BTreeSet::new(),
    };
 
@@ -510,10 +989,39 @@ pub fn validate(sources: &[Source]) -> Report {
             path,
             line: region.id.referenced.line(),
          };
-         checker.declare(&region.id.value, "region", at);
+         checker.declare_entry(&region.id.value, &region.former_ids, "region", at);
          checker
             .regions
             .insert(region.id.value.clone(), region.parent.clone());
+      }
+   }
+
+   for (path, file) in &parsed.places {
+      for place in &file.places {
+         let at = At {
+            path,
+            line: place.id.referenced.line(),
+         };
+         checker.declare_entry(&place.id.value, &place.former_ids, "place", at);
+         checker
+            .places
+            .insert(place.id.value.clone(), place.region.clone());
+      }
+   }
+
+   for (path, file) in &parsed.groups {
+      for group in &file.groups {
+         let at = At {
+            path,
+            line: group.id.referenced.line(),
+         };
+         checker.declare_entry(&group.id.value, &group.former_ids, "group", at);
+         checker
+            .groups
+            .insert(group.id.value.clone(), group.parent.clone());
+         checker
+            .group_bounds
+            .insert(group.id.value.clone(), raw_bounds(group.when.as_ref()));
       }
    }
 
@@ -523,8 +1031,15 @@ pub fn validate(sources: &[Source]) -> Report {
             path,
             line: person.id.referenced.line(),
          };
-         checker.declare(&person.id.value, "person", at);
+         checker.declare_entry(&person.id.value, &person.former_ids, "person", at);
          checker.people.insert(person.id.value.clone());
+         checker.lifespans.insert(
+            person.id.value.clone(),
+            (
+               raw_bounds(person.born.as_ref()).0,
+               raw_bounds(person.died.as_ref()).1,
+            ),
+         );
       }
    }
 
@@ -534,8 +1049,13 @@ pub fn validate(sources: &[Source]) -> Report {
             path,
             line: event.id.referenced.line(),
          };
-         checker.declare(&event.id.value, "event", at);
-         checker.events.insert(event.id.value.clone());
+         checker.declare_entry(&event.id.value, &event.former_ids, "event", at);
+         checker
+            .events
+            .insert(event.id.value.clone(), event.part_of.clone());
+         checker
+            .event_bounds
+            .insert(event.id.value.clone(), raw_bounds(Some(&event.when)));
       }
    }
 
@@ -556,20 +1076,44 @@ pub fn validate(sources: &[Source]) -> Report {
 
    // Pass 2: check every entity.
    for (path, file) in &parsed.regions {
+      check_no_scope(&mut checker, path, &file.defaults);
+      let meta = Meta::defaults(&file.defaults);
+
       for region in &file.regions {
-         check_region(&mut checker, path, region);
+         check_region(&mut checker, path, region, meta);
+      }
+   }
+
+   for (path, file) in &parsed.places {
+      check_no_scope(&mut checker, path, &file.defaults);
+      let meta = Meta::defaults(&file.defaults);
+
+      for place in &file.places {
+         check_place(&mut checker, path, place, meta);
+      }
+   }
+
+   for (path, file) in &parsed.groups {
+      let meta = Meta::defaults(&file.defaults);
+
+      for group in &file.groups {
+         check_group(&mut checker, path, group, meta);
       }
    }
 
    for (path, file) in &parsed.people {
+      let meta = Meta::defaults(&file.defaults);
+
       for person in &file.people {
-         check_person(&mut checker, path, person);
+         check_person(&mut checker, path, person, meta);
       }
    }
 
    for (path, file) in &parsed.events {
+      let meta = Meta::defaults(&file.defaults);
+
       for event in &file.events {
-         check_event(&mut checker, path, event);
+         check_event(&mut checker, path, event, meta);
       }
    }
 
@@ -577,6 +1121,7 @@ pub fn validate(sources: &[Source]) -> Report {
    let mut overridden: BTreeSet<(u8, u16)> = BTreeSet::new();
 
    for (path, file) in &parsed.writings {
+      check_no_scope(&mut checker, path, &file.defaults);
       check_writing(&mut checker, path, file, &mut books, &mut overridden);
    }
 
@@ -597,85 +1142,137 @@ pub fn validate(sources: &[Source]) -> Report {
       }
    }
 
+   let overrides = || parsed.writings.iter().flat_map(|(_, file)| &file.overrides);
+
    checker.report.stats = Stats {
       regions: checker.regions.len(),
+      places: checker.places.len(),
+      groups: checker.groups.len(),
       people: checker.people.len(),
       events: checker.events.len(),
       books: books.len(),
-      overrides: parsed
-         .writings
-         .iter()
-         .map(|(_, file)| file.overrides.len())
-         .sum(),
+      overrides: overrides().count(),
+      sections: overrides().filter(|item| item.verses.is_some()).count(),
       overridden_chapters: overridden.len(),
    };
 
    checker.report
 }
 
-fn check_region(checker: &mut Checker, path: &str, region: &raw::Region) {
+fn check_no_scope(checker: &mut Checker, path: &str, defaults: &raw::Defaults) {
+   if defaults.scope.is_some() {
+      checker.error(
+         At { path, line: 0 },
+         "`defaults.scope` only applies to people, events and groups",
+      );
+   }
+}
+
+fn check_region(checker: &mut Checker, path: &str, region: &raw::Region, defaults: Meta) {
    let at = At {
       path,
       line: region.id.referenced.line(),
    };
    let id = region.id.value.as_str();
+   let what = format!("region `{id}`");
 
-   checker.check_text(&region.name, &format!("region `{id}` name"), at);
+   checker.check_text(&region.name, &format!("{what} name"), at);
+   checker.check_meta(
+      defaults,
+      region.confidence,
+      &region.sources,
+      true,
+      &what,
+      at,
+   );
 
-   if let Some(parent) = &region.parent {
-      if !checker.regions.contains_key(parent) {
-         checker.error(at, format!("unknown parent region `{parent}`"));
-      } else {
-         // Walk up; more steps than regions means a cycle.
-         let mut current = Some(parent.clone());
-         let mut steps = 0;
-
-         while let Some(next) = current {
-            if next == id || steps > checker.regions.len() {
-               checker.error(at, format!("region `{id}` is its own ancestor"));
-               break;
-            }
-
-            current = checker.regions.get(&next).cloned().flatten();
-            steps += 1;
-         }
-      }
-   }
-
-   if let Some(lat) = region.lat
-      && !(-90.0..=90.0).contains(&lat)
+   if let Some(parent) = &region.parent
+      && checker.check_id(parent, "region", at)
    {
-      checker.error(at, format!("lat {lat} is out of range"));
+      checker.check_no_cycle(
+         id,
+         parent,
+         |checker, id| checker.regions.get(id).cloned().flatten(),
+         "region",
+         at,
+      );
    }
 
-   if let Some(lon) = region.lon
-      && !(-180.0..=180.0).contains(&lon)
-   {
-      checker.error(at, format!("lon {lon} is out of range"));
-   }
-
-   if region.lat.is_some() != region.lon.is_some() {
-      checker.error(at, "give both `lat` and `lon`, or neither");
-   }
+   checker.check_coordinates(region.lat, region.lon, at);
 }
 
-fn check_person(checker: &mut Checker, path: &str, person: &raw::Person) {
+fn check_place(checker: &mut Checker, path: &str, place: &raw::Place, defaults: Meta) {
+   let at = At {
+      path,
+      line: place.id.referenced.line(),
+   };
+   let what = format!("place `{}`", place.id.value);
+
+   checker.check_text(&place.name, &format!("{what} name"), at);
+   checker.check_meta(defaults, place.confidence, &place.sources, true, &what, at);
+   checker.check_id(&place.region, "region", at);
+   checker.check_coordinates(place.lat, place.lon, at);
+   checker.check_refs(&place.refs, at);
+}
+
+fn check_group(checker: &mut Checker, path: &str, group: &raw::Group, defaults: Meta) {
+   let at = At {
+      path,
+      line: group.id.referenced.line(),
+   };
+   let id = group.id.value.as_str();
+   let what = format!("group `{id}`");
+
+   checker.check_text(&group.name, &format!("{what} name"), at);
+   let meta = checker.check_meta(defaults, group.confidence, &group.sources, true, &what, at);
+
+   if let Some(parent) = &group.parent
+      && checker.check_id(parent, "group", at)
+   {
+      checker.check_no_cycle(
+         id,
+         parent,
+         |checker, id| checker.groups.get(id).cloned().flatten(),
+         "group",
+         at,
+      );
+   }
+
+   if let Some(when) = &group.when {
+      checker.check_when(when, "when", at, meta);
+   }
+
+   checker.check_location(&group.region, &group.place, at);
+   checker.check_refs(&group.refs, at);
+   checker.check_tags(&group.tags, at);
+}
+
+fn check_person(checker: &mut Checker, path: &str, person: &raw::Person, defaults: Meta) {
    let at = At {
       path,
       line: person.id.referenced.line(),
    };
    let id = person.id.value.as_str();
+   let what = format!("person `{id}`");
 
-   checker.check_text(&person.name, &format!("person `{id}` name"), at);
+   checker.check_text(&person.name, &format!("{what} name"), at);
+   let meta = checker.check_meta(
+      defaults,
+      person.confidence,
+      &person.sources,
+      true,
+      &what,
+      at,
+   );
 
    let born = person
       .born
       .as_ref()
-      .and_then(|born| checker.check_instant(born, "born", at));
+      .and_then(|born| checker.check_instant(born, "born", at, meta));
    let died = person
       .died
       .as_ref()
-      .and_then(|died| checker.check_instant(died, "died", at));
+      .and_then(|died| checker.check_instant(died, "died", at, meta));
 
    if let (Some(born), Some(died)) = (born, died)
       && let (Some(start), Some(end)) = (born.lo, died.hi)
@@ -691,22 +1288,44 @@ fn check_person(checker: &mut Checker, path: &str, person: &raw::Person) {
       );
    }
 
-   checker.check_regions(&person.region, at);
+   checker.check_ids(&person.region, "region", at);
 
    for period in &person.periods {
-      if period.region.is_empty() {
-         checker.error(at, "period needs a `region`");
+      if period.region.is_empty() && period.place.is_empty() {
+         checker.error(at, "period needs a `region` or a `place`");
       }
 
-      checker.check_regions(&period.region, at);
+      checker.check_location(&period.region, &period.place, at);
+      checker.check_optional_text(&period.label, "period label", at);
+      let meta = checker.check_meta(
+         meta,
+         period.confidence,
+         &period.sources,
+         false,
+         "period",
+         at,
+      );
 
-      if let Some(label) = &period.label {
-         checker.check_text(label, "period label", at);
-      }
+      let office = period
+         .of
+         .as_ref()
+         .filter(|group| checker.check_id(group, "group", at));
 
-      let Some(when) = checker.check_when(&period.when, "period", at) else {
+      let Some(when) = checker.check_when(&period.when, "period", at, meta) else {
          continue;
       };
+
+      if let Some(group) = office
+         && is_outside(
+            bounds(&when),
+            checker.group_bounds.get(group).copied().unwrap_or_default(),
+         )
+      {
+         checker.warn(
+            at,
+            format!("`{id}` holds an office `of: {group}` outside that group's dates"),
+         );
+      }
 
       if let (Some(start), Some(birth)) = (when.earliest(), born.and_then(|born| born.earliest()))
          && start < birth
@@ -735,15 +1354,39 @@ fn check_person(checker: &mut Checker, path: &str, person: &raw::Person) {
       }
    }
 
-   for relative in person.parents.iter().chain(person.spouses.iter()) {
+   let relations = person
+      .relations
+      .iter()
+      .map(|relation| relation.person.as_str());
+
+   for relative in person
+      .parents
+      .iter()
+      .chain(person.spouses.iter())
+      .chain(relations)
+   {
       if relative == id {
          checker.error(at, format!("`{id}` cannot be related to itself"));
       } else {
-         checker.check_person(relative, at);
+         checker.check_id(relative, "person", at);
       }
    }
 
+   for relation in &person.relations {
+      checker.check_optional_text(&relation.label, "relation label", at);
+      checker.check_meta(
+         meta,
+         relation.confidence,
+         &relation.sources,
+         false,
+         "relation",
+         at,
+      );
+   }
+
+   checker.check_ids(&person.groups, "group", at);
    checker.check_refs(&person.refs, at);
+   checker.check_tags(&person.tags, at);
 
    if born.is_none() && died.is_none() && person.periods.is_empty() && !checker.writers.contains(id)
    {
@@ -756,23 +1399,106 @@ fn check_person(checker: &mut Checker, path: &str, person: &raw::Person) {
    }
 }
 
-fn check_event(checker: &mut Checker, path: &str, event: &raw::Event) {
+fn check_event(checker: &mut Checker, path: &str, event: &raw::Event, defaults: Meta) {
    let at = At {
       path,
       line: event.id.referenced.line(),
    };
    let id = event.id.value.as_str();
+   let what = format!("event `{id}`");
 
-   checker.check_text(&event.title, &format!("event `{id}` title"), at);
-   checker.check_when(&event.when, "when", at);
+   checker.check_text(&event.title, &format!("{what} title"), at);
+   let meta = checker.check_meta(defaults, event.confidence, &event.sources, true, &what, at);
+   let when = checker.check_when(&event.when, "when", at, meta);
 
-   if event.region.is_empty() {
-      checker.warn(at, format!("event `{id}` has no region"));
+   if event.kind == raw::EventKind::Era && matches!(when, Some(When::Instant(_))) {
+      checker.error(
+         at,
+         format!("era `{id}` needs a period (`A-B`), not a single year"),
+      );
    }
 
-   checker.check_regions(&event.region, at);
-   checker.check_people(&event.people, at);
+   if event.region.is_none() && event.place.is_empty() {
+      checker.warn(
+         at,
+         format!("event `{id}` has no region or place; write `region: []` if it is not known"),
+      );
+   }
+
+   let no_region = ScalarList::default();
+   checker.check_location(
+      event.region.as_ref().unwrap_or(&no_region),
+      &event.place,
+      at,
+   );
+   checker.check_ids(&event.people, "person", at);
+   checker.check_ids(&event.groups, "group", at);
    checker.check_refs(&event.refs, at);
+   checker.check_tags(&event.tags, at);
+
+   if let Some(parent) = &event.part_of
+      && checker.check_id(parent, "event", at)
+   {
+      checker.check_no_cycle(
+         id,
+         parent,
+         |checker, id| checker.events.get(id).cloned().flatten(),
+         "event",
+         at,
+      );
+
+      let parent_bounds = checker
+         .event_bounds
+         .get(parent)
+         .copied()
+         .unwrap_or_default();
+
+      if is_outside(when.as_ref().map_or((None, None), bounds), parent_bounds) {
+         checker.warn(
+            at,
+            format!("`{id}` is `partOf: {parent}` but falls outside its dates"),
+         );
+      }
+   }
+}
+
+/// True when `inner` starts before or ends after `outer`, as far as both are known.
+fn is_outside(inner: Bounds, outer: Bounds) -> bool {
+   let early = matches!((inner.0, outer.0), (Some(inner), Some(outer)) if inner < outer);
+   let late = matches!((inner.1, outer.1), (Some(inner), Some(outer)) if inner > outer);
+
+   early || late
+}
+
+/// One chapter's worth of "who wrote it, and when did its content originate".
+#[derive(Clone, Copy)]
+struct Origin<'a> {
+   writers: &'a [raw::Writer],
+   /// Only a chapter-level `written` (with its line); the book's completion date says nothing
+   /// about whether a writer was alive.
+   written: Option<(&'a raw::When, u64)>,
+}
+
+/// Parses `1-18` or `20` into an inclusive verse range.
+fn parse_verses(text: &str) -> Result<(u16, u16), String> {
+   let number = |part: &str| {
+      part
+         .trim()
+         .parse::<u16>()
+         .ok()
+         .filter(|verse| (1..=MAX_VERSE).contains(verse))
+         .ok_or_else(|| format!("verses `{text}`: write `1-18` or `20`"))
+   };
+   let (start, end) = match text.split_once(['-', '–']) {
+      Some((start, end)) => (number(start)?, number(end)?),
+      None => (number(text)?, number(text)?),
+   };
+
+   if start > end {
+      return Err(format!("verses `{text}` end before they start"));
+   }
+
+   Ok((start, end))
 }
 
 fn check_writing(
@@ -800,12 +1526,8 @@ fn check_writing(
    }
 
    let expected_prefix = format!("{book_number:02}-");
-   let file_name = Path::new(path)
-      .file_name()
-      .and_then(|name| name.to_str())
-      .unwrap_or_default();
 
-   if !file_name.starts_with(&expected_prefix) {
+   if !file_name(Path::new(path)).starts_with(&expected_prefix) {
       checker.warn(
          at,
          format!(
@@ -815,32 +1537,70 @@ fn check_writing(
       );
    }
 
-   checker.check_writers(&file.writers, at);
+   let defaults = Meta::defaults(&file.defaults);
+   let meta = checker.check_meta(
+      defaults,
+      file.confidence,
+      &file.sources,
+      true,
+      book.name,
+      at,
+   );
 
-   if let Some(label) = &file.writers_label {
-      checker.check_text(label, "writersLabel", at);
-   }
+   checker.check_writers(&file.writers, at, meta);
+   checker.check_optional_text(&file.writers_label, "writersLabel", at);
 
    if let Some(place) = &file.place {
-      checker.check_place(place, at);
+      checker.check_writing_place(place, at, meta);
    }
 
-   match &file.written {
-      Some(written) => {
-         checker.check_when(written, "written", at);
+   let written = match &file.written {
+      Some(written) => checker.check_when(written, "written", at, meta),
+      None => {
+         checker.warn(at, format!("{} has no `written` date yet", book.name));
+         None
       }
-      None => checker.warn(at, format!("{} has no `written` date yet", book.name)),
+   };
+
+   if let Some(composed) = &file.composed {
+      match checker.check_when(composed, "composed", at, meta) {
+         Some(When::Instant(instant)) if instant.qualifier != Qualifier::Between => checker.error(
+            at,
+            "composed is the period over which the book was written: use `A-B` or `between A and B`; the completion year goes in `written`",
+         ),
+         Some(composed) => {
+            if let (Some(end), Some(completed)) =
+               (bounds(&composed).1, written.as_ref().and_then(|when| bounds(when).1))
+               && end > completed
+            {
+               checker.warn(
+                  at,
+                  format!(
+                     "composed ends ({}) after the book was completed ({})",
+                     DisplayYear(end),
+                     DisplayYear(completed)
+                  ),
+               );
+            }
+         }
+         None => {}
+      }
    }
 
    if let Some(refers_to) = &file.refers_to {
-      checker.check_refers_to(refers_to, at);
+      checker.check_refers_to(refers_to, book_number, at, meta);
    }
+
+   // Chapter ranges of each override, kept for the per-chapter resolution below.
+   let mut ranges: Vec<Vec<(u16, u16)>> = Vec::new();
+   let mut sections: BTreeMap<u16, Vec<(u16, u16)>> = BTreeMap::new();
 
    for item in &file.overrides {
       let at = At {
          path,
          line: item.chapters.referenced.line(),
       };
+      let mut selected = Vec::new();
 
       if item.chapters.value.is_empty() {
          checker.error(at, "override needs `chapters`");
@@ -850,10 +1610,41 @@ fn check_writing(
          match parse_chapter_range(book_number, selector) {
             Ok((start, end)) => {
                overridden.extend((start..=end).map(|chapter| (book_number, chapter)));
+               selected.push((start, end));
             }
             Err(message) => checker.error(at, message),
          }
       }
+
+      if let Some(raw::Scalar(verses)) = &item.verses {
+         match (parse_verses(verses), selected.as_slice()) {
+            (Ok(verses), [(start, end)]) if start == end => {
+               let taken = sections.entry(*start).or_default();
+
+               if taken
+                  .iter()
+                  .any(|(first, last)| verses.0 <= *last && *first <= verses.1)
+               {
+                  checker.error(
+                     at,
+                     format!(
+                        "verses {}-{} overlap another section of chapter {start}",
+                        verses.0, verses.1
+                     ),
+                  );
+               }
+
+               taken.push(verses);
+            }
+            (Ok(_), _) => checker.error(
+               at,
+               "`verses` needs exactly one chapter in `chapters` (a section belongs to one chapter)",
+            ),
+            (Err(message), _) => checker.error(at, message),
+         }
+      }
+
+      ranges.push(selected);
 
       let sets_something = item.writers.is_some()
          || item.writers_label.is_some()
@@ -868,24 +1659,112 @@ fn check_writing(
          checker.warn(at, "override changes nothing");
       }
 
+      // An override is its own assertion: it falls back to the file defaults, not to the book.
+      let meta = checker.check_meta(
+         defaults,
+         item.confidence,
+         &item.sources,
+         true,
+         "override",
+         at,
+      );
+
       if let Some(writers) = &item.writers {
-         checker.check_writers(writers, at);
+         checker.check_writers(writers, at, meta);
       }
 
-      if let Some(label) = &item.writers_label {
-         checker.check_text(label, "writersLabel", at);
-      }
+      checker.check_optional_text(&item.writers_label, "writersLabel", at);
 
       if let Some(place) = &item.place {
-         checker.check_place(place, at);
+         checker.check_writing_place(place, at, meta);
       }
 
       if let Some(written) = &item.written {
-         checker.check_when(written, "written", at);
+         checker.check_when(written, "written", at, meta);
       }
 
       if let Some(refers_to) = &item.refers_to {
-         checker.check_refers_to(refers_to, at);
+         checker.check_refers_to(refers_to, book_number, at, meta);
+      }
+   }
+
+   // Resolve the cascade chapter by chapter and check that each writer was alive when the
+   // chapter (or section) originated. One warning per (override, writer).
+   let mut reported: BTreeSet<(u64, String)> = BTreeSet::new();
+
+   for chapter in 1..=book.chapters {
+      let covering = || {
+         file
+            .overrides
+            .iter()
+            .zip(&ranges)
+            .filter(move |(_, selected)| {
+               selected
+                  .iter()
+                  .any(|(start, end)| (*start..=*end).contains(&chapter))
+            })
+            .map(|(item, _)| item)
+      };
+      let mut origin = Origin {
+         writers: &file.writers,
+         written: None,
+      };
+      for item in covering().filter(|item| item.verses.is_none()) {
+         origin = refine(origin, item);
+      }
+
+      check_alive(checker, path, origin, &mut reported);
+
+      for item in covering().filter(|item| item.verses.is_some()) {
+         check_alive(checker, path, refine(origin, item), &mut reported);
+      }
+   }
+}
+
+fn refine<'a>(origin: Origin<'a>, item: &'a raw::Override) -> Origin<'a> {
+   Origin {
+      writers: item.writers.as_deref().unwrap_or(origin.writers),
+      written: item
+         .written
+         .as_ref()
+         .map(|written| (written, item.chapters.referenced.line()))
+         .or(origin.written),
+   }
+}
+
+fn check_alive(
+   checker: &mut Checker,
+   path: &str,
+   origin: Origin,
+   reported: &mut BTreeSet<(u64, String)>,
+) {
+   let Some((written, line)) = origin.written else {
+      return;
+   };
+   let (start, end) = raw_bounds(Some(written));
+
+   for writer in origin.writers {
+      let id = match writer {
+         StrOr::Str(id) => id,
+         StrOr::Obj(object) => &object.person,
+      };
+      let (born, died) = checker.lifespans.get(id).copied().unwrap_or_default();
+      let message = match (start, end, born, died) {
+         (Some(start), _, _, Some(died)) if start > died => format!(
+            "`{id}` died in {}, before this was written ({}); check `writers` or `written`",
+            DisplayYear(died),
+            DisplayYear(start)
+         ),
+         (_, Some(end), Some(born), _) if end < born => format!(
+            "`{id}` was born in {}, after this was written ({}); check `writers` or `written`",
+            DisplayYear(born),
+            DisplayYear(end)
+         ),
+         _ => continue,
+      };
+
+      if reported.insert((line, id.clone())) {
+         checker.warn(At { path, line }, message);
       }
    }
 }
@@ -1131,5 +2010,525 @@ overrides:
       assert!(parse("{ year: 625 BCE, from: 630 BCE }").is_err());
       assert!(parse("{ year: c. 625 BCE, qualifier: before }").is_err());
       assert!(parse("{ from: 630-620 BCE }").is_err());
+   }
+
+   // ------------------------------------------------------------------------------------------
+   // Places, groups, renames, alternative datings, provenance, sections
+
+   const PLACES: &str = "
+places:
+  - id: jerusalem
+    name: { en: Jerusalem, it: Gerusalemme }
+    region: judah
+    lat: 31.78
+    lon: 35.23
+";
+
+   const GROUPS: &str = "
+groups:
+  - id: kingdom-of-judah
+    name: { en: Kingdom of Judah, it: Regno di Giuda }
+    kind: kingdom
+    when: 997-607 BCE
+    place: jerusalem
+";
+
+   /// The base dataset plus places, groups and the given extra files.
+   fn check(extra: &[(&str, FileKind, &str)]) -> (Vec<String>, Vec<String>) {
+      let mut sources = base_sources();
+      sources.push(source("places/places.yaml", FileKind::Places, PLACES));
+      sources.push(source("groups/groups.yaml", FileKind::Groups, GROUPS));
+      sources.extend(
+         extra
+            .iter()
+            .map(|(path, kind, text)| source(path, *kind, text)),
+      );
+
+      let report = validate(&sources);
+
+      // "No writing file yet for 65 books" is expected in these small datasets.
+      let warnings = report
+         .warnings
+         .iter()
+         .map(ToString::to_string)
+         .filter(|warning| !warning.starts_with("writings: no writing file"))
+         .collect();
+
+      (messages(&report), warnings)
+   }
+
+   fn has(messages: &[String], needle: &str) -> bool {
+      messages.iter().any(|message| message.contains(needle))
+   }
+
+   #[test]
+   fn accepts_places_groups_offices_and_relations() {
+      let (errors, warnings) = check(&[
+         (
+            "people/kings.yaml",
+            FileKind::People,
+            "
+defaults: { confidence: medium, scope: bible }
+people:
+  - id: josiah
+    name: { en: Josiah, it: Giosia }
+    born: 667 BCE
+    died: 628 BCE
+    importance: major
+    groups: [kingdom-of-judah]
+    relations:
+      - { person: jeremiah, kind: companion }
+    periods:
+      - place: jerusalem
+        when: 659-628 BCE
+        role: reigned
+        of: kingdom-of-judah
+        label: { en: King of Judah, it: Re di Giuda }
+",
+         ),
+         (
+            "events/world/empires.yaml",
+            FileKind::Events,
+            "
+defaults: { confidence: unverified, scope: world }
+events:
+  - id: era-kingdom
+    title: { en: Divided kingdom, it: Regno diviso }
+    kind: era
+    when: 997-607 BCE
+    region: judah
+  - id: passover-of-josiah
+    title: { en: Josiah’s Passover, it: La Pasqua di Giosia }
+    when: 642 BCE
+    place: jerusalem
+    partOf: era-kingdom
+    groups: [kingdom-of-judah]
+    people: [josiah]
+    scope: bible
+",
+         ),
+      ]);
+
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
+   }
+
+   #[test]
+   fn checks_places_against_regions_and_kinds_of_id() {
+      let (errors, warnings) = check(&[(
+         "events/more.yaml",
+         FileKind::Events,
+         "
+events:
+  - id: a
+    title: { en: A, it: A }
+    when: 600 BCE
+    place: nowhere
+  - id: b
+    title: { en: B, it: B }
+    when: 600 BCE
+    region: jerusalem
+  - id: c
+    title: { en: C, it: C }
+    when: 600 BCE
+    region: canaan
+    place: jerusalem
+    groups: [jeremiah]
+    tags: [Not Kebab]
+",
+      )]);
+
+      assert!(has(&errors, "unknown place `nowhere`"), "{errors:?}");
+      assert!(has(&errors, "`jerusalem` is a place, not a region"));
+      assert!(has(&errors, "`jeremiah` is a person, not a group"));
+      assert!(has(&errors, "tag `Not Kebab` must be kebab-case"));
+      // Jerusalem is in Judah, a child of Canaan: related, so no warning for `c`.
+      assert!(warnings.is_empty(), "{warnings:?}");
+
+      let (errors, warnings) = check(&[
+         (
+            "regions/more.yaml",
+            FileKind::Regions,
+            "regions:\n  - id: egypt\n    name: { en: Egypt, it: Egitto }\n",
+         ),
+         (
+            "events/more.yaml",
+            FileKind::Events,
+            "
+events:
+  - id: d
+    title: { en: D, it: D }
+    when: 600 BCE
+    region: egypt
+    place: jerusalem
+",
+         ),
+      ]);
+
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(has(
+         &warnings,
+         "place `jerusalem` is in `judah`, not in `egypt`"
+      ));
+   }
+
+   #[test]
+   fn explains_renamed_ids_and_rejects_reused_ones() {
+      let (errors, _) = check(&[(
+         "people/more.yaml",
+         FileKind::People,
+         "
+people:
+  - id: baruch-son-of-neriah
+    formerIds: [baruch]
+    name: { en: Baruch, it: Baruc }
+    born: 650 BCE
+    relations: [{ person: jeremiah, kind: servant }]
+  - id: someone
+    formerIds: [jeremiah]
+    name: { en: Someone, it: Qualcuno }
+    born: 650 BCE
+    parents: [baruch]
+",
+      )]);
+
+      assert!(has(
+         &errors,
+         "person `baruch` was renamed: use `baruch-son-of-neriah`"
+      ));
+      assert!(has(&errors, "duplicate id `jeremiah`"), "{errors:?}");
+      assert_eq!(errors.len(), 2, "{errors:?}");
+   }
+
+   #[test]
+   fn checks_alternative_datings() {
+      let event = |when: &str| {
+         format!(
+            "
+events:
+  - id: destruction
+    title: {{ en: Destruction, it: Distruzione }}
+    region: judah
+    when: {when}
+"
+         )
+      };
+      let run = |when: &str| check(&[("events/more.yaml", FileKind::Events, &event(when))]).0;
+
+      assert!(
+         run("{ year: 607 BCE, alternatives: [{ year: 587 BCE, chronology: secular }] }")
+            .is_empty()
+      );
+      assert!(
+         run("{ from: { year: 609 BCE, alternatives: [{ year: 589 BCE, notes: secular count }] }, to: 607 BCE }")
+            .is_empty()
+      );
+      assert!(has(
+         &run("{ year: 607 BCE, alternatives: [587 BCE] }"),
+         "write it as an object"
+      ));
+      assert!(has(
+         &run("{ year: 607 BCE, alternatives: [{ year: 587 BCE }] }"),
+         "needs its own `sources`, `notes` or `chronology`"
+      ));
+      assert!(has(
+         &run("{ year: 607 BCE, alternatives: [{ year: 587, notes: x }] }"),
+         "when alternative: `587` has no era"
+      ));
+      assert!(has(
+         &run(
+            "{ year: 607 BCE, alternatives: [{ year: 587 BCE, notes: x, alternatives: [{ year: 586 BCE, notes: y }] }] }"
+         ),
+         "cannot have alternatives of its own"
+      ));
+   }
+
+   #[test]
+   fn high_confidence_needs_a_source() {
+      let people = |defaults: &str, extra: &str| {
+         format!(
+            "
+defaults: {defaults}
+people:
+  - id: someone
+    name: {{ en: Someone, it: Qualcuno }}
+    born: {{ year: 650 BCE{extra} }}
+"
+         )
+      };
+      let run = |defaults: &str, extra: &str| {
+         check(&[(
+            "people/more.yaml",
+            FileKind::People,
+            &people(defaults, extra),
+         )])
+         .1
+      };
+
+      assert!(run("{ confidence: medium }", "").is_empty());
+      assert!(has(
+         &run("{ confidence: high }", ""),
+         "person `someone` is `confidence: high` but cites no source"
+      ));
+      assert!(run("{ confidence: high, sources: it-1 p. 460 }", "").is_empty());
+      // A nested value is reported only when it claims `high` itself.
+      let nested = run("{ confidence: medium }", ", confidence: high");
+      assert!(has(&nested, "born is `confidence: high`"), "{nested:?}");
+      assert_eq!(nested.len(), 1);
+      assert!(
+         run(
+            "{ confidence: medium }",
+            ", confidence: high, sources: [Jer 1:2]"
+         )
+         .is_empty()
+      );
+   }
+
+   #[test]
+   fn checks_eras_parts_offices_and_implausible_years() {
+      let (errors, warnings) = check(&[
+         (
+            "events/more.yaml",
+            FileKind::Events,
+            "
+events:
+  - id: era-x
+    title: { en: X, it: X }
+    kind: era
+    when: 700 BCE
+    region: judah
+  - id: loop-a
+    title: { en: A, it: A }
+    when: 650 BCE
+    region: judah
+    partOf: loop-b
+  - id: loop-b
+    title: { en: B, it: B }
+    when: 650 BCE
+    region: judah
+    partOf: loop-a
+  - id: late-part
+    title: { en: Late, it: Tardi }
+    when: 500 BCE
+    region: judah
+    partOf: fall-of-jerusalem
+  - id: typo
+    title: { en: Typo, it: Refuso }
+    when: 6070 BCE
+    region: []
+  - id: nowhere
+    title: { en: Nowhere, it: Nessun luogo }
+    when: 650 BCE
+",
+         ),
+         (
+            "people/more.yaml",
+            FileKind::People,
+            "
+people:
+  - id: latecomer
+    name: { en: Latecomer, it: Ritardatario }
+    periods:
+      - { region: judah, when: 610-590 BCE, role: reigned, of: kingdom-of-judah }
+",
+         ),
+         (
+            "regions/more.yaml",
+            FileKind::Regions,
+            "defaults: { scope: world }\nregions: []\n",
+         ),
+      ]);
+
+      assert!(has(&errors, "era `era-x` needs a period"), "{errors:?}");
+      assert!(has(&errors, "event `loop-a` is its own ancestor"));
+      assert!(has(
+         &errors,
+         "`defaults.scope` only applies to people, events and groups"
+      ));
+      assert!(has(
+         &warnings,
+         "`late-part` is `partOf: fall-of-jerusalem` but falls outside"
+      ));
+      assert!(
+         has(&warnings, "6070 BCE is before 4026 BCE"),
+         "{warnings:?}"
+      );
+      // `region: []` says "not known"; leaving it out says "not filled in yet".
+      assert!(has(&warnings, "event `nowhere` has no region or place"));
+      assert!(!has(&warnings, "event `typo` has no region"));
+      assert!(has(
+         &warnings,
+         "`latecomer` holds an office `of: kingdom-of-judah` outside"
+      ));
+   }
+
+   const PSALMS: &str = "
+book: 19
+writers: []
+written: c. 460 BCE
+composed: 1513 BCE - c. 460 BCE
+";
+
+   fn writing(overrides: &str) -> (Vec<String>, Vec<String>) {
+      let text = format!("{PSALMS}{overrides}");
+
+      check(&[
+         (
+            "people/more.yaml",
+            FileKind::People,
+            "
+people:
+  - id: david
+    name: { en: David, it: Davide }
+    born: 1107 BCE
+    died: 1037 BCE
+",
+         ),
+         ("writings/19-psalms.yaml", FileKind::Writing, &text),
+      ])
+   }
+
+   #[test]
+   fn accepts_sections_and_every_kind_of_refers_to() {
+      let (errors, warnings) = writing(
+         "
+overrides:
+  - chapters: 72
+    writers: [david]
+    written: { between: [1040 BCE, 1037 BCE] }
+    place: jerusalem
+    refersTo:
+      - { person: david, when: 1040-1037 BCE, mode: narrates }
+      - { event: fall-of-jerusalem, mode: foretells, refs: Ps 72:1-4 }
+      - { when: 1034-1027 BCE, place: jerusalem }
+      - { future: true, label: { en: Earth-wide peace, it: Pace su tutta la terra } }
+  - chapters: 72
+    verses: 18-19
+    writers: []
+  - chapters: 72
+    verses: 20
+    notes: Colophon of the collection of David's prayers.
+",
+      );
+
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
+   }
+
+   #[test]
+   fn rejects_bad_sections_composed_and_refers_to() {
+      let (errors, _) = writing(
+         "
+overrides:
+  - chapters: 1-2
+    verses: 1-3
+    notes: x
+  - chapters: 3
+    verses: 1-5
+    notes: x
+  - chapters: 3
+    verses: 5-8
+    notes: x
+  - chapters: 4
+    verses: 9-2
+    notes: x
+  - chapters: 5
+    refersTo:
+      - { event: fall-of-jerusalem, person: david }
+      - { future: true, region: judah }
+      - { person: david, refs: Jer 1:1 }
+      - { label: { en: X, it: X } }
+      - { future: false }
+",
+      );
+
+      assert!(
+         has(&errors, "`verses` needs exactly one chapter"),
+         "{errors:?}"
+      );
+      assert!(has(
+         &errors,
+         "verses 5-8 overlap another section of chapter 3"
+      ));
+      assert!(has(&errors, "verses `9-2` end before they start"));
+      assert!(has(&errors, "use one target per item"));
+      assert!(has(&errors, "`future: true` takes no region or place"));
+      assert!(has(
+         &errors,
+         "refersTo refs `Jer 1:1` must be verses of this book"
+      ));
+      assert!(has(
+         &errors,
+         "needs `event`, `person`, `when` or `future: true`"
+      ));
+      assert!(has(&errors, "write `future: true` or drop `future`"));
+
+      let (errors, warnings) = check(&[(
+         "writings/20-proverbs.yaml",
+         FileKind::Writing,
+         "book: 20\nwritten: c. 717 BCE\ncomposed: 700 BCE\n",
+      )]);
+      assert!(has(
+         &errors,
+         "composed is the period over which the book was written"
+      ));
+      assert!(warnings.is_empty(), "{warnings:?}");
+
+      let (_, warnings) = check(&[(
+         "writings/20-proverbs.yaml",
+         FileKind::Writing,
+         "book: 20\nwritten: c. 717 BCE\ncomposed: 1037-600 BCE\n",
+      )]);
+      assert!(has(
+         &warnings,
+         "composed ends (600 BCE) after the book was completed"
+      ));
+   }
+
+   #[test]
+   fn warns_when_a_writer_was_not_alive() {
+      let (errors, warnings) = writing(
+         "
+overrides:
+  - chapters: [3-9, 11-32]
+    writers: [david]
+  - chapters: 3-5
+    written: 1000 BCE
+  - chapters: 6
+    written: c. 1035 BCE
+  - chapters: 7
+    verses: 1-5
+    written: { year: 1110 BCE, qualifier: before }
+  - chapters: 90
+    written: 900 BCE
+",
+      );
+
+      assert!(errors.is_empty(), "{errors:?}");
+      // Reported once for the override, not once per chapter; `c.` years get some slack; an
+      // unnamed writer (Ps 90 here) is not checked.
+      assert_eq!(warnings.len(), 2, "{warnings:?}");
+      assert!(has(
+         &warnings,
+         "`david` died in 1037 BCE, before this was written (1000 BCE)"
+      ));
+      assert!(has(
+         &warnings,
+         "`david` was born in 1107 BCE, after this was written (1110 BCE)"
+      ));
+   }
+
+   #[test]
+   fn reports_stray_files() {
+      let mut sources = base_sources();
+      sources.push(source("peoples/kings.yaml", FileKind::Stray, ""));
+
+      let report = validate(&sources);
+      assert_eq!(report.errors.len(), 1);
+      assert!(
+         report.errors[0]
+            .to_string()
+            .starts_with("peoples/kings.yaml: does not belong here")
+      );
    }
 }

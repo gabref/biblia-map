@@ -5,9 +5,7 @@
 
 book: 53
 writers: [paul]
-place:
-  region: greece
-  name: { en: Corinth, it: Corinto }
+place: corinth
 written: c. 51 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

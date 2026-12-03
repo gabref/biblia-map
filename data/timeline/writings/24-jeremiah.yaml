@@ -66,9 +66,7 @@ overrides:
     sources: [Jer 39:1-2]
 
   - chapters: 43-44
-    place:
-      region: egypt
-      name: { en: Tahpanhes, it: Tahpanes }
+    place: tahpanhes
     written: { year: after 607 BCE }
     confidence: medium
     sources: [Jer 43:7-8, Jer 44:1]

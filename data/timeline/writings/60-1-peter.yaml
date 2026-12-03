@@ -5,9 +5,7 @@
 
 book: 60
 writers: [peter]
-place:
-  region: babylonia
-  name: { en: Babylon, it: Babilonia }
+place: babylon
 written: between 62 and 64 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

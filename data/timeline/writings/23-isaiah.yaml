@@ -5,9 +5,7 @@
 
 book: 23
 writers: [isaiah]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: after 732 BCE
 refersTo:
   - when: c. 778 BCE - after 732 BCE

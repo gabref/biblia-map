@@ -5,9 +5,7 @@
 
 book: 37
 writers: [haggai]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: 520 BCE
 refersTo:
   - when: 520 BCE

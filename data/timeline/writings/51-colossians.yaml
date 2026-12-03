@@ -5,9 +5,7 @@
 
 book: 51
 writers: [paul]
-place:
-  region: italy
-  name: { en: Rome, it: Roma }
+place: rome
 written: between 60 and 61 CE
 confidence: high
 sources: [nwtsty Table of the Books of the Bible]

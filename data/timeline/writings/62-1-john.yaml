@@ -7,6 +7,7 @@ book: 62
 writers: [apostle-john]
 place:
   region: asia-minor
+  place: ephesus
   name: { en: "Ephesus, or near", it: "Efeso, o nei pressi" }
 written: c. 98 CE
 confidence: high

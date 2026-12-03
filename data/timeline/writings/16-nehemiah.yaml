@@ -5,9 +5,7 @@
 
 book: 16
 writers: [nehemiah]
-place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+place: jerusalem
 written: after 443 BCE
 refersTo:
   - when: 456 BCE - after 443 BCE

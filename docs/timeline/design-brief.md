@@ -3,6 +3,11 @@
 For: Claude Design (mock-ups). Data model: [`data-model.md`](data-model.md). Real seed data:
 [`data/timeline/`](../../data/timeline). House style: [`../design/design-spec.md`](../design/design-spec.md).
 
+**Data to mock with:** [`demo-data.json`](demo-data.json) — one self-contained file (~140 KB) of
+*fake but plausible* data in the exact shape the page will receive; field guide in
+[`demo-data.md`](demo-data.md). Upload it to the design tool. It is demo data: never a source of
+facts.
+
 ## What the page is for
 
 One page that answers, for a student reading a chapter: **when was this written, what time is it
@@ -17,19 +22,31 @@ All lanes share one horizontal time axis, **c. 4026 BCE → c. 100 CE**.
    purpose: Psalms spans Moses → David → after the exile; Jeremiah's chapters are not in
    chronological order. Many chapters are only known as "completed by" or "somewhere between".
 2. **Referred period / events** — what time each chapter talks about: an event (the Exodus, the
-   fall of Jerusalem in 607 BCE) or a plain span. **Hover a chapter → curves light up** from its
+   fall of Jerusalem in 607 BCE), a person's life (Genesis 12–25 → Abraham), a plain span, or
+   something still future (an arrow off the right edge). **Hover a chapter → curves light up** from its
    writing point to the period(s) it refers to. Some chapters refer to nothing past (a prayer of
    David): the "event" is the writing itself, drawn as a self-anchored mark at its place. Prophecy
    points *forward* (Jer 25, written 625 BCE, → the seventy years 607–537 BCE): make forward and
    backward curves distinguishable.
 3. **People** — lifespans and periods (reigns, exile, travels) grouped by **region**, to see who
    was contemporary with whom and what happened there. People move between regions (Abraham:
-   Ur → Haran → Canaan → Egypt): a bar can change lane.
-4. **Regions** — not a lane but the grouping/filter for all three: Egypt, Sinai, Canaan/Israel
-   (› Judah, Samaria, Galilee), East of the Jordan, Aram, Mesopotamia (› Babylonia, Assyria),
-   Persia, Greco-Roman world (› Asia Minor, Greece, Italy). Each has a rough lat/lon for a future
-   mini-map.
-5. *(Later, reserve space)* **World history** — empires and secular events outside the Bible.
+   Ur → Haran → Canaan → Egypt): a bar can change lane. A period can be an **office in a group**
+   (Josiah reigned 659–629 *of* the kingdom of Judah): the kings of one kingdom can be shown as a
+   single succession row, with the prophets of the same years right under it.
+4. **Regions and places** — not a lane but the grouping/filter for all of them: Egypt, Sinai,
+   Canaan/Israel (› Judah, Samaria, Galilee), East of the Jordan, Aram, Mesopotamia (› Babylonia,
+   Assyria), Persia, Greco-Roman world (› Asia Minor, Greece, Italy). Inside a region, **places**
+   (Jerusalem, Babylon, Patmos…) are points with coordinates: labels on a bar ("at Hebron"), and
+   pins on a future mini-map.
+5. **World history** — the same axis seen from outside the Bible: **empires as bands** (Egypt,
+   Assyria, Babylon, Medo-Persia, Greece, Rome), their rulers' reigns, and secular events
+   (Carchemish, Gaugamela). Everything is dated on the one chronology so it lines up with the
+   other lanes; where secular dating differs (607 vs 587 BCE) the alternative date is shown in
+   the detail panel, never as a second mark.
+
+Behind the lanes, **era bands** (From Adam to the Flood, Patriarchs, Israel in Egypt, Exodus to
+Judges, United kingdom, Divided kingdom, Exile, Restoration, First century) name the stretches of
+the axis and are the targets of "zoom to era".
 
 Plus a **People list**: every person with name (EN/IT), dates, regions, role tags, and a tiny
 lifespan sparkline on the shared axis; sortable by date, filterable by region/tag; clicking a
@@ -47,7 +64,12 @@ person highlights them in the People lane and their writings in the Writing lane
 - **Zoom/brush** on the axis; double-click an era name to fit it (Patriarchs, Exodus–Judges,
   Kingdom, Exile, First century).
 - **Detail panel** for the focused item: dates with their labels ("4th year of Jehoiakim"),
-  confidence, sources, links to the chapter in BibliaMap and in JW Library.
+  alternative datings (with which chronology each follows), confidence, sources, the sections of
+  a chapter that differ from the rest (John 1:1-18), links to the chapter in BibliaMap and in JW
+  Library.
+- **Level of detail**: every person, event and group has an importance (major / normal / minor).
+  Zoomed out, only *major* items are labelled; events can also fold into the larger event they
+  are part of (the plagues → the Exodus).
 - Keyboard: arrow keys step chapter by chapter in canonical order, `[`/`]` step through time.
 
 ## Showing uncertainty (the data is full of it)
@@ -60,15 +82,26 @@ precision: year / decade / century); fading tail = before/after; bracket with ha
 solid bar = span; dashed outline or lower opacity = low/unverified. A legend must explain it in
 one line.
 
+Chapters add one more axis of doubt — **how the chapter got its date**: dated itself (Jer 25,
+"4th year of Jehoiakim"); only known to fall somewhere in the period the book was composed
+(an undated psalm: 1513–460 BCE); or only the book's completion year is known. These three must
+look different, or 150 psalms pile up on 460 BCE and read as facts.
+
+Curves have a **mode** when known: the text *narrates* the event, *recalls* it, or *foretells*
+it. Forward/backward is always derivable from the dates; narrates vs. recalls is worth a subtle
+difference (weight or dash), not a new colour.
+
 ## Data volumes (design for the full set, not the seed)
 
 | | Seed now | Eventually |
 | --- | --- | --- |
 | Chapters (Writing lane) | 1,189 (all books have book-level data; 186 chapters refined) | 1,189 |
 | Books | 66 | 66 |
-| People | 60 | 200–400 |
-| Events | 34 | 150–300 (+ world history) |
+| People | 60 | 200–400 (+ world rulers) |
+| Events | 35 (+ 9 era bands) | 150–300 (+ ~100 world history) |
+| Groups (kingdoms, empires, tribes) | 5 | 30–60 |
 | Regions | 17 (9 groups) | ~20 |
+| Places | 15 | 100–200 |
 | Curves per chapter | 0–3 | 0–5 |
 
 **Density is extreme and uneven.** Genesis covers ~2,400 years in 50 chapters; the 260 NT

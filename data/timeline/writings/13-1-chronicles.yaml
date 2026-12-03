@@ -6,8 +6,7 @@
 book: 13
 writers: [ezra]
 place:
-  region: judah
-  name: { en: Jerusalem, it: Gerusalemme }
+  place: jerusalem
   confidence: low
 written: c. 460 BCE
 refersTo:

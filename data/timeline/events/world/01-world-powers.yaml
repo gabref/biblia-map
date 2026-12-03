@@ -1,0 +1,20 @@
+# World history: secular events and the succession of empires (the World lane).
+# `defaults.scope: world` makes every entry here a world-history entry. Dates follow the
+# chronology of JW publications where it differs from secular dating; record the secular date
+# under `alternatives` (see fall-of-jerusalem in ../02-kingdom.yaml).
+# Typed from memory, not checked yet: everything here starts as `unverified`.
+# Schema: docs/timeline/data-model.md#events
+
+defaults:
+  confidence: unverified
+  scope: world
+
+events:
+  - id: alexander-defeats-persia
+    title: { en: Alexander defeats Persia at Gaugamela, it: Alessandro sconfigge la Persia a Gaugamela }
+    when: 331 BCE
+    region: assyria
+    groups: [medo-persian-empire]
+    refs: [Dan 8:5-7, Dan 8:20-21]
+    importance: major
+    notes: To verify against Insight “Alexander”; would close medo-persian-empire and open a Greek empire group.

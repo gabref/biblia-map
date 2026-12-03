@@ -16,7 +16,7 @@ events:
   - id: fall-of-babylon
     title: { en: Babylon falls to the Medes and Persians, it: Babilonia cade per mano di medi e persiani }
     when: 539 BCE
-    region: babylonia
+    place: babylon
     people: [cyrus, daniel]
     refs: [Dan 5:28-31, Isa 45:1]
     tags: [anchor]
@@ -32,14 +32,14 @@ events:
   - id: temple-rebuilt
     title: { en: The second temple completed, it: Completato il secondo tempio }
     when: 515 BCE
-    region: judah
+    place: jerusalem
     people: [haggai, zechariah]
     refs: [Ezra 6:14-15]
 
   - id: walls-rebuilt
     title: { en: Jerusalem’s walls rebuilt, it: Ricostruite le mura di Gerusalemme }
     when: 455 BCE
-    region: judah
+    place: jerusalem
     people: [nehemiah]
     refs: [Neh 2:1-8, Neh 6:15]
     notes: 20th year of Artaxerxes (Neh 2:1); start of the 70 weeks of Dan 9:25.

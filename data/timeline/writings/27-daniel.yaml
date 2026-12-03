@@ -5,9 +5,7 @@
 
 book: 27
 writers: [daniel]
-place:
-  region: babylonia
-  name: { en: Babylon, it: Babilonia }
+place: babylon
 written: c. 536 BCE
 refersTo:
   - when: 618 BCE - c. 536 BCE

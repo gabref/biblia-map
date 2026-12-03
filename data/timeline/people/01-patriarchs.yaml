@@ -32,9 +32,11 @@ people:
     region: canaan
     periods:
       - region: babylonia
+        place: ur
         when: { from: 2018 BCE, to: before 1943 BCE }
         label: { en: Ur of the Chaldeans, it: Ur dei caldei }
       - region: aram
+        place: haran
         when: { to: 1943 BCE }
         label: { en: Haran, it: Haran }
         confidence: low   # start of the stay in Haran is not dated
@@ -76,6 +78,7 @@ people:
       - region: canaan
         when: 1858-1781 BCE
       - region: aram
+        place: haran
         when: 1781-1761 BCE
         label: { en: Paddan-aram (Haran), it: Paddan-Aram (Haran) }
       - region: canaan

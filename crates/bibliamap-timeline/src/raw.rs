@@ -35,7 +35,9 @@ impl ScalarList {
    }
 }
 
-struct Scalar(String);
+/// One string or integer, read as a string.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Scalar(pub String);
 
 struct ScalarVisitor;
 
@@ -174,6 +176,35 @@ pub struct TextObj {
 
 pub type Text = StrOr<TextObj>;
 
+/// Which chronology a date follows. Omitted = `jw`, the chronology of NWT/JW publications.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Chronology {
+   #[default]
+   Jw,
+   /// Conventional secular dating (587 BCE for the fall of Jerusalem, Persian regnal years…).
+   Secular,
+}
+
+/// How much an entry matters at a glance: decides what stays visible when zoomed out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Importance {
+   Major,
+   #[default]
+   Normal,
+   Minor,
+}
+
+/// Bible history, or secular history shown on the World lane.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Scope {
+   #[default]
+   Bible,
+   World,
+}
+
 /// Date in object form. Exactly one of `year`, `between` or `from`/`to` is used.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -188,8 +219,14 @@ pub struct WhenObj {
    pub from: Option<Box<When>>,
    /// End of a period (an instant); omit for "unknown/open end".
    pub to: Option<Box<When>>,
-   /// "4th year of Jehoiakim", "1 month" …
+   /// "4th year of Jehoiakim", "Nisan 14" …
    pub label: Option<Text>,
+   /// Chronology this value follows (default `jw`).
+   pub chronology: Option<Chronology>,
+   /// Other datings of the same thing. The value above stays the preferred one (the one drawn);
+   /// alternatives are kept with their own `chronology`, `sources` and `notes`.
+   #[serde(default)]
+   pub alternatives: Vec<When>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,
@@ -209,6 +246,8 @@ pub struct Defaults {
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,
+   /// `world` for a file of secular history (`events/world/…`); people, events and groups only.
+   pub scope: Option<Scope>,
 }
 
 /// `regions/*.yaml`
@@ -223,15 +262,129 @@ pub struct RegionsFile {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Region {
    pub id: Spanned<String>,
+   /// Ids this entry had before a rename; kept so old links and pinned URLs still resolve.
+   #[serde(default)]
+   pub former_ids: ScalarList,
    pub name: Text,
    pub parent: Option<String>,
    pub lat: Option<f64>,
    pub lon: Option<f64>,
    #[serde(default)]
    pub aliases: ScalarList,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// `places/*.yaml`: points on the map, finer than regions.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PlacesFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   #[serde(default)]
+   pub notes: Option<String>,
+   pub places: Vec<Place>,
+}
+
+/// What a place is; only affects its icon and whether it is labelled when zoomed out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum PlaceKind {
+   /// Any settlement: city, town, village.
+   #[default]
+   City,
+   Mountain,
+   /// River, sea, lake, spring.
+   Water,
+   Island,
+   /// A building or spot: the temple, a cave, a well.
+   Site,
+   /// A district smaller than a region: Goshen, the Plains of Moab.
+   Area,
+}
+
+/// A city, mountain, river or site. It belongs to exactly one region, which decides its lane.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Place {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub name: Text,
+   #[serde(default)]
+   pub aliases: ScalarList,
+   #[serde(default)]
+   pub kind: PlaceKind,
+   pub region: String,
+   pub lat: Option<f64>,
+   pub lon: Option<f64>,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// `groups/*.yaml`: nations, kingdoms, empires, tribes, dynasties, sects.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GroupsFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   #[serde(default)]
+   pub notes: Option<String>,
+   pub groups: Vec<Group>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum GroupKind {
+   #[default]
+   Nation,
+   Kingdom,
+   Empire,
+   Tribe,
+   Dynasty,
+   /// Religious or political party: Pharisees, Sadducees.
+   Sect,
+   Congregation,
+   Other,
+}
+
+/// A collective that lasts in time: people hold offices in it (`periods[].of`), belong to it
+/// (`groups`), and events involve it. Empires on the World lane are groups with `scope: world`.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Group {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub name: Text,
+   #[serde(default)]
+   pub aliases: ScalarList,
+   #[serde(default)]
+   pub kind: GroupKind,
+   /// A larger group this one belongs to (tribe → nation, dynasty → empire).
+   pub parent: Option<String>,
+   /// When the group existed or, for an empire, dominated.
+   pub when: Option<When>,
+   #[serde(default)]
+   pub region: ScalarList,
+   /// Capital or seat.
+   #[serde(default)]
+   pub place: ScalarList,
+   #[serde(default)]
+   pub refs: ScalarList,
+   #[serde(default)]
+   pub tags: ScalarList,
+   pub scope: Option<Scope>,
+   pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,
@@ -250,9 +403,11 @@ pub struct PeopleFile {
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Person {
    pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
    pub name: Text,
    #[serde(default)]
    pub aliases: ScalarList,
@@ -267,10 +422,45 @@ pub struct Person {
    pub parents: ScalarList,
    #[serde(default)]
    pub spouses: ScalarList,
+   /// Other ties; children are derived from `parents`.
+   #[serde(default)]
+   pub relations: Vec<Relation>,
+   /// Groups the person belongs to (tribe, nation, sect). Offices go in `periods[].of`.
+   #[serde(default)]
+   pub groups: ScalarList,
    #[serde(default)]
    pub refs: ScalarList,
    #[serde(default)]
    pub tags: ScalarList,
+   pub scope: Option<Scope>,
+   pub importance: Option<Importance>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// How this person relates to `person`: read "this person is the <kind> of `person`".
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum RelationKind {
+   Sibling,
+   /// Any other kinship: nephew, cousin, in-law (say which in `label`).
+   Relative,
+   Companion,
+   Disciple,
+   /// Came after `person` in the same office.
+   Successor,
+   Servant,
+   Opponent,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Relation {
+   pub person: String,
+   pub kind: RelationKind,
+   pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,
@@ -285,19 +475,32 @@ pub enum Role {
    Reigned,
    Judged,
    Prophesied,
+   /// Held an office that is none of the others: priest, cupbearer, scribe (say which in `label`).
    Served,
    Ministered,
+   /// Ruled under a higher power: governor, satrap, procurator.
+   Governed,
+   /// Led without a throne: Moses, Joshua.
+   Led,
    Exiled,
+   Imprisoned,
    Travelled,
 }
 
-/// A stretch of a life spent in one place (or in one office).
+/// A stretch of a life spent in one place and/or in one office.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Period {
+   /// Region id(s); may be omitted when `place` is given.
+   #[serde(default)]
    pub region: ScalarList,
+   /// Place id(s): the city or site, when known.
+   #[serde(default)]
+   pub place: ScalarList,
    pub when: When,
    pub role: Option<Role>,
+   /// The group the office belongs to: `role: reigned, of: kingdom-of-judah`.
+   pub of: Option<String>,
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
@@ -316,31 +519,42 @@ pub struct EventsFile {
    pub events: Vec<Event>,
 }
 
-/// Bible events, or (later) world history.
+/// A happening, or a named era drawn as a band behind the lanes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Scope {
+pub enum EventKind {
    #[default]
-   Bible,
-   World,
+   Event,
+   /// A named stretch of the axis ("Period of the Judges"); needs a period as `when`.
+   Era,
 }
 
 #[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Event {
    pub id: Spanned<String>,
-   pub title: Text,
-   pub when: When,
    #[serde(default)]
-   pub region: ScalarList,
+   pub former_ids: ScalarList,
+   pub title: Text,
+   #[serde(default)]
+   pub kind: EventKind,
+   pub when: When,
+   /// Absent = not filled in yet (warned); `region: []` = known to be unknown.
+   pub region: Option<ScalarList>,
+   #[serde(default)]
+   pub place: ScalarList,
    #[serde(default)]
    pub people: ScalarList,
+   #[serde(default)]
+   pub groups: ScalarList,
+   /// A larger event or era this one is a step of (a plague → the ten plagues).
+   pub part_of: Option<String>,
    #[serde(default)]
    pub refs: ScalarList,
    #[serde(default)]
    pub tags: ScalarList,
-   #[serde(default)]
-   pub scope: Scope,
+   pub scope: Option<Scope>,
+   pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,
@@ -357,8 +571,12 @@ pub struct WritingFile {
    #[serde(default)]
    pub writers: Vec<Writer>,
    pub writers_label: Option<Text>,
-   pub place: Option<Place>,
+   pub place: Option<WritingPlace>,
+   /// When the writing was completed.
    pub written: Option<When>,
+   /// The period over which the book's parts were composed (Psalms: Moses to after the exile).
+   /// Chapters without their own `written` are placed "somewhere in this window".
+   pub composed: Option<When>,
    pub refers_to: Option<Vec<RefersTo>>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
@@ -368,15 +586,18 @@ pub struct WritingFile {
    pub overrides: Vec<Override>,
 }
 
-/// Chapter-level (or chapter-range) override of the book defaults.
+/// Chapter-level (or chapter-range) override of the book defaults; with `verses`, a section of
+/// one chapter.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Override {
    /// `90`, `"1-41"`, `[3, 51, "120-134"]`
    pub chapters: Spanned<ScalarList>,
+   /// `1-18` or `20`: turns the override into a *section* of the single chapter it selects.
+   pub verses: Option<Scalar>,
    pub writers: Option<Vec<Writer>>,
    pub writers_label: Option<Text>,
-   pub place: Option<Place>,
+   pub place: Option<WritingPlace>,
    pub written: Option<When>,
    pub refers_to: Option<Vec<RefersTo>>,
    pub confidence: Option<Confidence>,
@@ -390,6 +611,8 @@ pub struct Override {
 pub struct WriterObj {
    pub person: String,
    pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
    pub notes: Option<String>,
 }
 
@@ -398,23 +621,51 @@ pub type Writer = StrOr<WriterObj>;
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct PlaceObj {
+pub struct WritingPlaceObj {
+   #[serde(default)]
    pub region: ScalarList,
+   #[serde(default)]
+   pub place: ScalarList,
    pub name: Option<Text>,
    pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
    pub notes: Option<String>,
 }
 
-/// `judah`, or `{ region: [judah, egypt], name: { en: ..., it: ... }, confidence: low }`.
-pub type Place = StrOr<PlaceObj>;
+/// Where a text was written: a region or place id (`judah`, `rome`), or
+/// `{ region: [judah, egypt], place: tahpanhes, name: { en: ..., it: ... }, confidence: low }`.
+pub type WritingPlace = StrOr<WritingPlaceObj>;
+
+/// How a text relates to what it refers to. Omitted = derived from the dates (later → foretells).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Mode {
+   /// The text tells the story of it (Exodus 14 → the Exodus).
+   Narrates,
+   /// The text looks back on it (Psalm 78 → the Exodus).
+   Recalls,
+   /// The text announces it beforehand (Jeremiah 25 → the seventy years).
+   Foretells,
+}
 
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct RefersToObj {
    pub event: Option<String>,
+   /// The life of a person (narrowed by `when` if given).
+   pub person: Option<String>,
    pub when: Option<When>,
+   /// `true`: something not yet fulfilled, with no date on the axis.
+   pub future: Option<bool>,
    #[serde(default)]
    pub region: ScalarList,
+   #[serde(default)]
+   pub place: ScalarList,
+   /// The verses that make the reference, when it is only part of the chapter.
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub mode: Option<Mode>,
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
@@ -422,5 +673,6 @@ pub struct RefersToObj {
    pub notes: Option<String>,
 }
 
-/// An event id, or `{ event: ... }`, or `{ when: ..., region: ... }`.
+/// An event id, or `{ event: ... }`, `{ person: ... }`, `{ when: ..., region: ... }` or
+/// `{ future: true }`.
 pub type RefersTo = StrOr<RefersToObj>;

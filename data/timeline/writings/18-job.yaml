@@ -1,0 +1,16 @@
+# Job · Giobbe
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 18
+writers: [moses]
+place:
+  region: sinai
+  name: { en: Wilderness, it: Deserto }
+written: c. 1473 BCE
+refersTo:
+  - when: 1657-1473 BCE
+    label: { en: Over 140 years between 1657 and 1473 BCE, it: "Oltre 140 anni, fra il 1657 e il 1473 a.E.V." }
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

@@ -1,0 +1,26 @@
+# 1 Chronicles · 1 Cronache
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 13
+writers: [ezra]
+place:
+  region: judah
+  name: { en: Jerusalem, it: Gerusalemme }
+  confidence: low
+written: c. 460 BCE
+refersTo:
+  - when: c. 1077 BCE - 1037 BCE
+    region: judah
+    label: { en: "After 1 Chronicles 9:44", it: Esclusi i primi 9 capitoli }
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]
+
+overrides:
+  - chapters: 1-9
+    refersTo:
+      - when: 4026 BCE - after 537 BCE
+        label: { en: Genealogies from Adam to the return from exile, it: Genealogie da Adamo al ritorno dall’esilio }
+        confidence: medium
+    notes: The table's time covered applies only after 1 Chr 9:44.

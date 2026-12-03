@@ -1,0 +1,122 @@
+# Jesus, the apostles and the writers of the Christian Greek Scriptures.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-patriarchs.yaml.
+
+defaults:
+  confidence: medium
+
+people:
+  - id: jesus
+    name: { en: Jesus, it: Gesù }
+    born: 2 BCE
+    died: 33 CE           # Nisan 14, 33 CE
+    region: galilee
+    periods:
+      - region: judah
+        when: 2 BCE
+        label: { en: Born in Bethlehem, it: Nato a Betleem }
+      - region: egypt
+        when: c. 1 BCE
+        label: { en: Flight to Egypt, it: Fuga in Egitto }
+        confidence: low
+      - region: galilee
+        when: c. 1 BCE - 29 CE
+        label: { en: Nazareth, it: Nazaret }
+      - region: [galilee, judah, samaria]
+        when: 29-33 CE
+        role: ministered
+    refs: [Matt 1-28, Mark 1-16, Luke 1-24, John 1-21]
+    tags: [messiah]
+
+  - id: peter
+    name: { en: Peter, it: Pietro }
+    aliases: [Simon, Simone, Cephas, Cefa]
+    region: galilee
+    periods:
+      - region: galilee
+        when: 29-33 CE
+        role: ministered
+        label: { en: Follows Jesus, it: Segue Gesù }
+      - region: judah
+        when: { from: 33 CE }
+        role: served
+        label: { en: Jerusalem congregation, it: Congregazione di Gerusalemme }
+        confidence: low
+    refs: [Matt 4:18-20, Acts 2, Acts 10]
+    tags: [apostle, writer]
+
+  - id: apostle-john
+    name: { en: John (apostle), it: Giovanni (apostolo) }
+    died: c. 100 CE
+    confidence: low
+    region: asia-minor
+    periods:
+      - region: galilee
+        when: 29-33 CE
+        role: ministered
+      - region: asia-minor
+        when: c. 96 CE
+        role: exiled
+        label: { en: Patmos, it: Patmos }
+    refs: [Matt 4:21-22, Rev 1:9]
+    tags: [apostle, writer]
+
+  - id: matthew
+    name: { en: Matthew, it: Matteo }
+    aliases: [Levi]
+    region: galilee
+    refs: [Matt 9:9]
+    tags: [apostle, writer]
+
+  - id: mark
+    name: { en: Mark, it: Marco }
+    aliases: [John Mark, Giovanni Marco]
+    region: judah
+    refs: [Acts 12:12, Acts 12:25]
+    tags: [writer]
+
+  - id: luke
+    name: { en: Luke, it: Luca }
+    region: greco-roman-world
+    refs: [Col 4:14, 2 Tim 4:11]
+    tags: [physician, writer]
+
+  - id: paul
+    name: { en: Paul, it: Paolo }
+    aliases: [Saul of Tarsus, Saulo di Tarso]
+    died: c. 65 CE
+    region: greco-roman-world
+    periods:
+      - region: aram
+        when: c. 34 CE
+        label: { en: Converted on the road to Damascus, it: Convertito sulla via di Damasco }
+      - region: [asia-minor, aram]
+        when: c. 47-c. 48 CE
+        role: travelled
+        label: { en: First missionary tour, it: Primo viaggio missionario }
+      - region: [asia-minor, greece]
+        when: c. 49-c. 52 CE
+        role: travelled
+        label: { en: Second missionary tour, it: Secondo viaggio missionario }
+      - region: [asia-minor, greece]
+        when: c. 52-c. 56 CE
+        role: travelled
+        label: { en: Third missionary tour, it: Terzo viaggio missionario }
+      - region: italy
+        when: c. 59-c. 61 CE
+        role: exiled
+        label: { en: First imprisonment in Rome, it: Prima prigionia a Roma }
+    refs: [Acts 9, Acts 13-28]
+    tags: [apostle, writer]
+
+  - id: james-brother-of-jesus
+    name: { en: James (Jesus’ brother), it: Giacomo (fratello di Gesù) }
+    region: judah
+    refs: [Gal 1:19, Acts 15:13-21]
+    tags: [writer]
+
+  - id: jude-brother-of-jesus
+    name: { en: Jude (Jesus’ brother), it: Giuda (fratello di Gesù) }
+    region: canaan
+    refs: [Jude 1]
+    tags: [writer]

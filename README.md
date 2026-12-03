@@ -76,6 +76,16 @@ cd frontend
 npm run dev
 ```
 
+## Timeline Data
+
+Hand-edited YAML for the upcoming Timeline page lives in `data/timeline/` (regions, people, events, and one writing file per Bible book). Check it after every edit:
+
+```bash
+cargo timeline-check
+```
+
+The format, date conventions and workflow are in `docs/timeline/data-model.md`; the page brief is in `docs/timeline/design-brief.md`.
+
 ## Static Deployment
 
 The production container is a static Nginx frontend. Local Docker verification:

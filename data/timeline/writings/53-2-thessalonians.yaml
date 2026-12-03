@@ -1,0 +1,13 @@
+# 2 Thessalonians · 2 Tessalonicesi
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 53
+writers: [paul]
+place:
+  region: greece
+  name: { en: Corinth, it: Corinto }
+written: c. 51 CE
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

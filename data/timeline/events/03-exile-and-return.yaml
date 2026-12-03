@@ -1,0 +1,45 @@
+# Exile, return and rebuilding.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-genesis-to-judges.yaml.
+
+defaults:
+  confidence: medium
+
+events:
+  - id: babylonian-exile
+    title: { en: Seventy years of desolation, it: Settant’anni di desolazione }
+    when: 607-537 BCE
+    region: [babylonia, judah]
+    refs: [Jer 25:11-12, 2 Chr 36:20-21, Dan 9:2]
+    tags: [anchor]
+
+  - id: fall-of-babylon
+    title: { en: Babylon falls to the Medes and Persians, it: Babilonia cade per mano di medi e persiani }
+    when: 539 BCE
+    region: babylonia
+    people: [cyrus, daniel]
+    refs: [Dan 5:28-31, Isa 45:1]
+    tags: [anchor]
+
+  - id: return-from-exile
+    title: { en: The Jews return to Jerusalem, it: Gli ebrei tornano a Gerusalemme }
+    when: 537 BCE
+    region: judah
+    people: [cyrus]
+    refs: [Ezra 1:1-4, Ezra 3:1]
+    tags: [anchor]
+
+  - id: temple-rebuilt
+    title: { en: The second temple completed, it: Completato il secondo tempio }
+    when: 515 BCE
+    region: judah
+    people: [haggai, zechariah]
+    refs: [Ezra 6:14-15]
+
+  - id: walls-rebuilt
+    title: { en: Jerusalem’s walls rebuilt, it: Ricostruite le mura di Gerusalemme }
+    when: 455 BCE
+    region: judah
+    people: [nehemiah]
+    refs: [Neh 2:1-8, Neh 6:15]
+    notes: 20th year of Artaxerxes (Neh 2:1); start of the 70 weeks of Dan 9:25.

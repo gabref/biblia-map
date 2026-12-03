@@ -1,0 +1,17 @@
+# John · Giovanni
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 43
+writers: [apostle-john]
+place:
+  region: asia-minor
+  name: { en: "Ephesus, or near", it: "Efeso, o nei pressi" }
+written: c. 98 CE
+refersTo:
+  - when: 29-33 CE
+    region: canaan
+    label: { en: After the prologue, it: Escluso il prologo }
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

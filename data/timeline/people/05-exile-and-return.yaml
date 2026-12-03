@@ -1,0 +1,126 @@
+# Exile in Babylon (607 BCE) to the end of the Hebrew Scriptures (after 443 BCE).
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-patriarchs.yaml.
+
+defaults:
+  confidence: medium
+
+people:
+  - id: ezekiel
+    name: { en: Ezekiel, it: Ezechiele }
+    region: babylonia
+    periods:
+      - region: judah
+        when: { to: 617 BCE }
+      - region: babylonia
+        when: 617 BCE - c. 591 BCE
+        role: exiled
+        label: { en: Exiled with Jehoiachin; prophesies from 613, it: Esiliato con Ioiachin; profetizza dal 613 }
+    refs: [Ezek 1:1-3, 2 Ki 24:10-16]
+    tags: [prophet, priest, writer]
+
+  - id: daniel
+    name: { en: Daniel, it: Daniele }
+    died: after 536 BCE
+    confidence: low
+    region: babylonia
+    periods:
+      - region: judah
+        when: { to: 617 BCE }
+      - region: babylonia
+        when: 617 BCE - c. 536 BCE
+        role: exiled
+    refs: [Dan 1-12]
+    tags: [prophet, writer]
+
+  - id: cyrus
+    name: { en: Cyrus the Great, it: Ciro il Grande }
+    died: 530 BCE
+    confidence: low
+    region: persia
+    periods:
+      - region: [persia, babylonia]
+        when: 539-530 BCE
+        role: reigned
+        label: { en: Ruler of Babylon after its fall, it: Sovrano di Babilonia dopo la sua caduta }
+    refs: [Isa 44:28-45:1, Ezra 1:1-4, Dan 6:28]
+    tags: [king, foreign-ruler]
+
+  - id: haggai
+    name: { en: Haggai, it: Aggeo }
+    region: judah
+    periods:
+      - region: judah
+        when: 520 BCE
+        role: prophesied
+    refs: [Hag 1:1, Ezra 5:1]
+    tags: [prophet, writer]
+
+  - id: zechariah
+    name: { en: Zechariah (prophet), it: Zaccaria (profeta) }
+    region: judah
+    periods:
+      - region: judah
+        when: 520-518 BCE
+        role: prophesied
+    refs: [Zech 1:1, Ezra 5:1]
+    tags: [prophet, writer]
+
+  - id: mordecai
+    name: { en: Mordecai, it: Mardocheo }
+    region: persia
+    periods:
+      - region: persia
+        when: 493 BCE - c. 475 BCE
+        label: { en: Shushan, it: Susa }
+    refs: [Esth 2:5-7, Esth 10:3]
+    tags: [writer]
+
+  - id: esther
+    name: { en: Esther, it: Ester }
+    aliases: [Hadassah, Adassa]
+    region: persia
+    periods:
+      - region: persia
+        when: 493 BCE - c. 475 BCE
+        label: { en: Queen of Persia, it: Regina di Persia }
+    refs: [Esth 2-9]
+    tags: [queen]
+
+  - id: ezra
+    name: { en: Ezra, it: Esdra }
+    region: judah
+    periods:
+      - region: babylonia
+        when: { to: 468 BCE }
+      - region: judah
+        when: { from: 468 BCE }
+        role: served
+        label: { en: Arrives in Jerusalem in the 7th year of Artaxerxes, it: Arriva a Gerusalemme nel 7° anno di Artaserse }
+    refs: [Ezra 7-10, Neh 8]
+    tags: [priest, copyist, writer]
+
+  - id: nehemiah
+    name: { en: Nehemiah, it: Neemia }
+    region: judah
+    periods:
+      - region: persia
+        when: { to: 455 BCE }
+        role: served
+        label: { en: Cupbearer at Shushan, it: Coppiere a Susa }
+      - region: judah
+        when: 455-443 BCE
+        role: served
+        label: { en: Governor in Jerusalem, it: Governatore a Gerusalemme }
+      - region: judah
+        when: after 443 BCE
+        role: served
+        label: { en: Second stay in Jerusalem, it: Secondo soggiorno a Gerusalemme }
+    refs: [Neh 1-13]
+    tags: [governor, writer]
+
+  - id: malachi
+    name: { en: Malachi, it: Malachia }
+    region: judah
+    refs: [Mal 1:1]
+    tags: [prophet, writer]

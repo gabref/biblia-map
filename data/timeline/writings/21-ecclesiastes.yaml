@@ -1,0 +1,13 @@
+# Ecclesiastes · Ecclesiaste
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 21
+writers: [solomon]
+place:
+  region: judah
+  name: { en: Jerusalem, it: Gerusalemme }
+written: before 1000 BCE
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

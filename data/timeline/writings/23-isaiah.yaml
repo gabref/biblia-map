@@ -1,0 +1,16 @@
+# Isaiah · Isaia
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 23
+writers: [isaiah]
+place:
+  region: judah
+  name: { en: Jerusalem, it: Gerusalemme }
+written: after 732 BCE
+refersTo:
+  - when: c. 778 BCE - after 732 BCE
+    region: judah
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

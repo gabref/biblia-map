@@ -1,0 +1,16 @@
+# Daniel · Daniele
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 27
+writers: [daniel]
+place:
+  region: babylonia
+  name: { en: Babylon, it: Babilonia }
+written: c. 536 BCE
+refersTo:
+  - when: 618 BCE - c. 536 BCE
+    region: babylonia
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

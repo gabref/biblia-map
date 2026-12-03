@@ -1,0 +1,32 @@
+# Proverbs · Proverbi
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 20
+writers: [solomon, agur, lemuel]
+place:
+  region: judah
+  name: { en: Jerusalem, it: Gerusalemme }
+written: c. 717 BCE
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]
+
+overrides:
+  - chapters: 1-24
+    writers: [solomon]
+    written: { between: [1037 BCE, 998 BCE], label: { en: During Solomon’s reign, it: Durante il regno di Salomone } }
+    confidence: medium
+  - chapters: 25-29
+    writers: [solomon]
+    confidence: high
+    sources: [Prov 25:1]
+    notes: Solomon's proverbs copied by the men of Hezekiah; the book's c. 717 BCE completion matches this.
+  - chapters: 30
+    writers: [agur]
+    confidence: high
+    sources: [Prov 30:1]
+  - chapters: 31
+    writers: [lemuel]
+    confidence: high
+    sources: [Prov 31:1]

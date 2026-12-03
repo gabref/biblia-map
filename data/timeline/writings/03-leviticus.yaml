@@ -1,0 +1,17 @@
+# Leviticus · Levitico
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 3
+writers: [moses]
+place:
+  region: sinai
+  name: { en: Wilderness, it: Deserto }
+written: 1512 BCE
+refersTo:
+  - when: 1512 BCE
+    region: sinai
+    label: { en: 1 month, it: 1 mese }
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

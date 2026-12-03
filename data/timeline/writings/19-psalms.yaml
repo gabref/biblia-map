@@ -1,0 +1,113 @@
+# Psalms · Salmi
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 19
+writers: []
+writersLabel: { en: David and others, it: Davide e altri }
+written: c. 460 BCE
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]
+
+overrides:
+  # Superscriptions naming David as writer (73 psalms). Date only bounded by his lifetime.
+  - chapters: [3-9, 11-32, 34-41, 51-65, 68-70, 86, 101, 103, 108-110, 122, 124, 131, 133, 138-145]
+    writers: [david]
+    written:
+      between: [1107 BCE, 1037 BCE]
+      label: { en: During David’s lifetime, it: Durante la vita di Davide }
+      confidence: low
+    confidence: high
+    sources: [Psalm superscriptions (nwtsty)]
+
+  - chapters: 3
+    written:
+      between: [1070 BCE, 1037 BCE]
+      label: { en: While fleeing from Absalom, it: Mentre fuggiva da Absalom }
+      confidence: medium
+    refersTo: []
+    sources: [Ps 3 superscription, 2 Sam 15:13-17]
+    notes: Composed during the events it describes, so the writing is itself the event.
+
+  - chapters: 18
+    refersTo:
+      - when: { to: 1078 BCE }
+        region: judah
+        label: { en: Rescue from Saul and other enemies, it: Liberazione da Saul e da altri nemici }
+        confidence: low
+    sources: [Ps 18 superscription, 2 Sam 22:1]
+
+  - chapters: 51
+    written:
+      between: [1070 BCE, 1037 BCE]
+      label: { en: After Nathan’s rebuke over Bath-sheba, it: Dopo il rimprovero di Natan per Betsabea }
+      confidence: medium
+    refersTo: []
+    sources: [Ps 51 superscription, 2 Sam 12:1-13]
+
+  - chapters: 86
+    refersTo: []
+    sources: [Ps 86 superscription]
+    notes: A prayer — no past event; anchored to its own writing.
+
+  # Asaph, or Levite singers of his family; 74 and 79 describe the temple in ruins.
+  - chapters: [50, 73-83]
+    writers: [{ person: asaph, confidence: medium }]
+    writersLabel: { en: Asaph (or his descendants), it: Asaf (o i suoi discendenti) }
+    sources: [Psalm superscriptions (nwtsty)]
+  - chapters: [74, 79]
+    refersTo: [fall-of-jerusalem]
+    confidence: medium
+    sources: [Ps 74:3-7, Ps 79:1]
+
+  - chapters: [42, 44-49, 84-85, 87-88]
+    writers: []
+    writersLabel: { en: The sons of Korah, it: I figli di Cora }
+    sources: [Psalm superscriptions (nwtsty)]
+  - chapters: 88
+    writers: [heman]
+    writersLabel: { en: Heman (sons of Korah), it: Eman (figli di Cora) }
+    sources: [Ps 88 superscription]
+
+  - chapters: 89
+    writers: [ethan]
+    sources: [Ps 89 superscription]
+
+  - chapters: 90
+    writers: [moses]
+    written:
+      between: [1513 BCE, 1473 BCE]
+      label: { en: In the wilderness, it: Nel deserto }
+      confidence: medium
+    place: sinai
+    refersTo: [wilderness-wandering]
+    confidence: high
+    sources: [Ps 90 superscription]
+
+  - chapters: 72
+    writers: [{ person: david, confidence: medium }]
+    refersTo:
+      - when: 1037-998 BCE
+        region: judah
+        label: { en: Solomon’s reign, it: Il regno di Salomone }
+    confidence: medium
+    sources: [Ps 72 superscription, Ps 72:20]
+    notes: Superscription "Regarding Solomon"; 72:20 closes the prayers of David.
+
+  - chapters: 127
+    writers: [solomon]
+    written:
+      between: [1037 BCE, 998 BCE]
+      label: { en: During Solomon’s reign, it: Durante il regno di Salomone }
+      confidence: medium
+    confidence: high
+    sources: [Ps 127 superscription]
+
+  - chapters: 137
+    writers: []
+    writersLabel: { en: Unnamed psalmist, it: Salmista anonimo }
+    written: { year: after 537 BCE, confidence: low }
+    refersTo: [babylonian-exile]
+    confidence: medium
+    sources: [Ps 137:1]

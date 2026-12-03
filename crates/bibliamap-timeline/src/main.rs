@@ -1,0 +1,68 @@
+//! `bibliamap-timeline check [DIR]`: validates the Timeline YAML files.
+
+use std::{path::PathBuf, process::ExitCode};
+
+use anyhow::Result;
+use bibliamap_timeline::{load_dir, validate};
+use clap::{Parser, Subcommand};
+
+#[derive(Debug, Parser)]
+#[command(author, version, about)]
+struct Args {
+   #[command(subcommand)]
+   command: Command,
+}
+
+#[derive(Debug, Subcommand)]
+enum Command {
+   /// Validate schema, ids, references, chapters and dates.
+   Check {
+      /// Timeline data directory.
+      #[arg(default_value = "data/timeline")]
+      dir: PathBuf,
+
+      /// Fail on warnings too (missing Italian text, people without dates, missing books…).
+      #[arg(long, default_value_t = false)]
+      strict: bool,
+   },
+}
+
+fn main() -> Result<ExitCode> {
+   let Command::Check { dir, strict } = Args::parse().command;
+   let sources = load_dir(&dir)?;
+
+   if sources.is_empty() {
+      eprintln!("no YAML files found under {}", dir.display());
+      return Ok(ExitCode::FAILURE);
+   }
+
+   let report = validate(&sources);
+
+   for warning in &report.warnings {
+      eprintln!("warning: {warning}");
+   }
+
+   for error in &report.errors {
+      eprintln!("error: {error}");
+   }
+
+   let stats = &report.stats;
+   println!(
+      "{} files: {} regions, {} people, {} events, {} books ({} overrides covering {} chapters); {} errors, {} warnings",
+      sources.len(),
+      stats.regions,
+      stats.people,
+      stats.events,
+      stats.books,
+      stats.overrides,
+      stats.overridden_chapters,
+      report.errors.len(),
+      report.warnings.len()
+   );
+
+   Ok(if report.is_ok(strict) {
+      ExitCode::SUCCESS
+   } else {
+      ExitCode::FAILURE
+   })
+}

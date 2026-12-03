@@ -1,0 +1,14 @@
+[package]
+name = "bibliamap-timeline"
+description = "Schema, parser and validator for the hand-edited Timeline data in data/timeline."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bibliamap-core = { path = "../bibliamap-core" }
+clap.workspace = true
+serde.workspace = true
+serde-saphyr.workspace = true

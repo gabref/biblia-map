@@ -1,0 +1,79 @@
+# From Moses to Samuel.
+# Seed entries typed from general knowledge of the chronology in JW publications; not yet
+# checked against Insight. See the header of 01-patriarchs.yaml.
+
+defaults:
+  confidence: medium
+
+people:
+  - id: moses
+    name: { en: Moses, it: Mosè }
+    born: 1593 BCE
+    died: 1473 BCE        # 120 years (Deut 34:7)
+    region: sinai
+    periods:
+      - region: egypt
+        when: 1593-1553 BCE
+      - region: midian
+        when: 1553-1513 BCE
+        label: { en: Fled to Midian at 40, it: Fugge in Madian a 40 anni }
+      - region: [sinai, transjordan]
+        when: 1513-1473 BCE
+        role: prophesied
+        label: { en: Leads Israel in the wilderness, it: Guida Israele nel deserto }
+    refs: [Ex 2, Acts 7:20-36, Deut 34]
+    tags: [prophet, writer]
+
+  - id: joshua
+    name: { en: Joshua, it: Giosuè }
+    born: c. 1560 BCE     # derived: died at 110 (Josh 24:29)
+    died: c. 1450 BCE
+    region: canaan
+    periods:
+      - region: egypt
+        when: { to: 1513 BCE }
+      - region: [sinai, transjordan]
+        when: 1513-1473 BCE
+      - region: canaan
+        when: 1473 BCE - c. 1450 BCE
+        role: served
+        label: { en: Leads the conquest of Canaan, it: Guida la conquista di Canaan }
+    refs: [Ex 17:9-14, Josh 1-24]
+    tags: [leader, writer]
+
+  - id: deborah
+    name: { en: Deborah, it: Debora }
+    region: canaan
+    periods:
+      - region: canaan
+        when: { between: [1450 BCE, 1117 BCE] }
+        role: judged
+        confidence: low
+        notes: Exact years are not established; somewhere in the period of the Judges.
+    refs: [Judg 4-5]
+    tags: [judge, prophetess]
+
+  - id: gideon
+    name: { en: Gideon, it: Gedeone }
+    region: canaan
+    periods:
+      - region: canaan
+        when: { between: [1450 BCE, 1117 BCE] }
+        role: judged
+        confidence: low
+        notes: Exact years are not established; somewhere in the period of the Judges.
+    refs: [Judg 6-8]
+    tags: [judge]
+
+  - id: samuel
+    name: { en: Samuel, it: Samuele }
+    born: c. 1180 BCE
+    died: before 1078 BCE  # dies before Saul (1 Sam 25:1)
+    confidence: low
+    region: canaan
+    periods:
+      - region: canaan
+        when: c. 1180 BCE - before 1078 BCE
+        role: prophesied
+    refs: [1 Sam 1-25]
+    tags: [judge, prophet, writer]

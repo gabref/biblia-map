@@ -1,0 +1,17 @@
+# Deuteronomy · Deuteronomio
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 5
+writers: [moses]
+place:
+  region: transjordan
+  name: { en: Plains of Moab, it: Pianure di Moab }
+written: 1473 BCE
+refersTo:
+  - when: 1473 BCE
+    region: transjordan
+    label: { en: 2 months, it: 2 mesi }
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

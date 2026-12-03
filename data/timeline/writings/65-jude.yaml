@@ -1,0 +1,14 @@
+# Jude · Giuda
+# Book-level values: nwtsty "Table of the Books of the Bible" (writing completed →
+# `written`, time covered → `refersTo`). Overrides below are chapter-level refinements.
+# Schema: docs/timeline/data-model.md#writings
+
+book: 65
+writers: [jude-brother-of-jesus]
+place:
+  region: canaan
+  name: { en: Israel, it: Israele }
+  confidence: low
+written: c. 65 CE
+confidence: high
+sources: [nwtsty Table of the Books of the Bible]

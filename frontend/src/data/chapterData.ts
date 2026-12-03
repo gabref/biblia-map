@@ -570,6 +570,8 @@ export interface ChapterData {
    features: OptionalFeatures;
    /** BCP 47 code for the dataset's language (`lang` on scripture), when known. */
    lang?: string;
+   /** Publication symbol (e.g. `nwtsty`), for jw.org finder links. */
+   publicationSymbol?: string;
    /** True when the dataset has study-note references (the kind filter can offer them). */
    hasStudyNoteRefs: boolean;
    /** Precomputed degree (E-G), `null` when absent. */
@@ -647,6 +649,7 @@ export async function loadChapterData(datasetId: string, bookNumber: number, cha
       books,
       chapterNumber,
       lang: languageCode(manifest.language),
+      publicationSymbol: manifest.publicationSymbol,
       hasStudyNoteRefs: manifest.availableEdgeKinds.includes('study_note_reference'),
       verses: buildChapterVerses(chapterVerseRefs(verseIndex, bookNumber, chapterNumber), text, source, target),
       verseIndex,

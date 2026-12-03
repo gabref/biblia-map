@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { bibleKey, jwFinderHref } from './externalLinks';
+import { bibleKey, jwFinderChapterHref, jwFinderDocHref, jwFinderHref } from './externalLinks';
 
 describe('jwFinderHref', () => {
    it('builds a jw.org finder link in the dataset language', () => {
@@ -32,5 +32,18 @@ describe('jwFinderHref', () => {
    it('rejects ids outside the canon', () => {
       expect(jwFinderHref(0, { lang: 'en', publicationSymbol: 'nwt' })).toBeNull();
       expect(jwFinderHref(67_001_001, { lang: 'en', publicationSymbol: 'nwt' })).toBeNull();
+   });
+
+   it('links a whole chapter with the verse-0 range', () => {
+      expect(jwFinderChapterHref(19, 23, { lang: 'it', publicationSymbol: 'nwtsty' })).toBe(
+         'https://www.jw.org/finder?wtlocale=I&prefer=lang&bible=19023000-19023999&pub=nwtsty',
+      );
+      expect(jwFinderChapterHref(67, 1, { lang: 'en', publicationSymbol: 'nwt' })).toBeNull();
+   });
+
+   it('links a MEPS document, optionally at a paragraph', () => {
+      expect(jwFinderDocHref(1_001_070_669, 'it', 7)).toBe('https://www.jw.org/finder?wtlocale=I&prefer=lang&docid=1001070669&par=7');
+      expect(jwFinderDocHref(1_001_070_047, 'en')).toBe('https://www.jw.org/finder?wtlocale=E&prefer=lang&docid=1001070047');
+      expect(jwFinderDocHref(undefined, 'en')).toBeNull();
    });
 });

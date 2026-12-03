@@ -1,4 +1,4 @@
-import { Flame, RotateCcw } from 'lucide-react';
+import { ExternalLink, Flame, RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import {
@@ -23,6 +23,7 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
+import { jwFinderChapterHref } from '../../routing/externalLinks';
 import { DEFAULT_VERSE, chapterHref, navigate, useRoute, type RouteParams } from '../../routing/routes';
 import { recordVisit, useBookmarks, verseKey } from '../../study/store';
 import type { DirectionMode, EdgeKindFilter } from '../../types/generated';
@@ -277,6 +278,10 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
       />
    ) : null;
 
+   const jwChapterHref = data
+      ? jwFinderChapterHref(bookNumber, chapterNumber, { lang: data.lang, publicationSymbol: data.publicationSymbol })
+      : null;
+
    return (
       <div className="page-stack read-page">
          <header className="read-header">
@@ -287,6 +292,18 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
                   <p className="t-caption read-header__meta">
                      {t('read.chapter.meta', { verses: data.verses.length, count: totalCount })}
                   </p>
+               ) : null}
+               {jwChapterHref ? (
+                  <a
+                     className="ui-button ui-button--ghost ui-button--sm read-header__jw"
+                     href={jwChapterHref}
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     title={t('read.jw.hint', { chapter: title })}
+                  >
+                     <ExternalLink size={15} aria-hidden="true" />
+                     <span className="ui-button__label">{t('read.jw.chapter')}</span>
+                  </a>
                ) : null}
             </div>
             <ChapterNav books={data?.books ?? []} bookNumber={bookNumber} chapterNumber={chapterNumber} params={params} />

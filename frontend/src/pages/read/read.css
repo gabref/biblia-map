@@ -45,6 +45,14 @@
       font-variant-numeric: tabular-nums;
    }
 
+   .read-header__jw {
+      align-self: flex-start;
+      justify-self: start;
+      width: fit-content;
+      margin-top: var(--space-2);
+      margin-left: calc(-1 * var(--space-2));
+   }
+
    .read-nav {
       display: flex;
       align-items: center;

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Network } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Network } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import { VerseLink } from '../../components/VerseLink';
@@ -7,6 +7,8 @@ import { loadBookMatrix, loadBooks, loadManifest } from '../../data/generated';
 import { bookTotals, partnerBooks, type PartnerBook } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { useT } from '../../i18n';
+import { datasetLang } from '../../routing/datasets';
+import { jwFinderDocHref } from '../../routing/externalLinks';
 import { bookHref, bookSlug, navigate, useRoute, type RouteParams } from '../../routing/routes';
 import type { Book, BookMatrix, EdgeKindFilter } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
@@ -94,6 +96,14 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
    const section = canonSection(bookNumber);
    const previous = books[bookNumber - 2];
    const next = books[bookNumber];
+   const lang = datasetLang(data.manifest);
+   const jwDocs = ([
+      [ 'insights.book.jw.intro', book.introDocId ],
+      [ 'insights.book.jw.overview', book.overviewDocId ],
+      [ 'insights.book.jw.outline', book.outlineDocId ],
+   ] as const)
+      .map(([ labelKey, docId ]) => ({ labelKey, href: jwFinderDocHref(docId, lang) }))
+      .filter((doc): doc is { labelKey: typeof doc.labelKey; href: string } => doc.href !== null);
    const kindParams = (value: EdgeKindFilter): RouteParams => (value === 'combined' ? carry : { ...carry, kind: value });
    const kindTabs: TabItem<EdgeKindFilter>[] = [
       { value: 'combined', label: t('insights.kind.combined') },
@@ -145,6 +155,19 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                      <Network size={14} aria-hidden="true" />
                      {t('insights.book.graph')}
                   </RouteLink>
+                  {jwDocs.map((doc) => (
+                     <a
+                        key={doc.labelKey}
+                        className="ins-more"
+                        href={doc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={t('insights.book.jw.hint')}
+                     >
+                        <ExternalLink size={14} aria-hidden="true" />
+                        {t(doc.labelKey)}
+                     </a>
+                  ))}
                   {previous ? (
                      <BookLink book={previous} params={kindParams(kind)} className="ins-more">
                         <ArrowLeft size={14} aria-hidden="true" />

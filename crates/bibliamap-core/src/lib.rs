@@ -37,6 +37,15 @@ pub struct BookExport {
    pub slug: String,
    pub testament: Testament,
    pub chapters: u16,
+   /// MEPS document id of the book's introduction (Study Edition only), for jw.org finder `docid=` links.
+   #[serde(default, skip_serializing_if = "Option::is_none")]
+   pub intro_doc_id: Option<i64>,
+   /// MEPS document id of the book's outline.
+   #[serde(default, skip_serializing_if = "Option::is_none")]
+   pub outline_doc_id: Option<i64>,
+   /// MEPS document id of the book's overview.
+   #[serde(default, skip_serializing_if = "Option::is_none")]
+   pub overview_doc_id: Option<i64>,
 }
 
 /// Canonical verse metadata used by generated files.
@@ -735,6 +744,9 @@ pub fn exported_books() -> Vec<BookExport> {
          slug: book.slug.to_string(),
          testament: book.testament,
          chapters: book.chapters,
+         intro_doc_id: None,
+         outline_doc_id: None,
+         overview_doc_id: None,
       })
       .collect()
 }

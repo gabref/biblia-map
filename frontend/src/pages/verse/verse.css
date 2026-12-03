@@ -1050,6 +1050,24 @@
    line-height: var(--leading-normal);
 }
 
+.vs-detail__full-note {
+   display: flex;
+   align-items: center;
+   gap: var(--space-1);
+   width: fit-content;
+   min-height: 24px;
+   margin-top: var(--space-2);
+   color: var(--accent);
+   font-size: var(--text-xs);
+   font-weight: 600;
+   white-space: normal;
+   text-decoration: none;
+}
+
+.vs-detail__full-note:hover {
+   text-decoration: underline;
+}
+
 .vs-detail__lemma {
    color: var(--ink);
    font-weight: 650;

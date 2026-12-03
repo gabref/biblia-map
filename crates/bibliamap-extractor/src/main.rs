@@ -416,10 +416,19 @@ fn load_books(connection: &Connection) -> Result<Vec<BookExport>> {
       SELECT
          b.BibleBookId,
          COALESCE(NULLIF(d.Title, ''), NULLIF(d.TocTitle, ''), NULLIF(b.ChapterDisplayTitle, ''), NULLIF(b.BookDisplayTitle, '')) AS Name,
-         COALESCE(NULLIF(d.TocTitle, ''), NULLIF(d.Title, ''), NULLIF(b.ChapterDisplayTitle, ''), NULLIF(b.BookDisplayTitle, '')) AS ShortName
+         COALESCE(NULLIF(d.TocTitle, ''), NULLIF(d.Title, ''), NULLIF(b.ChapterDisplayTitle, ''), NULLIF(b.BookDisplayTitle, '')) AS ShortName,
+         intro.MepsDocumentId,
+         outline.MepsDocumentId,
+         overview.MepsDocumentId
       FROM BibleBook b
       LEFT JOIN Document d
          ON d.DocumentId = b.BookDocumentId
+      LEFT JOIN Document intro
+         ON intro.DocumentId = b.IntroDocumentId
+      LEFT JOIN Document outline
+         ON outline.DocumentId = b.OutlineDocumentId
+      LEFT JOIN Document overview
+         ON overview.DocumentId = b.OverviewDocumentId
       ORDER BY b.BibleBookId
       "#,
    )?;
@@ -428,12 +437,15 @@ fn load_books(connection: &Connection) -> Result<Vec<BookExport>> {
          row.get::<_, i32>(0)?,
          row.get::<_, Option<String>>(1)?,
          row.get::<_, Option<String>>(2)?,
+         row.get::<_, Option<i64>>(3)?,
+         row.get::<_, Option<i64>>(4)?,
+         row.get::<_, Option<i64>>(5)?,
       ))
    })?;
    let mut books = exported_books();
 
    for row in rows {
-      let (book_number, name, short_name) = row?;
+      let (book_number, name, short_name, intro_doc_id, outline_doc_id, overview_doc_id) = row?;
       let Ok(book_number) = u8::try_from(book_number) else {
          continue;
       };
@@ -449,6 +461,9 @@ fn load_books(connection: &Connection) -> Result<Vec<BookExport>> {
          slug: fallback.slug.to_string(),
          testament: fallback.testament,
          chapters: fallback.chapters,
+         intro_doc_id,
+         outline_doc_id,
+         overview_doc_id,
       };
    }
 

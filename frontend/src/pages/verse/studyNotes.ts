@@ -16,6 +16,9 @@ export interface NoteSegment {
 
 export interface NoteExcerpt {
    commentaryId: number;
+   /** Where the full note lives (jw.org finder `docid`/`par`), when the dataset knows. */
+   docId?: number;
+   docPar?: number;
    /** Bold lead-in phrase of the note ("loved"), when it has one. */
    lemma: string | null;
    segments: NoteSegment[];
@@ -163,6 +166,7 @@ export function studyNoteExcerpt(book: StudyNotesBook | null | undefined, edge: 
 
    return {
       commentaryId: note.commentaryId,
+      ...(note.docId !== undefined ? { docId: note.docId, docPar: paragraph.pid ?? note.docPar } : {}),
       lemma: paragraph.lemma?.trim() || null,
       segments: segments.filter((segment) => segment.text !== ''),
       clippedStart: start > 0,

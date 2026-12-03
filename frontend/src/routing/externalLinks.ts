@@ -24,6 +24,20 @@ export interface JwFinderOptions {
    publicationSymbol: string | undefined;
 }
 
+function wtlocaleOf(lang: string | undefined): string {
+   return WT_LOCALES[lang ?? ''] ?? 'E';
+}
+
+function finder(entries: Array<[string, string]>, publicationSymbol?: string): string {
+   const query = new URLSearchParams(entries);
+
+   if (publicationSymbol) {
+      query.set('pub', publicationSymbol.toLowerCase());
+   }
+
+   return `${FINDER_BASE}?${query.toString()}`;
+}
+
 function isVerseId(id: number): boolean {
    return Number.isInteger(id) && id >= 1_001_000 && id <= 66_999_999;
 }
@@ -42,15 +56,39 @@ export function jwFinderHref(canonicalVerseId: number, options: JwFinderOptions,
       return null;
    }
 
-   const wtlocale = WT_LOCALES[options.lang ?? ''] ?? 'E';
+   const wtlocale = wtlocaleOf(options.lang);
    const range = endVerseId !== undefined && isVerseId(endVerseId) && endVerseId > canonicalVerseId
       ? `${bibleKey(canonicalVerseId)}-${bibleKey(endVerseId)}`
       : bibleKey(canonicalVerseId);
-   const query = new URLSearchParams({ wtlocale, prefer: 'lang', bible: range });
+   return finder([ [ 'wtlocale', wtlocale ], [ 'prefer', 'lang' ], [ 'bible', range ] ], options.publicationSymbol);
+}
 
-   if (options.publicationSymbol) {
-      query.set('pub', options.publicationSymbol.toLowerCase());
+/** A whole chapter: `bible=BBCCC000-BBCCC999` (verse 0 keeps Psalm superscriptions). */
+export function jwFinderChapterHref(bookNumber: number, chapterNumber: number, options: JwFinderOptions): string | null {
+   if (!Number.isInteger(bookNumber) || bookNumber < 1 || bookNumber > 66 || !Number.isInteger(chapterNumber) || chapterNumber < 1 || chapterNumber > 999) {
+      return null;
    }
 
-   return `${FINDER_BASE}?${query.toString()}`;
+   const base = bookNumber * 1_000_000 + chapterNumber * 1_000;
+   const range = `${bibleKey(base)}-${bibleKey(base + 999)}`;
+
+   return finder([ [ 'wtlocale', wtlocaleOf(options.lang) ], [ 'prefer', 'lang' ], [ 'bible', range ] ], options.publicationSymbol);
+}
+
+/**
+ * A MEPS document (a book introduction, outline, overview or a study note), optionally at a
+ * paragraph: `docid=1001070669&par=7`. Only the id travels; the text stays on jw.org.
+ */
+export function jwFinderDocHref(docId: number | undefined, lang: string | undefined, paragraph?: number): string | null {
+   if (docId === undefined || !Number.isInteger(docId) || docId <= 0) {
+      return null;
+   }
+
+   const entries: Array<[string, string]> = [ [ 'wtlocale', wtlocaleOf(lang) ], [ 'prefer', 'lang' ], [ 'docid', String(docId) ] ];
+
+   if (paragraph !== undefined && Number.isInteger(paragraph) && paragraph > 0) {
+      entries.push([ 'par', String(paragraph) ]);
+   }
+
+   return finder(entries);
 }

@@ -38,6 +38,11 @@ pub struct NoteParagraph {
 pub struct StudyNote {
    /// Matches `commentaryId` on `study_note_reference` edges.
    pub commentary_id: i32,
+   /// MEPS document holding this note and the note's first paragraph: jw.org finder `docid=…&par=…`.
+   #[serde(skip_serializing_if = "Option::is_none")]
+   pub doc_id: Option<i64>,
+   #[serde(skip_serializing_if = "Option::is_none")]
+   pub doc_par: Option<i32>,
    pub heading: String,
    pub paragraphs: Vec<NoteParagraph>,
 }
@@ -84,7 +89,8 @@ pub fn extract_study_notes(
    let canonical = canonical_index(verse_map);
    let mut statement = connection.prepare(
       r#"
-      SELECT vcm.BibleVerseId, vc.VerseCommentaryId, vc.Label, vc.Content
+      SELECT vcm.BibleVerseId, vc.VerseCommentaryId, vc.Label, vc.Content,
+         vc.CommentaryMepsDocumentId, vc.BeginParagraphOrdinal
       FROM VerseCommentary vc
       JOIN VerseCommentaryMap vcm
          ON vcm.VerseCommentaryId = vc.VerseCommentaryId
@@ -99,6 +105,8 @@ pub fn extract_study_notes(
       let commentary_id: i32 = row.get(1)?;
       let label: Option<String> = row.get(2)?;
       let content: Vec<u8> = row.get(3)?;
+      let doc_id: Option<i64> = row.get(4)?;
+      let doc_par: Option<i32> = row.get(5)?;
       let Some(verse) = verse_map.get(&verse_id) else {
          continue;
       };
@@ -126,6 +134,8 @@ pub fn extract_study_notes(
          .or_default()
          .push(StudyNote {
             commentary_id,
+            doc_id,
+            doc_par,
             heading,
             paragraphs,
          });

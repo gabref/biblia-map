@@ -18,6 +18,10 @@ test.describe('read mode', () => {
       await gotoReady(page, '/read/john/3#v16');
       await expect(page.locator('main h1')).toHaveText('John 3');
       await expect(verseButton(page, 16)).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('.read-header a[href^="https://www.jw.org/finder"]')).toHaveAttribute(
+         'href',
+         /bible=43003000-43003999/,
+      );
 
       if (mobile) {
          // The sheet opens on tap; a deep link only marks the verse.

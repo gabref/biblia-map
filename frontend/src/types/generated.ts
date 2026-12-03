@@ -33,6 +33,10 @@ export interface Book {
    slug: string;
    testament: Testament;
    chapters: number;
+   /** MEPS document ids (Study Edition), for jw.org finder `docid=` links. */
+   introDocId?: number;
+   outlineDocId?: number;
+   overviewDocId?: number;
 }
 
 export interface ChapterVerse {
@@ -268,6 +272,9 @@ export interface NoteParagraph {
 export interface StudyNote {
    /** Matches `commentaryId` on study_note_reference edges. */
    commentaryId: number;
+   /** MEPS document holding the note and its first paragraph, for jw.org finder `docid=…&par=…`. */
+   docId?: number;
+   docPar?: number;
    heading: string;
    paragraphs: NoteParagraph[];
 }

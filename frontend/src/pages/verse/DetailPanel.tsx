@@ -6,6 +6,7 @@ import { VerseLink } from '../../components/VerseLink';
 import { Button, Chip, Skeleton } from '../../components/ui';
 import { formatPassageLabel, type NeighborEdge, type NeighborNode } from '../../graph/neighborhood';
 import { useT } from '../../i18n';
+import { jwFinderDocHref } from '../../routing/externalLinks';
 import { verseKey } from '../../study/store';
 import type { RouteParams } from '../../routing/routes';
 import type { Book, StudyNotesBook, VerseRef } from '../../types/generated';
@@ -185,6 +186,17 @@ export function DetailPanel({ node, label, context }: DetailPanelProps): React.R
                               );
                            })}
                            {line.note.clippedEnd ? ' …' : null}
+                           {line.note.docId !== undefined ? (
+                              <a
+                                 className="vs-detail__full-note"
+                                 href={jwFinderDocHref(line.note.docId, context.lang, line.note.docPar) ?? undefined}
+                                 target="_blank"
+                                 rel="noopener noreferrer"
+                              >
+                                 <ExternalLink size={12} aria-hidden="true" />
+                                 {t('verse.detail.fullNote')}
+                              </a>
+                           ) : null}
                         </blockquote>
                      ) : null}
                   </li>

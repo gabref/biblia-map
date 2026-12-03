@@ -72,6 +72,7 @@ test.describe('insights', () => {
 
    test('/book/psalms renders the book profile', async ({ page }) => {
       await gotoReady(page, '/book/psalms');
+      await expect(page.locator('.ins-book-nav a[href*="jw.org/finder"][href*="docid="]').first()).toBeVisible();
       await expect(page.locator('main h1')).toHaveText('Psalms');
       await expect(page.getByRole('link', { name: 'Read Psalms' })).toHaveAttribute('href', /^\/read\/psalms\/1/);
       await expect(page.getByRole('region', { name: 'Books Psalms cites' })).toBeVisible();

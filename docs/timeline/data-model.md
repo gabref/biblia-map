@@ -237,11 +237,11 @@ error that names the new id, and the compile step exports them so pinned URLs ke
 
 ### Text in three languages
 
-Use English (`en`) and Italian (`it`) for names and labels, including `title` and `writersLabel`.
-Portuguese (`pt`) is optional. For example, `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
-Follow the New World Translation spelling in each language. A plain string supplies the English
-text. The validator warns when either English or Italian is missing and reports an error when
-both are missing. A supplied translation containing only whitespace counts as empty.
+English (`en`) is the base for every text field, including `name`, `title`, `label`,
+`writersLabel` and `summary`. Missing or blank English is an error. A plain string supplies
+the English text. With English present, missing or blank Italian (`it`) gives a warning.
+Portuguese (`pt`) is optional and gives a warning if supplied blank. Follow the New World
+Translation spelling for names, e.g. `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
@@ -319,8 +319,9 @@ A territory takes its group's colour. Events take the colour of the land where t
 through the top-level region of their `region`. A world event with `groups` takes the colour of
 its first group.
 
-A person's first role sets their colour in the compiled output. An empty or omitted list gives
-`neutral`. See the [role colour table](compiled-contract.md#colours).
+Today the validator only parses and checks a person's roles. The planned compile step will
+assign the colour of the first role, or `neutral` for an empty or omitted list, as defined in
+the [compiled colour rules](compiled-contract.md#colours).
 
 ### Where: `region` and `place`
 
@@ -653,7 +654,7 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |
 | `periods` | | list | Where the person was and what offices they held, see below. |
-| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `label` (short text shown on the link), `confidence`, `sources`, `notes`. Children are derived. |
+| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `label` (short text), `confidence`, `sources`, `notes`. Children are derived. |
 | `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind`, `label` and metadata as a parent, plus `refs`. |
 | `spouses` | | person ids | |
 | `relations` | | list | Other ties: `[{ person = "jeremiah", kind = "servant" }]`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
@@ -663,6 +664,10 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
 | `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
+
+Parent and ancestor labels are currently parsed and validated only. The planned compile step
+will include each label on the descent link in both directions for display, as specified in
+the [compiled contract](compiled-contract.md#14-schema-additions-implemented).
 
 | Person role | Meaning |
 | --- | --- |
@@ -1169,7 +1174,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 
 | Errors | Warnings |
 | --- | --- |
-| TOML syntax; unknown or missing fields; wrong types or enum values; text field supplied empty | Text without Italian (or English) |
+| TOML syntax, unknown or missing fields, wrong types or enum values, text with missing or blank English | Text with English but missing or blank Italian |
 | `` `reviewedBy` must not be blank `` | `` `checked` needs `reviewedBy`: say who checked it `` |
 | `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
 | ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |

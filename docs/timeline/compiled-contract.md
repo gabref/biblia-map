@@ -1120,12 +1120,16 @@ The source schema and validator now support these person and descent fields.
 | TOML field | On | Type | Exported as |
 | --- | --- | --- | --- |
 | `sex` | `[[people]]` | `"male"` \| `"female"`, optional | `sex` (`null` when absent) |
-| `label` | parent table in `parents` (`{ person = "…", kind = "legal", label = { en = "son-in-law of Heli", it = "…" } }`) | text (`en`, optional `it`, `pt`), optional | `parents[].label`, `children[].label` |
+| `label` | parent table in `parents` (`{ person = "…", kind = "legal", label = { en = "son-in-law of Heli", it = "…" } }`) | text, optional | `parents[].label`, `children[].label` |
 | `label` | ancestor table in `ancestors` | text, optional | `ancestors[].label`, `descendants[].label` |
 | `roles` | `[[people]]` | list from `patriarch`, `judge`, `king`, `queen`, `prophet`, `priest`, `apostle`, `disciple`, `ruler`; optional; an unknown value is an error | `roles` (`[]` when absent), and `color` |
 
-These are also assumed and are being added to the schema separately: `review`/`reviewedBy`,
-`pt` in text tables, sources as `{ cite, url }`, and chapter ids in a research `about`.
+When supplied, both descent labels follow the [shared text rules](data-model.md#text-in-three-languages).
+Missing or blank English is an error. With English present, missing or blank Italian gives a warning.
+
+The source schema and validator also support `review`/`reviewedBy`, Portuguese (`pt`) in text
+tables and `{ cite, url }` sources. Chapter ids in a research article's `about` are a separate
+planned addition.
 
 ## 15. Sets, checklists and review marks
 

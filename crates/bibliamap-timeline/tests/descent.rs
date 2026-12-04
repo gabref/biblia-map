@@ -13,6 +13,16 @@ fn parent_and_ancestor_labels_follow_the_text_rules() {
             None,
          ),
          ("{ en = 'son of David' }", None, Some("has no Italian text")),
+         (
+            "{ it = 'figlio di Davide' }",
+            Some("has no English text"),
+            None,
+         ),
+         (
+            "{ en = '  ', it = 'figlio di Davide' }",
+            Some("has no English text"),
+            None,
+         ),
          ("'  '", Some("label is empty"), None),
       ] {
          let data = format!(

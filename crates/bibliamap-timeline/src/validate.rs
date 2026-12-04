@@ -508,9 +508,12 @@ impl Checker {
             }
 
             match (en.is_empty(), it.is_empty()) {
-               (true, true) => self.error(at, format!("{what} needs `en` and/or `it`")),
+               (true, true) => self.error(at, format!("{what} has no English text (`en` is required)")),
                (false, true) => self.warn(at, format!("{what} `{en}` has no Italian text")),
-               (true, false) => self.warn(at, format!("{what} `{it}` has no English text")),
+               (true, false) => self.error(
+                  at,
+                  format!("{what} `{it}` has no English text; `en` is the base, write {{ en = ..., it = ... }}"),
+               ),
                (false, false) => {}
             }
          }

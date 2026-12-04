@@ -1,4 +1,8 @@
 import { vi } from 'vitest';
+import type { SetId } from '../contract';
+import { loadTimelineManifest } from '../data/loader';
+import { getTimelineStore, type TimelineStore } from '../data/store';
+import type { SetFile } from '../views';
 import { fixtureFiles } from './index';
 
 export function mockTimelineFetch(options: { fail?: string[]; override?: Record<string, unknown> } = {}): {
@@ -15,4 +19,11 @@ export function mockTimelineFetch(options: { fail?: string[]; override?: Record<
       return Response.json(files[path]);
    });
    return { requests, restore: () => mock.mockRestore() };
+}
+
+export async function readyStore(set: SetId, files: readonly SetFile[]): Promise<TimelineStore> {
+   mockTimelineFetch();
+   const store = getTimelineStore(set, await loadTimelineManifest());
+   await store.load(files);
+   return store;
 }

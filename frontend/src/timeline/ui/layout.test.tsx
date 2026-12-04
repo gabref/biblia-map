@@ -1,0 +1,38 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { TimelineOutOfDateError, clearTimelineCache } from '../data/loader';
+import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
+import { PropheciesView } from '../../pages/timeline/prophecies/PropheciesView';
+import { manifest } from '../__fixtures__';
+import { SetSwitch } from './SetSwitch';
+import { TimelineGate } from './TimelineGate';
+
+beforeEach(clearTimelineCache);
+afterEach(() => vi.restoreAllMocks());
+
+it('switches set and keeps the other params', async () => {
+   window.history.replaceState(null, '', '/timeline/regions?sel=jeremiah&ds=nwt');
+   render(<SetSwitch set="all" manifest={manifest} />);
+   fireEvent.click(screen.getByRole('button', { name: /Verified only/ }));
+   expect(window.location.search).toBe('?sel=jeremiah&ds=nwt&set=checked');
+});
+it('TimelineGate shows the out-of-date message', () => {
+   render(<TimelineGate state={{ status: 'error', error: new TimelineOutOfDateError(''), outOfDate: true }}>{() => 'x'}</TimelineGate>);
+   expect(screen.getByText('Timeline data out of date, reload')).toBeInTheDocument();
+});
+it('shows the empty state in the checked set', async () => {
+   const store = await readyStore('checked', [ 'core.json', 'prophecies.json' ]);
+   render(<TimelineGate state={{ status: 'ready', store, set: 'checked', version: 1 }} isEmpty={(s) => s.prophecies().length === 0}>{() => 'x'}</TimelineGate>);
+   expect(screen.getByText('Nothing verified here yet')).toBeInTheDocument();
+});
+
+it('opens the checked Prophecies stub and restores the complete view with its pin', async () => {
+   window.history.replaceState(null, '', '/timeline/prophecies?sel=statue-dream&set=checked');
+   mockTimelineFetch();
+   render(<PropheciesView datasetId="nwt" params={{ set: 'checked' }} />);
+   expect(await screen.findByText('Nothing verified here yet')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Show the complete data' }));
+   expect(window.location.search).toBe('?sel=statue-dream');
+   expect(await screen.findByText('This view is being built.')).toBeVisible();
+   expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
+});

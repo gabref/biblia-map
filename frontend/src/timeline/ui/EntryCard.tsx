@@ -1,0 +1,101 @@
+import { Fragment } from 'react';
+import { useLocale, useT, type MessageKey } from '../../i18n';
+import { AppLink } from '../../routing/AppLink';
+import type { RouteParams } from '../../routing/routes';
+import type { When } from '../contract';
+import { useResolvedEntry } from '../data/hooks';
+import type { EntryRef, TimelineStore } from '../data/store';
+import { ROLE_GROUPS } from '../format/colors';
+import { formatWhen } from '../format/dates';
+import { entryHref, entryKindKey, entryName } from '../format/entries';
+import { txt } from '../format/text';
+import { verseRangeHref, verseRangeLabel } from '../format/verses';
+import { ReviewMark } from './ReviewMark';
+import { SourceList } from './SourceList';
+import { UnverifiedLinksNote } from './UnverifiedLinksNote';
+
+interface Props {
+   entry: EntryRef; store: TimelineStore; params: RouteParams; onClose?(): void; headingLevel?: 2 | 3; children?: React.ReactNode;
+}
+function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { id: string }): React.ReactElement {
+   const locale = useLocale();
+   const { entry } = useResolvedEntry(store, id);
+   return entry ? <AppLink href={entryHref(entry.row.id, entry.kind, params, store)}>{entryName(entry, store, locale)}</AppLink> : <>{id}</>;
+}
+
+export function EntryCard({ entry, store, params, headingLevel = 2, onClose, children }: Props): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const { row } = entry;
+   const Heading = headingLevel === 2 ? 'h2' : 'h3';
+   const details: Array<[ MessageKey, React.ReactNode ]> = [];
+   let date: When | null | undefined;
+   let dateKey: MessageKey = 'timeline.entry.when';
+   const links = (ids: string[]) => ids.length > 0 && ids.map((id, i) => <Fragment key={id}>
+      {i > 0 && ', '}<LinkedEntry id={id} store={store} params={params} />
+   </Fragment>);
+   switch (entry.kind) {
+      case 'person': {
+         const p = entry.row;
+         date = { from: p.born, to: p.died }; dateKey = 'timeline.entry.life';
+         details.push([ 'timeline.entry.roles', ROLE_GROUPS.filter(group => group.roles.some(role => p.roles.includes(role))).map(group => t(group.label)).join(', ') ],
+            [ 'timeline.entry.home', p.region && links([ p.region ]) ]);
+         break;
+      }
+      case 'event':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.region', links(entry.row.regions) ], [ 'timeline.entry.place', links(entry.row.places) ]);
+         break;
+      case 'chapter': {
+         const ch = entry.row;
+         date = ch.written; dateKey = 'timeline.entry.written';
+         details.push([ 'timeline.entry.how', ch.writtenFrom && t(`timeline.writtenFrom.${ch.writtenFrom}`) ],
+            [ 'timeline.entry.writer', txt(ch.writersLabel, locale) || links(ch.writers) ],
+            [ 'timeline.entry.place', txt(ch.placeName, locale) || links(ch.places) ]);
+         break;
+      }
+      case 'place':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.region', links([ entry.row.region ]) ], [ 'timeline.entry.today', txt(entry.row.today?.name, locale) ]);
+         break;
+      case 'group':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.group', entry.row.kind ]);
+         break;
+      case 'prophecy':
+         date = entry.row.spoken;
+         details.push([ 'insights.overview.stat.references', entry.row.refs.map((ref, i) => <Fragment key={i}>{i > 0 && ', '}
+            <AppLink href={verseRangeHref(ref, params)}>{verseRangeLabel(ref, locale)}</AppLink></Fragment>) ],
+            [ 'timeline.kind.fulfilment', entry.row.fulfilments.length ]);
+         break;
+      case 'fulfilment':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.fulfilment', t(`timeline.fulfilment.${entry.row.kind}`) ],
+            [ 'timeline.kind.event', entry.row.event && links([ entry.row.event ]) ]);
+         break;
+      case 'territory':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.group', links([ entry.row.group ]) ]);
+         break;
+      case 'journey':
+         date = entry.row.when;
+         details.push([ 'timeline.kind.person', links(entry.row.people) ]);
+         break;
+   }
+   if (date !== undefined) details.unshift([ dateKey, entry.kind === 'fulfilment' && entry.row.future ? t('timeline.year.future') : formatWhen(date, locale) ]);
+   const alternatives = [ ...(date?.alt ?? []) ];
+   if (date && 'from' in date) alternatives.push(...(date.from?.alt ?? []), ...(date.to?.alt ?? []));
+   return <article className="tl-entry">
+      <p className="eyebrow">{t(entryKindKey(entry.kind))}</p>
+      <div className="tl-entry-heading">
+         <Heading>{entryName(entry, store, locale)}</Heading><ReviewMark review={row.review} />
+         {onClose && <button type="button" onClick={onClose}>{t('timeline.entry.close')}</button>}
+      </div>
+      {row.confidence !== 'high' && <span className="tl-badge">{t('timeline.entry.confidence', { level: t(`timeline.confidence.${row.confidence}`) })}</span>}
+      <dl>{details.map(([ key, value ]) => value || value === 0 ? <Fragment key={key}><dt>{t(key)}</dt><dd>{value}</dd></Fragment> : null)}</dl>
+      {alternatives.map((alt, i) => <span className="tl-badge" key={i}>{t('timeline.entry.altDating')} · {formatWhen(alt, locale)}</span>)}
+      <strong>{t('timeline.entry.sources')}</strong><SourceList sources={row.sources} params={params} />
+      <UnverifiedLinksNote count={row.unverifiedLinks} />
+      {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
+      {children}
+   </article>;
+}

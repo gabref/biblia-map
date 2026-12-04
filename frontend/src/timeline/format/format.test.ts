@@ -1,0 +1,48 @@
+import { expect, it } from 'vitest';
+import { chapters } from '../__fixtures__/all/chapters';
+import { formatYear, formatRange, formatWhen } from './dates';
+import { verseRangeLabel, verseRangeHref } from './verses';
+import { chapterColor, paletteVar } from './colors';
+import { refersState, entryHref } from './entries';
+
+const chapterStub = chapters.chapters[0];
+
+it('formats years and ranges', () => {
+   expect(formatYear(-606, 'en')).toBe('607 B.C.E.');
+   expect(formatYear(0, 'en')).toBe('1 B.C.E.');
+   expect(formatYear(33, 'it')).toBe('33 E.V.');
+   expect(formatRange(-1512, -1472, 'en')).toBe('1513–1473 B.C.E.');
+   expect(formatRange(-1, 33, 'it')).toBe('2 a.E.V.–33 E.V.');
+   expect(formatRange(null, 33, 'en')).toBe('?–33 C.E.');
+});
+it('formats qualifiers', () => {
+   expect(formatWhen({ lo: -580, hi: -580, q: 'circa', p: 'year' }, 'en')).toBe('c. 581 B.C.E.');
+   expect(formatWhen({ lo: null, hi: -606, q: 'before', p: 'year' }, 'it')).toBe('prima del 607 a.E.V.');
+   expect(formatWhen(null, 'en')).toBe('?');
+});
+it('labels and links verse ranges', () => {
+   expect(verseRangeLabel([ 24025011, 24025012 ], 'en')).toBe('Jeremiah 25:11-12');
+   expect(verseRangeLabel([ 19090000, 19090000 ], 'en')).toBe('Psalms 90');
+   expect(verseRangeLabel([ 6001000, 6024000 ], 'en')).toBe('Joshua 1–24');
+   expect(verseRangeHref([ 19090000, 19090000 ], {})).toBe('/read/psalms/90');
+   expect(verseRangeHref([ 24025011, 24025012 ], { set: 'checked' })).toBe('/verse/jeremiah/25/11?set=checked');
+});
+it('maps palette keys and chapter shades', () => {
+   expect(paletteVar('c3')).toBe('var(--tl-c3)');
+   expect(paletteVar('neutral')).toBe('var(--ink-2)');
+   expect(chapterColor(1)).toBe('var(--canon-law)');
+   expect(chapterColor(2)).toBe('color-mix(in oklab, var(--canon-law) 70%, var(--ink))');
+});
+it('describes refersTo [] with unverified links as not verified', () => {
+   expect(refersState({ ...chapterStub, refersTo: [] }, 'all', 0)).toBe('selfAnchored');
+   expect(refersState({ ...chapterStub, refersTo: [] }, 'checked', 1)).toBe('notVerified');
+   expect(refersState({ ...chapterStub, refersTo: null }, 'checked', 0)).toBe('notResearched');
+});
+it('links entries to the view that shows them', () => {
+   expect(entryHref('jeremiah-25', 'chapter', {})).toBe('/timeline?pin=jeremiah-25');
+   expect(entryHref('jerusalem', 'place', { set: 'checked' })).toBe('/timeline/map?pick=place%3Ajerusalem&set=checked');
+});
+it('recognizes removed references in the compiled checked shape', () => {
+   expect(refersState({ ...chapterStub, refersTo: null }, 'checked', 1)).toBe('notVerified');
+   expect(chapterColor(23)).toBe('var(--tl-c4)');
+});

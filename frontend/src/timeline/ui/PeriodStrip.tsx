@@ -1,0 +1,146 @@
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useLocale, useT } from '../../i18n';
+import { formatRange, formatYear } from '../format/dates';
+import { layoutSegments, segmentWindow, type PeriodSegment } from '../scale/periods';
+import { clampWindow, MIN_WINDOW, panWindow, WINDOW_BOUNDS, windowLabel } from '../scale/windows';
+
+type WindowRange = [ number, number ];
+type Part = 'start' | 'end' | 'window';
+export interface PeriodStripProps {
+   segments: readonly PeriodSegment[]; window: WindowRange | null;
+   onWindow(window: WindowRange | null): void; yearMark?: number | null; label?: string;
+}
+
+export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label }: PeriodStripProps): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const box = useRef<HTMLDivElement>(null);
+   const trackRef = useRef<HTMLDivElement>(null);
+   const [ boxWidth, resize ] = useState(0);
+   const [ scroll, setScroll ] = useState(0);
+   useLayoutEffect(() => {
+      const el = box.current!;
+      const measure = () => resize(el.clientWidth);
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      return () => observer.disconnect();
+   }, []);
+   const { spans, track } = layoutSegments(segments, boxWidth);
+   const first = segments[0]?.lo ?? WINDOW_BOUNDS[0], last = segments.at(-1)?.hi ?? WINDOW_BOUNDS[1];
+   const range: WindowRange = selected ?? [ first, last ];
+   const span = range[1] - range[0];
+   const bounds: WindowRange = [ Math.min(first, WINDOW_BOUNDS[0]), Math.max(last, WINDOW_BOUNDS[1]) ];
+
+   function fraction(year: number): number {
+      if (!segments.length || year <= first) return 0;
+      if (year >= last) return 1;
+      const i = segments.findIndex(s => year <= s.hi);
+      const { lo, hi } = segments[i], { a, b } = spans[i];
+      return a + Math.max(0, (year - lo) / (hi - lo || 1)) * (b - a);
+   }
+   function indexAt(f: number) {
+      const i = spans.findIndex(s => f <= s.b);
+      return i < 0 ? segments.length - 1 : i;
+   }
+   function yearAt(f: number): number {
+      f = Math.max(0, Math.min(1, f));
+      const i = indexAt(f);
+      if (i < 0) return first;
+      const { a, b } = spans[i], { lo, hi } = segments[i];
+      return lo + (f - a) * (hi - lo) / (b - a);
+   }
+   const a = fraction(range[0]), b = fraction(range[1]);
+   useLayoutEffect(() => {
+      const el = box.current;
+      if (!el) return;
+      const left = a * track, right = b * track;
+      if (!selected) el.scrollLeft = 0;
+      else if (left < el.scrollLeft || right - left >= boxWidth) el.scrollLeft = left;
+      else if (right > el.scrollLeft + boxWidth) el.scrollLeft = right - boxWidth;
+   }, [ a, b, track, boxWidth, !!selected ]);
+
+   function edge(part: 'start' | 'end', value: number, [ lo, hi ]: WindowRange) {
+      const year = Math.round(value);
+      onWindow(part === 'start'
+         ? clampWindow(Math.max(bounds[0], Math.min(hi - MIN_WINDOW, year)), hi, bounds)
+         : clampWindow(lo, Math.min(bounds[1], Math.max(lo + MIN_WINDOW, year)), bounds));
+   }
+   const drag = useRef<{ part: Part; x: number; range: WindowRange; moved: boolean } | null>(null);
+   const skipClick = useRef(false);
+   function down(e: PointerEvent<HTMLElement>, part: Part) {
+      if (e.button !== 0) return;
+      skipClick.current = false;
+      drag.current = { part, x: e.clientX, range, moved: false };
+      e.currentTarget.setPointerCapture(e.pointerId);
+   }
+   function move(e: PointerEvent<HTMLElement>) {
+      const start = drag.current;
+      if (!start || !track) return;
+      const dx = e.clientX - start.x;
+      if (!start.moved && Math.abs(dx) < 3) return;
+      skipClick.current = start.moved = true;
+      const [ lo, hi ] = start.range;
+      const centre = (lo + hi) / 2;
+      if (start.part === 'window') {
+         if (!selected) return;
+         const delta = yearAt(fraction(centre) + dx / track) - centre;
+         onWindow(clampWindow(lo + delta, hi + delta, bounds));
+      } else {
+         edge(start.part, yearAt(fraction(start.part === 'start' ? lo : hi) + dx / track), start.range);
+      }
+   }
+   function key(e: KeyboardEvent, part: Part) {
+      if (part === 'window') {
+         if (e.key === 'Home') onWindow(clampWindow(bounds[0], bounds[0] + span, bounds));
+         else if (e.key === 'End') onWindow(clampWindow(bounds[1] - span, bounds[1], bounds));
+         else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, bounds));
+         else return;
+      } else {
+         const step = Math.max(1, Math.round(span * 0.05));
+         const deltas: Record<string, number> = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step, PageDown: -10 * step, PageUp: 10 * step };
+         if (!(e.key in deltas)) return;
+         edge(part, range[part === 'start' ? 0 : 1] + deltas[e.key], range);
+      }
+      e.preventDefault();
+   }
+   function handlers(part: Part) {
+      return { onPointerDown: (e: PointerEvent<HTMLElement>) => down(e, part), onPointerMove: move,
+         onLostPointerCapture: () => { drag.current = null; }, onKeyDown: (e: KeyboardEvent) => key(e, part) };
+   }
+   const scrollStep = Math.max(86, 2 * track / (segments.length || 1));
+   return <div className="tl-period" role="group" aria-label={t('timeline.period.aria', { window: windowLabel(selected, locale) })}>
+      <span className="eyebrow">{label ?? t('timeline.period.label')}</span>
+      <button type="button" disabled={scroll <= 0} aria-label={t('timeline.period.prev')}
+         onClick={() => { box.current!.scrollLeft -= scrollStep; }}>‹</button>
+      <div className="tl-period-box" ref={box} onScroll={e => setScroll(e.currentTarget.scrollLeft)}>
+         <div ref={trackRef} className="tl-period-track" style={{ width: track }}>
+            {segments.map((s, i) => <button type="button" key={s.lo + ':' + i} className="tl-period-segment"
+               data-visible={s.hi > range[0] && s.lo < range[1]} style={{ width: (spans[i].b - spans[i].a) * track }}
+               title={t('timeline.period.snap', { name: s.title, range: formatRange(s.lo, s.hi, locale) })}
+               onClick={() => onWindow(segmentWindow(s))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
+            {segments.length > 0 && <>
+               <button type="button" className="tl-period-window" style={{ left: a * track, width: (b - a) * track }}
+                  aria-label={t('timeline.period.window')} {...handlers('window')} onClick={e => {
+                     if (skipClick.current && e.detail) return;
+                     const f = e.detail ? (e.clientX - trackRef.current!.getBoundingClientRect().left) / track : (a + b) / 2;
+                     onWindow(segmentWindow(segments[indexAt(f)]));
+                  }} />
+               {([ 'start', 'end' ] as const).map(part => {
+                  const left = part === 'start';
+                  const value = range[left ? 0 : 1];
+                  return <span key={part} className="tl-period-grip" role="slider" tabIndex={0}
+                     aria-label={t(`timeline.period.${part}`)} aria-valuemin={left ? bounds[0] : range[0] + MIN_WINDOW}
+                     aria-valuemax={left ? range[1] - MIN_WINDOW : bounds[1]} aria-valuenow={value}
+                     aria-valuetext={formatYear(value, locale)} style={{ left: (left ? a : b) * track - (left ? 0 : 10) }}
+                     {...handlers(part)} />;
+               })}
+               {yearMark != null && yearMark >= first && yearMark <= last && <i className="tl-period-year" style={{ left: fraction(yearMark) * track }} />}
+            </>}
+         </div>
+      </div>
+      <button type="button" disabled={scroll + boxWidth >= track - 1} aria-label={t('timeline.period.next')}
+         onClick={() => { box.current!.scrollLeft += scrollStep; }}>›</button>
+      <button type="button" aria-pressed={!selected} onClick={() => onWindow(null)}>{t('timeline.period.all')}</button>
+   </div>;
+}

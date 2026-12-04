@@ -33,15 +33,17 @@ pub(super) fn check_descent(checker: &mut Checker, at: At, person: &raw::Person,
       .ancestors
       .iter()
       .map(|ancestor| ancestor.person.as_str());
+   let mut self_related = false;
    for relative in person.parents.ids().chain(ancestors) {
       if relative == id {
          checker.error(at, format!("`{id}` cannot be related to itself"));
+         self_related = true;
       } else {
          checker.check_id(relative, "person", at);
       }
    }
 
-   if checker.descends_from(id, id, true) {
+   if !self_related && checker.descends_from(id, id, true) {
       checker.error(at, format!("`{id}` is its own ancestor"));
    }
    for parent in &person.parents.0 {
@@ -185,6 +187,20 @@ ancestors = [{ person = "a" }, { person = "jerusalem" }]
          "[[people]]\nid = \"a\"\nname = { en = \"A\", it = \"A\" }\nparents = [{ person = \"jeremiah\", kind = \"step\" }]\n",
       );
       assert!(has(&errors, "unknown variant `step`"), "{errors:?}");
+   }
+
+   #[test]
+   fn reports_a_self_parent_once() {
+      for relation in ["parents = [\"a\"]", "ancestors = [{ person = \"a\" }]"] {
+         let (errors, _) = people(&format!(
+            "[[people]]\nid = \"a\"\nname = {{ en = \"A\", it = \"A\" }}\n{relation}\n"
+         ));
+         assert_eq!(
+            errors,
+            ["people/family.toml:2: `a` cannot be related to itself"],
+            "{relation}"
+         );
+      }
    }
 
    #[test]

@@ -330,6 +330,14 @@ fn bounds(when: &When) -> Bounds {
    }
 }
 
+/// Bounds as written, without the slack of fuzzy years; for checks where wider is stricter.
+fn written_bounds(when: &When) -> Bounds {
+   match when {
+      When::Instant(instant) => (instant.lo, instant.hi),
+      When::Span { from, to } => (from.and_then(|i| i.lo), to.and_then(|i| i.hi)),
+   }
+}
+
 fn instants(when: &When) -> impl Iterator<Item = Instant> {
    let (first, second) = match when {
       When::Instant(instant) => (Some(*instant), None),
@@ -720,7 +728,9 @@ impl Checker {
       for item in items {
          let object = match item {
             StrOr::Str(event) => {
-               self.check_id(event, "event", at);
+               if !self.check_id(event, "event", at) {
+                  continue;
+               }
                citations.push(passages::Cited::new(
                   event,
                   raw::PassageMode::Narrates,
@@ -753,7 +763,7 @@ impl Checker {
             object.future == Some(true),
          ) {
             (Some(event), None, None, false) => {
-               self.check_id(event, "event", at);
+               let known = self.check_id(event, "event", at);
 
                if has_place {
                   self.error(
@@ -761,23 +771,23 @@ impl Checker {
                      format!("refersTo `{event}`: the region comes from the event"),
                   );
                }
-               Some(event.as_str())
+               known.then_some(event.as_str())
             }
             (Some(_), _, Some(_), _) => {
                self.error(at, "refersTo: use either `event` or `when`, not both");
                None
             }
             (None, person, when, false) if person.is_some() || when.is_some() => {
-               if let Some(person) = person {
-                  self.check_id(person, "person", at);
-               }
+               let known = person
+                  .as_ref()
+                  .is_some_and(|person| self.check_id(person, "person", at));
 
                if let Some(when) = when {
                   self.check_when(when, "refersTo", at, meta);
                }
 
                self.check_location(&object.region, &object.place, at);
-               person.as_deref()
+               person.as_deref().filter(|_| known)
             }
             (None, None, None, true) => {
                if has_place {

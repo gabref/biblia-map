@@ -298,6 +298,22 @@ refs = "Jer 36:27-32"
    }
 
    #[test]
+   fn a_refers_to_of_the_wrong_kind_is_not_compared_with_passages() {
+      for refers_to in [
+         "[\"baruch\"]",
+         "[{ event = \"baruch\" }]",
+         "[{ person = \"fall-of-jerusalem\" }]",
+      ] {
+         let (errors, warnings) = baruch(
+            "[[people.passages]]\nrefs = \"Jer 36:4\"\n",
+            &format!("[[overrides]]\nchapters = 36\nrefersTo = {refers_to}\n"),
+         );
+         assert!(has(&errors, "not a"), "{refers_to}: {errors:?}");
+         assert!(!has(&warnings, "also covered"), "{refers_to}: {warnings:?}");
+      }
+   }
+
+   #[test]
    fn implicit_refs_cover_only_selected_chapters_and_verses() {
       let writing = r#"
 [[overrides]]

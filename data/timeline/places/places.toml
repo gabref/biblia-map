@@ -103,10 +103,10 @@ aliases = ["Ur"]
 region = "babylonia"
 lat = 30.96
 lon = 46.11
-today = { name = { en = "Tell el-Muqayyar (Muqaiyir)", it = "Tell el-Muqayyar (Muqaiyir)" }, state = "ruins" }
-confidence = "high"
+today = { name = { en = "Muqaiyir", it = "Muqaiyir" }, state = "ruins" }
+confidence = "medium"
 sources = [{ cite = "it-2 “Ur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004518" }, { cite = "Wikipedia, coordinates of “Ur”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
-notes = "Longitude refined from 46.1 to 46.11 (Wikipedia 30.9617, 46.1051). Insight: usually identified with Muqaiyir, about 240 km SE of Babylon; ruins cover about 910 by 730 m with a ziggurat. The article does not say when the city was abandoned."
+notes = "Longitude refined from 46.1 to 46.11 (Wikipedia 30.9617, 46.1051). Insight: usually identified with Muqaiyir (the usual identification, not a certain one, hence medium), about 240 km SE of Babylon; ruins cover about 910 by 730 m with a ziggurat. The article does not say when the city was abandoned."
 
 [[places]]
 id = "babylon"
@@ -127,13 +127,13 @@ name = { en = "Nineveh", it = "Ninive" }
 region = "assyria"
 lat = 36.36
 lon = 43.15
-when = { to = "632 BCE" }
+when = { to = "c. 632 BCE" }
 ended = { en = "Captured by Babylon and Media; left desolate", it = "Conquistata da Babilonia e dai Medi; lasciata desolata" }
 today = { name = { en = "Ruins opposite Mosul (Kuyunjik and Nebi Yunus)", it = "Rovine di fronte a Mosul (Kuyunjik e Nebi Yunus)" }, state = "ruins" }
 importance = "major"
 confidence = "high"
 sources = [{ cite = "it-2 “Nineveh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003261" }, { cite = "Wikipedia, coordinates of “Nineveh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
-notes = "Coordinates confirmed (Wikipedia 36.3594, 43.1528). Insight: east bank of the Tigris opposite Mosul; mounds Kuyunjik and Nebi Yunus; fell to Nabopolassar and Cyaxares in 632 BCE by its dating. Secular historians date the fall to 612 BCE (my recollection; no source opened, so not stored)."
+notes = "Coordinates confirmed (Wikipedia 36.3594, 43.1528). Insight: east bank of the Tigris opposite Mosul; mounds Kuyunjik and Nebi Yunus; fell to Nabopolassar and Cyaxares; the article says about 632 BCE (a calculated date), so the end is written approximate. Secular historians date the fall to 612 BCE (my recollection; no source opened, so not stored)."
 
 [[places]]
 id = "shushan"
@@ -264,18 +264,18 @@ lon = 35.23
 today = { name = { en = "Tell el-Ful", it = "Tell el-Ful" } }
 confidence = "low"
 sources = [{ cite = "it-1 “Gibeah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001679" }, { cite = "Wikidata, coordinates of “Gibeah”", url = "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=Gibeah&props=claims&format=json" }]
-notes = "Insight: generally identified with Tell el-Ful, about 5 km north of the temple mount; Saul's home and first capital. Scholars debate Gibeah against Geba in some verses, and another Gibeah in Judah is linked to El Jabaa. Coordinates 31.8233, 35.2311 come from Wikidata, where that statement carries a deprecated rank (reason not read), so low; Wikipedia's Tell el-Ful page gave no coordinates."
+notes = "Insight: generally identified with Tell el-Ful, about 5 km north of the temple mount; Saul's home and first capital. Scholars debate Gibeah against Geba in some verses, and another Gibeah in Judah is linked to El Jabaa. Coordinates 31.8233, 35.2311 come from Wikidata, where that statement is ranked deprecated with the reason \"refers to different subject\" (Q28091153), so the point may belong to another subject; no other source for Tell el-Ful could be opened (the English Wikipedia coordinates API gave none for the Gibeah/Tell el-Ful article). Value kept, low."
 
 [[places]]
 id = "samaria-city"
-name = { en = "Samaria (city)", it = "Samaria (citta)" }
+name = { en = "Samaria (city)", it = "Samaria (città)" }
 aliases = ["Sebaste", "Shomeron"]
 region = "samaria"
 lat = 32.28
 lon = 35.2
 when = { from = "c. 950 BCE", to = "740 BCE" }
 ended = "fall-of-samaria"
-today = { name = { en = "Ruins at Sebastiya", it = "Rovine presso Sebastiya" }, state = "ruins" }
+today = { name = { en = "Ruins at Sabastiya", it = "Rovine presso Sabastiya" }, state = "ruins" }
 confidence = "high"
 sources = [{ cite = "it-2 “Samaria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003816" }, { cite = "Wikipedia, coordinates of “Samaria (ancient city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
 notes = "The city, not the region (see the region samaria). Insight: Omri built it about the middle of the 10th century BCE on a hill bought from Shemer; it fell in 740 BCE after a siege begun in 742; Herod later renamed it Sebaste; ruins next to the village Sabastiya, about 55 km north of Jerusalem. Wikipedia 32.2764, 35.195. The span ends at the fall of the Israelite city; the later Sebaste is not covered."
@@ -439,7 +439,7 @@ notes = "Insight: No-amon is the Egyptian city the Greeks called Thebes; the tem
 [[places]]
 id = "mount-sinai"
 name = { en = "Mount Sinai", it = "Monte Sinai" }
-aliases = ["Horeb", "Jebel Musa"]
+aliases = ["Horeb"]
 kind = "mountain"
 region = "sinai"
 lat = 28.54
@@ -648,7 +648,7 @@ aliases = ["Crenides"]
 region = "greece"
 lat = 41.01
 lon = 24.29
-when = { from = "c. 350 BCE", confidence = "medium", notes = "Insight says about the middle of the 4th century BCE; c. 350 is my reading of that." }
+when = { from = "c. 350 BCE", confidence = "medium", notes = "Insight says about the middle of the 4th century BCE; c. 350 is my reading of that. This start is the refounding by Philip II, who named the place for himself; the place was earlier called Crenides." }
 confidence = "high"
 sources = [{ cite = "it-2 “Philippi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003467" }, { cite = "Wikipedia, coordinates of “Philippi”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
 notes = "Insight: Philip II took it from the Thracians about the middle of the 4th century BCE and named it for himself; earlier name Crenides. The article gives no modern site. Wikipedia 41.0131, 24.2864."
@@ -700,8 +700,8 @@ lat = 33.27
 lon = 35.2
 importance = "major"
 confidence = "medium"
-sources = [{ cite = "it-2 “Tyre”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003300" }, { cite = "Wikipedia, coordinates of “Tyre, Lebanon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
-notes = "Insight describes a mainland city and an island city (Nebuchadnezzar took the mainland one after a 13-year siege; Alexander built a causeway to the island, now considerably filled in) and gives no modern name or dates, so no when/ended/today. The point is Wikipedia's for Tyre (33.2708, 35.1961), provisional. Insight: a colony of Sidon, about 35 km south of it."
+sources = [{ cite = "it-2 “Tyre”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003300" }, { cite = "it-2 “Sidon” (for Tyre being a colony of Sidon about 35 km south of it)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004113" }, { cite = "Wikipedia, coordinates of “Tyre, Lebanon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
+notes = "Insight describes a mainland city and an island city (Nebuchadnezzar took the mainland one after a 13-year siege; Alexander built a causeway to the island, now considerably filled in) and gives no modern name or dates, so no when/ended/today. The point is Wikipedia's for Tyre (33.2708, 35.1961), provisional. Insight, article “Sidon” (not “Tyre”): a colony of Sidon, about 35 km south of it."
 
 [[places]]
 id = "sidon"

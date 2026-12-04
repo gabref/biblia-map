@@ -9,42 +9,63 @@ confidence = "medium"
 [[people]]
 id = "rehoboam"
 name = { en = "Rehoboam", it = "Roboamo" }
-parents = ["solomon"]
+sex = "male"
+roles = ["king"]
+parents = ["solomon", "naamah-wife-of-solomon"]
 region = "judah"
 refs = ["1 Ki 12:1-24", "1 Ki 14:21-31", "2 Chr 10-12"]
 tags = ["king", "king-of-judah"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "997-980 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
+label = { en = "King of Judah for 17 years", it = "Re di Giuda per 17 anni" }
+confidence = "high"
+sources = ["1 Ki 14:21", { cite = "it-2 “Rehoboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003680" }]
+notes = "Age 41 at accession and 17 years of reign (1 Ki 14:21). The article gives accession 997 BCE and says his son Abijah became king in 980 BCE; it says nothing about co-regency or reckoning."
 
 [[people]]
 id = "jeroboam"
 name = { en = "Jeroboam (son of Nebat)", it = "Geroboamo (figlio di Nebat)" }
+sex = "male"
+roles = ["king"]
+parents = ["nebat", "zeruah"]
 region = "samaria"
 refs = ["1 Ki 11:26-14:20"]
 tags = ["king", "king-of-israel"]
 
 [[people.periods]]
 region = "samaria"
-when = "997-976 BCE"
+when = { from = "997 BCE", to = { year = "976 BCE", alternatives = [{ year = "977 BCE", sources = [{ cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }], notes = "The it-2 article on Jeroboam puts his death at about 977 BCE." }] } }
 role = "reigned"
 of = "kingdom-of-israel"
+label = { en = "King of Israel for 22 years", it = "Re d’Israele per 22 anni" }
+confidence = "medium"
+sources = ["1 Ki 14:20", "1 Ki 12:20", { cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }]
+notes = "22 years (1 Ki 14:20). Stored span 997-976 BCE kept (997 + 22 - 1 = 976); the article gives death about 977 BCE and no exact start. Capitals Shechem and Tirzah; Rehoboam’s death falls in his 18th year (1 Ki 15:1)."
 
 [[people]]
 id = "ahab"
 name = { en = "Ahab", it = "Acab" }
+sex = "male"
+roles = ["king"]
+parents = ["omri-king-of-israel"]
 region = "samaria"
 refs = ["1 Ki 16:29-22:40"]
 tags = ["king", "king-of-israel"]
 
 [[people.periods]]
 region = "samaria"
-when = "c. 940 BCE - c. 920 BCE"
+place = "samaria-city"
+when = { from = "c. 940 BCE", to = { year = "c. 920 BCE", alternatives = [{ year = "c. 919 BCE", sources = [{ cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }], notes = "Derived: 22 years from c. 940 inclusive = c. 919, the year his son Ahaziah is dated in it-1 Ahaziah." }] } }
 role = "reigned"
 of = "kingdom-of-israel"
+label = { en = "King of Israel for 22 years", it = "Re d’Israele per 22 anni" }
+confidence = "medium"
+sources = ["1 Ki 16:29", { cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }]
+notes = "22 years in Samaria from the 38th year of Asa (1 Ki 16:29); the it-1 article on Ahab gives the start, about 940 BCE, and no end. Stored end (c. 920) kept."
 
 [[people]]
 id = "jonah"
@@ -119,28 +140,42 @@ role = "prophesied"
 [[people]]
 id = "hezekiah"
 name = { en = "Hezekiah", it = "Ezechia" }
+sex = "male"
+roles = ["king"]
+parents = ["ahaz-king-of-judah", "abi"]
 region = "judah"
 refs = ["2 Ki 18-20", "2 Chr 29-32", "Isa 36-39"]
 tags = ["king", "king-of-judah"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "745-717 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
+label = { en = "King of Judah for 29 years", it = "Re di Giuda per 29 anni" }
+confidence = "high"
+sources = ["2 Ki 18:2", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "Age 25 and 29 years (2 Ki 18:2); the article gives 745-717 BCE, with accession tied to the 3rd year of Hoshea (2 Ki 18:1) and the reign counted officially from Nisan 745 BCE. Dated events: 4th year 742, 6th year 740 (Samaria), 14th year 732 (Sennacherib)."
 
 [[people]]
 id = "josiah"
 name = { en = "Josiah", it = "Giosia" }
+sex = "male"
+roles = ["king"]
+parents = ["amon-king-of-judah", "jedidah"]
 region = "judah"
 refs = ["2 Ki 22:1-23:30", "2 Chr 34-35"]
 tags = ["king", "king-of-judah"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "659-629 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
+label = { en = "King of Judah for 31 years", it = "Re di Giuda per 31 anni" }
+confidence = "high"
+sources = ["2 Ki 22:1", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Age 8 and 31 years (2 Ki 22:1); 659-629 BCE per the article. Regnal years used for his reforms are in the events 02-kingdom.toml."
 
 [[people]]
 id = "nahum"
@@ -185,30 +220,44 @@ notes = "Arrival in Egypt was shortly after 607 BCE (Jer 43:5-7); end date unkno
 [[people]]
 id = "jehoiakim"
 name = { en = "Jehoiakim", it = "Ioiachim" }
-parents = ["josiah"]
+aliases = ["Eliakim", "Eliachim"]
+sex = "male"
+roles = ["king"]
+parents = ["josiah", "zebidah"]
 region = "judah"
 refs = ["2 Ki 23:34-24:6", "Jer 36"]
 tags = ["king", "king-of-judah"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "628-618 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
+label = { en = "King of Judah for 11 years", it = "Re di Giuda per 11 anni" }
+confidence = "high"
+sources = ["2 Ki 23:36", "2 Ki 23:34", { cite = "it-1 “Jehoiakim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002377" }]
+notes = "Age 25 and 11 years (2 Ki 23:36); 628-618 BCE per the article. Named Eliakim until Pharaoh Necho renamed him (2 Ki 23:34). Babylonian vassalage from early 620 BCE per the article (derived by it)."
 
 [[people]]
 id = "zedekiah"
 name = { en = "Zedekiah", it = "Sedechia" }
-parents = ["josiah"]
+aliases = ["Mattaniah", "Mattania"]
+sex = "male"
+roles = ["king"]
+parents = ["josiah", "hamutal"]
 region = "judah"
 refs = ["2 Ki 24:17-25:7", "Jer 52:1-11"]
 tags = ["king", "king-of-judah"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "617-607 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
+label = { en = "King of Judah for 11 years", it = "Re di Giuda per 11 anni" }
+confidence = "medium"
+sources = ["2 Ki 24:18", { cite = "it-2 “Zedekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004685" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Age 21 and 11 years (2 Ki 24:18); made king in place of his nephew Jehoiachin, 617 BCE, and Jerusalem fell in his 11th year, 607 BCE (it-2 article). The article gives no accession year; 617 is from the chronology chart and Jehoiachin’s surrender (617)."
 
 [[people]]
 id = "nebuchadnezzar"
@@ -231,3 +280,899 @@ name = { en = "Obadiah", it = "Abdia" }
 region = "judah"
 refs = ["Obad 1"]
 tags = ["prophet", "writer"]
+
+[[people]]
+id = "abijah-son-of-rehoboam"
+name = { en = "Abijah (king of Judah)", it = "Abia (re di Giuda)" }
+aliases = ["Abijam", "Abiam"]
+sex = "male"
+roles = ["king"]
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["1 Ki 15:1-8", "2 Chr 13:1-22"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "980-978 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 3 years", it = "Re di Giuda per 3 anni" }
+confidence = "high"
+sources = ["1 Ki 15:1", "1 Ki 15:2", { cite = "it-1 “Abijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000041" }]
+notes = "Became king in the 18th year of Jeroboam (1 Ki 15:1); 3 years (1 Ki 15:2). The article gives 980 to 978 BCE. His mother is Maacah in 1 Ki 15:2 and Micaiah daughter of Uriel of Gibeah in 2 Chr 13:2 (the article treats them as one woman)."
+
+[[people]]
+id = "asa-king-of-judah"
+name = { en = "Asa (king of Judah)", it = "Asa (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["abijah-son-of-rehoboam"]
+region = "judah"
+refs = ["1 Ki 15:9-24", "2 Chr 14-16"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "977-937 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 41 years", it = "Re di Giuda per 41 anni" }
+confidence = "high"
+sources = ["1 Ki 15:9", "1 Ki 15:10", { cite = "it-1 “Asa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000397" }]
+notes = "The article states 977-937 BCE and 41 years (1 Ki 15:10). The chronology chart, as read, lists accession 978 and first regnal year counted from 977. Father Abijam per the article; 1 Ki 15:10 names only his grandmother Maacah, not his mother. The article discusses the 36th-year problem of 2 Chr 16:1."
+
+[[people]]
+id = "jehoshaphat-king-of-judah"
+name = { en = "Jehoshaphat (king of Judah)", it = "Giosafat (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["asa-king-of-judah", "azubah-daughter-of-shilhi"]
+region = "judah"
+refs = ["1 Ki 22:41-50", "2 Chr 17-20"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "936-912 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 25 years", it = "Re di Giuda per 25 anni" }
+confidence = "medium"
+sources = ["1 Ki 22:42", { cite = "it-1 “Jehoshaphat”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002383" }]
+notes = "Age 35 at accession and 25 years (1 Ki 22:42). The article gives only the start, 936 BCE. End derived: 936 - 25 + 1 = 912 BCE, counting years inclusively as in the dated reigns of Asa and Hezekiah. He made his firstborn Jehoram king while still alive (see Jehoram)."
+
+[[people]]
+id = "jehoram-king-of-judah"
+name = { en = "Jehoram (son of Jehoshaphat)", it = "Ieoram (figlio di Giosafat)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Ki 8:16-24", "2 Chr 21"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "913-906 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 8 years", it = "Re di Giuda per 8 anni" }
+confidence = "medium"
+sources = ["2 Ki 8:16", "2 Ki 8:17", { cite = "it-1 “Jehoram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002381" }]
+notes = "Age 32 at accession and 8 years (2 Ki 8:17). Co-regency: 2 Ki 8:16 dates his accession in the 5th year of Jehoram of Israel while Jehoshaphat was still king, and the article says he was likely associated with his father for some years; its reign is counted from 913 BCE. The chronology chart, as read, gives 913 as co-regent and about 911 as sole ruler. End derived: 913 - 8 + 1 = 906 BCE (Ahaziah is dated c. 906). Wife Athaliah (2 Ki 8:18)."
+
+[[people]]
+id = "ahaziah-king-of-judah"
+name = { en = "Ahaziah (son of Jehoram)", it = "Acazia (figlio di Ieoram)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoram-king-of-judah", "athaliah-queen-of-judah"]
+region = "judah"
+refs = ["2 Ki 8:25-29", "2 Ki 9:27-29", "2 Chr 22:1-9"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 906 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 1 year", it = "Re di Giuda per 1 anno" }
+confidence = "medium"
+sources = ["2 Ki 8:26", { cite = "it-1 “Ahaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000145" }]
+notes = "Age 22 at accession and 1 year (2 Ki 8:26; 2 Chr 22:2 agrees). The article dates him c. 906 BCE without an end year."
+
+[[people]]
+id = "athaliah-queen-of-judah"
+name = { en = "Athaliah", it = "Atalia" }
+sex = "female"
+roles = ["queen"]
+parents = ["ahab", "jezebel-wife-of-ahab"]
+region = "judah"
+refs = ["2 Ki 11:1-20", "2 Chr 22:10-23:21"]
+tags = ["queen", "queen-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 905-899 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "Queen of Judah for 6 years", it = "Regina di Giuda per 6 anni" }
+confidence = "high"
+sources = ["2 Ki 11:3", { cite = "it-1 “Athaliah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000457" }]
+notes = "Ruled the land while the boy Jehoash was hidden for six years (2 Ki 11:3); the article dates her six years to c. 905-899 BCE. 2 Ki 8:18 calls her Ahab’s daughter and 2 Ki 8:26 Omri’s granddaughter; the article names her mother as Jezebel. The chronology chart lists her as c. 905."
+
+[[people]]
+id = "jehoash-king-of-judah"
+name = { en = "Jehoash (king of Judah)", it = "Ioas (re di Giuda)" }
+aliases = ["Joash"]
+sex = "male"
+roles = ["king"]
+parents = ["ahaziah-king-of-judah", "zibiah"]
+region = "judah"
+refs = ["2 Ki 11:1-12:21", "2 Chr 22:10-24:27"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "898-859 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 40 years", it = "Re di Giuda per 40 anni" }
+confidence = "high"
+sources = ["2 Ki 12:1", "2 Ki 11:21", { cite = "it-1 “Jehoash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002373" }]
+notes = "Seven years old at accession (2 Ki 11:21) and 40 years (2 Ki 12:1); 898 to 859 BCE per the article. Became king in the 7th year of Jehu (2 Ki 12:1)."
+
+[[people]]
+id = "amaziah-king-of-judah"
+name = { en = "Amaziah (king of Judah)", it = "Amazia (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoash-king-of-judah", "jehoaddin"]
+region = "judah"
+refs = ["2 Ki 14:1-22", "2 Chr 25"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "858-830 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 29 years", it = "Re di Giuda per 29 anni" }
+confidence = "medium"
+sources = ["2 Ki 14:2", { cite = "it-1 “Amaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000224" }]
+notes = "Age 25 at accession and 29 years (2 Ki 14:2); the article dates his accession to 858 BCE and gives no end year. End derived: 858 - 29 + 1 = 830 BCE, one year before Uzziah (829). His mother’s name is spelled Jehoaddan at 2 Chr 25:1."
+
+[[people]]
+id = "uzziah-king-of-judah"
+name = { en = "Uzziah (king of Judah)", it = "Uzzia (re di Giuda)" }
+aliases = ["Azariah", "Azaria"]
+sex = "male"
+roles = ["king"]
+parents = ["amaziah-king-of-judah", "jecoliah"]
+region = "judah"
+refs = ["2 Ki 15:1-7", "2 Chr 26"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "829-778 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 52 years", it = "Re di Giuda per 52 anni" }
+confidence = "high"
+sources = ["2 Ki 15:2", "2 Ki 14:21", { cite = "it-2 “Uzziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004535" }]
+notes = "Age 16 at accession and 52 years (2 Ki 15:2); 829-778 BCE per the article. 2 Ki 15:1 places his accession in the 27th year of Jeroboam II, about 12 years after his father’s death; the article suggests that refers to becoming king in a special sense. While he was a leper his son Jotham was in charge of the house (2 Ki 15:5), which the article does not call a co-regency."
+
+[[people]]
+id = "jotham-king-of-judah"
+name = { en = "Jotham (king of Judah)", it = "Iotam (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["uzziah-king-of-judah", "jerusha"]
+region = "judah"
+refs = ["2 Ki 15:32-38", "2 Chr 27"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "777-762 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 16 years", it = "Re di Giuda per 16 anni" }
+confidence = "high"
+sources = ["2 Ki 15:33", { cite = "it-2 “Jotham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002529" }]
+notes = "Age 25 at accession and 16 years (2 Ki 15:33); 777-762 BCE per the article, which says his own reign apparently began at Uzziah’s death (earlier he administered the house, 2 Ki 15:5)."
+
+[[people]]
+id = "ahaz-king-of-judah"
+name = { en = "Ahaz (king of Judah)", it = "Acaz (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["jotham-king-of-judah"]
+region = "judah"
+refs = ["2 Ki 16", "2 Chr 28"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "762-746 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 16 years", it = "Re di Giuda per 16 anni" }
+confidence = "medium"
+sources = ["2 Ki 16:2", { cite = "it-1 “Ahaz”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000144" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Age 20 at accession and 16 years (2 Ki 16:2; the article notes some manuscripts read 25 at 2 Chr 28:1). The article on Ahaz gives no BCE dates. The chronology chart, as read, gives accession 762 and first regnal year counted from 761; 761 + 15 = 746 BCE for the 16th year, the year Hezekiah’s reign is dated to begin. Mother not named."
+
+[[people]]
+id = "manasseh-king-of-judah"
+name = { en = "Manasseh (king of Judah)", it = "Manasse (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["hezekiah", "hephzibah"]
+region = "judah"
+refs = ["2 Ki 21:1-18", "2 Chr 33:1-20"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "716-662 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 55 years", it = "Re di Giuda per 55 anni" }
+confidence = "high"
+sources = ["2 Ki 21:1", { cite = "it-2 “Manasseh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002882" }]
+notes = "Age 12 and 55 years (2 Ki 21:1); 716-662 BCE per the article. No co-regency mentioned."
+
+[[people]]
+id = "amon-king-of-judah"
+name = { en = "Amon (king of Judah)", it = "Amon (re di Giuda)" }
+sex = "male"
+roles = ["king"]
+parents = ["manasseh-king-of-judah", "meshullemeth"]
+region = "judah"
+refs = ["2 Ki 21:19-26", "2 Chr 33:21-25"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "661-660 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 2 years", it = "Re di Giuda per 2 anni" }
+confidence = "high"
+sources = ["2 Ki 21:19", { cite = "it-1 “Amon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }]
+notes = "Age 22 and 2 years (2 Ki 21:19); 661-660 BCE per the article."
+
+[[people]]
+id = "jehoahaz-son-of-josiah"
+name = { en = "Jehoahaz (son of Josiah)", it = "Ioacaz (figlio di Giosia)" }
+aliases = ["Shallum", "Sallum"]
+sex = "male"
+roles = ["king"]
+parents = ["josiah", "hamutal"]
+region = "judah"
+refs = ["2 Ki 23:30-34", "2 Chr 36:1-4"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "628 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 3 months", it = "Re di Giuda per 3 mesi" }
+confidence = "high"
+sources = ["2 Ki 23:31", { cite = "it-1 “Jehoahaz”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002372" }]
+notes = "Age 23 and 3 months (2 Ki 23:31); the article places the reign in the early part of 628 BCE. Pharaoh Necho took him to Egypt (2 Ki 23:34). Called Shallum at 1 Chr 3:15 and Jer 22:11, per the article."
+
+[[people]]
+id = "jehoiachin"
+name = { en = "Jehoiachin", it = "Ioiachin" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoiakim", "nehushta"]
+region = "judah"
+refs = ["2 Ki 24:6-16", "2 Chr 36:8-10"]
+tags = ["king", "king-of-judah"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "618-617 BCE"
+role = "reigned"
+of = "kingdom-of-judah"
+label = { en = "King of Judah for 3 months and 10 days", it = "Re di Giuda per 3 mesi e 10 giorni" }
+confidence = "medium"
+sources = ["2 Ki 24:8", "2 Chr 36:9", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Age 18 and three months (2 Ki 24:8; 2 Chr 36:9 adds ten days). The article gives only the end: he surrendered to Nebuchadnezzar in 617 BCE, after Jehoiakim rebelled in 618; the start in 618 BCE is from the chronology chart (as read) and from the end of Jehoiakim."
+
+[[people]]
+id = "nadab-son-of-jeroboam"
+name = { en = "Nadab (king of Israel)", it = "Nadab (re d’Israele)" }
+sex = "male"
+roles = ["king"]
+parents = ["jeroboam"]
+region = "samaria"
+refs = ["1 Ki 15:25-31"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 976 BCE - c. 975 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 2 years", it = "Re d’Israele per 2 anni" }
+confidence = "medium"
+sources = ["1 Ki 15:25", { cite = "it-2 “Nadab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003159" }]
+notes = "Became king in the 2nd year of Asa and reigned parts of two years (1 Ki 15:25; the article). The article gives the start, about 976 BCE; the end is the start of Baasha (about 975). The chronology chart, as read, lists c. 975."
+
+[[people]]
+id = "baasha"
+name = { en = "Baasha", it = "Baasa" }
+sex = "male"
+roles = ["king"]
+parents = ["ahijah-father-of-baasha"]
+region = "samaria"
+refs = ["1 Ki 15:27-16:7"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 975 BCE - c. 953 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 24 years", it = "Re d’Israele per 24 anni" }
+confidence = "high"
+sources = ["1 Ki 15:33", { cite = "it-1 “Baasha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000528" }]
+notes = "24 years from the 3rd year of Asa (1 Ki 15:33). The article states about 975 to about 953 BCE and names Tirzah as his capital."
+
+[[people]]
+id = "elah-king-of-israel"
+name = { en = "Elah (king of Israel)", it = "Ela (re d’Israele)" }
+sex = "male"
+roles = ["king"]
+parents = ["baasha"]
+region = "samaria"
+refs = ["1 Ki 16:8-14"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 952 BCE - c. 951 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 2 years", it = "Re d’Israele per 2 anni" }
+confidence = "medium"
+sources = ["1 Ki 16:8", { cite = "it-1 “Elah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001273" }]
+notes = "Became king in the 26th year of Asa and reigned parts of two years (1 Ki 16:8). The article gives the start, about 952 BCE; the end is Zimri’s year, c. 951. Ruled from Tirzah."
+
+[[people]]
+id = "zimri-king-of-israel"
+name = { en = "Zimri (king of Israel)", it = "Zimri (re d’Israele)" }
+sex = "male"
+roles = ["king"]
+region = "samaria"
+refs = ["1 Ki 16:9-20"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 951 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 7 days", it = "Re d’Israele per 7 giorni" }
+confidence = "high"
+sources = ["1 Ki 16:15", { cite = "it-2 “Zimri”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004737" }]
+notes = "Seven days in Tirzah, in the 27th year of Asa (1 Ki 16:15); about 951 BCE per the article. No father is named."
+
+[[people]]
+id = "omri-king-of-israel"
+name = { en = "Omri", it = "Omri" }
+sex = "male"
+roles = ["king"]
+region = "samaria"
+refs = ["1 Ki 16:15-28"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+region = "samaria"
+when = "c. 951 BCE - c. 940 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 12 years", it = "Re d’Israele per 12 anni" }
+confidence = "medium"
+sources = ["1 Ki 16:23", { cite = "it-2 “Omri”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003324" }]
+notes = "Reign of 12 years (1 Ki 16:23), six of them in Tirzah. The article places the start of the rivalry with Tibni at Zimri’s death (about 951 BCE) and his sole rule from Tibni’s death (about 947); it gives no exact end. End derived from the start of his son Ahab, about 940 BCE (1 Ki 16:29 puts Ahab in Asa’s 38th year). The article says nothing of Omri’s father."
+
+[[people]]
+id = "ahaziah-king-of-israel"
+name = { en = "Ahaziah (son of Ahab)", it = "Acazia (figlio di Acab)" }
+sex = "male"
+roles = ["king"]
+parents = ["ahab", "jezebel-wife-of-ahab"]
+region = "samaria"
+refs = ["1 Ki 22:51-53", "2 Ki 1:1-18"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 919 BCE - c. 917 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 2 years", it = "Re d’Israele per 2 anni" }
+confidence = "medium"
+sources = ["1 Ki 22:51", { cite = "it-1 “Ahaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000145" }]
+notes = "Two years from the 17th year of Jehoshaphat (1 Ki 22:51); the article gives the start, about 919 BCE. End = start of his brother Jehoram, about 917."
+
+[[people]]
+id = "jehoram-king-of-israel"
+name = { en = "Jehoram (son of Ahab)", it = "Ieoram (figlio di Acab)" }
+sex = "male"
+roles = ["king"]
+parents = ["ahab", "jezebel-wife-of-ahab"]
+region = "samaria"
+refs = ["2 Ki 3:1-27", "2 Ki 9:14-26"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 917 BCE - c. 905 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 12 years", it = "Re d’Israele per 12 anni" }
+confidence = "medium"
+sources = ["2 Ki 3:1", { cite = "it-1 “Jehoram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002381" }]
+notes = "12 years from the 18th year of Jehoshaphat (2 Ki 3:1); the article gives accession about 917 BCE and no end year. End derived: 917 - 12 = 905 BCE, next to Jehu’s start (about 904, c. 905 in the chronology chart as read)."
+
+[[people]]
+id = "jehu-son-of-nimshi"
+name = { en = "Jehu (son of Nimshi)", it = "Ieu (figlio di Nimsi)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoshaphat-father-of-jehu"]
+region = "samaria"
+refs = ["2 Ki 9:1-10:36"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "904-877 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 28 years", it = "Re d’Israele per 28 anni" }
+confidence = "high"
+sources = ["2 Ki 10:36", { cite = "it-2 “Jehu”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002401" }]
+notes = "The article gives 904 to 877 BCE (from about 904 to about 877 in its wording); 28 years in Samaria (2 Ki 10:36). Son of Jehoshaphat, grandson of Nimshi (2 Ki 9:2). Anointed at Ramoth-gilead (2 Ki 9:1-10)."
+
+[[people]]
+id = "jehoahaz-son-of-jehu"
+name = { en = "Jehoahaz (son of Jehu)", it = "Ioacaz (figlio di Ieu)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehu-son-of-nimshi"]
+region = "samaria"
+refs = ["2 Ki 13:1-9"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "876 BCE - c. 860 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 17 years", it = "Re d’Israele per 17 anni" }
+confidence = "high"
+sources = ["2 Ki 13:1", { cite = "it-1 “Jehoahaz”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002372" }]
+notes = "17 years from the 23rd year of Jehoash of Judah (2 Ki 13:1); the article gives 876 to about 860 BCE."
+
+[[people]]
+id = "jehoash-king-of-israel"
+name = { en = "Jehoash (king of Israel)", it = "Ioas (re d’Israele)" }
+aliases = ["Joash"]
+sex = "male"
+roles = ["king"]
+parents = ["jehoahaz-son-of-jehu"]
+region = "samaria"
+refs = ["2 Ki 13:10-25", "2 Ki 14:8-16"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 859 BCE - c. 844 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 16 years", it = "Re d’Israele per 16 anni" }
+confidence = "low"
+sources = ["2 Ki 13:10", { cite = "it-1 “Jehoash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002373" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "16 years from the 37th year of Jehoash of Judah (2 Ki 13:10). The article on Jehoash gives only \"the middle of the ninth century\". The chronology chart, as read, lists him as sole king from about 859 with a co-regency from about 862 (a point I could not read reliably); the end is the start of Jeroboam II, about 844."
+
+[[people]]
+id = "jeroboam-son-of-jehoash"
+name = { en = "Jeroboam (son of Jehoash)", it = "Geroboamo (figlio di Ioas)" }
+sex = "male"
+roles = ["king"]
+parents = ["jehoash-king-of-israel"]
+region = "samaria"
+refs = ["2 Ki 14:23-29"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 844 BCE - c. 803 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 41 years", it = "Re d’Israele per 41 anni" }
+confidence = "medium"
+sources = ["2 Ki 14:23", { cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }, { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "41 years in Samaria (2 Ki 14:23). The article on Jeroboam gives the start, about 844 BCE; the article on Zechariah says Jeroboam II died about 803 BCE (27th year of Uzziah)."
+
+[[people]]
+id = "zechariah-king-of-israel"
+name = { en = "Zechariah (king of Israel)", it = "Zaccaria (re d’Israele)" }
+sex = "male"
+roles = ["king"]
+parents = ["jeroboam-son-of-jehoash"]
+region = "samaria"
+refs = ["2 Ki 14:29", "2 Ki 15:8-12"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 792 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 6 months", it = "Re d’Israele per 6 mesi" }
+confidence = "high"
+sources = ["2 Ki 15:8", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "Six months, in the 38th year of Uzziah (2 Ki 15:8); the article puts this at c. 792 BCE, about 11 years after his father’s death (about 803), and offers two explanations (very young, or contested succession). Last of Jehu’s line; killed by Shallum."
+
+[[people]]
+id = "shallum-son-of-jabesh"
+name = { en = "Shallum (son of Jabesh)", it = "Sallum (figlio di Iabes)" }
+sex = "male"
+roles = ["king"]
+parents = ["jabesh-father-of-shallum"]
+region = "samaria"
+refs = ["2 Ki 15:10-15"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 791 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 1 month", it = "Re d’Israele per 1 mese" }
+confidence = "high"
+sources = ["2 Ki 15:13", { cite = "it-2 “Shallum”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003933" }]
+notes = "One month in Samaria (2 Ki 15:13); about 791 BCE per the article; killed by Menahem (2 Ki 15:14)."
+
+[[people]]
+id = "menahem"
+name = { en = "Menahem", it = "Menaem" }
+sex = "male"
+roles = ["king"]
+parents = ["gadi"]
+region = "samaria"
+refs = ["2 Ki 15:14-22"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 790 BCE - c. 781 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 10 years", it = "Re d’Israele per 10 anni" }
+confidence = "high"
+sources = ["2 Ki 15:17", { cite = "it-2 “Menahem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002978" }]
+notes = "Ten years in Samaria (2 Ki 15:17); the article says from about 790 and that he died about 781 BCE."
+
+[[people]]
+id = "pekahiah"
+name = { en = "Pekahiah", it = "Pecachia" }
+sex = "male"
+roles = ["king"]
+parents = ["menahem"]
+region = "samaria"
+refs = ["2 Ki 15:22-26"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 780 BCE - c. 779 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 2 years", it = "Re d’Israele per 2 anni" }
+confidence = "high"
+sources = ["2 Ki 15:23", { cite = "it-2 “Pekahiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003416" }]
+notes = "Two years in Samaria, from the 50th year of Uzziah (2 Ki 15:23); c. 780-779 BCE per the article; killed by his adjutant Pekah (2 Ki 15:25)."
+
+[[people]]
+id = "pekah"
+name = { en = "Pekah", it = "Peca" }
+sex = "male"
+roles = ["king"]
+parents = ["remaliah"]
+region = "samaria"
+refs = ["2 Ki 15:25-31", "Isa 7:1-9"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 778 BCE - c. 759 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 20 years", it = "Re d’Israele per 20 anni" }
+confidence = "low"
+sources = ["2 Ki 15:27", { cite = "it-2 “Pekah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003415" }]
+notes = "20 years from the 52nd year of Uzziah (2 Ki 15:27); the article gives only the start, about 778 BCE. End derived: 778 - 20 + 1 = 759 BCE. Open tension: 2 Ki 15:30 places Hoshea’s accession in the 20th year of Jotham, who reigned 16 years (the Hoshea article suggests counting from the start of Jotham’s kingship), and the span derived here ends well before the Hoshea date below."
+
+[[people]]
+id = "hoshea-king-of-israel"
+name = { en = "Hoshea", it = "Osea" }
+sex = "male"
+roles = ["king"]
+parents = ["elah-father-of-hoshea"]
+region = "samaria"
+refs = ["2 Ki 17:1-6", "2 Ki 18:9-12"]
+tags = ["king", "king-of-israel"]
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 748 BCE - 740 BCE"
+role = "reigned"
+of = "kingdom-of-israel"
+label = { en = "King of Israel for 9 years", it = "Re d’Israele per 9 anni" }
+confidence = "low"
+sources = ["2 Ki 17:1", "2 Ki 18:10", { cite = "it-1 “Hoshea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002090" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "9 years (2 Ki 17:1) ending with the capture of Samaria in his 9th year (2 Ki 18:10), 740 BCE (it-1 articles on Hoshea and Hezekiah). The Hoshea article gives no BCE start; c. 748 is derived: 740 + 9 - 1 = 748, and it fits Hezekiah’s accession in Hoshea’s 3rd year (2 Ki 18:1; Hezekiah 746). The two readings I got of the chronology chart disagree on his start (c. 758 and c. 748), so it is not cited for it."
+
+[[people]]
+id = "naamah-wife-of-solomon"
+name = { en = "Naamah", it = "Naama" }
+sex = "female"
+born = { year = "before 1038 BCE", confidence = "low", notes = "Rehoboam was 41 in 997 BCE (1 Ki 14:21): born c. 1038; his mother Naamah the Ammonitess is born before that. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["1 Ki 14:21"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 14:21"]
+
+[[people]]
+id = "maacah-mother-of-abijam"
+name = { en = "Maacah", it = "Maaca" }
+sex = "female"
+born = { year = "before 980 BCE", confidence = "low", notes = "Mother of Abijah (1 Ki 15:2), who became king in 980 BCE; no age is known. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["1 Ki 15:2"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 15:2"]
+
+[[people]]
+id = "azubah-daughter-of-shilhi"
+name = { en = "Azubah", it = "Azuba" }
+sex = "female"
+born = { year = "before 971 BCE", confidence = "low", notes = "Jehoshaphat was 35 in 936 BCE (1 Ki 22:42): born c. 971. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["1 Ki 22:42"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 22:42"]
+
+[[people]]
+id = "zibiah"
+name = { en = "Zibiah", it = "Sibia" }
+sex = "female"
+born = { year = "before 905 BCE", confidence = "low", notes = "Jehoash was 7 in 898 BCE (2 Ki 11:21): born c. 905. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 12:1"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 12:1"]
+
+[[people]]
+id = "jehoaddin"
+name = { en = "Jehoaddin", it = "Ieoaddin" }
+sex = "female"
+born = { year = "before 883 BCE", confidence = "low", notes = "Amaziah was 25 in 858 BCE (2 Ki 14:2): born c. 883. Spelled Jehoaddan at 2 Chr 25:1. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 14:2"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 14:2"]
+
+[[people]]
+id = "jecoliah"
+name = { en = "Jecoliah", it = "Iecolia" }
+sex = "female"
+born = { year = "before 845 BCE", confidence = "low", notes = "Uzziah was 16 in 829 BCE (2 Ki 15:2): born c. 845. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 15:2"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:2"]
+
+[[people]]
+id = "jerusha"
+name = { en = "Jerusha", it = "Ierusa" }
+sex = "female"
+born = { year = "before 802 BCE", confidence = "low", notes = "Jotham was 25 in 777 BCE (2 Ki 15:33): born c. 802. Called Jerushah at 2 Chr 27:1. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 15:33"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:33"]
+
+[[people]]
+id = "abi"
+name = { en = "Abi", it = "Abi" }
+sex = "female"
+born = { year = "before 770 BCE", confidence = "low", notes = "Hezekiah was 25 in 745 BCE (2 Ki 18:2): born c. 770. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 18:2"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 18:2"]
+
+[[people]]
+id = "hephzibah"
+name = { en = "Hephzibah", it = "Efziba" }
+sex = "female"
+born = { year = "before 728 BCE", confidence = "low", notes = "Manasseh was 12 in 716 BCE (2 Ki 21:1): born c. 728. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 21:1"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 21:1"]
+
+[[people]]
+id = "meshullemeth"
+name = { en = "Meshullemeth", it = "Mesullemet" }
+sex = "female"
+born = { year = "before 683 BCE", confidence = "low", notes = "Amon was 22 in 661 BCE (2 Ki 21:19): born c. 683. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 21:19"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 21:19"]
+
+[[people]]
+id = "jedidah"
+name = { en = "Jedidah", it = "Iedida" }
+sex = "female"
+born = { year = "before 667 BCE", confidence = "low", notes = "Josiah was 8 in 659 BCE (2 Ki 22:1): born c. 667. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 22:1"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 22:1"]
+
+[[people]]
+id = "hamutal"
+name = { en = "Hamutal", it = "Amutal" }
+sex = "female"
+born = { year = "before 651 BCE", confidence = "low", notes = "Mother of Jehoahaz (23 in 628 BCE, 2 Ki 23:31): born c. 651; also mother of Zedekiah (2 Ki 24:18). Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 23:31", "2 Ki 24:18"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 23:31"]
+
+[[people]]
+id = "zebidah"
+name = { en = "Zebidah", it = "Zebida" }
+sex = "female"
+born = { year = "before 653 BCE", confidence = "low", notes = "Jehoiakim was 25 in 628 BCE (2 Ki 23:36): born c. 653. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 23:36"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 23:36"]
+
+[[people]]
+id = "nehushta"
+name = { en = "Nehushta", it = "Neusta" }
+sex = "female"
+born = { year = "before 636 BCE", confidence = "low", notes = "Jehoiachin was 18 in 618 BCE (2 Ki 24:8): born c. 636. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Ki 24:8"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 24:8"]
+
+[[people]]
+id = "nebat"
+name = { en = "Nebat", it = "Nebat" }
+sex = "male"
+born = { year = "before 997 BCE", confidence = "low", notes = "Father of Jeroboam (1 Ki 11:26), who became king in 997 BCE; no age is known. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["1 Ki 11:26"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 11:26"]
+
+[[people]]
+id = "zeruah"
+name = { en = "Zeruah", it = "Zerua" }
+sex = "female"
+born = { year = "before 997 BCE", confidence = "low", notes = "Mother of Jeroboam (1 Ki 11:26); a widow per the it-2 article on Jeroboam. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["1 Ki 11:26"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 11:26"]
+
+[[people]]
+id = "ahijah-father-of-baasha"
+name = { en = "Ahijah", it = "Ahia" }
+sex = "male"
+born = { year = "before 975 BCE", confidence = "low", notes = "Father of Baasha (1 Ki 15:33), who became king c. 975 BCE; of the tribe of Issachar (1 Ki 15:27). Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["1 Ki 15:27", "1 Ki 15:33"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 15:33"]
+
+[[people]]
+id = "jezebel-wife-of-ahab"
+name = { en = "Jezebel", it = "Izebel" }
+sex = "female"
+born = { year = "before 919 BCE", confidence = "low", notes = "Wife of Ahab (1 Ki 16:31), daughter of Ethbaal of Sidon; named mother of Ahaziah and Jehoram of Israel and of Athaliah in the it-1 articles on them. Bound: before Ahaziah’s accession, c. 919 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["1 Ki 16:31"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Ki 16:31"]
+
+[[people]]
+id = "jehoshaphat-father-of-jehu"
+name = { en = "Jehoshaphat (father of Jehu)", it = "Giosafat (padre di Ieu)" }
+sex = "male"
+born = { year = "before 904 BCE", confidence = "low", notes = "Father of Jehu (2 Ki 9:2), who became king in 904 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["2 Ki 9:2"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 9:2"]
+
+[[people]]
+id = "gadi"
+name = { en = "Gadi", it = "Gadi" }
+sex = "male"
+born = { year = "before 790 BCE", confidence = "low", notes = "Father of Menahem (2 Ki 15:14), who became king c. 790 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["2 Ki 15:14"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:14"]
+
+[[people]]
+id = "jabesh-father-of-shallum"
+name = { en = "Jabesh", it = "Iabes" }
+sex = "male"
+born = { year = "before 791 BCE", confidence = "low", notes = "Father of Shallum (2 Ki 15:10), king c. 791 BCE. This id is not in data/checklists/people.csv. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["2 Ki 15:10"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:10"]
+
+[[people]]
+id = "remaliah"
+name = { en = "Remaliah", it = "Remalia" }
+sex = "male"
+born = { year = "before 778 BCE", confidence = "low", notes = "Father of Pekah (2 Ki 15:25), king c. 778 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["2 Ki 15:25"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:25"]
+
+[[people]]
+id = "elah-father-of-hoshea"
+name = { en = "Elah (father of Hoshea)", it = "Ela (padre di Osea)" }
+sex = "male"
+born = { year = "before 748 BCE", confidence = "low", notes = "Father of Hoshea (2 Ki 15:30), king c. 748 BCE (derived). Only an upper bound: no source dates this person’s birth." }
+region = "samaria"
+refs = ["2 Ki 15:30"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Ki 15:30"]

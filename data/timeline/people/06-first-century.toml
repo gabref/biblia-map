@@ -1,6 +1,8 @@
 # Jesus, the apostles and the writers of the Christian Greek Scriptures.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-patriarchs.toml.
+# The first seed entries (jesus, peter, apostle-john, matthew, mark, luke, paul, james-brother-of-jesus,
+# jude-brother-of-jesus) were typed from general knowledge of the chronology in JW publications; batch
+# first-century-01 re-based their dates on Insight (opened pages cited in each entry) and added the
+# people around them. See docs/timeline/research-log/first-century-01.md.
 
 [defaults]
 confidence = "medium"
@@ -8,39 +10,147 @@ confidence = "medium"
 [[people]]
 id = "jesus"
 name = { en = "Jesus", it = "Gesù" }
-born = "2 BCE"
-died = "33 CE"  # Nisan 14, 33 CE
+sex = "male"
+roles = ["prophet"]
+born = { year = "2 BCE", label = { en = "Autumn, about 1 October", it = "Autunno, circa 1° ottobre" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+died = { year = "33 CE", label = { en = "Nisan 14", it = "14 nisan" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+parents = ["mary-mother-of-jesus", { person = "joseph-husband-of-mary", kind = "legal" }]
 region = "galilee"
+importance = "major"
 refs = ["Matt 1-28", "Mark 1-16", "Luke 1-24", "John 1-21"]
 tags = ["messiah"]
+notes = "Role prophet: Insight has a heading on Jesus as the outstanding prophet; no other role in the vocabulary fits."
 
 [[people.periods]]
 region = "judah"
 place = "bethlehem"
 when = "2 BCE"
 label = { en = "Born in Bethlehem", it = "Nato a Betlemme" }
+confidence = "high"
+sources = ["Luke 2:4-7", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
 
 [[people.periods]]
 region = "egypt"
-when = "c. 1 BCE"
+when = { between = ["1 BCE", "1 CE"] }
 label = { en = "Flight to Egypt", it = "Fuga in Egitto" }
 confidence = "low"
+sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "Insight puts the astrologers, the flight and the return in 1 BCE or 1 CE, between the birth and Herod’s death. Earlier value was c. 1 BCE."
 
 [[people.periods]]
 region = "galilee"
 place = "nazareth"
 when = "c. 1 BCE - 29 CE"
 label = { en = "Nazareth", it = "Nazaret" }
+sources = [{ cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }]
+notes = "Start follows the return from Egypt after Herod’s death (Insight “Mary”: they settled in Nazareth); the 12-year-old Jesus is in Jerusalem at Passover in 12 CE."
 
 [[people.periods]]
 region = ["galilee", "judah", "samaria"]
 when = "29-33 CE"
 role = "ministered"
+confidence = "high"
+sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+
+[[people]]
+id = "mary-mother-of-jesus"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+roles = ["disciple"]
+relations = [{ person = "elizabeth", kind = "relative", label = { en = "relative", it = "parente" } }]
+region = "judah"
+refs = ["Matt 1:18-25", "Luke 1:26-56", "Luke 2:1-7", "Acts 1:14"]
+
+[[people.periods]]
+place = "bethlehem"
+when = "2 BCE"
+label = { en = "Jesus born in Bethlehem", it = "Gesù nasce a Betlemme" }
+confidence = "high"
+sources = ["Luke 2:4-7", { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }]
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+label = { en = "With the apostles in the upper room", it = "Con gli apostoli nella stanza al piano di sopra" }
+confidence = "high"
+sources = ["Acts 1:13-14", { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }]
+notes = "Between Jesus’ ascension and Pentecost 33; the last mention of her in Scripture."
+
+[[people]]
+id = "joseph-husband-of-mary"
+name = { en = "Joseph (Mary’s husband)", it = "Giuseppe (marito di Maria)" }
+sex = "male"
+spouses = ["mary-mother-of-jesus"]
+region = "galilee"
+refs = ["Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7"]
+
+[[people.periods]]
+place = "bethlehem"
+when = "2 BCE"
+label = { en = "Registers in Bethlehem; Jesus born", it = "Si fa registrare a Betlemme; nasce Gesù" }
+confidence = "high"
+sources = ["Luke 2:4-7"]
+
+[[people]]
+id = "john-the-baptist"
+name = { en = "John the Baptizer", it = "Giovanni Battista" }
+aliases = ["John the Baptist"]
+sex = "male"
+roles = ["prophet"]
+born = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }] }
+parents = ["zechariah-father-of-john", "elizabeth"]
+relations = [{ person = "jesus", kind = "relative", label = { en = "relative; about six months older", it = "parente; più grande di circa sei mesi" } }]
+region = "judah"
+refs = ["Matt 3:1-17", "Luke 1:5-25", "Luke 1:57-80", "Luke 3:1-22"]
+
+[[people.periods]]
+region = "judah"
+when = "29 CE"
+role = "ministered"
+label = { en = "Preaches in the wilderness and at the Jordan", it = "Predica nel deserto e al Giordano" }
+confidence = "high"
+sources = ["Luke 3:1-3", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }]
+notes = "Starts in spring of the 15th year of Tiberius; baptizes Jesus in the autumn. Insight gives no date for his death (Herod Antipas had him beheaded, Matt 14:1-12)."
+
+[[people]]
+id = "zechariah-father-of-john"
+name = { en = "Zechariah (father of John)", it = "Zaccaria (padre di Giovanni)" }
+sex = "male"
+roles = ["priest"]
+spouses = ["elizabeth"]
+region = "judah"
+refs = ["Luke 1:5-25", "Luke 1:57-79"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "3 BCE"
+role = "served"
+label = { en = "Priest in the temple; Gabriel announces John’s birth", it = "Sacerdote nel tempio; Gabriele annuncia la nascita di Giovanni" }
+confidence = "high"
+sources = ["Luke 1:5-13", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+
+[[people]]
+id = "elizabeth"
+name = { en = "Elizabeth", it = "Elisabetta" }
+sex = "female"
+spouses = ["zechariah-father-of-john"]
+region = "judah"
+refs = ["Luke 1:5-7", "Luke 1:24-25", "Luke 1:36", "Luke 1:57-60"]
+
+[[people.periods]]
+region = "judah"
+when = "2 BCE"
+label = { en = "Gives birth to John in the hill country of Judea", it = "Dà alla luce Giovanni nella zona montuosa della Giudea" }
+confidence = "high"
+sources = ["Luke 1:57-58", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
 
 [[people]]
 id = "peter"
 name = { en = "Peter", it = "Pietro" }
 aliases = ["Simon", "Simone", "Cephas", "Cefa"]
+sex = "male"
+roles = ["apostle"]
+relations = [{ person = "andrew", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"
 refs = ["Matt 4:18-20", "Acts 2", "Acts 10"]
 tags = ["apostle", "writer"]
@@ -59,13 +169,54 @@ label = { en = "Jerusalem congregation", it = "Congregazione di Gerusalemme" }
 confidence = "low"
 
 [[people]]
+id = "andrew"
+name = { en = "Andrew", it = "Andrea" }
+sex = "male"
+roles = ["apostle"]
+relations = [{ person = "peter", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+region = "galilee"
+refs = ["Matt 4:18-20", "Matt 10:2", "John 1:40-42", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound. Insight “Jesus Christ” gives no year for the choosing of the twelve; Insight “James” says 31 CE."
+
+[[people]]
+id = "james-son-of-zebedee"
+name = { en = "James (son of Zebedee)", it = "Giacomo (figlio di Zebedeo)" }
+sex = "male"
+roles = ["apostle"]
+died = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-2", { cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Herod Agrippa I had him executed, evidently in 44 CE." }
+relations = [{ person = "apostle-john", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+region = "galilee"
+refs = ["Matt 4:21-22", "Matt 10:2", "Acts 12:1-2"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound. Insight “James” says he was appointed an apostle in 31 CE; Insight “Jesus Christ” gives no year."
+
+[[people]]
 id = "apostle-john"
 name = { en = "John (apostle)", it = "Giovanni (apostolo)" }
+sex = "male"
+roles = ["apostle"]
 died = "c. 100 CE"
 confidence = "low"
+relations = [{ person = "james-son-of-zebedee", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "asia-minor"
 refs = ["Matt 4:21-22", "Rev 1:9"]
 tags = ["apostle", "writer"]
+notes = "Death c. 100 CE at Ephesus under Trajan is tradition (Insight “John”, it-2)."
 
 [[people.periods]]
 region = "galilee"
@@ -78,36 +229,203 @@ place = "patmos"
 when = "c. 96 CE"
 role = "exiled"
 label = { en = "Patmos", it = "Patmos" }
+sources = [{ cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }]
 
 [[people]]
 id = "matthew"
 name = { en = "Matthew", it = "Matteo" }
 aliases = ["Levi"]
+sex = "male"
+roles = ["apostle"]
 region = "galilee"
 refs = ["Matt 9:9"]
 tags = ["apostle", "writer"]
 
 [[people]]
+id = "philip-apostle"
+name = { en = "Philip (apostle)", it = "Filippo (apostolo)" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:3", "John 1:43-46", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "bartholomew"
+name = { en = "Bartholomew", it = "Bartolomeo" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:3", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "thomas"
+name = { en = "Thomas", it = "Tommaso" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:3", "John 20:24-29", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "james-son-of-alphaeus"
+name = { en = "James (son of Alphaeus)", it = "Giacomo (figlio di Alfeo)" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; Insight “James” gives no date for his death."
+
+[[people]]
+id = "thaddaeus"
+name = { en = "Thaddaeus", it = "Taddeo" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "simon-the-cananaean"
+name = { en = "Simon the Cananaean", it = "Simone il cananeo" }
+sex = "male"
+roles = ["apostle"]
+region = "galilee"
+refs = ["Matt 10:4", "Mark 3:18", "Acts 1:13"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "judas-iscariot"
+name = { en = "Judas Iscariot", it = "Giuda Iscariota" }
+sex = "male"
+roles = ["apostle"]
+died = { year = "33 CE", confidence = "medium", sources = ["Matt 27:3-5", "Acts 1:16-20"], notes = "Derived: he took his life after Jesus was condemned (Matt 27:3-5), so in 33 CE; Peter speaks of his replacement before Pentecost 33 (Acts 1:15-26)." }
+region = "judah"
+refs = ["Matt 10:4", "Matt 26:14-16", "Matt 27:3-5", "Acts 1:16-20"]
+tags = ["apostle"]
+
+[[people.periods]]
+region = "galilee"
+when = "29-33 CE"
+role = "ministered"
+label = { en = "Follows Jesus", it = "Segue Gesù" }
+confidence = "low"
+notes = "The span of Jesus’ ministry as an outer bound; no year for his call is given in the sources opened."
+
+[[people]]
+id = "matthias"
+name = { en = "Matthias", it = "Mattia" }
+sex = "male"
+roles = ["apostle"]
+region = "judah"
+refs = ["Acts 1:15-26"]
+tags = ["apostle"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "served"
+label = { en = "Chosen by lot to replace Judas", it = "Scelto a sorte al posto di Giuda" }
+confidence = "high"
+sources = ["Acts 1:23-26", { cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }]
+notes = "Insight puts it in the ten days between the ascension and Pentecost 33; it gives no exact date."
+
+[[people]]
 id = "mark"
 name = { en = "Mark", it = "Marco" }
 aliases = ["John Mark", "Giovanni Marco"]
+sex = "male"
+roles = ["disciple"]
+relations = [{ person = "barnabas", kind = "relative", label = { en = "cousin", it = "cugino" } }, { person = "paul", kind = "companion" }]
 region = "judah"
-refs = ["Acts 12:12", "Acts 12:25"]
+refs = ["Acts 12:12", "Acts 12:25", "Acts 13:5", "Acts 13:13", "Acts 15:36-41", "Col 4:10"]
 tags = ["writer"]
+notes = "His mother Mary (Acts 12:12) is on the checklist as mary-mother-of-john-mark; not added here."
+
+[[people.periods]]
+place = "rome"
+when = "c. 59-c. 61 CE"
+label = { en = "With Paul during the first imprisonment", it = "Con Paolo durante la prima prigionia" }
+confidence = "medium"
+sources = ["Col 4:10", "Phlm 23-24", { cite = "it-2 “Mark”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002902" }]
+notes = "Insight dates Colossians and Philemon c. 60-61 CE; Paul’s two years in Rome are c. 59-61 CE (Insight “Paul”)."
 
 [[people]]
 id = "luke"
 name = { en = "Luke", it = "Luca" }
+sex = "male"
+roles = ["disciple"]
+relations = [{ person = "paul", kind = "companion" }]
 region = "greco-roman-world"
 refs = ["Col 4:14", "2 Tim 4:11"]
 tags = ["physician", "writer"]
+notes = "Insight “Luke”: a physician (Col 4:14), a believer some time after Pentecost 33; his death is not given."
+
+[[people.periods]]
+place = "rome"
+when = "c. 59-c. 61 CE"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "high"
+sources = ["Acts 28:16", "Col 4:14", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }]
 
 [[people]]
 id = "paul"
 name = { en = "Paul", it = "Paolo" }
 aliases = ["Saul of Tarsus", "Saulo di Tarso"]
-died = "c. 65 CE"
+sex = "male"
+roles = ["apostle"]
+died = { year = "c. 65 CE", confidence = "low", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Insight “Paul” has him imprisoned in Rome c. 65 CE and likely martyred under Nero shortly after; Insight “Chronology” puts the second imprisonment and execution shortly after the July 64 CE fire. The value stays the earlier c. 65." }
 region = "greco-roman-world"
+importance = "major"
 refs = ["Acts 9", "Acts 13-28"]
 tags = ["apostle", "writer"]
 
@@ -115,42 +433,506 @@ tags = ["apostle", "writer"]
 region = "aram"
 when = "c. 34 CE"
 label = { en = "Converted on the road to Damascus", it = "Convertito sulla via di Damasco" }
+sources = [{ cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }, "Acts 9:1-19"]
+notes = "Insight “Apostle”: converted probably about 34 CE. Insight “Paul” gives no year for the conversion."
 
 [[people.periods]]
 region = ["asia-minor", "aram"]
 when = "c. 47-c. 48 CE"
 role = "travelled"
 label = { en = "First missionary tour", it = "Primo viaggio missionario" }
+confidence = "high"
+sources = ["Acts 13:4-14:28", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
 
 [[people.periods]]
 region = ["asia-minor", "greece"]
 when = "c. 49-c. 52 CE"
 role = "travelled"
 label = { en = "Second missionary tour", it = "Secondo viaggio missionario" }
+confidence = "high"
+sources = ["Acts 15:36-18:22", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
 
 [[people.periods]]
 region = ["asia-minor", "greece"]
 when = "c. 52-c. 56 CE"
 role = "travelled"
 label = { en = "Third missionary tour", it = "Terzo viaggio missionario" }
+confidence = "high"
+sources = ["Acts 19:1-21:17", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 56-c. 58 CE"
+role = "imprisoned"
+label = { en = "Held at Caesarea under Felix and Festus", it = "Detenuto a Cesarea sotto Felice e Festo" }
+confidence = "medium"
+sources = ["Acts 24:27", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }, { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
+notes = "Two years (Acts 24:27); Insight “Luke” gives c. 56-58 CE, Insight “Felix” says he held Paul about 56 CE."
 
 [[people.periods]]
 region = "italy"
 place = "rome"
 when = "c. 59-c. 61 CE"
-role = "exiled"
+role = "imprisoned"
 label = { en = "First imprisonment in Rome", it = "Prima prigionia a Roma" }
+confidence = "high"
+sources = ["Acts 28:16-31", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+notes = "Earlier role was exiled; imprisoned fits Acts 28:16, 30."
+
+[[people.periods]]
+place = "rome"
+when = "c. 65 CE"
+role = "imprisoned"
+label = { en = "Second imprisonment in Rome", it = "Seconda prigionia a Roma" }
+confidence = "medium"
+sources = ["2 Tim 4:6-8", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+
+[[people]]
+id = "barnabas"
+name = { en = "Barnabas", it = "Barnaba" }
+aliases = ["Joseph"]
+sex = "male"
+roles = ["apostle"]
+relations = [{ person = "paul", kind = "companion" }, { person = "mark", kind = "relative", label = { en = "cousin", it = "cugino" } }]
+region = "aram"
+refs = ["Acts 4:36-37", "Acts 11:22-26", "Acts 13:1-14:28", "Acts 15:2-41"]
+tags = ["apostle"]
+notes = "A Levite from Cyprus whose given name was Joseph (Insight “Barnabas”). Not one of the twelve; an apostle in the sense of one sent by the Antioch congregation (Acts 14:14, Insight “Apostle”). His death is not recorded."
+
+[[people.periods]]
+place = "antioch-syria"
+when = "c. 47-c. 49 CE"
+label = { en = "At Antioch with Paul", it = "Ad Antiochia con Paolo" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Barnabas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000566" }]
+notes = "Insight: about 47 CE he and Paul returned to Antioch from Jerusalem; about 49 CE they took the circumcision question to Jerusalem."
+
+[[people.periods]]
+region = ["asia-minor", "aram"]
+when = "c. 47-c. 48 CE"
+role = "travelled"
+label = { en = "First missionary tour", it = "Primo viaggio missionario" }
+confidence = "high"
+sources = ["Acts 13:4-14:28", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+
+[[people]]
+id = "silas"
+name = { en = "Silas", it = "Sila" }
+aliases = ["Silvanus", "Silvano"]
+sex = "male"
+roles = ["prophet"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "greece"
+refs = ["Acts 15:22", "Acts 15:40", "Acts 16:19-40", "Acts 17:10-15", "Acts 18:5", "1 Pet 5:12"]
+notes = "Insight “Silas”: a leading member of the Jerusalem congregation and a prophet (Acts 15:22, 32); Silvanus is probably the same man. Insight gives no dates for him."
+
+[[people.periods]]
+region = ["asia-minor", "greece"]
+when = "c. 49-c. 52 CE"
+role = "travelled"
+label = { en = "With Paul on the second tour", it = "Con Paolo nel secondo viaggio" }
+confidence = "medium"
+sources = ["Acts 15:40-18:5", { cite = "it-2 “Silas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004118" }]
+notes = "Derived from the dates of Paul’s second tour (Insight “Paul”), c. 49-52 CE."
+
+[[people]]
+id = "timothy"
+name = { en = "Timothy", it = "Timoteo" }
+sex = "male"
+roles = ["disciple"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "asia-minor"
+refs = ["Acts 16:1-3", "Acts 17:14-15", "1 Thess 3:1-6", "1 Tim 1:3", "2 Tim 1:3-6"]
+notes = "Insight “Timothy”: mother Eunice a Jewess, father a Greek; his home was apparently Lystra. His death is not given."
+
+[[people.periods]]
+place = "lystra"
+when = "c. 49-c. 50 CE"
+label = { en = "Joins Paul at Lystra", it = "Si unisce a Paolo a Listra" }
+confidence = "medium"
+sources = ["Acts 16:1-3", { cite = "it-2 “Timothy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004416" }]
+notes = "Insight: Paul arrived at Lystra c. 49-50 CE."
+
+[[people.periods]]
+region = ["asia-minor", "greece"]
+when = "c. 52-c. 56 CE"
+role = "travelled"
+label = { en = "With Paul on the third tour", it = "Con Paolo nel terzo viaggio" }
+confidence = "high"
+sources = ["Acts 20:4", { cite = "it-2 “Timothy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004416" }]
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 61-c. 64 CE"
+role = "served"
+label = { en = "Responsible in the Ephesus congregation", it = "Incaricato nella congregazione di Efeso" }
+confidence = "medium"
+sources = ["1 Tim 1:3", { cite = "it-2 “Timothy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004416" }]
+
+[[people]]
+id = "titus"
+name = { en = "Titus", it = "Tito" }
+sex = "male"
+roles = ["disciple"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "greco-roman-world"
+refs = ["Gal 2:1-3", "2 Cor 8:16-17", "Titus 1:4-5", "2 Tim 4:10"]
+notes = "Insight “Titus”: a Greek Christian who worked with Paul; all its dates are approximate; his death is not given."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 49 CE"
+label = { en = "Goes with Paul and Barnabas to Jerusalem", it = "Va a Gerusalemme con Paolo e Barnaba" }
+confidence = "high"
+sources = ["Gal 2:1-3", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
+
+[[people.periods]]
+place = "corinth"
+when = "c. 55 CE"
+role = "ministered"
+label = { en = "Helps the Corinth congregation", it = "Aiuta la congregazione di Corinto" }
+confidence = "high"
+sources = ["2 Cor 8:6", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
+
+[[people.periods]]
+region = "greco-roman-world"
+when = "c. 61-c. 64 CE"
+role = "served"
+label = { en = "Left in Crete to set matters in order", it = "Lasciato a Creta per sistemare le cose" }
+confidence = "medium"
+sources = ["Titus 1:5", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
+notes = "Insight: evidently between 61 and 64 CE. Region is the top-level Greco-Roman world: no region exists for Crete."
+
+[[people]]
+id = "aquila"
+name = { en = "Aquila", it = "Aquila" }
+sex = "male"
+roles = ["disciple"]
+spouses = ["priscilla"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "greece"
+refs = ["Acts 18:1-3", "Acts 18:18-19", "Acts 18:26", "Rom 16:3-5", "1 Cor 16:19", "2 Tim 4:19"]
+notes = "Insight “Aquila”: a Jew born in Pontus; tentmaker like Paul; with Priscilla."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 50-c. 52 CE"
+label = { en = "Settles in Corinth after the expulsion from Rome; hosts Paul", it = "Si stabilisce a Corinto dopo l’espulsione da Roma; ospita Paolo" }
+confidence = "medium"
+sources = ["Acts 18:1-3", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+notes = "Insight dates the decree of Claudius to 49 or early 50 CE and Paul’s arrival in Corinth to autumn 50 CE; Paul left c. 52 CE with Aquila and Priscilla."
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 52-c. 55 CE"
+label = { en = "At Ephesus; the congregation meets in their house", it = "A Efeso; la congregazione si riunisce a casa loro" }
+confidence = "medium"
+sources = ["Acts 18:18-19", "1 Cor 16:19", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+notes = "Insight: they went with Paul to Ephesus c. 52 CE and stayed at least until c. 55 CE."
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Back in Rome; a congregation meets in their house", it = "Di nuovo a Roma; una congregazione si riunisce a casa loro" }
+confidence = "medium"
+sources = ["Rom 16:3-5", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+notes = "Insight: by about 56 CE."
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 65 CE"
+label = { en = "At Ephesus again when Paul writes to Timothy", it = "Di nuovo a Efeso quando Paolo scrive a Timoteo" }
+confidence = "medium"
+sources = ["2 Tim 4:19", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+
+[[people]]
+id = "priscilla"
+name = { en = "Priscilla", it = "Priscilla" }
+sex = "female"
+roles = ["disciple"]
+spouses = ["aquila"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "greece"
+refs = ["Acts 18:2", "Acts 18:18-19", "Acts 18:26", "Rom 16:3-5", "2 Tim 4:19"]
+notes = "Always named with her husband Aquila (Insight “Aquila”); places and dates are those of Aquila."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 50-c. 52 CE"
+label = { en = "Settles in Corinth with Aquila; hosts Paul", it = "Si stabilisce a Corinto con Aquila; ospita Paolo" }
+confidence = "medium"
+sources = ["Acts 18:1-3", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 52-c. 55 CE"
+label = { en = "At Ephesus with Aquila", it = "A Efeso con Aquila" }
+confidence = "medium"
+sources = ["Acts 18:18-19", "Acts 18:26", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+
+[[people]]
+id = "apollos"
+name = { en = "Apollos", it = "Apollo" }
+sex = "male"
+roles = ["disciple"]
+relations = [{ person = "paul", kind = "companion" }]
+region = "asia-minor"
+refs = ["Acts 18:24-28", "Acts 19:1", "1 Cor 1:12", "1 Cor 3:4-6", "1 Cor 16:12"]
+notes = "Insight “Apollos”: a Jew from Alexandria, eloquent, knew only John’s baptism until Aquila and Priscilla explained the way more accurately. No birth or death given."
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 52 CE"
+label = { en = "Arrives at Ephesus; taught by Aquila and Priscilla", it = "Arriva a Efeso; istruito da Aquila e Priscilla" }
+confidence = "high"
+sources = ["Acts 18:24-26", { cite = "it-1 “Apollos”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000307" }]
+
+[[people.periods]]
+place = "corinth"
+when = { between = ["52 CE", "55 CE"] }
+label = { en = "Works in Corinth", it = "Opera a Corinto" }
+confidence = "low"
+sources = ["Acts 18:27-19:1", { cite = "it-1 “Apollos”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000307" }]
+notes = "Acts 19:1 has him in Corinth while Paul is at Ephesus; Insight gives only his arrival at Ephesus c. 52 CE and 1 Corinthians c. 55 CE, so this is a window, not a stated date."
 
 [[people]]
 id = "james-brother-of-jesus"
 name = { en = "James (Jesus’ brother)", it = "Giacomo (fratello di Gesù)" }
+sex = "male"
+roles = ["disciple"]
+died = { year = "c. 62 CE", confidence = "low", sources = [{ cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Josephus says the high priest Ananus had him stoned about 62 CE. Scripture records no death; an outside report." }
+parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
+relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }]
 region = "judah"
 refs = ["Gal 1:19", "Acts 15:13-21"]
 tags = ["writer"]
+notes = "Insight “James”: not an apostle; overseer in the Jerusalem congregation (Acts 12:17; Jas 1:1); did not believe during Jesus’ ministry (John 7:5)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 49 CE"
+role = "served"
+label = { en = "Speaks at the Jerusalem meeting on circumcision", it = "Interviene all’assemblea di Gerusalemme sulla circoncisione" }
+confidence = "medium"
+sources = ["Acts 15:13-21", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+notes = "Year from Insight “Paul” (circumcision question c. 49 CE)."
 
 [[people]]
 id = "jude-brother-of-jesus"
 name = { en = "Jude (Jesus’ brother)", it = "Giuda (fratello di Gesù)" }
+sex = "male"
+roles = ["disciple"]
+parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
+relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }, { person = "james-brother-of-jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "canaan"
 refs = ["Jude 1"]
 tags = ["writer"]
+notes = "Insight “James” lists him among Mary’s sons (Matt 13:55) and gives no dates for him."
+
+[[people]]
+id = "herod-the-great"
+name = { en = "Herod the Great", it = "Erode il Grande" }
+aliases = ["Herod", "Erode"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "1 BCE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }], notes = "Insight: most likely 1 BCE (possibly early 1 CE); the date is debated.", alternatives = [{ year = "4 BCE", chronology = "secular", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight lists 4/5 BCE and 2 BCE among the other proposals for his death." }] }
+region = "judah"
+refs = ["Matt 2:1-23", "Luke 1:5"]
+notes = "Insight “Herod”: named king of Judea by Rome c. 40/39 BCE; took Jerusalem c. 37 (or 36) BCE."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 37 BCE - 1 BCE"
+role = "reigned"
+label = { en = "King of Judea", it = "Re della Giudea" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }]
+notes = "From his taking of Jerusalem (c. 37 BCE, or 36) to his death (1 BCE by the preferred reading); Insight dates the naming as king to c. 40/39 BCE."
+
+[[people]]
+id = "herod-antipas"
+name = { en = "Herod Antipas", it = "Erode Antipa" }
+aliases = ["Herod"]
+sex = "male"
+roles = ["ruler"]
+parents = ["herod-the-great"]
+region = "galilee"
+refs = ["Luke 3:1", "Luke 3:19-20", "Luke 23:6-12", "Matt 14:1-12"]
+notes = "Insight “Herod”: son of Herod the Great and Malthace, district ruler (tetrarch) of Galilee and Perea given by Augustus; banished by Gaius, and the article says he died in Spain. No dates given."
+
+[[people.periods]]
+region = "galilee"
+when = "29 CE"
+role = "governed"
+label = { en = "District ruler of Galilee", it = "Governatore di distretto della Galilea" }
+confidence = "high"
+sources = ["Luke 3:1"]
+notes = "Luke 3:1 shows him ruling in the 15th year of Tiberius (29 CE); the start and end of his rule are not given in the sources opened."
+
+[[people]]
+id = "herod-agrippa-i"
+name = { en = "Herod Agrippa I", it = "Erode Agrippa I" }
+aliases = ["Herod"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "44 CE", confidence = "high", sources = ["Acts 12:20-23", { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight: died in 44 CE aged 54." }
+region = "judah"
+refs = ["Acts 12:1-23"]
+notes = "Insight “Herod”: son of Aristobulus; made king over Philip’s tetrarchy by Gaius, then given Judea, Samaria and Lysanias’ kingdom by Claudius c. 41 CE; Galilee and Perea added. He killed James and jailed Peter."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 41-44 CE"
+role = "reigned"
+label = { en = "King over all Judea", it = "Re su tutta la Giudea" }
+confidence = "medium"
+sources = ["Acts 12:1", { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }]
+notes = "Insight: about three years over all Judea, ending with his death in 44 CE; start c. 41 CE."
+
+[[people]]
+id = "agrippa-ii"
+name = { en = "Agrippa II", it = "Agrippa II" }
+aliases = ["Herod Agrippa II"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "c. 100 CE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight: about 100 CE, childless." }
+parents = ["herod-agrippa-i"]
+region = "judah"
+importance = "minor"
+refs = ["Acts 25:13-26:32"]
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 58 CE"
+label = { en = "Visits Festus; hears Paul", it = "Visita Festo; ascolta Paolo" }
+confidence = "medium"
+sources = ["Acts 25:13", "Acts 26:1-32", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
+notes = "Derived: Festus’ accession is most likely 58 CE (Insight “Festus”); Acts 25:13 says some days after it."
+
+[[people]]
+id = "pontius-pilate"
+name = { en = "Pontius Pilate", it = "Ponzio Pilato" }
+aliases = ["Pilate"]
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Luke 3:1", "Matt 27:1-26", "John 18:28-19:16"]
+notes = "Insight “Pilate”: appointed by Tiberius in 26 CE; after Samaritans complained to Vitellius he was sent to Rome and Marcellus replaced him; Tiberius died in 37 CE while he was on the way. Later accounts of his death are not reliable."
+
+[[people.periods]]
+region = "judah"
+when = "26-36 CE"
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "medium"
+sources = ["Luke 3:1", { cite = "it-2 “Pilate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003485" }]
+notes = "Start 26 CE stated; 36 CE is 26 + the ten years Insight gives for his rule."
+
+[[people]]
+id = "felix"
+name = { en = "Felix", it = "Felice" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Acts 23:24-24:27"]
+notes = "Insight “Felix”: Roman procurator of Judea; his wife was Drusilla; Porcius Festus succeeded him."
+
+[[people.periods]]
+region = "judah"
+when = "c. 52-c. 58 CE"
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "low"
+sources = ["Acts 24:27", { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
+notes = "Insight: most scholars start him c. 52 CE from Josephus; succeeded perhaps in 58 CE. The Bible gives only the two years of Paul’s detention (Acts 24:27)."
+
+[[people]]
+id = "porcius-festus"
+name = { en = "Porcius Festus", it = "Porcio Festo" }
+aliases = ["Festus"]
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Acts 24:27", "Acts 25:1-26:32"]
+notes = "Insight “Festus”: governor of Judea after Felix; died in office; historians tend to favour 58-61 CE for his term."
+
+[[people.periods]]
+region = "judah"
+when = { from = "c. 58 CE" }
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "medium"
+sources = ["Acts 24:27", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
+notes = "Insight: 58 CE seems the most likely year of his accession; the end of his term is not given."
+
+[[people]]
+id = "gallio"
+name = { en = "Gallio", it = "Gallione" }
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "greece"
+refs = ["Acts 18:12-17"]
+notes = "Insight “Gallio”: proconsul of Achaia, brother of the philosopher Seneca; dated from an inscription found at Delphi."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 51-c. 52 CE"
+role = "governed"
+label = { en = "Proconsul of Achaia", it = "Proconsole dell’Acaia" }
+confidence = "high"
+sources = ["Acts 18:12", { cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }]
+notes = "Insight: about summer 51 to summer 52 CE; some scholars prefer 52-53 CE."
+
+[[people]]
+id = "augustus"
+name = { en = "Augustus", it = "Augusto" }
+aliases = ["Caesar Augustus", "Octavian"]
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Luke 2:1"]
+
+[[people.periods]]
+place = "rome"
+when = "31 BCE - 14 CE"
+role = "reigned"
+label = { en = "Roman emperor", it = "Imperatore romano" }
+confidence = "high"
+sources = ["Luke 2:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
+
+[[people]]
+id = "tiberius"
+name = { en = "Tiberius", it = "Tiberio" }
+aliases = ["Tiberius Caesar"]
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Luke 3:1"]
+
+[[people.periods]]
+place = "rome"
+when = "14-37 CE"
+role = "reigned"
+label = { en = "Roman emperor", it = "Imperatore romano" }
+confidence = "high"
+sources = ["Luke 3:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
+
+[[people]]
+id = "claudius"
+name = { en = "Claudius", it = "Claudio" }
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Acts 11:28", "Acts 18:2"]
+
+[[people.periods]]
+place = "rome"
+when = "41-54 CE"
+role = "reigned"
+label = { en = "Roman emperor", it = "Imperatore romano" }
+confidence = "high"
+sources = ["Acts 11:28", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]

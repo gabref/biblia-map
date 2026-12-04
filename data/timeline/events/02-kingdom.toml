@@ -1,6 +1,7 @@
 # The kings: from Saul to the fall of Jerusalem.
 # Seed entries typed from general knowledge of the chronology in JW publications; not yet
 # checked against Insight. See the header of 01-genesis-to-judges.toml.
+# Entries re-based on Insight (batch kings-01) carry their own `confidence` and `sources`.
 
 [defaults]
 confidence = "medium"
@@ -12,6 +13,20 @@ when = "1117 BCE"
 region = "canaan"
 people = ["saul", "samuel"]
 refs = ["1 Sam 10:1", "1 Sam 10:17-24"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Saul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003847" }]
+notes = "The chronology chart dates the start of Saul’s 40-year reign to 1117 BCE; the anointing (1 Sam 10:1) is placed in the same year as an assumption, since the it-2 article on Saul gives no year, only relative times (a month later, a year or two later)."
+
+[[events]]
+id = "david-anointed-by-samuel"
+title = { en = "David anointed by Samuel", it = "Davide unto da Samuele" }
+when = { between = ["1107 BCE", "1077 BCE"] }
+place = "bethlehem"
+people = ["david", "samuel", "jesse"]
+refs = ["1 Sam 16:1-13"]
+confidence = "low"
+sources = ["1 Sam 16:4", "1 Sam 16:13", { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The it-1 article on David describes the anointing but gives no year. The window runs from his derived birth (1107 BCE) to the start of his reign at Hebron (1077 BCE); he was still a shepherd boy (1 Sam 16:11)."
 
 [[events]]
 id = "david-king-of-judah"
@@ -20,6 +35,9 @@ when = "1077 BCE"
 region = "judah"
 people = ["david"]
 refs = ["2 Sam 2:1-4"]
+confidence = "high"
+sources = ["2 Sam 2:4", "2 Sam 5:4", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The chart dates the start of his reign at Hebron to 1077 BCE; the article says he was 30 in 1077."
 
 [[events]]
 id = "jerusalem-becomes-capital"
@@ -28,6 +46,20 @@ when = "1070 BCE"
 place = "jerusalem"
 people = ["david"]
 refs = ["2 Sam 5:1-10"]
+confidence = "medium"
+sources = ["2 Sam 5:3", "2 Sam 5:7", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The chronology article puts his kingship over all Israel and the choice of Jerusalem as capital in 1070 BCE. The it-1 article on David gives no separate year for the capture of Zion (2 Sam 5:7), so the capture is placed in the same year on the strength of 2 Sam 5."
+
+[[events]]
+id = "adonijah-bid-solomon-anointed"
+title = { en = "Solomon anointed king at Gihon", it = "Salomone unto re a Ghihon" }
+when = "1037 BCE"
+place = "jerusalem"
+people = ["solomon", "david"]
+refs = ["1 Ki 1:5-53"]
+confidence = "medium"
+sources = ["1 Ki 1:39", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "The it-2 article says he was anointed at Gihon on David’s instruction and dates the start of his reign to 1037 BCE; the anointing is placed at the start of the reign. Gihon, a spring by Jerusalem, has no place entry here."
 
 [[events]]
 id = "temple-built"
@@ -36,6 +68,20 @@ when = "1034-1027 BCE"
 place = "jerusalem"
 people = ["solomon"]
 refs = ["1 Ki 6:1", "1 Ki 6:37-38"]
+confidence = "high"
+sources = ["1 Ki 6:1", "1 Ki 6:37", "1 Ki 6:38", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "Started in the 2nd month (Ziv) of Solomon’s 4th year, 1034 BCE; finished in the 8th month (Bul) of his 11th year, 1027 BCE: seven years and a half (1 Ki 6:37-38)."
+
+[[events]]
+id = "temple-dedication"
+title = { en = "Dedication of Solomon’s temple", it = "Inaugurazione del tempio di Salomone" }
+when = { year = "1026 BCE", label = { en = "7th month (Ethanim)", it = "7° mese (Etanim)" } }
+place = "jerusalem"
+people = ["solomon"]
+refs = ["1 Ki 8:1-66", "2 Chr 5:1-7:10"]
+confidence = "high"
+sources = ["1 Ki 8:2", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "The it-2 article places the dedication in Ethanim, the 7th month, 1026 BCE, about 11 months after the completion in Bul 1027, and rejects a later dating (his 24th year, 1014 BCE)."
 
 [[events]]
 id = "kingdom-divided"
@@ -45,6 +91,20 @@ region = ["judah", "samaria"]
 people = ["rehoboam", "jeroboam"]
 refs = ["1 Ki 12:16-20"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["1 Ki 12:20", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Rehoboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003680" }]
+notes = "997 BCE is the year the chronology article gives for the division and the accession year of Rehoboam; the article on Rehoboam gives no separate date for the split."
+
+[[events]]
+id = "jehu-anointed-and-kills-joram"
+title = { en = "Jehu anointed king of Israel", it = "Ieu unto re d’Israele" }
+when = "c. 904 BCE"
+place = "samaria-city"
+people = ["jehu-son-of-nimshi", "jehoram-king-of-israel"]
+refs = ["2 Ki 9:1-37"]
+confidence = "medium"
+sources = ["2 Ki 9:6", { cite = "it-2 “Jehu”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002401" }]
+notes = "The it-2 article dates his reign from about 904 BCE and describes the anointing at Ramoth-gilead by a son of the prophets sent by Elisha; the anointing is placed at the start of the reign. The place shown is the capital, since Ramoth-gilead has no place entry here."
 
 [[events]]
 id = "fall-of-samaria"
@@ -53,6 +113,31 @@ when = "740 BCE"
 region = ["samaria", "assyria"]
 refs = ["2 Ki 17:5-6"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["2 Ki 17:6", "2 Ki 18:10", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "Captured in the 6th year of Hezekiah, the 9th of Hoshea (2 Ki 18:10), after three years of siege; 740 BCE in the chronology article and in the article on Hezekiah (6th year = 740). No secular dating added: I could not open a historical source that states one."
+
+[[events]]
+id = "hezekiah-reforms"
+title = { en = "Hezekiah cleanses the temple and restores worship", it = "Ezechia purifica il tempio e ripristina il culto" }
+when = { year = "745 BCE", label = { en = "1st year of Hezekiah, 1st month", it = "1° anno di Ezechia, 1° mese" } }
+place = "jerusalem"
+people = ["hezekiah"]
+refs = ["2 Ki 18:1-8", "2 Chr 29:1-31:21"]
+confidence = "medium"
+sources = ["2 Chr 29:3", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "2 Chr 29:3 opens the temple in his first year, first month; the it-1 article dates his reign from Nisan 745 BCE and says the temple was cleansed by 16 Nisan. Later steps (idols, the copper serpent, priestly divisions) have no year in the article."
+
+[[events]]
+id = "hezekiah-great-passover"
+title = { en = "Hezekiah’s Passover, kept in the second month", it = "La Pasqua di Ezechia, celebrata nel secondo mese" }
+when = { year = "745 BCE", label = { en = "2nd month", it = "2° mese" } }
+place = "jerusalem"
+people = ["hezekiah"]
+refs = ["2 Chr 30:1-27"]
+confidence = "medium"
+sources = ["2 Chr 30:1", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "The article says the Passover was put back one month; it follows the cleansing of the temple in the first month of his first year (745 BCE by the article’s count). The year is inferred from that sequence."
 
 [[events]]
 id = "sennacherib-invades-judah"
@@ -61,6 +146,42 @@ when = "732 BCE"
 region = ["judah", "assyria"]
 people = ["hezekiah", "isaiah"]
 refs = ["2 Ki 18:13-19:37", "Isa 36-37"]
+confidence = "high"
+sources = ["2 Ki 18:13", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "14th year of Hezekiah (2 Ki 18:13) = 732 BCE in the it-1 article."
+
+[[events]]
+id = "josiah-finds-the-law-book"
+title = { en = "Josiah repairs the temple; the Law book found", it = "Giosia ripara il tempio; trovato il libro della Legge" }
+when = { year = "642 BCE", label = { en = "18th year of Josiah", it = "18° anno di Giosia" } }
+place = "jerusalem"
+people = ["josiah"]
+refs = ["2 Ki 22:1-20", "2 Chr 34:8-33"]
+confidence = "medium"
+sources = ["2 Chr 34:8", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Derived: the repair began in his 18th year (2 Chr 34:8); the article dates the reign from 659 BCE but gives no year for the find. Counting 659 as year 1, year 18 is 659 - 17 = 642 BCE (the same counting puts Jeremiah’s call, in his 13th year, at 647 BCE as stored)."
+
+[[events]]
+id = "josiah-reforms-and-passover"
+title = { en = "Josiah’s campaign against idolatry and his Passover", it = "La campagna di Giosia contro l’idolatria e la sua Pasqua" }
+when = { from = "648 BCE", to = "642 BCE", label = { en = "12th to 18th year of Josiah", it = "dal 12° al 18° anno di Giosia" } }
+place = "jerusalem"
+people = ["josiah"]
+refs = ["2 Ki 23:1-27", "2 Chr 34:3-7", "2 Chr 35:1-19"]
+confidence = "medium"
+sources = ["2 Chr 34:3", "2 Chr 35:1", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Derived: the cleansing began in his 12th year (2 Chr 34:3), the Passover came on 14 Nisan of his 18th year (the article). Counting 659 as year 1: 12th = 659 - 11 = 648, 18th = 642 BCE. The article gives no BCE years for these steps; a second, more intensive campaign followed the find of the Law book."
+
+[[events]]
+id = "josiah-killed-at-megiddo"
+title = { en = "Josiah killed at Megiddo", it = "Giosia muore a Meghiddo" }
+when = "629 BCE"
+place = "megiddo"
+people = ["josiah"]
+refs = ["2 Ki 23:28-30", "2 Chr 35:20-27"]
+confidence = "medium"
+sources = ["2 Ki 23:29", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "The article dates his reign 659-629 BCE and gives no separate year for his death; the death is placed at the end of the reign."
 
 [[events]]
 id = "battle-of-carchemish"
@@ -76,8 +197,22 @@ id = "jehoiachin-exiled"
 title = { en = "Jehoiachin and the first exiles taken to Babylon", it = "Ioiachin e i primi esiliati portati a Babilonia" }
 when = "617 BCE"
 region = ["judah", "babylonia"]
-people = ["nebuchadnezzar", "ezekiel", "daniel"]
+people = ["nebuchadnezzar", "ezekiel", "daniel", "jehoiachin"]
 refs = ["2 Ki 24:10-16"]
+confidence = "high"
+sources = ["2 Ki 24:12", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "He surrendered in the 8th year of Nebuchadnezzar (2 Ki 24:12), 617 BCE in the it-1 article; he was released about 580 BCE after roughly 32 years."
+
+[[events]]
+id = "jerusalem-siege-begins"
+title = { en = "Nebuchadnezzar besieges Jerusalem", it = "Nabucodonosor assedia Gerusalemme" }
+when = { year = "609 BCE", label = { en = "9th year of Zedekiah, 10th month, 10th day", it = "9° anno di Sedechia, 10° mese, 10° giorno" } }
+place = "jerusalem"
+people = ["zedekiah", "nebuchadnezzar"]
+refs = ["2 Ki 25:1-2", "Jer 52:4"]
+confidence = "high"
+sources = ["2 Ki 25:1", { cite = "it-1 “Chronology”, text on the kings’ period", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The it-1 chronology article dates the start of the siege to 609 BCE, the 9th year of Zedekiah. The it-2 article on Zedekiah gives the day but no BCE year for the siege."
 
 [[events]]
 id = "fall-of-jerusalem"
@@ -87,6 +222,8 @@ people = ["zedekiah", "nebuchadnezzar", "jeremiah"]
 groups = ["kingdom-of-judah", "babylonian-empire"]
 refs = ["2 Ki 25:1-21", "Jer 39:1-10", "Jer 52:1-30"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["2 Ki 25:8", { cite = "it-2 “Zedekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004685" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [events.when]
 year = "607 BCE"

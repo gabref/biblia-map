@@ -1,6 +1,8 @@
 //! Build the two sets in memory. Publish only after validation and derivation succeed.
+mod cascade;
 mod chapters;
 mod checklists;
+mod context;
 mod core;
 mod events;
 mod journeys;
@@ -26,28 +28,36 @@ use crate::{
    Diagnostic, Report, Source,
    compiled::*,
    index::Index,
-   validate::{Parsed, parse_sources, validate},
+   validate::{parse_sources, validate},
 };
 
 pub type Output = BTreeMap<String, Vec<u8>>;
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Set {
-   All,
-   Checked,
+pub(crate) use context::{Context, MetaLayer, Set};
+
+/// Inspect the review membership independently of the output writers.
+#[doc(hidden)]
+pub fn membership(sources: &[Source], set: SetId) -> std::collections::BTreeSet<String> {
+   with_context(sources, set, |ctx| ctx.members)
 }
 
-// Task 4 supplies the membership and converters on this context.
-#[allow(dead_code)]
-pub(crate) struct Context<'a> {
-   pub parsed: &'a Parsed,
-   pub index: &'a Index,
-   pub set: Set,
+/// Inspect the per-set cascade before serializing chapters and their derived links.
+#[doc(hidden)]
+pub fn with_resolved_writings(
+   sources: &[Source],
+   set: SetId,
+   inspect: impl FnOnce(&[cascade::ResolvedBook], &[cascade::ResolvedChapter]),
+) {
+   with_context(sources, set, |ctx| {
+      inspect(&cascade::books(&ctx), &cascade::chapters(&ctx))
+   });
 }
-impl<'a> Context<'a> {
-   fn new(parsed: &'a Parsed, index: &'a Index, set: Set) -> Self {
-      Self { parsed, index, set }
-   }
+
+fn with_context<T>(sources: &[Source], set: Set, inspect: impl FnOnce(Context) -> T) -> T {
+   let mut report = Report::default();
+   let parsed = parse_sources(sources, &mut report);
+   assert!(report.errors.is_empty(), "{:?}", report.errors);
+   inspect(Context::new(&parsed, &Index::build(&parsed), set))
 }
 
 const PASSAGE_BUCKETS: u8 = 32;

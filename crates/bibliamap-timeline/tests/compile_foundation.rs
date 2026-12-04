@@ -271,3 +271,280 @@ fn retry_leaves_a_live_publishers_staging_alone() {
    lock.unlock().unwrap();
    write_output(&out, &new).unwrap();
 }
+
+#[test]
+fn checked_membership_follows_the_link_rule() {
+   use bibliamap_timeline::{compile::membership, compiled::SetId};
+   let (sources, report) = common::load_all_from(&[
+      (
+         "people/kings.toml",
+         r#"
+people = [
+ {id="david",name="David",review="checked"},
+ {id="solomon",name="Solomon",parents="david"},
+ {id="rehoboam",name="Rehoboam",parents="solomon",review="checked"}
+]
+"#,
+      ),
+      (
+         "territories/t.toml",
+         "territories=[{id='land',group='kingdom-of-judah',when='900-800 BCE',points=[[0,0],[1,0],[0,1]],review='checked'}]",
+      ),
+      (
+         "events/e.toml",
+         "events=[{id='battle',title='Battle',when='900 BCE',region='judah'}]",
+      ),
+      (
+         "prophecies/p.toml",
+         r#"
+[defaults]
+review="checked"
+[[prophecies]]
+id="prophecy"
+title="Prophecy"
+refs="Ps 1"
+fulfilments=[{id="f1",event="battle"},{id="f2",when="900 BCE"}]
+[[prophecies]]
+id="pending"
+title="Pending"
+review="pending"
+refs="Ps 2"
+fulfilments=[{id="f3",review="checked",when="800 BCE"}]
+"#,
+      ),
+      (
+         "places/p.toml",
+         "places=[{id='town',name='Town',region='judah',review='checked'}]",
+      ),
+      (
+         "journeys/j.toml",
+         "journeys=[{id='trip',title='Trip',people='david',when='1050 BCE',legs=[{from='town',to='jerusalem',by='land'}],review='checked'}]",
+      ),
+      (
+         "research/david/meta.toml",
+         "id='david'\ntitle='David'\nsummary='A study'\nabout=['david']\nupdated='2026-01-01'\nreview='checked'",
+      ),
+      ("research/david/en.md", "A study.\n"),
+   ]);
+   assert!(report.errors.is_empty(), "{:?}", report.errors);
+   let checked = membership(&sources, SetId::Checked);
+   assert_eq!(
+      checked.into_iter().collect::<Vec<_>>(),
+      [
+         "article:david",
+         "david",
+         "f2",
+         "judah",
+         "prophecy",
+         "rehoboam",
+         "town"
+      ]
+   );
+   let all = membership(&sources, SetId::All);
+   for id in [
+      "battle",
+      "solomon",
+      "kingdom-of-judah",
+      "land",
+      "trip",
+      "f1",
+      "f3",
+      "pending",
+      "jerusalem",
+   ] {
+      assert!(all.contains(id), "{id}");
+   }
+}
+
+const PSALMS: &str = r#"
+book = 19
+composed = "1513 BCE - c. 460 BCE"
+written = "c. 460 BCE"
+writersLabel = "Psalmists"
+confidence = "medium"
+sources = "book"
+[defaults]
+confidence = "low"
+sources = "file"
+
+[[overrides]]
+chapters = ["3-9", "11-32"]
+writers = ["david"]
+confidence = "high"
+written = {between=["1107 BCE", "1037 BCE"]}
+
+[[overrides]]
+chapters = 3
+refersTo = []
+written = {between=["1070 BCE", "1037 BCE"]}
+
+[[overrides]]
+chapters = 1
+verses = "1-3"
+review = "checked"
+
+[[overrides]]
+chapters = 2
+verses = 5
+review = "pending"
+
+[[overrides]]
+chapters = 2
+verses = 4
+refersTo = [{future=true,confidence="high"}]
+
+[[overrides]]
+chapters = 2
+verses = "1–3"
+place = "judah"
+
+[[overrides]]
+chapters = 2
+review = "checked"
+reviewedBy = "owner"
+
+[[overrides]]
+chapters = 4
+refersTo = [{future=true}]
+"#;
+
+fn psalms() -> Vec<bibliamap_timeline::Source> {
+   let (sources, report) = common::load_all_from(&[
+      ("writings/19-psalms.toml", PSALMS),
+      (
+         "writings/01-genesis.toml",
+         "book=1\nwritten='1513 BCE'\n[defaults]\nreview='checked'\nreviewedBy='owner'",
+      ),
+   ]);
+   assert!(report.errors.is_empty(), "{:?}", report.errors);
+   sources
+}
+
+#[test]
+fn chapter_three_takes_both_overrides() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::*};
+   with_resolved_writings(&psalms(), SetId::All, |_, chapters| {
+      let ps3 = chapters.iter().find(|c| c.id == "psalms-3").unwrap();
+      assert_eq!(ps3.writers, ["david"]);
+      assert!(ps3.refers_to.as_ref().unwrap().is_empty());
+      assert_eq!(
+         ps3.meta.iter().find_map(|m| m.confidence),
+         Some(Confidence::High)
+      );
+      let (When::Instant(date), WrittenFrom::Chapter) = ps3.written.as_ref().unwrap() else {
+         panic!("expected override window")
+      };
+      assert_eq!(
+         (date.lo, date.hi, date.q),
+         (Some(-1069), Some(-1036), Qualifier::Between)
+      );
+      let ps4 = chapters.iter().find(|c| c.id == "psalms-4").unwrap();
+      let item = &ps4.refers_to.as_ref().unwrap()[0];
+      assert_eq!(
+         item.chain.iter().find_map(|m| m.confidence),
+         Some(Confidence::Low)
+      );
+      assert_eq!(
+         item
+            .chain
+            .iter()
+            .find(|m| !m.sources.is_empty())
+            .unwrap()
+            .sources
+            .0[0]
+            .cite,
+         "file"
+      );
+   });
+}
+
+#[test]
+fn an_undated_chapter_falls_back_to_composed_then_book() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::*};
+   with_resolved_writings(&psalms(), SetId::All, |_, chapters| {
+      let ps10 = chapters.iter().find(|c| c.id == "psalms-10").unwrap();
+      let (When::Instant(date), WrittenFrom::Composed) = ps10.written.as_ref().unwrap() else {
+         panic!("expected composition window")
+      };
+      assert_eq!(
+         (date.lo, date.hi, date.q, date.p),
+         (Some(-1512), Some(-459), Qualifier::Between, Precision::Year)
+      );
+      assert!(ps10.refers_to.is_none());
+      assert_eq!(chapters[0].written.as_ref().unwrap().1, WrittenFrom::Book);
+      assert!(
+         chapters
+            .iter()
+            .find(|c| c.id == "exodus-1")
+            .unwrap()
+            .written
+            .is_none()
+      );
+   });
+}
+
+#[test]
+fn every_chapter_is_resolved() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::SetId};
+   for set in [SetId::All, SetId::Checked] {
+      with_resolved_writings(&psalms(), set, |books, chapters| {
+         assert_eq!(books.len(), 66);
+         assert!(books.iter().map(|b| b.book).eq(1..=66));
+         assert_eq!(chapters.len(), 1189);
+         assert_eq!(chapters.first().unwrap().id, "genesis-1");
+         assert_eq!(chapters.last().unwrap().id, "revelation-22");
+         assert!(chapters.iter().map(|c| (c.book, c.chapter)).is_sorted());
+      });
+   }
+}
+
+#[test]
+fn a_review_only_override_marks_one_chapter() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::*};
+   with_resolved_writings(&psalms(), SetId::All, |_, chapters| {
+      let ps1 = chapters.iter().find(|c| c.id == "psalms-1").unwrap();
+      let ps2 = chapters.iter().find(|c| c.id == "psalms-2").unwrap();
+      assert!(!ps1.checked && ps2.checked);
+      assert_eq!(ps2.meta.iter().find_map(|m| m.reviewed_by), Some("owner"));
+      assert_eq!(
+         ps2.meta.iter().find_map(|m| m.confidence),
+         Some(Confidence::Medium)
+      );
+      assert_eq!(
+         ps2.sections.iter().map(|s| s.verses).collect::<Vec<_>>(),
+         [(1, 3), (4, 4), (5, 5)]
+      );
+      let section = &ps2.sections[1];
+      assert!(section.checked);
+      assert_eq!(section.written, ps2.written);
+      assert_eq!(section.writers_label, ps2.writers_label);
+      assert_eq!(
+         section.refers_to.as_ref().unwrap()[0].chain[0].confidence,
+         Some(Confidence::High)
+      );
+   });
+}
+
+#[test]
+fn blank_in_checked_when_pending() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::SetId};
+   with_resolved_writings(&psalms(), SetId::Checked, |books, chapters| {
+      assert!(!books[0].blank && books[0].checked);
+      assert!(books[18].blank && !books[18].checked);
+      let ps1 = chapters.iter().find(|c| c.id == "psalms-1").unwrap();
+      assert!(
+         ps1.blank
+            && ps1.sections.is_empty()
+            && ps1.written.is_none()
+            && ps1.writers_label.is_none()
+      );
+      assert_eq!(ps1.dropped_sections, 0);
+      let ps2 = chapters.iter().find(|c| c.id == "psalms-2").unwrap();
+      assert!(!ps2.blank && ps2.written.is_some());
+      assert_eq!(
+         ps2.sections.iter().map(|s| s.verses).collect::<Vec<_>>(),
+         [(1, 3), (4, 4)]
+      );
+      assert_eq!(ps2.dropped_sections, 1);
+   });
+}

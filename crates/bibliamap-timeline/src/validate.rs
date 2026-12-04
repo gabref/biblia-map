@@ -376,7 +376,6 @@ struct At<'a> {
 }
 
 impl Checker {
-   #[allow(dead_code)] // used by track C
    fn check_color(&mut self, color: &Option<String>, at: At) {
       if let Some(value) = color
          && !PALETTE.contains(&value.as_str())
@@ -1450,6 +1449,7 @@ fn check_region(checker: &mut Checker, src: Src, region: &raw::Region, defaults:
    let what = format!("region `{id}`");
 
    checker.check_text(&region.name, &format!("{what} name"), at);
+   checker.check_color(&region.color, at);
    checker.check_meta(
       defaults,
       region.confidence,
@@ -1479,10 +1479,34 @@ fn check_place(checker: &mut Checker, src: Src, place: &raw::Place, defaults: Me
    let what = format!("place `{}`", place.id.get_ref());
 
    checker.check_text(&place.name, &format!("{what} name"), at);
-   checker.check_meta(defaults, place.confidence, &place.sources, true, &what, at);
+   let meta = checker.check_meta(defaults, place.confidence, &place.sources, true, &what, at);
    checker.check_id(&place.region, "region", at);
    checker.check_coordinates(place.lat, place.lon, at);
    checker.check_refs(&place.refs, at);
+
+   if let Some(when) = &place.when {
+      checker.check_when(when, "when", at, meta);
+   }
+   if let Some(ended) = &place.ended {
+      match ended {
+         StrOr::Str(event) => {
+            checker.check_id(event, "event", at);
+         }
+         StrOr::Obj(_) => checker.check_text(ended, &format!("{what} ended"), at),
+      }
+   }
+   if let Some(today) = &place.today {
+      checker.check_optional_text(&today.name, &format!("{what} today.name"), at);
+      if today.name.is_none() && today.state.is_none() {
+         checker.error(at, format!("{what}: `today` needs `name` or `state`"));
+      }
+   }
+   if place.importance.is_some() && (place.lat.is_none() || place.lon.is_none()) {
+      checker.warn(
+         at,
+         format!("{what} has `importance` but no coordinates, so the map cannot place it"),
+      );
+   }
 }
 
 fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Meta) {
@@ -1491,6 +1515,7 @@ fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Me
    let what = format!("group `{id}`");
 
    checker.check_text(&group.name, &format!("{what} name"), at);
+   checker.check_color(&group.color, at);
    let meta = checker.check_meta(defaults, group.confidence, &group.sources, true, &what, at);
 
    if let Some(parent) = &group.parent
@@ -1666,6 +1691,10 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
    let what = format!("event `{id}`");
 
    checker.check_text(&event.title, &format!("{what} title"), at);
+   checker.check_optional_text(&event.short, &format!("{what} short"), at);
+   if event.short.is_some() && event.kind != raw::EventKind::Era {
+      checker.error(at, format!("{what}: `short` is only for eras"));
+   }
    let meta = checker.check_meta(defaults, event.confidence, &event.sources, true, &what, at);
    let when = checker.check_when(&event.when, "when", at, meta);
 
@@ -3245,5 +3274,136 @@ when = "607 BCE"
       );
 
       assert!(errors.is_empty(), "{errors:?}");
+   }
+
+   const NINEVEH: &str = r#"
+[[places]]
+id = "nineveh"
+name = { en = "Nineveh", it = "Ninive" }
+region = "canaan"
+lat = 36.36
+lon = 43.15
+"#;
+
+   fn nineveh(extra: &str) -> (Vec<String>, Vec<String>) {
+      let text = format!("{NINEVEH}{extra}");
+      check(&[("places/more.toml", FileKind::Places, &text)])
+   }
+
+   #[test]
+   fn accepts_places_in_time() {
+      let (errors, warnings) = nineveh(
+         r#"when = { to = "632 BCE" }
+ended = "fall-of-jerusalem"
+today = { name = { en = "Ruins near Mosul", it = "Rovine presso Mosul" }, state = "ruins" }
+importance = "major"
+"#,
+      );
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
+
+      let (errors, _) = nineveh(
+         "ended = { en = \"Abandoned\", it = \"Abbandonata\" }\ntoday = { state = \"inhabited\" }\n",
+      );
+      assert!(errors.is_empty(), "{errors:?}");
+   }
+
+   #[test]
+   fn rejects_bad_places_in_time() {
+      let (errors, _) = nineveh("ended = \"nobody-knows\"\n");
+      assert!(has(&errors, "unknown event `nobody-knows`"), "{errors:?}");
+
+      let (errors, _) = nineveh("today = {}\n");
+      assert!(
+         has(&errors, "place `nineveh`: `today` needs `name` or `state`"),
+         "{errors:?}"
+      );
+
+      let (errors, _) = nineveh("today = { state = \"gone\" }\n");
+      assert!(has(&errors, "unknown variant `gone`"), "{errors:?}");
+
+      let (errors, _) = nineveh("when = \"632-700 BCE\"\n");
+      assert!(!errors.is_empty(), "a period that ends before it starts");
+   }
+
+   #[test]
+   fn warns_about_a_zoom_level_without_coordinates() {
+      let (_, warnings) = check(&[(
+         "places/more.toml",
+         FileKind::Places,
+         "[[places]]\nid = \"ophir\"\nname = { en = \"Ophir\", it = \"Ofir\" }\nregion = \"canaan\"\nimportance = \"minor\"\n",
+      )]);
+      assert!(
+         has(
+            &warnings,
+            "place `ophir` has `importance` but no coordinates"
+         ),
+         "{warnings:?}"
+      );
+   }
+
+   #[test]
+   fn accepts_palette_keys_and_rejects_anything_else() {
+      let region = |color: &str| {
+         let text = format!(
+            "[[regions]]\nid = \"egypt\"\nname = {{ en = \"Egypt\", it = \"Egitto\" }}\ncolor = \"{color}\"\n"
+         );
+         check(&[("regions/more.toml", FileKind::Regions, &text)]).0
+      };
+      assert!(region("c1").is_empty());
+      assert!(region("c12").is_empty());
+
+      for bad in ["c13", "c0", "#aa3311", "red", "C1", ""] {
+         assert!(has(&region(bad), "unknown colour"), "{bad}");
+      }
+
+      let (errors, _) = check(&[(
+         "groups/more.toml",
+         FileKind::Groups,
+         "[[groups]]\nid = \"tribe-of-judah\"\nname = { en = \"Tribe of Judah\", it = \"Tribù di Giuda\" }\nkind = \"tribe\"\nregion = \"judah\"\ncolor = \"purple\"\n",
+      )]);
+      assert!(
+         has(&errors, "unknown colour `purple`: use `c1` to `c12`"),
+         "{errors:?}"
+      );
+   }
+
+   #[test]
+   fn only_eras_take_a_short_name() {
+      let event = |kind: &str| {
+         let text = format!(
+            "[[events]]\nid = \"divided-kingdom\"\ntitle = {{ en = \"The divided kingdom\", it = \"Il regno diviso\" }}\nshort = {{ en = \"Two kingdoms\", it = \"Due regni\" }}\nwhen = \"997-607 BCE\"\nregion = \"judah\"\n{kind}"
+         );
+         check(&[("events/more.toml", FileKind::Events, &text)]).0
+      };
+      assert!(event("kind = \"era\"\n").is_empty());
+      assert!(has(
+         &event(""),
+         "event `divided-kingdom`: `short` is only for eras"
+      ));
+   }
+
+   /// Spec §9: nothing in the validator may tie world history to the main axis (to 100 CE).
+   #[test]
+   fn world_history_after_100_ce_is_clean() {
+      let (errors, warnings) = check(&[
+         (
+            "regions/more.toml",
+            FileKind::Regions,
+            "[[regions]]\nid = \"anatolia\"\nname = { en = \"Anatolia\", it = \"Anatolia\" }\n",
+         ),
+         (
+            "groups/world.toml",
+            FileKind::Groups,
+            "[[groups]]\nid = \"ottoman-empire\"\nname = { en = \"Ottoman Empire\", it = \"Impero ottomano\" }\nkind = \"empire\"\nscope = \"world\"\nwhen = \"1299-1922 CE\"\nregion = \"anatolia\"\n",
+         ),
+         (
+            "events/world.toml",
+            FileKind::Events,
+            "[[events]]\nid = \"fall-of-constantinople\"\ntitle = { en = \"Fall of Constantinople\", it = \"Caduta di Costantinopoli\" }\nscope = \"world\"\nwhen = \"1453 CE\"\nregion = \"anatolia\"\ngroups = [\"ottoman-empire\"]\n",
+         ),
+      ]);
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
    }
 }

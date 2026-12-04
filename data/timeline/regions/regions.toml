@@ -62,6 +62,16 @@ lat = 31.5
 lon = 35.9
 
 [[regions]]
+id = "phoenicia"
+name = { en = "Phoenicia (Tyre and Sidon)", it = "Fenicia (Tiro e Sidone)" }
+aliases = ["Tyre", "Tiro", "Sidon", "Sidone", "Lebanon"]
+lat = 34.12
+lon = 35.65
+confidence = "medium"
+sources = [{ cite = "it-2 “Phoenicia”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003475" }, { cite = "Wikipedia, coordinates of “Phoenicia”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
+notes = "A narrow coastal strip between Syria and Israel, east to the Lebanon mountains, roughly modern Lebanon (it-2). Its own region, not a child of canaan: that region is the Land of Israel, and Tyre and Sidon lay outside it. The centroid is Wikipedia's point for Phoenicia, provisional."
+
+[[regions]]
 id = "aram"
 name = { en = "Aram (Syria)", it = "Aram (Siria)" }
 aliases = ["Syria", "Siria", "Haran", "Paddan-aram", "Damascus", "Antioch"]
@@ -126,3 +136,14 @@ parent = "greco-roman-world"
 aliases = ["Rome", "Roma"]
 lat = 41.9
 lon = 12.5
+
+[[regions]]
+id = "central-mediterranean"
+name = { en = "Central Mediterranean (Malta)", it = "Mediterraneo centrale (Malta)" }
+parent = "greco-roman-world"
+aliases = ["Malta", "Melita"]
+lat = 35.9
+lon = 14.52
+confidence = "medium"
+sources = [{ cite = "it-2 “Malta”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002875" }]
+notes = "Malta lies about 100 km south of Sicily (it-2), so it is not on the Italian mainland that the region italy stands for (Rome, Italy); a separate small region avoids calling Malta Italy. Point is Wikipedia's for Malta (35.9, 14.5167), provisional."

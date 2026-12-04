@@ -224,6 +224,8 @@ and prophecies. A territory shows its group's name by default and can supply its
 (`zechariah` the prophet; a later `zechariah-son-of-jehoiada`). An id that is also a place name
 gets a suffix on the rarer one (`samaria` the region, `samaria-city` the place).
 
+Chapter ids such as `jeremiah-25` share the namespace of URL pins, so no entry may take one as its current or former id.
+
 **Renames.** When an id really must change, keep the old one in `formerIds`:
 
 ```toml
@@ -1147,6 +1149,28 @@ verses refer to* differs, `refs` on a `refersTo` item is lighter.
 
 ---
 
+## Research articles
+
+Each article lives in `data/research/<id>/`. Give the folder a kebab-case id and put
+`meta.toml` and at least one of `it.md`, `en.md`, or `pt.md` inside. An Italian body can
+stand alone. The accepted Markdown is defined in [compiled-contract §7](compiled-contract.md#7-research-articles).
+
+| Metadata field | Required | Value |
+| --- | --- | --- |
+| `id` | Yes | The folder name, unique among articles. |
+| `title` | Yes | Display title with nonblank English text. |
+| `summary` | Yes | Short description with nonblank English text. |
+| `about` | Yes | List of distinct entry or chapter ids. A former id resolves to the current id and raises a warning. An empty list also raises a warning. |
+| `updated` | Yes | Quoted Gregorian date in `YYYY-MM-DD` form. |
+| `refs` | | Bible references. |
+| `sources` | | Citations, optionally with an HTTPS link. |
+| `review` | | `pending` (default) or `checked`. |
+| `reviewedBy` | | Nonblank reviewer name for a checked article. |
+| `notes` | | Private editorial notes. |
+
+English shorthand is accepted for the title and summary. Italian and Portuguese translations
+are optional. The usual review warnings apply to the article's own fields.
+
 ## 5. Validation
 
 ```sh
@@ -1180,6 +1204,9 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
 | Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
+| Research folder with an invalid name, a missing metadata file or body, or unexpected contents | Empty article `about` list |
+| Article id differs from folder name or repeats, invalid `updated`, unknown or repeated `about` id, missing English title or summary | Former id in `about` (the warning gives its replacement) |
+| An entry id or former id matches a chapter id | |
 | Unknown, wrong-kind or renamed id (including descent and lineage people, journey or leg travellers, leg endpoints and `via` places, the event in `ended`, the territory's `group` or its `within` territories) | Period before birth / after death |
 | Cycle in `parent` (regions, groups), `partOf` (events) or `extends` (fulfilments) | `confidence = "high"` without any source |
 | Book outside 1-66; book described twice; chapter out of range | Place outside the regions given next to it |

@@ -233,7 +233,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for StrOr<T> {
 }
 
 /// How sure we are of an assertion.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Confidence {
    /// Directly stated in a permitted source opened and checked this session.
@@ -247,7 +247,7 @@ pub enum Confidence {
 }
 
 /// Whether the project owner or a designated reviewer has checked an entry.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Review {
    #[default]
@@ -277,7 +277,7 @@ pub enum Chronology {
 }
 
 /// How much an entry matters at a glance: decides what stays visible when zoomed out.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Importance {
    Major,
@@ -287,7 +287,7 @@ pub enum Importance {
 }
 
 /// Bible history, or secular history shown on the World lane.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Scope {
    #[default]
@@ -388,7 +388,7 @@ pub struct PlacesFile {
 }
 
 /// What a place is; only affects its icon and whether it is labelled when zoomed out.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PlaceKind {
    /// Any settlement: city, town, village.
@@ -405,7 +405,7 @@ pub enum PlaceKind {
 }
 
 /// Present-day state of a historical place.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum TodayState {
    Inhabited,
@@ -463,7 +463,7 @@ pub struct GroupsFile {
    pub groups: Vec<Group>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum GroupKind {
    #[default]
@@ -564,7 +564,7 @@ pub struct PeopleFile {
 }
 
 /// How a parent or ancestor is related to a person.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum DescentKind {
    #[default]
@@ -675,7 +675,7 @@ pub struct Passage {
    pub notes: Option<String>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Sex {
    Male,
@@ -683,7 +683,7 @@ pub enum Sex {
 }
 
 /// A person's first role determines their compiled colour.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Role {
    Patriarch,
@@ -784,7 +784,7 @@ pub struct Person {
 }
 
 /// How this person relates to `person`: read "this person is the <kind> of `person`".
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum RelationKind {
    Sibling,
@@ -811,7 +811,7 @@ pub struct Relation {
 }
 
 /// What a person was doing during a period.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PeriodRole {
    Lived,
@@ -896,7 +896,7 @@ pub struct EventsFile {
 }
 
 /// A happening, or a named era drawn as a band behind the lanes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum EventKind {
    #[default]
@@ -979,7 +979,7 @@ pub struct Journey {
 }
 
 /// Means of travel for one leg.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Travel {
    Land,
@@ -1069,7 +1069,7 @@ pub struct Prophecy {
 }
 
 /// What kind of fulfilment this is.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum FulfilmentKind {
    /// The plain, direct fulfilment.
@@ -1205,7 +1205,7 @@ pub struct WritingPlaceObj {
 pub type WritingPlace = StrOr<WritingPlaceObj>;
 
 /// How a text relates to what it refers to. Omitted = derived from the dates (later → foretells).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
    /// The text tells the story of it (Exodus 14 → the Exodus).
@@ -1243,3 +1243,21 @@ pub struct RefersToObj {
 /// An event id, or `{ event: ... }`, `{ person: ... }`, `{ when: ..., region: ... }` or
 /// `{ future: true }`.
 pub type RefersTo = StrOr<RefersToObj>;
+
+/// Metadata in research/<id>/meta.toml. Bodies are separate Markdown sources.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct ArticleMeta {
+   pub id: Spanned<String>,
+   pub title: Spanned<Text>,
+   pub summary: Spanned<Text>,
+   pub about: Spanned<Vec<String>>,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub updated: Spanned<String>,
+   #[serde(default)]
+   pub sources: Sources,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
+   pub notes: Option<String>,
+}

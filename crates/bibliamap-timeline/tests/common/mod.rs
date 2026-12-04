@@ -1,6 +1,8 @@
+#![allow(dead_code)] // Each integration test uses a different subset of the shared fixtures.
+
 use std::fs;
 
-use bibliamap_timeline::{Report, Source, load_dir, validate};
+use bibliamap_timeline::{Report, Source, validate};
 
 pub const BASE: &[(&str, &str)] = &[
    (
@@ -52,14 +54,80 @@ parents = ["david"]
 
 /// Load a temporary timeline, allowing a test to add or replace fixture files.
 pub fn load(extra: &[(&str, &str)]) -> (Vec<Source>, Report) {
-   let root = tempfile::tempdir().expect("create timeline directory");
+   load_all_from(extra)
+}
+
+fn fixture(extra: &[(&str, &str)]) -> tempfile::TempDir {
+   let root = tempfile::tempdir().expect("create fixture directory");
    for &(path, text) in BASE.iter().chain(extra) {
-      let path = root.path().join(path);
-      fs::create_dir_all(path.parent().expect("fixture has a parent"))
-         .expect("create fixture directory");
+      let dir = if path.starts_with("research/") || path.starts_with("checklists/") {
+         root.path().to_owned()
+      } else {
+         root.path().join("timeline")
+      };
+      let path = dir.join(path);
+      fs::create_dir_all(path.parent().unwrap()).expect("create fixture directory");
       fs::write(path, text).expect("write fixture");
    }
-   let sources = load_dir(root.path()).expect("load fixtures");
+   root
+}
+
+fn read_fixture(root: &std::path::Path) -> Vec<Source> {
+   bibliamap_timeline::load_all(
+      &root.join("timeline"),
+      &root.join("research"),
+      &root.join("checklists"),
+   )
+   .expect("load fixtures")
+}
+
+pub fn load_all_from(extra: &[(&str, &str)]) -> (Vec<Source>, Report) {
+   let root = fixture(extra);
+   let sources = read_fixture(root.path());
    let report = validate(&sources);
    (sources, report)
+}
+
+pub fn strings(list: &[bibliamap_timeline::Diagnostic]) -> Vec<String> {
+   list.iter().map(ToString::to_string).collect()
+}
+
+pub fn has(list: &[String], text: &str) -> bool {
+   list.iter().any(|message| message.contains(text))
+}
+
+pub mod contract;
+
+pub fn dataset(extra: &[(&str, &str)]) -> tempfile::TempDir {
+   let root = fixture(extra);
+   let writings = root.path().join("timeline/writings");
+   fs::create_dir_all(&writings).unwrap();
+   for book in &bibliamap_core::BOOKS {
+      let n = book.book_number;
+      let prefix = format!("writings/{n:02}-");
+      if extra
+         .iter()
+         .any(|(path, _)| path.starts_with(&prefix) && path.ends_with(".toml"))
+      {
+         continue;
+      }
+      let date = if n <= 39 { "1513 BCE" } else { "96 CE" };
+      fs::write(
+         writings.join(format!("{n:02}-{}.toml", book.slug)),
+         format!("book = {n}\nwritten = \"{date}\"\n"),
+      )
+      .unwrap();
+   }
+   root
+}
+
+pub fn compile_fixture(extra: &[(&str, &str)]) -> bibliamap_timeline::compile::Output {
+   let root = dataset(extra);
+   let sources = read_fixture(root.path());
+   bibliamap_timeline::compile::compile(&sources)
+      .unwrap_or_else(|errors| panic!("{}", strings(&errors).join("\n")))
+}
+
+pub fn json(output: &bibliamap_timeline::compile::Output, path: &str) -> serde_json::Value {
+   serde_json::from_slice(&output[path]).unwrap()
 }

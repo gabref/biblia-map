@@ -1,9 +1,16 @@
-//! `bibliamap-timeline check [DIR]`: validates the Timeline TOML files.
+//! Validate, compile, and update review metadata for the Timeline dataset.
 
-use std::{path::PathBuf, process::ExitCode};
+use std::{
+   path::{Path, PathBuf},
+   process::ExitCode,
+};
 
 use anyhow::Result;
-use bibliamap_timeline::{load_dir, validate};
+use bibliamap_timeline::{
+   Report, Source,
+   compile::{compile_with_report, write_output},
+   load_all, mark, validate,
+};
 use clap::{Parser, Subcommand};
 
 #[derive(Debug, Parser)]
@@ -21,34 +28,114 @@ enum Command {
       #[arg(default_value = "data/timeline")]
       dir: PathBuf,
 
+      #[arg(long)]
+      research: Option<PathBuf>,
+      #[arg(long)]
+      checklists: Option<PathBuf>,
+
       /// Fail on warnings too (missing Italian text, people without dates, missing books…).
       #[arg(long, default_value_t = false)]
       strict: bool,
    },
+   /// Compile both timeline sets and their manifest.
+   Compile {
+      #[arg(long, default_value = "data/timeline")]
+      data: PathBuf,
+      #[arg(long)]
+      research: Option<PathBuf>,
+      #[arg(long)]
+      checklists: Option<PathBuf>,
+      #[arg(long, default_value = "frontend/public/generated/timeline")]
+      out: PathBuf,
+   },
+   /// Apply the review page's marks file to the sources.
+   MarkChecked {
+      marks: PathBuf,
+      #[arg(long)]
+      by: Option<String>,
+      #[arg(long, default_value = "data/timeline")]
+      data: PathBuf,
+      #[arg(long)]
+      research: Option<PathBuf>,
+   },
+}
+
+fn sibling(dir: &Path, name: &str) -> Result<PathBuf> {
+   Ok(std::path::absolute(dir)?.parent().unwrap_or(dir).join(name))
+}
+
+fn read_sources(
+   dir: &Path,
+   research: Option<PathBuf>,
+   checklists: Option<PathBuf>,
+) -> Result<Vec<Source>> {
+   let research = research.unwrap_or(sibling(dir, "research")?);
+   let checklists = checklists.unwrap_or(sibling(dir, "checklists")?);
+   load_all(dir, &research, &checklists)
 }
 
 fn main() -> Result<ExitCode> {
-   let Command::Check { dir, strict } = Args::parse().command;
-   let sources = load_dir(&dir)?;
+   match Args::parse().command {
+      Command::Check {
+         dir,
+         research,
+         checklists,
+         strict,
+      } => {
+         let sources = read_sources(&dir, research, checklists)?;
+         check(&dir, &sources, strict)
+      }
+      Command::Compile {
+         data,
+         research,
+         checklists,
+         out,
+      } => {
+         let sources = read_sources(&data, research, checklists)?;
+         let (report, result) = compile_with_report(&sources);
+         diagnostics(&report);
+         let Some((output, manifest)) = result else {
+            return Ok(ExitCode::FAILURE);
+         };
+         write_output(&out, &output)?;
+         println!(
+            "wrote {} files to {}; all: {} entries, checked: {} entries",
+            output.len(),
+            out.display(),
+            manifest.sets["all"].counts.total(),
+            manifest.sets["checked"].counts.total()
+         );
+         Ok(ExitCode::SUCCESS)
+      }
+      Command::MarkChecked {
+         marks,
+         data,
+         research,
+         by,
+      } => {
+         let research = research.unwrap_or(sibling(&data, "research")?);
+         let report = mark::run(&marks, &data, &research, by.as_deref())?;
+         for line in report.changed.iter().chain(&report.unchanged) {
+            println!("{line}");
+         }
+         Ok(ExitCode::SUCCESS)
+      }
+   }
+}
 
+fn check(dir: &Path, sources: &[Source], strict: bool) -> Result<ExitCode> {
    if sources.is_empty() {
       eprintln!("no TOML files found under {}", dir.display());
       return Ok(ExitCode::FAILURE);
    }
 
-   let report = validate(&sources);
+   let report = validate(sources);
 
-   for warning in &report.warnings {
-      eprintln!("warning: {warning}");
-   }
-
-   for error in &report.errors {
-      eprintln!("error: {error}");
-   }
+   diagnostics(&report);
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); review: {} checked, {} pending; {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} articles, {} checklist items, {} books ({} overrides covering {} chapters, {} verse sections); review: {} checked, {} pending; {} errors, {} warnings",
       sources.len(),
       stats.regions,
       stats.places,
@@ -62,6 +149,8 @@ fn main() -> Result<ExitCode> {
       stats.legs,
       stats.prophecies,
       stats.fulfilments,
+      stats.articles,
+      stats.checklist_items,
       stats.books,
       stats.overrides,
       stats.overridden_chapters,
@@ -77,4 +166,14 @@ fn main() -> Result<ExitCode> {
    } else {
       ExitCode::FAILURE
    })
+}
+
+fn diagnostics(report: &Report) {
+   for warning in &report.warnings {
+      eprintln!("warning: {warning}");
+   }
+
+   for error in &report.errors {
+      eprintln!("error: {error}");
+   }
 }

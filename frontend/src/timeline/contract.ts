@@ -96,6 +96,7 @@ export type When = Instant | Span;
 
 export type ZoneId = 'main' | 'gap' | 'modern' | 'future';
 
+/** Shared boundaries use the later zone (100 = gap, 1870 = modern). Clamp years after 2050 to modern. */
 export interface Zone {
    id: ZoneId;
    from: number | null;
@@ -539,7 +540,7 @@ export interface Territory extends EntryMeta {
    importance: Importance;
    color: PaletteKey;
    bbox: [ west: number, south: number, east: number, north: number ];
-   /** Polygons → rings (outer CCW first, holes CW; open) → positions. */
+   /** Polygons → rings (outer CCW first, holes CW; open) → positions. Keep three-position rings as written. */
    polygons: Position[][][];
 }
 
@@ -743,7 +744,7 @@ export interface ReviewMarks {
    by: string;
    /** `YYYY-MM-DD`. */
    date: string;
-   /** Entry ids, chapter ids, or `article:<id>`; sorted. */
+   /** Entry ids, chapter ids, `book:<slug>` for a writing file, or `article:<id>`; sorted. */
    checked: string[];
    unchecked: string[];
 }

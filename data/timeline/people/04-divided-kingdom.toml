@@ -1,6 +1,8 @@
 # From the split of the kingdom (997 BCE) to the fall of Jerusalem (607 BCE).
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. Prophets' active periods reuse the "time covered" column of the
+# The rulers (kings, queen and the relatives named with them) were re-based on the verses and on
+# Insight in batch kings-01 (research log: docs/timeline/research-log/kings-01.md); the other
+# entries are as before: seed entries typed from general knowledge of the chronology in JW
+# publications, not yet checked against Insight. Prophets' active periods reuse the "time covered" column of the
 # nwtsty Table of the Books of the Bible where it gives one.
 
 [defaults]
@@ -22,9 +24,9 @@ when = "997-980 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
 label = { en = "King of Judah for 17 years", it = "Re di Giuda per 17 anni" }
-confidence = "high"
+confidence = "medium"
 sources = ["1 Ki 14:21", { cite = "it-2 “Rehoboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003680" }]
-notes = "Age 41 at accession and 17 years of reign (1 Ki 14:21). The article gives accession 997 BCE and says his son Abijah became king in 980 BCE; it says nothing about co-regency or reckoning."
+notes = "Age 41 at accession and 17 years of reign (1 Ki 14:21). The article gives accession 997 BCE and says his son Abijah became king in 980 BCE; it says nothing about co-regency or reckoning. End 980 = Abijah's accession year (derived, not stated as an end year)."
 
 [[people]]
 id = "jeroboam"
@@ -38,13 +40,13 @@ tags = ["king", "king-of-israel"]
 
 [[people.periods]]
 region = "samaria"
-when = { from = "997 BCE", to = { year = "976 BCE", alternatives = [{ year = "977 BCE", sources = [{ cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }], notes = "The it-2 article on Jeroboam puts his death at about 977 BCE." }] } }
+when = { from = { year = "997 BCE", confidence = "low", notes = "Rests on Rehoboam's accession in 997 (it-2 Rehoboam); the it-2 article on Jeroboam states no start year, and the two readings of the chronology chart disagree on whether the Jeroboam row carries a year." }, to = { year = "976 BCE", alternatives = [{ year = "977 BCE", sources = [{ cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }], notes = "The it-2 article on Jeroboam puts his death at about 977 BCE." }] } }
 role = "reigned"
 of = "kingdom-of-israel"
 label = { en = "King of Israel for 22 years", it = "Re d’Israele per 22 anni" }
 confidence = "medium"
 sources = ["1 Ki 14:20", "1 Ki 12:20", { cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }]
-notes = "22 years (1 Ki 14:20). Stored span 997-976 BCE kept (997 + 22 - 1 = 976); the article gives death about 977 BCE and no exact start. Capitals Shechem and Tirzah; Rehoboam’s death falls in his 18th year (1 Ki 15:1)."
+notes = "22 years (1 Ki 14:20). Stored span 997-976 BCE kept (997 + 22 - 1 = 976); the article gives death about 977 BCE and no exact start. The start 997 is taken from Rehoboam's accession (the article on Jeroboam states none; the chart row on Jeroboam could not be read reliably for a year). Capitals Shechem and Tirzah; Rehoboam’s death falls in his 18th year (1 Ki 15:1)."
 
 [[people]]
 id = "ahab"
@@ -59,13 +61,13 @@ tags = ["king", "king-of-israel"]
 [[people.periods]]
 region = "samaria"
 place = "samaria-city"
-when = { from = "c. 940 BCE", to = { year = "c. 920 BCE", alternatives = [{ year = "c. 919 BCE", sources = [{ cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }], notes = "Derived: 22 years from c. 940 inclusive = c. 919, the year his son Ahaziah is dated in it-1 Ahaziah." }] } }
+when = { from = "c. 940 BCE", to = { year = "c. 920 BCE", alternatives = [{ year = "c. 919 BCE", sources = ["1 Ki 16:29", { cite = "it-1 “Ahaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000145" }], notes = "Derived: 1 Ki 16:29 gives 22 years from c. 940; it-1 Ahaziah dates the accession of Ahaziah of Israel to about 919, so Ahab's reign ends about then. The it-1 article on Ahab states no end." }] } }
 role = "reigned"
 of = "kingdom-of-israel"
 label = { en = "King of Israel for 22 years", it = "Re d’Israele per 22 anni" }
 confidence = "medium"
 sources = ["1 Ki 16:29", { cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }]
-notes = "22 years in Samaria from the 38th year of Asa (1 Ki 16:29); the it-1 article on Ahab gives the start, about 940 BCE, and no end. Stored end (c. 920) kept."
+notes = "22 years in Samaria from the 38th year of Asa (1 Ki 16:29); the it-1 article on Ahab gives the start, about 940 BCE, and no end. Stored end (c. 920) kept. The drawn span c. 940-920 is about 20 calendar years against 22 in the verse; the sources count reigns by accession year and part-years, and the end is not stated, so the span is not forced to 22."
 
 [[people]]
 id = "jonah"
@@ -155,7 +157,7 @@ of = "kingdom-of-judah"
 label = { en = "King of Judah for 29 years", it = "Re di Giuda per 29 anni" }
 confidence = "high"
 sources = ["2 Ki 18:2", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
-notes = "Age 25 and 29 years (2 Ki 18:2); the article gives 745-717 BCE, with accession tied to the 3rd year of Hoshea (2 Ki 18:1) and the reign counted officially from Nisan 745 BCE. Dated events: 4th year 742, 6th year 740 (Samaria), 14th year 732 (Sennacherib)."
+notes = "Age 25 and 29 years (2 Ki 18:2); the article gives 745-717 BCE, with accession tied to the 3rd year of Hoshea (2 Ki 18:1) and the reign counted officially from Nisan 745 BCE. Dated events: 4th year 742, 6th year 740 (Samaria), 14th year 732 (Sennacherib). Verse figures conflict on his parentage in years: Ahaz was 20 at accession (2 Ki 16:2) and Hezekiah 25 at his own in 745 (2 Ki 18:2), which makes Ahaz about 12 at Hezekiah's birth; see the notes of Ahaz."
 
 [[people]]
 id = "josiah"
@@ -236,7 +238,7 @@ of = "kingdom-of-judah"
 label = { en = "King of Judah for 11 years", it = "Re di Giuda per 11 anni" }
 confidence = "high"
 sources = ["2 Ki 23:36", "2 Ki 23:34", { cite = "it-1 “Jehoiakim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002377" }]
-notes = "Age 25 and 11 years (2 Ki 23:36); 628-618 BCE per the article. Named Eliakim until Pharaoh Necho renamed him (2 Ki 23:34). Babylonian vassalage from early 620 BCE per the article (derived by it)."
+notes = "Age 25 and 11 years (2 Ki 23:36); 628-618 BCE per the article. Named Eliakim until Pharaoh Necho renamed him (2 Ki 23:34). Babylonian vassalage from early 620 BCE per the article (derived by it). Derived age at fatherhood: 25 in 628 means born c. 653, when his father Josiah (born c. 667 from 2 Ki 22:1) was about 14; the figures come from the verses."
 
 [[people]]
 id = "zedekiah"
@@ -340,7 +342,7 @@ of = "kingdom-of-judah"
 label = { en = "King of Judah for 25 years", it = "Re di Giuda per 25 anni" }
 confidence = "medium"
 sources = ["1 Ki 22:42", { cite = "it-1 “Jehoshaphat”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002383" }]
-notes = "Age 35 at accession and 25 years (1 Ki 22:42). The article gives only the start, 936 BCE. End derived: 936 - 25 + 1 = 912 BCE, counting years inclusively as in the dated reigns of Asa and Hezekiah. He made his firstborn Jehoram king while still alive (see Jehoram)."
+notes = "Age 35 at accession and 25 years (1 Ki 22:42). The article gives only the start, 936 BCE. End derived: 936 - 25 + 1 = 912 BCE, counting years inclusively as in the dated reigns of Asa and Hezekiah. He made his firstborn Jehoram king while still alive (see Jehoram). The chart rows for Jehoshaphat and Jehoram of Judah could not be read reliably (the two readings disagree on the years); the owner should check the printed chart, it-1 pp. 464-466."
 
 [[people]]
 id = "jehoram-king-of-judah"
@@ -400,7 +402,7 @@ of = "kingdom-of-judah"
 label = { en = "Queen of Judah for 6 years", it = "Regina di Giuda per 6 anni" }
 confidence = "high"
 sources = ["2 Ki 11:3", { cite = "it-1 “Athaliah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000457" }]
-notes = "Ruled the land while the boy Jehoash was hidden for six years (2 Ki 11:3); the article dates her six years to c. 905-899 BCE. 2 Ki 8:18 calls her Ahab’s daughter and 2 Ki 8:26 Omri’s granddaughter; the article names her mother as Jezebel. The chronology chart lists her as c. 905."
+notes = "Ruled the land while the boy Jehoash was hidden for six years (2 Ki 11:3); the article dates her six years to c. 905-899 BCE. 2 Ki 8:18 calls her Ahab’s daughter and 2 Ki 8:26 Omri’s granddaughter; the article names her mother as Jezebel. The chronology chart lists her as c. 905. The span c. 905-899 is seven calendar years inclusive for six in the verse; the sources' reckoning counts part-years."
 
 [[people]]
 id = "jehoash-king-of-judah"
@@ -496,13 +498,13 @@ tags = ["king", "king-of-judah"]
 
 [[people.periods]]
 place = "jerusalem"
-when = "762-746 BCE"
+when = "761-746 BCE"
 role = "reigned"
 of = "kingdom-of-judah"
 label = { en = "King of Judah for 16 years", it = "Re di Giuda per 16 anni" }
 confidence = "medium"
 sources = ["2 Ki 16:2", { cite = "it-1 “Ahaz”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000144" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "Age 20 at accession and 16 years (2 Ki 16:2; the article notes some manuscripts read 25 at 2 Chr 28:1). The article on Ahaz gives no BCE dates. The chronology chart, as read, gives accession 762 and first regnal year counted from 761; 761 + 15 = 746 BCE for the 16th year, the year Hezekiah’s reign is dated to begin. Mother not named."
+notes = "Age 20 at accession and 16 years (2 Ki 16:2; the article notes some manuscripts read 25 at 2 Chr 28:1). The article on Ahaz gives no BCE dates. The chronology chart, as read, gives accession 762 and first regnal year counted from 761; 761 + 15 = 746 BCE for the 16th year, the year Hezekiah’s reign is dated to begin. Mother not named. The accession was in 762 BCE (chart); the span is drawn from his first regnal year, 761, so as not to overlap Jotham's last year (to 762) and to cover 16 years. The verse figures conflict: Ahaz was 20 at accession (2 Ki 16:2, born c. 782) and Hezekiah 25 at his own in 745 (2 Ki 18:2, born c. 770), which makes Ahaz about 12 at Hezekiah's birth, besides the manuscript variant above; the data keeps both figures."
 
 [[people]]
 id = "manasseh-king-of-judah"
@@ -583,7 +585,7 @@ of = "kingdom-of-judah"
 label = { en = "King of Judah for 3 months and 10 days", it = "Re di Giuda per 3 mesi e 10 giorni" }
 confidence = "medium"
 sources = ["2 Ki 24:8", "2 Chr 36:9", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "Age 18 and three months (2 Ki 24:8; 2 Chr 36:9 adds ten days). The article gives only the end: he surrendered to Nebuchadnezzar in 617 BCE, after Jehoiakim rebelled in 618; the start in 618 BCE is from the chronology chart (as read) and from the end of Jehoiakim."
+notes = "Age 18 and three months (2 Ki 24:8; 2 Chr 36:9 adds ten days). The article gives only the end: he surrendered to Nebuchadnezzar in 617 BCE, after Jehoiakim rebelled in 618; the start in 618 BCE is from the chronology chart (as read) and from the end of Jehoiakim. The three months and ten days fall in parts of two calendar years, hence 618-617. Derived age of his father: Jehoiachin was 18 in 618, born c. 636, when Jehoiakim (born c. 653) was about 17; the figures follow the verses."
 
 [[people]]
 id = "nadab-son-of-jeroboam"
@@ -623,7 +625,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 24 years", it = "Re d’Israele per 24 anni" }
 confidence = "high"
 sources = ["1 Ki 15:33", { cite = "it-1 “Baasha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000528" }]
-notes = "24 years from the 3rd year of Asa (1 Ki 15:33). The article states about 975 to about 953 BCE and names Tirzah as his capital."
+notes = "24 years from the 3rd year of Asa (1 Ki 15:33). The article states about 975 to about 953 BCE and names Tirzah as his capital. The span is 23 calendar years inclusive against 24 in the verse, so the drawn end can be a year short of a plain count; the article's figures are kept."
 
 [[people]]
 id = "elah-king-of-israel"
@@ -701,7 +703,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 2 years", it = "Re d’Israele per 2 anni" }
 confidence = "medium"
 sources = ["1 Ki 22:51", { cite = "it-1 “Ahaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000145" }]
-notes = "Two years from the 17th year of Jehoshaphat (1 Ki 22:51); the article gives the start, about 919 BCE. End = start of his brother Jehoram, about 917."
+notes = "Two years from the 17th year of Jehoshaphat (1 Ki 22:51); the article gives the start, about 919 BCE. End = start of his brother Jehoram, about 917. Two years in the verse; the span c. 919-917 touches three calendar years, as part-years count in the sources' reckoning. 1 Ki 22:51 dates his accession to the 17th year of Jehoshaphat, about 920 if 936 is year 1, a year before the drawn c. 919; the two are not reconciled here."
 
 [[people]]
 id = "jehoram-king-of-israel"
@@ -721,7 +723,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 12 years", it = "Re d’Israele per 12 anni" }
 confidence = "medium"
 sources = ["2 Ki 3:1", { cite = "it-1 “Jehoram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002381" }]
-notes = "12 years from the 18th year of Jehoshaphat (2 Ki 3:1); the article gives accession about 917 BCE and no end year. End derived: 917 - 12 = 905 BCE, next to Jehu’s start (about 904, c. 905 in the chronology chart as read)."
+notes = "12 years from the 18th year of Jehoshaphat (2 Ki 3:1); the article gives accession about 917 BCE and no end year. End derived: 917 - 12 = 905 BCE, next to Jehu’s start (about 904, c. 905 in the chronology chart as read). The span c. 917-905 is 13 calendar years inclusive for 12 in the verse (the end touches Jehu's first year). 2 Ki 3:1 dates his accession to the 18th year of Jehoshaphat, about 919 if 936 is year 1, two years before the drawn c. 917; 2 Ki 8:16 (5th year of Jehoram, Jehoram of Judah becomes king) is a further synchronism not reconciled here."
 
 [[people]]
 id = "jehu-son-of-nimshi"
@@ -735,7 +737,7 @@ tags = ["king", "king-of-israel"]
 
 [[people.periods]]
 place = "samaria-city"
-when = "904-877 BCE"
+when = "c. 904 BCE - c. 877 BCE"
 role = "reigned"
 of = "kingdom-of-israel"
 label = { en = "King of Israel for 28 years", it = "Re d’Israele per 28 anni" }
@@ -782,7 +784,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 16 years", it = "Re d’Israele per 16 anni" }
 confidence = "low"
 sources = ["2 Ki 13:10", { cite = "it-1 “Jehoash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002373" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "16 years from the 37th year of Jehoash of Judah (2 Ki 13:10). The article on Jehoash gives only \"the middle of the ninth century\". The chronology chart, as read, lists him as sole king from about 859 with a co-regency from about 862 (a point I could not read reliably); the end is the start of Jeroboam II, about 844."
+notes = "16 years from the 37th year of Jehoash of Judah (2 Ki 13:10). The article on Jehoash gives only \"the middle of the ninth century\". The chronology chart, as read, lists him as sole king from about 859 with a co-regency from about 862 (a point I could not read reliably); the end is the start of Jeroboam II, about 844. 2 Ki 13:10 dates his accession to the 37th year of Jehoash of Judah, about 862 if 898 is year 1, three years before the drawn c. 859; the two are not reconciled here."
 
 [[people]]
 id = "jeroboam-son-of-jehoash"
@@ -802,7 +804,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 41 years", it = "Re d’Israele per 41 anni" }
 confidence = "medium"
 sources = ["2 Ki 14:23", { cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }, { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
-notes = "41 years in Samaria (2 Ki 14:23). The article on Jeroboam gives the start, about 844 BCE; the article on Zechariah says Jeroboam II died about 803 BCE (27th year of Uzziah)."
+notes = "41 years in Samaria (2 Ki 14:23). The article on Jeroboam gives the start, about 844 BCE; the article on Zechariah says Jeroboam II died about 803 BCE (27th year of Uzziah). The span c. 844-803 is 42 calendar years inclusive against 41 in the verse; the accession year is partly counted."
 
 [[people]]
 id = "zechariah-king-of-israel"
@@ -821,8 +823,8 @@ role = "reigned"
 of = "kingdom-of-israel"
 label = { en = "King of Israel for 6 months", it = "Re d’Israele per 6 mesi" }
 confidence = "high"
-sources = ["2 Ki 15:8", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
-notes = "Six months, in the 38th year of Uzziah (2 Ki 15:8); the article puts this at c. 792 BCE, about 11 years after his father’s death (about 803), and offers two explanations (very young, or contested succession). Last of Jehu’s line; killed by Shallum."
+sources = ["2 Ki 15:8", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Six months, in the 38th year of Uzziah (2 Ki 15:8); the article puts this at c. 792 BCE, about 11 years after his father’s death (about 803), and offers two explanations (very young, or contested succession). The chronology chart has a row for Zechariah beginning to reign in some sense at c. 803 (his father's death) with the kingship fully his only from c. 792 (opened; both readings agree). Last of Jehu’s line; killed by Shallum."
 
 [[people]]
 id = "shallum-son-of-jabesh"
@@ -902,7 +904,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 20 years", it = "Re d’Israele per 20 anni" }
 confidence = "low"
 sources = ["2 Ki 15:27", { cite = "it-2 “Pekah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003415" }]
-notes = "20 years from the 52nd year of Uzziah (2 Ki 15:27); the article gives only the start, about 778 BCE. End derived: 778 - 20 + 1 = 759 BCE. Open tension: 2 Ki 15:30 places Hoshea’s accession in the 20th year of Jotham, who reigned 16 years (the Hoshea article suggests counting from the start of Jotham’s kingship), and the span derived here ends well before the Hoshea date below."
+notes = "20 years from the 52nd year of Uzziah (2 Ki 15:27); the article gives only the start, about 778 BCE. End derived: 778 - 20 + 1 = 759 BCE. Open tension: 2 Ki 15:30 places Hoshea’s accession in the 20th year of Jotham, who reigned 16 years (the Hoshea article suggests counting from the start of Jotham’s kingship), and the span derived here ends well before the earlier Hoshea dates. On the chart, c. 759 and c. 758 stand just before the Hoshea row but the Pekah row carries no year of its own in the readings I got, so the end stays derived and low; the printed chart (it-1 pp. 464-466) should be checked."
 
 [[people]]
 id = "hoshea-king-of-israel"
@@ -916,13 +918,13 @@ tags = ["king", "king-of-israel"]
 
 [[people.periods]]
 place = "samaria-city"
-when = "c. 748 BCE - 740 BCE"
+when = "c. 758 BCE - 740 BCE"
 role = "reigned"
 of = "kingdom-of-israel"
 label = { en = "King of Israel for 9 years", it = "Re d’Israele per 9 anni" }
 confidence = "low"
 sources = ["2 Ki 17:1", "2 Ki 18:10", { cite = "it-1 “Hoshea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002090" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "9 years (2 Ki 17:1) ending with the capture of Samaria in his 9th year (2 Ki 18:10), 740 BCE (it-1 articles on Hoshea and Hezekiah). The Hoshea article gives no BCE start; c. 748 is derived: 740 + 9 - 1 = 748, and it fits Hezekiah’s accession in Hoshea’s 3rd year (2 Ki 18:1; Hezekiah 746). The two readings I got of the chronology chart disagree on his start (c. 758 and c. 748), so it is not cited for it."
+notes = "Began to reign c. 758 BCE: the chronology chart row says Hoshea killed Pekah and then began to reign in his place (2 Ki 15:30), with his control fully established c. 748; the nine years of 2 Ki 17:1 are counted from c. 748 (740 + 9 - 1 = 748), ending with the capture of Samaria in his 9th year (2 Ki 18:10), 740 BCE (it-1 articles on Hoshea and Hezekiah). So the reign is drawn from c. 758 and 740 - 748 + 1 does not give nine years on the drawn span; both figures are kept. Confirmed on two readings of the chart page; the printed chart (it-1 pp. 464-466) should be checked by the owner. The it-1 article on Hoshea gives no BCE start. 2 Ki 17:1 puts his accession in the 12th year of Ahaz, which does not fit the count of 2 Ki 18:1 (3rd year of Hoshea = Hezekiah's accession) and 18:10."
 
 [[people]]
 id = "naamah-wife-of-solomon"
@@ -945,6 +947,7 @@ refs = ["1 Ki 15:2"]
 tags = ["king-family"]
 confidence = "high"
 sources = ["1 Ki 15:2"]
+notes = "Mother of Abijah, also called Abijam (1 Ki 15:1-2). The id keeps the spelling Abijam because data/checklists/people.csv already lists her under this id."
 
 [[people]]
 id = "azubah-daughter-of-shilhi"
@@ -1148,7 +1151,7 @@ sources = ["2 Ki 15:14"]
 id = "jabesh-father-of-shallum"
 name = { en = "Jabesh", it = "Iabes" }
 sex = "male"
-born = { year = "before 791 BCE", confidence = "low", notes = "Father of Shallum (2 Ki 15:10), king c. 791 BCE. This id is not in data/checklists/people.csv. Only an upper bound: no source dates this person’s birth." }
+born = { year = "before 791 BCE", confidence = "low", notes = "Father of Shallum (2 Ki 15:10), king c. 791 BCE. Only an upper bound: no source dates this person’s birth." }
 region = "samaria"
 refs = ["2 Ki 15:10"]
 tags = ["king-family"]
@@ -1170,7 +1173,7 @@ sources = ["2 Ki 15:25"]
 id = "elah-father-of-hoshea"
 name = { en = "Elah (father of Hoshea)", it = "Ela (padre di Osea)" }
 sex = "male"
-born = { year = "before 748 BCE", confidence = "low", notes = "Father of Hoshea (2 Ki 15:30), king c. 748 BCE (derived). Only an upper bound: no source dates this person’s birth." }
+born = { year = "before 758 BCE", confidence = "low", notes = "Father of Hoshea (2 Ki 15:30), who began to reign c. 758 BCE (chart). Only an upper bound: no source dates this person’s birth." }
 region = "samaria"
 refs = ["2 Ki 15:30"]
 tags = ["king-family"]

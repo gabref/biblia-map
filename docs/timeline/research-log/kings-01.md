@@ -127,3 +127,31 @@ Parents (all `sex` from the text; each father or mother cited to the verse that 
 - Possible new places: Tirzah, Gihon, Ramoth-gilead (coordinates and sources needed).
 - `people/03-united-kingdom.toml` and `04-divided-kingdom.toml` headers still say "typed from general knowledge, not yet checked"; now only partly true.
 - The ids `zechariah` (prophet) and the king `zechariah-king-of-israel` coexist; no conflict.
+
+## Review 2026-12-05
+
+Applied the findings of the independent review. Pages opened: it-1 “Chronology” (chart read three times, with different wording; prose on Solomon), it-1 “Hezekiah”, it-1 “Ahaziah”, it-1 “David”, it-2 “Jeroboam”, it-2 “Solomon”; verses from the NWT text on disk. `check --strict`: 0 errors, 0 warnings.
+
+1. **Hoshea/Pekah**: chart row opened: Hoshea killed Pekah and "began to reign" in his place, c. 758 stands just before the row, and c. 748 is inside it (control fully established). Reign now drawn c. 758-740, `low`, notes with both figures, 2 Ki 15:30, 17:1, 18:10, and the 2 Ki 17:1 (12th year of Ahaz) misfit. Pekah's end left `low`: the Pekah row carries no year of its own in the readings I got (c. 759 and c. 758 stand just before the Hoshea row). Father `elah-father-of-hoshea` bound moved to before 758.
+2. **hezekiah-great-passover**: now cites 2 Chr 30:2 and 30:13 (read); it-1 Hezekiah opened and does say "a month later", kept; reason from 30:2-3 added.
+3. **Ahab** alternative c. 919: now cites 1 Ki 16:29 and it-1 “Ahaziah” (opened: Ahaziah of Israel about 919, two years, no end).
+4. **Ahaz/Hezekiah**: conflict 2 Ki 16:2 / 18:2 (Ahaz about 12 at Hezekiah's birth) stated in the notes of both.
+5. **Ahaz** drawn 761-746; 762 accession in notes.
+6. **Rehoboam** `medium`, "end = Abijah's accession year".
+7. **Jeroboam** start 997: it-2 states none; the chart reads disagreed on a year for his row, so not cited. The start is now `low` (per-end confidence), resting on Rehoboam's 997.
+8. **David** 1070-1037: `medium`; chart row for 1070 seen (it-1 David states only 1077 and age 30); 1037 derived (1077 - 40, equal to the chart's Solomon row), arithmetic in notes.
+9. **jehu-anointed-and-kills-joram**: `place` removed; regions transjordan (Gilead) and samaria; Ramoth-gilead and Jezreel in notes (2 Ki 9:1-6, 9:15-24 read); title en/it names both events.
+10. **Solomon**: sentence on Nisan 1037 to Nisan 997 from the prose of it-1 “Chronology” (seen). Reign unchanged.
+11. **Jehu** reign now c. 904 BCE - c. 877 BCE.
+12. **Zechariah**: chart cited; the row (c. 803 began to reign in some sense, fully his c. 792) was seen on both readings.
+13. **Jehoshaphat** end 912: notes say the chart rows for him and Jehoram of Judah could not be read reliably; see the owner list below.
+14. Baasha, Ahab, Ahaziah of Israel, Jehoram of Israel, Jeroboam II, Athaliah, Jehoiachin: one line each on span against verse length; years unchanged.
+15. Verse synchronisms noted: 1 Ki 22:51 (Ahaziah of Israel, 17th of Jehoshaphat), 2 Ki 3:1 (Jehoram, 18th of Jehoshaphat; 2 Ki 8:16 too), 2 Ki 13:10 (Jehoash of Israel, 37th of Jehoash of Judah). Offsets were computed with the chart's first regnal years and are described as "about"; not reconciled.
+16. Josiah/Jehoiakim/Jehoiachin: derived ages at fatherhood (about 14 and about 17) in the notes of the two sons.
+17. Headers of both people files updated.
+18. `fall-of-samaria` notes made impersonal.
+19. **Not done**: `maacah-mother-of-abijam` was not renamed, because `data/checklists/people.csv` already has her under that id (row 780), which the rule says to use. A note on her entry explains the spelling.
+20. Row `jabesh-father-of-shallum` added to `people.csv` after `shallum-son-of-jabesh` (2 Ki 15:10), `entry` filled; the "not in people.csv" sentence removed from his notes.
+21. Josiah's Passover: now "14th day of the first month, 18th year" (2 Chr 35:1, 19), no "Nisan" claim from an unopened article. Hezekiah's cleansing: 2 Chr 29:17 (1st to 16th of the first month) added, and the article says "by 16 Nisan" (seen). Gihon: 1 Ki 1:33 and it-2 Solomon (David's instructions, seen).
+
+For the owner, at the printed chart (it-1 pp. 464-466): Hoshea row (c. 758, c. 748) and the years around Pekah (c. 759); Jeroboam row (997); Jehoshaphat (937/936) and Jehoram of Judah (c. 919, c. 913/917, c. 911) rows; Jehoash of Israel (c. 859, c. 862); the readings of the page tool disagreed on column alignment for several of these.

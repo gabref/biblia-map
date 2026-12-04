@@ -1,6 +1,7 @@
 # Saul, David, Solomon and the people around them.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-patriarchs.toml.
+# The three kings were re-based on the verses and on Insight in batch kings-01 (research log:
+# docs/timeline/research-log/kings-01.md); the other entries are as before: seed entries typed
+# from general knowledge, not yet checked against Insight. See the header of 01-patriarchs.toml.
 
 [defaults]
 confidence = "medium"
@@ -62,9 +63,9 @@ when = "1070-1037 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
 label = { en = "King of all Israel in Jerusalem", it = "Re di tutto Israele a Gerusalemme" }
-confidence = "high"
+confidence = "medium"
 sources = ["2 Sam 5:5", "1 Ki 2:11", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "33 years in Jerusalem (2 Sam 5:5). Start 1070 BCE from the chronology chart. End 1037 BCE: the chart dates the start of Solomon's reign to 1037 (the it-1 article on David does not date his death)."
+notes = "33 years in Jerusalem (2 Sam 5:5). Start 1070 BCE: the chronology chart row on David becoming king over all Israel and making Jerusalem his capital (opened). End 1037 BCE is derived, not stated: the it-1 article on David gives only 1077 (age 30) and a 40-year reign, with no end year; 1077 - 40 = 1037, which is also the chart's year for the start of Solomon's reign."
 
 [[people]]
 id = "solomon"
@@ -85,7 +86,7 @@ of = "united-kingdom-of-israel"
 label = { en = "King of all Israel for 40 years", it = "Re di tutto Israele per 40 anni" }
 confidence = "high"
 sources = ["1 Ki 11:42", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 11:42). Mother Bath-sheba: 1 Chr 3:5. Age at accession not stated in the verses or the article."
+notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 11:42). The prose of it-1 “Chronology” gives the boundary as Nisan: his 40 years ran evidently from Nisan 1037 to Nisan 997 BCE, so the end falls at the turn into 997, drawn here as 998 as in the article on Solomon. Mother Bath-sheba: 1 Chr 3:5. Age at accession not stated in the verses or the article."
 
 [[people]]
 id = "gad"

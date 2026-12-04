@@ -58,8 +58,8 @@ place = "jerusalem"
 people = ["solomon", "david"]
 refs = ["1 Ki 1:5-53"]
 confidence = "medium"
-sources = ["1 Ki 1:39", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
-notes = "The it-2 article says he was anointed at Gihon on David’s instruction and dates the start of his reign to 1037 BCE; the anointing is placed at the start of the reign. Gihon, a spring by Jerusalem, has no place entry here."
+sources = ["1 Ki 1:33", "1 Ki 1:39", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "David told his servants to lead Solomon down to Gihon (1 Ki 1:33), and the it-2 article, which I opened, says David's instructions were followed there and dates the start of his reign to 1037 BCE; the anointing is placed at the start of the reign. Gihon, a spring by Jerusalem, has no place entry here."
 
 [[events]]
 id = "temple-built"
@@ -97,14 +97,14 @@ notes = "997 BCE is the year the chronology article gives for the division and t
 
 [[events]]
 id = "jehu-anointed-and-kills-joram"
-title = { en = "Jehu anointed king of Israel", it = "Ieu unto re d’Israele" }
+title = { en = "Jehu anointed king of Israel; Jehoram of Israel killed", it = "Ieu unto re d’Israele; Ieoram d’Israele ucciso" }
 when = "c. 904 BCE"
-place = "samaria-city"
+region = ["transjordan", "samaria"]
 people = ["jehu-son-of-nimshi", "jehoram-king-of-israel"]
 refs = ["2 Ki 9:1-37"]
 confidence = "medium"
-sources = ["2 Ki 9:6", { cite = "it-2 “Jehu”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002401" }]
-notes = "The it-2 article dates his reign from about 904 BCE and describes the anointing at Ramoth-gilead by a son of the prophets sent by Elisha; the anointing is placed at the start of the reign. The place shown is the capital, since Ramoth-gilead has no place entry here."
+sources = ["2 Ki 9:1-6", "2 Ki 9:15-24", { cite = "it-2 “Jehu”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002401" }]
+notes = "Jehu was anointed at Ramoth-gilead (2 Ki 9:1-6, in Gilead, east of the Jordan) by a young prophet whom Elisha sent; Jehoram of Israel, recovering from wounds, was shot dead by Jehu at Jezreel (2 Ki 9:15-24). The it-2 article dates his reign from about 904 BCE; the anointing and the killing are placed at the start of the reign, the two events a few days apart in the account. Neither Ramoth-gilead nor Jezreel has a place entry here, so only the regions are given."
 
 [[events]]
 id = "fall-of-samaria"
@@ -115,7 +115,7 @@ refs = ["2 Ki 17:5-6"]
 tags = ["anchor"]
 confidence = "high"
 sources = ["2 Ki 17:6", "2 Ki 18:10", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
-notes = "Captured in the 6th year of Hezekiah, the 9th of Hoshea (2 Ki 18:10), after three years of siege; 740 BCE in the chronology article and in the article on Hezekiah (6th year = 740). No secular dating added: I could not open a historical source that states one."
+notes = "Captured in the 6th year of Hezekiah, the 9th of Hoshea (2 Ki 18:10), after three years of siege; 740 BCE in the chronology article and in the article on Hezekiah (6th year = 740). No secular dating added: no historical source that states one was opened."
 
 [[events]]
 id = "hezekiah-reforms"
@@ -125,8 +125,8 @@ place = "jerusalem"
 people = ["hezekiah"]
 refs = ["2 Ki 18:1-8", "2 Chr 29:1-31:21"]
 confidence = "medium"
-sources = ["2 Chr 29:3", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
-notes = "2 Chr 29:3 opens the temple in his first year, first month; the it-1 article dates his reign from Nisan 745 BCE and says the temple was cleansed by 16 Nisan. Later steps (idols, the copper serpent, priestly divisions) have no year in the article."
+sources = ["2 Chr 29:3", "2 Chr 29:17", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "2 Chr 29:3 opens the temple in his first year, first month; the it-1 article dates his reign from Nisan 745 BCE and says the temple was cleansed by 16 Nisan; 2 Chr 29:17 has the sanctification begin on the 1st of the first month and finish on the 16th. Later steps (idols, the copper serpent, priestly divisions) have no year in the article."
 
 [[events]]
 id = "hezekiah-great-passover"
@@ -136,8 +136,8 @@ place = "jerusalem"
 people = ["hezekiah"]
 refs = ["2 Chr 30:1-27"]
 confidence = "medium"
-sources = ["2 Chr 30:1", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
-notes = "The article says the Passover was put back one month; it follows the cleansing of the temple in the first month of his first year (745 BCE by the article’s count). The year is inferred from that sequence."
+sources = ["2 Chr 30:2", "2 Chr 30:13", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "The second month is in 2 Chr 30:2 and 30:13; 2 Chr 30:2-3 gives the reason (not enough priests had sanctified themselves, the people had not gathered), and the it-1 article, which I opened, says it was held a month later. It follows the cleansing of the temple in the first month of his first year (745 BCE by the article’s count). The year is inferred from that sequence."
 
 [[events]]
 id = "sennacherib-invades-judah"
@@ -169,8 +169,8 @@ place = "jerusalem"
 people = ["josiah"]
 refs = ["2 Ki 23:1-27", "2 Chr 34:3-7", "2 Chr 35:1-19"]
 confidence = "medium"
-sources = ["2 Chr 34:3", "2 Chr 35:1", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
-notes = "Derived: the cleansing began in his 12th year (2 Chr 34:3), the Passover came on 14 Nisan of his 18th year (the article). Counting 659 as year 1: 12th = 659 - 11 = 648, 18th = 642 BCE. The article gives no BCE years for these steps; a second, more intensive campaign followed the find of the Law book."
+sources = ["2 Chr 34:3", "2 Chr 35:1", "2 Chr 35:19", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Derived: the cleansing began in his 12th year (2 Chr 34:3), the Passover was slaughtered on the 14th day of the first month, in his 18th year (2 Chr 35:1, 19). Counting 659 as year 1: 12th = 659 - 11 = 648, 18th = 642 BCE. The article gives no BCE years for these steps; a second, more intensive campaign followed the find of the Law book."
 
 [[events]]
 id = "josiah-killed-at-megiddo"

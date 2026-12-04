@@ -1,7 +1,7 @@
 /**
  * Shell routing integration: real router + App, stub pages (no lazy chunks, no JSON).
  */
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { DatasetRegistryEntry } from './types/generated';
@@ -35,7 +35,7 @@ vi.mock('./routing/pageRegistry', () => {
             </h1>
          );
       };
-   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'about', 'styleguide' ];
+   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'about', 'styleguide' ];
 
    return {
       pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
@@ -70,6 +70,30 @@ describe('App routing', () => {
 
    afterEach(() => {
       window.history.replaceState({}, '', '/');
+   });
+
+   it('shows Timeline and Research with links to the six public views', async () => {
+      await renderAt('/timeline/regions');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
+      expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('href', '/research');
+      expect(nav.getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions');
+      expect(document.title).toBe('Regions and people · BibliaMap');
+   });
+
+   it('keeps the review page out of navigation', async () => {
+      await renderAt('/timeline/review');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      expect(nav.queryByRole('link', { name: /review/i })).toBeNull();
+      expect(nav.queryByRole('link', { current: 'page' })).toBeNull();
+      expect(page()).toHaveTextContent('"view":"review"');
+   });
+
+   it('opens a research article and carries the checked set across navigation', async () => {
+      await renderAt('/research/why-607?set=checked');
+      expect(page()).toHaveTextContent('"articleId":"why-607"');
+      expect(document.title).toBe('Research · BibliaMap');
+      expect(screen.getByRole('link', { name: 'Timeline' })).toHaveAttribute('href', '/timeline?set=checked');
    });
 
    it('renders the page for the current route with its params', async () => {

@@ -10,6 +10,7 @@ export default defineConfig({
             // Long-lived vendor chunks: app deploys do not invalidate the cached React/d3 code.
             codeSplitting: {
                groups: [
+                  { name: 'geo-vendor', test: /node_modules[\\/](d3-geo|topojson-client)[\\/]/ },
                   { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
                   { name: 'd3-vendor', test: /node_modules[\\/](d3-[a-z]+|internmap)[\\/]/ },
                ],

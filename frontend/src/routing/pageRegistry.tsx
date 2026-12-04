@@ -18,13 +18,15 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
 import { loadBookMatrix, loadBooks, loadChapters, loadManifest, loadStatsSummary } from '../data/generated';
+import { loadTimelineManifest } from '../timeline/data/loader';
+import type { TimelinePageId } from '../timeline/views';
 import type { HomePageProps } from '../pages/HomePage';
 import type { NotFoundPageProps } from './NotFoundPage';
 import { parseLocation, type AppRoute, type RouteParams } from './routes';
 
 interface BasePageProps {
    datasetId: string;
-   /** Validated query params (`ds`, `kind`, `dir`, `depth`, `lang`). */
+   /** Validated query params (`ds`, `kind`, `dir`, `depth`, `lang`, `set`). */
    params: RouteParams;
 }
 
@@ -60,6 +62,14 @@ export interface StudyPageProps extends BasePageProps {
 /** E-F — `/about` */
 export type AboutPageProps = BasePageProps;
 
+export interface TimelinePageProps extends BasePageProps {
+   view: TimelinePageId;
+}
+
+export interface ResearchPageProps extends BasePageProps {
+   articleId?: string;
+}
+
 export interface PagePropsByRoute {
    home: HomePageProps;
    notFound: NotFoundPageProps;
@@ -68,6 +78,8 @@ export interface PagePropsByRoute {
    insights: InsightsPageProps;
    book: BookPageProps;
    study: StudyPageProps;
+   timeline: TimelinePageProps;
+   research: ResearchPageProps;
    about: AboutPageProps;
    styleguide: Record<string, never>;
 }
@@ -89,6 +101,8 @@ export const pageLoaders: Loaders = {
    book: () => import('../pages/insights/BookProfilePage').then((m) => ({ default: m.BookProfilePage })),
    // E-C (reads collectionId / print from useRoute() itself).
    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })),
+   timeline: () => import('../pages/timeline/TimelinePage').then((m) => ({ default: m.TimelinePage })),
+   research: () => import('../pages/research/ResearchPage').then((m) => ({ default: m.ResearchPage })),
    about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
@@ -103,6 +117,8 @@ export const pages: LazyPages = {
    insights: lazy(pageLoaders.insights),
    book: lazy(pageLoaders.book),
    study: lazy(pageLoaders.study),
+   timeline: lazy(pageLoaders.timeline),
+   research: lazy(pageLoaders.research),
    about: lazy(pageLoaders.about),
    styleguide: lazy(pageLoaders.styleguide),
 };
@@ -120,6 +136,9 @@ export type ShellPageName = AppRoute['name'] | 'styleguide';
  * is never wasted. Keep heavy files (edges, adjacency) out of here.
  */
 const dataPrefetchers: Record<ShellPageName, (datasetId: string, route?: AppRoute) => Array<Promise<unknown>>> = {
+   // The view requests its set files after the URL selects a set.
+   timeline: () => [ loadTimelineManifest() ],
+   research: () => [ loadTimelineManifest() ],
    // Home / not found: search data (search-index.json, when present, is fetched by the search itself).
    home: (datasetId) => [ loadManifest(datasetId), loadBooks(datasetId) ],
    notFound: (datasetId) => [ loadManifest(datasetId), loadBooks(datasetId) ],

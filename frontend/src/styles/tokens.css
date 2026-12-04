@@ -69,6 +69,27 @@
    --canon-letters: light-dark(#1f7a72, #56c2b4);
    --canon-revelation: light-dark(#6b4bb0, #b095f0);
 
+   --select: light-dark(#0b0e14, #ffffff);
+   --select-soft: light-dark(rgb(11 14 20 / 0.1), rgb(255 255 255 / 0.13));
+   --on-select: light-dark(#ffffff, #0d1015);
+   --tl-c1: var(--canon-law);
+   --tl-c2: var(--canon-history);
+   --tl-c3: var(--canon-revelation);
+   --tl-c4: var(--canon-gospels);
+   --tl-c5: var(--canon-letters);
+   --tl-c6: var(--canon-poetry);
+   --tl-c7: light-dark(#8a3f8f, #d08ad4);
+   --tl-c8: light-dark(#4f6475, #9fb3c4);
+   --tl-c9: light-dark(#3d7a2a, #8fcf72);
+   --tl-c10: light-dark(#3c3f9e, #9ea2f0);
+   --tl-c11: light-dark(#6e5a46, #c2ab92);
+   --tl-c12: light-dark(#1d6f8f, #6cc3e4);
+   --sea: light-dark(oklch(0.87 0.06 248), oklch(0.35 0.09 256));
+   --coast: light-dark(oklch(0.58 0.12 255), oklch(0.62 0.115 252));
+   --land: light-dark(#fdfdfb, var(--surface-raised));
+   --zone-gap: var(--viz-grid);
+   --zone-modern: color-mix(in oklab, var(--accent) 8%, transparent);
+
    /* ---------- Typography ---------- */
    --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
    --font-serif: "Literata Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;

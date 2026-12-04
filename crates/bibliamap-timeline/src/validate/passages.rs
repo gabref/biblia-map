@@ -299,11 +299,7 @@ refs = "Jer 36:27-32"
 
    #[test]
    fn a_refers_to_of_the_wrong_kind_is_not_compared_with_passages() {
-      for refers_to in [
-         "[\"baruch\"]",
-         "[{ event = \"baruch\" }]",
-         "[{ person = \"fall-of-jerusalem\" }]",
-      ] {
+      for refers_to in ["[\"baruch\"]", "[{ event = \"baruch\" }]"] {
          let (errors, warnings) = baruch(
             "[[people.passages]]\nrefs = \"Jer 36:4\"\n",
             &format!("[[overrides]]\nchapters = 36\nrefersTo = {refers_to}\n"),
@@ -311,6 +307,25 @@ refs = "Jer 36:27-32"
          assert!(has(&errors, "not a"), "{refers_to}: {errors:?}");
          assert!(!has(&warnings, "also covered"), "{refers_to}: {warnings:?}");
       }
+
+      // An event named as a `person`, with a passage on the same verses.
+      let (errors, warnings) = check(&[
+         (
+            "events/more.toml",
+            FileKind::Events,
+            "[[events]]\nid = \"roll-burned\"\ntitle = { en = \"Roll\", it = \"Rotolo\" }\nwhen = \"624 BCE\"\nregion = \"judah\"\n\n[[events.passages]]\nrefs = \"Jer 36:4\"\n",
+         ),
+         (
+            "writings/24-jeremiah.toml",
+            FileKind::Writing,
+            "book = 24\nwriters = []\nwritten = \"580 BCE\"\n[[overrides]]\nchapters = 36\nrefersTo = [{ person = \"roll-burned\" }]\n",
+         ),
+      ]);
+      assert!(
+         has(&errors, "`roll-burned` is an event, not a person"),
+         "{errors:?}"
+      );
+      assert!(!has(&warnings, "also covered"), "{warnings:?}");
    }
 
    #[test]

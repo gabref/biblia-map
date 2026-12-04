@@ -209,11 +209,11 @@ notes = "Only Noah, his wife, his three sons and their wives left the ark (Gen 8
 id = "arpachshad"
 name = { en = "Arpachshad", it = "Arpacsad" }
 sex = "male"
-born = { year = "2368 BCE", confidence = "high", sources = [{ cite = "it-2 “Shem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003997" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+born = { year = "2368 BCE", confidence = "high", sources = [{ cite = "it-2 “Shem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003997" }, { cite = "it-1 “Arpachshad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000384" }] }
 died = { year = "1930 BCE", confidence = "medium", sources = "Gen 11:12-13" }
 parents = ["shem"]
 refs = ["Gen 11:10-13"]
-notes = "Gen 11:10: Shem was 100 when Arpachshad was born (two years after the Flood: 2370 − 2 = 2368 BCE). Gen 11:12-13: all his days were 438 years; 2368 − 438 = 1930 BCE. it-2 “Shem” and it-1 “Chronology” both give 2368 BCE."
+notes = "Gen 11:10: Shem was 100 when Arpachshad was born (two years after the Flood: 2370 − 2 = 2368 BCE). Gen 11:12-13: all his days were 438 years; 2368 − 438 = 1930 BCE. it-2 “Shem” and it-1 “Arpachshad” both give about 2368 BCE; it-1 “Chronology” only says two years after the Flood."
 
 [[people]]
 id = "shelah-son-of-arpachshad"
@@ -907,7 +907,8 @@ parents = ["abraham", "hagar"]
 region = "canaan"
 refs = ["Gen 16:15-16", "Gen 25:12-17"]
 importance = "normal"
-notes = "Abram was 86 when he was born (Gen 16:16): 2018 − 86 = 1932 BCE. He lived 137 years (Gen 25:17): 1932 − 137 = 1795 BCE. Both years are stated in it-1 “Ishmael”. Father of the 12 chieftains (it-1 “Ishmael”)."
+sources = ["Gen 25:12-16"]
+notes = "Abram was 86 when he was born (Gen 16:16): 2018 − 86 = 1932 BCE. He lived 137 years (Gen 25:17): 1932 − 137 = 1795 BCE. Both years are stated in it-1 “Ishmael”. Father of the 12 chieftains (it-1 “Ishmael”). Role `patriarch`: founding father of a people (Gen 25:12-16 lists his 12 sons as chieftains); no opened publication applies the word to him, so this is an editorial choice for the owner to confirm."
 
 [[people]]
 id = "keturah"
@@ -974,9 +975,10 @@ born = { year = "1858 BCE", confidence = "high", sources = [{ cite = "it-1 “Es
 parents = ["isaac", "rebekah"]
 spouses = ["judith", "basemath-daughter-of-elon", "mahalath-daughter-of-ishmael"]
 region = "canaan"
-refs = ["Gen 25:25-28", "Gen 26:34", "Gen 28:9", "Gen 33:4", "Gen 36:6-8"]
+refs = ["Gen 25:25-28", "Gen 26:34", "Gen 28:9", "Gen 33:4", "Gen 36:6-8", "Gen 36:9"]
 importance = "normal"
-notes = "Twin of Jacob, born when Isaac was 60 (Gen 25:26; it-1 “Esau” gives 1858 BCE). Called Edom (Gen 36:8) and forefather of the Edomites; moved to Seir (Gen 36:6-8). His death is not recorded; he buried Isaac with Jacob in 1738 BCE (Gen 35:29)."
+sources = ["Gen 36:9"]
+notes = "Twin of Jacob, born when Isaac was 60 (Gen 25:26; it-1 “Esau” gives 1858 BCE). Called Edom (Gen 36:8) and forefather of the Edomites; moved to Seir (Gen 36:6-8). His death is not recorded; he buried Isaac with Jacob in 1738 BCE (Gen 35:29). Role `patriarch`: founding father of Edom (Gen 36:9 calls him the father of Edom); no opened publication applies the word to him, so this is an editorial choice for the owner to confirm."
 
 [[people]]
 id = "judith"

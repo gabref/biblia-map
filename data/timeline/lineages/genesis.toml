@@ -8,7 +8,7 @@ id = "adam-to-jacob"
 title = { en = "From Adam to Jacob (Genesis)", it = "Da Adamo a Giacobbe (Genesi)" }
 from = "adam"
 to = "jacob"
-through = ["seth", "enosh", "kenan", "mahalalel", "jared", "enoch-son-of-jared", "methuselah", "lamech-father-of-noah", "noah", "shem", "arpachshad", "shelah-son-of-arpachshad", "eber-father-of-peleg", "peleg", "reu", "serug", "nahor-son-of-serug", "terah", "abraham", "isaac"]
+through = ["seth", "shem", "abraham", "isaac"]
 refs = ["Gen 5:3-32", "Gen 11:10-26", "Gen 21:2-3", "Gen 25:19-26"]
 confidence = "high"
 sources = ["Gen 5:3-32", "Gen 11:10-26", "Gen 25:19-26"]

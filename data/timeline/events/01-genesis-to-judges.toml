@@ -70,13 +70,13 @@ notes = "it-2 “Noah” states 2970 BCE; Gen 5:28: Lamech was 182 (3152 − 182
 [[events]]
 id = "noah-builds-ark"
 title = { en = "Noah builds the ark", it = "Noè costruisce l’arca" }
-when = "c. 2490 BCE - 2370 BCE"
+when = "c. 2420 BCE - 2370 BCE"
 people = ["noah"]
 region = []
 refs = ["Gen 6:3", "Gen 6:5-8"]
 confidence = "low"
 sources = ["Gen 6:3", { cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }]
-notes = "Gen 6:3 sets 120 years; counted back from the Flood (2370 BCE) that is c. 2490 BCE, and it-2 “Noah” puts the 120-year limit about 20 years before Noah’s first son (2470). The text does not say when the building itself began or how long it took, so the start is the announcement, not the first work on the ark."
+notes = "it-2 “Noah” says the three sons were already grown and married when the ark instructions came, and that likely only 40 or 50 years then remained before the Flood: 2370 + 50 = 2420 BCE, so the building window is c. 2420-2370 BCE. Separately, the 120 years of Gen 6:3 counted back from the Flood give c. 2490 BCE; that is the announcement, not the building. The text does not say how long the work took."
 
 [[events]]
 id = "flood"
@@ -144,6 +144,7 @@ people = ["abraham", "sarah"]
 region = "egypt"
 refs = ["Gen 12:10-20", "Gen 13:1"]
 confidence = "low"
+sources = ["Gen 12:10", "Gen 12:20", "Gen 13:1", "Gen 16:3"]
 notes = "Follows the arrival in Canaan (Gen 12:4-10, 1943 BCE) and comes before Abram had lived ten years there (Gen 16:3, 1933 BCE); it-1 “Abraham” gives no date."
 
 [[events]]
@@ -154,7 +155,8 @@ people = ["abraham", "lot"]
 region = "canaan"
 refs = ["Gen 13:1-12"]
 confidence = "low"
-notes = "After the return from Egypt (Gen 13:1) and before the war of the kings (Gen 14:12, Lot at Sodom), which it-2 “Melchizedek” places before 1933 BCE. No year is given."
+sources = ["Gen 13:1", "Gen 13:11-12", "Gen 14:12"]
+notes = "After the return from Egypt (Gen 13:1) and before the war of the kings (Gen 14:12, Lot at Sodom), which it-2 “Melchizedek” places before 1933 BCE (see the entry for the war of the kings). No year is given."
 
 [[events]]
 id = "war-of-the-kings-melchizedek"
@@ -165,7 +167,7 @@ place = "jerusalem"
 refs = ["Gen 14:12", "Gen 14:18-20", "Heb 7:1-3"]
 confidence = "low"
 sources = [{ cite = "it-2 “Melchizedek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002970" }, "Gen 14:18-20"]
-notes = "it-2 “Melchizedek” dates his priesthood only as before 1933 BCE; the lower bound is Abram’s arrival in Canaan (1943 BCE). Place is Melchizedek’s Salem, understood in that article as the nucleus of Jerusalem; the battle itself was elsewhere."
+notes = "it-2 “Melchizedek” only places his priesthood before 1933 BCE and gives no year for the meeting; the upper bound rests on Gen 16:3 (ten years in Canaan after the 1943 BCE arrival, so 1933 BCE), and the lower bound is Abram’s arrival in Canaan (1943 BCE). Place is Melchizedek’s Salem, understood in that article as the nucleus of Jerusalem; the battle itself was elsewhere."
 
 [[events]]
 id = "abrahamic-covenant-vision"
@@ -175,7 +177,8 @@ people = ["abraham"]
 region = "canaan"
 refs = ["Gen 15:13-14"]
 confidence = "low"
-notes = "Gen 15 stands between the war of the kings (before 1933 BCE) and the birth of Ishmael (1932 BCE, Gen 16); the year is not given. The covenant itself took effect in 1943 BCE (see the entry for the arrival in Canaan)."
+sources = ["Gen 15:1", "Gen 15:13", "Gen 15:18", "Gen 16:3"]
+notes = "Gen 15 stands in the text before Gen 16:3, which is Abram’s tenth year in Canaan, so the upper bound is 1933 BCE (order of the text); the lower bound is the arrival in Canaan. The window stays wide because no year is given. The covenant itself took effect in 1943 BCE (see the entry for the arrival in Canaan)."
 
 [[events]]
 id = "hagar-and-ishmael-birth"
@@ -207,8 +210,8 @@ people = ["abraham", "sarah"]
 region = "canaan"
 refs = ["Gen 18:10", "Gen 18:14"]
 confidence = "medium"
-sources = ["Gen 18:10", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
-notes = "They promised a son “next year at this time” (Gen 18:10, 14); Isaac was born in 1918 BCE, so the visit is c. 1919 BCE. The article does not state the year of the visit."
+sources = ["Gen 18:10", "Gen 18:14", "Gen 21:5", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "They promised a son “next year at this time” (Gen 18:10, 14); Gen 21:5: Abraham was 100 when Isaac was born (2018 − 100 = 1918 BCE), so the visit a year before is c. 1919 BCE. it-1 “Abraham” is cited only for the 1918 BCE birth year, not for the visit."
 
 [[events]]
 id = "destruction-of-sodom"
@@ -218,8 +221,8 @@ people = ["lot", "abraham"]
 region = "canaan"
 refs = ["Gen 19:1-29"]
 confidence = "medium"
-sources = ["Gen 19:24-25", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, { cite = "it-2 “Sodom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004176" }]
-notes = "The destruction followed the visit that promised Isaac (Gen 18-19), so it falls in the year before his birth (1918 BCE): c. 1919 BCE. it-1 “Abraham” puts it in the year of the promise; it-2 “Sodom” gives no year. The site is not located here; region is only the land."
+sources = ["Gen 18:10", "Gen 18:14", "Gen 19:24-25", "Gen 21:5", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Derived: the visit promised a son “next year” (Gen 18:10, 14) and Isaac was born when Abraham was 100 (Gen 21:5; 2018 − 100 = 1918 BCE); the destruction followed the visit at once (Gen 18-19), so both fall a year before, c. 1919 BCE. it-1 “Abraham” is cited for the 1918 BCE birth year only; it-2 “Sodom” gives no year and is not cited. The site is not located here; region is only the land."
 
 [[events]]
 id = "birth-of-isaac"
@@ -306,8 +309,8 @@ people = ["jacob", "laban", "leah", "rachel", "zilpah", "bilhah"]
 place = "haran"
 refs = ["Gen 29:18-30", "Gen 31:38-41"]
 confidence = "medium"
-sources = ["Gen 31:41", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, { cite = "it-2 “Laban”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002655" }]
-notes = "Gen 31:41: 20 years in Laban’s house, 14 for his daughters and 6 for his flock; 1781 − 20 = 1761 BCE. The marriages came after the first seven years: 1781 − 7 = 1774 BCE (Gen 29:20-28)."
+sources = ["Gen 31:41", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "The years rest on Gen 31:41 and it-1 “Jacob”; it-2 “Laban” gives no years and is not cited. Gen 31:41: 20 years in Laban’s house, 14 for his daughters and 6 for his flock; 1781 − 20 = 1761 BCE. The marriages came after the first seven years: 1781 − 7 = 1774 BCE (Gen 29:20-28)."
 
 [[events]]
 id = "birth-of-jacobs-sons"
@@ -362,7 +365,8 @@ people = ["dinah", "shechem-son-of-hamor", "hamor", "simeon-son-of-jacob", "levi
 place = "shechem"
 refs = ["Gen 34:1-2"]
 confidence = "low"
-notes = "After Jacob reached Shechem (Gen 33:18, 1761 BCE) and before Joseph was sold (Gen 37, 1750 BCE); it-1 “Jacob” gives no year."
+sources = ["Gen 33:18", "Gen 34:1-2", "Gen 34:25"]
+notes = "After Jacob reached Shechem (Gen 33:18, 1761 BCE) and before Joseph was sold (Gen 37, 1750 BCE); it-1 “Jacob” gives no year. The window is wide because the text gives no interval. Its early years are unlikely: Dinah was born 1774-1767 BCE, so in 1761 she was a child of at most 13 and at least 6."
 
 [[events]]
 id = "death-of-rachel-birth-of-benjamin"
@@ -372,6 +376,7 @@ people = ["rachel", "benjamin", "jacob"]
 place = "bethlehem"
 refs = ["Gen 35:16-20"]
 confidence = "low"
+sources = ["Gen 32:22", "Gen 35:16-20"]
 notes = "Not born at the Jabbok, where Jacob had 11 sons (Gen 32:22; 1761 BCE); it-1 “Jacob” says Benjamin was at least 22 at the trip to Egypt (about 1730-1729 BCE), so born by about 1751 BCE. No article gives the year."
 
 [[events]]
@@ -427,7 +432,7 @@ region = ["egypt", "canaan"]
 refs = ["Gen 41:47-57", "Gen 45:6"]
 confidence = "low"
 sources = ["Gen 41:46-50", "Gen 45:6"]
-notes = "The seven years of abundance began when Joseph was 30 (1737 BCE, Gen 41:46-47); the famine followed (Gen 41:53-54): 1737 − 7 = 1730 BCE, then seven years to 1724. Gen 45:6 puts the revelation in the second year, which fits 1729 BCE, one year before the move of 1728; the count is inclusive and not exact. it-2 “Joseph” gives no year for the famine."
+notes = "The seven years of abundance began when Joseph was 30 (1737 BCE, Gen 41:46-47); the famine followed (Gen 41:53-54): 1737 − 7 = 1730 BCE, then seven years to 1724. Gen 45:6 puts the revelation in the second year, which fits 1729 BCE, one year before the move of 1728; the count is inclusive and not exact. it-2 “Joseph” gives no year for the famine. Disagreement: it-1 “Jacob” places the famine about ten years after Isaac’s death (1738 → about 1728), while the count from Joseph at 30 in 1737 (seven years of plenty) gives 1730; the two differ by about two years, so the entry stays low."
 
 [[events]]
 id = "joseph-reveals-himself"
@@ -438,6 +443,7 @@ region = "egypt"
 partOf = "famine-in-josephs-time"
 refs = ["Gen 45:6"]
 confidence = "low"
+sources = ["Gen 45:1", "Gen 45:3", "Gen 45:6"]
 notes = "Second year of the famine (Gen 45:6), before Jacob moved in 1728 BCE; no article gives the year."
 
 [[events]]

@@ -1,6 +1,8 @@
 use std::collections::HashSet;
 
-use super::{At, Bounds, Checker, Meta, Src, bounds, is_kebab_case, is_outside, raw};
+use super::{
+   At, Bounds, Checker, Meta, Src, bounds, is_kebab_case, is_outside, raw, written_bounds,
+};
 
 /// The group and period of a territory, with its source location for overlap reports.
 pub(super) struct Held {
@@ -74,14 +76,14 @@ pub(super) fn check_territory(
       }
    }
 
-   let span = bounds(&when?);
+   let when = when?;
    if !valid_group {
       return None;
    }
    if checker
       .group_bounds
       .get(group)
-      .is_some_and(|&outer| is_outside(span, outer))
+      .is_some_and(|&outer| is_outside(bounds(&when), outer))
    {
       checker.warn(
          at,
@@ -91,7 +93,8 @@ pub(super) fn check_territory(
    Some(Held {
       id: id.clone(),
       group: group.clone(),
-      span,
+      // As written: the slack of `c.` years would make spans that only meet overlap.
+      span: written_bounds(&when),
       path: at.path.to_owned(),
       line: at.line,
    })
@@ -102,9 +105,12 @@ pub(super) fn check_territory_overlaps(checker: &mut Checker, held: &[Held]) {
    let starts_before = |start: Option<i32>, end| start.zip(end).is_none_or(|(a, b)| a < b);
    for (index, second) in held.iter().enumerate() {
       for first in &held[..index] {
+         // Two equal single years are the same span, not two spans that meet.
+         let same_year = first.span.0.is_some() && first.span == second.span;
          if first.group == second.group
-            && starts_before(first.span.0, second.span.1)
-            && starts_before(second.span.0, first.span.1)
+            && (same_year
+               || starts_before(first.span.0, second.span.1)
+                  && starts_before(second.span.0, first.span.1))
          {
             checker.error(
                At {
@@ -181,6 +187,15 @@ mod tests {
    }
 
    #[test]
+   fn accepts_approximate_spans_that_only_touch() {
+      let (errors, _) = territories(
+         &(entry("judah-early", "c. 1000 BCE - c. 800 BCE", BOX)
+            + &entry("judah-late", "c. 800 BCE - c. 600 BCE", BOX)),
+      );
+      assert!(errors.is_empty(), "{errors:?}");
+   }
+
+   #[test]
    fn rejects_overlapping_spans_of_one_group() {
       let (errors, _) = territories(
          &(entry("judah-a", "997-700 BCE", BOX) + &entry("judah-b", "800-607 BCE", BOX)),
@@ -192,6 +207,19 @@ mod tests {
          ),
          "{errors:?}"
       );
+
+      let (errors, _) =
+         territories(&(entry("judah-a", "800 BCE", BOX) + &entry("judah-b", "800 BCE", BOX)));
+      assert!(
+         has(
+            &errors,
+            "`judah-a` and `judah-b` of group `kingdom-of-judah` overlap in time"
+         ),
+         "{errors:?}"
+      );
+      let (errors, _) =
+         territories(&(entry("judah-a", "997-800 BCE", BOX) + &entry("judah-b", "800 BCE", BOX)));
+      assert!(errors.is_empty(), "{errors:?}");
    }
 
    #[test]

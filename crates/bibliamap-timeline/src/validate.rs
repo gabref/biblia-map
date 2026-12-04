@@ -330,6 +330,14 @@ fn bounds(when: &When) -> Bounds {
    }
 }
 
+/// Bounds as written, without the slack of fuzzy years; for checks where wider is stricter.
+fn written_bounds(when: &When) -> Bounds {
+   match when {
+      When::Instant(instant) => (instant.lo, instant.hi),
+      When::Span { from, to } => (from.and_then(|i| i.lo), to.and_then(|i| i.hi)),
+   }
+}
+
 fn instants(when: &When) -> impl Iterator<Item = Instant> {
    let (first, second) = match when {
       When::Instant(instant) => (Some(*instant), None),
@@ -720,7 +728,9 @@ impl Checker {
       for item in items {
          let object = match item {
             StrOr::Str(event) => {
-               self.check_id(event, "event", at);
+               if !self.check_id(event, "event", at) {
+                  continue;
+               }
                citations.push(passages::Cited::new(
                   event,
                   raw::PassageMode::Narrates,
@@ -753,7 +763,7 @@ impl Checker {
             object.future == Some(true),
          ) {
             (Some(event), None, None, false) => {
-               self.check_id(event, "event", at);
+               let known = self.check_id(event, "event", at);
 
                if has_place {
                   self.error(
@@ -761,23 +771,23 @@ impl Checker {
                      format!("refersTo `{event}`: the region comes from the event"),
                   );
                }
-               Some(event.as_str())
+               known.then_some(event.as_str())
             }
             (Some(_), _, Some(_), _) => {
                self.error(at, "refersTo: use either `event` or `when`, not both");
                None
             }
             (None, person, when, false) if person.is_some() || when.is_some() => {
-               if let Some(person) = person {
-                  self.check_id(person, "person", at);
-               }
+               let known = person
+                  .as_ref()
+                  .is_some_and(|person| self.check_id(person, "person", at));
 
                if let Some(when) = when {
                   self.check_when(when, "refersTo", at, meta);
                }
 
                self.check_location(&object.region, &object.place, at);
-               person.as_deref()
+               person.as_deref().filter(|_| known)
             }
             (None, None, None, true) => {
                if has_place {
@@ -1391,6 +1401,7 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for lineage in &file.lineages {
          descent::check_lineage(&mut checker, src, lineage, meta);
@@ -1398,6 +1409,7 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for journey in &file.journeys {
          journeys::check_journey(&mut checker, src, journey, meta);
@@ -1406,6 +1418,7 @@ pub fn validate(sources: &[Source]) -> Report {
 
    let mut held = Vec::new();
    for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for territory in &file.territories {
          if let Some(entry) = territories::check_territory(&mut checker, src, territory, meta) {
@@ -2966,6 +2979,29 @@ periods = [{ region = "judah", when = "610-590 BCE", role = "reigned", of = "kin
          &warnings,
          "`latecomer` holds an office `of = \"kingdom-of-judah\"` outside"
       ));
+   }
+
+   #[test]
+   fn rejects_scope_under_defaults_in_lineage_journey_and_territory_files() {
+      for (path, kind, key) in [
+         ("lineages/more.toml", FileKind::Lineages, "lineages"),
+         ("journeys/more.toml", FileKind::Journeys, "journeys"),
+         (
+            "territories/more.toml",
+            FileKind::Territories,
+            "territories",
+         ),
+      ] {
+         let text = format!("{key} = []\n\n[defaults]\nscope = \"world\"\n");
+         let (errors, _) = check(&[(path, kind, &text)]);
+         assert_eq!(
+            errors,
+            [format!(
+               "{path}: `scope` under `[defaults]` only applies to people, events and groups"
+            )],
+            "{path}"
+         );
+      }
    }
 
    // ------------------------------------------------------------------------------------------

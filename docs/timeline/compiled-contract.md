@@ -267,7 +267,8 @@ When    = Instant | Span          // a Span is the one with a `from` key
 | `alt?` | Other datings of the same thing: `AltDate[]`. These have the same shapes but no `alt`. Each carries its own `chronology?`, `confidence?` and `sources?`. The page draws only the main value and shows `alt` in the detail panel. |
 
 `zone` (the extended-axis zone) is precomputed only on fulfilments. To find the zone of any
-other year, the page compares the year with `axis.zones`. That is a lookup, not parsing.
+other year, the page compares the year with `axis.zones`. At a shared boundary the later zone applies
+(100 is in `gap`, 1870 in `modern`). Draw years after 2050 at the end of `modern`.
 
 ### Record metadata
 
@@ -579,9 +580,9 @@ rule.
 | metadata | | The page draws a dashed edge when `confidence` is `low` or `unverified`. |
 
 Simplification: Douglas–Peucker with a tolerance of 0.005° (about 500 m), with coordinates rounded
-to 3 decimals. A ring is never reduced below 4 distinct positions. If it would be, the ring is kept
-as it was, only rounded. A hole that collapses to under 4 positions after rounding is dropped. An
-inline `points` outline is one polygon with one ring.
+to 3 decimals. Keep a three-position ring as written. For rings with four or more distinct positions,
+keep the original ring if simplification would leave fewer than four. Drop a hole if rounding
+leaves fewer than three distinct positions. An inline `points` outline is one polygon with one ring.
 
 ### 6.7 `journeys.json`
 
@@ -1281,9 +1282,9 @@ the source files.
 }
 ```
 
-- Ids in `checked` and `unchecked` are entry ids (including fulfilments), chapter ids, or
-  `article:<id>` for research articles. They use the same notation as a checklist's `entry`
-  column.
+- Ids in `checked` and `unchecked` are entry ids (including fulfilments), chapter ids, `article:<id>`
+  for research articles, or `book:<slug>` for a writing file. For example, `book:jeremiah`
+  changes the review fields at the book level of that writing file.
 - `checked` sets `review = "checked"` and `reviewedBy = by`. `unchecked` sets `review = "pending"`
   and removes `reviewedBy`.
 - The CLI rejects these cases: a `format` other than `bibliamap-review-marks`; a `version` other

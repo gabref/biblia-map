@@ -1,9 +1,12 @@
 //! Loads `data/timeline` and checks it: schema (via `raw`), unique ids, dangling references,
 //! Bible book/chapter bounds, date sanity and a few cross-entity consistency rules.
 
+mod checklists;
 mod descent;
 mod journeys;
 mod passages;
+mod research;
+mod research_body;
 mod territories;
 
 use std::{
@@ -22,6 +25,7 @@ use crate::{
       self, DisplayYear, Instant, Precision, Qualifier, When, check_order, parse_instant,
       parse_when,
    },
+   index::{Index, Lang},
    raw::{self, Confidence, Review, ScalarList, Sources, StrOr},
 };
 
@@ -44,6 +48,9 @@ pub enum FileKind {
    Journeys,
    Prophecies,
    Writing,
+   ArticleMeta,
+   ArticleBody(Lang),
+   Checklist,
    /// A file that does not belong in the data directory (wrong folder, wrong extension).
    Stray,
 }
@@ -105,6 +112,8 @@ pub struct Stats {
    pub legs: usize,
    pub prophecies: usize,
    pub fulfilments: usize,
+   pub articles: usize,
+   pub checklist_items: usize,
    pub books: usize,
    pub overrides: usize,
    /// Overrides with `verses`: sections of a chapter.
@@ -198,6 +207,44 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
    }));
 
    Ok(sources)
+}
+
+pub fn load_all(timeline: &Path, research: &Path, checklists: &Path) -> Result<Vec<Source>> {
+   let mut sources = load_dir(timeline)?;
+   sources.extend(crate::research::load_research(research)?);
+   sources.extend(crate::checklist::load_checklists(checklists)?);
+   Ok(sources)
+}
+
+/// Visit siblings in a stable order. Research and checklist roots are optional.
+pub(crate) fn directory_entries(dir: &Path) -> Result<Vec<PathBuf>> {
+   let entries = match fs::read_dir(dir) {
+      Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+      result => result.with_context(|| format!("failed to list {}", dir.display()))?,
+   };
+   let mut paths = entries
+      .map(|entry| entry.map(|e| e.path()))
+      .collect::<std::io::Result<Vec<_>>>()?;
+   paths.sort();
+   Ok(paths)
+}
+
+pub(crate) fn read_source(
+   root: &Path,
+   path: &Path,
+   prefix: &str,
+   kind: FileKind,
+) -> Result<Source> {
+   let text = if kind == FileKind::Stray {
+      String::new()
+   } else {
+      fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?
+   };
+   Ok(Source {
+      path: format!("{prefix}/{}", relative(root, path)),
+      text,
+      kind,
+   })
 }
 
 fn relative(root: &Path, path: &Path) -> String {
@@ -394,9 +441,9 @@ struct Checker {
 
 /// File + line context for messages.
 #[derive(Clone, Copy)]
-struct At<'a> {
-   path: &'a str,
-   line: u64,
+pub(crate) struct At<'a> {
+   pub(crate) path: &'a str,
+   pub(crate) line: u64,
 }
 
 impl Checker {
@@ -429,6 +476,14 @@ impl Checker {
          self.error(
             at,
             format!("id `{id}` must be kebab-case (lowercase letters, digits and single dashes)"),
+         );
+      }
+
+      if let Some((book, chapter)) = crate::books::parse_chapter_id(id) {
+         let (name, _) = crate::books::chapter_name(book, chapter);
+         self.error(
+            at,
+            format!("`{id}` is a chapter id ({name}); choose another id"),
          );
       }
 
@@ -701,7 +756,9 @@ impl Checker {
       };
 
       self.check_optional_text(&object.label, &format!("{what} label"), at);
-      let meta = self.check_meta(parent, object.confidence, &object.sources, false, what, at);
+      let empty = Sources::default();
+      let sources = object.sources.as_ref().unwrap_or(&empty);
+      let meta = self.check_meta(parent, object.confidence, sources, false, what, at);
 
       if alternative {
          if !object.alternatives.is_empty() {
@@ -711,7 +768,7 @@ impl Checker {
             );
          }
 
-         if object.sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
+         if sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
             self.error(
                at,
                format!("{what} needs its own `sources`, `notes` or `chronology`"),
@@ -1102,15 +1159,15 @@ fn raw_bounds(when: Option<&raw::When>) -> Bounds {
 }
 
 /// One parsed file, with what is needed to turn byte offsets into line numbers.
-struct Loaded<T> {
-   path: String,
+pub(crate) struct Loaded<T> {
+   pub(crate) path: String,
    /// Byte offset at which each line starts.
-   line_starts: Vec<usize>,
-   data: T,
+   pub(crate) line_starts: Vec<usize>,
+   pub(crate) data: T,
 }
 
 impl<T> Loaded<T> {
-   fn parts(&self) -> (Src<'_>, &T) {
+   pub(crate) fn parts(&self) -> (Src<'_>, &T) {
       (
          Src {
             path: &self.path,
@@ -1123,14 +1180,14 @@ impl<T> Loaded<T> {
 
 /// The file an entry comes from: its path for messages, and its line table.
 #[derive(Clone, Copy)]
-struct Src<'a> {
-   path: &'a str,
-   line_starts: &'a [usize],
+pub(crate) struct Src<'a> {
+   pub(crate) path: &'a str,
+   pub(crate) line_starts: &'a [usize],
 }
 
 impl<'a> Src<'a> {
    /// Where a spanned value was written.
-   fn at<T>(self, value: &Spanned<T>) -> At<'a> {
+   pub(crate) fn at<T>(self, value: &Spanned<T>) -> At<'a> {
       At {
          path: self.path,
          line: line_of(self.line_starts, value.span().start),
@@ -1138,31 +1195,47 @@ impl<'a> Src<'a> {
    }
 }
 
-fn line_starts(text: &str) -> Vec<usize> {
+pub(crate) fn line_starts(text: &str) -> Vec<usize> {
    std::iter::once(0)
       .chain(text.match_indices('\n').map(|(index, _)| index + 1))
       .collect()
 }
 
 /// 1-based line of a byte offset.
-fn line_of(line_starts: &[usize], offset: usize) -> u64 {
+pub(crate) fn line_of(line_starts: &[usize], offset: usize) -> u64 {
    line_starts.partition_point(|start| *start <= offset) as u64
 }
 
-struct Parsed {
-   regions: Vec<Loaded<raw::RegionsFile>>,
-   places: Vec<Loaded<raw::PlacesFile>>,
-   groups: Vec<Loaded<raw::GroupsFile>>,
-   territories: Vec<Loaded<raw::TerritoriesFile>>,
-   people: Vec<Loaded<raw::PeopleFile>>,
-   lineages: Vec<Loaded<raw::LineagesFile>>,
-   events: Vec<Loaded<raw::EventsFile>>,
-   journeys: Vec<Loaded<raw::JourneysFile>>,
-   prophecies: Vec<Loaded<raw::PropheciesFile>>,
-   writings: Vec<Loaded<raw::WritingFile>>,
+#[allow(dead_code)] // Read by the body validator and exporter in Track R.
+pub(crate) struct Body {
+   pub path: String,
+   pub article: String,
+   pub lang: Lang,
+   pub text: String,
 }
 
-fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
+#[derive(Default)]
+pub(crate) struct Parsed {
+   pub(crate) regions: Vec<Loaded<raw::RegionsFile>>,
+   pub(crate) places: Vec<Loaded<raw::PlacesFile>>,
+   pub(crate) groups: Vec<Loaded<raw::GroupsFile>>,
+   pub(crate) territories: Vec<Loaded<raw::TerritoriesFile>>,
+   pub(crate) people: Vec<Loaded<raw::PeopleFile>>,
+   pub(crate) lineages: Vec<Loaded<raw::LineagesFile>>,
+   pub(crate) events: Vec<Loaded<raw::EventsFile>>,
+   pub(crate) journeys: Vec<Loaded<raw::JourneysFile>>,
+   pub(crate) prophecies: Vec<Loaded<raw::PropheciesFile>>,
+   pub(crate) writings: Vec<Loaded<raw::WritingFile>>,
+   pub(crate) shapes: BTreeMap<String, String>,
+   pub(crate) articles: Vec<Loaded<raw::ArticleMeta>>,
+   pub(crate) bodies: Vec<Body>,
+   pub(crate) checklists: Vec<(String, String)>,
+   // A malformed meta.toml still exists for the folder-level checks.
+   article_folders: BTreeMap<String, (bool, bool)>,
+   article_field_lines: BTreeMap<String, BTreeMap<String, u64>>,
+}
+
+pub(crate) fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
    fn parse<T: serde::de::DeserializeOwned>(
       source: &Source,
       report: &mut Report,
@@ -1188,32 +1261,70 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
       }
    }
 
-   let mut parsed = Parsed {
-      regions: Vec::new(),
-      places: Vec::new(),
-      groups: Vec::new(),
-      territories: Vec::new(),
-      people: Vec::new(),
-      lineages: Vec::new(),
-      events: Vec::new(),
-      journeys: Vec::new(),
-      prophecies: Vec::new(),
-      writings: Vec::new(),
-   };
-
+   let mut parsed = Parsed::default();
    for source in sources {
+      let article = source
+         .path
+         .strip_prefix("research/")
+         .and_then(|path| path.split_once('/'))
+         .map(|(folder, _)| folder);
+      if let Some(folder) = article {
+         let (meta, body) = parsed.article_folders.entry(folder.to_owned()).or_default();
+         *meta |= source.kind == FileKind::ArticleMeta;
+         *body |= matches!(source.kind, FileKind::ArticleBody(_));
+      }
       match source.kind {
          FileKind::Regions => parsed.regions.extend(parse(source, report)),
          FileKind::Places => parsed.places.extend(parse(source, report)),
          FileKind::Groups => parsed.groups.extend(parse(source, report)),
          FileKind::Territories => parsed.territories.extend(parse(source, report)),
-         FileKind::Shape => {}
+         FileKind::Shape => {
+            parsed
+               .shapes
+               .insert(source.path.clone(), source.text.clone());
+         }
          FileKind::People => parsed.people.extend(parse(source, report)),
          FileKind::Lineages => parsed.lineages.extend(parse(source, report)),
          FileKind::Events => parsed.events.extend(parse(source, report)),
          FileKind::Journeys => parsed.journeys.extend(parse(source, report)),
          FileKind::Prophecies => parsed.prophecies.extend(parse(source, report)),
          FileKind::Writing => parsed.writings.extend(parse(source, report)),
+         FileKind::ArticleMeta => {
+            if let Some(file) = parse(source, report) {
+               // Optional fields have unspanned raw types. Keep their TOML locations
+               // separately so their diagnostics point to the submitted field.
+               let fields: BTreeMap<String, Spanned<serde::de::IgnoredAny>> =
+                  toml::from_str(&source.text).expect("already parsed as article metadata");
+               let lines = fields
+                  .into_iter()
+                  .map(|(name, value)| (name, line_of(&file.line_starts, value.span().start)))
+                  .collect();
+               parsed
+                  .article_field_lines
+                  .insert(source.path.clone(), lines);
+               parsed.articles.push(file);
+            }
+         }
+         FileKind::ArticleBody(lang) => parsed.bodies.push(Body {
+            path: source.path.clone(),
+            article: article.unwrap_or_default().into(),
+            lang,
+            text: source.text.clone(),
+         }),
+         FileKind::Checklist => parsed
+            .checklists
+            .push((source.path.clone(), source.text.clone())),
+         // An empty article directory is diagnosed by check_articles at its folder path.
+         FileKind::Stray if article.is_some() && source.path.ends_with('/') => {}
+         FileKind::Stray
+            if source.path.starts_with("research/") || source.path.starts_with("checklists/") =>
+         {
+            report.errors.push(Diagnostic {
+               path: source.path.clone(),
+               line: 0,
+               message: "does not belong here".into(),
+            })
+         }
          FileKind::Stray => report.errors.push(Diagnostic {
             path: source.path.clone(),
             line: 0,
@@ -1456,22 +1567,15 @@ pub fn validate(sources: &[Source]) -> Report {
       }
    }
 
-   for source in sources
-      .iter()
-      .filter(|source| source.kind == FileKind::Shape)
-   {
-      let parsed = crate::geo::parse_shape(&source.text);
-      checker.shapes.insert(source.path.clone(), parsed.is_ok());
-      if let Err(message) = parsed {
-         checker.error(
-            At {
-               path: &source.path,
-               line: 0,
-            },
-            message,
-         );
+   for (path, text) in &parsed.shapes {
+      let shape = crate::geo::parse_shape(text);
+      checker.shapes.insert(path.clone(), shape.is_ok());
+      if let Err(message) = shape {
+         checker.error(At { path, line: 0 }, message);
       }
    }
+
+   let index = Index::build(&parsed);
 
    // Pass 2: check every entity.
    for (src, file) in parsed.regions.iter().map(Loaded::parts) {
@@ -1621,6 +1725,8 @@ pub fn validate(sources: &[Source]) -> Report {
       ..checker.report.stats
    };
 
+   research::check_articles(&mut checker, &parsed, &index);
+   checklists::check_checklists(&mut checker, &parsed, &index);
    passages::check_passage_overlaps(&mut checker);
    checker.report
 }
@@ -2484,6 +2590,31 @@ mod tests {
          .join("shapes")
          .join("judah.geojson");
       assert_eq!(relative(root, &file), "territories/shapes/judah.geojson");
+   }
+
+   #[test]
+   fn an_entry_id_may_not_be_a_chapter_id() {
+      let (errors, _) = check(&[(
+         "events/e.toml",
+         FileKind::Events,
+         r#"
+[[events]]
+id = "jeremiah-25"
+formerIds = ["genesis-1"]
+title = { en = "X", it = "X" }
+when = "607 BCE"
+region = []
+"#,
+      )]);
+      for (id, name) in [("jeremiah-25", "Jeremiah 25"), ("genesis-1", "Genesis 1")] {
+         assert!(
+            has(
+               &errors,
+               &format!("`{id}` is a chapter id ({name}); choose another id")
+            ),
+            "{errors:?}"
+         );
+      }
    }
 
    fn source(path: &str, kind: FileKind, text: &str) -> Source {

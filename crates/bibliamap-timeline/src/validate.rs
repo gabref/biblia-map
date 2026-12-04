@@ -1,6 +1,11 @@
 //! Loads `data/timeline` and checks it: schema (via `raw`), unique ids, dangling references,
 //! Bible book/chapter bounds, date sanity and a few cross-entity consistency rules.
 
+mod descent;
+mod journeys;
+mod passages;
+mod territories;
+
 use std::{
    collections::{BTreeMap, BTreeSet, HashMap, HashSet},
    fmt, fs,
@@ -20,14 +25,23 @@ use crate::{
    raw::{self, Confidence, ScalarList, StrOr},
 };
 
-/// Which schema a file follows; decided by its top-level directory.
+/// Map colour keys shared by regions, groups and journeys.
+pub const PALETTE: [&str; 12] = [
+   "c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12",
+];
+
+/// Which schema a file follows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FileKind {
    Regions,
    Places,
    Groups,
+   Territories,
+   Shape,
    People,
+   Lineages,
    Events,
+   Journeys,
    Prophecies,
    Writing,
    /// A file that does not belong in the data directory (wrong folder, wrong extension).
@@ -35,18 +49,21 @@ pub enum FileKind {
 }
 
 impl FileKind {
-   pub const DIRECTORIES: [(&'static str, FileKind); 7] = [
+   pub const DIRECTORIES: &'static [(&'static str, FileKind)] = &[
       ("regions", FileKind::Regions),
       ("places", FileKind::Places),
       ("groups", FileKind::Groups),
+      ("territories", FileKind::Territories),
       ("people", FileKind::People),
+      ("lineages", FileKind::Lineages),
       ("events", FileKind::Events),
+      ("journeys", FileKind::Journeys),
       ("prophecies", FileKind::Prophecies),
       ("writings", FileKind::Writing),
    ];
 }
 
-/// One TOML file to validate. `path` is only used in messages.
+/// One input file with its relative path.
 #[derive(Debug, Clone)]
 pub struct Source {
    pub path: String,
@@ -77,8 +94,13 @@ pub struct Stats {
    pub regions: usize,
    pub places: usize,
    pub groups: usize,
+   pub territories: usize,
+   pub shapes: usize,
    pub people: usize,
+   pub lineages: usize,
    pub events: usize,
+   pub journeys: usize,
+   pub legs: usize,
    pub prophecies: usize,
    pub fulfilments: usize,
    pub books: usize,
@@ -113,8 +135,7 @@ fn with_article(noun: &str) -> String {
    format!("{article} {noun}")
 }
 
-/// Reads every `*.toml` file under
-/// `root/{regions,places,groups,people,events,prophecies,writings}`.
+/// Reads every `*.toml` file under the folders listed in [`FileKind::DIRECTORIES`].
 ///
 /// Anything else found under `root` (an unknown folder such as `peoples/`, a `.json` file, a
 /// leftover `.yaml`) comes back as a [`FileKind::Stray`] source, which [`validate`] reports as an
@@ -123,7 +144,7 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
    let mut sources = Vec::new();
    let mut strays = Vec::new();
 
-   for (directory, kind) in FileKind::DIRECTORIES {
+   for &(directory, kind) in FileKind::DIRECTORIES {
       let directory = root.join(directory);
 
       if !directory.is_dir() {
@@ -315,9 +336,21 @@ struct Checker {
    regions: HashMap<String, Option<String>>,
    /// Place → region.
    places: HashMap<String, String>,
+   /// Places with both latitude and longitude.
+   located: HashSet<String>,
    /// Group → parent.
    groups: HashMap<String, Option<String>>,
+   /// Territory → enclosing territories.
+   within: HashMap<String, Vec<String>>,
+   #[allow(dead_code)] // used by track E
+   shapes: HashMap<String, bool>,
    people: BTreeSet<String>,
+   parents_of: HashMap<String, Vec<String>>,
+   ancestors_of: HashMap<String, Vec<String>>,
+   #[allow(dead_code)] // used by track B
+   referred: Vec<passages::Cited>,
+   #[allow(dead_code)] // used by track B
+   listed: Vec<passages::Cited>,
    /// Event → `partOf`.
    events: HashMap<String, Option<String>>,
    /// Person → (born, died) bounds, for "was the writer alive?" checks.
@@ -343,6 +376,15 @@ struct At<'a> {
 }
 
 impl Checker {
+   #[allow(dead_code)] // used by track C
+   fn check_color(&mut self, color: &Option<String>, at: At) {
+      if let Some(value) = color
+         && !PALETTE.contains(&value.as_str())
+      {
+         self.error(at, format!("unknown colour `{value}`: use `c1` to `c12`"));
+      }
+   }
+
    fn error(&mut self, at: At, message: impl Into<String>) {
       self.report.errors.push(Diagnostic {
          path: at.path.to_string(),
@@ -977,8 +1019,11 @@ struct Parsed {
    regions: Vec<Loaded<raw::RegionsFile>>,
    places: Vec<Loaded<raw::PlacesFile>>,
    groups: Vec<Loaded<raw::GroupsFile>>,
+   territories: Vec<Loaded<raw::TerritoriesFile>>,
    people: Vec<Loaded<raw::PeopleFile>>,
+   lineages: Vec<Loaded<raw::LineagesFile>>,
    events: Vec<Loaded<raw::EventsFile>>,
+   journeys: Vec<Loaded<raw::JourneysFile>>,
    prophecies: Vec<Loaded<raw::PropheciesFile>>,
    writings: Vec<Loaded<raw::WritingFile>>,
 }
@@ -1013,8 +1058,11 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
       regions: Vec::new(),
       places: Vec::new(),
       groups: Vec::new(),
+      territories: Vec::new(),
       people: Vec::new(),
+      lineages: Vec::new(),
       events: Vec::new(),
+      journeys: Vec::new(),
       prophecies: Vec::new(),
       writings: Vec::new(),
    };
@@ -1024,14 +1072,25 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
          FileKind::Regions => parsed.regions.extend(parse(source, report)),
          FileKind::Places => parsed.places.extend(parse(source, report)),
          FileKind::Groups => parsed.groups.extend(parse(source, report)),
+         FileKind::Territories => parsed.territories.extend(parse(source, report)),
+         FileKind::Shape => {}
          FileKind::People => parsed.people.extend(parse(source, report)),
+         FileKind::Lineages => parsed.lineages.extend(parse(source, report)),
          FileKind::Events => parsed.events.extend(parse(source, report)),
+         FileKind::Journeys => parsed.journeys.extend(parse(source, report)),
          FileKind::Prophecies => parsed.prophecies.extend(parse(source, report)),
          FileKind::Writing => parsed.writings.extend(parse(source, report)),
          FileKind::Stray => report.errors.push(Diagnostic {
             path: source.path.clone(),
             line: 0,
-            message: "does not belong here: timeline data is `.toml` files under regions/, places/, groups/, people/, events/, prophecies/ and writings/".to_string(),
+            message: format!(
+               "does not belong here: timeline data is `.toml` files under {}",
+               FileKind::DIRECTORIES
+                  .iter()
+                  .map(|(name, _)| format!("{name}/"))
+                  .collect::<Vec<_>>()
+                  .join(", ")
+            ),
          }),
       }
    }
@@ -1048,8 +1107,15 @@ pub fn validate(sources: &[Source]) -> Report {
       declarations: HashMap::new(),
       regions: HashMap::new(),
       places: HashMap::new(),
+      located: HashSet::new(),
       groups: HashMap::new(),
+      within: HashMap::new(),
+      shapes: HashMap::new(),
       people: BTreeSet::new(),
+      parents_of: HashMap::new(),
+      ancestors_of: HashMap::new(),
+      referred: Vec::new(),
+      listed: Vec::new(),
       events: HashMap::new(),
       lifespans: HashMap::new(),
       event_bounds: HashMap::new(),
@@ -1076,6 +1142,9 @@ pub fn validate(sources: &[Source]) -> Report {
       for place in &file.places {
          let at = src.at(&place.id);
          checker.declare_entry(place.id.get_ref(), &place.former_ids, "place", at);
+         if place.lat.is_some() && place.lon.is_some() {
+            checker.located.insert(place.id.get_ref().clone());
+         }
          checker
             .places
             .insert(place.id.get_ref().clone(), place.region.clone());
@@ -1100,6 +1169,18 @@ pub fn validate(sources: &[Source]) -> Report {
          let at = src.at(&person.id);
          checker.declare_entry(person.id.get_ref(), &person.former_ids, "person", at);
          checker.people.insert(person.id.get_ref().clone());
+         checker.parents_of.insert(
+            person.id.get_ref().clone(),
+            person.parents.ids().map(str::to_owned).collect(),
+         );
+         checker.ancestors_of.insert(
+            person.id.get_ref().clone(),
+            person
+               .ancestors
+               .iter()
+               .map(|ancestor| ancestor.person.clone())
+               .collect(),
+         );
          checker.lifespans.insert(
             person.id.get_ref().clone(),
             (
@@ -1148,6 +1229,43 @@ pub fn validate(sources: &[Source]) -> Report {
                checker.future_fulfilments.insert(id.clone());
             }
          }
+      }
+   }
+
+   for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      for lineage in &file.lineages {
+         checker.declare_entry(
+            lineage.id.get_ref(),
+            &lineage.former_ids,
+            "lineage",
+            src.at(&lineage.id),
+         );
+      }
+   }
+
+   for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      for journey in &file.journeys {
+         checker.declare_entry(
+            journey.id.get_ref(),
+            &journey.former_ids,
+            "journey",
+            src.at(&journey.id),
+         );
+      }
+   }
+
+   for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      for territory in &file.territories {
+         let id = territory.id.get_ref();
+         checker.declare_entry(
+            id,
+            &territory.former_ids,
+            "territory",
+            src.at(&territory.id),
+         );
+         checker
+            .within
+            .insert(id.clone(), territory.within.0.clone());
       }
    }
 
@@ -1209,6 +1327,31 @@ pub fn validate(sources: &[Source]) -> Report {
       }
    }
 
+   for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      let meta = Meta::defaults(&file.defaults);
+      for lineage in &file.lineages {
+         descent::check_lineage(&mut checker, src, lineage, meta);
+      }
+   }
+
+   for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      let meta = Meta::defaults(&file.defaults);
+      for journey in &file.journeys {
+         journeys::check_journey(&mut checker, src, journey, meta);
+      }
+   }
+
+   let mut held = Vec::new();
+   for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      let meta = Meta::defaults(&file.defaults);
+      for territory in &file.territories {
+         if let Some(entry) = territories::check_territory(&mut checker, src, territory, meta) {
+            held.push(entry);
+         }
+      }
+   }
+   territories::check_territory_overlaps(&mut checker, &held);
+
    let mut books: HashMap<u8, String> = HashMap::new();
    let mut overridden: BTreeSet<(u8, u16)> = BTreeSet::new();
 
@@ -1252,12 +1395,29 @@ pub fn validate(sources: &[Source]) -> Report {
          .flat_map(|file| &file.data.prophecies)
    };
 
+   let journeys = || parsed.journeys.iter().flat_map(|file| &file.data.journeys);
    checker.report.stats = Stats {
       regions: checker.regions.len(),
       places: checker.places.len(),
       groups: checker.groups.len(),
+      territories: parsed
+         .territories
+         .iter()
+         .map(|file| file.data.territories.len())
+         .sum(),
+      shapes: sources
+         .iter()
+         .filter(|source| source.kind == FileKind::Shape)
+         .count(),
       people: checker.people.len(),
+      lineages: parsed
+         .lineages
+         .iter()
+         .map(|file| file.data.lineages.len())
+         .sum(),
       events: checker.events.len(),
+      journeys: journeys().count(),
+      legs: journeys().map(|journey| journey.legs.len()).sum(),
       prophecies: prophecies().count(),
       fulfilments: prophecies()
          .map(|prophecy| prophecy.fulfilments.len())
@@ -1268,6 +1428,7 @@ pub fn validate(sources: &[Source]) -> Report {
       overridden_chapters: overridden.len(),
    };
 
+   passages::check_passage_overlaps(&mut checker);
    checker.report
 }
 
@@ -1457,17 +1618,13 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
       }
    }
 
+   descent::check_descent(checker, at, person, meta);
    let relations = person
       .relations
       .iter()
       .map(|relation| relation.person.as_str());
 
-   for relative in person
-      .parents
-      .iter()
-      .chain(person.spouses.iter())
-      .chain(relations)
-   {
+   for relative in person.spouses.iter().chain(relations) {
       if relative == id {
          checker.error(at, format!("`{id}` cannot be related to itself"));
       } else {
@@ -1489,6 +1646,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
 
    checker.check_ids(&person.groups, "group", at);
    checker.check_refs(&person.refs, at);
+   passages::check_passages(checker, at, id, &person.passages, true, meta);
    checker.check_tags(&person.tags, at);
 
    if born.is_none() && died.is_none() && person.periods.is_empty() && !checker.writers.contains(id)
@@ -1534,6 +1692,7 @@ fn check_event(checker: &mut Checker, src: Src, event: &raw::Event, defaults: Me
    checker.check_ids(&event.people, "person", at);
    checker.check_ids(&event.groups, "group", at);
    checker.check_refs(&event.refs, at);
+   passages::check_passages(checker, at, id, &event.passages, false, meta);
    checker.check_tags(&event.tags, at);
 
    if let Some(parent) = &event.part_of
@@ -2125,7 +2284,7 @@ refs = ["2 Ki 25:1-21", "Jer 52"]
 
    /// Validates the base dataset (regions, places, groups, one person, one event) plus the given
    /// files; returns (errors, warnings).
-   fn check(extra: &[(&str, FileKind, &str)]) -> (Vec<String>, Vec<String>) {
+   pub(super) fn check(extra: &[(&str, FileKind, &str)]) -> (Vec<String>, Vec<String>) {
       let mut sources = vec![
          source("regions/regions.toml", FileKind::Regions, REGIONS),
          source("places/places.toml", FileKind::Places, PLACES),
@@ -2154,7 +2313,7 @@ refs = ["2 Ki 25:1-21", "Jer 52"]
       )
    }
 
-   fn has(messages: &[String], needle: &str) -> bool {
+   pub(super) fn has(messages: &[String], needle: &str) -> bool {
       messages.iter().any(|message| message.contains(needle))
    }
 
@@ -2873,6 +3032,9 @@ written = "900 BCE"
             .to_string()
             .starts_with("peoples/kings.toml: does not belong here")
       );
+      for (directory, _) in FileKind::DIRECTORIES {
+         assert!(report.errors[0].message.contains(&format!("{directory}/")));
+      }
    }
 
    // ------------------------------------------------------------------------------------------

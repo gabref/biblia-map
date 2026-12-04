@@ -48,13 +48,18 @@ fn main() -> Result<ExitCode> {
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} places, {} groups, {} people, {} events, {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
       sources.len(),
       stats.regions,
       stats.places,
       stats.groups,
+      stats.territories,
+      stats.shapes,
       stats.people,
+      stats.lineages,
       stats.events,
+      stats.journeys,
+      stats.legs,
       stats.prophecies,
       stats.fulfilments,
       stats.books,

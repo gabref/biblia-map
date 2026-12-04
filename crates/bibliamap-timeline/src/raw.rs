@@ -270,6 +270,8 @@ pub struct Region {
    pub former_ids: ScalarList,
    pub name: Text,
    pub parent: Option<String>,
+   /// Map colour from the shared palette.
+   pub color: Option<String>,
    pub lat: Option<f64>,
    pub lon: Option<f64>,
    #[serde(default)]
@@ -308,6 +310,23 @@ pub enum PlaceKind {
    Area,
 }
 
+/// Present-day state of a historical place.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum TodayState {
+   Inhabited,
+   Ruins,
+   Unknown,
+}
+
+/// What occupies the site today.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Today {
+   pub name: Option<Text>,
+   pub state: Option<TodayState>,
+}
+
 /// A city, mountain, river or site. It belongs to exactly one region, which decides its lane.
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
@@ -323,6 +342,12 @@ pub struct Place {
    pub region: String,
    pub lat: Option<f64>,
    pub lon: Option<f64>,
+   /// When the site was inhabited.
+   pub when: Option<When>,
+   /// Event id or bilingual description of how the settlement ended.
+   pub ended: Option<StrOr<TextObj>>,
+   pub today: Option<Today>,
+   pub importance: Option<Importance>,
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
@@ -370,6 +395,8 @@ pub struct Group {
    pub aliases: ScalarList,
    #[serde(default)]
    pub kind: GroupKind,
+   /// Map colour shared by the group's territories.
+   pub color: Option<String>,
    /// A larger group this one belongs to (tribe → nation, dynasty → empire).
    pub parent: Option<String>,
    /// When the group existed or, for an empire, dominated.
@@ -391,6 +418,40 @@ pub struct Group {
    pub notes: Option<String>,
 }
 
+/// `territories/*.toml`
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TerritoriesFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   pub notes: Option<String>,
+   pub territories: Vec<Territory>,
+}
+
+/// Land held by one group over a span of time.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Territory {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub group: String,
+   pub when: When,
+   /// Path relative to the territories directory.
+   pub shape: Option<String>,
+   /// Inline outline in longitude/latitude order.
+   pub points: Option<Vec<[f64; 2]>>,
+   /// Larger territories this one divides.
+   #[serde(default)]
+   pub within: ScalarList,
+   pub importance: Option<Importance>,
+   pub label: Option<Text>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
 /// `people/*.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -400,6 +461,116 @@ pub struct PeopleFile {
    #[serde(default)]
    pub notes: Option<String>,
    pub people: Vec<Person>,
+}
+
+/// How a parent or ancestor is related to a person.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DescentKind {
+   #[default]
+   Blood,
+   Legal,
+}
+
+/// A direct parent with an optional kind of descent and provenance.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ParentObj {
+   pub person: String,
+   pub kind: Option<DescentKind>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// A parent id (blood descent) or a detailed parent record.
+pub type Parent = StrOr<ParentObj>;
+
+/// Direct parents, written singly or as a list of ids and records.
+#[derive(Debug, Default)]
+pub struct Parents(pub Vec<Parent>);
+
+impl Parents {
+   /// Person ids in the order they appear in the file.
+   pub fn ids(&self) -> impl Iterator<Item = &str> {
+      self.0.iter().map(|parent| match parent {
+         Parent::Str(id) => id.as_str(),
+         Parent::Obj(record) => record.person.as_str(),
+      })
+   }
+}
+
+impl<'de> Deserialize<'de> for Parents {
+   fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+      struct ParentsVisitor;
+
+      impl<'de> Visitor<'de> for ParentsVisitor {
+         type Value = Parents;
+
+         fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+            formatter.write_str("a parent id, a parent table, or a list of either")
+         }
+
+         fn visit_str<E: de::Error>(self, value: &str) -> Result<Parents, E> {
+            Ok(Parents(vec![Parent::Str(value.to_owned())]))
+         }
+
+         fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Parents, A::Error> {
+            let record = ParentObj::deserialize(MapAccessDeserializer::new(map))?;
+            Ok(Parents(vec![Parent::Obj(record)]))
+         }
+
+         fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Parents, A::Error> {
+            let mut parents = Vec::new();
+            while let Some(parent) = seq.next_element()? {
+               parents.push(parent);
+            }
+            Ok(Parents(parents))
+         }
+      }
+
+      deserializer.deserialize_any(ParentsVisitor)
+   }
+}
+
+/// Descent across generations whose direct parent links are unknown.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Ancestor {
+   pub person: String,
+   pub kind: Option<DescentKind>,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// How a cited passage refers to a person or event.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum PassageMode {
+   #[default]
+   Narrates,
+   Recalls,
+   Foretells,
+   Speaks,
+}
+
+/// Verses about an entry, optionally labelled for display.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Passage {
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub mode: Option<PassageMode>,
+   pub label: Option<Text>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -419,12 +590,16 @@ pub struct Person {
    #[serde(default)]
    pub periods: Vec<Period>,
    #[serde(default)]
-   pub parents: ScalarList,
+   pub parents: Parents,
+   #[serde(default)]
+   pub ancestors: Vec<Ancestor>,
    #[serde(default)]
    pub spouses: ScalarList,
    /// Other ties; children are derived from `parents`.
    #[serde(default)]
    pub relations: Vec<Relation>,
+   #[serde(default)]
+   pub passages: Vec<Passage>,
    /// Groups the person belongs to (tribe, nation, sect). Offices go in `periods[].of`.
    #[serde(default)]
    pub groups: ScalarList,
@@ -508,6 +683,37 @@ pub struct Period {
    pub notes: Option<String>,
 }
 
+/// `lineages/*.toml`
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LineagesFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   pub notes: Option<String>,
+   pub lineages: Vec<Lineage>,
+}
+
+/// A named line of descent from an ancestor to a descendant.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Lineage {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub title: Text,
+   pub from: String,
+   pub to: String,
+   /// People the line passes through, in order.
+   #[serde(default)]
+   pub through: ScalarList,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
 /// `events/*.toml`
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -536,6 +742,10 @@ pub struct Event {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub title: Text,
+   /// Short title for an era in a narrow timeline view.
+   pub short: Option<Text>,
+   #[serde(default)]
+   pub passages: Vec<Passage>,
    #[serde(default)]
    pub kind: EventKind,
    pub when: When,
@@ -555,6 +765,85 @@ pub struct Event {
    pub tags: ScalarList,
    pub scope: Option<Scope>,
    pub importance: Option<Importance>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// `journeys/*.toml`
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct JourneysFile {
+   #[serde(default)]
+   pub defaults: Defaults,
+   pub notes: Option<String>,
+   pub journeys: Vec<Journey>,
+}
+
+/// An ordered series of legs travelled by the named people.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct Journey {
+   pub id: Spanned<String>,
+   #[serde(default)]
+   pub former_ids: ScalarList,
+   pub title: Text,
+   #[serde(default)]
+   pub people: ScalarList,
+   pub when: When,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub color: Option<String>,
+   pub importance: Option<Importance>,
+   #[serde(default)]
+   pub legs: Vec<Leg>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// Means of travel for one leg.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Travel {
+   Land,
+   Sea,
+   River,
+   Unknown,
+}
+
+/// A reconstructed path between stops, with its own provenance.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Route {
+   /// Intermediate longitude/latitude points in travel order.
+   #[serde(default)]
+   pub points: Vec<[f64; 2]>,
+   pub confidence: Option<Confidence>,
+   #[serde(default)]
+   pub sources: ScalarList,
+   pub notes: Option<String>,
+}
+
+/// Travel between two places, optionally via named places or along a reconstructed route.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Leg {
+   pub from: String,
+   pub to: String,
+   pub by: Travel,
+   pub when: Option<When>,
+   pub days: Option<u32>,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub label: Option<Text>,
+   #[serde(default)]
+   pub people: ScalarList,
+   #[serde(default)]
+   pub via: ScalarList,
+   pub route: Option<Route>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: ScalarList,

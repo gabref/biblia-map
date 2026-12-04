@@ -16,7 +16,7 @@ Files: `data/timeline/places/places.toml` (59 places: 15 existed, 44 added) and
   `minor` bethany, cana, troas, iconium, lystra, derbe, beroea).
 - Italian names: spelling from the Italian verse text on disk with the in-word stress accents removed (project rule);
   my own Italian wording where the text has no such name ("Salonicco", "Antiochia di Siria",
-  "Filadelfia (Asia Minore)", "Samaria (citta)" and the Italian `today` names). No `pt`.
+  "Filadelfia (Asia Minore)", "Samaria (città)" and the Italian `today` names). No `pt`.
 
 ## Changes to places that already existed
 
@@ -81,9 +81,9 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | haran | today | Harran (inhabited) | [it-1 “Haran”](https://wol.jw.org/en/wol/d/r1/lp-e/1200001872) | high |
 | ur | region | babylonia | editorial placement, guided by [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) | high |
 | ur | lat, lon | 30.96, 46.11 | [Wikipedia, coordinates of “Ur”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem\|Bethlehem\|Hebron\|Nazareth\|Caesarea_Maritima\|Tell_Defenneh\|Harran\|Ur\|Babylon\|Nineveh\|Susa\|Ephesus\|Patmos\|Ancient_Corinth\|Rome) (coordinates only, provisional; rounded to 2 decimals) | high |
-| ur | identification, notes | see `notes` in the file | [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) | high |
+| ur | identification, notes | see `notes` in the file | [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) | medium |
 | ur | aliases | Ur | [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) or earlier research (kept) | high |
-| ur | today | Tell el-Muqayyar (Muqaiyir) (ruins) | [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) | high |
+| ur | today | Muqaiyir (ruins) | [it-2 “Ur”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004518) | medium |
 | babylon | region | babylonia | editorial placement, guided by [it-1 “Babylon”](https://wol.jw.org/en/wol/d/r1/lp-e/1200000530) | high |
 | babylon | lat, lon | 32.54, 44.42 | [Wikipedia, coordinates of “Babylon”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem\|Bethlehem\|Hebron\|Nazareth\|Caesarea_Maritima\|Tell_Defenneh\|Harran\|Ur\|Babylon\|Nineveh\|Susa\|Ephesus\|Patmos\|Ancient_Corinth\|Rome) (coordinates only, provisional; rounded to 2 decimals) | high |
 | babylon | identification, notes | see `notes` in the file | [it-1 “Babylon”](https://wol.jw.org/en/wol/d/r1/lp-e/1200000530) | high |
@@ -93,7 +93,7 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | nineveh | region | assyria | editorial placement, guided by [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
 | nineveh | lat, lon | 36.36, 43.15 | [Wikipedia, coordinates of “Nineveh”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem\|Bethlehem\|Hebron\|Nazareth\|Caesarea_Maritima\|Tell_Defenneh\|Harran\|Ur\|Babylon\|Nineveh\|Susa\|Ephesus\|Patmos\|Ancient_Corinth\|Rome) (coordinates only, provisional; rounded to 2 decimals) | high |
 | nineveh | identification, notes | see `notes` in the file | [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
-| nineveh | when | { to = "632 BCE" } | [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
+| nineveh | when | { to = "c. 632 BCE" } | [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
 | nineveh | ended | Captured by Babylon and Media; left desolate | [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
 | nineveh | today | Ruins opposite Mosul (Kuyunjik and Nebi Yunus) (ruins) | [it-2 “Nineveh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003261) | high |
 | nineveh | importance | major | editorial judgment (centrality to the narrative) | high |
@@ -153,7 +153,7 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | samaria-city | aliases | Sebaste, Shomeron | [it-2 “Samaria”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003816) or earlier research (kept) | high |
 | samaria-city | when | { from = "c. 950 BCE", to = "740 BCE" } | [it-2 “Samaria”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003816) | high |
 | samaria-city | ended | fall-of-samaria | [it-2 “Samaria”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003816) | high |
-| samaria-city | today | Ruins at Sebastiya (ruins) | [it-2 “Samaria”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003816) | high |
+| samaria-city | today | Ruins at Sabastiya (ruins) | [it-2 “Samaria”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003816) | high |
 | jezreel | region | samaria | editorial placement, guided by [it-2 “Jezreel”](https://wol.jw.org/en/wol/d/r1/lp-e/1200002467) | medium |
 | jezreel | lat, lon | 32.56, 35.33 | [Wikipedia, coordinates of “Zir'in”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem\|Shiloh\|Khirbet_Seilun\|Jezreel_(city)\|Jezreel\|Zer'in\|Kadesh_Barnea\|Tell_Defenneh\|Tahpanhes\|Daphnae\|Tel_Shiloh\|Tell_Dafana\|Giv'at_Sha'ul\|Tell_Balata_(Shechem)\|Nablus) (coordinates only, provisional; rounded to 2 decimals) | medium |
 | jezreel | identification, notes | see `notes` in the file | [it-2 “Jezreel”](https://wol.jw.org/en/wol/d/r1/lp-e/1200002467) | medium |
@@ -221,7 +221,7 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | mount-sinai | lat, lon | 28.54, 33.98 | [Wikipedia, coordinates of “Mount Sinai”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata\|Beitin\|Tel_Be'er_Sheva\|Tell_es-Sultan\|Shiloh_(biblical_city)\|Tell_el-Ful\|Samaria_(ancient_city)\|Tel_Jezreel\|Tel_Megiddo\|Tel_Dan\|Damascus\|Memphis,_Egypt\|Thebes,_Egypt\|Mount_Sinai\|Ein_Qudeirat\|Mount_Nebo\|Mount_of_Olives\|Al-Eizariya\|Capernaum\|Khirbet_Qana\|Sea_of_Galilee\|Jaffa\|Tel_Lachish\|Antioch\|Antioch_of_Pisidia\|Tarsus,_Mersin\|Alexandria_Troas\|Philippi\|Thessaloniki\|Veria\|Athens\|Smyrna\|Pergamon\|Akhisar\|Sardis\|Alaşehir\|Laodicea_on_the_Lycus\|Lystra\|Konya\|Derbe\|Mount_Carmel\|Jabal_Musa\|Ras_Sufsafeh) (coordinates only, provisional; rounded to 2 decimals) | low |
 | mount-sinai | identification, notes | see `notes` in the file | [it-2 “Sinai”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004135) | low |
 | mount-sinai | kind | mountain | [it-2 “Sinai”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004135) | low |
-| mount-sinai | aliases | Horeb, Jebel Musa | [it-2 “Sinai”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004135) or earlier research (kept) | low |
+| mount-sinai | aliases | Horeb | [it-2 “Sinai”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004135) or earlier research (kept) | low |
 | mount-sinai | importance | major | editorial judgment (centrality to the narrative) | low |
 | kadesh-barnea | region | sinai | editorial placement, guided by [it-2 “Kadesh”](https://wol.jw.org/en/wol/d/r1/lp-e/1200002564) | low |
 | kadesh-barnea | lat, lon | 30.64, 34.41 | [Wikipedia, coordinates of “Kadesh (biblical)”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem\|Shiloh\|Khirbet_Seilun\|Jezreel_(city)\|Jezreel\|Zer'in\|Kadesh_Barnea\|Tell_Defenneh\|Tahpanhes\|Daphnae\|Tel_Shiloh\|Tell_Dafana\|Giv'at_Sha'ul\|Tell_Balata_(Shechem)\|Nablus) (coordinates only, provisional; rounded to 2 decimals) | low |
@@ -301,7 +301,7 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | philippi | lat, lon | 41.01, 24.29 | [Wikipedia, coordinates of “Philippi”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata\|Beitin\|Tel_Be'er_Sheva\|Tell_es-Sultan\|Shiloh_(biblical_city)\|Tell_el-Ful\|Samaria_(ancient_city)\|Tel_Jezreel\|Tel_Megiddo\|Tel_Dan\|Damascus\|Memphis,_Egypt\|Thebes,_Egypt\|Mount_Sinai\|Ein_Qudeirat\|Mount_Nebo\|Mount_of_Olives\|Al-Eizariya\|Capernaum\|Khirbet_Qana\|Sea_of_Galilee\|Jaffa\|Tel_Lachish\|Antioch\|Antioch_of_Pisidia\|Tarsus,_Mersin\|Alexandria_Troas\|Philippi\|Thessaloniki\|Veria\|Athens\|Smyrna\|Pergamon\|Akhisar\|Sardis\|Alaşehir\|Laodicea_on_the_Lycus\|Lystra\|Konya\|Derbe\|Mount_Carmel\|Jabal_Musa\|Ras_Sufsafeh) (coordinates only, provisional; rounded to 2 decimals) | high |
 | philippi | identification, notes | see `notes` in the file | [it-2 “Philippi”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003467) | high |
 | philippi | aliases | Crenides | [it-2 “Philippi”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003467) or earlier research (kept) | high |
-| philippi | when | { from = "c. 350 BCE" } | [it-2 “Philippi”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003467) | medium |
+| philippi | when | { from = "c. 350 BCE" } | [it-2 “Philippi”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003467) | medium (start = refounding by Philip II; earlier name Crenides) |
 | thessalonica | region | greece | editorial placement, guided by [it-2 “Thessalonica”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004379) | high |
 | thessalonica | lat, lon | 40.64, 22.94 | [Wikipedia, coordinates of “Thessaloniki”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata\|Beitin\|Tel_Be'er_Sheva\|Tell_es-Sultan\|Shiloh_(biblical_city)\|Tell_el-Ful\|Samaria_(ancient_city)\|Tel_Jezreel\|Tel_Megiddo\|Tel_Dan\|Damascus\|Memphis,_Egypt\|Thebes,_Egypt\|Mount_Sinai\|Ein_Qudeirat\|Mount_Nebo\|Mount_of_Olives\|Al-Eizariya\|Capernaum\|Khirbet_Qana\|Sea_of_Galilee\|Jaffa\|Tel_Lachish\|Antioch\|Antioch_of_Pisidia\|Tarsus,_Mersin\|Alexandria_Troas\|Philippi\|Thessaloniki\|Veria\|Athens\|Smyrna\|Pergamon\|Akhisar\|Sardis\|Alaşehir\|Laodicea_on_the_Lycus\|Lystra\|Konya\|Derbe\|Mount_Carmel\|Jabal_Musa\|Ras_Sufsafeh) (coordinates only, provisional; rounded to 2 decimals) | high |
 | thessalonica | identification, notes | see `notes` in the file | [it-2 “Thessalonica”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004379) | high |
@@ -320,7 +320,7 @@ For the 15 existing places the rows show the fields that were added or checked; 
 | athens | importance | major | editorial judgment (centrality to the narrative) | high |
 | tyre | region | phoenicia | editorial placement, guided by [it-2 “Tyre”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003300) | medium |
 | tyre | lat, lon | 33.27, 35.2 | [Wikipedia, coordinates of “Tyre, Lebanon”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon\|Sidon\|Malta\|Phoenicia) (coordinates only, provisional; rounded to 2 decimals) | medium |
-| tyre | identification, notes | see `notes` in the file | [it-2 “Tyre”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003300) | medium |
+| tyre | identification, notes | see `notes` in the file (colony of Sidon: from it-2 “Sidon”, [link](https://wol.jw.org/en/wol/d/r1/lp-e/1200004113)) | [it-2 “Tyre”](https://wol.jw.org/en/wol/d/r1/lp-e/1200003300) | medium |
 | tyre | importance | major | editorial judgment (centrality to the narrative) | medium |
 | sidon | region | phoenicia | editorial placement, guided by [it-2 “Sidon”](https://wol.jw.org/en/wol/d/r1/lp-e/1200004113) | high |
 | sidon | lat, lon | 33.56, 35.38 | [Wikipedia, coordinates of “Sidon”](https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon\|Sidon\|Malta\|Phoenicia) (coordinates only, provisional; rounded to 2 decimals) | high |
@@ -370,3 +370,17 @@ For the 15 existing places the rows show the fields that were added or checked; 
   (`action=query&prop=coordinates&titles=A|B|C&redirects=1`) returns up to 50 titles per call; tell articles
   often lack coordinates, and the village article, the page itself or Wikidata filled the gaps.
 - The Italian verse text is accented (Sìchem); search it accent-insensitively.
+
+## Review 2026-12-05
+
+An independent reviewer re-opened 18 of the 59 places at the source; the other 41 were checked for coordinates only. Seven corrections followed:
+
+1. `ur`: the article says "usually identified with Muqaiyir" and never "Tell el-Muqayyar"; `confidence` is now medium, `today` is "Muqaiyir" (en, it), notes say the identification is the usual one, not certain.
+2. `tyre`: the colony-of-Sidon statement (about 35 km south of Sidon) is in it-2 "Sidon", confirmed there; that article is now a source of Tyre with a note saying so, and the notes attribute it correctly.
+3. `nineveh`: end of `when` is "c. 632 BCE" (the article says "about 632", calculated); reasoning kept in notes.
+4. `samaria-city`: `today` follows the source ("Sabastiya"); the Italian name keeps its final accent ("Samaria (città)").
+5. `philippi`: the note of the `when` start now says it is the refounding by Philip II and that the place was earlier called Crenides.
+6. `mount-sinai`: "Jebel Musa" removed from `aliases` (one of two proposed sites; the notes explain both).
+7. `gibeah`: the Wikidata coordinate is ranked deprecated, reason "refers to different subject" (Q28091153). The English Wikipedia coordinates API gives none for the Tell el-Ful/Gibeah article, so no other source could be opened; value kept, `low`, reason written in `notes`.
+
+Also checked: no other Italian name had lost a final accent (only "città"; no Noè or similar in the file).

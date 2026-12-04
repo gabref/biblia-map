@@ -60,9 +60,18 @@ entry?
 
 ## 5. Names and languages
 
-Names follow the New World Translation: English (`en`) and Italian (`it`) are required, Portuguese
-(`pt`) is added when known. Check the Italian spelling in the Italian verse text on disk. Research
-articles are written in Italian first; English and Portuguese follow as translations.
+**English is the base of the data.** Ids, field names, fixed values (`kind`, `mode`, `role`) and
+file names are English, always. Every text has its English form (`en`); Italian (`it`) and
+Portuguese (`pt`) are attached to it as translations, and a page falls back to English when one of
+them is missing. Nothing is ever keyed by an Italian or Portuguese word.
+
+Names follow the New World Translation in each language. Add the Italian with the English
+whenever you can: check its spelling in the Italian verse text on disk. Add the Portuguese when
+you have read it in a Portuguese page.
+
+Research articles are the one place where Italian usually comes first: the owner writes the body
+in Italian (`it.md`), and English and Portuguese follow as translations. The article's id, its
+folder name and its `meta.toml` keys are English like everything else.
 
 ## 6. Places and routes
 

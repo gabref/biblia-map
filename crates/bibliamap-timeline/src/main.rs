@@ -48,7 +48,7 @@ fn main() -> Result<ExitCode> {
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} books ({} overrides covering {} chapters, {} verse sections); review: {} checked, {} pending; {} errors, {} warnings",
       sources.len(),
       stats.regions,
       stats.places,
@@ -66,6 +66,8 @@ fn main() -> Result<ExitCode> {
       stats.overrides,
       stats.overridden_chapters,
       stats.sections,
+      stats.checked,
+      stats.pending,
       report.errors.len(),
       report.warnings.len()
    );

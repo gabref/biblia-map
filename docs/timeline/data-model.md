@@ -235,11 +235,13 @@ formerIds = ["zechariah"]
 Former ids stay reserved (nothing else may take them), a reference that still uses one is an
 error that names the new id, and the compile step exports them so pinned URLs keep working.
 
-### Bilingual text
+### Text in three languages
 
-`name`, `title`, `label` and `writersLabel` take `{ en = "…", it = "…" }`. A plain string is
-accepted and read as English, but the validator warns until the Italian is added. Use the NWT (EN)
-and TNM (IT) spellings: `{ en = "Jehoiakim", it = "Ioiachim" }`.
+Use English (`en`) and Italian (`it`) for names and labels, including `title` and `writersLabel`.
+Portuguese (`pt`) is optional. For example, `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
+Follow the New World Translation spelling in each language. A plain string supplies the English
+text. The validator warns when either English or Italian is missing and reports an error when
+both are missing. A supplied translation containing only whitespace counts as empty.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
@@ -251,7 +253,7 @@ refersTo items, writer and writing-place tables, and dates written in table form
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `confidence` | `"high"` \| `"medium"` \| `"low"` \| `"unverified"` | How sure the claim is (below). |
-| `sources` | string or list of strings | Free-text citations: `"nwtsty Table of the Books of the Bible"`, `"it-1 p. 460"`, `"Jer 25:1"`. |
+| `sources` | string, source table, or list mixing both | A citation such as `"Jer 25:1"`, or `{ cite = "it-1 p. 460", url = "https://wol.jw.org/…" }`. Use the address of the page you opened. |
 | `notes` | string | Your own words: reasoning, alternatives, to-dos. Not shown as prose to readers. |
 
 | Level | Use it when |
@@ -260,6 +262,19 @@ refersTo items, writer and writing-place tables, and dates written in table form
 | `medium` | Derived from stated data (counting regnal years, "died at 110") or the usual JW reading. |
 | `low` | An estimate, one of several views, or a placeholder window. |
 | `unverified` | Typed from memory, not yet checked. |
+
+A source table requires a nonblank `cite`. Its optional `url` must start with `https://` and
+contain no whitespace. A citation in string form also has to be nonblank.
+
+**Entry review.** `review` records whether the owner or a designated reviewer has checked an
+entry. The values are `"pending"` (default) and `"checked"`. Use `reviewedBy` for the
+reviewer's name. These fields belong on regions, places, groups, territories, people, lineages,
+events, journeys, prophecies, fulfilments, and both the book and its overrides in a writing file.
+Each field falls back to the file's `[defaults]`. A fulfilment consults its prophecy first.
+A writing override consults only `[defaults]`. Nested assertions such as a period or date have
+no review fields.
+The summary counts each entry once, including each fulfilment and writing override.
+See [research rules §4](research-rules.md#4-review-who-has-checked-it).
 
 **Fallback rule.** A value without `confidence`/`sources` takes them from the record that contains
 it (a date inside an event → the event; a fulfilment → its prophecy), then from the file's
@@ -270,7 +285,7 @@ assertions: they do **not** inherit the book-level `confidence`/`sources`, only 
 ```toml
 [defaults]                            # top of any file (in a writing file: after the book's keys)
 confidence = "medium"
-sources = "Insight “Chronology”"      # one string, or a list of strings
+sources = "Insight “Chronology”"      # one citation shared by the entries
 ```
 
 **`high` needs a source.** A record that is `high` (by itself or through `[defaults]`) with no
@@ -506,8 +521,8 @@ drawn in; its coordinates feed the map.
 | `region` | yes | region id | One region, the most specific that fits. |
 | `lat`, `lon` | | number | Both or neither. |
 | `when` | | when | When the site was inhabited. Open ends are fine. Omit if no limit is known. |
-| `ended` | | event id or bilingual text table | How habitation ended. A string names an event. For wording use `{ en = "Abandoned", it = "Abbandonata" }`. |
-| `today` | | table | Give a bilingual `name`, a `state`, or both. States are `inhabited`, `ruins` and `unknown`. |
+| `ended` | | event id or translated text table | How habitation ended. A string names an event. For wording use `{ en = "Abandoned", it = "Abbandonata" }`. |
+| `today` | | table | Give a translated `name`, a `state`, or both. States are `inhabited`, `ruins` and `unknown`. |
 | `importance` | | `major` \| `normal` (default) \| `minor` | Map zoom level. Major places show at every zoom, minor ones only close in. An explicit level needs coordinates to draw the place. |
 | `refs` | | refs | |
 | `confidence`, `sources`, `notes` | | | An uncertain identification is `confidence = "low"` plus a note. |
@@ -722,7 +737,7 @@ spoke fit in the same entry.
 | --- | --- | --- |
 | `refs` | yes | One Bible reference or a list. Give at least one. |
 | `mode` | | `narrates` (default) \| `recalls` \| `foretells` \| `speaks`. Only a person can have `speaks`. |
-| `label` | | Short bilingual text shown next to the reference. |
+| `label` | | Short translated text shown next to the reference. |
 | `confidence`, `sources`, `notes` | | Apply to this passage. |
 
 ```toml
@@ -748,7 +763,7 @@ view can highlight. `through` lists people from the ancestor down, only where th
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | Names this line across files. |
-| `title` | yes | text | Bilingual name of the line. |
+| `title` | yes | text | Translated name of the line. |
 | `from`, `to` | yes | person ids | The ancestor and the descendant, respectively. |
 | `through` | | person id(s) | Each consecutive pair in `from` → `through` → `to` must connect by one or more `parents` or `ancestors` links. |
 | `refs` | | refs | Where the line is recorded. |
@@ -775,7 +790,7 @@ refs = ["Matt 1:1-17"]
 | `id` | yes | id | |
 | `title` | yes | text | Short factual title, not prose. |
 | `kind` | | `"event"` (default) \| `"era"` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.toml`. |
-| `short` | | text | Only on an era. A bilingual name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
+| `short` | | text | Only on an era. A translated name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
 | `when` | yes | when | Instant or span. |
 | `region`, `place` | | | Warned when both are missing; `region = []` says "location not known". |
 | `people` | | person ids | |
@@ -818,7 +833,7 @@ Entries that JW publications do not date at all take `chronology = "secular"` on
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | |
-| `title` | yes | text | Bilingual name of the journey. |
+| `title` | yes | text | Translated name of the journey. |
 | `people` | yes | person id(s) | At least one traveller. The journey is listed under the first. |
 | `when` | yes | when | Date or period of the whole journey. |
 | `legs` | yes | list | At least one `[[journeys.legs]]` block. |
@@ -836,7 +851,7 @@ Entries that JW publications do not date at all take `chronology = "secular"` on
 | `people` | | Person ids when the company changes on the way. |
 | `via` | | Place ids the text names as passed without stopping. |
 | `route` | | A table with at least one intermediate WGS 84 `[lon, lat]` point in travel order. Leave the endpoints in `from` and `to`. The table takes its own `confidence`, `sources`, `notes`. |
-| `refs`, `label` | | Verses for this stretch and an optional bilingual label. |
+| `refs`, `label` | | Verses for this stretch and an optional translated label. |
 | `confidence`, `sources`, `notes` | | Apply to this leg. |
 
 The second leg illustrates how to record a duration and a reconstructed route. The two days
@@ -1134,6 +1149,9 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | Errors | Warnings |
 | --- | --- |
 | TOML syntax; unknown or missing fields; wrong types or enum values; text field supplied empty | Text without Italian (or English) |
+| `` `reviewedBy` must not be blank `` | `` `checked` needs `reviewedBy`: say who checked it `` |
+| `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
+| ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
 | Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
 | Unknown, wrong-kind or renamed id (including descent and lineage people, journey or leg travellers, leg endpoints and `via` places, the event in `ended`, the territory's `group` or its `within` territories) | Period before birth / after death |

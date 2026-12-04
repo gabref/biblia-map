@@ -1,6 +1,8 @@
 # From Moses to Samuel.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-patriarchs.toml.
+# The five seed entries (Moses, Joshua, Deborah, Gideon, Samuel) kept their ids and values; sources,
+# family ties, sex and roles were added from the verses and Insight articles opened in batch
+# exodus-judges-01. Dates the articles do not state are written only as windows with low confidence.
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
 
 [defaults]
 confidence = "medium"
@@ -8,11 +10,19 @@ confidence = "medium"
 [[people]]
 id = "moses"
 name = { en = "Moses", it = "Mosè" }
+sex = "male"
+roles = ["prophet"]
 born = "1593 BCE"
 died = "1473 BCE"  # 120 years (Deut 34:7)
+parents = ["amram-son-of-kohath", "jochebed"]
+spouses = ["zipporah"]
+relations = [{ person = "aaron", kind = "sibling", label = { en = "younger brother of Aaron", it = "fratello minore di Aronne" } }, { person = "miriam-sister-of-moses", kind = "sibling" }]
 region = "sinai"
 refs = ["Ex 2", "Acts 7:20-36", "Deut 34"]
 tags = ["prophet", "writer"]
+importance = "major"
+sources = [{ cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }, "Ex 7:7", "Deut 34:7"]
+notes = "it-2 “Moses” states birth in 1593 BCE, flight at about 40 and 40 years in Midian, and age 120 at death; it names Amram and Jochebed, brother Aaron, sister Miriam, wife Zipporah and sons Gershom and Eliezer. The death year 1473 is derived: 1593 − 120 = 1473, and the same article gives 1473 for the spring of the last month of the 40th wilderness year, before his death; it does not itself state the year of his death. Ex 7:7: 80 when he spoke to Pharaoh (1593 − 80 = 1513, the Exodus). Pharaoh is not named in the texts."
 
 [[people.periods]]
 region = "egypt"
@@ -32,11 +42,17 @@ label = { en = "Leads Israel in the wilderness", it = "Guida Israele nel deserto
 [[people]]
 id = "joshua"
 name = { en = "Joshua", it = "Giosuè" }
+aliases = ["Hoshea", "Osea"]
+sex = "male"
+relations = [{ person = "moses", kind = "successor", label = { en = "successor of Moses", it = "successore di Mosè" } }]
 born = "c. 1560 BCE"  # derived: died at 110 (Josh 24:29)
 died = "c. 1450 BCE"
 region = "canaan"
 refs = ["Ex 17:9-14", "Josh 1-24"]
 tags = ["leader", "writer"]
+importance = "major"
+sources = [{ cite = "it-2 “Joshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002523" }, "Josh 24:29", "Num 13:8", "Num 13:16", "Num 27:18-23"]
+notes = "Seed dates kept. Checked in this batch: it-2 “Joshua” gives neither birth nor death year (its only BCE year is 1513, for the battle with Amalek at Rephidim) and says the conquest took about six years; Josh 24:29 gives 110 years; Num 13:8,16: Hoshea son of Nun of Ephraim, renamed Joshua by Moses; Num 27:18-23: commissioned to succeed Moses. No source opened supports c. 1560 or c. 1450 BCE, so those two stay as seed estimates; a derived death year cannot be counted without a start date for the leadership."
 
 [[people.periods]]
 region = "egypt"
@@ -55,9 +71,14 @@ label = { en = "Leads the conquest of Canaan", it = "Guida la conquista di Canaa
 [[people]]
 id = "deborah"
 name = { en = "Deborah", it = "Debora" }
+sex = "female"
+roles = ["judge", "prophet"]
+relations = [{ person = "barak", kind = "companion", label = { en = "summoned Barak to war", it = "chiamò Barac alla guerra" } }]
 region = "canaan"
 refs = ["Judg 4-5"]
 tags = ["judge", "prophetess"]
+sources = [{ cite = "it-1 “Deborah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001138" }, "Judg 4:4-6", "Judg 5:31"]
+notes = "Judg 4:4-5: a prophetess, wife of Lappidoth, judging Israel from under a palm tree between Ramah and Bethel in Ephraim. Judg 4:3 and 5:31: 20 years of Jabin’s oppression before the war and 40 years of rest after it. it-1 “Deborah” states no years and no BCE date; the existing window is kept."
 
 [[people.periods]]
 region = "canaan"
@@ -69,9 +90,14 @@ notes = "Exact years are not established; somewhere in the period of the Judges.
 [[people]]
 id = "gideon"
 name = { en = "Gideon", it = "Gedeone" }
+aliases = ["Jerubbaal", "Ierubbaal"]
+sex = "male"
+roles = ["judge"]
 region = "canaan"
 refs = ["Judg 6-8"]
 tags = ["judge"]
+sources = [{ cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }, "Judg 6:1", "Judg 8:28", "Judg 8:30-32"]
+notes = "Judg 6:1: seven years under Midian; Judg 8:28: the land had rest 40 years in his days; Judg 8:30-32: 70 sons, a concubine in Shechem bore Abimelech, he died at a good old age and was buried at Ophrah. it-1 “Gideon” states no BCE year; the existing window is kept."
 
 [[people.periods]]
 region = "canaan"
@@ -83,14 +109,626 @@ notes = "Exact years are not established; somewhere in the period of the Judges.
 [[people]]
 id = "samuel"
 name = { en = "Samuel", it = "Samuele" }
+sex = "male"
+roles = ["judge", "prophet"]
+parents = ["elkanah-father-of-samuel", "hannah"]
 born = "c. 1180 BCE"
 died = "before 1078 BCE"  # dies before Saul (1 Sam 25:1)
 confidence = "low"
 region = "canaan"
 refs = ["1 Sam 1-25"]
 tags = ["judge", "prophet", "writer"]
+sources = [{ cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }, "1 Sam 1:20", "1 Sam 7:15-16"]
+notes = "Judged for life (1 Sam 7:15), on a yearly circuit to Bethel, Gilgal and Mizpah (1 Sam 7:16), living at Ramah. it-2 “Samuel” gives no BCE year for his birth or death and no number of years as judge; the seed dates stay but have no source."
 
 [[people.periods]]
 region = "canaan"
 when = "c. 1180 BCE - before 1078 BCE"
 role = "prophesied"
+
+[[people]]
+id = "kohath"
+name = { en = "Kohath", it = "Cheat" }
+sex = "male"
+parents = ["levi-son-of-jacob"]
+region = "egypt"
+refs = ["Ex 6:16-18"]
+importance = "minor"
+sources = ["Gen 46:11", "Ex 6:16", "Ex 6:18"]
+notes = "Ex 6:18: son of Levi (listed with Gershon and Merari in Ex 6:16) and father of Amram, Izhar, Hebron and Uzziel; he lived 133 years. No year of birth or death is given anywhere read."
+periods = [{ region = "egypt", when = { to = "1513 BCE" }, confidence = "low", notes = "Gen 46:8-11 lists him among Levi’s sons in the household that went to Egypt (1728 BCE); no dates are given." }]
+
+[[people]]
+id = "amram-son-of-kohath"
+name = { en = "Amram", it = "Amram" }
+sex = "male"
+parents = ["kohath"]
+spouses = ["jochebed"]
+region = "egypt"
+refs = ["Ex 6:18-20", "Num 26:59"]
+importance = "minor"
+sources = ["Ex 6:20", "Num 26:59", { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }]
+notes = "Ex 6:20: took Jochebed, his father’s sister, as wife; father of Aaron and Moses; lived 137 years. Num 26:59 adds Miriam. No year is given for his birth or death, so no date is written."
+periods = [{ region = "egypt", when = { to = "1593 BCE" }, confidence = "low", notes = "Alive when Moses was born (1593 BCE, it-2 “Moses”); the start of his life is not given." }]
+
+[[people]]
+id = "jochebed"
+name = { en = "Jochebed", it = "Iochebed" }
+sex = "female"
+parents = ["levi-son-of-jacob"]
+spouses = ["amram-son-of-kohath"]
+region = "egypt"
+refs = ["Ex 2:1-10", "Ex 6:20", "Num 26:59"]
+importance = "minor"
+sources = ["Ex 6:20", "Num 26:59", { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }]
+notes = "Num 26:59 calls her Levi’s daughter, born to Levi in Egypt; Ex 6:20 calls her Amram’s father’s sister. it-2 “Moses” calls her Kohath’s sister and refers to the article “Jochebed”, which was not opened."
+periods = [{ region = "egypt", when = { to = "1593 BCE" }, confidence = "low", notes = "Mother of Moses, who was born in 1593 BCE; her own dates are not given." }]
+
+[[people]]
+id = "aaron"
+name = { en = "Aaron", it = "Aronne" }
+sex = "male"
+roles = ["priest"]
+born = { year = "1597 BCE", confidence = "high", sources = [{ cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }] }
+died = { year = "1474 BCE", confidence = "high", sources = [{ cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }, "Num 33:38-39"] }
+parents = ["amram-son-of-kohath", "jochebed"]
+spouses = ["elisheba"]
+relations = [{ person = "moses", kind = "sibling", label = { en = "older brother of Moses", it = "fratello maggiore di Mosè" } }, { person = "miriam-sister-of-moses", kind = "sibling" }]
+region = "sinai"
+refs = ["Ex 4:14-16", "Ex 28-29", "Num 20:22-29"]
+tags = ["priest", "high-priest"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }, "Ex 6:20", "Ex 6:23", "Ex 7:7", "Num 20:22-29", "Num 33:38-39"]
+notes = "it-1 “Aaron” gives birth 1597 and death 1474 BCE at 123 on Mount Hor; Num 33:38-39: died in the 40th year after leaving Egypt, fifth month, aged 123 (1597 − 123 = 1474, consistent). Ex 7:7: Aaron was 83 and Moses 80 when they spoke to Pharaoh. it-1 “Aaron” says he was about three years older than Moses, while 1597 against it-2 “Moses” 1593 is four years; the two articles are not reconciled here."
+periods = [{ region = "egypt", when = "1597-1513 BCE", confidence = "medium", notes = "Born in Egypt (it-1 “Aaron”); left with Israel at the Exodus in 1513 BCE." }, { region = "sinai", when = "1513-1474 BCE", role = "served", label = { en = "First high priest of Israel", it = "Primo sommo sacerdote d’Israele" }, confidence = "medium", notes = "Installed with his sons at the tabernacle (Lev 8-9); the year of installation is not written." }]
+
+[[people]]
+id = "miriam-sister-of-moses"
+name = { en = "Miriam", it = "Miriam" }
+sex = "female"
+roles = ["prophet"]
+died = { year = "c. 1474 BCE", confidence = "low", sources = ["Num 20:1", { cite = "it-2 “Miriam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003074" }], notes = "Num 20:1 puts her death at Kadesh in the first month; the year is not stated. it-2 “Miriam” says shortly before Aaron’s death (1474 BCE)." }
+parents = ["amram-son-of-kohath", "jochebed"]
+relations = [{ person = "moses", kind = "sibling" }, { person = "aaron", kind = "sibling" }]
+region = "sinai"
+refs = ["Ex 15:20-21", "Num 12:1-15", "Num 20:1"]
+tags = ["prophetess"]
+sources = ["Ex 15:20", "Num 20:1", "Num 26:59", { cite = "it-2 “Miriam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003074" }]
+notes = "Num 26:59: sister of Aaron and Moses. Ex 15:20: called a prophetess. it-2 “Miriam” says she was undoubtedly the sister who watched over the infant Moses (Ex 2:4) and gives no birth year."
+periods = [{ region = "egypt", when = { to = "1513 BCE" }, confidence = "low", notes = "Lived in Egypt before the Exodus; her birth year is not stated (Insight says she was some years older than Moses)." }, { region = "sinai", when = "1513 BCE - c. 1474 BCE", confidence = "medium", notes = "In the wilderness until her death at Kadesh (Num 20:1)." }]
+
+[[people]]
+id = "zipporah"
+name = { en = "Zipporah", it = "Zippora" }
+sex = "female"
+parents = ["jethro"]
+spouses = ["moses"]
+region = "midian"
+refs = ["Ex 2:16-22", "Ex 18:1-5"]
+importance = "minor"
+sources = ["Ex 2:21", "Ex 18:2"]
+notes = "Ex 2:21: Jethro (Reuel in Ex 2:18) gave her to Moses; she bore Gershom (Ex 2:22) and a second son Eliezer (Ex 18:4). No dates."
+periods = [{ region = "midian", when = "1553-1513 BCE", confidence = "medium", notes = "Moses lived in Midian 1553-1513 BCE; she is placed with him there, dates derived from his, not stated for her." }]
+
+[[people]]
+id = "jethro"
+name = { en = "Jethro", it = "Ietro" }
+aliases = ["Reuel", "Reuèl"]
+sex = "male"
+roles = ["priest"]
+region = "midian"
+refs = ["Ex 2:16-22", "Ex 18:1-27"]
+importance = "minor"
+sources = ["Ex 2:16", "Ex 2:18", "Ex 18:1", { cite = "it-2 “Jethro”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002454" }]
+notes = "Priest of Midian and Moses’ father-in-law (Ex 18:1); it-2 “Jethro” says Reuel (Ex 2:18, Num 10:29) may be a personal name beside the title Jethro, and calls Hobab his son. He visited Moses at the mountain of God after the Exodus (Ex 18:5). No birth or death year is given."
+periods = [{ region = "midian", when = "1553-1513 BCE", confidence = "medium", notes = "Moses lived with him from 1553 BCE (it-2 “Jethro”) and left about 40 years later; his own dates are not given." }]
+
+[[people]]
+id = "elisheba"
+name = { en = "Elisheba", it = "Eliseba" }
+sex = "female"
+parents = ["amminadab-father-of-elisheba"]
+spouses = ["aaron"]
+relations = [{ person = "nahshon", kind = "sibling" }]
+region = "sinai"
+refs = ["Ex 6:23"]
+importance = "minor"
+sources = ["Ex 6:23", { cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }]
+notes = "Ex 6:23: daughter of Amminadab, sister of Nahshon, wife of Aaron and mother of Nadab, Abihu, Eleazar and Ithamar."
+periods = [{ region = "sinai", when = "1513-1474 BCE", confidence = "low", notes = "Aaron’s years in the wilderness; no dates for her." }]
+
+[[people]]
+id = "eleazar-son-of-aaron"
+name = { en = "Eleazar", it = "Eleazaro" }
+sex = "male"
+roles = ["priest"]
+parents = ["aaron", "elisheba"]
+region = "canaan"
+refs = ["Ex 6:23", "Num 20:25-28", "Josh 24:33"]
+tags = ["high-priest"]
+sources = ["Ex 6:23", "Num 20:28", "Josh 24:33", { cite = "it-1 “Eleazar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001287" }]
+notes = "Num 20:25-28: succeeded Aaron on Mount Hor (1474 BCE). it-1 “Eleazar” gives his age then as about 70 (no birth year drawn) and says he helped Joshua divide the land; Josh 24:33 records his death and burial in the Hill of Phinehas, his son. it-1 says his death fell near Joshua’s; no year is given."
+periods = [{ region = "canaan", when = "1474 BCE - after 1467 BCE", role = "served", label = { en = "High priest", it = "Sommo sacerdote" }, confidence = "low", notes = "From Aaron’s death (1474 BCE, Num 20:28) to a death not dated, which it-1 “Eleazar” places near Joshua’s; the end bound is the land division of c. 1467 BCE, in which he took part." }]
+
+[[people]]
+id = "phinehas-son-of-eleazar"
+name = { en = "Phinehas", it = "Fineas" }
+sex = "male"
+roles = ["priest"]
+parents = ["eleazar-son-of-aaron"]
+region = "canaan"
+refs = ["Num 25:6-13", "Judg 20:27-28"]
+tags = ["high-priest"]
+sources = ["Ex 6:25", "Num 25:7", "Num 25:11-13", "Judg 20:28", { cite = "it-2 “Phinehas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003472" }]
+notes = "Ex 6:25: son of Eleazar by a daughter of Putiel. Num 25:7-13: his zeal at Baal of Peor and the covenant of peace. Judg 20:27-28: ministering before the Ark in the days of the war with Benjamin. No year is given for him."
+periods = [{ region = "canaan", when = { between = ["1467 BCE", "1117 BCE"] }, role = "served", label = { en = "High priest", it = "Sommo sacerdote" }, confidence = "low", notes = "Served in the period of the Judges (Judg 20:28); no year is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "caleb-son-of-jephunneh"
+name = { en = "Caleb", it = "Caleb" }
+sex = "male"
+born = { year = "c. 1552 BCE", confidence = "medium", sources = ["Josh 14:7"], notes = "Josh 14:7: he was 40 when sent from Kadesh-barnea to spy; the spying is placed in 1512 BCE (second year after the Exodus). 1512 + 40 = 1552." }
+relations = [{ person = "joshua", kind = "companion", label = { en = "fellow spy", it = "esploratore con lui" } }]
+region = "judah"
+refs = ["Num 13:6", "Num 14:6-9", "Josh 14:6-15"]
+sources = ["Num 13:6", "Josh 14:6-11", { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }]
+notes = "Num 13:6: of the tribe of Judah, son of Jephunneh. Josh 14:7-10: 40 when sent out, 85 when he asked for Hebron, 45 years after the promise; it-1 “Caleb” says Othniel was his nephew. it-1 “Caleb” gives no year other than 1473. A different Caleb, son of Hezron, is the subject of its first entry."
+periods = [{ region = "sinai", when = "1513-1473 BCE", confidence = "medium", notes = "In the wilderness with Israel." }, { place = "hebron", when = { from = "c. 1467 BCE" }, confidence = "low", notes = "Josh 14:10-13: Hebron was given to him at 85, 45 years after the promise at Kadesh; c. 1467 BCE as counted under the event land-divided-caleb-hebron. No end year is given." }]
+
+[[people]]
+id = "balak"
+name = { en = "Balak", it = "Balac" }
+sex = "male"
+roles = ["ruler"]
+region = "transjordan"
+refs = ["Num 22:2-6", "Num 23-24"]
+importance = "minor"
+sources = ["Num 22:2", "Num 22:4", { cite = "it-1 “Balaam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000543" }]
+notes = "Num 22:4: king of Moab at the time Israel camped on the plains of Moab; son of Zippor (Num 22:2). He called Balaam to curse Israel. it-1 “Balaam” dates the account only to the 15th century BCE; the event is placed in the 40th year (Deut 1:3-4 shows the order)."
+periods = [{ region = "transjordan", when = { between = ["1474 BCE", "1473 BCE"] }, role = "reigned", confidence = "low", notes = "Reigning when Israel reached the plains of Moab in the 40th year (Num 22:1-4, in the order of Deut 1:3-4); the length of his reign is not given." }]
+
+[[people]]
+id = "balaam"
+name = { en = "Balaam", it = "Balaam" }
+sex = "male"
+region = "aram"
+refs = ["Num 22-24", "Num 31:8"]
+importance = "minor"
+sources = ["Num 22:5", "Num 31:8", { cite = "it-1 “Balaam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000543" }]
+notes = "Num 22:5: son of Beor, at Pethor by the River. Num 31:8: killed with the sword among the slain in the war on Midian. it-1 “Balaam” puts the account in the 15th century BCE and gives no year."
+periods = [{ region = "transjordan", when = { between = ["1474 BCE", "1473 BCE"] }, confidence = "low", notes = "Summoned to the plains of Moab in the 40th year, and killed in the war on Midian that followed (Num 31:2-8)." }]
+
+[[people]]
+id = "sihon"
+name = { en = "Sihon", it = "Sihon" }
+sex = "male"
+roles = ["ruler"]
+region = "transjordan"
+refs = ["Num 21:21-31", "Deut 2:24-37"]
+importance = "minor"
+sources = ["Num 21:21-26", { cite = "it-2 “Sihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004117" }]
+notes = "Amorite king in Heshbon (Num 21:26), defeated by Israel at Jahaz (Num 21:23-24). Deut 1:3-4 puts the defeat before the 11th month of the 40th year; no year is given for the reign."
+periods = [{ place = "heshbon", when = { to = "1473 BCE" }, role = "reigned", confidence = "low", notes = "Ruled until Israel defeated him in the 40th year (Num 21; Deut 1:4); the start is not given." }]
+
+[[people]]
+id = "og"
+name = { en = "Og", it = "Og" }
+sex = "male"
+roles = ["ruler"]
+region = "transjordan"
+refs = ["Num 21:33-35", "Deut 3:1-3"]
+importance = "minor"
+sources = ["Num 21:33", "Deut 1:4", "Deut 3:1-3"]
+notes = "King of Bashan, defeated at Edrei (Deut 3:1-3) after Sihon; Deut 1:4 places his residence in Ashtaroth. No year is given for his reign."
+periods = [{ region = "transjordan", when = { to = "1473 BCE" }, role = "reigned", confidence = "low", notes = "Defeated in the 40th year, before the 11th month (Deut 1:3-4); the start is not given." }]
+
+[[people]]
+id = "othniel"
+name = { en = "Othniel", it = "Otniel" }
+sex = "male"
+roles = ["judge"]
+relations = [{ person = "caleb-son-of-jephunneh", kind = "relative", label = { en = "nephew of Caleb", it = "nipote di Caleb" }, confidence = "medium", notes = "Judg 3:9 calls Kenaz Caleb’s younger brother; it-2 “Othniel” reads the Hebrew so that Othniel is Caleb’s nephew." }]
+region = "canaan"
+refs = ["Judg 3:7-11", "Josh 15:16-17"]
+sources = ["Judg 3:9-11", "Josh 15:17", { cite = "it-2 “Othniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003349" }, { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }]
+notes = "Judg 3:9-11: son of Kenaz, the younger brother of Caleb; Israel served Cushan-rishathaim 8 years, and after Othniel’s deliverance the land had rest 40 years. it-2 “Othniel” reads him as Caleb’s nephew. He took Debir and Achsah, Caleb’s daughter (Josh 15:17; it-1 “Caleb”). No BCE year is given by any article opened."
+periods = [{ region = "canaan", when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "Rest of 40 years followed the 8 years of oppression (Judg 3:8,11); the order within the period is not fixed. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "ehud-son-of-gera"
+name = { en = "Ehud", it = "Eud" }
+sex = "male"
+roles = ["judge"]
+relations = [{ person = "eglon-king-of-moab", kind = "opponent" }]
+region = ["canaan", "transjordan"]
+refs = ["Judg 3:12-30"]
+sources = ["Judg 3:14-15", "Judg 3:30", { cite = "it-1 “Ehud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001268" }]
+notes = "Judg 3:12-30: son of Gera, a Benjamite; Israel served Eglon of Moab 18 years, and after Ehud the land had rest 80 years. it-1 “Ehud” says he is called a savior rather than a judge, and gives no BCE year."
+periods = [{ region = ["canaan", "transjordan"], when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "18 years of oppression, then 80 years of rest (Judg 3:14,30). Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "shamgar"
+name = { en = "Shamgar", it = "Samgar" }
+sex = "male"
+roles = ["judge"]
+region = "canaan"
+refs = ["Judg 3:31"]
+tags = ["judge"]
+sources = ["Judg 3:31", { cite = "it-2 “Judge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002545" }]
+notes = "Judg 3:31: son of Anath, struck down 600 Philistines with a cattle goad and saved Israel; no length is given. it-2 “Judges, Book of” and “Judge” count him among the judges and give no years."
+periods = [{ region = "canaan", when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "No length of rule is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "barak"
+name = { en = "Barak", it = "Barac" }
+sex = "male"
+roles = ["judge"]
+relations = [{ person = "deborah", kind = "companion", label = { en = "led the war with Deborah", it = "guidò la guerra con Debora" } }, { person = "sisera-canaanite-army-chief", kind = "opponent" }]
+region = "galilee"
+refs = ["Judg 4:6-24", "Judg 5"]
+sources = ["Judg 4:6", "Judg 5:31", { cite = "it-2 “Judge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002545" }]
+notes = "Judg 4:6: son of Abinoam, from Kedesh in Naphtali; called by Deborah to march against Sisera at Mount Tabor. Judg 5:31: the land had rest 40 years after the victory. it-2 “Judge” lists Barak among the judges."
+periods = [{ region = "galilee", when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "20 years of Jabin’s oppression before (Judg 4:3), 40 years of rest after (Judg 5:31). Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "jael"
+name = { en = "Jael", it = "Iael" }
+sex = "female"
+region = "galilee"
+refs = ["Judg 4:17-22", "Judg 5:24-27"]
+importance = "minor"
+sources = ["Judg 4:17", { cite = "it-2 “Sisera”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004147" }]
+notes = "Judg 4:17: wife of Heber the Kenite, in whose tent Sisera took refuge; she killed him (it-2 “Sisera”). No date."
+periods = [{ region = "galilee", when = { between = ["1467 BCE", "1117 BCE"] }, confidence = "low", notes = "Same window as the war of Deborah and Barak; the entry gives no year. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "abimelech-son-of-gideon"
+name = { en = "Abimelech", it = "Abimelec" }
+sex = "male"
+roles = ["king"]
+parents = ["gideon"]
+region = "canaan"
+refs = ["Judg 8:31", "Judg 9:1-57"]
+tags = ["usurper"]
+sources = ["Judg 8:31", "Judg 9:5-6", "Judg 9:22", "Judg 9:53-54", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }]
+notes = "Judg 8:31: son of Gideon by his concubine in Shechem. Judg 9:5-6: killed his 70 brothers at Ophrah on one stone and was made king at Shechem; Jotham escaped. Judg 9:22: ruled three years. Judg 9:53-54: died at Thebez, struck by a millstone. it-1 “Abimelech” gives no BCE year."
+periods = [{ place = "shechem", when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", label = { en = "Ruled at Shechem (3 years)", it = "Re a Sichem (3 anni)" }, confidence = "low", notes = "Reign of three years (Judg 9:22), after Gideon’s 40 years of rest (Judg 8:28) and before Tola (Judg 10:1); he is not counted among the judges. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "jotham-son-of-gideon"
+name = { en = "Jotham", it = "Iotam" }
+sex = "male"
+parents = ["gideon"]
+region = "samaria"
+refs = ["Judg 9:5-21"]
+importance = "minor"
+sources = ["Judg 9:5", "Judg 9:57"]
+notes = "Judg 9:5: the youngest son of Gideon (Jerubbaal), the only brother to escape Abimelech. His parable and curse are in Judg 9:7-21. No date."
+periods = [{ region = "samaria", when = { between = ["1467 BCE", "1117 BCE"] }, confidence = "low", notes = "Same window as Abimelech’s reign; no year is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "tola-son-of-puah"
+name = { en = "Tola", it = "Tola" }
+sex = "male"
+roles = ["judge"]
+region = "canaan"
+refs = ["Judg 10:1-2"]
+sources = ["Judg 10:1-2", { cite = "it-2 “Tola”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004444" }]
+notes = "Judg 10:1-2: son of Puah, son of Dodo, of Issachar, who lived in Shamir in Ephraim; judged Israel 23 years and was buried in Shamir. it-2 “Tola” records no event from his judgeship and gives no BCE year."
+periods = [{ region = "canaan", when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "23 years of judging (Judg 10:2). Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "jair-the-gileadite"
+name = { en = "Jair", it = "Iair" }
+sex = "male"
+roles = ["judge"]
+region = ["canaan", "transjordan"]
+refs = ["Judg 10:3-5"]
+sources = ["Judg 10:3-5", { cite = "it-1 “Jair”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002305" }]
+notes = "Judg 10:3-5: a Gileadite; judged Israel 22 years, had 30 sons who rode 30 donkeys and held 30 cities called Havvoth-jair; buried at Kamon. it-1 “Jair” gives no BCE year."
+periods = [{ region = ["canaan", "transjordan"], when = { between = ["1467 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "22 years of judging (Judg 10:3). Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "jephthah"
+name = { en = "Jephthah", it = "Iefte" }
+sex = "male"
+roles = ["judge"]
+region = "transjordan"
+refs = ["Judg 10:6-12:7"]
+sources = ["Judg 10:8", "Judg 11:1", "Judg 12:7", { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 11:1: a Gileadite, son of Gilead. Judg 10:8: 18 years of Ammonite oppression before him; Judg 12:7: he judged Israel six years. it-2 “Jephthah” reads the 300 years of Judg 11:26 as placing the start of his judgeship about 1173 BCE; the article does not show the arithmetic, and its derivation is not reconstructed here."
+periods = [{ region = "transjordan", when = { from = "c. 1173 BCE", to = "c. 1167 BCE" }, role = "judged", confidence = "low", notes = "Start about 1173 BCE as it-2 “Jephthah” states; the end is that year plus the six years of Judg 12:7, so medium, not stated. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "ibzan"
+name = { en = "Ibzan", it = "Ibzan" }
+sex = "male"
+roles = ["judge"]
+region = "canaan"
+refs = ["Judg 12:8-10"]
+sources = ["Judg 12:8-10", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }]
+notes = "Judg 12:8-10: from Bethlehem; judged Israel seven years; 30 sons and 30 daughters; buried at Bethlehem. Order in the book is after Jephthah; it-2 “Judges, Book of” gives the three judges Ibzan, Elon and Abdon about 25 years together and no dates."
+periods = [{ place = "bethlehem", when = { between = ["1167 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "Seven years of judging (Judg 12:9); placed after Jephthah only by the order of the text (Judg 12:8), which it-1 “Chronology” warns need not mean strict succession. Window from Jephthah’s start (c. 1173 less his six years) is an estimate. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "elon-the-zebulunite"
+name = { en = "Elon", it = "Elon" }
+sex = "male"
+roles = ["judge"]
+region = "galilee"
+refs = ["Judg 12:11-12"]
+sources = ["Judg 12:11-12", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }]
+notes = "Judg 12:11-12: a Zebulunite; judged Israel ten years; buried at Aijalon in Zebulun. No BCE year in any source opened."
+periods = [{ region = "galilee", when = { between = ["1167 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "Ten years of judging (Judg 12:11); placed after Ibzan by the order of the text only. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "abdon-son-of-hillel"
+name = { en = "Abdon", it = "Abdon" }
+sex = "male"
+roles = ["judge"]
+region = "canaan"
+refs = ["Judg 12:13-15"]
+sources = ["Judg 12:13-15", { cite = "it-1 “Abdon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000016" }]
+notes = "Judg 12:13-15: son of Hillel the Pirathonite; 40 sons and 30 grandsons on 70 donkeys; judged Israel eight years. it-1 “Abdon” says he was of Ephraim and gives no BCE year."
+periods = [{ region = "canaan", when = { between = ["1167 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "Eight years of judging (Judg 12:14); placed after Elon by the order of the text only. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "samson"
+name = { en = "Samson", it = "Sansone" }
+sex = "male"
+roles = ["judge"]
+parents = ["manoah"]
+relations = [{ person = "delilah", kind = "opponent", label = { en = "betrayed by Delilah", it = "tradito da Dalila" }, confidence = "low" }]
+region = "canaan"
+refs = ["Judg 13-16"]
+tags = ["nazirite"]
+importance = "major"
+sources = ["Judg 13:1", "Judg 13:2", "Judg 15:20", "Judg 16:31", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }]
+notes = "Judg 13:1: Israel was given to the Philistines for 40 years; Judg 13:2-5: son of Manoah of Zorah, of the Danites; Judg 15:20 and 16:31: he judged Israel 20 years and was buried between Zorah and Eshtaol. it-2 “Samson” gives no BCE year and does not state the 40 years."
+periods = [{ place = "zorah", when = { between = ["1167 BCE", "1117 BCE"] }, role = "judged", confidence = "low", notes = "20 years of judging (Judg 15:20, 16:31) within 40 years of Philistine rule (Judg 13:1); placed after Abdon by the order of the text only. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "manoah"
+name = { en = "Manoah", it = "Manoa" }
+sex = "male"
+region = "judah"
+refs = ["Judg 13:2-23"]
+importance = "minor"
+sources = ["Judg 13:2", "Judg 16:31", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }]
+notes = "Judg 13:2: of Zorah, of the family of the Danites; father of Samson, buried in the same tomb (Judg 16:31). No date."
+periods = [{ place = "zorah", when = { between = ["1167 BCE", "1117 BCE"] }, confidence = "low", notes = "Samson’s father, so in the same window; no year is given." }]
+
+[[people]]
+id = "delilah"
+name = { en = "Delilah", it = "Dalila" }
+sex = "female"
+region = "judah"
+refs = ["Judg 16:4-22"]
+importance = "minor"
+sources = ["Judg 16:4", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }]
+notes = "Judg 16:4: a woman of the Valley of Sorek whom Samson loved; the Philistine lords paid her to learn the secret of his strength (Judg 16:5). The verses do not say she was a Philistine."
+periods = [{ region = "judah", when = { between = ["1167 BCE", "1117 BCE"] }, confidence = "low", notes = "Contemporary of Samson; no year is given." }]
+
+[[people]]
+id = "eglon-king-of-moab"
+name = { en = "Eglon", it = "Eglon" }
+sex = "male"
+roles = ["ruler"]
+region = "transjordan"
+refs = ["Judg 3:12-30"]
+importance = "minor"
+sources = ["Judg 3:12-14", "Judg 3:21", { cite = "it-1 “Eglon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001264" }]
+notes = "Judg 3:12-14: king of Moab who, with Ammonites and Amalekites, subdued Israel for 18 years; killed by Ehud (Judg 3:21)."
+periods = [{ region = "transjordan", when = { between = ["1467 BCE", "1117 BCE"] }, role = "reigned", confidence = "low", notes = "Ruled Israel 18 years (Judg 3:14); no year is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "jabin-king-of-canaan"
+name = { en = "Jabin", it = "Iabin" }
+sex = "male"
+roles = ["ruler"]
+region = "galilee"
+refs = ["Judg 4:2-24"]
+importance = "minor"
+sources = ["Judg 4:2-3", { cite = "it-1 “Jabin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002272" }]
+notes = "Judg 4:2-3: king of Canaan, reigned in Hazor; oppressed Israel 20 years with 900 iron-scythed chariots. it-1 “Jabin” treats him as a later king than the Jabin of Josh 11 (possibly a descendant). He is not the Jabin of Joshua 11, who is outside this batch."
+periods = [{ place = "hazor", when = { between = ["1467 BCE", "1117 BCE"] }, role = "reigned", confidence = "low", notes = "Oppressed Israel 20 years (Judg 4:3); no year is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "sisera-canaanite-army-chief"
+name = { en = "Sisera", it = "Sisera" }
+sex = "male"
+relations = [{ person = "jabin-king-of-canaan", kind = "servant", label = { en = "chief of his army", it = "capo del suo esercito" } }]
+region = "galilee"
+refs = ["Judg 4:2-22", "Judg 5"]
+importance = "minor"
+sources = ["Judg 4:2", "Judg 4:17-21", { cite = "it-2 “Sisera”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004147" }]
+notes = "Judg 4:2: chief of Jabin’s army, living at Harosheth of the nations. Killed by Jael (Judg 4:21; it-2 “Sisera”). A second Sisera (ancestor of returned Nethinim) is unrelated."
+periods = [{ region = "galilee", when = { between = ["1467 BCE", "1117 BCE"] }, confidence = "low", notes = "Contemporary of Deborah and Barak; no year is given. Window is the whole period of the Judges as bounded here: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul (1117 BCE, it-1 “Chronology”). No source gives this judge a year." }]
+
+[[people]]
+id = "eli"
+name = { en = "Eli", it = "Eli" }
+sex = "male"
+roles = ["priest", "judge"]
+died = { year = "before 1137 BCE", confidence = "low", notes = "1 Sam 7:2: 20 years passed from the Ark’s coming to Kiriath-jearim (after Eli’s death) until Israel sought Jehovah, then Mizpah, then the request for a king (1 Sam 8); Saul’s rule begins 1117 BCE (it-1 “Chronology”). So Eli’s death lies more than 20 years before 1117; this is an inference from the order of the text." }
+region = "canaan"
+refs = ["1 Sam 1-4"]
+tags = ["high-priest"]
+sources = ["1 Sam 4:15-18", "1 Sam 1:3", { cite = "it-1 “Eli, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001290" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "1 Sam 4:15-18: aged 98 and judged Israel 40 years when he died on hearing the Ark was taken. 1 Sam 1:3: served at Shiloh with sons Hophni and Phinehas. it-1 “Eli” (I) says he was evidently of Ithamar’s line and gives no BCE year. The Ithamar link is not written as a tie."
+periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "judged", label = { en = "Judged Israel 40 years; high priest", it = "Giudicò Israele 40 anni; sommo sacerdote" }, confidence = "low", notes = "40 years of judging ended at his death (1 Sam 4:18); neither start nor end year is stated, only the bound before 1137 BCE explained under died." }]
+
+[[people]]
+id = "hophni"
+name = { en = "Hophni", it = "Ofni" }
+sex = "male"
+roles = ["priest"]
+died = { year = "before 1137 BCE", confidence = "low", notes = "Died the day the Ark was taken; same bound as Eli (see eli)." }
+parents = ["eli"]
+region = "canaan"
+refs = ["1 Sam 1:3", "1 Sam 2:12-17", "1 Sam 4:11"]
+importance = "minor"
+sources = ["1 Sam 1:3", "1 Sam 4:17"]
+notes = "1 Sam 1:3: priest at Shiloh with his brother Phinehas; both died when the Ark was captured (1 Sam 4:11,17). Date is that of the event ark-captured-eli-dies, which is bounded only as before 1137 BCE."
+periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "served", label = { en = "Priest at Shiloh", it = "Sacerdote a Silo" }, confidence = "low" }]
+
+[[people]]
+id = "phinehas-son-of-eli"
+name = { en = "Phinehas", it = "Fineas" }
+sex = "male"
+roles = ["priest"]
+died = { year = "before 1137 BCE", confidence = "low", notes = "Died the day the Ark was taken; same bound as Eli (see eli)." }
+parents = ["eli"]
+region = "canaan"
+refs = ["1 Sam 1:3", "1 Sam 4:11"]
+importance = "minor"
+sources = ["1 Sam 1:3", "1 Sam 4:17"]
+notes = "1 Sam 1:3: priest at Shiloh with Hophni; died when the Ark was taken (1 Sam 4:11,17). Not the son of Eleazar."
+periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "served", label = { en = "Priest at Shiloh", it = "Sacerdote a Silo" }, confidence = "low" }]
+
+[[people]]
+id = "elkanah-father-of-samuel"
+name = { en = "Elkanah", it = "Elcana" }
+sex = "male"
+spouses = ["hannah"]
+region = "canaan"
+refs = ["1 Sam 1:1-2:11"]
+importance = "minor"
+sources = ["1 Sam 1:1-3", "1 Sam 2:11", { cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }]
+notes = "1 Sam 1:1: an Ephraimite of Ramathaim-zophim in the mountainous region of Ephraim, with wives Hannah and Peninnah; went yearly to Shiloh (1 Sam 1:3). it-2 “Samuel” calls him a Levite of the Kohathite line; the two readings are given, not resolved. His home was at Ramah (1 Sam 2:11). No date."
+periods = [{ region = "canaan", when = { to = "before 1137 BCE" }, confidence = "low", notes = "Alive when Samuel was a child, in Eli’s time (1 Sam 1-2); no year is given." }]
+
+[[people]]
+id = "hannah"
+name = { en = "Hannah", it = "Anna" }
+sex = "female"
+spouses = ["elkanah-father-of-samuel"]
+region = "canaan"
+refs = ["1 Sam 1:1-2:21"]
+importance = "minor"
+sources = ["1 Sam 1:2", "1 Sam 1:20", { cite = "it-1 “Hannah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001861" }]
+notes = "1 Sam 1:2: Elkanah’s wife, who was childless; 1 Sam 1:20: gave birth to Samuel. it-1 “Hannah” gives no BCE year; she later had three sons and two daughters (not read in the verses cited)."
+periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, confidence = "low", notes = "Mother of Samuel, in Eli’s time; no year is given." }]
+
+[[people]]
+id = "elimelech"
+name = { en = "Elimelech", it = "Elimelec" }
+sex = "male"
+spouses = ["naomi"]
+region = "transjordan"
+refs = ["Ruth 1:1-3"]
+importance = "minor"
+sources = ["Ruth 1:1-3", { cite = "it-2 “Ruth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003776" }]
+notes = "Ruth 1:2: an Ephrathite of Bethlehem who went to Moab in a famine in the days of the judges with Naomi and sons Mahlon and Chilion; he died there (Ruth 1:3)."
+periods = [{ region = "transjordan", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "Window from “about the 14th century BCE”, stated in it-1 “Boaz” for Boaz’s time; Elimelech was a kinsman of Boaz. No year is given for the move." }]
+
+[[people]]
+id = "naomi"
+name = { en = "Naomi", it = "Naomi" }
+sex = "female"
+spouses = ["elimelech"]
+region = "judah"
+refs = ["Ruth 1-4"]
+sources = ["Ruth 1:2-4", "Ruth 4:13-17", { cite = "it-2 “Naomi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003178" }, { cite = "it-2 “Ruth, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003777" }]
+notes = "Ruth 1:2-4: wife of Elimelech, mother of Mahlon and Chilion; Ruth 4:16-17: cared for Obed. it-2 “Ruth, Book of” gives about 11 years for the whole account; no BCE year is stated for Naomi."
+periods = [{ place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "Window from “about the 14th century BCE” stated in it-1 “Boaz”; the account is not dated by year in any source opened." }]
+
+[[people]]
+id = "ruth"
+name = { en = "Ruth", it = "Rut" }
+sex = "female"
+spouses = ["boaz"]
+relations = [{ person = "naomi", kind = "relative", label = { en = "daughter-in-law of Naomi", it = "nuora di Naomi" } }]
+region = "judah"
+refs = ["Ruth 1-4", "Matt 1:5"]
+importance = "major"
+sources = ["Ruth 1:4", "Ruth 4:13", "Ruth 4:17", { cite = "it-2 “Ruth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003776" }]
+notes = "Ruth 1:4: a Moabite who married Mahlon; Ruth 4:13: wife of Boaz and mother of Obed. it-2 “Ruth” gives no BCE year; it-2 “Ruth, Book of” covers about 11 years."
+periods = [{ region = "transjordan", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "Moab, before the return to Bethlehem (Ruth 1); window as for Naomi." }, { place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "Bethlehem after the return; window as for Naomi." }]
+
+[[people]]
+id = "boaz"
+name = { en = "Boaz", it = "Boaz" }
+sex = "male"
+parents = ["salmon"]
+spouses = ["ruth"]
+region = "judah"
+refs = ["Ruth 2-4", "Matt 1:5"]
+importance = "major"
+sources = ["Ruth 4:13", "Ruth 4:21", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }]
+notes = "Ruth 4:21: son of Salmon (Salma), father of Obed; Ruth 4:9-10: bought Elimelech’s property and took Ruth as wife. it-1 “Boaz” (I) gives “about the 14th century BCE”, no year, and says Matt 1:5 names his mother as Rahab without discussing her."
+periods = [{ place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "“About the 14th century BCE” per it-1 “Boaz”; the century is imprecise and is drawn as the whole window." }]
+
+[[people]]
+id = "obed-son-of-boaz"
+name = { en = "Obed", it = "Obed" }
+sex = "male"
+parents = ["boaz", "ruth"]
+region = "judah"
+refs = ["Ruth 4:13-22"]
+importance = "minor"
+sources = ["Ruth 4:17", "Ruth 4:21-22"]
+notes = "Ruth 4:17: son of Ruth and Boaz, named by the neighbor women, father of Jesse and grandfather of David. No year is given."
+periods = [{ place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] }, confidence = "low", notes = "Born soon after the marriage; no year is given, window as for Boaz." }]
+
+[[people]]
+id = "hezron-son-of-perez"
+name = { en = "Hezron", it = "Ezron" }
+sex = "male"
+parents = ["perez"]
+region = "canaan"
+refs = ["Gen 46:12", "Ruth 4:18-19"]
+importance = "minor"
+sources = ["Gen 46:12", "Ruth 4:18-19"]
+notes = "Gen 46:12: listed among those who went to Egypt (1728 BCE); Ruth 4:18-19: father of Ram. No birth or death year is given."
+periods = [{ region = "egypt", when = { from = "1728 BCE" }, confidence = "low", notes = "Went to Egypt with Jacob’s household (Gen 46:12); no end is given." }]
+
+[[people]]
+id = "ram-son-of-hezron"
+name = { en = "Ram", it = "Ram" }
+sex = "male"
+parents = ["hezron-son-of-perez"]
+region = "egypt"
+refs = ["Ruth 4:19"]
+importance = "minor"
+sources = ["Ruth 4:19"]
+notes = "Ruth 4:19: father of Amminadab. Nothing else is told in the verses read; no dates."
+periods = [{ region = "egypt", when = { between = ["1728 BCE", "1513 BCE"] }, confidence = "low", notes = "Placed in the years of the stay in Egypt as a descendant of Perez, between Hezron and Amminadab (the father of Elisheba, who married Aaron); an inference from the line, not a statement." }]
+
+[[people]]
+id = "amminadab-father-of-elisheba"
+name = { en = "Amminadab", it = "Amminadab" }
+sex = "male"
+parents = ["ram-son-of-hezron"]
+region = "egypt"
+refs = ["Ex 6:23", "Ruth 4:19-20", "Num 1:7"]
+importance = "minor"
+sources = ["Ex 6:23", "Ruth 4:19-20"]
+notes = "Ex 6:23: father of Elisheba, Aaron’s wife, and of Nahshon; Ruth 4:19-20: son of Ram, father of Nahshon. Taken as one man in both passages: the same son Nahshon is named. No dates."
+periods = [{ region = "egypt", when = { to = "1513 BCE" }, confidence = "low", notes = "Alive at least until his daughter married Aaron (Ex 6:23); no dates." }]
+
+[[people]]
+id = "nahshon"
+name = { en = "Nahshon", it = "Naasson" }
+sex = "male"
+parents = ["amminadab-father-of-elisheba"]
+relations = [{ person = "elisheba", kind = "sibling" }]
+region = "sinai"
+refs = ["Ex 6:23", "Num 1:7", "Ruth 4:20"]
+importance = "minor"
+sources = ["Ex 6:23", "Num 1:7", "Ruth 4:20"]
+notes = "Ex 6:23: brother of Elisheba. Ruth 4:20: father of Salmon. Num 1:7: of Judah, son of Amminadab, at the census."
+periods = [{ region = "sinai", when = "1513-1474 BCE", confidence = "low", notes = "Adult at the time of the Exodus, as brother-in-law of Aaron; no dates are given for him." }]
+
+[[people]]
+id = "salmon"
+name = { en = "Salmon", it = "Salmon" }
+sex = "male"
+parents = ["nahshon"]
+region = "canaan"
+refs = ["Ruth 4:20-21"]
+importance = "minor"
+sources = ["Ruth 4:20-21", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }]
+notes = "Ruth 4:20-21: son of Nahshon, father of Boaz (the form Salma, it-1 “Boaz”). No dates."
+periods = [{ region = "canaan", when = { between = ["1473 BCE", "1301 BCE"] }, confidence = "low", notes = "Placed between Nahshon (adult at the Exodus) and Boaz (14th century BCE): an inference from the line, not a statement." }]

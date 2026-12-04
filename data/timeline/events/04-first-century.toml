@@ -1,81 +1,293 @@
 # Jesus' life and the first-century congregation.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-genesis-to-judges.toml.
+# The first seed entries were typed from general knowledge of the chronology in JW publications;
+# batch first-century-01 re-based their dates on Insight (opened pages cited in each entry) and added
+# the dated events around them. Entries of one year keep the order in which things happened.
+# See docs/timeline/research-log/first-century-01.md.
 
 [defaults]
 confidence = "medium"
 
 [[events]]
+id = "luke-announcement-to-zechariah"
+title = { en = "Gabriel announces John’s birth to Zechariah", it = "Gabriele annuncia a Zaccaria la nascita di Giovanni" }
+when = { year = "3 BCE", confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+place = "jerusalem"
+people = ["zechariah-father-of-john", "elizabeth"]
+refs = ["Luke 1:5-25"]
+notes = "The temple service of Zechariah’s priestly division; the chart “Main Events of Jesus’ Earthly Life” in Insight dates it to 3 BCE."
+
+[[events]]
+id = "luke-annunciation-to-mary"
+title = { en = "Gabriel announces Jesus’ birth to Mary", it = "Gabriele annuncia a Maria la nascita di Gesù" }
+when = { year = "c. 2 BCE", confidence = "medium", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }] }
+place = "nazareth"
+people = ["mary-mother-of-jesus"]
+refs = ["Luke 1:26-38"]
+notes = "The chart in Insight “Jesus Christ” says c. 2 BCE; Insight “Mary” says about the beginning of 2 BCE."
+
+[[events]]
+id = "birth-of-john-the-baptist"
+title = { en = "John the Baptizer born", it = "Nasce Giovanni Battista" }
+when = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+region = "judah"
+people = ["john-the-baptist", "zechariah-father-of-john", "elizabeth"]
+refs = ["Luke 1:57-80"]
+notes = "About six months before Jesus (Luke 1:36); Insight puts John’s birth in the spring of 2 BCE."
+
+[[events]]
 id = "jesus-born"
 title = { en = "Jesus born in Bethlehem", it = "Gesù nasce a Betlemme" }
-when = "2 BCE"
+when = { year = "2 BCE", label = { en = "Autumn, about 1 October", it = "Autunno, circa 1° ottobre" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }] }
 place = "bethlehem"
-people = ["jesus"]
+people = ["jesus", "mary-mother-of-jesus", "joseph-husband-of-mary"]
 refs = ["Luke 2:1-20", "Matt 2:1"]
+notes = "Month Ethanim (September-October) of 2 BCE."
+
+[[events]]
+id = "astrologers-visit-jesus"
+title = { en = "Astrologers visit Jesus", it = "La visita degli astrologi" }
+when = { between = ["1 BCE", "1 CE"], confidence = "low", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+region = "judah"
+people = ["jesus", "herod-the-great"]
+refs = ["Matt 2:1-12"]
+notes = "Insight gives no year: it places the astrologers, the flight to Egypt and the return in 1 BCE or 1 CE, after the birth and before Herod’s death."
+
+[[events]]
+id = "flight-to-egypt-and-herods-massacre"
+title = { en = "Flight to Egypt; Herod kills the boys", it = "La fuga in Egitto; Erode uccide i bambini" }
+when = { between = ["1 BCE", "1 CE"], confidence = "low", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+region = ["judah", "egypt"]
+people = ["jesus", "mary-mother-of-jesus", "joseph-husband-of-mary", "herod-the-great"]
+refs = ["Matt 2:13-23"]
+notes = "Same window as the astrologers’ visit (1 BCE or 1 CE); the return and the move to Nazareth came after Herod died."
+
+[[events]]
+id = "jesus-at-twelve-in-the-temple"
+title = { en = "Jesus at twelve in the temple", it = "Gesù a dodici anni nel tempio" }
+when = { year = "12 CE", confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “Mary”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002918" }] }
+place = "jerusalem"
+people = ["jesus", "mary-mother-of-jesus", "joseph-husband-of-mary"]
+refs = ["Luke 2:41-52"]
+notes = "Passover; Insight’s chart gives 12 CE."
+
+[[events]]
+id = "john-the-baptist-preaches"
+title = { en = "John the Baptizer begins preaching", it = "Giovanni Battista inizia a predicare" }
+when = { year = "29 CE", label = { en = "Spring", it = "Primavera" }, confidence = "high", sources = ["Luke 3:1-3", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }] }
+region = "judah"
+people = ["john-the-baptist"]
+refs = ["Luke 3:1-18", "Matt 3:1-12"]
+notes = "15th year of Tiberius (Luke 3:1); Insight places the start of John’s ministry in spring 29 CE."
 
 [[events]]
 id = "jesus-baptized"
 title = { en = "Jesus baptized", it = "Gesù viene battezzato" }
-when = "29 CE"
+when = { year = "29 CE", label = { en = "Autumn", it = "Autunno" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }] }
 region = "canaan"
-people = ["jesus"]
+people = ["jesus", "john-the-baptist"]
 refs = ["Matt 3:13-17", "Luke 3:1-3", "Luke 3:21-23"]
 tags = ["anchor"]
 notes = "15th year of Tiberius (Luke 3:1); at the Jordan."
 
 [[events]]
+id = "first-temple-cleansing"
+title = { en = "Jesus cleanses the temple at Passover", it = "Gesù purifica il tempio alla Pasqua" }
+when = { year = "30 CE", label = { en = "Passover", it = "Pasqua" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+place = "jerusalem"
+people = ["jesus"]
+refs = ["John 2:13-25"]
+
+[[events]]
 id = "jesus-ministry"
 title = { en = "Jesus’ earthly ministry", it = "Il ministero terreno di Gesù" }
-when = "29-33 CE"
+when = { from = "29 CE", to = "33 CE", confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
 region = ["galilee", "judah", "samaria"]
 people = ["jesus", "peter", "apostle-john", "matthew"]
 refs = ["Matt 4:17", "John 2:13"]
+notes = "Three and a half years, from the autumn of 29 CE to Nisan 33 CE (Insight, from Dan 9:24-27)."
+
+[[events]]
+id = "festival-of-booths-teaching"
+title = { en = "Jesus teaches at the Festival of Booths", it = "Gesù insegna alla Festa dei Tabernacoli" }
+when = { year = "32 CE", label = { en = "Festival of Booths", it = "Festa dei Tabernacoli" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+place = "jerusalem"
+people = ["jesus"]
+refs = ["John 7:11-52"]
+notes = "From the dated chart in Insight “Jesus Christ”, which also dates the Festival of Dedication (John 10:1-39) to 32 CE."
+
+[[events]]
+id = "last-passover-and-lords-evening-meal"
+title = { en = "Last Passover and the Lord’s Evening Meal", it = "L’ultima Pasqua e il pasto serale del Signore" }
+when = { year = "33 CE", label = { en = "Nisan 14", it = "14 nisan" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+place = "jerusalem"
+people = ["jesus", "judas-iscariot"]
+refs = ["Matt 26:17-30", "Luke 22:7-20"]
 
 [[events]]
 id = "jesus-death"
 title = { en = "Jesus’ death and resurrection", it = "Morte e risurrezione di Gesù" }
-when = "33 CE"
+when = { year = "33 CE", label = { en = "Nisan 14 (death); Nisan 16 (resurrection)", it = "14 nisan (morte); 16 nisan (risurrezione)" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
 region = "judah"
-people = ["jesus"]
+people = ["jesus", "pontius-pilate"]
 refs = ["Matt 27-28", "John 19-20"]
 tags = ["anchor"]
+notes = "Friday, Nisan 14, about 3 p.m. (Insight “Jesus Christ”, the section on the time of his death); the chart puts the resurrection on Nisan 16."
+
+[[events]]
+id = "jesus-ascends"
+title = { en = "Jesus ascends to heaven", it = "L’ascensione di Gesù" }
+when = { year = "33 CE", label = { en = "Iyyar 25", it = "25 iyyar" }, confidence = "medium", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }] }
+place = "mount-of-olives"
+people = ["jesus"]
+refs = ["Acts 1:9-12", "Luke 24:50-53"]
+notes = "The chart gives Iyyar 25, the 40th day after the resurrection, without a year; 33 CE follows from the resurrection year, and Insight “Apostle” dates Pentecost to 33 CE."
+
+[[events]]
+id = "matthias-chosen"
+title = { en = "Matthias chosen to replace Judas", it = "Mattia scelto al posto di Giuda" }
+when = { year = "33 CE", confidence = "high", sources = ["Acts 1:15-26", { cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }] }
+place = "jerusalem"
+people = ["matthias", "peter", "judas-iscariot"]
+refs = ["Acts 1:15-26"]
+notes = "Between the ascension and Pentecost 33; Insight gives no exact date."
 
 [[events]]
 id = "pentecost-33"
 title = { en = "Holy spirit poured out at Pentecost", it = "Spirito santo versato alla Pentecoste" }
-when = "33 CE"
+when = { year = "33 CE", label = { en = "Sivan 6", it = "6 sivan" }, confidence = "high", sources = [{ cite = "it-2 “Pentecost”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003431" }] }
 place = "jerusalem"
 people = ["peter"]
 refs = ["Acts 2:1-41"]
 
 [[events]]
+id = "saul-conversion"
+title = { en = "Saul’s conversion on the road to Damascus", it = "La conversione di Saulo sulla via di Damasco" }
+when = { year = "c. 34 CE", confidence = "medium", sources = [{ cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }] }
+region = "aram"
+people = ["paul"]
+refs = ["Acts 9:1-19", "Acts 22:6-16", "Acts 26:12-18"]
+notes = "Insight “Apostle”: converted probably about 34 CE. Insight “Paul” gives no date for it and dates his first visit to Jerusalem afterwards to c. 36 CE."
+
+[[events]]
 id = "cornelius-baptized"
 title = { en = "Cornelius, first uncircumcised Gentile convert", it = "Cornelio, primo gentile incirconciso convertito" }
-when = "36 CE"
-region = "canaan"
+when = { year = "36 CE", label = { en = "Autumn", it = "Autunno" }, confidence = "high", sources = [{ cite = "it-1 “Cornelius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001041" }] }
+place = "caesarea"
 people = ["peter"]
 refs = ["Acts 10"]
+notes = "Insight “Cornelius”: the angel appeared in the fall of 36 CE; he was an army officer at Caesarea. The earlier entry had region canaan; the place is now Caesarea."
+
+[[events]]
+id = "herod-agrippa-kills-james-peter-freed"
+title = { en = "Herod kills James; Peter freed; Herod dies", it = "Erode uccide Giacomo; Pietro liberato; Erode muore" }
+when = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-23", { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+place = "jerusalem"
+people = ["herod-agrippa-i", "james-son-of-zebedee", "peter"]
+refs = ["Acts 12:1-23"]
+notes = "Insight “Herod” has Agrippa I dying in 44 CE; Insight “James” says James was executed evidently in 44; Insight “Chronology” says about 44. The death took place at Caesarea (Acts 12:19-23), after the events in Jerusalem."
+
+[[events]]
+id = "antioch-congregation-and-famine-relief"
+title = { en = "Famine relief sent from Antioch to Judea", it = "Aiuti per la carestia da Antiochia alla Giudea" }
+when = { year = "c. 46 CE", confidence = "medium", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+place = "antioch-syria"
+people = ["paul", "barnabas"]
+refs = ["Acts 11:19-30", "Acts 12:25"]
+notes = "Insight “Paul”: relief visit to Jerusalem with Barnabas c. 46 CE; Insight “Chronology”: famine foretold by Agabus about 46 CE."
 
 [[events]]
 id = "paul-missionary-tours"
 title = { en = "Paul's missionary tours", it = "I viaggi missionari di Paolo" }
-when = "c. 47-c. 56 CE"
+when = { from = "c. 47 CE", to = "c. 56 CE", confidence = "high", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }] }
 region = ["asia-minor", "greece", "aram"]
 people = ["paul", "luke"]
 refs = ["Acts 13-21"]
+notes = "The three tours of Insight “Paul”: c. 47-48, c. 49-52, c. 52-56 CE; the journeys are in journeys/paul.toml."
+
+[[events]]
+id = "jerusalem-council"
+title = { en = "The Jerusalem meeting on circumcision", it = "L’assemblea di Gerusalemme sulla circoncisione" }
+when = { year = "c. 49 CE", confidence = "medium", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Barnabas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000566" }] }
+place = "jerusalem"
+people = ["paul", "barnabas", "titus", "peter", "james-brother-of-jesus", "silas"]
+refs = ["Acts 15:1-35", "Gal 2:1-10"]
+notes = "Insight “Paul” dates the circumcision dispute at Antioch to c. 49 CE; Insight “Barnabas” says about 49 CE they took it to the governing body."
+
+[[events]]
+id = "paul-in-corinth"
+title = { en = "Paul in Corinth for 18 months", it = "Paolo a Corinto per 18 mesi" }
+when = { from = "50 CE", to = "52 CE", label = { en = "Autumn 50 to spring 52", it = "Da autunno 50 a primavera 52" }, confidence = "high", sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }] }
+place = "corinth"
+people = ["paul", "aquila", "priscilla", "silas", "timothy", "gallio"]
+refs = ["Acts 18:1-17"]
+notes = "Insight “Chronology”: autumn 50 to spring 52 CE; Insight “Gallio”: his term about summer 51 to summer 52 CE (some scholars 52-53)."
+
+[[events]]
+id = "paul-arrested-in-temple"
+title = { en = "Paul arrested in the temple", it = "Paolo arrestato nel tempio" }
+when = { year = "c. 56 CE", confidence = "medium", sources = ["Acts 21:27-36", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }] }
+place = "jerusalem"
+people = ["paul"]
+refs = ["Acts 21:27-36"]
+notes = "Derived: the third tour ends c. 56 CE (Insight “Paul”); Insight “Felix” says Felix held Paul two years, about 56 CE; Festus most likely took over in 58 CE. Insight gives no year for the arrest itself."
+
+[[events]]
+id = "paul-before-felix"
+title = { en = "Paul held at Caesarea under Felix", it = "Paolo detenuto a Cesarea sotto Felice" }
+when = { from = "c. 56 CE", to = "c. 58 CE", confidence = "medium", sources = ["Acts 24:27", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }, { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }] }
+place = "caesarea"
+people = ["paul", "felix"]
+refs = ["Acts 23:23-24:27"]
+notes = "Two years under Felix (Acts 24:27); Insight “Luke” c. 56-58 CE."
+
+[[events]]
+id = "paul-before-festus-and-agrippa"
+title = { en = "Paul before Festus and Agrippa; appeal to Caesar", it = "Paolo davanti a Festo e Agrippa; appello a Cesare" }
+when = { year = "c. 58 CE", confidence = "medium", sources = ["Acts 25:1-26:32", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }, { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }] }
+place = "caesarea"
+people = ["paul", "porcius-festus", "agrippa-ii"]
+refs = ["Acts 25:1-26:32"]
+notes = "Festus’ accession is most likely 58 CE (Insight “Festus”); Insight “Paul” has him sent to Rome c. 58 CE."
+
+[[events]]
+id = "paul-voyage-and-shipwreck"
+title = { en = "Voyage to Rome; shipwreck on Malta", it = "Il viaggio verso Roma; naufragio a Malta" }
+when = { from = "c. 58 CE", to = "c. 59 CE", confidence = "medium", sources = ["Acts 27:1-28:16", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+place = "malta"
+people = ["paul", "luke"]
+refs = ["Acts 27:1-28:16"]
+notes = "Insight “Paul”: sent to Rome c. 58 CE; arrival and two years there c. 59-61 CE. The wreck and a three-month stay (Acts 28:11) fall in this window; the year of the wreck itself is not stated."
+
+[[events]]
+id = "paul-in-rome"
+title = { en = "Paul in Rome, two years under guard", it = "Paolo a Roma, due anni sotto sorveglianza" }
+when = { from = "c. 59 CE", to = "c. 61 CE", confidence = "high", sources = ["Acts 28:30-31", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+place = "rome"
+people = ["paul", "luke", "mark", "timothy"]
+refs = ["Acts 28:11-31"]
+
+[[events]]
+id = "paul-final-imprisonment"
+title = { en = "Paul’s final imprisonment in Rome", it = "L’ultima prigionia di Paolo a Roma" }
+when = { year = "c. 65 CE", confidence = "low", sources = ["2 Tim 4:6-8", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+place = "rome"
+people = ["paul", "luke", "mark"]
+refs = ["2 Tim 4:6-18"]
+notes = "Insight “Paul”: imprisoned again c. 65 CE and likely martyred shortly after; Insight “Chronology” puts his second imprisonment and execution shortly after the July 64 CE fire."
 
 [[events]]
 id = "jerusalem-destroyed-70"
 title = { en = "Rome destroys Jerusalem", it = "Roma distrugge Gerusalemme" }
-when = "70 CE"
+when = { year = "70 CE", label = { en = "Siege 3 April to 30 August", it = "Assedio dal 3 aprile al 30 agosto" }, confidence = "high", sources = [{ cite = "it-2 “Jerusalem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002436" }] }
 place = "jerusalem"
 refs = ["Luke 19:41-44", "Luke 21:20-24"]
 tags = ["anchor"]
+notes = "Insight “Jerusalem”: Titus returned in 70 CE; the siege lasted about four months and 25 days, 3 April to 30 August; the temple was burned. A 66 CE withdrawal of Cestius Gallus came earlier."
 
 [[events]]
 id = "john-on-patmos"
 title = { en = "John receives the Revelation on Patmos", it = "Giovanni riceve la Rivelazione a Patmos" }
-when = "c. 96 CE"
+when = { year = "c. 96 CE", confidence = "medium", sources = [{ cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }] }
 place = "patmos"
 people = ["apostle-john"]
 refs = ["Rev 1:9"]

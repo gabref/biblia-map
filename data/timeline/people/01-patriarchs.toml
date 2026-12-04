@@ -1,7 +1,9 @@
-# From Adam to Joseph.
-# Seed entries: dates follow the chronology used in JW publications, typed from general
-# knowledge and NOT yet checked line by line against Insight ("Chronology") — hence
-# `confidence = "medium"` by default. Raise to `high` (and add `sources`) once checked.
+# From Adam to Joseph, and the people around them in Genesis.
+# Dates follow the chronology of the publications of Jehovah's Witnesses. Anchors opened and read:
+# Insight "Chronology" (it-1), and the Insight articles on Abraham, Isaac, Jacob, Esau, Ishmael,
+# Noah, Shem, Peleg and Melchizedek. A year the article states is `high` with its source; a year
+# counted from ages in Genesis is `medium` with the sum in `notes`; a window or a placement
+# inferred from the order of the text is `low`. Everything is review = pending (the default).
 # Schema: docs/timeline/data-model.md#people
 
 [defaults]
@@ -10,43 +12,315 @@ confidence = "medium"
 [[people]]
 id = "adam"
 name = { en = "Adam", it = "Adamo" }
-born = "4026 BCE"  # created
-died = "3096 BCE"  # 930 years (Gen 5:5)
+sex = "male"
+born = { year = "4026 BCE", label = { en = "Created", it = "Creato" }, confidence = "high", sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "3096 BCE", confidence = "medium", sources = "Gen 5:5" }
+spouses = ["eve"]
 refs = ["Gen 2:7-5:5"]
 tags = ["first-man"]
-notes = "Eden's location is unknown, so no region period is given."
+importance = "major"
+notes = "Created in 4026 BCE (it-1 “Chronology”, table of key dates). Gen 5:5: all his days were 930 years; 4026 − 930 = 3096 BCE. Eden’s location is unknown, so no region period is given."
+
+[[people.passages]]
+refs = ["Luke 3:38"]
+mode = "recalls"
+label = { en = "In the line of descent to Jesus", it = "Nella linea di discendenza di Gesù" }
+
+[[people]]
+id = "eve"
+name = { en = "Eve", it = "Eva" }
+sex = "female"
+born = { year = "c. 4026 BCE", confidence = "low", sources = "Gen 2:21-22" }
+spouses = ["adam"]
+refs = ["Gen 2:21-22", "Gen 3:20", "Gen 4:1", "Gen 4:25"]
+importance = "minor"
+notes = "The text gives no date for Eve: she was made after Adam (Gen 2:21-22). The year of Adam’s creation is used here only to place her on the axis; the exact interval is not stated. No death is recorded."
+
+[[people]]
+id = "cain"
+name = { en = "Cain", it = "Caino" }
+sex = "male"
+born = { year = "after 4026 BCE", confidence = "medium", sources = "Gen 4:1" }
+parents = ["adam", "eve"]
+refs = ["Gen 4:1-2", "Gen 4:8"]
+importance = "minor"
+notes = "Born after Adam’s creation (Gen 4:1); no year is stated. No later dates are given for his life."
+
+[[people]]
+id = "abel"
+name = { en = "Abel", it = "Abele" }
+sex = "male"
+born = { year = "after 4026 BCE", confidence = "medium", sources = "Gen 4:2" }
+died = { year = "before 3896 BCE", confidence = "medium", sources = ["Gen 4:8", "Gen 4:25", "Gen 5:3"] }
+parents = ["adam", "eve"]
+refs = ["Gen 4:2", "Gen 4:8"]
+importance = "minor"
+notes = "Killed by Cain (Gen 4:8). Seth was born afterwards as “another offspring in place of Abel” (Gen 4:25), and Adam was 130 when Seth was born (Gen 5:3; 4026 − 130 = 3896 BCE), so Abel died before 3896 BCE."
+
+[[people.passages]]
+refs = ["Heb 11:4"]
+mode = "recalls"
+
+[[people]]
+id = "seth"
+name = { en = "Seth", it = "Set" }
+sex = "male"
+born = { year = "3896 BCE", confidence = "medium", sources = ["Gen 5:3", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2984 BCE", confidence = "medium", sources = "Gen 5:6-8" }
+parents = ["adam", "eve"]
+refs = ["Gen 5:3-8"]
+notes = "Gen 5:3: Adam was 130 when Seth was born; 4026 − 130 = 3896 BCE. Gen 5:6-8: all his days were 912 years; 3896 − 912 = 2984 BCE."
+
+[[people]]
+id = "enosh"
+name = { en = "Enosh", it = "Enos" }
+sex = "male"
+born = { year = "3791 BCE", confidence = "medium", sources = ["Gen 5:6", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2886 BCE", confidence = "medium", sources = "Gen 5:9-11" }
+parents = ["seth"]
+refs = ["Gen 5:6-11"]
+notes = "Gen 5:6: Seth was 105 when Enosh was born; 3896 − 105 = 3791 BCE. Gen 5:9-11: all his days were 905 years; 3791 − 905 = 2886 BCE."
+
+[[people]]
+id = "kenan"
+name = { en = "Kenan", it = "Chenan" }
+sex = "male"
+born = { year = "3701 BCE", confidence = "medium", sources = ["Gen 5:9", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2791 BCE", confidence = "medium", sources = "Gen 5:12-14" }
+parents = ["enosh"]
+refs = ["Gen 5:9-14"]
+notes = "Gen 5:9: Enosh was 90 when Kenan was born; 3791 − 90 = 3701 BCE. Gen 5:12-14: all his days were 910 years; 3701 − 910 = 2791 BCE. Luke 3:37 spells the name Cainan."
+
+[[people]]
+id = "mahalalel"
+name = { en = "Mahalalel", it = "Maalalel" }
+sex = "male"
+born = { year = "3631 BCE", confidence = "medium", sources = ["Gen 5:12", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2736 BCE", confidence = "medium", sources = "Gen 5:15-17" }
+parents = ["kenan"]
+refs = ["Gen 5:12-17"]
+notes = "Gen 5:12: Kenan was 70 when Mahalalel was born; 3701 − 70 = 3631 BCE. Gen 5:15-17: all his days were 895 years; 3631 − 895 = 2736 BCE."
+
+[[people]]
+id = "jared"
+name = { en = "Jared", it = "Iared" }
+sex = "male"
+born = { year = "3566 BCE", confidence = "medium", sources = ["Gen 5:15", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2604 BCE", confidence = "medium", sources = "Gen 5:18-20" }
+parents = ["mahalalel"]
+refs = ["Gen 5:15-20"]
+notes = "Gen 5:15: Mahalalel was 65 when Jared was born; 3631 − 65 = 3566 BCE. Gen 5:18-20: all his days were 962 years; 3566 − 962 = 2604 BCE."
+
+[[people]]
+id = "enoch-son-of-jared"
+name = { en = "Enoch", it = "Enoc" }
+sex = "male"
+born = { year = "3404 BCE", confidence = "medium", sources = ["Gen 5:18", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "3039 BCE", confidence = "medium", sources = "Gen 5:21-24" }
+parents = ["jared"]
+refs = ["Gen 5:18-24"]
+notes = "Gen 5:18: Jared was 162 when Enoch was born; 3566 − 162 = 3404 BCE. Gen 5:23-24: his life on earth was 365 years, then God took him (no death is recorded); 3404 − 365 = 3039 BCE."
+
+[[people.passages]]
+refs = ["Heb 11:5"]
+mode = "recalls"
+label = { en = "Transferred so as not to see death", it = "Trasferito per non vedere la morte" }
+
+[[people]]
+id = "methuselah"
+name = { en = "Methuselah", it = "Matusalemme" }
+sex = "male"
+born = { year = "3339 BCE", confidence = "medium", sources = ["Gen 5:21", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2370 BCE", confidence = "medium", sources = "Gen 5:25-27" }
+parents = ["enoch-son-of-jared"]
+refs = ["Gen 5:21-27"]
+notes = "Gen 5:21: Enoch was 65 when Methuselah was born; 3404 − 65 = 3339 BCE. Gen 5:25-27: all his days were 969 years; 3339 − 969 = 2370 BCE. On this count he died in the year the Flood began."
+
+[[people]]
+id = "lamech-father-of-noah"
+name = { en = "Lamech", it = "Lamec" }
+sex = "male"
+born = { year = "3152 BCE", confidence = "medium", sources = ["Gen 5:25", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2375 BCE", confidence = "medium", sources = "Gen 5:28-31" }
+parents = ["methuselah"]
+refs = ["Gen 5:25-31"]
+notes = "Gen 5:25: Methuselah was 187 when Lamech was born; 3339 − 187 = 3152 BCE. Gen 5:28-31: all his days were 777 years; 3152 − 777 = 2375 BCE."
 
 [[people]]
 id = "noah"
 name = { en = "Noah", it = "Noè" }
-born = "2970 BCE"
-died = "2020 BCE"  # 950 years (Gen 9:29)
+sex = "male"
+roles = ["patriarch"]
+born = { year = "2970 BCE", confidence = "high", sources = [{ cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2020 BCE", confidence = "medium", sources = "Gen 9:28-29" }
+parents = ["lamech-father-of-noah"]
 refs = ["Gen 5:28-9:29"]
 tags = ["patriarch"]
+importance = "major"
+notes = "Born 2970 BCE (it-2 “Noah”; 3152 − 182 = 2970, Gen 5:28 with it-1 “Chronology”). Gen 9:28-29: he lived 350 years after the Flood (began 2370 BCE, Gen 7:6, 7:11: Noah 600), total 950; 2370 − 350 = 2020 BCE, about two years before Abraham’s birth, as it-2 “Noah” says."
+
+[[people.passages]]
+refs = ["Heb 11:7"]
+mode = "recalls"
+label = { en = "Built the ark by faith", it = "Costruì l’arca per fede" }
+
+[[people]]
+id = "shem"
+name = { en = "Shem", it = "Sem" }
+sex = "male"
+born = { year = "2468 BCE", confidence = "high", sources = [{ cite = "it-2 “Shem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003997" }, "Gen 11:10"] }
+died = { year = "1868 BCE", confidence = "medium", sources = "Gen 11:10-11" }
+parents = ["noah"]
+refs = ["Gen 5:32", "Gen 10:21-22", "Gen 11:10-11"]
+importance = "normal"
+notes = "Gen 11:10: Shem was 100 when Arpachshad was born two years after the Flood (2370 − 2 = 2368 BCE), so he was born 2368 + 100 = 2468 BCE (stated in it-2 “Shem”, born when Noah was 502). Gen 11:10-11: 100 + 500 = 600 years; 2468 − 600 = 1868 BCE."
+
+[[people]]
+id = "japheth"
+name = { en = "Japheth", it = "Iafet" }
+sex = "male"
+born = { year = "2470 BCE", confidence = "medium", sources = [{ cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }, "Gen 5:32", "Gen 10:21"] }
+parents = ["noah"]
+refs = ["Gen 5:32", "Gen 10:21"]
+importance = "minor"
+notes = "Gen 5:32: Noah was 500 when his sons began to be born; Gen 10:21 calls Japheth the oldest (“Japheth the oldest”). it-2 “Noah” dates Noah’s first son (probably Japheth) to 2470 BCE: 2970 − 500 = 2470."
+
+[[people]]
+id = "ham"
+name = { en = "Ham", it = "Cam" }
+sex = "male"
+born = { between = ["2470 BCE", "2370 BCE"], confidence = "low" }
+parents = ["noah"]
+refs = ["Gen 5:32", "Gen 9:18"]
+importance = "minor"
+notes = "Not before Noah’s 500th year (2470 BCE, Gen 5:32) and already grown and married when the Flood began (2370 BCE, Gen 6:18, 7:6-7). No more precise date is stated; it-2 “Shem” treats Ham as the youngest."
+
+[[people]]
+id = "canaan-son-of-ham"
+name = { en = "Canaan", it = "Canaan" }
+sex = "male"
+born = { year = "after 2369 BCE", confidence = "medium", sources = ["Gen 9:18", "Gen 10:1"] }
+parents = ["ham"]
+refs = ["Gen 9:18", "Gen 10:6", "Gen 10:15"]
+importance = "minor"
+notes = "Only Noah, his wife, his three sons and their wives left the ark (Gen 8:16); Gen 10:1 says sons were born to Noah’s sons after the Flood (the Flood ended in 2369 BCE, it-1 “Chronology”). No year is given."
+
+[[people]]
+id = "arpachshad"
+name = { en = "Arpachshad", it = "Arpacsad" }
+sex = "male"
+born = { year = "2368 BCE", confidence = "high", sources = [{ cite = "it-2 “Shem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003997" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "1930 BCE", confidence = "medium", sources = "Gen 11:12-13" }
+parents = ["shem"]
+refs = ["Gen 11:10-13"]
+notes = "Gen 11:10: Shem was 100 when Arpachshad was born (two years after the Flood: 2370 − 2 = 2368 BCE). Gen 11:12-13: all his days were 438 years; 2368 − 438 = 1930 BCE. it-2 “Shem” and it-1 “Chronology” both give 2368 BCE."
+
+[[people]]
+id = "shelah-son-of-arpachshad"
+name = { en = "Shelah", it = "Sela" }
+sex = "male"
+born = { year = "2333 BCE", confidence = "medium", sources = ["Gen 11:12", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "1900 BCE", confidence = "medium", sources = "Gen 11:14-15" }
+parents = ["arpachshad"]
+refs = ["Gen 11:12-15"]
+notes = "Gen 11:12: Arpachshad was 35 when Shelah was born; 2368 − 35 = 2333 BCE. Gen 11:14-15: all his days were 433 years; 2333 − 433 = 1900 BCE."
+
+[[people]]
+id = "eber-father-of-peleg"
+name = { en = "Eber", it = "Eber" }
+sex = "male"
+born = { year = "2303 BCE", confidence = "medium", sources = ["Gen 11:14", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "1839 BCE", confidence = "medium", sources = "Gen 11:16-17" }
+parents = ["shelah-son-of-arpachshad"]
+refs = ["Gen 11:14-17"]
+notes = "Gen 11:14: Shelah was 30 when Eber was born; 2333 − 30 = 2303 BCE. Gen 11:16-17: all his days were 464 years; 2303 − 464 = 1839 BCE."
+
+[[people]]
+id = "peleg"
+name = { en = "Peleg", it = "Peleg" }
+sex = "male"
+born = { year = "2269 BCE", confidence = "high", sources = [{ cite = "it-2 “Peleg”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003421" }, "Gen 11:16"] }
+died = { year = "2030 BCE", confidence = "high", sources = [{ cite = "it-2 “Peleg”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003421" }, "Gen 11:18-19"] }
+parents = ["eber-father-of-peleg"]
+refs = ["Gen 11:16-19"]
+notes = "Gen 11:16: Eber was 34 when Peleg was born; 2303 − 34 = 2269 BCE. Gen 11:18-19: all his days were 239 years; 2269 − 239 = 2030 BCE. it-2 “Peleg” gives 2269 to 2030 BCE. “In his lifetime the earth was divided” (Gen 10:25)."
+
+[[people]]
+id = "reu"
+name = { en = "Reu", it = "Reu" }
+sex = "male"
+born = { year = "2239 BCE", confidence = "medium", sources = ["Gen 11:18", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2000 BCE", confidence = "medium", sources = "Gen 11:20-21" }
+parents = ["peleg"]
+refs = ["Gen 11:18-21"]
+notes = "Gen 11:18: Peleg was 30 when Reu was born; 2269 − 30 = 2239 BCE. Gen 11:20-21: all his days were 239 years; 2239 − 239 = 2000 BCE."
+
+[[people]]
+id = "serug"
+name = { en = "Serug", it = "Serug" }
+sex = "male"
+born = { year = "2207 BCE", confidence = "medium", sources = ["Gen 11:20", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "1977 BCE", confidence = "medium", sources = "Gen 11:22-23" }
+parents = ["reu"]
+refs = ["Gen 11:20-23"]
+notes = "Gen 11:20: Reu was 32 when Serug was born; 2239 − 32 = 2207 BCE. Gen 11:22-23: all his days were 230 years; 2207 − 230 = 1977 BCE."
+
+[[people]]
+id = "nahor-son-of-serug"
+name = { en = "Nahor", it = "Nahor" }
+sex = "male"
+born = { year = "2177 BCE", confidence = "medium", sources = ["Gen 11:22", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "2029 BCE", confidence = "medium", sources = "Gen 11:24-25" }
+parents = ["serug"]
+refs = ["Gen 11:22-25"]
+notes = "Gen 11:22: Serug was 30 when Nahor was born; 2207 − 30 = 2177 BCE. Gen 11:24-25: all his days were 148 years; 2177 − 148 = 2029 BCE."
+
+[[people]]
+id = "terah"
+name = { en = "Terah", it = "Tera" }
+sex = "male"
+born = { year = "2148 BCE", confidence = "medium", sources = ["Gen 11:24", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+died = { year = "1943 BCE", confidence = "medium", sources = ["Gen 11:32", "Gen 12:4", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }] }
+parents = ["nahor-son-of-serug"]
+refs = ["Gen 11:24-32"]
+notes = "Gen 11:24: Nahor was 29 when Terah was born; 2177 − 29 = 2148 BCE. Gen 11:32: all his days were 205 years; 2148 − 205 = 1943 BCE. Abraham left Haran at 75 after Terah’s death (Gen 12:4; Acts 7:4), 1943 BCE, so Abraham was born 2018 BCE, when Terah was 130; the 70 of Gen 11:26 is Terah’s age when he began to father sons."
+
+[[people.periods]]
+place = "haran"
+when = "1943 BCE"
+label = { en = "Dies at Haran", it = "Muore ad Haran" }
+confidence = "medium"
+sources = "Gen 11:31-32"
 
 [[people]]
 id = "abraham"
 name = { en = "Abraham", it = "Abraamo" }
 aliases = ["Abram", "Abramo"]
-born = "2018 BCE"
-died = "1843 BCE"  # 175 years (Gen 25:7)
-spouses = ["sarah"]
+sex = "male"
+roles = ["patriarch"]
+born = { year = "2018 BCE", confidence = "high", sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }] }
+died = { year = "1843 BCE", confidence = "high", sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 25:7"] }
+parents = ["terah"]
+spouses = ["sarah", "hagar", "keturah"]
 region = "canaan"
 refs = ["Gen 11:26-25:10", "Acts 7:2-4"]
 tags = ["patriarch"]
+importance = "major"
+notes = "Born 2018 BCE and died 1843 BCE at 175 (it-1 “Abraham”; Gen 25:7). He was 75 when he left Haran in 1943 BCE (Gen 12:4): 1943 + 75 = 2018. Wives: Sarah, Hagar (given to him as a wife, Gen 16:3) and Keturah (Gen 25:1)."
 
 [[people.periods]]
-region = "babylonia"
 place = "ur"
+region = "babylonia"
 when = { from = "2018 BCE", to = "before 1943 BCE" }
 label = { en = "Ur of the Chaldeans", it = "Ur dei caldei" }
 
 [[people.periods]]
-region = "aram"
 place = "haran"
+region = "aram"
 when = { to = "1943 BCE" }
 label = { en = "Haran", it = "Haran" }
-confidence = "low"  # start of the stay in Haran is not dated
+confidence = "low"
+notes = "start of the stay in Haran is not dated"
 
 [[people.periods]]
 region = "canaan"
@@ -58,44 +332,76 @@ when = "c. 1943 BCE"
 label = { en = "Sojourn in Egypt during a famine", it = "Soggiorno in Egitto durante una carestia" }
 confidence = "low"
 
+[[people.passages]]
+refs = ["Heb 11:8"]
+mode = "recalls"
+
+[[people.passages]]
+refs = ["Gal 3:16-17"]
+mode = "recalls"
+label = { en = "The covenant 430 years before the Law", it = "Il patto 430 anni prima della Legge" }
+
 [[people]]
 id = "sarah"
 name = { en = "Sarah", it = "Sara" }
 aliases = ["Sarai"]
-born = "2008 BCE"  # ten years younger than Abraham (Gen 17:17)
-died = "1881 BCE"  # 127 years (Gen 23:1)
+sex = "female"
+born = { year = "2008 BCE", confidence = "medium", sources = ["Gen 17:17", "Gen 21:5"] }
+died = { year = "1881 BCE", confidence = "high", sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 23:1"] }
 spouses = ["abraham"]
 region = "canaan"
 refs = ["Gen 11:29-23:20"]
+notes = "Gen 17:17, 21:5: Sarah was 90 when Isaac was born (1918 BCE): 1918 + 90 = 2008 BCE. Gen 23:1: she lived 127 years: 2008 − 127 = 1881 BCE, the year it-1 “Abraham” gives for her death."
+
+[[people.passages]]
+refs = ["Heb 11:11"]
+mode = "recalls"
 
 [[people]]
 id = "isaac"
 name = { en = "Isaac", it = "Isacco" }
-born = "1918 BCE"
-died = "1738 BCE"  # 180 years (Gen 35:28)
+sex = "male"
+roles = ["patriarch"]
+born = { year = "1918 BCE", confidence = "high", sources = [{ cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }, { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }] }
+died = { year = "1738 BCE", confidence = "high", sources = [{ cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }, "Gen 35:28"] }
 parents = ["abraham", "sarah"]
+spouses = ["rebekah"]
 region = "canaan"
 refs = ["Gen 21:1-35:29"]
 tags = ["patriarch"]
+notes = "Born when Abraham was 100 (Gen 21:5): 2018 − 100 = 1918 BCE. Died at 180 (Gen 35:28): 1918 − 180 = 1738 BCE."
+
+[[people.periods]]
+region = "canaan"
+when = "1918-1738 BCE"
+
+[[people.passages]]
+refs = ["Heb 11:20"]
+mode = "recalls"
 
 [[people]]
 id = "jacob"
 name = { en = "Jacob", it = "Giacobbe" }
 aliases = ["Israel", "Israele"]
-born = "1858 BCE"
-died = "1711 BCE"  # 147 years (Gen 47:28)
-parents = ["isaac"]
+sex = "male"
+roles = ["patriarch"]
+born = { year = "1858 BCE", confidence = "high", sources = [{ cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }, "Gen 25:26"] }
+died = { year = "1711 BCE", confidence = "high", sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 47:28"] }
+parents = ["isaac", "rebekah"]
+spouses = ["leah", "rachel", "bilhah", "zilpah"]
 region = "canaan"
 refs = ["Gen 25:19-50:14"]
 tags = ["patriarch"]
+importance = "major"
+notes = "Twin born when Isaac was 60 (Gen 25:26): 1918 − 60 = 1858 BCE. Died at 147 (Gen 47:28): 1858 − 147 = 1711 BCE, 17 years after the move to Egypt in 1728."
 
 [[people.periods]]
 region = "canaan"
 when = "1858-1781 BCE"
 
 [[people.periods]]
-region = "aram"
 place = "haran"
+region = "aram"
 when = "1781-1761 BCE"
 label = { en = "Paddan-aram (Haran)", it = "Paddan-Aram (Haran)" }
 
@@ -107,15 +413,24 @@ when = "1761-1728 BCE"
 region = "egypt"
 when = "1728-1711 BCE"
 
+[[people.passages]]
+refs = ["Heb 11:21"]
+mode = "recalls"
+
 [[people]]
 id = "joseph"
 name = { en = "Joseph (son of Jacob)", it = "Giuseppe (figlio di Giacobbe)" }
-born = "1767 BCE"
-died = "1657 BCE"  # 110 years (Gen 50:26)
-parents = ["jacob"]
+sex = "male"
+roles = ["patriarch"]
+born = { year = "1767 BCE", confidence = "medium", sources = ["Gen 37:2", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }] }
+died = { year = "1657 BCE", confidence = "medium", sources = "Gen 50:26" }
+parents = ["jacob", "rachel"]
+spouses = ["asenath"]
 region = "egypt"
 refs = ["Gen 30:22-50:26"]
 tags = ["patriarch"]
+importance = "major"
+notes = "Sold into Egypt at 17 (Gen 37:2), in 1750 BCE (it-1 “Jacob”): 1750 + 17 = 1767 BCE; the same year follows from 1781 + 14 years of service for the wives (Gen 29:20-30, 30:25). Died at 110 (Gen 50:26): 1767 − 110 = 1657 BCE. Stood before Pharaoh at 30 (Gen 41:46): 1767 − 30 = 1737 BCE; it-1 “Isaac” puts Isaac’s death in 1738, the year before Joseph became prime minister."
 
 [[people.periods]]
 region = "canaan"
@@ -125,3 +440,741 @@ when = "1767-1750 BCE"
 region = "egypt"
 when = "1750-1657 BCE"
 label = { en = "Sold into Egypt at 17", it = "Venduto in Egitto a 17 anni" }
+
+[[people.periods]]
+region = "egypt"
+when = { from = "1737 BCE" }
+role = "governed"
+label = { en = "Second ruler of Egypt under Pharaoh", it = "Secondo governante d’Egitto dopo il Faraone" }
+confidence = "medium"
+sources = "Gen 41:45-46"
+notes = "1767 − 30 = 1737 BCE; the end of his rule is not stated."
+
+[[people.passages]]
+refs = ["Heb 11:22"]
+mode = "recalls"
+
+[[people.passages]]
+refs = ["Acts 7:9"]
+mode = "recalls"
+
+[[people]]
+id = "reuben"
+name = { en = "Reuben", it = "Ruben" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Firstborn of Jacob (Gen 35:23). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "simeon-son-of-jacob"
+name = { en = "Simeon", it = "Simeone" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Second son of Leah (Gen 29:33). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "levi-son-of-jacob"
+name = { en = "Levi", it = "Levi" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Third son of Leah (Gen 29:34). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26. Ex 6:16: he lived 137 years; no death year can be counted because his birth year is not fixed."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "judah-son-of-jacob"
+name = { en = "Judah", it = "Giuda" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Fourth son of Leah (Gen 29:35). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "dan-son-of-jacob"
+name = { en = "Dan", it = "Dan" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "bilhah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "First son of Bilhah (Gen 30:5-6). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "naphtali"
+name = { en = "Naphtali", it = "Neftali" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "bilhah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Second son of Bilhah (Gen 30:7-8). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "gad-son-of-jacob"
+name = { en = "Gad", it = "Gad" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "zilpah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "First son of Zilpah (Gen 30:10-11). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "asher"
+name = { en = "Asher", it = "Aser" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "zilpah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Second son of Zilpah (Gen 30:12-13). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "issachar"
+name = { en = "Issachar", it = "Issacar" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Fifth son of Leah (Gen 30:17-18). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "zebulun"
+name = { en = "Zebulun", it = "Zabulon" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 35:23-26"]
+importance = "normal"
+notes = "Sixth son of Leah (Gen 30:19-20). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+label = { en = "One of the 12 family heads", it = "Uno dei 12 capifamiglia" }
+
+[[people]]
+id = "benjamin"
+name = { en = "Benjamin", it = "Beniamino" }
+sex = "male"
+roles = ["patriarch"]
+born = { between = ["1761 BCE", "1751 BCE"], confidence = "low" }
+parents = ["jacob", "rachel"]
+region = "canaan"
+refs = ["Gen 35:16-18", "Gen 35:24"]
+importance = "normal"
+notes = "Not yet born when Jacob crossed the Jabbok with 11 sons (Gen 32:22), after the return from Paddan-aram (1761 BCE: 1781 − 20 years with Laban, Gen 31:38, 41). Born after Bethel, near Ephrath, when Rachel died (Gen 35:16-19). it-1 “Jacob” says he was at least 22 at the time of the trip to Egypt, which was about 1730-1729 BCE: so born by about 1751 BCE. Window is an estimate."
+
+[[people.passages]]
+refs = ["Acts 7:8-9"]
+mode = "recalls"
+
+[[people]]
+id = "dinah"
+name = { en = "Dinah", it = "Dina" }
+sex = "female"
+born = { between = ["1774 BCE", "1767 BCE"], confidence = "low" }
+parents = ["jacob", "leah"]
+region = "canaan"
+refs = ["Gen 30:21", "Gen 34:1-2"]
+importance = "minor"
+notes = "Born after Leah’s sixth son and before Rachel bore Joseph (Gen 30:19-24), so within the 1774-1767 window of Jacob’s sons in Paddan-aram; no year is stated."
+
+[[people]]
+id = "rebekah"
+name = { en = "Rebekah", it = "Rebecca" }
+sex = "female"
+parents = ["bethuel"]
+spouses = ["isaac"]
+refs = ["Gen 24:15", "Gen 24:67", "Gen 25:20", "Gen 25:26", "Gen 49:31"]
+importance = "minor"
+notes = "Married Isaac when he was 40 (Gen 25:20): 1918 − 40 = 1878 BCE (it-1 “Isaac”). She bore the twins when Isaac was 60 (1858 BCE, Gen 25:26). Her death is not dated; she was buried at Machpelah (Gen 49:31)."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1878 BCE" }
+label = { en = "Wife of Isaac", it = "Moglie di Isacco" }
+confidence = "medium"
+sources = ["Gen 24:67", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }]
+
+[[people]]
+id = "leah"
+name = { en = "Leah", it = "Lea" }
+sex = "female"
+parents = ["laban"]
+spouses = ["jacob"]
+region = "canaan"
+refs = ["Gen 29:16", "Gen 29:23", "Gen 29:31-35", "Gen 49:31"]
+importance = "minor"
+notes = "Married to Jacob first, then Rachel a week later (Gen 29:23-28), after the seven years of service: 1781 − 7 = 1774 BCE. Buried at Machpelah (Gen 49:31). Dates of her birth and death are not given."
+
+[[people.periods]]
+place = "haran"
+region = "aram"
+when = "1774-1761 BCE"
+label = { en = "Wife of Jacob in Paddan-aram", it = "Moglie di Giacobbe a Paddan-Aram" }
+confidence = "medium"
+sources = ["Gen 29:20-30", "Gen 31:41"]
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1761 BCE" }
+confidence = "medium"
+sources = ["Gen 33:18", "Gen 49:31"]
+
+[[people]]
+id = "rachel"
+name = { en = "Rachel", it = "Rachele" }
+sex = "female"
+died = { between = ["1761 BCE", "1751 BCE"], confidence = "low" }
+parents = ["laban"]
+spouses = ["jacob"]
+region = "canaan"
+refs = ["Gen 29:9-10", "Gen 29:28", "Gen 30:22-24", "Gen 35:16-20"]
+importance = "minor"
+notes = "Died giving birth to Benjamin (Gen 35:16-19), so her death falls in the same estimated window as his birth (see Benjamin). Married Jacob a week after Leah (Gen 29:28), 1774 BCE."
+
+[[people.periods]]
+place = "haran"
+region = "aram"
+when = "1774-1761 BCE"
+label = { en = "Wife of Jacob in Paddan-aram", it = "Moglie di Giacobbe a Paddan-Aram" }
+confidence = "medium"
+sources = ["Gen 29:20-30", "Gen 31:41"]
+
+[[people]]
+id = "zilpah"
+name = { en = "Zilpah", it = "Zilpa" }
+sex = "female"
+spouses = ["jacob"]
+region = "canaan"
+refs = ["Gen 29:24", "Gen 35:26"]
+importance = "minor"
+notes = "Given by Laban to Leah at the marriages of 1774 BCE (Gen 29:24, 29), later given to Jacob as a wife (Gen 30:4, 30:9). Her own dates are not given."
+
+[[people.periods]]
+place = "haran"
+region = "aram"
+when = "1774-1761 BCE"
+confidence = "medium"
+sources = ["Gen 29:20-30", "Gen 31:41"]
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1761 BCE" }
+confidence = "low"
+sources = "Gen 37:2"
+notes = "Gen 37:2 calls Bilhah and Zilpah wives of Jacob when Joseph was 17 (1750 BCE)."
+
+[[people]]
+id = "bilhah"
+name = { en = "Bilhah", it = "Bila" }
+sex = "female"
+spouses = ["jacob"]
+region = "canaan"
+refs = ["Gen 29:29", "Gen 35:25"]
+importance = "minor"
+notes = "Given by Laban to Rachel at the marriages of 1774 BCE (Gen 29:24, 29), later given to Jacob as a wife (Gen 30:4, 30:9). Her own dates are not given."
+
+[[people.periods]]
+place = "haran"
+region = "aram"
+when = "1774-1761 BCE"
+confidence = "medium"
+sources = ["Gen 29:20-30", "Gen 31:41"]
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1761 BCE" }
+confidence = "low"
+sources = "Gen 37:2"
+notes = "Gen 37:2 calls Bilhah and Zilpah wives of Jacob when Joseph was 17 (1750 BCE)."
+
+[[people]]
+id = "laban"
+name = { en = "Laban", it = "Labano" }
+sex = "male"
+parents = ["bethuel"]
+region = "aram"
+refs = ["Gen 24:29", "Gen 28:5", "Gen 29:13-16", "Gen 31:38-41"]
+importance = "minor"
+notes = "Brother of Rebekah and father of Leah and Rachel (Gen 24:29, 29:16). Jacob served him 20 years (Gen 31:41), 1781-1761 BCE."
+
+[[people.periods]]
+place = "haran"
+region = "aram"
+when = "1781-1761 BCE"
+label = { en = "Employer of Jacob", it = "Datore di lavoro di Giacobbe" }
+confidence = "medium"
+sources = ["Gen 31:41", { cite = "it-2 “Laban”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002655" }]
+
+[[people]]
+id = "bethuel"
+name = { en = "Bethuel", it = "Betuel" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+region = "aram"
+refs = ["Gen 22:20-23", "Gen 24:50"]
+importance = "minor"
+notes = "Gen 22:20-23: son of Nahor and Milcah, father of Rebekah. Alive when Rebekah was betrothed (Gen 24:50), which is 1878 BCE counted from Isaac’s age 40 (Gen 25:20)."
+
+[[people.periods]]
+region = "aram"
+when = "1878 BCE"
+label = { en = "Rebekah’s father agrees to the marriage", it = "Il padre di Rebecca acconsente al matrimonio" }
+confidence = "low"
+sources = ["Gen 24:50", "Gen 25:20"]
+
+[[people]]
+id = "nahor-son-of-terah"
+name = { en = "Nahor", it = "Nahor" }
+sex = "male"
+born = { year = "after 2078 BCE", confidence = "medium", sources = "Gen 11:26" }
+parents = ["terah"]
+spouses = ["milcah-wife-of-nahor"]
+refs = ["Gen 11:26-29", "Gen 22:20-23"]
+importance = "minor"
+notes = "Gen 11:26: Terah fathered Abram, Nahor and Haran after he was 70 (2148 − 70 = 2078 BCE). No other date is given for him."
+
+[[people]]
+id = "haran-son-of-terah"
+name = { en = "Haran", it = "Haran" }
+sex = "male"
+born = { year = "after 2078 BCE", confidence = "medium", sources = "Gen 11:26" }
+died = { year = "before 1943 BCE", confidence = "medium", sources = ["Gen 11:28", "Gen 11:32"] }
+parents = ["terah"]
+refs = ["Gen 11:26-28"]
+importance = "minor"
+notes = "Gen 11:26: Terah fathered sons after he was 70 (2148 − 70 = 2078 BCE). Gen 11:28: Haran died at Ur while Terah was alive; Terah died in 1943 BCE (Gen 11:32 with Gen 12:4). Father of Lot, Milcah and Iscah (Gen 11:27, 29)."
+
+[[people]]
+id = "milcah-wife-of-nahor"
+name = { en = "Milcah", it = "Milca" }
+sex = "female"
+born = { year = "after 2078 BCE", confidence = "low", sources = "Gen 11:29" }
+parents = ["haran-son-of-terah"]
+spouses = ["nahor-son-of-terah"]
+refs = ["Gen 11:29", "Gen 22:20-23"]
+importance = "minor"
+notes = "Daughter of Haran (Gen 11:29), who was born after Terah was 70 (2078 BCE). Mother of Bethuel among eight sons (Gen 22:20-23)."
+
+[[people]]
+id = "lot"
+name = { en = "Lot", it = "Lot" }
+sex = "male"
+parents = ["haran-son-of-terah"]
+region = "canaan"
+refs = ["Gen 11:27-31", "Gen 12:4-5", "Gen 13:1-12", "Gen 14:12", "Gen 19:30-38"]
+importance = "minor"
+notes = "Left Haran with Abram when Abram was 75 (Gen 12:4-5), 1943 BCE. No birth or death year is given (it-2 “Lot, II”)."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1943 BCE" }
+label = { en = "With Abraham, then near Sodom", it = "Con Abraamo, poi vicino a Sodoma" }
+confidence = "medium"
+sources = ["Gen 12:4-5", "Gen 13:12"]
+
+[[people]]
+id = "moab"
+name = { en = "Moab", it = "Moab" }
+sex = "male"
+born = { year = "after 1919 BCE", confidence = "low", sources = "Gen 19:36-38" }
+parents = ["lot"]
+region = "canaan"
+refs = ["Gen 19:36-37"]
+importance = "minor"
+notes = "Born to Lot’s older daughter after the destruction of Sodom and Gomorrah (Gen 19:30-37), which falls in 1919 BCE on the dating used in the Sodom event; no year is stated."
+
+[[people]]
+id = "ben-ammi"
+name = { en = "Ben-ammi", it = "Ben-Ammi" }
+sex = "male"
+born = { year = "after 1919 BCE", confidence = "low", sources = "Gen 19:36-38" }
+parents = ["lot"]
+region = "canaan"
+refs = ["Gen 19:36", "Gen 19:38"]
+importance = "minor"
+notes = "Born to Lot’s younger daughter after the destruction of Sodom and Gomorrah (Gen 19:30-36, 19:38); no year is stated."
+
+[[people]]
+id = "hagar"
+name = { en = "Hagar", it = "Agar" }
+sex = "female"
+spouses = ["abraham"]
+region = "canaan"
+refs = ["Gen 16:1-4", "Gen 16:15-16", "Gen 21:14"]
+importance = "minor"
+notes = "Egyptian servant of Sarai, given to Abram as a wife after he had lived ten years in Canaan (Gen 16:1-3); bore Ishmael in 1932 BCE (it-1 “Ishmael”). Sent away in 1913 BCE (it-1 “Abraham”). Her birth and death are not given."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1913 BCE" }
+label = { en = "In Abraham’s household", it = "Nella casa di Abraamo" }
+confidence = "medium"
+sources = ["Gen 16:3", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+
+[[people.periods]]
+place = "beer-sheba"
+when = { from = "1913 BCE" }
+label = { en = "Sent away, wanders in the wilderness of Beer-sheba", it = "Mandata via, vaga nel deserto di Beer-Seba" }
+confidence = "low"
+sources = ["Gen 21:14", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+
+[[people]]
+id = "ishmael-son-of-abraham"
+name = { en = "Ishmael", it = "Ismaele" }
+sex = "male"
+roles = ["patriarch"]
+born = { year = "1932 BCE", confidence = "high", sources = [{ cite = "it-1 “Ishmael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002215" }, "Gen 16:16"] }
+died = { year = "1795 BCE", confidence = "high", sources = [{ cite = "it-1 “Ishmael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002215" }, "Gen 25:17"] }
+parents = ["abraham", "hagar"]
+region = "canaan"
+refs = ["Gen 16:15-16", "Gen 25:12-17"]
+importance = "normal"
+notes = "Abram was 86 when he was born (Gen 16:16): 2018 − 86 = 1932 BCE. He lived 137 years (Gen 25:17): 1932 − 137 = 1795 BCE. Both years are stated in it-1 “Ishmael”. Father of the 12 chieftains (it-1 “Ishmael”)."
+
+[[people]]
+id = "keturah"
+name = { en = "Keturah", it = "Chetura" }
+sex = "female"
+spouses = ["abraham"]
+region = "canaan"
+refs = ["Gen 25:1-2"]
+importance = "minor"
+notes = "Abraham’s wife after Sarah (Gen 25:1; it-1 “Abraham” places it after Sarah’s death, 1881 BCE). Bore six sons (Gen 25:2). Dates are not given."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "after 1881 BCE", to = "before 1843 BCE" }
+label = { en = "Wife of Abraham", it = "Moglie di Abraamo" }
+confidence = "low"
+sources = ["Gen 25:1", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+
+[[people]]
+id = "melchizedek"
+name = { en = "Melchizedek", it = "Melchisedec" }
+sex = "male"
+roles = ["priest", "ruler"]
+refs = ["Gen 14:18-20", "Heb 7:1-3"]
+importance = "normal"
+notes = "King of Salem and priest of the Most High God (Gen 14:18). it-2 “Melchizedek” dates his priesthood only as before 1933 BCE; Salem is understood there to be the nucleus of later Jerusalem. The page calls the Targum identification with Shem unconfirmed; no identity is asserted here."
+
+[[people.periods]]
+place = "jerusalem"
+when = "before 1933 BCE"
+role = "served"
+label = { en = "King of Salem and priest of the Most High God", it = "Re di Salem e sacerdote del Dio Altissimo" }
+confidence = "medium"
+sources = ["Gen 14:18", { cite = "it-2 “Melchizedek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002970" }]
+
+[[people.passages]]
+refs = ["Heb 7:1-3"]
+mode = "recalls"
+
+[[people]]
+id = "abimelech-in-abrahams-time"
+name = { en = "Abimelech", it = "Abimelec" }
+sex = "male"
+roles = ["ruler"]
+region = "canaan"
+refs = ["Gen 20:1-2", "Gen 21:22"]
+importance = "minor"
+notes = "King of Gerar who took Sarah (Gen 20:2), after Sodom’s destruction and before Isaac’s birth (Gen 19, 20, 21:2): about 1919 BCE. Whether he is the Abimelech of Gen 21:22 and Gen 26:1 is not settled here."
+
+[[people.periods]]
+region = "canaan"
+when = "c. 1919 BCE"
+label = { en = "King of Gerar", it = "Re di Gherar" }
+confidence = "low"
+sources = "Gen 20:2"
+
+[[people]]
+id = "esau"
+name = { en = "Esau", it = "Esaù" }
+aliases = ["Edom"]
+sex = "male"
+roles = ["patriarch"]
+born = { year = "1858 BCE", confidence = "high", sources = [{ cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }, "Gen 25:26"] }
+parents = ["isaac", "rebekah"]
+spouses = ["judith", "basemath-daughter-of-elon", "mahalath-daughter-of-ishmael"]
+region = "canaan"
+refs = ["Gen 25:25-28", "Gen 26:34", "Gen 28:9", "Gen 33:4", "Gen 36:6-8"]
+importance = "normal"
+notes = "Twin of Jacob, born when Isaac was 60 (Gen 25:26; it-1 “Esau” gives 1858 BCE). Called Edom (Gen 36:8) and forefather of the Edomites; moved to Seir (Gen 36:6-8). His death is not recorded; he buried Isaac with Jacob in 1738 BCE (Gen 35:29)."
+
+[[people]]
+id = "judith"
+name = { en = "Judith", it = "Giuditta" }
+sex = "female"
+spouses = ["esau"]
+region = "canaan"
+refs = ["Gen 26:34"]
+importance = "minor"
+notes = "Gen 26:34: Esau was 40 when he took Judith and Basemath as wives; 1858 − 40 = 1818 BCE. Daughter of Beeri the Hittite. it-1 “Esau” notes uncertain links with the other names of Esau’s wives in Gen 36:2-3."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1818 BCE" }
+label = { en = "Wife of Esau", it = "Moglie di Esaù" }
+confidence = "medium"
+sources = ["Gen 26:34", { cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }]
+
+[[people]]
+id = "basemath-daughter-of-elon"
+name = { en = "Basemath", it = "Basemat" }
+sex = "female"
+spouses = ["esau"]
+region = "canaan"
+refs = ["Gen 26:34"]
+importance = "minor"
+notes = "Gen 26:34: wife of Esau at 40 (1858 − 40 = 1818 BCE), daughter of Elon the Hittite. Gen 36:2-3 uses the same name for another wife, and calls Elon’s daughter Adah; the identification is left open."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1818 BCE" }
+label = { en = "Wife of Esau", it = "Moglie di Esaù" }
+confidence = "medium"
+sources = ["Gen 26:34", { cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }]
+
+[[people]]
+id = "mahalath-daughter-of-ishmael"
+name = { en = "Mahalath", it = "Maalat" }
+sex = "female"
+parents = ["ishmael-son-of-abraham"]
+spouses = ["esau"]
+region = "canaan"
+refs = ["Gen 28:9"]
+importance = "minor"
+notes = "Gen 28:9: Esau took her as a wife after Jacob was sent to Paddan-aram (1781 BCE, it-1 “Jacob”). Sister of Nebaioth."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "c. 1781 BCE" }
+label = { en = "Wife of Esau", it = "Moglie di Esaù" }
+confidence = "low"
+sources = ["Gen 28:9", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+
+[[people]]
+id = "hamor"
+name = { en = "Hamor", it = "Emor" }
+sex = "male"
+roles = ["ruler"]
+region = "canaan"
+refs = ["Gen 33:18-19", "Gen 34:1-2"]
+importance = "minor"
+notes = "Hivite chieftain at Shechem, from whom Jacob bought land (Gen 33:19). The Shechem episode is placed after Jacob’s return (1761 BCE) and before Joseph’s sale (1750 BCE); no article gives a year."
+
+[[people.periods]]
+place = "shechem"
+when = "between 1761 and 1750 BCE"
+confidence = "low"
+sources = ["Gen 33:18-19", "Gen 34:1-2", "Gen 37:2"]
+
+[[people]]
+id = "shechem-son-of-hamor"
+name = { en = "Shechem", it = "Sichem" }
+sex = "male"
+parents = ["hamor"]
+region = "canaan"
+refs = ["Gen 34:1-2"]
+importance = "minor"
+notes = "Son of Hamor; violated Dinah (Gen 34:2). Placed between 1761 and 1750 BCE, as for Hamor; no year is stated."
+
+[[people.periods]]
+place = "shechem"
+when = "between 1761 and 1750 BCE"
+confidence = "low"
+sources = "Gen 34:1-2"
+
+[[people]]
+id = "potiphar"
+name = { en = "Potiphar", it = "Potifar" }
+sex = "male"
+region = "egypt"
+refs = ["Gen 37:36", "Gen 39:1"]
+importance = "minor"
+notes = "Court official of Pharaoh and chief of the guard who bought Joseph (Gen 37:36, 39:1), after Joseph was sold in 1750 BCE (it-1 “Jacob”). Dates beyond that are not given."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "1750 BCE" }
+label = { en = "Chief of Pharaoh’s guard; buys Joseph", it = "Capo delle guardie del Faraone; compra Giuseppe" }
+confidence = "medium"
+sources = ["Gen 37:36", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+
+[[people]]
+id = "potiphera"
+name = { en = "Potiphera", it = "Potifera" }
+sex = "male"
+roles = ["priest"]
+region = "egypt"
+refs = ["Gen 41:45", "Gen 41:50"]
+importance = "minor"
+notes = "Priest of On; his daughter Asenath became Joseph’s wife (Gen 41:45), after Joseph stood before Pharaoh at 30 (1737 BCE)."
+
+[[people.periods]]
+region = "egypt"
+when = "1737 BCE"
+role = "served"
+label = { en = "Priest of On", it = "Sacerdote di On" }
+confidence = "medium"
+sources = "Gen 41:45-46"
+
+[[people]]
+id = "asenath"
+name = { en = "Asenath", it = "Asenat" }
+sex = "female"
+parents = ["potiphera"]
+spouses = ["joseph"]
+region = "egypt"
+refs = ["Gen 41:45", "Gen 41:50-52"]
+importance = "minor"
+notes = "Given to Joseph as wife by Pharaoh (Gen 41:45), after 1737 BCE; mother of Manasseh and Ephraim."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "1737 BCE" }
+label = { en = "Wife of Joseph", it = "Moglie di Giuseppe" }
+confidence = "medium"
+sources = "Gen 41:45-46"
+
+[[people]]
+id = "manasseh-son-of-joseph"
+name = { en = "Manasseh", it = "Manasse" }
+sex = "male"
+born = { between = ["1737 BCE", "1730 BCE"], confidence = "low" }
+parents = ["joseph", "asenath"]
+region = "egypt"
+refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
+importance = "minor"
+notes = "Firstborn of Joseph (Gen 41:51). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year)."
+
+[[people]]
+id = "ephraim"
+name = { en = "Ephraim", it = "Efraim" }
+sex = "male"
+born = { between = ["1737 BCE", "1730 BCE"], confidence = "low" }
+parents = ["joseph", "asenath"]
+region = "egypt"
+refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
+importance = "minor"
+notes = "Second son of Joseph (Gen 41:52). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year)."
+
+[[people]]
+id = "tamar-wife-of-er"
+name = { en = "Tamar", it = "Tamar" }
+sex = "female"
+region = "canaan"
+refs = ["Gen 38:6", "Gen 38:27-30"]
+importance = "minor"
+notes = "Wife of Judah’s firstborn Er (Gen 38:6); mother of the twins Perez and Zerah (Gen 38:27-30). No year is given; Perez already had two sons when the family went to Egypt (Gen 46:12), so she bore them before 1728 BCE."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1728 BCE" }
+label = { en = "Mother of Perez and Zerah", it = "Madre di Perez e Zera" }
+confidence = "low"
+sources = ["Gen 38:27-30", "Gen 46:12"]
+
+[[people]]
+id = "perez"
+name = { en = "Perez", it = "Perez" }
+sex = "male"
+born = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
+parents = ["judah-son-of-jacob", "tamar-wife-of-er"]
+region = "canaan"
+refs = ["Gen 38:29", "Gen 46:12"]
+importance = "minor"
+notes = "Twin of Zerah (Gen 38:29-30). His sons Hezron and Hamul are listed among those who went to Egypt in 1728 BCE (Gen 46:12), so he was born before that; no year is given."
+
+[[people]]
+id = "ephron"
+name = { en = "Ephron", it = "Efron" }
+sex = "male"
+region = "canaan"
+refs = ["Gen 23:16-19", "Gen 25:9-10"]
+importance = "minor"
+notes = "Hittite who sold the field of Machpelah to Abraham for Sarah’s burial (Gen 23:16-19), in 1881 BCE (Sarah’s death, it-1 “Abraham”)."
+
+[[people.periods]]
+place = "hebron"
+when = "1881 BCE"
+label = { en = "Sells Machpelah to Abraham", it = "Vende Macpela ad Abraamo" }
+confidence = "medium"
+sources = ["Gen 23:16-19", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]

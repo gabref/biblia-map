@@ -1,0 +1,15 @@
+# The line of descent recorded in Genesis, from Adam to Jacob.
+# Each link is a father-to-son statement of Gen 5 and Gen 11 (with Gen 21:2-3 and 25:19-26). The
+# whole chain is listed in `through`, so that the genealogy view can follow it link by link.
+# Schema: docs/timeline/data-model.md#lineages
+
+[[lineages]]
+id = "adam-to-jacob"
+title = { en = "From Adam to Jacob (Genesis)", it = "Da Adamo a Giacobbe (Genesi)" }
+from = "adam"
+to = "jacob"
+through = ["seth", "enosh", "kenan", "mahalalel", "jared", "enoch-son-of-jared", "methuselah", "lamech-father-of-noah", "noah", "shem", "arpachshad", "shelah-son-of-arpachshad", "eber-father-of-peleg", "peleg", "reu", "serug", "nahor-son-of-serug", "terah", "abraham", "isaac"]
+refs = ["Gen 5:3-32", "Gen 11:10-26", "Gen 21:2-3", "Gen 25:19-26"]
+confidence = "high"
+sources = ["Gen 5:3-32", "Gen 11:10-26", "Gen 25:19-26"]
+notes = "Gen 5 and 11 name the father at each step. Luke 3:36 also names a Cainan between Arpachshad and Shelah, which Genesis does not; the line here follows the Genesis text."

@@ -237,11 +237,11 @@ error that names the new id, and the compile step exports them so pinned URLs ke
 
 ### Text in three languages
 
-Use English (`en`) and Italian (`it`) for names and labels, including `title` and `writersLabel`.
-Portuguese (`pt`) is optional. For example, `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
-Follow the New World Translation spelling in each language. A plain string supplies the English
-text. The validator warns when either English or Italian is missing and reports an error when
-both are missing. A supplied translation containing only whitespace counts as empty.
+English (`en`) is the base for every text field, including `name`, `title`, `label`,
+`writersLabel` and `summary`. Missing or blank English is an error. A plain string supplies
+the English text. With English present, missing or blank Italian (`it`) gives a warning.
+Portuguese (`pt`) is optional and gives a warning if supplied blank. Follow the New World
+Translation spelling for names, e.g. `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
@@ -318,6 +318,10 @@ for danger. Without a key the page will assign a colour in a stable order.
 A territory takes its group's colour. Events take the colour of the land where they happened,
 through the top-level region of their `region`. A world event with `groups` takes the colour of
 its first group.
+
+Today the validator only parses and checks a person's roles. The planned compile step will
+assign the colour of the first role, or `neutral` for an empty or omitted list, as defined in
+the [compiled colour rules](compiled-contract.md#colours).
 
 ### Where: `region` and `place`
 
@@ -645,11 +649,13 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `id` | yes | id | |
 | `name` | yes | text | |
 | `aliases` | | list | Other names in either language: `["Abram", "Abramo"]`. |
+| `sex` | | `male` \| `female` | Record when the text gives it. |
+| `roles` | | ordered list of roles | Use the vocabulary below. Put the main role first, e.g. `["king", "prophet"]`. A single string is shorthand for a one-item list. |
 | `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |
 | `periods` | | list | Where the person was and what offices they held, see below. |
-| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `confidence`, `sources`, `notes`. Children are derived. |
-| `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind` and metadata as a parent, plus `refs`. |
+| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `label` (short text), `confidence`, `sources`, `notes`. Children are derived. |
+| `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind`, `label` and metadata as a parent, plus `refs`. |
 | `spouses` | | person ids | |
 | `relations` | | list | Other ties: `[{ person = "jeremiah", kind = "servant" }]`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
 | `groups` | | group ids | Belonging: tribe, nation, sect. Offices go in a period's `of`. |
@@ -658,6 +664,22 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
 | `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
+
+Parent and ancestor labels are currently parsed and validated only. The planned compile step
+will include each label on the descent link in both directions for display, as specified in
+the [compiled contract](compiled-contract.md#14-schema-additions-implemented).
+
+| Person role | Meaning |
+| --- | --- |
+| `patriarch` | A founding father of a family or tribe. |
+| `judge` | A leader who judged Israel in the time of the judges. |
+| `king` | A king of Israel or Judah. |
+| `queen` | A queen of Israel or Judah. |
+| `prophet` | Someone who spoke on God's behalf. |
+| `priest` | Someone who held a priestly office. |
+| `apostle` | A commissioned messenger identified in the text as an apostle. |
+| `disciple` | A follower or student of a teacher. |
+| `ruler` | A ruler outside Israel and Judah, such as a pharaoh, emperor or governor. |
 
 **Descent.** These excerpts show the family fields of two people. Jesus has a blood parent
 and a legal parent. Zerubbabel's entry records descent from David across a gap in the recorded
@@ -709,7 +731,9 @@ when = "1943-1843 BCE"
 [[people]]
 id = "josiah"
 name = { en = "Josiah", it = "Giosia" }
-parents = ["amon"]
+sex = "male"
+roles = ["king"]
+parents = [{ person = "amon", label = { en = "son of Amon", it = "figlio di Amon" } }]
 
 [[people.periods]]
 place = "jerusalem"
@@ -1150,7 +1174,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 
 | Errors | Warnings |
 | --- | --- |
-| TOML syntax; unknown or missing fields; wrong types or enum values; text field supplied empty | Text without Italian (or English) |
+| TOML syntax, unknown or missing fields, wrong types or enum values, text with missing or blank English | Text with English but missing or blank Italian |
 | `` `reviewedBy` must not be blank `` | `` `checked` needs `reviewedBy`: say who checked it `` |
 | `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
 | ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
@@ -1167,6 +1191,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `[defaults].scope` in region, place, lineage, journey, territory, writing or prophecy files. The error reads `` `scope` under `[defaults]` only applies to people, events and groups ``. | Writing filename missing the `NN-` prefix for its `book`; book without `written`; override that changes nothing; books with no file |
 | Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
 | A person listed as their own parent or ancestor, or a cycle over any mix of `parents` and `ancestors` (reported on each person in the cycle) | An ancestor already reached through a chain of `parents` |
+| | `` role `{role}` is listed twice `` |
 | Lineage with no way over `parents` and `ancestors` between consecutive people in `from` → `through` → `to` | |
 | A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
 | `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |

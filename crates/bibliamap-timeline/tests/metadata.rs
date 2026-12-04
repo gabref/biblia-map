@@ -4,6 +4,7 @@ mod common;
 use std::{fs, process::Command};
 
 use bibliamap_timeline::Report;
+use bibliamap_timeline::raw::{PeopleFile, Role, Sex};
 use common::load;
 
 fn person(metadata: &str) -> Report {
@@ -11,6 +12,72 @@ fn person(metadata: &str) -> Report {
       "[[people]]\nid = 'seth'\nname = {{ en = 'Seth', it = 'Set' }}\nborn = '3896 BCE'\n{metadata}"
    );
    load(&[("people/seth.toml", &text)]).1
+}
+
+#[test]
+fn sex_and_roles_preserve_defaults_shorthand_and_order() {
+   let file: PeopleFile = toml::from_str(
+      r#"
+[[people]]
+id = "a"
+name = "A"
+sex = "male"
+roles = ["king", "prophet", "patriarch", "judge", "priest", "apostle", "disciple", "ruler"]
+[[people]]
+id = "b"
+name = "B"
+sex = "female"
+roles = "queen"
+[[people]]
+id = "c"
+name = "C"
+"#,
+   )
+   .unwrap();
+   let people = file.people;
+   assert_eq!(people[0].sex, Some(Sex::Male));
+   assert_eq!(
+      people[0].roles,
+      [
+         Role::King,
+         Role::Prophet,
+         Role::Patriarch,
+         Role::Judge,
+         Role::Priest,
+         Role::Apostle,
+         Role::Disciple,
+         Role::Ruler
+      ]
+   );
+   assert_eq!(people[1].sex, Some(Sex::Female));
+   assert_eq!(people[1].roles, [Role::Queen]);
+   assert_eq!(people[2].sex, None);
+   assert!(people[2].roles.is_empty());
+}
+
+#[test]
+fn unknown_sex_and_roles_point_to_the_offending_line() {
+   for (field, line) in [
+      ("sex = 'other'", 5),
+      ("roles = 'other'", 5),
+      ("roles = [\n'king',\n'other',\n]", 7),
+   ] {
+      let errors = person(field).errors;
+      assert_eq!(errors.len(), 1, "{errors:?}");
+      assert_eq!(errors[0].line, line);
+      assert!(
+         errors[0].message.contains("unknown variant `other`"),
+         "{errors:?}"
+      );
+   }
+}
+
+#[test]
+fn repeated_person_role_warns_with_its_source_spelling() {
+   let report = person("roles = ['king', 'prophet', 'king']");
+   assert!(report.errors.is_empty(), "{:?}", report.errors);
+   let warnings: Vec<_> = report.warnings.iter().map(|w| w.message.as_str()).collect();
+   assert_eq!(warnings, ["role `king` is listed twice"]);
 }
 
 #[test]

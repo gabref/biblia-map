@@ -578,6 +578,7 @@ pub enum DescentKind {
 pub struct ParentObj {
    pub person: String,
    pub kind: Option<DescentKind>,
+   pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
    pub sources: Sources,
@@ -640,6 +641,7 @@ impl<'de> Deserialize<'de> for Parents {
 pub struct Ancestor {
    pub person: String,
    pub kind: Option<DescentKind>,
+   pub label: Option<Text>,
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
@@ -673,6 +675,67 @@ pub struct Passage {
    pub notes: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Sex {
+   Male,
+   Female,
+}
+
+/// A person's first role determines their compiled colour.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Role {
+   Patriarch,
+   Judge,
+   King,
+   Queen,
+   Prophet,
+   Priest,
+   Apostle,
+   Disciple,
+   Ruler,
+}
+
+impl fmt::Display for Role {
+   fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+      formatter.write_str(match self {
+         Self::Patriarch => "patriarch",
+         Self::Judge => "judge",
+         Self::King => "king",
+         Self::Queen => "queen",
+         Self::Prophet => "prophet",
+         Self::Priest => "priest",
+         Self::Apostle => "apostle",
+         Self::Disciple => "disciple",
+         Self::Ruler => "ruler",
+      })
+   }
+}
+
+fn deserialize_roles<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<Role>, D::Error> {
+   struct RolesVisitor;
+
+   impl<'de> Visitor<'de> for RolesVisitor {
+      type Value = Vec<Role>;
+
+      fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+         formatter.write_str("a role or a list of roles")
+      }
+
+      fn visit_str<E: de::Error>(self, value: &str) -> Result<Vec<Role>, E> {
+         let role = Role::deserialize(de::value::StrDeserializer::new(value))?;
+         Ok(vec![role])
+      }
+
+      fn visit_seq<A: SeqAccess<'de>>(self, seq: A) -> Result<Vec<Role>, A::Error> {
+         Vec::deserialize(de::value::SeqAccessDeserializer::new(seq))
+      }
+   }
+
+   deserializer.deserialize_any(RolesVisitor)
+}
+
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Person {
@@ -682,6 +745,9 @@ pub struct Person {
    pub name: Text,
    #[serde(default)]
    pub aliases: ScalarList,
+   pub sex: Option<Sex>,
+   #[serde(default, deserialize_with = "deserialize_roles")]
+   pub roles: Vec<Role>,
    pub born: Option<When>,
    pub died: Option<When>,
    /// Region the people lane groups this person under; defaults to the longest period's region.
@@ -747,7 +813,7 @@ pub struct Relation {
 /// What a person was doing during a period.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Role {
+pub enum PeriodRole {
    Lived,
    Reigned,
    Judged,
@@ -775,7 +841,7 @@ pub struct Period {
    #[serde(default)]
    pub place: ScalarList,
    pub when: When,
-   pub role: Option<Role>,
+   pub role: Option<PeriodRole>,
    /// The group the office belongs to: `role = "reigned"`, `of = "kingdom-of-judah"`.
    pub of: Option<String>,
    pub label: Option<Text>,

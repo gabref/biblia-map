@@ -34,6 +34,9 @@ entry would inherit `checked`, leave it unwritten and report the conflict to the
 4. **Write the TOML**: add targets first (place, group, person, event), links second (periods,
    `refersTo`, `people`, fulfilments). Keep the file's order and style; do not reformat or
    reorder entries you are not changing; keep existing comments.
+   When adding a person, write `sex` when the text shows it and `roles` when a role in the
+   [People vocabulary](../../../docs/timeline/data-model.md#people) applies. Put the main role
+   first. Use only roles from that list.
 5. **Handle conflicts** by the rules below — never by replacing.
 6. **Validate** until clean: `cargo timeline-check --strict` (errors *and* warnings must be zero;
    CI enforces it).
@@ -101,8 +104,10 @@ entry and keep to these rules (the full list is in `data-model.md` §1):
 
 ## Names and labels
 
-Every `name`, `title` and `label` is `{ en = "…", it = "…" }` — NWT spelling in English, TNM
-spelling in Italian (`{ en = "Jehoiakim", it = "Ioiachim" }`). Take the spellings from the notes
+Use `{ en = "…", it = "…" }` for text fields, including `name`, `title`, `label`, `writersLabel`
+and `summary`. Missing or blank English is an error. With English present, missing or blank
+Italian gives a warning. A plain string supplies the English text. Use NWT spelling in English
+and TNM spelling in Italian (`{ en = "Jehoiakim", it = "Ioiachim" }`). Take the spellings from the notes
 or from entries already in the data; if you have to supply one yourself, do it and list it under
 "to check" in the report. Titles and labels are short facts in your own words ("10th year of
 Zedekiah"), **never sentences copied from a publication**. Add optional `pt` when you have
@@ -355,6 +360,8 @@ suffix. Add to `data/timeline/people/04-divided-kingdom.toml`, after Hezekiah's 
 [[people]]
 id = "manasseh-king-of-judah"
 name = { en = "Manasseh", it = "Manasse" }
+sex = "male"
+roles = ["king"]
 parents = ["hezekiah"]
 region = "judah"
 refs = ["2 Ki 21:1-18", "2 Chr 33:1-20"]
@@ -558,6 +565,7 @@ comes from the parser.
 | `… has no era` | Add `BCE`/`CE`. |
 | `… is confidence = "high" but cites no source` | Add `sources`, or lower to `medium`. |
 | `… has no Italian text` | Give `{ en = "…", it = "…" }`. |
+| `… has no English text` | Supply the English base text in `en`. |
 | `` `x` died in …, before this was written `` | Writer or date is wrong for that chapter; re-read the notes, do not just silence it. |
 | `place … is in …, not in …` | Drop the `region` next to `place`, or pick the right place. |
 | `fulfilment … needs exactly one of event, when or future = true` | Keep one. With an `event`, the date comes from the event. |

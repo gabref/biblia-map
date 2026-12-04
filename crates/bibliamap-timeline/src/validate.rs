@@ -22,7 +22,7 @@ use crate::{
       self, DisplayYear, Instant, Precision, Qualifier, When, check_order, parse_instant,
       parse_when,
    },
-   raw::{self, Confidence, ScalarList, StrOr},
+   raw::{self, Confidence, Review, ScalarList, Sources, StrOr},
 };
 
 /// Map colour keys shared by regions, groups and journeys.
@@ -91,6 +91,8 @@ impl fmt::Display for Diagnostic {
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Stats {
+   pub checked: usize,
+   pub pending: usize,
    pub regions: usize,
    pub places: usize,
    pub groups: usize,
@@ -282,12 +284,19 @@ impl Meta {
       }
    }
 
-   fn child(self, confidence: Option<Confidence>, sources: &ScalarList) -> Self {
+   fn child(self, confidence: Option<Confidence>, sources: &Sources) -> Self {
       Self {
          confidence: confidence.or(self.confidence),
          sourced: self.sourced || !sources.is_empty(),
       }
    }
+}
+
+/// Review fields inherited by an entry. Only the presence of the reviewer affects validation.
+#[derive(Clone, Copy)]
+struct EntryReview {
+   status: Review,
+   has_reviewer: bool,
 }
 
 /// Earliest and latest year something can have happened; `None` = unknown or open.
@@ -494,6 +503,10 @@ impl Checker {
             let en = object.en.as_deref().map(str::trim).unwrap_or_default();
             let it = object.it.as_deref().map(str::trim).unwrap_or_default();
 
+            if object.pt.as_deref().is_some_and(|pt| pt.trim().is_empty()) {
+               self.warn(at, format!("{what} has no Portuguese text"));
+            }
+
             match (en.is_empty(), it.is_empty()) {
                (true, true) => self.error(at, format!("{what} needs `en` and/or `it`")),
                (false, true) => self.warn(at, format!("{what} `{en}` has no Italian text")),
@@ -510,6 +523,67 @@ impl Checker {
       }
    }
 
+   fn check_sources(&mut self, sources: &Sources, at: At) {
+      for source in &sources.0 {
+         if source.cite.trim().is_empty() {
+            self.error(at, "a source needs `cite`");
+         }
+         if let Some(url) = &source.url
+            && (!url.starts_with("https://") || url.contains(char::is_whitespace))
+         {
+            self.error(at, "source link must be an `https://` address");
+         }
+      }
+   }
+
+   fn check_reviewer(&mut self, reviewer: Option<&str>, at: At) {
+      if reviewer.is_some_and(|name| name.trim().is_empty()) {
+         self.error(at, "`reviewedBy` must not be blank");
+      }
+   }
+
+   fn check_defaults(&mut self, defaults: &raw::Defaults, src: Src) -> EntryReview {
+      let at = At {
+         path: src.path,
+         line: 0,
+      };
+      self.check_sources(&defaults.sources, at);
+      self.check_reviewer(defaults.reviewed_by.as_deref(), at);
+      EntryReview {
+         status: defaults.review.unwrap_or_default(),
+         has_reviewer: defaults.reviewed_by.is_some(),
+      }
+   }
+
+   fn check_review(
+      &mut self,
+      parent: EntryReview,
+      review: Option<Review>,
+      reviewed_by: Option<&str>,
+      at: At,
+   ) -> EntryReview {
+      self.check_reviewer(reviewed_by, at);
+      let effective = EntryReview {
+         status: review.unwrap_or(parent.status),
+         has_reviewer: reviewed_by.is_some() || parent.has_reviewer,
+      };
+      match effective.status {
+         Review::Checked => {
+            self.report.stats.checked += 1;
+            if !effective.has_reviewer {
+               self.warn(at, "`checked` needs `reviewedBy`: say who checked it");
+            }
+         }
+         Review::Pending => {
+            self.report.stats.pending += 1;
+            if effective.has_reviewer {
+               self.warn(at, "`reviewedBy` without `review = \"checked\"`");
+            }
+         }
+      }
+      effective
+   }
+
    /// Applies the fallback rule and enforces "`high` means checked against a source".
    ///
    /// `top` is true for entries (a person, an event, an override…), which are checked even when
@@ -519,11 +593,12 @@ impl Checker {
       &mut self,
       parent: Meta,
       confidence: Option<Confidence>,
-      sources: &ScalarList,
+      sources: &Sources,
       top: bool,
       what: &str,
       at: At,
    ) -> Meta {
+      self.check_sources(sources, at);
       let meta = parent.child(confidence, sources);
 
       if (top || confidence.is_some()) && meta.confidence == Some(Confidence::High) && !meta.sourced
@@ -1183,10 +1258,12 @@ pub fn validate(sources: &[Source]) -> Report {
       writers: BTreeSet::new(),
    };
 
-   // Pass 1: declare every id, so references may point forward and across files.
+   // Pass 1: check entry reviews and declare ids before resolving cross-file references.
    for (src, file) in parsed.regions.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for region in &file.regions {
          let at = src.at(&region.id);
+         checker.check_review(defaults, region.review, region.reviewed_by.as_deref(), at);
          checker.declare_entry(region.id.get_ref(), &region.former_ids, "region", at);
          checker
             .regions
@@ -1195,8 +1272,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.places.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for place in &file.places {
          let at = src.at(&place.id);
+         checker.check_review(defaults, place.review, place.reviewed_by.as_deref(), at);
          checker.declare_entry(place.id.get_ref(), &place.former_ids, "place", at);
          if place.lat.is_some() && place.lon.is_some() {
             checker.located.insert(place.id.get_ref().clone());
@@ -1208,8 +1287,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.groups.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for group in &file.groups {
          let at = src.at(&group.id);
+         checker.check_review(defaults, group.review, group.reviewed_by.as_deref(), at);
          checker.declare_entry(group.id.get_ref(), &group.former_ids, "group", at);
          checker
             .groups
@@ -1221,8 +1302,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.people.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for person in &file.people {
          let at = src.at(&person.id);
+         checker.check_review(defaults, person.review, person.reviewed_by.as_deref(), at);
          checker.declare_entry(person.id.get_ref(), &person.former_ids, "person", at);
          checker.people.insert(person.id.get_ref().clone());
          checker.parents_of.insert(
@@ -1248,8 +1331,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.events.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for event in &file.events {
          let at = src.at(&event.id);
+         checker.check_review(defaults, event.review, event.reviewed_by.as_deref(), at);
          checker.declare_entry(event.id.get_ref(), &event.former_ids, "event", at);
          checker
             .events
@@ -1261,12 +1346,25 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.prophecies.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for prophecy in &file.prophecies {
          let at = src.at(&prophecy.id);
+         let review = checker.check_review(
+            defaults,
+            prophecy.review,
+            prophecy.reviewed_by.as_deref(),
+            at,
+         );
          checker.declare_entry(prophecy.id.get_ref(), &prophecy.former_ids, "prophecy", at);
 
          for fulfilment in &prophecy.fulfilments {
             let at = src.at(&fulfilment.id);
+            checker.check_review(
+               review,
+               fulfilment.review,
+               fulfilment.reviewed_by.as_deref(),
+               at,
+            );
             let id = fulfilment.id.get_ref();
             checker.declare_entry(id, &fulfilment.former_ids, "fulfilment", at);
             checker
@@ -1289,43 +1387,58 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for lineage in &file.lineages {
-         checker.declare_entry(
-            lineage.id.get_ref(),
-            &lineage.former_ids,
-            "lineage",
-            src.at(&lineage.id),
-         );
+         let at = src.at(&lineage.id);
+         checker.check_review(defaults, lineage.review, lineage.reviewed_by.as_deref(), at);
+         checker.declare_entry(lineage.id.get_ref(), &lineage.former_ids, "lineage", at);
       }
    }
 
    for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for journey in &file.journeys {
-         checker.declare_entry(
-            journey.id.get_ref(),
-            &journey.former_ids,
-            "journey",
-            src.at(&journey.id),
-         );
+         let at = src.at(&journey.id);
+         checker.check_review(defaults, journey.review, journey.reviewed_by.as_deref(), at);
+         checker.declare_entry(journey.id.get_ref(), &journey.former_ids, "journey", at);
       }
    }
 
    for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for territory in &file.territories {
-         let id = territory.id.get_ref();
-         checker.declare_entry(
-            id,
-            &territory.former_ids,
-            "territory",
-            src.at(&territory.id),
+         let at = src.at(&territory.id);
+         checker.check_review(
+            defaults,
+            territory.review,
+            territory.reviewed_by.as_deref(),
+            at,
          );
+         let id = territory.id.get_ref();
+         checker.declare_entry(id, &territory.former_ids, "territory", at);
          checker
             .within
             .insert(id.clone(), territory.within.0.clone());
       }
    }
 
-   for (_, file) in parsed.writings.iter().map(Loaded::parts) {
+   for (src, file) in parsed.writings.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
+      checker.check_review(
+         defaults,
+         file.review,
+         file.reviewed_by.as_deref(),
+         src.at(&file.book),
+      );
+      for item in &file.overrides {
+         checker.check_review(
+            defaults,
+            item.review,
+            item.reviewed_by.as_deref(),
+            src.at(&item.chapters),
+         );
+      }
+
       let overrides = file
          .overrides
          .iter()
@@ -1502,6 +1615,7 @@ pub fn validate(sources: &[Source]) -> Report {
       overrides: overrides().count(),
       sections: overrides().filter(|item| item.verses.is_some()).count(),
       overridden_chapters: overridden.len(),
+      ..checker.report.stats
    };
 
    passages::check_passage_overlaps(&mut checker);
@@ -2204,6 +2318,8 @@ fn check_writing(
          || item.place.is_some()
          || item.written.is_some()
          || item.refers_to.is_some()
+         || item.review.is_some()
+         || item.reviewed_by.is_some()
          || item.confidence.is_some()
          || !item.sources.is_empty()
          || item.notes.is_some();

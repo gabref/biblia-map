@@ -14,6 +14,13 @@ never "fix" data from your own memory, and never overwrite what is already there
 of a session (it is short). This skill is the procedure; that page is the reference. If they
 disagree, the validator and that page win.
 
+Follow the [research rules](../../../docs/timeline/research-rules.md) for evidence, confidence
+and human review. Keep new entries pending. An agent never writes `review = "checked"` or
+signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry checked.
+Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
+the parent prophecy, whose review fields take precedence over the file defaults. If the new
+entry would inherit `checked`, leave it unwritten and report the conflict to the owner.
+
 ## Procedure
 
 1. **Read the notes twice and split them into assertions.** One assertion = one fact with its
@@ -98,7 +105,8 @@ Every `name`, `title` and `label` is `{ en = "…", it = "…" }` — NWT spelli
 spelling in Italian (`{ en = "Jehoiakim", it = "Ioiachim" }`). Take the spellings from the notes
 or from entries already in the data; if you have to supply one yourself, do it and list it under
 "to check" in the report. Titles and labels are short facts in your own words ("10th year of
-Zedekiah"), **never sentences copied from a publication**.
+Zedekiah"), **never sentences copied from a publication**. Add optional `pt` when you have
+checked the wording on a Portuguese page.
 
 ## Dates
 
@@ -201,15 +209,21 @@ Set `color` on a group, region or journey only when the owner names a palette ke
 
 ## Confidence and sources
 
-Normalize citations but keep them recognisable; one string per citation:
+For an online source, open the page and find the fact before citing it. Store the citation
+and the address you opened together in `sources = { cite = "it-1 p. 460", url = "https://…" }`.
+In the examples, `https://…` stands for the actual address to paste. Never guess a link.
+A verse read on disk can use a citation string. Mix strings and tables in a list for several
+sources. If you cannot verify a citation, follow the research rules and report the gap.
 
-| In the notes | Write in `sources` |
+Normalize the citation text as follows.
+
+| In the notes | Citation text (`cite` for a linked source) |
 | --- | --- |
 | `it-1 p. 460`, `Perspicacia vol. 1 p. 460`, `Insight 1:460` | `"it-1 p. 460"` |
 | `w15 1/1 12`, `Torre di Guardia 1/1/2015 p. 12` | `"w15 1/1 p. 12"` |
 | `si p. 124 §3`, `nwtsty app. A7`, `jv 60` | `"si p. 124 par. 3"`, `"nwtsty App. A7"`, `"jv p. 60"` |
 | `Ger 25:1`, `Ger. 25:1`, `2 Re 25:8`, `Atti 2` | `"Jer 25:1"`, `"2 Ki 25:8"`, `"Acts 2"` — English abbreviations, also in `refs` (Italian abbreviations happen to parse there, full Italian book names do not) |
-| a URL, a book, "mio calcolo" | the URL or title as given; a calculation goes in `notes`, not in `sources` |
+| a URL, a book, "mio calcolo" | Work or page title and locator for a source. Put the opened URL in `url` and your own calculation in `notes`. |
 
 Page numbers differ between language editions. If the notes are in Italian, or say the page is
 from the Italian edition, append ` (it)`: `"it-1 p. 460 (it)"`.
@@ -218,14 +232,14 @@ Choose `confidence` from what the notes show, not from how sure the statement so
 
 | Level | When |
 | --- | --- |
-| `high` | The notes cite a verse or publication **with a locator** that states this very fact. Requires `sources` (the validator insists). |
+| `high` | You opened a permitted source this session and saw it state the fact directly at the cited locator. This includes historical sources such as gazetteer records. Requires `sources`. |
 | `medium` | Derived from cited data by counting (regnal years, ages), or the notes call it the usual understanding. |
 | `low` | The notes hedge ("forse", "probabilmente", "secondo alcuni", "?"), give an estimate, or one view among several. |
 | `unverified` | No citation at all, or the owner says it is from memory. |
 
 Put `confidence`/`sources` on the smallest thing they apply to. If the citation supports only the
 date, use the date's table form
-(`{ year = "659 BCE", confidence = "high", sources = ["it-2 p. 118"] }`) and leave the entry's own
+(`{ year = "659 BCE", confidence = "high", sources = { cite = "it-2 p. 118", url = "https://…" } }`) and leave the entry's own
 level alone. Do not raise the confidence of facts the notes do not mention. When notes confirm
 something already stored, add the citation and raise the level according to the table — that is a
 change to report.
@@ -353,7 +367,7 @@ role = "reigned"
 of = "kingdom-of-judah"
 label = { en = "King of Judah for 55 years", it = "Re di Giuda per 55 anni" }
 confidence = "high"
-sources = ["2 Ki 21:1", "it-2 p. 199 (it)"]
+sources = ["2 Ki 21:1", { cite = "it-2 p. 199 (it)", url = "https://…" }]
 
 [[people.periods]]
 place = "babylon"
@@ -440,7 +454,7 @@ when = "323 BCE"
 place = "babylon"
 refs = ["Dan 8:8", "Dan 8:21-22"]
 confidence = "high"
-sources = ["it-1 pp. 70-71 (it)"]
+sources = { cite = "it-1 pp. 70-71 (it)", url = "https://…" }
 ```
 
 No `scope` line (it comes from the file's defaults). Alexander himself is not in `people/`: do
@@ -466,7 +480,7 @@ refs = ["Dan 9:24-27"]
 spoken = { between = ["539 BCE", "538 BCE"], label = { en = "1st year of Darius", it = "1° anno di Dario" }, sources = ["Dan 9:1"] }
 by = ["daniel"]
 confidence = "high"
-sources = ["it-2 pp. 899-901 (it)"]
+sources = { cite = "it-2 pp. 899-901 (it)", url = "https://…" }
 
 [[prophecies.fulfilments]]
 id = "seventy-weeks-messiah-appears"

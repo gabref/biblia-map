@@ -2197,11 +2197,11 @@ fn check_writing(
          writers: &file.writers,
          written: None,
       };
-      let mut chapter_refs: Vec<_> = book_refs.iter().collect();
+      let mut chapter_refs = book_refs.as_slice();
       for entry in covering().filter(|entry| entry.item.verses.is_none()) {
          origin = refine(origin, entry.item, src);
          if let Some(refs) = &entry.refs {
-            chapter_refs = passages::replace_refs(&chapter_refs, refs);
+            chapter_refs = refs;
          }
       }
 
@@ -2220,7 +2220,7 @@ fn check_writing(
             section_refs.push((verses, refs));
          }
       }
-      passages::record_chapter_refs(checker, book_number, chapter, &chapter_refs, section_refs);
+      passages::record_chapter_refs(checker, book_number, chapter, chapter_refs, section_refs);
    }
 }
 

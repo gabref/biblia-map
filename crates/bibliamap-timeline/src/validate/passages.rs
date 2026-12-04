@@ -61,41 +61,19 @@ pub(super) fn writing_span(book: u8, chapters: (u16, u16), verses: (u16, u16)) -
    )
 }
 
-/// Keep the first source location for a citation repeated unchanged in the replacement.
-pub(super) fn replace_refs<'a>(
-   inherited: &[&'a Cited],
-   replacement: &'a [Cited],
-) -> Vec<&'a Cited> {
-   replacement
-      .iter()
-      .map(|new| {
-         inherited
-            .iter()
-            .copied()
-            .find(|old| {
-               old.target == new.target
-                  && old.mode == new.mode
-                  && old.start == new.start
-                  && old.end == new.end
-            })
-            .unwrap_or(new)
-      })
-      .collect()
-}
-
 pub(super) fn record_chapter_refs(
    checker: &mut Checker,
    book: u8,
    chapter: u16,
-   chapter_refs: &[&Cited],
+   chapter_refs: &[Cited],
    mut sections: Vec<((u16, u16), &[Cited])>,
 ) {
-   let mut record = |refs: &[&Cited], first, last| {
+   let mut record = |refs: &[Cited], first, last| {
       if refs.is_empty() || first > last {
          return;
       }
       let (start, end) = writing_span(book, (chapter, chapter), (first, last));
-      for &citation in refs {
+      for citation in refs {
          let start = start.max(citation.start);
          let end = end.min(citation.end);
          if start <= end {
@@ -112,7 +90,7 @@ pub(super) fn record_chapter_refs(
    let mut next = 1;
    for ((first, last), refs) in sections {
       record(chapter_refs, next, first - 1);
-      record(&replace_refs(chapter_refs, refs), first, last);
+      record(refs, first, last);
       next = next.max(last + 1);
    }
    record(chapter_refs, next, 999);
@@ -408,7 +386,7 @@ refs = ["{replaced}", "{covered}"]"#
    }
 
    #[test]
-   fn book_shorthand_reports_first_match_at_both_locations() {
+   fn repeated_event_reports_the_effective_refers_to_location() {
       let (errors, warnings) = check(&[
          (
             "events/more.toml",
@@ -419,7 +397,7 @@ title = { en = "Roll", it = "Rotolo" }
 when = "624 BCE"
 region = "judah"
 [[events.passages]]
-refs = ["Jer 52:34", "Lam 1"]"#,
+refs = ["Jer 52:34", "Jer 51:1", "Jer 52:3", "Lam 1"]"#,
          ),
          (
             "writings/24-jeremiah.toml",
@@ -429,6 +407,10 @@ written = "580 BCE"
 refersTo = ["roll-burned"]
 [[overrides]]
 chapters = 52
+refersTo = [{ event = "roll-burned", label = { en = "The scroll", it = "Il rotolo" } }]
+[[overrides]]
+chapters = 52
+verses = "2-4"
 refersTo = [{ event = "roll-burned" }]"#,
          ),
       ]);
@@ -437,10 +419,12 @@ refersTo = [{ event = "roll-burned" }]"#,
          .iter()
          .filter(|w| w.contains("also covered"))
          .collect();
-      assert_eq!(overlaps.len(), 1, "{warnings:?}");
-      assert_eq!(
-         overlaps[0],
-         "events/more.toml:2: `roll-burned` passages `Jer 52:34` are also covered by a `refersTo` at writings/24-jeremiah.toml:1; keep one"
-      );
+      assert_eq!(overlaps.len(), 3, "{warnings:?}");
+      for (reference, line) in [("Jer 52:34", 5), ("Jer 51:1", 1), ("Jer 52:3", 8)] {
+         let expected = format!(
+            "events/more.toml:2: `roll-burned` passages `{reference}` are also covered by a `refersTo` at writings/24-jeremiah.toml:{line}; keep one"
+         );
+         assert!(overlaps.contains(&&expected), "{warnings:?}");
+      }
    }
 }

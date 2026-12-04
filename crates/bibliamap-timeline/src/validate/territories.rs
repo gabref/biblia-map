@@ -358,6 +358,7 @@ mod tests {
             "{\"type\":\"Point\",\"coordinates\":[35,31]}",
          )],
       );
+      assert_eq!(errors.len(), 1, "{errors:?}");
       assert!(
          has(&errors, "territories/shapes/broken.geojson")
             && has(&errors, "expected a Polygon or MultiPolygon"),

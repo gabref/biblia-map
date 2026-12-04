@@ -202,8 +202,10 @@ fn relative(root: &Path, path: &Path) -> String {
    path
       .strip_prefix(root)
       .unwrap_or(path)
-      .display()
-      .to_string()
+      .components()
+      .map(|component| component.as_os_str().to_string_lossy())
+      .collect::<Vec<_>>()
+      .join("/")
 }
 
 fn file_name(path: &Path) -> &str {
@@ -2247,6 +2249,17 @@ fn check_alive(
 #[cfg(test)]
 mod tests {
    use super::*;
+
+   #[test]
+   fn relative_joins_nested_path_components_with_slashes() {
+      let root = Path::new("timeline");
+      let file = root
+         .join("territories")
+         .join(".")
+         .join("shapes")
+         .join("judah.geojson");
+      assert_eq!(relative(root, &file), "territories/shapes/judah.geojson");
+   }
 
    fn source(path: &str, kind: FileKind, text: &str) -> Source {
       Source {

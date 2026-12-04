@@ -1,0 +1,24 @@
+# Lines of descent stated in the verses for the period from Moses to Samuel.
+# Schema: docs/timeline/data-model.md#lineages
+
+[[lineages]]
+id = "levi-to-moses"
+title = { en = "From Levi to Moses", it = "Da Levi a Mosè" }
+from = "levi-son-of-jacob"
+to = "moses"
+through = ["kohath", "amram-son-of-kohath"]
+refs = ["Ex 6:16-20", "Num 26:59"]
+confidence = "high"
+sources = ["Ex 6:16", "Ex 6:18", "Ex 6:20"]
+notes = "Ex 6:16-20 gives Levi, Kohath, Amram, and Amram’s sons Aaron and Moses. Num 26:59 calls Jochebed, Amram’s wife, a daughter of Levi, and Ex 6:20 calls her Amram’s father’s sister; so there is a second, shorter link, Levi to Jochebed to Moses. Aaron stands on the same line."
+
+[[lineages]]
+id = "judah-to-obed"
+title = { en = "From Judah to Obed (Ruth 4)", it = "Da Giuda a Obed (Rut 4)" }
+from = "judah-son-of-jacob"
+to = "obed-son-of-boaz"
+through = ["perez", "hezron-son-of-perez", "ram-son-of-hezron", "amminadab-father-of-elisheba", "nahshon", "salmon", "boaz"]
+refs = ["Ruth 4:18-22", "Gen 38:29", "Gen 46:12"]
+confidence = "high"
+sources = ["Ruth 4:18-22", "Gen 46:12"]
+notes = "Ruth 4:18-22 lists Perez, Hezron, Ram, Amminadab, Nahshon, Salmon, Boaz, Obed, Jesse and David; Gen 38:29 and 46:12 make Perez the son of Judah. The line stops at Obed because Jesse’s entry (people/03-united-kingdom.toml) does not yet name his father; adding `parents = [\"obed-son-of-boaz\"]` there would let this line run to Jesse."

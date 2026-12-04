@@ -1401,6 +1401,7 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for lineage in &file.lineages {
          descent::check_lineage(&mut checker, src, lineage, meta);
@@ -1408,6 +1409,7 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for journey in &file.journeys {
          journeys::check_journey(&mut checker, src, journey, meta);
@@ -1416,6 +1418,7 @@ pub fn validate(sources: &[Source]) -> Report {
 
    let mut held = Vec::new();
    for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      check_no_scope(&mut checker, src, &file.defaults);
       let meta = Meta::defaults(&file.defaults);
       for territory in &file.territories {
          if let Some(entry) = territories::check_territory(&mut checker, src, territory, meta) {
@@ -2976,6 +2979,29 @@ periods = [{ region = "judah", when = "610-590 BCE", role = "reigned", of = "kin
          &warnings,
          "`latecomer` holds an office `of = \"kingdom-of-judah\"` outside"
       ));
+   }
+
+   #[test]
+   fn rejects_scope_under_defaults_in_lineage_journey_and_territory_files() {
+      for (path, kind, key) in [
+         ("lineages/more.toml", FileKind::Lineages, "lineages"),
+         ("journeys/more.toml", FileKind::Journeys, "journeys"),
+         (
+            "territories/more.toml",
+            FileKind::Territories,
+            "territories",
+         ),
+      ] {
+         let text = format!("{key} = []\n\n[defaults]\nscope = \"world\"\n");
+         let (errors, _) = check(&[(path, kind, &text)]);
+         assert_eq!(
+            errors,
+            [format!(
+               "{path}: `scope` under `[defaults]` only applies to people, events and groups"
+            )],
+            "{path}"
+         );
+      }
    }
 
    // ------------------------------------------------------------------------------------------

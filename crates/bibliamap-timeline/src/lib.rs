@@ -3,6 +3,7 @@
 
 pub mod bible_ref;
 pub mod date;
+pub mod geo;
 pub mod raw;
 pub mod validate;
 

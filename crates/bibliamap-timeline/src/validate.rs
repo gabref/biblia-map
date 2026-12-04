@@ -135,7 +135,7 @@ fn with_article(noun: &str) -> String {
    format!("{article} {noun}")
 }
 
-/// Reads every `*.toml` file under the folders listed in [`FileKind::DIRECTORIES`].
+/// Reads the TOML files under [`FileKind::DIRECTORIES`] and `territories/shapes/*.geojson`.
 ///
 /// Anything else found under `root` (an unknown folder such as `peoples/`, a `.json` file, a
 /// leftover `.yaml`) comes back as a [`FileKind::Stray`] source, which [`validate`] reports as an
@@ -143,6 +143,7 @@ fn with_article(noun: &str) -> String {
 pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
    let mut sources = Vec::new();
    let mut strays = Vec::new();
+   let shapes_dir = root.join("territories/shapes");
 
    for &(directory, kind) in FileKind::DIRECTORIES {
       let directory = root.join(directory);
@@ -152,18 +153,22 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
       }
 
       let mut files = Vec::new();
-      collect_files(&directory, &mut files, &mut strays)?;
+      collect_files(&directory, &shapes_dir, &mut files, &mut strays)?;
       files.sort();
 
       for file in files {
          let text = fs::read_to_string(&file)
             .with_context(|| format!("failed to read {}", file.display()))?;
 
-         sources.push(Source {
-            path: relative(root, &file),
-            kind,
-            text,
-         });
+         let (path, kind) = if extension(&file) == "geojson" {
+            (
+               format!("territories/shapes/{}", relative(&shapes_dir, &file)),
+               FileKind::Shape,
+            )
+         } else {
+            (relative(root, &file), kind)
+         };
+         sources.push(Source { path, kind, text });
       }
    }
 
@@ -197,8 +202,10 @@ fn relative(root: &Path, path: &Path) -> String {
    path
       .strip_prefix(root)
       .unwrap_or(path)
-      .display()
-      .to_string()
+      .components()
+      .map(|component| component.as_os_str().to_string_lossy())
+      .collect::<Vec<_>>()
+      .join("/")
 }
 
 fn file_name(path: &Path) -> &str {
@@ -222,6 +229,7 @@ fn is_ignorable(path: &Path) -> bool {
 
 fn collect_files(
    directory: &Path,
+   shapes_dir: &Path,
    files: &mut Vec<PathBuf>,
    strays: &mut Vec<PathBuf>,
 ) -> Result<()> {
@@ -235,8 +243,10 @@ fn collect_files(
       }
 
       if path.is_dir() {
-         collect_files(&path, files, strays)?;
-      } else if extension(&path) == "toml" {
+         collect_files(&path, shapes_dir, files, strays)?;
+      } else if extension(&path) == "toml"
+         || (directory == shapes_dir && extension(&path) == "geojson")
+      {
          files.push(path);
       } else {
          strays.push(path);
@@ -342,7 +352,6 @@ struct Checker {
    groups: HashMap<String, Option<String>>,
    /// Territory → enclosing territories.
    within: HashMap<String, Vec<String>>,
-   #[allow(dead_code)] // used by track E
    shapes: HashMap<String, bool>,
    people: BTreeSet<String>,
    parents_of: HashMap<String, Vec<String>>,
@@ -1280,6 +1289,23 @@ pub fn validate(sources: &[Source]) -> Report {
             StrOr::Obj(object) => &object.person,
          };
          checker.writers.insert(id.clone());
+      }
+   }
+
+   for source in sources
+      .iter()
+      .filter(|source| source.kind == FileKind::Shape)
+   {
+      let parsed = crate::geo::parse_shape(&source.text);
+      checker.shapes.insert(source.path.clone(), parsed.is_ok());
+      if let Err(message) = parsed {
+         checker.error(
+            At {
+               path: &source.path,
+               line: 0,
+            },
+            message,
+         );
       }
    }
 
@@ -2252,6 +2278,17 @@ fn check_alive(
 #[cfg(test)]
 mod tests {
    use super::*;
+
+   #[test]
+   fn relative_joins_nested_path_components_with_slashes() {
+      let root = Path::new("timeline");
+      let file = root
+         .join("territories")
+         .join(".")
+         .join("shapes")
+         .join("judah.geojson");
+      assert_eq!(relative(root, &file), "territories/shapes/judah.geojson");
+   }
 
    fn source(path: &str, kind: FileKind, text: &str) -> Source {
       Source {

@@ -2,6 +2,7 @@ use super::{At, Checker, Meta, raw};
 use crate::bible_ref::{BibleRef, parse_ref, verse_id};
 
 /// A citation and its location in the source file.
+#[derive(Clone)]
 pub(super) struct Cited {
    target: String,
    mode: raw::PassageMode,
@@ -60,20 +61,61 @@ pub(super) fn writing_span(book: u8, chapters: (u16, u16), verses: (u16, u16)) -
    )
 }
 
-impl Checker {
-   pub(super) fn record_implicit_refs(
-      &mut self,
-      target: &str,
-      mode: raw::PassageMode,
-      spans: &[(i32, i32)],
-      at: At,
-   ) {
-      self.referred.extend(
-         spans
+/// Keep the first source location for a citation repeated unchanged in the replacement.
+pub(super) fn replace_refs<'a>(
+   inherited: &[&'a Cited],
+   replacement: &'a [Cited],
+) -> Vec<&'a Cited> {
+   replacement
+      .iter()
+      .map(|new| {
+         inherited
             .iter()
-            .map(|&span| Cited::new(target, mode, span, "", at)),
-      );
+            .copied()
+            .find(|old| {
+               old.target == new.target
+                  && old.mode == new.mode
+                  && old.start == new.start
+                  && old.end == new.end
+            })
+            .unwrap_or(new)
+      })
+      .collect()
+}
+
+pub(super) fn record_chapter_refs(
+   checker: &mut Checker,
+   book: u8,
+   chapter: u16,
+   chapter_refs: &[&Cited],
+   mut sections: Vec<((u16, u16), &[Cited])>,
+) {
+   let mut record = |refs: &[&Cited], first, last| {
+      if refs.is_empty() || first > last {
+         return;
+      }
+      let (start, end) = writing_span(book, (chapter, chapter), (first, last));
+      for &citation in refs {
+         let start = start.max(citation.start);
+         let end = end.min(citation.end);
+         if start <= end {
+            checker.referred.push(Cited {
+               start,
+               end,
+               ..citation.clone()
+            });
+         }
+      }
+   };
+
+   sections.sort_by_key(|(verses, _)| verses.0);
+   let mut next = 1;
+   for ((first, last), refs) in sections {
+      record(chapter_refs, next, first - 1);
+      record(&replace_refs(chapter_refs, refs), first, last);
+      next = next.max(last + 1);
    }
+   record(chapter_refs, next, 999);
 }
 
 pub(super) fn check_passages(
@@ -307,6 +349,62 @@ mode = "recalls""#,
             &format!("passages `{reference}` are also covered")
          ));
       }
+   }
+
+   #[test]
+   fn chapter_can_clear_book_refers_to() {
+      check_event_cascade(
+         r#"refersTo = ["roll-burned"]
+[[overrides]]
+chapters = 36
+refersTo = []"#,
+         "Jer 36:4",
+         "Jer 35:2",
+      );
+   }
+
+   #[test]
+   fn section_can_replace_chapter_refers_to() {
+      check_event_cascade(
+         r#"[[overrides]]
+chapters = 36
+verses = "4-8"
+refersTo = ["fall-of-jerusalem"]
+[[overrides]]
+chapters = 36
+refersTo = ["roll-burned"]"#,
+         "Jer 36:4",
+         "Jer 36:9",
+      );
+   }
+
+   fn check_event_cascade(writing: &str, replaced: &str, covered: &str) {
+      let event = format!(
+         r#"[[events]]
+id = "roll-burned"
+title = {{ en = "Roll", it = "Rotolo" }}
+when = "624 BCE"
+region = "judah"
+[[events.passages]]
+refs = ["{replaced}", "{covered}"]"#
+      );
+      let writing = format!("book = 24\nwritten = \"580 BCE\"\n{writing}");
+      let (errors, warnings) = check(&[
+         ("events/more.toml", FileKind::Events, &event),
+         ("writings/24-jeremiah.toml", FileKind::Writing, &writing),
+      ]);
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(
+         !has(
+            &warnings,
+            &format!("passages `{replaced}` are also covered")
+         ),
+         "{warnings:?}"
+      );
+      assert!(
+         has(&warnings, &format!("passages `{covered}` are also covered")),
+         "{warnings:?}"
+      );
    }
 
    #[test]

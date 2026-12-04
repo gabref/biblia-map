@@ -1205,87 +1205,14 @@ Daniel 7-12 and Matthew 24 with their fulfilments.
 
 ## 7. Compiled form for the frontend
 
-Not implemented yet; the parsing and normalization it needs are (`convert_when`, `parse_ref`).
-Plan: a `bibliamap-timeline compile` subcommand writing
-`frontend/public/generated/timeline/timeline.json`, run by `scripts/generate_all_datasets.sh`
-(the timeline is dataset-independent and needs no `.jwpub`, so CI can always build it).
+The compiled output is specified in [`compiled-contract.md`](compiled-contract.md): files under
+`frontend/public/generated/timeline/` with a manifest, every JSON shape, date and id rules, what
+is derived, and what each view loads. The TypeScript types are in
+[`frontend/src/timeline/contract.ts`](../../frontend/src/timeline/contract.ts). The frontend never
+re-implements date parsing, the cascade or the fallback rules. [`demo-data.json`](demo-data.json)
+is still in the earlier version-2 shape (one file); the contract lists the differences.
 
-The frontend never re-implements date parsing, the cascade or the fallback rules: everything is
-resolved. [`demo-data.json`](demo-data.json) is a fake dataset in exactly this shape
-([field guide](demo-data.md)), used for design mock-ups.
-
-```jsonc
-{
-  "version": 2,
-  "axis": { "start": -4025, "end": 100,            // astronomical years: the main axis
-            "zones": [ /* main, gap, modern, future: see below */ ] },
-  "redirects": { "<former id>": "<current id>" }, // from formerIds, for old pinned URLs
-  "regions":  [{ "id", "name": { "en", "it" }, "parent", "lat", "lon" }],   // file order = lane order
-  "places":   [{ "id", "name", "kind", "region", "lat", "lon" }],
-  "groups":   [{ "id", "name", "kind", "scope", "importance", "parent", "when", "regions", "places", "confidence" }],
-  "people":   [{ "id", "name", "aliases", "scope", "importance", "born", "died", "region",
-                 "periods": [{ "regions", "places", "when", "role", "of", "label", "confidence" }],
-                 "parents", "spouses", "children", "relations": [{ "person", "kind" }],
-                 "groups", "tags", "refs", "writings", "confidence", "sources" }],
-  "events":   [{ "id", "title", "kind", "scope", "importance", "when", "regions", "places",
-                 "people", "groups", "partOf", "refs", "tags", "confidence", "sources" }],
-  "prophecies": [{ "id", "title", "refs", "chapters", "spoken", "spokenFrom", "by", "regions", "places",
-                 "importance", "tags", "confidence", "sources",
-                 "fulfilments": [{ "id", "kind", "event", "when", "future", "order", "zone", "zoneEnd",
-                                   "beforeWriting", "extends", "extendedBy", "label", "people", "groups",
-                                   "regions", "places", "refs", "confidence", "sources" }] }],
-  "books":    [{ "book", "slug", "name", "chapters", "written", "composed", "writers", "writersLabel",
-                 "regions", "places", "placeName", "refersTo", "confidence", "sources" }],
-  "chapters": [{ "id", "book", "chapter", "written", "writtenFrom", "writers", "writersLabel",
-                 "regions", "places", "placeName", "refersTo", "prophecies", "sections", "confidence", "sources" }]
-}
-```
-
-- **Dates.** An instant is `{ lo, hi, q, p }`: astronomical years (`null` = open side), qualifier
-  `exact | circa | before | after | between`, precision `year | decade | century`. A span is
-  `{ from, to }`, each an instant or `null` (unknown/open). Either may carry `label`
-  (`{ en, it }`), `chronology: "secular"` and `alt` (the alternatives, same shape, each with its
-  own `chronology`). `-606` is 607 BCE; durations are plain subtraction.
-- **Where.** Always resolved to two lists: `regions` (given ones plus the regions of the places)
-  and `places`. A person's `region` is the single home lane.
-- **Inheritance resolved.** `confidence` is the effective level after the fallback rule; `scope`
-  and `importance` are never missing; all 1,189 chapters are present with the cascade applied.
-- **`writtenFrom`**: `chapter` (dated itself) | `composed` (window over the book's composition)
-  | `book` (completion year of the book).
-- **`refersTo`**: `null` = not researched; `[]` = the writing is the event; otherwise items
-  `{ event }`, `{ person, when? }`, `{ when, regions, places }` or `{ future: true }`, each with
-  `mode` (`narrates | recalls | foretells | null`), `forward` (derived: the target starts after
-  the chapter was written; `null` when it cannot be told), `confidence`, and optional `label`,
-  `refs`, and `prophecy` (the id of a prophecy that already draws this curve: skip the item when
-  the prophecy lane is on).
-- **`sections`**: `[{ "verses": [from, to], …only the fields that differ from the chapter }]`.
-- **Prophecies.** `chapters` are the chapter ids of `refs` (the first is where curves start);
-  each chapter lists its `prophecies` back. `spoken` is always filled: the prophecy's own date
-  (`spokenFrom: "prophecy"`), else the chapter's (`"chapter" | "composed" | "book"`, as
-  `writtenFrom`). A fulfilment has exactly one of `event` (id; `when` is then copied from the
-  event so the row can be drawn alone), `when`, or `future: true` (with `order`, `null` =
-  unordered). `zone` / `zoneEnd`: see the extended axis. `beforeWriting: true` for a `type` that
-  predates the prophecy (the curve runs backward). `extends` is the id it builds on,
-  `extendedBy` the derived reverse list, so a chain can be walked both ways.
-- **Derived**: `children` and `writings` (book numbers) on people; `forward` on refersTo; refs as
-  `[start, end]` verse-id pairs (BBCCCVVV, verse `000` = whole chapter); `redirects` from
-  `formerIds`.
-- **Ids**: a chapter is `<book slug>-<chapter>` (`jeremiah-25`, `1-samuel-3`), the form used in
-  URLs (`/timeline?pin=jeremiah-25`).
-
-Row objects with string ids are deliberate: ~1,189 chapter rows gzip to a few tens of KB, and the
-file stays inspectable. If it ever needs to shrink, switch `chapters` to a column layout behind
-the loader, without touching the components.
-
-**Also to compile**
-
-- Passages per person and event.
-- Articles per entry, once the research contract is implemented.
-- Territories with simplified rings and their divisions.
-- Places with their existence span and zoom level.
-- Journeys with distances and supposed routes.
-- Periods derived from journey legs.
-- Parents with kind, ancestors, and lineages as id lists.
+The zones of the extended axis below are part of that contract and stay here.
 
 ### The extended axis: modern era and future
 

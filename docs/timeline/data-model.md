@@ -50,9 +50,10 @@ data/timeline/
 ```
 
 The **directory decides the schema**. TOML file names outside `writings/` are free, and
-sub-folders are allowed (`events/world/`, `people/world/`). Writing files must be named
-`NN-<slug>.toml` after the book (the validator warns otherwise). Ids are global, so moving an
-entry between files never breaks a link. Split a file when it passes ~40 entries.
+sub-folders are allowed (`events/world/`, `people/world/`). Name writing files
+`NN-<slug>.toml` after the book. The filename check compares only the two-digit `NN-` prefix
+with `book` and warns on a mismatch. Ids are global, so moving an entry between files never
+breaks a link. Split a file when it passes ~40 entries.
 
 GeoJSON files go directly in `territories/shapes/`. An unknown top-level folder (`peoples/`),
 a misplaced GeoJSON file, or a leftover `.json`, `.txt` or `.yaml` file is an **error**.
@@ -74,8 +75,8 @@ record. In TOML **indentation means nothing**; structure is spelled out by `[[he
 | Line-level git diffs | good | good | good |
 
 It costs one dependency: the [`toml`](https://crates.io/crates/toml) crate, pinned to an exact
-version in the workspace with only its `parse`, `serde` and `std` features. It reports the line of
-every error and of every entry.
+version in the workspace with only its `parse`, `serde` and `std` features. The validator uses
+the parser's source positions to report line numbers when available.
 
 ### TOML in five minutes
 
@@ -96,7 +97,7 @@ region = "canaan"
 when = "1943-1843 BCE"
 ```
 
-Four things to remember (the validator reports all of them with a line number):
+Four things to remember:
 
 1. **Text is always quoted**: `region = "judah"`, `when = "607 BCE"`, `refs = ["Jer 25:1"]`.
    `when = 607 BCE` is a syntax error and `when = 607` is "no era". Numbers stay bare:
@@ -216,8 +217,10 @@ For the other file layouts, see the examples under [Territories](#territories),
 
 Ids are stable, kebab-case and unique across every kind of entry, including lineages, journeys
 and territories. Examples include `abraham`, `jerusalem`, `kingdom-of-judah`, `fall-of-jerusalem`,
-`apostle-john` and `james-brother-of-jesus`. Readers see the `name`, so rename that and keep the
-id. Disambiguate homonyms with a suffix
+`apostle-john` and `james-brother-of-jesus`. To change the text readers see, keep the id and
+edit `name` for regions, places, groups and people, or `title` for events, lineages, journeys
+and prophecies. A territory shows its group's name by default and can supply its own optional
+`label`. A fulfilment also has an optional `label`. Disambiguate homonyms with a suffix
 (`zechariah` the prophet; a later `zechariah-son-of-jehoiada`). An id that is also a place name
 gets a suffix on the rarer one (`samaria` the region, `samaria-city` the place).
 
@@ -567,9 +570,11 @@ place = "jerusalem"
 
 ## Territories
 
-`territories/*.toml`, entries `[[territories]]`. Write one territory per group and span. Spans
-of one group may meet in the same year, but overlapping spans are an error. An open end counts
-as unbounded.
+`territories/*.toml`, entries `[[territories]]`. Write one territory per group and span.
+For territories of the same group, the overlap check compares years as written, without the
+uncertainty margin for `c.` dates. One span may end in the year the next begins. If both
+territories cover only that same single year, they overlap and the validator reports an error.
+An open end is unbounded.
 
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
@@ -870,7 +875,8 @@ route = { points = [[35.6, 35.7], [34.9, 35.5], [34.2, 35.3]], sources = "…" }
 A `route` records the supposed road or sea lane between the stops as free coordinates. The map
 will mark that line as supposed. With both `route` and `via`, the line follows the route and the
 named places remain marked. Without a route, straight segments connect `from`, any `via` places
-in order, and `to`. Distance is computed from the coordinates along that path, never typed.
+in order, and `to`. The future compile step will compute distance from the coordinates along
+that path.
 
 ## Prophecies
 
@@ -1109,9 +1115,11 @@ cargo test -p bibliamap-timeline      # unit tests + "committed seed is valid" (
 ```
 
 CI already runs `cargo test --workspace`, which includes the seed test, so a broken edit fails the
-build — **and so does a warning**: the committed data must be clean. TOML messages carry `file:line`
-(the line of the entry's `id`, or of the TOML syntax error). A malformed shape is reported
-against the GeoJSON file itself, even when no territory uses it.
+build — **and so does a warning**: the committed data must be clean. Diagnostics show `file:line`
+when a line is available, otherwise just the path. For an entry check, the line identifies the
+entry's `id`, a writing's `book`, or an override's `chapters`. The field that needs fixing may
+be elsewhere in that record. TOML parse errors use the location from the parser. A malformed
+shape is reported against the GeoJSON file itself, even when no territory uses it.
 
 ```text
 error: events/03-exile-and-return.toml:20: unknown region `babylon`
@@ -1136,7 +1144,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `refersTo` without a target or with two; `refs` of another book | Year before 4026 BCE or after 2100 CE |
 | `era` with a single year; `composed` with a single year | `composed` ending after `written` |
 | `verses` on several chapters, malformed, or overlapping another section | A named writer dead (or not yet born) when the chapter originated |
-| `scope` under `[defaults]` outside people, events, groups | Writing file misnamed; book without `written`; override that changes nothing; books with no file |
+| `[defaults].scope` in region, place, lineage, journey, territory, writing or prophecy files. The error reads `` `scope` under `[defaults]` only applies to people, events and groups ``. | Writing filename missing the `NN-` prefix for its `book`; book without `written`; override that changes nothing; books with no file |
 | Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
 | A person listed as their own parent or ancestor, or a cycle over any mix of `parents` and `ancestors` (reported on each person in the cycle) | An ancestor already reached through a chain of `parents` |
 | Lineage with no way over `parents` and `ancestors` between consecutive people in `from` → `through` → `to` | |
@@ -1148,7 +1156,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | A `route` without at least one intermediate point | A leg starts before or ends after its journey, where those bounds are known |
 | Missing member of a coordinate pair, longitude outside −180…180, or latitude outside −90…90 | |
 | A territory with neither or both of `shape` and `points`, or fewer than three inline pairs | A territory starts before or ends after its group's dates, where those bounds are known |
-| Overlapping territories of one group (an open end is unbounded, a shared boundary year is allowed) | |
+| Overlapping [territories](#territories) of one group, including two entries for the same single year | |
 | A territory directly or indirectly `within` itself | |
 | A `shape` path other than `shapes/<kebab-case-name>.geojson`, or a referenced file missing there | |
 | Invalid GeoJSON file: malformed JSON, missing geometry type, or a geometry other than `Polygon` or `MultiPolygon` | |

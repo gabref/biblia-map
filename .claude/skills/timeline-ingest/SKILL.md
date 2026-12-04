@@ -528,8 +528,10 @@ cargo timeline-check --strict        # must end with "0 errors, 0 warnings"
 cargo test -p bibliamap-timeline     # the same check as CI
 ```
 
-Messages are `file:line: what`. The line is the entry's `id` (or the override's `chapters`), so
-the problem is somewhere in that entry; for a syntax error it is the exact line. Frequent ones:
+Messages show `file:line` when a line is available, otherwise just the path. For an entry
+check, start at the reported `id` (`book` for a writing, `chapters` for an override) and look
+within that record for the field named in the message. For TOML syntax errors, the line
+comes from the parser.
 
 | Message | Fix |
 | --- | --- |

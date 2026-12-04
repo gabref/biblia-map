@@ -8,7 +8,10 @@ confidence = "medium"
 [[people]]
 id = "saul"
 name = { en = "Saul (king)", it = "Saul (re)" }
-died = "1078 BCE"
+sex = "male"
+roles = ["king"]
+died = { year = "1078 BCE", confidence = "medium", notes = "Stored value kept. 1117 + 40 years of reign (Acts 13:21), counted inclusively: 1117 - 40 + 1 = 1078 BCE." }
+parents = ["kish-father-of-saul"]
 region = "canaan"
 refs = ["1 Sam 9-31"]
 tags = ["king", "king-of-israel"]
@@ -18,12 +21,19 @@ region = "canaan"
 when = "1117-1078 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
+label = { en = "King over all Israel for 40 years", it = "Re di tutto Israele per 40 anni" }
+confidence = "medium"
+sources = ["Acts 13:21", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Saul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003847" }]
+notes = "Start 1117 BCE and 40 years: it-1 chronology chart (Saul row). The it-2 article on Saul gives no year. End derived: 1117 - 40 + 1 = 1078 BCE (the year before David is dated at Hebron, 1077)."
 
 [[people]]
 id = "david"
 name = { en = "David", it = "Davide" }
-born = "1107 BCE"
-died = "1037 BCE"  # 70 years (2 Sam 5:4)
+sex = "male"
+roles = ["king"]
+born = { year = "1107 BCE", confidence = "medium", notes = "Derived: 2 Sam 5:4 says he was 30 when he became king at Hebron, dated 1077 BCE; 1077 + 30 = 1107 BCE." }
+died = { year = "1037 BCE", confidence = "medium", notes = "Stored value kept. Age 70 at death (30 + 40 years of reign, 2 Sam 5:4); his reign ends where Solomon is dated, 1037 BCE." }
+parents = ["jesse"]
 region = "judah"
 refs = ["1 Sam 16-31", "2 Sam 1-24", "1 Ki 1:1-2:11"]
 tags = ["king", "writer"]
@@ -32,6 +42,8 @@ tags = ["king", "writer"]
 region = "judah"
 when = "1107-1077 BCE"
 label = { en = "Bethlehem; flight from Saul", it = "Betlemme; fuga da Saul" }
+confidence = "medium"
+notes = "Span from the derived birth year (1107) to the start of his reign (1077); the label is the stored one. 1 Sam 16:4 and 16:11 place his youth at Bethlehem."
 
 [[people.periods]]
 region = "judah"
@@ -39,6 +51,9 @@ place = "hebron"
 when = "1077-1070 BCE"
 role = "reigned"
 label = { en = "King of Judah at Hebron", it = "Re di Giuda a Ebron" }
+confidence = "high"
+sources = ["2 Sam 2:4", "2 Sam 5:5", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The chronology chart dates the start at Hebron to 1077 BCE and the move to Jerusalem to 1070. The Hebron reign was 7 years and 6 months (2 Sam 5:5); 1 Ki 2:11 rounds it to 7 years."
 
 [[people.periods]]
 region = "judah"
@@ -47,21 +62,30 @@ when = "1070-1037 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
 label = { en = "King of all Israel in Jerusalem", it = "Re di tutto Israele a Gerusalemme" }
+confidence = "high"
+sources = ["2 Sam 5:5", "1 Ki 2:11", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "33 years in Jerusalem (2 Sam 5:5). Start 1070 BCE from the chronology chart. End 1037 BCE: the chart dates the start of Solomon's reign to 1037 (the it-1 article on David does not date his death)."
 
 [[people]]
 id = "solomon"
 name = { en = "Solomon", it = "Salomone" }
-died = "998 BCE"
-parents = ["david"]
+sex = "male"
+roles = ["king"]
+died = { year = "998 BCE", confidence = "medium", sources = ["1 Ki 11:42", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }], notes = "Stored value kept. The it-2 article on Solomon ends his reign in 998 BCE (40 years, 1 Ki 11:42); the death is assumed at the end of the reign, which the article does not state." }
+parents = ["david", "bath-sheba"]
 region = "judah"
 refs = ["1 Ki 1-11", "2 Chr 1-9"]
 tags = ["king", "writer"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "1037-998 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
+label = { en = "King of all Israel for 40 years", it = "Re di tutto Israele per 40 anni" }
+confidence = "high"
+sources = ["1 Ki 11:42", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 11:42). Mother Bath-sheba: 1 Chr 3:5. Age at accession not stated in the verses or the article."
 
 [[people]]
 id = "gad"
@@ -146,3 +170,36 @@ confidence = "low"
 refs = ["Prov 31:1"]
 tags = ["king", "writer"]
 notes = "Placed on the timeline only through Proverbs 31 (see writings/20-proverbs.toml)."
+
+[[people]]
+id = "jesse"
+name = { en = "Jesse", it = "Iesse" }
+sex = "male"
+born = { year = "before 1107 BCE", confidence = "low", notes = "David was born c. 1107 BCE (derived); a father is born before that. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["1 Sam 16:1-13"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Sam 16:1"]
+
+[[people]]
+id = "kish-father-of-saul"
+name = { en = "Kish", it = "Chis" }
+sex = "male"
+born = { year = "before 1117 BCE", confidence = "low", notes = "Saul’s reign starts 1117 BCE; no age is given, so the bound is that date. Only an upper bound: no source dates this person’s birth." }
+region = "canaan"
+refs = ["1 Sam 9:1-3"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["Acts 13:21"]
+
+[[people]]
+id = "bath-sheba"
+name = { en = "Bath-sheba", it = "Betsabea" }
+sex = "female"
+born = { year = "before 1037 BCE", confidence = "low", notes = "Mother of Solomon (1 Chr 3:5); Solomon’s reign starts 1037 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Chr 3:5"]

@@ -148,7 +148,7 @@ lon = 26.07
 importance = "minor"
 confidence = "medium"
 sources = ["Acts 20:15", { cite = "Wikipedia, coordinates of “Chios”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
-notes = "Island the ship came off the next day after Mitylene (Acts 20:15); the text says they arrived off Chios, not that they landed. Wikipedia: Chios 38.3775, 26.065 (provisional). Region as for Mitylene."
+notes = "Island the ship came off the next day after Mitylene (Acts 20:15); the text says they arrived off Chios, not that they landed. Wikipedia: Chios 38.3775, 26.065 (provisional). The point is the island (the article “Chios” is the island’s), not the harbour town of Chios; the API was re-read in this review. Region as for Mitylene."
 
 [[places]]
 id = "samos"
@@ -160,7 +160,7 @@ lon = 26.83
 importance = "minor"
 confidence = "medium"
 sources = ["Acts 20:15", { cite = "Wikipedia, coordinates of “Samos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
-notes = "Island where the ship touched the day after Chios (Acts 20:15). Point is the island, not the ancient town; Wikipedia: Samos 37.75, 26.8333 (provisional). Region as for Mitylene."
+notes = "Island where the ship touched the day after Chios (Acts 20:15). The point is the island (the article “Samos” is the island’s), not the ancient harbour town; Wikipedia: Samos 37.75, 26.8333 (provisional; re-read in this review). Region as for Mitylene."
 
 [[places]]
 id = "miletus"
@@ -183,7 +183,7 @@ lon = 27.23
 importance = "minor"
 confidence = "medium"
 sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Kos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
-notes = "Island of the straight run after Miletus (Acts 21:1). Wikipedia: Kos 36.85, 27.2333 (provisional). Region as for Mitylene."
+notes = "Island of the straight run after Miletus (Acts 21:1). Wikipedia: Kos 36.85, 27.2333 (provisional; re-read in this review). The point is the island (the article “Kos” is the island’s), not the ancient harbour town. Region as for Mitylene."
 
 [[places]]
 id = "rhodes"
@@ -204,8 +204,8 @@ lat = 36.27
 lon = 29.32
 importance = "minor"
 confidence = "medium"
-sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Patara (Lycia)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Patara_(Lycia)|Patara|Patara,_Antalya|Patara_(ancient_city)" }]
-notes = "Port of Lycia where Paul changed to a ship for Phoenicia (Acts 21:1-2). Wikipedia: Patara (Lycia) 36.2662, 29.3172 (provisional); the plain title gives no coordinates, only this one."
+sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Patara (Lycia)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Patara_(Lycia)" }]
+notes = "Port of Lycia where Paul changed to a ship for Phoenicia (Acts 21:1-2). Wikipedia: Patara (Lycia) 36.2662, 29.3172 (provisional). The cited URL names exactly this title; the shared API URL of the other places is not used here because it listed other titles for Patara that return no page."
 
 [[places]]
 id = "ptolemais"

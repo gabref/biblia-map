@@ -97,7 +97,7 @@ name = { en = "John the Baptizer", it = "Giovanni Battista" }
 aliases = ["John the Baptist"]
 sex = "male"
 roles = ["prophet"]
-born = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }, { cite = "it-2 “John”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002489" }] }
+born = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "medium", sources = ["Luke 1:26", "Luke 1:36", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }], notes = "The year 2 BCE is from the chart in Insight “Jesus Christ”, which gives no season for John. The season is derived: Luke 1:26, 36 put Jesus’ conception in Elizabeth’s sixth month, so John is about six months older than Jesus; Jesus was born about 1 October (chart), so John about 1 April, which is spring. Insight “John” gives no birth year." }
 parents = ["zechariah-father-of-john", "elizabeth"]
 relations = [{ person = "jesus", kind = "relative", label = { en = "relative; about six months older", it = "parente; più grande di circa sei mesi" } }]
 region = "judah"
@@ -393,11 +393,11 @@ notes = "His mother Mary (Acts 12:12) is on the checklist as mary-mother-of-john
 
 [[people.periods]]
 place = "rome"
-when = "c. 59-c. 61 CE"
+when = "c. 60-c. 61 CE"
 label = { en = "With Paul during the first imprisonment", it = "Con Paolo durante la prima prigionia" }
-confidence = "medium"
+confidence = "high"
 sources = ["Col 4:10", "Phlm 23-24", { cite = "it-2 “Mark”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002902" }]
-notes = "Insight dates Colossians and Philemon c. 60-61 CE; Paul’s two years in Rome are c. 59-61 CE (Insight “Paul”)."
+notes = "Insight “Mark” states that he was with Paul in Rome about 60-61 CE, when greetings went to the Colossians and to Philemon (Col 4:10, Phlm 23-24). Narrowed from c. 59-c. 61, which was my derivation from Paul’s stay."
 
 [[people]]
 id = "luke"
@@ -414,8 +414,9 @@ notes = "Insight “Luke”: a physician (Col 4:14), a believer some time after 
 place = "rome"
 when = "c. 59-c. 61 CE"
 label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
-confidence = "high"
+confidence = "medium"
 sources = ["Acts 28:16", "Col 4:14", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }]
+notes = "Derived: the years are those of Paul’s two years in Rome (c. 59-61 CE, Insight “Paul”; Acts 28:30). Insight “Luke” gives c. 60-61 CE for the letters that carry his greetings and says Acts was likely finished in Rome by about 61 CE; it states no 59."
 
 [[people]]
 id = "paul"
@@ -423,7 +424,7 @@ name = { en = "Paul", it = "Paolo" }
 aliases = ["Saul of Tarsus", "Saulo di Tarso"]
 sex = "male"
 roles = ["apostle"]
-died = { year = "c. 65 CE", confidence = "low", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Insight “Paul” has him imprisoned in Rome c. 65 CE and likely martyred under Nero shortly after; Insight “Chronology” puts the second imprisonment and execution shortly after the July 64 CE fire. The value stays the earlier c. 65." }
+died = { year = "c. 65 CE", confidence = "low", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Two statements: Insight “Paul” has the second imprisonment at c. 65 CE with a likely martyrdom shortly after; Insight “Chronology” puts the second imprisonment and the execution shortly after the fire of July 64 CE. No page opened states a year of death; c. 65 was already in the files and stays, as a low-confidence estimate." }
 region = "greco-roman-world"
 importance = "major"
 refs = ["Acts 9", "Acts 13-28"]
@@ -466,8 +467,8 @@ when = "c. 56-c. 58 CE"
 role = "imprisoned"
 label = { en = "Held at Caesarea under Felix and Festus", it = "Detenuto a Cesarea sotto Felice e Festo" }
 confidence = "medium"
-sources = ["Acts 24:27", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }, { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
-notes = "Two years (Acts 24:27); Insight “Luke” gives c. 56-58 CE, Insight “Felix” says he held Paul about 56 CE."
+sources = ["Acts 24:27", { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
+notes = "Derived: Insight “Felix” says Felix held Paul about 56 CE and that Festus succeeded perhaps in 58 CE; Acts 24:27 gives two years, so about 56 + 2 = c. 58. The span c. 56-c. 58 is that arithmetic, not a stated range."
 
 [[people.periods]]
 region = "italy"
@@ -501,11 +502,11 @@ notes = "A Levite from Cyprus whose given name was Joseph (Insight “Barnabas�
 
 [[people.periods]]
 place = "antioch-syria"
-when = "c. 47-c. 49 CE"
+when = { to = "c. 47 CE" }
 label = { en = "At Antioch with Paul", it = "Ad Antiochia con Paolo" }
 confidence = "medium"
-sources = [{ cite = "it-1 “Barnabas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000566" }]
-notes = "Insight: about 47 CE he and Paul returned to Antioch from Jerusalem; about 49 CE they took the circumcision question to Jerusalem."
+sources = ["Acts 11:22-26", { cite = "it-1 “Barnabas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000566" }]
+notes = "Insight “Barnabas”: he and Paul were back in Antioch from Jerusalem by about 47 CE, and then left on the assignment of the first tour. No year is stated for his arrival at Antioch, so the start is open."
 
 [[people.periods]]
 region = ["asia-minor", "aram"]
@@ -514,6 +515,14 @@ role = "travelled"
 label = { en = "First missionary tour", it = "Primo viaggio missionario" }
 confidence = "high"
 sources = ["Acts 13:4-14:28", { cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
+
+[[people.periods]]
+place = "antioch-syria"
+when = "c. 48-c. 49 CE"
+label = { en = "Back at Antioch", it = "Di nuovo ad Antiochia" }
+confidence = "medium"
+sources = ["Acts 14:26-28", { cite = "it-1 “Barnabas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000566" }]
+notes = "Derived: after the first tour (ended c. 48 CE, Insight “Paul”) the two stayed a long time at Antioch (Acts 14:28) until the trip to Jerusalem about 49 CE (Insight “Barnabas”)."
 
 [[people]]
 id = "silas"
@@ -533,7 +542,7 @@ role = "travelled"
 label = { en = "With Paul on the second tour", it = "Con Paolo nel secondo viaggio" }
 confidence = "medium"
 sources = ["Acts 15:40-18:5", { cite = "it-2 “Silas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004118" }]
-notes = "Derived from the dates of Paul’s second tour (Insight “Paul”), c. 49-52 CE."
+notes = "Derived from the dates of Paul’s second tour (Insight “Paul”), c. 49-52 CE; Insight “Silas” (opened) states no years for his travels. The Corinth part depends on the dating of Paul’s stay there (see paul-in-corinth, medium)."
 
 [[people]]
 id = "timothy"
@@ -583,8 +592,9 @@ notes = "Insight “Titus”: a Greek Christian who worked with Paul; all its da
 place = "jerusalem"
 when = "c. 49 CE"
 label = { en = "Goes with Paul and Barnabas to Jerusalem", it = "Va a Gerusalemme con Paolo e Barnaba" }
-confidence = "high"
+confidence = "medium"
 sources = ["Gal 2:1-3", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
+notes = "Insight “Titus” dates the trip c. 49 CE but hedges that Titus went (“it appears”); Gal 2:1-3 names him."
 
 [[people.periods]]
 place = "corinth"
@@ -620,7 +630,7 @@ when = "c. 50-c. 52 CE"
 label = { en = "Settles in Corinth after the expulsion from Rome; hosts Paul", it = "Si stabilisce a Corinto dopo l’espulsione da Roma; ospita Paolo" }
 confidence = "medium"
 sources = ["Acts 18:1-3", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
-notes = "Insight dates the decree of Claudius to 49 or early 50 CE and Paul’s arrival in Corinth to autumn 50 CE; Paul left c. 52 CE with Aquila and Priscilla."
+notes = "Insight dates the decree of Claudius to 49 or early 50 CE and Paul’s arrival in Corinth to autumn 50 CE; Paul left c. 52 CE with Aquila and Priscilla. The years depend on the dating of Paul’s stay in Corinth, which rests on Gallio’s term (see paul-in-corinth and gallio, medium)."
 
 [[people.periods]]
 place = "ephesus"
@@ -662,6 +672,7 @@ when = "c. 50-c. 52 CE"
 label = { en = "Settles in Corinth with Aquila; hosts Paul", it = "Si stabilisce a Corinto con Aquila; ospita Paolo" }
 confidence = "medium"
 sources = ["Acts 18:1-3", { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }]
+notes = "Years are those of Aquila; they depend on the dating of Paul’s stay in Corinth (paul-in-corinth, medium)."
 
 [[people.periods]]
 place = "ephesus"
@@ -735,7 +746,7 @@ name = { en = "Herod the Great", it = "Erode il Grande" }
 aliases = ["Herod", "Erode"]
 sex = "male"
 roles = ["king", "ruler"]
-died = { year = "1 BCE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }], notes = "Insight: most likely 1 BCE (possibly early 1 CE); the date is debated.", alternatives = [{ year = "4 BCE", chronology = "secular", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight lists 4/5 BCE and 2 BCE among the other proposals for his death." }] }
+died = { year = "1 BCE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }], notes = "Insight: most likely 1 BCE (possibly early 1 CE); the date is debated.", alternatives = [{ year = "4 BCE", chronology = "secular", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Cited indirectly, as reported by Insight “Herod”: some chronologers, resting largely on Josephus (Antiquities XIV-XVII, War I), hold 4 or 5 BCE; Insight links this to the lunar eclipse of 11 March 4 BCE and prefers 1 BCE. No historical or reference source for 4 BCE could be opened (Britannica refused automated reading; the Jewish Virtual Library page returned no text); Josephus does not state a BCE year himself." }] }
 region = "judah"
 refs = ["Matt 2:1-23", "Luke 1:5"]
 notes = "Insight “Herod”: named king of Judea by Rome c. 40/39 BCE; took Jerusalem c. 37 (or 36) BCE."
@@ -844,7 +855,7 @@ role = "governed"
 label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
 confidence = "low"
 sources = ["Acts 24:27", { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
-notes = "Insight: most scholars start him c. 52 CE from Josephus; succeeded perhaps in 58 CE. The Bible gives only the two years of Paul’s detention (Acts 24:27)."
+notes = "Insight “Felix”: most scholars date the start of his term to 52 CE; the page cites Josephus (Antiquities XX, 137; War II, 247-248) beside that statement without saying he gives the year, and cites Tacitus (Annals XII, liv) for Felix sharing the office with Cumanus earlier. It places Paul’s detention about 56 CE and Festus’ succession perhaps in 58 CE, with no source for either year. The Bible gives only the two years of Paul’s detention (Acts 24:27)."
 
 [[people]]
 id = "porcius-festus"
@@ -863,7 +874,7 @@ role = "governed"
 label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
 confidence = "medium"
 sources = ["Acts 24:27", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
-notes = "Insight: 58 CE seems the most likely year of his accession; the end of his term is not given."
+notes = "Insight “Festus” credits Young’s Analytical Concordance to the Bible (p. 342) with 58 CE as the most likely year of his accession, and says the year is not definitely known (two schools put it at 54 or 61); the end of his term is not given."
 
 [[people]]
 id = "gallio"
@@ -877,12 +888,12 @@ notes = "Insight “Gallio”: proconsul of Achaia, brother of the philosopher S
 
 [[people.periods]]
 place = "corinth"
-when = "c. 51-c. 52 CE"
+when = { from = "c. 51 CE", to = "c. 52 CE", alternatives = [{ from = { year = "52 CE", sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }, to = { year = "53 CE", sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }, sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }] }
 role = "governed"
 label = { en = "Proconsul of Achaia", it = "Proconsole dell’Acaia" }
-confidence = "high"
+confidence = "medium"
 sources = ["Acts 18:12", { cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }]
-notes = "Insight: about summer 51 to summer 52 CE; some scholars prefer 52-53 CE."
+notes = "Insight: the proconsulship appears to have run from summer 51 to summer 52 CE (the office usually lasted a year), though some scholars favour 52-53 CE; the Delphi inscription is fragmentary and reconstructed, though it does contain Gallio’s name. The date is hedged on the page, so medium. Insight is the only source opened for this world-history date."
 
 [[people]]
 id = "augustus"
@@ -899,8 +910,9 @@ place = "rome"
 when = "31 BCE - 14 CE"
 role = "reigned"
 label = { en = "Roman emperor", it = "Imperatore romano" }
-confidence = "high"
+confidence = "medium"
 sources = ["Luke 2:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
+notes = "31 BCE is when Octavian’s sole rule began (the Insight page names the year, not the battle of Actium); the title Augustus dates from 27 BCE, as the Insight page states. The data model has no form for a title date inside a period, so 27 BCE is not an alternative. The years are from the chart in Insight “Caesar” only; no historical source could be opened that states them (Britannica refused automated reading; Suetonius at LacusCurtius dates by consuls and gives no calendar years)."
 
 [[people]]
 id = "tiberius"
@@ -917,8 +929,9 @@ place = "rome"
 when = "14-37 CE"
 role = "reigned"
 label = { en = "Roman emperor", it = "Imperatore romano" }
-confidence = "high"
+confidence = "medium"
 sources = ["Luke 3:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
+notes = "Luke 3:1 names his 15th year but states no calendar year. The years are from the chart in Insight “Caesar” only; no historical source could be opened that states them (Britannica refused automated reading; Suetonius at LacusCurtius dates by consuls and gives no calendar years)."
 
 [[people]]
 id = "claudius"
@@ -934,5 +947,6 @@ place = "rome"
 when = "41-54 CE"
 role = "reigned"
 label = { en = "Roman emperor", it = "Imperatore romano" }
-confidence = "high"
+confidence = "medium"
 sources = ["Acts 11:28", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
+notes = "Acts 11:28 places the famine in his time but gives no years. The years are from the chart in Insight “Caesar” only; no historical source could be opened that states them (Britannica refused automated reading; Suetonius at LacusCurtius dates by consuls and gives no calendar years)."

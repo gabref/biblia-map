@@ -28,11 +28,11 @@ notes = "The chart in Insight “Jesus Christ” says c. 2 BCE; Insight “Mary�
 [[events]]
 id = "birth-of-john-the-baptist"
 title = { en = "John the Baptizer born", it = "Nasce Giovanni Battista" }
-when = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "high", sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
+when = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence = "medium", sources = ["Luke 1:26", "Luke 1:36", { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }] }
 region = "judah"
 people = ["john-the-baptist", "zechariah-father-of-john", "elizabeth"]
 refs = ["Luke 1:57-80"]
-notes = "About six months before Jesus (Luke 1:36); Insight puts John’s birth in the spring of 2 BCE."
+notes = "The year 2 BCE is from the chart in Insight “Jesus Christ”, which gives no season. The season is derived: John is about six months older than Jesus (Luke 1:26, 36); Jesus was born about 1 October (chart), so John about 1 April, which is spring."
 
 [[events]]
 id = "jesus-born"
@@ -158,6 +158,7 @@ when = { year = "33 CE", label = { en = "Sivan 6", it = "6 sivan" }, confidence 
 place = "jerusalem"
 people = ["peter"]
 refs = ["Acts 2:1-41"]
+notes = "Insight “Pentecost” states that the spirit was poured out in 33 CE and, separately, that Pentecost falls on Sivan 6 in the Jewish calendar. It does not join the two; Sivan 6 for this year is derived from the festival’s general date."
 
 [[events]]
 id = "saul-conversion"
@@ -175,7 +176,7 @@ when = { year = "36 CE", label = { en = "Autumn", it = "Autunno" }, confidence =
 place = "caesarea"
 people = ["peter"]
 refs = ["Acts 10"]
-notes = "Insight “Cornelius”: the angel appeared in the fall of 36 CE; he was an army officer at Caesarea. The earlier entry had region canaan; the place is now Caesarea."
+notes = "Insight “Cornelius” dates the angel’s vision to the fall of 36 CE and says baptism followed at once when the spirit fell on the hearers; it gives no separate date for the baptism. Acts 10:1-48: the vision, the messengers sent, Peter’s journey from Joppa over two days (10:9, 23-24; Cornelius says four days since his prayer, 10:30), then the baptism, so the baptism followed within days of the vision. He was an army officer at Caesarea."
 
 [[events]]
 id = "herod-agrippa-kills-james-peter-freed"
@@ -216,11 +217,11 @@ notes = "Insight “Paul” dates the circumcision dispute at Antioch to c. 49 C
 [[events]]
 id = "paul-in-corinth"
 title = { en = "Paul in Corinth for 18 months", it = "Paolo a Corinto per 18 mesi" }
-when = { from = "50 CE", to = "52 CE", label = { en = "Autumn 50 to spring 52", it = "Da autunno 50 a primavera 52" }, confidence = "high", sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }] }
+when = { from = "50 CE", to = "52 CE", label = { en = "Autumn 50 to spring 52", it = "Da autunno 50 a primavera 52" }, confidence = "medium", sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Aquila”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000320" }] }
 place = "corinth"
 people = ["paul", "aquila", "priscilla", "silas", "timothy", "gallio"]
 refs = ["Acts 18:1-17"]
-notes = "Insight “Chronology”: autumn 50 to spring 52 CE; Insight “Gallio”: his term about summer 51 to summer 52 CE (some scholars 52-53)."
+notes = "The 18 months are stated (Acts 18:11). The calendar span rests on Insight “Chronology” (autumn 50 to spring 52 CE) and is tied to Gallio’s term (Acts 18:12), which Insight “Gallio” says appears to have run from summer 51 to summer 52 CE, though some scholars favour 52-53 CE; so the dating is medium, not high. The people’s Corinth periods depend on it."
 
 [[events]]
 id = "paul-arrested-in-temple"
@@ -234,11 +235,11 @@ notes = "Derived: the third tour ends c. 56 CE (Insight “Paul”); Insight “
 [[events]]
 id = "paul-before-felix"
 title = { en = "Paul held at Caesarea under Felix", it = "Paolo detenuto a Cesarea sotto Felice" }
-when = { from = "c. 56 CE", to = "c. 58 CE", confidence = "medium", sources = ["Acts 24:27", { cite = "it-2 “Luke”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002790" }, { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }] }
+when = { from = "c. 56 CE", to = "c. 58 CE", confidence = "medium", sources = ["Acts 24:27", { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }] }
 place = "caesarea"
 people = ["paul", "felix"]
 refs = ["Acts 23:23-24:27"]
-notes = "Two years under Felix (Acts 24:27); Insight “Luke” c. 56-58 CE."
+notes = "Derived: Insight “Felix” says Felix held Paul about 56 CE and that Festus succeeded perhaps in 58 CE; Acts 24:27 gives two years, so about 56 + 2 = c. 58. The span c. 56-c. 58 is that arithmetic, not a stated range."
 
 [[events]]
 id = "paul-before-festus-and-agrippa"

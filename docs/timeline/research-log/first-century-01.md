@@ -19,7 +19,7 @@ Verse text was read on disk for every Acts verse used in the journeys and for th
 
 | Kind | Added | Changed |
 | --- | --- | --- |
-| journeys | 4 (47 legs) | 0 |
+| journeys | 4 (47 legs: 14 + 13 + 12 + 8) | 0 |
 | people | 33 | 9 (jesus, peter, apostle-john, matthew, mark, luke, paul, james-brother-of-jesus, jude-brother-of-jesus) |
 | events | 23 | 9 (jesus-born, jesus-baptized, jesus-ministry, jesus-death, pentecost-33, cornelius-baptized, paul-missionary-tours, jerusalem-destroyed-70, john-on-patmos) |
 | places | 25 | 0 |
@@ -46,10 +46,10 @@ Total people in the first-century file: 42 (target ~40). Events in the file: 32 
 | paul-first-journey | 14 legs | Antioch, Seleucia, Salamis, Paphos, Perga, Pisidian Antioch, Iconium, Lystra, Derbe, then back through Lystra, Iconium, Pisidian Antioch, Perga, Attalia to Antioch | Acts 13:1-14:28 | high (Perga to Attalia leg: medium, mode of travel is my reading) |
 | paul-first-journey | companions | Paul and Barnabas; John Mark from Salamis to Perga | Acts 13:5, 13 | high |
 | paul-second-journey | when | c. 49-c. 52 CE | Insight “Paul” | high |
-| paul-second-journey | 16 legs | Antioch, Derbe, Lystra, Troas, (via Samothrace) Neapolis, Philippi, (via Amphipolis, Apollonia) Thessalonica, Beroea, Athens, Corinth, (via Cenchreae) Ephesus, Caesarea, Jerusalem, Antioch | Acts 15:40-18:22 | high; Caesarea-Jerusalem-Antioch medium (Acts 18:22 does not name Jerusalem; Insight “Paul” lists it) |
+| paul-second-journey | 13 legs | Antioch, Derbe, Lystra, Troas, (via Samothrace) Neapolis, Philippi, (via Amphipolis, Apollonia) Thessalonica, Beroea, Athens, Corinth, (via Cenchreae) Ephesus, Caesarea, Jerusalem, Antioch | Acts 15:40-18:22 | high; Caesarea-Jerusalem-Antioch medium (Acts 18:22 does not name Jerusalem; Insight “Paul” lists it) |
 | paul-second-journey | companions | Silas; Timothy from Lystra (Acts 16:1-3); Luke from Troas to Philippi (the “we”, Acts 16:10-17; Insight “Luke”); Aquila and Priscilla Corinth-Ephesus (Acts 18:18) | verses | high |
 | paul-third-journey | when | c. 52-c. 56 CE | Insight “Paul” | high |
-| paul-third-journey | 13 legs | Antioch, Ephesus, Corinth, Philippi, Troas, Assos, Mitylene, (via Chios, Samos) Miletus, (via Cos, Rhodes) Patara, Tyre, Ptolemais, Caesarea, Jerusalem | Acts 18:23-21:17 | high; Ephesus-Corinth low (Acts says “Greece”, Insight says Corinth possibly); Corinth-Philippi medium; Ptolemais-Caesarea mode `unknown` |
+| paul-third-journey | 12 legs | Antioch, Ephesus, Corinth, Philippi, Troas, Assos, Mitylene, (via Chios, Samos) Miletus, (via Cos, Rhodes) Patara, Tyre, Ptolemais, Caesarea, Jerusalem | Acts 18:23-21:17 | high; Ephesus-Corinth low (Acts says “Greece”, Insight says Corinth possibly); Corinth-Philippi medium; Ptolemais-Caesarea mode `unknown` |
 | paul-third-journey | Philippi-Troas | days = 5 | Acts 20:6 (“within five days”) | high |
 | paul-voyage-to-rome | when | c. 58-c. 59 CE | derived: sent to Rome c. 58, in Rome c. 59-61 (Insight “Paul”, “Chronology”) | medium |
 | paul-voyage-to-rome | 8 legs | Caesarea, Sidon, Myra, (via Cnidus) Fair Havens, Malta, Syracuse, Rhegium, Puteoli, Rome | Acts 27:1-28:16 | high |
@@ -188,3 +188,30 @@ Region choices are mine: Cyprus, Crete and Syracuse go in the top-level `greco-r
 - Checklist `entry` column: mark jesus, mary-mother-of-jesus, joseph-husband-of-mary, etc. and the new events as filed.
 - The checklist id `zechariah-father-of-john` and `philip-brother-of-herod` (needs_check) were used/not used as shown; `mary-mother-of-john-mark` was not added.
 - To check (my own wording, not from a page): Italian names “Erode il Grande”, “Erode Agrippa I”, “Agrippa II”, “Giovanni Battista” (from the Italian text), “fratellastro”, “parente”, “Salamina”, “Buoni Porti” (the last two read in the Italian text).
+- Review 2026-12-05: `gallio` and the three emperors (`augustus`, `tiberius`, `claudius`) rest on Insight only (“Gallio”; “Caesar” chart): no historical source for the reign years could be opened. The 4 BCE alternative for Herod the Great is cited only as reported by Insight “Herod”.
+
+## Review 2026-12-05
+
+Pages opened in this pass (wol.jw.org, same ids as above): Caesar, Gallio, Felix, Silas, Timothy, Mark, Herod, Titus, Cornelius, Pentecost, Festus, Luke, Barnabas. Verses read on disk: Luke 1:24-36, Acts 10, 14:26-28, 17:14-15, 20:4-6, 24:27.
+
+1. Emperors: `augustus`, `tiberius`, `claudius` lowered to `medium`; notes say the years are from the Insight “Caesar” chart only and that 31 BCE is the start of Octavian’s sole rule (the page names the year, not Actium) and the title Augustus is from 27 BCE. Opened: Insight “Caesar” (no source for reign years; cites Tacitus only for the fire of 64), Suetonius at LacusCurtius (Claudius, Augustus, Tiberius: consuls and ages, no calendar years). Not done: no historical source citable for the years (Britannica refused automated reading, not worked around); 27 BCE not added as an alternative because the model has no form for a title date inside a period. No Nero entry exists.
+2. `gallio` `medium`, 52-53 CE under `alternatives` with Insight “Gallio” as source (page: “appears”, “some scholars favor 52-53”). `paul-in-corinth` `medium`; the Corinth periods of `aquila`, `priscilla`, `silas` were already `medium` and now say they depend on it.
+3. `paul` “Held at Caesarea” and `paul-before-felix`: it-2 “Luke” removed; cite Acts 24:27 and it-1 “Felix” (about 56; Festus perhaps 58); notes say c. 56-58 is derived. Note: Insight “Luke” does date the Gospel c. 56-58 at Caesarea during the imprisonment, but states no imprisonment years, so it is not used.
+4. `luke` Rome period `medium`; notes: Insight “Luke” gives c. 60-61 for the letters and about 61 for Acts, no 59; the span is Paul’s stay.
+5. `titus` Jerusalem c. 49 `medium` (page: “it appears”).
+6. `john-the-baptist` `born` and `birth-of-john-the-baptist`: 2 BCE kept; “Spring” kept as derived (Luke 1:26, 36 plus Jesus about 1 October gives about 1 April), confidence `medium`, arithmetic in notes; it-2 “John” removed from the birth sources (opened: gives no birth year).
+7. `felix` notes reworded after opening it-1 “Felix”: the page cites Josephus beside “most scholars … 52” without saying he gives the year, Tacitus for the joint office with Cumanus, and no source for about 56 or perhaps 58.
+8. `herod-the-great` `died`, 4 BCE alternative: Britannica refused automated reading; the Jewish Virtual Library page returned no text; Josephus gives no BCE year. Kept, with its own `notes` saying it is cited indirectly, as reported by Insight “Herod” (some chronologers, largely on Josephus; the March 4 BCE eclipse).
+9. `cornelius-baptized` notes: fall 36 CE for the vision (Insight), baptism followed at once, within days (Acts 10:1-48, read).
+10. `pentecost-33` notes: 33 CE stated for the outpouring; Sivan 6 is the general date of the festival, derived for this year (the page does not join them).
+11. `paul` `died` stays c. 65 CE, `low`; notes give both statements and that no opened page states a death year.
+12. `barnabas`: Antioch period split into Antioch to c. 47, tour c. 47-48 (unchanged), Antioch c. 48-c. 49 (derived, `medium`); opened Insight “Barnabas” (returned to Antioch by about 47; Jerusalem about 49; no tour dates).
+13. `porcius-festus` notes: Insight credits Young’s Analytical Concordance (p. 342) with 58 as most likely; year not definitely known.
+14. Second-to-third journey: leg corinth→philippi: `luke` removed (the “we” returns at Philippi, Acts 20:5-6).
+15. Third journey: `timothy` removed from the legs assos→mitylene through caesarea→jerusalem (Acts 20:4-5 has him go ahead; the legs have no way to mark an inference per person). Kept on corinth→philippi with the existing note that it is inferred.
+16. Second journey, beroea→athens: `by = "unknown"` (the data model has this value); note says the verses do not state a sea passage.
+17. First journey, antioch-syria→seleucia: `medium`, note says the overland mode is inferred from Acts 13:4.
+18. `samos`, `chios`, `cos` notes: the point is the island, not the harbour town. Checked in the Wikipedia API (Chios 38.3775, 26.065; Samos 37.75, 26.8333; Kos 36.85, 27.2333 are the island articles’ points); no point changed.
+19. `patara`: the source now has its own URL naming only `Patara_(Lycia)`, which returns the page “Patara (Lycia)”, the cited title. The shared URL stays for the other places.
+20. Counts corrected: 14 + 13 + 12 + 8 = 47 (second journey 13, third 12); “needs outside my files” note added above.
+- Silas, Timothy, Mark pages opened. `silas`: the page states no years; period stays `medium`, note says so. `timothy`: Lystra “perhaps late in 49 or early in 50”, third tour c. 52-56, Ephesus c. 61-64 all stated; confidences stand. `mark`: the page says about 60-61 in Rome, so the period is now c. 60-c. 61 CE, `high`.

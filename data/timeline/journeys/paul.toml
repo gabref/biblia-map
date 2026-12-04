@@ -22,6 +22,8 @@ by = "land"
 refs = "Acts 13:1-4"
 people = ["paul", "barnabas"]
 sources = ["Acts 13:4"]
+confidence = "medium"
+notes = "Inferred: Acts 13:4 says only that they went down to Seleucia; that the way was overland is my reading, since the verse gives no mode."
 
 [[journeys.legs]]
 from = "seleucia"
@@ -195,11 +197,11 @@ sources = ["Acts 17:10"]
 [[journeys.legs]]
 from = "beroea"
 to = "athens"
-by = "sea"
+by = "unknown"
 refs = "Acts 17:14-15"
 people = ["paul"]
 sources = ["Acts 17:14-15"]
-notes = "Silas and Timothy stayed behind (Acts 17:14); Paul was sent “to the sea” and brought as far as Athens (17:14-15)."
+notes = "Silas and Timothy stayed behind (Acts 17:14); Paul was sent “to the sea” and brought as far as Athens (17:14-15). The verses do not say that a sea passage was made, so the mode is unknown."
 
 [[journeys.legs]]
 from = "athens"
@@ -254,7 +256,7 @@ people = ["paul"]
 when = { from = "c. 52 CE", to = "c. 56 CE", sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }] }
 refs = ["Acts 18:23-21:17"]
 sources = [{ cite = "it-2 “Paul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003406" }]
-notes = "Insight “Paul” gives c. 52-56 CE, with about three years at Ephesus. It names no companions for the trip to Jerusalem; the Acts verses name some (Acts 20:4) and the “we” from Philippi (20:6) includes Luke."
+notes = "Insight “Paul” gives c. 52-56 CE, with about three years at Ephesus. It names no companions for the trip to Jerusalem; the Acts verses name some (Acts 20:4) and the “we” from Philippi (20:6) includes Luke. Timothy and the others of Acts 20:4 went ahead to Troas (20:5); the later “we” names nobody, so Timothy is not listed on the legs from Assos to Jerusalem."
 
 [[journeys.legs]]
 from = "antioch-syria"
@@ -280,10 +282,10 @@ from = "corinth"
 to = "philippi"
 by = "land"
 refs = "Acts 20:3-6"
-people = ["paul", "timothy", "luke"]
+people = ["paul", "timothy"]
 sources = ["Acts 20:3-6"]
 confidence = "medium"
-notes = "After three months in Greece he returned through Macedonia (Acts 20:3); Philippi is where the “we” rejoin him (20:6). Timothy is in the company of 20:4."
+notes = "After three months in Greece he returned through Macedonia (Acts 20:3); Philippi is where the “we” rejoin him (20:6), so Luke is not listed on this leg. Timothy is one of the men of Acts 20:4, who went ahead to Troas (20:5); his presence on this leg is an inference from that list."
 
 [[journeys.legs]]
 from = "philippi"
@@ -308,7 +310,7 @@ from = "assos"
 to = "mitylene"
 by = "sea"
 refs = "Acts 20:14"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 sources = ["Acts 20:14"]
 
 [[journeys.legs]]
@@ -316,7 +318,7 @@ from = "mitylene"
 to = "miletus"
 by = "sea"
 refs = "Acts 20:15"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 via = ["chios", "samos"]
 sources = ["Acts 20:15"]
 notes = "They came off Chios, touched at Samos and reached Miletus on the third day (Acts 20:15)."
@@ -326,7 +328,7 @@ from = "miletus"
 to = "patara"
 by = "sea"
 refs = "Acts 21:1"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 via = ["cos", "rhodes"]
 sources = ["Acts 21:1"]
 
@@ -335,7 +337,7 @@ from = "patara"
 to = "tyre"
 by = "sea"
 refs = "Acts 21:2-3"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 sources = ["Acts 21:2-3"]
 notes = "Cyprus was sighted and left on the left (Acts 21:3)."
 
@@ -344,7 +346,7 @@ from = "tyre"
 to = "ptolemais"
 by = "sea"
 refs = "Acts 21:7"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 sources = ["Acts 21:7"]
 
 [[journeys.legs]]
@@ -352,7 +354,7 @@ from = "ptolemais"
 to = "caesarea"
 by = "unknown"
 refs = "Acts 21:8"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 sources = ["Acts 21:8"]
 notes = "The verse does not say how they travelled."
 
@@ -361,7 +363,7 @@ from = "caesarea"
 to = "jerusalem"
 by = "land"
 refs = "Acts 21:15-17"
-people = ["paul", "luke", "timothy"]
+people = ["paul", "luke"]
 sources = ["Acts 21:15-17"]
 
 [[journeys]]

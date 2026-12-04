@@ -10,3 +10,90 @@ written = "580 BCE"
 refersTo = [{ when = "c. 1040 BCE - 911 BCE", region = "canaan" }]
 confidence = "high"
 sources = ["nwtsty Table of the Books of the Bible"]
+
+[[overrides]]
+chapters = 1
+refersTo = [
+  { event = "adonijah-bid-solomon-anointed", mode = "narrates", confidence = "high", sources = ["1 Ki 1:1-53"] },
+]
+
+[[overrides]]
+chapters = 2
+refersTo = [
+  { when = "1037 BCE", place = "jerusalem", label = { en = "David’s death; Solomon secures the throne", it = "Morte di Davide; Salomone consolida il trono" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 2:1-46"], notes = "Derived: David’s death year as stored (1037 BCE, 1 Ki 2:10-12) where Solomon’s reign begins." },
+]
+
+[[overrides]]
+chapters = "3-4"
+refersTo = [
+  { when = "1037 BCE - 998 BCE", place = "jerusalem", label = { en = "Solomon’s reign: wisdom and administration", it = "Il regno di Salomone: sapienza e amministrazione" }, mode = "narrates", refs = "1 Ki 3:1-4:34", confidence = "low", sources = ["1 Ki 3:1-4:34"], notes = "Bounded only: within Solomon’s 40 years (1037-998 BCE, 1 Ki 11:42); the chapters give no year." },
+]
+
+[[overrides]]
+chapters = "5-6"
+refersTo = [
+  { event = "temple-built", mode = "narrates", refs = "1 Ki 5:1-6:38", confidence = "high", sources = ["1 Ki 5:1-6:38"] },
+]
+
+[[overrides]]
+chapters = 7
+refersTo = [
+  { when = "1027 BCE - 1014 BCE", place = "jerusalem", label = { en = "Solomon’s palace buildings", it = "Gli edifici di Salomone" }, mode = "narrates", refs = "1 Ki 7:1-12", confidence = "medium", sources = ["1 Ki 7:1-12"], notes = "Derived: 13 years for his own house (1 Ki 7:1), counted from the temple’s completion (1027 BCE): 1027 - 13 = 1014 BCE; 1 Ki 9:10 gives 20 years for both houses." },
+  { event = "temple-built", mode = "narrates", refs = "1 Ki 7:13-51", confidence = "medium", sources = ["1 Ki 7:13-51"], notes = "Furnishing of the temple (Hiram of Tyre’s bronzework)." },
+]
+
+[[overrides]]
+chapters = 8
+refersTo = [
+  { event = "temple-dedication", mode = "narrates", confidence = "high", sources = ["1 Ki 8:1-66"] },
+]
+
+[[overrides]]
+chapters = 9
+refersTo = [
+  { event = "temple-dedication", mode = "narrates", refs = "1 Ki 9:1-9", confidence = "medium", sources = ["1 Ki 9:1-9"], notes = "God’s reply to the dedication prayer (9:1-9)." },
+  { when = "1037 BCE - 998 BCE", place = "jerusalem", label = { en = "Solomon’s building projects and trade", it = "Le costruzioni e i commerci di Salomone" }, mode = "narrates", refs = "1 Ki 9:10-28", confidence = "low", sources = ["1 Ki 9:10-28"], notes = "Bounded only: within Solomon’s reign (1037-998 BCE); 9:10 counts 20 years after the temple and palace, not dated further." },
+]
+
+[[overrides]]
+chapters = "10-11"
+refersTo = [
+  { when = "1037 BCE - 998 BCE", place = "jerusalem", label = { en = "Solomon’s glory, apostasy and death", it = "Gloria, apostasia e morte di Salomone" }, mode = "narrates", refs = "1 Ki 10:1-11:43", confidence = "low", sources = ["1 Ki 10:1-11:43"], notes = "Bounded only: within Solomon’s 40 years (1037-998 BCE); 11:41-43 reports his death." },
+]
+
+[[overrides]]
+chapters = 12
+refersTo = [
+  { event = "kingdom-divided", mode = "narrates", refs = "1 Ki 12:1-24", confidence = "high", sources = ["1 Ki 12:1-24"] },
+  { when = "997 BCE", region = "samaria", label = { en = "Jeroboam’s calf worship at Bethel and Dan", it = "Jeroboamo e i vitelli a Betel e Dan" }, mode = "narrates", refs = "1 Ki 12:25-33", confidence = "low", sources = ["1 Ki 12:25-33"], notes = "Bounded only: set at the start of Jeroboam’s reign (997 BCE, stored on jeroboam); the text gives no year." },
+]
+
+[[overrides]]
+chapters = "13-14"
+refersTo = [
+  { person = "jeroboam", when = "997 BCE - 976 BCE", region = ["samaria", "judah"], mode = "narrates", refs = "1 Ki 13:1-14:31", confidence = "low", sources = ["1 Ki 13:1-14:31"], notes = "Bounded only: the chapters fall in Jeroboam’s reign (997-976 BCE, stored on jeroboam) and close with the death of Rehoboam (980 BCE), 14:21-31." },
+]
+
+[[overrides]]
+chapters = 15
+refersTo = [
+  { when = "980 BCE - 937 BCE", region = ["judah", "samaria"], label = { en = "Abijam and Asa of Judah; Nadab and Baasha of Israel", it = "Abiam e Asa di Giuda; Nadab e Baasa di Israele" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 15:1-34"], notes = "Derived: from the start of Abijah’s reign (980 BCE) to the end of Asa’s 41 years (937 BCE), both stored in the people file; Nadab and Baasha (15:25-34) fall inside." },
+]
+
+[[overrides]]
+chapters = 16
+refersTo = [
+  { when = "c. 975 BCE - c. 940 BCE", region = "samaria", label = { en = "Baasha, Elah, Zimri and Omri of Israel", it = "Baasa, Ela, Zimri e Omri di Israele" }, mode = "narrates", refs = "1 Ki 16:1-28", confidence = "medium", sources = ["1 Ki 16:1-28"], notes = "Derived: Baasha’s reign (from c. 975 BCE) to the death of Omri (c. 940 BCE), per the reigns stored in the people file. 16:29-34 begins Ahab’s reign (c. 940 BCE), narrated in ch. 17-22." },
+]
+
+[[overrides]]
+chapters = "17-21"
+refersTo = [
+  { person = "ahab", when = "c. 940 BCE - c. 920 BCE", region = "samaria", mode = "narrates", refs = "1 Ki 16:29-21:29", confidence = "low", sources = ["1 Ki 16:29-21:29"], notes = "Bounded only: Elijah, Naboth and the wars with Syria all fall in Ahab’s reign (c. 940-c. 920 BCE, stored on ahab); the chapters give no year of their own (the 3-year drought, 18:1, is not dated)." },
+]
+
+[[overrides]]
+chapters = 22
+refersTo = [
+  { when = "c. 920 BCE", region = ["samaria", "judah"], label = { en = "Ahab’s death at Ramoth-gilead; Jehoshaphat of Judah", it = "Morte di Acab a Ramot di Galaad; Giosafat di Giuda" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 22:1-53"], notes = "Derived: the end of Ahab’s reign as stored (c. 920 BCE; an alternative c. 919 BCE is recorded on ahab), 1 Ki 22:34-40." },
+]

@@ -10,3 +10,34 @@ written = "c. 1040 BCE"
 refersTo = [{ when = "1077 BCE - c. 1040 BCE", region = "canaan" }]
 confidence = "high"
 sources = ["nwtsty Table of the Books of the Bible"]
+
+[[overrides]]
+chapters = 1
+refersTo = [
+  { when = "1078 BCE - 1077 BCE", region = "canaan", label = { en = "David hears of Saul’s death", it = "Davide apprende la morte di Saul" }, mode = "narrates", confidence = "medium", sources = ["2 Sam 1:1-27", "2 Sam 2:1-4"], notes = "Derived: Saul dies 1078 BCE and David becomes king in Hebron 1077 BCE (david-king-of-judah); the news comes between (2 Sam 1:1; 2:1-4)." },
+]
+
+[[overrides]]
+chapters = 2
+refersTo = [
+  { event = "david-king-of-judah", mode = "narrates", refs = "2 Sam 2:1-11", confidence = "high", sources = ["2 Sam 2:1-11"] },
+  { when = "1077 BCE - 1070 BCE", region = "judah", place = "hebron", label = { en = "David king in Hebron over Judah", it = "Davide re a Ebron su Giuda" }, mode = "narrates", refs = "2 Sam 2:1-32", confidence = "medium", sources = ["2 Sam 2:1-32"], notes = "Derived: 7½ years in Hebron (2 Sam 2:11; 5:5) from 1077 BCE, to 1070 BCE." },
+]
+
+[[overrides]]
+chapters = "3-4"
+refersTo = [
+  { when = "1077 BCE - 1070 BCE", region = "judah", place = "hebron", label = { en = "David king in Hebron over Judah", it = "Davide re a Ebron su Giuda" }, mode = "narrates", refs = "2 Sam 3:1-4:12", confidence = "medium", sources = ["2 Sam 3:1-4:12"], notes = "Derived: 7½ years in Hebron (2 Sam 2:11; 5:5) from 1077 BCE, to 1070 BCE." },
+]
+
+[[overrides]]
+chapters = 5
+refersTo = [
+  { event = "jerusalem-becomes-capital", mode = "narrates", confidence = "high", sources = ["2 Sam 5:1-25"] },
+]
+
+[[overrides]]
+chapters = "6-24"
+refersTo = [
+  { when = "1070 BCE - 1037 BCE", region = "canaan", label = { en = "David’s reign in Jerusalem", it = "Il regno di Davide a Gerusalemme" }, mode = "narrates", refs = "2 Sam 6:1-24:25", confidence = "low", sources = ["2 Sam 6:1-24:25"], notes = "Bounded only: after the capture of Jerusalem (1070 BCE) and before David’s death (1037 BCE, stored on david); 33 years in Jerusalem (2 Sam 5:5). The chapters give no years of their own." },
+]

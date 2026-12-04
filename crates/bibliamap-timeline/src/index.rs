@@ -44,8 +44,8 @@ impl LangText {
          },
          raw::Text::Obj(t) => Self {
             en: t.en.clone().unwrap_or_default(),
-            it: t.it.clone(),
-            pt: t.pt.clone(),
+            it: t.it.as_ref().filter(|s| !s.trim().is_empty()).cloned(),
+            pt: t.pt.as_ref().filter(|s| !s.trim().is_empty()).cloned(),
          },
       }
    }
@@ -275,6 +275,18 @@ impl Index {
 mod tests {
    use super::*;
    use crate::{FileKind, Report, Source, validate::parse_sources};
+
+   #[test]
+   fn blank_translations_fall_back_to_english_and_are_omitted_from_json() {
+      let raw = toml::from_str("en = 'David'\nit = '  '\npt = \"\\t\\n\"").unwrap();
+      let text = LangText::from_raw(&raw);
+      assert_eq!(text.get(Lang::It), "David");
+      assert_eq!(text.get(Lang::Pt), "David");
+      assert_eq!(
+         serde_json::to_value(text).unwrap(),
+         serde_json::json!({"en": "David"})
+      );
+   }
 
    #[test]
    fn resolves_links_in_their_own_namespace() {

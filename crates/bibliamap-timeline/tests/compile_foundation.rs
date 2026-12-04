@@ -114,6 +114,59 @@ fn run(root: &Path) -> std::process::Output {
 }
 
 #[test]
+fn check_and_compile_require_timeline_files_even_with_siblings() {
+   let root = tempfile::tempdir().unwrap();
+   let timeline = root.path().join("timeline");
+   fs::create_dir(root.path().join("checklists")).unwrap();
+   fs::write(
+      root.path().join("checklists/people.csv"),
+      "id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry\n",
+   )
+   .unwrap();
+
+   for empty_dir in [false, true] {
+      if empty_dir {
+         fs::create_dir(&timeline).unwrap();
+      }
+      for result in [
+         Command::new(env!("CARGO_BIN_EXE_bibliamap-timeline"))
+            .args(["check", "--strict"])
+            .arg(&timeline)
+            .output()
+            .unwrap(),
+         run(root.path()),
+      ] {
+         assert_eq!(result.status.code(), Some(1));
+         assert!(String::from_utf8_lossy(&result.stderr).contains("no TOML files found"));
+      }
+      assert!(!root.path().join("out").exists());
+   }
+
+   fs::create_dir(root.path().join("research")).unwrap();
+   fs::write(root.path().join("research/stray.txt"), "").unwrap();
+   fs::write(root.path().join("checklists/stray.txt"), "").unwrap();
+   for result in [
+      Command::new(env!("CARGO_BIN_EXE_bibliamap-timeline"))
+         .arg("check")
+         .arg(&timeline)
+         .output()
+         .unwrap(),
+      run(root.path()),
+   ] {
+      assert_eq!(result.status.code(), Some(1));
+      let diagnostics = String::from_utf8_lossy(&result.stderr);
+      for expected in [
+         "no TOML files found",
+         "research/stray.txt",
+         "checklists/stray.txt",
+      ] {
+         assert!(diagnostics.contains(expected), "{diagnostics}");
+      }
+   }
+   assert!(!root.path().join("out").exists());
+}
+
+#[test]
 fn an_error_writes_nothing() {
    let root = dataset(&[("events/bad.toml", "[[events]]\nid = 2\n")]);
    let result = run(root.path());
@@ -159,4 +212,62 @@ fn a_failed_write_preserves_the_previous_output() {
       previous["manifest.json"]
    );
    assert!(!out.join("all/x").exists());
+}
+
+#[test]
+fn retry_recovers_output_moved_aside_before_publication() {
+   use bibliamap_timeline::compile::{Output, write_output};
+   let root = tempfile::tempdir().unwrap();
+   let out = root.path().join("out");
+   let work = root.path().join(".out.compile");
+   fs::create_dir_all(work.join("previous")).unwrap();
+   fs::write(work.join("previous/manifest.json"), "old").unwrap();
+   fs::create_dir(work.join("next")).unwrap();
+   fs::write(work.join("next/manifest.json"), "interrupted").unwrap();
+
+   let invalid = Output::from([("all/x".into(), vec![]), ("all/x/y".into(), vec![])]);
+   assert!(write_output(&out, &invalid).is_err());
+   assert_eq!(fs::read(out.join("manifest.json")).unwrap(), b"old");
+   let new = Output::from([("manifest.json".into(), b"new".to_vec())]);
+   write_output(&out, &new).unwrap();
+   assert_eq!(fs::read(out.join("manifest.json")).unwrap(), b"new");
+}
+
+#[test]
+fn retry_replaces_stale_staging_beside_live_output() {
+   use bibliamap_timeline::compile::{Output, write_output};
+   let root = tempfile::tempdir().unwrap();
+   let out = root.path().join("out");
+   fs::create_dir(&out).unwrap();
+   fs::write(out.join("manifest.json"), "old").unwrap();
+   let next = root.path().join(".out.compile/next/all");
+   fs::create_dir_all(&next).unwrap();
+   fs::write(next.join("partial.json"), "").unwrap();
+
+   let new = Output::from([("manifest.json".into(), b"new".to_vec())]);
+   write_output(&out, &new).unwrap();
+   assert_eq!(fs::read(out.join("manifest.json")).unwrap(), b"new");
+   assert!(!out.join("all/partial.json").exists());
+   assert!(!next.exists());
+}
+
+#[test]
+fn retry_leaves_a_live_publishers_staging_alone() {
+   use bibliamap_timeline::compile::{Output, write_output};
+   let root = tempfile::tempdir().unwrap();
+   let out = root.path().join("out");
+   let work = root.path().join(".out.compile");
+   fs::create_dir_all(work.join("next")).unwrap();
+   fs::write(work.join("next/manifest.json"), "in progress").unwrap();
+   let lock = fs::File::create(work.join("lock")).unwrap();
+   lock.lock().unwrap();
+   let new = Output::from([("manifest.json".into(), b"new".to_vec())]);
+   assert!(write_output(&out, &new).is_err());
+   assert_eq!(
+      fs::read(work.join("next/manifest.json")).unwrap(),
+      b"in progress"
+   );
+   assert!(!out.exists());
+   lock.unlock().unwrap();
+   write_output(&out, &new).unwrap();
 }

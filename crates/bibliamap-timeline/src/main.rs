@@ -7,7 +7,7 @@ use std::{
 
 use anyhow::Result;
 use bibliamap_timeline::{
-   Report, Source,
+   FileKind, Report, Source,
    compile::{compile_with_report, write_output},
    load_all, mark, validate,
 };
@@ -71,7 +71,17 @@ fn read_sources(
 ) -> Result<Vec<Source>> {
    let research = research.unwrap_or(sibling(dir, "research")?);
    let checklists = checklists.unwrap_or(sibling(dir, "checklists")?);
-   load_all(dir, &research, &checklists)
+   let sources = load_all(dir, &research, &checklists)?;
+   if !sources.iter().any(|source| {
+      !matches!(
+         source.kind,
+         FileKind::ArticleMeta | FileKind::ArticleBody(_) | FileKind::Checklist | FileKind::Stray
+      )
+   }) {
+      diagnostics(&validate(&sources));
+      anyhow::bail!("no TOML files found under {}", dir.display());
+   }
+   Ok(sources)
 }
 
 fn main() -> Result<ExitCode> {
@@ -83,7 +93,7 @@ fn main() -> Result<ExitCode> {
          strict,
       } => {
          let sources = read_sources(&dir, research, checklists)?;
-         check(&dir, &sources, strict)
+         Ok(check(&sources, strict))
       }
       Command::Compile {
          data,
@@ -123,12 +133,7 @@ fn main() -> Result<ExitCode> {
    }
 }
 
-fn check(dir: &Path, sources: &[Source], strict: bool) -> Result<ExitCode> {
-   if sources.is_empty() {
-      eprintln!("no TOML files found under {}", dir.display());
-      return Ok(ExitCode::FAILURE);
-   }
-
+fn check(sources: &[Source], strict: bool) -> ExitCode {
    let report = validate(sources);
 
    diagnostics(&report);
@@ -161,11 +166,11 @@ fn check(dir: &Path, sources: &[Source], strict: bool) -> Result<ExitCode> {
       report.warnings.len()
    );
 
-   Ok(if report.is_ok(strict) {
+   if report.is_ok(strict) {
       ExitCode::SUCCESS
    } else {
       ExitCode::FAILURE
-   })
+   }
 }
 
 fn diagnostics(report: &Report) {

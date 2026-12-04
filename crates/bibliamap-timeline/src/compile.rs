@@ -373,35 +373,62 @@ pub fn write_output(out: &Path, output: &Output) -> anyhow::Result<()> {
    let out = std::path::absolute(out)?;
    let parent = out.parent().context("output needs a parent directory")?;
    let name = out.file_name().context("output needs a directory name")?;
-   // Creating this directory exclusively also serializes writers targeting the same output.
    let mut work_name = std::ffi::OsString::from(".");
    work_name.push(name);
    work_name.push(".compile");
    let work = parent.join(work_name);
-   fs::create_dir_all(parent)?;
-   fs::create_dir(&work).with_context(|| format!("cannot stage output in {}", work.display()))?;
+   fs::create_dir_all(&work)?;
+   ensure!(
+      work.symlink_metadata()?.is_dir(),
+      "expected staging directory: {}",
+      work.display()
+   );
+   // Keep the lock file in place so every writer locks the same file, even after a crash.
+   let lock = fs::File::options()
+      .write(true)
+      .create(true)
+      .truncate(false)
+      .open(work.join("lock"))?;
+   lock
+      .try_lock()
+      .with_context(|| format!("cannot lock staging directory {}", work.display()))?;
+
+   let result = publish(&work, &out, output);
+   lock.unlock()?;
+   result
+}
+
+fn publish(work: &Path, out: &Path, output: &Output) -> anyhow::Result<()> {
    let next = work.join("next");
    let previous = work.join("previous");
-   let result = (|| -> anyhow::Result<()> {
-      let exists = existing_output(&out)?;
-      write_files(&next, output)?;
+   let mut exists = existing_output(out)?;
+   if existing_output(&previous)? {
       if exists {
-         fs::rename(&out, &previous)?;
+         fs::remove_dir_all(&previous)?;
+      } else {
+         fs::rename(&previous, out)?;
+         exists = true;
       }
-      if let Err(error) = fs::rename(&next, &out) {
-         if exists {
-            fs::rename(&previous, &out)
-               .with_context(|| format!("restore previous output from {}", previous.display()))?;
-         }
-         return Err(error.into());
-      }
-      Ok(())
-   })();
-   // If restoring the old directory failed, retain it for recovery.
-   if result.is_ok() || !previous.try_exists()? {
-      fs::remove_dir_all(&work)?;
    }
-   result
+   if existing_output(&next)? {
+      fs::remove_dir_all(&next)?;
+   }
+
+   write_files(&next, output)?;
+   if exists {
+      fs::rename(out, &previous)?;
+   }
+   if let Err(error) = fs::rename(&next, out) {
+      if exists {
+         fs::rename(&previous, out)
+            .with_context(|| format!("restore previous output from {}", previous.display()))?;
+      }
+      return Err(error.into());
+   }
+   if exists {
+      fs::remove_dir_all(&previous)?;
+   }
+   Ok(())
 }
 
 #[cfg(test)]

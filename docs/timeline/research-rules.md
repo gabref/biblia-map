@@ -66,7 +66,10 @@ Portuguese (`pt`) are attached to it as translations, and a page falls back to E
 them is missing. Nothing is ever keyed by an Italian or Portuguese word.
 
 Names follow the New World Translation in each language. Add the Italian with the English
-whenever you can: check its spelling in the Italian verse text on disk. Add the Portuguese when
+whenever you can: check its spelling in the Italian verse text on disk. The Italian Bible prints
+stress accents inside words as a reading aid (Sìchem, Elcàna): leave them out (Sichem, Elcana)
+and keep only an accent on the last letter (Mosè, Noè). Search the Italian text without regard
+to accents. Add the Portuguese when
 you have read it in a Portuguese page.
 
 Research articles are the one place where Italian usually comes first: the owner writes the body
@@ -75,7 +78,10 @@ folder name and its `meta.toml` keys are English like everything else.
 
 ## 6. Places and routes
 
-Coordinates need a basis like any other fact: a gazetteer or reference work, cited. When the site
+Coordinates need a basis like any other fact: a gazetteer or reference work, cited. Wikipedia
+and Wikidata are accepted for coordinates only, as provisional values, cited as
+`Wikipedia, coordinates of “<article title>”` with the link that was opened; never take a date
+from them. When the site
 of an ancient place is debated, use the identification the JW publications prefer, with
 `confidence = "low"` and the alternative in `notes`.
 

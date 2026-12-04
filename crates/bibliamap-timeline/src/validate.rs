@@ -1736,6 +1736,12 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
    let what = format!("person `{id}`");
 
    checker.check_text(&person.name, &format!("{what} name"), at);
+   let mut seen_roles = HashSet::new();
+   for role in &person.roles {
+      if !seen_roles.insert(role) {
+         checker.warn(at, format!("role `{role}` is listed twice"));
+      }
+   }
    let meta = checker.check_meta(
       defaults,
       person.confidence,

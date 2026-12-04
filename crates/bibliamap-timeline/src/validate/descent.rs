@@ -52,6 +52,7 @@ pub(super) fn check_descent(checker: &mut Checker, at: At, person: &raw::Person,
    }
    for parent in &person.parents.0 {
       if let raw::Parent::Obj(parent) = parent {
+         checker.check_optional_text(&parent.label, "parent label", at);
          checker.check_meta(
             meta,
             parent.confidence,
@@ -63,6 +64,7 @@ pub(super) fn check_descent(checker: &mut Checker, at: At, person: &raw::Person,
       }
    }
    for ancestor in &person.ancestors {
+      checker.check_optional_text(&ancestor.label, "ancestor label", at);
       checker.check_meta(
          meta,
          ancestor.confidence,

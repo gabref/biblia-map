@@ -31,7 +31,7 @@ lists what changed.
 11. [Checks the compile step adds](#11-checks-the-compile-step-adds)
 12. [Differences from version 2](#12-differences-from-version-2)
 13. [Choices made here](#13-choices-made-here)
-14. [Schema additions required](#14-schema-additions-required)
+14. [Schema additions implemented](#14-schema-additions-implemented)
 15. [Sets, checklists and review marks](#15-sets-checklists-and-review-marks)
 
 ## 1. Principles
@@ -1113,10 +1113,9 @@ Each line is a decision this document had to take, with its reason.
 48. **One manifest for both sets, `version` kept at 3**: nothing has shipped yet, so the manifest
     shape can still change without a version bump.
 
-## 14. Schema additions required
+## 14. Schema additions implemented
 
-The output above assumes these source fields. None of them exists in `raw.rs` yet, and the Rust
-team adds them to the schema and validator.
+The source schema and validator now support these person and descent fields.
 
 | TOML field | On | Type | Exported as |
 | --- | --- | --- | --- |

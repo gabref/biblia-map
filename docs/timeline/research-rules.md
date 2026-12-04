@@ -1,0 +1,90 @@
+# Research rules for timeline data
+
+For anyone, person or agent, who adds facts to `data/timeline/` or writes an article under
+`data/research/`. The format of the files is in [data-model.md](data-model.md); this page says what
+may be written and on what basis.
+
+## 1. Every fact has a basis
+
+A date, an age, a reign, a place, a family tie, a route: each one is written only when it rests on
+at least one of these, in this order of preference.
+
+| Basis | How to cite it |
+| --- | --- |
+| **Scripture** | The verse: `Gen 5:3`. Read the verse before citing it. |
+| **Publications of Jehovah's Witnesses** (jw.org, the Watchtower Online Library at wol.jw.org) | Publication symbol and locator (`it-1 p. 460`, `w15 1/1 p. 12`), with the link to the page you opened. |
+| **A historical source** (an ancient text, an academic reference work, a museum or gazetteer record) | Author or work, and locator; the link when it is online. |
+
+No basis, no entry. Put what you could not support in your report under "could not place" instead
+of guessing.
+
+**A citation you did not open is not a citation.** Never cite from memory, and never build a link
+by hand: write only links you opened and on which you saw the fact. If you remember a fact but
+could not check it, leave it out, or write it with `confidence = "unverified"` and no source, and
+say so in `notes`.
+
+The verse text of the New World Translation is on disk, so a verse needs no network:
+`frontend/public/generated/nwtsty/verse-text/NN.book.json` (English) and
+`frontend/public/generated/nwtsty-i/verse-text/` (Italian).
+
+## 2. Which date is drawn
+
+The timeline draws the chronology of the publications of Jehovah's Witnesses (`chronology = "jw"`,
+the default). When secular historians give another date, keep both: the JW date as the value and
+the secular one under `alternatives` with `chronology = "secular"` and its own source. Never
+replace a date already in the files with one you prefer: add yours as an alternative and report
+the disagreement.
+
+World history that the Bible does not narrate (`scope = "world"`: empires, their rulers, their
+wars) takes its dates from historical sources. Where a JW publication dates the same thing
+differently, the rule above applies.
+
+## 3. Confidence
+
+| Level | When |
+| --- | --- |
+| `high` | The source states it, and you saw it there in this work session. Needs `sources`. |
+| `medium` | You derived it from stated data. Show the arithmetic in `notes` ("Gen 5:3: Adam was 130 when Seth was born; 4026 − 130 = 3896 BCE"). |
+| `low` | An estimate, one view among several, a supposed route, an uncertain site. Say why in `notes`. |
+| `unverified` | Not checked. |
+
+## 4. Review: who has checked it
+
+`review` is a second question, separate from confidence: has the owner of the project checked this
+entry?
+
+- `review = "pending"` is the default. Everything an agent adds is pending, however good its
+  sources.
+- `review = "checked"`, with `reviewedBy`, is written only by the owner or by a reviewer the owner
+  names. **An agent never writes `checked`.**
+
+## 5. Names and languages
+
+Names follow the New World Translation: English (`en`) and Italian (`it`) are required, Portuguese
+(`pt`) is added when known. Check the Italian spelling in the Italian verse text on disk. Research
+articles are written in Italian first; English and Portuguese follow as translations.
+
+## 6. Places and routes
+
+Coordinates need a basis like any other fact: a gazetteer or reference work, cited. When the site
+of an ancient place is debated, use the identification the JW publications prefer, with
+`confidence = "low"` and the alternative in `notes`.
+
+A journey leg's `route` is a reconstruction, never a recorded fact: it is `low` by nature, and its
+`notes` say what it follows (a known road, a sea lane, a coast).
+
+## 7. Copyright
+
+Store facts: dates, names, places, short labels. Never copy sentences from a publication, a book
+or a web page. `notes`, summaries and articles are in your own words, with the source cited.
+
+## 8. Reading web sites
+
+Read the pages you need, one at a time, as a person would. Do not copy a site in bulk. If a site
+refuses automated reading, do not work around it: use another source, or report that the fact
+could not be checked.
+
+## 9. Report
+
+End every batch of research with: what was added, what was changed, what could not be supported,
+and every disagreement found between sources.

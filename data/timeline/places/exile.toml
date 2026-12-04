@@ -1,0 +1,38 @@
+# Places of the exile and return that are not in places.toml: where the exiles lived in Babylonia,
+# the town of Gedaliah's governorship, and the Median city of the archive scroll (Ezra 6:2).
+# Identification rests on the verse where the place is named; coordinates, where given, are
+# provisional Wikipedia points. See docs/timeline/research-log/exile-01.md.
+
+[defaults]
+confidence = "medium"
+
+[[places]]
+id = "tel-abib"
+name = { en = "Tel-abib", it = "Tel-Abib" }
+region = "babylonia"
+refs = ["Ezek 3:15"]
+confidence = "high"
+sources = ["Ezek 3:15", "Ezek 1:1-3"]
+notes = "Settlement of the Jewish exiles by the river Chebar in the land of the Chaldeans, where Ezekiel stayed (Ezek 3:15). No coordinates: the site and the river Chebar are not placed on a map by any source opened for this batch."
+
+[[places]]
+id = "mizpah-in-benjamin"
+name = { en = "Mizpah (where Gedaliah governed)", it = "Mizpa (dove governò Ghedalia)" }
+aliases = ["Mizpah"]
+region = "judah"
+refs = ["Jer 40:6", "Jer 41:1-3"]
+confidence = "high"
+sources = ["Jer 40:6", "Jer 41:1-3"]
+notes = "Seat of Gedaliah, whom the king of Babylon appointed over the people left in Judah (Jer 40:5-6), and where Ishmael killed him (Jer 41:1-3). The verses do not locate the town further, so no coordinates are given; it is not the Mizpah of Gilead or the Mizpah of Samuel's day."
+
+[[places]]
+id = "ecbatana"
+name = { en = "Ecbatana (Achmetha)", it = "Ecbatana" }
+aliases = ["Achmetha", "Ahmetha"]
+region = "persia"
+lat = 34.81
+lon = 48.52
+refs = ["Ezra 6:2"]
+confidence = "medium"
+sources = ["Ezra 6:2", { cite = "Wikipedia, coordinates of “Ecbatana”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Ecbatana|Hamadan|Susa&redirects=1&format=json" }]
+notes = "Citadel in the province of Media where the scroll with Cyrus' memorandum was found (Ezra 6:2). Wikipedia: Ecbatana 34.8064, 48.5161, at modern Hamadan (provisional). Media has no region of its own; the Persian lane is used."

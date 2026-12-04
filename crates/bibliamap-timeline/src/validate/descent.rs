@@ -33,15 +33,21 @@ pub(super) fn check_descent(checker: &mut Checker, at: At, person: &raw::Person,
       .ancestors
       .iter()
       .map(|ancestor| ancestor.person.as_str());
+   let mut others = Vec::new();
    for relative in person.parents.ids().chain(ancestors) {
       if relative == id {
          checker.error(at, format!("`{id}` cannot be related to itself"));
       } else {
          checker.check_id(relative, "person", at);
+         others.push(relative);
       }
    }
 
-   if checker.descends_from(id, id, true) {
+   // A direct self-link is reported above; a cycle is a way back through someone else.
+   if others
+      .iter()
+      .any(|relative| checker.descends_from(relative, id, true))
+   {
       checker.error(at, format!("`{id}` is its own ancestor"));
    }
    for parent in &person.parents.0 {
@@ -185,6 +191,45 @@ ancestors = [{ person = "a" }, { person = "jerusalem" }]
          "[[people]]\nid = \"a\"\nname = { en = \"A\", it = \"A\" }\nparents = [{ person = \"jeremiah\", kind = \"step\" }]\n",
       );
       assert!(has(&errors, "unknown variant `step`"), "{errors:?}");
+   }
+
+   #[test]
+   fn reports_a_self_parent_once() {
+      for relation in ["parents = [\"a\"]", "ancestors = [{ person = \"a\" }]"] {
+         let (errors, _) = people(&format!(
+            "[[people]]\nid = \"a\"\nname = {{ en = \"A\", it = \"A\" }}\n{relation}\n"
+         ));
+         assert_eq!(
+            errors,
+            ["people/family.toml:2: `a` cannot be related to itself"],
+            "{relation}"
+         );
+      }
+
+      // A self-link does not hide a cycle through someone else.
+      let (errors, _) = people(
+         r#"
+[[people]]
+id = "a"
+name = { en = "A", it = "A" }
+parents = ["a", "b"]
+
+[[people]]
+id = "b"
+name = { en = "B", it = "B" }
+parents = ["b", "a"]
+"#,
+      );
+      for id in ["a", "b"] {
+         assert!(
+            has(&errors, &format!("`{id}` cannot be related to itself")),
+            "{errors:?}"
+         );
+         assert!(
+            has(&errors, &format!("`{id}` is its own ancestor")),
+            "{errors:?}"
+         );
+      }
    }
 
    #[test]

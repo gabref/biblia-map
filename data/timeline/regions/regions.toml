@@ -147,3 +147,28 @@ lon = 14.52
 confidence = "medium"
 sources = [{ cite = "it-2 “Malta”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002875" }]
 notes = "Malta lies about 100 km south of Sicily (it-2), so it is not on the Italian mainland that the region italy stands for (Rome, Italy); a separate small region avoids calling Malta Italy. Point is Wikipedia's for Malta (35.9, 14.5167), provisional."
+
+# Added by research batch world-01: the islands that other batches placed in greco-roman-world.
+[[regions]]
+id = "cyprus"
+name = { en = "Cyprus", it = "Cipro" }
+parent = "greco-roman-world"
+confidence = "medium"
+sources = [{ cite = "it-1 “Cyprus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001100" }, "Acts 13:4"]
+notes = "Island in the eastern Mediterranean, first stop of Paul's first tour (Acts 13:4). Name checked in the Italian verse text (Atti 13:4). No centroid written: no gazetteer opened for it."
+
+[[regions]]
+id = "crete"
+name = { en = "Crete", it = "Creta" }
+parent = "greco-roman-world"
+confidence = "medium"
+sources = [{ cite = "it-1 “Crete, Cretans”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001071" }, "Acts 27:7"]
+notes = "Island south of the Aegean passed by Paul's ship (Acts 27:7, 12-13). No centroid written: no gazetteer opened for it. Name checked in the Italian verse text (Atti 27:7)."
+
+[[regions]]
+id = "sicily"
+name = { en = "Sicily", it = "Sicilia" }
+parent = "greco-roman-world"
+confidence = "medium"
+sources = [{ cite = "it-2 “Syracuse”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004284" }]
+notes = "Insight places Syracuse on the SE coast of the island of Sicily (Paul stayed three days, Acts 28:12). The word Sicily is not in the Bible text. The Italian name Sicilia was read on an Italian wol.jw.org results page, not in a verse. No centroid written."

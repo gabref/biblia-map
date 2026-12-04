@@ -1,7 +1,9 @@
-import { expect, it } from 'vitest';
+import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ResearchIndex, SetId, TimelinePassagesFile } from '../contract';
 import { passageBucket } from '../data/fnv';
+import { clearTimelineCache, loadPassages, loadSetFile } from '../data/loader';
 import { checklists, fixtureFiles, manifest } from './index';
+import { mockTimelineFetch } from './testing';
 
 it('serves every file and body listed in both sets, including empty buckets', () => {
    for (const set of [ 'all', 'checked' ] as const) {
@@ -40,6 +42,74 @@ function entryIds(set: SetId): Set<string> {
    }
    return ids;
 }
+
+describe('fixture links through the loader', () => {
+   beforeEach(() => {
+      clearTimelineCache();
+      mockTimelineFetch();
+   });
+   afterEach(() => vi.restoreAllMocks());
+
+   it('follows Jeremiah 25 to the fall of Jerusalem and back through its passages', async () => {
+      const { chapters } = await loadSetFile('all', 'chapters.json');
+      const chapter = chapters.find((c) => c.id === 'jeremiah-25')!;
+      const ref = chapter.refersTo?.find((r) => r.target === 'event' && r.event === 'fall-of-jerusalem');
+      assert(ref?.target === 'event');
+      expect(ref.prophecy).toBe('seventy-years');
+
+      const { prophecies } = await loadSetFile('all', 'prophecies.json');
+      const prophecy = prophecies.find((p) => p.id === ref.prophecy)!;
+      expect(prophecy.chapters).toContain(chapter.id);
+      const fulfilment = prophecy.fulfilments.find((f) => f.event === ref.event);
+      const { events } = await loadSetFile('all', 'events.json');
+      const event = events.find((e) => e.id === ref.event)!;
+      expect(ref.at).toEqual(event.when);
+      expect(fulfilment).toMatchObject({
+         id: 'seventy-years-desolation', when: event.when, regions: event.regions, places: event.places,
+      });
+
+      const rows = await loadPassages('all', event.id);
+      expect(rows).toContainEqual(expect.objectContaining({
+         from: 'prophecy', mode: 'foretells', prophecy: prophecy.id, fulfilment: fulfilment!.id, refs: prophecy.refs,
+      }));
+      expect(rows).toContainEqual(expect.objectContaining({
+         from: 'refersTo', mode: ref.mode, chapter: chapter.id, refs: [ [ 24025000, 24025000 ] ],
+      }));
+   });
+
+   it('keeps only the surviving Jeremiah 25 writer link in checked passages', async () => {
+      const { chapters } = await loadSetFile('checked', 'chapters.json');
+      expect(chapters.find((c) => c.id === 'jeremiah-25')).toMatchObject({
+         writers: [ 'jeremiah' ], refersTo: [], prophecies: [],
+      });
+      expect(await loadPassages('checked', 'fall-of-jerusalem')).toEqual([]);
+      expect(await loadPassages('checked', 'jeremiah')).toContainEqual(expect.objectContaining({
+         from: 'writer', mode: 'wrote', refs: [ [ 24025000, 24025000 ] ],
+      }));
+   });
+
+   it.each([
+      [ 'abraham', { from: 'refersTo', mode: 'narrates', chapter: 'genesis-12', refs: [ [ 1012000, 1012000 ] ] } ],
+      [ 'daniel', { from: 'writer', mode: 'wrote', chapter: null, refs: [ [ 27002000, 27002000 ] ] } ],
+   ] as const)('loads the chapter passage for %s', async (id, row) => {
+      expect(await loadPassages('all', id)).toContainEqual(expect.objectContaining(row));
+      expect(await loadPassages('checked', id)).toEqual([]);
+   });
+
+   it('dates the literal statue fulfilment on or after the prophecy and the type before it', async () => {
+      const { prophecies } = await loadSetFile('all', 'prophecies.json');
+      const { spoken, fulfilments } = prophecies.find((p) => p.id === 'statue-dream')!;
+      assert(spoken && 'lo' in spoken && spoken.lo !== null);
+      const literal = fulfilments.find((f) => f.id === 'statue-babylon')!;
+      expect(literal).toMatchObject({ kind: 'literal', beforeWriting: false });
+      assert(literal.when && 'lo' in literal.when);
+      expect(literal.when.lo).toBeGreaterThanOrEqual(spoken.lo);
+      const type = fulfilments.find((f) => f.id === 'statue-type')!;
+      expect(type).toMatchObject({ kind: 'type', beforeWriting: true });
+      assert(type.when && 'hi' in type.when);
+      expect(type.when.hi).toBeLessThan(spoken.lo);
+   });
+});
 
 it('keeps checked links inside the checked set, including article body entry links', () => {
    const checked = entryIds('checked');

@@ -47,6 +47,7 @@ it('loads only the selected article body with the hash in the research index', a
    const { requests } = mockTimelineFetch();
    const index = await loadSetFile('checked', 'research/index.json');
    const article = index.articles[0];
+   expect(article).toMatchObject({ id: 'seventy-years', about: [ 'jeremiah-25' ], unverifiedLinks: 2 });
    const body = await loadArticleBody('checked', article, 'en');
    expect(body).toMatchObject({ id: 'seventy-years', lang: 'en' });
    expect(vi.mocked(fetch).mock.calls.at(-1)![0]).toBe(`/generated/timeline/checked/research/seventy-years.en.json?v=${article.bodies.en!.hash}`);

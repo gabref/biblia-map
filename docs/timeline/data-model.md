@@ -14,10 +14,11 @@ room for "I only know this much", and a validator that points at the line you go
 ## Contents
 
 1. [Files and format](#1-files-and-format)
-2. [Conventions shared by every file](#2-conventions-shared-by-every-file)
+2. [Conventions shared by every file](#2-conventions-shared-by-every-file), including [colour](#colour)
 3. [Dates](#3-dates)
-4. [Regions](#regions) · [Places](#places) · [Groups](#groups) · [People](#people) ·
-   [Events](#events) · [Prophecies](#prophecies) · [Writings](#writings)
+4. [Regions](#regions) · [Places](#places) · [Groups](#groups) · [Territories](#territories)
+   ([shape files](#shape-files)) · [People](#people) ([passages](#passages)) · [Lineages](#lineages) ·
+   [Events](#events) · [Journeys](#journeys) · [Prophecies](#prophecies) · [Writings](#writings)
 5. [Validation](#5-validation)
 6. [Workflow: adding data](#6-workflow-adding-data)
 7. [Compiled form for the frontend](#7-compiled-form-for-the-frontend) (incl. the
@@ -33,27 +34,29 @@ data/timeline/
   regions/regions.toml                 17 regions (9 top-level groups + children): the lanes
   places/places.toml                   cities, mountains, sites: points inside a region
   groups/groups.toml                   kingdoms, empires, nations, tribes, sects
+  territories/*.toml                   land held by a group during one period
+  territories/shapes/*.geojson         polygon outlines linked from territories
   people/01-patriarchs.toml            one file per era, ~10-20 people each
   people/…                             06-first-century.toml
+  lineages/lineages.toml               named lines of descent
   events/00-eras.toml                  named bands of the axis (kind = "era")
   events/01-genesis-to-judges.toml     one file per era
   events/…                             04-first-century.toml
   events/world/01-world-powers.toml    secular history ([defaults] scope = "world")
+  journeys/*.toml                      journeys and their legs, in travel order
   prophecies/prophecies.toml           prophecies and their fulfilments
   writings/01-genesis.toml             one file per Bible book, NN-slug.toml
   writings/…                           66-revelation.toml
 ```
 
-The **directory decides the schema** (`regions/`, `places/`, `groups/`, `people/`, `events/`,
-`prophecies/`, `writings/`); file names inside the first six are free and sub-folders are allowed
-(`events/world/`, `people/world/`). Writing files must be named `NN-<slug>.toml` after the book
-(the validator warns otherwise). Ids are global, so moving an entry between files never breaks a
-link. Split a file when it passes ~40 entries; the split is free.
+The **directory decides the schema**. TOML file names outside `writings/` are free, and
+sub-folders are allowed (`events/world/`, `people/world/`). Writing files must be named
+`NN-<slug>.toml` after the book (the validator warns otherwise). Ids are global, so moving an
+entry between files never breaks a link. Split a file when it passes ~40 entries.
 
-Anything else under `data/timeline/` is an **error**: an unknown folder (`peoples/`), a `.json`,
-`.txt` or leftover `.yaml` file. Only Markdown notes and hidden files are ignored. A misnamed
-folder is therefore never skipped silently, and demo or scratch data cannot hide next to the real
-data.
+GeoJSON files go directly in `territories/shapes/`. An unknown top-level folder (`peoples/`),
+a misplaced GeoJSON file, or a leftover `.json`, `.txt` or `.yaml` file is an **error**.
+Only Markdown notes and hidden files are ignored.
 
 ### Why TOML
 
@@ -204,14 +207,17 @@ written = "625 BCE"
 refersTo = ["babylonian-exile"]
 ```
 
+For the other file layouts, see the examples under [Territories](#territories),
+[Lineages](#lineages) and [Journeys](#journeys).
+
 ## 2. Conventions shared by every file
 
 ### Ids
 
-Stable, kebab-case, unique across the whole dataset (a region, a place, a group, a person, an
-event, a prophecy and a fulfilment cannot share an id): `abraham`, `jerusalem`,
-`kingdom-of-judah`, `fall-of-jerusalem`, `apostle-john`, `james-brother-of-jesus`. Ids are never
-shown to readers; rename the `name`, never the id. Disambiguate homonyms with a suffix
+Ids are stable, kebab-case and unique across every kind of entry, including lineages, journeys
+and territories. Examples include `abraham`, `jerusalem`, `kingdom-of-judah`, `fall-of-jerusalem`,
+`apostle-john` and `james-brother-of-jesus`. Readers see the `name`, so rename that and keep the
+id. Disambiguate homonyms with a suffix
 (`zechariah` the prophet; a later `zechariah-son-of-jehoiada`). An id that is also a place name
 gets a suffix on the rarer one (`samaria` the region, `samaria-city` the place).
 
@@ -234,9 +240,10 @@ and TNM (IT) spellings: `{ en = "Jehoiakim", it = "Ioiachim" }`.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
-Every record (region, place, group, person, period, relation, event, prophecy, fulfilment,
-writing, override, refersTo item, writer, writing place, and any date written in table form) may
-carry:
+Entries and their assertions can carry the following fields. This includes periods, relations,
+parent tables, ancestors, passages, journey legs and routes, fulfilments, writing overrides,
+refersTo items, writer and writing-place tables, and dates written in table form. A place's
+`today` table takes only `name` and `state` (see [Places](#places)).
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -282,7 +289,17 @@ never prose from jw.org publications. `notes` are for your own words.
 | Field | Values | Meaning |
 | --- | --- | --- |
 | `scope` | `"bible"` (default) \| `"world"` | `world` = secular history, drawn on the World lane: empires, their rulers, events the Bible does not narrate. A file can set `scope = "world"` under `[defaults]`. |
-| `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly (anchor events, the best-known people). Prophecies take `importance` too. |
+| `importance` | `"major"` \| `"normal"` (default) \| `"minor"` | Level of detail: `major` stays visible when the whole axis is on screen, `minor` appears only when zoomed in. Use `major` sparingly (anchor events, the best-known people). Prophecies, places, journeys and territories take `importance` too. |
+
+### Colour
+
+Regions, groups and journeys take an optional `color`. Use a palette key from `c1` through
+`c12`. Hex values are errors. The palette keeps colours readable in both themes and reserves red
+for danger. Without a key the page will assign a colour in a stable order.
+
+A territory takes its group's colour. Events take the colour of the land where they happened,
+through the top-level region of their `region`. A world event with `groups` takes the colour of
+its first group.
 
 ### Where: `region` and `place`
 
@@ -461,6 +478,7 @@ refine filters and labels. Regions are lands, not points: a city goes in [`place
 | `id` | yes | id | `"judah"`, `"asia-minor"` |
 | `formerIds` | | list | See [Ids](#ids). Accepted on every entry that has an `id`. |
 | `name` | yes | text | `{ en = "Judah (Judea)", it = "Giuda (Giudea)" }` |
+| `color` | | palette key | Land colour for the map and events. See [Colour](#colour). |
 | `parent` | | region id | `judah` → `canaan`. Cycles are errors. |
 | `lat`, `lon` | | number | Rough centroid for a future map; both or neither. |
 | `aliases` | | list | Search helpers: `["Chaldea", "Shinar"]`. |
@@ -484,6 +502,10 @@ drawn in; its coordinates feed the map.
 | `kind` | | `"city"` (default) \| `"mountain"` \| `"water"` \| `"island"` \| `"site"` \| `"area"` | `city` = any settlement; `water` = river, sea, spring; `site` = a building or spot (the temple, a cave); `area` = a district smaller than a region (Goshen). |
 | `region` | yes | region id | One region, the most specific that fits. |
 | `lat`, `lon` | | number | Both or neither. |
+| `when` | | when | When the site was inhabited. Open ends are fine. Omit if no limit is known. |
+| `ended` | | event id or bilingual text table | How habitation ended. A string names an event. For wording use `{ en = "Abandoned", it = "Abbandonata" }`. |
+| `today` | | table | Give a bilingual `name`, a `state`, or both. States are `inhabited`, `ruins` and `unknown`. |
+| `importance` | | `major` \| `normal` (default) \| `minor` | Map zoom level. Major places show at every zoom, minor ones only close in. An explicit level needs coordinates to draw the place. |
 | `refs` | | refs | |
 | `confidence`, `sources`, `notes` | | | An uncertain identification is `confidence = "low"` plus a note. |
 
@@ -495,6 +517,22 @@ region = "egypt"
 lat = 30.86
 lon = 32.17
 ```
+
+```toml
+[[places]]
+id = "nineveh"
+name = { en = "Nineveh", it = "Ninive" }
+region = "assyria"
+lat = 36.36
+lon = 43.15
+when = { to = "632 BCE" }
+ended = "fall-of-nineveh"
+today = { name = { en = "Ruins near Mosul", it = "Rovine presso Mosul" }, state = "ruins" }
+importance = "major"
+```
+
+For a place that came back (Jerusalem after 537 BCE), keep one `when` and describe the later
+settlement in `notes`.
 
 ## Groups
 
@@ -509,6 +547,7 @@ are groups with `scope = "world"`; their rulers are people whose reign is `of` t
 | `name` | yes | text | |
 | `aliases` | | list | |
 | `kind` | | `"nation"` (default) \| `"kingdom"` \| `"empire"` \| `"tribe"` \| `"dynasty"` \| `"sect"` \| `"congregation"` \| `"other"` | |
+| `color` | | palette key | Used by its territories and world events. See [Colour](#colour). |
 | `parent` | | group id | Tribe → nation, dynasty → empire. Cycles are errors. |
 | `when` | | when | When it existed or, for a world power, dominated. Open ends are fine: `{ to = "539 BCE" }`. |
 | `region`, `place` | | | Territory; `place` is the capital or seat. |
@@ -526,6 +565,57 @@ region = "judah"
 place = "jerusalem"
 ```
 
+## Territories
+
+`territories/*.toml`, entries `[[territories]]`. Write one territory per group and span. Spans
+of one group may meet in the same year, but overlapping spans are an error. An open end counts
+as unbounded.
+
+| Field | Req. | Type | Notes |
+| --- | --- | --- | --- |
+| `id` | yes | id | Global, like the group's own id. |
+| `group` | yes | group id | Whose land it was. The group supplies the name and colour. |
+| `when` | yes | when | Give the span during which the group held this land. The checker also accepts an instant or a window. |
+| `shape` \| `points` | exactly one | path or list of pairs | Use a shape file for a detailed border. For a rough outline, give at least three WGS 84 `[lon, lat]` points in order. The outline closes automatically. |
+| `within` | | territory id(s) | The outer territories this one divides. The map shows a division when its outer territory is opened or zoomed into. One allotment can belong to successive outer territories. |
+| `importance` | | `major` \| `normal` \| `minor` | How far out the shape is drawn. |
+| `label` | | text | Map label when the group's name alone would be unclear. |
+| `confidence`, `sources`, `notes` | | | A low or unverified border is drawn dashed. |
+
+```toml
+# territories/israel.toml
+[[territories]]
+id = "judah-divided-kingdom"
+group = "kingdom-of-judah"
+when = "997-607 BCE"
+shape = "shapes/judah-997.geojson"
+confidence = "low"
+sources = "…"                              # the maps the shape was traced from
+
+[[territories]]
+id = "tribe-of-judah-allotment"
+group = "tribe-of-judah"
+when = "1467-607 BCE"
+within = ["israel-judges", "israel-united-kingdom"]
+points = [[34.6, 31.0], [35.5, 31.0], [35.5, 31.8], [34.7, 31.8]]
+```
+
+### Shape files
+
+Save each border directly in `data/timeline/territories/shapes/`, with a kebab-case file name.
+Write the path from the territory folder, as in `shape = "shapes/judah-997.geojson"`.
+The file can hold a bare `Polygon` or `MultiPolygon` geometry, a `Feature` with that geometry,
+or a `FeatureCollection` containing exactly one such feature. Each polygon starts with its outer
+ring, followed by any holes. A ring needs at least three positions in WGS 84 longitude/latitude
+order (longitude −180 to 180, latitude −90 to 90). Repeating the first position is optional.
+
+**Why GeoJSON files.** A detailed border can have hundreds of points. Keeping them in a separate
+file leaves the TOML readable and lets an editor trace and inspect the outline in geojson.io or
+QGIS. The planned compile step will simplify and round the shapes for the browser.
+
+**Copyright.** Where a border ran is a fact. A close copy of a published drawing is someone
+else's work. Trace a rough outline using more than one map and name the sources.
+
 ## People
 
 `people/*.toml`, entries `[[people]]`, each followed by its `[[people.periods]]`.
@@ -538,13 +628,32 @@ place = "jerusalem"
 | `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |
 | `periods` | | list | Where the person was and what offices they held, see below. |
-| `parents`, `spouses` | | person ids | Children are derived; a lineage is the chain of `parents`. |
+| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `confidence`, `sources`, `notes`. Children are derived. |
+| `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind` and metadata as a parent, plus `refs`. |
+| `spouses` | | person ids | |
 | `relations` | | list | Other ties: `[{ person = "jeremiah", kind = "servant" }]`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
 | `groups` | | group ids | Belonging: tribe, nation, sect. Offices go in a period's `of`. |
 | `refs` | | refs | Main passages. |
+| `passages` | | list | Verses that mention the person or record their words. See [Passages](#passages). |
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
 | `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
+
+**Descent.** These excerpts show the family fields of two people. Jesus has a blood parent
+and a legal parent. Zerubbabel's entry records descent from David across a gap in the recorded
+generations.
+
+```toml
+[[people]]
+id = "jesus"
+parents = ["mary", { person = "joseph", kind = "legal" }]
+```
+
+```toml
+[[people]]
+id = "zerubbabel"
+ancestors = [{ person = "david", kind = "blood", refs = "Matt 1:6-12" }]
+```
 
 **Periods** — people move (Abraham: Ur → Haran → Canaan → Egypt) and hold offices (Josiah: king
 of Judah 659–629). One list covers both; periods may overlap (a reign inside a residence).
@@ -589,11 +698,67 @@ role = "reigned"
 of = "kingdom-of-judah"
 ```
 
+`role = "travelled"` stays valid. Once the compile step derives periods from [journey legs](#journeys),
+a journey will supply those periods without a second entry on the person.
+
 A single short period also fits inline: `periods = [{ region = "judah", when = "647-580 BCE" }]`.
 
 A person with no `born`, `died`, `periods` *and* no writings gets a warning ("cannot be placed").
 Writers with no other data (Joel, Agur) are placed through their writings. An office held
 outside the dates of its group (`of`) is a warning.
+
+### Passages
+
+Use `[[people.passages]]` or `[[events.passages]]` for a few verses about an entry, and for a
+person's own words. The excerpt shows how Abraham's main account, a later mention and words he
+spoke fit in the same entry.
+
+| Field | Req. | Notes |
+| --- | --- | --- |
+| `refs` | yes | One Bible reference or a list. Give at least one. |
+| `mode` | | `narrates` (default) \| `recalls` \| `foretells` \| `speaks`. Only a person can have `speaks`. |
+| `label` | | Short bilingual text shown next to the reference. |
+| `confidence`, `sources`, `notes` | | Apply to this passage. |
+
+```toml
+[[people]]
+id = "abraham"
+refs = ["Gen 11:26-25:10"]
+
+[[people.passages]]
+refs = ["Heb 11:8-19", "Jas 2:21-23"]
+mode = "recalls"
+
+[[people.passages]]
+refs = "Gen 18:23-32"
+mode = "speaks"
+label = { en = "Pleads for Sodom", it = "Intercede per Sodoma" }
+```
+
+## Lineages
+
+`lineages/*.toml`, entries `[[lineages]]`. A lineage names a line of descent that the genealogy
+view can highlight. `through` lists people from the ancestor down, only where the way forks.
+
+| Field | Req. | Type | Notes |
+| --- | --- | --- | --- |
+| `id` | yes | id | Names this line across files. |
+| `title` | yes | text | Bilingual name of the line. |
+| `from`, `to` | yes | person ids | The ancestor and the descendant, respectively. |
+| `through` | | person id(s) | Each consecutive pair in `from` → `through` → `to` must connect by one or more `parents` or `ancestors` links. |
+| `refs` | | refs | Where the line is recorded. |
+| `confidence`, `sources`, `notes` | | | |
+
+```toml
+# lineages/lineages.toml
+[[lineages]]
+id = "messiah-matthew"
+title = { en = "Line of the Messiah (Matthew)", it = "Linea del Messia (Matteo)" }
+from = "abraham"
+to = "jesus"
+through = ["solomon", "joseph"]        # only where the way forks
+refs = ["Matt 1:1-17"]
+```
 
 ## Events
 
@@ -605,12 +770,14 @@ outside the dates of its group (`of`) is a warning.
 | `id` | yes | id | |
 | `title` | yes | text | Short factual title, not prose. |
 | `kind` | | `"event"` (default) \| `"era"` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.toml`. |
+| `short` | | text | Only on an era. A bilingual name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
 | `when` | yes | when | Instant or span. |
 | `region`, `place` | | | Warned when both are missing; `region = []` says "location not known". |
 | `people` | | person ids | |
 | `groups` | | group ids | Kingdoms, empires, nations involved. |
 | `partOf` | | event id | A larger event or era this is a step of (a plague → the ten plagues). Lets the page fold details away; the child's dates must fall inside the parent's (warning). Cycles are errors. |
 | `refs` | | refs | |
+| `passages` | | list | Same [passage fields](#passages) as on people, with `narrates`, `recalls` or `foretells`. |
 | `tags` | | list | `anchor` marks the fixed points of the chronology (1513, 607, 537, 29…). |
 | `scope`, `importance` | | | `scope = "world"` = World lane. |
 | `confidence`, `sources`, `notes` | | | |
@@ -638,6 +805,72 @@ notes = "Usual secular date (587 or 586 BCE)."
 start with `[defaults]` and `scope = "world"`. A world event is dated on the same chronology as
 everything else, so it lines up with the Bible lanes; the secular date goes in `alternatives`.
 Entries that JW publications do not date at all take `chronology = "secular"` on the date itself.
+
+## Journeys
+
+`journeys/*.toml`, entries `[[journeys]]`. Write one leg per stretch between stops, in travel order.
+
+| Field | Req. | Type | Notes |
+| --- | --- | --- | --- |
+| `id` | yes | id | |
+| `title` | yes | text | Bilingual name of the journey. |
+| `people` | yes | person id(s) | At least one traveller. The journey is listed under the first. |
+| `when` | yes | when | Date or period of the whole journey. |
+| `legs` | yes | list | At least one `[[journeys.legs]]` block. |
+| `refs` | | refs | Where the journey is recorded. |
+| `color`, `importance` | | palette key, zoom level | See [Colour](#colour). Importance is `major`, `normal` or `minor`. |
+| `confidence`, `sources`, `notes` | | | |
+
+**Legs** (`[[journeys.legs]]`)
+
+| Field | Req. | Notes |
+| --- | --- | --- |
+| `from`, `to` | yes | Two different place ids. Each leg starts where the previous one ended. |
+| `by` | yes | `land` \| `sea` \| `river` \| `unknown`. |
+| `when`, `days` | | Date of the leg, if known. Give `days` only when a source says so (a whole number, at least 1). |
+| `people` | | Person ids when the company changes on the way. |
+| `via` | | Place ids the text names as passed without stopping. |
+| `route` | | A table with at least one intermediate WGS 84 `[lon, lat]` point in travel order. Leave the endpoints in `from` and `to`. The table takes its own `confidence`, `sources`, `notes`. |
+| `refs`, `label` | | Verses for this stretch and an optional bilingual label. |
+| `confidence`, `sources`, `notes` | | Apply to this leg. |
+
+The second leg illustrates how to record a duration and a reconstructed route. The two days
+and intermediate coordinates are examples. For real data, supply the source for the duration
+and explain what the proposed route rests on.
+
+```toml
+# journeys/paul.toml
+[[journeys]]
+id = "paul-first-journey"
+title = { en = "Paul's first missionary journey", it = "Primo viaggio missionario di Paolo" }
+people = ["paul", "barnabas"]
+when = "c. 47-48 CE"
+refs = ["Acts 13:1-14:28"]
+color = "c3"
+
+[[journeys.legs]]
+from = "antioch-syria"
+to = "seleucia"
+by = "land"
+refs = "Acts 13:4"
+
+[[journeys.legs]]
+from = "seleucia"
+to = "salamis"
+by = "sea"
+refs = "Acts 13:4-5"
+days = 2
+people = ["paul", "barnabas", "john-mark"]
+notes = "…"
+# the supposed way: free points between `from` and `to`, not an attested fact
+route = { points = [[35.6, 35.7], [34.9, 35.5], [34.2, 35.3]], sources = "…" }
+```
+
+**A route is a reconstruction.** Stops and named places passed on the way come from the text.
+A `route` records the supposed road or sea lane between the stops as free coordinates. The map
+will mark that line as supposed. With both `route` and `via`, the line follows the route and the
+named places remain marked. Without a route, straight segments connect `from`, any `via` places
+in order, and `to`. Distance is computed from the coordinates along that path, never typed.
 
 ## Prophecies
 
@@ -806,6 +1039,13 @@ chapter.
 
   At book level, `refersTo` is the table's "time covered" column.
 
+**Whole chapter → `refersTo` in the writing. Some verses → `passages` on the person or event.**
+Use the writing when the chapter as a whole is about the entry and should draw a curve.
+Use a [passage](#passages) for a passing mention or the person's own words. The checker compares
+overlapping verses for the same target and mode after the chapter and section overrides apply.
+For this comparison an omitted mode counts as `narrates`, a whole chapter covers all its verses,
+and `speaks` is skipped.
+
 ### Resolving a chapter (cascade)
 
 For chapter *c* of a book: start from the book defaults, then apply **every** chapter override
@@ -869,8 +1109,9 @@ cargo test -p bibliamap-timeline      # unit tests + "committed seed is valid" (
 ```
 
 CI already runs `cargo test --workspace`, which includes the seed test, so a broken edit fails the
-build — **and so does a warning**: the committed data must be clean. Messages carry `file:line`
-(the line of the entry's `id`, or of the syntax error):
+build — **and so does a warning**: the committed data must be clean. TOML messages carry `file:line`
+(the line of the entry's `id`, or of the TOML syntax error). A malformed shape is reported
+against the GeoJSON file itself, even when no territory uses it.
 
 ```text
 error: events/03-exile-and-return.toml:20: unknown region `babylon`
@@ -884,10 +1125,10 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 
 | Errors | Warnings |
 | --- | --- |
-| TOML syntax; unknown or missing fields; wrong types | Text without Italian (or English) |
+| TOML syntax; unknown or missing fields; wrong types or enum values; text field supplied empty | Text without Italian (or English) |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
 | Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
-| Unknown region / place / group / person / event / fulfilment; an id of the wrong kind; a renamed id | Period before birth / after death |
+| Unknown, wrong-kind or renamed id (including descent and lineage people, journey or leg travellers, leg endpoints and `via` places, the event in `ended`, the territory's `group` or its `within` territories) | Period before birth / after death |
 | Cycle in `parent` (regions, groups), `partOf` (events) or `extends` (fulfilments) | `confidence = "high"` without any source |
 | Book outside 1-66; book described twice; chapter out of range | Place outside the regions given next to it |
 | Bad Bible reference (book, chapter, reversed range, cross-book) | Office (`of`) outside the group's dates |
@@ -897,11 +1138,27 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `verses` on several chapters, malformed, or overlapping another section | A named writer dead (or not yet born) when the chapter originated |
 | `scope` under `[defaults]` outside people, events, groups | Writing file misnamed; book without `written`; override that changes nothing; books with no file |
 | Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
+| A person listed as their own parent or ancestor, or a cycle over any mix of `parents` and `ancestors` (reported on each person in the cycle) | An ancestor already reached through a chain of `parents` |
+| Lineage with no way over `parents` and `ancestors` between consecutive people in `from` → `through` → `to` | |
+| A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
+| `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |
+| Unknown `color` on a region, group or journey (anything outside `c1`…`c12`), or `short` on an event other than an era | |
+| Journey without a person or without a leg | A leg starts somewhere other than the previous leg's end |
+| A leg goes from a place to itself, or `days` is less than 1 | A leg endpoint or `via` place has no coordinates |
+| A `route` without at least one intermediate point | A leg starts before or ends after its journey, where those bounds are known |
+| Missing member of a coordinate pair, longitude outside −180…180, or latitude outside −90…90 | |
+| A territory with neither or both of `shape` and `points`, or fewer than three inline pairs | A territory starts before or ends after its group's dates, where those bounds are known |
+| Overlapping territories of one group (an open end is unbounded, a shared boundary year is allowed) | |
+| A territory directly or indirectly `within` itself | |
+| A `shape` path other than `shapes/<kebab-case-name>.geojson`, or a referenced file missing there | |
+| Invalid GeoJSON file: malformed JSON, missing geometry type, or a geometry other than `Polygon` or `MultiPolygon` | |
+| A `FeatureCollection` without a features array containing exactly one `Feature` | |
+| Coordinates, polygons or rings with the wrong array structure, a `MultiPolygon` with no polygons, or a polygon with no rings | |
+| A ring with fewer than three positions, or a position without numeric longitude and latitude in range | |
 
-The schema is the set of Rust types in
-[`crates/bibliamap-timeline/src/raw.rs`](../../crates/bibliamap-timeline/src/raw.rs) (strict:
-`deny_unknown_fields`); semantic checks live in `validate.rs`, date grammar in `date.rs`, reference
-grammar in `bible_ref.rs`.
+The Rust types define the schema and reject unknown fields. Semantic checks live in
+`validate.rs` and `validate/*.rs`, shape parsing in `geo.rs`, date grammar in `date.rs`
+and reference grammar in `bible_ref.rs`. See [`raw.rs`](../../crates/bibliamap-timeline/src/raw.rs).
 
 Not checked on purpose: people listed in an event being alive at its date (visions,
 resurrections and posthumous mentions are legitimate), and overlapping reigns (co-regencies are).
@@ -915,6 +1172,8 @@ and reports what it added, changed and could not place. By hand the steps are th
 
 1. **Pick the file.** A person → the era file in `people/`; an event → `events/`; a city →
    `places/`; a kingdom or empire → `groups/`; a prophecy with its fulfilments → `prophecies/`;
+   a named line of descent → `lineages/`; a journey with its legs → `journeys/`; land held by a
+   group in one period → `territories/` (detailed outlines in `territories/shapes/`);
    a chapter fact → the book's `writings/NN-slug.toml`, as a new `[[overrides]]` block
    (exceptions go *below* the ranges they refine).
 2. **Write what you know, mark what you don't.** Unknown start? `{ to = "…" }`. Only bounds?
@@ -1010,9 +1269,20 @@ Row objects with string ids are deliberate: ~1,189 chapter rows gzip to a few te
 file stays inspectable. If it ever needs to shrink, switch `chapters` to a column layout behind
 the loader, without touching the components.
 
+**Also to compile**
+
+- Passages per person and event.
+- Articles per entry, once the research contract is implemented.
+- Territories with simplified rings and their divisions.
+- Places with their existence span and zoom level.
+- Journeys with distances and supposed routes.
+- Periods derived from journey legs.
+- Parents with kind, ancestors, and lineages as id lists.
+
 ### The extended axis: modern era and future
 
-Bible history ends around 100 CE, but fulfilments do not: some are dated in modern times
+The main-axis limit is a drawing rule. World entries may be dated after 100 CE.
+Fulfilments also extend beyond the main axis: some are dated in modern times
 (1914 CE, 1919 CE) and some are still future. The axis therefore has four **zones**, left to
 right, and only the first is to scale with the rest of the page:
 
@@ -1060,8 +1330,8 @@ Settled (each was an open question of an earlier draft):
 5. **People grouping → both, from the same data.** `periods` are the truth (a bar per region the
    person lived in, hopping lanes); `region` is only the home lane for the collapsed view and for
    sorting. No schema change.
-6. **Genealogy depth → `parents`, `spouses`, plus light `relations`.** A lineage (Adam → Jesus) is
-   the chain of `parents`, so a genealogy view needs entries, not a new structure.
+6. **Descent.** Direct parents carry the kind of descent, `ancestors` bridge skipped generations,
+   and named lineages select a path through them. `spouses` and `relations` record other ties.
 7. **Source format → TOML.** No significant indentation; see [Why TOML](#why-toml).
 8. **Prophecies → first-class entries with several fulfilments,** chained by `extends`, and an
    axis that extends into a modern segment and a future zone. Dates beyond the main axis are
@@ -1069,6 +1339,8 @@ Settled (each was an open question of an earlier draft):
 9. **Editor support → not now.** A generated JSON Schema cannot express the string shorthands, and
    the validator already reports line numbers; revisit only if hand editing becomes the main path.
    (Any TOML plugin gives syntax highlighting; `taplo` can format, but leave alignment to taste.)
+10. **Timeline additions (2026-12-04).** Descent kinds, lineages, passages, journeys and territories
+    are decided. See [Timeline data model additions](data-model-additions.md).
 
 Still open, for the owner:
 

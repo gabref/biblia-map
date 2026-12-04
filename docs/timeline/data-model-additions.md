@@ -1,9 +1,11 @@
 # Timeline data model: additions for the new views
 
-Status: **approved by the owner on 2026-12-04, nothing implemented yet.** The points in
-[§13](#13-decisions-for-the-owner) are still open and are settled as each step is built. Written
-2026-12-04 after design rounds 5 and 6 of the Timeline canvas. It extends [`data-model.md`](data-model.md); everything not
-mentioned here stays as it is.
+Status: **schema and validation implemented** (plan
+[`docs/superpowers/plans/2026-12-04-timeline-data-model-additions.md`](../superpowers/plans/2026-12-04-timeline-data-model-additions.md)).
+The compile step, research contract and real data are still to do.
+
+Approved by the owner on 2026-12-04 after design rounds 5 and 6 of the Timeline canvas.
+This spec extends [`data-model.md`](data-model.md).
 
 The canvas shows all of this with fake data. This document says what the real data under
 `data/timeline/` must be able to hold so the views can be built.

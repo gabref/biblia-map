@@ -167,3 +167,9 @@ Confidence is that of the entry unless stated.
 - `jehoiachin-exiled` (02-kingdom.toml) says the release came "about 580 BCE"; here it is 581 BCE (Insight, 37th year of exile).
 - Check the Italian spellings flagged in the notes: "Assurbanipal", "Serse".
 - Check `domitian`: the Rome article's sentence about John and Patmos was only partly read.
+
+## Merge note 2026-12-05 (project manager)
+
+- `jehoiachin-released` was also written by the exile batch; that entry is kept (in
+  `events/03-exile-and-return.toml`, 580 BCE with alternatives 581 and 561 secular) and this
+  batch's copy was removed. The Livius-derived 562 BCE alternative is therefore not in the data.

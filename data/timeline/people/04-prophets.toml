@@ -527,7 +527,7 @@ sources = ["Jer 40:5", "Jer 41:2", { cite = "it-1 “Gedaliah”", url = "https:
 notes = "Son of Ahikam son of Shaphan; appointed over the cities of Judah by the king of Babylon, killed at Mizpah by Ishmael (Jer 40:5; 41:2). Insight gives no year."
 
 [[people.periods]]
-place = "mizpah-in-benjamin"
+place = "mizpah-of-gedaliah"
 when = "607 BCE"
 role = "governed"
 label = { en = "Governor of the people left in Judah", it = "Governatore del popolo rimasto in Giuda" }
@@ -548,7 +548,7 @@ relations = [{ person = "gedaliah-son-of-ahikam", kind = "opponent" }]
 notes = "Of the royal line (Jer 41:1); with ten men he killed Gedaliah at Mizpah (Jer 41:2). Not Ishmael son of Abraham."
 
 [[people.periods]]
-place = "mizpah-in-benjamin"
+place = "mizpah-of-gedaliah"
 when = "607 BCE"
 role = "lived"
 label = { en = "Kills Gedaliah", it = "Uccide Ghedalia" }

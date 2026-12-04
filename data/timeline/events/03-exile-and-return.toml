@@ -113,7 +113,7 @@ notes = "Dan 2:1 gives his second year; Insight says this was probably counted f
 id = "gedaliah-governor-and-murder"
 title = { en = "Gedaliah appointed governor and killed at Mizpah", it = "Ghedalia nominato governatore e ucciso a Mizpa" }
 when = "607 BCE"
-place = "mizpah-in-benjamin"
+place = "mizpah-of-gedaliah"
 people = ["gedaliah-son-of-ahikam", "ishmael-son-of-nethaniah", "johanan-son-of-kareah", "jeremiah", "nebuchadnezzar"]
 refs = ["Jer 40:5-41:3", "2 Ki 25:22-25"]
 sources = ["Jer 40:5", "Jer 41:1-3", { cite = "it-1 “Gedaliah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001632" }]
@@ -133,10 +133,11 @@ notes = "After Ishmael's murder of Gedaliah the army chiefs disobeyed Jehovah an
 id = "jehoiachin-released"
 title = { en = "Jehoiachin freed from prison in Babylon", it = "Ioiachin liberato dal carcere a Babilonia" }
 place = "babylon"
-people = ["jehoiachin"]
+people = ["jehoiachin", "evil-merodach"]
+groups = ["babylonian-empire", "kingdom-of-judah"]
 refs = ["2 Ki 25:27-30", "Jer 52:31-34"]
 sources = ["2 Ki 25:27", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
-notes = "Released on the 27th of the 12th month of the 37th year of his exile, in the year Evil-merodach became king of Babylon (2 Ki 25:27); Evil-merodach, a world ruler, has no entry here. Insight on Jehoiachin says evidently 580 BCE; Insight on Evil-merodach puts his accession in 581. Both are JW publications and are kept as the two readings."
+notes = "Released on the 27th of the 12th month of the 37th year of his exile, in the year Evil-merodach became king of Babylon (2 Ki 25:27); Insight on Jehoiachin says evidently 580 BCE; Insight on Evil-merodach puts his accession in 581. Both are JW publications and are kept as the two readings."
 
 [events.when]
 year = "580 BCE"

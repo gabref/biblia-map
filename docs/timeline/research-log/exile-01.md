@@ -213,3 +213,13 @@ sources, secular alternative 516 from JE “Jerusalem”); `walls-rebuilt` (peop
 - `regions/regions.toml`: Media has no region (Ecbatana sits in `persia`); Cyprus-like gaps are not mine.
 - The seed entries of `ezekiel`, `daniel`, `cyrus` in 05 still say "not yet checked against Insight" in the
   file header; the header was updated, the entries' own default confidence stays `medium`.
+
+## Merge note 2026-12-05 (project manager)
+
+- The place this batch called `mizpah-in-benjamin` (Gedaliah's seat, Jer 40:6) is now
+  `mizpah-of-gedaliah`: the Exodus–Judges batch had used `mizpah-in-benjamin` for the Mizpah of
+  Samuel (1 Sam 7:5-16). Whether the two are one town was not checked in any opened source; they
+  stay apart until it is.
+- `jehoiachin-released` existed in both this batch and the world-powers batch. This batch's entry
+  is kept (580 BCE, alternatives 581 and 561 secular); it now links `evil-merodach` and the two
+  groups. The world batch's copy (581 BCE drawn, alternative 562 from Livius) was removed.

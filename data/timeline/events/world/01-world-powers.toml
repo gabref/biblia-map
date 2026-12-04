@@ -104,18 +104,6 @@ sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/
 notes = "The JW value is my derivation, not a stated date: it-1 “Assyria” puts the fall of Nineveh in Nabopolassar's 14th year = 632 BCE, which gives his first year about 645 (632 + 13); whether the Insight counts an accession year is not shown, hence circa and low. The owner may prefer to leave the JW value out until a JW page dating his accession is found; the secular date (626) is stated by Livius."
 
 [[events]]
-id = "jehoiachin-released"
-title = { en = "Evil-merodach releases Jehoiachin from prison", it = "Evil-Merodac libera Ioiachin dalla prigione" }
-when = { year = "581 BCE", alternatives = [{ year = "562 BCE", chronology = "secular", confidence = "medium", sources = [{ cite = "Livius, Nebuchadnezzar II", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }], notes = "Derived: Livius says Nebuchadnezzar II died in 562 and gives no date for Amel-Marduk's accession; the release was in the year Evil-merodach became king (2 Ki 25:27)." }] }
-place = "babylon"
-people = ["evil-merodach", "jehoiachin"]
-groups = ["babylonian-empire", "kingdom-of-judah"]
-refs = ["2 Ki 25:27-30", "Jer 52:31-34"]
-confidence = "high"
-sources = ["2 Ki 25:27", { cite = "it-1 “Evil-merodach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001453" }]
-notes = "37th year of Jehoiachin's exile, the year Evil-merodach became king (2 Ki 25:27); Insight puts the accession in 581 BCE. Id from the checklist."
-
-[[events]]
 id = "merodach-baladan-envoys-to-hezekiah"
 title = { en = "Merodach-baladan of Babylon sends envoys to Hezekiah", it = "Merodac-Baladan di Babilonia manda messaggeri a Ezechia" }
 when = "c. 732 BCE"

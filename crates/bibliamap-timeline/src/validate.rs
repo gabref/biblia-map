@@ -347,9 +347,7 @@ struct Checker {
    people: BTreeSet<String>,
    parents_of: HashMap<String, Vec<String>>,
    ancestors_of: HashMap<String, Vec<String>>,
-   #[allow(dead_code)] // used by track B
    referred: Vec<passages::Cited>,
-   #[allow(dead_code)] // used by track B
    listed: Vec<passages::Cited>,
    /// Event → `partOf`.
    events: HashMap<String, Option<String>>,
@@ -702,11 +700,19 @@ impl Checker {
       }
    }
 
-   fn check_refers_to(&mut self, items: &[raw::RefersTo], book: u8, at: At, meta: Meta) {
+   fn check_refers_to(
+      &mut self,
+      items: &[raw::RefersTo],
+      book: u8,
+      spans: &[(i32, i32)],
+      at: At,
+      meta: Meta,
+   ) {
       for item in items {
          let object = match item {
             StrOr::Str(event) => {
                self.check_id(event, "event", at);
+               self.record_implicit_refs(event, raw::PassageMode::Narrates, spans, at);
                continue;
             }
             StrOr::Obj(object) => object,
@@ -725,7 +731,7 @@ impl Checker {
             self.error(at, "refersTo: write `future = true` or drop `future`");
          }
 
-         match (
+         let target = match (
             &object.event,
             &object.person,
             &object.when,
@@ -740,9 +746,11 @@ impl Checker {
                      format!("refersTo `{event}`: the region comes from the event"),
                   );
                }
+               Some(event.as_str())
             }
             (Some(_), _, Some(_), _) => {
-               self.error(at, "refersTo: use either `event` or `when`, not both")
+               self.error(at, "refersTo: use either `event` or `when`, not both");
+               None
             }
             (None, person, when, false) if person.is_some() || when.is_some() => {
                if let Some(person) = person {
@@ -754,20 +762,32 @@ impl Checker {
                }
 
                self.check_location(&object.region, &object.place, at);
+               person.as_deref()
             }
             (None, None, None, true) => {
                if has_place {
                   self.error(at, "refersTo: `future = true` takes no region or place");
                }
+               None
             }
-            (None, None, None, false) => self.error(
-               at,
-               "refersTo: needs `event`, `person`, `when` or `future = true`",
-            ),
-            _ => self.error(
-               at,
-               "refersTo: use one target per item: `event`, `person` (with an optional `when`), `when`, or `future = true`",
-            ),
+            (None, None, None, false) => {
+               self.error(
+                  at,
+                  "refersTo: needs `event`, `person`, `when` or `future = true`",
+               );
+               None
+            }
+            _ => {
+               self.error(at, "refersTo: use one target per item: `event`, `person` (with an optional `when`), `when`, or `future = true`");
+               None
+            }
+         };
+
+         let mode = object.mode.map(raw::PassageMode::from).unwrap_or_default();
+         if let Some(target) = target
+            && object.refs.is_empty()
+         {
+            self.record_implicit_refs(target, mode, spans, at);
          }
 
          for reference in object.refs.iter() {
@@ -776,7 +796,17 @@ impl Checker {
                   at,
                   format!("refersTo refs `{reference}` must be verses of this book"),
                ),
-               Ok(_) => {}
+               Ok(parsed) => {
+                  if let Some(target) = target {
+                     self.referred.push(passages::Cited::new(
+                        target,
+                        mode,
+                        passages::verse_span(parsed),
+                        reference,
+                        at,
+                     ));
+                  }
+               }
                Err(message) => self.error(at, format!("bad Bible reference: {message}")),
             }
          }
@@ -2030,7 +2060,8 @@ fn check_writing(
    }
 
    if let Some(refers_to) = &file.refers_to {
-      checker.check_refers_to(refers_to, book_number, at, meta);
+      let span = passages::writing_span(book_number, (1, book.chapters), (0, 999));
+      checker.check_refers_to(refers_to, book_number, &[span], at, meta);
    }
 
    // Chapter ranges of each override, kept for the per-chapter resolution below.
@@ -2055,6 +2086,7 @@ fn check_writing(
          }
       }
 
+      let mut verse_bounds = item.verses.is_none().then_some((0, 999));
       if let Some(raw::Scalar(verses)) = &item.verses {
          match (parse_verses(verses), selected.as_slice()) {
             (Ok(verses), [(start, end)]) if start == end => {
@@ -2074,6 +2106,7 @@ fn check_writing(
                }
 
                taken.push(verses);
+               verse_bounds = Some(verses);
             }
             (Ok(_), _) => checker.error(
                at,
@@ -2082,8 +2115,6 @@ fn check_writing(
             (Err(message), _) => checker.error(at, message),
          }
       }
-
-      ranges.push(selected);
 
       let sets_something = item.writers.is_some()
          || item.writers_label.is_some()
@@ -2123,8 +2154,15 @@ fn check_writing(
       }
 
       if let Some(refers_to) = &item.refers_to {
-         checker.check_refers_to(refers_to, book_number, at, meta);
+         let spans: Vec<_> = selected
+            .iter()
+            .filter_map(|&chapters| {
+               verse_bounds.map(|verses| passages::writing_span(book_number, chapters, verses))
+            })
+            .collect();
+         checker.check_refers_to(refers_to, book_number, &spans, at, meta);
       }
+      ranges.push(selected);
    }
 
    // Resolve the cascade chapter by chapter and check that each writer was alive when the

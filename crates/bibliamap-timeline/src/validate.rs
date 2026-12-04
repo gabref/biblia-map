@@ -356,9 +356,7 @@ struct Checker {
    people: BTreeSet<String>,
    parents_of: HashMap<String, Vec<String>>,
    ancestors_of: HashMap<String, Vec<String>>,
-   #[allow(dead_code)] // used by track B
    referred: Vec<passages::Cited>,
-   #[allow(dead_code)] // used by track B
    listed: Vec<passages::Cited>,
    /// Event → `partOf`.
    events: HashMap<String, Option<String>>,
@@ -710,11 +708,26 @@ impl Checker {
       }
    }
 
-   fn check_refers_to(&mut self, items: &[raw::RefersTo], book: u8, at: At, meta: Meta) {
+   fn check_refers_to(
+      &mut self,
+      items: &[raw::RefersTo],
+      book: &bibliamap_core::BookMetadata,
+      at: At,
+      meta: Meta,
+   ) -> Vec<passages::Cited> {
+      let mut citations = Vec::new();
+      let book_span = passages::writing_span(book.book_number, (1, book.chapters), (1, 999));
       for item in items {
          let object = match item {
             StrOr::Str(event) => {
                self.check_id(event, "event", at);
+               citations.push(passages::Cited::new(
+                  event,
+                  raw::PassageMode::Narrates,
+                  book_span,
+                  "",
+                  at,
+               ));
                continue;
             }
             StrOr::Obj(object) => object,
@@ -733,7 +746,7 @@ impl Checker {
             self.error(at, "refersTo: write `future = true` or drop `future`");
          }
 
-         match (
+         let target = match (
             &object.event,
             &object.person,
             &object.when,
@@ -748,9 +761,11 @@ impl Checker {
                      format!("refersTo `{event}`: the region comes from the event"),
                   );
                }
+               Some(event.as_str())
             }
             (Some(_), _, Some(_), _) => {
-               self.error(at, "refersTo: use either `event` or `when`, not both")
+               self.error(at, "refersTo: use either `event` or `when`, not both");
+               None
             }
             (None, person, when, false) if person.is_some() || when.is_some() => {
                if let Some(person) = person {
@@ -762,35 +777,58 @@ impl Checker {
                }
 
                self.check_location(&object.region, &object.place, at);
+               person.as_deref()
             }
             (None, None, None, true) => {
                if has_place {
                   self.error(at, "refersTo: `future = true` takes no region or place");
                }
+               None
             }
-            (None, None, None, false) => self.error(
-               at,
-               "refersTo: needs `event`, `person`, `when` or `future = true`",
-            ),
-            _ => self.error(
-               at,
-               "refersTo: use one target per item: `event`, `person` (with an optional `when`), `when`, or `future = true`",
-            ),
+            (None, None, None, false) => {
+               self.error(
+                  at,
+                  "refersTo: needs `event`, `person`, `when` or `future = true`",
+               );
+               None
+            }
+            _ => {
+               self.error(at, "refersTo: use one target per item: `event`, `person` (with an optional `when`), `when`, or `future = true`");
+               None
+            }
+         };
+
+         let mode = object.mode.map(raw::PassageMode::from).unwrap_or_default();
+         if let Some(target) = target
+            && object.refs.is_empty()
+         {
+            citations.push(passages::Cited::new(target, mode, book_span, "", at));
          }
 
          for reference in object.refs.iter() {
             match parse_ref(reference) {
-               Ok(parsed) if parsed.start / 1_000_000 != i32::from(book) => self.error(
+               Ok(parsed) if parsed.start / 1_000_000 != i32::from(book.book_number) => self.error(
                   at,
                   format!("refersTo refs `{reference}` must be verses of this book"),
                ),
-               Ok(_) => {}
+               Ok(parsed) => {
+                  if let Some(target) = target {
+                     citations.push(passages::Cited::new(
+                        target,
+                        mode,
+                        passages::verse_span(parsed),
+                        reference,
+                        at,
+                     ));
+                  }
+               }
                Err(message) => self.error(at, format!("bad Bible reference: {message}")),
             }
          }
 
          self.check_optional_text(&object.label, "refersTo label", at);
       }
+      citations
    }
 
    fn check_writers(&mut self, writers: &[raw::Writer], at: At, meta: Meta) {
@@ -2084,12 +2122,20 @@ fn check_writing(
       }
    }
 
-   if let Some(refers_to) = &file.refers_to {
-      checker.check_refers_to(refers_to, book_number, at, meta);
-   }
+   let book_refs = checker.check_refers_to(
+      file.refers_to.as_deref().unwrap_or_default(),
+      book,
+      at,
+      meta,
+   );
 
-   // Chapter ranges of each override, kept for the per-chapter resolution below.
-   let mut ranges: Vec<Vec<(u16, u16)>> = Vec::new();
+   struct CheckedOverride<'a> {
+      item: &'a raw::Override,
+      chapters: Vec<(u16, u16)>,
+      verses: Option<(u16, u16)>,
+      refs: Option<Vec<passages::Cited>>,
+   }
+   let mut overrides = Vec::new();
    let mut sections: BTreeMap<u16, Vec<(u16, u16)>> = BTreeMap::new();
 
    for item in &file.overrides {
@@ -2110,6 +2156,7 @@ fn check_writing(
          }
       }
 
+      let mut verse_bounds = None;
       if let Some(raw::Scalar(verses)) = &item.verses {
          match (parse_verses(verses), selected.as_slice()) {
             (Ok(verses), [(start, end)]) if start == end => {
@@ -2129,6 +2176,7 @@ fn check_writing(
                }
 
                taken.push(verses);
+               verse_bounds = Some(verses);
             }
             (Ok(_), _) => checker.error(
                at,
@@ -2137,8 +2185,6 @@ fn check_writing(
             (Err(message), _) => checker.error(at, message),
          }
       }
-
-      ranges.push(selected);
 
       let sets_something = item.writers.is_some()
          || item.writers_label.is_some()
@@ -2177,9 +2223,16 @@ fn check_writing(
          checker.check_when(written, "written", at, meta);
       }
 
-      if let Some(refers_to) = &item.refers_to {
-         checker.check_refers_to(refers_to, book_number, at, meta);
-      }
+      let refs = item
+         .refers_to
+         .as_ref()
+         .map(|items| checker.check_refers_to(items, book, at, meta));
+      overrides.push(CheckedOverride {
+         item,
+         chapters: selected,
+         verses: verse_bounds,
+         refs,
+      });
    }
 
    // Resolve the cascade chapter by chapter and check that each writer was alive when the
@@ -2188,23 +2241,23 @@ fn check_writing(
 
    for chapter in 1..=book.chapters {
       let covering = || {
-         file
-            .overrides
-            .iter()
-            .zip(&ranges)
-            .filter(move |(_, selected)| {
-               selected
-                  .iter()
-                  .any(|(start, end)| (*start..=*end).contains(&chapter))
-            })
-            .map(|(item, _)| item)
+         overrides.iter().filter(move |entry| {
+            entry
+               .chapters
+               .iter()
+               .any(|(start, end)| (*start..=*end).contains(&chapter))
+         })
       };
       let mut origin = Origin {
          writers: &file.writers,
          written: None,
       };
-      for item in covering().filter(|item| item.verses.is_none()) {
-         origin = refine(origin, item, src);
+      let mut chapter_refs = book_refs.as_slice();
+      for entry in covering().filter(|entry| entry.item.verses.is_none()) {
+         origin = refine(origin, entry.item, src);
+         if let Some(refs) = &entry.refs {
+            chapter_refs = refs;
+         }
       }
 
       check_alive(checker, src, origin, &mut reported);
@@ -2215,9 +2268,14 @@ fn check_writing(
             .insert((book_number, chapter), raw_bounds(Some(written)));
       }
 
-      for item in covering().filter(|item| item.verses.is_some()) {
-         check_alive(checker, src, refine(origin, item, src), &mut reported);
+      let mut section_refs = Vec::new();
+      for entry in covering().filter(|entry| entry.item.verses.is_some()) {
+         check_alive(checker, src, refine(origin, entry.item, src), &mut reported);
+         if let (Some(verses), Some(refs)) = (entry.verses, entry.refs.as_deref()) {
+            section_refs.push((verses, refs));
+         }
       }
+      passages::record_chapter_refs(checker, book_number, chapter, chapter_refs, section_refs);
    }
 }
 

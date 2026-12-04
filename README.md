@@ -78,7 +78,10 @@ npm run dev
 
 ## Timeline Data
 
-Hand-edited TOML for the upcoming Timeline page lives in `data/timeline/` (regions, places, groups, people, events, prophecies with their fulfilments, and one writing file per Bible book). Check it after every edit:
+Hand-edited data for the upcoming Timeline page lives in `data/timeline/`. It covers regions, places,
+groups, people, lineages, events, journeys, territories, prophecies with their fulfilments,
+and one writing file per Bible book. Entries are TOML. Detailed territory outlines live in
+`territories/shapes/` as GeoJSON files. Check the data after every edit:
 
 ```sh
 cargo timeline-check --strict

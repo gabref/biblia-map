@@ -1,6 +1,6 @@
 ---
 name: timeline-ingest
-description: Use when the user pastes Bible-timeline research notes to add to BibliaMap's data — dates of people, kings and reigns, events, when a Bible book or chapter was written or what period it refers to, prophecies and their fulfilments (also modern or future ones), places, empires, secular history — in Italian or English, often with citations like "it-1 p. 460", "Ger 25:1", "w15 1/1". Turns the notes into validated TOML entries under data/timeline/ without overwriting existing research.
+description: Use when the user pastes Bible-timeline research notes to add to BibliaMap's data — dates of people, kings and reigns, events, when a Bible book or chapter was written or what period it refers to, prophecies and their fulfilments (also modern or future ones), places, empires, secular history, lines of descent, journeys and territories — in Italian or English, often with citations like "it-1 p. 460", "Ger 25:1", "w15 1/1". Turns the notes into validated TOML entries under data/timeline/ without overwriting existing research.
 ---
 
 # Timeline ingest: research notes → `data/timeline/` TOML
@@ -19,7 +19,7 @@ disagree, the validator and that page win.
 1. **Read the notes twice and split them into assertions.** One assertion = one fact with its
    citation: "Josiah began to reign in 659 BCE (it-2 p. 118)". Keep a list; every assertion must
    end up either in a file or in the "not filed" part of your report.
-2. **Look up what exists.** For every person, place, group, event, prophecy, book or chapter
+2. **Look up what exists.** For every person, place, group, territory, lineage, journey, event, prophecy, book or chapter
    mentioned: `grep -rn "<name or id>" data/timeline/` (try the English *and* Italian name, and
    aliases). Most notes extend an existing entry. Creating a duplicate (`josiah-king`, when
    `josiah` exists) is the worst mistake you can make here.
@@ -40,6 +40,10 @@ disagree, the validator and that page win.
 | Something that happened, or a named stretch of time | `data/timeline/events/NN-<era>.toml` | a `[[events]]` block |
 | Secular history: an empire's rise or fall, a battle the Bible does not narrate | `data/timeline/events/world/*.toml` (the file's `[defaults]` has `scope = "world"`) | a `[[events]]` block |
 | A kingdom, empire, nation, tribe, dynasty, sect — and when it existed | `data/timeline/groups/groups.toml` | a `[[groups]]` block |
+| A named line of descent | `data/timeline/lineages/lineages.toml` | a `[[lineages]]` block |
+| A journey from stop to stop | `data/timeline/journeys/<person-or-theme>.toml` | a `[[journeys]]` block with ordered `[[journeys.legs]]` |
+| The land a group held during one period | `data/timeline/territories/<power>.toml` | a `[[territories]]` block |
+| A detailed border | `data/timeline/territories/shapes/<name>.geojson` | a polygon shape linked by the territory's `shape` |
 | A city, mountain, river, building | `data/timeline/places/places.toml` | a `[[places]]` block |
 | A land used as a lane | `data/timeline/regions/regions.toml` — **ask the owner first**; regions are the page's lanes and rarely change | a `[[regions]]` block |
 | A **prophecy** and how/when it was fulfilled — more than once, in modern times, or not yet | `data/timeline/prophecies/*.toml` | a `[[prophecies]]` block, one `[[prophecies.fulfilments]]` per fulfilment |
@@ -49,7 +53,7 @@ disagree, the validator and that page win.
 
 Never write under `docs/timeline/` (`demo-data.json` there is fake data for designers: do not read
 facts from it, do not copy it), and never create other files or folders under `data/timeline/`:
-anything that is not `.toml` in the seven known folders is a validation error.
+keep entries in the TOML folders above and GeoJSON borders directly in `territories/shapes/`.
 
 ## TOML: the rules that matter here
 
@@ -146,9 +150,54 @@ Rules that prevent the usual mistakes:
 Use `place` when the notes name a city or site, `region` when they only name a land.
 `place = "jerusalem"` alone is enough (its region is known). If the place is missing from
 `places/places.toml`, add it first: `id`, `name` (en/it), `region` (the most specific existing
-region that contains it), `kind` if not a city. Add `lat`/`lon` only if the notes give them or the
-owner asks; otherwise leave them out and list the place under "to check". If the location of an
-event is simply not known, write `region = []` (leaving it out is reported as a gap).
+region that contains it), `kind` if not a city. Use coordinates supplied in the notes. When a new
+place is used in a journey or a territory and its coordinates are missing, **ask the owner for
+`lat` and `lon`**. Never guess them. For other places, leave missing coordinates under "to check".
+If an event's location is unknown, write `region = []`.
+
+When the notes give a period of habitation, put it in `when`. For a place that came back, keep
+one span and put the later history in `notes`. Use `ended` for the event id or bilingual wording
+of how habitation ended. In `today`, give a bilingual `name`, a `state` (`inhabited`, `ruins`,
+`unknown`), or both. Use `importance` (`major`, `normal`, `minor`) for the map zoom level.
+
+## Descent
+
+Use a plain person id for a blood parent. For adoption, levirate or a legal heir, use a parent
+table such as `{ person = "joseph", kind = "legal" }`. Both forms can share a `parents` list.
+Use `ancestors` only when the intervening generations are missing as people in the data. Put
+the reference for the descent on that ancestor. For a named line, write a `lineages` entry
+with `from` (ancestor), `to` (descendant), and `through` in descent order where the way forks.
+
+## Passages
+
+Whole chapter → `refersTo` in the writing. Some verses mentioning the entry, or a person
+speaking → `passages` on the entry. Record the verses in one place. Each passage needs `refs`.
+Use `narrates` (default), `recalls` or `foretells` on people and events. Use `speaks` only on a
+person for their own words.
+
+## Journeys
+
+Write one leg per stretch between stops. Give `from` and `to` as place ids, and `by` as
+`land`, `sea`, `river` or `unknown`. Give `days` only when a source states the duration.
+Use `via` for places the text names as passed without stopping.
+
+Add a `route` only when the owner supplies the points or asks for a supposed way. Give the
+intermediate `[lon, lat]` points in travel order and put `sources` or `notes` on the route
+saying what the reconstruction rests on. Describe it as a possible route. The stops and
+named `via` places carry what the text actually says.
+
+## Territories
+
+Write one entry per group and span. Use `points` for a rough outline and a GeoJSON shape
+file for a detailed border. Use `within` on a division to name its outer territory or
+territories. Never invent a border from memory. For a traced border, use `confidence = "low"`
+and name the maps in `sources`. Where the border ran is a fact. Trace roughly from more than
+one source to avoid shipping a close copy of a published drawing.
+
+## Colour
+
+Set `color` on a group, region or journey only when the owner names a palette key, `c1` through
+`c12`. Otherwise leave it out.
 
 ## Confidence and sources
 
@@ -232,8 +281,9 @@ write it as `{ year = "753 BCE", chronology = "secular" }`.
   fits and creating one would be artificial. Something still future:
   `{ future = true, label = { en = "…", it = "…" } }` — only when the notes say it is unfulfilled.
 - Add `mode = "narrates"` / `"recalls"` / `"foretells"` when the notes make it clear.
-- A fact about a few verses: `refs = "Ps 78:12-53"` on the `refersTo` item, or, when writer, date
-  or place differ for those verses, a section (`chapters = 72` + `verses = 20`).
+- To locate a chapter's curve more precisely, put `refs` on its `refersTo` item. For a passing
+  mention use [Passages](#passages). When the writer, date or place differs for those verses,
+  use a section (`chapters = 72` + `verses = 20`).
 
 ## Prophecies and fulfilments
 
@@ -438,6 +488,39 @@ filed, listed in the report. Had the notes added "adempimento maggiore nel 1914"
 prophecy, that would be one more block with `kind = "major"`, `when = "1914 CE"` and
 `extends = "<the earlier fulfilment>"`.
 
+### 6. A journey with two legs
+
+The notes date Paul's first journey to c. 47–48 CE and give Acts 13:1–14:28 for the account.
+For the opening legs they name the travellers and give Antioch → Seleucia by land, then
+Seleucia → Salamis by sea (Acts 13:4-5). Look up the people and places first. If a new stop
+lacks coordinates, ask the owner for them.
+
+```toml
+# journeys/paul.toml
+[[journeys]]
+id = "paul-first-journey"
+title = { en = "Paul's first missionary journey", it = "Primo viaggio missionario di Paolo" }
+people = ["paul", "barnabas"]
+when = "c. 47-48 CE"
+refs = ["Acts 13:1-14:28"]
+
+[[journeys.legs]]
+from = "antioch-syria"
+to = "seleucia"
+by = "land"
+refs = "Acts 13:4"
+
+[[journeys.legs]]
+from = "seleucia"
+to = "salamis"
+by = "sea"
+refs = "Acts 13:4-5"
+people = ["paul", "barnabas", "john-mark"]
+```
+
+Seleucia is the end of one leg and the start of the next. The second leg names the company
+on that stretch. Without a stated duration or a proposed route, leave `days` and `route` out.
+
 ## Validate
 
 ```sh
@@ -445,8 +528,10 @@ cargo timeline-check --strict        # must end with "0 errors, 0 warnings"
 cargo test -p bibliamap-timeline     # the same check as CI
 ```
 
-Messages are `file:line: what`. The line is the entry's `id` (or the override's `chapters`), so
-the problem is somewhere in that entry; for a syntax error it is the exact line. Frequent ones:
+Messages show `file:line` when a line is available, otherwise just the path. For an entry
+check, start at the reported `id` (`book` for a writing, `chapters` for an override) and look
+within that record for the field named in the message. For TOML syntax errors, the line
+comes from the parser.
 
 | Message | Fix |
 | --- | --- |

@@ -1,9 +1,11 @@
 # Timeline data model: additions for the new views
 
-Status: **approved by the owner on 2026-12-04, nothing implemented yet.** The points in
-[§13](#13-decisions-for-the-owner) are still open and are settled as each step is built. Written
-2026-12-04 after design rounds 5 and 6 of the Timeline canvas. It extends [`data-model.md`](data-model.md); everything not
-mentioned here stays as it is.
+Status: **schema and validation implemented** (plan
+[`docs/superpowers/plans/2026-12-04-timeline-data-model-additions.md`](../superpowers/plans/2026-12-04-timeline-data-model-additions.md)).
+The compile step, research contract and real data are still to do.
+
+Approved by the owner on 2026-12-04 after design rounds 5 and 6 of the Timeline canvas.
+This spec extends [`data-model.md`](data-model.md).
 
 The canvas shows all of this with fake data. This document says what the real data under
 `data/timeline/` must be able to hold so the views can be built.
@@ -110,7 +112,7 @@ several.
 
 ## 4. Descent: blood, legal, and skipped generations
 
-Proposed in round 4 and still waiting for approval; repeated here so everything is in one place.
+The owner approved the round 4 descent proposal. Its schema and validation are implemented.
 
 **Parents with a kind.** `parents` keeps accepting plain ids (blood). An item may also be a
 table:
@@ -249,7 +251,7 @@ refs = "Acts 13:4"
 from = "seleucia"
 to = "salamis"
 by = "sea"
-refs = "Acts 13:4, 5"
+refs = "Acts 13:4-5"
 days = 2
 people = ["paul", "barnabas", "john-mark"]
 notes = "…"
@@ -280,9 +282,8 @@ line through the points and marks it as supposed; without `route` it draws a str
 and `via` places are only shown as named points. Add or move points freely: nothing else refers
 to them.
 
-Distance is **computed** from the coordinates (along the `route` when there is one, else the
-straight line; shown as "about … km"), never typed. Where a person was during a journey no longer needs `role = "travelled"` periods: the
-compile step derives them from the legs.
+The future compile step will compute distance along the path described above so the map can
+show “about … km”. It will also derive travellers' `role = "travelled"` periods from the legs.
 
 ## 8. Colours and categories
 
@@ -330,7 +331,7 @@ article with empty `about`.
 **Folders:** `territories/` (with `shapes/`), `journeys/`, `lineages/` become valid under
 `data/timeline/`; `research/` lives beside it.
 
-**Compiled output gains:** passages per person and event; articles per entry; territories with
+**Planned compiled output:** passages per person and event; articles per entry; territories with
 simplified rings and their divisions; places with existence span and zoom level; journeys with
 distances and supposed routes; parents with kind, ancestors, lineages as id lists.
 
@@ -373,7 +374,8 @@ Each step is useful alone and ends with `cargo timeline-check` clean.
 
 ## 13. Decisions for the owner
 
-1. **Approve or change §4** (descent), open since round 4.
+1. **Descent (§4)** is approved. The schema and validator support parent kinds, skipped
+   generations and named lineages.
 2. **`passages` vs `refersTo`** (§2): is the rule "whole chapter → `refersTo`, some verses →
    `passages`" clear enough to edit by?
 3. **Research format** (§3): where articles live and how the body is written is undecided; only

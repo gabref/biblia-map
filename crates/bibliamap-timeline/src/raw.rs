@@ -236,7 +236,7 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for StrOr<T> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Confidence {
-   /// Stated in Scripture or in a JW reference work, and checked there.
+   /// Directly stated in a permitted source opened and checked this session.
    High,
    /// Derived from stated data (e.g. counting regnal years) or the usual JW reading.
    Medium,

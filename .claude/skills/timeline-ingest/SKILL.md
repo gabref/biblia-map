@@ -17,6 +17,9 @@ disagree, the validator and that page win.
 Follow the [research rules](../../../docs/timeline/research-rules.md) for evidence, confidence
 and human review. Keep new entries pending. An agent never writes `review = "checked"` or
 signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry checked.
+Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
+the parent prophecy, whose review fields take precedence over the file defaults. If the new
+entry would inherit `checked`, leave it unwritten and report the conflict to the owner.
 
 ## Procedure
 
@@ -229,7 +232,7 @@ Choose `confidence` from what the notes show, not from how sure the statement so
 
 | Level | When |
 | --- | --- |
-| `high` | You read the verse or publication at the cited locator and saw this fact stated there. Requires `sources`. |
+| `high` | You opened a permitted source this session and saw it state the fact directly at the cited locator. This includes historical sources such as gazetteer records. Requires `sources`. |
 | `medium` | Derived from cited data by counting (regnal years, ages), or the notes call it the usual understanding. |
 | `low` | The notes hedge ("forse", "probabilmente", "secondo alcuni", "?"), give an estimate, or one view among several. |
 | `unverified` | No citation at all, or the owner says it is from memory. |

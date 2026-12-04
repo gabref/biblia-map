@@ -258,7 +258,7 @@ refersTo items, writer and writing-place tables, and dates written in table form
 
 | Level | Use it when |
 | --- | --- |
-| `high` | Stated in Scripture or a JW reference work, and you checked it there. |
+| `high` | You opened a permitted source this session and saw it state the fact directly. The source may be Scripture, a publication of Jehovah's Witnesses, or a historical source such as a gazetteer record. Requires `sources`. |
 | `medium` | Derived from stated data (counting regnal years, "died at 110") or the usual JW reading. |
 | `low` | An estimate, one of several views, or a placeholder window. |
 | `unverified` | Typed from memory, not yet checked. |
@@ -1012,6 +1012,8 @@ chapter.
 | `composed` | ✓ | | span or window | The period over which the book's parts originated. |
 | `refersTo` | ✓ | ✓ | list | What the text is about. See below. |
 | `confidence`, `sources`, `notes` | ✓ | ✓ | | |
+| `review` | ✓ | ✓ | `"pending"` \| `"checked"` | Falls back to the file's `[defaults]`. |
+| `reviewedBy` | ✓ | ✓ | text | Name of the reviewer who checked the entry. Falls back to the file's `[defaults]`. |
 | `[defaults]` | ✓ | | | File-wide fallback for overrides. |
 
 ### Semantics

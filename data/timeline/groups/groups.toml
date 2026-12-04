@@ -56,3 +56,57 @@ when = { from = "539 BCE" }
 region = "persia"
 refs = ["Dan 5:28", "Dan 8:20"]
 notes = "End left open until checked (fall to Greece under Alexander)."
+
+# Added by research batch world-01 (world powers). See docs/timeline/research-log/world-01.md.
+
+[[groups]]
+id = "kingdom-of-egypt"
+name = { en = "Egypt (pharaohs)", it = "Egitto (faraoni)" }
+kind = "kingdom"
+scope = "world"
+importance = "major"
+region = "egypt"
+refs = ["1 Ki 14:25", "2 Ki 23:29", "Jer 44:30"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
+notes = "No dates: Egypt is older than the timeline's start and the Insight article places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
+
+[[groups]]
+id = "assyrian-empire"
+name = { en = "Assyrian Empire", it = "Impero assiro" }
+kind = "empire"
+scope = "world"
+importance = "major"
+region = "assyria"
+place = "nineveh"
+refs = ["2 Ki 15:19", "2 Ki 17:6", "Isa 36:1", "Nah 3:18-19"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }]
+notes = "Start and end left open. It ends with the fall of Nineveh, which the JW chronology puts in 632 BCE and secular history in 612 BCE (event fall-of-nineveh); the secular reign dates of its late kings (Ashurbanipal to 631) would fall outside a 632 end, so no end is written until the owner chooses. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
+
+[[groups]]
+id = "greek-empire"
+name = { en = "Greek (Macedonian) Empire", it = "Impero greco (macedone)" }
+kind = "empire"
+scope = "world"
+importance = "major"
+when = "336-301 BCE"
+region = "greece"
+refs = ["Dan 8:5-8", "Dan 8:20-22", "Dan 11:3-4"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }, { cite = "Livius, The battle of Ipsus", url = "https://www.livius.org/articles/battle/ipsus/" }]
+notes = "From Alexander's accession (336 BCE, Livius) to the settlement after Ipsus (301 BCE: Livius; the Insight article says four generals had separate sections by 301). 'Fifth world power' in the Insight article. The two end dates are my choice of bounds for the single-ruler empire; the kingdoms that followed (Ptolemaic Egypt, Seleucid empire, Macedonia, Thrace/Asia Minor) are not written as groups in this batch."
+
+[[groups]]
+id = "roman-empire"
+name = { en = "Roman Empire", it = "Impero romano" }
+kind = "empire"
+scope = "world"
+importance = "major"
+when = { from = "27 BCE" }
+region = "italy"
+place = "rome"
+refs = ["Luke 2:1", "Luke 3:1", "Acts 25:11"]
+confidence = "medium"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End left open (Rome fell in 476 CE per the same article; far beyond the Bible's time)."

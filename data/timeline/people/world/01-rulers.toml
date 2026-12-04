@@ -1,0 +1,495 @@
+# World powers: the foreign rulers that the Bible names or clearly involves.
+# Research batch world-01 (see docs/timeline/research-log/world-01.md). `scope = "world"` is the default of
+# the file.
+#
+# How the dates were chosen. JW publications date few of these reigns in absolute years (Insight gives the
+# Bible-linked events: 993 Shishak, 740 Samaria, 732 Sennacherib, 632 Nineveh, 625 Carchemish, 581 Evil-merodach,
+# 556-539 Nabonidus, 522 and 486 for the Persian kings, 475 for Artaxerxes). Where Insight dates a reign, that
+# date is the drawn one and the secular date is an `alternative`. Where it does not, the reign takes the
+# secular dates of a historical source (Livius.org king lists) and the date is marked `chronology = "secular"`.
+# That leaves a visible gap between the JW event years and the secular reigns of the Assyrian and Egyptian
+# kings (about 18 to 20 years); it is stated again in each note and in the research log.
+#
+# Already in other files and NOT repeated here: nebuchadnezzar (04-divided-kingdom.toml), cyrus
+# (05-exile-and-return.toml), augustus, tiberius, claudius (06-first-century.toml).
+
+[defaults]
+scope = "world"
+confidence = "high"
+
+# ---------------------------------------------------------------- Egypt
+
+[[people]]
+id = "shishak"
+name = { en = "Shishak", it = "Sisac" }
+aliases = ["Sheshonq I", "Sheshonk"]
+sex = "male"
+roles = ["ruler"]
+region = "egypt"
+refs = ["1 Ki 11:40", "1 Ki 14:25-26", "2 Chr 12:2-9"]
+sources = [{ cite = "it-2 “Shishak”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004069" }, "1 Ki 14:25"]
+notes = "Insight: Egyptian king known as Sheshonk (I), founder of the Libyan dynasty, about 21 years of rule; he invaded Judah in Rehoboam's 5th year (993 BCE in the JW chronology). The reign below is the secular one (22nd Dynasty king list, Livius). It starts about 50 years after the JW date of his invasion: see event shishak-invades-judah."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "945 BCE", to = "924 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+label = { en = "Pharaoh (22nd Dynasty)", it = "Faraone (22ª dinastia)" }
+sources = [{ cite = "Livius, 22nd Dynasty (Tanis)", url = "https://www.livius.org/articles/dynasty/22-dynasty-tanis/" }]
+notes = "Livius king list: Sheshonq I ruled 945-924 BCE."
+
+[[people]]
+id = "so-king-of-egypt"
+name = { en = "So", it = "So" }
+sex = "male"
+roles = ["ruler"]
+region = "egypt"
+refs = ["2 Ki 17:3-4"]
+sources = [{ cite = "it-2 “So”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004172" }, "2 Ki 17:4"]
+notes = "Insight: king of Egypt in the time of Hoshea of Israel; his identification with a ruler known from secular records (Osorkon IV, Shabaka) is very uncertain. So only a window is drawn."
+
+[[people.periods]]
+region = "egypt"
+when = "between 758 and 740 BCE"
+role = "reigned"
+of = "kingdom-of-egypt"
+label = { en = "King of Egypt in Hoshea's time", it = "Re d’Egitto ai tempi di Osea" }
+confidence = "medium"
+sources = ["2 Ki 17:4", { cite = "it-2 “Shalmaneser” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003936" }]
+notes = "Derived: Hoshea reigned c. 758-740 BCE in it-2 “Shalmaneser”, and 2 Ki 17:4 says he sent messengers to So. The window is Hoshea's reign, not So's."
+
+[[people]]
+id = "tirhakah"
+name = { en = "Tirhakah", it = "Tirhaca" }
+aliases = ["Taharqa", "Taharqo", "Tiraca"]
+sex = "male"
+roles = ["ruler"]
+region = "egypt"
+refs = ["2 Ki 19:9", "Isa 37:9"]
+sources = [{ cite = "it-2 “Tirhakah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004422" }, "2 Ki 19:9"]
+notes = "Insight: usually identified with Pharaoh Taharqa, 'the Ethiopian king of Egypt'; the article says the dates historians give for Taharqa do not fit Bible chronology (it puts him in Hezekiah's time, 732 BCE in the JW chronology). The reign below is the secular one."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "c. 690 BCE", to = "664 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+label = { en = "Pharaoh (25th Dynasty, Nubian)", it = "Faraone (25ª dinastia, nubiano)" }
+sources = [{ cite = "Livius, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }]
+notes = "Livius: Taharqo c. 690-664 BCE."
+
+[[people]]
+id = "necho"
+name = { en = "Necho", it = "Neco" }
+aliases = ["Necho II", "Nechoh", "Pharaoh Necho"]
+sex = "male"
+roles = ["ruler"]
+region = "egypt"
+refs = ["2 Ki 23:29-35", "2 Chr 35:20-36:4", "Jer 46:2"]
+sources = [{ cite = "it-2 “Necho(h)”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003203" }, "2 Ki 23:29", "Jer 46:2"]
+notes = "Insight: pharaoh at Josiah's death at Megiddo (Josiah's 31-year reign 659-629 BCE) and defeated at Carchemish in 625 BCE by Nebuchadnezzar. The reign below is the secular one; both dates from the Bible (629, 625) fall about 19 and 15 years before it starts."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "610 BCE", to = "595 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+label = { en = "Pharaoh (26th Dynasty)", it = "Faraone (26ª dinastia)" }
+sources = [{ cite = "Livius, 26th Dynasty (Saites)", url = "https://www.livius.org/articles/dynasty/26th-dynasty-saites" }]
+notes = "Livius: Necho II (Wehemibra) 610-595 BCE."
+
+[[people]]
+id = "hophra"
+name = { en = "Hophra", it = "Hofra" }
+aliases = ["Apries", "Wahibre", "Pharaoh Hophra"]
+sex = "male"
+roles = ["ruler"]
+region = "egypt"
+refs = ["Jer 44:30"]
+sources = [{ cite = "it-1 “Hophra”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002070" }, "Jer 44:30"]
+notes = "Insight: Hophra is Apries of Herodotus; believed to have reigned 19 years (Herodotus says 25); Jehovah's word through Jeremiah (Jer 44:30) came after the Jews fled to Egypt in 607 BCE. The reign below is the secular one (22 years in Livius, against 19 in Insight)."
+
+[[people.periods]]
+region = "egypt"
+when = { from = "589 BCE", to = "567 BCE", chronology = "secular" }
+role = "reigned"
+of = "kingdom-of-egypt"
+label = { en = "Pharaoh (26th Dynasty)", it = "Faraone (26ª dinastia)" }
+sources = [{ cite = "Livius, 26th Dynasty (Saites)", url = "https://www.livius.org/articles/dynasty/26th-dynasty-saites" }]
+notes = "Livius: Apries (Ha'a'ibra Wahibra) 589-567 BCE."
+
+# ---------------------------------------------------------------- Assyria
+
+[[people]]
+id = "tiglath-pileser"
+name = { en = "Tiglath-pileser III", it = "Tiglat-Pileser" }
+aliases = ["Pul", "Tilgath-pilneser", "Tilgat-Pilneser"]
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["2 Ki 15:19-20", "2 Ki 15:29", "2 Ki 16:7-10", "1 Chr 5:6", "1 Chr 5:26"]
+sources = [{ cite = "it-2 “Tiglath-pileser (III)”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004402" }, { cite = "it-2 “Pul” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003579" }, "2 Ki 15:29"]
+notes = "Pul (2 Ki 15:19) and Tiglath-pileser III are the same king (it-2 “Pul”: most scholars; “Perhaps 'Pul' was his personal name”). Insight says Assyrian records give him 18 years and that the Bible may point to a longer reign. Italian form from the verse 2 Re 15:29 (Tiglàt-Pilèser). The reign below is the secular one; it starts about 40 years after the dates the JW chronology gives Menahem (c. 790-781 BCE), the king who paid him tribute (2 Ki 15:19)."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "744 BCE", to = "727 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }]
+notes = "Livius: r. 744-727."
+
+[[people]]
+id = "shalmaneser"
+name = { en = "Shalmaneser V", it = "Salmaneser" }
+aliases = ["Shalmaneser", "Salmanèser"]
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["2 Ki 17:3-6", "2 Ki 18:9-11"]
+sources = [{ cite = "it-2 “Shalmaneser” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003936" }, "2 Ki 17:3"]
+notes = "Insight: successor of Tiglath-pileser III; made Hoshea a vassal, then laid siege to Samaria for three years; the fall of Samaria (740 BCE in the JW chronology) is dated in the Insight article, but the Bible does not name the king who took the city (Sargon claims it). Only the secular reign is drawn: it starts and ends 14 to 18 years after 740."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "726 BCE", to = "722 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }]
+notes = "Livius: r. 726-722."
+
+[[people]]
+id = "sargon"
+name = { en = "Sargon II", it = "Sargon" }
+aliases = ["Sargon"]
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["Isa 20:1"]
+sources = [{ cite = "it-2 “Sargon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003842" }, "Isa 20:1"]
+notes = "Insight: successor of Shalmaneser V; named once in the Bible (Isa 20:1); historians credit him 17 years, which Insight doubts (Sennacherib's invasion in Hezekiah's 14th year, 732 BCE, comes only 8 years after the fall of Samaria in 740 BCE in the JW chronology)."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "721 BCE", to = "705 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }]
+notes = "Livius: r. 721-705."
+
+[[people]]
+id = "sennacherib"
+name = { en = "Sennacherib", it = "Sennacherib" }
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["2 Ki 18:13-19:37", "2 Chr 32:1-22", "Isa 36:1-37:38"]
+sources = [{ cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }, "2 Ki 18:13", "2 Ki 19:37"]
+notes = "Son of Sargon II. Insight dates his campaign against Judah to Hezekiah's 14th year, 732 BCE (see event sennacherib-invades-judah), and says his death is considered to have come some 20 years after it. The reign below is the secular one (704-681): its start is 28 years after the JW date of the invasion."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "704 BCE", to = "681 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+place = "nineveh"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }]
+notes = "Livius: r. 704-681."
+
+[[people]]
+id = "esar-haddon"
+name = { en = "Esar-haddon", it = "Esar-Addon" }
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["2 Ki 19:37", "Ezra 4:2", "Isa 37:38"]
+parents = ["sennacherib"]
+sources = [{ cite = "it-1 “Esar-haddon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001416" }, "2 Ki 19:37"]
+notes = "2 Ki 19:37 / Isa 37:38: his sons killed Sennacherib and he became king in his place. Insight: his reign is considered to have lasted 12 years; he conquered Egypt (Memphis) and rebuilt Babylon."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "680 BCE", to = "669 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }]
+notes = "Livius: r. 680-669 (the 12 years Insight mentions)."
+
+[[people]]
+id = "asenappar"
+name = { en = "Asenappar (Ashurbanipal)", it = "Asnappar (Assurbanipal)" }
+aliases = ["Ashurbanipal", "Asnappar"]
+sex = "male"
+roles = ["ruler"]
+region = "assyria"
+refs = ["Ezra 4:10"]
+parents = ["esar-haddon"]
+sources = [{ cite = "it-1 “Asenappar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000404" }, "Ezra 4:10"]
+notes = "Ezra 4:10 names Asenappar; Insight says this is a clipped form of the Assyrian king Ashurbanipal, son of Esar-haddon. The Italian name is from Esdra 4:10 (Asnappàr); the form Assurbanipal was not read on a page and is only my spelling of the king's name: check it. Insight: under him Assyria reached its greatest heights; he sacked Thebes."
+
+[[people.periods]]
+region = "assyria"
+when = { from = "668 BCE", to = "631 BCE", chronology = "secular" }
+role = "reigned"
+of = "assyrian-empire"
+place = "nineveh"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }, { cite = "Livius, Aššurbanipal", url = "https://www.livius.org/articles/person/assurbanipal/" }]
+notes = "Livius, Assyria page: r. 668-631. The Aššurbanipal page says 669/668-631, 'or perhaps 627' (the end is disputed)."
+
+# ---------------------------------------------------------------- Babylon
+
+[[people]]
+id = "berodach-baladan"
+name = { en = "Merodach-baladan", it = "Merodac-Baladan" }
+aliases = ["Berodach-baladan", "Berodac-Baladan"]
+sex = "male"
+roles = ["ruler"]
+region = "babylonia"
+refs = ["2 Ki 20:12-19", "Isa 39:1-8"]
+sources = [{ cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }, "Isa 39:1", "2 Ki 20:12"]
+notes = "Id taken from the checklist (Berodach-baladan, 2 Ki 20:12); Isa 39:1 reads Merodach-baladan. Insight: Chaldean ruler (Marduk-apla-iddina) who held Babylon about 12 years and sent his embassy to Hezekiah in the 14th year of Hezekiah (732 BCE) or shortly after; a second reign of nine months followed. No `of` is written: the group babylonian-empire starts in the 7th century, long after him."
+
+[[people.periods]]
+place = "babylon"
+when = "c. 732 BCE"
+role = "reigned"
+label = { en = "King of Babylon when he sent envoys to Hezekiah", it = "Re di Babilonia quando mandò messaggeri a Ezechia" }
+confidence = "medium"
+sources = [{ cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }]
+notes = "Only the moment the Bible shows him is drawn (14th year of Hezekiah = 732 BCE or shortly after, per Insight). The reign (about 12 years) has no absolute dates in Insight."
+
+[[people]]
+id = "evil-merodach"
+name = { en = "Evil-merodach", it = "Evil-Merodac" }
+aliases = ["Awil-Marduk", "Amel-Marduk"]
+sex = "male"
+roles = ["ruler"]
+region = "babylonia"
+refs = ["2 Ki 25:27-30", "Jer 52:31-34"]
+parents = ["nebuchadnezzar"]
+sources = [{ cite = "it-1 “Evil-merodach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001453" }, "2 Ki 25:27"]
+notes = "Insight: succeeded Nebuchadnezzar in 581 BCE and in the year he became king released Jehoiachin (37th year of the exile). Berossus gives him a reign of two years (Josephus says 18, rejected as unreliable by Insight); he was replaced by Neriglissar."
+
+[[people.periods]]
+place = "babylon"
+when = { from = { year = "581 BCE", alternatives = [{ year = "562 BCE", chronology = "secular", confidence = "medium", sources = [{ cite = "Livius, Nebuchadnezzar II", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }], notes = "Derived: Livius says Nebuchadnezzar II reigned 605-562 and does not give Amel-Marduk's years; his successor started in 562." }] }, to = { year = "c. 579 BCE", confidence = "low", alternatives = [{ year = "c. 559 BCE", chronology = "secular", confidence = "low", sources = [{ cite = "Livius, Babylonian Empire", url = "https://www.livius.org/articles/place/babylonian-empire/" }], notes = "Derived: Livius gives Neriglissar 559-556, so Amel-Marduk ended about then; the page gives no end for Amel-Marduk himself." }] } }
+role = "reigned"
+of = "babylonian-empire"
+sources = [{ cite = "it-1 “Evil-merodach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001453" }]
+notes = "Start 581 BCE: Insight. End c. 579 BCE is derived from Berossus's two years (581 + 2) and is low."
+
+[[people]]
+id = "nabonidus"
+name = { en = "Nabonidus", it = "Nabonedo" }
+sex = "male"
+roles = ["ruler"]
+region = "babylonia"
+refs = ["Dan 5:16"]
+sources = [{ cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }, { cite = "Livius, Nabonidus", url = "https://www.livius.org/articles/person/nabonidus/" }]
+notes = "Not named in the Bible. Insight: his rulership is apparently indicated by Daniel 5:7, 16, 29, where Belshazzar offers to make Daniel 'third ruler', implying Nabonidus first. Last king of Babylon; Cyrus took the city in 539 BCE. The Italian form Nabonedo is the title of the Italian Insight article (wol.jw.org/it, same article number)."
+
+[[people.periods]]
+place = "babylon"
+when = "556-539 BCE"
+role = "reigned"
+of = "babylonian-empire"
+sources = [{ cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }, { cite = "Livius, Nabonidus", url = "https://www.livius.org/articles/person/nabonidus/" }]
+notes = "Insight: about 17 years (556-539 BCE) on the basis of cuneiform texts. Livius: ruled 556-539. No disagreement."
+
+[[people]]
+id = "belshazzar"
+name = { en = "Belshazzar", it = "Baldassarre" }
+sex = "male"
+roles = ["ruler"]
+region = "babylonia"
+died = "539 BCE"
+refs = ["Dan 5:1-30", "Dan 7:1", "Dan 8:1"]
+parents = ["nabonidus"]
+sources = [{ cite = "it-1 “Belshazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000628" }, "Dan 5:30"]
+notes = "Insight: firstborn son and coregent of Nabonidus in the last years of the Babylonian Empire; killed the night Babylon fell, 5 October 539 BCE. Livius calls him only the possible leader of the coup that brought Nabonidus to the throne and does not call him king. His start as coregent is open: the Insight article ties it to Nabonidus's 3rd year (Tema) but the year is not drawn."
+
+[[people.periods]]
+place = "babylon"
+when = { to = "539 BCE" }
+role = "reigned"
+of = "babylonian-empire"
+label = { en = "Coregent with Nabonidus", it = "Coreggente con Nabonedo" }
+sources = [{ cite = "it-1 “Belshazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000628" }, "Dan 5:1"]
+notes = "End from Dan 5:30 and Insight; start unknown."
+
+# ---------------------------------------------------------------- Medo-Persia
+
+[[people]]
+id = "darius-mede-king-over"
+name = { en = "Darius the Mede", it = "Dario il medo" }
+sex = "male"
+roles = ["ruler"]
+region = "babylonia"
+born = { year = "c. 601 BCE", confidence = "medium", sources = ["Dan 5:31"], notes = "Derived: about 62 years old (Dan 5:31) when Babylon fell in 539 BCE; 539 + 62 = 601." }
+refs = ["Dan 5:31", "Dan 6:1-28", "Dan 9:1"]
+sources = [{ cite = "it-1 “Darius” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, "Dan 5:31", "Dan 9:1"]
+notes = "Insight: no inscription or secular historian before Josephus mentions him; successor to Belshazzar's kingdom at the fall of Babylon; 'son of Ahasuerus of the seed of the Medes' (Dan 9:1). Insight does not identify him with a person of secular history, so no secular alternative exists. The Italian form is from Daniele 5:31."
+
+[[people.periods]]
+place = "babylon"
+when = { from = "539 BCE" }
+role = "reigned"
+of = "medo-persian-empire"
+label = { en = "King over the kingdom of the Chaldeans", it = "Re sul regno dei caldei" }
+confidence = "medium"
+sources = ["Dan 5:30-31", "Dan 9:1"]
+notes = "Start: Dan 5:30-31 puts his taking the kingdom right after Babylon's fall (539 BCE). End not given in the sources opened."
+
+[[people]]
+id = "cambyses-ii"
+name = { en = "Cambyses II", it = "Cambise II" }
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Ezra 4:6"]
+parents = ["cyrus"]
+sources = [{ cite = "it-1 “Ahasuerus” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "Not named in the Bible. Insight: evidently the 'Ahasuerus' of Ezra 4:6 (an identification, not a statement of the verse); conquered Egypt (525 BCE); his reign ended in 522 BCE. The Italian name is the title of the Italian Insight article “Cambise II”."
+
+[[people.periods]]
+region = "persia"
+when = { from = { year = "529 BCE", alternatives = [{ year = "530 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: 'before 31 August 530 - after 18 April 522'. it-1 “Darius” also says he became King of Babylon on 1 Nisan 530 as coregent of Cyrus." }] }, to = "522 BCE" }
+role = "reigned"
+of = "medo-persian-empire"
+sources = [{ cite = "it-1 “Ahasuerus” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "Insight: reigned from 529 to 522 BCE; the end in 522 is also in the Persia article and in Livius."
+
+[[people]]
+id = "darius-king-of-persia"
+name = { en = "Darius I", it = "Dario" }
+aliases = ["Darius the Great", "Darius Hystaspis"]
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Ezra 4:5", "Ezra 4:24", "Ezra 5:5-6:15", "Hag 1:1", "Zech 1:1"]
+sources = [{ cite = "it-1 “Darius” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }, "Ezra 6:15"]
+notes = "Id from the checklist. Insight: lifted the ban on the temple work in 520 BCE (second year, Ezra 4:24); the temple was finished in his sixth year (Ezra 6:15, 515 BCE); he died in 486 BCE. Livius: 29 September 522 - after 17 November 486. The Italian name is from Esdra 4:24 / 6:15."
+
+[[people.periods]]
+region = "persia"
+when = "522-486 BCE"
+role = "reigned"
+of = "medo-persian-empire"
+sources = [{ cite = "it-1 “Darius” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "Both sources agree (Insight: Cambyses' rule ended in 522 and the following 7 months also in 522; death in 486)."
+
+[[people]]
+id = "ahasuerus-king-of-persia"
+name = { en = "Ahasuerus (Xerxes I)", it = "Assuero" }
+aliases = ["Xerxes", "Xerxes I", "Serse"]
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Esth 1:1-10:3", "Dan 11:2"]
+parents = ["darius-king-of-persia"]
+sources = [{ cite = "it-1 “Ahasuerus” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, "Esth 1:1"]
+notes = "Id from the checklist (the Ahasuerus of Esther). Insight: believed to be Xerxes I, son of Darius the Great, and the 'fourth king' of Dan 11:2; he invaded Greece in 480 BCE. The Italian alias Serse was not read on a page. JW chronology: coregent with his father from 496 BCE (accession year), alone from 486, died 475; secular: 486-465."
+
+[[people.periods]]
+place = "shushan"
+when = { from = { year = "496 BCE", alternatives = [{ year = "486 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: 'before 1 December 486 - between 4 and 8 August 465'. Reference works count from his father's death (it-2 “Persia”)." }] }, to = { year = "475 BCE", alternatives = [{ year = "465 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: between 4 and 8 August 465; also the date given by reference works." }] } }
+role = "reigned"
+of = "medo-persian-empire"
+sources = [{ cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "it-1 “Ahasuerus” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }]
+notes = "Insight: accession year 496 BCE (coregency), first regnal year 495, 21st and last year 475; 10 years with Darius and 11 alone."
+
+[[people]]
+id = "artaxerxes-king-persia-sent"
+name = { en = "Artaxerxes I Longimanus", it = "Artaserse" }
+aliases = ["Artaxerxes", "Artaxerxes Longimanus"]
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Ezra 7:1-28", "Neh 2:1-8", "Neh 13:6"]
+parents = ["ahasuerus-king-of-persia"]
+sources = [{ cite = "it-1 “Artaxerxes” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, "Neh 2:1"]
+notes = "Id from the checklist. The king who sent Ezra (7th year, 468 BCE in the JW chronology) and Nehemiah (20th year, 455; 32nd year, 443). JW chronology: accession 475 BCE; most reference works: 465 BCE. This is the disagreement the owner asked to be recorded."
+
+[[people.periods]]
+place = "shushan"
+when = { from = { year = "475 BCE", alternatives = [{ year = "465 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: Artaxerxes I Makrocheir, 'between 4 and 8 August 465 - after 24 December 424'. it-1 “Artaxerxes” says most reference works give 465." }] }, to = "424 BCE" }
+role = "reigned"
+of = "medo-persian-empire"
+sources = [{ cite = "it-1 “Artaxerxes” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "Start: it-1 “Artaxerxes” (475). End: it-2 “Persia” says a document puts his 51st year in 424 BCE, so 424 is his last year (the source says year 51, not his death). Livius agrees that he was still king after 24 December 424."
+
+# ---------------------------------------------------------------- Greece
+
+[[people]]
+id = "alexander-the-great"
+name = { en = "Alexander the Great", it = "Alessandro Magno" }
+sex = "male"
+roles = ["ruler"]
+region = "greece"
+born = "356 BCE"
+died = "323 BCE"
+importance = "major"
+refs = ["Dan 8:5-8", "Dan 8:21", "Dan 11:3-4"]
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
+notes = "Not named in the Bible; Insight reads the 'king of Greece' with the 'great horn' (Dan 8:21) as him and the mighty king of Dan 11:3-4. Born at Pella in 356 BCE, died in 323 BCE aged 32 (Insight); Livius: died 11 June 323. The Italian name is the title of the Italian Insight article “Alessandro Magno”."
+
+[[people.periods]]
+region = "greece"
+when = { from = { year = "336 BCE", chronology = "secular" }, to = "323 BCE" }
+role = "reigned"
+of = "greek-empire"
+sources = [{ cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
+notes = "Livius: succeeded Philip after his murder in 336, r. 336-323. Insight gives no accession year (only: two years after he came to the throne he set out to conquer)."
+
+# ---------------------------------------------------------------- Rome (emperors not yet in 06-first-century.toml)
+
+[[people]]
+id = "nero"
+name = { en = "Nero", it = "Nerone" }
+aliases = ["Caesar"]
+sex = "male"
+roles = ["ruler"]
+region = "italy"
+refs = ["Acts 25:11-12", "Acts 25:21"]
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "Not named in the Bible: the Insight article “Rome” says Paul appealed to Nero (54-68 CE) in Acts 25:11-12, 21."
+
+[[people.periods]]
+place = "rome"
+when = "54-68 CE"
+role = "reigned"
+of = "roman-empire"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+
+[[people]]
+id = "vespasian"
+name = { en = "Vespasian", it = "Vespasiano" }
+sex = "male"
+roles = ["ruler"]
+region = "italy"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "Not named in the Bible. it-2 “Rome”: emperor 69-79 CE, during whose reign Jerusalem was destroyed (70 CE: event jerusalem-destroyed-70). Italian name from the title of the Italian Insight article “Vespasiano”."
+
+[[people.periods]]
+place = "rome"
+when = "69-79 CE"
+role = "reigned"
+of = "roman-empire"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+
+[[people]]
+id = "domitian"
+name = { en = "Domitian", it = "Domiziano" }
+sex = "male"
+roles = ["ruler"]
+region = "italy"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "Not named in the Bible. it-2 “Rome”: emperor 81-96 CE, under whose rule, tradition says, John was exiled to Patmos (the sentence continues past what was read: check it before using the link to john-on-patmos). Italian name from the title of the Italian Insight article “Domiziano”."
+
+[[people.periods]]
+place = "rome"
+when = "81-96 CE"
+role = "reigned"
+of = "roman-empire"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]

@@ -8,6 +8,7 @@
 confidence = "medium"
 
 # Canaan / Israel
+
 [[places]]
 id = "jerusalem"
 name = { en = "Jerusalem", it = "Gerusalemme" }
@@ -15,6 +16,11 @@ aliases = ["Salem", "Zion", "Sion", "Jebus"]
 region = "judah"
 lat = 31.78
 lon = 35.23
+today = { name = { en = "Jerusalem", it = "Gerusalemme" }, state = "inhabited" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Jerusalem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002436" }, { cite = "Wikipedia, coordinates of “Jerusalem”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 31.7789, 35.2256). Insight: Salem in Abraham's day, Jebusite city taken by David about 1070 BCE, destroyed by Babylon in 607 BCE and by Rome in 70 CE; occupation almost continuous since, so no end date is given."
 
 [[places]]
 id = "bethlehem"
@@ -22,7 +28,11 @@ name = { en = "Bethlehem", it = "Betlemme" }
 aliases = ["Ephrath", "Efrat"]
 region = "judah"
 lat = 31.7
-lon = 35.2
+lon = 35.21
+today = { name = { en = "Bethlehem (Beit Lahm)", it = "Betlemme (Beit Lahm)" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-1 “Bethlehem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000694" }, { cite = "Wikipedia, coordinates of “Bethlehem”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Longitude refined from 35.2 to 35.21 (Wikipedia 31.7044, 35.2064). Insight: modern Beit Lahm, about 9 km SSW of the temple mount; this is Bethlehem in Judah, not the Zebulun town of the same name."
 
 [[places]]
 id = "hebron"
@@ -31,6 +41,10 @@ aliases = ["Kiriath-arba"]
 region = "judah"
 lat = 31.53
 lon = 35.1
+today = { name = { en = "Hebron", it = "Ebron" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-1 “Hebron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001956" }, { cite = "Wikipedia, coordinates of “Hebron”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 31.5286, 35.0970). Insight: about 30 km SSW of Jerusalem, over 900 m up, one of the oldest cities still inhabited in the region; earlier name Kiriath-arba."
 
 [[places]]
 id = "nazareth"
@@ -38,6 +52,10 @@ name = { en = "Nazareth", it = "Nazaret" }
 region = "galilee"
 lat = 32.7
 lon = 35.3
+today = { name = { en = "Nazareth (En Nasira)", it = "Nazaret (En Nasira)" } }
+confidence = "medium"
+sources = [{ cite = "it-2 “Nazareth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003190" }, { cite = "Wikipedia, coordinates of “Nazareth”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 32.7019, 35.3033). Insight words the identification with En Nasira as the view of most scholars, hence medium."
 
 [[places]]
 id = "caesarea"
@@ -45,24 +63,38 @@ name = { en = "Caesarea", it = "Cesarea" }
 region = "canaan"
 lat = 32.5
 lon = 34.89
-notes = "The seaport (not Caesarea Philippi)."
+when = { from = "c. 10 BCE", confidence = "low", notes = "Dedication of Herod's city per it-1 ('some scholars'); the site was settled earlier as Strato's Tower, undated in the article." }
+today = { name = { en = "Horvat Qesari", it = "Horvat Qesari" } }
+confidence = "high"
+sources = [{ cite = "it-1 “Caesarea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000853" }, { cite = "Wikipedia, coordinates of “Caesarea Maritima”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "The seaport (not Caesarea Philippi). Coordinates confirmed (Wikipedia 32.5, 34.8917). Insight: Herod the Great built it on the site of Strato's Tower, over about 10 to 12 years, dedicated about 10 BCE according to some scholars; the ancient name survives as Qaisariye, today Horvat Qesari. The start date used here is the dedication, so it marks Herod's city, not the earlier settlement."
 
 # Egypt
+
 [[places]]
 id = "tahpanhes"
-name = { en = "Tahpanhes", it = "Tahpanes" }
+name = { en = "Tahpanhes", it = "Tafnes" }
 region = "egypt"
 lat = 30.86
 lon = 32.17
+today = { name = { en = "Tell Defneh (suggested)", it = "Tell Defneh (ipotesi)" } }
+confidence = "low"
+sources = [{ cite = "it-2 “Tahpanes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004305" }, { cite = "Wikipedia, coordinates of “Tahpanhes”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem|Shiloh|Khirbet_Seilun|Jezreel_(city)|Jezreel|Zer'in|Kadesh_Barnea|Tell_Defenneh|Tahpanhes|Daphnae|Tel_Shiloh|Tell_Dafana|Giv'at_Sha'ul|Tell_Balata_(Shechem)|Nablus" }]
+notes = "Insight gives Tell Defneh as a suggested identification only. Wikipedia's Tahpanhes article gives 30.8606, 32.1714, matching the stored point. Italian name corrected from Tahpanes to Tafnes (Jer 44:1 in the Italian text, where it is printed with a stress accent). Edge of the eastern Delta; the first place the Jewish remnant reached after 607 BCE, per Insight."
 
 # Aram, Mesopotamia, Persia
+
 [[places]]
 id = "haran"
 name = { en = "Haran", it = "Haran" }
 aliases = ["Paddan-aram", "Paddan-Aram"]
 region = "aram"
-lat = 36.86
+lat = 36.87
 lon = 39.03
+today = { name = { en = "Harran", it = "Harran" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-1 “Haran”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001872" }, { cite = "Wikipedia, coordinates of “Harran”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Latitude refined from 36.86 to 36.87 (Wikipedia 36.8708, 39.025). Insight: present-day Haran keeps the ancient name; some think the ancient site lay north of the modern town. The existing alias Paddan-aram is not tied to Haran in that article (Paddan-aram is the surrounding district); kept as the earlier research had it."
 
 [[places]]
 id = "ur"
@@ -70,7 +102,11 @@ name = { en = "Ur of the Chaldeans", it = "Ur dei caldei" }
 aliases = ["Ur"]
 region = "babylonia"
 lat = 30.96
-lon = 46.1
+lon = 46.11
+today = { name = { en = "Tell el-Muqayyar (Muqaiyir)", it = "Tell el-Muqayyar (Muqaiyir)" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Ur”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004518" }, { cite = "Wikipedia, coordinates of “Ur”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Longitude refined from 46.1 to 46.11 (Wikipedia 30.9617, 46.1051). Insight: usually identified with Muqaiyir, about 240 km SE of Babylon; ruins cover about 910 by 730 m with a ziggurat. The article does not say when the city was abandoned."
 
 [[places]]
 id = "babylon"
@@ -78,6 +114,12 @@ name = { en = "Babylon", it = "Babilonia" }
 region = "babylonia"
 lat = 32.54
 lon = 44.42
+ended = { en = "Declined after its fall in 539 BCE; in ruins by the 4th century CE", it = "Decaduta dopo la caduta del 539 a.E.V.; in rovina entro il IV secolo E.V." }
+today = { name = { en = "Ruins of Babylon (Tell Babil, near Hilla)", it = "Rovine di Babilonia (Tell Babil, presso Hilla)" }, state = "ruins" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Babylon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" }, { cite = "Wikipedia, coordinates of “Babylon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 32.5425, 44.4211). Insight: ruins on the Euphrates about 80 km south of Baghdad, the mound Tell Babil about 10 km north of Hilla; fell to Cyrus on the night of 5 Oct 539 BCE, declined afterwards, temple of Bel still working in 75 CE, in ruins by the 4th century CE."
 
 [[places]]
 id = "nineveh"
@@ -85,6 +127,13 @@ name = { en = "Nineveh", it = "Ninive" }
 region = "assyria"
 lat = 36.36
 lon = 43.15
+when = { to = "632 BCE" }
+ended = { en = "Captured by Babylon and Media; left desolate", it = "Conquistata da Babilonia e dai Medi; lasciata desolata" }
+today = { name = { en = "Ruins opposite Mosul (Kuyunjik and Nebi Yunus)", it = "Rovine di fronte a Mosul (Kuyunjik e Nebi Yunus)" }, state = "ruins" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Nineveh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003261" }, { cite = "Wikipedia, coordinates of “Nineveh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 36.3594, 43.1528). Insight: east bank of the Tigris opposite Mosul; mounds Kuyunjik and Nebi Yunus; fell to Nabopolassar and Cyaxares in 632 BCE by its dating. Secular historians date the fall to 612 BCE (my recollection; no source opened, so not stored)."
 
 [[places]]
 id = "shushan"
@@ -93,22 +142,36 @@ aliases = ["Susa", "Shushan"]
 region = "persia"
 lat = 32.19
 lon = 48.26
+today = { name = { en = "Shush", it = "Shush" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Shushan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004102" }, { cite = "Wikipedia, coordinates of “Susa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 32.1906, 48.2578). Insight: ruins between the Karkheh and Ab-i-Diz rivers, the village of Shush below the acropolis; royal Persian city, palace begun by Darius I and finished by Xerxes I; Alexander took it in the 4th century BCE."
 
 # Greco-Roman world
+
 [[places]]
 id = "ephesus"
 name = { en = "Ephesus", it = "Efeso" }
 region = "asia-minor"
 lat = 37.94
 lon = 27.34
+today = { name = { en = "Ruins of Ephesus", it = "Rovine di Efeso" }, state = "ruins" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Ephesus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001387" }, { cite = "Wikipedia, coordinates of “Ephesus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 37.9411, 27.3419). Insight: near the mouth of the Cayster; the harbour silted up and the ruins now lie several kilometres inland; Paul probably came in 52 CE."
 
 [[places]]
 id = "patmos"
 name = { en = "Patmos", it = "Patmos" }
 kind = "island"
 region = "asia-minor"
-lat = 37.31
-lon = 26.55
+lat = 37.33
+lon = 26.54
+today = { name = { en = "Patmos", it = "Patmos" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Patmos”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003403" }, { cite = "Wikipedia, coordinates of “Patmos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Point moved from 37.31, 26.55 to Wikipedia's 37.325, 26.5417 (about 2 km). Insight: small volcanic island about 55 km west of Asia Minor, rocky and barren but with wheat, olives and grapes grown today; John was exiled there."
 
 [[places]]
 id = "corinth"
@@ -116,10 +179,550 @@ name = { en = "Corinth", it = "Corinto" }
 region = "greece"
 lat = 37.91
 lon = 22.88
+today = { name = { en = "Ancient Corinth", it = "Antica Corinto" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-1 “Corinth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001038" }, { cite = "Wikipedia, coordinates of “Ancient Corinth”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Coordinates confirmed (Wikipedia 37.9053, 22.8802). Insight: the ancient city lies about 5 km SW of the modern one; Mummius destroyed it in 146 BCE and Julius Caesar refounded it as a colony in 44 BCE (some sources 46)."
 
 [[places]]
 id = "rome"
 name = { en = "Rome", it = "Roma" }
 region = "italy"
 lat = 41.89
-lon = 12.49
+lon = 12.48
+when = { from = "753 BCE", confidence = "low", notes = "Traditional founding date (it-2); Insight says graves show earlier habitation." }
+today = { name = { en = "Rome", it = "Roma" }, state = "inhabited" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }, { cite = "Wikipedia, coordinates of “Rome”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&format=json&titles=Jerusalem|Bethlehem|Hebron|Nazareth|Caesarea_Maritima|Tell_Defenneh|Harran|Ur|Babylon|Nineveh|Susa|Ephesus|Patmos|Ancient_Corinth|Rome" }]
+notes = "Longitude changed from 12.49 to 12.48 (Wikipedia 41.8933, 12.4828). Insight gives 753 BCE as the traditional founding date and says the area was inhabited earlier, so the start here is a tradition, not a measured date."
+
+# Canaan / Israel (added)
+
+[[places]]
+id = "shechem"
+name = { en = "Shechem", it = "Sichem" }
+region = "samaria"
+lat = 32.21
+lon = 35.28
+today = { name = { en = "Tell Balata, by Nablus", it = "Tell Balata, presso Nablus" } }
+confidence = "medium"
+sources = [{ cite = "it-2 “Shechem”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003978" }, { cite = "Wikipedia, coordinates of “Shechem”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem|Shiloh|Khirbet_Seilun|Jezreel_(city)|Jezreel|Zer'in|Kadesh_Barnea|Tell_Defenneh|Tahpanhes|Daphnae|Tel_Shiloh|Tell_Dafana|Giv'at_Sha'ul|Tell_Balata_(Shechem)|Nablus" }]
+notes = "Insight links the site with Nablus, more precisely nearby Tell Balata, east end of the valley between Gerizim and Ebal, about 48 km north of Jerusalem. Wikipedia's Shechem article gives 32.2136, 35.2820. Abimelech destroyed it and it was rebuilt; no end date in the article."
+
+[[places]]
+id = "bethel"
+name = { en = "Bethel", it = "Betel" }
+aliases = ["Luz"]
+region = "samaria"
+lat = 31.93
+lon = 35.24
+today = { name = { en = "Beitin", it = "Beitin" } }
+confidence = "medium"
+sources = [{ cite = "it-1 “Bethel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000682" }, { cite = "Wikipedia, coordinates of “Beitin”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: ruins identified with the village of Beitin, about 17 km north of Jerusalem; earlier name Luz; on the border of Ephraim and Benjamin and listed to Benjamin. Placed in the northern-kingdom lane because it lay in the kingdom of Israel after 997 BCE. Insight suggests Burj Beitin for Abraham's camp."
+
+[[places]]
+id = "beer-sheba"
+name = { en = "Beer-sheba", it = "Beer-Seba" }
+region = "judah"
+lat = 31.24
+lon = 34.84
+today = { name = { en = "Tel Be'er Sheva, east of modern Beer-sheba", it = "Tel Be'er Sheva, a est della moderna Beer-Seba" } }
+confidence = "high"
+sources = [{ cite = "it-1 “Beer-sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000615" }, { cite = "Wikipedia, coordinates of “Tel Be'er Sheva”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: the city of the kings' period is Tell es-Saba (Tel Be'er Sheva), about 4 km east of modern Beer-sheba, about 45 km SW of Hebron. Wikipedia 31.2447, 34.8408."
+
+[[places]]
+id = "jericho"
+name = { en = "Jericho", it = "Gerico" }
+region = "judah"
+lat = 31.87
+lon = 35.44
+today = { name = { en = "Tell es-Sultan", it = "Tell es-Sultan" } }
+confidence = "medium"
+sources = [{ cite = "it-2 “Jericho”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002426" }, { cite = "Wikipedia, coordinates of “Tell es-Sultan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight identifies Joshua's city with Tell es-Sultan, about 22 km ENE of Jerusalem, and first-century Jericho with Tulul Abu el-Alayiq (not mapped here). Insight dates the fall to 1473 BCE and discusses the archaeologists' dispute over the site's destruction (Garstang about 1400 BCE). Hiel rebuilt it in Ahab's time."
+
+[[places]]
+id = "shiloh"
+name = { en = "Shiloh", it = "Silo" }
+region = "samaria"
+lat = 32.06
+lon = 35.29
+today = { name = { en = "Khirbet Seilun (Tel Shiloh)", it = "Khirbet Seilun (Tel Shiloh)" } }
+confidence = "medium"
+sources = [{ cite = "it-2 “Shiloh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004039" }, { cite = "Wikipedia, coordinates of “Shiloh (biblical city)”", url = "https://en.wikipedia.org/wiki/Shiloh_(biblical_city)" }]
+notes = "Insight: generally accepted identification is Khirbet Seilun, in Ephraim about 15 km NNE of Bethel; the tabernacle stood there for most of the time of the Judges. Wikipedia's page gives 32.0556, 35.2895 (coordinates only); no when/ended is written because Insight states none."
+
+[[places]]
+id = "gibeah"
+name = { en = "Gibeah", it = "Ghibea" }
+region = "judah"
+lat = 31.82
+lon = 35.23
+today = { name = { en = "Tell el-Ful", it = "Tell el-Ful" } }
+confidence = "low"
+sources = [{ cite = "it-1 “Gibeah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001679" }, { cite = "Wikidata, coordinates of “Gibeah”", url = "https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&titles=Gibeah&props=claims&format=json" }]
+notes = "Insight: generally identified with Tell el-Ful, about 5 km north of the temple mount; Saul's home and first capital. Scholars debate Gibeah against Geba in some verses, and another Gibeah in Judah is linked to El Jabaa. Coordinates 31.8233, 35.2311 come from Wikidata, where that statement carries a deprecated rank (reason not read), so low; Wikipedia's Tell el-Ful page gave no coordinates."
+
+[[places]]
+id = "samaria-city"
+name = { en = "Samaria (city)", it = "Samaria (citta)" }
+aliases = ["Sebaste", "Shomeron"]
+region = "samaria"
+lat = 32.28
+lon = 35.2
+when = { from = "c. 950 BCE", to = "740 BCE" }
+ended = "fall-of-samaria"
+today = { name = { en = "Ruins at Sebastiya", it = "Rovine presso Sebastiya" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Samaria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003816" }, { cite = "Wikipedia, coordinates of “Samaria (ancient city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "The city, not the region (see the region samaria). Insight: Omri built it about the middle of the 10th century BCE on a hill bought from Shemer; it fell in 740 BCE after a siege begun in 742; Herod later renamed it Sebaste; ruins next to the village Sabastiya, about 55 km north of Jerusalem. Wikipedia 32.2764, 35.195. The span ends at the fall of the Israelite city; the later Sebaste is not covered."
+
+[[places]]
+id = "jezreel"
+name = { en = "Jezreel", it = "Izreel" }
+region = "samaria"
+lat = 32.56
+lon = 35.33
+today = { name = { en = "Zerin (Tel Jezreel)", it = "Zerin (Tel Izreel)" } }
+confidence = "medium"
+sources = [{ cite = "it-2 “Jezreel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002467" }, { cite = "Wikipedia, coordinates of “Zir'in”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem|Shiloh|Khirbet_Seilun|Jezreel_(city)|Jezreel|Zer'in|Kadesh_Barnea|Tell_Defenneh|Tahpanhes|Daphnae|Tel_Shiloh|Tell_Dafana|Giv'at_Sha'ul|Tell_Balata_(Shechem)|Nablus" }]
+notes = "The city of Ahab and Jehoram's royal residence (not the Jezreel of Judah, which is unidentified). Insight: Zerin (Tel Jezreel), about 11 km NNE of Jenin, on a rocky descent over the eastern Valley of Jezreel. Wikipedia's Zir'in page gives 32.5575, 35.3278; the Tel Jezreel page had no coordinates."
+
+[[places]]
+id = "megiddo"
+name = { en = "Megiddo", it = "Meghiddo" }
+region = "samaria"
+lat = 32.59
+lon = 35.18
+today = { name = { en = "Tel Megiddo", it = "Tel Meghiddo" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Megiddo”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002960" }, { cite = "Wikipedia, coordinates of “Tel Megiddo”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: Tell el-Mutesellim (Tel Megiddo), about 90 km north of Jerusalem and 31 km SE of Haifa, on the edge of the plain of Esdraelon; Solomon fortified it, Josiah was fatally wounded there. Wikipedia 32.5853, 35.1844."
+
+[[places]]
+id = "dan"
+name = { en = "Dan", it = "Dan" }
+aliases = ["Laish", "Leshem"]
+region = "galilee"
+lat = 33.25
+lon = 35.65
+today = { name = { en = "Tell el-Qadi (Tel Dan)", it = "Tell el-Qadi (Tel Dan)" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-1 “Dan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001115" }, { cite = "Wikipedia, coordinates of “Tel Dan”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: Tell el-Qadi (Tel Dan), earlier named Laish or Leshem before the Danites took and renamed it. Wikipedia's Dan (ancient city) 33.249, 35.652."
+
+[[places]]
+id = "mount-carmel"
+name = { en = "Mount Carmel", it = "Monte Carmelo" }
+kind = "mountain"
+region = "samaria"
+lat = 32.73
+lon = 35.05
+today = { name = { en = "Mount Carmel", it = "Monte Carmelo" } }
+confidence = "high"
+sources = [{ cite = "it-1 “Carmel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000892" }, { cite = "Wikipedia, coordinates of “Mount Carmel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: the NW ridge of the range is about 21 km long, highest point about 545 m, the Valley of Jezreel on its SE side; Elijah's contest with Baal's prophets. Wikipedia gives a single point (32.7333, 35.05) for the range."
+
+[[places]]
+id = "mount-of-olives"
+name = { en = "Mount of Olives", it = "Monte degli Ulivi" }
+kind = "mountain"
+region = "judah"
+lat = 31.78
+lon = 35.24
+today = { name = { en = "Mount of Olives", it = "Monte degli Ulivi" } }
+confidence = "high"
+sources = [{ cite = "it-2 “Olives, Mount of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003318" }, { cite = "Wikipedia, coordinates of “Mount of Olives”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: central summit about 812 m, across the Kidron Valley from the temple mount. Wikipedia 31.7783, 35.2439."
+
+[[places]]
+id = "bethany"
+name = { en = "Bethany", it = "Betania" }
+region = "judah"
+lat = 31.77
+lon = 35.26
+today = { name = { en = "el-Azariyeh", it = "el-Azariyeh" } }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Bethany”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000670" }, { cite = "Wikipedia, coordinates of “Al-Eizariya”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: marked by el-Azariyeh, about 2.5 km ESE of the temple mount on the east slope of the Mount of Olives; generally thought to be the old Benjamite Ananiah, which it presents as a general belief. Wikipedia 31.77, 35.2644."
+
+[[places]]
+id = "lachish"
+name = { en = "Lachish", it = "Lachis" }
+region = "judah"
+lat = 31.57
+lon = 34.85
+today = { name = { en = "Tell ed-Duweir (Tel Lakhish)", it = "Tell ed-Duweir (Tel Lakhish)" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Lachish”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002659" }, { cite = "Wikipedia, coordinates of “Tel Lachish”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: Tell ed-Duweir (Tel Lakhish), about 24 km west of Hebron; Sennacherib besieged it and the Babylonians took it just before Jerusalem; reoccupied by returning exiles. Wikipedia 31.565, 34.8489."
+
+[[places]]
+id = "joppa"
+name = { en = "Joppa", it = "Ioppe" }
+aliases = ["Jaffa"]
+region = "canaan"
+lat = 32.05
+lon = 34.75
+today = { name = { en = "Tel Aviv-Yafo", it = "Tel Aviv-Yafo" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Joppa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002507" }, { cite = "Wikipedia, coordinates of “Jaffa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: the ancient site is under modern Yafo (Jaffa), merged with Tel Aviv in 1950; harbour for Lebanon timber; Peter raised Dorcas there. Wikipedia 32.0522, 34.7531."
+
+[[places]]
+id = "capernaum"
+name = { en = "Capernaum", it = "Capernaum" }
+region = "galilee"
+lat = 32.88
+lon = 35.58
+today = { name = { en = "Tell Hum (Kefar Nahum)", it = "Tell Hum (Kefar Nahum)" }, state = "ruins" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Capernaum”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000882" }, { cite = "Wikipedia, coordinates of “Capernaum”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight weighs Khan Minyeh against Tell Hum and, since excavations show Khan Minyeh is Arab-era, leaves Tell Hum (about 4 km NE of it); ruins stretch about 1.5 km along the shore. Wikipedia 32.8811, 35.575. Medium because the article treats Tell Hum as the remaining candidate, not a proof."
+
+[[places]]
+id = "cana"
+name = { en = "Cana", it = "Cana" }
+region = "galilee"
+lat = 32.82
+lon = 35.3
+today = { name = { en = "Khirbet Qana", it = "Khirbet Qana" } }
+importance = "minor"
+confidence = "low"
+sources = [{ cite = "it-1 “Cana”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000873" }, { cite = "Wikipedia, coordinates of “Khirbet Qana”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Debated. Insight favours Khirbet Qana (about 13 km north of Nazareth) over the traditional Kafr Kanna (about 6.5 km NE of Nazareth). Coordinates are Khirbet Qana's (Wikipedia 32.8214, 35.3033); Kafr Kanna's point was not looked up."
+
+[[places]]
+id = "sea-of-galilee"
+name = { en = "Sea of Galilee", it = "Mar di Galilea" }
+kind = "water"
+region = "galilee"
+lat = 32.83
+lon = 35.58
+today = { name = { en = "Sea of Galilee", it = "Mar di Galilea" } }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Galilee”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001598" }, { cite = "Wikipedia, coordinates of “Sea of Galilee”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight (Galilee article): Lower Galilee drops to about 210 m below sea level near the lake. Wikipedia gives one point, 32.8333, 35.5833. The names Chinnereth and Gennesaret are not in that article, so no aliases are added."
+
+# Egypt and the wilderness (added)
+
+[[places]]
+id = "memphis"
+name = { en = "Memphis", it = "Menfi" }
+aliases = ["Noph", "Nof"]
+region = "egypt"
+lat = 29.85
+lon = 31.26
+ended = { en = "Declined under the Ptolemies; vast ruins by the 7th century CE", it = "Decaduta sotto i Tolomei; vaste rovine entro il VII secolo E.V." }
+today = { name = { en = "Ruins at Mit Rahiney", it = "Rovine a Mit Rahiney" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Memphis”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002976" }, { cite = "Wikipedia, coordinates of “Memphis, Egypt”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: ruins at Mit Rahiney, about 23 km south of Cairo on the west bank; the Hebrew name is Noph. Declined as Alexandria rose and was vast ruins by the 7th century CE. Wikipedia 29.8494, 31.255."
+
+[[places]]
+id = "thebes"
+name = { en = "Thebes (No-amon)", it = "No-Amon (Tebe)" }
+aliases = ["No", "No-amon", "Tebe"]
+region = "egypt"
+lat = 25.72
+lon = 32.61
+today = { name = { en = "Karnak and Luxor", it = "Karnak e Luxor" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “No, No-Amon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003264" }, { cite = "Wikipedia, coordinates of “Thebes, Egypt”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: No-amon is the Egyptian city the Greeks called Thebes; the temples of Karnak and Luxor on the east bank, burial ground on the west; Ashurbanipal sacked it in the 7th century BCE. Wikipedia 25.7206, 32.6103."
+
+[[places]]
+id = "mount-sinai"
+name = { en = "Mount Sinai", it = "Monte Sinai" }
+aliases = ["Horeb", "Jebel Musa"]
+kind = "mountain"
+region = "sinai"
+lat = 28.54
+lon = 33.98
+importance = "major"
+confidence = "low"
+sources = [{ cite = "it-2 “Sinai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004135" }, { cite = "Wikipedia, coordinates of “Mount Sinai”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Debated. Insight says the exact site is uncertain: tradition says Jebel Musa, while numerous scholars prefer Ras Safsafa, the northern peak of the same ridge, because of the plain before it. Coordinates are Jebel Musa's (Wikipedia 28.5394, 33.9754); Ras Safsafa's was not found there."
+
+[[places]]
+id = "kadesh-barnea"
+name = { en = "Kadesh-barnea", it = "Cades-Barnea" }
+aliases = ["Kadesh"]
+kind = "site"
+region = "sinai"
+lat = 30.64
+lon = 34.41
+confidence = "low"
+sources = [{ cite = "it-2 “Kadesh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002564" }, { cite = "Wikipedia, coordinates of “Kadesh (biblical)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Shechem|Shiloh|Khirbet_Seilun|Jezreel_(city)|Jezreel|Zer'in|Kadesh_Barnea|Tell_Defenneh|Tahpanhes|Daphnae|Tel_Shiloh|Tell_Dafana|Giv'at_Sha'ul|Tell_Balata_(Shechem)|Nablus" }]
+notes = "Debated. Insight prefers Ain Qedeis, about 80 km SSW of Beer-sheba, over the bigger spring Ain el-Qudeirat; it adds the whole area may have carried the name. The point used is Wikipedia's for Kadesh (30.6425, 34.4136); I did not confirm which spring it marks."
+
+[[places]]
+id = "mount-nebo"
+name = { en = "Mount Nebo", it = "Monte Nebo" }
+aliases = ["Pisgah"]
+kind = "mountain"
+region = "transjordan"
+lat = 31.77
+lon = 35.73
+confidence = "medium"
+sources = [{ cite = "it-2 “Nebo”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003199" }, { cite = "Wikipedia, coordinates of “Mount Nebo”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: generally identified with Jebel en-Neba, over 800 m, about 17 km east of where the Jordan enters the Dead Sea, among the mountains of Abarim; Pisgah is believed to be Ras es-Siyaghah, just NW. Wikipedia 31.7667, 35.725."
+
+# Aram, Mesopotamia and the north (added)
+
+[[places]]
+id = "damascus"
+name = { en = "Damascus", it = "Damasco" }
+region = "aram"
+lat = 33.51
+lon = 36.31
+today = { name = { en = "Damascus", it = "Damasco" }, state = "inhabited" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Damascus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001114" }, { cite = "Wikipedia, coordinates of “Damascus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: modern Dimashq (esh-Sham), at the foot of the Anti-Lebanon; Eliezer was 'a man of Damascus' (Ge 15:2); captured by Tiglath-pileser III; Roman until 33 CE. Wikipedia 33.5131, 36.3094. The city has been inhabited without a break, so no end is written."
+
+[[places]]
+id = "antioch-syria"
+name = { en = "Antioch of Syria", it = "Antiochia di Siria" }
+aliases = ["Antioch"]
+region = "aram"
+lat = 36.2
+lon = 36.18
+when = { from = "301 BCE" }
+today = { name = { en = "Antakya", it = "Antakya" } }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Antioch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000292" }, { cite = "Wikipedia, coordinates of “Antioch”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: founded by Seleucus I Nicator in 301 BCE; modern Antakya, Turkey. Wikipedia 36.2047, 36.1817."
+
+# Asia Minor (added)
+
+[[places]]
+id = "antioch-pisidia"
+name = { en = "Antioch of Pisidia", it = "Antiochia di Pisidia" }
+region = "asia-minor"
+lat = 38.31
+lon = 31.19
+today = { name = { en = "Ruins near Yalvac", it = "Rovine presso Yalvac" }, state = "ruins" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Antioch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000292" }, { cite = "Wikipedia, coordinates of “Antioch of Pisidia”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: founded by Seleucus I, date not stated; ruins near Yalvac, Turkey. Wikipedia 38.3061, 31.1892. Medium: the article says only 'near' Yalvac."
+
+[[places]]
+id = "tarsus"
+name = { en = "Tarsus", it = "Tarso" }
+region = "asia-minor"
+lat = 36.92
+lon = 34.9
+today = { name = { en = "Tarsus", it = "Tarso" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Tarsus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004326" }, { cite = "Wikipedia, coordinates of “Tarsus, Mersin”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: the modern settlement stands on the ancient city, with ruins remaining; about 16 km from the mouth of the Cydnus; founding date unknown. Wikipedia 36.9165, 34.8951."
+
+[[places]]
+id = "troas"
+name = { en = "Troas", it = "Troas" }
+region = "asia-minor"
+lat = 39.75
+lon = 26.16
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Troas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004480" }, { cite = "Wikipedia, coordinates of “Alexandria Troas”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: seaport about 30 km south of the Hellespont and 25 km south of traditional Troy, founded by Antigonus in the late 4th century BCE (no exact year, so no start date). The article names no modern site; the point is that of Alexandria Troas (Wikipedia 39.7517, 26.1586), a reasonable match but my own pairing."
+
+[[places]]
+id = "smyrna"
+name = { en = "Smyrna", it = "Smirne" }
+region = "asia-minor"
+lat = 38.42
+lon = 27.14
+today = { name = { en = "Izmir", it = "Smirne (Izmir)" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Smyrna”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004166" }, { cite = "Wikipedia, coordinates of “Smyrna”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: now Izmir. An early Greek Smyrna was destroyed about 580 BCE by Alyattes and the city rebuilt by Alexander's successors on a different site; the point is the later city. Wikipedia 38.4186, 27.1392. One of the seven congregations of Revelation 2 and 3."
+
+[[places]]
+id = "pergamum"
+name = { en = "Pergamum", it = "Pergamo" }
+region = "asia-minor"
+lat = 39.13
+lon = 27.18
+today = { name = { en = "Bergama", it = "Bergama" } }
+confidence = "high"
+sources = [{ cite = "it-2 “Pergamum”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003443" }, { cite = "Wikipedia, coordinates of “Pergamon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: modern Bergama lies close to the ancient site; Attalus III willed it to Rome in 133 BCE and it became capital of the province of Asia. Wikipedia 39.1325, 27.1842. One of the seven congregations (Rev 2)."
+
+[[places]]
+id = "thyatira"
+name = { en = "Thyatira", it = "Tiatira" }
+region = "asia-minor"
+lat = 38.92
+lon = 27.84
+today = { name = { en = "Akhisar", it = "Akhisar" } }
+confidence = "high"
+sources = [{ cite = "it-2 “Thyatira”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004396" }, { cite = "Wikipedia, coordinates of “Akhisar”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: today Akhisar, rebuilt early in the 3rd century BCE by Seleucus Nicator. Wikipedia (Akhisar) 38.9239, 27.84. One of the seven congregations (Rev 2)."
+
+[[places]]
+id = "sardis"
+name = { en = "Sardis", it = "Sardi" }
+region = "asia-minor"
+lat = 38.49
+lon = 28.04
+today = { name = { en = "Ruins of Sardis", it = "Rovine di Sardi" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Sardis”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003839" }, { cite = "Wikipedia, coordinates of “Sardis”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: south of the Gediz (Hermus), about 50 km south of Thyatira and 75 km east of Smyrna; capital of western Persia after Cyrus beat Croesus (6th century BCE); ruins of the Artemis temple, theatre and synagogue. Wikipedia 38.4883, 28.0403. One of the seven congregations (Rev 3)."
+
+[[places]]
+id = "philadelphia-asia-minor"
+name = { en = "Philadelphia (Asia Minor)", it = "Filadelfia (Asia Minore)" }
+aliases = ["Philadelphia"]
+region = "asia-minor"
+lat = 38.35
+lon = 28.52
+today = { name = { en = "Alasehir", it = "Alasehir" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Philadelphia”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003462" }, { cite = "Wikipedia, coordinates of “Alaşehir”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: built in the 2nd century BCE by Eumenes II or Attalus II; earthquake in 17 CE; the site is now occupied by Alasehir. Wikipedia 38.35, 28.5167. One of the seven congregations (Rev 3). The id has a suffix so it cannot be confused with Philadelphia elsewhere."
+
+[[places]]
+id = "laodicea"
+name = { en = "Laodicea", it = "Laodicea" }
+region = "asia-minor"
+lat = 37.84
+lon = 29.11
+today = { name = { en = "Ruins near Denizli", it = "Rovine presso Denizli" }, state = "ruins" }
+confidence = "high"
+sources = [{ cite = "it-2 “Laodicea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002681" }, { cite = "Wikipedia, coordinates of “Laodicea on the Lycus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: ruins near Denizli, about 150 km east of Ephesus; rebuilt in the 3rd century BCE by Antiochus II and named for his wife; Nero-era earthquake rebuilt without Roman aid. Wikipedia 37.8358, 29.1075. One of the seven congregations (Rev 3)."
+
+[[places]]
+id = "iconium"
+name = { en = "Iconium", it = "Iconio" }
+region = "asia-minor"
+lat = 37.87
+lon = 32.49
+today = { name = { en = "Konya", it = "Konya" }, state = "inhabited" }
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-1 “Iconium”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002132" }, { cite = "Wikipedia, coordinates of “Konya”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: Konya, Turkey, about 1,027 m up; a major city of the province of Galatia in the 1st century CE. Wikipedia (Konya) 37.8744, 32.4931."
+
+[[places]]
+id = "lystra"
+name = { en = "Lystra", it = "Listra" }
+region = "asia-minor"
+lat = 37.6
+lon = 32.34
+today = { name = { en = "Mound north of Hatunsaray", it = "Collina a nord di Hatunsaray" } }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-2 “Lystra”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002802" }, { cite = "Wikipedia, coordinates of “Lystra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: identified with a mound north of Hatunsaray, about 32 km SSW of Konya. Wikipedia 37.6019, 32.3384."
+
+[[places]]
+id = "derbe"
+name = { en = "Derbe", it = "Derbe" }
+region = "asia-minor"
+lat = 37.35
+lon = 33.36
+today = { name = { en = "Kerti Huyuk", it = "Kerti Huyuk" } }
+importance = "minor"
+confidence = "medium"
+sources = [{ cite = "it-1 “Derbe”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001158" }, { cite = "Wikipedia, coordinates of “Derbe”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: now identified with Kerti Huyuk, about 21 km NNE of Karaman and 100 km SE of Konya. Wikipedia 37.3493, 33.3617."
+
+# Macedonia and Achaia (added)
+
+[[places]]
+id = "philippi"
+name = { en = "Philippi", it = "Filippi" }
+aliases = ["Crenides"]
+region = "greece"
+lat = 41.01
+lon = 24.29
+when = { from = "c. 350 BCE", confidence = "medium", notes = "Insight says about the middle of the 4th century BCE; c. 350 is my reading of that." }
+confidence = "high"
+sources = [{ cite = "it-2 “Philippi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003467" }, { cite = "Wikipedia, coordinates of “Philippi”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: Philip II took it from the Thracians about the middle of the 4th century BCE and named it for himself; earlier name Crenides. The article gives no modern site. Wikipedia 41.0131, 24.2864."
+
+[[places]]
+id = "thessalonica"
+name = { en = "Thessalonica", it = "Tessalonica" }
+aliases = ["Thessaloniki", "Salonika"]
+region = "greece"
+lat = 40.64
+lon = 22.94
+when = { from = "c. 316 BCE", confidence = "medium", notes = "Insight gives 316 or 315 BCE." }
+today = { name = { en = "Thessaloniki", it = "Salonicco (Tessalonica)" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Thessalonica”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004379" }, { cite = "Wikipedia, coordinates of “Thessaloniki”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: founded by Cassander in 316 or 315 BCE after destroying Therme; now Salonika (Thessaloniki). Wikipedia 40.6403, 22.9356."
+
+[[places]]
+id = "beroea"
+name = { en = "Beroea", it = "Berea" }
+region = "greece"
+lat = 40.52
+lon = 22.2
+today = { name = { en = "Veroia", it = "Veria" } }
+importance = "minor"
+confidence = "high"
+sources = [{ cite = "it-1 “Beroea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000657" }, { cite = "Wikipedia, coordinates of “Veria”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: modern Veroia, about 65 km WSW of Thessalonica, at the foot of Mount Bermios; Paul and Silas came about 50 CE. Wikipedia 40.5167, 22.2."
+
+[[places]]
+id = "athens"
+name = { en = "Athens", it = "Atene" }
+region = "greece"
+lat = 37.98
+lon = 23.73
+today = { name = { en = "Athens", it = "Atene" }, state = "inhabited" }
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Athens”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000459" }, { cite = "Wikipedia, coordinates of “Athens”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tell_Balata|Beitin|Tel_Be'er_Sheva|Tell_es-Sultan|Shiloh_(biblical_city)|Tell_el-Ful|Samaria_(ancient_city)|Tel_Jezreel|Tel_Megiddo|Tel_Dan|Damascus|Memphis,_Egypt|Thebes,_Egypt|Mount_Sinai|Ein_Qudeirat|Mount_Nebo|Mount_of_Olives|Al-Eizariya|Capernaum|Khirbet_Qana|Sea_of_Galilee|Jaffa|Tel_Lachish|Antioch|Antioch_of_Pisidia|Tarsus,_Mersin|Alexandria_Troas|Philippi|Thessaloniki|Veria|Athens|Smyrna|Pergamon|Akhisar|Sardis|Alaşehir|Laodicea_on_the_Lycus|Lystra|Konya|Derbe|Mount_Carmel|Jabal_Musa|Ras_Sufsafeh" }]
+notes = "Insight: capital of Greece on the plain of Attica, about 8 km from the sea; Rome took it in 86 BCE; Paul visited about 50 CE; ruins of the Parthenon and Erechtheum remain on the Acropolis. Wikipedia 37.9842, 23.7281."
+
+# Phoenicia and the central Mediterranean (added)
+
+[[places]]
+id = "tyre"
+name = { en = "Tyre", it = "Tiro" }
+region = "phoenicia"
+lat = 33.27
+lon = 35.2
+importance = "major"
+confidence = "medium"
+sources = [{ cite = "it-2 “Tyre”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003300" }, { cite = "Wikipedia, coordinates of “Tyre, Lebanon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
+notes = "Insight describes a mainland city and an island city (Nebuchadnezzar took the mainland one after a 13-year siege; Alexander built a causeway to the island, now considerably filled in) and gives no modern name or dates, so no when/ended/today. The point is Wikipedia's for Tyre (33.2708, 35.1961), provisional. Insight: a colony of Sidon, about 35 km south of it."
+
+[[places]]
+id = "sidon"
+name = { en = "Sidon", it = "Sidone" }
+region = "phoenicia"
+lat = 33.56
+lon = 35.38
+today = { name = { en = "Saida", it = "Saida" } }
+confidence = "high"
+sources = [{ cite = "it-2 “Sidon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004113" }, { cite = "Wikipedia, coordinates of “Sidon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
+notes = "Insight: today known as Saida; the principal Phoenician city for many years, Tyre being its colony about 35 km south. No dates given by the article. Wikipedia point 33.5606, 35.3758 (provisional)."
+
+[[places]]
+id = "malta"
+name = { en = "Malta", it = "Malta" }
+aliases = ["Melita"]
+kind = "island"
+region = "central-mediterranean"
+lat = 35.9
+lon = 14.52
+today = { name = { en = "Malta", it = "Malta" }, state = "inhabited" }
+confidence = "high"
+sources = [{ cite = "it-2 “Malta”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002875" }, { cite = "Wikipedia, coordinates of “Malta”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Tyre,_Lebanon|Sidon|Malta|Phoenicia" }]
+notes = "Insight: the island called Melita in antiquity, about 100 km south of Sicily, about 246 sq km; Paul was wrecked there and stayed three months; the bay of the wreck is now called St. Paul's Bay. Insight gives no year. Wikipedia point 35.9, 14.5167 (provisional)."

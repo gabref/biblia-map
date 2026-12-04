@@ -3,7 +3,7 @@ use super::{Context, MetaLayer, Set};
 use crate::{
    bible_ref::parse_chapter_range,
    books::chapter_id,
-   compiled::{Instant, Qualifier, Review, When, WrittenFrom},
+   compiled::{Confidence, Instant, Qualifier, Review, When, WrittenFrom},
    raw,
 };
 use bibliamap_core::BOOKS;
@@ -18,8 +18,8 @@ pub struct ResolvedBook<'a> {
 }
 
 #[derive(Clone)]
-pub struct RawItem<'a> {
-   pub item: &'a raw::RefersTo,
+pub struct RawItem<'a, T> {
+   pub item: &'a T,
    pub chain: Vec<MetaLayer<'a>>,
 }
 
@@ -27,10 +27,10 @@ pub struct RawItem<'a> {
 pub struct ResolvedSection<'a> {
    pub verses: (u16, u16),
    pub written: Option<(When, WrittenFrom)>,
-   pub writers: Vec<&'a str>,
+   pub writers: Vec<RawItem<'a, raw::Writer>>,
    pub writers_label: Option<&'a raw::Text>,
    pub place: Option<&'a raw::WritingPlace>,
-   pub refers_to: Option<Vec<RawItem<'a>>>,
+   pub refers_to: Option<Vec<RawItem<'a, raw::RefersTo>>>,
    pub meta: Vec<MetaLayer<'a>>,
    pub checked: bool,
 }
@@ -41,10 +41,10 @@ pub struct ResolvedChapter<'a> {
    pub chapter: u16,
    pub id: String,
    pub written: Option<(When, WrittenFrom)>,
-   pub writers: Vec<&'a str>,
+   pub writers: Vec<RawItem<'a, raw::Writer>>,
    pub writers_label: Option<&'a raw::Text>,
    pub place: Option<&'a raw::WritingPlace>,
-   pub refers_to: Option<Vec<RawItem<'a>>>,
+   pub refers_to: Option<Vec<RawItem<'a, raw::RefersTo>>>,
    pub meta: Vec<MetaLayer<'a>>,
    pub checked: bool,
    pub blank: bool,
@@ -79,29 +79,21 @@ pub fn books<'a>(ctx: &Context<'a>) -> Vec<ResolvedBook<'a>> {
       .collect()
 }
 
-fn writer_ids(writers: &[raw::Writer]) -> Vec<&str> {
-   writers
-      .iter()
-      .map(|w| match w {
-         raw::Writer::Str(id) => id.as_str(),
-         raw::Writer::Obj(w) => w.person.as_str(),
-      })
-      .collect()
-}
-
-fn items<'a>(
-   list: &'a [raw::RefersTo],
+fn assertions<'a, T>(
+   list: &'a [raw::StrOr<T>],
    container: MetaLayer<'a>,
    defaults: &'a raw::Defaults,
-) -> Vec<RawItem<'a>> {
+   metadata: impl Fn(&'a T) -> (Option<Confidence>, &'a raw::Sources),
+) -> Vec<RawItem<'a, raw::StrOr<T>>> {
    list
       .iter()
       .map(|item| {
          let mut chain = Vec::new();
-         if let raw::RefersTo::Obj(record) = item {
+         if let raw::StrOr::Obj(record) = item {
+            let (confidence, sources) = metadata(record);
             chain.push(MetaLayer {
-               confidence: record.confidence,
-               sources: &record.sources,
+               confidence,
+               sources,
                review: None,
                reviewed_by: None,
             });
@@ -141,13 +133,21 @@ impl<'a> ResolvedChapter<'a> {
          chapter,
          id: chapter_id(book.book, chapter),
          written: file.and_then(|w| book_date(ctx, w)),
-         writers: file.map(|w| writer_ids(&w.writers)).unwrap_or_default(),
+         writers: file
+            .map(|w| {
+               assertions(&w.writers, w.into(), &w.defaults, |item| {
+                  (item.confidence, &item.sources)
+               })
+            })
+            .unwrap_or_default(),
          writers_label: file.and_then(|w| w.writers_label.as_ref()),
          place: file.and_then(|w| w.place.as_ref()),
          refers_to: file.and_then(|w| {
-            w.refers_to
-               .as_ref()
-               .map(|r| items(r, w.into(), &w.defaults))
+            w.refers_to.as_ref().map(|r| {
+               assertions(r, w.into(), &w.defaults, |item| {
+                  (item.confidence, &item.sources)
+               })
+            })
          }),
          meta: book.chain.clone(),
          checked: book.checked,
@@ -161,15 +161,18 @@ impl<'a> ResolvedChapter<'a> {
       if let Some(written) = &change.written {
          self.written = Some((ctx.when(written), WrittenFrom::Chapter));
       }
+      let layer = MetaLayer::from(change);
       if let Some(writers) = &change.writers {
-         self.writers = writer_ids(writers);
+         self.writers = assertions(writers, layer, defaults, |item| {
+            (item.confidence, &item.sources)
+         });
       }
       self.writers_label = change.writers_label.as_ref().or(self.writers_label);
       self.place = change.place.as_ref().or(self.place);
-      let layer = MetaLayer::from(change);
       if let Some(list) = &change.refers_to {
-         // Items keep the provenance of the override that actually supplied the list.
-         self.refers_to = Some(items(list, layer, defaults));
+         self.refers_to = Some(assertions(list, layer, defaults, |item| {
+            (item.confidence, &item.sources)
+         }));
       }
       self.meta.insert(0, layer);
       self.checked = ctx.effective_review(&self.meta).0 == Review::Checked;

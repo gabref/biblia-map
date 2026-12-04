@@ -421,11 +421,71 @@ fn psalms() -> Vec<bibliamap_timeline::Source> {
 }
 
 #[test]
+fn writers_keep_the_metadata_of_the_assertion_that_supplied_them() {
+   use bibliamap_timeline::{compile::with_resolved_writings, compiled::*, raw::Writer};
+   let writings = r#"
+book = 19
+writers = ["solomon"]
+sources = "book"
+[defaults]
+confidence = "medium"
+[[overrides]]
+chapters = 2
+writers = [{person="david", confidence="low", sources="writer"}, "solomon"]
+sources = "override"
+[[overrides]]
+chapters = "1-2"
+confidence = "high"
+sources = "later"
+"#;
+   let (sources, report) = common::load_all_from(&[("writings/19-psalms.toml", writings)]);
+   assert!(report.errors.is_empty(), "{:?}", report.errors);
+   with_resolved_writings(&sources, SetId::All, |_, chapters| {
+      for (id, expected) in [
+         ("psalms-1", vec![("solomon", Confidence::Medium, "book")]),
+         (
+            "psalms-2",
+            vec![
+               ("david", Confidence::Low, "writer"),
+               ("solomon", Confidence::Medium, "override"),
+            ],
+         ),
+      ] {
+         let chapter = chapters.iter().find(|c| c.id == id).unwrap();
+         assert_eq!(chapter.meta[0].confidence, Some(Confidence::High));
+         assert_eq!(chapter.meta[0].sources.0[0].cite, "later");
+         let actual: Vec<_> = chapter
+            .writers
+            .iter()
+            .map(|writer| {
+               let person = match writer.item {
+                  Writer::Str(id) => id.as_str(),
+                  Writer::Obj(w) => w.person.as_str(),
+               };
+               let confidence = writer.chain.iter().find_map(|m| m.confidence).unwrap();
+               let source = writer
+                  .chain
+                  .iter()
+                  .find_map(|m| m.sources.0.first())
+                  .unwrap();
+               (person, confidence, source.cite.as_str())
+            })
+            .collect();
+         assert_eq!(actual, expected);
+      }
+   });
+}
+
+#[test]
 fn chapter_three_takes_both_overrides() {
    use bibliamap_timeline::{compile::with_resolved_writings, compiled::*};
    with_resolved_writings(&psalms(), SetId::All, |_, chapters| {
       let ps3 = chapters.iter().find(|c| c.id == "psalms-3").unwrap();
-      assert_eq!(ps3.writers, ["david"]);
+      assert_eq!(ps3.writers.len(), 1);
+      assert_eq!(
+         ps3.writers[0].item,
+         &bibliamap_timeline::raw::Writer::Str("david".into())
+      );
       assert!(ps3.refers_to.as_ref().unwrap().is_empty());
       assert_eq!(
          ps3.meta.iter().find_map(|m| m.confidence),

@@ -756,7 +756,9 @@ impl Checker {
       };
 
       self.check_optional_text(&object.label, &format!("{what} label"), at);
-      let meta = self.check_meta(parent, object.confidence, &object.sources, false, what, at);
+      let empty = Sources::default();
+      let sources = object.sources.as_ref().unwrap_or(&empty);
+      let meta = self.check_meta(parent, object.confidence, sources, false, what, at);
 
       if alternative {
          if !object.alternatives.is_empty() {
@@ -766,7 +768,7 @@ impl Checker {
             );
          }
 
-         if object.sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
+         if sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
             self.error(
                at,
                format!("{what} needs its own `sources`, `notes` or `chronology`"),

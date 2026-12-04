@@ -69,7 +69,9 @@ pub(super) fn check_journey(
          checker.error(at, format!("{leg_what}: `days` must be at least 1"));
       }
 
-      checker.check_ids(&leg.people, "person", at);
+      if let Some(people) = &leg.people {
+         checker.check_ids(people, "person", at);
+      }
       checker.check_refs(&leg.refs, at);
       checker.check_optional_text(&leg.label, "leg label", at);
       let leg_meta = checker.check_meta(meta, leg.confidence, &leg.sources, false, "leg", at);

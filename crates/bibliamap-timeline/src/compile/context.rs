@@ -367,8 +367,8 @@ impl<'a> Context<'a> {
          .filter(|o| o.chronology == Some(raw::Chronology::Secular))
          .map(|_| Chronology::Secular);
       let sources = obj
-         .filter(|o| !o.sources.is_empty())
-         .map(|o| self.sources(&o.sources));
+         .and_then(|o| o.sources.as_ref())
+         .map(|s| self.sources(s));
       match convert_when(when).expect("validated date") {
          date::When::Instant(i) => AltDate::Instant(AltInstant {
             lo: i.lo,
@@ -470,11 +470,7 @@ impl<'a> Context<'a> {
       journey: &'b raw::Journey,
       leg: &'b raw::Leg,
    ) -> &'b ScalarList {
-      if leg.people.is_empty() {
-         &journey.people
-      } else {
-         &leg.people
-      }
+      leg.people.as_ref().unwrap_or(&journey.people)
    }
 
    pub fn fulfilment_people_groups<'b>(
@@ -763,6 +759,61 @@ alternatives = [{from="590 BCE", to="580 BCE", notes="another span"}]
    }
 
    #[test]
+   fn dates_in_a_sourced_record_distinguish_omitted_and_empty_sources() {
+      let people = r#"
+[[people]]
+id = "david"
+name = "David"
+sources = "record citation"
+born = { year = "1107 BCE" }
+died = { year = "1037 BCE", sources = [] }
+"#;
+      with_ctx(
+         &[("people/p.toml", FileKind::People, people)],
+         Set::All,
+         |ctx| {
+            let person = &ctx.parsed.people[0].data.people[0];
+            assert_eq!(ctx.sources(&person.sources)[0].cite, "record citation");
+            let born = to_value(ctx.when(person.born.as_ref().unwrap())).unwrap();
+            let died = to_value(ctx.when(person.died.as_ref().unwrap())).unwrap();
+            assert!(born.get("sources").is_none());
+            assert_eq!(died.get("sources"), Some(&json!([])));
+         },
+      );
+   }
+
+   #[test]
+   fn rehoboams_pending_parent_is_counted_in_checked() {
+      let people = r#"
+people = [
+ {id="solomon",name="Solomon"},
+ {id="rehoboam",name="Rehoboam",parents="solomon",review="checked"}
+]
+"#;
+      for set in [Set::All, Set::Checked] {
+         with_ctx(&[("people/p.toml", FileKind::People, people)], set, |ctx| {
+            let file = &ctx.parsed.people[0].data;
+            let rehoboam = file
+               .people
+               .iter()
+               .find(|p| p.id.get_ref() == "rehoboam")
+               .unwrap();
+            assert!(ctx.has(rehoboam.id.get_ref()));
+            let mut links = Links::default();
+            let parents = ctx.list(rehoboam.parents.ids(), &mut links);
+            let meta = ctx.meta(&[rehoboam.into(), (&file.defaults).into()], &links);
+            if set == Set::Checked {
+               assert!(parents.is_empty());
+               assert_eq!(meta.unverified_links, 1);
+            } else {
+               assert_eq!(parents, ["solomon"]);
+               assert_eq!(meta.unverified_links, 0);
+            }
+         });
+      }
+   }
+
+   #[test]
    fn zones() {
       use ZoneId::*;
       assert_eq!(
@@ -876,7 +927,7 @@ review='pending'
          (
             "journeys/j.toml",
             FileKind::Journeys,
-            "journeys=[{id='j',title='J',people='a',when='5 CE',legs=[{from='x',to='y',by='land'},{from='y',to='x',by='land',people='b'}]},{id='k',title='K',when='1 CE',color='c1'}]",
+            "journeys=[{id='j',title='J',people='a',when='5 CE',legs=[{from='x',to='y',by='land'},{from='y',to='x',by='land',people='b'},{from='x',to='y',by='land',people=[]}]},{id='k',title='K',when='1 CE',color='c1'}]",
          ),
       ];
       with_ctx(&files, Set::All, |ctx| {
@@ -897,6 +948,7 @@ review='pending'
          assert_eq!(ctx.journey_color("j"), PaletteKey::C2);
          assert_eq!(ctx.leg_travellers(j, &j.legs[0]).0, ["a"]);
          assert_eq!(ctx.leg_travellers(j, &j.legs[1]).0, ["b"]);
+         assert!(ctx.leg_travellers(j, &j.legs[2]).is_empty());
       });
       with_ctx(&files, Set::Checked, |ctx| {
          assert_eq!(ctx.territories_of("g").len(), 3)

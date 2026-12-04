@@ -318,8 +318,8 @@ pub struct WhenObj {
    #[serde(default)]
    pub alternatives: Vec<When>,
    pub confidence: Option<Confidence>,
-   #[serde(default)]
-   pub sources: Sources,
+   /// Omitted inherits the containing record's sources; an empty list overrides them.
+   pub sources: Option<Sources>,
    pub notes: Option<String>,
 }
 
@@ -1013,8 +1013,8 @@ pub struct Leg {
    #[serde(default)]
    pub refs: ScalarList,
    pub label: Option<Text>,
-   #[serde(default)]
-   pub people: ScalarList,
+   /// Omitted inherits the journey's travellers; an empty list means nobody.
+   pub people: Option<ScalarList>,
    #[serde(default)]
    pub via: ScalarList,
    pub route: Option<Route>,

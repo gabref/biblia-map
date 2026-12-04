@@ -32,6 +32,7 @@ lists what changed.
 12. [Differences from version 2](#12-differences-from-version-2)
 13. [Choices made here](#13-choices-made-here)
 14. [Schema additions required](#14-schema-additions-required)
+15. [Sets, checklists and review marks](#15-sets-checklists-and-review-marks)
 
 ## 1. Principles
 
@@ -76,7 +77,16 @@ lists what changed.
 
 ```text
 frontend/public/generated/timeline/
-  manifest.json                 always fetched first, revalidated every time
+  manifest.json                 always fetched first, revalidated every time; lists both sets
+  checklists.json               owner's research lists (internal review page only, §15)
+  all/                          set "all": every entry
+  checked/                      set "checked": only reviewed entries (§15)
+```
+
+The two sets have the same files with the same shapes. Each set folder holds:
+
+```text
+<set>/
   core.json                     axis, redirects, minor-id lists, regions, groups, places, books, lineages
   chapters.json                 all 1,189 chapters, cascade applied
   events.json                   events and eras of importance major or normal
@@ -130,7 +140,8 @@ The base map (land, coastlines, today's borders) is not compiled data. It is a f
   - the Genealogy view opens (it needs `people-minor.json` first, because descent chains run
     through minor people);
   - the reader chooses the "all" level of the Map's people picker.
-- **Resolving an id.** To resolve any id, the page follows these steps, in order:
+- **Resolving an id.** To resolve any id, the page follows these steps, in order. Every file
+  named here is in the reader's set ([§15](#15-sets-checklists-and-review-marks)).
   1. Replace it through `core.redirects` if it is a former id.
   2. Look it up in the tables already loaded.
   3. If it is in `core.minor.people` or `core.minor.events`, fetch that file (once) and look again.
@@ -153,40 +164,50 @@ behind.
 
 `manifest.json` is the only file with a fixed URL and no hash. The page fetches it with
 `fetch(url, { cache: 'no-cache' })`, so it is revalidated on every visit (nginx serves
-`/generated/` with `max-age=3600`). The page fetches every other file at
-`/generated/timeline/<path>?v=<hash>`, using the hash from the manifest, or from the research
-index for bodies. File names stay stable, so git diffs stay readable. The query string changes
-exactly when the bytes change.
+`/generated/` with `max-age=3600`). The page fetches every data file of the reader's set at
+`/generated/timeline/<set>/<path>?v=<hash>`, and `checklists.json` at
+`/generated/timeline/checklists.json?v=<hash>`. The hash comes from the manifest, or from the
+research index for bodies. File names stay stable, so git diffs stay readable. The query string
+changes exactly when the bytes change.
 
 ```jsonc
 {
   "format": "bibliamap-timeline",
   "version": 3,
-  "dataHash": "9c1e0f2a7b3d4c55",          // hash of the sorted "path:hash" lines of `files`
   "languages": ["en", "it", "pt"],
   "passageBuckets": 32,
-  "counts": { "regions": 30, "places": 300, "groups": 150, "territories": 200, "people": 3000,
-              "lineages": 20, "events": 2000, "journeys": 100, "prophecies": 150,
-              "fulfilments": 350, "books": 66, "chapters": 1189, "articles": 200 },
-  "files": {                                // every file except manifest.json and article bodies
-    "core.json":          { "hash": "3f9a2c1b7d4e8a01", "bytes": 301234 },
-    "chapters.json":      { "hash": "…", "bytes": 0 },
-    "passages/00.json":   { "hash": "…", "bytes": 0 },
-    "research/index.json":{ "hash": "…", "bytes": 0 }
-    // …
-  }
+  "defaultSet": "all",
+  "sets": {
+    "all": {
+      "dataHash": "9c1e0f2a7b3d4c55",      // hash of the sorted "path:hash" lines of `files`
+      "counts": { "regions": 30, "places": 300, "groups": 150, "territories": 200, "people": 3000,
+                  "lineages": 20, "events": 2000, "journeys": 100, "prophecies": 150,
+                  "fulfilments": 350, "books": 66, "chapters": 1189, "articles": 200 },
+      "files": {                            // every file of the set except article bodies
+        "core.json":          { "hash": "3f9a2c1b7d4e8a01", "bytes": 301234 },
+        "chapters.json":      { "hash": "…", "bytes": 0 },
+        "passages/00.json":   { "hash": "…", "bytes": 0 },
+        "research/index.json":{ "hash": "…", "bytes": 0 }
+        // …
+      }
+    },
+    "checked": { "dataHash": "…", "counts": { /* same keys */ }, "files": { /* same paths */ } }
+  },
+  "checklists": { "hash": "…", "bytes": 0 }   // checklists.json (§15)
 }
 ```
 
 - `hash` is the first 16 lowercase hex characters of the SHA-256 of the file's bytes. `bytes` is
   the uncompressed size.
-- `files` keys are paths relative to `timeline/`, with `/` separators and sorted byte-wise. Every
-  passage bucket is listed, including an empty one (`{"byEntry":{}}`).
-- Article bodies are listed in `research/index.json`. They are not listed here, which keeps the
-  manifest small. The index's own hash changes whenever a body changes.
-- `dataHash` identifies the whole dataset, for example as a cache key for the page's own memo.
-  It is the first 16 hex characters of the SHA-256 of the lines `"<path>:<hash>\n"`, one per
-  entry of `files`, in key order.
+- In each set, `files` keys are paths relative to the set folder (`timeline/<set>/`), with `/`
+  separators and sorted byte-wise. Both sets list the same paths. Every passage bucket is listed,
+  including an empty one (`{"byEntry":{}}`). `counts` counts that set's rows. In `checked`, `books`
+  is always 66 and `chapters` always 1,189.
+- Article bodies are listed in each set's `research/index.json`. They are not listed here, which
+  keeps the manifest small. The index's own hash changes whenever a body changes.
+- `dataHash` identifies one set, for example as a cache key for the page's own memo. It is the
+  first 16 hex characters of the SHA-256 of the lines `"<path>:<hash>\n"`, one per entry of that
+  set's `files`, in key order.
 - No `generatedAt` is stored: a timestamp would change the manifest on every run.
 - The page refuses a manifest whose `format` is not `bibliamap-timeline` or whose `version` it
   does not know, and shows "timeline data out of date, reload".
@@ -260,6 +281,7 @@ them except `confidence`.
 | `review` | `pending` \| `checked` | Effective value. It follows the same fallback rule as `confidence` (record → container → file `[defaults]`), and the default is `pending`. |
 | `reviewedBy?` | string | Present only when the effective `review` is `checked` and a reviewer is recorded (record or fallback). |
 | `sources` | `Source[]` | Effective list. |
+| `unverifiedLinks` | number | Links removed from this entry in the `checked` set ([§15](#15-sets-checklists-and-review-marks)). Always `0` in `all`. |
 
 Sub-assertions (periods, legs, routes, links, passages, refersTo items) carry `confidence`, and
 `sources` where listed. They do not carry `review`: review is per entry.
@@ -467,8 +489,8 @@ error.
 | --- | --- | --- |
 | `id` | string | `jeremiah-25` |
 | `book`, `chapter` | number | |
-| `written` | `When` | Where the chapter is drawn. |
-| `writtenFrom` | `chapter` \| `composed` \| `book` | Origin of `written` ([§8](#chapters)). |
+| `written` | `When \| null` | Where the chapter is drawn. `null` only in `checked`, for a chapter whose writing data is not checked ([§15](#15-sets-checklists-and-review-marks)). |
+| `writtenFrom` | `chapter` \| `composed` \| `book` \| `null` | Origin of `written` ([§8](#chapters)). `null` exactly when `written` is. |
 | `writers` | `string[]` | |
 | `writersLabel`, `placeName` | `LangText \| null` | |
 | `regions`, `places` | `string[]` | |
@@ -511,8 +533,8 @@ rule.
 | `id`, `title` | | |
 | `refs` | `VerseRange[]` | The first one decides where curves start. |
 | `chapters` | `string[]` | Chapter ids covered by `refs`, in order, without repeats. Curves start at `chapters[0]`. |
-| `spoken` | `When` | Always filled. |
-| `spokenFrom` | `prophecy` \| `chapter` \| `composed` \| `book` | |
+| `spoken` | `When \| null` | Always filled in `all`. In `checked` it is `null` when it would come from a chapter whose `written` is `null`. |
+| `spokenFrom` | `prophecy` \| `chapter` \| `composed` \| `book` \| `null` | `null` exactly when `spoken` is. |
 | `by` | `string[]` | |
 | `regions`, `places` | `string[]` | |
 | `importance`, `tags` | | |
@@ -658,7 +680,7 @@ may exist in Italian alone.
 | `refs` | `VerseRange[]` | |
 | `updated` | string | `YYYY-MM-DD`. |
 | `bodies` | `{ it?: BodyFile, en?: BodyFile, pt?: BodyFile }` | One key per body that exists. Each `BodyFile = { hash, bytes }`, and the file is `research/<id>.<lang>.json`. At least one key is present. |
-| `review`, `reviewedBy?`, `sources` | | From `meta.toml` (`review` default `pending`). There is no `confidence`: `meta.toml` has none, and an article argues rather than asserts. |
+| `review`, `reviewedBy?`, `sources`, `unverifiedLinks` | | From `meta.toml`; `unverifiedLinks` as in [§15](#15-sets-checklists-and-review-marks) (`review` default `pending`). There is no `confidence`: `meta.toml` has none, and an article argues rather than asserts. |
 
 `entries` lets the Research view name and link every related entry without loading
 `people.json` or `events.json`. `EntryKind`: `region` \| `place` \| `group` \| `territory` \|
@@ -871,6 +893,7 @@ view, a minor file is also fetched whenever an id resolves to it ([§2.1](#21-mi
 | **Spiral** | `core`, `events`, `chapters`, `people` | none (the Spiral draws no minor entries) |
 | **Prophecies** | `core`, `prophecies`, `chapters`, `events` | `research/index` (idle) |
 | **Research** | `core`, `research/index` | the body of the selected article in the chosen language (on selection) |
+| **Review** (internal page) | `checklists.json` only | nothing until an item is opened. Then the `all` set's files that the item's entry resolves to ([§2.1](#21-minor-entries-and-resolving-an-id)), or the article body. |
 | **Genealogy** | `core`, `people`, `people-minor` | `research/index` (idle); passage bucket (on selection) |
 
 What each view reads, so that no view needs anything outside its files:
@@ -904,7 +927,8 @@ from the per-record sizes of `demo-data.json`, plus the new fields.
 
 | File | Rows | Raw | gz |
 | --- | --- | --- | --- |
-| `manifest.json` | — | 2 KB | 1 KB |
+| `manifest.json` | both sets | 5 KB | 2 KB |
+| `checklists.json` | ~6,500 items in 5 lists | 1.4 MB | 250 KB |
 | `core.json` | 30 regions, 150 groups, 300 places, 66 books, 20 lineages, 3,200 minor ids | 350 KB | 65 KB |
 | `chapters.json` | 1,189 | 750 KB | 75 KB |
 | `events.json` | 1,200 major/normal | 780 KB | 120 KB |
@@ -931,9 +955,15 @@ First screen per view (gz, raw in brackets):
 | Spiral | core, events, chapters, people | ~355 KB (2.5 MB) |
 | Prophecies | core, prophecies, chapters, events | ~300 KB (2.1 MB) |
 | Research | core, research/index | ~125 KB (650 KB) |
+| Review | checklists.json | ~250 KB (1.4 MB) |
 | Genealogy | core, people, people-minor | ~360 KB (2.25 MB) |
 
 Zooming in to the minor level adds about 275 KB gz (both minor files) to the time charts.
+
+The table is for the `all` set. The `checked` set has the same files, and every file is at most
+the size of its `all` counterpart. `chapters.json` and the books in `core.json` keep all their
+rows, with `null`s where data is unchecked. While little is checked, the `checked` files are a
+small fraction of `all`, and in total the folder holds at most twice the `all` size.
 
 ## 11. Checks the compile step adds
 
@@ -942,6 +972,7 @@ error, so no output is written:
 
 - an entry id equal to a chapter id;
 - a chapter missing after the cascade (every one of the 1,189 must resolve);
+- checklists and review marks: the checks listed in [§15](#15-sets-checklists-and-review-marks);
 - research: `meta.toml` missing a field, an unknown id in `about` (entry, former id or chapter),
   a `title`/`summary` without `en`, no body at all, Markdown outside the table in [§7](#7-research-articles),
   a link that is not `https:`, a `[[…]]` that is neither an id nor a reference, two articles with
@@ -1060,6 +1091,27 @@ Each line is a decision this document had to take, with its reason.
     group, which leaves `c9`–`c12` free for future roles. Royalty shares one key.
 38. **Link `label` repeated on the reversed links**: the Genealogy view shows the tie on whichever
     end is selected.
+39. **Two full set folders rather than a `review` filter applied in the page**: the page never
+    applies a rule, and the `checked` files stay small while little is checked.
+40. **Required link → drop the record; optional link → `null`; list → remove the item**: this is
+    the smallest rule that keeps every remaining id resolvable, and it runs to a fixed point.
+41. **`unverifiedLinks` on every entry in both sets** (`0` in `all`): one shape for both sets,
+    and the page says "N links not yet verified" without comparing sets.
+42. **Derived reverse lists are recomputed, not counted**: a missing child is counted once, on the
+    entry that wrote the link.
+43. **Unchecked chapters keep their row with every writing field emptied**, not only the dates:
+    writers, place and `refersTo` come from the same unchecked research.
+44. **`checklists.json` outside the sets**: it serves the internal review page, and its `status`
+    must see unchecked entries.
+45. **Checklist `entry` falls back to the item's own `id`**: the CSV says that `id` is the id the
+    entry takes, so a filled-in entry counts without editing the CSV twice.
+46. **`needs_check` is `yes` or empty → boolean**: this matches the existing draft lists in
+    `docs/timeline/checklists/`.
+47. **`article:<id>` to name an article**: articles have their own id namespace
+    ([choice 14](#13-choices-made-here)), and the prefix removes any ambiguity in checklists and
+    review marks.
+48. **One manifest for both sets, `version` kept at 3**: nothing has shipped yet, so the manifest
+    shape can still change without a version bump.
 
 ## 14. Schema additions required
 
@@ -1075,3 +1127,163 @@ team adds them to the schema and validator.
 
 These are also assumed and are being added to the schema separately: `review`/`reviewedBy`,
 `pt` in text tables, sources as `{ cite, url }`, and chapter ids in a research `about`.
+
+## 15. Sets, checklists and review marks
+
+### 15.1 Two sets: `all` and `checked`
+
+The compile step writes the whole dataset twice, as two **sets** under `timeline/`:
+
+| Set | Folder | Holds |
+| --- | --- | --- |
+| `all` | `timeline/all/` | Every entry, researched by AI and checked. |
+| `checked` | `timeline/checked/` | Only entries whose effective `review` is `checked`, plus the structure below. |
+
+Both sets have the same files, paths and shapes ([§2](#2-files-and-the-split), [§6](#6-file-shapes),
+[§7](#7-research-articles)). The manifest lists both, each with its own `dataHash`, `counts` and
+`files` ([§3](#3-manifest-and-cache-busting)).
+
+**The reader's choice.** The default is `all`. The set is kept in the URL as `?set=checked`. If
+`set` is absent or has any other value, the page uses `all`. Switching sets reloads the view's
+files from the other folder. Ids are the same in both sets, so a pinned id stays pinned if the
+entry exists in the new set. Otherwise the page says it is not yet verified.
+
+**What `checked` holds.**
+
+- **Always present (structure).** All regions, the 66 books and the 1,189 chapters, each carrying
+  its own `review`. Structure rows are never dropped, but their links are filtered like any other.
+- **A book whose effective `review` is `pending`** is present with `written: null`,
+  `composed: null`, `writers: []`, `writersLabel: null`, `regions: []`, `places: []`,
+  `placeName: null` and `refersTo: null`. `book`, `slug`, `name`, `chapters`, metadata and
+  `unverifiedLinks` (`0`) are kept.
+- **A chapter whose effective `review` is `pending`** is present with `written: null`,
+  `writtenFrom: null`, `writers: []`, `writersLabel: null`, `regions: []`, `places: []`,
+  `placeName: null`, `refersTo: null` and `sections: []`. `id`, `book`, `chapter`, `prophecies`
+  (filtered) and metadata are kept. `unverifiedLinks` is `0`, because nothing is counted for a
+  chapter that is blanked. A checked chapter drops its sections whose effective `review` is
+  `pending` (each counted as a link).
+- **Every other entry**: places, groups, territories, people, lineages, events, journeys,
+  prophecies, fulfilments and research articles are present only when their effective `review` is
+  `checked`. A checked fulfilment of an unchecked prophecy is absent, because fulfilments live
+  inside their prophecy.
+- `redirects` keeps only targets that are present. `core.minor` lists only the minor ids that are
+  present.
+
+**Link rule.** The `checked` set must be self-consistent: no id in it names an entry that is not
+in it. After choosing the entries, the compile step applies these rules to every id-valued field
+of every remaining record, and repeats until nothing changes:
+
+| Field kind | Examples | When the target is absent |
+| --- | --- | --- |
+| item of an id list | `people`, `groups`, `places`, `spouses`, `via`, `about`, `prophecies`, `by`, `within`, `extendedBy` | The item is removed. |
+| optional id (`string \| null`) | `partOf`, `parent`, `of`, `extends`, `Passage.chapter`/`prophecy`/`fulfilment`, `PlaceEnded.event` | It becomes `null`. `ended: { event }` becomes `ended: null`. |
+| a sub-record that names one target | a parent, ancestor or relation link; a refersTo item; a period whose only place is absent and that has no region; a passage | The sub-record is removed. |
+| a required id of an entry | `Territory.group`, a leg's `from`/`to`, a lineage's `from`/`to`/`path` members, `Fulfilment.event` | The **entry** is excluded from `checked` (the territory, the journey, the lineage, the fulfilment). Then the rules run again. |
+| article body `entry` link | `{ type: 'entry', id }` | It is replaced by its `children` (plain text). |
+
+Each removal or nulling of a link **written in the entry's own data** (including its
+sub-records and, for an article, its body) adds 1 to the entry's **`unverifiedLinks`**. The page
+says "N links not yet verified". Derived lists (`children`, `descendants`, `relatedFrom`, `parts`,
+`divisions`, `territories`, `extendedBy`, `lineages`, `writings`) and derived values (`color`,
+`region`, `stops`, `distanceKm`, `chapters`, passages, `research/index.byEntry` and `entries`)
+are **recomputed** from the remaining data and do not count. Removing a sub-record counts 1, not
+the links inside it. In `all`, `unverifiedLinks` is always `0`.
+
+A prophecy whose `spoken` would come from a chapter that is blanked gets `spoken: null`,
+`spokenFrom: null`. Passages and the research index of `checked` are built only from `checked`
+data.
+
+### 15.2 Checklists
+
+The owner's lists of everything to research.
+
+**Source.** `data/checklists/<list>.csv`, one file per list. The expected lists are `people`,
+`places`, `prophecies`, `prayers` and `events`. Any other file name is another list, whose name
+is the file name without `.csv`, kebab-case. The files are RFC 4180 CSV in UTF-8, comma-separated,
+with `"` quoting and this header exactly:
+
+```text
+id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
+```
+
+| Column | Rule | Output |
+| --- | --- | --- |
+| `id` | English kebab-case, unique in its list. It is the id the timeline entry takes when the entry exists. | `id` |
+| `name_en` | Required. | `name.en` |
+| `name_it`, `name_pt` | Optional. | `name.it?`, `name.pt?` |
+| `kind` | Free text (`man`, `woman`, `angel`, `city` …), may be empty. | `kind` (`string \| null`) |
+| `first_ref` | One Bible reference, may be empty. | `firstRef: VerseRange[]` |
+| `other_refs` | References separated by `;`, may be empty. | `otherRefs: VerseRange[]` |
+| `what` | Free text: who or what it is. May be empty. | `what` (`string \| null`) |
+| `needs_check` | `yes` or empty. | `needsCheck: boolean` |
+| `entry` | The id of the timeline entry (or chapter) that covers the item, or `article:<id>` for a research article. May be empty. | `entry`, `entryKind` |
+
+**Effective `entry`.** It is the `entry` column if filled. Otherwise it is the item's `id`, if a
+timeline entry with that id exists. Otherwise there is none. Former ids are redirected.
+
+**Status** (derived from the **`all`** data):
+
+| `status` | When |
+| --- | --- |
+| `todo` | No effective entry. |
+| `pending` | The entry exists and its effective `review` is `pending`. |
+| `checked` | The entry exists and its effective `review` is `checked`. |
+
+**`checklists.json`**, at `timeline/checklists.json` beside the manifest, outside both sets.
+Only the internal review page loads it.
+
+```ts
+{
+  lists: ChecklistList[],                 // sorted by `list`, byte-wise
+  counts: ChecklistCounts                 // over all lists
+}
+ChecklistList = { list: string, counts: ChecklistCounts, items: ChecklistItem[] }   // items in CSV order
+ChecklistCounts = { total: number, todo: number, pending: number, checked: number }
+ChecklistItem = {
+  id: string, name: LangText, kind: string | null,
+  firstRef: VerseRange[], otherRefs: VerseRange[], what: string | null, needsCheck: boolean,
+  entry: string | null,                   // effective entry: an id, or null
+  entryKind: EntryKind | 'article' | null,
+  status: 'todo' | 'pending' | 'checked',
+  reviewedBy?: string                     // when status is `checked` and a reviewer is recorded
+}
+```
+
+`entry` is written without the `article:` prefix. `entryKind: "article"` says what it is.
+
+**Checks the compile step adds** (errors):
+
+- a header other than the one above;
+- a duplicate `id` in one list, or an `id` that is not kebab-case;
+- an empty `name_en`;
+- `entry` naming an unknown id (entry, chapter or `article:<id>`);
+- a `first_ref` or `other_refs` item that does not parse with the reference grammar;
+- `needs_check` other than `yes` or empty;
+- a file in `data/checklists/` that is not `.csv`.
+
+### 15.3 Review marks
+
+The internal review page writes `review-marks.json` (the reviewer downloads it). A CLI command of
+`bibliamap-timeline` reads it and writes `review = "checked"` / `"pending"` and `reviewedBy` into
+the source files.
+
+```jsonc
+{
+  "format": "bibliamap-review-marks",
+  "version": 1,
+  "by": "owner",                 // the reviewer, written as reviewedBy
+  "date": "2026-12-04",          // YYYY-MM-DD
+  "checked": ["abraham", "fall-of-jerusalem", "article:why-607"],
+  "unchecked": ["tower-of-babel"]
+}
+```
+
+- Ids in `checked` and `unchecked` are entry ids (including fulfilments), chapter ids, or
+  `article:<id>` for research articles. They use the same notation as a checklist's `entry`
+  column.
+- `checked` sets `review = "checked"` and `reviewedBy = by`. `unchecked` sets `review = "pending"`
+  and removes `reviewedBy`.
+- The CLI rejects these cases: a `format` other than `bibliamap-review-marks`; a `version` other
+  than 1; an empty `by`; a `date` that is not `YYYY-MM-DD`; an unknown id; and an id that appears
+  in both lists or twice.
+- Both lists are sorted byte-wise when the page writes the file.

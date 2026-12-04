@@ -48,6 +48,8 @@ export interface EntryMeta {
    review: Review;
    reviewedBy?: string;
    sources: Source[];
+   /** Links removed from this entry in the `checked` set; always 0 in `all`. */
+   unverifiedLinks: number;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -134,15 +136,26 @@ export interface TimelineCounts {
    articles: number;
 }
 
+/** `all` = every entry; `checked` = only entries whose effective review is `checked`. */
+export type SetId = 'all' | 'checked';
+
+export interface SetManifest {
+   dataHash: string;
+   counts: TimelineCounts;
+   /** Path relative to `timeline/<set>/` → file; every file of the set except article bodies. */
+   files: Record<string, FileRef>;
+}
+
 export interface TimelineManifest {
    format: 'bibliamap-timeline';
    version: 3;
-   dataHash: string;
    languages: Lang[];
    passageBuckets: number;
-   counts: TimelineCounts;
-   /** Path relative to `timeline/` → file; every file except the manifest and article bodies. */
-   files: Record<string, FileRef>;
+   /** Used when the URL has no valid `?set=`. */
+   defaultSet: 'all';
+   sets: Record<SetId, SetManifest>;
+   /** `timeline/checklists.json`, outside the sets. */
+   checklists: FileRef;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -449,8 +462,9 @@ export interface Chapter extends EntryMeta {
    id: string;
    book: number;
    chapter: number;
-   written: When;
-   writtenFrom: WrittenFrom;
+   /** `null` only in `checked`, for a chapter whose writing data is not checked. */
+   written: When | null;
+   writtenFrom: WrittenFrom | null;
    writers: string[];
    writersLabel: LangText | null;
    regions: string[];
@@ -496,8 +510,9 @@ export interface Prophecy extends EntryMeta {
    title: LangText;
    refs: VerseRange[];
    chapters: string[];
-   spoken: When;
-   spokenFrom: 'prophecy' | WrittenFrom;
+   /** `null` only in `checked`, when it would come from a blanked chapter. */
+   spoken: When | null;
+   spokenFrom: 'prophecy' | WrittenFrom | null;
    by: string[];
    regions: string[];
    places: string[];
@@ -633,6 +648,7 @@ export interface ArticleSummary {
    review: Review;
    reviewedBy?: string;
    sources: Source[];
+   unverifiedLinks: number;
 }
 
 export interface ResearchEntryRef {
@@ -673,4 +689,61 @@ export interface ArticleBody {
    id: string;
    lang: Lang;
    blocks: Block[];
+}
+
+// ---------------------------------------------------------------------------------------------
+// checklists.json (top level, beside the manifest; internal review page only)
+// ---------------------------------------------------------------------------------------------
+
+export type ChecklistStatus = 'todo' | 'pending' | 'checked';
+
+export interface ChecklistCounts {
+   total: number;
+   todo: number;
+   pending: number;
+   checked: number;
+}
+
+export interface ChecklistItem {
+   id: string;
+   name: LangText;
+   kind: string | null;
+   firstRef: VerseRange[];
+   otherRefs: VerseRange[];
+   what: string | null;
+   needsCheck: boolean;
+   /** Effective entry id (without any `article:` prefix), or `null`. */
+   entry: string | null;
+   entryKind: EntryKind | 'article' | null;
+   status: ChecklistStatus;
+   reviewedBy?: string;
+}
+
+export interface ChecklistList {
+   /** File name without `.csv`. */
+   list: string;
+   counts: ChecklistCounts;
+   /** CSV order. */
+   items: ChecklistItem[];
+}
+
+export interface ChecklistsFile {
+   /** Sorted by `list`. */
+   lists: ChecklistList[];
+   counts: ChecklistCounts;
+}
+
+// ---------------------------------------------------------------------------------------------
+// review-marks.json (written by the review page, read by the `bibliamap-timeline` CLI)
+// ---------------------------------------------------------------------------------------------
+
+export interface ReviewMarks {
+   format: 'bibliamap-review-marks';
+   version: 1;
+   by: string;
+   /** `YYYY-MM-DD`. */
+   date: string;
+   /** Entry ids, chapter ids, or `article:<id>`; sorted. */
+   checked: string[];
+   unchecked: string[];
 }

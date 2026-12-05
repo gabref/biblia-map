@@ -220,3 +220,218 @@ label = { en = "Father of Jaazaniah", it = "Padre di Iaazania" }
 confidence = "low"
 sources = ["Jer 35:3"]
 notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
+
+[[people]]
+id = "jaazaniah-son-of-jeremiah"
+name = { en = "Jaazaniah (son of Jeremiah)", it = "Iaazania (figlio di Geremia)" }
+sex = "male"
+parents = ["jeremiah-father-of-jaazaniah"]
+region = "judah"
+refs = ["Jer 35:3"]
+importance = "minor"
+tags = ["rechabite-house"]
+confidence = "high"
+sources = ["Jer 35:3"]
+notes = "Son of Jeremiah son of Habazziniah (Jer 35:3). Jeremiah took him, his brothers, all his sons and the whole house of the Rechabites into the temple; the verse does not say outright that he belongs to that house. Not the prophet Jeremiah, and not Jaazaniah son of the Maacathite or of Shaphan."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["624 BCE", "618 BCE"] }
+role = "lived"
+label = { en = "Brought to the temple with the Rechabites", it = "Portato nel tempio con i recabiti" }
+confidence = "low"
+sources = ["Jer 35:1-5", "Jer 35:11"]
+notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar; Jer 25:1 equates Jehoiakim's 4th year with his 1st). Narrowing is an inference from verse 11 and is low."
+
+[[people]]
+id = "hanan-son-of-igdaliah"
+name = { en = "Hanan (son of Igdaliah)", it = "Hanan (figlio di Igdalia)" }
+sex = "male"
+parents = ["igdaliah"]
+region = "judah"
+refs = ["Jer 35:4"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 35:4"]
+notes = "His sons had a dining room in the temple, where Jeremiah brought the Rechabites (Jer 35:4). 'A man of the true God' may describe Hanan or his father Igdaliah; the verse does not settle which. Not Hanan the Levite of Ezra's day."
+
+[[people.periods]]
+region = "judah"
+when = "before 618 BCE"
+role = "lived"
+label = { en = "Father of sons with a temple room", it = "Padre di figli con una sala nel tempio" }
+confidence = "low"
+sources = ["Jer 35:4"]
+notes = "Window: named only as the father of the men whose room is mentioned, so the only bound is the scene itself, in Jehoiakim's days, which end 618 BCE (entry jehoiakim). No verse says when he lived."
+
+[[people]]
+id = "igdaliah"
+name = { en = "Igdaliah", it = "Igdalia" }
+sex = "male"
+region = "judah"
+refs = ["Jer 35:4"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 35:4"]
+notes = "Named only as the father of Hanan (Jer 35:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 618 BCE"
+role = "lived"
+label = { en = "Father of Hanan", it = "Padre di Hanan" }
+confidence = "low"
+sources = ["Jer 35:4"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: the scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
+
+[[people]]
+id = "maaseiah-son-of-shallum"
+name = { en = "Maaseiah (son of Shallum)", it = "Maaseia (figlio di Sallum)" }
+sex = "male"
+parents = ["shallum-father-doorkeeper-maaseiah"]
+region = "judah"
+refs = ["Jer 35:4"]
+importance = "minor"
+tags = ["temple"]
+confidence = "high"
+sources = ["Jer 35:4"]
+notes = "The Rechabites' room was above his dining room in the temple (Jer 35:4). 'The doorkeeper' may describe Maaseiah or his father Shallum; the verse does not settle which. Not Maaseiah the father of Zephaniah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["624 BCE", "618 BCE"] }
+role = "lived"
+label = { en = "Has a dining room in the temple", it = "Ha una sala da pranzo nel tempio" }
+confidence = "low"
+sources = ["Jer 35:1-4", "Jer 35:11"]
+notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar; Jer 25:1 equates Jehoiakim's 4th year with his 1st). Narrowing is an inference from verse 11 and is low."
+
+[[people]]
+id = "shallum-father-doorkeeper-maaseiah"
+name = { en = "Shallum (father of Maaseiah)", it = "Sallum (padre di Maaseia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 35:4"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 35:4"]
+notes = "Named only as the father of Maaseiah (Jer 35:4); the title 'doorkeeper' may belong to him or to his son."
+
+[[people.periods]]
+region = "judah"
+when = "before 618 BCE"
+role = "lived"
+label = { en = "Father of Maaseiah", it = "Padre di Maaseia" }
+confidence = "low"
+sources = ["Jer 35:4"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: the scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
+
+[[people]]
+id = "gemariah-son-of-shaphan"
+name = { en = "Gemariah (son of Shaphan)", it = "Ghemaria (figlio di Safan)" }
+sex = "male"
+parents = ["shaphan"]
+region = "judah"
+refs = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
+importance = "minor"
+tags = ["prince"]
+confidence = "high"
+sources = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
+notes = "Baruch read the scroll in his chamber at the temple (Jer 36:10); he sat among the princes and pleaded with the king not to burn the scroll (Jer 36:12, 25). Son of Shaphan (entry shaphan). Not Gemariah son of Hilkiah (Jer 29:3)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Prince; the scroll is read in his chamber", it = "Principe; il rotolo viene letto nella sua stanza" }
+confidence = "medium"
+sources = ["Jer 36:9-12", "Jer 36:25"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "micaiah-son-of-gemariah"
+name = { en = "Micaiah (son of Gemariah)", it = "Micaia (figlio di Ghemaria)" }
+sex = "male"
+parents = ["gemariah-son-of-shaphan"]
+region = "judah"
+refs = ["Jer 36:11-13"]
+importance = "minor"
+confidence = "high"
+sources = ["Jer 36:11-13"]
+notes = "Heard the words of the scroll and reported them to the princes in the secretary's chamber (Jer 36:11-13). Son of Gemariah son of Shaphan."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "lived"
+label = { en = "Hears the scroll and tells the princes", it = "Ascolta il rotolo e lo riferisce ai principi" }
+confidence = "medium"
+sources = ["Jer 36:9-13"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "delaiah-son-of-shemaiah"
+name = { en = "Delaiah (son of Shemaiah)", it = "Delaia (figlio di Semaia)" }
+sex = "male"
+parents = ["shemaiah-father-prince-delaiah"]
+region = "judah"
+refs = ["Jer 36:12", "Jer 36:25"]
+importance = "minor"
+tags = ["prince"]
+confidence = "high"
+sources = ["Jer 36:12", "Jer 36:25"]
+notes = "Named among the princes sitting in the secretary's chamber (Jer 36:12); with Elnathan and Gemariah he pleaded with the king not to burn the scroll (Jer 36:25)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Prince; pleads with the king not to burn the scroll", it = "Principe; chiede al re di non bruciare il rotolo" }
+confidence = "medium"
+sources = ["Jer 36:9-12", "Jer 36:25"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "elishama-secretary-prince-jehoiakim"
+name = { en = "Elishama (the secretary)", it = "Elisama (il segretario)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:12", "Jer 36:20-21"]
+importance = "minor"
+tags = ["prince", "scribe"]
+confidence = "high"
+sources = ["Jer 36:12", "Jer 36:20-21"]
+notes = "The secretary among the princes in the secretary's chamber (Jer 36:12); the scroll was deposited in his chamber (Jer 36:20) and fetched from it (Jer 36:21). Not Elishama son of David, nor Elishama of Jer 41:1."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Secretary; the scroll is kept in his chamber", it = "Segretario; il rotolo è custodito nella sua stanza" }
+confidence = "medium"
+sources = ["Jer 36:9-12", "Jer 36:20-21"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "shemaiah-father-prince-delaiah"
+name = { en = "Shemaiah (father of Delaiah)", it = "Semaia (padre di Delaia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:12"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:12"]
+notes = "Named only as the father of the prince Delaiah (Jer 36:12)."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Father of the prince Delaiah", it = "Padre del principe Delaia" }
+confidence = "low"
+sources = ["Jer 36:12"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son sits among the princes in 624 BCE (entry delaiah-son-of-shemaiah)."

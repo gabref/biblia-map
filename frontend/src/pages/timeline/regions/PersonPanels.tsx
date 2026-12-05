@@ -3,16 +3,18 @@ import { useLocale, useT } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { researchHref, timelineHref, type RouteParams } from '../../../routing/routes';
 import type { Person } from '../../../timeline/contract';
-import { usePassages } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { edgeKnown, formatRange, formatWhen, formatYear, whenBounds } from '../../../timeline/format/dates';
+import { edgeKnown, formatYear, whenBounds } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
+import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { VirtualList } from '../../../timeline/ui/VirtualList';
+import { regionDate } from './regionDates';
 import { contemporaries } from './regionsLayout';
 
 interface Props {
@@ -27,7 +29,7 @@ function regionNames(ids: string[], store: TimelineStore, locale: ReturnType<typ
    }).join(', ');
 }
 
-function lifeRange(person: Person) {
+function sparklineBounds(person: Person) {
    const dates = person.periods.flatMap(p => {
       const { lo, hi } = whenBounds(p.when);
       return [lo, hi].filter((year): year is number => year !== null);
@@ -40,9 +42,11 @@ function AllPeople({ store, person, select, minor }: Pick<Props, 'store' | 'pers
    const t = useT(), locale = useLocale();
    const [sort, setSort] = useState<'date' | 'name'>('date');
    const people = useMemo(() => store.people().filter(p => minor || p.importance !== 'minor').map(p => ({
-      p, name: txt(p.name, locale), ...lifeRange(p),
+      p, name: txt(p.name, locale), ...sparklineBounds(p),
+      sortYear: p.born?.lo ?? p.born?.hi ?? p.died?.lo ?? p.died?.hi ?? Infinity,
+      life: regionDate({ from: p.born, to: p.died }, locale),
       regions: regionNames(p.periods.flatMap(q => q.regions).concat(p.region ? [p.region] : []), store, locale),
-   })).sort((a, b) => (sort === 'date' ? (a.lo ?? Infinity) - (b.lo ?? Infinity) : 0) || a.name.localeCompare(b.name, locale)),
+   })).sort((a, b) => (sort === 'date' ? a.sortYear - b.sortYear : 0) || a.name.localeCompare(b.name, locale)),
    [store, store.version, minor, locale, sort]);
    const { start, end } = store.core().axis;
    const x = (year: number) => 10 + Math.max(0, Math.min(1, (year - start) / (end - start))) * 150;
@@ -51,16 +55,20 @@ function AllPeople({ store, person, select, minor }: Pick<Props, 'store' | 'pers
       <button type="button" aria-pressed={sort === 'date'} onClick={() => setSort('date')}>{t('timeline.regions.byDate')}</button>
       <button type="button" aria-pressed={sort === 'name'} onClick={() => setSort('name')}>{t('timeline.regions.byName')}</button>
    </div>
-      <VirtualList items={people} rowHeight={44} maxHeight={520} label={title} renderRow={({ p, name, lo, hi, regions }) =>
-         <button type="button" className="regions-person-row" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}>
-            <span><strong>{name}</strong> {p.roles.map(role => t(`timeline.personRole.${role}`)).join(', ')}
-               <small>{[ formatRange(lo, hi, locale), regions ].filter(Boolean).join(' · ')}</small></span>
-            <svg viewBox="0 0 170 16" width={170} height={16} aria-hidden="true">
-               <path d="M0 8H170" stroke="var(--viz-grid)" />
-               {(lo !== null || hi !== null) && <LifeBar x1={x(lo ?? hi!)} x2={Math.max(x(lo ?? hi!) + 1, x(hi ?? lo!))} y={8} height={5}
-                  fade={10} color={person?.id === p.id ? 'var(--select)' : paletteVar(p.color)} bornKnown={edgeKnown(p.born)} diedKnown={edgeKnown(p.died)} />}
-            </svg>
-         </button>} />
+      <VirtualList items={people} rowHeight={people.some(({ p }) => p.unverifiedLinks > 0) ? 76 : 52} maxHeight={520} label={title} renderRow={({ p, name, life, lo, hi, regions }) =>
+         <div className="regions-person-item">
+            <button type="button" className="regions-person-row" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}
+               aria-describedby={p.unverifiedLinks ? `regions-links-${p.id}` : undefined}>
+               <span><strong>{name}</strong> {p.roles.map(role => t(`timeline.personRole.${role}`)).join(', ')} <ReviewMark review={p.review} />
+                  <small title={life}>{[ life, regions ].filter(Boolean).join(' · ')}</small></span>
+               <svg viewBox="0 0 170 16" width={170} height={16} aria-hidden="true">
+                  <path d="M0 8H170" stroke="var(--viz-grid)" />
+                  {(lo !== null || hi !== null) && <LifeBar x1={x(lo ?? hi!)} x2={Math.max(x(lo ?? hi!) + 1, x(hi ?? lo!))} y={8} height={5}
+                     fade={10} color={person?.id === p.id ? 'var(--select)' : paletteVar(p.color)} bornKnown={edgeKnown(p.born)} diedKnown={edgeKnown(p.died)} />}
+               </svg>
+            </button>
+            {p.unverifiedLinks > 0 && <div id={`regions-links-${p.id}`}><UnverifiedLinksNote count={p.unverifiedLinks} /></div>}
+         </div>} />
    </section>;
 }
 
@@ -70,12 +78,12 @@ function PersonDetail({ person, store, params, select }: Pick<Props, 'store' | '
    const articles = store.researchIndex()?.byEntry[person.id];
    return <EntryCard entry={{ kind: 'person', row: person }} store={store} params={params} onClose={() => select(null)}>
       <div className="tl-seg">{([ 'born', 'died' ] as const).map(edge => <span key={edge} className="tl-badge" data-known={edgeKnown(person[edge])}>
-         {t(`timeline.regions.${edge}`, { date: formatWhen(person[edge], locale) })}
+         {t(`timeline.regions.${edge}`, { date: regionDate(person[edge], locale) })}
       </span>)}</div>
       <ol className="regions-periods">{person.periods.map((p, i) => <li key={i}>
          <span>{t(`timeline.periodRole.${p.role}`)}</span>
          <strong>{regionNames(p.regions.length ? p.regions : person.region ? [ person.region ] : [], store, locale)}</strong>
-         <span>{formatWhen(p.when, locale)}</span>{p.label && <span>{txt(p.label, locale)}</span>}
+         <span>{regionDate(p.when, locale)}</span>{p.label && <span>{txt(p.label, locale)}</span>}
       </li>)}</ol>
       <dl><dt>{t('timeline.regions.chaptersWritten')}</dt><dd>{chapters.length}</dd></dl>
       <div className="tl-row-links">
@@ -87,9 +95,8 @@ function PersonDetail({ person, store, params, select }: Pick<Props, 'store' | '
 
 function PersonSources({ person, store, params }: Pick<Props, 'store' | 'params'> & { person: Person }): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const { data } = usePassages(store, person.id);
-   return <div className="regions-panels"><section className="regions-panel">
-      <h2>{t('timeline.regions.passagesAbout', { name: txt(person.name, locale), count: data?.length ?? '…' })}</h2>
+   return <div className="regions-panels"><section className="regions-panel" aria-labelledby="regions-passages-person">
+      <span className="eyebrow" id="regions-passages-person">{t('timeline.regions.passagesAbout', { name: txt(person.name, locale) })}</span>
       <PassagesPanel store={store} id={person.id} params={params} isPerson />
       <small>{t('timeline.regions.verseNote')}</small>
    </section><section className="regions-panel" aria-label={t('timeline.research.one')}>

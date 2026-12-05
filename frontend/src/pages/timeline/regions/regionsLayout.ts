@@ -3,8 +3,9 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, formatWhen, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { regionDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
 export type LaneType = typeof LANE_TYPES[number];
@@ -183,7 +184,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    for (const group of lane.groups) {
       const { x1, x2 } = pixelRange(scale, group.when);
       const slot = groupRows.place(x1, x2, lane.groups.length);
-      const name = txt(group.name, locale), full = name + ' · ' + formatWhen(group.when, locale);
+      const name = txt(group.name, locale), full = name + ' · ' + regionDate(group.when, locale);
       row.groups.push({ group, x1, x2, y: y + slot * 18,
          label: [ full, name ].find(label => textWidth(label) + 8 <= x2 - x1) ?? '' });
       used = Math.max(used, slot + 1);

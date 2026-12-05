@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { clearTimelineCache } from '../../../timeline/data/loader';
-import { people } from '../../../timeline/__fixtures__/all/people';
+import { span, verified } from '../../../timeline/__fixtures__/all/core';
+import { events } from '../../../timeline/__fixtures__/all/events';
+import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
+import { minorPeople, people } from '../../../timeline/__fixtures__/all/people';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { RegionsView } from './RegionsView';
 
@@ -35,8 +38,10 @@ it('selects a person from the list and shows their passages and writings link', 
    const requests = renderView();
    fireEvent.click(await screen.findByRole('button', { name: /^Jeremiah/ }));
    expect(window.location.search).toContain('sel=jeremiah');
-   expect(await screen.findByText(/Passages about Jeremiah/)).toBeVisible();
    expect(await screen.findByText('Jeremiah 25:1-14')).toBeVisible();
+   const passages = screen.getByRole('region', { name: 'Passages about Jeremiah' });
+   expect(within(passages).getAllByRole('heading')).toHaveLength(1);
+   expect(within(passages).getByRole('heading')).toHaveTextContent(/Passages.*2$/);
    expect(screen.getByRole('link', { name: 'See their writings' })).toHaveAttribute('href', '/timeline?sel=jeremiah');
    expect(requests.some(p => p.startsWith('all/passages/'))).toBe(true);
 });
@@ -184,4 +189,77 @@ it('names the succession row for the kingdom a person reigned over, including in
    const period = { ...king.periods[0], regions: [ 'benjamin' ], of: 'kingdom-of-judah' };
    renderView('', undefined, { 'all/people.json': { people: [ { ...king, scope: 'bible', periods: [period] } ] } });
    expect(await screen.findByText('Kings of Judah')).toBeInTheDocument();
+});
+
+it('labels a secular reign and its alternative in the king tooltip, period list and table', async () => {
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const when = { ...span(-624, -581), chronology: 'secular', alt: [span(-625, -582)] };
+   const reign = { ...king.periods[0], of: 'kingdom-of-judah', regions: ['judah'], when };
+   renderView('?sel=nebuchadnezzar', undefined, {
+      'all/people.json': { people: [{ ...king, periods: [reign] }] },
+   });
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   const title = within(lane).getByText(/^Nebuchadnezzar ·/, { selector: 'title' });
+   const period = within(screen.getByRole('article')).getByText('reigned', { selector: 'li span' }).closest('li')!;
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   const tableRow = within(screen.getByRole('table')).getByRole('row', { name: /Nebuchadnezzar/ });
+   for (const element of [title, period, tableRow]) {
+      expect(element).toHaveTextContent(/625.*582 B.C.E./);
+      expect(element).toHaveTextContent('secular chronology');
+      expect(element).toHaveTextContent(/626–583 B.C.E. · JW chronology/);
+   }
+});
+
+it('opens a direct checked link when the only person is in the minor index', async () => {
+   const person = { ...minorPeople.people[0], ...verified };
+   const requests = renderView('?set=checked&sel=' + person.id, undefined, {
+      'checked/core.json': { ...checkedCore, minor: { people: [person.id], events: [] } },
+      'checked/people.json': { people: [] },
+      'checked/chapters.json': { chapters: [] },
+      'checked/people-minor.json': { people: [person] },
+   });
+   expect(await screen.findByRole('heading', { name: person.name.en })).toBeVisible();
+   expect(requests).toContain('checked/people-minor.json');
+});
+
+it('keeps the modern year when resizing the grip to the full axis until All is pressed', async () => {
+   renderView('?win=-4000..2050&year=1914');
+   const start = await screen.findByRole('slider', { name: 'Start of the window' });
+   fireEvent.keyDown(start, { key: 'ArrowLeft' });
+   expect(new URLSearchParams(location.search).get('win')).toBe('-4025..2050');
+   expect(screen.getByRole('heading', { name: 'Contemporaries in 1914 C.E.' })).toBeVisible();
+   const strip = start.closest('[role="group"]') as HTMLElement;
+   fireEvent.click(within(strip).getByRole('button', { name: 'All' }));
+   expect(new URLSearchParams(location.search).has('win')).toBe(false);
+   expect(screen.getByRole('heading', { name: 'Contemporaries in 100 C.E.' })).toBeVisible();
+});
+
+it('shows unknown and approximate life dates alongside the activity sparkline', async () => {
+   renderView();
+   const list = await screen.findByRole('list', { name: /All people/ });
+   const daniel = within(list).getByRole('button', { name: /^Daniel/ });
+   expect(daniel).toHaveTextContent('?');
+   expect(daniel).not.toHaveTextContent(/618|537/);
+   expect(daniel.querySelector('svg rect')).toBeInTheDocument();
+   expect(within(list).getByRole('button', { name: /^Jeremiah/ })).toHaveTextContent('?–c. 581 B.C.E.');
+});
+
+it('shows the pending mark and removed-link count in All people and keyboard-accessible event details', async () => {
+   const daniel = people.people.find(p => p.id === 'daniel')!;
+   const event = events.events.find(e => e.id === 'fall-of-babylon')!;
+   renderView('', undefined, {
+      'all/people.json': { people: [{ ...daniel, unverifiedLinks: 2 }] },
+      'all/events.json': { events: [{ ...event, unverifiedLinks: 1 }] },
+   });
+   const list = await screen.findByRole('list', { name: /All people/ });
+   const row = within(list).getByRole('listitem');
+   expect(row).toHaveTextContent('to be verified');
+   expect(row).toHaveTextContent('2 links not yet verified');
+   const marker = screen.getByRole('button', { name: 'Fall of Babylon' });
+   act(() => marker.focus());
+   const detail = screen.getByRole('tooltip');
+   expect(detail).toHaveTextContent('539 B.C.E.');
+   expect(detail).toHaveTextContent('to be verified');
+   expect(detail).toHaveTextContent('1 link not yet verified');
+   expect(marker).toHaveAccessibleDescription(/1 link not yet verified/);
 });

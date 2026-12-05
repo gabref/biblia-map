@@ -1003,7 +1003,7 @@ export const en = {
    'timeline.regions.allPeople': 'All people ({count})',
    'timeline.regions.byDate': 'By date',
    'timeline.regions.byName': 'By name',
-   'timeline.regions.passagesAbout': 'Passages about {name} ({count})',
+   'timeline.regions.passagesAbout': 'Passages about {name}',
    'timeline.regions.verseNote': 'Exact verses are shown when recorded, otherwise the chapter.',
    'timeline.regions.born': 'Born · {date}',
    'timeline.regions.died': 'Died · {date}',

@@ -3,7 +3,7 @@ import { ErrorState } from '../../../components/ErrorState';
 import { useLocale, useT } from '../../../i18n';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
-import { formatRange, whenBounds } from '../../../timeline/format/dates';
+import { formatDated, formatRange, isSpan } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
@@ -17,6 +17,7 @@ import { snapYear } from '../../../timeline/ui/yearLine';
 import { useDragPan, useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { formatWindow, parseWindow, parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
+import { alternativeDates } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { RegionsControls, RegionsLegends } from './RegionsControls';
@@ -78,9 +79,17 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    }, [store, store.version, core, locale, t, extendedStrip]);
    const roots = core.regions.filter(r => !r.parent);
    const rows = useMemo(() => contents.flatMap(l => [ ...l.kings, ...l.periods ].map(({ person, period }) => {
-      const { lo, hi } = whenBounds(period.when);
+      const when = period.when;
+      function endpoint(side: 'from' | 'to') {
+         if (isSpan(when)) {
+            const edge = when[side];
+            return formatDated(edge && { ...edge, chronology: edge.chronology ?? when.chronology }, locale);
+         }
+         const year = side === 'from' ? when.lo : when.hi;
+         return formatDated(year === null ? null : { ...when, lo: year, hi: year }, locale);
+      }
       return { person: txt(person.name, locale), role: t(`timeline.periodRole.${period.role}`), region: txt(l.region.name, locale),
-         from: formatRange(lo, lo, locale), to: formatRange(hi, hi, locale) };
+         from: endpoint('from'), to: endpoint('to'), alternatives: alternativeDates(when, locale) };
    })), [contents, locale, t]);
    function changeWindow(next: WindowRange | null) {
       const nextYear = clampYear(year, next ?? full);
@@ -154,7 +163,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <RegionsLegends />
          <ChartTable caption={t('timeline.table.caption', { window: windowLabel(win, locale) })} rows={rows}
             columns={[ { key: 'person', label: t('timeline.regions.person') }, { key: 'role', label: t('timeline.regions.role') },
-               { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') } ]} />
+               { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
+               { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
       <PersonPanels store={store} params={params} person={selected} minor={minor} year={year} pinned={pinned} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
@@ -165,7 +175,8 @@ export function RegionsView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
    const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json' ] });
    return <TimelineLayout view="regions" title={t('timeline.view.regions.title')} description={t('timeline.view.regions.description')}>
-      <TimelineGate state={state} isEmpty={s => !s.people().length && !s.events().length && !s.chapters().some(c => c.written) && !s.core().groups.some(g => g.when)}>
+      <TimelineGate state={state} isEmpty={s => !s.people().length && !s.events().length &&
+         !s.core().minor.people.length && !s.core().minor.events.length && !s.chapters().some(c => c.written) && !s.core().groups.some(g => g.when)}>
          {store => <Regions key={store.set} store={store} params={params} />}
       </TimelineGate>
    </TimelineLayout>;

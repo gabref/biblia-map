@@ -1,11 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cx } from '../../../lib/cx';
 import { useLocale, useT } from '../../../i18n';
-import type { Chapter } from '../../../timeline/contract';
+import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { edgeKnown, formatWhen, formatYear } from '../../../timeline/format/dates';
+import { edgeKnown, formatYear } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -15,6 +15,7 @@ import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { YearFlag } from '../../../timeline/ui/YearFlag';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
+import { regionDate } from './regionDates';
 import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
 
 interface Props {
@@ -54,7 +55,7 @@ function ChapterHint({ chapter, store }: { chapter: Chapter; store: TimelineStor
       return entry?.kind === 'person' ? [ txt(entry.row.name, locale) ] : [];
    });
    return <><strong>{chapterName(chapter.id, store, locale)}</strong>
-      <div>{formatWhen(chapter.written, locale)}</div>
+      <div>{regionDate(chapter.written, locale)}</div>
       <div>{txt(chapter.writersLabel, locale) || writers.join(', ')}</div>
       <ReviewMark review={chapter.review} /><UnverifiedLinksNote count={chapter.unverifiedLinks} />
    </>;
@@ -71,7 +72,8 @@ export function RegionLane(props: Props): React.ReactElement {
 function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSelect, onToggle }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
-   const hover = useHoverCard<React.ReactNode>();
+   const tooltipId = useId();
+   const hover = useHoverCard<{ body: React.ReactNode; eventId?: string }>();
    const { card } = hover;
    const { height, rows } = family;
    const region = txt(family.region.name, locale);
@@ -86,7 +88,12 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
    const avoidEnd = flagLeft + flagWidth + (captionRight ? captionWidth + 5 : 0);
    function show(e: PointerEvent<SVGElement>, body: React.ReactNode) {
       const rect = ref.current!.getBoundingClientRect();
-      hover.enter(body, e.clientX - rect.left, e.clientY - rect.top);
+      hover.enter({ body }, e.clientX - rect.left, e.clientY - rect.top);
+   }
+   function showEvent(event: TimelineEvent, x: number, y: number) {
+      const body = <><strong>{txt(event.title, locale)}</strong><div>{regionDate(event.when, locale)}</div>
+         <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
+      hover.enter({ body, eventId: event.id }, x / VIEW_WIDTH * ref.current!.clientWidth, y / height * ref.current!.clientHeight);
    }
    function kingsLabel(row: FamilyLayout['rows'][number]) {
       const offices = [...new Set(row.kings.map(king => king.period.of!))];
@@ -132,7 +139,7 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
                </g>}
                {row.groups.map(({ group, x1, x2, y, label }) => {
                   const color = group.scope === 'world' ? 'var(--canon-revelation)' : 'var(--canon-history)';
-                  return <g key={group.id}><title>{txt(group.name, locale)} · {formatWhen(group.when, locale)}</title>
+                  return <g key={group.id}><title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
                      {label && <text x={x1 + 4} y={y + 11}>{label}</text>}</g>;
                })}
@@ -149,7 +156,7 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
                   {kingsLabel(row)}
                </text>}
                {row.kings.map((king, i) => <g key={king.person.id + ':' + king.index} className="regions-hit" onClick={e => pick(e, king.person.id)}>
-                  <title>{txt(king.person.name, locale)} · {formatWhen(king.period.when, locale)}</title>
+                  <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>
                   <rect x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
                      fill={selected === king.person.id ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'} />
                   {king.label && <text x={king.labelX} y={king.labelY} className={cx(king.inside && 'regions-in-bar', selected === king.person.id && 'regions-selected-king')}>{king.label}</text>}
@@ -158,14 +165,14 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
                   const active = selected === p.person.id, shape = barShape(p.period.role);
                   const color = active ? 'var(--select)' : paletteVar(p.person.color);
                   return <g key={p.person.id + ':' + p.index} onClick={e => pick(e, p.person.id)} className="regions-hit">
-                     <title>{txt(p.person.name, locale)} · {formatWhen(p.period.when, locale)}</title>
+                     <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>
                      <LifeBar x1={p.x1} x2={Math.max(p.x1 + 3, p.x2)} y={p.y} height={shape === 'solid' ? (active ? 7 : 6) : shape === 'hollow' ? 4.8 : 1.8}
                         color={color} hollow={shape === 'hollow'} bornKnown={!p.first || edgeKnown(p.person.born)} diedKnown={!p.last || edgeKnown(p.person.died)} />
                      <rect x={p.x1 - 2} y={p.y - 6} width={Math.max(6, p.x2 - p.x1 + 4)} height={12} fill="transparent" />
                      {p.label && <text x={p.labelX} y={p.labelY} fontWeight={active ? 700 : 500}>{p.label}</text>}
                   </g>;
                })}
-               {row.events.map(({ event, x, y, label }) => <g key={event.id}><title>{txt(event.title, locale)} · {formatWhen(event.when, locale)}</title>
+               {row.events.map(({ event, x, y, label }) => <g key={event.id}>
                   <path d={`M${x} ${y - 3.4}l3.4 3.4 -3.4 3.4 -3.4 -3.4z`} fill={paletteVar(event.color)} />
                   {label && <text x={x + 7} y={y + 4}>{label}</text>}
                </g>)}
@@ -186,6 +193,14 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
             style={{ left: (lane.region.parent ? 14 : 2) / VIEW_WIDTH * 100 + '%', top: (y + 11) / height * 100 + '%' }}
             onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}><ChevronRight aria-hidden="true" size={14} /></button>;
       })}
-      {card && <HoverCard x={card.x} y={card.y} viewWidth={ref.current!.clientWidth} viewHeight={ref.current!.clientHeight}>{card.item}</HoverCard>}
+      {rows.flatMap(row => row.events.map(({ event, x, y, label }) => {
+         const open = () => showEvent(event, x, y);
+         return <button type="button" className="regions-event-hit" key={event.id} aria-label={txt(event.title, locale)}
+            aria-describedby={card?.item.eventId === event.id ? tooltipId : undefined}
+            style={{ left: (x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%', width: (11 + textWidth(label)) / VIEW_WIDTH * 100 + '%' }}
+            onPointerEnter={open} onPointerLeave={hover.leave} onFocus={open} onBlur={hover.leave}
+            onClick={e => { e.stopPropagation(); open(); }} onKeyDown={e => { if (e.key === 'Escape') hover.leave(); }} />;
+      }))}
+      {card && <HoverCard x={card.x} y={card.y} viewWidth={ref.current!.clientWidth} viewHeight={ref.current!.clientHeight}><div id={tooltipId}>{card.item.body}</div></HoverCard>}
    </div>;
 }

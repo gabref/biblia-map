@@ -997,7 +997,7 @@ export const it: Partial<Messages> = {
    'timeline.regions.allPeople': 'Tutti i personaggi ({count})',
    'timeline.regions.byDate': 'Per data',
    'timeline.regions.byName': 'Per nome',
-   'timeline.regions.passagesAbout': 'Passi su {name} ({count})',
+   'timeline.regions.passagesAbout': 'Passi su {name}',
    'timeline.regions.verseNote': 'Versetti precisi quando li abbiamo segnati, altrimenti solo il capitolo.',
    'timeline.regions.born': 'Nascita · {date}',
    'timeline.regions.died': 'Morte · {date}',

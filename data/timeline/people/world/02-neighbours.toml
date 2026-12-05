@@ -67,6 +67,7 @@ name = { en = "Ben-hadad I", it = "Ben-Adad I" }
 aliases = ["Ben-hadad (son of Tabrimmon)"]
 sex = "male"
 roles = ["ruler"]
+parents = ["tabrimmon"]
 region = "aram"
 refs = ["1 Ki 15:16-21", "2 Chr 16:1-6"]
 groups = ["kingdom-of-aram-damascus"]
@@ -241,3 +242,39 @@ label = { en = "Healed of leprosy through Elisha", it = "Guarito dalla lebbra tr
 confidence = "low"
 sources = ["2 Ki 5:5-8", { cite = "it-2 “Naaman”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003149" }]
 notes = "Window derived: Insight puts the healing in the reign of Jehoram of Israel, c. 917-905 BCE (dates of the existing entry jehoram-king-of-israel). The verses do not name the king; the article does."
+
+# ---- Added in batch gaps-02 (research log: docs/timeline/research-log/gaps-02.md) ----
+
+[[people]]
+id = "tabrimmon"
+name = { en = "Tabrimmon", it = "Tabrimmon" }
+sex = "male"
+born = { year = "before 962 BCE", confidence = "low", notes = "His son Ben-hadad I is first attested about 962 BCE (entry ben-hadad-son-of-tabrimmon), so he was born before that. Only an upper bound: no source dates this person’s birth." }
+region = "aram"
+refs = ["1 Ki 15:18"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["1 Ki 15:18", { cite = "it-2 “Tabrimmon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004299" }]
+notes = "1 Ki 15:18: Ben-hadad was the son of Tabrimmon, the son of Hezion, king of Syria at Damascus. it-2 “Tabrimmon”: father of the Syrian king Ben-hadad I, son of Hezion. Neither the verse nor the article calls Tabrimmon himself a king, so no reign is drawn. Hezion is not in the data."
+
+[[people]]
+id = "ethbaal"
+name = { en = "Ethbaal", it = "Etbaal" }
+sex = "male"
+roles = ["ruler"]
+region = "phoenicia"
+refs = ["1 Ki 16:31"]
+tags = ["king-of-sidon"]
+confidence = "low"
+sources = ["1 Ki 16:31", { cite = "it-1 “Ethbaal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001436" }]
+notes = "1 Ki 16:31: king of the Sidonians, father of Jezebel, whom Ahab took as wife. it-1 “Ethbaal”: this was a political alliance; he is evidently the Ithobal whom Josephus quotes from Menander as a priest of Astarte who took the throne by killing Phelles, a descendant of Hiram of Tyre, and who ruled 32 of his 48 years (Against Apion I, 123). The article gives no year of his reign, and no secular source with years was opened, so the reign is derived (see the period)."
+
+[[people.periods]]
+region = "phoenicia"
+place = "sidon"
+when = { from = "c. 940 BCE" }
+role = "reigned"
+label = { en = "King of the Sidonians (attested)", it = "Re dei sidoni (attestato)" }
+confidence = "low"
+sources = ["1 Ki 16:29-31", { cite = "it-1 “Ethbaal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001436" }]
+notes = "Derived reign: he is first attested as king when his daughter marries Ahab, told with the start of Ahab’s reign (1 Ki 16:29-31; Ahab c. 940 BCE in this chronology, entry ahab), so the start is a first attestation, not an accession, which was earlier. No end is drawn: the 32 years of Menander (via Josephus, as reported in it-1 “Ethbaal”) are not tied to any year by a source opened, and nothing in the verses dates his death."

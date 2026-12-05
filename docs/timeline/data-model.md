@@ -1171,6 +1171,39 @@ stand alone. The accepted Markdown is defined in [compiled-contract §7](compile
 English shorthand is accepted for the title and summary. Italian and Portuguese translations
 are optional. The usual review warnings apply to the article's own fields.
 
+## Checklists
+
+Each UTF-8 CSV file in `data/checklists/` is one research list. Its filename supplies the list
+name, for example `people.csv` for `people`. Use a kebab-case name and this header in this order.
+
+```csv
+id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
+```
+
+| Column | What to write |
+| --- | --- |
+| `id` | An English kebab-case id, unique within this list. |
+| `name_en` | The required English name. |
+| `name_it`, `name_pt` | Optional Italian and Portuguese names. |
+| `kind` | An optional free-text category, such as `city`. |
+| `first_ref` | One Bible reference, or an empty cell. |
+| `other_refs` | Additional Bible references separated by semicolons. Spaces around each reference and empty pieces are ignored. |
+| `what` | An optional free-text description. |
+| `needs_check` | Write `yes` to flag the item, or leave the cell empty. |
+| `entry` | An entry id, a chapter id such as `jeremiah-25`, or `article:<id>` for a research article. Leave it empty to look up the item's own id. |
+
+Use ten comma-separated cells per row. Enclose a cell containing a comma, a line break or a
+double quote in double quotes, and write a literal double quote as `""` inside it. Blank
+records are skipped. The validator checks filenames, headers, quoting, cell counts, ids,
+English names, Bible references, flags and explicit entry links. A former entry id resolves
+to the current id and raises a warning when used in the `entry` cell.
+
+The compiler derives status from the full (`all`) dataset. An item without a matching entry
+is `todo`. A linked item takes the effective `pending` or `checked` review of its entry,
+chapter or article. A checked item includes the reviewer when recorded. The review page reads
+`checklists.json`, which preserves CSV order within each list and gives status totals per
+list and across all lists.
+
 ## 5. Validation
 
 ```sh

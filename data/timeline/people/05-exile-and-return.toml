@@ -165,7 +165,7 @@ refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23"]
 tags = ["governor"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "1 Chr 3:16-19", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
-notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. Neither has an entry. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears', so no separate Sheshbazzar entry is made. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
+notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. Neither has an entry. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate and says the identity is likely but not asserted. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
 
 [[people.periods]]
 region = "judah"

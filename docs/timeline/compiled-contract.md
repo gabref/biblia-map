@@ -1191,7 +1191,9 @@ says "N links not yet verified". Derived lists (`children`, `descendants`, `rela
 `divisions`, `territories`, `extendedBy`, `lineages`, `writings`) and derived values (`color`,
 `region`, `stops`, `distanceKm`, `chapters`, passages, `research/index.byEntry` and `entries`)
 are **recomputed** from the remaining data and do not count. Removing a sub-record counts 1, not
-the links inside it. In `all`, `unverifiedLinks` is always `0`.
+the links inside it. For an article, count each removed `about` item, then add the largest
+number of body `entry` links replaced by text in any one language. Translations can repeat the
+same links. In `all`, `unverifiedLinks` is always `0`.
 
 A prophecy whose `spoken` would come from a chapter that is blanked gets `spoken: null`,
 `spokenFrom: null`. Passages and the research index of `checked` are built only from `checked`

@@ -1,6 +1,18 @@
-use super::{Checker, Parsed};
-use crate::index::Index;
+use super::{At, Checker, Parsed};
+use crate::{index::Index, markdown};
 
-pub(super) fn check(_checker: &mut Checker, _parsed: &Parsed, _index: &Index) {
-   // Track R, Task 14.
+pub(super) fn check(checker: &mut Checker, parsed: &Parsed, index: &Index) {
+   for body in &parsed.bodies {
+      let out = markdown::parse(&body.text, body.lang, index);
+      let at = |line| At {
+         path: &body.path,
+         line,
+      };
+      for (line, message) in out.errors {
+         checker.error(at(line), message);
+      }
+      for (line, message) in out.warnings {
+         checker.warn(at(line), message);
+      }
+   }
 }

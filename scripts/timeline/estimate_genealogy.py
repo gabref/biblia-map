@@ -574,6 +574,10 @@ def measure(pairs: list[Pair]) -> tuple[dict[tuple[str, str], GenLength], list[s
 # Walking the family graph
 # --------------------------------------------------------------------------------------------
 
+# A move on the walk, read from the person being estimated outwards, and how many generations it
+# crosses: an `ancestors` link counts 2 (its minimum).
+MOVE_GENS = {"parent": 1, "child": 1, "ancestor": 2, "descendant": 2}
+
 
 @dataclass(frozen=True)
 class Hit:
@@ -581,40 +585,51 @@ class Hit:
     gens: int  # generations; an `ancestors` link counts 2 (its minimum)
     via_ancestors: bool  # True: an `ancestors` link is on the way, so only a bound
     precise: bool = True  # the anchor's reference is known within MAX_ANCHOR_WIDTH years
+    path: tuple[tuple[str, str], ...] = ()  # (move, person) from the start out to the anchor
 
 
-def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
-    """Nearest placed relatives above (up) or below.
+def walk_all(people: dict[str, Person], start: str, up: bool) -> tuple[list[Hit], list[Hit]]:
+    """Nearest placed relatives above (up) or below, and the relatives met on the way whose birth
+    is stated only as a bound or a wide window (returned as the second list, for bounds).
 
-    The walk goes through unplaced people and through people dated only by a before/after birth
-    (they count as a generation but are not anchors); it stops at every other placed person.
+    The walk goes through unplaced people, through people dated only by a before/after birth
+    and through imprecise anchors (they count as a generation); it stops at every other placed
+    person.
     """
-    heap: list[tuple[int, bool, str]] = [(0, False, start)]
+    heap: list[tuple[int, bool, str, tuple]] = [(0, False, start, ())]
     seen: set[tuple[str, bool]] = set()
     hits: dict[tuple[str, bool], Hit] = {}
+    met: dict[tuple[str, bool], Hit] = {}
     while heap:
-        dist, flag, pid = heapq.heappop(heap)
+        dist, flag, pid, path = heapq.heappop(heap)
         if (pid, flag) in seen:
             continue
         seen.add((pid, flag))
         p = people[pid]
+        if pid != start and p.born is not None and not p.precise_ref:
+            met.setdefault((pid, flag), Hit(pid, dist, flag, False, path))
         if pid != start and p.placed:
             if p.ref is not None:
-                hits.setdefault((pid, flag), Hit(pid, dist, flag, p.precise_ref))
+                hits.setdefault((pid, flag), Hit(pid, dist, flag, p.precise_ref, path))
                 if p.precise_ref:
                     continue
                 # an imprecise anchor is kept in reserve, and the walk goes on through it
             elif not p.passable:
                 continue  # died only, or a writer: neither an anchor nor a way through
-        steps = [(x, 1, False) for x in (p.parents if up else p.children)]
-        steps += [(x, 2, True) for x in (p.ancestors if up else p.descendants)]
-        for nid, w, via in steps:
+        steps = [(x, "parent" if up else "child") for x in (p.parents if up else p.children)]
+        steps += [(x, "ancestor" if up else "descendant") for x in (p.ancestors if up else p.descendants)]
+        for nid, move in steps:
             if nid not in people or nid == start:
                 continue
-            nflag = flag or via
+            nflag = flag or move in ("ancestor", "descendant")
             if (nid, nflag) not in seen:
-                heapq.heappush(heap, (dist + w, nflag, nid))
-    return sorted(hits.values(), key=lambda h: (h.gens, h.anchor))
+                heapq.heappush(heap, (dist + MOVE_GENS[move], nflag, nid, path + ((move, nid),)))
+    order = lambda h: (h.gens, h.anchor)  # noqa: E731
+    return sorted(hits.values(), key=order), sorted(met.values(), key=order)
+
+
+def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
+    return walk_all(people, start, up)[0]
 
 
 def nearest(people: dict[str, Person], hits: list[Hit], max_gen: int) -> Hit | None:
@@ -628,6 +643,136 @@ def nearest(people: dict[str, Person], hits: list[Hit], max_gen: int) -> Hit | N
     tied = [h for h in usable if h.gens == best]
     tied.sort(key=lambda h: (people[h.anchor].ref_from != "born", h.anchor))
     return tied[0]
+
+
+# --------------------------------------------------------------------------------------------
+# Counting generations
+# --------------------------------------------------------------------------------------------
+
+INF = math.inf
+ERA_SPANS = {  # astronomical years each era covers, by the parent's year
+    "pre-flood": (-INF, FLOOD - 1),
+    "flood-to-joseph": (FLOOD, JOSEPH),
+    "after-1700": (JOSEPH + 1, INF),
+}
+
+
+class TooFew(Exception):
+    def __init__(self, keys: set[tuple[str, str]]):
+        super().__init__(keys)
+        self.keys = keys
+
+
+class Conflict(Exception):
+    pass
+
+
+def step(lo: float, hi: float, measure: str, gl: dict[tuple[str, str], GenLength], down: bool,
+         strict: bool = True) -> tuple[float, float, set[str]]:
+    """One generation: from a parent's range to the child's (down) or back (up).
+
+    Each generation uses the gap of the era its parent falls in (the pairs are grouped the same
+    way). When the parent's possible years straddle the Flood or 1700 BCE, every era it may fall
+    in is tried and the widest result is kept. `strict`: an era with too few pairs raises TooFew;
+    otherwise it is skipped (used for bounds, which only narrow).
+    """
+    reach = max((g.gmax for g in gl.values() if g.usable), default=0)
+    out_lo, out_hi, eras = INF, -INF, set()
+    for e in ERAS:
+        elo, ehi = ERA_SPANS[e]
+        g = gl[(measure, e)]
+        if down:
+            slo, shi = max(lo, elo), min(hi, ehi)
+            if slo > shi:
+                continue
+            if not g.usable:
+                if strict:
+                    raise TooFew({(measure, e)})
+                continue
+            clo, chi = slo + g.gmin, shi + g.gmax
+        else:
+            if not g.usable:
+                if strict and elo <= hi and ehi >= lo - reach:
+                    raise TooFew({(measure, e)})
+                continue
+            clo, chi = max(lo - g.gmax, elo), min(hi - g.gmin, ehi)
+            if clo > chi:
+                continue
+        out_lo, out_hi = min(out_lo, clo), max(out_hi, chi)
+        eras.add(e)
+    if not eras:
+        if down:
+            raise TooFew(set())  # an empty range; cannot happen with lo <= hi
+        # no era fits exactly (a gap range that jumps over an era): count with the child's era
+        e = era_of_year(lo if lo != -INF else hi)
+        g = gl[(measure, e)]
+        if not g.usable:
+            if strict:
+                raise TooFew({(measure, e)})
+            return -INF, INF, set()
+        return lo - g.gmax, hi - g.gmin, {e}
+    return out_lo, out_hi, eras
+
+
+def fmt_range(lo: float, hi: float) -> str:
+    a = "open" if lo == -INF else fmt_year(math.floor(lo))
+    b = "open" if hi == INF else fmt_year(math.ceil(hi))
+    return a if a == b else f"{a}–{b}"
+
+
+def fmt_point(pt: Point) -> str:
+    if pt.lo is None:
+        return f"before {fmt_year(pt.hi)}"
+    if pt.hi is None:
+        return f"after {fmt_year(pt.lo)}"
+    return fmt_range(pt.lo, pt.hi)
+
+
+def clamp(person: Person, measure: str, lo: float, hi: float, notes: list[str]) -> tuple[float, float]:
+    """Keep a counted range inside a stated birth met on the way (or the person's own).
+
+    A birth bounds a birth range on both sides and a first-period range only from below (a
+    person is seen alive after being born). When the count misses a stated window entirely, the
+    stated window is used instead: a stated date outweighs a measured average. A count that misses
+    an open bound ("after 2370 BCE") is a conflict.
+    """
+    b = person.born
+    if b is None:
+        return lo, hi
+    blo = -INF if b.lo is None else b.lo
+    bhi = INF if b.hi is None or measure != "birth" else b.hi
+    nlo, nhi = max(lo, blo), min(hi, bhi)
+    if nlo > nhi:
+        if b.lo is not None and b.hi is not None and measure == "birth":
+            notes.append(f"at {person.id}: the count ({fmt_range(lo, hi)}) does not meet its stated birth "
+                         f"({fmt_point(b)}), which is used instead")
+            return b.lo, b.hi
+        raise Conflict(f"at {person.id}: the count ({fmt_range(lo, hi)}) does not meet its stated birth "
+                       f"({fmt_point(b)})")
+    if (nlo, nhi) != (lo, hi):
+        notes.append(f"at {person.id}: narrowed to its stated birth ({fmt_point(b)})")
+    return nlo, nhi
+
+
+INVERSE = {"parent": "down", "ancestor": "down", "child": "up", "descendant": "up"}
+
+
+def propagate(people: dict[str, Person], gl: dict[tuple[str, str], GenLength], measure: str,
+              lo: float, hi: float, path: tuple[tuple[str, str], ...],
+              strict: bool = True) -> tuple[float, float, set[str], list[str]]:
+    """Count from the anchor at the end of `path` back to the person at its start, one generation
+    at a time, keeping each relative on the way inside its stated birth. The person's own birth
+    is not applied here."""
+    eras: set[str] = set()
+    notes: list[str] = []
+    for i in range(len(path) - 1, -1, -1):
+        move = path[i][0]
+        for _ in range(MOVE_GENS[move]):
+            lo, hi, used = step(lo, hi, measure, gl, INVERSE[move] == "down", strict)
+            eras |= used
+        if i > 0:
+            lo, hi = clamp(people[path[i - 1][1]], measure, lo, hi, notes)
+    return lo, hi, eras, notes
 
 
 # --------------------------------------------------------------------------------------------
@@ -652,7 +797,14 @@ def gens_text(n: int) -> str:
     return f"{n} generation" if n == 1 else f"{n} generations"
 
 
-def anchor_text(people, hit: Hit, gl: GenLength, direction: str) -> str:
+def lengths_text(gl: dict[tuple[str, str], GenLength], measure: str, eras: set[str]) -> str:
+    used = [gl[(measure, e)].describe() for e in ERAS if e in eras]
+    if len(used) == 1:
+        return used[0]
+    return "each generation counted with the range of its parent's era: " + "; ".join(used)
+
+
+def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str) -> str:
     a = people[hit.anchor]
     ref = f"reference year {fmt_year(a.ref)}, from its {a.ref_from}"
     if not hit.precise:
@@ -660,7 +812,7 @@ def anchor_text(people, hit: Hit, gl: GenLength, direction: str) -> str:
         known = (f"known only between {fmt_year(lo)} and {fmt_year(hi)}" if lo != hi
                  else "its start is open")
         ref += f"; imprecise anchor: {known}, and the window carries that width"
-    return f"{gens_text(hit.gens)} {direction} {a.id} ({ref}), {gl.describe()}"
+    return f"{gens_text(hit.gens)} {direction} {a.id} ({ref}), {lengths_text(gl, anchor_measure(a), eras)}"
 
 
 def longest_period_region(person: Person, place_region: dict) -> object:
@@ -708,84 +860,117 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
     if p.estimated and not refresh:
         return Estimate(p, "skipped", reason="already has an Estimated: period (use --refresh)")
 
-    up_hits = walk(people, p.id, up=True)
-    down_hits = walk(people, p.id, up=False)
+    up_hits, up_met = walk_all(people, p.id, up=True)
+    down_hits, down_met = walk_all(people, p.id, up=False)
     above = nearest(people, up_hits, max_gen)
     below = nearest(people, down_hits, max_gen)
-    far = [min((h for h in hs if not h.via_ancestors), key=lambda h: h.gens, default=None)
-           for hs in (up_hits, down_hits)]
-
     bound_hits = [h for h in up_hits + down_hits if h.via_ancestors and people[h.anchor].ref is not None]
-    short = sorted({(g.measure, g.era) for h in [x for x in (above, below) if x] + bound_hits
-                    if not (g := gl_for(gl, people[h.anchor])).usable})
-    if short:
-        return Estimate(p, "too-few-pairs", above, below, reason="fewer than "
-                        f"{MIN_PAIRS} pairs for " + ", ".join(f"{m} gaps / {ERA_LABELS[e]}" for m, e in short))
 
-    lo, hi = -math.inf, math.inf
-    parts, bounds = [], []
-    if above:
-        a = people[above.anchor]
-        g = gl_for(gl, a)
-        alo, ahi = a.ref_range()
-        lo, hi = alo + above.gens * g.gmin, ahi + above.gens * g.gmax
-        parts.append(anchor_text(people, above, g, "below"))
-    if below:
-        b = people[below.anchor]
-        g = gl_for(gl, b)
-        slo, shi = b.ref_range()
-        blo, bhi = slo - below.gens * g.gmax, shi - below.gens * g.gmin
-        parts.append(anchor_text(people, below, g, "above"))
-        if above and (blo > hi or bhi < lo):
-            return Estimate(p, "conflict", above, below, raw_window=(blo, bhi),
-                            reason=f"from above {fmt_year(math.floor(lo))} to {fmt_year(math.ceil(hi))}, "
-                                   f"from below {fmt_year(math.floor(blo))} to {fmt_year(math.ceil(bhi))}: no overlap")
-        lo, hi = max(lo, blo), min(hi, bhi)
-
-    # `ancestors` links: at least two generations, so only a bound on one side
-    for h in bound_hits:
-        a = people[h.anchor]
-        g = gl_for(gl, a)
-        rlo, rhi = a.ref_range()
-        if h in up_hits:
-            bounds.append(("after", rlo + h.gens * g.gmin, h))
-        else:
-            bounds.append(("before", rhi - h.gens * g.gmin, h))
-
-    if not parts:
+    if not above and not below:
+        far = [min((h for h in hs if not h.via_ancestors), key=lambda h: h.gens, default=None)
+               for hs in (up_hits, down_hits)]
         far = [h for h in far if h]
         if far:
             return Estimate(p, "too-far", reason="nearest dated relative is " + ", ".join(
                 f"{h.anchor} at {gens_text(h.gens)}" for h in far) + f" (more than --max-gen {max_gen})")
         why = "no dated relative through parents"
-        if bounds:
+        if bound_hits:
             why += "; only an ancestors bound (" + ", ".join(
-                f"{k} {fmt_year(round_half_up(v))} from {h.anchor}" for k, v, h in bounds) + ")"
+                f"{'after' if h in up_hits else 'before'} {h.anchor}, at least {gens_text(h.gens)}"
+                for h in bound_hits) + ")"
         return Estimate(p, "unreachable", reason=why)
 
-    for kind, value, h in bounds:
-        g = gl_for(gl, people[h.anchor])
+    try:
+        return combine(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen)
+    except TooFew as e:
+        return Estimate(p, "too-few-pairs", above, below, reason=f"fewer than {MIN_PAIRS} pairs for "
+                        + ", ".join(f"{m} gaps / {ERA_LABELS[era]}" for m, era in sorted(e.keys)))
+    except Conflict as e:
+        return Estimate(p, "conflict", above, below, reason=str(e))
+
+
+def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_hits: list[Hit],
+            bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int) -> Estimate:
+    people = data.people
+    lo, hi = -INF, INF
+    parts: list[str] = []
+    extra: list[str] = []
+    sides = []
+    for hit, direction in ((above, "below"), (below, "above")):
+        if not hit:
+            continue
+        a = people[hit.anchor]
+        alo, ahi = a.ref_range()
+        wlo, whi, eras, notes = propagate(people, gl, anchor_measure(a), alo, ahi, hit.path)
+        parts.append(anchor_text(people, hit, gl, eras, direction))
+        extra += notes
+        sides.append((direction, wlo, whi))
+    for direction, wlo, whi in sides:
+        if wlo > hi or whi < lo:
+            (_, alo_, ahi_), (_, blo_, bhi_) = sides
+            raise Conflict(f"from above {fmt_range(alo_, ahi_)}, from below {fmt_range(blo_, bhi_)}: no overlap")
+        lo, hi = max(lo, wlo), min(hi, whi)
+
+    # Bounds: they only narrow. `ancestors` links (at least two generations), and relatives met
+    # on the way whose birth is stated only as a bound or a wide window, counted at the shortest
+    # gap of each generation's era.
+    bounds: list[tuple[str, float, str]] = []
+    for h in bound_hits:
+        a = people[h.anchor]
+        rlo, rhi = a.ref_range()
+        m = anchor_measure(a)
+        if h in up_hits:
+            v = propagate(people, gl, m, rlo, INF, h.path, strict=False)[0]
+            bounds.append(("after", v, f"{h.anchor} is an ancestor at least {gens_text(h.gens)} up through an "
+                                       "ancestors link (counted at the shortest gap of each generation)"))
+        else:
+            v = propagate(people, gl, m, -INF, rhi, h.path, strict=False)[1]
+            bounds.append(("before", v, f"{h.anchor} is a descendant at least {gens_text(h.gens)} down through "
+                                        "an ancestors link (counted at the shortest gap of each generation)"))
+    for h in up_met:
+        b = people[h.anchor].born
+        if b.lo is not None and h.gens <= max_gen:
+            v = propagate(people, gl, "birth", b.lo, INF, h.path, strict=False)[0]
+            bounds.append(("after", v, f"{h.anchor}, {gens_text(h.gens)} up, has a stated birth ({fmt_point(b)})"))
+    for h in down_met:
+        b = people[h.anchor].born
+        if b.hi is not None and h.gens <= max_gen:
+            v = propagate(people, gl, "birth", -INF, b.hi, h.path, strict=False)[1]
+            bounds.append(("before", v, f"{h.anchor}, {gens_text(h.gens)} down, has a stated birth ({fmt_point(b)})"))
+    own = p.born
+    if own is not None:
+        if own.lo is not None:
+            bounds.append(("after", own.lo, f"its own stated birth ({fmt_point(own)})"))
+        if own.hi is not None:
+            bounds.append(("before", own.hi, f"its own stated birth ({fmt_point(own)})"))
+
+    for kind, value, why in bounds:
         if kind == "after" and value > lo:
+            if value > hi:
+                raise Conflict(f"not before {fmt_year(math.floor(value))}: {why}; this leaves no room for the "
+                               f"window counted from relatives ({fmt_range(lo, hi)})")
             lo = value
-            parts.append(f"not before {fmt_year(math.floor(value))}: {h.anchor} is an ancestor at least "
-                         f"{gens_text(h.gens)} up through an ancestors link (counted at {g.gmin} years each)")
+            extra.append(f"not before {fmt_year(math.floor(value))}: {why}")
         if kind == "before" and value < hi:
+            if value < lo:
+                raise Conflict(f"not after {fmt_year(math.ceil(value))}: {why}; this leaves no room for the "
+                               f"window counted from relatives ({fmt_range(lo, hi)})")
             hi = value
-            parts.append(f"not after {fmt_year(math.ceil(value))}: {h.anchor} is a descendant at least "
-                         f"{gens_text(h.gens)} down through an ancestors link (counted at {g.gmin} years each)")
-    if lo > hi:
-        return Estimate(p, "conflict", above, below, raw_window=(lo, hi),
-                        reason="the ancestors bound leaves no room for the window from parents")
+            extra.append(f"not after {fmt_year(math.ceil(value))}: {why}")
 
     wlo = round_outward(math.floor(lo), earlier=True)
     whi = round_outward(math.ceil(hi), earlier=False)
+    if own is not None and own.lo is not None and wlo < own.lo:
+        wlo = own.lo  # rounding must not move the window before the stated birth
+    if own is not None and own.hi is not None and whi > own.hi:
+        whi = own.hi
     if wlo < CREATION:
         wlo = CREATION
-        parts.append(f"start held at {fmt_year(CREATION)}, the creation of Adam")
+        extra.append(f"start held at {fmt_year(CREATION)}, the creation of Adam")
     if whi < wlo:
-        return Estimate(p, "conflict", above, below, raw_window=(lo, hi),
-                        reason="window lies before the creation of Adam")
+        raise Conflict("window lies before the creation of Adam")
 
+    parts += extra
     anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
     region = pick_region(data, p, anchors)
     est = Estimate(p, "estimated", above, below, (wlo, whi), (lo, hi), region)
@@ -798,10 +983,15 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
     return est
 
 
+def estimable(p: Person) -> bool:
+    """Undated, or dated only by a before/after birth (estimated inside that bound)."""
+    return not p.placed or p.passable
+
+
 def estimate_all(data: Data, gl: dict[tuple[str, str], GenLength], max_gen: int, refresh: bool) -> list[Estimate]:
     out = []
     for p in data.people.values():
-        if not p.placed:
+        if estimable(p):
             est = estimate_one(data, gl, p, max_gen, refresh)
             if p.estimated and est.status not in ("estimated", "skipped"):
                 est.reason += "; its older Estimated: period stays in the file, check it by hand"
@@ -1027,7 +1217,7 @@ def report(data: Data, ests: list[Estimate], out) -> None:
     if no_ref:
         print(f"placed but no reference year, so not used as anchors (died only, a birth given only as "
               f"before/after with no period, or a writer placed through a writing; the walk passes through the "
-              f"before/after ones): {', '.join(no_ref)}",
+              f"before/after ones, and they are estimated inside their bound): {', '.join(no_ref)}",
               file=out)
 
 

@@ -529,7 +529,9 @@ class Windows(unittest.TestCase):
         self.assertEqual((e.status, e.above.anchor, e.above.gens), ("estimated", "top", 2))
         self.assertEqual(window(e), ("960 BCE", "920 BCE"))  # counted, no extra bound
         self.assertEqual(est_for(data, "died-only-son").status, "unreachable")  # only before/after births
-        self.assertFalse(any(x.person.id == "bounded" for x in eg.estimate_all(data, GL, 6, False)))
+        # a person dated only by a bound is estimated too, inside its bound
+        e = next(x for x in eg.estimate_all(data, GL, 6, False) if x.person.id == "bounded")
+        self.assertEqual((e.status, window(e)), ("estimated", ("980 BCE", "960 BCE")))
 
     WIDE = FAMILY + """
         [[people]]
@@ -625,6 +627,129 @@ class Windows(unittest.TestCase):
         self.assertTrue(data.people["scribe"].placed)
         self.assertIsNone(data.people["scribe"].ref)
         self.assertFalse(any(e.person.id == "scribe" for e in eg.estimate_all(data, GL, 6, False)))
+
+
+def eras_gl(pre=(66, 187), mid=(30, 92), late=(20, 40)):
+    """Generation lengths that differ by era, the same for both measures."""
+    out = {}
+    for m in eg.MEASURES:
+        for e, (a, b) in zip(eg.ERAS, (pre, mid, late)):
+            out[(m, e)] = eg.GenLength(m, e, 5, a, b, source_era=e, source_measure=m, own_n=5)
+    return out
+
+
+FLOOD_FAMILY = """
+[[people]]
+id = "noah"
+name = "Noah"
+born = "2970 BCE"
+
+[[people]]
+id = "ham"
+name = "Ham"
+born = { between = ["2470 BCE", "2370 BCE"] }
+parents = ["noah"]
+
+[[people]]
+id = "canaan"
+name = "Canaan"
+born = "after 2369 BCE"
+parents = ["ham"]
+
+[[people]]
+id = "heth"
+name = "Heth"
+parents = ["canaan"]
+region = "canaan"
+
+[[people]]
+id = "japheth"
+name = "Japheth"
+born = "2470 BCE"
+parents = ["noah"]
+
+[[people]]
+id = "gomer"
+name = "Gomer"
+born = { year = "after 2370 BCE", sources = ["Gen 10:1"], notes = "after the Flood" }
+parents = ["japheth"]
+region = "asia-minor"
+
+[[people]]
+id = "ashkenaz"
+name = "Ashkenaz"
+parents = ["gomer"]
+region = "asia-minor"
+
+[[people]]
+id = "late"
+name = "Late"
+born = "after 1107 BCE"
+parents = ["noah"]
+"""
+
+
+class Bounds(unittest.TestCase):
+    """Fix 1: stated birth bounds clamp the window and propagate; each generation uses its parent's era."""
+
+    def setUp(self):
+        self.fx = Fixture({"f.toml": FLOOD_FAMILY})
+        self.data = self.fx.data()
+        self.gl = eras_gl()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def est(self, pid):
+        return eg.estimate_one(self.data, self.gl, self.data.people[pid], 6, False)
+
+    def test_own_after_bound_clamps_and_person_is_estimated(self):
+        # Japheth 2470 BCE (-2469), pre-Flood gaps 66-187: -2403..-2282, clamped to after 2370 BCE
+        self.assertTrue(self.data.people["gomer"].passable)
+        e = self.est("gomer")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("2370 BCE", "2280 BCE"))
+        self.assertIn("not before 2370 BCE: its own stated birth", e.notes)
+        self.assertTrue(any(x.person.id == "gomer" for x in eg.estimate_all(self.data, self.gl, 6, False)))
+
+    def test_bound_propagates_with_the_era_of_each_parent(self):
+        # Gomer is now -2369..-2282 (after the Flood), so his son is counted with Flood-to-Joseph gaps
+        e = self.est("ashkenaz")
+        self.assertEqual(window(e), ("2340 BCE", "2190 BCE"))  # -2369+30 = -2339, -2282+92 = -2190
+        self.assertIn("2 generations below japheth", e.notes)
+        self.assertIn("at gomer: narrowed to its stated birth", e.notes)
+        self.assertIn("30-92 years a generation", e.notes)
+
+    def test_stated_window_on_the_way_wins_over_the_count(self):
+        # Noah -> Ham: 2904-2783 BCE does not meet Ham's stated 2470-2370 BCE: the stated window is used
+        e = self.est("heth")
+        # Ham -2469..-2369 -> Canaan: pre-Flood part -2469..-2370 gives -2403..-2183, the 2370 BCE part
+        # -2339..-2277: -2403..-2183, clamped after 2369 BCE: -2368..-2183; Heth: -2338..-2091
+        self.assertEqual(window(e), ("2340 BCE", "2090 BCE"))
+        self.assertIn("at ham: the count", e.notes)
+        self.assertIn("used instead", e.notes)
+
+    def test_rounding_never_goes_before_an_own_after_bound(self):
+        e = self.est("canaan")
+        self.assertEqual(e.window[0], -2368)  # 2369 BCE, not rounded out to 2370 BCE
+        self.assertEqual(eg.fmt_year(e.window[0]), "2369 BCE")
+
+    def test_own_bound_that_the_count_cannot_meet_is_a_conflict(self):
+        e = self.est("late")  # born after 1107 BCE, son of a man born 2970 BCE
+        self.assertEqual(e.status, "conflict")
+        self.assertIn("its own stated birth", e.reason)
+
+    def test_step_crosses_eras(self):
+        g = eras_gl()
+        # a parent born 2400-2300 BCE: the earliest child comes from a 2370 BCE parent (+30), the
+        # latest from a 2371 BCE parent (+187)
+        lo, hi, eras = eg.step(-2399, -2299, "birth", g, down=True)
+        self.assertEqual((lo, hi), (-2339, -2183))
+        self.assertEqual(eras, {"pre-flood", "flood-to-joseph"})
+        # going up from a child born 2368 BCE: a Flood-to-Joseph parent (2460-2398 BCE) is impossible
+        # (the parent would be born before 2370 BCE), a pre-Flood one is 2555-2434 BCE
+        lo, hi, eras = eg.step(-2367, -2367, "birth", g, down=False)
+        self.assertEqual((lo, hi, eras), (-2554, -2433, {"pre-flood"}))
 
 
 class Writing(unittest.TestCase):

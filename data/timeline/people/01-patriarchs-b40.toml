@@ -1,6 +1,8 @@
 # Cain's line (Gen 4) and the table of nations (Gen 10): people named only in genealogies.
 # Family links are those of the verses (Gen 4:17-24, Gen 10:1-29, Gen 10:1-32 as a whole).
 # No dates of their own: the time comes from scripts/timeline/estimate_genealogy.py.
+# The sons of Shem, Ham and Japheth carry the bound Gen 10:1 states (born after the Flood);
+# the estimator keeps them and their descendants after it.
 # Everything is review = pending (the default). Schema: docs/timeline/data-model.md#people
 
 [defaults]
@@ -112,6 +114,7 @@ notes = "Gen 4:22: “the sister of Tubal-cain”, son of Lamech and Zillah. The
 id = "gomer-son-of-japheth"
 name = { en = "Gomer", it = "Gomer" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2-3"]
 importance = "minor"
@@ -121,6 +124,7 @@ notes = "Gen 10:2: a son of Japheth."
 id = "magog"
 name = { en = "Magog", it = "Magog" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
 importance = "minor"
@@ -130,6 +134,7 @@ notes = "Gen 10:2: a son of Japheth."
 id = "madai"
 name = { en = "Madai", it = "Madai" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
 importance = "minor"
@@ -139,6 +144,7 @@ notes = "Gen 10:2: a son of Japheth."
 id = "javan"
 name = { en = "Javan", it = "Iavan" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2", "Gen 10:4"]
 importance = "minor"
@@ -148,6 +154,7 @@ notes = "Gen 10:2: a son of Japheth."
 id = "tubal"
 name = { en = "Tubal", it = "Tubal" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
 importance = "minor"
@@ -157,6 +164,7 @@ notes = "Gen 10:2: a son of Japheth. Not Tubal-cain of Cain's line (Gen 4:22)."
 id = "meshech"
 name = { en = "Meshech", it = "Mesec" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
 importance = "minor"
@@ -166,6 +174,7 @@ notes = "Gen 10:2: a son of Japheth."
 id = "tiras"
 name = { en = "Tiras", it = "Tiras" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Japheth (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["japheth"]
 refs = ["Gen 10:2"]
 importance = "minor"
@@ -238,6 +247,7 @@ notes = "Gen 10:4: a son of Javan."
 id = "cush"
 name = { en = "Cush", it = "Cus" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6-8"]
 importance = "minor"
@@ -247,6 +257,7 @@ notes = "Gen 10:6: a son of Ham; Gen 10:8: Cush became father to Nimrod."
 id = "mizraim"
 name = { en = "Mizraim", it = "Mizraim" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6", "Gen 10:13"]
 importance = "minor"
@@ -256,6 +267,7 @@ notes = "Gen 10:6: a son of Ham."
 id = "put"
 name = { en = "Put", it = "Put" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Ham (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["ham"]
 refs = ["Gen 10:6"]
 importance = "minor"
@@ -356,6 +368,7 @@ notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is th
 id = "elam-son-of-shem"
 name = { en = "Elam", it = "Elam" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
 importance = "minor"
@@ -365,6 +378,7 @@ notes = "Gen 10:22: a son of Shem."
 id = "asshur"
 name = { en = "Asshur", it = "Assur" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
 importance = "minor"
@@ -374,6 +388,7 @@ notes = "Gen 10:22: a son of Shem."
 id = "lud"
 name = { en = "Lud", it = "Lud" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22"]
 importance = "minor"
@@ -383,6 +398,7 @@ notes = "Gen 10:22: a son of Shem."
 id = "aram-son-of-shem"
 name = { en = "Aram", it = "Aram" }
 sex = "male"
+born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = "Gen 10:1: sons were born to Noah’s sons Shem, Ham and Japheth after the Flood; this man is a son of Shem (Gen 10). The Flood began in 2370 BCE, as in the `noah` entry. Only a lower bound: no year is stated." }
 parents = ["shem"]
 refs = ["Gen 10:22-23"]
 importance = "minor"

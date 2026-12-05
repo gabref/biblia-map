@@ -14,7 +14,8 @@ out, and every one ends with "Not a date stated by any source."
    *reference year*: the middle of the birth year if there is one, otherwise the start of the
    earliest period (the *floruit*: the first time the person is seen alive). A birth given only
    as a bound ("before 1107 BCE", "after 900 BCE") is not a reference: the floruit is used
-   instead, and a person with neither is dated but cannot be counted from.
+   instead, and a person with neither cannot be counted from. Such a person is estimated like an
+   undated one, and the window is kept inside the bound.
 2. **How long a generation is.** This is measured on the data, not chosen, in two ways:
    - *birth gaps*: from the parent's birth to the child's birth, where both births are known to
      within ten years;
@@ -42,6 +43,12 @@ out, and every one ends with "Not a date stated by any source."
    then the same measure in the nearest era. The note says which range was used. If neither
    has five, the estimates that would need it are listed in the run but not written. Every run
    prints the ranges; `--pairs` also prints the pairs.
+
+   When counting, **each generation uses the range of the era its parent falls in**, the same
+   way the pairs are grouped. So the sons of Noah's sons, born after the Flood, are counted to
+   their own children with the Flood-to-Joseph range, not with the long gaps before the Flood.
+   When a parent's possible years straddle 2370 or 1700 BCE, both eras are tried and the wider
+   result is kept.
 3. **Counting generations.** For an undated person, the script walks up the parents and down the
    children until it meets the nearest dated relative in each direction. It passes through
    undated people, and through people whose birth is only a bound ("before 1107 BCE") and who
@@ -58,12 +65,21 @@ out, and every one ends with "Not a date stated by any source."
    same way in reverse. When there is a dated relative both above and below, only the years both
    allow are kept. When they allow no common year, nothing is written and the person is reported
    as a conflict for someone to look at.
-4. **Skipped generations.** An `ancestors` link ("descendant of David") hides an unknown number of
+4. **Stated births on the way.** A birth stated for anyone on the counted line is respected:
+   a bound ("born after 2370 BCE", Gen 10:1 for the sons of Shem, Ham and Japheth) or a window
+   (Ham, "2470–2370 BCE") narrows the count at that person. If the count misses a stated window
+   entirely, the stated window is used instead, since a stated date outweighs a measured
+   average; if it misses a bound, the person is reported as a conflict. A bound also reaches
+   relatives who are not on the counted line: a person cannot be born earlier than an ancestor's
+   "born after" bound plus the shortest gap of each generation in between, nor later than a
+   descendant's "born before" bound minus the same. The person's own bound is applied last, and
+   the rounding to five years never moves the window outside it.
+5. **Skipped generations.** An `ancestors` link ("descendant of David") hides an unknown number of
    generations, at least two. It is therefore used only as a limit ("not before" or "not after"),
    never to count generations, and on its own it does not give a window.
-5. **Too far.** Beyond six generations (`--max-gen`) the window would be too wide to mean
+6. **Too far.** Beyond six generations (`--max-gen`) the window would be too wide to mean
    anything. Such a person is left undated and listed.
-6. **What is written.** One period is added at the end of the person's entry: the window (rounded
+7. **What is written.** One period is added at the end of the person's entry: the window (rounded
    outward to multiples of five years), `role = "lived"`, the label "Estimated lifetime from the
    genealogy", `confidence = "low"`, the person's own verses as `sources`, and the arithmetic in
    `notes`. The region is the person's own, or else the region of the dated relative's longest

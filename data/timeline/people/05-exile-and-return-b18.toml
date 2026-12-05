@@ -1,0 +1,740 @@
+# People of Esth 1:10 to Zech 6:14 (Batch 18): court of Ahasuerus, the Gedaliah episode, Ezekiel's
+# vision of the temple, Daniel's training, and the crown of Zech 6. Windows come from entries and events
+# already in the data (ahasuerus-king-of-persia, ahasuerus-banquet, esther-made-queen, haman-plots-against-the-jews,
+# purim-established, gedaliah-governor-and-murder, flight-to-egypt, ezekiel-called-by-the-chebar,
+# daniel-taken-to-babylon, zechariah). See docs/timeline/research-log/people-b18.md.
+# Pure patronymics, symbolic names and prophetic figures are left out: they are listed in the report.
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "zethar"
+name = { en = "Zethar", it = "Zetar" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:10"]
+importance = "minor"
+sources = ["Esth 1:10"]
+notes = "One of the seven court officials who were the king's personal attendants and were told to bring Queen Vashti (Esth 1:10-12). Batch 17 holds the other six named in the same verse (Mehuman, Biztha, Harbona, Bigtha, Abagtha, Carkas): their window should match this one."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Court official sent to bring Queen Vashti, seventh day of the banquet", it = "Funzionario di corte mandato a chiamare la regina Vasti, settimo giorno del banchetto" }
+confidence = "low"
+sources = ["Esth 1:3-12"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day."
+
+[[people]]
+id = "carshena"
+name = { en = "Carshena", it = "Carsena" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "shethar"
+name = { en = "Shethar (prince of Persia and Media)", it = "Setar (principe di Persia e di Media)" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. Another man named Shethar appears in Ezra 5:3 (shethar-bozenai, Batch 17); the verses do not connect them."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "admatha"
+name = { en = "Admatha", it = "Admata" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "tarshish-wise-man-persia"
+name = { en = "Tarshish (prince of Persia and Media)", it = "Tarsis (principe di Persia e di Media)" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "meres"
+name = { en = "Meres", it = "Meres" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "marsena"
+name = { en = "Marsena", it = "Marsena" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "memucan"
+name = { en = "Memucan", it = "Memucan" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. He speaks first and proposes the decree against Vashti (Esth 1:16-20)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people.passages]]
+refs = "Esth 1:16-20"
+mode = "speaks"
+label = { en = "Advises a decree removing Vashti", it = "Consiglia un decreto contro Vasti" }
+
+[[people]]
+id = "hegai"
+name = { en = "Hegai", it = "Egai" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
+importance = "minor"
+sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
+notes = "The king's eunuch and guardian of the women, in whose care the young women, Esther among them, were put (Esth 2:3, 8); Esther followed his advice for her turn (Esth 2:15)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "489 BCE"] }
+role = "served"
+label = { en = "Eunuch of the king, guardian of the women", it = "Eunuco del re, guardiano delle donne" }
+confidence = "low"
+sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15", "Esth 2:16"]
+notes = "Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."
+
+[[people]]
+id = "shaashgaz"
+name = { en = "Shaashgaz", it = "Saasgaz" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:14"]
+importance = "minor"
+sources = ["Esth 2:14"]
+notes = "The king's eunuch and guardian of the concubines, in charge of the second house of the women where each young woman returned after her night with the king (Esth 2:14)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "489 BCE"] }
+role = "served"
+label = { en = "Eunuch of the king, guardian of the concubines", it = "Eunuco del re, guardiano delle concubine" }
+confidence = "low"
+sources = ["Esth 2:12-16"]
+notes = "Window: same as Hegai, whose care of the women the verse describes in the same passage. Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."
+
+[[people]]
+id = "bigthan"
+name = { en = "Bigthan", it = "Bigtan" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:21-23"]
+importance = "minor"
+sources = ["Esth 2:21", "Esth 2:23"]
+notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["489 BCE", "484 BCE"] }
+role = "served"
+label = { en = "Doorkeeper and court official; plots against the king and is hanged", it = "Guardiano della porta e funzionario di corte; congiura contro il re ed è impiccato" }
+confidence = "low"
+sources = ["Esth 2:16-23", "Esth 3:1"]
+notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Esth 2:16-17, 489 BCE in event esther-made-queen) and before Haman's promotion in Esth 3:1, which comes before the 12th year (Esth 3:7, 484 BCE in event haman-plots-against-the-jews). Between 489 and 484 BCE; the verses give no closer date."
+
+[[people]]
+id = "teresh"
+name = { en = "Teresh", it = "Teres" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:21-23"]
+importance = "minor"
+sources = ["Esth 2:21", "Esth 2:23"]
+notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["489 BCE", "484 BCE"] }
+role = "served"
+label = { en = "Doorkeeper and court official; plots against the king and is hanged", it = "Guardiano della porta e funzionario di corte; congiura contro il re ed è impiccato" }
+confidence = "low"
+sources = ["Esth 2:16-23", "Esth 3:1"]
+notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Esth 2:16-17, 489 BCE in event esther-made-queen) and before Haman's promotion in Esth 3:1, which comes before the 12th year (Esth 3:7, 484 BCE in event haman-plots-against-the-jews). Between 489 and 484 BCE; the verses give no closer date."
+
+[[people]]
+id = "hathach"
+name = { en = "Hathach", it = "Atac" }
+sex = "male"
+region = "persia"
+refs = ["Esth 4:5-10"]
+importance = "minor"
+sources = ["Esth 4:5", "Esth 4:6"]
+notes = "One of the king's eunuchs, appointed to serve Esther; she sent him to Mordecai to learn what was happening (Esth 4:5-6)."
+
+[[people.periods]]
+place = "shushan"
+when = "484 BCE"
+role = "served"
+label = { en = "Eunuch appointed to serve Queen Esther; goes between her and Mordecai", it = "Eunuco incaricato di servire la regina Ester; fa da tramite con Mardocheo" }
+confidence = "medium"
+sources = ["Esth 3:7", "Esth 3:12-15", "Esth 4:5-6", "Esth 8:9"]
+notes = "Esth 4:1-5 follows the decree of the 13th of Nisan (Esth 3:12-15). Esth 3:7 puts the casting of the lot in Nisan of the 12th year of Ahasuerus and Esth 3:12 the decree on the 13th of Nisan; Esth 8:9 puts the new decree on the 23rd of Sivan (third month) of the same year. Year 12 = 484 BCE in event haman-plots-against-the-jews (495 - 11 = 484; the event says no source states the year). The scene lies between the 13th of Nisan and the 23rd of Sivan, so within 484 BCE."
+
+[[people]]
+id = "zeresh"
+name = { en = "Zeresh", it = "Zeres" }
+sex = "female"
+region = "persia"
+refs = ["Esth 5:10-14", "Esth 6:13"]
+importance = "minor"
+sources = ["Esth 5:10", "Esth 5:14"]
+notes = "Wife of Haman; with his friends she advised him to put up a 50-cubit stake for Mordecai (Esth 5:10-14), and spoke again when his fall began (Esth 6:13). Spouse link to Haman not written: Haman's entry is not in this file."
+
+[[people.periods]]
+region = "persia"
+when = "484 BCE"
+role = "lived"
+label = { en = "Haman's wife; advises the stake for Mordecai", it = "Moglie di Aman; consiglia il palo per Mardocheo" }
+confidence = "medium"
+sources = ["Esth 3:7", "Esth 5:1-14", "Esth 6:13", "Esth 8:9"]
+notes = "Esth 5 follows Esther's three-day fast after the decree (Esth 4:16; 5:1). Esth 3:7 puts the casting of the lot in Nisan of the 12th year of Ahasuerus and Esth 3:12 the decree on the 13th of Nisan; Esth 8:9 puts the new decree on the 23rd of Sivan (third month) of the same year. Year 12 = 484 BCE in event haman-plots-against-the-jews (495 - 11 = 484; the event says no source states the year). The scene lies between the 13th of Nisan and the 23rd of Sivan, so within 484 BCE."
+
+[[people]]
+id = "parshandatha"
+name = { en = "Parshandatha", it = "Parsandata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "dalphon"
+name = { en = "Dalphon", it = "Dalfon" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aspatha"
+name = { en = "Aspatha", it = "Aspata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "poratha"
+name = { en = "Poratha", it = "Porata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "adalia"
+name = { en = "Adalia", it = "Adalia" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aridatha"
+name = { en = "Aridatha", it = "Aridata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "parmashta"
+name = { en = "Parmashta", it = "Parmasta" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "arisai"
+name = { en = "Arisai", it = "Arisai" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aridai"
+name = { en = "Aridai", it = "Aridai" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "vaizatha"
+name = { en = "Vaizatha", it = "Vaizata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "jonathan-son-of-kareah"
+name = { en = "Jonathan (son of Kareah)", it = "Gionatan (figlio di Carea)" }
+sex = "male"
+parents = ["kareah"]
+relations = [{ person = "johanan-son-of-kareah", kind = "sibling" }]
+region = "judah"
+refs = ["Jer 40:8"]
+importance = "minor"
+sources = ["Jer 40:8"]
+notes = "One of the army chiefs who came to Gedaliah at Mizpah, named with his brother Johanan as sons of Kareah (Jer 40:7-8)."
+
+[[people.periods]]
+place = "mizpah-in-benjamin"
+when = "607 BCE"
+role = "lived"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Capo militare che va da Ghedalia a Mizpa" }
+confidence = "low"
+sources = ["Jer 40:7-8", "Jer 41:1"]
+notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there from the fifth-month fall of Jerusalem, with Gedaliah killed in the seventh month, Jer 41:1; no source gives the year of the scene itself)."
+
+[[people]]
+id = "baalis"
+name = { en = "Baalis", it = "Baalis" }
+sex = "male"
+roles = ["ruler"]
+region = "ammon"
+refs = ["Jer 40:14"]
+importance = "minor"
+sources = ["Jer 40:14"]
+notes = "King of the Ammonites, who according to Johanan sent Ishmael to kill Gedaliah (Jer 40:14); Ishmael fled to the Ammonites after the murder (Jer 41:15). The verse names no other fact about him and gives no reign dates."
+
+[[people.periods]]
+region = "ammon"
+when = "607 BCE"
+role = "lived"
+label = { en = "King of the Ammonites at the time of Gedaliah's governorship", it = "Re degli ammoniti al tempo del governatorato di Ghedalia" }
+confidence = "low"
+sources = ["Jer 40:14", "Jer 41:1", "Jer 41:15"]
+notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there from the fifth-month fall of Jerusalem, with Gedaliah killed in the seventh month, Jer 41:1; no source gives the year of the scene itself). Window for one scene; his reign is longer and not dated here."
+
+[[people]]
+id = "azariah-son-of-hoshaiah"
+name = { en = "Azariah (son of Hoshaiah)", it = "Azaria (figlio di Osaia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 43:2"]
+importance = "minor"
+sources = ["Jer 43:2"]
+notes = "One of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3); the remnant then went to Egypt (Jer 43:4-7). Hoshaiah his father is named only as a patronymic and has no entry. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Opposes Jeremiah's word and leaves for Egypt", it = "Si oppone alla parola di Geremia e parte per l'Egitto" }
+confidence = "low"
+sources = ["Jer 42:7", "Jer 43:2-7"]
+notes = "Window: from event flight-to-egypt, 607 BCE (that entry derives it as the same autumn as the murder of Gedaliah and says no verse or article opened gives the year). Jer 42:7 puts Jehovah's answer ten days after the request. The place is not stated in Jer 43:2; Mizpah is not named there, so only the region may be drawn: place left out."
+
+[[people]]
+id = "jaazaniah-son-of-shaphan"
+name = { en = "Jaazaniah (son of Shaphan)", it = "Iaazania (figlio di Safan)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 8:11"]
+importance = "minor"
+sources = ["Ezek 8:11"]
+notes = "Seen in Ezekiel's vision standing among 70 elders of the house of Israel, each with a censer before images drawn on the wall (Ezek 8:10-12). The verse does not say which Shaphan; no link to Shaphan the scribe is written. Not Jaazaniah the son of the Maacathite (Jer 40:8, entry jaazaniah-son-of-maacathite)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Among the 70 elders worshipping before images, in Ezekiel's vision", it = "Tra i 70 anziani che adorano davanti alle immagini, nella visione di Ezechiele" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1-12", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "jaazaniah-son-of-azzur"
+name = { en = "Jaazaniah (son of Azzur)", it = "Iaazania (figlio di Azzur)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "One of the 25 men at the east gate of the temple whom Ezekiel saw in vision, called princes of the people, who schemed evil and gave wicked advice (Ezek 11:1-2). Azzur has no entry for this father (hananiah-son-of-azzur is the prophet Hananiah's father, not shown to be the same man)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Prince of the people at the east gate, in Ezekiel's vision", it = "Principe del popolo alla porta orientale, nella visione di Ezechiele" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1", "Ezek 11:1-2", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "pelatiah-son-of-benaiah"
+name = { en = "Pelatiah (son of Benaiah)", it = "Pelatia (figlio di Benaia)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 11:1", "Ezek 11:13"]
+importance = "minor"
+sources = ["Ezek 11:1", "Ezek 11:13"]
+notes = "One of the princes of the people at the east gate; as Ezekiel prophesied, Pelatiah died (Ezek 11:13). This is reported inside the vision (Ezek 11:24), so no separate date of death is written. Benaiah has no entry for this father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Prince of the people at the east gate; dies as Ezekiel prophesies, in the vision", it = "Principe del popolo alla porta orientale; muore mentre Ezechiele profetizza, nella visione" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1", "Ezek 11:1", "Ezek 11:13", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "ashpenaz"
+name = { en = "Ashpenaz", it = "Aspenaz" }
+sex = "male"
+region = "babylonia"
+refs = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
+importance = "minor"
+sources = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
+notes = "Nebuchadnezzar's chief court official, told to bring some Israelites of royal and noble descent to be trained (Dan 1:3-5); the principal court official gave Daniel and his companions their Babylonian names (Dan 1:7) and brought them before the king at the end of the three years (Dan 1:18). Dan 1:3 and 1:7 name him in the two roles ('chief' and 'principal court official'); the verses suggest one man, but 1:7 does not repeat the name."
+
+[[people.periods]]
+place = "babylon"
+when = "617 BCE - c. 614 BCE"
+role = "served"
+label = { en = "Chief court official over the youths taken from Judah", it = "Capo dei funzionari di corte, incaricato dei giovani portati da Giuda" }
+confidence = "medium"
+sources = ["Dan 1:3-7", "Dan 1:18"]
+notes = "Start: event daniel-taken-to-babylon, early 617 BCE (Dan 1:1-3; Insight via that entry). End: the training lasted three years (Dan 1:5) and ended with Ashpenaz bringing them in (Dan 1:18): 617 - 3 = 614, 'about' because the verse gives a period, not a year. The end of his service as chief official is not stated."
+
+[[people]]
+id = "arioch-chief-kings-guard"
+name = { en = "Arioch (chief of the king's bodyguard)", it = "Arioc (capo della guardia del corpo del re)" }
+sex = "male"
+region = "babylonia"
+refs = ["Dan 2:14-25"]
+importance = "minor"
+sources = ["Dan 2:14", "Dan 2:24"]
+notes = "Chief of Nebuchadnezzar's bodyguard, sent to destroy the wise men of Babylon; Daniel spoke to him and he took Daniel in before the king (Dan 2:14-25). Not Arioch king of Ellasar (arioch-king-of-ellasar, Gen 14:1)."
+
+[[people.periods]]
+place = "babylon"
+when = "c. 606 BCE"
+role = "served"
+label = { en = "Chief of the king's bodyguard, sent against the wise men", it = "Capo della guardia del corpo del re, mandato contro i saggi" }
+confidence = "low"
+sources = ["Dan 2:1", "Dan 2:14-25"]
+notes = "Window: from event nebuchadnezzars-dream-of-the-image, c. 606 BCE (Dan 2:1, second year of Nebuchadnezzar, probably counted from 607 according to Insight as quoted in that entry; the entry calls its date 'a guess from that remark')."
+
+[[people]]
+id = "heldai-exile-brought-gifts"
+name = { en = "Heldai (came from Babylon)", it = "Eldai (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). Zech 6:14 names Helem (Italian Elem) in the same list, possibly the same man under another form of the name; the verses do not say, so no link is written. Not the Heldai the Netophathite of David's time (heldai-commander-twelfth-month)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "tobijah-exile-babylon-given"
+name = { en = "Tobijah (came from Babylon)", it = "Tobia (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14. Not Tobijah the Levite teacher of Jehoshaphat (tobijah-levite-teacher-jehoshaphat)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "jedaiah-exile-babylon-given"
+name = { en = "Jedaiah (came from Babylon)", it = "Iedaia (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "josiah-son-of-zephaniah"
+name = { en = "Josiah (son of Zephaniah)", it = "Giosia (figlio di Sofonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10"]
+importance = "minor"
+sources = ["Zech 6:10"]
+notes = "Zechariah was told to go to his house on the appointed day, where those from Babylon were (Zech 6:10). Zephaniah his father is named only as a patronymic and has no entry. Possibly the same man as Hen son of Zephaniah (Zech 6:14); the verses do not say."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Host of those from Babylon; the crown is made for Joshua", it = "Ospita quelli venuti da Babilonia; si fa la corona per Giosuè" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "hen"
+name = { en = "Hen (son of Zephaniah)", it = "Hen (figlio di Sofonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:14"]
+notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would be a memorial in the temple (Zech 6:14). Possibly the same man as Josiah son of Zephaniah of Zech 6:10, the name differing; the verses do not say, so the two stay separate. Zephaniah is a patronymic and has no entry."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Named in the memorial of the crown", it = "Nominato nel memoriale della corona" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."

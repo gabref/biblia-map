@@ -275,7 +275,7 @@ id = "absalom-conspiracy"
 title = { en = "Absalom’s conspiracy; David flees", it = "La cospirazione di Absalom; Davide fugge" }
 when = { between = ["1070 BCE", "1037 BCE"] }
 place = "hebron"
-people = ["absalom", "david"]
+people = ["absalom", "david", "ahithophel", "hushai"]
 refs = ["2 Sam 15:1-16:14"]
 confidence = "low"
 sources = ["2 Sam 15:7-10", "2 Sam 15:13-14"]
@@ -286,7 +286,7 @@ id = "absalom-in-jerusalem-ahithophel"
 title = { en = "Absalom in Jerusalem; Ahithophel’s counsel", it = "Absalom a Gerusalemme; il consiglio di Ahitofel" }
 when = { between = ["1070 BCE", "1037 BCE"] }
 place = "jerusalem"
-people = ["absalom", "david"]
+people = ["absalom", "david", "ahithophel", "hushai"]
 refs = ["2 Sam 16:15-17:29"]
 confidence = "low"
 sources = ["2 Sam 16:15", "2 Sam 17:23"]

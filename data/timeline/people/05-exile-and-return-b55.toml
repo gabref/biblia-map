@@ -646,7 +646,7 @@ parents = ["levi-son-of-melchi"]
 refs = ["Luke 3:24"]
 importance = "minor"
 sources = ["Luke 3:24"]
-notes = "Luke 3:24: “son of Matthat, son of Levi”. Matthat is the son of Levi (levi-son-of-melchi). A second Matthat is named in Luke 3:29 (batch 56, the son of Jorim in the checklist; in the verse he is the father of Jorim); not merged."
+notes = "Luke 3:24: “son of Matthat, son of Levi”. Matthat is the son of Levi (levi-son-of-melchi). A second Matthat is named in Luke 3:29 (entry matthat-son-of-levi, batch 56, the father of Jorim); not merged."
 
 [[people]]
 id = "levi-son-of-melchi"
@@ -656,7 +656,7 @@ parents = ["melchi-son-of-jannai"]
 refs = ["Luke 3:24"]
 importance = "minor"
 sources = ["Luke 3:24"]
-notes = "Luke 3:24: “son of Levi, son of Melchi”. A second Levi is named in Luke 3:29 and 3:30 (batch 56); not merged. Not the son of Jacob."
+notes = "Luke 3:24: “son of Levi, son of Melchi”. A second Levi is named in Luke 3:29-30 (entry levi-son-of-symeon, batch 56); not merged. Not the son of Jacob."
 
 [[people]]
 id = "melchi-son-of-jannai"
@@ -946,7 +946,8 @@ notes = "Luke 3:29: “son of Eliezer, son of Jorim”. Not Eliezer the servant 
 id = "jorim"
 name = { en = "Jorim", it = "Iorim" }
 sex = "male"
+parents = ["matthat-son-of-levi"]
 refs = ["Luke 3:29"]
 importance = "minor"
 sources = ["Luke 3:29"]
-notes = "Luke 3:29: “son of Jorim, son of Matthat, son of Levi”: the father of Eliezer and the son of the second Matthat of Luke 3:29, who has no entry yet (batch 56, whose checklist id matthat-son-of-jorim reads the verse the other way round). His parent is therefore not linked here."
+notes = "Luke 3:29: “son of Jorim, son of Matthat, son of Levi”: the father of Eliezer and the son of the second Matthat of Luke 3:29 (entry matthat-son-of-levi, batch 56)."

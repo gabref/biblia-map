@@ -202,3 +202,205 @@ label = { en = "Eunuch of the king, guardian of the concubines", it = "Eunuco de
 confidence = "low"
 sources = ["Esth 2:12-16"]
 notes = "Window: same as Hegai, whose care of the women the verse describes in the same passage. Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."
+
+[[people]]
+id = "bigthan"
+name = { en = "Bigthan", it = "Bigtan" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:21-23"]
+importance = "minor"
+sources = ["Esth 2:21", "Esth 2:23"]
+notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["489 BCE", "484 BCE"] }
+role = "served"
+label = { en = "Doorkeeper and court official; plots against the king and is hanged", it = "Guardiano della porta e funzionario di corte; congiura contro il re ed è impiccato" }
+confidence = "low"
+sources = ["Esth 2:16-23", "Esth 3:1"]
+notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Esth 2:16-17, 489 BCE in event esther-made-queen) and before Haman's promotion in Esth 3:1, which comes before the 12th year (Esth 3:7, 484 BCE in event haman-plots-against-the-jews). Between 489 and 484 BCE; the verses give no closer date."
+
+[[people]]
+id = "teresh"
+name = { en = "Teresh", it = "Teres" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:21-23"]
+importance = "minor"
+sources = ["Esth 2:21", "Esth 2:23"]
+notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["489 BCE", "484 BCE"] }
+role = "served"
+label = { en = "Doorkeeper and court official; plots against the king and is hanged", it = "Guardiano della porta e funzionario di corte; congiura contro il re ed è impiccato" }
+confidence = "low"
+sources = ["Esth 2:16-23", "Esth 3:1"]
+notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Esth 2:16-17, 489 BCE in event esther-made-queen) and before Haman's promotion in Esth 3:1, which comes before the 12th year (Esth 3:7, 484 BCE in event haman-plots-against-the-jews). Between 489 and 484 BCE; the verses give no closer date."
+
+[[people]]
+id = "hathach"
+name = { en = "Hathach", it = "Atac" }
+sex = "male"
+region = "persia"
+refs = ["Esth 4:5-10"]
+importance = "minor"
+sources = ["Esth 4:5", "Esth 4:6"]
+notes = "One of the king's eunuchs, appointed to serve Esther; she sent him to Mordecai to learn what was happening (Esth 4:5-6)."
+
+[[people.periods]]
+place = "shushan"
+when = "484 BCE"
+role = "served"
+label = { en = "Eunuch appointed to serve Queen Esther; goes between her and Mordecai", it = "Eunuco incaricato di servire la regina Ester; fa da tramite con Mardocheo" }
+confidence = "medium"
+sources = ["Esth 3:7", "Esth 3:12-15", "Esth 4:5-6", "Esth 8:9"]
+notes = "Esth 4:1-5 follows the decree of the 13th of Nisan (Esth 3:12-15). Esth 3:7 puts the casting of the lot in Nisan of the 12th year of Ahasuerus and Esth 3:12 the decree on the 13th of Nisan; Esth 8:9 puts the new decree on the 23rd of Sivan (third month) of the same year. Year 12 = 484 BCE in event haman-plots-against-the-jews (495 - 11 = 484; the event says no source states the year). The scene lies between the 13th of Nisan and the 23rd of Sivan, so within 484 BCE."
+
+[[people]]
+id = "zeresh"
+name = { en = "Zeresh", it = "Zeres" }
+sex = "female"
+region = "persia"
+refs = ["Esth 5:10-14", "Esth 6:13"]
+importance = "minor"
+sources = ["Esth 5:10", "Esth 5:14"]
+notes = "Wife of Haman; with his friends she advised him to put up a 50-cubit stake for Mordecai (Esth 5:10-14), and spoke again when his fall began (Esth 6:13). Spouse link to Haman not written: Haman's entry is not in this file."
+
+[[people.periods]]
+region = "persia"
+when = "484 BCE"
+role = "lived"
+label = { en = "Haman's wife; advises the stake for Mordecai", it = "Moglie di Aman; consiglia il palo per Mardocheo" }
+confidence = "medium"
+sources = ["Esth 3:7", "Esth 5:1-14", "Esth 6:13", "Esth 8:9"]
+notes = "Esth 5 follows Esther's three-day fast after the decree (Esth 4:16; 5:1). Esth 3:7 puts the casting of the lot in Nisan of the 12th year of Ahasuerus and Esth 3:12 the decree on the 13th of Nisan; Esth 8:9 puts the new decree on the 23rd of Sivan (third month) of the same year. Year 12 = 484 BCE in event haman-plots-against-the-jews (495 - 11 = 484; the event says no source states the year). The scene lies between the 13th of Nisan and the 23rd of Sivan, so within 484 BCE."
+
+[[people]]
+id = "parshandatha"
+name = { en = "Parshandatha", it = "Parsandata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "dalphon"
+name = { en = "Dalphon", it = "Dalfon" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aspatha"
+name = { en = "Aspatha", it = "Aspata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:7", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:7", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "poratha"
+name = { en = "Poratha", it = "Porata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "adalia"
+name = { en = "Adalia", it = "Adalia" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aridatha"
+name = { en = "Aridatha", it = "Aridata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:8", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:8", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."

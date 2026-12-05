@@ -720,3 +720,433 @@ label = { en = "Head of a Levite paternal house under David", it = "Capo di una 
 confidence = "low"
 sources = ["1 Chr 23:23", "1 Chr 24:30", "1 Chr 23:1-6", "1 Chr 26:31"]
 notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 23:23 and 24:30-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "nethanel-father-of-shemaiah"
+name = { en = "Nethanel (father of Shemaiah)", it = "Netanel (padre di Semaia)" }
+sex = "male"
+refs = ["1 Chr 24:6"]
+importance = "minor"
+tags = ["levite"]
+sources = ["1 Chr 24:6"]
+notes = "1 Chr 24:6: Shemaiah the son of Nethanel, the secretary of the Levites. Nethanel is only named as the father; no tribe line beyond Levi is given. Not any of the other Nethanels of the data (entries nethanel-son-of-obed-edom, nethanel-priest-blew-trumpets and others). Link: shemaiah-son-of-nethanel has him as parent."
+
+[[people]]
+id = "shemaiah-son-of-nethanel"
+name = { en = "Shemaiah (the Levite secretary)", it = "Semaia (il segretario levita)" }
+sex = "male"
+parents = ["nethanel-father-of-shemaiah"]
+region = "judah"
+refs = ["1 Chr 24:6"]
+importance = "minor"
+tags = ["levite", "scribe"]
+sources = ["1 Chr 24:6"]
+notes = "1 Chr 24:6: Shemaiah the son of Nethanel, the secretary of the Levites, recorded the names of the priestly divisions before the king, the princes, Zadok the priest, Ahimelech the son of Abiathar and the heads of the paternal houses (entries zadok-son-ahitub-priest and ahimelech-son-of-abiathar). He is not stated to be one of the other Shemaiahs of the data."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite secretary who recorded the priestly divisions", it = "Segretario levita che registrò le divisioni sacerdotali" }
+confidence = "low"
+sources = ["1 Chr 24:6", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:1-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "harim-priest-3rd-division"
+name = { en = "Harim (priest, 3rd division)", it = "Arim (sacerdote, terza classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:8"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:8"]
+notes = "1 Chr 24:8: the 3rd lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A later priestly house of the same name is in Ezra 2:39 and Neh 10:5 (entries harim-priest-sealed-agreement and harim-head-sealed-agreement); no verse links the men, so they are separate. Old id harim-priest-head-rd."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 3rd priestly division", it = "Capo della terza classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:8", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "seorim"
+name = { en = "Seorim (priest, 4th division)", it = "Seorim (sacerdote, quarta classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:8"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:8"]
+notes = "1 Chr 24:8: the 4th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 4th priestly division", it = "Capo della quarta classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:8", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "mijamin-priest-6th-division"
+name = { en = "Mijamin (priest, 6th division)", it = "Miamin (sacerdote, sesta classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:9"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:9"]
+notes = "1 Chr 24:9: the 6th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Priests named Mijamin appear again in Neh 10:7 and 12:5 (entries mijamin-priest-sealed-agreement and mijamin-priest-returned-zerubbabel); no verse links them to this man. Old id mijamin-priest-head-th."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 6th priestly division", it = "Capo della sesta classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:9", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "hakkoz"
+name = { en = "Hakkoz (priest, 7th division)", it = "Accoz (sacerdote, settima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:10"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:10"]
+notes = "1 Chr 24:10: the 7th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A priestly family of Hakkoz returns from exile in Ezra 2:61 (entry koz); no verse links the families to this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 7th priestly division", it = "Capo della settima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:10", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "abijah-priest-8th-division"
+name = { en = "Abijah (priest, 8th division)", it = "Abia (sacerdote, ottava classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:10"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:10"]
+notes = "1 Chr 24:10: the 8th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Priests named Abijah appear again in Neh 10:7 and 12:4 (entries abijah-priest-sealed-agreement and abijah-priest-returned-zerubbabel); no verse links them to this man. Old id abijah-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 8th priestly division", it = "Capo della ottava classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:10", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jeshua-priest-9th-division"
+name = { en = "Jeshua (priest, 9th division)", it = "Iesua (sacerdote, nona classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:11"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:11"]
+notes = "1 Chr 24:11: the 9th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A house of Jeshua returns from exile in Ezra 2:36 and a Jeshua son of Jozadak was high priest later (entry jeshua-son-of-jozadak); no verse links them to this man. Old id jeshua-priest-head-th."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 9th priestly division", it = "Capo della nona classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:11", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "shecaniah-priest-10th-division"
+name = { en = "Shecaniah (priest, 10th division)", it = "Secania (sacerdote, decima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:11"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:11"]
+notes = "1 Chr 24:11: the 10th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A priest Shecaniah returns with Zerubbabel in Neh 12:3 (entry shecaniah-priest-returned-zerubbabel); no verse links him to this man. Old id shecaniah-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 10th priestly division", it = "Capo della decima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:11", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "eliashib-priest-11th-division"
+name = { en = "Eliashib (priest, 11th division)", it = "Eliasib (sacerdote, undicesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:12"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:12"]
+notes = "1 Chr 24:12: the 11th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Not the high priest Eliashib of Nehemiah’s time (entry eliashib-high-priest). Old id eliashib-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 11th priestly division", it = "Capo della undicesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:12", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jakim"
+name = { en = "Jakim (priest, 12th division)", it = "Iachim (sacerdote, dodicesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:12"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:12"]
+notes = "1 Chr 24:12: the 12th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Not Jakim son of Shimei the Benjamite (1 Chr 8:19). Old id jakim-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 12th priestly division", it = "Capo della dodicesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:12", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "huppah"
+name = { en = "Huppah (priest, 13th division)", it = "Uppa (sacerdote, tredicesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:13"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:13"]
+notes = "1 Chr 24:13: the 13th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 13th priestly division", it = "Capo della tredicesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:13", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jeshebeab"
+name = { en = "Jeshebeab (priest, 14th division)", it = "Iesebeab (sacerdote, quattordicesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:13"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:13"]
+notes = "1 Chr 24:13: the 14th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 14th priestly division", it = "Capo della quattordicesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:13", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "bilgah"
+name = { en = "Bilgah (priest, 15th division)", it = "Bilga (sacerdote, quindicesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:14"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:14"]
+notes = "1 Chr 24:14: the 15th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A priest Bilgah returns with Zerubbabel in Neh 12:5 (entry bilgah-priest-returned-zerubbabel); no verse links him to this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 15th priestly division", it = "Capo della quindicesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:14", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "hezir-priest-17th-division"
+name = { en = "Hezir (priest, 17th division)", it = "Ezir (sacerdote, diciassettesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:15"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:15"]
+notes = "1 Chr 24:15: the 17th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A Hezir seals the agreement in Neh 10:20 (entry hezir-leader-sealed-agreement), as a leader of the people, not stated to be a priest. Old id hezir-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 17th priestly division", it = "Capo della diciassettesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:15", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "happizzez"
+name = { en = "Happizzez (priest, 18th division)", it = "Appizzez (sacerdote, diciottesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:15"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:15"]
+notes = "1 Chr 24:15: the 18th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 18th priestly division", it = "Capo della diciottesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:15", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "pethahiah-priest-19th-division"
+name = { en = "Pethahiah (priest, 19th division)", it = "Petaia (sacerdote, diciannovesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:16"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:16"]
+notes = "1 Chr 24:16: the 19th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Not the Levite Pethahiahs of Ezra 10:23 and Neh 9:5 (entries pethahiah-levite-married-foreign and pethahiah-levite-prayed-fast). Old id pethahiah-head-th-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 19th priestly division", it = "Capo della diciannovesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:16", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jehezkel"
+name = { en = "Jehezkel (priest, 20th division)", it = "Ieezchel (sacerdote, ventesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:16"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:16"]
+notes = "1 Chr 24:16: the 20th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 20th priestly division", it = "Capo della ventesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:16", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "gamul"
+name = { en = "Gamul (priest, 22nd division)", it = "Gamul (sacerdote, ventiduesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:17"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:17"]
+notes = "1 Chr 24:17: the 22nd lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). The name occurs nowhere else."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 22nd priestly division", it = "Capo della ventiduesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:17", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "delaiah-priest-23rd-division"
+name = { en = "Delaiah (priest, 23rd division)", it = "Delaia (sacerdote, ventitreesima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:18"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:18"]
+notes = "1 Chr 24:18: the 23rd lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). Not Delaiah son of Shemaiah (Jer 36:12) nor Delaiah son of Elioenai (1 Chr 3:24). Old id delaiah-head-rd-priestly."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 23rd priestly division", it = "Capo della ventitreesima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:18", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "maaziah"
+name = { en = "Maaziah (priest, 24th division)", it = "Maazia (sacerdote, ventiquattresima classe)" }
+sex = "male"
+ancestors = [{ person = "aaron", refs = "1 Chr 24:1-4" }]
+region = "judah"
+refs = ["1 Chr 24:18"]
+importance = "minor"
+tags = ["priest"]
+sources = ["1 Chr 24:18"]
+notes = "1 Chr 24:18: the 24th lot of the 24 priestly divisions came out to him. The divisions were made by David with Zadok of the sons of Eleazar and Ahimelech of the sons of Ithamar (24:3); the verses do not say which of the two lines this division came from, so the link is only to Aaron (24:1-4, 24:19). A priest Maaziah seals the agreement in Neh 10:8 (entry maaziah-priest-sealed-agreement); no verse links him to this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of the 24th priestly division", it = "Capo della ventiquattresima classe sacerdotale" }
+confidence = "low"
+sources = ["1 Chr 24:18", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."

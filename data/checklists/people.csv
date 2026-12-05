@@ -26,7 +26,7 @@ noah,Noah,Noè,,man,Gen 5:29,1 Chr 1:4; Isa 54:9; Matt 24:37,"son of Lamech, bui
 ham,Ham,Cam,,man,Gen 5:32,Gen 6:10; 1 Chr 1:4; Ps 78:51,"son of Noah, ancestor of Egypt",yes,ham
 japheth,Japheth,Iafet,,man,Gen 5:32,Gen 6:10; Gen 7:13; 1 Chr 1:4,son of Noah,,japheth
 shem,Shem,Sem,,man,Gen 5:32,Gen 6:10; 1 Chr 1:4; Luke 3:36,son of Noah,,shem
-canaan,Canaan,Canaan,,man,Gen 9:18,Gen 9:25; Gen 10:15; 1 Chr 1:8,"son of Ham, cursed by Noah",,
+canaan,Canaan,Canaan,,man,Gen 9:18,Gen 9:25; Gen 10:15; 1 Chr 1:8,"son of Ham, cursed by Noah",,canaan-son-of-ham
 gomer-son-of-japheth,Gomer,Gomer,,man,Gen 10:2,Gen 10:3; 1 Chr 1:5; 1 Chr 1:6,son of Japheth,,
 javan,Javan,Iavan,,man,Gen 10:2,Gen 10:4; 1 Chr 1:5; 1 Chr 1:7,son of Japheth,,
 madai,Madai,Madai,,man,Gen 10:2,1 Chr 1:5,son of Japheth,,
@@ -91,27 +91,27 @@ lot,Lot,Lot,,man,Gen 11:27,Gen 12:4; Ps 83:8; Luke 17:28,"son of Haran, nephew o
 iscah,Iscah,Isca,,woman,Gen 11:29,,daughter of Haran,,
 milcah-wife-of-nahor,Milcah,Milca,,woman,Gen 11:29,Gen 22:20; Gen 24:15,"daughter of Haran, wife of Nahor",,milcah-wife-of-nahor
 sarah,Sarah,Sara,,woman,Gen 11:29,Gen 17:15; Isa 51:2; Rom 4:19,named Sarai at first; wife of Abraham,,sarah
-amraphel,Amraphel,Amrafel,,man,Gen 14:1,Gen 14:9,king of Shinar,,
-arioch-king-of-ellasar,Arioch,Arioc,,man,Gen 14:1,Gen 14:9,king of Ellasar,,
-chedorlaomer,Chedorlaomer,Chedorlaomer,,man,Gen 14:1,Gen 14:4; Gen 14:5,king of Elam,,
-tidal,Tidal,Tidal,,man,Gen 14:1,Gen 14:9,king of Goiim,,
+amraphel,Amraphel,Amrafel,,man,Gen 14:1,Gen 14:9,king of Shinar,,amraphel
+arioch-king-of-ellasar,Arioch,Arioc,,man,Gen 14:1,Gen 14:9,king of Ellasar,,arioch-king-of-ellasar
+chedorlaomer,Chedorlaomer,Chedorlaomer,,man,Gen 14:1,Gen 14:4; Gen 14:5,king of Elam,,chedorlaomer
+tidal,Tidal,Tidal,,man,Gen 14:1,Gen 14:9,king of Goiim,,tidal
 bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,
 bera,Bera,Bera,,man,Gen 14:2,,king of Sodom,,
 birsha,Birsha,Birsa,,man,Gen 14:2,,king of Gomorrah,,
-shemeber,Shemeber,Semeber,,man,Gen 14:2,,king of Zeboiim,,
-shinab,Shinab,Sinab,,man,Gen 14:2,,king of Admah,,
-aner,Aner,Aner,,man,Gen 14:13,Gen 14:24,"Amorite, ally of Abraham",,
-eshcol,Eshcol,Escol,,man,Gen 14:13,,"Amorite, ally of Abraham",yes,
-mamre,Mamre,Mamre,,man,Gen 14:13,,"Amorite, ally of Abraham",yes,
+shemeber,Shemeber,Semeber,,man,Gen 14:2,,king of Zeboiim,,shemeber
+shinab,Shinab,Sinab,,man,Gen 14:2,,king of Admah,,shinab
+aner,Aner,Aner,,man,Gen 14:13,Gen 14:24,"Amorite, ally of Abraham",,aner
+eshcol,Eshcol,Escol,,man,Gen 14:13,,"Amorite, ally of Abraham",yes,eshcol
+mamre,Mamre,Mamre,,man,Gen 14:13,,"Amorite, ally of Abraham",yes,mamre
 melchizedek,Melchizedek,Melchisedec,,man,Gen 14:18,Ps 110:4; Heb 5:6; Heb 7:1,king of Salem and priest of God,,melchizedek
-eliezer-of-damascus,Eliezer,Eliezer,,man,Gen 15:2,,Abraham's household servant,,
+eliezer-of-damascus,Eliezer,Eliezer,,man,Gen 15:2,,Abraham's household servant,,eliezer-of-damascus
 hagar,Hagar,Agar,,woman,Gen 16:1,Gen 21:9; Gen 25:12; Gal 4:24,"Egyptian slave of Sarah, mother of Ishmael",,hagar
 ishmael-son-of-abraham,Ishmael,Ismaele,,man,Gen 16:11,Gen 17:18; Gen 25:9; 1 Chr 1:28,son of Abraham and Hagar,,ishmael-son-of-abraham
 isaac,Isaac,Isacco,,man,Gen 17:19,Josh 24:3; 1 Chr 1:28; Ps 105:9,son of Abraham and Sarah,,isaac
 moab,Moab,Moab,,man,Gen 19:37,,son of Lot and his elder daughter,,moab
 ben-ammi,Ben-ammi,Ben-Ammi,,man,Gen 19:38,,son of Lot and his younger daughter,,ben-ammi
 abimelech-in-abrahams-time,Abimelech,Abimelec,,man,Gen 20:2,Gen 21:22; Gen 21:32,king of Gerar,,abimelech-in-abrahams-time
-phicol,Phicol,Ficol,,man,Gen 21:22,Gen 21:32; Gen 26:26,army chief of Abimelech,,
+phicol,Phicol,Ficol,,man,Gen 21:22,Gen 21:32; Gen 26:26,army chief of Abimelech,,phicol
 aram-son-of-kemuel,Aram,Aram,,man,Gen 22:21,,son of Kemuel,yes,
 buz-son-of-nahor,Buz,Buz,,man,Gen 22:21,,son of Nahor and Milcah,,
 kemuel-son-of-nahor,Kemuel,Chemuel,,man,Gen 22:21,,"son of Nahor, father of Aram",,
@@ -159,7 +159,7 @@ tema,Tema,Tema,,man,Gen 25:15,1 Chr 1:30,son of Ishmael,,
 esau,Esau,Esaù,,man,Gen 25:25,Josh 24:4; 1 Chr 1:34; Jer 49:10,"elder twin son of Isaac, also called Edom",yes,esau
 jacob,Jacob,Giacobbe,,man,Gen 25:26,Josh 1:2; 1 Chr 1:34; Ps 14:7,"younger twin son of Isaac, renamed Israel",yes,jacob
 abimelech-in-isaacs-time,Abimelech,Abimelec,,man,Gen 26:1,Gen 26:8; Gen 26:26,king of Gerar in Isaac's day,yes,
-ahuzzath,Ahuzzath,Auzat,,man,Gen 26:26,,adviser of Abimelech of Gerar,,
+ahuzzath,Ahuzzath,Auzat,,man,Gen 26:26,,adviser of Abimelech of Gerar,,ahuzzath
 basemath-daughter-of-elon,Basemath,Basemat,,woman,Gen 26:34,,"daughter of Elon, Hittite wife of Esau",yes,basemath-daughter-of-elon
 beeri-father-of-judith,Beeri,Beeri,,man,Gen 26:34,,"Hittite, father of Judith",,
 elon-the-hittite,Elon,Elon,,man,Gen 26:34,Gen 36:2,"Hittite, father of Basemath",,
@@ -172,8 +172,8 @@ bilhah,Bilhah,Bila,,woman,Gen 29:29,Gen 30:3; Gen 35:22; 1 Chr 7:13,"slave of Ra
 reuben,Reuben,Ruben,,man,Gen 29:32,Josh 15:6; 1 Chr 2:1; Ezek 48:6,firstborn son of Jacob and Leah,yes,reuben
 simeon-son-of-jacob,Simeon,Simeone,,man,Gen 29:33,Josh 19:1; 1 Chr 2:1; Ezek 48:24,son of Jacob and Leah,yes,simeon-son-of-jacob
 levi-son-of-jacob,Levi,Levi,,man,Gen 29:34,1 Chr 2:1; Ps 135:20; Heb 7:5,son of Jacob and Leah,yes,levi-son-of-jacob
-judah,Judah,Giuda,,man,Gen 29:35,Josh 7:1; 1 Chr 2:1; Ps 48:11,son of Jacob and Leah,yes,
-dan,Dan,Dan,,man,Gen 30:6,Josh 19:40; 1 Chr 2:2; Jer 4:15,son of Jacob and Bilhah,yes,
+judah,Judah,Giuda,,man,Gen 29:35,Josh 7:1; 1 Chr 2:1; Ps 48:11,son of Jacob and Leah,yes,judah-son-of-jacob
+dan,Dan,Dan,,man,Gen 30:6,Josh 19:40; 1 Chr 2:2; Jer 4:15,son of Jacob and Bilhah,yes,dan-son-of-jacob
 naphtali,Naphtali,Neftali,,man,Gen 30:8,Josh 19:32; 1 Chr 2:2; Ps 68:27,son of Jacob and Bilhah,yes,naphtali
 gad-son-of-jacob,Gad,Gad,,man,Gen 30:11,Josh 13:24; 1 Chr 2:2; Jer 49:1,son of Jacob and Zilpah,yes,gad-son-of-jacob
 asher,Asher,Aser,,man,Gen 30:13,Josh 17:7; 1 Chr 2:2; Ezek 48:2,son of Jacob and Zilpah,yes,asher
@@ -183,7 +183,7 @@ dinah,Dinah,Dina,,woman,Gen 30:21,Gen 34:1; Gen 46:15,daughter of Jacob and Leah
 joseph,Joseph,Giuseppe,,man,Gen 30:24,Josh 14:4; 1 Chr 2:2; Ps 77:15,son of Jacob and Rachel,,joseph
 hamor,Hamor,Emor,,man,Gen 33:19,Gen 34:2; Josh 24:32; Acts 7:16,"Hivite prince, father of Shechem",,hamor
 shechem-son-of-hamor,Shechem,Sichem,,man,Gen 34:2,Gen 34:4; Gen 34:26,"son of Hamor, wronged Dinah",,shechem-son-of-hamor
-deborah-nurse-of-rebekah,Deborah,Debora,,woman,Gen 35:8,,nurse of Rebekah,,
+deborah-nurse-of-rebekah,Deborah,Debora,,woman,Gen 35:8,,nurse of Rebekah,,deborah-nurse-of-rebekah
 benjamin,Benjamin,Beniamino,,man,Gen 35:18,Josh 18:11; 1 Chr 2:2; Ps 68:27,youngest son of Jacob and Rachel,yes,benjamin
 adah-wife-of-esau,Adah,Ada,,woman,Gen 36:2,Gen 36:4; Gen 36:10,"wife of Esau, daughter of Elon",,
 anah-father-of-oholibamah,Anah,Ana,,man,Gen 36:2,Gen 36:14; Gen 36:18; 1 Chr 1:40,"father of Oholibamah, son or daughter of Zibeon",yes,
@@ -255,14 +255,14 @@ mibzar,Mibzar,Mibzar,,man,Gen 36:42,1 Chr 1:53,chief of Edom,yes,
 iram,Iram,Iram,,man,Gen 36:43,1 Chr 1:54,chief of Edom,yes,
 magdiel,Magdiel,Magdiel,,man,Gen 36:43,1 Chr 1:54,chief of Edom,yes,
 potiphar,Potiphar,Potifar,,man,Gen 37:36,Gen 39:1,Egyptian official who bought Joseph,,potiphar
-hirah,Hirah,Hira,,man,Gen 38:1,Gen 38:12,Adullamite friend of Judah,,
+hirah,Hirah,Hira,,man,Gen 38:1,Gen 38:12,Adullamite friend of Judah,,hirah
 shua-the-canaanite,Shua,Sua,,man,Gen 38:2,1 Chr 2:3,"Canaanite, father-in-law of Judah",,
-er-son-of-judah,Er,Er,,man,Gen 38:3,Gen 46:12; Num 26:19; 1 Chr 2:3,"son of Judah, firstborn of Judah, killed by Jehovah",,
-onan,Onan,Onan,,man,Gen 38:4,Gen 46:12; Num 26:19; 1 Chr 2:3,son of Judah and Shua's daughter,,
-shelah-son-of-judah,Shelah,Sela,,man,Gen 38:5,Gen 46:12; Num 26:20; 1 Chr 2:3,son of Judah and Shua's daughter,,
+er-son-of-judah,Er,Er,,man,Gen 38:3,Gen 46:12; Num 26:19; 1 Chr 2:3,"son of Judah, firstborn of Judah, killed by Jehovah",,er-son-of-judah
+onan,Onan,Onan,,man,Gen 38:4,Gen 46:12; Num 26:19; 1 Chr 2:3,son of Judah and Shua's daughter,,onan
+shelah-son-of-judah,Shelah,Sela,,man,Gen 38:5,Gen 46:12; Num 26:20; 1 Chr 2:3,son of Judah and Shua's daughter,,shelah-son-of-judah
 tamar-wife-of-er,Tamar,Tamar,,woman,Gen 38:6,Ruth 4:12; 1 Chr 2:4; Matt 1:3,"wife of Er, mother of Perez and Zerah",,tamar-wife-of-er
 perez,Perez,Perez,,man,Gen 38:29,Ruth 4:12; 1 Chr 2:4; Matt 1:3,son of Judah and Tamar,,perez
-zerah-son-of-judah,Zerah,Zera,,man,Gen 38:30,Josh 7:1; 1 Chr 2:4; Matt 1:3,"son of Judah, ancestor of Achan",,
+zerah-son-of-judah,Zerah,Zera,,man,Gen 38:30,Josh 7:1; 1 Chr 2:4; Matt 1:3,"son of Judah, ancestor of Achan",,zerah-son-of-judah
 asenath,Asenath,Asenat,,woman,Gen 41:45,Gen 41:50; Gen 46:20,"wife of Joseph, daughter of Potiphera",,asenath
 potiphera,Potiphera,Potifera,,man,Gen 41:45,Gen 41:50; Gen 46:20,"priest of On, father of Asenath",,potiphera
 manasseh-son-of-joseph,Manasseh,Manasse,,man,Gen 41:51,Josh 1:12; 1 Chr 7:14; Ps 60:7,firstborn son of Joseph,yes,manasseh-son-of-joseph
@@ -318,7 +318,7 @@ guni-son-of-naphtali,Guni,Guni,,man,Gen 46:24,Num 26:48; 1 Chr 7:13,son of Napht
 jahzeel,Jahzeel,Iazeel,,man,Gen 46:24,Num 26:48; 1 Chr 7:13,"son of Naphtali, also called Jahziel",,
 jezer,Jezer,Iezer,,man,Gen 46:24,Num 26:49; 1 Chr 7:13,son of Naphtali,,
 shillem,Shillem,Sillem,,man,Gen 46:24,Num 26:49; 1 Chr 7:13,"son of Naphtali, also called Shallum",,
-machir-son-of-manasseh,Machir,Machir,,man,Gen 50:23,Num 26:29; Josh 13:31; 1 Chr 2:21,"son of Manasseh, father of Gilead",,
+machir-son-of-manasseh,Machir,Machir,,man,Gen 50:23,Num 26:29; Josh 13:31; 1 Chr 2:21,"son of Manasseh, father of Gilead",,machir-son-of-manasseh
 puah-hebrew-midwife-egypt,Puah,Pua,,woman,Ex 1:15,,Hebrew midwife in Egypt,,
 shiphrah,Shiphrah,Sifra,,woman,Ex 1:15,,Hebrew midwife in Egypt,,
 moses,Moses,Mosè,,man,Ex 2:10,Josh 1:1; 1 Chr 6:3; Ps 77:20,prophet who led Israel out of Egypt,,moses

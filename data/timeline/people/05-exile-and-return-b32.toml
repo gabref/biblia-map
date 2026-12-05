@@ -636,3 +636,204 @@ confidence = "low"
 sources = ["Neh 12:25", "Neh 12:26"]
 notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
 
+
+[[people]]
+id = "obadiah-gatekeeper"
+name = { en = "Obadiah (gatekeeper)", it = "Abdia (portinaio)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:25"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
+confidence = "low"
+sources = ["Neh 12:25", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+
+[[people]]
+id = "hoshaiah-wall-dedication"
+name = { en = "Hoshaiah", it = "Osaia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:32"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:32"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'leader'; Neh 12:32 only says he walked with half of the princes of Judah, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall with half of the princes of Judah", it = "Camminava dietro al primo coro sulle mura con metà dei principi di Giuda" }
+confidence = "low"
+sources = ["Neh 12:32", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "azariah-wall-dedication"
+name = { en = "Azariah", it = "Azaria" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:33"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:33"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:33 says only that he went along with Hoshaiah and half of the princes, so the id is plain. Not written as Azariah son of Maaseiah (Neh 3:23)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:33", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "meshullam-wall-dedication"
+name = { en = "Meshullam", it = "Mesullam" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:33"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:33"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:33 does not say it, so the id is plain. Not written as Meshullam son of Berechiah or son of Besodeiah (Neh 3:4, 3:6): the verses give no link."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:33", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "jeremiah-wall-dedication"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:34"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:34"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:34 does not say it, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:34", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "zechariah-son-of-jonathan"
+name = { en = "Zechariah (son of Jonathan)", it = "Zaccaria (figlio di Gionatan)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:35"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Neh 12:35 gives his line up to Asaph (Jonathan, Shemaiah, Mattaniah, Micaiah, Zaccur); those names are only links in a line and have no entries (see the report), so no parent link is written. The priest Zechariah with the trumpets of Neh 12:41 may be the same man; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Trumpeter among the sons of the priests in the procession", it = "Tra i figli dei sacerdoti con le trombe nel corteo" }
+confidence = "low"
+sources = ["Neh 12:35", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "azarel-musician-wall-dedication"
+name = { en = "Azarel", it = "Azarel" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "gilalai"
+name = { en = "Gilalai", it = "Ghilalai" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "hanani-musician-wall-dedication"
+name = { en = "Hanani", it = "Hanani" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written. Not written as Hanani the brother of Nehemiah (entry hanani-brother-of-nehemiah): the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "maai"
+name = { en = "Maai", it = "Maai" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+

@@ -275,7 +275,7 @@ id = "absalom-conspiracy"
 title = { en = "Absalom’s conspiracy; David flees", it = "La cospirazione di Absalom; Davide fugge" }
 when = { between = ["1070 BCE", "1037 BCE"] }
 place = "hebron"
-people = ["absalom", "david"]
+people = ["absalom", "david", "ahithophel", "hushai"]
 refs = ["2 Sam 15:1-16:14"]
 confidence = "low"
 sources = ["2 Sam 15:7-10", "2 Sam 15:13-14"]
@@ -286,7 +286,7 @@ id = "absalom-in-jerusalem-ahithophel"
 title = { en = "Absalom in Jerusalem; Ahithophel’s counsel", it = "Absalom a Gerusalemme; il consiglio di Ahitofel" }
 when = { between = ["1070 BCE", "1037 BCE"] }
 place = "jerusalem"
-people = ["absalom", "david"]
+people = ["absalom", "david", "ahithophel", "hushai"]
 refs = ["2 Sam 16:15-17:29"]
 confidence = "low"
 sources = ["2 Sam 16:15", "2 Sam 17:23"]
@@ -296,7 +296,7 @@ notes = "Window: David’s reign at Jerusalem. Ahithophel is in the checklist of
 id = "absalom-killed-in-forest-of-ephraim"
 title = { en = "Absalom killed in the forest of Ephraim", it = "Absalom ucciso nella foresta di Efraim" }
 when = { between = ["1070 BCE", "1037 BCE"] }
-region = "transjordan"
+place = "forest-of-ephraim"
 people = ["absalom", "david", "joab-son-of-zeruiah"]
 refs = ["2 Sam 18:1-33"]
 confidence = "low"
@@ -330,7 +330,7 @@ notes = "The date is the start of Ahab’s reign as already stored on the entry 
 id = "elijah-drought-and-widow-of-zarephath"
 title = { en = "Elijah announces a drought; the widow of Zarephath", it = "Elia annuncia la siccità; la vedova di Sarepta" }
 when = { between = ["940 BCE", "922 BCE"] }
-region = "phoenicia"
+place = "zarephath"
 people = ["elijah", "ahab"]
 refs = ["1 Ki 17:1-24"]
 confidence = "low"

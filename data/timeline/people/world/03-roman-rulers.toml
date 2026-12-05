@@ -228,3 +228,29 @@ label = { en = "Roman emperor", it = "Imperatore romano" }
 confidence = "high"
 sources = ["Acts 11:28", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "it-1 “Claudius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000987" }, { cite = "Livius.org, “Claudius”", url = "https://www.livius.org/articles/person/claudius/" }]
 notes = "Insight “Claudius”: accession 41 CE, death 54 CE (famine c. 46, decree against the Jews 49 or early 50). Insight “Caesar” chart: 41-54 CE. Livius.org: acceded 25 January 41, died 13 October 54 CE. JW and secular years agree, so no alternative."
+
+# ---- Added in batch gaps-02 (research log: docs/timeline/research-log/gaps-02.md) ----
+# Nero is not added here: he already exists as the entry nero in people/world/01-rulers.toml
+# (54-68 CE, it-2 “Rome”), which names the Caesar of Acts 25:11, 12, 21.
+
+[[people]]
+id = "sergius-paulus"
+name = { en = "Sergius Paulus", it = "Sergio Paolo" }
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "cyprus"
+refs = ["Acts 13:6-12"]
+confidence = "medium"
+sources = ["Acts 13:7", { cite = "it-2 “Paulus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003407" }]
+notes = "Acts 13:7: the proconsul with whom Barnabas and Saul were at Paphos. it-2 “Paulus”: proconsul of Cyprus when Paul visited on his first missionary journey, about 47 CE; he became a believer (Acts 13:12). An inscription at Soli names a proconsul Paulus, and a Lucius Sergius Paullus is known as a curator of the Tiber under Claudius, but the article calls any identification of these with the man of Acts uncertain. No years of his term are known, so only the time of the visit is drawn."
+
+[[people.periods]]
+region = "cyprus"
+place = "paphos"
+when = "c. 47 CE"
+role = "governed"
+label = { en = "Proconsul of Cyprus", it = "Proconsole di Cipro" }
+confidence = "medium"
+sources = ["Acts 13:7", "Acts 13:12", { cite = "it-2 “Paulus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003407" }]
+notes = "Attestation, not a term: it-2 “Paulus” dates Paul’s visit to about 47 CE and says Sergius Paulus lived at Paphos; the dates of his office are not given."

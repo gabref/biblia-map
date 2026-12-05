@@ -1183,6 +1183,7 @@ sources = ["1 Ki 15:33"]
 id = "jezebel-wife-of-ahab"
 name = { en = "Jezebel", it = "Izebel" }
 sex = "female"
+parents = ["ethbaal"]
 born = { year = "before 919 BCE", confidence = "low", notes = "Wife of Ahab (1 Ki 16:31), daughter of Ethbaal of Sidon; named mother of Ahaziah and Jehoram of Israel and of Athaliah in the it-1 articles on them. Bound: before Ahaziah’s accession, c. 919 BCE. Only an upper bound: no source dates this person’s birth." }
 region = "samaria"
 refs = ["1 Ki 16:31"]

@@ -261,7 +261,7 @@ notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation
 
 [[people]]
 id = "manaen"
-name = { en = "Manaen", it = "Manaèn" }
+name = { en = "Manaen", it = "Manaen" }
 roles = ["prophet"]
 refs = ["Acts 13:1"]
 importance = "minor"

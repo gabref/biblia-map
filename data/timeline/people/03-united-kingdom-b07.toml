@@ -290,7 +290,7 @@ notes = "Window: he asked to leave Egypt after David’s death (1 Ki 11:21; Davi
 
 [[people]]
 id = "tahpenes"
-name = { en = "Tahpenes", it = "Tahpenès" }
+name = { en = "Tahpenes", it = "Tahpenes" }
 sex = "female"
 roles = ["queen"]
 region = "egypt"
@@ -311,7 +311,7 @@ notes = "Window: Hadad fled to Egypt in David’s reign (1077-1037 BCE, entry da
 
 [[people]]
 id = "genubath"
-name = { en = "Genubath", it = "Ghenubàt" }
+name = { en = "Genubath", it = "Ghenubat" }
 sex = "male"
 parents = ["hadad-the-edomite"]
 region = "egypt"

@@ -49,7 +49,7 @@ notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while Dav
 
 [[people]]
 id = "zillethai-manassite-chief-joined"
-name = { en = "Zillethai (head of a thousand of Manasseh)", it = "Zilletài (capo di mille di Manasse)" }
+name = { en = "Zillethai (head of a thousand of Manasseh)", it = "Zilletai (capo di mille di Manasse)" }
 sex = "male"
 region = "judah"
 refs = ["1 Chr 12:19-20"]
@@ -555,7 +555,7 @@ notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to J
 
 [[people]]
 id = "amasai-priest-blew-trumpets"
-name = { en = "Amasai (priest)", it = "Amasài (sacerdote)" }
+name = { en = "Amasai (priest)", it = "Amasai (sacerdote)" }
 sex = "male"
 roles = ["priest"]
 region = "judah"
@@ -794,7 +794,7 @@ notes = "Window: the war with Ammon and the Syrians (1 Chr 19:1-19) is told in D
 
 [[people]]
 id = "sippai"
-name = { en = "Sippai (descendant of the Rephaim)", it = "Sippài (discendente dei refaim)" }
+name = { en = "Sippai (descendant of the Rephaim)", it = "Sippai (discendente dei refaim)" }
 sex = "male"
 region = "canaan"
 refs = ["1 Chr 20:4"]

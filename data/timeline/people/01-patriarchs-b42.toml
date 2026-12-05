@@ -536,19 +536,11 @@ id = "hamul"
 name = { en = "Hamul", it = "Amul" }
 sex = "male"
 parents = ["perez"]
+born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:12", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:12"]
 importance = "minor"
 sources = ["Gen 46:12"]
 notes = "Gen 46:12: one of the sons of Perez (with Hezron)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1635 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 46:12"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at perez: narrowed to its stated birth (before 1728 BCE). Not a date stated by any source."
 
 [[people]]
 id = "tola-son-of-issachar"
@@ -900,38 +892,22 @@ id = "heber-son-of-beriah"
 name = { en = "Heber", it = "Heber" }
 sex = "male"
 parents = ["beriah-son-of-asher"]
+born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
 importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 46:17"]
-notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "malchiel"
 name = { en = "Malchiel", it = "Malchiel" }
 sex = "male"
 parents = ["beriah-son-of-asher"]
+born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
 importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 46:17"]
-notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bela-son-of-benjamin"

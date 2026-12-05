@@ -262,108 +262,60 @@ id = "zimran"
 name = { en = "Zimran", it = "Zimran" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jokshan"
 name = { en = "Jokshan", it = "Iocsan" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "medan"
 name = { en = "Medan", it = "Medan" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "midian-son-of-abraham"
 name = { en = "Midian", it = "Madian" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishbak"
 name = { en = "Ishbak", it = "Isbac" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shuah"
 name = { en = "Shuah", it = "Suah" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sheba-son-of-jokshan"

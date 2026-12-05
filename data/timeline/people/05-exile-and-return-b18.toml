@@ -1,0 +1,204 @@
+# People of Esth 1:10 to Zech 6:14 (Batch 18): court of Ahasuerus, the Gedaliah episode, Ezekiel's
+# vision of the temple, Daniel's training, and the crown of Zech 6. Windows come from entries and events
+# already in the data (ahasuerus-king-of-persia, ahasuerus-banquet, esther-made-queen, haman-plots-against-the-jews,
+# purim-established, gedaliah-governor-and-murder, flight-to-egypt, ezekiel-called-by-the-chebar,
+# daniel-taken-to-babylon, zechariah). See docs/timeline/research-log/people-b18.md.
+# Pure patronymics, symbolic names and prophetic figures are left out: they are listed in the report.
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "zethar"
+name = { en = "Zethar", it = "Zetar" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:10"]
+importance = "minor"
+sources = ["Esth 1:10"]
+notes = "One of the seven court officials who were the king's personal attendants and were told to bring Queen Vashti (Esth 1:10-12). Batch 17 holds the other six named in the same verse (Mehuman, Biztha, Harbona, Bigtha, Abagtha, Carkas): their window should match this one."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Court official sent to bring Queen Vashti, seventh day of the banquet", it = "Funzionario di corte mandato a chiamare la regina Vasti, settimo giorno del banchetto" }
+confidence = "low"
+sources = ["Esth 1:3-12"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day."
+
+[[people]]
+id = "carshena"
+name = { en = "Carshena", it = "Carsena" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "shethar"
+name = { en = "Shethar (prince of Persia and Media)", it = "Setar (principe di Persia e di Media)" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. Another man named Shethar appears in Ezra 5:3 (shethar-bozenai, Batch 17); the verses do not connect them."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "admatha"
+name = { en = "Admatha", it = "Admata" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "tarshish-wise-man-persia"
+name = { en = "Tarshish (prince of Persia and Media)", it = "Tarsis (principe di Persia e di Media)" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "meres"
+name = { en = "Meres", it = "Meres" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "marsena"
+name = { en = "Marsena", it = "Marsena" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people]]
+id = "memucan"
+name = { en = "Memucan", it = "Memucan" }
+sex = "male"
+region = "persia"
+refs = ["Esth 1:14"]
+importance = "minor"
+sources = ["Esth 1:14"]
+notes = "One of the seven princes of Persia and Media who had access to the king and held the highest positions (Esth 1:14); the king put the case of Vashti to them (Esth 1:13-15). The verse says only that they were close to him, not how long they held the post. He speaks first and proposes the decree against Vashti (Esth 1:16-20)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "492 BCE"] }
+role = "served"
+label = { en = "Prince of Persia and Media, consulted about Queen Vashti", it = "Principe di Persia e di Media, consultato su Vasti" }
+confidence = "low"
+sources = ["Esth 1:13-22"]
+notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE (Esth 1:3; in that entry 495 - 2 = 493, first regnal year 495 from ahasuerus-king-of-persia). The 180 days of Esth 1:4 and the seven-day banquet of Esth 1:5 run on from the start of the third year's banquet, so the scene can fall in the next year: between 493 and 492 BCE. No source or page gives the calendar year of the seventh day. The consultation follows Vashti's refusal on the seventh day (Esth 1:10-15)."
+
+[[people.passages]]
+refs = "Esth 1:16-20"
+mode = "speaks"
+label = { en = "Advises a decree removing Vashti", it = "Consiglia un decreto contro Vasti" }
+
+[[people]]
+id = "hegai"
+name = { en = "Hegai", it = "Egai" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
+importance = "minor"
+sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15"]
+notes = "The king's eunuch and guardian of the women, in whose care the young women, Esther among them, were put (Esth 2:3, 8); Esther followed his advice for her turn (Esth 2:15)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "489 BCE"] }
+role = "served"
+label = { en = "Eunuch of the king, guardian of the women", it = "Eunuco del re, guardiano delle donne" }
+confidence = "low"
+sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15", "Esth 2:16"]
+notes = "Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."
+
+[[people]]
+id = "shaashgaz"
+name = { en = "Shaashgaz", it = "Saasgaz" }
+sex = "male"
+region = "persia"
+refs = ["Esth 2:14"]
+importance = "minor"
+sources = ["Esth 2:14"]
+notes = "The king's eunuch and guardian of the concubines, in charge of the second house of the women where each young woman returned after her night with the king (Esth 2:14)."
+
+[[people.periods]]
+place = "shushan"
+when = { between = ["493 BCE", "489 BCE"] }
+role = "served"
+label = { en = "Eunuch of the king, guardian of the concubines", it = "Eunuco del re, guardiano delle concubine" }
+confidence = "low"
+sources = ["Esth 2:12-16"]
+notes = "Window: same as Hegai, whose care of the women the verse describes in the same passage. Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."

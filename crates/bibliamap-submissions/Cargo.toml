@@ -1,0 +1,24 @@
+[package]
+name = "bibliamap-submissions"
+description = "Research-submissions service: intake, review queue and admin for contributor research."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+axum.workspace = true
+clap.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+http-body-util = "=0.1.5"
+serde_json.workspace = true
+tempfile.workspace = true
+tower.workspace = true

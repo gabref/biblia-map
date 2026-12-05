@@ -967,6 +967,86 @@ class Spouses(unittest.TestCase):
         self.assertEqual(est_for(self.data, "wifes-son").status, "unreachable")
 
 
+SCENES = """
+[[people]]
+id = "levi"
+name = "Levi"
+born = "1000 BCE"
+
+[[people]]
+id = "izhar"
+name = "Izhar"
+parents = ["levi"]
+
+[[people]]
+id = "korah"
+name = "Korah"
+parents = ["izhar"]
+periods = [{ region = "sinai", when = "900 BCE" }]
+
+[[people]]
+id = "early"
+name = "Early"
+parents = ["levi"]
+
+[[people]]
+id = "early-son"
+name = "Son seen too early"
+parents = ["early"]
+periods = [{ region = "sinai", when = "1010 BCE" }]
+"""
+
+
+class Scenes(unittest.TestCase):
+    """Fix 4: a birth window and a first-period window are different moments of one life."""
+
+    def setUp(self):
+        self.fx = Fixture({"s.toml": SCENES})
+        self.data = self.fx.data()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_birth_above_and_scene_below_are_joined(self):
+        e = est_for(self.data, "izhar")
+        # birth from Levi: -979..-959; first period from Korah's scene (900 BCE, floruit gaps):
+        # -939..-919. Joined: from the earliest birth to the latest first period
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("980 BCE", "920 BCE"))
+        self.assertIn("joined", e.notes)
+
+    def test_birth_after_the_first_period_is_a_conflict(self):
+        e = est_for(self.data, "early")
+        self.assertEqual(e.status, "conflict")
+        self.assertIn("born after", e.reason)
+
+    def test_same_kind_conflict_names_both_anchors(self):
+        fx = Fixture({"f.toml": FAMILY + """
+            [[people]]
+            id = "grandchild"
+            name = "Grandchild"
+            born = "990 BCE"
+            parents = ["low"]
+            """})
+        try:
+            e = est_for(fx.data(), "low")
+            self.assertEqual(e.status, "conflict")
+            self.assertIn("top", e.reason)
+            self.assertIn("grandchild", e.reason)
+            self.assertIn("wrong link or date", e.reason)
+        finally:
+            fx.close()
+
+    def test_birth_window_written_as_born_when_mixed(self):
+        fx = Fixture({"s.toml": SCENES.replace('region = "sinai", ', 'place = "nowhere", ')})
+        try:
+            e = est_for(fx.data(), "izhar")
+            self.assertEqual((e.status, e.target), ("estimated", "born"))
+            self.assertEqual(window(e), ("980 BCE", "960 BCE"))  # the birth window only
+        finally:
+            fx.close()
+
+
 class Writing(unittest.TestCase):
     FILE = MEASURE + """
 # family

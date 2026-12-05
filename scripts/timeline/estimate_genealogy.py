@@ -977,79 +977,131 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
 
 def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_hits: list[Hit],
             bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int) -> Estimate:
+    """Two windows are kept apart: one for the birth (counted from relatives dated by birth) and
+    one for the first period (counted from relatives dated by a period, such as a scene in adult
+    life). Windows of the same kind are intersected; a birth window and a first-period window
+    describe different moments of one life, so they are joined (from the earliest birth to the
+    latest first period). The birth must come first."""
     people = data.people
-    lo, hi = -INF, INF
+    win: dict[str, list[float]] = {"birth": [-INF, INF], "floruit": [-INF, INF]}
+    has: dict[str, str] = {}  # measure -> description of the side that gave it
     parts: list[str] = []
     extra: list[str] = []
-    sides = []
     for hit, direction in ((above, "below"), (below, "above")):
         if not hit:
             continue
         a = people[hit.anchor]
+        m = anchor_measure(a)
         alo, ahi = a.ref_range()
-        wlo, whi, eras, notes = propagate(people, gl, anchor_measure(a), alo, ahi, hit.path,
-                                          allowance=data.spouse_allowance)
+        wlo, whi, eras, notes = propagate(people, gl, m, alo, ahi, hit.path, allowance=data.spouse_allowance)
         parts.append(anchor_text(people, hit, gl, eras, direction, data))
         extra += notes
-        sides.append((direction, wlo, whi))
-    for direction, wlo, whi in sides:
-        if wlo > hi or whi < lo:
-            (_, alo_, ahi_), (_, blo_, bhi_) = sides
-            raise Conflict(f"from above {fmt_range(alo_, ahi_)}, from below {fmt_range(blo_, bhi_)}: no overlap")
-        lo, hi = max(lo, wlo), min(hi, whi)
+        side = f"from {a.id} ({m}) {fmt_range(wlo, whi)}"
+        cur = win[m]
+        if m in has and (wlo > cur[1] or whi < cur[0]):
+            raise Conflict(f"{has[m]}, {side}: no overlap; two counts of the same kind that disagree usually "
+                           "mean a wrong link or date, so nothing is written")
+        win[m] = [max(cur[0], wlo), min(cur[1], whi)]
+        has[m] = f"{has[m]} and {side}" if m in has else side
 
     # Bounds: they only narrow. `ancestors` links (at least two generations), and relatives met
     # on the way whose birth is stated only as a bound or a wide window, counted at the shortest
-    # gap of each generation's era.
-    bounds: list[tuple[str, float, str]] = []
+    # gap of each generation's era. A birth bound limits the birth window on both sides and the
+    # first-period window from below (a person is seen after being born).
+    bounds: list[tuple[str, str, float, str]] = []
     for h in bound_hits:
         a = people[h.anchor]
         rlo, rhi = a.ref_range()
         m = anchor_measure(a)
         if h in up_hits:
             v = propagate(people, gl, m, rlo, INF, h.path, strict=False, allowance=data.spouse_allowance)[0]
-            bounds.append(("after", v, f"{h.anchor} is an ancestor at least {gens_text(h.gens)} up through an "
-                                       "ancestors link (counted at the shortest gap of each generation)"))
+            bounds.append(("after", m, v, f"{h.anchor} is an ancestor at least {gens_text(h.gens)} up through an "
+                                          "ancestors link (counted at the shortest gap of each generation)"))
         else:
             v = propagate(people, gl, m, -INF, rhi, h.path, strict=False, allowance=data.spouse_allowance)[1]
-            bounds.append(("before", v, f"{h.anchor} is a descendant at least {gens_text(h.gens)} down through "
-                                        "an ancestors link (counted at the shortest gap of each generation)"))
+            bounds.append(("before", m, v, f"{h.anchor} is a descendant at least {gens_text(h.gens)} down through "
+                                           "an ancestors link (counted at the shortest gap of each generation)"))
     for h in up_met:
         b = people[h.anchor].born
         if b.lo is not None and h.gens <= max_gen:
             v = propagate(people, gl, "birth", b.lo, INF, h.path, strict=False, allowance=data.spouse_allowance)[0]
-            bounds.append(("after", v, f"{h.anchor}, {gens_text(h.gens)} up, has a stated birth ({fmt_point(b)})"))
+            bounds.append(("after", "birth", v, f"{h.anchor}, {gens_text(h.gens)} up, has a stated birth "
+                                                f"({fmt_point(b)})"))
     for h in down_met:
         b = people[h.anchor].born
         if b.hi is not None and h.gens <= max_gen:
             v = propagate(people, gl, "birth", -INF, b.hi, h.path, strict=False, allowance=data.spouse_allowance)[1]
-            bounds.append(("before", v, f"{h.anchor}, {gens_text(h.gens)} down, has a stated birth ({fmt_point(b)})"))
+            bounds.append(("before", "birth", v, f"{h.anchor}, {gens_text(h.gens)} down, has a stated birth "
+                                                 f"({fmt_point(b)})"))
     own = p.born
     if own is not None:
         if own.lo is not None:
-            bounds.append(("after", own.lo, f"its own stated birth ({fmt_point(own)})"))
+            bounds.append(("after", "birth", own.lo, f"its own stated birth ({fmt_point(own)})"))
         if own.hi is not None:
-            bounds.append(("before", own.hi, f"its own stated birth ({fmt_point(own)})"))
+            bounds.append(("before", "birth", own.hi, f"its own stated birth ({fmt_point(own)})"))
 
-    for kind, value, why in bounds:
-        if kind == "after" and value > lo:
-            if value > hi:
-                raise Conflict(f"not before {fmt_year(math.floor(value))}: {why}; this leaves no room for the "
-                               f"window counted from relatives ({fmt_range(lo, hi)})")
-            lo = value
-            extra.append(f"not before {fmt_year(math.floor(value))}: {why}")
-        if kind == "before" and value < hi:
-            if value < lo:
-                raise Conflict(f"not after {fmt_year(math.ceil(value))}: {why}; this leaves no room for the "
-                               f"window counted from relatives ({fmt_range(lo, hi)})")
-            hi = value
-            extra.append(f"not after {fmt_year(math.ceil(value))}: {why}")
+    for kind, m, value, why in bounds:
+        targets = [m] + (["floruit"] if m == "birth" and kind == "after" else [])
+        changed = False
+        for t in targets:
+            lo, hi = win[t]
+            if kind == "after" and value > lo:
+                if value > hi:
+                    raise Conflict(f"not before {fmt_year(math.floor(value))}: {why}; this leaves no room for the "
+                                   f"window counted from relatives ({fmt_range(lo, hi)})")
+                win[t][0] = value
+                changed |= t in has
+            if kind == "before" and value < hi:
+                if value < lo:
+                    raise Conflict(f"not after {fmt_year(math.ceil(value))}: {why}; this leaves no room for the "
+                                   f"window counted from relatives ({fmt_range(lo, hi)})")
+                win[t][1] = value
+                changed |= t in has
+        if changed:
+            word = "before" if kind == "after" else "after"
+            year = fmt_year(math.floor(value) if kind == "after" else math.ceil(value))
+            extra.append(f"not {word} {year}: {why}")
+
+    (blo, bhi), (flo, fhi) = win["birth"], win["floruit"]
+    if "birth" in has and "floruit" in has:
+        if blo > fhi:
+            raise Conflict(f"the person would be born after its own first period: birth window {fmt_range(blo, bhi)} "
+                           f"({has['birth']}), first-period window {fmt_range(flo, fhi)} ({has['floruit']})")
+        bhi, flo = min(bhi, fhi), max(flo, blo)
+        extra.append(f"the birth window ({fmt_range(blo, bhi)}) and the first-period window ({fmt_range(flo, fhi)}) "
+                     "are different moments of one life, so they are joined, from the earliest birth to the "
+                     "latest first period")
+        lo, hi = blo, fhi
+    elif "birth" in has:
+        lo, hi = blo, bhi
+    else:
+        lo, hi = flo, fhi
+
+    anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
+    region, region_from = pick_region(data, p, anchors, max_gen)
+    target = "period"
+    tail = ". Not a date stated by any source."
+    status, reason = "estimated", ""
+    if region is None:
+        # No region anywhere: a period cannot be written (it needs a region or a place, and an
+        # invented one is never acceptable), so the birth window goes in `born`.
+        target = "born"
+        nowhere = f"no region on the person, its anchors or its relatives within {gens_text(max_gen)}"
+        if own is not None:
+            status, reason = "no-region", f"{nowhere}, and its birth is already stated ({fmt_point(own)})"
+        elif "birth" not in has:
+            status, reason = "no-region", (f"{nowhere}, and the window is counted from a first period, "
+                                           "not a birth, so it cannot be written as the birth")
+        else:
+            lo, hi = blo, bhi
+            tail = (". Written as the birth (the birth window only): no region is known for this person or its "
+                    "relatives, and a period needs one" + tail)
 
     wlo = round_outward(math.floor(lo), earlier=True)
     whi = round_outward(math.ceil(hi), earlier=False)
     if own is not None and own.lo is not None and wlo < own.lo:
         wlo = own.lo  # rounding must not move the window before the stated birth
-    if own is not None and own.hi is not None and whi > own.hi:
+    if own is not None and own.hi is not None and whi > own.hi and "floruit" not in has:
         whi = own.hi
     if wlo < CREATION:
         wlo = CREATION
@@ -1058,22 +1110,8 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
         raise Conflict("window lies before the creation of Adam")
 
     parts += extra
-    anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
-    region, region_from = pick_region(data, p, anchors, max_gen)
-    est = Estimate(p, "estimated", above, below, (wlo, whi), (lo, hi), region, region_from=region_from)
-    tail = ". Not a date stated by any source."
-    if region is None:
-        # No region anywhere: a period cannot be written (it needs a region or a place, and an
-        # invented one is never acceptable), so the window goes in `born`, if it is a birth window.
-        est.target = "born"
-        nowhere = f"no region on the person, its anchors or its relatives within {gens_text(max_gen)}"
-        if p.born is not None:
-            est.status, est.reason = "no-region", f"{nowhere}, and its birth is already stated ({fmt_point(p.born)})"
-        elif any(anchor_measure(people[h.anchor]) != "birth" for h in anchors):
-            est.status, est.reason = "no-region", (f"{nowhere}, and the window is counted from a first period, "
-                                                   "not a birth, so it cannot be written as the birth")
-        tail = (". Written as the birth: no region is known for this person or its relatives, and a period "
-                "needs one" + tail)
+    est = Estimate(p, status, above, below, (wlo, whi), (lo, hi), region, reason=reason, target=target,
+                   region_from=region_from)
     est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
                  + "".join(f"; {x}" for x in parts[2:]) + tail)
     return est

@@ -62,9 +62,19 @@ out, and every one ends with "Not a date stated by any source."
    window (from the earliest year it allows to the latest), and the note says "imprecise
    anchor". The run counts these estimates. Three generations below a person born in 1000 BCE, with a generation of 20
    to 40 years, gives a window of 940 to 880 BCE. Counting up from a dated descendant works the
-   same way in reverse. When there is a dated relative both above and below, only the years both
-   allow are kept. When they allow no common year, nothing is written and the person is reported
-   as a conflict for someone to look at.
+   same way in reverse.
+
+   **Birth and first period are kept apart.** Counting from a relative dated by birth gives a
+   window for the person's birth; counting from a relative dated by a period (a reign, or a
+   scene in adult life such as Korah's rebellion, Num 16) gives a window for the person's first
+   period. When there is a dated relative both above and below and both windows are of the same
+   kind, only the years both allow are kept; when they allow no common year, nothing is written
+   and the person is reported as a conflict with both counts, because two counts of the same kind
+   that disagree usually mean a wrong link or date. A birth window and a first-period window are
+   different moments of one life, so they are joined instead, from the earliest birth to the
+   latest first period (Izhar, son of Kohath: born 1710–1610 BCE counting from Levi, seen
+   1560–1485 BCE counting from his son Korah's rebellion, so 1710–1485 BCE). Only a birth
+   window that lies wholly after the first-period window is a conflict.
 4. **Stated births on the way.** A birth stated for anyone on the counted line is respected:
    a bound ("born after 2370 BCE", Gen 10:1 for the sons of Shem, Ham and Japheth) or a window
    (Ham, "2470–2370 BCE") narrows the count at that person. If the count misses a stated window

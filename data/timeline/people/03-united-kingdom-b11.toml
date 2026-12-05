@@ -5,7 +5,7 @@ confidence = "high"
 
 [[people]]
 id = "dodai"
-name = { en = "Dodai the Ahohite", it = "Dodài l’aoita" }
+name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
 sex = "male"
 refs = ["1 Chr 27:4"]
 tags = ["officer"]
@@ -97,7 +97,7 @@ notes = "Window: Named as fifth chief, for the fifth month (1 Chr 27:8). 1 Chr 2
 
 [[people]]
 id = "heldai-commander-twelfth-month"
-name = { en = "Heldai the Netophathite", it = "Eldài il netofatita" }
+name = { en = "Heldai the Netophathite", it = "Eldai il netofatita" }
 sex = "male"
 refs = ["1 Chr 27:15"]
 tags = ["officer"]
@@ -457,7 +457,7 @@ notes = "Window: Over the herds in the valley plains (1 Chr 27:29); his father A
 
 [[people]]
 id = "shitrai"
-name = { en = "Shitrai the Sharonite", it = "Sitrài il saronita" }
+name = { en = "Shitrai the Sharonite", it = "Sitrai il saronita" }
 sex = "male"
 refs = ["1 Chr 27:29"]
 tags = ["king-property"]

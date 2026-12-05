@@ -1,0 +1,218 @@
+# Batch 15 of the people program (2 Chr 29:13 to Jer 29:3): research log docs/timeline/research-log/people-b15.md
+# Every person has a verse basis (verse text read on disk, English and Italian); periods are windows taken from entries and events already in the timeline.
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "zechariah-son-of-asaph"
+name = { en = "Zechariah (of the sons of Asaph)", it = "Zaccaria (dei figli di Asaf)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17). Same window as the Levites of 29:12-13 in batch 14."
+
+[[people]]
+id = "jehiel-son-of-heman"
+name = { en = "Jehiel (of the sons of Heman)", it = "Iehiel (dei figli di Eman)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:14"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link; a different man from the Jehiel of 2 Chr 31:13 and 35:8."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17). Same window as the Levites of 29:12-13 in batch 14."
+
+[[people]]
+id = "shimei-son-of-heman"
+name = { en = "Shimei (of the sons of Heman)", it = "Simei (dei figli di Eman)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:14"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17). Same window as the Levites of 29:12-13 in batch 14."
+
+[[people]]
+id = "shemaiah-son-of-jeduthun"
+name = { en = "Shemaiah (of the sons of Jeduthun)", it = "Semaia (dei figli di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:14"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Jeduthun who rose to work (2 Chr 29:14). “Sons of” is read as the clan of Jeduthun, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17). Same window as the Levites of 29:12-13 in batch 14."
+
+[[people]]
+id = "uzziel-son-of-jeduthun"
+name = { en = "Uzziel (of the sons of Jeduthun)", it = "Uzziel (dei figli di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:14"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Jeduthun who rose to work (2 Chr 29:14). “Sons of” is read as the clan of Jeduthun, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17). Same window as the Levites of 29:12-13 in batch 14."
+
+[[people]]
+id = "azariah-chief-priest-hezekiah"
+name = { en = "Azariah (chief priest under Hezekiah)", it = "Azaria (capo sacerdote sotto Ezechia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 31:10"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Chr 31:10"]
+notes = "The chief priest “of the house of Zadok” who answered Hezekiah about the heaps of contributions (2 Chr 31:10). A man named Azariah is also called supervisor of the house of the true God in 31:13; the text does not say whether it is the same man, so nothing is merged. Not the priest Azariah who opposed Uzziah (entry azariah-chief-priest-opposed)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Chief priest who answers Hezekiah about the contributions", it = "Capo sacerdote che risponde a Ezechia sulle contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:10"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "conaniah-levite-charge-contributions"
+name = { en = "Conaniah (Levite in charge of the contributions)", it = "Conania (levita incaricato delle contribuzioni)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:12"]
+notes = "A Levite put in charge, as supervisor, of the contributions, tenth parts and holy things brought in (2 Chr 31:12). Not the Conaniah chief of the Levites under Josiah (2 Chr 35:9; entry conaniah-chief-of-levites): the text does not identify them and about a century separates the scenes."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite supervisor of the contributions", it = "Levita supervisore delle contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:12"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "shimei-brother-of-conaniah"
+name = { en = "Shimei (brother of Conaniah)", it = "Simei (fratello di Conania)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:12"]
+relations = [{ person = "conaniah-levite-charge-contributions", kind = "sibling" }]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:12"]
+notes = "Second to his brother Conaniah in the care of the contributions (2 Chr 31:12), then one of those Conaniah and Shimei were assisted by (31:13)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Second to his brother Conaniah over the contributions", it = "Secondo, dopo il fratello Conania, per le contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:12"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "jehiel-levite-overseer-hezekiah"
+name = { en = "Jehiel (commissioner under Hezekiah)", it = "Iehiel (commissario sotto Ezechia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:13"]
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Commissioner assisting Conaniah over the contributions", it = "Commissario che assiste Conania per le contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:13"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "azaziah-levite-overseer-hezekiah"
+name = { en = "Azaziah (commissioner under Hezekiah)", it = "Azazia (commissario sotto Ezechia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:13"]
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Commissioner assisting Conaniah over the contributions", it = "Commissario che assiste Conania per le contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:13"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."

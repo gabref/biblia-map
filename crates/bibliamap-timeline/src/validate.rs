@@ -165,7 +165,7 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
 
       let mut files = Vec::new();
       collect_files(&directory, &shapes_dir, &mut files, &mut strays)?;
-      files.sort();
+      files.sort_by_cached_key(|file| relative(root, file));
 
       for file in files {
          let text = fs::read_to_string(&file)

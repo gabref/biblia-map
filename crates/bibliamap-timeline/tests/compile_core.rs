@@ -272,8 +272,8 @@ static EVENT_SETS: LazyLock<[EventFiles; 2]> = LazyLock::new(|| {
          "people/envoys.toml",
          "people = [{id='envoy', name='Envoy', review='checked'}]",
       ),
-      ("events/world/world.toml", WORLD_EVENTS),
-      ("events/local.toml", LOCAL_EVENTS),
+      ("events/world/a.toml", WORLD_EVENTS),
+      ("events/world.toml", LOCAL_EVENTS),
    ]);
    ["all", "checked"].map(|set| {
       let read_events = |file| {

@@ -34,20 +34,25 @@ out, and every one ends with "Not a date stated by any source."
    children, so that Jacob's twelve sons do not outweigh everyone else.
 
    The gaps are measured separately in three eras, by the parent's reference year: **before the
-   Flood** (before 2370 BCE, Genesis 4 and 5), **Flood to Joseph** (2370 to 1700 BCE, Genesis 11
-   and the patriarchs) and **after 1700 BCE**. In each era the shortest tenth and the longest
+   Flood** (before 2370 BCE, Genesis 4 and 5), **Flood to the judges** (2370 to 1100 BCE: Genesis
+   11, the patriarchs, Egypt, the wilderness and the judges) and **kings and after** (after
+   1100 BCE). The second era ends at 1100 BCE, a round year just after Saul's reign began
+   (1117 BCE), because generations before the monarchy were long (Levi lived 137 years, Kohath
+   133, Amram 137; Salmon, Boaz, Obed and Jesse span about 1470 to 1100 BCE in four generations),
+   while the dated pairs of the kings' time are mostly reigns, a son following his father after
+   11 to 50 years: that range must not be used before the monarchy. In each era the shortest tenth and the longest
    tenth of the gaps are set aside; what is left is the range of a generation (for example
    30–92 years). When a measure has fewer than five parents in an era, it borrows, in this
    order: the other measure of the same era (the same time is closer than the same kind of
-   gap: after 1700 BCE, where almost no births are dated, birth gaps use the floruit range),
+   gap: after 1100 BCE, where no births are dated, birth gaps use the floruit range),
    then the same measure in the nearest era. The note says which range was used. If neither
    has five, the estimates that would need it are listed in the run but not written. Every run
    prints the ranges; `--pairs` also prints the pairs.
 
    When counting, **each generation uses the range of the era its parent falls in**, the same
    way the pairs are grouped. So the sons of Noah's sons, born after the Flood, are counted to
-   their own children with the Flood-to-Joseph range, not with the long gaps before the Flood.
-   When a parent's possible years straddle 2370 or 1700 BCE, both eras are tried and the wider
+   their own children with the Flood-to-the-judges range, not with the long gaps before the
+   Flood. When a parent's possible years straddle 2370 or 1100 BCE, both eras are tried and the wider
    result is kept.
 3. **Counting generations.** For an undated person, the script walks up the parents and down the
    children until it meets the nearest dated relative in each direction. It passes through
@@ -148,6 +153,6 @@ estimates stay `review = "pending"` until the owner checks them.
 - A "first period" is not always the same kind of thing: for a king it is the start of his reign,
   for others a residence that starts at birth. The filters above remove the worst pairs, not
   all of them.
-- Few births after 1700 BCE are dated (David's sons are almost the only ones), so birth gaps for
-  that era borrow the floruit range of the same era.
+- No parent born after 1100 BCE has a child with a dated birth (David, born 1107 BCE, falls in
+  the second era), so birth gaps of the kings' era borrow the floruit range of the same era.
 - The windows are honest about all this: they are wide.

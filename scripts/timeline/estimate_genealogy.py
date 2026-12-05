@@ -39,19 +39,23 @@ CREATION = -4025  # 4026 BCE, the earliest year the validator accepts without a 
 LABEL_EN = "Estimated lifetime from the genealogy"
 LABEL_IT = "Epoca stimata dalla genealogia"
 
-# Eras, by the parent's reference year (astronomical: 2370 BCE = -2369, 1700 BCE = -1699).
+# Eras, by the parent's reference year (astronomical: 2370 BCE = -2369, 1100 BCE = -1099).
+# The second era runs to 1100 BCE, a round year just after Saul's reign began (1117 BCE): from
+# Jacob's sons through the judges generations were long (Levi 137 years, Kohath 133, Amram 137;
+# Salmon, Boaz, Obed and Jesse span about 1470-1100 BCE), so the short gaps of the kings must not
+# be used before the monarchy.
 FLOOD = -2369
-JOSEPH = -1699
-ERAS = ("pre-flood", "flood-to-joseph", "after-1700")
+JUDGES_END = -1099
+ERAS = ("pre-flood", "flood-to-judges", "kings")
 ERA_LABELS = {
     "pre-flood": "before the Flood (parents before 2370 BCE)",
-    "flood-to-joseph": "Flood to Joseph (parents 2370-1700 BCE)",
-    "after-1700": "after 1700 BCE",
+    "flood-to-judges": "Flood to the judges (parents 2370-1100 BCE)",
+    "kings": "kings and after (parents after 1100 BCE)",
 }
 NEIGHBOURS = {  # the nearest era to fall back on
-    "pre-flood": ("flood-to-joseph",),
-    "flood-to-joseph": ("pre-flood", "after-1700"),
-    "after-1700": ("flood-to-joseph",),
+    "pre-flood": ("flood-to-judges",),
+    "flood-to-judges": ("pre-flood", "kings"),
+    "kings": ("flood-to-judges",),
 }
 MEASURES = ("birth", "floruit")
 MEASURE_LABELS = {
@@ -484,9 +488,9 @@ class Pair:
 def era_of_year(astro: float) -> str:
     if astro < FLOOD:
         return "pre-flood"
-    if astro <= JOSEPH:
-        return "flood-to-joseph"
-    return "after-1700"
+    if astro <= JUDGES_END:
+        return "flood-to-judges"
+    return "kings"
 
 
 def precise(pt: Point | None) -> bool:
@@ -728,8 +732,8 @@ def nearest(people: dict[str, Person], hits: list[Hit], max_gen: int) -> Hit | N
 INF = math.inf
 ERA_SPANS = {  # astronomical years each era covers, by the parent's year
     "pre-flood": (-INF, FLOOD - 1),
-    "flood-to-joseph": (FLOOD, JOSEPH),
-    "after-1700": (JOSEPH + 1, INF),
+    "flood-to-judges": (FLOOD, JUDGES_END),
+    "kings": (JUDGES_END + 1, INF),
 }
 
 
@@ -748,7 +752,7 @@ def step(lo: float, hi: float, measure: str, gl: dict[tuple[str, str], GenLength
     """One generation: from a parent's range to the child's (down) or back (up).
 
     Each generation uses the gap of the era its parent falls in (the pairs are grouped the same
-    way). When the parent's possible years straddle the Flood or 1700 BCE, every era it may fall
+    way). When the parent's possible years straddle the Flood or 1100 BCE, every era it may fall
     in is tried and the widest result is kept. `strict`: an era with too few pairs raises TooFew;
     otherwise it is skipped (used for bounds, which only narrow).
     """

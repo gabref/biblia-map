@@ -7,8 +7,9 @@ tests `scripts/timeline/test_estimate_genealogy.py` (57 tests, all pass:
 
 Numbers below are from the dry run on all data after merging `feat/timeline-build` (1712b19,
 batches 42-50 included), `python3 -I scripts/timeline/estimate_genealogy.py --refresh` (dry run,
-nothing written): 2467 people; 537 estimates, 3 conflicts, 207 unreachable, 53 beyond
-`--max-gen`, 14 "no region" (all have a stated birth bound), 0 too few pairs. Of the 537, 39 would
+nothing written), with the era boundary at 1100 BCE (ruling (c), section "Era change" below):
+2467 people; 538 estimates, 2 conflicts, 207 unreachable, 53 beyond
+`--max-gen`, 14 "no region" (all have a stated birth bound), 0 too few pairs. Of the 538, 39 would
 be written as the birth (no region anywhere). The strict check
 (`cargo run -q -p bibliamap-timeline --offline -- check --strict`) gives 0 errors and 260
 warnings, all "cannot be placed" (the 207 unreachable + 53 beyond max-gen).
@@ -37,9 +38,9 @@ counted with the era of the *anchor* (Noah: before the Flood, 66-187 years a gen
   only by a before/after birth (Canaan, Jesse, the queen mothers...) are now estimated too, inside
   their bound: 74 such people, 53 estimated.
 - (b) Rule: **each generation uses the range of the era its parent falls in** (the pairs are
-  grouped by the parent's year too). When a parent's possible years straddle 2370 or 1700 BCE,
+  grouped by the parent's year too). When a parent's possible years straddle 2370 or 1100 BCE,
   every era it may fall in is tried and the widest result kept (exact interval arithmetic, not a
-  guess). 175 estimates cross an era boundary.
+  guess). 69 estimates cross an era boundary.
 - (c) `01-patriarchs-b40.toml`: the 14 sons of Shem, Ham and Japheth in Gen 10 got
   `born = { year = "after 2370 BCE", confidence = "medium", sources = ["Gen 10:1"], notes = … }`
   (Gomer, Magog, Madai, Javan, Tubal, Meshech, Tiras; Cush, Mizraim, Put; Elam, Asshur, Lud,
@@ -82,7 +83,8 @@ Japheth, Ham and Shem other than Cush, and Cain. They have no region anywhere, a
 "after" birth bound already fills `born`, so the estimate cannot go there. They are not unplaced:
 the bound places them, and the strict check gives no warning for them. **Proposal (no change
 made):** let a period have neither `region` nor `place` when its notes start with `Estimated:`,
-or add an `estimate` field on the person, so these 14 can carry a window too.
+or add an `estimate` field on the person, so these 14 can carry a window too. Ruling: leave them
+unestimated; no schema change now.
 
 ## Fix 3: spouses
 
@@ -123,16 +125,16 @@ Different kinds: joined, from the earliest birth to the latest first period, wit
 conflict only if the birth would come after the first period. A birth bound narrows the
 first-period window only from below.
 
-**Result.** Izhar 1710-1485 BCE, Uzziel 1710-1520 BCE (region sinai, from the son's period). 10
-estimates are such joined windows. Remaining conflicts (3, all people dated only by a bound,
+**Result.** Izhar 1710-1505 BCE, Uzziel 1710-1540 BCE (region sinai, from the son's period). 11
+estimates are such joined windows. Remaining conflicts (2, both people dated only by a bound,
 newly estimable under fix 1, nothing written for them):
 - `perez`: born 1740-1728 BCE counting from Judah, but his son Hezron's first period (Gen 46:12,
   the move to Egypt, 1728 BCE) counted up gives Perez a first period of 1827-1764 BCE: the
   first-period gap of Hezron, listed as a child, is too long for a scene that starts at birth.
-- `jesse`: born 1157-1118 BCE counting from David; first period 1469-1313 BCE counting from
-  Nahshon (Num 1:7, 1512 BCE) through four generations of Ruth 4:20-22 with first-period gaps of
-  11-50 years. The Ruth line covers about 400 years in four generations; the measured gaps cannot.
 - `jezebel-wife-of-ahab`: from her father Ethbaal 929-890 BCE, from her son Ahaziah 969-930 BCE.
+
+Before the era change, `jesse` was a third conflict (born 1157-1118 BCE from David, first period
+1469-1313 BCE from Nahshon with the kings' 11-50 years); now he gets 1200-1125 BCE.
 
 ## Fix 5: siblings and cousins
 
@@ -158,31 +160,64 @@ preferred over any imprecise one, and fewest steps decides among the precise one
 the imprecise ones if there is no precise one). The reason: an imprecise anchor's window carries
 its whole width (Obed's "1400-1301 BCE"), so a nearer imprecise anchor usually gives a wider and
 less sound window than a precise one a step further; the existing test of that rule still holds.
-In the Jesse case both rules pick David.
+In the Jesse case both rules pick David. Ruling: deviation accepted.
 
-**Result.** Jesse's three sons: 1150-1107 BCE, region judah (they now carry the stated
+**Result.** Jesse's three sons: 1170-1107 BCE, region judah (they now carry the stated
 "before 1107 BCE" the project manager added, so the window ends there). 13 estimates count from a
-side line; 7 people are newly placed through one (table below).
+side line.
+
+## Era change (ruling (c)): the second era ends at 1100 BCE
+
+Eras now: before the Flood (parents before 2370 BCE); **Flood to the judges (parents 2370-1100
+BCE)**; **kings and after (parents after 1100 BCE)**. 1100 BCE is a round year just after the
+start of Saul's reign (1117 BCE); the doc says why. Re-measured, one pair per parent
+(`--pairs` prints them):
+
+| measure / era | pairs | range |
+|---|---|---|
+| birth, before the Flood | 12 | 66-187 |
+| birth, Flood to the judges | 14 | 30-92 (adds David 1107 BCE, Aaron, Jethro, Elisheba and Saul's line before 1100) |
+| birth, kings and after | 0 | 11-50, borrowed from the floruit range of the same era (fallback order unchanged) |
+| first period, before the Flood | 0 | 66-187, borrowed from births |
+| first period, Flood to the judges | 10 | 32-97 (was 5 pairs, 36-99) |
+| first period, kings and after | 37 | 11-50 |
+
+Era 2 has 14 birth pairs, so no fallback is needed there.
+
+**Checked by eye:**
+- Levi to Moses: Levi born 1774-1767 BCE; his grandsons Libni and Mahli 1710-1585 BCE; Izhar
+  1710-1505 BCE and Uzziel 1710-1540 BCE (birth from Levi joined with the first period from their
+  sons' scenes in Num 16 and Lev 10). Kohath and Amram are dated by their own periods, and
+  Moses is born 1593 BCE. The grandsons' windows reach 1585 BCE, so a man of Amram's generation
+  is a father in 1593 BCE: plausible.
+- Judah to Nahshon to Salmon: Hezron, Ram, Nahshon, Salmon, Boaz and Obed all carry periods of
+  their own, so none is estimated. Perez is still a conflict (see fix 4): his son Hezron's first
+  period is the move to Egypt in 1728 BCE, when Hezron was a child, so a first-period gap counted
+  up from it is too long.
+- Jesse: 1200-1125 BCE (born 1199-1137 BCE counting up from David with the 30-92 range of
+  era 2, joined with his first period counted down from Nahshon with 32-97, which ends at
+  1125 BCE). He
+  was old when David, the youngest of eight, was born (1 Sam 17:12): plausible.
+- Jesse's sons Nethanel, Raddai, Ozem: 1170-1107 BCE, region judah. They are David's older
+  brothers, born before 1107 BCE: plausible.
 
 ## What `--refresh` would change on the data as written now
 
-171 people would change. The written estimates come from runs without `--refresh`, so many still
-hold an earlier version's window. 7 newly placed, 93 shifted by more than 50 years at either end,
-71 by 50 years or less.
+203 people would change. The written estimates come from runs without `--refresh`, so many still
+hold an earlier version's window. 8 newly placed (Jesse; his three sons; `seraiah-son-of-kenaz`
+and `joab-son-of-seraiah` through a side line; `nahath-son-of-zophai` and `toah`), 39 shifted
+by more than 50 years at either end, 156 by 50 years or less. All are listed in the tables
+at the end.
 
-Main cause of the large shifts: the per-generation era of fix 1(b). Lines that start before
-1700 BCE (Levi, Ephraim, Manasseh, born about 1770-1730 BCE) used to be counted entirely with the
-Flood-to-Joseph birth range (30-92 years). Now every generation whose parent falls after 1700 BCE
-uses the "after 1700 BCE" range. Almost no births are dated there, so it borrows the first-period
-range of the same era (11-50 years, mostly kings). The windows become earlier and narrower. For
-Ephraim's line to Joshua (about ten generations from 1733 BCE to Joshua's birth) that fits, but for
-the four generations Levi-Kohath-Amram-Moses it is too short. **Concern for the owner:** the
-"after 1700 BCE" birth range is borrowed from kings' reigns; a separate era for the sojourn in Egypt
-(1728-1513 BCE), or a minimum of five pairs of *birth* gaps before borrowing, would be worth
-deciding before a full `--refresh`.
-
-The b41 shifts come from fix 1(a): Nahor and Milcah are "born after 2078 BCE", so their children
-cannot be born before about 2020-2050 BCE (was 2090 BCE).
+Causes of the large shifts. In b41, fix 1(a): Nahor and Milcah are "born after 2078 BCE", so their
+children cannot be born before about 2020 BCE (was 2090 BCE). In b43, b44, b49 and b50, the
+per-generation era: lines that run from before 1100 BCE into the kings' time now switch to the
+11-50 range only for parents born after 1100 BCE, while lines that stay before 1100 BCE use
+30-92 (birth) or 32-97 (first period). Saul's forefathers (Aphiah, Becorath, Zeror) and the
+priests and Levites of 1 Chr 6 (Bukki to Meraioth, Assir to Uriel) move earlier or get wider for
+this reason. The largest move is Aphiah, 280 years at the early end (now 1700-1305 BCE, 6
+generations above Saul). The remaining shifts come from fix 5 (Sithri now from his brothers'
+Lev 10 scene) and fix 4 (joined windows).
 
 ## Still unplaced in b40 and b41, and why
 
@@ -215,22 +250,24 @@ Elsewhere: 207 unreachable and 53 beyond max-gen in all files (b42 28, b44 8, b4
 - `f0e264b` birth and first-period windows (fix 4)
 - `4a6c904` merge of `feat/timeline-build` (batches 42-48, 50), then a fast-forward to `1712b19` (batch 49 and the estimates the project manager wrote)
 - `54cbfd1` side lines and the far-region flag (fix 5)
+- the era change to 1100 BCE (ruling (c)) and this report update: the last commit of the branch
 
 ## Tables
 
-### Newly placed (7)
+### Newly placed (8)
 
 | id | file | window after `--refresh` (region) |
 |---|---|---|
-| `nethanel-son-of-jesse` | 04-divided-kingdom-b45 | 1150 BCE–1107 BCE (judah) |
-| `raddai` | 04-divided-kingdom-b45 | 1150 BCE–1107 BCE (judah) |
-| `ozem-son-of-jesse` | 04-divided-kingdom-b45 | 1150 BCE–1107 BCE (judah) |
-| `seraiah-son-of-kenaz` | 04-divided-kingdom-b47 | 1510 BCE–1130 BCE (canaan) |
-| `joab-son-of-seraiah` | 04-divided-kingdom-b47 | 1495 BCE–1080 BCE (canaan) |
-| `nahath-son-of-zophai` | 04-divided-kingdom-b49 | 1280 BCE–1120 BCE (canaan) |
-| `toah` | 04-divided-kingdom-b49 | 1280 BCE–1120 BCE (canaan) |
+| `jesse` | 03-united-kingdom | 1200 BCE–1125 BCE (judah) |
+| `nethanel-son-of-jesse` | 04-divided-kingdom-b45 | 1170 BCE–1107 BCE (judah) |
+| `raddai` | 04-divided-kingdom-b45 | 1170 BCE–1107 BCE (judah) |
+| `ozem-son-of-jesse` | 04-divided-kingdom-b45 | 1170 BCE–1107 BCE (judah) |
+| `seraiah-son-of-kenaz` | 04-divided-kingdom-b47 | 1535 BCE–1105 BCE (canaan) |
+| `joab-son-of-seraiah` | 04-divided-kingdom-b47 | 1500 BCE–1010 BCE (canaan) |
+| `nahath-son-of-zophai` | 04-divided-kingdom-b49 | 1400 BCE–1135 BCE (canaan) |
+| `toah` | 04-divided-kingdom-b49 | 1400 BCE–1135 BCE (canaan) |
 
-### Shifted by more than 50 years (93)
+### Shifted by more than 50 years (39)
 
 Window as written now, then after `--refresh`; the shift is the larger of the moves at either end.
 
@@ -244,93 +281,39 @@ Window as written now, then after `--refresh`; the shift is the larger of the mo
 | `hazo` | 01-patriarchs-b41 | 2090 BCE–1960 BCE (aram) | 2020 BCE–1960 BCE (aram) | 70 |
 | `pildash` | 01-patriarchs-b41 | 2090 BCE–1960 BCE (aram) | 2020 BCE–1960 BCE (aram) | 70 |
 | `jidlaph` | 01-patriarchs-b41 | 2090 BCE–1960 BCE (aram) | 2020 BCE–1960 BCE (aram) | 70 |
-| `adah-wife-of-esau` | 01-patriarchs-b41 | 1880 BCE–1835 BCE (canaan) | 1885 BCE–1755 BCE (canaan) | 80 |
-| `pallu` | 01-patriarchs-b42 | 1740 BCE–1675 BCE (canaan) | 1740 BCE–1495 BCE (canaan) | 180 |
-| `nepheg-son-of-izhar` | 02-exodus-and-judges-b43 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `zichri-son-of-izhar` | 02-exodus-and-judges-b43 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `sithri` | 02-exodus-and-judges-b43 | 1680 BCE–1490 BCE (canaan) | 1555 BCE–1470 BCE (sinai) | 125 |
-| `abiasaph` | 02-exodus-and-judges-b43 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `assir-son-of-korah` | 02-exodus-and-judges-b43 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `elkanah-son-of-korah` | 02-exodus-and-judges-b43 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `nemuel` | 02-exodus-and-judges-b43 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `gilead-son-of-machir` | 02-exodus-and-judges-b43 | 1625 BCE–1545 BCE (transjordan) | 1690 BCE–1505 BCE (egypt) | 65 |
-| `abi-ezer-son-of-gilead` | 02-exodus-and-judges-b43 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `helek` | 02-exodus-and-judges-b43 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `asriel` | 02-exodus-and-judges-b43 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `shechem-son-of-gilead` | 02-exodus-and-judges-b43 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `hepher-son-of-gilead` | 02-exodus-and-judges-b43 | 1575 BCE–1495 BCE (transjordan) | 1680 BCE–1495 BCE (transjordan) | 105 |
-| `shemida` | 02-exodus-and-judges-b43 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `zelophehad` | 02-exodus-and-judges-b43 | 1525 BCE–1480 BCE (transjordan) | 1670 BCE–1480 BCE (transjordan) | 145 |
-| `zabdi-son-of-zerah` | 02-exodus-and-judges-b44 | 1710 BCE–1585 BCE (canaan) | 1710 BCE–1490 BCE (canaan) | 95 |
-| `azariah-son-of-ethan` | 04-divided-kingdom-b45 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `eker` | 04-divided-kingdom-b45 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `jamin-son-of-ram` | 04-divided-kingdom-b45 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `maaz` | 04-divided-kingdom-b45 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `shammai-son-of-onam` | 04-divided-kingdom-b45 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `jada` | 04-divided-kingdom-b45 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `nadab-son-of-shammai` | 04-divided-kingdom-b45 | 1585 BCE–1330 BCE (egypt) | 1660 BCE–1475 BCE (egypt) | 145 |
-| `abishur` | 04-divided-kingdom-b45 | 1585 BCE–1330 BCE (egypt) | 1660 BCE–1475 BCE (egypt) | 145 |
-| `ahban` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `molid` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `seled` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `appaim` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `ishi-son-of-appaim` | 04-divided-kingdom-b45 | 1515 BCE–1130 BCE (egypt) | 1640 BCE–1375 BCE (egypt) | 245 |
-| `jether-son-of-jada` | 04-divided-kingdom-b45 | 1585 BCE–1330 BCE (egypt) | 1660 BCE–1475 BCE (egypt) | 145 |
-| `jonathan-son-of-jada` | 04-divided-kingdom-b45 | 1585 BCE–1330 BCE (egypt) | 1660 BCE–1475 BCE (egypt) | 145 |
-| `peleth-son-of-jonathan` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `zaza` | 04-divided-kingdom-b45 | 1550 BCE–1230 BCE (egypt) | 1650 BCE–1425 BCE (egypt) | 195 |
-| `ziph-son-of-mesha` | 04-divided-kingdom-b46 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `gazez` | 04-divided-kingdom-b46 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `madmannah` | 04-divided-kingdom-b46 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `machbenah` | 04-divided-kingdom-b46 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `gibea` | 04-divided-kingdom-b46 | 1620 BCE–1430 BCE (egypt) | 1670 BCE–1525 BCE (egypt) | 95 |
-| `mibsam-son-of-shallum` | 04-divided-kingdom-b47 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `mishma-son-of-mibsam` | 04-divided-kingdom-b47 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `hammuel` | 04-divided-kingdom-b47 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `zaccur-son-of-hammuel` | 04-divided-kingdom-b47 | 1590 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
+| `adah-wife-of-esau` | 01-patriarchs-b41 | 1880 BCE–1835 BCE (canaan) | 1885 BCE–1750 BCE (canaan) | 85 |
+| `pallu` | 01-patriarchs-b42 | 1740 BCE–1675 BCE (canaan) | 1740 BCE–1535 BCE (canaan) | 140 |
+| `sithri` | 02-exodus-and-judges-b43 | 1680 BCE–1490 BCE (canaan) | 1580 BCE–1445 BCE (sinai) | 100 |
+| `hepher-son-of-gilead` | 02-exodus-and-judges-b43 | 1575 BCE–1495 BCE (transjordan) | 1645 BCE–1535 BCE (transjordan) | 70 |
+| `zelophehad` | 02-exodus-and-judges-b43 | 1525 BCE–1480 BCE (transjordan) | 1615 BCE–1505 BCE (transjordan) | 90 |
+| `zabdi-son-of-zerah` | 02-exodus-and-judges-b44 | 1710 BCE–1585 BCE (canaan) | 1710 BCE–1530 BCE (canaan) | 55 |
+| `tohu` | 02-exodus-and-judges-b44 | 1240 BCE–1155 BCE (canaan) | 1335 BCE–1200 BCE (canaan) | 95 |
+| `zuph` | 02-exodus-and-judges-b44 | 1290 BCE–1170 BCE (canaan) | 1430 BCE–1230 BCE (canaan) | 140 |
+| `abiel` | 02-exodus-and-judges-b44 | 1270 BCE–1150 BCE (canaan) | 1410 BCE–1210 BCE (canaan) | 140 |
+| `aphiah` | 02-exodus-and-judges-b44 | 1420 BCE–1180 BCE (canaan) | 1700 BCE–1305 BCE (canaan) | 280 |
+| `becorath` | 02-exodus-and-judges-b44 | 1370 BCE–1170 BCE (canaan) | 1605 BCE–1275 BCE (canaan) | 235 |
+| `zeror` | 02-exodus-and-judges-b44 | 1320 BCE–1160 BCE (canaan) | 1505 BCE–1245 BCE (canaan) | 185 |
+| `eliam-father-of-bath-sheba` | 02-exodus-and-judges-b44 | 1140 BCE–1055 BCE (judah) | 1235 BCE–1055 BCE (judah) | 95 |
+| `nahash-father-of-abigail` | 02-exodus-and-judges-b44 | 1170 BCE–1055 BCE (judah) | 1265 BCE–1055 BCE (judah) | 95 |
+| `ner` | 03-united-kingdom | 1220 BCE–1135 BCE (canaan) | 1315 BCE–1180 BCE (canaan) | 95 |
+| `abihail-wife-of-abishur` | 04-divided-kingdom-b45 | 1680 BCE–1455 BCE (egypt) | 1620 BCE–1320 BCE (egypt) | 135 |
+| `kenaz-son-of-elah` | 04-divided-kingdom-b47 | 1530 BCE–1450 BCE (sinai) | 1495 BCE–1365 BCE (sinai) | 85 |
 | `shemaiah-son-of-joel` | 04-divided-kingdom-b48 | 1070 BCE–830 BCE (assyria) | 985 BCE–830 BCE (transjordan) | 85 |
-| `jahath-son-of-libni` | 04-divided-kingdom-b49 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `zimmah` | 04-divided-kingdom-b49 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `joah-gershonite-levite` | 04-divided-kingdom-b49 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `iddo-gershonite-levite` | 04-divided-kingdom-b49 | 1590 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
-| `elkanah-son-of-assir` | 04-divided-kingdom-b49 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `ebiasaph` | 04-divided-kingdom-b49 | 1470 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
-| `libni-son-of-mahli` | 04-divided-kingdom-b49 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `shimei-son-of-libni` | 04-divided-kingdom-b49 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `uzzah-son-of-shimei` | 04-divided-kingdom-b49 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `shimea-son-of-uzzah` | 04-divided-kingdom-b49 | 1590 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
-| `shimei-gershonite-ancestor-asaph` | 04-divided-kingdom-b49 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `zimmah-son-of-shimei` | 04-divided-kingdom-b49 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `ethan-son-of-zimmah` | 04-divided-kingdom-b49 | 1590 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
-| `mahli-son-of-mushi` | 04-divided-kingdom-b49 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `shemer-father-of-bani` | 04-divided-kingdom-b49 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `bani-son-of-shemer` | 04-divided-kingdom-b49 | 1620 BCE–1310 BCE (canaan) | 1670 BCE–1455 BCE (canaan) | 145 |
-| `amzi-son-of-bani` | 04-divided-kingdom-b49 | 1590 BCE–1215 BCE (canaan) | 1655 BCE–1405 BCE (canaan) | 190 |
-| `jeush-son-of-bilhan` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `ehud-son-of-bilhan` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `chenaanah-son-of-bilhan` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `zethan` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `tarshish-son-of-bilhan` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `ahishahar` | 04-divided-kingdom-b50 | 1670 BCE–1480 BCE (canaan) | 1685 BCE–1555 BCE (canaan) | 75 |
-| `ulam-son-of-sheresh` | 04-divided-kingdom-b50 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `bedan-son-of-ulam` | 04-divided-kingdom-b50 | 1615 BCE–1365 BCE (egypt) | 1670 BCE–1490 BCE (egypt) | 125 |
-| `ahian` | 04-divided-kingdom-b50 | 1615 BCE–1365 BCE (egypt) | 1670 BCE–1490 BCE (egypt) | 125 |
-| `likhi` | 04-divided-kingdom-b50 | 1615 BCE–1365 BCE (egypt) | 1670 BCE–1490 BCE (egypt) | 125 |
-| `aniam` | 04-divided-kingdom-b50 | 1615 BCE–1365 BCE (egypt) | 1670 BCE–1490 BCE (egypt) | 125 |
-| `tahath-son-of-bered` | 04-divided-kingdom-b50 | 1645 BCE–1455 BCE (egypt) | 1680 BCE–1540 BCE (egypt) | 85 |
-| `eleadah` | 04-divided-kingdom-b50 | 1615 BCE–1365 BCE (egypt) | 1670 BCE–1490 BCE (egypt) | 125 |
-| `tahath-son-of-eleadah` | 04-divided-kingdom-b50 | 1585 BCE–1270 BCE (egypt) | 1655 BCE–1440 BCE (egypt) | 170 |
-| `zabad-son-of-tahath` | 04-divided-kingdom-b50 | 1555 BCE–1180 BCE (egypt) | 1645 BCE–1390 BCE (egypt) | 210 |
-| `birzaith` | 04-divided-kingdom-b50 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `japhlet` | 04-divided-kingdom-b50 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `shomer-son-of-heber` | 04-divided-kingdom-b50 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `hotham-son-of-heber` | 04-divided-kingdom-b50 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `shua-sister-of-japhlet` | 04-divided-kingdom-b50 | 1680 BCE–1490 BCE (canaan) | 1690 BCE–1555 BCE (canaan) | 65 |
-| `pasach` | 04-divided-kingdom-b50 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `bimhal` | 04-divided-kingdom-b50 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
-| `ashvath` | 04-divided-kingdom-b50 | 1650 BCE–1400 BCE (canaan) | 1680 BCE–1505 BCE (canaan) | 105 |
+| `jeshishai` | 04-divided-kingdom-b48 | 1145 BCE–825 BCE (transjordan) | 1240 BCE–825 BCE (transjordan) | 95 |
+| `abishua` | 04-divided-kingdom-b49 | 1455 BCE–1370 BCE (canaan) | 1410 BCE–1280 BCE (canaan) | 90 |
+| `bukki-son-of-abishua` | 04-divided-kingdom-b49 | 1445 BCE–1320 BCE (canaan) | 1380 BCE–1180 BCE (canaan) | 140 |
+| `uzzi-son-of-bukki` | 04-divided-kingdom-b49 | 1430 BCE–1270 BCE (canaan) | 1350 BCE–1085 BCE (canaan) | 185 |
+| `zerahiah-son-of-uzzi` | 04-divided-kingdom-b49 | 1420 BCE–1220 BCE (canaan) | 1315 BCE–1000 BCE (canaan) | 220 |
+| `meraioth-son-of-zerahiah` | 04-divided-kingdom-b49 | 1410 BCE–1170 BCE (canaan) | 1285 BCE–950 BCE (canaan) | 220 |
+| `amariah-son-of-meraioth` | 04-divided-kingdom-b49 | 1405 BCE–815 BCE (canaan) | 1275 BCE–770 BCE (canaan) | 130 |
+| `ebiasaph` | 04-divided-kingdom-b49 | 1470 BCE–1215 BCE (canaan) | 1590 BCE–1215 BCE (canaan) | 120 |
+| `assir-son-of-ebiasaph` | 04-divided-kingdom-b49 | 1460 BCE–1270 BCE (sinai) | 1385 BCE–1085 BCE (sinai) | 185 |
+| `tahath-son-of-assir` | 04-divided-kingdom-b49 | 1450 BCE–1220 BCE (sinai) | 1355 BCE–1000 BCE (sinai) | 220 |
+| `uriel-kohathite-levite` | 04-divided-kingdom-b49 | 1440 BCE–1170 BCE (sinai) | 1320 BCE–950 BCE (sinai) | 220 |
+| `zephaniah-kohathite-ancestor-heman` | 04-divided-kingdom-b49 | 1440 BCE–1170 BCE (sinai) | 1320 BCE–950 BCE (sinai) | 220 |
+| `maacah-wife-of-machir` | 04-divided-kingdom-b50 | 1725 BCE–1495 BCE (egypt) | 1725 BCE–1580 BCE (egypt) | 85 |
 
 
-### Shifted by 50 years or less (71)
+### Shifted by 50 years or less (156)
 
-`tebah`, `gaham`, `tahash`, `maacah-son-of-nahor`, `hamul`, `heber-son-of-beriah`, `malchiel`, `libni-son-of-gershon`, `shimei-son-of-gershon`, `mahli-son-of-merari`, `mushi`, `eran`, `kish-father-of-saul`, `ethan-son-of-zerah`, `heman-son-of-zerah`, `ardon`, `jesher`, `shobab-son-of-caleb`, `tekoa-son-of-ashhur`, `ram-son-of-jerahmeel`, `ahijah-son-of-jerahmeel`, `bunah`, `oren`, `ozem-son-of-jerahmeel`, `onam-son-of-jerahmeel`, `mesha-son-of-caleb`, `haran-son-of-caleb`, `moza-son-of-caleb`, `sheber`, `tirhanah`, `shaaph-son-of-caleb`, `sheva`, `er-son-of-shelah`, `laadah`, `jokim`, `joash-married-moabite-women`, `saraph`, `jashubi-lehem`, `shallum-son-of-shaul`, `gog-son-of-shemaiah`, `shimei-son-of-gog`, `hebron-son-of-kohath`, `amminadab-son-of-kohath`, `assir-son-of-ebiasaph`, `tahath-son-of-assir`, `uriel-kohathite-levite`, `zephaniah-kohathite-ancestor-heman`, `uzzi-son-of-tola`, `rephaiah-son-of-tola`, `jeriel`, `jahmai`, `ibsam`, `shemuel-son-of-tola`, `ezbon-son-of-bela`, `uzzi-son-of-bela`, `uzziel-son-of-bela`, `jerimoth-son-of-bela`, `iri`, `zemirah`, `joash-son-of-becher`, `eliezer-son-of-becher`, `elioenai-son-of-becher`, `omri-son-of-becher`, `jeremoth-son-of-becher`, `abijah-son-of-becher`, `anathoth`, `alemeth-son-of-becher`, `bilhan-son-of-jediael`, `peresh`, `sheresh`, `bered`
+`tebah`, `gaham`, `tahash`, `maacah-son-of-nahor`, `zohar`, `beeri-father-of-judith`, `elon-the-hittite`, `hamul`, `milcah-wife-of-nahor`, `moab`, `ben-ammi`, `uri-son-of-hur`, `ahisamach`, `nun`, `dibri`, `zaccur-father-of-shammua`, `hori-father-of-shaphat`, `raphu`, `sodi`, `susi`, `gemalli`, `michael-father-of-sethur`, `vophsi`, `machi`, `eliab-son-of-pallu`, `peleth-father-of-on`, `salu`, `zur-father-of-cozbi`, `izhar-son-of-kohath`, `uzziel-son-of-kohath`, `shedeur`, `zurishaddai`, `zuar`, `helon`, `ammihud-father-of-elishama`, `pedahzur`, `gideoni`, `ammishaddai`, `ochran`, `deuel`, `enan`, `lael`, `abihail-father-of-zuriel`, `gilead-son-of-machir`, `ammihud-father-of-shemuel`, `chislon`, `jogli`, `ephod`, `shiphtan`, `parnach`, `azzan`, `shelomi`, `ammihud-father-of-pedahel`, `achsah`, `kenaz-father-of-othniel`, `dodo-grandfather-of-tola`, `elihu-ancestor-of-samuel`, `ahitub-father-of-ahimelech`, `ahimaaz-father-of-ahinoam`, `laish`, `maoch`, `aiah-father-of-rizpah`, `rimmon`, `ahilud`, `ahitub-father-of-zadok`, `jehoiada-father-of-benaiah`, `ammiel-father-of-machir`, `ammihud-father-of-talmai`, `abigail-sister-of-zeruiah`, `ithra`, `bichri`, `jaare-oregim`, `dodo-the-ahohite`, `agee`, `ikkesh`, `baanah-the-netophathite`, `ribai`, `jashen`, `sharar`, `ahasbai`, `nathan-of-zobah`, `maacah-father-of-achish`, `shisha`, `abda-father-of-adoniram`, `iddo-father-of-ahinadab`, `paruah`, `ela`, `uri-father-of-geber`, `kish-father-of-saul`, `bath-sheba`, `zeruiah`, `hezion`, `caleb-son-of-hezron`, `jerahmeel-son-of-hezron`, `ardon`, `azubah-wife-of-caleb`, `jesher`, `shobab-son-of-caleb`, `ephrath`, `segub-son-of-hezron`, `ashhur`, `tekoa-son-of-ashhur`, `ram-son-of-jerahmeel`, `ahijah-son-of-jerahmeel`, `bunah`, `oren`, `ozem-son-of-jerahmeel`, `atarah`, `onam-son-of-jerahmeel`, `eker`, `jamin-son-of-ram`, `maaz`, `shammai-son-of-onam`, `jada`, `nadab-son-of-shammai`, `abishur`, `ahban`, `molid`, `seled`, `appaim`, `ishi-son-of-appaim`, `jether-son-of-jada`, `jonathan-son-of-jada`, `peleth-son-of-jonathan`, `zaza`, `mesha-son-of-caleb`, `ziph-son-of-mesha`, `haran-son-of-caleb`, `moza-son-of-caleb`, `gazez`, `sheber`, `tirhanah`, `shaaph-son-of-caleb`, `sheva`, `madmannah`, `machbenah`, `gibea`, `daniel-son-of-david`, `eliphelet-first-of-two-sons-of-david`, `nogah`, `helah`, `naarah`, `ahuzzam`, `hepher-son-of-ashhur`, `temeni`, `haahashtari`, `zereth`, `izhar-son-of-helah`, `ethnan`, `hathath`, `iru`, `elah-son-of-caleb`, `naam`, `gog-son-of-shemaiah`, `shimei-son-of-gog`, `michael-gadite-ancestor-abihail`

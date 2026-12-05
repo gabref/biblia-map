@@ -672,7 +672,7 @@ name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
 refs = ["2 Sam 8:17", "1 Chr 18:16"]
 importance = "minor"
-notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8 names an Ahitub son of Amariah as father of Zadok (batch 49, id ahitub-son-amariah-father): the same man, but this file does not merge them."
+notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8: Amariah became father to Ahitub, and Ahitub to Zadok: this Ahitub. Not the later Ahitub son of Amariah of 1 Chr 6:11-12 (ahitub-son-amariah-father), father of a later Zadok."
 
 [[people.periods]]
 region = "judah"

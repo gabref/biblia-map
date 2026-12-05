@@ -76,7 +76,7 @@ relations = [{ person = "bela-son-of-beor", kind = "successor", label = { en = "
 refs = ["Gen 36:33"]
 importance = "minor"
 sources = ["Gen 36:33"]
-notes = "Gen 36:33: son of Zerah, from Bozrah. Which Zerah is not stated here, so no parent link is made. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+notes = "Gen 36:33: son of Zerah, from Bozrah. Linked to Zerah the father of Jobab (zerah-father-of-jobab, 1 Chr 1:44); which other Zerah of Gen 36 he may be the verses do not say. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
 
 [[people]]
 id = "husham"

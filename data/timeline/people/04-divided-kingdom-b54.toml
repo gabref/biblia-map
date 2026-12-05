@@ -16,7 +16,7 @@ parents = ["kish-son-of-mahli"]
 refs = ["1 Chr 24:29"]
 importance = "minor"
 sources = ["1 Chr 24:29"]
-notes = "1 Chr 24:29: of Kish, the sons of Kish: Jerahmeel; 24:30 closes the Levite houses (these were the sons of Levi). Kish is not linked here: 23:21 says the Kish of this house is a son of Mahli, and that Kish has no entry yet."
+notes = "1 Chr 24:29: of Kish, the sons of Kish: Jerahmeel; 24:30 closes the Levite houses (these were the sons of Levi). Linked to Kish son of Mahli (23:21, entry kish-son-of-mahli)."
 
 [[people.periods]]
 region = "judah"

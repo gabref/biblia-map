@@ -331,7 +331,7 @@ refs = ["1 Chr 6:20", "1 Chr 6:43"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 6:20", "1 Chr 6:43"]
-notes = "1 Chr 6:20: Libni his son, Jahath his son (Libni being a son of Gershom, 6:17). 6:43 names a Jahath son of Gershom, father of Shimei: Insight on Jahath treats the Gershonite ancestor of Asaph (6:20, 6:39-43) as one man, so both verses are on this entry and Shimei of 6:42 is linked to him. 6:43 skips Libni (Jahath son of Gershom); Libni is a son of Gershom, so the link through Libni covers it."
+notes = "1 Chr 6:20: of Gershom, Libni his son, Jahath his son (Libni is a son of Gershom, 6:17). 1 Chr 6:43 names Jahath son of Gershom, father of Shimei, in Asaph's line: there \"son of Gershom\" means descendant, with Libni between (6:17, 6:20), so both verses are on this one entry, the parent link is Libni, and Shimei of 6:42 is linked to him."
 
 [[people.periods]]
 region = "canaan"

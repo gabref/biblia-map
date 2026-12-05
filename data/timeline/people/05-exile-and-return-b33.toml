@@ -1058,7 +1058,7 @@ refs = ["Neh 11:10"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
 sources = ["Neh 11:10"]
-notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"). Not shown to be the Jedaiah of Neh 12:6-7, 12:19 or 12:21 (houses of the first return and of Joiakim's days)."
+notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"). Not shown to be the Jedaiah of Neh 12:6-7, 12:19 or 12:21 (houses of the first return and of Joiakim's days). 1 Chr 9:10, the parallel list, names Jedaiah and Jehoiarib as two priests (entries jedaiah-priest and jehoiarib); no verse says whether either is this man."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1080,7 +1080,7 @@ refs = ["Neh 11:10"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
 sources = ["Neh 11:10"]
-notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"). The verse gives no father."
+notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"). The verse gives no father. 1 Chr 9:10 names a Jachin among the priests in the parallel list (entry jachin-priest-of-1-chr-9); no verse says they are one man."
 
 [[people.periods]]
 place = "jerusalem"

@@ -242,7 +242,7 @@ notes = "1 Chr 2:47: the sons of Jahdai were Regem, Jotham, Geshan, Pelet, Ephah
 
 [[people]]
 id = "regem"
-name = { en = "Regem", it = "Regem" }
+name = { en = "Regem", it = "Reghem" }
 sex = "male"
 parents = ["jahdai"]
 refs = ["1 Chr 2:47"]
@@ -432,10 +432,19 @@ notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728
 id = "hur-firstborn-of-ephrathah"
 name = { en = "Hur", it = "Hur" }
 sex = "male"
-ancestors = [{ person = "caleb-son-of-hezron", refs = "1 Chr 2:50" }]
-refs = ["1 Chr 2:50"]
+parents = ["caleb-son-of-hezron", "ephrath"]
+refs = ["1 Chr 2:19", "1 Chr 2:50", "1 Chr 4:4"]
 importance = "minor"
-notes = "1 Chr 2:50: 'These were the descendants of Caleb. The sons of Hur the firstborn of Ephrathah were Shobal, Salma and Hareph'; the Ephrathah here may be Caleb's wife Ephrath (ephrath, 1 Chr 2:19), who bore Hur, but 2:50 does not say so. New entry written for this batch because the Hur of 1 Chr 2:19 has no entry of his own: the checklist row hur-friend-of-moses lists 2:19 only as an other ref and that entry says the identification with the Hur of Ex 17 is likely, not certain. Whether this Hur is the Hur of 2:19, and whether he is hur-friend-of-moses, is left to the project manager."
+notes = "1 Chr 2:19: Caleb married Ephrath, and she bore Hur to him. 1 Chr 2:50: 'These were the descendants of Caleb. The sons of Hur the firstborn of Ephrathah were Shobal, Salma and Hareph'; 4:4 also calls him the firstborn of Ephrathah and the father of Bethlehem. Ephrath (2:19) and Ephrathah (2:50, 4:4) are two spellings of the mother's name, so the Hur of 2:19 is this man and his parents are linked as 2:19 states. Whether he is hur-friend-of-moses (Ex 17) is left to the project manager."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1665 BCE", "1530 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:19", "1 Chr 2:50", "1 Chr 4:4"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shobal-son-of-hur"
@@ -446,6 +455,15 @@ refs = ["1 Chr 2:50", "1 Chr 2:52", "1 Chr 4:1"]
 importance = "minor"
 notes = "1 Chr 2:50: son of Hur, the father of Kiriath-jearim; 2:52 Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:1 lists Shobal among the sons of Judah (with Perez, Hezron, Carmi, Hur): a compressed list, not read here as a second father. Not Shobal son of Seir (shobal-son-of-seir)."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1635 BCE", "1435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:50", "1 Chr 2:52", "1 Chr 4:1"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "salma"
 name = { en = "Salma", it = "Salma" }
@@ -454,6 +472,15 @@ parents = ["hur-firstborn-of-ephrathah"]
 refs = ["1 Chr 2:51", "1 Chr 2:54"]
 importance = "minor"
 notes = "1 Chr 2:51: son of Hur, the father of Bethlehem; 2:54 lists the sons of Salma."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1635 BCE", "1435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:51", "1 Chr 2:54"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hareph"
@@ -464,6 +491,15 @@ refs = ["1 Chr 2:51"]
 importance = "minor"
 notes = "1 Chr 2:51: son of Hur, the father of Beth-gader."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1635 BCE", "1435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:51"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "haroeh"
 name = { en = "Haroeh", it = "Haroe" }
@@ -472,6 +508,15 @@ parents = ["shobal-son-of-hur"]
 refs = ["1 Chr 2:52"]
 importance = "minor"
 notes = "1 Chr 2:52: Shobal had sons Haroeh and half of the Menuhoth."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1600 BCE", "1340 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:52"]
+notes = "Estimated: 4 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "menuhoth"
@@ -576,7 +621,7 @@ sex = "male"
 parents = ["jehoiakim"]
 refs = ["1 Chr 3:16"]
 importance = "minor"
-notes = "1 Chr 3:16: 'the sons of Jehoiakim were Jeconiah his son and Zedekiah his son' (NWT text on disk). The king Zedekiah is the son of Josiah (1 Chr 3:15; 2 Ki 24:17 makes him Jehoiachin's uncle); whether this is the king or another man is not stated. Id renamed from the checklist zedekiah-son-of-jeconiah, which the verse does not support. QUESTION for the project manager."
+notes = "1 Chr 3:16: 'The sons of Jehoiakim were Jeconiah his son and Zedekiah his son'. The verse does not say he is King Zedekiah, who is a son of Josiah (1 Chr 3:15) and Jehoiachin's uncle (2 Ki 24:17), so he is kept as a separate man. Id renamed from the checklist zedekiah-son-of-jeconiah, which the verse does not support."
 
 [[people.periods]]
 region = "judah"

@@ -6,12 +6,20 @@ id = "reaiah-son-of-shobal"
 name = { en = "Reaiah", it = "Reaia" }
 sex = "male"
 parents = ["shobal-son-of-hur"]
-ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-2" }]
 refs = ["1 Chr 4:2"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:2"]
-notes = "1 Chr 4:2: son of Shobal. 4:1 lists Shobal among the sons of Judah, so the link to Judah is an ancestors bound; 1 Chr 2:50 makes Shobal a son of Hur (shobal-son-of-hur, batch 46): link Reaiah to him when it exists."
+notes = "1 Chr 4:2: son of Shobal. 4:1 lists Shobal among the sons (descendants) of Judah; 1 Chr 2:50 makes Shobal a son of Hur (shobal-son-of-hur), and Reaiah is linked to him."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1600 BCE", "1340 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:2"]
+notes = "Estimated: 4 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jahath-son-of-reaiah"
@@ -24,6 +32,15 @@ confidence = "high"
 sources = ["1 Chr 4:2"]
 notes = "1 Chr 4:2: Reaiah became father to Jahath. Not the Gershonite or Levite Jahaths of 1 Chr 6 and 23."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1570 BCE", "1240 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:2"]
+notes = "Estimated: 5 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "ahumai"
 name = { en = "Ahumai", it = "Aumai" }
@@ -34,6 +51,15 @@ confidence = "high"
 sources = ["1 Chr 4:2"]
 notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1540 BCE", "1145 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:2"]
+notes = "Estimated: 6 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "lahad"
 name = { en = "Lahad", it = "Laad" }
@@ -43,6 +69,15 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:2"]
 notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1540 BCE", "1145 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:2"]
+notes = "Estimated: 6 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hazzelelponi"
@@ -82,12 +117,20 @@ id = "penuel-father-of-gedor"
 name = { en = "Penuel", it = "Penuel" }
 sex = "male"
 parents = ["hur-firstborn-of-ephrathah"]
-ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
 refs = ["1 Chr 4:4"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:4"]
-notes = "1 Chr 4:4: father of Gedor, listed among the sons (descendants) of Hur, whom 4:1 lists among the sons of Judah. Hur is not linked directly: the Hur of 4:4 (firstborn of Ephrathah) is Caleb's son by Ephrath (2:19, 2:50), not yet in the data as a separate entry."
+notes = "1 Chr 4:4: father of Gedor, listed among the sons (descendants) of Hur, whom 4:1 lists among the sons of Judah. Linked to Hur the firstborn of Ephrathah (hur-firstborn-of-ephrathah), Caleb's son by Ephrath (2:19, 2:50)."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1635 BCE", "1435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:4"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gedor-son-of-penuel"
@@ -100,17 +143,34 @@ confidence = "high"
 sources = ["1 Chr 4:4"]
 notes = "1 Chr 4:4: Penuel was the father of Gedor. Gedor of 4:18 (son of Jered) is a separate entry; the lists may name the same man, not stated."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1600 BCE", "1340 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:4"]
+notes = "Estimated: 4 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "ezer-son-of-hur"
 name = { en = "Ezer", it = "Ezer" }
 sex = "male"
 parents = ["hur-firstborn-of-ephrathah"]
-ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
 refs = ["1 Chr 4:4"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:4"]
 notes = "1 Chr 4:4: Ezer was the father of Hushah; counted among the sons of Hur (see penuel-father-of-gedor on Hur)."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1635 BCE", "1435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:4"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hushah"
@@ -123,6 +183,15 @@ confidence = "high"
 sources = ["1 Chr 4:4"]
 notes = "1 Chr 4:4: Ezer was the father of Hushah."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1600 BCE", "1340 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:4"]
+notes = "Estimated: 4 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "helah"
 name = { en = "Helah", it = "Hela" }
@@ -131,7 +200,7 @@ refs = ["1 Chr 4:5", "1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:5", "1 Chr 4:7"]
-notes = "1 Chr 4:5: wife of Ashhur, mother of Zereth, Izhar and Ethnan (4:7). Spouse link to Ashhur missing until ashhur exists (batch 45)."
+notes = "1 Chr 4:5: wife of Ashhur, mother of Zereth, Izhar and Ethnan (4:7). Her marriage to Ashhur is linked on the entry ashhur."
 
 [[people.periods]]
 region = "egypt"
@@ -150,7 +219,7 @@ refs = ["1 Chr 4:5", "1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:5", "1 Chr 4:6"]
-notes = "1 Chr 4:5-6: wife of Ashhur, mother of Ahuzzam, Hepher, Temeni and Haahashtari. Spouse link to Ashhur missing until ashhur exists (batch 45)."
+notes = "1 Chr 4:5-6: wife of Ashhur, mother of Ahuzzam, Hepher, Temeni and Haahashtari. Her marriage to Ashhur is linked on the entry ashhur."
 
 [[people.periods]]
 region = "egypt"
@@ -170,7 +239,7 @@ refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
-notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6)."
 
 [[people.periods]]
 region = "egypt"
@@ -190,7 +259,7 @@ refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
-notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Not the Hepher of Num 26:32 (Manasseh), a separate entry. Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Not the Hepher of Num 26:32 (Manasseh), a separate entry."
 
 [[people.periods]]
 region = "egypt"
@@ -210,7 +279,7 @@ refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
-notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6)."
 
 [[people.periods]]
 region = "egypt"
@@ -230,7 +299,7 @@ refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
-notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6)."
 
 [[people.periods]]
 region = "egypt"
@@ -250,7 +319,7 @@ refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:7"]
-notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5)."
 
 [[people.periods]]
 region = "egypt"
@@ -270,7 +339,7 @@ refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:7"]
-notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists. Not Izhar son of Kohath (Ex 6:18)."
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Not Izhar son of Kohath (Ex 6:18)."
 
 [[people.periods]]
 region = "egypt"
@@ -290,7 +359,7 @@ refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:7"]
-notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5)."
 
 [[people.periods]]
 region = "egypt"
@@ -468,7 +537,7 @@ refs = ["1 Chr 4:13", "1 Chr 4:14"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:13", "1 Chr 4:14"]
-notes = "1 Chr 4:13: the sons of Kenaz were Othniel and Seraiah. Parent kenaz-father-of-othniel (checklist, batch 44) not yet in the data: add parents when it exists."
+notes = "1 Chr 4:13: the sons of Kenaz were Othniel and Seraiah."
 
 [[people.periods]]
 region = "canaan"

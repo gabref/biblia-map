@@ -117,6 +117,8 @@ File: `data/timeline/people/04-divided-kingdom-b45.toml`. Source: verse texts on
 
 Windows are the estimator's, `low` confidence, region as it chose. The three sons of Jesse (`nethanel-son-of-jesse`, `raddai`, `ozem-son-of-jesse`) were estimated by the script at 1460-1255 BCE (region `sinai`) because it counted from Nahshon (5 generations) and ignored David, their brother, born 1107 BCE. I deleted those three periods, so they are unestimated; rerun an improved estimator (anchor on `david`/`jesse`). Eker, Jamin, Maaz etc. and the Hezron line sit at 1730-1130 BCE counted from Hezron's start, which is imprecise but not impossible. The line Ishi (1515-1130) is at the 6-generation limit; Sheshan and Ahlai are beyond `--max-gen`; Attai to Azariah-son-of-jehu only have the ancestors bound ("after 1404 BCE ... after 1188 BCE") and no window.
 
+Later fix (not in the batch run): the three sons of Jesse (`nethanel-son-of-jesse`, `raddai`, `ozem-son-of-jesse`) now carry `born = before 1107 BCE`, `medium`, sources 1 Sam 16:10-11, 1 Sam 17:14, 1 Chr 2:13-15: David was the youngest son of Jesse and was born in 1107 BCE, so his older brothers were born before him. The estimator then placed them inside that bound. (Noted by review g8.)
+
 ## Unreachable ("cannot be placed") and why
 
 - Fathers/grandfathers whose only link is a child in another file (to be fixed by the links below): abishalom, hezion, ginath, nimshi, shaphat-father-of-elisha, imlah, chenaanah-father-of-zedekiah, shilhi, rechab-father-of-jehonadab, shimeath, shomer-father-of-jehozabad, amittai, zadok-father-of-jerusha, zechariah-father-of-abi, asaph-father-of-joah, hilkiah-father-of-eliakim, amoz, baladan, haruz, adaiah-father-of-jedidah, azaliah, meshullam-grandfather-shaphan, harhas.

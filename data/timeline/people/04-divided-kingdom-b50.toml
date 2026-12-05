@@ -276,7 +276,7 @@ parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 7:7"]
 importance = "minor"
 sources = ["1 Chr 7:7"]
-notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses. Possibly Ir of 7:12, father of the Shuppim and Huppim (entry ir): no verse says so, so they are kept apart."
 
 [[people.periods]]
 region = "canaan"
@@ -1049,7 +1049,7 @@ parents = ["heber-son-of-beriah"]
 refs = ["1 Chr 7:32"]
 importance = "minor"
 sources = ["1 Chr 7:32"]
-notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". Possibly the Shemer of 7:34, father of Ahi (entry shemer-father-of-ahi): another spelling, but no verse names the same father or sons for both, so they are kept apart."
 
 [[people]]
 id = "hotham-son-of-heber"
@@ -1059,7 +1059,7 @@ parents = ["heber-son-of-beriah"]
 refs = ["1 Chr 7:32"]
 importance = "minor"
 sources = ["1 Chr 7:32"]
-notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". Possibly Helem of 7:35, brother of Shemer (entry helem): no verse says so, so they are kept apart."
 
 [[people]]
 id = "shua-sister-of-japhlet"

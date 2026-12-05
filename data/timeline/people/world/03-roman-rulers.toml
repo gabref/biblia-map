@@ -1,0 +1,230 @@
+# Rulers of the Roman world in the first century: the emperors, the Herods, the governors and proconsuls.
+# Moved here from people/06-first-century.toml by batch gaps-early-late-01 (ids and content unchanged except
+# where the research log lists a change). See docs/timeline/research-log/gaps-early-late-01.md.
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "herod-the-great"
+name = { en = "Herod the Great", it = "Erode il Grande" }
+aliases = ["Herod", "Erode"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "1 BCE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }, { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }], notes = "Insight: most likely 1 BCE (possibly early 1 CE); the date is debated.", alternatives = [{ year = "4 BCE", chronology = "secular", sources = [{ cite = "Livius.org, “Herod the Great”", url = "https://www.livius.org/articles/person/herod-the-great/" }, { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Livius.org (page opened) dates his death to 4 BCE, after the execution of his sons Aristobulus and Antipater; it names Josephus as its ancient source but no eclipse. Why the publications hold 1 BCE (it-1 “Herod”, opened): they link Josephus’ lunar eclipse not to the partial one of 4 BCE but to the total one of 8 January 1 BCE; they count Josephus’ 37 years from his appointment and 34 from the capture of Jerusalem by accession-year reckoning; they read Josephus’ age of about 70 and the figure of 15 at his governorship (taken as a slip for 25) as pointing to 2 or 1 BCE; and they fit his death after Jesus’ birth in autumn 2 BCE and the killing of the boys. The article words all this as likely, not certain." }] }
+region = "judah"
+refs = ["Matt 2:1-23", "Luke 1:5"]
+notes = "Insight “Herod”: named king of Judea by Rome c. 40/39 BCE; took Jerusalem c. 37 (or 36) BCE."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 37 BCE - 1 BCE"
+role = "reigned"
+label = { en = "King of Judea", it = "Re della Giudea" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }]
+notes = "From his taking of Jerusalem (c. 37 BCE, or 36) to his death (1 BCE by the preferred reading); Insight dates the naming as king to c. 40/39 BCE."
+
+[[people]]
+id = "herod-antipas"
+name = { en = "Herod Antipas", it = "Erode Antipa" }
+aliases = ["Herod"]
+sex = "male"
+roles = ["ruler"]
+parents = ["herod-the-great"]
+region = "galilee"
+refs = ["Luke 3:1", "Luke 3:19-20", "Luke 23:6-12", "Matt 14:1-12"]
+notes = "Insight “Herod”: son of Herod the Great and Malthace, district ruler (tetrarch) of Galilee and Perea given by Augustus; banished by Gaius, and the article says he died in Spain. No dates given."
+
+[[people.periods]]
+region = "galilee"
+when = "29 CE"
+role = "governed"
+label = { en = "District ruler of Galilee", it = "Governatore di distretto della Galilea" }
+confidence = "high"
+sources = ["Luke 3:1"]
+notes = "Luke 3:1 shows him ruling in the 15th year of Tiberius (29 CE); the start and end of his rule are not given in the sources opened."
+
+[[people]]
+id = "herod-agrippa-i"
+name = { en = "Herod Agrippa I", it = "Erode Agrippa I" }
+aliases = ["Herod"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "44 CE", confidence = "high", sources = ["Acts 12:20-23", { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight: died in 44 CE aged 54." }
+region = "judah"
+refs = ["Acts 12:1-23"]
+notes = "Insight “Herod”: son of Aristobulus; made king over Philip’s tetrarchy by Gaius, then given Judea, Samaria and Lysanias’ kingdom by Claudius c. 41 CE; Galilee and Perea added. He killed James and jailed Peter."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 41-44 CE"
+role = "reigned"
+label = { en = "King over all Judea", it = "Re su tutta la Giudea" }
+confidence = "medium"
+sources = ["Acts 12:1", { cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }]
+notes = "Insight: about three years over all Judea, ending with his death in 44 CE; start c. 41 CE."
+
+[[people]]
+id = "agrippa-ii"
+name = { en = "Agrippa II", it = "Agrippa II" }
+aliases = ["Herod Agrippa II"]
+sex = "male"
+roles = ["king", "ruler"]
+died = { year = "c. 100 CE", confidence = "low", sources = [{ cite = "it-1 “Herod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002000" }], notes = "Insight: about 100 CE, childless." }
+parents = ["herod-agrippa-i"]
+region = "judah"
+importance = "minor"
+refs = ["Acts 25:13-26:32"]
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 58 CE"
+label = { en = "Visits Festus; hears Paul", it = "Visita Festo; ascolta Paolo" }
+confidence = "medium"
+sources = ["Acts 25:13", "Acts 26:1-32", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
+notes = "Derived: Festus’ accession is most likely 58 CE (Insight “Festus”); Acts 25:13 says some days after it."
+
+[[people]]
+id = "pontius-pilate"
+name = { en = "Pontius Pilate", it = "Ponzio Pilato" }
+aliases = ["Pilate"]
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Luke 3:1", "Matt 27:1-26", "John 18:28-19:16"]
+notes = "Insight “Pilate”: appointed by Tiberius in 26 CE; after Samaritans complained to Vitellius he was sent to Rome and Marcellus replaced him; Tiberius died in 37 CE while he was on the way. Later accounts of his death are not reliable."
+
+[[people.periods]]
+region = "judah"
+when = "26-36 CE"
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "medium"
+sources = ["Luke 3:1", { cite = "it-2 “Pilate”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003485" }]
+notes = "Start 26 CE stated; 36 CE is 26 + the ten years Insight gives for his rule."
+
+[[people]]
+id = "felix"
+name = { en = "Felix", it = "Felice" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Acts 23:24-24:27"]
+notes = "Insight “Felix”: Roman procurator of Judea; his wife was Drusilla; Porcius Festus succeeded him."
+
+[[people.periods]]
+region = "judah"
+when = "c. 52-c. 58 CE"
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "low"
+sources = ["Acts 24:27", { cite = "it-1 “Felix”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001502" }]
+notes = "Insight “Felix”: most scholars date the start of his term to 52 CE; the page cites Josephus (Antiquities XX, 137; War II, 247-248) beside that statement without saying he gives the year, and cites Tacitus (Annals XII, liv) for Felix sharing the office with Cumanus earlier. It places Paul’s detention about 56 CE and Festus’ succession perhaps in 58 CE, with no source for either year. The Bible gives only the two years of Paul’s detention (Acts 24:27)."
+
+[[people]]
+id = "porcius-festus"
+name = { en = "Porcius Festus", it = "Porcio Festo" }
+aliases = ["Festus"]
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Acts 24:27", "Acts 25:1-26:32"]
+notes = "Insight “Festus”: governor of Judea after Felix; died in office; historians tend to favour 58-61 CE for his term."
+
+[[people.periods]]
+region = "judah"
+when = { from = "c. 58 CE" }
+role = "governed"
+label = { en = "Roman governor of Judea", it = "Governatore romano della Giudea" }
+confidence = "medium"
+sources = ["Acts 24:27", { cite = "it-1 “Festus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001512" }]
+notes = "Insight “Festus” credits Young’s Analytical Concordance to the Bible (p. 342) with 58 CE as the most likely year of his accession, and says the year is not definitely known (two schools put it at 54 or 61); the end of his term is not given."
+
+[[people]]
+id = "gallio"
+name = { en = "Gallio", it = "Gallione" }
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "greece"
+refs = ["Acts 18:12-17"]
+notes = "Insight “Gallio”: proconsul of Achaia, brother of the philosopher Seneca; dated from an inscription found at Delphi."
+
+[[people.periods]]
+place = "corinth"
+when = { from = "c. 51 CE", to = "c. 52 CE", alternatives = [{ from = { year = "52 CE", sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }, to = { year = "53 CE", sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }, sources = [{ cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }], notes = "Insight reports that some scholars favour 52-53 CE." }] }
+role = "governed"
+label = { en = "Proconsul of Achaia", it = "Proconsole dell’Acaia" }
+confidence = "medium"
+sources = ["Acts 18:12", { cite = "it-1 “Gallio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001603" }]
+notes = "Insight: the proconsulship appears to have run from summer 51 to summer 52 CE (the office usually lasted a year), though some scholars favour 52-53 CE; the Delphi inscription is fragmentary and reconstructed, though it does contain Gallio’s name. The date is hedged on the page, so medium. Insight is the only source opened for this world-history date."
+
+[[people]]
+id = "augustus"
+name = { en = "Augustus", it = "Augusto" }
+aliases = ["Caesar Augustus", "Octavian"]
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Luke 2:1"]
+notes = "The group roman-empire starts in 27 BCE, the year he received the title Augustus, so his reign is split in two periods: his rule before the title (31-27 BCE, not `of` the empire) and his rule as Augustus (27 BCE-14 CE, `of` the empire)."
+
+[[people.periods]]
+place = "rome"
+when = "31-27 BCE"
+role = "reigned"
+label = { en = "Octavian, sole ruler of Rome (before the title Augustus)", it = "Ottaviano, unico governante di Roma (prima del titolo Augusto)" }
+confidence = "high"
+sources = [{ cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "Livius.org, “Augustus”", url = "https://www.livius.org/articles/person/augustus/" }]
+notes = "Insight “Caesar” (chart and text): Octavian established his rule in 31 BCE and received the title Augustus from the Senate in 27 BCE. Livius.org: sole ruler from 2 September 31 BCE (after Actium), title Augustus on 16 January 27 BCE. JW and secular years agree, so no alternative."
+
+[[people.periods]]
+place = "rome"
+when = "27 BCE - 14 CE"
+role = "reigned"
+of = "roman-empire"
+label = { en = "Roman emperor (Augustus)", it = "Imperatore romano (Augusto)" }
+confidence = "high"
+sources = ["Luke 2:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "it-2 “Tiberius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004398" }, { cite = "Livius.org, “Augustus”", url = "https://www.livius.org/articles/person/augustus/" }]
+notes = "Insight “Caesar” chart: Augustus 31 BCE-14 CE; “Tiberius” says he died in August 14 CE (17 August there; Livius.org gives 19 August 14 CE, a few days’ difference that does not touch the year). No Insight article titled “Augustus” was found."
+
+[[people]]
+id = "tiberius"
+name = { en = "Tiberius", it = "Tiberio" }
+aliases = ["Tiberius Caesar"]
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Luke 3:1"]
+
+[[people.periods]]
+place = "rome"
+when = "14-37 CE"
+role = "reigned"
+of = "roman-empire"
+label = { en = "Roman emperor", it = "Imperatore romano" }
+confidence = "high"
+sources = ["Luke 3:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "it-2 “Tiberius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004398" }, { cite = "Livius.org, “Tiberius”", url = "https://www.livius.org/articles/person/tiberius/" }]
+notes = "Insight “Tiberius”: Augustus died in August 14 CE and the Senate named Tiberius emperor on 15 September; he died in March 37 CE. Insight “Caesar” chart: 14-37 CE. Livius.org: acceded 19 August 14 CE, died 16 March 37 CE. JW and secular years agree, so no alternative. Luke 3:1 names his 15th year (29 CE by Insight’s count)."
+
+[[people]]
+id = "claudius"
+name = { en = "Claudius", it = "Claudio" }
+sex = "male"
+roles = ["ruler"]
+scope = "world"
+region = "italy"
+refs = ["Acts 11:28", "Acts 18:2"]
+
+[[people.periods]]
+place = "rome"
+when = "41-54 CE"
+role = "reigned"
+of = "roman-empire"
+label = { en = "Roman emperor", it = "Imperatore romano" }
+confidence = "high"
+sources = ["Acts 11:28", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "it-1 “Claudius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000987" }, { cite = "Livius.org, “Claudius”", url = "https://www.livius.org/articles/person/claudius/" }]
+notes = "Insight “Claudius”: accession 41 CE, death 54 CE (famine c. 46, decree against the Jews 49 or early 50). Insight “Caesar” chart: 41-54 CE. Livius.org: acceded 25 January 41, died 13 October 54 CE. JW and secular years agree, so no alternative."

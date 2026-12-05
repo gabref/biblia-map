@@ -486,3 +486,136 @@ importance = "minor"
 sources = ["1 Chr 8:39"]
 notes = "1 Chr 8:39: the third son of Eshek."
 
+[[people]]
+id = "bani-father-of-imri"
+name = { en = "Bani (of the descendants of Perez)", it = "Bani" }
+sex = "male"
+ancestors = [{ person = "perez", refs = "1 Chr 9:4" }]
+refs = ["1 Chr 9:4"]
+importance = "minor"
+sources = ["1 Chr 9:4"]
+notes = "1 Chr 9:4: the forefather of Imri, of the descendants of Perez. Not the Bani of 1 Chr 6:46 (a Levite)."
+
+[[people]]
+id = "imri-son-of-bani"
+name = { en = "Imri (son of Bani)", it = "Imri" }
+sex = "male"
+parents = ["bani-father-of-imri"]
+refs = ["1 Chr 9:4"]
+importance = "minor"
+sources = ["1 Chr 9:4"]
+notes = "1 Chr 9:4: Imri son of Bani, father of Omri."
+
+[[people]]
+id = "omri-son-of-imri"
+name = { en = "Omri (son of Imri)", it = "Omri" }
+sex = "male"
+parents = ["imri-son-of-bani"]
+refs = ["1 Chr 9:4"]
+importance = "minor"
+sources = ["1 Chr 9:4"]
+notes = "1 Chr 9:4: Omri son of Imri, father of Ammihud. Renamed from the checklist id omri-father-of-imri, which reverses the verse. Not king Omri of Israel."
+
+[[people]]
+id = "ammihud-father-of-uthai"
+name = { en = "Ammihud (father of Uthai)", it = "Ammiud" }
+sex = "male"
+parents = ["omri-son-of-imri"]
+refs = ["1 Chr 9:4"]
+importance = "minor"
+sources = ["1 Chr 9:4"]
+notes = "1 Chr 9:4: Ammihud son of Omri, father of Uthai."
+
+[[people]]
+id = "uthai-son-of-ammihud"
+name = { en = "Uthai (son of Ammihud)", it = "Utai" }
+sex = "male"
+parents = ["ammihud-father-of-uthai"]
+refs = ["1 Chr 9:3", "1 Chr 9:4"]
+importance = "minor"
+tags = ["jerusalem-resident"]
+sources = ["1 Chr 9:3", "1 Chr 9:4"]
+notes = "1 Chr 9:3-4: among the descendants of Judah who settled in Jerusalem. Uthai son of Ammihud son of Omri son of Imri son of Bani, of the descendants of Perez. The Neh 11 list names a different line (Athaiah, Neh 11:4); no verse says they are one man."
+
+[[people.periods]]
+place = "jerusalem"
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
+confidence = "low"
+sources = ["1 Chr 9:3", "1 Chr 9:4", "Neh 11:1-3", "Neh 5:14"]
+notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window."
+
+[[people]]
+id = "asaiah-firstborn-shilonites"
+name = { en = "Asaiah (firstborn of the Shilonites)", it = "Asaia" }
+sex = "male"
+ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 9:5" }]
+refs = ["1 Chr 9:3", "1 Chr 9:5"]
+importance = "minor"
+tags = ["jerusalem-resident"]
+sources = ["1 Chr 9:3", "1 Chr 9:5"]
+notes = "1 Chr 9:5: the firstborn of the Shilonites, who settled in Jerusalem with his sons. The Shilonites are Shelah's line (Num 26:20 names the clan); only the clan is stated here. Not the Levite Asaiah of 1 Chr 6:30 (no verse ties them)."
+
+[[people.periods]]
+place = "jerusalem"
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
+confidence = "low"
+sources = ["1 Chr 9:3", "1 Chr 9:5", "Neh 11:1-3", "Neh 5:14"]
+notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window."
+
+[[people]]
+id = "jeuel-sons-zerah-judah"
+name = { en = "Jeuel (of the sons of Zerah)", it = "Ieuel" }
+sex = "male"
+ancestors = [{ person = "zerah-son-of-judah", refs = "1 Chr 9:6" }]
+refs = ["1 Chr 9:3", "1 Chr 9:6"]
+importance = "minor"
+tags = ["jerusalem-resident"]
+sources = ["1 Chr 9:3", "1 Chr 9:6"]
+notes = "1 Chr 9:6: of the sons of Zerah, settled in Jerusalem with 690 of his brothers."
+
+[[people.periods]]
+place = "jerusalem"
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
+confidence = "low"
+sources = ["1 Chr 9:3", "1 Chr 9:6", "Neh 11:1-3", "Neh 5:14"]
+notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window."
+
+[[people]]
+id = "hassenuah"
+name = { en = "Hassenuah (of Benjamin)", it = "Assenua" }
+sex = "male"
+ancestors = [{ person = "benjamin", refs = "1 Chr 9:7" }]
+refs = ["1 Chr 9:7", "Neh 11:9"]
+importance = "minor"
+sources = ["1 Chr 9:7", "Neh 11:9"]
+notes = "1 Chr 9:7: the forefather of Sallu's line, of the descendants of Benjamin. Neh 11:9 names Judah son of Hassenuah."
+
+[[people]]
+id = "hodaviah-son-of-hassenuah"
+name = { en = "Hodaviah (son of Hassenuah)", it = "Odavia" }
+sex = "male"
+parents = ["hassenuah"]
+refs = ["1 Chr 9:7"]
+importance = "minor"
+sources = ["1 Chr 9:7"]
+notes = "1 Chr 9:7: Hodaviah son of Hassenuah, father of Meshullam. Renamed from the checklist id hodaviah-father-of-hassenuah, which reverses the verse."
+
+[[people]]
+id = "meshullam-father-of-sallu"
+name = { en = "Meshullam (father of Sallu)", it = "Mesullam" }
+sex = "male"
+parents = ["hodaviah-son-of-hassenuah"]
+refs = ["1 Chr 9:7"]
+importance = "minor"
+sources = ["1 Chr 9:7"]
+notes = "1 Chr 9:7: Meshullam son of Hodaviah, father of Sallu. Neh 11:7 calls Sallu's father Meshullam son of Joed: the two lines differ and no verse says they are one family."
+

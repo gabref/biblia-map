@@ -125,7 +125,8 @@ fn start<'a>(lines: &[Line<'a>]) -> Start<'a> {
    if s.trim().is_empty() {
       return Start::Blank;
    }
-   if indent >= 4 || s.starts_with("```") || s.starts_with("~~~") {
+   let ticks = s.bytes().take_while(|&b| b == b'`').count();
+   if indent >= 4 || s.starts_with("~~~") || (ticks >= 3 && code_end(s, ticks).is_none()) {
       return Start::Invalid("code blocks are not allowed");
    }
    let hashes = s.bytes().take_while(|&c| c == b'#').count();
@@ -202,6 +203,13 @@ fn start<'a>(lines: &[Line<'a>]) -> Start<'a> {
       return Start::Table(align);
    }
    Start::Paragraph
+}
+
+fn setext_underline(line: &str) -> bool {
+   let underline = line.trim_matches(' ');
+   !line.starts_with("    ")
+      && ((underline.starts_with('=') && underline.bytes().all(|b| b == b'='))
+         || (underline.starts_with("--") && underline.bytes().all(|b| b == b'-')))
 }
 
 impl Parser<'_> {
@@ -291,6 +299,14 @@ impl Parser<'_> {
             Start::Paragraph => {
                let mut paragraph = line.text.trim_start_matches(' ').to_owned();
                while used < lines.len() {
+                  if setext_underline(lines[used].text) {
+                     self.error(
+                        lines[used].number,
+                        "setext headings are not allowed. Use `##` for a heading or put a blank line before `---` for a rule",
+                     );
+                     used += 1;
+                     break;
+                  }
                   if !matches!(start(&lines[used..]), Start::Paragraph) {
                      break;
                   }
@@ -558,12 +574,34 @@ fn code_end(rest: &str, width: usize) -> Option<usize> {
    None
 }
 
+fn decode_destination(raw: &str) -> String {
+   let mut href = String::with_capacity(raw.len());
+   let mut chars = raw.chars().peekable();
+   while let Some(c) = chars.next() {
+      if c == '\\'
+         && let Some(escaped) = chars.next_if(char::is_ascii_punctuation)
+      {
+         href.push(escaped);
+      } else {
+         href.push(c);
+      }
+   }
+   href
+}
+
 fn link_host(url: &str) -> Result<String, String> {
    let rest = url
       .strip_prefix("https://")
       .ok_or("links must start with `https://`")?;
    let authority = rest.split(['/', '?', '#']).next().unwrap();
-   let host = authority.split(':').next().unwrap();
+   let host = if authority.starts_with('[') {
+      let end = authority
+         .find(']')
+         .ok_or_else(|| format!("link not allowed: {url}"))?;
+      &authority[..=end]
+   } else {
+      authority.split(':').next().unwrap()
+   };
    if host.is_empty()
       || authority.contains('@')
       || url.chars().any(|c| c.is_whitespace() || c.is_control())
@@ -676,14 +714,19 @@ impl Parser<'_> {
                return rest.len() - dest.len();
             };
             let children = self.inlines(label, line, true);
-            match link_host(href) {
+            let href = decode_destination(href);
+            match link_host(&href) {
                Ok(_) if in_link => self.error(line, "a link cannot sit inside a link"),
                Ok(host) => nodes.push(Inline::Node(InlineNode::Link {
-                  href: href.into(),
+                  href,
                   host,
                   children,
                })),
-               Err(message) => self.error(line, message),
+               Err(message) => {
+                  let destination_line =
+                     line + label.bytes().filter(|&b| b == b'\n').count() as u64;
+                  self.error(destination_line, message);
+               }
             }
             return rest.len() - tail.len();
          } else if after.starts_with('[') && !after.starts_with("[[") {
@@ -854,6 +897,60 @@ mod tests {
             {"type":"link","href":href,"host":"wol.jw.org","children":[{"type":"emphasis","children":["leggi"]}]}
          ])
       );
+   }
+
+   #[test]
+   fn link_destinations_decode_escaped_punctuation() {
+      let link = &blocks(r"[read](https://example.org/a\(b\))")[0]["children"][0];
+      assert_eq!(link["href"], "https://example.org/a(b)");
+      let link = &blocks(r"[read](https://example\.org/a\q)")[0]["children"][0];
+      assert_eq!(link["host"], "example.org");
+      assert_eq!(link["href"], r"https://example.org/a\q");
+   }
+
+   #[test]
+   fn leading_backticks_allow_a_same_line_code_span() {
+      for opener in ["```rust", "````word```"] {
+         assert!(
+            read(&format!("intro\n\n{opener}\ncode\n```"))
+               .errors
+               .contains(&(3, "code blocks are not allowed".into()))
+         );
+      }
+      assert_eq!(
+         blocks("```word```")[0]["children"],
+         json!([{"type":"code","text":"word"}])
+      );
+   }
+
+   #[test]
+   fn setext_underlines_are_errors_in_paragraph_context() {
+      for underline in ["=", "== ", "====", "--  ", "---", "---- "] {
+         let out = read(&format!("Intro\nTitle\n{underline}"));
+         assert!(
+            matches!(out.errors.as_slice(), [(3, message)] if message.contains("heading")),
+            "{underline:?}: {:?}",
+            out.errors
+         );
+      }
+      assert_eq!(blocks("Title\n-")[0]["children"], json!(["Title -"]));
+      assert_eq!(blocks("Title\n\n---")[1]["type"], "rule");
+      assert_eq!(blocks("| Title |\n---")[0]["type"], "table");
+   }
+
+   #[test]
+   fn ipv6_link_hosts_keep_the_address_without_the_port() {
+      for href in ["https://[::1]/", "https://[::1]:8080/x"] {
+         let link = &blocks(&format!("[read]({href})"))[0]["children"][0];
+         assert_eq!(link["host"], "[::1]");
+         assert_eq!(link["href"], href);
+      }
+   }
+
+   #[test]
+   fn multiline_links_report_scheme_errors_on_the_destination_line() {
+      let out = read("Intro\n\n[read\nmore\nhere](http://example.org)");
+      assert_eq!(out.errors, [(5, "links must start with `https://`".into())]);
    }
 
    #[test]

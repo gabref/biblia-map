@@ -855,3 +855,175 @@ label = { en = "Owner of the threshing floor on the temple site", it = "Propriet
 confidence = "low"
 sources = ["1 Chr 21:15", "1 Chr 21:18-21", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
 notes = "Window: the scene is in Jerusalem in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). No source opened dates the census and plague that led to it."
+
+[[people]]
+id = "asharelah"
+name = { en = "Asharelah (son of Asaph)", it = "Asarela (figlio di Asaf)" }
+sex = "male"
+parents = ["asaph"]
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:2"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "joseph-son-of-asaph"
+name = { en = "Joseph (son of Asaph)", it = "Giuseppe (figlio di Asaf)" }
+sex = "male"
+parents = ["asaph"]
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:2"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "nethaniah-son-of-asaph"
+name = { en = "Nethaniah (son of Asaph)", it = "Netania (figlio di Asaf)" }
+sex = "male"
+parents = ["asaph"]
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:2"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "zaccur-son-of-asaph"
+name = { en = "Zaccur (son of Asaph)", it = "Zaccur (figlio di Asaf)" }
+sex = "male"
+parents = ["asaph"]
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:2"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:2"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "gedaliah-son-of-jeduthun"
+name = { en = "Gedaliah (son of Jeduthun)", it = "Ghedalia (figlio di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:3"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Levite, a son of Jeduthun, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-3). Not the Gedaliah of the entry gedaliah-son-of-ahikam (governor). Jeduthun is not yet in the data, so no parent link is written."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "hashabiah-son-of-jeduthun"
+name = { en = "Hashabiah (son of Jeduthun)", it = "Asabia (figlio di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:3"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Levite, a son of Jeduthun, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-3). Jeduthun is not yet in the data, so no parent link is written."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "jeshaiah-son-of-jeduthun"
+name = { en = "Jeshaiah (son of Jeduthun)", it = "Isaia (figlio di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:3"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Levite, a son of Jeduthun, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-3). Jeduthun is not yet in the data, so no parent link is written."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+
+[[people]]
+id = "mattithiah-son-of-jeduthun"
+name = { en = "Mattithiah (son of Jeduthun)", it = "Mattitia (figlio di Iedutun)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:1", "1 Chr 25:3"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Levite, a son of Jeduthun, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-3). Jeduthun is not yet in the data, so no parent link is written."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
+confidence = "low"
+sources = ["1 Chr 25:1", "1 Chr 25:3"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."

@@ -745,7 +745,7 @@ id = "stephen"
 name = { en = "Stephen", it = "Stefano" }
 sex = "male"
 roles = ["disciple"]
-died = { between = ["33 CE", "34 CE"], confidence = "low", sources = ["Acts 7:58-60", "Acts 9:1"], notes = "No source opened gives a year: the article “Stephen” states none. Acts 6 follows Pentecost 33 CE and Saul, present at the stoning (Acts 7:58), is converted c. 34 CE (Insight “Apostle”, see saul-conversion); the window is that bound, an inference from the order of Acts." }
+died = { between = ["33 CE", "34 CE"], confidence = "low", sources = ["Acts 7:58-60", "Acts 9:1"], notes = "No source opened gives a year: the article “Stephen” states none. Acts 6 follows Pentecost 33 CE and Saul, present at the stoning (Acts 7:58), is converted c. 34 CE (Insight “Apostle”, see saul-conversion); the window is that bound, an inference from the order of Acts. The year 34 is itself approximate, so the end of the window is soft." }
 region = "judah"
 refs = ["Acts 6:5", "Acts 6:8-7:60"]
 sources = ["Acts 6:5", "Acts 7:58-60", { cite = "it-2 “Stephen”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004230" }]

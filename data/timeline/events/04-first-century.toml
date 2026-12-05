@@ -167,7 +167,7 @@ when = { between = ["33 CE", "34 CE"], confidence = "low", sources = ["Acts 7:58
 place = "jerusalem"
 people = ["stephen", "paul"]
 refs = ["Acts 6:8-7:60"]
-notes = "it-2 “Stephen” gives no year. Bounded by Pentecost 33 CE (the seven are chosen after it, Acts 6) and Saul’s conversion c. 34 CE (Acts 9, after he approved the killing, Acts 8:1); an inference from the order of Acts. Saul was present (Acts 7:58)."
+notes = "it-2 “Stephen” gives no year. Bounded by Pentecost 33 CE (the seven are chosen after it, Acts 6) and Saul’s conversion c. 34 CE (Acts 9, after he approved the killing, Acts 8:1); an inference from the order of Acts. The year 34 is itself approximate (Insight “Apostle”: probably about 34), so the end of the window is soft. Saul was present (Acts 7:58)."
 
 [[events]]
 id = "philip-in-samaria"

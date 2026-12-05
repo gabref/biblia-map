@@ -255,7 +255,7 @@ people = ["abraham", "isaac"]
 refs = ["Gen 22:1-19"]
 confidence = "low"
 sources = ["Gen 22:1-19", "Heb 11:17-19", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }]
-notes = "No year is stated: it-1 “Isaac” gives none (it mentions Isaac as 25 from Jewish tradition via Josephus, which is not used). The window runs from Isaac’s weaning (1913 BCE, Gen 21:8, dated in it-1 “Isaac”) to Sarah’s death (1881 BCE, Gen 23:1), as the account stands between them in Genesis. Place: the “land of Moriah” (Gen 22:2); no place entry for it, so a region is used. Abraham went back to Beer-sheba (Gen 22:19)."
+notes = "No year is stated: it-1 “Isaac” gives none (it mentions Isaac as 25 from Jewish tradition via Josephus, which is not used). The window runs from Isaac’s weaning (1913 BCE, Gen 21:8, dated in it-1 “Isaac”) to Sarah’s death (1881 BCE: see the event death-of-sarah, counted from it-1 “Abraham”; Gen 23:1 gives only her age, 127), as the account stands between them in Genesis. Place: the “land of Moriah” (Gen 22:2); no place entry for it, so a region is used. Abraham went back to Beer-sheba (Gen 22:19)."
 
 [[events]]
 id = "death-of-sarah"

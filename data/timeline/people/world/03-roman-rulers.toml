@@ -208,7 +208,7 @@ of = "roman-empire"
 label = { en = "Roman emperor", it = "Imperatore romano" }
 confidence = "high"
 sources = ["Luke 3:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }, { cite = "it-2 “Tiberius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004398" }, { cite = "Livius.org, “Tiberius”", url = "https://www.livius.org/articles/person/tiberius/" }]
-notes = "Insight “Tiberius”: Augustus died in August 14 CE and the Senate named Tiberius emperor on 15 September; he died in March 37 CE. Insight “Caesar” chart: 14-37 CE. Livius.org: acceded 19 August 14 CE, died 16 March 37 CE. JW and secular years agree, so no alternative. Luke 3:1 names his 15th year (29 CE by Insight’s count)."
+notes = "Insight “Tiberius”: Augustus died in August 14 CE and the Senate named Tiberius emperor on 15 September; he died in March 37 CE. Insight “Caesar” chart: 14-37 CE. Livius.org: acceded 19 August 14 CE, died 16 March 37 CE. JW and secular years agree, so no alternative. Luke 3:1 names his 15th year: 28-29 CE by Insight’s two counts (August 28 to August 29 CE from Augustus’ death, or September 28 to September 29 CE from the Senate’s naming)."
 
 [[people]]
 id = "claudius"

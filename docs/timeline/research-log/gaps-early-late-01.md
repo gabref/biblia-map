@@ -7,7 +7,7 @@ herod-the-great, herod-antipas, herod-agrippa-i, agrippa-ii, pontius-pilate, fel
 
 ## Changed in the moved entries
 - augustus: reign split in two periods, 31-27 BCE (no `of`) and 27 BCE - 14 CE (`of = "roman-empire"`, the group starts 27 BCE). Both high: it-1 "Caesar" (31 BCE rule, 27 BCE title) and Livius.org "Augustus" (2 Sep 31 BCE sole ruler; title 16 Jan 27 BCE; death 19 Aug 14 CE). The old note that the model has no form was replaced.
-- tiberius 14-37 CE and claudius 41-54 CE: medium to high; sources added: it-2 "Tiberius" (accession Sept 14, death March 37), it-1 "Claudius" (41, 54), Livius.org (19 Aug 14 - 16 Mar 37; 25 Jan 41 - 13 Oct 54). The dates did not change.
+- tiberius 14-37 CE and claudius 41-54 CE: medium to high; sources added: it-2 "Tiberius" (accession 15 September 14 CE, death March 37), it-1 "Claudius" (41, 54), Livius.org (19 Aug 14 - 16 Mar 37; 25 Jan 41 - 13 Oct 54). The dates did not change.
 - herod-the-great, `died` alternative 4 BCE (secular): now cites Livius.org "Herod the Great" (opened; says 4 BCE, names Josephus, no eclipse) and the why-note from it-1 "Herod": the total eclipse of 8 Jan 1 BCE rather than the partial one of 4 BCE; Josephus' 37 and 34 years counted by accession-year reckoning; his age; fit with Jesus born in autumn 2 BCE.
 
 ## Secular reigns
@@ -54,3 +54,14 @@ Places for ark-among-philistines (Ashdod, Beth-shemesh, Kiriath-jearim) and bind
 
 ## Where I stopped
 All three steps done; nothing left in them except the items above.
+
+## Review 2026-12-05
+
+Independent review (read-only, sources re-opened): approved, four minor corrections, applied by the project manager.
+
+- `binding-of-isaac` notes: 1881 BCE for Sarah's death is not in Gen 23:1 (the verse gives her age, 127) nor in it-1 “Isaac”; the note now points to the event `death-of-sarah`.
+- `tiberius` notes: it-2 “Tiberius” gives two counts of the 15th year (August 28 to August 29 CE from Augustus' death; September 28 to September 29 CE from the Senate's naming); the note now says 28–29 CE.
+- `stephen`, `stephen-stoned`: the window end 34 CE rests on a conversion year that is itself "about 34"; said in the notes. Still `low`.
+- This log said "Sept 14" for Tiberius' accession: it is 15 September 14 CE, as the data says.
+
+Verified right by the reviewer: the move of the 11 rulers (parsed files compared, nothing lost or duplicated), the emperors' years against *Insight* and Livius.org, every reason in the Herod note against it-1 “Herod”, the Jericho note, the four new people and five new events with their verses, the Italian names.

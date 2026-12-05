@@ -20,7 +20,7 @@ File: `data/timeline/people/04-divided-kingdom-b51.toml`. Names, Italian names a
 - Beriah and Shema (8:13) are listed in "the sons of Elpaal were Eber, Misham, Shemed ... Beriah, and Shema": parents `elpaal`. Ahio to Joha (8:14-16): "the sons of Beriah".
 - Gera is a son of Bela (8:5) and is also named in 8:7 after "the sons of Ehud"; given as Bela's son, 8:7 in the note. Ahijah (8:7) is given as a son of Ehud.
 - Shaharaim (8:8-11): children by Hodesh (8:9-10) and by Hushim (8:11) have both parents; Baara has none. Hushim and Baara are wives (8:8), Hodesh "his wife" (8:9).
-- Shaharaim, Jether, Ulla, Elpaal's father line, Shimei and Jeroham have no parent stated.
+- Shaharaim, Jether, Ulla, Shimei and Jeroham have no parent stated in these verses.
 
 ## Possible same-person pairs (flagged, not merged)
 
@@ -30,7 +30,7 @@ File: `data/timeline/people/04-divided-kingdom-b51.toml`. Names, Italian names a
 - Naaman of 8:4 and 8:7, and `naaman-son-of-benjamin`.
 - Shephuphan (8:5) and the Shephupham of Num 26:39.
 - Hushim wife of Shaharaim (8:8) and Hushim (1 Chr 7:12).
-- Eber (8:12, 8:22) and Heber (8:17); the two Zebadiahs, Jobabs, Elihs, Eliels and Zichris of 8:15-27 are different men (different fathers).
+- Eber (8:12, 8:22) and Heber (8:17); the two Zebadiahs, Eliels and Zichris of 8:15-27 are kept as different men (different fathers).
 
 ## To add outside this file
 

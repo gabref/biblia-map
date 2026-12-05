@@ -316,12 +316,12 @@ notes = "Ex 6:24: son of Korah."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
+when = { between = ["1512 BCE", "1400 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Ex 6:24"]
-notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1512 BCE: korah-son-of-izhar, a parent, is dated by its first period (from 1512 BCE–1474 BCE). Not a date stated by any source."
 
 [[people]]
 id = "assir-son-of-korah"
@@ -336,12 +336,12 @@ notes = "Ex 6:24: son of Korah. The checklist also cites 1 Chr 6:22; that chain 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
+when = { between = ["1512 BCE", "1400 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Ex 6:24"]
-notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1512 BCE: korah-son-of-izhar, a parent, is dated by its first period (from 1512 BCE–1474 BCE). Not a date stated by any source."
 
 [[people]]
 id = "elkanah-son-of-korah"
@@ -356,12 +356,12 @@ notes = "Ex 6:24: son of Korah. Not the Elkanah of 1 Chr 6 or of Samuel's family
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
+when = { between = ["1512 BCE", "1400 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Ex 6:24"]
-notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1512 BCE: korah-son-of-izhar, a parent, is dated by its first period (from 1512 BCE–1474 BCE). Not a date stated by any source."
 
 [[people]]
 id = "putiel"

@@ -18,12 +18,12 @@ notes = "1 Chr 9:19: Shallum son of Kore son of Ebiasaph son of Korah. 1 Chr 26:
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1090 BCE", "1045 BCE"] }
+when = { between = ["1135 BCE", "1045 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:19", "1 Chr 26:1"]
-notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shallum-son-of-kore"
@@ -798,12 +798,12 @@ notes = "1 Chr 24:6: Shemaiah the son of Nethanel, the secretary of the Levites.
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1090 BCE", "1045 BCE"] }
+when = { between = ["1135 BCE", "1045 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 24:6"]
-notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-son-of-nethanel"

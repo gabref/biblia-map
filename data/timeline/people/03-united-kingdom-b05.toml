@@ -775,12 +775,13 @@ notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5)
 [[people]]
 id = "saph"
 name = { en = "Saph", it = "Saf" }
+aliases = ["Sippai", "Sippài"]
 sex = "male"
-refs = ["2 Sam 21:18"]
+refs = ["2 Sam 21:18", "1 Chr 20:4"]
 importance = "minor"
 confidence = "high"
-sources = ["2 Sam 21:18"]
-notes = "A descendant of the Rephaim struck down by Sibbecai the Hushathite at Gob (2 Sam 21:18)."
+sources = ["2 Sam 21:18", "1 Chr 20:4"]
+notes = "A descendant of the Rephaim struck down by Sibbecai the Hushathite at Gob (2 Sam 21:18). 1 Chr 20:4 says Sibbecai the Hushathite struck down Sippai, a descendant of the Rephaim, at the war at Gezer: the same man (Sippai is the Chronicles spelling of Saph; it-1 “Giant” lists him as Saph, 2 Sam 21:18)."
 
 [[people.periods]]
 region = "judah"

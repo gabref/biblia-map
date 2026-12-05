@@ -82,3 +82,19 @@ None.
 ## Needs outside this file
 
 Fathers not in the data at the time of this batch, so family links to add later: `jeduthun` (shimei-son-of-jeduthun, zeri), `meshelemiah` (jathniel, jediael-son-of-meshelemiah, zebadiah-son-of-meshelemiah, elam-son-of-meshelemiah, elieho-enai-son-of-meshelemiah, jehohanan-son-of-meshelemiah), `obed-edom` (jehozabad, joah, nethanel, sacar, shemaiah, ammiel, peullethai; and shemaiah's own father), `hosah` (shimri, hilkiah, tebaliah, zechariah-son-of-hosah). Obed-edom and Hosah are `datable` rows in other batches; Jeduthun and Meshelemiah are `genealogy` rows in the triage, so the project manager may want to add them.
+
+## Review 2026-12-05
+
+Applied from the review of batches b07-b10:
+
+- Windows: all 50 entries except `jerijah` changed from `1070-1037 BCE` to `1038-1037 BCE` (low). Basis: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king; 1 Chr 26:31 dates one search in these arrangements to the 40th year of David (1038 BCE, entry `jerijah`); Solomon was made king in 1037 BCE (entry `adonijah-bid-solomon-anointed`); 1 Chr 25-26 give no separate year. Notes and sources updated; the "Method" line above (whole reign) is superseded.
+- Ids renamed (a plain id that says no more than the verse):
+  - `joram-son-of-eliezer` -> `joram-of-eliezers-line`
+  - `zichri-son-of-rehabiah` -> `zichri-of-eliezers-line`
+  - `jeshaiah-son-of-rehabiah` -> `jeshaiah-of-eliezers-line`
+  - `elihu-son-of-shemaiah` -> `elihu-of-obed-edoms-house`
+  - `azarel-son-of-heman` -> `azarel-lot-holder`
+  - `shimri-merarite-gatekeeper-made` -> `shimri-son-of-hosah`
+- `parents = ["hosah"]` added to `shimri-son-of-hosah`, `hilkiah-son-of-hosah`, `tebaliah`, `zechariah-son-of-hosah` (1 Chr 26:10-11; `hosah` now exists in b09). Notes updated.
+- `izri`, `jesharelah`, `azarel-lot-holder`: kept as separate entries (the verses do not equate the names); each note now says "kept apart pending the owner" with the lot count (4 + 6 + 14 = 24, 1 Chr 25:9-31) as the reason for the probable match with `zeri`, `asharelah`, `uzziel-son-of-heman`.
+- Not changed: Levite sons of Obed-edom keep no link to `obed-edom` (the Gittite of b05); `jeduthun` is still not in the data.

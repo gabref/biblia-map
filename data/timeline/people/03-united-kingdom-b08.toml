@@ -9,6 +9,7 @@ confidence = "medium"
 id = "joha-son-of-shimri"
 name = { en = "Joha", it = "Ioha" }
 sex = "male"
+relations = [{ person = "jediael-son-of-shimri", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 11:45"]
 tags = ["tizite"]
 importance = "minor"
@@ -106,7 +107,7 @@ sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
 notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
 
 [[people]]
-id = "eliel-another-davids-warriors"
+id = "eliel-another-warrior"
 name = { en = "Eliel", it = "Eliel" }
 sex = "male"
 refs = ["1 Chr 11:47"]
@@ -640,12 +641,12 @@ notes = "The head of the Gadite warriors (1 Chr 12:9). The verses say nothing mo
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "obadiah-gadite-warrior-joined"
@@ -660,12 +661,12 @@ notes = "Second in rank among the Gadites (1 Chr 12:9). The verses say nothing m
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "eliab-gadite-warrior-joined"
@@ -680,12 +681,12 @@ notes = "Third in rank among the Gadites (1 Chr 12:9). The verses say nothing mo
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "mishmannah"
@@ -700,12 +701,12 @@ notes = "Fourth in rank among the Gadites (1 Chr 12:10). The verses say nothing 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "jeremiah-gadite-warrior-joined"
@@ -720,12 +721,12 @@ notes = "Fifth in rank among the Gadites (1 Chr 12:10); the tenth is another Jer
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "attai-gadite-warrior-joined"
@@ -740,12 +741,12 @@ notes = "Sixth in rank among the Gadites (1 Chr 12:11). The verses say nothing m
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "eliel-gadite-warrior-joined"
@@ -760,12 +761,12 @@ notes = "Seventh in rank among the Gadites (1 Chr 12:11). The verses say nothing
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "johanan-gadite-warrior-joined"
@@ -780,12 +781,12 @@ notes = "Eighth in rank among the Gadites (1 Chr 12:12). The verses say nothing 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "elzabad-gadite-warrior-joined"
@@ -800,12 +801,12 @@ notes = "Ninth in rank among the Gadites (1 Chr 12:12). The verses say nothing m
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "jeremiah-another-gadite-warrior"
@@ -820,12 +821,12 @@ notes = "Tenth in rank among the Gadites (1 Chr 12:13); the fifth is another Jer
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "machbannai"
@@ -840,12 +841,12 @@ notes = "Eleventh and last in rank among the Gadites (1 Chr 12:13). The verses s
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "lived"
 label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
 confidence = "low"
-sources = ["1 Chr 12:8-15"]
-notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+sources = ["1 Chr 12:8-15", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "amasai-chief-thirty-joined"
@@ -859,12 +860,12 @@ notes = "Head of the thirty; the spirit came upon him and he pledged to David th
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1080 BCE" }
 role = "served"
 label = { en = "Head of the thirty; pledged support to David", it = "Capo dei trenta; assicurò a Davide il suo sostegno" }
 confidence = "low"
-sources = ["1 Chr 12:16-18"]
-notes = "Window: 1 Chr 12:16 has men of Benjamin and Judah come to David at his stronghold, so while he was a fugitive from Saul. No year is given and the stronghold is not named; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real time."
+sources = ["1 Chr 12:16-18", "1 Sam 22:4-5", "1 Sam 24:22", "1 Sam 27:7"]
+notes = "Window: 1 Chr 12:16 has men of Benjamin and Judah come to David at his stronghold, so while he was a fugitive from Saul. No year is given and the stronghold is not named; the start is left open and the window ends in 1080 BCE, before the Ziklag stay: 1 Sam 22:4-5, 23:14 and 24:22 tell of David in the stronghold and the wilderness, before 1 Sam 27:1-7, where a year and four months in Philistine country end with Saul’s death in 1078 BCE (entry saul), so from 1080 BCE counting inclusively. No year is given for the arrival itself."
 
 [[people]]
 id = "adnah-manassite-chief-joined"
@@ -879,12 +880,12 @@ notes = "Head of a thousand of Manasseh (1 Chr 12:20); not the Adnah of 2 Chr 17
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1080 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
 confidence = "low"
 sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
 
 [[people]]
 id = "elihu-manassite-chief-joined"
@@ -899,12 +900,12 @@ notes = "Head of a thousand of Manasseh (1 Chr 12:20). The verses say nothing mo
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1080 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
 confidence = "low"
 sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
 
 [[people]]
 id = "jediael-manassite-chief-joined"
@@ -919,9 +920,9 @@ notes = "Head of a thousand of Manasseh (1 Chr 12:20); another Jediael, son of S
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1080 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
 confidence = "low"
 sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."

@@ -600,10 +600,10 @@ id = "araunah"
 name = { en = "Araunah", it = "Arauna" }
 aliases = ["Ornan"]
 sex = "male"
-refs = ["2 Sam 24:16-25", "1 Chr 21:15"]
+refs = ["2 Sam 24:16-25", "1 Chr 21:15", "1 Chr 21:18-28", "2 Chr 3:1"]
 importance = "minor"
-sources = ["2 Sam 24:16-25", "1 Chr 21:15"]
-notes = "A Jebusite who owned the threshing floor near Jerusalem where the pestilence stopped; he offered it to David, who bought it for 50 silver shekels and built an altar (2 Sam 24:16-25). 1 Chr 21:15 calls him Ornan."
+sources = ["2 Sam 24:16-25", "1 Chr 21:15", "1 Chr 21:18-28", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
+notes = "A Jebusite who owned the threshing floor near Jerusalem where the pestilence stopped; he offered it to David, who bought it for 50 silver shekels and built an altar (2 Sam 24:16-25). 1 Chr 21:15 calls him Ornan, and 1 Chr 21:18-28 and 2 Chr 3:1 name the same threshing floor, which became the site of the temple. it-2 “Ornan” (opened) says he is also called Araunah."
 confidence = "high"
 
 [[people.periods]]

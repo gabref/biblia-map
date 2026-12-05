@@ -19,12 +19,12 @@ notes = "One of the men of Manasseh who deserted to David when he went to Ziklag
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
-sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
-notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
 
 [[people]]
 id = "michael-manassite-chief-joined"
@@ -40,12 +40,12 @@ notes = "One of the men of Manasseh who deserted to David when he went to Ziklag
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
-sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
-notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
 
 [[people]]
 id = "zillethai-manassite-chief-joined"
@@ -61,12 +61,12 @@ notes = "One of the men of Manasseh who deserted to David when he went to Ziklag
 
 [[people.periods]]
 place = "ziklag"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = "1078 BCE"
 role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
-sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
-notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
 
 [[people]]
 id = "beeliada"
@@ -793,27 +793,6 @@ sources = ["1 Chr 19:1", "1 Chr 19:16", { cite = "it-2 “Shophach”", url = "h
 notes = "Window: the war with Ammon and the Syrians (1 Chr 19:1-19) is told in David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses and it-2 “Shophach” give no year."
 
 [[people]]
-id = "sippai"
-name = { en = "Sippai (descendant of the Rephaim)", it = "Sippai (discendente dei refaim)" }
-sex = "male"
-region = "canaan"
-refs = ["1 Chr 20:4"]
-tags = ["rephaim"]
-importance = "minor"
-confidence = "high"
-sources = ["1 Chr 20:4", { cite = "it-1 “Giant”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001675" }]
-notes = "A descendant of the Rephaim struck down by Sibbecai the Hushathite at Gezer in a war with the Philistines (1 Chr 20:4). it-1 “Giant” lists him (Saph, 2 Sam 21:18) among the unusually large men of the Rephaim."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1070 BCE", "1037 BCE"] }
-role = "lived"
-label = { en = "Killed at Gezer in the war with the Philistines", it = "Ucciso a Ghezer nella guerra con i filistei" }
-confidence = "low"
-sources = ["1 Chr 20:1-4", { cite = "it-1 “Giant”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001675" }]
-notes = "Window: 1 Chr 20:4 follows the siege of Rabbah (20:1-3) in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year."
-
-[[people]]
 id = "lahmi"
 name = { en = "Lahmi (brother of Goliath)", it = "Lami (fratello di Golia)" }
 sex = "male"
@@ -835,28 +814,6 @@ sources = ["1 Chr 20:1-5", { cite = "it-2 “Lahmi”", url = "https://wol.jw.or
 notes = "Window: 1 Chr 20:5 is part of the same Philistine wars after the siege of Rabbah in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year."
 
 [[people]]
-id = "ornan"
-name = { en = "Ornan (the Jebusite)", it = "Ornan (il gebuseo)" }
-aliases = ["Araunah"]
-sex = "male"
-region = "judah"
-refs = ["1 Chr 21:15", "1 Chr 21:18-28"]
-tags = ["jebusite"]
-importance = "minor"
-confidence = "high"
-sources = ["1 Chr 21:15", "1 Chr 21:18-21", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
-notes = "A Jebusite whose threshing floor in Jerusalem David bought for an altar after the plague; the place became the site of the temple (1 Chr 21:15-28; 2 Chr 3:1). it-2 “Ornan” says he is also called Araunah."
-
-[[people.periods]]
-place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
-role = "lived"
-label = { en = "Owner of the threshing floor on the temple site", it = "Proprietario dell’aia sul sito del tempio" }
-confidence = "low"
-sources = ["1 Chr 21:15", "1 Chr 21:18-21", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
-notes = "Window: the scene is in Jerusalem in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). No source opened dates the census and plague that led to it."
-
-[[people]]
 id = "asharelah"
 name = { en = "Asharelah (son of Asaph)", it = "Asarela (figlio di Asaf)" }
 sex = "male"
@@ -871,12 +828,12 @@ notes = "Levite, a son of Asaph, among those David and the chiefs of the service
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:2", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "joseph-son-of-asaph"
@@ -893,12 +850,12 @@ notes = "Levite, a son of Asaph, among those David and the chiefs of the service
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:2", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "nethaniah-son-of-asaph"
@@ -915,12 +872,12 @@ notes = "Levite, a son of Asaph, among those David and the chiefs of the service
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:2", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "zaccur-son-of-asaph"
@@ -937,12 +894,12 @@ notes = "Levite, a son of Asaph, among those David and the chiefs of the service
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:2", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "gedaliah-son-of-jeduthun"
@@ -958,12 +915,12 @@ notes = "Levite, a son of Jeduthun, among those David and the chiefs of the serv
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:3"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:3", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "hashabiah-son-of-jeduthun"
@@ -979,12 +936,12 @@ notes = "Levite, a son of Jeduthun, among those David and the chiefs of the serv
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:3"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:3", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "jeshaiah-son-of-jeduthun"
@@ -1000,12 +957,12 @@ notes = "Levite, a son of Jeduthun, among those David and the chiefs of the serv
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:3"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:3", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
 id = "mattithiah-son-of-jeduthun"
@@ -1021,9 +978,9 @@ notes = "Levite, a son of Jeduthun, among those David and the chiefs of the serv
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
+when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Levite appointed to serve by prophesying with instruments", it = "Levita incaricato di servire profetizzando con strumenti musicali" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:3"]
-notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year for this scene. 1 Chr 23:1 shows the organisation of the Levites coming when David was old, so the scene may be late in the reign; no source opened gives a year."
+sources = ["1 Chr 25:1", "1 Chr 25:3", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."

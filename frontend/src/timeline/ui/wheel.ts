@@ -30,7 +30,7 @@ export function useTimeChartWheel(ref: RefObject<HTMLElement | null>, onZoom: (f
 }
 
 /** Report incremental movement after crossing the threshold, including the first three pixels. */
-export function bindDrag(el: HTMLElement, move: (dx: number, dy: number) => void, end: () => void): () => void {
+export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMove: boolean) => void, end: () => void): () => void {
    let start: { x: number; y: number; id: number } | null = null;
    let moving = false;
    function down(e: PointerEvent) {
@@ -42,9 +42,10 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number) => void
       if (!start || e.pointerId !== start.id) return;
       const dx = e.clientX - start.x, dy = e.clientY - start.y;
       if (!moving && Math.hypot(dx, dy) < 3) return;
+      const firstMove = !moving;
       moving = true;
       start.x = e.clientX; start.y = e.clientY;
-      move(dx, dy);
+      move(dx, dy, firstMove);
    }
    function up(e: PointerEvent) {
       if (start?.id !== e.pointerId) return;
@@ -62,11 +63,11 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number) => void
       window.removeEventListener('pointercancel', up);
    };
 }
-export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; onPan(dxFraction: number): void }) {
+export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; onPan(dxFraction: number, firstMove: boolean): void }) {
    const until = useRef(0);
    const pan = useEffectEvent(options.onPan);
    useElementBinding(ref, options.enabled, el => bindDrag(el,
-      dx => pan(dx / (el.getBoundingClientRect().width || 1)),
+      (dx, _dy, firstMove) => pan(dx / (el.getBoundingClientRect().width || 1), firstMove),
       () => { until.current = Date.now() + 250; },
    ));
    return { dragged: () => Date.now() < until.current };

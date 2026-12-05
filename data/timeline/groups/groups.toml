@@ -112,3 +112,68 @@ refs = ["Luke 2:1", "Luke 3:1", "Acts 25:11"]
 confidence = "medium"
 sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
 notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End left open (Rome fell in 476 CE per the same article; far beyond the Bible's time)."
+
+# ---- Neighbouring nations of the time of the kings (batch gaps-kingdom-01) ----
+# No dates: no source opened dates the beginning or end of these kingdoms, so they have none. They are
+# attached to people and events so that the page can group them.
+
+[[groups]]
+id = "kingdom-of-tyre"
+name = { en = "Kingdom of Tyre", it = "Regno di Tiro" }
+aliases = ["Phoenicia"]
+kind = "kingdom"
+region = "phoenicia"
+place = "tyre"
+refs = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14"]
+confidence = "medium"
+sources = ["1 Ki 5:1"]
+notes = "The verses show a king of Tyre allied with David and Solomon. Sidon, from where Jezebel came (1 Ki 16:31), is not part of this group."
+
+[[groups]]
+id = "kingdom-of-aram-damascus"
+name = { en = "Syria of Damascus (Aram)", it = "Siria di Damasco (Aram)" }
+kind = "kingdom"
+region = "aram"
+place = "damascus"
+refs = ["1 Ki 15:18", "1 Ki 20:1", "2 Ki 13:3", "2 Ki 16:9"]
+confidence = "medium"
+sources = ["1 Ki 15:18", "2 Ki 16:9"]
+notes = "The kingdom whose kings Ben-hadad, Hazael and Rezin the verses name, with Damascus as capital; it ends when Tiglath-pileser took Damascus (2 Ki 16:9), but no year is stored."
+
+[[groups]]
+id = "kingdom-of-moab"
+name = { en = "Kingdom of Moab", it = "Regno di Moab" }
+kind = "kingdom"
+region = "transjordan"
+refs = ["2 Sam 8:2", "2 Ki 3:4-27"]
+confidence = "medium"
+sources = ["2 Sam 8:2", "2 Ki 3:4"]
+notes = "Moab paid tribute to David and later to Ahab, and rebelled under Mesha."
+
+[[groups]]
+id = "kingdom-of-edom"
+name = { en = "Kingdom of Edom", it = "Regno di Edom" }
+kind = "kingdom"
+refs = ["2 Sam 8:13-14", "2 Ki 8:20-22", "2 Ki 16:6"]
+confidence = "medium"
+sources = ["2 Sam 8:14", "2 Ki 8:20"]
+notes = "Garrisoned by David, it revolted against Judah in Jehoram’s day and set up its own king (2 Ki 8:20). No region is set: no region of the data covers Edom."
+
+[[groups]]
+id = "kingdom-of-ammon"
+name = { en = "Kingdom of Ammon", it = "Regno di Ammon" }
+kind = "kingdom"
+region = "transjordan"
+refs = ["2 Sam 10:1-2", "2 Sam 12:26-31"]
+confidence = "medium"
+sources = ["2 Sam 10:1"]
+notes = "A kingdom with its own king (Hanun) in David’s time."
+
+[[groups]]
+id = "philistines"
+name = { en = "Philistines", it = "Filistei" }
+kind = "nation"
+refs = ["1 Sam 31:1-2", "2 Sam 5:17-25", "2 Sam 8:1"]
+confidence = "medium"
+sources = ["2 Sam 8:1"]
+notes = "The enemy of Saul and David on the coastal plain. No region is set because no region of the data covers Philistia."

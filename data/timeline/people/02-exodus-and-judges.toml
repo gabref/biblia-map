@@ -44,6 +44,7 @@ id = "joshua"
 name = { en = "Joshua", it = "Giosuè" }
 aliases = ["Hoshea", "Osea"]
 sex = "male"
+parents = ["nun"]
 relations = [{ person = "moses", kind = "successor", label = { en = "successor of Moses", it = "successore di Mosè" } }]
 born = { year = "c. 1560 BCE", confidence = "unverified", notes = "An old value with no source. The verses bound it only loosely: Josh 24:29 gives 110 years, and he was alive at the land division (c. 1467 BCE, Josh 14), so he died after 1467 at 110, born no earlier than about 1577." }
 died = { year = "after 1467 BCE", confidence = "low", sources = ["Josh 14:6-15", "Josh 24:29"], notes = "Derived: Josh 14 has him alive at the land division (c. 1467 BCE); Josh 24:29 gives only his age, 110. No source states the year." }

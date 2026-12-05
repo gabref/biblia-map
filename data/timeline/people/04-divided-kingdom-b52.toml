@@ -139,3 +139,143 @@ importance = "minor"
 sources = ["1 Chr 8:32", "1 Chr 9:38"]
 notes = "1 Chr 8:32 calls him Shimeah and 1 Chr 9:38 Shimeam (Italian Simeam); Mikloth became his father. 1 Chr 8:32 adds that they all lived near their brothers in Jerusalem."
 
+[[people]]
+id = "abinadab-son-of-saul"
+name = { en = "Abinadab (son of Saul)", it = "Abinadab" }
+sex = "male"
+parents = ["saul"]
+refs = ["1 Chr 8:33", "1 Chr 9:39"]
+importance = "minor"
+sources = ["1 Chr 8:33", "1 Chr 9:39"]
+notes = "1 Chr 8:33 and 9:39: one of the sons of Saul, with Jonathan, Malchi-shua and Eshbaal. 1 Sam 31:2 tells that the Philistines killed him with Jonathan and Malchi-shua at Gilboa."
+
+[[people]]
+id = "pithon"
+name = { en = "Pithon", it = "Piton" }
+sex = "male"
+parents = ["mica-son-of-merib-baal"]
+refs = ["1 Chr 8:35", "1 Chr 9:41"]
+importance = "minor"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
+
+[[people]]
+id = "melech-son-of-micah"
+name = { en = "Melech (son of Micah)", it = "Melec" }
+sex = "male"
+parents = ["mica-son-of-merib-baal"]
+refs = ["1 Chr 8:35", "1 Chr 9:41"]
+importance = "minor"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
+
+[[people]]
+id = "tarea"
+name = { en = "Tarea (Tahrea)", it = "Tarea" }
+sex = "male"
+parents = ["mica-son-of-merib-baal"]
+refs = ["1 Chr 8:35", "1 Chr 9:41"]
+importance = "minor"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "1 Chr 8:35 spells the name Tarea and 1 Chr 9:41 Tahrea; a son of Micah, the son of Merib-baal."
+
+[[people]]
+id = "ahaz-son-of-micah"
+name = { en = "Ahaz (son of Micah)", it = "Acaz" }
+sex = "male"
+parents = ["mica-son-of-merib-baal"]
+refs = ["1 Chr 8:35", "1 Chr 9:41"]
+importance = "minor"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal, and father of Jehoaddah. Not the king Ahaz of Judah."
+
+[[people]]
+id = "jehoaddah-son-of-ahaz"
+name = { en = "Jehoaddah (Jarah, son of Ahaz)", it = "Ieoadda" }
+sex = "male"
+parents = ["ahaz-son-of-micah"]
+refs = ["1 Chr 8:36", "1 Chr 9:42"]
+importance = "minor"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "1 Chr 8:36 calls him Jehoaddah and 1 Chr 9:42 Jarah (Italian Iara); the two lists put him in the same place, so he is taken as one man with two spellings. Father of Alemeth, Azmaveth and Zimri."
+
+[[people]]
+id = "alemeth-son-of-jehoaddah"
+name = { en = "Alemeth (son of Jehoaddah)", it = "Alemet" }
+sex = "male"
+parents = ["jehoaddah-son-of-ahaz"]
+refs = ["1 Chr 8:36", "1 Chr 9:42"]
+importance = "minor"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
+
+[[people]]
+id = "azmaveth-son-of-jehoaddah"
+name = { en = "Azmaveth (son of Jehoaddah)", it = "Azmavet" }
+sex = "male"
+parents = ["jehoaddah-son-of-ahaz"]
+refs = ["1 Chr 8:36", "1 Chr 9:42"]
+importance = "minor"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
+
+[[people]]
+id = "zimri-son-of-jehoaddah"
+name = { en = "Zimri (son of Jehoaddah)", it = "Zimri" }
+sex = "male"
+parents = ["jehoaddah-son-of-ahaz"]
+refs = ["1 Chr 8:36", "1 Chr 9:42"]
+importance = "minor"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah) and father of Moza. Not king Zimri of Israel."
+
+[[people]]
+id = "moza-son-of-zimri"
+name = { en = "Moza (son of Zimri)", it = "Moza" }
+sex = "male"
+parents = ["zimri-son-of-jehoaddah"]
+refs = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
+importance = "minor"
+sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
+notes = "1 Chr 8:36-37 and 9:42-43: Zimri became father to Moza, and Moza to Binea. Not the Moza of 1 Chr 2:46."
+
+[[people]]
+id = "binea"
+name = { en = "Binea", it = "Binea" }
+sex = "male"
+parents = ["moza-son-of-zimri"]
+refs = ["1 Chr 8:37", "1 Chr 9:43"]
+importance = "minor"
+sources = ["1 Chr 8:37", "1 Chr 9:43"]
+notes = "1 Chr 8:37 and 9:43: a son of Moza."
+
+[[people]]
+id = "raphah-son-of-binea"
+name = { en = "Raphah (Rephaiah, son of Binea)", it = "Rafa" }
+sex = "male"
+parents = ["binea"]
+refs = ["1 Chr 8:37", "1 Chr 9:43"]
+importance = "minor"
+sources = ["1 Chr 8:37", "1 Chr 9:43"]
+notes = "1 Chr 8:37 calls him Raphah and 1 Chr 9:43 Rephaiah (Italian Refaia), in the same place of the line, so he is taken as one man with two spellings; he is Binea's son."
+
+[[people]]
+id = "eleasah-son-of-raphah"
+name = { en = "Eleasah (son of Raphah)", it = "Eleasa" }
+sex = "male"
+parents = ["raphah-son-of-binea"]
+refs = ["1 Chr 8:37", "1 Chr 9:43"]
+importance = "minor"
+sources = ["1 Chr 8:37", "1 Chr 9:43"]
+notes = "1 Chr 8:37 and 9:43: the son of Raphah (Rephaiah) and father of Azel. Not the Eleasah of 1 Chr 2:39."
+
+[[people]]
+id = "azel-son-of-eleasah"
+name = { en = "Azel (son of Eleasah)", it = "Azel" }
+sex = "male"
+parents = ["eleasah-son-of-raphah"]
+refs = ["1 Chr 8:37", "1 Chr 8:38", "1 Chr 9:43", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:37", "1 Chr 8:38", "1 Chr 9:43", "1 Chr 9:44"]
+notes = "1 Chr 8:37-38 and 9:43-44: the son of Eleasah, with six sons."
+

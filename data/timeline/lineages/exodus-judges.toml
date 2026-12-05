@@ -21,4 +21,4 @@ through = ["perez", "hezron-son-of-perez", "ram-son-of-hezron", "amminadab-fathe
 refs = ["Ruth 4:18-22", "Gen 38:29", "Gen 46:12"]
 confidence = "high"
 sources = ["Ruth 4:18-22", "Gen 46:12"]
-notes = "Ruth 4:18-22 lists Perez, Hezron, Ram, Amminadab, Nahshon, Salmon, Boaz, Obed, Jesse and David; Gen 38:29 and 46:12 make Perez the son of Judah. The line stops at Obed because Jesse’s entry (people/03-united-kingdom.toml) does not yet name his father; adding `parents = [\"obed-son-of-boaz\"]` there would let this line run to Jesse."
+notes = "Ruth 4:18-22 lists Perez, Hezron, Ram, Amminadab, Nahshon, Salmon, Boaz, Obed, Jesse and David; Gen 38:29 and 46:12 make Perez the son of Judah. Jesse’s entry (people/03-united-kingdom.toml) now names Obed as his father (Ruth 4:17, 22), so the line of Judah continues through Jesse to David; this lineage still ends at Obed."

@@ -39,6 +39,24 @@ World history that the Bible does not narrate (`scope = "world"`: empires, their
 wars) takes its dates from historical sources. Where a JW publication dates the same thing
 differently, the rule above applies.
 
+**A foreign ruler without JW reign years.** For many rulers the publications date the events
+the Bible tells (Sennacherib's campaign, 732 BCE) but give no years for the reign. Draw the
+secular reign, marked `chronology = "secular"`, with its historical source, and say in `notes`
+that it is the secular reign and which JW-dated events of the same ruler fall outside it. Never
+shift a secular reign to make it fit.
+
+**A king with no dates at all.** When no source, biblical, JW or secular, gives years for a
+reign, derive one that is coherent with the dated entries around it (the synchronisms in the
+verses, the order of the text, the events that name the king). It is `low`, the arithmetic is in
+`notes`, and the note begins with "Derived reign:" so that nobody takes it for a stated one.
+
+**Why the dates differ.** Wherever a JW date and a secular date are both recorded, say why the
+publications hold their date: the reasons they give (the seventy years counted back from 537 BCE,
+the weight given to the Bible's own synchronisms over king lists, and so on), in your own words,
+with the publication and locator you opened, in the `notes` of the alternative. The large cases
+(607 against 587 BCE, 475 against 465 BCE, the Assyrian and Egyptian reigns, 632 against 612 BCE)
+also get a research article under `data/research/`.
+
 ## 3. Confidence
 
 | Level | When |
@@ -84,6 +102,13 @@ and Wikidata are accepted for coordinates only, as provisional values, cited as
 from them. When the site
 of an ancient place is debated, use the identification the JW publications prefer, with
 `confidence = "low"` and the alternative in `notes`.
+
+**A place without known coordinates** still goes on the map, at an approximate position: the
+site most often proposed, or a point worked out from what a publication says (near a known town,
+between two of them, so many kilometres from a third). Such a place is `confidence = "low"`, and
+its `notes` begin with "Approximate position:" followed by the basis and the source opened. The
+map draws it as uncertain. Never leave the reader to think an approximate point is the known
+site.
 
 A journey leg's `route` is a reconstruction, never a recorded fact: it is `low` by nature, and its
 `notes` say what it follows (a known road, a sea lane, a coast).

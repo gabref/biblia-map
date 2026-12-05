@@ -25,10 +25,10 @@ notes = "Called the Tishbite, an inhabitant of Gilead (1 Ki 17:1; Insight says T
 region = "samaria"
 when = "c. 940 BCE - c. 906 BCE"
 role = "prophesied"
-label = { en = "Prophet in the reigns of Ahab and Ahaziah of Israel", it = "Profeta sotto Acab e Acazia d’Israele" }
+label = { en = "Prophet from Ahab’s reign to Jehoram of Judah’s", it = "Profeta dal regno di Acab a quello di Ioram di Giuda" }
 confidence = "low"
 sources = [{ cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }, "2 Chr 21:12"]
-notes = "Outer window only. Insight: he began in Ahab's reign (Ahab from c. 940 in 04-divided-kingdom.toml), continued under Ahaziah, and his last mention as a prophet, the letter to Jehoram of Judah (2 Chr 21:12), is toward the end of that reign (913-906). The article gives no year for the drought, Ahab's death or the ascension."
+notes = "Outer window only. Insight: he began in Ahab's reign (Ahab from c. 940 in 04-divided-kingdom.toml) and continued under Ahaziah of Israel (c. 919 to c. 917; 2 Ki 1). 2 Ki 2 follows right after Jehoram of Israel's accession (2 Ki 1:17), but the taking up is not dated. The window runs to c. 906 only because 2 Chr 21:12 attaches a written message from Elijah to Jehoram of Judah (913-906), 'eventually' in that reign; the verses do not say whether it was written before or after the ascension. The article gives no year for the drought, Ahab's death or the ascension."
 
 [[people]]
 id = "elisha"
@@ -45,12 +45,12 @@ notes = "Son of Shaphat of Abel-meholah (1 Ki 19:16, 19), found plowing when Eli
 
 [[people.periods]]
 region = "samaria"
-when = "c. 917 BCE - c. 844 BCE"
+when = "c. 917 BCE - c. 851 BCE"
 role = "prophesied"
 label = { en = "Prophet, successor of Elijah", it = "Profeta, successore di Elia" }
 confidence = "medium"
 sources = [{ cite = "it-1 “Elisha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001316" }]
-notes = "Insight: his work as Elijah's successor began about 917 BCE or shortly after, six years as attendant and about 60 on his own, and he died in the reign of Jehoash of Israel. The end is the close of that reign (c. 844 in 04-divided-kingdom.toml), an upper bound, not a stated year."
+notes = "it-1 Elisha (opened): his work as Elijah's successor began about 917 BCE or shortly after; perhaps six years as Elijah's attendant, then about 60 years of ministry after Elijah; he died in the reign of Jehoash of Israel; the article gives no death year and does not say how the 60 was reckoned. Derived end: 917 - 6 = 911 (Elijah's departure), 911 - 60 = c. 851 BCE. That falls inside Jehoash's reign (c. 859 to c. 844 in 04-divided-kingdom.toml), as the article says. The earlier c. 844 was only the close of that reign, an upper bound, and is replaced."
 
 [[people]]
 id = "obadiah-steward-of-ahab"
@@ -68,9 +68,9 @@ place = "samaria-city"
 when = "c. 940 BCE - c. 920 BCE"
 role = "served"
 label = { en = "Over Ahab’s household", it = "Responsabile della casa di Acab" }
-confidence = "medium"
+confidence = "low"
 sources = ["1 Ki 18:3"]
-notes = "Derived: the verse places him in Ahab's reign, c. 940 to c. 920 in 04-divided-kingdom.toml."
+notes = "Derived: the verse places him in Ahab's reign, c. 940 to c. 920 in 04-divided-kingdom.toml. The window is the whole reign, hence low."
 
 [[people]]
 id = "ahijah-the-shilonite"
@@ -98,9 +98,9 @@ place = "shiloh"
 when = "997-976 BCE"
 role = "prophesied"
 label = { en = "Foretells the end of Jeroboam’s house", it = "Predice la fine della casa di Geroboamo" }
-confidence = "medium"
+confidence = "low"
 sources = ["1 Ki 14:1-6"]
-notes = "Derived: the visit of Jeroboam's wife is in his reign as king of Israel, 997 to 976 in 04-divided-kingdom.toml; the year is not given."
+notes = "Derived: the visit of Jeroboam's wife is in his reign as king of Israel, 997 to 976 in 04-divided-kingdom.toml; the year is not given. The window is the whole reign, hence low."
 
 [[people]]
 id = "shemaiah-prophet-rehoboams-day"
@@ -178,12 +178,12 @@ notes = "Hanani the seer rebuked Asa and was imprisoned (2 Chr 16:7-10). He is t
 
 [[people.periods]]
 place = "jerusalem"
-when = "942 BCE"
+when = "c. 962 BCE"
 role = "prophesied"
 label = { en = "Rebukes Asa for relying on Syria", it = "Rimprovera Asa per aver fatto affidamento sulla Siria" }
-confidence = "medium"
-sources = ["2 Chr 16:1", "2 Chr 16:7"]
-notes = "Derived: 2 Chr 16:1 gives the 36th year of Asa as the year Baasha built up Ramah, 'at that time' Hanani came (16:7); 977 - 35 = 942."
+confidence = "low"
+sources = ["2 Chr 16:1", "2 Chr 16:7", { cite = "it-1 “Asa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000397" }]
+notes = "Derived, and uncertain. 2 Chr 16:1 gives the 36th year of Asa as the year Baasha built up Ramah, and 'at that time' Hanani came (16:7). Counted on Asa's own years that is 977 - 35 = 942, which is impossible: Baasha reigned c. 975 to c. 953 in 04-divided-kingdom.toml. it-1 Asa (opened) says the 36th year is hard to reconcile with Baasha's reign (his rule ended about ten years before it) and offers two explanations without choosing: a copyist's slip (16th or 26th year proposed), or a count of the 36 years from the division of the kingdom (997 BCE), which Jewish commentators and Ussher hold. Drawn here on the second reading: 997 - 35 = 962, which is Asa's 16th year (977 - 15 = 962). The year the verse names cannot be placed on Asa's own count."
 
 [[people]]
 id = "jehu-son-of-hanani"
@@ -203,18 +203,18 @@ region = "samaria"
 when = "between 975 and 953 BCE"
 role = "prophesied"
 label = { en = "Message against Baasha", it = "Messaggio contro Baasa" }
-confidence = "medium"
+confidence = "low"
 sources = ["1 Ki 16:1-4"]
-notes = "Window = the reign of Baasha, c. 975 to c. 953 in 04-divided-kingdom.toml; the verse does not date the message further."
+notes = "Window = the reign of Baasha, c. 975 to c. 953 in 04-divided-kingdom.toml; the verse does not date the message further. Whole-reign window, hence low."
 
 [[people.periods]]
 place = "jerusalem"
 when = "between 936 and 912 BCE"
 role = "prophesied"
 label = { en = "Rebukes Jehoshaphat", it = "Rimprovera Giosafat" }
-confidence = "medium"
+confidence = "low"
 sources = ["2 Chr 19:2"]
-notes = "Window = the reign of Jehoshaphat of Judah, 936 to 912 in 04-divided-kingdom.toml."
+notes = "Window = the whole reign of Jehoshaphat of Judah, 936 to 912 in 04-divided-kingdom.toml; hence low."
 
 [[people]]
 id = "micaiah-son-of-imlah"
@@ -234,9 +234,9 @@ place = "samaria-city"
 when = "c. 920 BCE"
 role = "prophesied"
 label = { en = "Warns Ahab before Ramoth-gilead", it = "Avverte Acab prima di Ramot-Galaad" }
-confidence = "medium"
+confidence = "low"
 sources = ["1 Ki 22:34-37"]
-notes = "Derived: the message came before the battle in which Ahab died (1 Ki 22:35-37); Ahab's end is c. 920 in 04-divided-kingdom.toml."
+notes = "Derived: the message came before the battle in which Ahab died (1 Ki 22:35-37); Ahab's end is c. 920 in 04-divided-kingdom.toml, which is an upper bound for the message, not its year, hence low."
 
 [[people]]
 id = "jahaziel-son-of-zechariah"
@@ -255,9 +255,9 @@ place = "jerusalem"
 when = "between 936 and 912 BCE"
 role = "prophesied"
 label = { en = "Promises victory over the invaders", it = "Promette la vittoria sugli invasori" }
-confidence = "medium"
+confidence = "low"
 sources = ["2 Chr 20:14-15"]
-notes = "Window = the reign of Jehoshaphat, 936 to 912 in 04-divided-kingdom.toml; the year is not given."
+notes = "Window = the whole reign of Jehoshaphat, 936 to 912 in 04-divided-kingdom.toml; the year is not given, hence low."
 
 [[people]]
 id = "eliezer-son-of-dodavahu"
@@ -275,29 +275,29 @@ notes = "Of Mareshah; foretold the wreck of the ships Jehoshaphat built with Aha
 region = "judah"
 when = "between 919 and 917 BCE"
 role = "prophesied"
-confidence = "medium"
+confidence = "low"
 sources = ["2 Chr 20:35-37"]
-notes = "Derived: the alliance was with Ahaziah of Israel, whose reign is c. 919 to c. 917 in 04-divided-kingdom.toml."
+notes = "Derived: the alliance was with Ahaziah of Israel, whose reign is c. 919 to c. 917 in 04-divided-kingdom.toml. The window is the whole of that reign, hence low."
 
 [[people]]
 id = "zechariah-son-of-jehoiada"
 name = { en = "Zechariah (son of Jehoiada)", it = "Zaccaria (figlio di Ieoiada)" }
 sex = "male"
-roles = ["prophet"]
+roles = ["prophet", "priest"]
 region = "judah"
 refs = ["2 Chr 24:20-22"]
 tags = ["prophet", "martyr"]
 confidence = "high"
-sources = ["2 Chr 24:20", "2 Chr 24:21", "2 Chr 24:22"]
-notes = "Son of the priest Jehoiada; stoned at King Jehoash's order in the courtyard of Jehovah's house (2 Chr 24:20-22). Not the prophet Zechariah of 520 BCE (zechariah). Jehoiada has no entry here."
+sources = ["2 Chr 24:20", "2 Chr 24:21", "2 Chr 24:22", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "Son of the priest Jehoiada (2 Chr 24:20 names only the father as priest; the role `priest` rests on it-2 Zechariah, which calls him a prophet-priest, opened); stoned at King Jehoash's order in the courtyard of Jehovah's house (2 Chr 24:20-22). Not the prophet Zechariah of 520 BCE (zechariah). Jehoiada has no entry here."
 
 [[people.periods]]
 place = "jerusalem"
 when = "between 898 and 859 BCE"
 role = "prophesied"
-confidence = "medium"
+confidence = "low"
 sources = ["2 Chr 24:20-22"]
-notes = "Window = the reign of Jehoash of Judah, 898 to 859 in 04-divided-kingdom.toml; the verses place the message after Jehoiada's death, which they do not date."
+notes = "Window = the reign of Jehoash of Judah, 898 to 859 in 04-divided-kingdom.toml; the verses place the message after Jehoiada's death, which they do not date. Whole-reign window, hence low."
 
 [[people]]
 id = "oded-prophet-jehovah-samaria"
@@ -313,11 +313,11 @@ notes = "Met the army returning to Samaria with Judean captives (2 Chr 28:9). No
 
 [[people.periods]]
 place = "samaria-city"
-when = "between 762 and 746 BCE"
+when = "between 761 and 746 BCE"
 role = "prophesied"
-confidence = "medium"
+confidence = "low"
 sources = ["2 Chr 28:5-9"]
-notes = "Window = the reign of Ahaz of Judah, 762 to 746 in 04-divided-kingdom.toml; the verses give no year."
+notes = "Window = the whole reign of Ahaz of Judah, 761 to 746 in 04-divided-kingdom.toml; the verses give no year."
 
 [[people]]
 id = "urijah-son-of-shemaiah"
@@ -335,9 +335,9 @@ notes = "From Kiriath-jearim; prophesied like Jeremiah, fled to Egypt, was broug
 region = "judah"
 when = "between 628 and 618 BCE"
 role = "prophesied"
-confidence = "medium"
+confidence = "low"
 sources = ["Jer 26:20-21"]
-notes = "Window = the reign of Jehoiakim, 628 to 618 in 04-divided-kingdom.toml (Jer 26:21)."
+notes = "Window = the reign of Jehoiakim, 628 to 618 in 04-divided-kingdom.toml (Jer 26:21); the whole reign, hence low."
 
 [[people]]
 id = "huldah"
@@ -510,9 +510,9 @@ place = "jerusalem"
 when = "609-607 BCE"
 role = "served"
 label = { en = "Rescues Jeremiah from the cistern", it = "Salva Geremia dalla cisterna" }
-confidence = "medium"
+confidence = "low"
 sources = ["Jer 38:1-13", "Jer 39:15-18"]
-notes = "Derived: Jeremiah was in the Courtyard of the Guard during the siege (Jer 38:28; 39:15), which began in 609 and ended in 607 (events jerusalem-siege-begins and fall-of-jerusalem)."
+notes = "Derived: Jeremiah was in the Courtyard of the Guard during the siege (Jer 38:28; 39:15), which began in 609 and ended in 607 (events jerusalem-siege-begins and fall-of-jerusalem). The window is the whole siege, hence low."
 
 [[people]]
 id = "gedaliah-son-of-ahikam"
@@ -527,7 +527,7 @@ sources = ["Jer 40:5", "Jer 41:2", { cite = "it-1 “Gedaliah”", url = "https:
 notes = "Son of Ahikam son of Shaphan; appointed over the cities of Judah by the king of Babylon, killed at Mizpah by Ishmael (Jer 40:5; 41:2). Insight gives no year."
 
 [[people.periods]]
-place = "mizpah-of-gedaliah"
+place = "mizpah-in-benjamin"
 when = "607 BCE"
 role = "governed"
 label = { en = "Governor of the people left in Judah", it = "Governatore del popolo rimasto in Giuda" }
@@ -548,7 +548,7 @@ relations = [{ person = "gedaliah-son-of-ahikam", kind = "opponent" }]
 notes = "Of the royal line (Jer 41:1); with ten men he killed Gedaliah at Mizpah (Jer 41:2). Not Ishmael son of Abraham."
 
 [[people.periods]]
-place = "mizpah-of-gedaliah"
+place = "mizpah-in-benjamin"
 when = "607 BCE"
 role = "lived"
 label = { en = "Kills Gedaliah", it = "Uccide Ghedalia" }

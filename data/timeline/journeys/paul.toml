@@ -440,8 +440,9 @@ notes = "A south wind rose the next day and they reached Puteoli on the second d
 [[journeys.legs]]
 from = "puteoli"
 to = "rome"
+via = ["appii-forum", "three-taverns"]
 by = "land"
 refs = "Acts 28:14-16"
 people = ["paul", "luke"]
 sources = ["Acts 28:14-16"]
-notes = "Brothers met them at the Marketplace of Appius and Three Taverns (Acts 28:15); neither is a place in the data."
+notes = "Brothers from Rome came to meet them as far as the Marketplace of Appius and Three Taverns (Acts 28:15), both on the way to Rome."

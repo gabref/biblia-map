@@ -496,6 +496,15 @@ importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: the forefather of Imri, of the descendants of Perez. Not the Bani of 1 Chr 6:46 (a Levite)."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["650 BCE", "490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:4"]
+notes = "Estimated: 4 generations above uthai-son-of-ammihud (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "imri-son-of-bani"
 name = { en = "Imri (son of Bani)", it = "Imri" }
@@ -505,6 +514,15 @@ refs = ["1 Chr 9:4"]
 importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Imri son of Bani, father of Omri."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["600 BCE", "480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:4"]
+notes = "Estimated: 3 generations above uthai-son-of-ammihud (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "omri-son-of-imri"
@@ -516,6 +534,15 @@ importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Omri son of Imri, father of Ammihud. Renamed from the checklist id omri-father-of-imri, which reverses the verse. Not king Omri of Israel."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["550 BCE", "470 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:4"]
+notes = "Estimated: 2 generations above uthai-son-of-ammihud (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "ammihud-father-of-uthai"
 name = { en = "Ammihud (father of Uthai)", it = "Ammiud" }
@@ -525,6 +552,15 @@ refs = ["1 Chr 9:4"]
 importance = "minor"
 sources = ["1 Chr 9:4"]
 notes = "1 Chr 9:4: Ammihud son of Omri, father of Uthai."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:4"]
+notes = "Estimated: 1 generation above uthai-son-of-ammihud (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "uthai-son-of-ammihud"
@@ -629,6 +665,15 @@ importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: named only as the father of Ibneiah. Not in the checklist; added because the verse links Ibneiah to him. Not the priest Jeroham of 1 Chr 9:12."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 1 generation above ibneiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "ibneiah"
 name = { en = "Ibneiah (son of Jeroham)", it = "Ibneia" }
@@ -660,6 +705,15 @@ importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: the father of Uzzi, of Benjamin."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["550 BCE", "470 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 2 generations above elah-son-of-uzzi (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "uzzi-father-of-elah"
 name = { en = "Uzzi (father of Elah)", it = "Uzzi" }
@@ -669,6 +723,15 @@ refs = ["1 Chr 9:8"]
 importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Uzzi son of Michri, father of Elah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 1 generation above elah-son-of-uzzi (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "elah-son-of-uzzi"
@@ -701,6 +764,15 @@ importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: the father of Reuel, of Benjamin."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["600 BCE", "480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 3 generations above meshullam-son-of-shephatiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "reuel-father-of-shephatiah"
 name = { en = "Reuel (father of Shephatiah)", it = "Reuel" }
@@ -711,6 +783,15 @@ importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Reuel son of Ibnijah, father of Shephatiah. Not Reuel the Midianite priest."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["550 BCE", "470 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 2 generations above meshullam-son-of-shephatiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "shephatiah-son-of-reuel"
 name = { en = "Shephatiah (son of Reuel)", it = "Sefatia" }
@@ -720,6 +801,15 @@ refs = ["1 Chr 9:8"]
 importance = "minor"
 sources = ["1 Chr 9:8"]
 notes = "1 Chr 9:8: Shephatiah son of Reuel, father of Meshullam."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:8"]
+notes = "Estimated: 1 generation above meshullam-son-of-shephatiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "meshullam-son-of-shephatiah"
@@ -862,6 +952,15 @@ tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: the forefather of Meshillemith. 1 Chr 24:14 has an Immer heading the 16th division; the verses do not say how they are related."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["700 BCE", "500 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:12"]
+notes = "Estimated: 5 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "meshillemith"
 name = { en = "Meshillemith (son of Immer)", it = "Mesillemit" }
@@ -873,6 +972,15 @@ importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Meshillemith son of Immer, father of Meshullam."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["650 BCE", "490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:12"]
+notes = "Estimated: 4 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "meshullam-son-of-meshillemith"
@@ -886,6 +994,15 @@ tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Meshullam son of Meshillemith, father of Jahzerah."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["600 BCE", "480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:12"]
+notes = "Estimated: 3 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "jahzerah"
 name = { en = "Jahzerah (priest)", it = "Iazera" }
@@ -898,6 +1015,15 @@ tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Jahzerah son of Meshullam, father of Adiel."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["550 BCE", "470 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:12"]
+notes = "Estimated: 2 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "adiel-father-of-maasai"
 name = { en = "Adiel (priest, father of Maasai)", it = "Adiel" }
@@ -909,6 +1035,15 @@ importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
 notes = "1 Chr 9:12: Adiel son of Jahzerah, father of Maasai."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:12"]
+notes = "Estimated: 1 generation above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "maasai"
@@ -1014,6 +1149,15 @@ importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: named as the father of Galal. The checklist adds Levite singer (1 Chr 16:38; 25:1); only the verse above is used here, and no verse in this passage gives his own father."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:16"]
+notes = "Estimated: 1 generation above galal (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "galal"
@@ -1121,6 +1265,15 @@ tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: the father of Asa, forefather of Berechiah, a Levite. The many other Elkanahs of 1 Chr 6 are not linked: no verse says which, if any, he is."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["550 BCE", "470 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:16"]
+notes = "Estimated: 2 generations above berechiah-son-of-asa (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "asa-father-of-berechiah"
 name = { en = "Asa (son of Elkanah)", it = "Asa" }
@@ -1131,6 +1284,15 @@ importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Asa son of Elkanah, father of Berechiah. Not King Asa of Judah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["500 BCE", "460 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:16"]
+notes = "Estimated: 1 generation above berechiah-son-of-asa (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "berechiah-son-of-asa"

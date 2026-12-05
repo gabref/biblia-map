@@ -1,0 +1,1095 @@
+# Batch 10 of the people program (1 Chr 25:3 to 1 Chr 26:31): research log docs/timeline/research-log/people-b10.md
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low), except Jerijah (40th year of David).
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "shimei-son-of-jeduthun"
+name = { en = "Shimei", it = "Simei" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:3", "1 Chr 25:17"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:3", "1 Chr 25:17"]
+notes = "Named as a son of Jeduthun, who prophesied with the harp under the king’s direction (1 Chr 25:3, 25:6); his lot is the tenth (1 Chr 25:17). Jeduthun is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician under David, tenth lot", it = "Musicista levita sotto Davide, decima sorte" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 25:17", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "zeri"
+name = { en = "Zeri", it = "Zeri" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:3"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:3"]
+notes = "Named as a son of Jeduthun (1 Chr 25:3). The lot list has an Izri in the fourth place (1 Chr 25:11), probably the same man in another spelling; the text does not say so, so the two are separate entries (see izri). Jeduthun is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician under David", it = "Musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "bukkiah"
+name = { en = "Bukkiah", it = "Bucchia" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:13"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:13"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the sixth (1 Chr 25:13)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:13"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "eliathah"
+name = { en = "Eliathah", it = "Eliata" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:27"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:27"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the twentieth (1 Chr 25:27)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:27"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "giddalti"
+name = { en = "Giddalti", it = "Ghiddalti" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:29"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:29"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the twenty-second (1 Chr 25:29)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:29"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "hanani-son-of-heman"
+name = { en = "Hanani", it = "Hanani" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:25"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:25"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the eighteenth (1 Chr 25:25)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:25"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "hananiah-son-of-heman"
+name = { en = "Hananiah", it = "Hanania" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:23"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:23"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the sixteenth (1 Chr 25:23)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:23"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "hothir"
+name = { en = "Hothir", it = "Otir" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:28"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:28"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the twenty-first (1 Chr 25:28)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:28"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jerimoth-son-of-heman"
+name = { en = "Jerimoth", it = "Ierimot" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Jeremoth in the fifteenth place (1 Chr 25:22), probably the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "joshbekashah"
+name = { en = "Joshbekashah", it = "Iosbecasa" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:24"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:24"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the seventeenth (1 Chr 25:24)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:24"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "mahazioth"
+name = { en = "Mahazioth", it = "Maaziot" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:30"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:30"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the twenty-third (1 Chr 25:30)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:30"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "mallothi"
+name = { en = "Mallothi", it = "Malloti" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:26"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:26"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the nineteenth (1 Chr 25:26)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:26"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "mattaniah-son-of-heman"
+name = { en = "Mattaniah", it = "Mattania" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:16"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:16"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the ninth (1 Chr 25:16)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:16"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "romamti-ezer"
+name = { en = "Romamti-ezer", it = "Romamti-Ezer" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4", "1 Chr 25:31"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5", "1 Chr 25:31"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). His lot is the twenty-fourth, the last (1 Chr 25:31)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 25:31"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "shebuel-son-of-heman"
+name = { en = "Shebuel", it = "Sebuel" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Shubael in the thirteenth place (1 Chr 25:20), probably the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man. Not the Shebuel of 1 Chr 26:24, who is a son of Gershom."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "uzziel-son-of-heman"
+name = { en = "Uzziel", it = "Uzziel" }
+sex = "male"
+parents = ["heman"]
+region = "judah"
+refs = ["1 Chr 25:4"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:4-5"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has an Azarel in the eleventh place (1 Chr 25:18), perhaps the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man. Azarel is kept as a separate entry."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 25:1-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "izri"
+name = { en = "Izri", it = "Izri" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:11"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:11"]
+notes = "Holder of the fourth lot among the singers, with 12 sons and brothers (1 Chr 25:11). The text gives no father; the name probably is the Zeri of 1 Chr 25:3 (a son of Jeduthun) in another spelling, but the verses do not say so, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician under David, fourth lot", it = "Musicista levita sotto Davide, quarta sorte" }
+confidence = "low"
+sources = ["1 Chr 25:8-11", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jesharelah"
+name = { en = "Jesharelah", it = "Iesarela" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:14"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:14"]
+notes = "Holder of the seventh lot among the singers, with 12 sons and brothers (1 Chr 25:14). The text gives no father; the name resembles Asharelah, a son of Asaph (1 Chr 25:2), but the verses do not say they are one man, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician under David, seventh lot", it = "Musicista levita sotto Davide, settima sorte" }
+confidence = "low"
+sources = ["1 Chr 25:8-14", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "azarel-son-of-heman"
+name = { en = "Azarel", it = "Azarel" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 25:18"]
+importance = "minor"
+tags = ["levite", "singer"]
+confidence = "high"
+sources = ["1 Chr 25:18"]
+notes = "Holder of the eleventh lot among the singers, with 12 sons and brothers (1 Chr 25:18). The text gives no father. He may be the Uzziel son of Heman of 1 Chr 25:4 in another spelling, but the verses do not say so, so no parent link is written (the checklist id says “son of Heman”; the id is kept, the verse is less explicit)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician under David, eleventh lot", it = "Musicista levita sotto Davide, undicesima sorte" }
+confidence = "low"
+sources = ["1 Chr 25:8-18", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jathniel"
+name = { en = "Jathniel", it = "Iatniel" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:2"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:2"]
+notes = "Fourth son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1-2). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jediael-son-of-meshelemiah"
+name = { en = "Jediael", it = "Iediael" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:2"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:2"]
+notes = "Second son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1-2). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "zebadiah-son-of-meshelemiah"
+name = { en = "Zebadiah", it = "Zebadia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:2"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:2"]
+notes = "Third son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1-2). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "elam-son-of-meshelemiah"
+name = { en = "Elam", it = "Elam" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:3"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:3"]
+notes = "Fifth son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1, 26:3). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "elieho-enai-son-of-meshelemiah"
+name = { en = "Elieho-enai", it = "Elieo-Enai" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:3"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:3"]
+notes = "Seventh son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1, 26:3). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jehohanan-son-of-meshelemiah"
+name = { en = "Jehohanan", it = "Ieoanan" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:3"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:3"]
+notes = "Sixth son of Meshelemiah the Korahite gatekeeper (1 Chr 26:1, 26:3). Meshelemiah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:1-3", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jehozabad-son-of-obed-edom"
+name = { en = "Jehozabad", it = "Iozabad" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:4"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:4"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Second son in the list (1 Chr 26:4)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "joah-son-of-obed-edom"
+name = { en = "Joah", it = "Ioa" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:4"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:4"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Third son in the list (1 Chr 26:4)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "nethanel-son-of-obed-edom"
+name = { en = "Nethanel", it = "Netanel" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:4"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:4"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Fifth son in the list (1 Chr 26:4)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "sacar"
+name = { en = "Sacar", it = "Sacar" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:4"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:4"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Fourth son in the list (1 Chr 26:4)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "shemaiah-son-of-obed-edom"
+name = { en = "Shemaiah", it = "Semaia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:4", "1 Chr 26:6-7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:4", "1 Chr 26:6-7"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Firstborn of the list (1 Chr 26:4); his own sons were heads of their paternal house, capable men (1 Chr 26:6-7)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "ammiel-son-of-obed-edom"
+name = { en = "Ammiel", it = "Ammiel" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:5"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:5"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Sixth son in the list (1 Chr 26:5). Not the Ammiel son of Gemalli (Num 13:12)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "peullethai"
+name = { en = "Peullethai", it = "Peulletai" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:5"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:5"]
+notes = "Named as a son of Obed-edom, a gatekeeper family blessed by God (1 Chr 26:4-8). Obed-edom is not yet an entry in the data, so no parent link is written. Eighth son in the list (1 Chr 26:5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:4-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "othni"
+name = { en = "Othni", it = "Otni" }
+sex = "male"
+parents = ["shemaiah-son-of-obed-edom"]
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named as a son of Shemaiah, son of Obed-edom, a family of capable gatekeepers (1 Chr 26:6-8). Obed-edom’s family is also given the south gate and the storehouses (1 Chr 26:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "rephael"
+name = { en = "Rephael", it = "Refael" }
+sex = "male"
+parents = ["shemaiah-son-of-obed-edom"]
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named as a son of Shemaiah, son of Obed-edom, a family of capable gatekeepers (1 Chr 26:6-8). Obed-edom’s family is also given the south gate and the storehouses (1 Chr 26:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "obed-son-of-shemaiah"
+name = { en = "Obed", it = "Obed" }
+sex = "male"
+parents = ["shemaiah-son-of-obed-edom"]
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named as a son of Shemaiah, son of Obed-edom, a family of capable gatekeepers (1 Chr 26:6-8). Obed-edom’s family is also given the south gate and the storehouses (1 Chr 26:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "elzabad-son-of-shemaiah"
+name = { en = "Elzabad", it = "Elzabad" }
+sex = "male"
+parents = ["shemaiah-son-of-obed-edom"]
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named as a son of Shemaiah, son of Obed-edom, a family of capable gatekeepers (1 Chr 26:6-8). Obed-edom’s family is also given the south gate and the storehouses (1 Chr 26:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "elihu-son-of-shemaiah"
+name = { en = "Elihu", it = "Eliu" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named with Semachiah as one of “his brothers” beside the four sons of Shemaiah, capable men of Obed-edom’s family (1 Chr 26:7-8). The verse does not make clear whose brothers they are (of Shemaiah’s sons or of Shemaiah), so no parent link is written; the checklist id says “son of Shemaiah”, the id is kept."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "semachiah"
+name = { en = "Semachiah", it = "Semachia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:7"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:7"]
+notes = "Named with Elihu as one of “his brothers” beside the four sons of Shemaiah, capable men of Obed-edom’s family (1 Chr 26:7-8). The verse does not say whose brothers they are, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper under David", it = "Portinaio levita sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:6-8", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "shimri-merarite-gatekeeper-made"
+name = { en = "Shimri", it = "Simri" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:10"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:10"]
+notes = "Son of Hosah of the Merarites; not the firstborn, but his father made him head (1 Chr 26:10). Hosah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper (Merarite) under David", it = "Portinaio levita (merarita) sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:10-11", "1 Chr 26:19", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "hilkiah-son-of-hosah"
+name = { en = "Hilkiah", it = "Ilchia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:11"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:11"]
+notes = "Second son of Hosah of the Merarites (1 Chr 26:10-11). Hosah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper (Merarite) under David", it = "Portinaio levita (merarita) sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:10-11", "1 Chr 26:19", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "tebaliah"
+name = { en = "Tebaliah", it = "Tebalia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:11"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:11"]
+notes = "Third son of Hosah of the Merarites (1 Chr 26:10-11). Hosah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper (Merarite) under David", it = "Portinaio levita (merarita) sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:10-11", "1 Chr 26:19", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "zechariah-son-of-hosah"
+name = { en = "Zechariah", it = "Zaccaria" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:11"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:11"]
+notes = "Fourth son of Hosah of the Merarites (1 Chr 26:10-11). Hosah is not yet an entry in the data, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper (Merarite) under David", it = "Portinaio levita (merarita) sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 26:10-11", "1 Chr 26:19", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "shelemiah-gatekeeper-east-gate"
+name = { en = "Shelemiah", it = "Selemia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:14"]
+importance = "minor"
+tags = ["levite", "gatekeeper"]
+confidence = "high"
+sources = ["1 Chr 26:14"]
+notes = "The lot for the east gate fell to him; his son Zechariah, a discreet adviser, drew the north (1 Chr 26:14). He is likely the Meshelemiah of 1 Chr 26:1-2 in a shorter spelling, whose firstborn is Zechariah, but the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper, lot for the east gate", it = "Portinaio levita, sorte per la porta est" }
+confidence = "low"
+sources = ["1 Chr 26:13-14", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "ahijah-levite-over-temple"
+name = { en = "Ahijah", it = "Ahia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:20"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+confidence = "high"
+sources = ["1 Chr 26:20"]
+notes = "A Levite in charge of the treasuries of the house of the true God and of the treasuries of the things made holy (1 Chr 26:20). The text gives no father."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite over the treasuries", it = "Levita incaricato dei tesori" }
+confidence = "low"
+sources = ["1 Chr 26:20", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jehieli"
+name = { en = "Jehieli", it = "Iehieli" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:21-22"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+confidence = "high"
+sources = ["1 Chr 26:21-22"]
+notes = "A Gershonite, of the paternal houses of Ladan (1 Chr 26:21); he and his sons Zetham and Joel were in charge of the treasuries of the house of Jehovah (1 Chr 26:21-22). Ladan is not an entry in the data."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Gershonite Levite over the treasuries", it = "Levita ghersonita incaricato dei tesori" }
+confidence = "low"
+sources = ["1 Chr 26:21-22", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jeshaiah-son-of-rehabiah"
+name = { en = "Jeshaiah", it = "Isaia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:25"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+confidence = "high"
+sources = ["1 Chr 26:25"]
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+confidence = "low"
+sources = ["1 Chr 26:24-28", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "joram-son-of-eliezer"
+name = { en = "Joram", it = "Ioram" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:25"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+confidence = "high"
+sources = ["1 Chr 26:25"]
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+confidence = "low"
+sources = ["1 Chr 26:24-28", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "zichri-son-of-rehabiah"
+name = { en = "Zichri", it = "Zicri" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:25"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+confidence = "high"
+sources = ["1 Chr 26:25"]
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+confidence = "low"
+sources = ["1 Chr 26:24-28", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "chenaniah-izharite-officer-judge"
+name = { en = "Chenaniah", it = "Chenania" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:29"]
+importance = "minor"
+tags = ["levite", "officer"]
+confidence = "high"
+sources = ["1 Chr 26:29"]
+notes = "An Izharite; he and his sons were assigned outside administrative duties as officers and judges over Israel (1 Chr 26:29)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Izharite officer and judge over Israel", it = "Izarita, funzionario e giudice su Israele" }
+confidence = "low"
+sources = ["1 Chr 26:29", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "hashabiah-hebronite-levite-chief"
+name = { en = "Hashabiah", it = "Asabia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:30"]
+importance = "minor"
+tags = ["levite", "administrator"]
+confidence = "high"
+sources = ["1 Chr 26:30"]
+notes = "A Hebronite; he and his brothers, 1,700 capable men, were over the administration of Israel west of the Jordan for the work of Jehovah and the king’s service (1 Chr 26:30)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Hebronite Levite, administrator west of the Jordan", it = "Ebronita levita, amministratore a ovest del Giordano" }
+confidence = "low"
+sources = ["1 Chr 26:30", "1 Chr 23:1-6"]
+notes = "Window: David’s reign in Jerusalem, 1070-1037 BCE (entry david, period “King of all Israel in Jerusalem”). 1 Chr 23:1-6 has David arrange the Levites’ service when he was old and had made Solomon king; no year is given for this scene, so the window is the whole reign in Jerusalem, not a date."
+
+[[people]]
+id = "jerijah"
+name = { en = "Jerijah", it = "Ieria" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 26:31"]
+importance = "minor"
+tags = ["levite", "administrator"]
+confidence = "high"
+sources = ["1 Chr 26:31", "1 Chr 26:32"]
+notes = "A Hebronite, head of the Hebronites by line of descent of his paternal house; in the 40th year of David’s kingship they were sought out and capable men found among them at Jazer in Gilead (1 Chr 26:31); his brothers, 2,700 men, were set over the Reubenites, Gadites and half tribe of Manasseh (1 Chr 26:32)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Hebronite Levite, head of his house", it = "Ebronita levita, capo della sua casa" }
+confidence = "medium"
+sources = ["1 Chr 26:31-32", "1 Chr 23:1-6"]
+notes = "Derived: 1 Chr 26:31 dates the search among the Hebronites to the 40th year of David’s kingship. David’s reign began at Hebron in 1077 BCE (entry david), so counting 1077 as the 1st year the 40th is 1077 - 39 = 1038 BCE; the reign is stored as ending in 1037 BCE, so the window is 1038-1037 BCE, the turn of the year not being fixed by the verse."

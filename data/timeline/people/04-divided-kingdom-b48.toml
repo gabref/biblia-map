@@ -46,6 +46,7 @@ notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38,
 id = "joshah"
 name = { en = "Joshah", it = "Iosa" }
 sex = "male"
+parents = ["amaziah-father-of-joshah"]
 refs = ["1 Chr 4:34", "1 Chr 4:38", "1 Chr 4:41"]
 importance = "minor"
 notes = "1 Chr 4:34: Joshah, son of Amaziah, among the chieftains of the Simeonite families (4:38) who came to Gedor in Hezekiah's days (4:41). His father Amaziah is in batch 47 (amaziah-father-of-joshah); the parent link is listed in the report."

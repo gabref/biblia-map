@@ -262,108 +262,60 @@ id = "zimran"
 name = { en = "Zimran", it = "Zimran" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jokshan"
 name = { en = "Jokshan", it = "Iocsan" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "medan"
 name = { en = "Medan", it = "Medan" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "midian-son-of-abraham"
 name = { en = "Midian", it = "Madian" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishbak"
 name = { en = "Ishbak", it = "Isbac" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shuah"
 name = { en = "Shuah", it = "Suah" }
 sex = "male"
 parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1990 BCE", "1925 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 25:2"]
-notes = "Estimated: 1 generation below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sheba-son-of-jokshan"
@@ -763,28 +715,30 @@ notes = "Estimated: 1 generation up to elon-the-hittite and 1 generation down to
 [[people]]
 id = "anah-parent-of-oholibamah"
 name = { en = "Anah", it = "Ana" }
-refs = ["Gen 36:2", "Gen 36:14", "Gen 36:18"]
+sex = "male"
+parents = ["zibeon-the-hivite"]
+refs = ["Gen 36:2", "Gen 36:14", "Gen 36:18", "Gen 36:24", "Gen 36:25"]
 importance = "minor"
-notes = "Gen 36:2: Oholibamah is the daughter of Anah and the granddaughter of Zibeon the Hivite. The verse does not say if this Anah is a man or a woman (checklist id anah-father-of-oholibamah). Gen 36:24-25 names an Anah, son of Zibeon, with a daughter Oholibamah: see anah-son-of-zibeon; whether it is the same Anah is not stated."
+notes = "Gen 36:2: Oholibamah, wife of Esau, is the daughter of Anah and the granddaughter of Zibeon the Hivite. Gen 36:24-25: Anah, son of Zibeon, who found the hot springs while tending his father's donkeys, father of Dishon and of Oholibamah the daughter of Anah (1 Chr 1:40-41 have the same). The same man in both places: same name, same father Zibeon, same daughter Oholibamah; Gen 36:2 calls Zibeon a Hivite, Gen 36:20 counts him among the sons of Seir the Horite. The entry anah-son-of-zibeon was merged into this one (checklist id anah-father-of-oholibamah)."
 
 [[people]]
 id = "zibeon-the-hivite"
 name = { en = "Zibeon", it = "Zibeon" }
 sex = "male"
-refs = ["Gen 36:2"]
+parents = ["seir"]
+refs = ["Gen 36:2", "Gen 36:20", "Gen 36:21", "Gen 36:24", "Gen 36:29", "Gen 36:30"]
 importance = "minor"
-notes = "Gen 36:2: the Hivite, grandfather of Oholibamah. Gen 36:20,24 has a Zibeon, son of Seir the Horite (zibeon-son-of-seir); the verses do not say the two are one man (Hivite and Horite differ in the text). The link to Oholibamah is by `ancestors` on her entry."
+notes = "Gen 36:2: Zibeon the Hivite, grandfather of Oholibamah through Anah; Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:24: father of Aiah and Anah; Gen 36:29-30: a Horite sheikh. One man: Anah is his son in Gen 36:2 and in Gen 36:24-25 (same daughter Oholibamah); the text calls him a Hivite in Gen 36:2 and counts him with the Horites in Gen 36:20 and 36:29. The entry zibeon-son-of-seir was merged into this one."
 
 [[people]]
 id = "oholibamah-wife-of-esau"
 name = { en = "Oholibamah", it = "Oolibama" }
 sex = "female"
 parents = ["anah-parent-of-oholibamah"]
-ancestors = [{ person = "zibeon-the-hivite", refs = "Gen 36:2" }]
 spouses = ["esau"]
-refs = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18"]
+refs = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18", "Gen 36:25"]
 importance = "minor"
-notes = "Gen 36:2: wife of Esau, daughter of Anah, granddaughter of Zibeon the Hivite; she bore Jeush, Jalam and Korah (Gen 36:5, 14). A daughter of Anah with the same name is in Gen 36:25 (among the Horites); the verses do not say it is the same woman."
+notes = "Gen 36:2: wife of Esau, daughter of Anah, granddaughter of Zibeon the Hivite; she bore Jeush, Jalam and Korah (Gen 36:5, 14). Gen 36:25 names her among the children of Anah son of Zibeon, the same Anah (see anah-parent-of-oholibamah)."
 
 [[people.periods]]
 region = "canaan"
@@ -1120,22 +1074,13 @@ importance = "minor"
 notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
 
 [[people]]
-id = "zibeon-son-of-seir"
-name = { en = "Zibeon", it = "Zibeon" }
-sex = "male"
-parents = ["seir"]
-refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
-importance = "minor"
-notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Father of Aiah and Anah (Gen 36:24). Not said to be the Zibeon the Hivite of Gen 36:2 (zibeon-the-hivite)."
-
-[[people]]
 id = "anah-son-of-seir"
 name = { en = "Anah", it = "Ana" }
 sex = "male"
 parents = ["seir"]
 refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
 importance = "minor"
-notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:24 has an Anah who is a son of Zibeon, which makes him Seir's grandson: that is another entry (anah-son-of-zibeon); the checklist had one entry for both, but one man cannot be son of Seir and of Zibeon, so they are kept apart."
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:24 has an Anah who is a son of Zibeon, which makes him Seir's grandson: that is another entry (anah-parent-of-oholibamah); the checklist had one entry for both, but one man cannot be son of Seir and of Zibeon, so they are kept apart."
 
 [[people]]
 id = "dishon-son-of-seir"
@@ -1240,25 +1185,16 @@ notes = "Gen 36:23: son of Shobal."
 id = "aiah-son-of-zibeon"
 name = { en = "Aiah", it = "Aia" }
 sex = "male"
-parents = ["zibeon-son-of-seir"]
+parents = ["zibeon-the-hivite"]
 refs = ["Gen 36:24"]
 importance = "minor"
 notes = "Gen 36:24: son of Zibeon (Seir's son, Gen 36:20)."
 
 [[people]]
-id = "anah-son-of-zibeon"
-name = { en = "Anah", it = "Ana" }
-sex = "male"
-parents = ["zibeon-son-of-seir"]
-refs = ["Gen 36:24", "Gen 36:25"]
-importance = "minor"
-notes = "Gen 36:24: son of Zibeon, who found the hot springs in the wilderness while tending his father's donkeys; Gen 36:25: father of Dishon and of a daughter Oholibamah (1 Chr 1:40-41 have the same). Not in the checklist as its own row: the checklist merged him with Anah son of Seir (anah-son-of-seir). The verses do not say whether he is the Anah of Gen 36:2 (anah-parent-of-oholibamah), whose granddaughter-of-Zibeon wife of Esau is Oholibamah."
-
-[[people]]
 id = "dishon-son-of-anah"
 name = { en = "Dishon", it = "Dison" }
 sex = "male"
-parents = ["anah-son-of-zibeon"]
+parents = ["anah-parent-of-oholibamah"]
 refs = ["Gen 36:25", "Gen 36:26"]
 importance = "minor"
 notes = "Gen 36:25 and 1 Chr 1:41: son of Anah. Not said to be the Dishon son of Seir (Gen 36:21)."

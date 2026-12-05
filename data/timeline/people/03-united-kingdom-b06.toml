@@ -8,10 +8,10 @@ confidence = "medium"
 id = "jonathan-nephew-of-david"
 name = { en = "Jonathan (son of Shimei)", it = "Gionatan (figlio di Simei)" }
 sex = "male"
-refs = ["2 Sam 21:21", "1 Chr 20:7"]
+refs = ["2 Sam 21:21", "1 Chr 20:7", "1 Chr 27:32"]
 importance = "minor"
 sources = ["2 Sam 21:20-22"]
-notes = "Son of Shimei, David’s brother (2 Sam 21:21); he struck down a man of great size at Gath in a war with the Philistines. Not Jonathan son of Saul."
+notes = "Son of Shimei, David's brother (2 Sam 21:21; 1 Chr 20:7 reads Shimea); he struck down a man of great size at Gath in a war with the Philistines. 1 Chr 27:32: Jonathan, David's nephew, a man of understanding, adviser and secretary. The same man: same name and the same relation to David, and no other nephew of David named Jonathan is in the verses; the entry jonathan-davids-nephew-adviser (checklist id jonathan-davids-uncle-counselor) was merged into this one. Not Jonathan son of Saul."
 confidence = "high"
 
 [[people.periods]]

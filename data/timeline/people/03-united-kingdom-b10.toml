@@ -961,13 +961,15 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jehieli"
 name = { en = "Jehieli", it = "Iehieli" }
 sex = "male"
+aliases = ["Jehiel", "Iehiel"]
+ancestors = [{ person = "ladan-son-of-gershon", refs = "1 Chr 23:8" }]
 region = "judah"
-refs = ["1 Chr 26:21-22"]
+refs = ["1 Chr 23:8", "1 Chr 26:21-22", "1 Chr 29:8"]
 importance = "minor"
-tags = ["levite", "treasurer"]
+tags = ["levite", "gershonite", "treasurer"]
 confidence = "high"
 sources = ["1 Chr 26:21-22"]
-notes = "A Gershonite, of the paternal houses of Ladan (1 Chr 26:21); he and his sons Zetham and Joel were in charge of the treasuries of the house of Jehovah (1 Chr 26:21-22). Ladan is not an entry in the data."
+notes = "A Gershonite, of the paternal houses of Ladan (1 Chr 26:21); he and his sons Zetham and Joel were in charge of the treasuries of the house of Jehovah (1 Chr 26:21-22). 1 Chr 23:8: the sons of Ladan were Jehiel the headman, Zetham and Joel; 1 Chr 29:8: precious stones were given to the treasury under the care of Jehiel the Gershonite. 1 Chr 23:8 Jehiel, 1 Chr 26:21 Jehieli: the same man in the two lists (head of the sons of Ladan, with Zetham and Joel, over the treasury); the entry jehiel-chief-sons-ladan was merged into this one. Linked to Ladan by ancestors (Moses' time against David's)."
 
 [[people.periods]]
 region = "judah"
@@ -1090,13 +1092,15 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jerijah"
 name = { en = "Jerijah", it = "Ieria" }
 sex = "male"
+aliases = ["Jeriah"]
+ancestors = [{ person = "hebron-son-of-kohath", refs = "1 Chr 23:19" }]
 region = "judah"
-refs = ["1 Chr 26:31"]
+refs = ["1 Chr 23:19", "1 Chr 24:23", "1 Chr 26:31"]
 importance = "minor"
-tags = ["levite", "administrator"]
+tags = ["levite", "kohathite", "administrator"]
 confidence = "high"
 sources = ["1 Chr 26:31", "1 Chr 26:32"]
-notes = "A Hebronite, head of the Hebronites by line of descent of his paternal house; in the 40th year of David’s kingship they were sought out and capable men found among them at Jazer in Gilead (1 Chr 26:31); his brothers, 2,700 men, were set over the Reubenites, Gadites and half tribe of Manasseh (1 Chr 26:32)."
+notes = "A Hebronite, head of the Hebronites by line of descent of his paternal house; in the 40th year of David's kingship they were sought out and capable men found among them at Jazer in Gilead (1 Chr 26:31); his brothers, 2,700 men, were set over the Reubenites, Gadites and half tribe of Manasseh (1 Chr 26:32). 1 Chr 23:19 and 24:23: Jeriah, the first of the four sons of Hebron, the head. 1 Chr 23:19 Jeriah, 1 Chr 26:31 Jerijah (Italian Ieria in both): the same man in the two lists (same office, head of the Hebronites); the entry jeriah was merged into this one. Linked to Hebron by ancestors (Moses' time against David's)."
 
 [[people.periods]]
 region = "judah"

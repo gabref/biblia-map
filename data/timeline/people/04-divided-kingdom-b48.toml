@@ -467,18 +467,9 @@ notes = "Window: 1 Chr 4:41 dates the coming of the listed men to the days of Ki
 id = "joel-father-of-shemaiah"
 name = { en = "Joel", it = "Gioele" }
 sex = "male"
-refs = ["1 Chr 5:4", "1 Chr 5:8"]
+refs = ["1 Chr 5:4"]
 importance = "minor"
-notes = "1 Chr 5:4: Joel, whose sons are listed as Shemaiah, Gog, Shimei, Micah, Reaiah, Baal and Beerah, each 'his son' of the one before; 5:8 names Shema 'son of Joel'. The verses are in the Reubenite section (5:1-10) but do not say which son of Reuben he came from. The checklist row (joel-son-of-shemaiah) called him son of Shemaiah; the verse makes Shemaiah his son. The Joel of 5:4 and the Joel of 5:8 are read as one man, as the checklist has them; the verses do not say so."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["995 BCE", "795 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:4", "1 Chr 5:8"]
-notes = "Estimated: 3 generations above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 5:4: Joel, whose sons are listed as Shemaiah, Gog, Shimei, Micah, Reaiah, Baal and Beerah, each 'his son' of the one before. The verses are in the Reubenite section (5:1-10) but do not say which son of Reuben he came from. The checklist row (joel-son-of-shemaiah) called him son of Shemaiah; the verse makes Shemaiah his son. 1 Chr 5:8 names a Joel, father of Shema (entry shema-son-of-joel); no verse says he is this Joel, so the two are not linked."
 
 [[people]]
 id = "shemaiah-son-of-joel"
@@ -490,13 +481,13 @@ importance = "minor"
 notes = "1 Chr 5:4: Shemaiah, 'his son' of Joel."
 
 [[people.periods]]
-region = "transjordan"
-when = { between = ["985 BCE", "830 BCE"] }
+region = "assyria"
+when = { between = ["1115 BCE", "830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:4"]
-notes = "Estimated: 1 generation up to joel-father-of-shemaiah and 3 generations down to bela-son-of-azaz (a grandnephew or grandniece) (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 6 generations above beerah (reference year 768 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 6 generations above beerah (reference year 768 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gog-son-of-shemaiah"
@@ -508,13 +499,13 @@ importance = "minor"
 notes = "1 Chr 5:4: Gog, 'his son' of Shemaiah. Not the Gog of Ezekiel."
 
 [[people.periods]]
-region = "transjordan"
-when = { between = ["975 BCE", "820 BCE"] }
+region = "assyria"
+when = { between = ["1020 BCE", "820 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:4"]
-notes = "Estimated: 2 generations up to joel-father-of-shemaiah and 3 generations down to bela-son-of-azaz (a first cousin once removed) (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 5 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 5 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimei-son-of-gog"
@@ -527,12 +518,12 @@ notes = "1 Chr 5:4: Shimei, 'his son' of Gog. Renamed from the checklist id shim
 
 [[people.periods]]
 region = "assyria"
-when = { between = ["965 BCE", "810 BCE"] }
+when = { between = ["970 BCE", "810 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:4"]
-notes = "Estimated: 3 generations up to joel-father-of-shemaiah and 3 generations down to bela-son-of-azaz (a second cousin) (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 4 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "micah-father-of-reaiah"
@@ -550,7 +541,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:5"]
-notes = "Estimated: 3 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 3 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "reaiah-son-of-micah"
@@ -568,7 +559,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:5"]
-notes = "Estimated: 2 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "baal-son-of-reaiah"
@@ -586,7 +577,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:5"]
-notes = "Estimated: 1 generation above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "beerah"
@@ -644,10 +635,9 @@ notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the da
 id = "shema-son-of-joel"
 name = { en = "Shema", it = "Sema" }
 sex = "male"
-parents = ["joel-father-of-shemaiah"]
 refs = ["1 Chr 5:8"]
 importance = "minor"
-notes = "1 Chr 5:8: Shema, son of Joel and father of Azaz. The Joel is read as the Joel of 5:4 (the verse does not say so)."
+notes = "1 Chr 5:8: Bela son of Azaz son of Shema son of Joel, who lived in Aroer. No verse says this Joel is the Joel of 1 Chr 5:4 (entry joel-father-of-shemaiah), so no parent link is made."
 
 [[people.periods]]
 region = "transjordan"
@@ -656,7 +646,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:8"]
-notes = "Estimated: 2 generations above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azaz"
@@ -674,7 +664,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 5:8"]
-notes = "Estimated: 1 generation above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bela-son-of-azaz"

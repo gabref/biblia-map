@@ -427,10 +427,11 @@ notes = "Estimated: 1 generation above jeroham-father-of-elkanah (reference year
 id = "tohu"
 name = { en = "Tohu", it = "Tohu" }
 sex = "male"
+aliases = ["Toah", "Toa"]
 parents = ["zuph"]
-refs = ["1 Sam 1:1"]
+refs = ["1 Sam 1:1", "1 Chr 6:34"]
 importance = "minor"
-notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34 has a similar line (Jeroham, Eliel, Toah, Zuph); Toah is another entry (batch 49) and no verse says the two are the same man."
+notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34-35: Elkanah son of Jeroham son of Eliel son of Toah son of Zuph. 1 Sam 1:1 Tohu, 1 Chr 6:34 Toah: the same man in the two lists (same father Zuph, same line down to Jeroham and Elkanah); the entry toah was merged into this one. In the parallel line 1 Chr 6:26 Nahath stands in this place (entry nahath-son-of-zophai), left apart."
 
 [[people.periods]]
 region = "canaan"
@@ -438,7 +439,7 @@ when = { between = ["1335 BCE", "1200 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Sam 1:1"]
+sources = ["1 Sam 1:1", "1 Chr 6:34"]
 notes = "Estimated: 2 generations above jeroham-father-of-elkanah (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
@@ -671,7 +672,7 @@ name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
 refs = ["2 Sam 8:17", "1 Chr 18:16"]
 importance = "minor"
-notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8 names an Ahitub son of Amariah as father of Zadok (batch 49, id ahitub-son-amariah-father): the same man, but this file does not merge them."
+notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8: Amariah became father to Ahitub, and Ahitub to Zadok: this Ahitub. Not the later Ahitub son of Amariah of 1 Chr 6:11-12 (ahitub-son-amariah-father), father of a later Zadok."
 
 [[people.periods]]
 region = "judah"

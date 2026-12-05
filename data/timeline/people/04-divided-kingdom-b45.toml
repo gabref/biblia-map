@@ -639,7 +639,7 @@ sex = "female"
 spouses = ["caleb-son-of-hezron"]
 refs = ["1 Chr 2:19", "1 Chr 2:50"]
 importance = "minor"
-notes = "1 Chr 2:19: Caleb married Ephrath and she bore Hur. Hur's link goes in his entry."
+notes = "1 Chr 2:19: Caleb married Ephrath and she bore Hur (entry hur-firstborn-of-ephrathah, linked to her as a parent); 1 Chr 2:50 and 4:4 call Hur the firstborn of Ephrathah."
 
 [[people.periods]]
 region = "egypt"

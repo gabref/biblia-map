@@ -276,7 +276,7 @@ parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 7:7"]
 importance = "minor"
 sources = ["1 Chr 7:7"]
-notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses. Possibly Ir of 7:12, father of the Shuppim and Huppim (entry ir): no verse says so, so they are kept apart."
 
 [[people.periods]]
 region = "canaan"
@@ -1031,15 +1031,6 @@ importance = "minor"
 sources = ["1 Chr 7:31"]
 notes = "1 Chr 7:31: Malchiel \"was the father of Birzaith\"."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1680 BCE", "1490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:31"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "japhlet"
 name = { en = "Japhlet", it = "Iaflet" }
@@ -1050,15 +1041,6 @@ importance = "minor"
 sources = ["1 Chr 7:32", "1 Chr 7:33"]
 notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1680 BCE", "1490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:32", "1 Chr 7:33"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shomer-son-of-heber"
 name = { en = "Shomer", it = "Somer" }
@@ -1067,16 +1049,7 @@ parents = ["heber-son-of-beriah"]
 refs = ["1 Chr 7:32"]
 importance = "minor"
 sources = ["1 Chr 7:32"]
-notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1680 BCE", "1490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:32"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". Possibly the Shemer of 7:34, father of Ahi (entry shemer-father-of-ahi): another spelling, but no verse names the same father or sons for both, so they are kept apart."
 
 [[people]]
 id = "hotham-son-of-heber"
@@ -1086,16 +1059,7 @@ parents = ["heber-son-of-beriah"]
 refs = ["1 Chr 7:32"]
 importance = "minor"
 sources = ["1 Chr 7:32"]
-notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1680 BCE", "1490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:32"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". Possibly Helem of 7:35, brother of Shemer (entry helem): no verse says so, so they are kept apart."
 
 [[people]]
 id = "shua-sister-of-japhlet"
@@ -1107,15 +1071,6 @@ importance = "minor"
 sources = ["1 Chr 7:32"]
 notes = "1 Chr 7:32: \"and to Shua their sister\", daughter of Heber. Not Shua the Canaanite (Gen 38:2) nor Shuah son of Abraham."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1680 BCE", "1490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:32"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "pasach"
 name = { en = "Pasach", it = "Pasac" }
@@ -1125,15 +1080,6 @@ refs = ["1 Chr 7:33"]
 importance = "minor"
 sources = ["1 Chr 7:33"]
 notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:33"]
-notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bimhal"
@@ -1145,15 +1091,6 @@ importance = "minor"
 sources = ["1 Chr 7:33"]
 notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:33"]
-notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "ashvath"
 name = { en = "Ashvath", it = "Asvat" }
@@ -1163,15 +1100,6 @@ refs = ["1 Chr 7:33"]
 importance = "minor"
 sources = ["1 Chr 7:33"]
 notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1650 BCE", "1400 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:33"]
-notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahi-son-of-shemer"

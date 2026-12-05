@@ -859,3 +859,66 @@ label = { en = "Owner of the cistern where Jeremiah is thrown", it = "Proprietar
 confidence = "low"
 sources = ["Jer 38:1-6"]
 notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
+
+[[people]]
+id = "nebo-sarsechim"
+name = { en = "Nebo-sarsechim", it = "Nebo-Sarsechim" }
+sex = "male"
+region = "babylonia"
+refs = ["Jer 39:3"]
+importance = "minor"
+tags = ["babylonian-official"]
+confidence = "high"
+sources = ["Jer 39:3"]
+notes = "A prince of the king of Babylon with the title Rabsaris, named among those who sat in the Middle Gate when the city was breached (Jer 39:3). Not stated to be the same man as Nebushazban the Rabsaris (Jer 39:13)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "607 BCE"
+role = "served"
+label = { en = "Rabsaris; sits in the Middle Gate after the breach", it = "Rabsaris; siede alla Porta di Mezzo dopo la breccia" }
+confidence = "medium"
+sources = ["Jer 39:2-3"]
+notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607)."
+
+[[people]]
+id = "nergal-sharezer"
+name = { en = "Nergal-sharezer", it = "Nergal-Sarezer" }
+sex = "male"
+region = "babylonia"
+refs = ["Jer 39:3", "Jer 39:13"]
+importance = "minor"
+tags = ["babylonian-official"]
+confidence = "high"
+sources = ["Jer 39:3", "Jer 39:13"]
+notes = "Named twice in Jer 39:3, with the titles Samgar and Rabmag, and again as Rabmag in Jer 39:13 when Jeremiah was taken from the Courtyard of the Guard (Jer 39:11-14). The verses do not say whether the two men of verse 3 are one person, so one entry carries both; his own Jer 39:13 scene follows the fall, with no month given."
+
+[[people.periods]]
+place = "jerusalem"
+when = "607 BCE"
+role = "served"
+label = { en = "Babylonian prince; sits in the Middle Gate and has Jeremiah freed", it = "Principe babilonese; siede alla Porta di Mezzo e fa liberare Geremia" }
+confidence = "medium"
+sources = ["Jer 39:2-3", "Jer 39:13-14"]
+notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607). Jer 39:13 follows the fall and the orders about Jeremiah, so it is placed in the same year."
+
+[[people]]
+id = "nebushazban"
+name = { en = "Nebushazban", it = "Nebusazban" }
+sex = "male"
+region = "babylonia"
+refs = ["Jer 39:13"]
+importance = "minor"
+tags = ["babylonian-official"]
+confidence = "high"
+sources = ["Jer 39:13"]
+notes = "Babylonian official with the title Rabsaris who, with Nebuzaradan and Nergal-sharezer, had Jeremiah taken out of the Courtyard of the Guard (Jer 39:13-14). Not stated to be the same man as Nebo-sarsechim the Rabsaris (Jer 39:3)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "607 BCE"
+role = "served"
+label = { en = "Rabsaris; has Jeremiah taken from the Courtyard of the Guard", it = "Rabsaris; fa portare via Geremia dal Cortile della Guardia" }
+confidence = "medium"
+sources = ["Jer 39:11-14"]
+notes = "Derived: Jer 39:11-14 follows the fall of Jerusalem in the 11th year of Zedekiah (Jer 39:2), 607 BCE (event fall-of-jerusalem); the verses give no month for this order."

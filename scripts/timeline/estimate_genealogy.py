@@ -747,6 +747,10 @@ class Conflict(Exception):
     pass
 
 
+class Disagree(Conflict):
+    """Two counts that do not meet (a wrong link or date, usually): never replaced by the stated dates."""
+
+
 def step(lo: float, hi: float, measure: str, gl: dict[tuple[str, str], GenLength], down: bool,
          strict: bool = True) -> tuple[float, float, set[str]]:
     """One generation: from a parent's range to the child's (down) or back (up).
@@ -808,13 +812,17 @@ def fmt_point(pt: Point) -> str:
     return fmt_range(pt.lo, pt.hi)
 
 
-def clamp(person: Person, measure: str, lo: float, hi: float, notes: list[str]) -> tuple[float, float]:
+def clamp(person: Person, measure: str, lo: float, hi: float, notes: list[str],
+          stated: tuple[float, float] = (-INF, INF), fallbacks: list[str] | None = None) -> tuple[float, float]:
     """Keep a counted range inside a stated birth met on the way (or the person's own).
 
     A birth bounds a birth range on both sides and a first-period range only from below (a
     person is seen alive after being born). When the count misses a stated window entirely, the
-    stated window is used instead: a stated date outweighs a measured average. A count that misses
-    an open bound ("after 2370 BCE") is a conflict.
+    stated window is used instead: a stated date outweighs a measured average. When it misses an
+    open bound ("before 1728 BCE"), the range between that bound and the stated dates met on the
+    way (`stated`: a descendant is born after its ancestors' references, an ancestor before its
+    descendants') is used, with no generation length counted for it, and the person is added to
+    `fallbacks`; with no such range (or no `fallbacks` list) it is a conflict.
     """
     b = person.born
     if b is None:
@@ -827,6 +835,13 @@ def clamp(person: Person, measure: str, lo: float, hi: float, notes: list[str]) 
             notes.append(f"at {person.id}: the count ({fmt_range(lo, hi)}) does not meet its stated birth "
                          f"({fmt_point(b)}), which is used instead")
             return b.lo, b.hi
+        slo, shi = max(stated[0], blo), min(stated[1], bhi)
+        if fallbacks is not None and slo > -INF and shi < INF and slo <= shi:
+            notes.append(f"at {person.id}: the count ({fmt_range(lo, hi)}) does not meet its stated birth "
+                         f"({fmt_point(b)}), so it is taken as {fmt_range(slo, shi)}, between that bound and the "
+                         "stated dates of its relatives on the way, with no generation length counted for it")
+            fallbacks.append(person.id)
+            return slo, shi
         raise Conflict(f"at {person.id}: the count ({fmt_range(lo, hi)}) does not meet its stated birth "
                        f"({fmt_point(b)})")
     if (nlo, nhi) != (lo, hi):
@@ -839,21 +854,40 @@ INVERSE = {"parent": "down", "ancestor": "down", "child": "up", "descendant": "u
 
 def propagate(people: dict[str, Person], gl: dict[tuple[str, str], GenLength], measure: str,
               lo: float, hi: float, path: tuple[tuple[str, str], ...],
-              strict: bool = True, allowance: int = SPOUSE_ALLOWANCE) -> tuple[float, float, set[str], list[str]]:
+              strict: bool = True, allowance: int = SPOUSE_ALLOWANCE,
+              fallbacks: list[str] | None = None) -> tuple[float, float, set[str], list[str]]:
     """Count from the anchor at the end of `path` back to the person at its start, one generation
     at a time, keeping each relative on the way inside its stated birth. The person's own birth
-    is not applied here."""
+    is not applied here.
+
+    Alongside the count it keeps the range the stated dates alone allow (no generation length):
+    going down, not before the anchor's reference or a stated birth met above; going up, not after
+    them. It is used only where the count misses an open stated bound (see `clamp`)."""
     eras: set[str] = set()
     notes: list[str] = []
+    anchor = people[path[-1][1]] if path else None
+    slo = anchor.ref_lo if anchor is not None and anchor.ref_lo is not None else lo
+    shi = anchor.ref_hi if anchor is not None and anchor.ref_hi is not None else hi
     for i in range(len(path) - 1, -1, -1):
         move = path[i][0]
+        if INVERSE[move] == "down":
+            shi = INF
+        elif INVERSE[move] == "up":
+            slo = -INF
+        else:
+            slo, shi = -INF, INF
         if move == "spouse":  # same generation: the spouse's range, widened by the allowance
             lo, hi = lo - allowance, hi + allowance
         for _ in range(MOVE_GENS[move]):
             lo, hi, used = step(lo, hi, measure, gl, INVERSE[move] == "down", strict)
             eras |= used
         if i > 0:
-            lo, hi = clamp(people[path[i - 1][1]], measure, lo, hi, notes)
+            rel = people[path[i - 1][1]]
+            lo, hi = clamp(rel, measure, lo, hi, notes, (slo, shi), fallbacks)
+            if rel.born is not None and rel.born.lo is not None:
+                slo = max(slo, rel.born.lo)
+            if rel.born is not None and rel.born.hi is not None:
+                shi = min(shi, rel.born.hi)
     return lo, hi, eras, notes
 
 
@@ -876,6 +910,13 @@ class Estimate:
     target: str = "period"  # period | born (no region known: the window is written as the birth)
     region_from: tuple[str, int] | None = None  # (person, generations away) the region came from
     flag: str = ""  # a check for the reader of the dry run (a region from far away)
+    fallback: str = ""  # the stated dates were used where the count could not fit them (checked by hand)
+    parts: list[str] = field(default_factory=list)  # the pieces of `notes`, before the tail
+    tail: str = ""
+
+    def set_notes(self) -> None:
+        self.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(self.parts[:2])
+                      + "".join(f"; {x}" for x in self.parts[2:]) + self.tail)
 
 
 def gens_text(n: int) -> str:
@@ -928,10 +969,15 @@ def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str, data: Data
     return f"{gens_text(hit.gens)} {direction} {a.id} ({ref}), {lengths_text(gl, anchor_measure(a), eras)}"
 
 
+# A region is never copied from these periods: an exile or a prison says where the relative was
+# taken, not where the family lived (1 Chr 5:6, Beerah deported to Assyria).
+NOT_HOME_ROLES = {"exiled", "imprisoned"}
+
+
 def longest_period_region(person: Person, place_region: dict) -> object:
     best, best_len = None, -1.0
     for period in as_list(person.raw.get("periods")):
-        if not isinstance(period, dict) or is_estimate(period):
+        if not isinstance(period, dict) or is_estimate(period) or period.get("role") in NOT_HOME_ROLES:
             continue
         region = period.get("region")
         if region is None and isinstance(period.get("place"), str):
@@ -1033,7 +1079,7 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
         return Estimate(p, "unreachable", reason=why)
 
     try:
-        return combine(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen)
+        return combine(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen, down_hits)
     except TooFew as e:
         return Estimate(p, "too-few-pairs", above, below, reason=f"fewer than {MIN_PAIRS} pairs for "
                         + ", ".join(f"{m} gaps / {ERA_LABELS[era]}" for m, era in sorted(e.keys)))
@@ -1041,8 +1087,93 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
         return Estimate(p, "conflict", above, below, reason=str(e))
 
 
+def own_line(hits: list[Hit]) -> list[Hit]:
+    """The hits reached through the person's own line (not through a spouse)."""
+    return [h for h in hits if not (h.path and h.path[0][0] == "spouse")]
+
+
+def relation(h: Hit, up: bool) -> str:
+    if len(h.path) == 1 and h.path[0][0] in ("parent", "child"):
+        return "a parent" if up else "a child"
+    word = "an ancestor" if up else "a descendant"
+    return f"{word}, {'at least ' if h.via_ancestors else ''}{gens_text(h.gens)} {'up' if up else 'down'}"
+
+
+def dated_text(a: Person) -> str:
+    if a.ref_from == "born":
+        return f"its birth ({fmt_point(a.born)})"
+    return f"its first period (from {fmt_point(a.first_start)})" if a.first_start else "its first period"
+
+
+def stated_limits(data: Data, p: Person, up_hits: list[Hit], down_hits: list[Hit], up_met: list[Hit],
+                  down_met: list[Hit]) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+    """What the stated dates alone say of the person's birth, with no generation length counted:
+    not before its own `born` lower bound or the reference of any relative up its own line (a
+    child is never placed before a parent), not after its own upper bound or the reference of any
+    relative down its own line. Returns (lows, highs) as (year, why)."""
+    people = data.people
+    lows: list[tuple[int, str]] = []
+    highs: list[tuple[int, str]] = []
+    own = p.born
+    if own is not None and own.lo is not None:
+        lows.append((own.lo, f"its own stated birth ({fmt_point(own)})"))
+    if own is not None and own.hi is not None:
+        highs.append((own.hi, f"its own stated birth ({fmt_point(own)})"))
+    for h in own_line(up_hits):
+        a = people[h.anchor]
+        if a.ref_lo is not None:
+            lows.append((a.ref_lo, f"{a.id}, {relation(h, True)}, is dated by {dated_text(a)}"))
+    for h in own_line(up_met):
+        b = people[h.anchor].born
+        if b.lo is not None:
+            lows.append((b.lo, f"{h.anchor}, {relation(h, True)}, has a stated birth ({fmt_point(b)})"))
+    for h in own_line(down_hits):
+        a = people[h.anchor]
+        if a.ref_hi is not None:
+            highs.append((a.ref_hi, f"{a.id}, {relation(h, False)}, is dated by {dated_text(a)}"))
+    for h in own_line(down_met):
+        b = people[h.anchor].born
+        if b.hi is not None:
+            highs.append((b.hi, f"{h.anchor}, {relation(h, False)}, has a stated birth ({fmt_point(b)})"))
+    return lows, highs
+
+
 def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_hits: list[Hit],
-            bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int) -> Estimate:
+            bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int,
+            down_hits: list[Hit] | None = None) -> Estimate:
+    """The window counted from the anchors (see `counted`). When a stated date cannot be met by
+    the count (the measured generation lengths are too long or too short for it), the window the
+    stated dates alone allow is written instead, flagged; two counts that disagree stay a conflict."""
+    lows, highs = stated_limits(data, p, up_hits, down_hits or [], up_met, down_met)
+    try:
+        return counted(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen, lows)
+    except Disagree:
+        raise
+    except Conflict as e:
+        return from_stated(data, p, above, below, lows, highs, str(e), max_gen)
+
+
+def from_stated(data: Data, p: Person, above: Hit | None, below: Hit | None, lows: list[tuple[int, str]],
+                highs: list[tuple[int, str]], why: str, max_gen: int) -> Estimate:
+    if not lows or not highs:
+        raise Conflict(f"{why}; the stated dates alone leave the window open, so nothing is written")
+    lo, lo_why = max(lows, key=lambda x: x[0])
+    hi, hi_why = min(highs, key=lambda x: x[0])
+    if lo > hi:
+        raise Conflict(f"{why}; the stated dates alone leave no room either (not before {fmt_year(lo)}: {lo_why}; "
+                       f"not after {fmt_year(hi)}: {hi_why})")
+    parts = [f"the generation lengths measured in the data cannot fit the stated dates ({why}), so the window "
+             f"is taken from the stated dates alone, with no generation length counted; not before {fmt_year(lo)}: "
+             f"{lo_why}; not after {fmt_year(hi)}: {hi_why}"]
+    est = finish(data, p, above, below, lo, hi, (lo, hi), None, parts, max_gen, lo, hi)
+    est.fallback = (f"the count cannot fit the stated dates, so the window is {fmt_range(lo, hi)}, from the stated "
+                    "dates alone")
+    return est
+
+
+def counted(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_hits: list[Hit],
+            bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int,
+            lows: list[tuple[int, str]]) -> Estimate:
     """Two windows are kept apart: one for the birth (counted from relatives dated by birth) and
     one for the first period (counted from relatives dated by a period, such as a scene in adult
     life). Windows of the same kind are intersected; a birth window and a first-period window
@@ -1053,19 +1184,21 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
     has: dict[str, str] = {}  # measure -> description of the side that gave it
     parts: list[str] = []
     extra: list[str] = []
+    fallbacks: list[str] = []
     for hit, direction in ((above, "below"), (below, "above")):
         if not hit:
             continue
         a = people[hit.anchor]
         m = anchor_measure(a)
         alo, ahi = a.ref_range()
-        wlo, whi, eras, notes = propagate(people, gl, m, alo, ahi, hit.path, allowance=data.spouse_allowance)
+        wlo, whi, eras, notes = propagate(people, gl, m, alo, ahi, hit.path, allowance=data.spouse_allowance,
+                                          fallbacks=fallbacks)
         parts.append(anchor_text(people, hit, gl, eras, direction, data))
         extra += notes
         side = f"from {a.id} ({m}) {fmt_range(wlo, whi)}"
         cur = win[m]
         if m in has and (wlo > cur[1] or whi < cur[0]):
-            raise Conflict(f"{has[m]}, {side}: no overlap; two counts of the same kind that disagree usually "
+            raise Disagree(f"{has[m]}, {side}: no overlap; two counts of the same kind that disagree usually "
                            "mean a wrong link or date, so nothing is written")
         win[m] = [max(cur[0], wlo), min(cur[1], whi)]
         has[m] = f"{has[m]} and {side}" if m in has else side
@@ -1131,7 +1264,7 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
     (blo, bhi), (flo, fhi) = win["birth"], win["floruit"]
     if "birth" in has and "floruit" in has:
         if blo > fhi:
-            raise Conflict(f"the person would be born after its own first period: birth window {fmt_range(blo, bhi)} "
+            raise Disagree(f"the person would be born after its own first period: birth window {fmt_range(blo, bhi)} "
                            f"({has['birth']}), first-period window {fmt_range(flo, fhi)} ({has['floruit']})")
         bhi, flo = min(bhi, fhi), max(flo, blo)
         extra.append(f"the birth window ({fmt_range(blo, bhi)}) and the first-period window ({fmt_range(flo, fhi)}) "
@@ -1142,7 +1275,46 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
         lo, hi = blo, bhi
     else:
         lo, hi = flo, fhi
+    # A child's window never starts before a parent's (or any forefather's) reference: also the
+    # imprecise ones the count passed over, such as a mother dated only by a period.
+    for value, why in sorted(lows, key=lambda x: x[0]):
+        if why.startswith("its own stated birth"):
+            continue  # already applied above
+        if value > lo:
+            if value > hi or ("birth" in has and value > bhi):
+                raise Conflict(f"not before {fmt_year(value)}: {why}; this leaves no room for the window counted "
+                               f"from relatives ({fmt_range(lo, hi)})")
+            lo = value
+            if "birth" in has:
+                blo = max(blo, value)
+            extra.append(f"not before {fmt_year(value)}: {why}")
+    if own is not None and own.hi is not None and lo > own.hi:
+        # Only a first-period window gets here (a birth window is held before the bound): the
+        # person was alive by the year of its stated birth bound, so the window starts by then.
+        if lows and own.hi < max(v for v, _ in lows):
+            raise Conflict(f"its own stated birth ({fmt_point(own)}) comes before "
+                           f"{max(lows, key=lambda x: x[0])[1]}")
+        lo = own.hi
+        extra.append(f"the window starts no later than {fmt_year(own.hi)}: its own stated birth ({fmt_point(own)}) "
+                     "means it was alive by then")
 
+    est = finish(data, p, above, below, lo, hi, (blo, bhi) if "birth" in has else None, has, parts + extra,
+                 max_gen, max((v for v, _ in lows), default=None), None)
+    if fallbacks:
+        est.fallback = ("the count does not meet the stated birth of " + ", ".join(dict.fromkeys(fallbacks))
+                        + ", taken there from the stated dates alone")
+    return est
+
+
+def finish(data: Data, p: Person, above: Hit | None, below: Hit | None, lo: float, hi: float,
+           birth: tuple[float, float] | None, has: dict[str, str] | None, parts: list[str], max_gen: int,
+           hard_lo: float | None, hard_hi: float | None) -> Estimate:
+    """Region, target, rounding: the estimate from a window. `birth` is the birth window, if there
+    is one; `has` the kinds of window counted (None: the window comes from stated dates, a birth
+    window); the rounded window never goes before `hard_lo` or after `hard_hi`."""
+    people = data.people
+    own = p.born
+    floruit = has is not None and "floruit" in has
     anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
     region, region_from = pick_region(data, p, anchors, max_gen)
     target = "period"
@@ -1155,31 +1327,31 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
         nowhere = f"no region on the person, its anchors or its relatives within {gens_text(max_gen)}"
         if own is not None:
             status, reason = "no-region", f"{nowhere}, and its birth is already stated ({fmt_point(own)})"
-        elif "birth" not in has:
+        elif birth is None:
             status, reason = "no-region", (f"{nowhere}, and the window is counted from a first period, "
                                            "not a birth, so it cannot be written as the birth")
         else:
-            lo, hi = blo, bhi
+            lo, hi = birth
             tail = (". Written as the birth (the birth window only): no region is known for this person or its "
                     "relatives, and a period needs one" + tail)
 
     wlo = round_outward(math.floor(lo), earlier=True)
     whi = round_outward(math.ceil(hi), earlier=False)
-    if own is not None and own.lo is not None and wlo < own.lo:
-        wlo = own.lo  # rounding must not move the window before the stated birth
-    if own is not None and own.hi is not None and whi > own.hi and "floruit" not in has:
+    if hard_lo is not None and wlo < hard_lo:
+        wlo = math.ceil(hard_lo)  # rounding must not move the window before a stated bound or a parent
+    if own is not None and own.hi is not None and whi > own.hi and not floruit:
         whi = own.hi
+    if hard_hi is not None and whi > hard_hi:
+        whi = math.floor(hard_hi)
     if wlo < CREATION:
         wlo = CREATION
-        extra.append(f"start held at {fmt_year(CREATION)}, the creation of Adam")
+        parts.append(f"start held at {fmt_year(CREATION)}, the creation of Adam")
     if whi < wlo:
-        raise Conflict("window lies before the creation of Adam")
+        raise Disagree("window lies before the creation of Adam")
 
-    parts += extra
     est = Estimate(p, status, above, below, (wlo, whi), (lo, hi), region, reason=reason, target=target,
-                   region_from=region_from)
-    est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
-                 + "".join(f"; {x}" for x in parts[2:]) + tail)
+                   region_from=region_from, parts=parts, tail=tail)
+    est.set_notes()
     est.flag = far_region_flag(people, p, region_from, max_gen)
     return est
 
@@ -1232,10 +1404,67 @@ def estimate_all(data: Data, gl: dict[tuple[str, str], GenLength], max_gen: int,
     for p in data.people.values():
         if estimable(p):
             est = estimate_one(data, gl, p, max_gen, refresh)
-            if p.estimated and est.status not in ("estimated", "skipped"):
-                est.reason += "; its older Estimated: period stays in the file, check it by hand"
             out.append(est)
+    parents_first(data, out)
+    for est in out:
+        if est.person.estimated and est.status not in ("estimated", "skipped"):
+            est.reason += "; its older Estimated: period stays in the file, check it by hand"
     return out
+
+
+def written_window_start(p: Person) -> int | None:
+    """Start of the Estimated: window already in the file (period or birth), if any."""
+    items = [x for x in as_list(p.raw.get("periods")) if isinstance(x, dict) and is_estimate(x)]
+    whens = [x.get("when") for x in items]
+    if isinstance(p.raw.get("born"), dict) and is_estimate(p.raw["born"]):
+        whens.append(p.raw["born"])
+    for w in whens:
+        try:
+            pt = parse_when(w).start
+        except DateError:
+            continue
+        if pt is not None and pt.lo is not None:
+            return pt.lo
+    return None
+
+
+def parents_first(data: Data, ests: list[Estimate]) -> None:
+    """A child's window never starts before an estimated parent's window: the parent's estimate
+    of this run, or (when it is skipped) the one already written. Repeated until nothing moves,
+    so a raised parent raises its children in turn."""
+    by_id = {e.person.id: e for e in ests}
+
+    def start_of(pid: str) -> int | None:
+        e = by_id.get(pid)
+        if e is None:
+            return None
+        if e.status == "estimated":
+            return e.window[0]
+        if e.status == "skipped":
+            return written_window_start(e.person)
+        return None
+
+    moved = True
+    while moved:
+        moved = False
+        for e in ests:
+            if e.status != "estimated":
+                continue
+            for pid in e.person.parents:
+                start = start_of(pid)
+                if start is None or start <= e.window[0]:
+                    continue
+                own = e.person.born
+                if start > e.window[1] or (own is not None and own.hi is not None and start > own.hi):
+                    e.status, e.window = "conflict", None
+                    e.reason = (f"the estimated window of its parent {pid} starts in {fmt_year(start)}, after this "
+                                "window ends or after its own stated birth")
+                else:
+                    e.window = (start, e.window[1])
+                    e.parts.append(f"not before {fmt_year(start)}: the estimated window of its parent {pid} starts then")
+                    e.set_notes()
+                moved = True
+                break
 
 
 # --------------------------------------------------------------------------------------------
@@ -1407,16 +1636,22 @@ def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
     return "".join(lines)
 
 
-def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None) -> list[str]:
-    """Edit files; returns messages. Each file is checked by re-parsing before it is saved."""
+def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None,
+                    only_ids: set[str] | None = None) -> list[str]:
+    """Edit files; returns messages. Each file is checked by re-parsing before it is saved.
+
+    `only` (files) and `only_ids` (people): when either is given, only the estimates of those
+    files or people are written."""
     by_file: dict[Path, list[Estimate]] = {}
+    limited = only is not None or only_ids is not None
     for e in ests:
-        if e.status == "estimated":
-            by_file.setdefault(e.person.file, []).append(e)
+        if e.status != "estimated":
+            continue
+        if limited and e.person.file.resolve() not in (only or set()) and e.person.id not in (only_ids or set()):
+            continue
+        by_file.setdefault(e.person.file, []).append(e)
     messages = []
     for path, items in sorted(by_file.items()):
-        if only is not None and path.resolve() not in only:
-            continue
         text = data.files[path]
         try:
             new = edit_text(text, [(e.person.index, estimate_lines(e)) for e in items])
@@ -1502,6 +1737,13 @@ def report(data: Data, ests: list[Estimate], out) -> None:
         for e in flagged:
             print(f"  {e.person.id}: {e.flag}", file=out)
         print(file=out)
+    stated = [e for e in ests if e.status == "estimated" and e.fallback]
+    if stated:
+        print("Stated dates used instead of the count (the measured generation lengths cannot fit them; written, "
+              "check by hand):", file=out)
+        for e in stated:
+            print(f"  {e.person.id}: {window_text(e.window)}; {e.fallback}", file=out)
+        print(file=out)
     for status, title in (("conflict", "Conflicts (nothing written)"), ("too-far", "Beyond --max-gen"),
                           ("too-few-pairs", "Too few pairs to measure (listed, not written)"),
                           ("no-region", "No region found (nothing written)"),
@@ -1522,6 +1764,7 @@ def report(data: Data, ests: list[Estimate], out) -> None:
           f"skipped: {count('skipped')}", file=out)
     collapsed = sum(1 for e in ests if e.status == "estimated" and e.window[0] == e.window[1])
     print(f"collapsed windows (from = to): {collapsed}", file=out)
+    print(f"from stated dates: {len(stated)} (the count could not fit a stated date)", file=out)
     imprecise = sum(1 for e in ests if e.status == "estimated"
                     and any(h and not h.precise for h in (e.above, e.below)))
     print(f"estimates from an imprecise anchor (no precise one within --max-gen): {imprecise}", file=out)
@@ -1537,13 +1780,26 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--data", type=Path, default=DEFAULT_DATA, help="timeline data folder (default: data/timeline)")
     ap.add_argument("--write", action="store_true", help="edit the files (default: dry run)")
-    ap.add_argument("--only", nargs="+", type=Path, metavar="FILE", help="with --write: only edit these files")
+    ap.add_argument("--only", nargs="+", metavar="FILE_OR_ID",
+                    help="with --write: only write the estimates of these files or person ids")
     ap.add_argument("--max-gen", type=int, default=6, help="ignore anchors more than N generations away (default 6)")
     ap.add_argument("--refresh", action="store_true", help="replace existing Estimated: periods")
     ap.add_argument("--pairs", action="store_true", help="print the parent-child pairs used to measure a generation")
     args = ap.parse_args(argv)
 
     data = load(args.data)
+    only_files: set[Path] | None = None
+    only_ids: set[str] | None = None
+    if args.only:
+        only_files, only_ids = set(), set()
+        for item in args.only:
+            if Path(item).is_file():
+                only_files.add(Path(item).resolve())
+            elif item in data.people:
+                only_ids.add(item)
+            else:
+                print(f"--only: not a file or a person id: {item}", file=out)
+                return 2
     errors = [f"{p.id}: {e}" for p in data.people.values() for e in p.errors]
     for e in errors:
         print(f"date not understood: {e}", file=out)
@@ -1558,8 +1814,7 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     ests = estimate_all(data, gl, args.max_gen, args.refresh)
     report(data, ests, out)
     if args.write:
-        only = {p.resolve() for p in args.only} if args.only else None
-        for m in write_estimates(data, ests, only):
+        for m in write_estimates(data, ests, only_files, only_ids):
             print(m, file=out)
     else:
         print("dry run: nothing written (use --write)", file=out)

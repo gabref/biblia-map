@@ -34,7 +34,7 @@ const swatches = [
    'ink-3',
    'accent',
    'gilt',
-   'rubric',
+   'select',
    'outgoing',
    'incoming',
    'both',
@@ -133,7 +133,7 @@ export function StyleguidePage(): React.ReactElement {
                   Cross refs
                </Chip>
                <Chip tone="gilt">Highlighted</Chip>
-               <Chip tone="rubric">Selected</Chip>
+               <Chip tone="select">Selected</Chip>
                <Chip tone="accent" selected onClick={() => undefined}>
                   Pressed
                </Chip>

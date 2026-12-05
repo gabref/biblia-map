@@ -13,5 +13,5 @@ it('declares the timeline tokens', () => {
 it('never derives selection from the red tokens', () => {
    const select = /--select:[^;]*;/.exec(css);
    expect(select).not.toBeNull();
-   expect(select![0]).not.toMatch(/rubric|danger|selected/);
+   expect(select![0]).not.toMatch(/danger|selected/);
 });

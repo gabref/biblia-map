@@ -156,10 +156,10 @@
    }
 
    .nav-link.active svg {
-      color: var(--rubric);
+      color: var(--select);
    }
 
-   /* Thumb-index notch: the one rubric mark that says "you are here". */
+   /* Thumb-index notch: the one select mark that says "you are here". */
    .nav-link::before {
       position: absolute;
       top: 50%;
@@ -167,7 +167,7 @@
       width: 3px;
       height: 1.25rem;
       content: "";
-      background: var(--rubric);
+      background: var(--select);
       border-radius: 0 3px 3px 0;
       opacity: 0;
       translate: -3px -50%;
@@ -331,13 +331,13 @@
       text-transform: uppercase;
    }
 
-   /* Rubric paragraph mark before the eyebrow. */
+   /* Select paragraph mark before the eyebrow. */
    .eyebrow::before {
       flex-shrink: 0;
       width: 6px;
       height: 6px;
       content: "";
-      background: var(--rubric);
+      background: var(--select);
       border-radius: 1px;
       rotate: 45deg;
    }

@@ -36,11 +36,6 @@
    --gilt: light-dark(#a06e0a, #e2b44c);
    --gilt-ink: light-dark(#7a5608, #ebc56d);
    --gilt-soft: light-dark(#f6ecce, rgb(226 180 76 / 0.16));
-   /* Rubric: legacy name for "selected / you are here" (selected verse, active location, verse
-      numerals). It was vermilion; red is now kept for danger only, so it follows --select. */
-   --rubric: var(--select);
-   --rubric-soft: var(--select-soft);
-   --on-rubric: var(--on-select);
 
    /* ---------- Status ---------- */
    --success: light-dark(#2a7550, #63c796);
@@ -58,7 +53,7 @@
    --outgoing: var(--gilt);
    --incoming: light-dark(#2f5fc4, #7fa6f8);
    --both: light-dark(#1f7a72, #56c2b4);
-   --selected: var(--rubric);
+   --selected: var(--select);
    --viz-bar: var(--accent);
    --viz-bar-track: light-dark(rgb(21 25 34 / 0.09), rgb(233 235 239 / 0.1));
    /* Canon sections — categorical; warm = Hebrew-Aramaic, cool = Greek. */
@@ -180,7 +175,7 @@
    --sage: var(--both);
    --teal: var(--both);
    --blue: var(--incoming);
-   --clay: var(--rubric);
+   --clay: var(--select);
 }
 
 :root[data-theme="light"] {

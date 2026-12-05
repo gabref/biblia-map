@@ -25,7 +25,7 @@
 
 /*
  * Tokens exposed as Tailwind utilities, e.g. `bg-surface text-ink-2 border-line
- * rounded-lg font-serif shadow-2 text-rubric`. Values stay as var() so themes switch live.
+ * rounded-lg font-serif shadow-2 text-select`. Values stay as var() so themes switch live.
  */
 @theme inline {
    --color-bg: var(--bg);
@@ -44,8 +44,8 @@
    --color-gilt: var(--gilt);
    --color-gilt-ink: var(--gilt-ink);
    --color-gilt-soft: var(--gilt-soft);
-   --color-rubric: var(--rubric);
-   --color-rubric-soft: var(--rubric-soft);
+   --color-select: var(--select);
+   --color-select-soft: var(--select-soft);
    --color-outgoing: var(--outgoing);
    --color-incoming: var(--incoming);
    --color-both: var(--both);

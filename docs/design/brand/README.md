@@ -11,8 +11,7 @@ mark is that column, reduced to four strokes:
 - **Two reference arcs** (lapis) leaving the rule and returning to it — a cross-reference drawn the
   way the app draws it. Lapis is the pigment for "anything you can act on".
 - **The gilt notch** — the thumb-index notch from the shell's navigation, sitting where the arcs
-  meet the rule: *you are here*, the verse being studied. It was rubric red until 2026-12-05; red
-  is now kept for danger only, and gilt is the app's "you are here in the text" pigment.
+  meet the rule: *you are here*, the verse being studied. Red is kept for danger only, and gilt is the app's "you are here in the text" pigment.
 - **One nested gilt arc** (full mark only) — an outgoing reference, the app's `--outgoing` colour.
 
 Rule + arcs draw a **B**. Dark-first: the tile is `--bg` dark (`#0d1015`), the same desk at night.

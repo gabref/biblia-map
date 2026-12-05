@@ -149,6 +149,15 @@ importance = "minor"
 sources = ["1 Chr 8:33", "1 Chr 9:39"]
 notes = "1 Chr 8:33 and 9:39: one of the sons of Saul, with Jonathan, Malchi-shua and Eshbaal. 1 Sam 31:2 tells that the Philistines killed him with Jonathan and Malchi-shua at Gilboa."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1110 BCE", "1065 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:33", "1 Chr 9:39"]
+notes = "Estimated: 1 generation below saul (reference year 1117 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "pithon"
 name = { en = "Pithon", it = "Piton" }
@@ -158,6 +167,15 @@ refs = ["1 Chr 8:35", "1 Chr 9:41"]
 importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1065 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
 id = "melech-son-of-micah"
@@ -169,6 +187,15 @@ importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1065 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "tarea"
 name = { en = "Tarea (Tahrea)", it = "Tarea" }
@@ -178,6 +205,15 @@ refs = ["1 Chr 8:35", "1 Chr 9:41"]
 importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 spells the name Tarea and 1 Chr 9:41 Tahrea; a son of Micah, the son of Merib-baal."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1065 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
 id = "ahaz-son-of-micah"
@@ -189,6 +225,15 @@ importance = "minor"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal, and father of Jehoaddah. Not the king Ahaz of Judah."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1065 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:35", "1 Chr 9:41"]
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "jehoaddah-son-of-ahaz"
 name = { en = "Jehoaddah (Jarah, son of Ahaz)", it = "Ieoadda" }
@@ -198,6 +243,15 @@ refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 calls him Jehoaddah and 1 Chr 9:42 Jarah (Italian Iara); the two lists put him in the same place, so he is taken as one man with two spellings. Father of Alemeth, Azmaveth and Zimri."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1050 BCE", "930 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "Estimated: 3 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
 id = "alemeth-son-of-jehoaddah"
@@ -209,6 +263,15 @@ importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1040 BCE", "880 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "azmaveth-son-of-jehoaddah"
 name = { en = "Azmaveth (son of Jehoaddah)", it = "Azmavet" }
@@ -218,6 +281,15 @@ refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1040 BCE", "880 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
 id = "zimri-son-of-jehoaddah"
@@ -229,6 +301,15 @@ importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah) and father of Moza. Not king Zimri of Israel."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1040 BCE", "880 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:36", "1 Chr 9:42"]
+notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "moza-son-of-zimri"
 name = { en = "Moza (son of Zimri)", it = "Moza" }
@@ -238,6 +319,15 @@ refs = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
 notes = "1 Chr 8:36-37 and 9:42-43: Zimri became father to Moza, and Moza to Binea. Not the Moza of 1 Chr 2:46."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1030 BCE", "830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
+notes = "Estimated: 5 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
 id = "binea"
@@ -249,6 +339,15 @@ importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 and 9:43: a son of Moza."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1020 BCE", "780 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:37", "1 Chr 9:43"]
+notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "raphah-son-of-binea"
 name = { en = "Raphah (Rephaiah, son of Binea)", it = "Rafa" }
@@ -258,6 +357,15 @@ refs = ["1 Chr 8:37", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 calls him Raphah and 1 Chr 9:43 Rephaiah (Italian Refaia), in the same place of the line, so he is taken as one man with two spellings; he is Binea's son."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1005 BCE", "735 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 8:37", "1 Chr 9:43"]
+notes = "Estimated: 6 generations below mica-son-of-merib-baal (reference year 1053 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "eleasah-son-of-raphah"

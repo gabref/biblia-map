@@ -723,8 +723,13 @@ impl Parser<'_> {
                   children,
                })),
                Err(message) => {
-                  let destination_line =
-                     line + label.bytes().filter(|&b| b == b'\n').count() as u64;
+                  let leading_whitespace = dest.chars().take_while(|c| c.is_whitespace());
+                  let destination_line = line
+                     + label
+                        .chars()
+                        .chain(leading_whitespace)
+                        .filter(|&c| c == '\n')
+                        .count() as u64;
                   self.error(destination_line, message);
                }
             }
@@ -951,6 +956,9 @@ mod tests {
    fn multiline_links_report_scheme_errors_on_the_destination_line() {
       let out = read("Intro\n\n[read\nmore\nhere](http://example.org)");
       assert_eq!(out.errors, [(5, "links must start with `https://`".into())]);
+
+      let out = read("[read](\nhttp://example.org)");
+      assert_eq!(out.errors, [(2, "links must start with `https://`".into())]);
    }
 
    #[test]

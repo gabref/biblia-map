@@ -180,18 +180,18 @@ sources = [{ cite = "it-2 “Syracuse”", url = "https://wol.jw.org/en/wol/d/r1
 notes = "Insight places Syracuse on the SE coast of the island of Sicily (Paul stayed three days, Acts 28:12). The word Sicily is not in the Bible text. The Italian name Sicilia was read on an Italian wol.jw.org results page, not in a verse. Centroid is Wikipedia's point for the island (37.5, 14), provisional."
 
 # Added by research batch positions-01. Each lies east of or beside the land of Israel; the
-# Philistine coast is a child of canaan (it lay within the land promised, it-2 “Philistia”).
+# Philistine coast is a child of canaan as the nearest parent (it-2 “Philistia” calls it the coast of Canaan).
 # Moab's id is land-of-moab because `moab` is the person (people/01-patriarchs.toml).
 [[regions]]
 id = "edom"
 name = { en = "Edom", it = "Edom" }
 parent = "transjordan"
 aliases = ["Seir", "Mount Seir", "Idumea"]
-lat = 30.84
-lon = 35.6
+lat = 30.3
+lon = 35.5
 confidence = "low"
-sources = ["Gen 36:8", { cite = "it-1 “Edom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001258" }, { cite = "Wikipedia, coordinates of “Tafilah”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tafilah|Busaira,_Jordan" }]
-notes = "Gen 36:8: Esau, who is Edom, settled in the mountains of Seir (read on disk, English and Italian). it-1 “Edom”: from the Zered valley in the north about 160 km down to Elath, east to the edge of the desert, and in places west of the Arabah; its heartland east of the Arabah, with Tafileh about 30 km south of the Dead Sea. Later Idumea reached the Negeb and Hebron. Centroid is Wikipedia's point for Tafilah (30.84, 35.6), a town in that heartland, provisional: a rough centre, not a boundary. Child of transjordan, which already names Edom."
+sources = ["Gen 36:8", { cite = "it-1 “Edom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001258" }, { cite = "Wikipedia, coordinates of “Tafilah”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tafilah|Busaira,_Jordan" }, { cite = "Wikipedia, coordinates of “Eilat”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Eilat" }]
+notes = "Approximate position: Gen 36:8: Esau, who is Edom, settled in the mountains of Seir (read on disk, English and Italian). it-1 “Edom” (opened) makes two separate statements. (1) Extent: from the Zered valley in the north about 160 km down to Elath, east to the edge of the desert; its western part crossed the Arabah into the Wilderness of Zin and the Negeb highlands toward Kadesh-barnea, and the article calls the high ground east of the Arabah its true heartland, with Tafileh about 30 km south of the Dead Sea. (2) Later history: Edomites moved north as far as Hebron, and southern Judah came to be called Idumea. Centre worked out from (1): Elath (Wikipedia, Eilat 29.557, 34.952) plus half of 160 km (80 km, about 0.72 degrees of latitude) gives latitude about 30.28, rounded to 30.3; longitude 35.5 is my own estimate, east of the Arabah between Eilat and Tafilah (Wikipedia 30.84, 35.6). Not a sourced figure and not a boundary; it replaces the earlier Tafilah point. Child of transjordan, which already names Edom."
 
 [[regions]]
 id = "land-of-moab"
@@ -199,9 +199,9 @@ name = { en = "Moab", it = "Moab" }
 parent = "transjordan"
 lat = 31.5
 lon = 35.78
-confidence = "medium"
-sources = ["Num 21:13", { cite = "it-2 “Moab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003097" }, { cite = "Wikipedia, coordinates of “Moab”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Moab" }]
-notes = "it-2 “Moab”: a tableland east of the Dead Sea between the Zered valley (south) and the Arnon (north, about 50 km apart in the late wilderness period); about 100 km by 40 km at its largest. Num 21:13: the Arnon is Moab's boundary. Centroid is Wikipedia's point for Moab (31.5017, 35.7767), provisional. The id carries land- because moab is the person."
+confidence = "low"
+sources = ["Num 21:13", { cite = "it-2 “Moab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003097" }, { cite = "Wikipedia, coordinates of “Moab”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Moab" }, { cite = "Wikipedia, coordinates of “Wadi Mujib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Wadi_Mujib" }]
+notes = "Approximate position: it-2 “Moab” (opened): a tableland east of the Dead Sea between the Zered valley (south) and the Arnon (north, about 50 km apart in the late wilderness period); about 100 km by 40 km at its largest. Num 21:13: the Arnon is Moab's boundary. A centre midway between the Arnon (Wikipedia, Wadi Mujib 31.466, 35.573) and the Zered could not be worked out: the Wikipedia article for the Zered (Wadi al-Hasa) has no coordinates. The point is therefore the article's point for Moab (31.5017, 35.7767), provisional, which lies near the northern limit of the land described, not at its centre. The id carries land- because moab is the person."
 
 [[regions]]
 id = "ammon"
@@ -210,9 +210,9 @@ parent = "transjordan"
 aliases = ["Ammonites", "Ammoniti", "Rabbah"]
 lat = 31.95
 lon = 35.93
-confidence = "medium"
+confidence = "low"
 sources = ["Deut 2:19", { cite = "it-1 “Ammonites”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000240" }, { cite = "Wikipedia, coordinates of “Amman”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Amman" }]
-notes = "it-1 “Ammonites”: land east of the Jordan, from the upper Jabbok valley eastward toward the desert; its capital Rabbah, by the headwaters of the Jabbok, is the modern Amman. Centroid is Wikipedia's point for Amman (31.95, 35.93), provisional. Deut 2:19 read on disk (Ammoniti)."
+notes = "Approximate position: it-1 “Ammonites”: land east of the Jordan, from the upper Jabbok valley eastward toward the desert; its capital Rabbah, by the headwaters of the Jabbok, is the modern Amman. The point is Wikipedia's for Amman (31.95, 35.93), provisional: the capital's position, not a centre of the land. Deut 2:19 read on disk (Ammoniti)."
 
 [[regions]]
 id = "philistia"
@@ -221,17 +221,17 @@ parent = "canaan"
 aliases = ["Philistines", "Filistei", "Philistine coast"]
 lat = 31.75
 lon = 34.65
-confidence = "medium"
+confidence = "low"
 sources = ["Ex 15:14", { cite = "it-2 “Philistia”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003469" }]
-notes = "it-2 “Philistia”: the Mediterranean coastal plain from near Joppa in the north down to Gaza in the south, about 80 km of coast and about 24 km inland; five cities (Gaza, Ashkelon, Ashdod, Ekron, Gath). Centroid derived: a point half-way between Gaza (31.51, 34.46, places.toml) and Tel Aviv-Jaffa (Wikipedia 32.08, 34.78) and a little inland, about 31.75, 34.65; my own arithmetic from the article, not a sourced figure. Name checked in Ex 15:14 (Filistea)."
+notes = "Approximate position: it-2 “Philistia” (opened): the Mediterranean coastal plain from near Joppa in the north down to Gaza in the south, about 80 km of coast and about 24 km inland; five cities (Gaza, Ashkelon, Ashdod, Ekron, Gath). The article calls it the coast of Canaan; canaan is used here only as the nearest parent region. Centroid derived: a point half-way between Gaza (31.51, 34.46, places.toml) and Tel Aviv-Jaffa (Wikipedia 32.08, 34.78) and a little inland, about 31.75, 34.65; my own arithmetic from the article, not a sourced figure. Name checked in Ex 15:14 (Filistea)."
 
 [[regions]]
 id = "media"
 name = { en = "Media", it = "Media" }
 parent = "persia"
 aliases = ["Medes", "Medi", "Ecbatana"]
-lat = 37.0
-lon = 47.0
+lat = 35.5
+lon = 48.5
 confidence = "low"
-sources = ["Esth 1:3", "Dan 8:20", { cite = "it-2 “Medes, Media”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002956" }, { cite = "Wikipedia, coordinates of “Media (region)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Media_(region)" }]
-notes = "it-2 “Medes, Media”: a mountain plateau west and south of the Caspian Sea, beyond Lake Urmia to the Araxes valley in the north-west, the Zagros between it and Assyria, Elam to the south, capital Ecbatana; boundaries shifted. Centroid is Wikipedia's point for Media (37, 47), provisional and rough. Child of persia because the verses join Media and Persia (Esth 1:3; Dan 8:20) and the lanes are Persian."
+sources = ["Esth 1:3", "Dan 8:20", { cite = "it-2 “Medes, Media”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002956" }, { cite = "Wikipedia, coordinates of “Media (region)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Media_(region)" }, { cite = "Wikipedia, coordinates of “Ecbatana”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Ecbatana" }]
+notes = "Approximate position: it-2 “Medes, Media” (opened): a mountain plateau west and south of the Caspian Sea, beyond Lake Urmia to the Araxes valley in the north-west, the Zagros between it and Assyria, Elam to the south, capital Ecbatana; boundaries shifted. Centre worked out as a point a little north of Ecbatana (Wikipedia 34.81, 48.52), about 0.7 degrees, so that it lies in the area the article describes with Ecbatana in it; the offset is my own estimate. It replaces Wikipedia's rough point for Media (37, 47), which lay in the north-western part. Child of persia because the verses join Media and Persia (Esth 1:3; Dan 8:20) and the lanes are Persian."

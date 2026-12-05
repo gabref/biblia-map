@@ -81,3 +81,24 @@ Jezreel, Megiddo, Lachish, Shiloh, Bethel.
   Appii Forum and Three Taverns (Paul's journey, journeys/paul.toml could add stops, no route written).
 - `events/01-genesis-to-judges.toml` line 24 (Eden) still says "region is a placeholder".
 - Persian-region events at Ecbatana may now use `region = "media"`.
+
+## Review 2026-12-05
+
+Articles re-opened (WOL links in `sources`); coordinates from the Wikipedia API only.
+
+1. `philistia`: confidence `low`, notes begin "Approximate position:" (centroid is my own midpoint).
+2. `philistia`: removed the claim that it-2 places it in the promised land (entry and comment); says it is the coastal plain, the article calls it the coast of Canaan, `canaan` is the nearest parent.
+3. `land-of-moab`: Wadi Mujib has coordinates (31.466, 35.573) but the Zered (Wadi al-Hasa) has none, so no midpoint could be worked out; kept the article's point, `low`, noted as near the northern limit. `ammon`: `low`, point is the capital's.
+4. `mizpah-in-benjamin`: now says it-2 “Mizpah, Mizpeh” treats Gedaliah's Mizpah (Jer 40-41) under this entry; refs and `low` kept.
+5. `plains-of-moab`: region back to `transjordan`; notes say why not `land-of-moab` (strip north of the Arnon in Num 22).
+6. `ziklag`: figures corrected (22 km NW = 0.14 N, 0.16 W: about 31.38, 34.68); the point was already that, unchanged. The earlier "31.39, 34.62" was wrong.
+7. `mount-hor`: recomputed (SW estimate 30.75, 35.15; Kadesh estimate 30.85, 34.99; midpoint 30.80, 35.07); within 0.03 of the stored point, so the point is kept. Added: article puts it on Edom's border, `edom` the lane, point west of the Arabah.
+8. `edom`: the two statements separated (extent incl. western part to Kadesh-barnea; later Idumea to Hebron). The article does use "heartland" (east of the Arabah), so it stays, attributed. Centre moved to 30.3, 35.5 (Elath + 80 km; longitude my estimate); source Eilat added; `low`.
+9. `media`: centre moved to 35.5, 48.5 (a little north of Ecbatana, 34.81, 48.52); working in notes; Ecbatana source added; `low`.
+10. `sodom`: "east shore in the southern half of the Dead Sea", "recent" dropped, no-site statement kept.
+11. `ramoth-gilead`: article gives Tell Ramith about 45 km SE of the south end of the Sea of Galilee; point derived from Degania Alef (32.708, 35.575): 32.42, 35.92, `low`, "Approximate position:"; generic point kept as cross-check (about 13 km away); Degania Alef source added.
+12. `three-taverns`: `low`.
+13. `gihon`, `mizpah-in-benjamin`: notes reworded in my own words.
+14. `gilgal`: clause added (Mafjir not due east of Jericho; "eastern border", Josh 4:19, allowed to cover the north-east).
+
+Not done: no midpoint for `land-of-moab` (no Zered coordinates). Strict check: 0 errors, 0 warnings.

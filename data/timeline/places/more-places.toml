@@ -18,7 +18,7 @@ lon = 35.53
 refs = ["Gen 10:19", "Gen 13:12", "Gen 19:1", "Gen 19:24"]
 confidence = "low"
 sources = ["Gen 10:19", "Gen 19:24", { cite = "it-2 “Sodom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004176" }, { cite = "Wikipedia, coordinates of “Bab edh-Dhra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Bab_edh-Dhra" }]
-notes = "Approximate position: Gen 10:19 puts the Canaanite boundary at Sodom, Gomorrah, Admah and Zeboiim; it-2 “Sodom” says Sodom lay on the SE boundary of Canaan, in the Low Plain of Siddim, and that many scholars think the cities now lie under the Dead Sea; some recent claims look to sites along the wadis east and south-east of the Dead Sea. The article names no site and says nothing of north or south of the sea. The point is Wikipedia’s for Bab edh-Dhra, on the east side near the south end of the sea: it only marks that general area and is not an identification (the article does not mention Bab edh-Dhra). Region canaan: the border of the land."
+notes = "Approximate position: Gen 10:19 puts the Canaanite boundary at Sodom, Gomorrah, Admah and Zeboiim; it-2 “Sodom” says Sodom lay on the SE boundary of Canaan, in the Low Plain of Siddim, and that many scholars think the cities now lie under the Dead Sea; some claims look to sites along the wadis east and south-east of the Dead Sea. The article names no site. The point is Wikipedia’s for Bab edh-Dhra, on the east shore in the southern half of the Dead Sea: it only marks that general area and is not an identification (the article does not mention Bab edh-Dhra). Region canaan: the border of the land."
 
 [[places]]
 id = "gerar"
@@ -77,18 +77,18 @@ lon = 35.2364
 refs = ["1 Ki 1:33"]
 confidence = "medium"
 sources = ["1 Ki 1:33", { cite = "it-1 “Gihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001691" }, { cite = "Wikipedia, coordinates of “Gihon Spring”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Gihon_Spring" }]
-notes = "1 Ki 1:33: David had Solomon led down to Gihon for his anointing. it-1 “Gihon” places the spring in the Kidron Valley, a short way east of the upper end of the City of David, its source in a natural cave. Coordinates are Wikipedia’s for the Gihon Spring. Not the river Gihon of Eden (Gen 2:13), which the article also treats."
+notes = "1 Ki 1:33: David had Solomon taken down to Gihon to be anointed. it-1 “Gihon” has the spring in the Kidron Valley, just east of the upper City of David, rising in a natural cave. Coordinates are Wikipedia’s for the Gihon Spring. Distinct from the river Gihon of Eden (Gen 2:13), which the same article also covers."
 
 [[places]]
 id = "ramoth-gilead"
 name = { en = "Ramoth-gilead", it = "Ramot-Galaad" }
 region = "transjordan"
-lat = 32.5
-lon = 36.0167
+lat = 32.42
+lon = 35.92
 refs = ["1 Ki 22:3"]
 confidence = "low"
-sources = ["1 Ki 22:3", { cite = "it-2 “Ramoth-gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003638" }, { cite = "Wikipedia, coordinates of “Ramoth-Gilead”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Ramoth-gilead" }]
-notes = "Approximate position: 1 Ki 22:3: Ramoth-gilead belonged to Israel but was held by Syria. it-2 “Ramoth-gilead” puts it in the land of Gad east of the Jordan, calls the exact site uncertain among many suggestions, and names Tell Ramith, about 45 km SE of the south end of the Sea of Galilee. The point is Wikipedia’s for Ramoth-Gilead (32.5, 36.0167); I did not read there which site it stands for."
+sources = ["1 Ki 22:3", { cite = "it-2 “Ramoth-gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003638" }, { cite = "Wikipedia, coordinates of “Ramoth-Gilead”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Ramoth-gilead" }, { cite = "Wikipedia, coordinates of “Degania Alef”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Degania_Alef" }]
+notes = "Approximate position: 1 Ki 22:3: Ramoth-gilead belonged to Israel but was held by Syria. it-2 “Ramoth-gilead” (opened) puts it in the land of Gad east of the Jordan, calls the exact site uncertain among many suggestions, and names Tell Ramith, about 45 km SE of the south end of the Sea of Galilee. No coordinates for Tell Ramith were found, so the point is worked out: the south end of the sea taken as Degania Alef (Wikipedia 32.708, 35.575), then 45 km at SE (45 degrees): about 0.29 degrees south and 0.34 east, giving about 32.42, 35.92. The direction is read as exactly south-east, my own simplification. The generic Wikipedia point for Ramoth-Gilead (32.5, 36.0167), which does not say which site it stands for, is kept as a cross-check: it lies about 13 km away."
 
 [[places]]
 id = "mount-moriah"
@@ -123,7 +123,7 @@ lon = 34.68
 refs = ["1 Sam 27:6"]
 confidence = "low"
 sources = ["1 Sam 27:6", { cite = "it-2 “Ziklag”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004731" }, { cite = "Wikipedia, coordinates of “Tel Haror”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Haror" }]
-notes = "Approximate position: 1 Sam 27:6: Achish gave Ziklag to David, and it belongs to the kings of Judah. it-2 “Ziklag” says various sites have been suggested; it names Tell esh-Shariah (Tel Sera), favoured by Aharoni and others, and says Ziklag lay about 7 km east of Gerar and about 22 km NW of Beer-sheba. No coordinates for Tel Sera were found, so the point is worked out from the first distance: 7 km due east of Tel Haror (Gerar, 31.382, 34.607) gives about 31.38, 34.68. The 22 km NW of Beer-sheba (31.24, 34.84 in places.toml) gives about 31.39, 34.62, which agrees within a few kilometres."
+notes = "Approximate position: 1 Sam 27:6: Achish gave Ziklag to David, and it belongs to the kings of Judah. it-2 “Ziklag” says various sites have been suggested; it names Tell esh-Shariah (Tel Sera), favoured by Aharoni and others, and says Ziklag lay about 7 km east of Gerar and about 22 km NW of Beer-sheba. No coordinates for Tel Sera were found, so the point is worked out from the first distance: 7 km due east of Tel Haror (Gerar, 31.382, 34.607) gives about 31.38, 34.68. Check with the second distance: 22 km NW of Beer-sheba (31.24, 34.84 in places.toml) is about 15.6 km north and 15.6 km west, i.e. 0.14 degrees north and 0.16 west, giving about 31.38, 34.68, the same point."
 
 [[places]]
 id = "carchemish"
@@ -156,6 +156,6 @@ region = "italy"
 lat = 41.5619
 lon = 12.8739
 refs = ["Acts 28:15"]
-confidence = "medium"
+confidence = "low"
 sources = ["Acts 28:15", { cite = "it-2 “Three Taverns”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004388" }, { cite = "Wikipedia, coordinates of “Tre Taverne”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tres_Tabernae" }]
 notes = "Acts 28:15: see appii-forum. it-2 “Three Taverns” puts it on the Appian Way about 49 km SE of Rome and about 15 km before the Marketplace of Appius; only a few Roman ruins remain. Coordinates are Wikipedia’s for Tres Tabernae (Tre Taverne); the article names no modern town, so the match rests on the distance."

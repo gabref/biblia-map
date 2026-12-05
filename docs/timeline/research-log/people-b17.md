@@ -95,3 +95,10 @@ Dating basis, by group:
 - `nehemiah`: add `parents = ["hacaliah"]` only if Hacaliah is given an entry (not done, genealogy).
 - `zerubbabel` note on Sheshbazzar (see above) should be revised by the owner if the entries stay separate.
 - Persons with no Insight article opened: Mithredath, Tabeel, Rehum, Shimshai, Shethar-bozenai rest on the verses only (the search did not return articles for them).
+
+## Review 2026-12-05
+- Esth 1:10: the six officials (abagtha, bigtha, biztha, carkas, harbona, mehuman) now have `between 493 and 492 BCE`, as zethar in b18; the 180 days of Esth 1:4 and the seven days of 1:5 can run into 492. Note added to each.
+- Italian `Maasea` corrected to `Maaseia` (maaseiah-stood-beside-ezra, maaseiah-levite-explained-law), as in Italian Neh 8:4, 8:7.
+- Names of bani-levite-explained-law and jeshua-levite-explained-law no longer carry a citation: "Bani (Levite who explained the Law)", "Jeshua (Levite who explained the Law)" (Italian likewise).
+- Kept: `sex` left empty where the verse does not mark it (the policy of this batch); b18 was aligned to it.
+- Needs outside my files: Hashum (Neh 8:4), Sherebiah, Shabbethai, Kelita (Neh 8:7), Kadmiel, Pethahiah (Neh 9:4-5) act in the dated scene of Neh 8-9 (455 BCE) and have no entry; they were filed as genealogy by first reference and should be added by the project manager.

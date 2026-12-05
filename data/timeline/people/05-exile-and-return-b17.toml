@@ -313,7 +313,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "maaseiah-stood-beside-ezra"
-name = { en = "Maaseiah (beside Ezra)", it = "Maasea (accanto a Esdra)" }
+name = { en = "Maaseiah (beside Ezra)", it = "Maaseia (accanto a Esdra)" }
 importance = "minor"
 refs = ["Neh 8:4"]
 confidence = "high"
@@ -511,7 +511,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "bani-levite-explained-law"
-name = { en = "Bani (Levite, Neh 8:7)", it = "Bani (levita, Ne 8:7)" }
+name = { en = "Bani (Levite who explained the Law)", it = "Bani (levita che spiegava la Legge)" }
 importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
@@ -583,7 +583,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "jeshua-levite-explained-law"
-name = { en = "Jeshua (Levite, Neh 8:7)", it = "Iesua (levita, Ne 8:7)" }
+name = { en = "Jeshua (Levite who explained the Law)", it = "Iesua (levita che spiegava la Legge)" }
 importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
@@ -619,7 +619,7 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "maaseiah-levite-explained-law"
-name = { en = "Maaseiah (Levite)", it = "Maasea (levita)" }
+name = { en = "Maaseiah (Levite)", it = "Maaseia (levita)" }
 importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
@@ -811,12 +811,12 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
 
 [[people]]
 id = "bigtha"
@@ -830,12 +830,12 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
 
 [[people]]
 id = "biztha"
@@ -849,12 +849,12 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
 
 [[people]]
 id = "carkas"
@@ -868,12 +868,12 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
 
 [[people]]
 id = "harbona"
@@ -887,12 +887,12 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
 
 [[people]]
 id = "mehuman"
@@ -906,9 +906,9 @@ notes = "One of the seven court officials who were the king’s personal attenda
 
 [[people.periods]]
 place = "shushan"
-when = "493 BCE"
+when = { between = ["493 BCE", "492 BCE"] }
 role = "served"
 label = { en = "Court official, personal attendant of Ahasuerus", it = "Funzionario di corte, servitore personale di Assuero" }
 confidence = "low"
 sources = ["Esth 1:3", "Esth 1:10"]
-notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."
+notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts in the third year of Ahasuerus; the event ahasuerus-banquet stores that as 493 BCE (itself derived in that entry). The 180 days of Esth 1:4 and the seven days of 1:5 run on from the third year, so the seventh day can fall in 492; see zethar. The verse gives no other time for them. Place: Shushan, where the banquet was held (Esth 1:2, 5)."

@@ -51,3 +51,12 @@ encyclopaedia page for Quirinius could be opened (404 and 403), so no end date o
 - Event `jesus-born` or a registration event could link `quirinius`.
 - `kingdom-of-ammon` has no dates; the Ammon periods use `of` without warning because of that.
 - No region for Hamath: `aram` used.
+
+## Review 2026-12-05
+- Scope: `scope = "bible"` on amon-chief-of-the-city, joshua-chief-of-the-city, zebadiah-son-of-ishmael, tertius, quartus, quirinius (not secular-history people; compare Pilate, Felix, Festus). Foreign kings keep the file default `world`.
+- Ids renamed to say no more than the verse ("chief of the city", 1 Ki 22:26; 2 Ki 23:8): amon-governor-of-samaria -> amon-chief-of-the-city; joshua-governor -> joshua-chief-of-the-city. The checklist rows still use the old ids (not edited).
+- Amon: window `c. 920 BCE` (event ahab-killed-at-ramoth-gilead), confidence low; 1 Ki 22:26-28 is the day before the battle.
+- Joshua: window `to 642 BCE`, role `lived`, label "Gate named for him stands in Josiah's day"; the verse names only a gate, no source dates the man.
+- Quirinius: notes now say "an inscription that scholars apply to him", and that it-2 puts the revolt of Judas (Acts 5:37) in the 37th year after Actium.
+- Kept: Nahash window 1117-1078 (no year derivable, the note says "early part").
+- Needs outside my files: `joram-son-of-toi` `parents = ["toi"]` (already listed above); the checklist rows for the two renamed ids.

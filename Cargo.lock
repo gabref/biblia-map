@@ -202,11 +202,17 @@ name = "bibliamap-submissions"
 version = "0.1.0"
 dependencies = [
  "axum",
+ "base64",
+ "chrono",
  "clap",
+ "getrandom 0.4.3",
+ "hmac",
  "http-body-util",
  "reqwest",
  "rusqlite",
+ "serde",
  "serde_json",
+ "sha2",
  "tempfile",
  "thiserror",
  "tokio",

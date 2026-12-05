@@ -8,9 +8,16 @@ license.workspace = true
 
 [dependencies]
 axum.workspace = true
+base64.workspace = true
+chrono.workspace = true
 clap.workspace = true
+getrandom.workspace = true
+hmac.workspace = true
 reqwest.workspace = true
 rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
 thiserror.workspace = true
 tokio.workspace = true
 tower-http.workspace = true
@@ -19,6 +26,5 @@ tracing-subscriber.workspace = true
 
 [dev-dependencies]
 http-body-util.workspace = true
-serde_json.workspace = true
 tempfile.workspace = true
 tower.workspace = true

@@ -2110,7 +2110,7 @@ hakkatan,Hakkatan,Accatan,,man,Ezra 8:12,,"father of Johanan, returned with Ezra
 johanan-son-of-hakkatan,Johanan,Ioanan,,man,Ezra 8:12,,"son of Hakkatan, returned with Ezra",,johanan-son-of-hakkatan
 eliphelet-returned-ezra,Eliphelet,Elifelet,,man,Ezra 8:13,,returned with Ezra,,eliphelet-returned-ezra
 jeiel-returned-ezra,Jeiel,Ieiel,,man,Ezra 8:13,,returned with Ezra,,jeiel-returned-ezra
-shemaiah-son-of-adonikam,Shemaiah,Semaia,,man,Ezra 8:13,,"son of Adonikam, returned with Ezra",yes,shemaiah-son-of-adonikam
+shemaiah-son-of-adonikam,Shemaiah,Semaia,,man,Ezra 8:13,,"son of Adonikam, returned with Ezra",yes,shemaiah-of-adonikam
 uthai-son-of-bigvai,Uthai,Utai,,man,Ezra 8:14,,"son of Bigvai, returned with Ezra",,uthai-son-of-bigvai
 zabbud,Zabbud,Zabbud,,man,Ezra 8:14,,"son of Bigvai, returned with Ezra",,zabbud
 ariel-leader-sent-iddo,Ariel,Ariel,,man,Ezra 8:16,,leader sent to Iddo,,ariel-leader-sent-iddo
@@ -2153,10 +2153,10 @@ hanani-son-of-immer,Hanani,Hanani,,man,Ezra 10:20,,"son of Immer, priest, foreig
 elijah-son-of-harim,Elijah,Elia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,elijah-son-of-harim
 jehiel-son-of-harim,Jehiel,Iehiel,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,jehiel-son-of-harim
 maaseiah-son-of-harim,Maaseiah,Maaseia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,maaseiah-son-of-harim
-shemaiah-priest-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:21,,"son of Harim, priest, married a foreign wife",,shemaiah-priest-son-of-harim
+shemaiah-priest-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:21,,"son of Harim, priest, married a foreign wife",,shemaiah-son-of-harim-10-21
 uzziah-son-of-harim,Uzziah,Uzzia,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,uzziah-son-of-harim
 elioenai-son-of-pashhur,Elioenai,Elioenai,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,elioenai-son-of-pashhur
-jozabad-priest-married-foreign,Jozabad,Iozabad,,man,Ezra 10:22,,priest who married a foreign wife,,jozabad-priest-married-foreign
+jozabad-priest-married-foreign,Jozabad,Iozabad,,man,Ezra 10:22,,priest who married a foreign wife,,jozabad-son-of-pashhur
 maaseiah-son-of-pashhur,Maaseiah,Maaseia,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,maaseiah-son-of-pashhur
 nethanel-son-of-pashhur,Nethanel,Netanel,,man,Ezra 10:22,,"son of Pashhur, married a foreign wife",,nethanel-son-of-pashhur
 eliezer-levite-married-foreign,Eliezer,Eliezer,,man,Ezra 10:23,,Levite who married a foreign wife,,eliezer-levite-married-foreign
@@ -2452,7 +2452,7 @@ jeremiah-priest-returned-zerubbabel,Jeremiah,Geremia,,man,Neh 12:1,Neh 12:12,pri
 rehum-priest-returned-zerubbabel,Rehum,Reum,,man,Neh 12:3,,priest who returned with Zerubbabel,yes,rehum-priest-returned-zerubbabel
 maadiah,Maadiah,Maadia,,man,Neh 12:5,,returned priest,yes,maadiah
 amok,Amok,Amoc,,man,Neh 12:7,Neh 12:20,returned priest,,amok
-hilkiah-returned-priest-head,Hilkiah,Ilchia,,man,Neh 12:7,Neh 12:21,"returned priest, head of a house",yes,hilkiah-returned-priest-head
+hilkiah-returned-priest-head,Hilkiah,Ilchia,,man,Neh 12:7,Neh 12:21,"returned priest, head of a house",yes,hilkiah-priest-returned-zerubbabel
 sallu-priest-returned-zerubbabel,Sallu,Sallu,,man,Neh 12:7,,priest who returned with Zerubbabel,,sallu-priest-returned-zerubbabel
 unni-levite-returned-zerubbabel,Unni,Unni,,man,Neh 12:9,,Levite who returned with Zerubbabel,,unni-levite-returned-zerubbabel
 joiada-son-of-eliashib,Joiada,Ioiada,,man,Neh 12:10,Neh 12:22; Neh 13:28,"son of Eliashib, high priest",,

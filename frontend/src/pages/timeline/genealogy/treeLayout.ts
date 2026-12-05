@@ -44,23 +44,36 @@ export function relatives(people: People, selected: string, direction: 'anc' | '
    return seen;
 }
 
-// Follow each recorded branch to the next visible ancestor. Keep the actual hidden
-// people so opening a pill can restore their individual links and generations.
-function connections(people: People, visible: (id: string) => boolean): Edge[] {
+function parentEdges(p: Person, child: string, previous?: Edge): Edge[] {
+   const run = previous ? [...previous.run, p.id] : [];
+   return [...p.parents, ...p.ancestors].map((link, i) => ({
+      from: link.person, to: child, run,
+      kind: previous?.kind === 'legal' ? 'legal' : link.kind,
+      via: i >= p.parents.length || previous?.via === 'ancestor' ? 'ancestor' : 'parent',
+   }));
+}
+
+function branchKey(edge: Edge) { return [edge.from, edge.kind, edge.via].join('/'); }
+
+function connections(people: People, visible: (id: string) => boolean, line: Lineage | null): Edge[] {
    const edges: Edge[] = [];
+   const lineParent = new Map(line?.path.slice(1).map((id, i) => [id, line.path[i]]));
    for (const child of people.values()) {
       if (!visible(child.id)) continue;
-      const stack: Edge[] = [];
-      function addParents(p: Person, run: string[], previous?: Edge) {
-         const kin = [...p.parents, ...p.ancestors];
-         for (let i = kin.length - 1; i >= 0; i--) {
-            const link = kin[i];
-            stack.push({ from: link.person, to: child.id, run,
-               kind: previous?.kind === 'legal' ? 'legal' : link.kind,
-               via: i >= p.parents.length || previous?.via === 'ancestor' ? 'ancestor' : 'parent' });
-         }
+      const parents = parentEdges(child, child.id);
+      // Remember the compiled run to each hidden ancestor. If another branch meets it,
+      // keep that run without changing the order of the child's distinct parent branches.
+      const compiled = new Map<string, Edge>();
+      let candidates = parents, next = lineParent.get(child.id);
+      while (next !== undefined) {
+         const edge = candidates.find(e => e.from === next);
+         const ancestor = people.get(next);
+         if (!edge || !ancestor || visible(next)) break;
+         compiled.set(branchKey(edge), edge);
+         candidates = parentEdges(ancestor, child.id, edge);
+         next = lineParent.get(next);
       }
-      addParents(child, []);
+      const stack = parents.reverse();
       const visited = new Set<string>();
       while (stack.length) {
          const edge = stack.pop()!;
@@ -68,10 +81,10 @@ function connections(people: People, visible: (id: string) => boolean): Edge[] {
          if (!ancestor || edge.from === child.id) continue;
          if (visible(edge.from)) edges.push(edge);
          else {
-            const key = [edge.from, edge.kind, edge.via].join('/');
+            const key = branchKey(edge);
             if (visited.has(key)) continue;
             visited.add(key);
-            addParents(ancestor, [...edge.run, ancestor.id], edge);
+            stack.push(...parentEdges(ancestor, child.id, compiled.get(key) ?? edge).reverse());
          }
       }
    }
@@ -135,10 +148,27 @@ function assignLanes(nodes: Map<string, TreeNode>, selected: string, up: Map<str
       node.lane = lane;
       return node;
    }
-   function walk(start: string) {
-      const first = place(start, 0);
-      if (!first) return;
-      const stack = [first];
+   // Finish each ancestor subtree in recorded parent order before starting the next.
+   // A single-parent chain can share a lane; each new branch needs its own space.
+   const ancestors: TreeNode[] = [];
+   const pending: Array<{ id: string; firstLane?: number }> = [{ id: selected }];
+   const seen = new Set<string>();
+   let nextLane = 0;
+   while (pending.length) {
+      const { id, firstLane } = pending.pop()!;
+      const parents = up.get(id) ?? [];
+      if (firstLane !== undefined) {
+         const lane = parents.length === 1 && id !== selected ? Math.max(firstLane, nodes.get(parents[0].from)!.lane) : nextLane;
+         const node = place(id, lane)!;
+         ancestors.push(node);
+         nextLane = Math.max(nextLane, node.lane + 1);
+      } else if (nodes.has(id) && !seen.has(id)) {
+         seen.add(id);
+         pending.push({ id, firstLane: nextLane });
+         for (let i = parents.length - 1; i >= 0; i--) pending.push({ id: parents[i].from });
+      }
+   }
+   function walk(stack: TreeNode[]) {
       while (stack.length) {
          const node = stack.pop()!;
          const relatives: TreeNode[] = [];
@@ -155,8 +185,11 @@ function assignLanes(nodes: Map<string, TreeNode>, selected: string, up: Map<str
          stack.push(...relatives.reverse());
       }
    }
-   walk(selected);
-   for (const node of nodes.values()) walk(node.id);
+   walk(ancestors);
+   for (const node of nodes.values()) {
+      const start = place(node.id, 0);
+      if (start) walk([start]);
+   }
    return occupied;
 }
 
@@ -165,7 +198,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const path = new Set(line?.path);
    const basic = (id: string) => id === selected || id === line?.from || id === line?.to || rank[people.get(id)!.importance] <= level;
    const visible = (id: string) => basic(id) || open.has(id);
-   const edges = connections(people, visible);
+   const edges = connections(people, visible, line);
    const up = byEndpoint(edges, 'to'), down = byEndpoint(edges, 'from');
    const ancestors = relatives(people, selected, 'anc'), descendants = relatives(people, selected, 'desc');
    const nodes = new Map<string, TreeNode>();
@@ -214,7 +247,7 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       if (edge.run.length) pill(edge, 'hidden', x, y);
    }
    if (open.size) {
-      for (const edge of connections(people, basic)) {
+      for (const edge of connections(people, basic, line)) {
          if (!edge.run.length || !edge.run.every(id => open.has(id))) continue;
          const last = nodes.get(edge.run[0])!, child = nodes.get(edge.to)!;
          pill(edge, 'close', (last.x + child.x) / 2, (last.y + child.y) / 2);

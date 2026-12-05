@@ -7,6 +7,55 @@ import { fitZoom, treeLayout } from './treeLayout';
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
 
+function pedigree(parents: Record<string, string[]>, minor: string[] = []) {
+   const base = people.get('obed')!;
+   return new Map<string, Person>(Object.entries(parents).map(([id, ids]) => [id, {
+      ...base, id, importance: minor.includes(id) ? 'minor' : 'major',
+      parents: ids.map(person => ({ ...base.parents[0], person })),
+   }]));
+}
+
+it('reserves the two ancestor subtrees in parent order across four generations', () => {
+   const family = pedigree({
+      child: ['a', 'b'], a: ['aa', 'ab'], b: ['ba', 'bb'],
+      aa: ['aaa', 'aab'], ab: ['aba', 'abb'], ba: ['baa', 'bab'], bb: ['bba', 'bbb'],
+      aaa: [], aab: [], aba: [], abb: [], baa: [], bab: [], bba: [], bbb: [],
+   });
+   const { nodes } = treeLayout(family, { ...options, selected: 'child' });
+   const lanes = new Map(nodes.map(n => [n.id, n.lane]));
+   for (const row of [['a', 'b'], ['aa', 'ab', 'ba', 'bb'], ['aaa', 'aab', 'aba', 'abb', 'baa', 'bab', 'bba', 'bbb']]) {
+      row.forEach((id, i) => expect(lanes.get(id)).toBeLessThan(lanes.get(row[i + 1] ?? 'child')!));
+   }
+   const branch = (prefix: string) => nodes.filter(n => n.id.startsWith(prefix)).map(n => n.lane);
+   expect(Math.max(...branch('a'))).toBeLessThan(Math.min(...branch('b')));
+});
+
+it('keeps the compiled path through the second of two converging hidden branches', () => {
+   const family = pedigree({ a: [], b: ['a'], c: ['b'], d: ['b'], e: ['c', 'd'] }, ['b', 'c', 'd']);
+   const line = { ...core.lineages[0], from: 'a', to: 'e', path: ['a', 'b', 'd', 'e'] };
+   const opts = { ...options, level: 0, selected: 'e', line } as const;
+   const collapsed = treeLayout(family, opts);
+   expect(collapsed.links.filter(e => e.lit)).toMatchObject([{ from: 'a', to: 'e' }]);
+   const pill = collapsed.pills.find(p => p.kind === 'hidden' && p.run.includes('d'))!;
+   expect(pill.run).toEqual(['d', 'b']);
+   const expanded = treeLayout(family, { ...opts, open: new Set(pill.run) });
+   expect(expanded.links.filter(e => e.lit).map(e => [e.from, e.to])).toEqual([['a', 'b'], ['b', 'd'], ['d', 'e']]);
+   expect(expanded.pills.find(p => p.kind === 'close')?.run).toEqual(pill.run);
+});
+
+it('keeps separate collapsed parent branches in recorded order when the second is highlighted', () => {
+   const family = pedigree({ a: [], b: [], c: ['a'], d: ['b'], e: ['c', 'd'] }, ['c', 'd']);
+   const line = { ...core.lineages[0], from: 'b', to: 'e', path: ['b', 'd', 'e'] };
+   const { nodes } = treeLayout(family, { ...options, level: 0, selected: 'e', line });
+   expect(nodes.find(n => n.id === 'a')!.lane).toBeLessThan(nodes.find(n => n.id === 'b')!.lane);
+});
+
+it('keeps co-parents in order when their subtrees share an ancestor', () => {
+   const family = pedigree({ child: ['a', 'b'], a: ['shared', 'other'], b: ['shared'], shared: [], other: [] });
+   const { nodes } = treeLayout(family, { ...options, selected: 'child' });
+   expect(nodes.find(n => n.id === 'a')!.lane).toBeLessThan(nodes.find(n => n.id === 'b')!.lane);
+});
+
 it('lays out generations and lanes with the prototype measures and parent order', () => {
    const layout = treeLayout(people, options);
    const node = (id: string) => layout.nodes.find(n => n.id === id)!;

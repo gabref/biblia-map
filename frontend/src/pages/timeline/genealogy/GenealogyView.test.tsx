@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
@@ -56,11 +57,21 @@ it('resolves a former person id', async () => {
    expect(await screen.findByRole('img', { name: /Jeremiah/ })).toBeVisible();
 });
 
-it('keeps an unknown person from opening an unrelated card', async () => {
+it.each(['sel=missing', 'line=missing', 'line=', 'set=checked&line=abraham-to-paul&sel=jeremiah'])('shows %s as unavailable before mounting any person panel', async query => {
    const { requests } = mockTimelineFetch();
-   renderView('sel=missing');
+   renderView(query);
    expect(await screen.findByText(/not shown in this view/i)).toBeVisible();
+   expect(screen.queryByRole('complementary')).toBeNull();
    expect(requests.some(p => p.includes('passages/'))).toBe(false);
+});
+
+it('shows the active lineage’s pending review and unverified links alongside its title', async () => {
+   const line = { ...core.lineages[0], unverifiedLinks: 2 };
+   mockTimelineFetch({ override: { 'all/core.json': { ...core, lineages: [line] } } });
+   renderView('line=abraham-to-paul');
+   const strip = (await screen.findByText('Highlighted line · Abraham to Paul')).closest<HTMLElement>('.gen-strip')!;
+   expect(within(strip).getByText('to be verified')).toBeVisible();
+   expect(within(strip).getByText('2 links not yet verified')).toBeVisible();
 });
 
 it('retries the minor file and shows the requested tree', async () => {
@@ -100,21 +111,30 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
    renderView('sel=later');
    fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
-   fireEvent.click(within(chart).getByText('+1'));
+   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    expect(within(chart).getByText('−1', { selector: 'text' })).toBeVisible();
    fireEvent.doubleClick(within(chart).getByText('Later', { selector: 'text' }));
    expect(within(chart).queryByText('Isaac', { selector: 'text' })).toBeNull();
-   expect(within(chart).getByText('+1')).toBeVisible();
+   expect(within(chart).getByText('1 hidden generation', { selector: 'text' })).toBeVisible();
 });
 
-it('labels secular birth dates and identifies the chronology of alternatives', async () => {
+it('labels secular dates in the summary and renders each date with its chronology once in Sources', async () => {
    const p = people.people[0];
-   const born = { ...p.born!, chronology: 'secular', alt: [p.born] };
-   mockTimelineFetch({ override: { 'all/people.json': { people: [{ ...p, born }] } } });
+   const born = { ...p.born!, chronology: 'secular', alt: [year(-2015), { ...year(-2014), chronology: 'secular' }] };
+   const periods = [{ ...p.periods[0], when: { from: year(-1950), to: year(-1942), chronology: 'secular' } }];
+   mockTimelineFetch({ override: { 'all/people.json': { people: [{ ...p, born, periods }] } } });
    renderView('sel=abraham');
-   expect(await screen.findByText(/Born.*2018 B.C.E.*secular chronology/i)).toBeVisible();
-   expect(screen.getByText(/alternative dating.*2018 B.C.E.*JW chronology/i)).toBeVisible();
+   expect(await screen.findByText(/2018 B.C.E. · secular chronology/i)).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Sources' }));
+   const card = screen.getByRole('article');
+   expect(card).toHaveTextContent('2018 B.C.E. · secular chronology–1843 B.C.E.');
+   expect(card).toHaveTextContent('alternative dating · 2016 B.C.E. · JW chronology');
+   expect(card).toHaveTextContent('alternative dating · 2015 B.C.E. · secular chronology');
+   expect(card).toHaveTextContent('1951–1943 B.C.E. · secular chronology');
+   for (const date of ['2018 B.C.E.', '1843 B.C.E.', '2016 B.C.E.', '2015 B.C.E.', '1951–1943 B.C.E.']) {
+      expect(card.textContent!.split(date)).toHaveLength(2);
+   }
 });
 
 it('fits a wide tree below the ordinary zoom floor and resumes at the floor on zoom in', async () => {

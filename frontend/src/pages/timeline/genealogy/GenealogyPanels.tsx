@@ -3,10 +3,10 @@ import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { AppLink } from '../../../routing/AppLink';
 import { researchHref, timelineHref, type RouteParams } from '../../../routing/routes';
-import type { AltDate, KinLink, Person } from '../../../timeline/contract';
+import type { KinLink, Person } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatWhen } from '../../../timeline/format/dates';
+import { formatDated } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
@@ -43,21 +43,6 @@ function KinRows({ direct, distant, people, select, up }: {
    </div>;
 }
 
-function PersonDates({ person }: { person: Person }): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   function dateText(date: AltDate): string {
-      const chronology = date.chronology === 'secular' ? t('timeline.genealogy.secular') : t('timeline.genealogy.jw');
-      return formatWhen(date, locale) + ' · ' + chronology;
-   }
-   const dates = [person.born, person.died];
-   const annotated = dates.some(d => d?.chronology || d?.alt?.length);
-   if (!annotated) return <>{formatWhen({ from: person.born, to: person.died }, locale)}</>;
-   return <>{dates.map((d, i) => d && <span key={i} className="gen-date">
-      {t(i === 0 ? 'timeline.genealogy.born' : 'timeline.genealogy.died')} · {dateText(d)}
-      {d.alt?.map((alt, j) => <small key={j}>{t('timeline.entry.altDating')} · {dateText(alt)}</small>)}
-   </span>)}</>;
-}
-
 export function GenealogyPanels({ store, people, person, params, counts, select }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const name = txt(person.name, locale);
@@ -68,7 +53,7 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
       <section className="panel gen-card" aria-label={t('timeline.genealogy.selected')}>
          <p className="eyebrow">{t('timeline.genealogy.selected')}</p>
          <h2><i className="gen-dot" style={{ backgroundColor: paletteVar(person.color) }} />{name}</h2>
-         <p><PersonDates person={person} /> · {t(`timeline.genealogy.importance.${person.importance}`)}</p>
+         <p>{formatDated({ from: person.born, to: person.died }, locale)} · {t(`timeline.genealogy.importance.${person.importance}`)}</p>
          <p>{t('timeline.genealogy.stats', { anc: counts.anc, desc: counts.desc })}</p>
          <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
          {!index ? <Skeleton lines={1} /> : index.byEntry[person.id]?.length ?
@@ -85,10 +70,7 @@ export function GenealogyPanels({ store, people, person, params, counts, select 
          </div></div>}
          <KinRows direct={person.children} distant={person.descendants} up={false} {...{ people, select }} />
          <Disclosure label={t('timeline.entry.sources')}>
-            <EntryCard store={store} entry={{ kind: 'person', row: person }} params={params} headingLevel={3}>
-               {(person.born?.chronology || person.died?.chronology || person.born?.alt?.length || person.died?.alt?.length) ?
-                  <p><PersonDates person={person} /></p> : null}
-            </EntryCard>
+            <EntryCard store={store} entry={{ kind: 'person', row: person }} params={params} headingLevel={3} />
          </Disclosure>
       </section>
       {ties.length > 0 && <section className="panel gen-card"><h2>{t('timeline.genealogy.specialTies')}</h2>

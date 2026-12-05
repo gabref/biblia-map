@@ -6,8 +6,10 @@ import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { txt } from '../../../timeline/format/text';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
+import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
+import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { GenealogyPanels } from './GenealogyPanels';
@@ -62,7 +64,7 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
       });
    }
 
-   if (!person) return <EmptyState title={t('timeline.notShown')} />;
+   if (!person || (lineId !== null && !line)) return <EmptyState title={t('timeline.notShown')} />;
    const name = txt(person.name, locale);
    const summary = t('timeline.genealogy.takeaway', { name, anc: counts.shownAnc, desc: counts.shownDesc });
    return <div className="gen-page">
@@ -106,6 +108,7 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
                {layout.nodes.map(n => <option key={n.id} value={n.id}>{txt(n.person.name, locale)}</option>)}
             </select>
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
+            {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
          </div>
          <TreeCanvas layout={layout} selected={selected} summary={summary} select={select} toggleRun={toggleRun} />
       </div>

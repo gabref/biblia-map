@@ -30,12 +30,23 @@
 .review-table { min-width: 62rem; font-size: var(--text-sm); }
 .review-row {
    display: grid;
-   grid-template-columns: minmax(9rem, 1.4fr) minmax(7rem, 1fr) minmax(8rem, 1.4fr) 8rem minmax(12rem, 1fr) 5rem 5rem;
+   grid-template-columns: var(--review-name-width, minmax(9rem, 1.4fr)) minmax(7rem, 1fr) minmax(8rem, 1.4fr) 8rem minmax(12rem, 1fr) 5rem 5rem;
    align-items: center;
    box-sizing: border-box;
    border-bottom: 1px solid var(--line);
 }
 .review-row > * { min-width: 0; padding-inline: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.review-row > :first-child {
+   position: sticky;
+   inset-inline-start: 0;
+   align-self: stretch;
+   align-content: center;
+   background: var(--surface);
+}
+.review-head > :first-child { background: var(--surface-raised); }
+@media (max-width: 62rem) {
+   .review-table { --review-name-width: min(30vw, 9rem); }
+}
 .review-row [role="cell"]:first-child > * { display: block; overflow: hidden; text-overflow: ellipsis; }
 .review-row code { font: var(--text-2xs)/1.2 var(--font-mono); color: var(--ink-2); }
 .review-row input { accent-color: var(--select); width: 18px; height: 18px; vertical-align: middle; }

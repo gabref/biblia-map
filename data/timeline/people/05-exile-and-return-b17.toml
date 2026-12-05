@@ -382,3 +382,183 @@ label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto
 confidence = "low"
 sources = ["Neh 8:4", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "mishael-stood-left-ezra"
+name = { en = "Mishael (left of Ezra)", it = "Misael (a sinistra di Esdra)" }
+importance = "minor"
+refs = ["Neh 8:4"]
+confidence = "high"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not Daniel’s companion of the same name (Dan 1:6)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto a Esdra durante la lettura della Legge" }
+confidence = "low"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "pedaiah-stood-beside-ezra"
+name = { en = "Pedaiah (beside Ezra)", it = "Pedaia (accanto a Esdra)" }
+importance = "minor"
+refs = ["Neh 8:4"]
+confidence = "high"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto a Esdra durante la lettura della Legge" }
+confidence = "low"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "shema-stood-beside-ezra"
+name = { en = "Shema (beside Ezra)", it = "Sema (accanto a Esdra)" }
+importance = "minor"
+refs = ["Neh 8:4"]
+confidence = "high"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto a Esdra durante la lettura della Legge" }
+confidence = "low"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "uriah-stood-beside-ezra"
+name = { en = "Uriah (beside Ezra)", it = "Uria (accanto a Esdra)" }
+importance = "minor"
+refs = ["Neh 8:4"]
+confidence = "high"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Named among those standing to the right of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto a Esdra durante la lettura della Legge" }
+confidence = "low"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "zechariah-stood-beside-ezra"
+name = { en = "Zechariah (beside Ezra)", it = "Zaccaria (accanto a Esdra)" }
+importance = "minor"
+refs = ["Neh 8:4"]
+confidence = "high"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Named among those standing to the left of Ezra on the wooden podium at the reading of the Law (Neh 8:4). The verse gives no father or office. Not the prophet Zechariah: the verse gives no ancestry."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Stands beside Ezra at the reading of the Law", it = "Sta accanto a Esdra durante la lettura della Legge" }
+confidence = "low"
+sources = ["Neh 8:4", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "akkub-levite-explained-law"
+name = { en = "Akkub (Levite)", it = "Accub (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "azariah-levite-explained-law"
+name = { en = "Azariah (Levite)", it = "Azaria (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "bani-levite-explained-law"
+name = { en = "Bani (Levite, Neh 8:7)", it = "Bani (levita, Ne 8:7)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. Bani is named again among the Levites of Neh 9:4-5; the verses do not say it is the same man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "hanan-levite-explained-law"
+name = { en = "Hanan (Levite)", it = "Hanan (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. Not shown to be Hanan son of Zaccur (Neh 13:13)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "hodiah-levite-explained-law"
+name = { en = "Hodiah (Levite)", it = "Odia (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."

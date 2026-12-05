@@ -61,6 +61,15 @@ tags = ["levite"]
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: of the Gershonites, Joah the son of Zimmah and Eden the son of Joah, Levites who rose to work in Hezekiah’s time. Not shown to be the Joah son of Zimmah of 1 Chr 6:21 (entry joah-gershonite-levite), a Gershonite named in a genealogy; the two are not merged."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["795 BCE", "755 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 29:12"]
+notes = "Estimated: 1 generation above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "zimmah-father-of-joah-hezekiah"
 name = { en = "Zimmah (father of Joah)", it = "Zimma" }
@@ -69,6 +78,15 @@ refs = ["2 Chr 29:12"]
 importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Joah, a Gershonite Levite in the time of Hezekiah. Not shown to be the Zimmah of 1 Chr 6:20 (entry zimmah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["845 BCE", "765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 29:12"]
+notes = "Estimated: 2 generations above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zabad-son-of-shimeath"
@@ -79,6 +97,15 @@ refs = ["2 Chr 24:26"]
 importance = "minor"
 sources = ["2 Chr 24:26"]
 notes = "2 Chr 24:26: a conspirator against Jehoash, son of Shimeath the Ammonitess. 2 Ki 12:21 names Jozacar as the son of Shimeath in the same plot (entry jozacar); the two books may name one man, but no verse says so and they are not merged. Not Zabad son of Ahlai (1 Chr 11:41)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["900 BCE", "815 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 24:26"]
+notes = "Estimated: 1 generation up to shimeath and 1 generation down to jozacar (a sibling) (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jehozabad-son-of-shimrith"

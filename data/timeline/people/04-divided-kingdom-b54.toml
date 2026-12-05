@@ -426,6 +426,15 @@ importance = "minor"
 sources = ["2 Chr 23:1"]
 notes = "2 Chr 23:1: father of Ishmael, a chief of hundreds. Ishmael has no entry in the data yet."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["950 BCE", "905 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 23:1"]
+notes = "Estimated: 1 generation above ishmael-son-of-jehohanan (reference year 898 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "jeroham-father-of-azariah"
 name = { en = "Jeroham", it = "Ieroam" }
@@ -623,6 +632,15 @@ refs = ["2 Chr 34:20"]
 importance = "minor"
 sources = ["2 Chr 34:20"]
 notes = "2 Chr 34:20: father of Abdon, one of those Josiah ordered to inquire of Jehovah. Abdon has no entry in the data yet."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["695 BCE", "650 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 34:20"]
+notes = "Estimated: 1 generation above achbor-son-of-micaiah (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jair-father-of-mordecai"

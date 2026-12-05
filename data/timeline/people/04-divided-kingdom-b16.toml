@@ -10,7 +10,6 @@ confidence = "medium"
 id = "ahab-son-of-kolaiah"
 name = { en = "Ahab (son of Kolaiah)", it = "Acab (figlio di Colaia)" }
 sex = "male"
-parents = ["kolaiah-father-false-prophet"]
 region = "babylonia"
 refs = ["Jer 29:21"]
 importance = "minor"
@@ -27,27 +26,6 @@ label = { en = "Prophesies lies among the exiles in Babylon", it = "Profetizza m
 confidence = "low"
 sources = ["Jer 29:1-3", "Jer 29:20-23"]
 notes = "Window: after Jehoiachin and the court officials went into exile (Jer 29:2) and while Zedekiah was king (Jer 29:3: the letter was carried by men Zedekiah sent to Babylon), so inside Zedekiah's reign, 617-607 BCE (entry zedekiah). The verses give no year for the letter; the triage's anchor (Jehoiakim) does not fit, since the letter follows Jehoiachin's exile."
-
-[[people]]
-id = "kolaiah-father-false-prophet"
-name = { en = "Kolaiah", it = "Colaia" }
-sex = "male"
-region = "judah"
-refs = ["Jer 29:21"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 29:21"]
-notes = "Named only as the father of Ahab, the false prophet (Jer 29:21)."
-
-[[people.periods]]
-region = "judah"
-when = "before 607 BCE"
-role = "lived"
-label = { en = "Father of the false prophet Ahab", it = "Padre del falso profeta Acab" }
-confidence = "low"
-sources = ["Jer 29:21"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son was prophesying among the exiles before 607 BCE (entry ahab-son-of-kolaiah)."
 
 [[people]]
 id = "zedekiah-son-of-maaseiah"
@@ -93,7 +71,7 @@ notes = "Window: after Jehoiachin and the court officials went into exile (Jer 2
 
 [[people]]
 id = "jehoiada-priest-replaced-zephaniah"
-name = { en = "Jehoiada (the priest whom Zephaniah replaced)", it = "Ioiada (il sacerdote sostituito da Sofonia)" }
+name = { en = "Jehoiada (the priest whom Zephaniah replaced)", it = "Ieoiada (il sacerdote sostituito da Sofonia)" }
 sex = "male"
 roles = ["priest"]
 region = "judah"
@@ -136,96 +114,9 @@ sources = ["Jer 32:1-2", "Jer 32:7-12"]
 notes = "Derived: Jer 32:1 gives the 10th year of Zedekiah (and the 18th of Nebuchadnezzar) for the word that came, and Jer 32:8 says Hanamel then came 'just as Jehovah had said'; Zedekiah's 11th year is 607 BCE (entry zedekiah), so the 10th is 608, counted as for the 4th year (614) in other entries."
 
 [[people]]
-id = "mahseiah"
-name = { en = "Mahseiah", it = "Maseia" }
-sex = "male"
-region = "judah"
-refs = ["Jer 32:12"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 32:12"]
-notes = "Named as the father of Neriah and grandfather of Baruch (Jer 32:12; also Jer 51:59 for Seraiah)."
-
-[[people.periods]]
-region = "judah"
-when = "before 625 BCE"
-role = "lived"
-label = { en = "Grandfather of the scribe Baruch", it = "Nonno dello scriba Baruc" }
-confidence = "low"
-sources = ["Jer 32:12"]
-notes = "Window: named only as a relation, so the only bound is the one his descendants give; no verse says how long he lived or when. Window: his grandson Baruch writes the scroll in 625 BCE (entry baruch-son-of-neriah)."
-
-[[people]]
-id = "neriah"
-name = { en = "Neriah", it = "Neria" }
-sex = "male"
-parents = ["mahseiah"]
-region = "judah"
-refs = ["Jer 32:12", "Jer 36:4"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 32:12", "Jer 36:4"]
-notes = "Father of Baruch (Jer 32:12; 36:4) and, in Jer 51:59, of Seraiah; son of Mahseiah (Jer 32:12). Baruch (baruch-son-of-neriah) and Seraiah (seraiah-son-of-neriah) have no parent link yet; see the report."
-
-[[people.periods]]
-region = "judah"
-when = "before 625 BCE"
-role = "lived"
-label = { en = "Father of the scribe Baruch", it = "Padre dello scriba Baruc" }
-confidence = "low"
-sources = ["Jer 32:12", "Jer 36:4"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son Baruch writes the scroll in 625 BCE (entry baruch-son-of-neriah)."
-
-[[people]]
-id = "habazziniah"
-name = { en = "Habazziniah", it = "Abazzinia" }
-sex = "male"
-region = "judah"
-refs = ["Jer 35:3"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 35:3"]
-notes = "Named only as the father of Jeremiah and grandfather of Jaazaniah, whom Jeremiah brought into the temple with the house of the Rechabites (Jer 35:3)."
-
-[[people.periods]]
-region = "judah"
-when = "before 618 BCE"
-role = "lived"
-label = { en = "Grandfather of Jaazaniah, of the Rechabite house", it = "Nonno di Iaazania, della casa dei recabiti" }
-confidence = "low"
-sources = ["Jer 35:3"]
-notes = "Window: named only as a relation, so the only bound is the one his descendants give; no verse says how long he lived or when. Window: the scene of Jaazaniah is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
-
-[[people]]
-id = "jeremiah-father-of-jaazaniah"
-name = { en = "Jeremiah (father of Jaazaniah)", it = "Geremia (padre di Iaazania)" }
-sex = "male"
-parents = ["habazziniah"]
-region = "judah"
-refs = ["Jer 35:3"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 35:3"]
-notes = "Named only as the father of Jaazaniah and son of Habazziniah (Jer 35:3). Not the prophet Jeremiah."
-
-[[people.periods]]
-region = "judah"
-when = "before 618 BCE"
-role = "lived"
-label = { en = "Father of Jaazaniah", it = "Padre di Iaazania" }
-confidence = "low"
-sources = ["Jer 35:3"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
-
-[[people]]
 id = "jaazaniah-son-of-jeremiah"
 name = { en = "Jaazaniah (son of Jeremiah)", it = "Iaazania (figlio di Geremia)" }
 sex = "male"
-parents = ["jeremiah-father-of-jaazaniah"]
 region = "judah"
 refs = ["Jer 35:3"]
 importance = "minor"
@@ -241,56 +132,12 @@ role = "lived"
 label = { en = "Brought to the temple with the Rechabites", it = "Portato nel tempio con i recabiti" }
 confidence = "low"
 sources = ["Jer 35:1-5", "Jer 35:11"]
-notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar; Jer 25:1 equates Jehoiakim's 4th year with his 1st). Narrowing is an inference from verse 11 and is low."
-
-[[people]]
-id = "hanan-son-of-igdaliah"
-name = { en = "Hanan (son of Igdaliah)", it = "Hanan (figlio di Igdalia)" }
-sex = "male"
-parents = ["igdaliah"]
-region = "judah"
-refs = ["Jer 35:4"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 35:4"]
-notes = "His sons had a dining room in the temple, where Jeremiah brought the Rechabites (Jer 35:4). 'A man of the true God' may describe Hanan or his father Igdaliah; the verse does not settle which. Not Hanan the Levite of Ezra's day."
-
-[[people.periods]]
-region = "judah"
-when = "before 618 BCE"
-role = "lived"
-label = { en = "Father of sons with a temple room", it = "Padre di figli con una sala nel tempio" }
-confidence = "low"
-sources = ["Jer 35:4"]
-notes = "Window: named only as the father of the men whose room is mentioned, so the only bound is the scene itself, in Jehoiakim's days, which end 618 BCE (entry jehoiakim). No verse says when he lived."
-
-[[people]]
-id = "igdaliah"
-name = { en = "Igdaliah", it = "Igdalia" }
-sex = "male"
-region = "judah"
-refs = ["Jer 35:4"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 35:4"]
-notes = "Named only as the father of Hanan (Jer 35:4)."
-
-[[people.periods]]
-region = "judah"
-when = "before 618 BCE"
-role = "lived"
-label = { en = "Father of Hanan", it = "Padre di Hanan" }
-confidence = "low"
-sources = ["Jer 35:4"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: the scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
+notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar). Narrowing is an inference from verse 11 and is low."
 
 [[people]]
 id = "maaseiah-son-of-shallum"
 name = { en = "Maaseiah (son of Shallum)", it = "Maaseia (figlio di Sallum)" }
 sex = "male"
-parents = ["shallum-father-doorkeeper-maaseiah"]
 region = "judah"
 refs = ["Jer 35:4"]
 importance = "minor"
@@ -306,41 +153,19 @@ role = "lived"
 label = { en = "Has a dining room in the temple", it = "Ha una sala da pranzo nel tempio" }
 confidence = "low"
 sources = ["Jer 35:1-4", "Jer 35:11"]
-notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar; Jer 25:1 equates Jehoiakim's 4th year with his 1st). Narrowing is an inference from verse 11 and is low."
-
-[[people]]
-id = "shallum-father-doorkeeper-maaseiah"
-name = { en = "Shallum (father of Maaseiah)", it = "Sallum (padre di Maaseia)" }
-sex = "male"
-region = "judah"
-refs = ["Jer 35:4"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 35:4"]
-notes = "Named only as the father of Maaseiah (Jer 35:4); the title 'doorkeeper' may belong to him or to his son."
-
-[[people.periods]]
-region = "judah"
-when = "before 618 BCE"
-role = "lived"
-label = { en = "Father of Maaseiah", it = "Padre di Maaseia" }
-confidence = "low"
-sources = ["Jer 35:4"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: the scene is in Jehoiakim's days, which end 618 BCE (entry jehoiakim)."
+notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE, entry jehoiakim); Jer 35:11 has the Rechabites say they came into Jerusalem when Nebuchadnezzar came up against the land, so it falls after Nebuchadnezzar became king, whose reign the data starts at 624 BCE (entry nebuchadnezzar). Narrowing is an inference from verse 11 and is low."
 
 [[people]]
 id = "gemariah-son-of-shaphan"
 name = { en = "Gemariah (son of Shaphan)", it = "Ghemaria (figlio di Safan)" }
 sex = "male"
-parents = ["shaphan"]
 region = "judah"
 refs = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
 importance = "minor"
 tags = ["prince"]
 confidence = "high"
 sources = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
-notes = "Baruch read the scroll in his chamber at the temple (Jer 36:10); he sat among the princes and pleaded with the king not to burn the scroll (Jer 36:12, 25). Son of Shaphan (entry shaphan). Not Gemariah son of Hilkiah (Jer 29:3)."
+notes = "Baruch read the scroll in his chamber at the temple (Jer 36:10); he sat among the princes and pleaded with the king not to burn the scroll (Jer 36:12, 25). Jer 36:10 calls him the son of Shaphan the copyist; no verse or page opened here says that this is Josiah’s secretary (entry shaphan), so no parent link is written, as for entry elasah. Not Gemariah son of Hilkiah (Jer 29:3)."
 
 [[people.periods]]
 region = "judah"
@@ -376,7 +201,6 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "delaiah-son-of-shemaiah"
 name = { en = "Delaiah (son of Shemaiah)", it = "Delaia (figlio di Semaia)" }
 sex = "male"
-parents = ["shemaiah-father-prince-delaiah"]
 region = "judah"
 refs = ["Jer 36:12", "Jer 36:25"]
 importance = "minor"
@@ -395,7 +219,7 @@ sources = ["Jer 36:9-12", "Jer 36:25"]
 notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
 
 [[people]]
-id = "elishama-secretary-prince-jehoiakim"
+id = "elishama-the-secretary"
 name = { en = "Elishama (the secretary)", it = "Elisama (il segretario)" }
 sex = "male"
 region = "judah"
@@ -414,27 +238,6 @@ label = { en = "Secretary; the scroll is kept in his chamber", it = "Segretario;
 confidence = "medium"
 sources = ["Jer 36:9-12", "Jer 36:20-21"]
 notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
-
-[[people]]
-id = "shemaiah-father-prince-delaiah"
-name = { en = "Shemaiah (father of Delaiah)", it = "Semaia (padre di Delaia)" }
-sex = "male"
-region = "judah"
-refs = ["Jer 36:12"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:12"]
-notes = "Named only as the father of the prince Delaiah (Jer 36:12)."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Father of the prince Delaiah", it = "Padre del principe Delaia" }
-confidence = "low"
-sources = ["Jer 36:12"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son sits among the princes in 624 BCE (entry delaiah-son-of-shemaiah)."
 
 [[people]]
 id = "zedekiah-son-of-hananiah"
@@ -458,31 +261,9 @@ sources = ["Jer 36:9-12"]
 notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
 
 [[people]]
-id = "cushi-ancestor-jehudi"
-name = { en = "Cushi", it = "Cusi" }
-sex = "male"
-region = "judah"
-refs = ["Jer 36:14"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:14"]
-notes = "Named only as the father of Shelemiah and great-grandfather of Jehudi (Jer 36:14)."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Great-grandfather of Jehudi", it = "Bisnonno di Ieudi" }
-confidence = "low"
-sources = ["Jer 36:14"]
-notes = "Window: named only as a relation, so the only bound is the one his descendant gives; no verse says how long he lived or when. Window: Jehudi acts in 624 BCE (entry jehudi)."
-
-[[people]]
 id = "jehudi"
 name = { en = "Jehudi", it = "Ieudi" }
 sex = "male"
-parents = ["nethaniah-father-of-jehudi"]
 region = "judah"
 refs = ["Jer 36:14", "Jer 36:21-23"]
 importance = "minor"
@@ -499,92 +280,6 @@ label = { en = "Sent by the princes; reads the scroll to the king", it = "Mandat
 confidence = "medium"
 sources = ["Jer 36:14-23"]
 notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
-
-[[people]]
-id = "nethaniah-father-of-jehudi"
-name = { en = "Nethaniah (father of Jehudi)", it = "Netania (padre di Ieudi)" }
-sex = "male"
-parents = ["shelemiah-son-of-cushi"]
-region = "judah"
-refs = ["Jer 36:14"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:14"]
-notes = "Named only as the father of Jehudi and son of Shelemiah (Jer 36:14). Not Nethaniah the father of Ishmael."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Father of Jehudi", it = "Padre di Ieudi" }
-confidence = "low"
-sources = ["Jer 36:14"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry jehudi)."
-
-[[people]]
-id = "shelemiah-son-of-cushi"
-name = { en = "Shelemiah (son of Cushi)", it = "Selemia (figlio di Cusi)" }
-sex = "male"
-parents = ["cushi-ancestor-jehudi"]
-region = "judah"
-refs = ["Jer 36:14"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:14"]
-notes = "Named only as the grandfather of Jehudi and son of Cushi (Jer 36:14)."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Grandfather of Jehudi", it = "Nonno di Ieudi" }
-confidence = "low"
-sources = ["Jer 36:14"]
-notes = "Window: named only as a relation, so the only bound is the one his grandson gives; no verse says how long he lived or when. Window: his grandson acts in 624 BCE (entry jehudi)."
-
-[[people]]
-id = "abdeel"
-name = { en = "Abdeel", it = "Abdeel" }
-sex = "male"
-region = "judah"
-refs = ["Jer 36:26"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:26"]
-notes = "Named only as the father of Shelemiah, who was sent to seize Baruch and Jeremiah (Jer 36:26)."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Father of Shelemiah", it = "Padre di Selemia" }
-confidence = "low"
-sources = ["Jer 36:26"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry shelemiah-son-of-abdeel)."
-
-[[people]]
-id = "azriel-father-of-seraiah"
-name = { en = "Azriel", it = "Azriel" }
-sex = "male"
-region = "judah"
-refs = ["Jer 36:26"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 36:26"]
-notes = "Named only as the father of Seraiah, who was sent to seize Baruch and Jeremiah (Jer 36:26). Not Azriel of the tribe of Manasseh or the father of Jerimoth."
-
-[[people.periods]]
-region = "judah"
-when = "before 624 BCE"
-role = "lived"
-label = { en = "Father of Seraiah", it = "Padre di Seraia" }
-confidence = "low"
-sources = ["Jer 36:26"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry seraiah-son-of-azriel)."
 
 [[people]]
 id = "jerahmeel-son-king-sent"
@@ -611,7 +306,6 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "seraiah-son-of-azriel"
 name = { en = "Seraiah (son of Azriel)", it = "Seraia (figlio di Azriel)" }
 sex = "male"
-parents = ["azriel-father-of-seraiah"]
 region = "judah"
 refs = ["Jer 36:26"]
 importance = "minor"
@@ -632,7 +326,6 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "shelemiah-son-of-abdeel"
 name = { en = "Shelemiah (son of Abdeel)", it = "Selemia (figlio di Abdeel)" }
 sex = "male"
-parents = ["abdeel"]
 region = "judah"
 refs = ["Jer 36:26"]
 importance = "minor"
@@ -653,7 +346,6 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "jehucal"
 name = { en = "Jehucal", it = "Ieucal" }
 sex = "male"
-parents = ["shelemiah-father-of-jehucal"]
 region = "judah"
 refs = ["Jer 37:3", "Jer 38:1"]
 importance = "minor"
@@ -670,48 +362,6 @@ label = { en = "Sent by Zedekiah to ask Jeremiah to pray", it = "Mandato da Sede
 confidence = "low"
 sources = ["Jer 37:3-5", "Jer 38:1"]
 notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
-
-[[people]]
-id = "shelemiah-father-of-jehucal"
-name = { en = "Shelemiah (father of Jehucal)", it = "Selemia (padre di Ieucal)" }
-sex = "male"
-region = "judah"
-refs = ["Jer 37:3"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 37:3"]
-notes = "Named only as the father of Jehucal (Jer 37:3; 38:1)."
-
-[[people.periods]]
-region = "judah"
-when = "before 607 BCE"
-role = "lived"
-label = { en = "Father of Jehucal", it = "Padre di Ieucal" }
-confidence = "low"
-sources = ["Jer 37:3"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scenes fall in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
-
-[[people]]
-id = "hananiah-grandfather-irijah"
-name = { en = "Hananiah (grandfather of Irijah)", it = "Hanania (nonno di Ireia)" }
-sex = "male"
-region = "judah"
-refs = ["Jer 37:13"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 37:13"]
-notes = "Named only as the father of Shelemiah and grandfather of Irijah (Jer 37:13). Shelemiah has no entry here, so no parent link is written. Not Hananiah son of Azzur."
-
-[[people.periods]]
-region = "judah"
-when = "before 607 BCE"
-role = "lived"
-label = { en = "Grandfather of the guard officer Irijah", it = "Nonno dell'ufficiale di guardia Ireia" }
-confidence = "low"
-sources = ["Jer 37:13"]
-notes = "Window: named only as a relation, so the only bound is the one his grandson gives; no verse says how long he lived or when. Window: Irijah's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
 
 [[people]]
 id = "irijah"
@@ -759,7 +409,6 @@ notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 
 id = "gedaliah-son-of-pashhur"
 name = { en = "Gedaliah (son of Pashhur)", it = "Ghedalia (figlio di Pasur)" }
 sex = "male"
-parents = ["pashhur-father-prince-gedaliah"]
 region = "judah"
 refs = ["Jer 38:1"]
 importance = "minor"
@@ -777,52 +426,9 @@ sources = ["Jer 38:1-4"]
 notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
 
 [[people]]
-id = "mattan-father-of-shephatiah"
-name = { en = "Mattan", it = "Mattan" }
-sex = "male"
-region = "judah"
-refs = ["Jer 38:1"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 38:1"]
-notes = "Named only as the father of Shephatiah (Jer 38:1). Not Mattan the priest of Baal."
-
-[[people.periods]]
-region = "judah"
-when = "before 607 BCE"
-role = "lived"
-label = { en = "Father of Shephatiah", it = "Padre di Sefatia" }
-confidence = "low"
-sources = ["Jer 38:1"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
-
-[[people]]
-id = "pashhur-father-prince-gedaliah"
-name = { en = "Pashhur (father of Gedaliah)", it = "Pasur (padre di Ghedalia)" }
-sex = "male"
-region = "judah"
-refs = ["Jer 38:1"]
-importance = "minor"
-tags = ["father"]
-confidence = "high"
-sources = ["Jer 38:1"]
-notes = "Named only as the father of Gedaliah (Jer 38:1). Not Pashhur son of Malchijah in the same verse, nor Pashhur son of Immer."
-
-[[people.periods]]
-region = "judah"
-when = "before 607 BCE"
-role = "lived"
-label = { en = "Father of Gedaliah", it = "Padre di Ghedalia" }
-confidence = "low"
-sources = ["Jer 38:1"]
-notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
-
-[[people]]
 id = "shephatiah-son-of-mattan"
 name = { en = "Shephatiah (son of Mattan)", it = "Sefatia (figlio di Mattan)" }
 sex = "male"
-parents = ["mattan-father-of-shephatiah"]
 region = "judah"
 refs = ["Jer 38:1"]
 importance = "minor"
@@ -900,7 +506,7 @@ role = "served"
 label = { en = "Babylonian prince; sits in the Middle Gate and has Jeremiah freed", it = "Principe babilonese; siede alla Porta di Mezzo e fa liberare Geremia" }
 confidence = "medium"
 sources = ["Jer 39:2-3", "Jer 39:13-14"]
-notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607). Jer 39:13 follows the fall and the orders about Jeremiah, so it is placed in the same year."
+notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607). Jer 39:13 follows the fall and the orders about Jeremiah, so it is placed in the same year by sequence, not by a stated date; the medium rests on the dated breach of 39:2-3."
 
 [[people]]
 id = "nebushazban"
@@ -919,6 +525,6 @@ place = "jerusalem"
 when = "607 BCE"
 role = "served"
 label = { en = "Rabsaris; has Jeremiah taken from the Courtyard of the Guard", it = "Rabsaris; fa portare via Geremia dal Cortile della Guardia" }
-confidence = "medium"
+confidence = "low"
 sources = ["Jer 39:11-14"]
-notes = "Derived: Jer 39:11-14 follows the fall of Jerusalem in the 11th year of Zedekiah (Jer 39:2), 607 BCE (event fall-of-jerusalem); the verses give no month for this order."
+notes = "Derived: Jer 39:11-14 follows the fall of Jerusalem in the 11th year of Zedekiah (Jer 39:2), 607 BCE (event fall-of-jerusalem); the verses give no month for this order, so the year is by sequence from the fall, not stated; hence low."

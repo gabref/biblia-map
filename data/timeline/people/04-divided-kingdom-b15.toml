@@ -176,16 +176,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:12"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "jehiel-levite-overseer-hezekiah"
+id = "jehiel-commissioner-hezekiah"
 name = { en = "Jehiel (commissioner under Hezekiah)", it = "Iehiel (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -197,16 +196,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "azaziah-levite-overseer-hezekiah"
+id = "azaziah-commissioner-hezekiah"
 name = { en = "Azaziah (commissioner under Hezekiah)", it = "Azazia (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -218,16 +216,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "nahath-levite-overseer-hezekiah"
+id = "nahath-commissioner-hezekiah"
 name = { en = "Nahath (commissioner under Hezekiah)", it = "Naat (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -239,16 +236,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "asahel-levite-overseer-hezekiah"
+id = "asahel-commissioner-hezekiah"
 name = { en = "Asahel (commissioner under Hezekiah)", it = "Asael (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -260,16 +256,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "jerimoth-levite-overseer-hezekiah"
+id = "jerimoth-commissioner-hezekiah"
 name = { en = "Jerimoth (commissioner under Hezekiah)", it = "Ierimot (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -281,16 +276,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "jozabad-levite-overseer-hezekiah"
+id = "jozabad-commissioner-hezekiah"
 name = { en = "Jozabad (commissioner under Hezekiah)", it = "Iozabad (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -302,16 +296,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "eliel-levite-overseer-hezekiah"
+id = "eliel-commissioner-hezekiah"
 name = { en = "Eliel (commissioner under Hezekiah)", it = "Eliel (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -329,10 +322,9 @@ sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -344,16 +336,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "mahath-levite-overseer-hezekiah"
+id = "mahath-commissioner-hezekiah"
 name = { en = "Mahath (commissioner under Hezekiah)", it = "Maat (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -365,16 +356,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "benaiah-levite-overseer-hezekiah"
+id = "benaiah-commissioner-hezekiah"
 name = { en = "Benaiah (commissioner under Hezekiah)", it = "Benaia (commissario sotto Ezechia)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:13"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so the tag is the editor’s reading."
+notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -407,16 +397,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:14"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "amariah-levite-helping-distribute"
+id = "amariah-helped-kore-distribute"
 name = { en = "Amariah (helped Kore distribute)", it = "Amaria (aiutò Core a distribuire)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:15"]
-notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -428,16 +417,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:15"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "jeshua-levite-helped-distribute"
+id = "jeshua-helped-kore-distribute"
 name = { en = "Jeshua (helped Kore distribute)", it = "Iesua (aiutò Core a distribuire)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:15"]
-notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -449,16 +437,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:15"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "miniamin-levite-helped-distribute"
+id = "miniamin-helped-kore-distribute"
 name = { en = "Miniamin (helped Kore distribute)", it = "Miniamin (aiutò Core a distribuire)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:15"]
-notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -470,16 +457,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:15"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "shecaniah-levite-helped-distribute"
+id = "shecaniah-helped-kore-distribute"
 name = { en = "Shecaniah (helped Kore distribute)", it = "Secania (aiutò Core a distribuire)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:15"]
-notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -491,16 +477,15 @@ sources = ["2 Chr 31:7", "2 Chr 31:15"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "shemaiah-levite-helped-distribute"
+id = "shemaiah-helped-kore-distribute"
 name = { en = "Shemaiah (helped Kore distribute)", it = "Semaia (aiutò Core a distribuire)" }
 sex = "male"
 region = "judah"
 refs = ["2 Chr 31:15"]
 importance = "minor"
-tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:15"]
-notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, so no Levite tag is written."
 
 [[people.periods]]
 region = "judah"
@@ -813,21 +798,30 @@ name = { en = "Elnathan (son of Achbor)", it = "Elnatan (figlio di Acbor)" }
 sex = "male"
 parents = ["achbor-son-of-micaiah"]
 region = "judah"
-refs = ["Jer 26:22"]
+refs = ["Jer 26:22", "Jer 36:12", "Jer 36:25"]
 importance = "minor"
 tags = ["official"]
 confidence = "high"
-sources = ["Jer 26:22"]
-notes = "Sent by King Jehoiakim to Egypt with other men to bring back the prophet Urijah, who had fled (Jer 26:21-23). Jer 26:22 says “son of Achbor”; the parent link goes to achbor-son-of-micaiah (2 Ki 22:12), the only Achbor of the period in the data, as it-1 “Achbor” names Elnathan as his son (page opened). Not the Elnathan who is father of Nehushta (entry elnathan-father-of-nehushta; the verse does not say they are one man)."
+sources = ["Jer 26:22", "Jer 36:12", "Jer 36:25"]
+notes = "Sent by King Jehoiakim to Egypt with other men to bring back the prophet Urijah, who had fled (Jer 26:21-23). Jer 26:22 says “son of Achbor”; the parent link goes to achbor-son-of-micaiah (2 Ki 22:12), the only Achbor of the period in the data, as it-1 “Achbor” names Elnathan as his son (page opened). Jer 36:12, 25 names him among the princes who sat in the secretary’s chamber and pleaded with the king not to burn the scroll. Not the Elnathan who is father of Nehushta (entry elnathan-father-of-nehushta; the verse does not say they are one man)."
 
 [[people.periods]]
 region = "judah"
-when = { from = "628 BCE", to = "628 BCE" }
+when = { between = ["628 BCE", "618 BCE"] }
 role = "served"
 label = { en = "Sent by Jehoiakim to bring Urijah back from Egypt", it = "Mandato da Ioiachim in Egitto a riportare Uria" }
 confidence = "low"
 sources = ["Jer 26:1", "Jer 26:20-23"]
-notes = "Window: the scene is told by the elders in the past tense (Jer 26:20-23), inside a passage dated to the beginning of Jehoiakim’s reign (Jer 26:1; 628 BCE, as the writings override for Jer 26 and entry jehoiakim, reign 628-618 BCE). It happened after he was king and before that passage, so both ends are the year the reign begins; the verse gives no interval, hence low and not widened to the whole reign."
+notes = "Window: Jehoiakim’s reign, 628-618 BCE (entry jehoiakim); Jer 26:22 has “King Jehoiakim” send him, so the scene falls after the king’s accession. Jer 26:20-23 gives no interval, and Jer 26:1 dates only the temple sermon, so the whole reign is kept, as in entry urijah-son-of-shemaiah (same events, same window)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Prince; pleads with the king not to burn the scroll", it = "Principe; chiede al re di non bruciare il rotolo" }
+confidence = "medium"
+sources = ["Jer 36:9-12", "Jer 36:25"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, “in the ninth month”) follows the reading in the same account."
 
 [[people]]
 id = "elasah"

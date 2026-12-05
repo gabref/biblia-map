@@ -15,7 +15,7 @@ importance = "minor"
 tags = ["father"]
 confidence = "high"
 sources = ["2 Ki 22:14"]
-notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Shallum and Harhas have no entry here, so no family link is written."
+notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Harhas has no entry here, so no link to him is written; Shallum (entry shallum-husband-of-huldah, batch 12) can take Tikvah as parent, as 2 Ki 22:14 states (see the report)."
 
 [[people.periods]]
 region = "judah"
@@ -40,12 +40,12 @@ notes = "A court official after whom a chamber near the temple porticoes was nam
 
 [[people.periods]]
 region = "judah"
-when = "before 629 BCE"
+when = "before 642 BCE"
 role = "served"
 label = { en = "Court official; a temple chamber bears his name", it = "Funzionario di corte; una stanza del tempio porta il suo nome" }
 confidence = "low"
 sources = ["2 Ki 23:11"]
-notes = "Window: the chamber is named in the account of Josiah’s reforms (2 Ki 23:4-24), and Josiah reigned 659-629 BCE (entry josiah). The text does not say when Nathan-melech served, so only the upper bound (the end of Josiah’s reign) is written."
+notes = "Window: the chamber is named in the account of Josiah’s reforms (2 Ki 23:4-24), which ends with the Passover of the 18th year of Josiah (2 Ki 23:21-23; event josiah-finds-the-law-book, 642 BCE), so the chamber already bore his name by 642. The text does not say when Nathan-melech served, so only the upper bound is written."
 
 [[people]]
 id = "jeremiah-of-libnah"
@@ -245,7 +245,7 @@ importance = "minor"
 tags = ["army-chief"]
 confidence = "high"
 sources = ["2 Ki 25:23", "Jer 40:8"]
-notes = "Army chief, a Netophathite, who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8). Not the chief priest Seraiah of 2 Ki 25:18."
+notes = "Army chief, son of Tanhumeth, who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8). 2 Ki 25:23 calls “Seraiah the son of Tanhumeth the Netophathite”; the text does not say whether Netophathite describes the father or the son. Not the chief priest Seraiah of 2 Ki 25:18."
 
 [[people.periods]]
 region = "judah"
@@ -292,12 +292,12 @@ notes = "Named with Jerimoth as the parent of Mahalath, Rehoboam’s wife: Mahal
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = "before 980 BCE"
 role = "lived"
 label = { en = "Mother of Mahalath, Rehoboam’s wife", it = "Madre di Maalat, moglie di Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:18"]
-notes = "Window: Rehoboam married Mahalath during his reign, 997-980 BCE (entry rehoboam); her mother was alive as a parent of a bride of that generation at some point, but the verse says nothing about her years. The window is the reign of Rehoboam, not a dated life."
+notes = "Window: named only as a relation (mother of Mahalath, 2 Chr 11:18); no source says when she lived. The only bound is the end of Rehoboam’s reign, 980 BCE (entry rehoboam), by which her daughter had married him."
 
 [[people]]
 id = "jerimoth-son-of-david"
@@ -314,12 +314,12 @@ notes = "David’s son, father of Mahalath (2 Chr 11:18). He is not in the lists
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = "before 980 BCE"
 role = "lived"
 label = { en = "Father of Mahalath, Rehoboam’s wife", it = "Padre di Maalat, moglie di Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:18"]
-notes = "Window: his daughter married Rehoboam during his reign, 997-980 BCE (entry rehoboam). The verse gives no dates for him; as a son of David he was an adult generation older than Rehoboam’s wife, so he lived before and into that window."
+notes = "Window: named only as a relation (father of Mahalath, 2 Chr 11:18); no source says when he lived. The only bound is the end of Rehoboam’s reign, 980 BCE (entry rehoboam), by which his daughter had married him."
 
 [[people]]
 id = "mahalath-wife-of-rehoboam"
@@ -337,12 +337,12 @@ notes = "Rehoboam’s wife, daughter of Jerimoth son of David and of Abihail; sh
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Wife of King Rehoboam", it = "Moglie del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:17-19"]
-notes = "Window: Rehoboam’s reign, 997-980 BCE (entry rehoboam). 2 Chr 11:18 follows the three years of 11:17 and says “then”, but it gives no year and the sequence may be thematic, so the whole reign is kept."
+notes = "Window: 2 Chr 11:17-18 puts the marriage after the first three years of Rehoboam (entry rehoboam, 997 BCE; 997 - 3 = 994) with “then”, and his reign ends 980 BCE; the year of the marriage is not given."
 
 [[people]]
 id = "jeush-son-of-rehoboam"
@@ -359,12 +359,12 @@ notes = "Son of Rehoboam and Mahalath (2 Chr 11:19). Not Jeush son of Esau (Gen 
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:19"]
-notes = "Window: born after his parents’ marriage, which was in Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given and the end is not known."
+notes = "Window: 2 Chr 11:17-18 puts the first marriage (to Mahalath) after the first three years of Rehoboam (entry rehoboam, 997 BCE; 997 - 3 = 994), so no child is born before 994; his reign ends 980 BCE. The year of birth is not given."
 
 [[people]]
 id = "shemariah-son-of-rehoboam"
@@ -381,12 +381,12 @@ notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:19"]
-notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+notes = "Window as for Jeush: 2 Chr 11:17-18 puts the marriage to Mahalath after the first three years of Rehoboam (997 - 3 = 994 BCE; entry rehoboam), and his reign ends 980 BCE; the year of birth is not given."
 
 [[people]]
 id = "zaham"
@@ -403,12 +403,12 @@ notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:19"]
-notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+notes = "Window as for Jeush: 2 Chr 11:17-18 puts the marriage to Mahalath after the first three years of Rehoboam (997 - 3 = 994 BCE; entry rehoboam), and his reign ends 980 BCE; the year of birth is not given."
 
 [[people]]
 id = "attai-son-of-rehoboam"
@@ -425,16 +425,16 @@ notes = "Son of Rehoboam and Maacah, the granddaughter of Absalom (2 Chr 11:20),
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:20"]
-notes = "Window: Rehoboam married Maacah after Mahalath (2 Chr 11:20) and during his reign, 997-980 BCE (entry rehoboam); no birth year is given."
+notes = "Window: 2 Chr 11:20 has Rehoboam marry Maacah after Mahalath, whom he married after the first three years of his reign (2 Chr 11:17-18; entry rehoboam, 997 - 3 = 994 BCE); his reign ends 980 BCE. The year of birth is not given."
 
 [[people]]
-id = "shelomith-son-of-rehoboam"
-name = { en = "Shelomith (child of Rehoboam)", it = "Selomit (figlio di Roboamo)" }
+id = "shelomith-child-of-rehoboam"
+name = { en = "Shelomith (child of Rehoboam)", it = "Selomit (di Roboamo)" }
 parents = ["rehoboam", "maacah-mother-of-abijam"]
 region = "judah"
 refs = ["2 Chr 11:20"]
@@ -442,16 +442,16 @@ importance = "minor"
 tags = ["king-family"]
 confidence = "high"
 sources = ["2 Chr 11:20"]
-notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter, so no sex is recorded; the checklist id says son and is kept as the id."
+notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter, so no sex is recorded and the id says only “child”."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
-label = { en = "Child of King Rehoboam", it = "Figlio di Roboamo" }
+label = { en = "Child of King Rehoboam", it = "Figlio/a di Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:20"]
-notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+notes = "Window as for Attai: after Mahalath (2 Chr 11:18) came Maacah (11:20), so no child of Maacah is born before 994 BCE (997 - 3, 2 Chr 11:17; entry rehoboam); his reign ends 980 BCE. The year of birth is not given."
 
 [[people]]
 id = "ziza-son-of-rehoboam"
@@ -468,12 +468,12 @@ notes = "Son of Rehoboam and Maacah (2 Chr 11:20). Not Ziza of Simeon (1 Chr 4:3
 
 [[people.periods]]
 region = "judah"
-when = { between = ["997 BCE", "980 BCE"] }
+when = { between = ["994 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:20"]
-notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+notes = "Window as for Attai: after Mahalath (2 Chr 11:18) came Maacah (11:20), so no child of Maacah is born before 994 BCE (997 - 3, 2 Chr 11:17; entry rehoboam); his reign ends 980 BCE. The year of birth is not given."
 
 [[people]]
 id = "uriel-father-of-micaiah"
@@ -532,12 +532,12 @@ notes = "Father of the prophet Azariah (2 Chr 15:1); 2 Chr 15:8 speaks of “the
 
 [[people.periods]]
 region = "judah"
-when = { between = ["977 BCE", "963 BCE"] }
+when = { between = ["967 BCE", "963 BCE"] }
 role = "prophesied"
 label = { en = "Prophecy ascribed to him urges Asa to reform", it = "Profezia attribuita a lui che spinge Asa alla riforma" }
 confidence = "low"
 sources = ["2 Chr 15:1-8", "2 Chr 15:10"]
-notes = "Window: from Asa’s accession, 977 BCE, to the third month of his 15th year, 963 BCE (2 Chr 15:10; entry azariah-son-of-oded counts 977 - 14 = 963), when the assembly took place after the words of 15:2-8. The verses do not say when Oded himself lived beyond the scene."
+notes = "Window: 2 Chr 14:9-15 (the attack of Zerah, dated 967 BCE in it-2 “Zerah”, as entered in this batch) comes before 15:1-8 in the same account, and the assembly of 15:10 is in the third month of Asa’s 15th year, 963 BCE (entry azariah-son-of-oded counts 977 - 14 = 963). The start rests on the order of the chapters only: 15:2 does not say the words were spoken on the return from the victory. The verses do not say when Oded himself lived beyond the scene."
 
 [[people]]
 id = "ben-hail"
@@ -963,7 +963,7 @@ sources = ["2 Chr 17:17"]
 notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
 
 [[people]]
-id = "jehozabad-benjamite-commander-jehoshaphat"
+id = "jehozabad-under-eliada"
 name = { en = "Jehozabad (under Eliada)", it = "Iozabad (agli ordini di Eliada)" }
 sex = "male"
 region = "judah"
@@ -972,7 +972,7 @@ importance = "minor"
 tags = ["commander"]
 confidence = "high"
 sources = ["2 Chr 17:18"]
-notes = "Served under the Benjamite Eliada, with 180,000 men (2 Chr 17:18). The verse does not itself say he was a Benjamite; the checklist id does and is kept as the id."
+notes = "Under the command of Eliada, the mighty warrior “out of Benjamin”, with 180,000 men (2 Chr 17:17-18). Only Eliada is said to be from Benjamin; the verse does not say Jehozabad was."
 
 [[people.periods]]
 region = "judah"

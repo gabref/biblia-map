@@ -26,7 +26,7 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
 id = "azariah-another-son-jehoshaphat"
@@ -48,11 +48,11 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
 id = "jehiel-son-of-jehoshaphat"
-name = { en = "Jehiel (son of Jehoshaphat)", it = "Ieiel (figlio di Giosafat)" }
+name = { en = "Jehiel (son of Jehoshaphat)", it = "Iehiel (figlio di Giosafat)" }
 sex = "male"
 parents = ["jehoshaphat-king-of-judah"]
 region = "judah"
@@ -70,7 +70,7 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
 id = "zechariah-son-of-jehoshaphat"
@@ -92,7 +92,7 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
 id = "michael-son-of-jehoshaphat"
@@ -114,7 +114,7 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
 id = "shephatiah-son-of-jehoshaphat"
@@ -136,33 +136,10 @@ role = "lived"
 label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
 confidence = "low"
 sources = ["2 Chr 21:2-4"]
-notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
 
 [[people]]
-id = "jehoshabeath"
-name = { en = "Jehoshabeath", it = "Ieosabeat" }
-sex = "female"
-parents = ["jehoram-king-of-judah"]
-spouses = ["jehoiada-the-priest"]
-region = "judah"
-refs = ["2 Chr 22:11"]
-importance = "minor"
-tags = ["king-family"]
-confidence = "high"
-sources = ["2 Chr 22:11-12"]
-notes = "Daughter of King Jehoram, wife of the priest Jehoiada and sister of Ahaziah (2 Chr 22:11); she took the infant Jehoash from among the king’s sons who were to be put to death and hid him from Athaliah. Jehoiada’s entry (jehoiada-the-priest) notes that she is also called Jehosheba; that name is not used in the verse read here (2 Chr 22:11 reads Jehoshabeath)."
-
-[[people.periods]]
-region = "judah"
-when = "c. 905-899 BCE"
-role = "lived"
-label = { en = "Hides the infant Jehoash from Athaliah", it = "Nasconde il piccolo Ioas ad Atalia" }
-confidence = "low"
-sources = ["2 Chr 22:10-12"]
-notes = "Window: Athaliah’s rule, c. 905-899 BCE (entry athaliah-queen-of-judah, period “Queen of Judah for 6 years”). 2 Chr 22:11-12 has Jehoash hidden with her from Athaliah for six years; the verse gives no year for the rescue itself, so the window is the rule, not a date."
-
-[[people]]
-id = "azariah-son-of-jehoram"
+id = "azariah-son-of-jeroham"
 name = { en = "Azariah (son of Jeroham)", it = "Azaria (figlio di Ieroam)" }
 sex = "male"
 region = "judah"
@@ -171,7 +148,7 @@ importance = "minor"
 tags = ["military", "temple"]
 confidence = "high"
 sources = ["2 Chr 23:1"]
-notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse text on disk names his father Jeroham (the checklist id says jehoram, a different name); the id is kept from the checklist and the name follows the verse. His father is not an entry here (see the report, genealogy)."
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse names his father Jeroham, not King Jehoram, and the id says the same. His father is not an entry here (see the report, genealogy)."
 
 [[people.periods]]
 region = "judah"
@@ -246,7 +223,7 @@ sources = ["2 Chr 23:1", "2 Ki 11:4"]
 notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
 
 [[people]]
-id = "zechariah-counselor-taught-uzziah"
+id = "zechariah-who-taught-uzziah"
 name = { en = "Zechariah (who taught Uzziah)", it = "Zaccaria (che istruì Uzzia)" }
 sex = "male"
 region = "judah"
@@ -330,7 +307,7 @@ sources = ["2 Chr 26:11"]
 notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
 
 [[people]]
-id = "azariah-chief-priest-opposed"
+id = "azariah-priest-opposed-uzziah"
 name = { en = "Azariah (priest who opposed Uzziah)", it = "Azaria (sacerdote che si oppose a Uzzia)" }
 sex = "male"
 roles = ["priest"]
@@ -340,7 +317,7 @@ importance = "minor"
 tags = ["priest"]
 confidence = "high"
 sources = ["2 Chr 26:16-17"]
-notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). The verse calls him “the priest”, not chief priest (the id comes from the checklist). He is not Uzziah’s other name Azariah."
+notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). The verse calls him “the priest”, not chief priest, and the id says the same. He is not Uzziah’s other name Azariah."
 
 [[people.periods]]
 region = "judah"
@@ -352,7 +329,7 @@ sources = ["2 Chr 26:16-17"]
 notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date. The scene comes after Uzziah had grown strong (2 Chr 26:15-16); no year is given, and the date of his leprosy is not stated in the verses read."
 
 [[people]]
-id = "azrikam-chief-palace-ahaz"
+id = "azrikam-over-the-palace"
 name = { en = "Azrikam (in charge of the palace)", it = "Azricam (responsabile del palazzo)" }
 sex = "male"
 region = "judah"
@@ -365,15 +342,15 @@ notes = "Killed by the Ephraimite warrior Zichri; he was in charge of the palace
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "served"
 label = { en = "In charge of the palace; killed by Zichri", it = "Responsabile del palazzo; ucciso da Zicri" }
 confidence = "low"
 sources = ["2 Chr 28:6-7"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
 
 [[people]]
-id = "elkanah-second-king-ahaz"
+id = "elkanah-second-to-the-king"
 name = { en = "Elkanah (second to the king)", it = "Elcana (secondo dopo il re)" }
 sex = "male"
 region = "judah"
@@ -382,16 +359,16 @@ importance = "minor"
 tags = ["court"]
 confidence = "high"
 sources = ["2 Chr 28:6-7"]
-notes = "Killed by the Ephraimite warrior Zichri; he was second to the king (2 Chr 28:7). The verse does not name the king; the chapter is about Ahaz (2 Chr 28:1), so Ahaz’s reign is the window."
+notes = "Killed by the Ephraimite warrior Zichri; he was second to the king (2 Chr 28:7). The verse does not name the king; the war is Pekah’s (2 Chr 28:6), so the window follows Pekah’s reign and Ahaz’s start."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "served"
 label = { en = "Second to the king; killed by Zichri", it = "Secondo dopo il re; ucciso da Zicri" }
 confidence = "low"
 sources = ["2 Chr 28:6-7"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
 
 [[people]]
 id = "maaseiah-kings-son-killed"
@@ -407,12 +384,12 @@ notes = "The king’s son, killed by the Ephraimite warrior Zichri (2 Chr 28:7).
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "The king’s son, killed by Zichri", it = "Figlio del re, ucciso da Zicri" }
 confidence = "low"
 sources = ["2 Chr 28:6-7"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
 
 [[people]]
 id = "zichri-ephraimite-warrior"
@@ -428,12 +405,12 @@ notes = "An Ephraimite warrior who killed the king’s son Maaseiah, Azrikam and
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite warrior who killed three men of Judah", it = "Guerriero efraimita che uccise tre uomini di Giuda" }
 confidence = "low"
 sources = ["2 Chr 28:6-7"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
 
 [[people]]
 id = "azariah-chief-of-ephraim"
@@ -449,12 +426,12 @@ notes = "Named as one of the chiefs of the Ephraimites who confronted the army r
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
 confidence = "low"
 sources = ["2 Chr 28:8-15"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
 
 [[people]]
 id = "berechiah-son-of-meshillemoth"
@@ -470,12 +447,12 @@ notes = "Named as one of the chiefs of the Ephraimites who confronted the army r
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
 confidence = "low"
 sources = ["2 Chr 28:8-15"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
 
 [[people]]
 id = "jehizkiah"
@@ -491,12 +468,12 @@ notes = "Named as one of the chiefs of the Ephraimites who confronted the army r
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
 confidence = "low"
 sources = ["2 Chr 28:8-15"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
 
 [[people]]
 id = "amasa-son-of-hadlai"
@@ -512,12 +489,12 @@ notes = "Named as one of the chiefs of the Ephraimites who confronted the army r
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
 confidence = "low"
 sources = ["2 Chr 28:8-15"]
-notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
 
 [[people]]
 id = "azariah-son-of-jehallelel"

@@ -56,3 +56,11 @@ abishalom (grandfather of Maacah), hezion (grandfather of Ben-hadad), ginath (fa
 - `shaphan`: parent azaliah (left out); `abi` (mother of Hezekiah): parent zechariah-father-of-abi; `jerusha`: zadok-father-of-jerusha; `jedidah`: adaiah-father-of-jedidah; `azubah-daughter-of-shilhi`: shilhi; `maacah-mother-of-abijam`: abishalom (2 Ki 15:2 says "granddaughter", so a plain parent link would be wrong). These fathers can be added from the genealogy list if the owner wants the lineage.
 - `sennacherib`: sons adrammelech and sharezer are now derived children via their parent links.
 - Commit note: the strict check was run once on the whole file (25 people) and the file committed in one commit, not in groups of ten.
+
+## Review 2026-12-05
+
+Changes after the review (reports g4a, g4b):
+
+- Duplicate: `jehosheba` (this file) and `jehoshabeath` (batch 14) were one person (2 Ki 11:2 and 2 Chr 22:11: daughter of King Jehoram, sister of Ahaziah, hides Jehoash). Both ids have a checklist row; the entry stays here as `jehosheba` (Kings spelling), with `aliases = ["Jehoshabeath"]`, ref and source `2 Chr 22:11`, `spouses = ["jehoiada-the-priest"]` (2 Chr 22:11 states it), tag `king-family` and the notes merged. `jehoshabeath` -> `jehosheba` (dropped from batch 14).
+- `adrammelech` and `sharezer`: the notes now say that c. 712 BCE (it-2 "Sennacherib", 732 - 20) cannot be placed inside the drawn secular reign of `sennacherib` (704-681 BCE), so the lane shows the sons killing him eight years before it begins.
+- `tibni` (951-947 overlapping Omri's 951 start): kept; the reviewer asked only for a mention. The overlap is the civil war described in the note of `omri-king-of-israel`.

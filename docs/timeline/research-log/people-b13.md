@@ -41,7 +41,7 @@ All entries: `importance = minor` (editorial judgment), entry `confidence = high
 | shemariah-son-of-rehoboam | between [997 BCE, 980 BCE] (lived) | low |
 | zaham | between [997 BCE, 980 BCE] (lived) | low |
 | attai-son-of-rehoboam | between [997 BCE, 980 BCE] (lived) | low |
-| shelomith-son-of-rehoboam | between [997 BCE, 980 BCE] (lived) | low |
+| shelomith-child-of-rehoboam | between [997 BCE, 980 BCE] (lived) | low |
 | ziza-son-of-rehoboam | between [997 BCE, 980 BCE] (lived) | low |
 | uriel-father-of-micaiah | before 980 BCE (lived) | low |
 | zerah-ethiopian-attacked-asa | 967 BCE (led) | high |
@@ -66,7 +66,7 @@ All entries: `importance = minor` (editorial judgment), entry `confidence = high
 | jehohanan-chief-commander-jehoshaphat | between [936 BCE, 912 BCE] (served) | low |
 | amasiah | between [936 BCE, 912 BCE] (served) | low |
 | eliada-benjamite-commander-jehoshaphat | between [936 BCE, 912 BCE] (served) | low |
-| jehozabad-benjamite-commander-jehoshaphat | between [936 BCE, 912 BCE] (served) | low |
+| jehozabad-under-eliada | between [936 BCE, 912 BCE] (served) | low |
 | zichri-father-of-amasiah | before 912 BCE (lived) | low |
 
 Anchor/basis per group: fathers: stored entry of the child (hamutal, zebidah, nehushta, johanan-son-of-kareah, ishmael-son-of-nethaniah, abijah-son-of-rehoboam, huldah/josiah-finds-the-law-book); Mahalath group: rehoboam 997-980; commanders and teachers: jehoshaphat-king-of-judah 936-912; Mizpah: event gedaliah-governor-and-murder.
@@ -90,3 +90,16 @@ Family links written inside the file: seraiah-son-of-tanhumeth -> tanhumeth; ama
 ## Needs outside this file
 
 Add parent links to existing entries: hamutal -> jeremiah-of-libnah; zebidah -> pedaiah-father-of-zebidah; nehushta -> elnathan-father-of-nehushta; johanan-son-of-kareah -> kareah (Jonathan son of Kareah, Jer 40:8, if/when an entry exists); ishmael-son-of-nethaniah -> nethaniah-father-of-ishmael; azariah-son-of-oded -> oded-father-prophet-azariah; maacah-mother-of-abijam: 2 Chr 11:20 as extra ref. Jahaziel (jahaziel-son-of-zechariah) is an existing entry: its ancestor Benaiah was left out. Riblah has no place entry (Zephaniah's death period has no place).
+
+## Review 2026-12-05
+
+Changes after the review (report g4a):
+
+- Ids that said more than the verse: `shelomith-son-of-rehoboam` -> `shelomith-child-of-rehoboam` (2 Chr 11:20 gives no sex; Italian name now "Selomit (di Roboamo)", label "Figlio/a di Roboamo"). `jehozabad-benjamite-commander-jehoshaphat` -> `jehozabad-under-eliada` (2 Chr 17:17-18: only Eliada is "out of Benjamin"; the verse on disk says "under his command", not "next to him" as the review quoted it, so the id follows the verse).
+- Rehoboam family windows: `abihail-daughter-of-eliab` and `jerimoth-son-of-david` are now `before 980 BCE` (named only as relations; the bound is the end of Rehoboam's reign, entry `rehoboam`). `mahalath-wife-of-rehoboam`, `jeush-son-of-rehoboam`, `shemariah-son-of-rehoboam`, `zaham`, `attai-son-of-rehoboam`, `shelomith-child-of-rehoboam` and `ziza-son-of-rehoboam` now run `between 994 BCE and 980 BCE`: 2 Chr 11:17-18 puts the first marriage after the three years (997 - 3 = 994) and 11:20 puts Maacah after Mahalath; the notes no longer call the order uncertain.
+- `oded-father-prophet-azariah`: `between 967 and 963 BCE` (Zerah's attack 967, it-2 "Zerah"; 15:10 = 963); the start rests on the order of the chapters only, said in the note.
+- `nathan-melech`: `before 642 BCE` (2 Ki 23:11 is in the reform that ends with the Passover of the 18th year, 2 Ki 23:21-23).
+- `seraiah-son-of-tanhumeth`: the note no longer says "a Netophathite" outright; it now says, like `tanhumeth`, that the verse does not say whether the father or the son is the Netophathite.
+- `tikvah-father-of-shallum`: the note says that Shallum has an entry (`shallum-husband-of-huldah`, batch 12).
+- Kept `before 980`/`before 642` fathers of this batch (Tikvah, Tanhumeth, Uriel and the others): the review accepted them as relations with a bound from the dated relative.
+- Needs other files (not changed): `parents = ["tikvah-father-of-shallum"]` on `shallum-husband-of-huldah` (b12 file lists Shallum; 2 Ki 22:14), `parents = ["kareah"]` on `johanan-son-of-kareah` (04-prophets.toml) and `jonathan-son-of-kareah` (05-exile-and-return-b18.toml), plus the links already listed above for `ishmael-son-of-nethaniah`, `hamutal`, `zebidah`, `nehushta`, `azariah-son-of-oded`.

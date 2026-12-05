@@ -77,3 +77,10 @@ zabdiel-father-of-jashobeam, zichri-father-of-eliezer, kemuel-father-of-hashabia
 - Entry `benaiah-son-of-jehoiada`: could receive `1 Chr 27:5-6` (division of the third month; son Ammizabad) and the parent link of Jehoiada son of Benaiah, if the owner accepts Insight's "apparently".
 - Entry `asahel-son-of-zeruiah`: refs could add 1 Chr 27:7.
 - Not mine, in the same chapter and not checked here: Zadok, Elihu, Jashobeam, Ira, Helez, Sibbecai, Abiezer, Maharai, Benaiah the Pirathonite (exists as `benaiah-the-pirathonite`).
+
+## Review 2026-12-05
+
+Changes after the review (reports g4a):
+
+- The 30 chapter-27 periods that start at 1070 BCE (all but `zebadiah-son-of-asahel` and `hiram-abi`) now say in their notes that the 1070 start (David at Jerusalem) is a choice and not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry `asahel-son-of-zeruiah`), as chief of a division, so the system may date from Hebron (1077). The windows themselves are unchanged (still inside the stored `david` reign).
+- Not changed, needs another file: add ref `1 Chr 27:32` and the role note to `jonathan-nephew-of-david` (batch 6 file); the unopened claim about it-2 "Jonathan" No. 4 stays unchecked.

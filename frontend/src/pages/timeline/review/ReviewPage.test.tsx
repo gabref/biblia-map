@@ -351,3 +351,15 @@ it('shows the index summary and research link while the body is pending and afte
    await waitFor(() => expect(body).toHaveBeenCalledTimes(2));
    expect(dialog.queryByRole('alert')).toBeNull();
 });
+
+it('clears the storage warning after undoing the only edit while writes keep failing', async () => {
+   mockTimelineFetch();
+   renderPage('?list=people');
+   const obed = await screen.findByRole('checkbox', { name: 'Verified: Obed' });
+   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('full'); });
+   fireEvent.click(obed);
+   expect(screen.getByText(/export before you close/i)).toBeVisible();
+   fireEvent.click(obed);
+   expect(obed).not.toBeChecked();
+   expect(screen.queryByText(/export before you close/i)).toBeNull();
+});

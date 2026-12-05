@@ -67,6 +67,13 @@ function parseMarks(raw: string | null): Marks {
    return empty;
 }
 
+function matchesStoredMarks(marks: Marks, stored: Marks): boolean {
+   return ([ 'checked', 'unchecked' ] as const).every(kind => {
+      const ids = new Set(stored[kind]);
+      return marks[kind].length === ids.size && marks[kind].every(id => ids.has(id));
+   });
+}
+
 // After a failed write, replay only this tab's outstanding edits over the latest stored marks.
 function reapplySessionEdits(stored: Marks): Marks {
    const edited = new Set<string>();
@@ -79,11 +86,7 @@ function reapplySessionEdits(stored: Marks): Marks {
       return [...stored[kind].filter(id => !edited.has(id)), ...sessionMarks[kind].filter(id => edited.has(id))];
    }
    const merged = { checked: merge('checked'), unchecked: merge('unchecked') };
-   const matchesStorage = ([ 'checked', 'unchecked' ] as const).every(kind => {
-      const ids = new Set(stored[kind]);
-      return merged[kind].length === ids.size && merged[kind].every(id => ids.has(id));
-   });
-   return matchesStorage ? stored : merged;
+   return matchesStoredMarks(merged, stored) ? stored : merged;
 }
 
 export function loadMarks(): { marks: Marks; persistent: boolean } {
@@ -105,7 +108,9 @@ export function saveMarks(marks: Marks): boolean {
       lastStored = marks;
       return true;
    } catch {
-      return false;
+      if (!matchesStoredMarks(marks, lastStored)) return false;
+      sessionMarks = lastStored;
+      return true;
    }
 }
 

@@ -50,6 +50,12 @@ reign, derive one that is coherent with the dated entries around it (the synchro
 verses, the order of the text, the events that name the king). It is `low`, the arithmetic is in
 `notes`, and the note begins with "Derived reign:" so that nobody takes it for a stated one.
 
+**A person known only from a genealogy.** Write the person with the `parents` or `ancestors` the
+verses state, and no date. A script then estimates when the person lived by counting generations
+from the dated relatives: see [Estimated dates from genealogies](estimates.md). Such a period is
+`low` and its note begins with "Estimated:". Never type an estimate by hand, and never use one as
+the basis of another date.
+
 **Why the dates differ.** Wherever a JW date and a secular date are both recorded, say why the
 publications hold their date: the reasons they give (the seventy years counted back from 537 BCE,
 the weight given to the Bible's own synchronisms over king lists, and so on), in your own words,

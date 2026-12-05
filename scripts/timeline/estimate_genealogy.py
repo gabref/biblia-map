@@ -1,0 +1,927 @@
+#!/usr/bin/env python3
+"""Estimate when people known only from genealogies lived.
+
+A person with no `born`, `died` or period is placed in time by counting generations from the
+nearest dated relatives along `parents` (up and down), with a generation length measured on the
+parent-child pairs already dated in the data. Each estimate is written as one low-confidence
+period whose `notes` start with "Estimated:" and show the arithmetic. The method is explained for
+readers in docs/timeline/estimates.md.
+
+Dry run by default; `--write` edits the TOML files as text (one period block appended to the
+person's section), so the rest of each file is left exactly as it was.
+
+Standard library only (Python 3.11+ for tomllib).
+"""
+from __future__ import annotations
+
+import argparse
+import heapq
+import math
+import re
+import sys
+import tomllib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_DATA = REPO_ROOT / "data" / "timeline"
+
+ESTIMATE_PREFIX = "Estimated:"
+ERA_SPLIT = -1999  # astronomical year of 2000 BCE: parents born before it are the "early" era
+MIN_PAIRS = 5
+CREATION = -4025  # 4026 BCE, the earliest year the validator accepts without a warning
+LABEL_EN = "Estimated lifetime from the genealogy"
+LABEL_IT = "Epoca stimata dalla genealogia"
+
+ERA_LABELS = {
+    "early": "parents born before 2000 BCE",
+    "late": "parents born in 2000 BCE or later",
+}
+
+# --------------------------------------------------------------------------------------------
+# Dates (docs/timeline/data-model.md §3)
+# --------------------------------------------------------------------------------------------
+
+BCE_ERAS = {"bce", "bc", "aev", "ac"}
+CE_ERAS = {"ce", "ad", "ev", "dc"}
+
+QUALIFIERS = [  # longest first, so "ca." is not read as "c."
+    ("circa", "circa"),
+    ("ca.", "circa"),
+    ("c.", "circa"),
+    ("~", "circa"),
+    ("prima del", "before"),
+    ("before", "before"),
+    ("b.", "before"),
+    ("dopo il", "after"),
+    ("after", "after"),
+    ("a.", "after"),
+]
+
+YEAR_RE = re.compile(r"^(?P<num>\d+)\s*(?P<era>[A-Za-z.\s]*)$")
+SPAN_SPLIT_RE = re.compile(r"\s*(?:-|–|—|\bto\b)\s*")
+BETWEEN_RE = re.compile(r"^between\s+(?P<a>.+?)\s+and\s+(?P<b>.+)$", re.IGNORECASE)
+
+
+class DateError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Point:
+    """One moment: lo..hi in astronomical years; None is an open bound."""
+
+    lo: int | None
+    hi: int | None
+    qualifier: str = "exact"
+
+    def mid(self) -> float:
+        """Midpoint; an open bound (`before X`, `after X`) uses X."""
+        if self.lo is not None and self.hi is not None:
+            return (self.lo + self.hi) / 2
+        if self.lo is not None:
+            return float(self.lo)
+        if self.hi is not None:
+            return float(self.hi)
+        raise DateError("a date with no bound at all")
+
+    def width(self) -> int | None:
+        if self.lo is None or self.hi is None:
+            return None
+        return self.hi - self.lo
+
+
+@dataclass(frozen=True)
+class When:
+    """An instant or window (`start is end`), or a span from `start` to `end` (either open)."""
+
+    start: Point | None
+    end: Point | None
+    is_span: bool
+
+    def start_ref(self) -> float:
+        """Reference for the start: the start's midpoint, or the end's if the start is open."""
+        if self.start is not None:
+            return self.start.mid()
+        if self.end is not None:
+            return self.end.mid()
+        raise DateError("a span with no ends")
+
+    def end_ref(self) -> float:
+        if self.end is not None:
+            return self.end.mid()
+        return self.start_ref()
+
+
+def era_of(token: str) -> str | None:
+    norm = token.replace(".", "").replace(" ", "").lower()
+    if not norm:
+        return None
+    if norm in BCE_ERAS:
+        return "bce"
+    if norm in CE_ERAS:
+        return "ce"
+    raise DateError(f"unknown era {token!r}")
+
+
+def to_astro(num: int, era: str) -> int:
+    if num == 0:
+        raise DateError("there is no year 0")
+    return 1 - num if era == "bce" else num
+
+
+def split_year(text: str) -> tuple[int, str | None]:
+    """'607 BCE' -> (607, 'bce'); '647' -> (647, None)."""
+    m = YEAR_RE.match(text.strip())
+    if not m:
+        raise DateError(f"not a year: {text!r}")
+    return int(m.group("num")), era_of(m.group("era"))
+
+
+def strip_qualifier(text: str) -> tuple[str, str]:
+    s = text.strip()
+    low = s.lower()
+    for prefix, qual in QUALIFIERS:
+        if low.startswith(prefix):
+            rest = s[len(prefix):]
+            # a word qualifier needs a space after it ("before 1000"), a dotted one may not
+            if prefix[-1].isalpha() and rest and not rest[0].isspace():
+                continue
+            return rest.strip(), qual
+    return s, "exact"
+
+
+def parse_point(text: str, borrow_era: str | None = None) -> tuple[Point, str]:
+    """One year with an optional qualifier. Returns the point and the era it used."""
+    m = BETWEEN_RE.match(text.strip())
+    if m:
+        return parse_between([m.group("a"), m.group("b")]), "?"
+    rest, qual = strip_qualifier(text)
+    num, era = split_year(rest)
+    era = era or borrow_era
+    if era is None:
+        raise DateError(f"year without era: {text!r}")
+    y = to_astro(num, era)
+    if qual == "before":
+        return Point(None, y, qual), era
+    if qual == "after":
+        return Point(y, None, qual), era
+    return Point(y, y, qual), era
+
+
+def era_in(text: str) -> str | None:
+    rest, _ = strip_qualifier(text)
+    try:
+        return split_year(rest)[1]
+    except DateError:
+        return None
+
+
+def parse_between(items: list) -> Point:
+    if len(items) != 2:
+        raise DateError(f"between needs two years: {items!r}")
+    a, b = (str(x) for x in items)
+    era_b = era_in(b)
+    pa, _ = parse_point(a, borrow_era=era_b)
+    pb, _ = parse_point(b)
+    lo, hi = pa.mid(), pb.mid()
+    if lo > hi:
+        raise DateError(f"window runs backwards: {items!r}")
+    return Point(int(lo), int(hi), "between")
+
+
+def parse_when(value) -> When:
+    """Parse any date value of the data model: string or table form."""
+    if isinstance(value, str):
+        return parse_when_str(value)
+    if isinstance(value, dict):
+        if "year" in value:
+            return parse_when_str(str(value["year"]))
+        if "between" in value:
+            p = parse_between(value["between"])
+            return When(p, p, False)
+        if "from" in value or "to" in value:
+            start = point_of(value.get("from"))
+            end = point_of(value.get("to"))
+            return When(start, end, True)
+    raise DateError(f"not a date: {value!r}")
+
+
+def point_of(value) -> Point | None:
+    if value is None:
+        return None
+    w = parse_when(value)
+    if w.is_span:
+        raise DateError(f"a span inside from/to: {value!r}")
+    return w.start
+
+
+def parse_when_str(text: str) -> When:
+    s = text.strip()
+    if BETWEEN_RE.match(s):
+        p, _ = parse_point(s)
+        return When(p, p, False)
+    parts = SPAN_SPLIT_RE.split(s, maxsplit=1)
+    if len(parts) == 2 and parts[0] and parts[1]:
+        end, era_end = parse_point(parts[1])
+        start, _ = parse_point(parts[0], borrow_era=era_end)
+        return When(start, end, True)
+    p, _ = parse_point(s)
+    return When(p, p, False)
+
+
+def fmt_year(astro: int) -> str:
+    return f"{1 - astro} BCE" if astro <= 0 else f"{astro} CE"
+
+
+def round_half_up(x: float) -> int:
+    return math.floor(x + 0.5)
+
+
+def round_outward(astro: int, earlier: bool) -> int:
+    """Round a year to a multiple of 5 as written (BCE/CE), moving earlier or later."""
+    if astro <= 0:
+        n = 1 - astro  # BCE number
+        n = math.ceil(n / 5) * 5 if earlier else math.floor(n / 5) * 5
+        if n == 0:  # "0 BCE" does not exist: the next multiple of 5 later is 5 CE
+            return 5
+        return 1 - n
+    n = astro
+    n = math.floor(n / 5) * 5 if earlier else math.ceil(n / 5) * 5
+    if n == 0:  # "0 CE": the next multiple of 5 earlier is 5 BCE
+        return -4
+    return n
+
+
+# --------------------------------------------------------------------------------------------
+# Loading
+# --------------------------------------------------------------------------------------------
+
+
+@dataclass
+class Person:
+    id: str
+    file: Path
+    index: int  # position among the [[people]] of its file
+    raw: dict
+    parents: list[str] = field(default_factory=list)
+    ancestors: list[str] = field(default_factory=list)
+    children: list[str] = field(default_factory=list)
+    descendants: list[str] = field(default_factory=list)  # reverse of `ancestors`
+    born: Point | None = None
+    periods: list[When] = field(default_factory=list)  # real periods (not estimates)
+    estimated: bool = False  # has an `Estimated:` period
+    has_died: bool = False
+    writer: bool = False  # named as a writer of a Bible book
+    ref: int | None = None
+    ref_from: str | None = None  # "born" | "first period"
+    errors: list[str] = field(default_factory=list)
+
+    @property
+    def placed(self) -> bool:
+        return self.born is not None or self.has_died or bool(self.periods) or self.writer
+
+
+def as_list(v) -> list:
+    if v is None:
+        return []
+    return v if isinstance(v, list) else [v]
+
+
+def link_ids(v) -> list[str]:
+    out = []
+    for item in as_list(v):
+        if isinstance(item, str):
+            out.append(item)
+        elif isinstance(item, dict) and isinstance(item.get("person"), str):
+            out.append(item["person"])
+    return out
+
+
+def writer_ids(node) -> list[str]:
+    """Every person named in a `writers` list anywhere in a writing file."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "writers":
+                out += link_ids(v)
+            else:
+                out += writer_ids(v)
+    elif isinstance(node, list):
+        for v in node:
+            out += writer_ids(v)
+    return out
+
+
+def is_estimate(period: dict) -> bool:
+    notes = period.get("notes")
+    return isinstance(notes, str) and notes.startswith(ESTIMATE_PREFIX)
+
+
+@dataclass
+class Data:
+    people: dict[str, Person]
+    place_region: dict[str, object]
+    files: dict[Path, str]  # original text of each people file
+
+
+def load(data_dir: Path) -> Data:
+    place_region: dict[str, object] = {}
+    for path in sorted((data_dir / "places").glob("**/*.toml")):
+        doc = tomllib.loads(path.read_text(encoding="utf-8"))
+        for pl in doc.get("places", []):
+            if "id" in pl and "region" in pl:
+                place_region[pl["id"]] = pl["region"]
+
+    people: dict[str, Person] = {}
+    files: dict[Path, str] = {}
+    for path in sorted((data_dir / "people").glob("**/*.toml")):
+        text = path.read_text(encoding="utf-8")
+        files[path] = text
+        doc = tomllib.loads(text)
+        for i, raw in enumerate(doc.get("people", [])):
+            p = Person(id=raw["id"], file=path, index=i, raw=raw)
+            p.parents = link_ids(raw.get("parents"))
+            p.ancestors = link_ids(raw.get("ancestors"))
+            fill_dates(p)
+            people[p.id] = p
+
+    # A writer of a Bible book is placed through the writing (data-model.md, People): never
+    # estimated, but not an anchor either (a writing date is neither a birth nor a floruit start).
+    for path in sorted((data_dir / "writings").glob("**/*.toml")):
+        for wid in writer_ids(tomllib.loads(path.read_text(encoding="utf-8"))):
+            if wid in people:
+                people[wid].writer = True
+
+    for p in people.values():
+        for pid in p.parents:
+            if pid in people:
+                people[pid].children.append(p.id)
+        for aid in p.ancestors:
+            if aid in people:
+                people[aid].descendants.append(p.id)
+    return Data(people, place_region, files)
+
+
+def fill_dates(p: Person) -> None:
+    raw = p.raw
+    if "born" in raw:
+        try:
+            p.born = parse_when(raw["born"]).start
+        except DateError as e:
+            p.errors.append(f"born: {e}")
+    p.has_died = "died" in raw
+    for period in as_list(raw.get("periods")):
+        if not isinstance(period, dict):
+            continue
+        if is_estimate(period):
+            p.estimated = True
+            continue
+        try:
+            p.periods.append(parse_when(period["when"]))
+        except (DateError, KeyError) as e:
+            p.errors.append(f"period: {e}")
+    if p.born is not None:
+        p.ref, p.ref_from = round_half_up(p.born.mid()), "born"
+    elif p.periods:
+        p.ref = round_half_up(min(w.start_ref() for w in p.periods))
+        p.ref_from = "first period"
+
+
+# --------------------------------------------------------------------------------------------
+# Generation length
+# --------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Pair:
+    parent: str
+    child: str
+    parent_born: float
+    age: float
+    era: str
+
+
+def era_of_year(astro: float) -> str:
+    return "early" if astro < ERA_SPLIT else "late"
+
+
+def measurable(p: Person) -> bool:
+    w = p.born.width() if p.born is not None else None
+    return w is not None and w <= 10
+
+
+def collect_pairs(people: dict[str, Person]) -> list[Pair]:
+    pairs = []
+    for child in people.values():
+        if not measurable(child):
+            continue
+        for pid in child.parents:
+            parent = people.get(pid)
+            if parent is None or not measurable(parent):
+                continue
+            pb = parent.born.mid()
+            pairs.append(Pair(pid, child.id, pb, child.born.mid() - pb, era_of_year(pb)))
+    pairs.sort(key=lambda x: (x.parent_born, x.parent, x.child))
+    return pairs
+
+
+def percentile(values: list[float], q: float) -> float:
+    """Linear interpolation between closest ranks (numpy's default)."""
+    xs = sorted(values)
+    if not xs:
+        raise ValueError("no values")
+    pos = (len(xs) - 1) * q
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (pos - lo)
+
+
+@dataclass(frozen=True)
+class GenLength:
+    gmin: int
+    gmax: int
+    n: int
+    era: str  # the era the pairs come from
+    fallback_from: str | None = None  # the anchor era that had too few pairs
+
+    def describe(self) -> str:
+        what = ERA_LABELS.get(self.era, "all eras")
+        text = f"{self.gmin}-{self.gmax} years a generation (measured on {self.n} parent-child pairs in the data, {what}"
+        if self.fallback_from:
+            text += f", used because the era of {ERA_LABELS[self.fallback_from]} has fewer than {MIN_PAIRS} pairs"
+        return text + ")"
+
+
+def measure(pairs: list[Pair]) -> tuple[dict[str, GenLength], list[str]]:
+    by_era = {"early": [x.age for x in pairs if x.era == "early"],
+              "late": [x.age for x in pairs if x.era == "late"]}
+    own = {}
+    for era, ages in by_era.items():
+        if len(ages) >= MIN_PAIRS:
+            own[era] = GenLength(round_half_up(percentile(ages, 0.1)),
+                                 round_half_up(percentile(ages, 0.9)), len(ages), era)
+    out: dict[str, GenLength] = {}
+    messages = []
+    for era in ("early", "late"):
+        other = "late" if era == "early" else "early"
+        if era in own:
+            out[era] = own[era]
+        elif other in own:
+            g = own[other]
+            out[era] = GenLength(g.gmin, g.gmax, g.n, other, fallback_from=era)
+            messages.append(f"era {ERA_LABELS[era]}: only {len(by_era[era])} pairs, "
+                            f"falling back to {ERA_LABELS[other]}")
+        else:
+            ages = by_era["early"] + by_era["late"]
+            if not ages:
+                raise SystemExit("no parent-child pairs with usable birth years: cannot measure a generation")
+            out[era] = GenLength(round_half_up(percentile(ages, 0.1)),
+                                 round_half_up(percentile(ages, 0.9)), len(ages), "all")
+            messages.append(f"era {ERA_LABELS[era]}: fewer than {MIN_PAIRS} pairs in both eras, "
+                            f"using all {len(ages)} pairs together")
+    return out, messages
+
+
+# --------------------------------------------------------------------------------------------
+# Walking the family graph
+# --------------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Hit:
+    anchor: str
+    gens: int  # generations; an `ancestors` link counts 2 (its minimum)
+    via_ancestors: bool  # True: an `ancestors` link is on the way, so only a bound
+
+
+def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
+    """Nearest placed relatives above (up) or below, walking only through unplaced people."""
+    heap: list[tuple[int, bool, str]] = [(0, False, start)]
+    seen: set[tuple[str, bool]] = set()
+    hits: dict[tuple[str, bool], Hit] = {}
+    while heap:
+        dist, flag, pid = heapq.heappop(heap)
+        if (pid, flag) in seen:
+            continue
+        seen.add((pid, flag))
+        p = people[pid]
+        if pid != start and p.placed:
+            hits.setdefault((pid, flag), Hit(pid, dist, flag))
+            continue
+        steps = [(x, 1, False) for x in (p.parents if up else p.children)]
+        steps += [(x, 2, True) for x in (p.ancestors if up else p.descendants)]
+        for nid, w, via in steps:
+            if nid not in people or nid == start:
+                continue
+            nflag = flag or via
+            if (nid, nflag) not in seen:
+                heapq.heappush(heap, (dist + w, nflag, nid))
+    return sorted(hits.values(), key=lambda h: (h.gens, h.anchor))
+
+
+def nearest(people: dict[str, Person], hits: list[Hit]) -> Hit | None:
+    """The nearest anchor through `parents` only; ties go to a born year, then by id."""
+    usable = [h for h in hits if not h.via_ancestors and people[h.anchor].ref is not None]
+    if not usable:
+        return None
+    best = min(h.gens for h in usable)
+    tied = [h for h in usable if h.gens == best]
+    tied.sort(key=lambda h: (people[h.anchor].ref_from != "born", h.anchor))
+    return tied[0]
+
+
+# --------------------------------------------------------------------------------------------
+# Estimates
+# --------------------------------------------------------------------------------------------
+
+
+@dataclass
+class Estimate:
+    person: Person
+    status: str  # estimated | conflict | unreachable | too-far | no-region | skipped
+    above: Hit | None = None
+    below: Hit | None = None
+    window: tuple[int, int] | None = None  # rounded, astronomical
+    raw_window: tuple[float, float] | None = None
+    region: object = None
+    notes: str = ""
+    reason: str = ""
+
+
+def gens_text(n: int) -> str:
+    return f"{n} generation" if n == 1 else f"{n} generations"
+
+
+def anchor_text(people, hit: Hit, gl: GenLength, direction: str) -> str:
+    a = people[hit.anchor]
+    return (f"{gens_text(hit.gens)} {direction} {a.id} (reference year {fmt_year(a.ref)}, "
+            f"from its {a.ref_from}), {gl.describe()}")
+
+
+def longest_period_region(person: Person, place_region: dict) -> object:
+    best, best_len = None, -1.0
+    for period in as_list(person.raw.get("periods")):
+        if not isinstance(period, dict) or is_estimate(period):
+            continue
+        region = period.get("region")
+        if region is None and isinstance(period.get("place"), str):
+            region = place_region.get(period["place"])
+        if region is None:
+            continue
+        try:
+            w = parse_when(period["when"])
+            length = w.end_ref() - w.start_ref()
+        except (DateError, KeyError):
+            continue
+        if length > best_len:
+            best, best_len = region, length
+    return best
+
+
+def pick_region(data: Data, p: Person, anchors: list[Hit]) -> object:
+    if p.raw.get("region"):
+        return p.raw["region"]
+    for hit in anchors:
+        r = longest_period_region(data.people[hit.anchor], data.place_region)
+        if r:
+            return r
+    for hit in anchors:
+        r = data.people[hit.anchor].raw.get("region")
+        if r:
+            return r
+    return None
+
+
+def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, refresh: bool) -> Estimate:
+    people = data.people
+    if p.estimated and not refresh:
+        return Estimate(p, "skipped", reason="already has an Estimated: period (use --refresh)")
+
+    up_hits = walk(people, p.id, up=True)
+    down_hits = walk(people, p.id, up=False)
+    above_any = nearest(people, up_hits)
+    below_any = nearest(people, down_hits)
+    above = above_any if above_any and above_any.gens <= max_gen else None
+    below = below_any if below_any and below_any.gens <= max_gen else None
+
+    lo, hi = -math.inf, math.inf
+    parts, bounds = [], []
+    if above:
+        a = people[above.anchor]
+        g = gl[era_of_year(a.ref)]
+        lo, hi = a.ref + above.gens * g.gmin, a.ref + above.gens * g.gmax
+        parts.append(anchor_text(people, above, g, "below"))
+    if below:
+        b = people[below.anchor]
+        g = gl[era_of_year(b.ref)]
+        blo, bhi = b.ref - below.gens * g.gmax, b.ref - below.gens * g.gmin
+        parts.append(anchor_text(people, below, g, "above"))
+        if above and (blo > hi or bhi < lo):
+            return Estimate(p, "conflict", above, below, raw_window=(blo, bhi),
+                            reason=f"from above {fmt_year(math.floor(lo))} to {fmt_year(math.ceil(hi))}, "
+                                   f"from below {fmt_year(math.floor(blo))} to {fmt_year(math.ceil(bhi))}: no overlap")
+        lo, hi = max(lo, blo), min(hi, bhi)
+
+    # `ancestors` links: at least two generations, so only a bound on one side
+    for h in up_hits:
+        a = people[h.anchor]
+        if h.via_ancestors and a.ref is not None:
+            g = gl[era_of_year(a.ref)]
+            bound = a.ref + h.gens * g.gmin
+            bounds.append(("after", bound, h))
+    for h in down_hits:
+        b = people[h.anchor]
+        if h.via_ancestors and b.ref is not None:
+            g = gl[era_of_year(b.ref)]
+            bound = b.ref - h.gens * g.gmin
+            bounds.append(("before", bound, h))
+
+    if not parts:
+        if above_any or below_any:
+            far = [h for h in (above_any, below_any) if h]
+            return Estimate(p, "too-far", reason="nearest dated relative is " + ", ".join(
+                f"{h.anchor} at {gens_text(h.gens)}" for h in far) + f" (more than --max-gen {max_gen})")
+        why = "no dated relative through parents"
+        if bounds:
+            why += "; only an ancestors bound (" + ", ".join(
+                f"{k} {fmt_year(round_half_up(v))} from {h.anchor}" for k, v, h in bounds) + ")"
+        return Estimate(p, "unreachable", reason=why)
+
+    for kind, value, h in bounds:
+        g = gl[era_of_year(people[h.anchor].ref)]
+        if kind == "after" and value > lo:
+            lo = value
+            parts.append(f"not before {fmt_year(math.floor(value))}: {h.anchor} is an ancestor at least "
+                         f"{gens_text(h.gens)} up through an ancestors link (counted at {g.gmin} years each)")
+        if kind == "before" and value < hi:
+            hi = value
+            parts.append(f"not after {fmt_year(math.ceil(value))}: {h.anchor} is a descendant at least "
+                         f"{gens_text(h.gens)} down through an ancestors link (counted at {g.gmin} years each)")
+    if lo > hi:
+        return Estimate(p, "conflict", above, below, raw_window=(lo, hi),
+                        reason="the ancestors bound leaves no room for the window from parents")
+
+    wlo = round_outward(math.floor(lo), earlier=True)
+    whi = round_outward(math.ceil(hi), earlier=False)
+    if wlo < CREATION:
+        wlo = CREATION
+        parts.append(f"start held at {fmt_year(CREATION)}, the creation of Adam")
+    if whi < wlo:
+        return Estimate(p, "conflict", above, below, raw_window=(lo, hi),
+                        reason="window lies before the creation of Adam")
+
+    anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
+    region = pick_region(data, p, anchors)
+    est = Estimate(p, "estimated", above, below, (wlo, whi), (lo, hi), region)
+    est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
+                 + "".join(f"; {x}" for x in parts[2:])
+                 + ". Not a date stated by any source.")
+    if region is None:
+        est.status = "no-region"
+        est.reason = "no region on the person or on its anchors' periods"
+    return est
+
+
+def estimate_all(data: Data, gl: dict[str, GenLength], max_gen: int, refresh: bool) -> list[Estimate]:
+    out = []
+    for p in data.people.values():
+        if not p.placed:
+            est = estimate_one(data, gl, p, max_gen, refresh)
+            if p.estimated and est.status not in ("estimated", "skipped"):
+                est.reason += "; its older Estimated: period stays in the file, check it by hand"
+            out.append(est)
+    return out
+
+
+# --------------------------------------------------------------------------------------------
+# Writing
+# --------------------------------------------------------------------------------------------
+
+
+def toml_str(s: str) -> str:
+    out = ['"']
+    for ch in s:
+        if ch == '"':
+            out.append('\\"')
+        elif ch == "\\":
+            out.append("\\\\")
+        elif ch == "\n":
+            out.append("\\n")
+        elif ch == "\t":
+            out.append("\\t")
+        elif ord(ch) < 0x20 or ord(ch) == 0x7F:
+            out.append(f"\\u{ord(ch):04X}")
+        else:
+            out.append(ch)
+    out.append('"')
+    return "".join(out)
+
+
+def toml_value(v) -> str:
+    if isinstance(v, list):
+        return "[" + ", ".join(toml_value(x) for x in v) + "]"
+    return toml_str(str(v))
+
+
+def period_block(est: Estimate) -> list[str]:
+    wlo, whi = est.window
+    refs = [str(r) for r in as_list(est.person.raw.get("refs"))]
+    lines = [
+        "[[people.periods]]",
+        f"region = {toml_value(est.region)}",
+        f"when = {{ between = [{toml_str(fmt_year(wlo))}, {toml_str(fmt_year(whi))}] }}",
+        'role = "lived"',
+        f"label = {{ en = {toml_str(LABEL_EN)}, it = {toml_str(LABEL_IT)} }}",
+        'confidence = "low"',
+    ]
+    if refs:
+        lines.append(f"sources = {toml_value(refs)}")
+    lines.append(f"notes = {toml_str(est.notes)}")
+    return [x + "\n" for x in lines]
+
+
+PEOPLE_HEADER = re.compile(r"^\s*\[\[\s*people\s*\]\]\s*(#.*)?$")
+ANY_HEADER = re.compile(r"^\s*\[")
+SUBTABLE_HEADER = re.compile(r"^\s*\[\[?\s*people\s*\.")
+PERIOD_HEADER = re.compile(r"^\s*\[\[\s*people\s*\.\s*periods\s*\]\]\s*(#.*)?$")
+ESTIMATE_NOTES = re.compile(r'^\s*notes\s*=\s*"' + re.escape(ESTIMATE_PREFIX))
+INLINE_PERIODS = re.compile(r"^\s*periods\s*=")
+
+
+class WriteError(Exception):
+    pass
+
+
+def sections(lines: list[str]) -> list[tuple[int, int]]:
+    """(start, end) line ranges of each [[people]] section, in file order."""
+    starts = [i for i, ln in enumerate(lines) if PEOPLE_HEADER.match(ln)]
+    out = []
+    for n, s in enumerate(starts):
+        end = len(lines)
+        for j in range(s + 1, len(lines)):
+            if PEOPLE_HEADER.match(lines[j]) or (ANY_HEADER.match(lines[j]) and not SUBTABLE_HEADER.match(lines[j])):
+                end = j
+                break
+        out.append((s, end))
+    return out
+
+
+def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
+    """Apply (person index in file, period block lines) edits; returns the new text."""
+    lines = text.splitlines(keepends=True)
+    if lines and not lines[-1].endswith("\n"):
+        lines[-1] += "\n"
+    secs = sections(lines)
+    doc = tomllib.loads(text)
+    if len(secs) != len(doc.get("people", [])):
+        raise WriteError("could not match [[people]] headers to entries; edit by hand")
+    for index, block in sorted(edits, key=lambda e: -secs[e[0]][0]):
+        start, end = secs[index]
+        # an Estimated: period already there? replace it in place
+        replaced = False
+        for i in range(start, end):
+            if PERIOD_HEADER.match(lines[i]):
+                j = i + 1
+                while j < end and not ANY_HEADER.match(lines[j]):
+                    j += 1
+                k = j
+                while k > i + 1 and (not lines[k - 1].strip() or lines[k - 1].lstrip().startswith("#")):
+                    k -= 1
+                if any(ESTIMATE_NOTES.match(x) for x in lines[i:k]):
+                    lines[i:k] = block
+                    replaced = True
+                    break
+        if replaced:
+            continue
+        own_keys = lines[start:end]
+        first_sub = next((n for n, ln in enumerate(own_keys) if n and ANY_HEADER.match(ln)), len(own_keys))
+        if any(INLINE_PERIODS.match(ln) for ln in own_keys[:first_sub]):
+            raise WriteError(f"entry {index} has an inline `periods = [...]`; edit by hand")
+        p = end
+        while p > start + 1 and (not lines[p - 1].strip() or lines[p - 1].lstrip().startswith("#")):
+            p -= 1
+        lines[p:p] = ["\n"] + block
+    return "".join(lines)
+
+
+def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None) -> list[str]:
+    """Edit files; returns messages. Each file is checked by re-parsing before it is saved."""
+    by_file: dict[Path, list[Estimate]] = {}
+    for e in ests:
+        if e.status == "estimated":
+            by_file.setdefault(e.person.file, []).append(e)
+    messages = []
+    for path, items in sorted(by_file.items()):
+        if only is not None and path.resolve() not in only:
+            continue
+        text = data.files[path]
+        try:
+            new = edit_text(text, [(e.person.index, period_block(e)) for e in items])
+            doc = tomllib.loads(new)
+            check_written(doc, items)
+        except (WriteError, tomllib.TOMLDecodeError) as err:
+            messages.append(f"NOT written {path}: {err}")
+            continue
+        path.write_text(new, encoding="utf-8")
+        messages.append(f"wrote {len(items)} estimate(s) to {path}")
+    return messages
+
+
+def check_written(doc: dict, items: list[Estimate]) -> None:
+    people = doc.get("people", [])
+    for e in items:
+        entry = people[e.person.index]
+        if entry.get("id") != e.person.id:
+            raise WriteError(f"entry {e.person.index} is not {e.person.id} after editing")
+        est = [x for x in as_list(entry.get("periods")) if isinstance(x, dict) and is_estimate(x)]
+        if len(est) != 1 or est[0]["notes"] != e.notes:
+            raise WriteError(f"{e.person.id}: expected exactly one Estimated: period after editing")
+
+
+# --------------------------------------------------------------------------------------------
+# CLI
+# --------------------------------------------------------------------------------------------
+
+
+def window_text(w: tuple[int, int]) -> str:
+    return f"{fmt_year(w[0])} – {fmt_year(w[1])}"
+
+
+def report(data: Data, gl: dict[str, GenLength], ests: list[Estimate], messages: list[str], out) -> None:
+    print("Generation length (10th-90th percentile of parent's age at the child's birth):", file=out)
+    for era in ("early", "late"):
+        g = gl[era]
+        print(f"  {ERA_LABELS[era]}: {g.gmin}-{g.gmax} years"
+              + (f" (pairs: {g.n})" if not g.fallback_from else f" (fallback: {g.n} pairs of {ERA_LABELS.get(g.era, 'all eras')})"),
+              file=out)
+    for m in messages:
+        print(f"  note: {m}", file=out)
+    print(file=out)
+
+    done = [e for e in ests if e.status == "estimated"]
+    if done:
+        print(f"{'id':32} {'window':26} {'anchors':48} generations", file=out)
+        for e in done:
+            anchors = "; ".join(f"{d} {h.anchor} ({data.people[h.anchor].ref_from} "
+                                f"{fmt_year(data.people[h.anchor].ref)})"
+                                for d, h in (("up:", e.above), ("down:", e.below)) if h)
+            gens = " / ".join(f"{n} {h.gens}" for n, h in (("up", e.above), ("down", e.below)) if h)
+            print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}", file=out)
+        print(file=out)
+    for status, title in (("conflict", "Conflicts (nothing written)"), ("too-far", "Beyond --max-gen"),
+                          ("no-region", "No region found (nothing written)"),
+                          ("unreachable", "Unreachable (no dated relative)"),
+                          ("skipped", "Skipped (already estimated)")):
+        rows = [e for e in ests if e.status == status]
+        if rows:
+            print(f"{title}:", file=out)
+            for e in rows:
+                print(f"  {e.person.id}: {e.reason}", file=out)
+            print(file=out)
+    count = lambda s: sum(1 for e in ests if e.status == s)  # noqa: E731
+    unplaced = sum(1 for p in data.people.values() if not p.placed)
+    print(f"people: {len(data.people)}, unplaced: {unplaced}", file=out)
+    print(f"estimated: {count('estimated')}, conflicts: {count('conflict')}, "
+          f"unreachable: {count('unreachable')}, beyond max-gen: {count('too-far')}, "
+          f"no region: {count('no-region')}, skipped: {count('skipped')}", file=out)
+    died_only = sorted(p.id for p in data.people.values() if p.placed and p.ref is None)
+    if died_only:
+        print(f"placed but no reference year, so not used as anchors (died only, or a writer placed "
+              f"through a writing): {', '.join(died_only)}", file=out)
+
+
+def main(argv: list[str] | None = None, out=sys.stdout) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--data", type=Path, default=DEFAULT_DATA, help="timeline data folder (default: data/timeline)")
+    ap.add_argument("--write", action="store_true", help="edit the files (default: dry run)")
+    ap.add_argument("--only", nargs="+", type=Path, metavar="FILE", help="with --write: only edit these files")
+    ap.add_argument("--max-gen", type=int, default=6, help="ignore anchors more than N generations away (default 6)")
+    ap.add_argument("--refresh", action="store_true", help="replace existing Estimated: periods")
+    ap.add_argument("--pairs", action="store_true", help="print the parent-child pairs used to measure a generation")
+    args = ap.parse_args(argv)
+
+    data = load(args.data)
+    errors = [f"{p.id}: {e}" for p in data.people.values() for e in p.errors]
+    for e in errors:
+        print(f"date not understood: {e}", file=out)
+    pairs = collect_pairs(data.people)
+    gl, messages = measure(pairs)
+    if args.pairs:
+        print("Parent-child pairs (parent born, parent -> child, age):", file=out)
+        for x in pairs:
+            print(f"  [{x.era}] {fmt_year(round_half_up(x.parent_born)):>9}  {x.parent} -> {x.child}: {x.age:g}", file=out)
+        print(file=out)
+    ests = estimate_all(data, gl, args.max_gen, args.refresh)
+    report(data, gl, ests, messages, out)
+    if args.write:
+        only = {p.resolve() for p in args.only} if args.only else None
+        for m in write_estimates(data, ests, only):
+            print(m, file=out)
+    else:
+        print("dry run: nothing written (use --write)", file=out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

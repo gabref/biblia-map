@@ -1,0 +1,206 @@
+# Batch 08 of the people program (1 Chr 11:45 to 1 Chr 12:20): David's warriors who are named only in lists.
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low).
+# Everything is review = pending. Research log: docs/timeline/research-log/people-b08.md. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "joha-son-of-shimri"
+name = { en = "Joha", it = "Ioha" }
+sex = "male"
+refs = ["1 Chr 11:45"]
+tags = ["tizite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:45"]
+notes = "Joha the Tizite, brother of Jediael son of Shimri (1 Chr 11:45). The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "eliel-mahavite-davids-warrior"
+name = { en = "Eliel", it = "Eliel" }
+sex = "male"
+refs = ["1 Chr 11:46"]
+tags = ["mahavite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:46"]
+notes = "Eliel the Mahavite (1 Chr 11:46); named before the two sons of Elnaam and Ithmah. The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "ithmah"
+name = { en = "Ithmah", it = "Itma" }
+sex = "male"
+refs = ["1 Chr 11:46"]
+tags = ["moabite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:46"]
+notes = "Ithmah the Moabite (1 Chr 11:46). The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "jeribai"
+name = { en = "Jeribai", it = "Ieribai" }
+sex = "male"
+relations = [{ person = "joshaviah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 11:46"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:46"]
+notes = "Named with Joshaviah as a son of Elnaam (1 Chr 11:46). The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "joshaviah"
+name = { en = "Joshaviah", it = "Iosavia" }
+sex = "male"
+relations = [{ person = "jeribai", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 11:46"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:46"]
+notes = "Named with Jeribai as a son of Elnaam (1 Chr 11:46). The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "eliel-another-davids-warriors"
+name = { en = "Eliel", it = "Eliel" }
+sex = "male"
+refs = ["1 Chr 11:47"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:47"]
+notes = "The second Eliel of the list (1 Chr 11:47), after Eliel the Mahavite (11:46); the verse gives no father or home. The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "jaasiel-mezobaite-davids-warrior"
+name = { en = "Jaasiel", it = "Iaasiel" }
+sex = "male"
+refs = ["1 Chr 11:47"]
+tags = ["mezobaite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:47"]
+notes = "Jaasiel the Mezobaite (1 Chr 11:47). The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "obed-davids-mighty-warriors"
+name = { en = "Obed", it = "Obed" }
+sex = "male"
+refs = ["1 Chr 11:47"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:47"]
+notes = "Obed in the list of David’s mighty warriors (1 Chr 11:47); the verse gives no father or home. The verses say nothing more about him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45-47"]
+notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45-47) without any year. The window is David’s reign, 1077 to 1037 BCE (entry david: Hebron 1077, Jerusalem 1070, end 1037). The verse gives no date for this man’s service."
+
+[[people]]
+id = "ahiezer-benjamite-warrior-joined"
+name = { en = "Ahiezer", it = "Ahiezer" }
+sex = "male"
+relations = [{ person = "joash-benjamite-warrior-joined", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Head of the group; son of Shemaah the Gibeathite, brother of Joash (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "joash-benjamite-warrior-joined"
+name = { en = "Joash", it = "Ioas" }
+sex = "male"
+relations = [{ person = "ahiezer-benjamite-warrior-joined", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Son of Shemaah the Gibeathite, with his brother Ahiezer (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."

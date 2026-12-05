@@ -1,0 +1,1005 @@
+# Batch 13 of the people program (2 Ki 22:14 to 2 Chr 20:14): research log docs/timeline/research-log/people-b13.md
+# Every person has a verse basis; periods are windows from entries already in the timeline (confidence low) unless a verse or the Insight article states the year.
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "tikvah-father-of-shallum"
+name = { en = "Tikvah", it = "Ticva" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 22:14"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 22:14"]
+notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Shallum and Harhas have no entry here, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = "before 642 BCE"
+role = "lived"
+label = { en = "Father of Huldah’s husband Shallum", it = "Padre di Sallum, marito di Ulda" }
+confidence = "low"
+sources = ["2 Ki 22:14", "2 Ki 22:3"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: Huldah was consulted in Josiah’s 18th year, 642 BCE (entry huldah, event josiah-finds-the-law-book; 2 Ki 22:3, 22:14); her husband Shallum was already grown, so his father Tikvah lived before 642. Whether he was still alive then is not stated."
+
+[[people]]
+id = "nathan-melech"
+name = { en = "Nathan-melech", it = "Natan-Melec" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:11"]
+importance = "minor"
+tags = ["court-official"]
+confidence = "high"
+sources = ["2 Ki 23:11"]
+notes = "A court official after whom a chamber near the temple porticoes was named (2 Ki 23:11). Josiah barred the horses dedicated to the sun from entering the temple by that chamber; the text does not say whether Nathan-melech was alive then."
+
+[[people.periods]]
+region = "judah"
+when = "before 629 BCE"
+role = "served"
+label = { en = "Court official; a temple chamber bears his name", it = "Funzionario di corte; una stanza del tempio porta il suo nome" }
+confidence = "low"
+sources = ["2 Ki 23:11"]
+notes = "Window: the chamber is named in the account of Josiah’s reforms (2 Ki 23:4-24), and Josiah reigned 659-629 BCE (entry josiah). The text does not say when Nathan-melech served, so only the upper bound (the end of Josiah’s reign) is written."
+
+[[people]]
+id = "jeremiah-of-libnah"
+name = { en = "Jeremiah (of Libnah)", it = "Geremia (di Libna)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:31"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 23:31"]
+notes = "Father of Hamutal, mother of King Jehoahaz (2 Ki 23:31); from Libnah. A different man from the prophet Jeremiah. Hamutal (entry hamutal) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 651 BCE"
+role = "lived"
+label = { en = "Father of Hamutal, queen mother of Judah", it = "Padre di Amutal, madre del re Ioacaz" }
+confidence = "low"
+sources = ["2 Ki 23:31"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry hamutal has her born before 651 BCE (Jehoahaz 23 in 628, 2 Ki 23:31); her father lived before that."
+
+[[people]]
+id = "pedaiah-father-of-zebidah"
+name = { en = "Pedaiah", it = "Pedaia" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:36"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 23:36"]
+notes = "Father of Zebidah, mother of King Jehoiakim (2 Ki 23:36); from Rumah. Zebidah (entry zebidah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 653 BCE"
+role = "lived"
+label = { en = "Father of Zebidah, queen mother of Judah", it = "Padre di Zebida, madre del re Ioiachim" }
+confidence = "low"
+sources = ["2 Ki 23:36"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry zebidah has her born before 653 BCE (Jehoiakim 25 in 628, 2 Ki 23:36); her father lived before that."
+
+[[people]]
+id = "elnathan-father-of-nehushta"
+name = { en = "Elnathan (father of Nehushta)", it = "Elnatan (padre di Neusta)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 24:8"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 24:8"]
+notes = "Father of Nehushta, mother of King Jehoiachin (2 Ki 24:8); of Jerusalem. Not stated to be the Elnathan son of Achbor of Jer 26:22. Nehushta (entry nehushta) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 636 BCE"
+role = "lived"
+label = { en = "Father of Nehushta, queen mother of Judah", it = "Padre di Neusta, madre del re Ioiachin" }
+confidence = "low"
+sources = ["2 Ki 24:8"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry nehushta has her born before 636 BCE (Jehoiachin 18 in 618, 2 Ki 24:8); her father lived before that."
+
+[[people]]
+id = "nebuzaradan"
+name = { en = "Nebuzaradan", it = "Nebuzaradan" }
+sex = "male"
+region = "babylonia"
+refs = ["2 Ki 25:8-20", "Jer 39:9-13", "Jer 40:1-5", "Jer 52:12-30"]
+importance = "minor"
+tags = ["babylonian-official", "chief-of-the-guard"]
+confidence = "high"
+sources = ["2 Ki 25:8", "Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "Chief of the guard of the king of Babylon, who came to Jerusalem in the 19th year of Nebuchadnezzar and burned the temple and the city (2 Ki 25:8-9), took the leading men to Riblah (2 Ki 25:18-20) and carried out a further deportation in the 23rd year (Jer 52:30). The Insight article gives 607 and 602 BCE."
+
+[[people.periods]]
+region = "babylonia"
+when = "607 BCE"
+role = "served"
+label = { en = "Chief of the guard: burns Jerusalem and exiles its people", it = "Capo della guardia: incendia Gerusalemme e ne deporta gli abitanti" }
+confidence = "high"
+sources = ["2 Ki 25:8", "Jer 52:12", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "The 19th year of Nebuchadnezzar (2 Ki 25:8) is the fall of Jerusalem, 607 BCE in the data (event fall-of-jerusalem); it-2 “Nebuzaradan” gives 607. The verses give the 7th (2 Ki 25:8) and the 10th (Jer 52:12) day of the fifth month; the article explains the two as his arrival and his entry into the city."
+
+[[people.periods]]
+region = "babylonia"
+when = "602 BCE"
+role = "served"
+label = { en = "Takes 745 more Jews into exile", it = "Deporta altri 745 Giudei" }
+confidence = "medium"
+sources = ["Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "23rd year of Nebuchadnezzar (Jer 52:30). The article dates it 602 BCE (about five years after the fall). Counting the 19th year as 607 would give 603 for the 23rd; the one-year difference is not explained by the article, and the data follows the article. See the report."
+
+[[people]]
+id = "zephaniah-second-priest"
+name = { en = "Zephaniah (second priest)", it = "Sofonia (secondo sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Ki 25:18-21", "Jer 52:24-27", "Jer 21:1", "Jer 29:25", "Jer 37:3"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Ki 25:18", "Jer 52:24", { cite = "it-2 “Zephaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004696" }]
+notes = "The second priest, taken by Nebuzaradan to Riblah and put to death (2 Ki 25:18-21). The Insight article treats him as the Zephaniah, a leading priest, whom Zedekiah sent to Jeremiah (Jer 21:1; 37:3) and who received Shemaiah’s letter (Jer 29:25), and says he served in the last decade of Judah; the article does not argue the identification and the verses do not state it. Not the prophet Zephaniah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["617 BCE", "607 BCE"] }
+role = "served"
+label = { en = "Priest under Zedekiah, called the second priest", it = "Sacerdote sotto Sedechia, detto secondo sacerdote" }
+confidence = "low"
+sources = ["Jer 21:1", "Jer 37:3", "Jer 52:24", { cite = "it-2 “Zephaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004696" }]
+notes = "Window: the reign of Zedekiah, 617-607 BCE (entry zedekiah), the “last decade” of the article; Jer 29:25 is a letter after Jehoiachin’s exile in 617. The verses give no year for his service. Depends on the identification noted above."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Put to death at Riblah", it = "Messo a morte a Ribla" }
+confidence = "medium"
+sources = ["2 Ki 25:18-21", "Jer 52:24-27"]
+notes = "Taken after the fall of Jerusalem (2 Ki 25:8, 25:18) and struck down at Riblah (2 Ki 25:21); the fall is 607 BCE in the data (event fall-of-jerusalem). The article says he was killed following the fall, with no year."
+
+[[people]]
+id = "jaazaniah-son-of-maacathite"
+name = { en = "Jaazaniah (son of the Maacathite)", it = "Iaazania (figlio del maacatita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23"]
+importance = "minor"
+tags = ["army-chief"]
+confidence = "high"
+sources = ["2 Ki 25:23"]
+notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23). The list at Jer 40:8 names Jezaniah the son of the Maacathite in the same group, evidently the same man; the verses do not say so and no alias is written."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "served"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Comandante dell’esercito che va da Ghedalia a Mizpa" }
+confidence = "medium"
+sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
+notes = "Derived: the chiefs came after Nebuchadnezzar appointed Gedaliah (2 Ki 25:23), who was killed in the seventh month (2 Ki 25:25), the same year as the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "kareah"
+name = { en = "Kareah", it = "Carea" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Father of Johanan (2 Ki 25:23) and of Jonathan (Jer 40:8). Johanan (entry johanan-son-of-kareah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of the army chief Johanan", it = "Padre del comandante Ioanan" }
+confidence = "low"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his sons were army chiefs at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "nethaniah-father-of-ishmael"
+name = { en = "Nethaniah", it = "Netania" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "2 Ki 25:25", "Jer 41:1"]
+importance = "minor"
+tags = ["father", "royal-line"]
+confidence = "high"
+sources = ["2 Ki 25:23", "2 Ki 25:25"]
+notes = "Father of Ishmael, who killed Gedaliah; Ishmael was also a son of Elishama of the royal line (2 Ki 25:25; Jer 41:1), so Nethaniah is probably of that line, but the verses do not say how. Ishmael (entry ishmael-son-of-nethaniah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of Ishmael, who killed Gedaliah", it = "Padre di Ismaele, che uccise Ghedalia" }
+confidence = "low"
+sources = ["2 Ki 25:23", "2 Ki 25:25"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Ishmael acted at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "seraiah-son-of-tanhumeth"
+name = { en = "Seraiah (son of Tanhumeth)", it = "Seraia (figlio di Tanumet)" }
+sex = "male"
+parents = ["tanhumeth"]
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["army-chief"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Army chief, a Netophathite, who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8). Not the chief priest Seraiah of 2 Ki 25:18."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "served"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Comandante dell’esercito che va da Ghedalia a Mizpa" }
+confidence = "medium"
+sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
+notes = "Derived as for Jaazaniah: after Gedaliah’s appointment and before his murder in the seventh month of the year of the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "tanhumeth"
+name = { en = "Tanhumeth", it = "Tanumet" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Father of the army chief Seraiah, called the Netophathite (2 Ki 25:23). The text does not say whether Netophathite describes the father or the son."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of the army chief Seraiah", it = "Padre del comandante Seraia" }
+confidence = "low"
+sources = ["2 Ki 25:23"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Seraiah was at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "abihail-daughter-of-eliab"
+name = { en = "Abihail (daughter of Eliab)", it = "Abiail (figlia di Eliab)" }
+sex = "female"
+parents = ["eliab-brother-of-david"]
+region = "judah"
+refs = ["2 Chr 11:18"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18"]
+notes = "Named with Jerimoth as the parent of Mahalath, Rehoboam’s wife: Mahalath is the daughter of Jerimoth and of Abihail, and Abihail is the daughter of Jesse’s son Eliab (2 Chr 11:18). The verse does not say Jerimoth and Abihail were married to each other, so no spouse link is written. Not the wife of Abishur (1 Chr 2:29)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Mother of Mahalath, Rehoboam’s wife", it = "Madre di Maalat, moglie di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:18"]
+notes = "Window: Rehoboam married Mahalath during his reign, 997-980 BCE (entry rehoboam); her mother was alive as a parent of a bride of that generation at some point, but the verse says nothing about her years. The window is the reign of Rehoboam, not a dated life."
+
+[[people]]
+id = "jerimoth-son-of-david"
+name = { en = "Jerimoth (son of David)", it = "Ierimot (figlio di Davide)" }
+sex = "male"
+parents = ["david"]
+region = "judah"
+refs = ["2 Chr 11:18"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18"]
+notes = "David’s son, father of Mahalath (2 Chr 11:18). He is not in the lists of David’s sons (2 Sam 3:2-5; 5:13-16; 1 Chr 3:1-9), which may mean a son by a concubine (1 Chr 3:9 mentions sons of concubines); the verse does not say."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Father of Mahalath, Rehoboam’s wife", it = "Padre di Maalat, moglie di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:18"]
+notes = "Window: his daughter married Rehoboam during his reign, 997-980 BCE (entry rehoboam). The verse gives no dates for him; as a son of David he was an adult generation older than Rehoboam’s wife, so he lived before and into that window."
+
+[[people]]
+id = "mahalath-wife-of-rehoboam"
+name = { en = "Mahalath (wife of Rehoboam)", it = "Maalat (moglie di Roboamo)" }
+sex = "female"
+parents = ["jerimoth-son-of-david", "abihail-daughter-of-eliab"]
+spouses = ["rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:18-19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18-19"]
+notes = "Rehoboam’s wife, daughter of Jerimoth son of David and of Abihail; she bore Jeush, Shemariah and Zaham (2 Chr 11:18-19). Not Esau’s wife Mahalath (Gen 28:9)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Wife of King Rehoboam", it = "Moglie del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:17-19"]
+notes = "Window: Rehoboam’s reign, 997-980 BCE (entry rehoboam). 2 Chr 11:18 follows the three years of 11:17 and says “then”, but it gives no year and the sequence may be thematic, so the whole reign is kept."
+
+[[people]]
+id = "jeush-son-of-rehoboam"
+name = { en = "Jeush (son of Rehoboam)", it = "Ieus (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19). Not Jeush son of Esau (Gen 36:5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window: born after his parents’ marriage, which was in Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given and the end is not known."
+
+[[people]]
+id = "shemariah-son-of-rehoboam"
+name = { en = "Shemariah (son of Rehoboam)", it = "Semaria (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "zaham"
+name = { en = "Zaham", it = "Zaam" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "attai-son-of-rehoboam"
+name = { en = "Attai (son of Rehoboam)", it = "Attai (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Son of Rehoboam and Maacah, the granddaughter of Absalom (2 Chr 11:20), listed after Abijah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window: Rehoboam married Maacah after Mahalath (2 Chr 11:20) and during his reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "shelomith-son-of-rehoboam"
+name = { en = "Shelomith (child of Rehoboam)", it = "Selomit (figlio di Roboamo)" }
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter, so no sex is recorded; the checklist id says son and is kept as the id."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Child of King Rehoboam", it = "Figlio di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "ziza-son-of-rehoboam"
+name = { en = "Ziza (son of Rehoboam)", it = "Ziza (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Son of Rehoboam and Maacah (2 Chr 11:20). Not Ziza of Simeon (1 Chr 4:37)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "uriel-father-of-micaiah"
+name = { en = "Uriel (of Gibeah)", it = "Uriel (di Ghibea)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 13:2"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Chr 13:2"]
+notes = "Father of Micaiah, Abijah’s mother, from Gibeah (2 Chr 13:2). 1 Ki 15:2 and 2 Chr 11:20 name Abijah’s mother Maacah, the granddaughter of Absalom; the verses give both, and this entry does not decide how Micaiah and Maacah relate. No parent link is written for either."
+
+[[people.periods]]
+region = "judah"
+when = "before 980 BCE"
+role = "lived"
+label = { en = "Father of Micaiah, mother of King Abijah", it = "Padre di Micaia, madre del re Abia" }
+confidence = "low"
+sources = ["2 Chr 13:2"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his daughter was the mother of Abijah, who became king in 980 BCE (entry abijah-son-of-rehoboam); the father lived before that."
+
+[[people]]
+id = "zerah-ethiopian-attacked-asa"
+name = { en = "Zerah (the Ethiopian)", it = "Zera (l’etiope)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 14:9-15"]
+importance = "minor"
+tags = ["invader", "ethiopian"]
+confidence = "high"
+sources = ["2 Chr 14:9-13", { cite = "it-2 “Zerah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004704" }]
+notes = "An Ethiopian who came against Asa with an army of 1,000,000 and 300 chariots as far as Mareshah, and was defeated (2 Chr 14:9-13). The Insight article dates the battle 967 BCE and says an identification with a ruler known from secular history is uncertain. Not any other Zerah."
+
+[[people.periods]]
+region = "judah"
+when = "967 BCE"
+role = "led"
+label = { en = "Leads an Ethiopian army against Asa", it = "Guida un esercito etiope contro Asa" }
+confidence = "high"
+sources = ["2 Chr 14:9-13", { cite = "it-2 “Zerah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004704" }]
+notes = "it-2 “Zerah” gives 967 BCE for the battle, which falls in Asa’s reign, 977-937 BCE (entry asa-king-of-judah). It also fits 2 Chr 15:10: the gathering after the victory was in the third month of Asa’s 15th year, 977 - 14 = 963 BCE. The article does not say how it reached 967."
+
+[[people]]
+id = "oded-father-prophet-azariah"
+name = { en = "Oded", it = "Oded" }
+sex = "male"
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 15:1", "2 Chr 15:8"]
+importance = "minor"
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Chr 15:1", "2 Chr 15:8"]
+notes = "Father of the prophet Azariah (2 Chr 15:1); 2 Chr 15:8 speaks of “the prophecy of Oded the prophet” for the words Azariah delivered, so the verse calls him a prophet. Azariah (entry azariah-son-of-oded) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["977 BCE", "963 BCE"] }
+role = "prophesied"
+label = { en = "Prophecy ascribed to him urges Asa to reform", it = "Profezia attribuita a lui che spinge Asa alla riforma" }
+confidence = "low"
+sources = ["2 Chr 15:1-8", "2 Chr 15:10"]
+notes = "Window: from Asa’s accession, 977 BCE, to the third month of his 15th year, 963 BCE (2 Chr 15:10; entry azariah-son-of-oded counts 977 - 14 = 963), when the assembly took place after the words of 15:2-8. The verses do not say when Oded himself lived beyond the scene."
+
+[[people]]
+id = "ben-hail"
+name = { en = "Ben-hail", it = "Ben-Ail" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "micaiah-prince-sent-teach"
+name = { en = "Micaiah (prince sent to teach)", it = "Micaia (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "nethanel-prince-sent-teach"
+name = { en = "Nethanel (prince sent to teach)", it = "Netanel (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "obadiah-prince-sent-teach"
+name = { en = "Obadiah (prince sent to teach)", it = "Abdia (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "zechariah-prince-sent-teach"
+name = { en = "Zechariah (prince sent to teach)", it = "Zaccaria (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "adonijah-levite-teacher-jehoshaphat"
+name = { en = "Adonijah (Levite teacher)", it = "Adonia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "asahel-levite-teacher-jehoshaphat"
+name = { en = "Asahel (Levite teacher)", it = "Asael (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "elishama-priest-teacher-jehoshaphat"
+name = { en = "Elishama (priest teacher)", it = "Elisama (sacerdote insegnante)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["priest", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the two priests Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Priest sent to teach in the cities of Judah", it = "Sacerdote inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "jehonathan-levite-teacher-jehoshaphat"
+name = { en = "Jehonathan (Levite teacher)", it = "Ieonatan (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "jehoram-priest-teacher-jehoshaphat"
+name = { en = "Jehoram (priest teacher)", it = "Ieoram (sacerdote insegnante)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["priest", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the two priests Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Priest sent to teach in the cities of Judah", it = "Sacerdote inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "nethaniah-levite-teacher-jehoshaphat"
+name = { en = "Nethaniah (Levite teacher)", it = "Netania (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "shemaiah-levite-teacher-jehoshaphat"
+name = { en = "Shemaiah (Levite teacher)", it = "Semaia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "shemiramoth-levite-teacher-jehoshaphat"
+name = { en = "Shemiramoth", it = "Semiramot" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "tob-adonijah"
+name = { en = "Tob-adonijah", it = "Tob-Adonia" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9). Listed after Adonijah and Tobijah, as a third man."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "tobijah-levite-teacher-jehoshaphat"
+name = { en = "Tobijah (Levite teacher)", it = "Tobia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "zebadiah-levite-teacher-jehoshaphat"
+name = { en = "Zebadiah (Levite teacher)", it = "Zebadia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "adnah-chief-commander-jehoshaphat"
+name = { en = "Adnah (chief commander)", it = "Adna (comandante capo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:14"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:14"]
+notes = "Chief of the thousands of Judah, first in the muster of Jehoshaphat’s forces (2 Chr 17:14)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Chief of thousands of Judah under Jehoshaphat, with 300,000 men", it = "Capo di migliaia di Giuda sotto Giosafat, con 300.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:14"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "jehohanan-chief-commander-jehoshaphat"
+name = { en = "Jehohanan (chief commander)", it = "Ieoanan (comandante capo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:15"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:15"]
+notes = "Chief second in the muster of Jehoshaphat’s forces (2 Chr 17:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Chief under Jehoshaphat, with 280,000 men", it = "Capo sotto Giosafat, con 280.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:15"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "amasiah"
+name = { en = "Amasiah (son of Zichri)", it = "Amasia (figlio di Zicri)" }
+sex = "male"
+parents = ["zichri-father-of-amasiah"]
+region = "judah"
+refs = ["2 Chr 17:16"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:16"]
+notes = "Son of Zichri, who volunteered for Jehovah’s service, commander of 200,000 under Jehoshaphat (2 Chr 17:16)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Volunteer for Jehovah’s service, commanding 200,000 men", it = "Volontario per il servizio di Geova, al comando di 200.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:16"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "eliada-benjamite-commander-jehoshaphat"
+name = { en = "Eliada (Benjamite warrior)", it = "Eliada (guerriero beniaminita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:17"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:17"]
+notes = "A mighty warrior of Benjamin under Jehoshaphat (2 Chr 17:17). Not Eliada son of David."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Benjamite warrior commanding 200,000 archers and shield-men", it = "Guerriero di Beniamino al comando di 200.000 uomini con arco e scudo" }
+confidence = "low"
+sources = ["2 Chr 17:17"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "jehozabad-benjamite-commander-jehoshaphat"
+name = { en = "Jehozabad (under Eliada)", it = "Iozabad (agli ordini di Eliada)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:18"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:18"]
+notes = "Served under the Benjamite Eliada, with 180,000 men (2 Chr 17:18). The verse does not itself say he was a Benjamite; the checklist id does and is kept as the id."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Commander of 180,000 men equipped for the army", it = "Comandante di 180.000 uomini equipaggiati per la guerra" }
+confidence = "low"
+sources = ["2 Chr 17:18"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "zichri-father-of-amasiah"
+name = { en = "Zichri", it = "Zicri" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:16"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Chr 17:16"]
+notes = "Father of Amasiah, a commander under Jehoshaphat (2 Chr 17:16)."
+
+[[people.periods]]
+region = "judah"
+when = "before 912 BCE"
+role = "lived"
+label = { en = "Father of the commander Amasiah", it = "Padre del comandante Amasia" }
+confidence = "low"
+sources = ["2 Chr 17:16"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Amasiah served in Jehoshaphat’s reign, which ended in 912 BCE (entry jehoshaphat-king-of-judah)."

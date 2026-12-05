@@ -1,0 +1,125 @@
+import { useMemo, useState } from 'react';
+import { useLocale, useT } from '../../../i18n';
+import { AppLink } from '../../../routing/AppLink';
+import { researchHref, timelineHref, type RouteParams } from '../../../routing/routes';
+import type { Person } from '../../../timeline/contract';
+import type { TimelineStore } from '../../../timeline/data/store';
+import { paletteVar } from '../../../timeline/format/colors';
+import { edgeKnown, formatYear, whenBounds } from '../../../timeline/format/dates';
+import { txt } from '../../../timeline/format/text';
+import { EntryCard } from '../../../timeline/ui/EntryCard';
+import { LifeBar } from '../../../timeline/ui/LifeBar';
+import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
+import { ResearchCards } from '../../../timeline/ui/ResearchCards';
+import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
+import { VirtualList } from '../../../timeline/ui/VirtualList';
+import { regionDate } from './regionDates';
+import { contemporaries } from './regionsLayout';
+
+interface Props {
+   store: TimelineStore; params: RouteParams; person: Person | null; message: string; minor: boolean;
+   year: number; pinned: boolean; step(years: number): void; select(id: string | null): void;
+}
+
+function regionNames(ids: string[], store: TimelineStore, locale: ReturnType<typeof useLocale>) {
+   return [...new Set(ids)].flatMap(id => {
+      const entry = store.get(id);
+      return entry?.kind === 'region' ? [ txt(entry.row.name, locale) ] : [];
+   }).join(', ');
+}
+
+function sparklineBounds(person: Person) {
+   const dates = person.periods.flatMap(p => {
+      const { lo, hi } = whenBounds(p.when);
+      return [lo, hi].filter((year): year is number => year !== null);
+   });
+   return { lo: person.born?.lo ?? person.born?.hi ?? (dates.length ? Math.min(...dates) : null),
+      hi: person.died?.hi ?? person.died?.lo ?? (dates.length ? Math.max(...dates) : null) };
+}
+
+function AllPeople({ store, person, select, minor }: Pick<Props, 'store' | 'person' | 'select' | 'minor'>): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const [sort, setSort] = useState<'date' | 'name'>('date');
+   const people = useMemo(() => store.people().filter(p => minor || p.importance !== 'minor').map(p => ({
+      p, name: txt(p.name, locale), ...sparklineBounds(p),
+      sortYear: p.born?.lo ?? p.born?.hi ?? p.died?.lo ?? p.died?.hi ?? Infinity,
+      life: regionDate({ from: p.born, to: p.died }, locale),
+      regions: regionNames(p.periods.flatMap(q => q.regions).concat(p.region ? [p.region] : []), store, locale),
+   })).sort((a, b) => (sort === 'date' ? a.sortYear - b.sortYear : 0) || a.name.localeCompare(b.name, locale)),
+   [store, store.version, minor, locale, sort]);
+   const { start, end } = store.core().axis;
+   const x = (year: number) => 10 + Math.max(0, Math.min(1, (year - start) / (end - start))) * 150;
+   const title = t('timeline.regions.allPeople', { count: people.length });
+   return <section className="regions-panel regions-all"><h2>{title}</h2><div className="tl-seg">
+      <button type="button" aria-pressed={sort === 'date'} onClick={() => setSort('date')}>{t('timeline.regions.byDate')}</button>
+      <button type="button" aria-pressed={sort === 'name'} onClick={() => setSort('name')}>{t('timeline.regions.byName')}</button>
+   </div>
+      <VirtualList items={people} rowHeight={people.some(({ p }) => p.unverifiedLinks > 0) ? 76 : 52} maxHeight={520} label={title} renderRow={({ p, name, life, lo, hi, regions }) =>
+         <div className="regions-person-item">
+            <button type="button" className="regions-person-row" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}
+               aria-describedby={p.unverifiedLinks ? `regions-links-${p.id}` : undefined}>
+               <span><strong>{name}</strong> {p.roles.map(role => t(`timeline.personRole.${role}`)).join(', ')} <ReviewMark review={p.review} />
+                  <small title={life}>{[ life, regions ].filter(Boolean).join(' · ')}</small></span>
+               <svg viewBox="0 0 170 16" width={170} height={16} aria-hidden="true">
+                  <path d="M0 8H170" stroke="var(--viz-grid)" />
+                  {(lo !== null || hi !== null) && <LifeBar x1={x(lo ?? hi!)} x2={Math.max(x(lo ?? hi!) + 1, x(hi ?? lo!))} y={8} height={5}
+                     fade={10} color={person?.id === p.id ? 'var(--select)' : paletteVar(p.color)} bornKnown={edgeKnown(p.born)} diedKnown={edgeKnown(p.died)} />}
+               </svg>
+            </button>
+            {p.unverifiedLinks > 0 && <div id={`regions-links-${p.id}`}><UnverifiedLinksNote count={p.unverifiedLinks} /></div>}
+         </div>} />
+   </section>;
+}
+
+function PersonDetail({ person, store, params, select }: Pick<Props, 'store' | 'params' | 'select'> & { person: Person }): React.ReactElement {
+   const locale = useLocale(), t = useT();
+   const chapters = store.chapters().filter(c => c.writers.includes(person.id));
+   const articles = store.researchIndex()?.byEntry[person.id];
+   return <EntryCard entry={{ kind: 'person', row: person }} store={store} params={params} onClose={() => select(null)}>
+      <div className="tl-seg">{([ 'born', 'died' ] as const).map(edge => <span key={edge} className="tl-badge" data-known={edgeKnown(person[edge])}>
+         {t(`timeline.regions.${edge}`, { date: regionDate(person[edge], locale) })}
+      </span>)}</div>
+      <ol className="regions-periods">{person.periods.map((p, i) => <li key={i}>
+         <span>{t(`timeline.periodRole.${p.role}`)}</span>
+         <strong>{regionNames(p.regions.length ? p.regions : person.region ? [ person.region ] : [], store, locale)}</strong>
+         <span>{regionDate(p.when, locale)}</span>{p.label && <span>{txt(p.label, locale)}</span>}
+      </li>)}</ol>
+      <dl><dt>{t('timeline.regions.chaptersWritten')}</dt><dd>{chapters.length}</dd></dl>
+      <div className="tl-row-links">
+         <AppLink href={researchHref(articles?.length === 1 ? articles[0] : undefined, params)}>{t('timeline.research.read')}</AppLink>
+         <AppLink href={timelineHref('main', params, [[ 'sel', person.id ]])}>{t('timeline.regions.seeWritings')}</AppLink>
+      </div>
+   </EntryCard>;
+}
+
+function PersonSources({ person, store, params }: Pick<Props, 'store' | 'params'> & { person: Person }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   return <div className="regions-panels"><section className="regions-panel" aria-labelledby="regions-passages-person">
+      <span className="eyebrow" id="regions-passages-person">{t('timeline.regions.passagesAbout', { name: txt(person.name, locale) })}</span>
+      <PassagesPanel store={store} id={person.id} params={params} isPerson />
+      <small>{t('timeline.regions.verseNote')}</small>
+   </section><section className="regions-panel" aria-label={t('timeline.research.one')}>
+      {store.researchIndex() ? <ResearchCards store={store} id={person.id} params={params} /> : <p>{t('timeline.loading')}</p>}
+   </section></div>;
+}
+
+export function PersonPanels(props: Props): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const { person, store, year, select } = props;
+   return <><div className="regions-panels"><section className="regions-panel">
+      {person ? <PersonDetail {...props} person={person} /> : <><h2>{t('timeline.regions.person')}</h2><p>{props.message}</p></>}
+   </section>
+      <section className="regions-panel">
+         <h2 className="regions-year">{t('timeline.regions.contemporaries', { year: formatYear(year, locale) })}</h2>
+         <small>{t(props.pinned ? 'timeline.regions.yearPinned' : 'timeline.regions.yearFollows')}</small>
+         <div className="tl-seg"><button type="button" aria-label={t('timeline.regions.back10')} onClick={() => props.step(-10)}>[ −10</button>
+            <button type="button" aria-label={t('timeline.regions.forward10')} onClick={() => props.step(10)}>+10 ]</button></div>
+         {contemporaries(store, year, props.minor).map(group => <div key={group.region.id}><strong>{txt(group.region.name, locale)}</strong>
+            <div className="tl-seg">{group.people.map(({ person: p, role }) => <button key={p.id} type="button" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}>
+               <i className="regions-swatch" style={{ background: paletteVar(p.color) }} />{txt(p.name, locale)} · {t(`timeline.periodRole.${role}`)}
+            </button>)}</div></div>)}
+      </section>
+      <AllPeople {...props} />
+   </div>{person && <PersonSources key={person.id} person={person} store={store} params={props.params} />}</>;
+}

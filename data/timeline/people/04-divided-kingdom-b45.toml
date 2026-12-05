@@ -435,6 +435,7 @@ notes = "1 Chr 2:24: wife of Hezron, bore him Ashhur. Not the other Abijahs."
 id = "ashhur"
 name = { en = "Ashhur", it = "Asur" }
 sex = "male"
+spouses = ["helah", "naarah"]
 parents = ["hezron-son-of-perez", "abijah-wife-of-hezron"]
 refs = ["1 Chr 2:24", "1 Chr 4:5"]
 importance = "minor"

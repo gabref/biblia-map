@@ -144,7 +144,7 @@ notes = "1 Chr 4:5-6: wife of Ashhur, mother of Ahuzzam, Hepher, Temeni and Haah
 id = "ahuzzam"
 name = { en = "Ahuzzam", it = "Auzzam" }
 sex = "male"
-parents = ["naarah"]
+parents = ["naarah", "ashhur"]
 refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
@@ -155,7 +155,7 @@ notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to
 id = "hepher-son-of-ashhur"
 name = { en = "Hepher", it = "Hefer" }
 sex = "male"
-parents = ["naarah"]
+parents = ["naarah", "ashhur"]
 refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
@@ -166,7 +166,7 @@ notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Not the Hepher o
 id = "temeni"
 name = { en = "Temeni", it = "Temeni" }
 sex = "male"
-parents = ["naarah"]
+parents = ["naarah", "ashhur"]
 refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
@@ -177,7 +177,7 @@ notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to
 id = "haahashtari"
 name = { en = "Haahashtari", it = "Aastari" }
 sex = "male"
-parents = ["naarah"]
+parents = ["naarah", "ashhur"]
 refs = ["1 Chr 4:6"]
 importance = "minor"
 confidence = "high"
@@ -188,7 +188,7 @@ notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to
 id = "zereth"
 name = { en = "Zereth", it = "Zeret" }
 sex = "male"
-parents = ["helah"]
+parents = ["helah", "ashhur"]
 refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
@@ -199,7 +199,7 @@ notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be adde
 id = "izhar-son-of-helah"
 name = { en = "Izhar", it = "Izar" }
 sex = "male"
-parents = ["helah"]
+parents = ["helah", "ashhur"]
 refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
@@ -210,7 +210,7 @@ notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be adde
 id = "ethnan"
 name = { en = "Ethnan", it = "Etnan" }
 sex = "male"
-parents = ["helah"]
+parents = ["helah", "ashhur"]
 refs = ["1 Chr 4:7"]
 importance = "minor"
 confidence = "high"
@@ -378,6 +378,7 @@ notes = "Estimated: 1 generation below othniel (reference year 1320 BCE, from it
 id = "seraiah-son-of-kenaz"
 name = { en = "Seraiah", it = "Seraia" }
 sex = "male"
+parents = ["kenaz-father-of-othniel"]
 relations = [{ person = "othniel", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 4:13", "1 Chr 4:14"]
 importance = "minor"

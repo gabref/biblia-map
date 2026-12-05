@@ -67,8 +67,16 @@ function parseMarks(raw: string | null): Marks {
    return empty;
 }
 
-function matchesStoredMarks(marks: Marks, stored: Marks): boolean {
-   return ([ 'checked', 'unchecked' ] as const).every(kind => {
+function readStoredMarks(): Marks | null {
+   try {
+      return parseMarks(localStorage.getItem(MARKS_KEY));
+   } catch {
+      return null;
+   }
+}
+
+function matchesStoredMarks(marks: Marks, stored: Marks | null): boolean {
+   return stored !== null && ([ 'checked', 'unchecked' ] as const).every(kind => {
       const ids = new Set(stored[kind]);
       return marks[kind].length === ids.size && marks[kind].every(id => ids.has(id));
    });
@@ -85,33 +93,27 @@ function reapplySessionEdits(stored: Marks): Marks {
    function merge(kind: keyof Marks) {
       return [...stored[kind].filter(id => !edited.has(id)), ...sessionMarks[kind].filter(id => edited.has(id))];
    }
-   const merged = { checked: merge('checked'), unchecked: merge('unchecked') };
-   return matchesStoredMarks(merged, stored) ? stored : merged;
+   return { checked: merge('checked'), unchecked: merge('unchecked') };
 }
 
 export function loadMarks(): { marks: Marks; persistent: boolean } {
-   let stored: Marks;
-   try {
-      stored = parseMarks(localStorage.getItem(MARKS_KEY));
-   } catch {
-      return { marks: sessionMarks, persistent: false };
+   const stored = readStoredMarks();
+   if (stored) {
+      sessionMarks = sessionMarks === lastStored ? stored : reapplySessionEdits(stored);
+      lastStored = stored;
    }
-   sessionMarks = sessionMarks === lastStored ? stored : reapplySessionEdits(stored);
-   lastStored = stored;
-   return { marks: sessionMarks, persistent: sessionMarks === lastStored };
+   return { marks: sessionMarks, persistent: matchesStoredMarks(sessionMarks, stored) };
 }
 
 export function saveMarks(marks: Marks): boolean {
    sessionMarks = marks;
    try {
       localStorage.setItem(MARKS_KEY, JSON.stringify(marks));
-      lastStored = marks;
-      return true;
    } catch {
-      if (!matchesStoredMarks(marks, lastStored)) return false;
-      sessionMarks = lastStored;
-      return true;
+      if (!matchesStoredMarks(marks, readStoredMarks())) return false;
    }
+   lastStored = marks;
+   return true;
 }
 
 export function buildReviewMarks(marks: Marks, by: string, today: Date): ReviewMarks {

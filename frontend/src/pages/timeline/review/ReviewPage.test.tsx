@@ -168,7 +168,9 @@ it('loads an article body and links to the all-set research page', async () => {
    const dialog = within(screen.getByRole('dialog'));
    expect(await dialog.findByText('Reading Jeremiah 25')).toBeVisible();
    expect(dialog.getByRole('link', { name: 'Open the research' })).toHaveAttribute('href', '/research/seventy-years');
-   expect(requests).toEqual([ 'manifest.json', 'checklists.json', 'all/research/index.json', 'all/research/seventy-years.en.json' ]);
+   await waitFor(() => expect(requests).toEqual([
+      'manifest.json', 'checklists.json', 'all/research/index.json', 'all/research/seventy-years.en.json',
+   ]));
 });
 
 it('offers reload for a manifest error and retries a checklist error in place', async () => {
@@ -362,4 +364,21 @@ it('clears the storage warning after undoing the only edit while writes keep fai
    fireEvent.click(obed);
    expect(obed).not.toBeChecked();
    expect(screen.queryByText(/export before you close/i)).toBeNull();
+});
+
+it('keeps the warning when another tab removes a mark and storage becomes inaccessible', async () => {
+   mockTimelineFetch();
+   localStorage.setItem(MARKS_KEY, JSON.stringify({ checked: [ 'obed' ], unchecked: [] }));
+   renderPage('?list=people');
+   const obed = await screen.findByRole('checkbox', { name: 'Verified: Obed' });
+   expect(obed).toBeChecked();
+   localStorage.removeItem(MARKS_KEY); // Another tab clears the mark before its storage event arrives.
+   vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });
+   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('denied'); });
+   fireEvent.click(obed);
+   expect(obed).not.toBeChecked();
+   expect(screen.getByText(/export before you close/i)).toBeVisible();
+   fireEvent.click(obed);
+   expect(obed).toBeChecked();
+   expect(screen.getByText(/export before you close/i)).toBeVisible();
 });

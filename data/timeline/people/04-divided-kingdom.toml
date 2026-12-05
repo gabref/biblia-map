@@ -73,71 +73,109 @@ notes = "22 years in Samaria from the 38th year of Asa (1 Ki 16:29); the it-1 ar
 id = "jonah"
 name = { en = "Jonah", it = "Giona" }
 region = "samaria"
+sex = "male"
+roles = ["prophet"]
 refs = ["2 Ki 14:25", "Jonah 1-4"]
 tags = ["prophet", "writer"]
+sources = ["2 Ki 14:25", "Jonah 1:1", { cite = "it-1 “Jonah” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002503" }, { cite = "it-1 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
+notes = "it-1 “Jonah” (No. 1): son of Amittai, prophet from Gath-hepher (2 Ki 14:25), evidently the Jonah sent to Nineveh and the writer of the book; it appears he served in the reign of Jeroboam II, and the article gives no year for him. it-1 “Jonah, Book of” says he must have prophesied under Jeroboam II (c. 844-804 BCE). An earlier value, the single year c. 844 BCE for the preaching in Nineveh, had no support in the person article: 844 is the start of Jeroboam II's reign in the book article (which also gives it as the approximate writing date), not a date for the preaching. It is replaced by the window below."
 
 [[people.periods]]
 region = "assyria"
 place = "nineveh"
-when = "c. 844 BCE"
+when = "between 844 and 804 BCE"
 role = "prophesied"
 label = { en = "Preaches in Nineveh", it = "Predica a Ninive" }
+confidence = "medium"
+sources = ["2 Ki 14:25", { cite = "it-1 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
+notes = "Window, not a date: the Bible and Insight do not date the preaching in Nineveh. It is tied to the reign of Jeroboam II named in 2 Ki 14:25, which it-1 “Jonah, Book of” gives as c. 844-804 BCE (the reign stored for him in this file is c. 844 - c. 803, see jeroboam-son-of-jehoash). Derived: the preaching fell somewhere in his reign, so the one moment is placed between its two ends."
 
 [[people]]
 id = "joel"
 name = { en = "Joel", it = "Gioele" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Joel 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Joel 1:1", { cite = "it-1 “Joel” (No. 9)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002481" }, { cite = "it-1 “Joel, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002482" }]
+notes = "Joel 1:1: son of Pethuel. it-1 “Joel” (No. 9) says only that he was a prophet and the writer of the book. No active period is drawn: it-1 “Joel, Book of” says scholars date the book anywhere from before 800 BCE to about 400 BCE and itself proposes only that it was possibly written about 820 BCE, nine years after Uzziah became king; that is a writing date, not the span of his prophesying."
 
 [[people]]
 id = "amos"
 name = { en = "Amos", it = "Amos" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Amos 1:1", "Amos 7:10-17"]
 tags = ["prophet", "writer"]
+sources = ["Amos 1:1", { cite = "it-1 “Amos” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000246" }, { cite = "it-1 “Amos, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000247" }]
+notes = "it-1 “Amos” (No. 1): from Tekoa, a sheep raiser sent to the northern kingdom; he began two years before the earthquake in Uzziah's reign, in the time of Jeroboam II."
 
 [[people.periods]]
 region = "samaria"
-when = "c. 804 BCE"
+when = "between 829 and 804 BCE"
 role = "prophesied"
-notes = "From Tekoa in Judah, sent to the northern kingdom (Amos 1:1; 7:14-15)."
+confidence = "medium"
+sources = ["Amos 1:1", { cite = "it-1 “Amos” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000246" }]
+notes = "From Tekoa in Judah, sent to the northern kingdom (Amos 1:1; 7:14-15). it-1 “Amos” (No. 1) places his prophecy somewhere in the 26-year overlap of Uzziah and Jeroboam II, 829 to about 804 BCE, so it is drawn as a window, not a span. The earlier value c. 804 BCE is the date it-1 “Amos, Book of” gives for the book's being written down, not for his work in Israel."
 
 [[people]]
 id = "hosea"
 name = { en = "Hosea", it = "Osea" }
 region = "samaria"
+sex = "male"
+roles = ["prophet"]
 refs = ["Hos 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Hos 1:1", { cite = "it-1 “Hosea”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002086" }, { cite = "it-1 “Hosea, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002087" }]
+notes = "Hos 1:1: son of Beeri, in the days of four kings of Judah and Jeroboam of Israel. it-1 “Hosea”: prophet and writer, probably of the northern kingdom."
 
 [[people.periods]]
 region = "samaria"
 when = "before 804 BCE - after 745 BCE"
 role = "prophesied"
+confidence = "medium"
+sources = ["Hos 1:1", { cite = "it-1 “Hosea, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002087" }]
+notes = "it-1 “Hosea, Book of”: he began when Uzziah and Jeroboam II were contemporaries, so no later than 804 BCE (the apparent end of Jeroboam's reign), and his ministry reached into Hezekiah's reign, which began about 745 BCE; the article counts no less than 59 years (804 - 745) and says it was somewhat longer."
 
 [[people]]
 id = "isaiah"
 name = { en = "Isaiah", it = "Isaia" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Isa 1:1", "Isa 6"]
 tags = ["prophet", "writer"]
+sources = ["Isa 1:1", { cite = "it-1 “Isaiah” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002204" }, { cite = "it-1 “Isaiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002205" }]
+notes = "Isa 1:1: son of Amoz, in the days of Uzziah, Jotham, Ahaz and Hezekiah. it-1 “Isaiah” (No. 1): prophet and writer of the book, serving Judah and Jerusalem; married to a prophetess, with two sons named in Isa 7:3 and 8:3."
 
 [[people.periods]]
 region = "judah"
 when = "c. 778 BCE - after 732 BCE"
 role = "prophesied"
+confidence = "medium"
+sources = ["Isa 6:1", "Isa 36:1", { cite = "it-1 “Isaiah” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002204" }]
+notes = "it-1 “Isaiah” (No. 1): his service began about 778 BCE, the year Uzziah died, or possibly earlier, and went on until sometime after Hezekiah's 14th year (732 BCE, Isa 36:1). The start is the page's own reading of Isa 6:1."
 
 [[people]]
 id = "micah"
 name = { en = "Micah", it = "Michea" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Mic 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Mic 1:1", { cite = "it-2 “Micah” (No. 7)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003032" }, { cite = "it-2 “Micah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003033" }]
+notes = "Mic 1:1: of Moresheth, in the days of Jotham, Ahaz and Hezekiah. it-2 “Micah” (No. 7): prophet and writer of the book."
 
 [[people.periods]]
 region = "judah"
 when = "c. 777-717 BCE"
 role = "prophesied"
+confidence = "medium"
+sources = ["Mic 1:1", { cite = "it-2 “Micah” (No. 7)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003032" }]
+notes = "it-2 “Micah” (No. 7) gives 777-717 BCE as the time of the three kings named in Mic 1:1 and says the exact length of his prophesying is uncertain; the span is the kings' reigns, not a measured term."
 
 [[people]]
 id = "hezekiah"
@@ -183,34 +221,52 @@ notes = "Age 8 and 31 years (2 Ki 22:1); 659-629 BCE per the article. Regnal yea
 id = "nahum"
 name = { en = "Nahum", it = "Naum" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Nah 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Nah 1:1", { cite = "it-2 “Nahum” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003172" }, { cite = "it-2 “Nahum, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003173" }]
+notes = "Nah 1:1: the Elkoshite. it-2 “Nahum” (No. 1): prophet of the seventh century BCE and writer of the book. it-2 “Nahum, Book of” says it was written after the fall of Thebes (Nah 3:8-10) and before the fall of Nineveh (632 BCE in the JW chronology); no period is drawn because the pages give no years for his prophesying."
 
 [[people]]
 id = "zephaniah"
 name = { en = "Zephaniah", it = "Sofonia" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Zeph 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Zeph 1:1", { cite = "it-2 “Zephaniah” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004696" }, { cite = "it-2 “Zephaniah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004697" }]
+notes = "Zeph 1:1: in the days of Josiah. it-2 “Zephaniah” (No. 2): prophet in the early part of Josiah's reign (659-629 BCE) and writer of the book; possibly a great-great-grandson of Hezekiah. it-2 “Zephaniah, Book of”: written before Josiah's reforms, begun about 648 BCE. No period is drawn: the pages give no years for his prophesying."
 
 [[people]]
 id = "habakkuk"
 name = { en = "Habakkuk", it = "Abacuc" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Hab 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Hab 1:1", { cite = "it-1 “Habakkuk”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001789" }, { cite = "it-1 “Habakkuk, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001790" }]
+notes = "Hab 1:1: called the prophet. it-1 “Habakkuk”: prophet of Judah and writer of the book; the evidence seems to show he prophesied early in Jehoiakim's reign, possibly before Carchemish (625 BCE); it-1 “Habakkuk, Book of” says the writing was evidently about 628 BCE. No period is drawn: those are the pages' own inferences."
 
 [[people]]
 id = "jeremiah"
 name = { en = "Jeremiah", it = "Geremia" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Jer 1:1-3", "Jer 43:5-7"]
 tags = ["prophet", "writer"]
+sources = ["Jer 1:1-3", { cite = "it-2 “Jeremiah” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002421" }, { cite = "it-2 “Jeremiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002422" }]
+notes = "Jer 1:1: son of Hilkiah, of the priests in Anathoth. it-2 “Jeremiah” (No. 6): prophet and writer, called as a young man; his service is described as more than 40 years."
 
 [[people.periods]]
 region = "judah"
-when = "647-607 BCE"
+when = { from = { year = "647 BCE", confidence = "high", sources = ["Jer 1:2", { cite = "it-2 “Jeremiah” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002421" }], notes = "Jer 1:2: the word came in Josiah's 13th year; it-2 “Jeremiah” (No. 6) gives 647 BCE for it." }, to = { year = "607 BCE", confidence = "medium", sources = ["Jer 1:3", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "Derived: Jer 1:3 says the word came until Jerusalem went into exile in the fifth month of Zedekiah's 11th year, 607 BCE in it-1 “Chronology”; no page states the end of his ministry in Judah as a year of its own. 647 - 607 = 40, in line with the article's 'more than 40 years'." } }
 role = "prophesied"
+sources = ["Jer 1:2-3", { cite = "it-2 “Jeremiah” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002421" }]
+notes = "Earlier value 647-607 kept; the start is stated and the end is derived (see the notes of the two ends)."
 
 [[people.periods]]
 region = "egypt"
@@ -265,23 +321,32 @@ notes = "Age 21 and 11 years (2 Ki 24:18); made king in place of his nephew Jeho
 id = "nebuchadnezzar"
 name = { en = "Nebuchadnezzar", it = "Nabucodonosor" }
 region = "babylonia"
+sex = "male"
+roles = ["ruler"]
 refs = ["2 Ki 24-25", "Dan 1-4"]
 tags = ["king", "foreign-ruler"]
+sources = [{ cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, "2 Ki 24:1", "Jer 25:1"]
+notes = "it-2 “Nebuchadnezzar”: second ruler of the Neo-Babylonian Empire, son of Nabopolassar and father of Evil-merodach."
 
 [[people.periods]]
 region = "babylonia"
-when = "625-582 BCE"
+when = { from = { year = "624 BCE", alternatives = [{ year = "605 BCE", chronology = "secular", sources = [{ cite = "Livius, Nebuchadnezzar II", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }], notes = "Livius: Nabopolassar died and Nebuchadnezzar became king in August 605 BCE. Why the publications hold 624: they date Jerusalem's fall to 607 BCE, counting the seventy years of Jer 25:11 and 2 Chr 36:21 back from the return in 537 BCE, and that fall comes in Nebuchadnezzar's 18th regnal year, which puts his first year at 624 (it-1 “Chronology”, section From 607 B.C.E. to return from exile; it-2 “Nebuchadnezzar”). The same Chronology article holds that the traditional figures for the Neo-Babylonian reigns (Berossus and Ptolemy's canon, which agree because both rest on sources of the Seleucid period) need not be taken as definite, since the records are late and figures could be altered." }] }, to = { year = "582 BCE", alternatives = [{ year = "562 BCE", chronology = "secular", sources = [{ cite = "Livius, Nebuchadnezzar II", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" }], notes = "Livius: his death in 562 BCE (reign 605-562). Both JW ends are 43 years apart (624 to 582 inclusive), the secular ones 43 years too (605 to 562), so the 19-20 year gap at the start is carried to the end; for the reason see the note on the start." }] } }
 role = "reigned"
 of = "babylonian-empire"
-confidence = "low"
-notes = "Accession year 625 BCE is the 4th year of Jehoiakim (Jer 25:1); the end year is from memory."
+confidence = "high"
+sources = [{ cite = "it-2 “Nebuchadnezzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003200" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "it-2 “Nebuchadnezzar”: ruled 43 years (624-582 BCE); the article puts the first official year of his kingship in 624 and his accession (1 Elul, after his father's death) in 625, the year of Carchemish, Jehoiakim's 4th year (Jer 46:2). Jerusalem fell in 607 BCE, in his 18th regnal year (19th counting the accession year). The earlier note 'end year from memory' is replaced: 582 is stated in the article. Secular reign 605-562 (Livius) is the alternative at each end. JW-dated events of his reign (Carchemish 625, Jehoiachin's surrender 617, Jerusalem 607) all fall inside the JW reign."
 
 [[people]]
 id = "obadiah"
 name = { en = "Obadiah", it = "Abdia" }
 region = "judah"
+sex = "male"
+roles = ["prophet"]
 refs = ["Obad 1"]
 tags = ["prophet", "writer"]
+sources = ["Obad 1", { cite = "it-2 “Obadiah” (No. 8)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003287" }, { cite = "it-2 “Obadiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003288" }]
+notes = "it-2 “Obadiah” (No. 8): prophet and writer of the fourth of the minor prophetic books, of whom nothing personal is known; it-2 “Obadiah, Book of” says the book was written about 607 BCE, tying it to the fall of Jerusalem. No period is drawn: the pages date the book, not the prophet's service."
 
 [[people]]
 id = "abijah-son-of-rehoboam"

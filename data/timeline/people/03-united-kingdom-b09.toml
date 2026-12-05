@@ -639,3 +639,219 @@ label = { en = "Gatekeeper for the Ark", it = "Portinaio presso l’Arca" }
 confidence = "low"
 sources = ["1 Chr 15:24"]
 notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "joshaphat-priest-blew-trumpets"
+name = { en = "Joshaphat (priest)", it = "Iosafat (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "nethanel-priest-blew-trumpets"
+name = { en = "Nethanel (priest)", it = "Netanel (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "shebaniah-priest-blew-trumpets"
+name = { en = "Shebaniah (priest)", it = "Sebania (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "zechariah-priest-blew-trumpets"
+name = { en = "Zechariah (priest)", it = "Zaccaria (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24). Not the Levite musician Zechariah (entry zechariah-levite-musician)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "jahaziel-priest-blew-trumpets"
+name = { en = "Jahaziel (priest)", it = "Iahaziel (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 16:6"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 16:6"]
+notes = "A priest who, with Benaiah, blew the trumpets constantly before the ark of the covenant (1 Chr 16:6). Not the Levite prophet Jahaziel of Jehoshaphat’s time (entry jahaziel-son-of-zechariah)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the ark of the covenant", it = "Sacerdote che suona le trombe davanti all’Arca del Patto" }
+confidence = "low"
+sources = ["1 Chr 16:6"]
+notes = "Window: 1 Chr 16:1-6 sets this at the tent where the Ark was placed after it was brought to Jerusalem, so in the window of the entry ark-brought-to-jerusalem (1070-1037 BCE; Jerusalem taken in 1070, David’s reign ends 1037). It is a continuing service, and no source opened gives a year."
+
+[[people]]
+id = "hosah"
+name = { en = "Hosah (Merarite gatekeeper)", it = "Osa (portinaio merarita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 16:37-38", "1 Chr 26:10-11"]
+tags = ["levite", "gatekeeper", "merarite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 16:37-38", "1 Chr 26:10-11", { cite = "it-1 “Hosah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002085" }]
+notes = "A Merarite named among the gatekeepers when David left Asaph and his brothers before the ark of the covenant (1 Chr 16:37-38). it-1 “Hosah” says he and his sons formed a division of gatekeepers (1 Chr 26:10-19, not read as verses for this entry). His sons are listed in the next batch."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Gatekeeper at the tent of the Ark", it = "Portinaio presso la tenda dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 16:37-38", { cite = "it-1 “Hosah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002085" }]
+notes = "Window: 1 Chr 16:1, 37-38 place David’s arrangements for the service before the ark of the covenant after it was brought to Jerusalem, in the window of the entry ark-brought-to-jerusalem (1070-1037 BCE). it-1 “Hosah” gives no date."
+
+[[people]]
+id = "shophach"
+name = { en = "Shophach", it = "Sofac" }
+sex = "male"
+region = "aram"
+refs = ["1 Chr 19:16"]
+tags = ["army-commander"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 19:16", { cite = "it-2 “Shophach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004082" }]
+notes = "The chief of the army of Hadadezer who led the Syrians called from the region of the River against Israel (1 Chr 19:16). it-2 “Shophach” gives only that the name is an alternate form of Shobach."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of Hadadezer’s army against Israel", it = "Capo dell’esercito di Adadezer contro Israele" }
+confidence = "low"
+sources = ["1 Chr 19:1", "1 Chr 19:16", { cite = "it-2 “Shophach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004082" }]
+notes = "Window: the war with Ammon and the Syrians (1 Chr 19:1-19) is told in David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses and it-2 “Shophach” give no year."
+
+[[people]]
+id = "sippai"
+name = { en = "Sippai (descendant of the Rephaim)", it = "Sippài (discendente dei refaim)" }
+sex = "male"
+region = "canaan"
+refs = ["1 Chr 20:4"]
+tags = ["rephaim"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 20:4", { cite = "it-1 “Giant”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001675" }]
+notes = "A descendant of the Rephaim struck down by Sibbecai the Hushathite at Gezer in a war with the Philistines (1 Chr 20:4). it-1 “Giant” lists him (Saph, 2 Sam 21:18) among the unusually large men of the Rephaim."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Killed at Gezer in the war with the Philistines", it = "Ucciso a Ghezer nella guerra con i filistei" }
+confidence = "low"
+sources = ["1 Chr 20:1-4", { cite = "it-1 “Giant”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001675" }]
+notes = "Window: 1 Chr 20:4 follows the siege of Rabbah (20:1-3) in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year."
+
+[[people]]
+id = "lahmi"
+name = { en = "Lahmi (brother of Goliath)", it = "Lami (fratello di Golia)" }
+sex = "male"
+region = "philistia"
+refs = ["1 Chr 20:5"]
+tags = ["rephaim"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 20:5", { cite = "it-2 “Lahmi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002666" }]
+notes = "The brother of Goliath the Gittite, struck down by Elhanan the son of Jair in a war with the Philistines (1 Chr 20:5). it-2 “Lahmi” notes that 2 Sam 21:19 reads differently and that the Hebrew may have been copied wrongly; the identity is discussed there, no date is given."
+
+[[people.periods]]
+region = "philistia"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Killed in the war with the Philistines", it = "Ucciso nella guerra con i filistei" }
+confidence = "low"
+sources = ["1 Chr 20:1-5", { cite = "it-2 “Lahmi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002666" }]
+notes = "Window: 1 Chr 20:5 is part of the same Philistine wars after the siege of Rabbah in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses give no year."
+
+[[people]]
+id = "ornan"
+name = { en = "Ornan (the Jebusite)", it = "Ornan (il gebuseo)" }
+aliases = ["Araunah"]
+sex = "male"
+region = "judah"
+refs = ["1 Chr 21:15", "1 Chr 21:18-28"]
+tags = ["jebusite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 21:15", "1 Chr 21:18-21", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
+notes = "A Jebusite whose threshing floor in Jerusalem David bought for an altar after the plague; the place became the site of the temple (1 Chr 21:15-28; 2 Chr 3:1). it-2 “Ornan” says he is also called Araunah."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Owner of the threshing floor on the temple site", it = "Proprietario dell’aia sul sito del tempio" }
+confidence = "low"
+sources = ["1 Chr 21:15", "1 Chr 21:18-21", "2 Chr 3:1", { cite = "it-2 “Ornan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003343" }]
+notes = "Window: the scene is in Jerusalem in David’s reign, 1070-1037 BCE (entries jerusalem-becomes-capital and david). No source opened dates the census and plague that led to it."

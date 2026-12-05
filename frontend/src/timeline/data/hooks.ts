@@ -3,7 +3,7 @@ import { useAsyncData, type AsyncState } from '../../hooks/useAsyncData';
 import { useRoute } from '../../routing/routes';
 import type { Passage, SetId } from '../contract';
 import type { SetFile } from '../views';
-import { loadPassages, loadTimelineManifest, TimelineOutOfDateError } from './loader';
+import { loadPassages, loadTimelineManifest, TimelineManifestLoadError, TimelineOutOfDateError } from './loader';
 import { parseSet } from './sets';
 import { getTimelineStore, type TimelineStore, type EntryRef } from './store';
 
@@ -49,6 +49,7 @@ export function useTimeline(first: readonly SetFile[], options?: { idle?: readon
    const idleState = useRetryableData(async () => {
       if (idleDue && store && idle) await store.load(idle);
    }, [ store, idleKey, idleDue ]);
+   if (error instanceof TimelineManifestLoadError) return { status: 'error', error, outOfDate: false };
    if (error) return { status: 'error', error, outOfDate: error instanceof TimelineOutOfDateError, retry };
    if (idleState.error) return { status: 'error', error: idleState.error, outOfDate: false, retry: idleState.retry };
    return store ? { status: 'ready', store, set, version } : { status: 'loading' };

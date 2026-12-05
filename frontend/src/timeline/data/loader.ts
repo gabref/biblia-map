@@ -10,6 +10,7 @@ import { passageBucket } from './fnv';
 export { clearTimelineCache } from './cache';
 
 export const TIMELINE_BASE = '/generated/timeline';
+export class TimelineManifestLoadError extends Error {}
 export class TimelineOutOfDateError extends Error {}
 
 export interface SetFileShapes {
@@ -34,7 +35,9 @@ async function fetchFile<T>(url: string, path: string, options?: RequestInit): P
 export function loadTimelineManifest(): Promise<TimelineManifest> {
    const url = `${TIMELINE_BASE}/manifest.json`;
    return cached(url, async () => {
-      const manifest = await fetchFile<TimelineManifest>(url, 'manifest.json', { cache: 'no-cache' });
+      const manifest = await fetchFile<TimelineManifest>(url, 'manifest.json', { cache: 'no-cache' }).catch((cause: unknown) => {
+         throw new TimelineManifestLoadError(cause instanceof Error ? cause.message : String(cause), { cause });
+      });
       if (manifest?.format !== 'bibliamap-timeline' || manifest.version !== 3 || !manifest.sets?.all || !manifest.sets.checked) {
          throw new TimelineOutOfDateError('timeline: incompatible manifest');
       }

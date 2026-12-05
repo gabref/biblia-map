@@ -39,7 +39,16 @@ it('opens the checked Prophecies stub and restores the complete view with its pi
    expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
+it.each([ 'network', 'HTTP' ])('offers Reload after a manifest %s failure', async failure => {
+   mockTimelineFetch({ fail: [ 'manifest.json' ] });
+   if (failure === 'network') vi.mocked(fetch).mockRejectedValueOnce(new TypeError('Failed to fetch'));
+   render(<RegionsView datasetId="nwt" params={{}} />);
+   expect(await screen.findByRole('alert')).toHaveTextContent(failure === 'network' ? 'Failed to fetch' : '404 manifest.json');
+   expect(screen.getByRole('button', { name: 'Reload page' })).toBeVisible();
+});
+
 it.each([
+   [ 'core.json', RegionsView ],
    [ 'people-minor.json', GenealogyView ],
    [ 'research/index.json', RegionsView ],
 ] as const)('retries a failed %s on the mounted timeline view', async (file, View) => {

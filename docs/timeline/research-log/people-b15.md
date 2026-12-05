@@ -21,22 +21,22 @@ File: `data/timeline/people/04-divided-kingdom-b15.toml`. Verse text read on dis
 | azariah-chief-priest-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
 | conaniah-levite-charge-contributions | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
 | shimei-brother-of-conaniah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| jehiel-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| azaziah-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| nahath-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| asahel-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| jerimoth-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| jozabad-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| eliel-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| jehiel-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| azaziah-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| nahath-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| asahel-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| jerimoth-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| jozabad-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| eliel-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
 | ismachiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| mahath-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| benaiah-levite-overseer-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| mahath-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| benaiah-commissioner-hezekiah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
 | kore-son-of-imnah | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| amariah-levite-helping-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| jeshua-levite-helped-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| miniamin-levite-helped-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| shecaniah-levite-helped-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
-| shemaiah-levite-helped-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| amariah-helped-kore-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| jeshua-helped-kore-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| miniamin-helped-kore-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| shecaniah-helped-kore-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
+| shemaiah-helped-kore-distribute | 745 BCE | order of the account after the Passover dated 745 (2 Chr 31:7; event hezekiah-great-passover) | low |
 | joah-son-of-joahaz | 642 BCE | Josiah’s 18th year (2 Chr 34:8; event josiah-finds-the-law-book) | medium |
 | maaseiah-city-chief-josiah | 642 BCE | Josiah’s 18th year (2 Chr 34:8; event josiah-finds-the-law-book) | medium |
 | jahath-merarite-overseer-temple | 642 BCE | Josiah’s 18th year (2 Chr 34:8; event josiah-finds-the-law-book) | medium |
@@ -86,3 +86,12 @@ File: `data/timeline/people/04-divided-kingdom-b15.toml`. Verse text read on dis
 - Elasah son of Shaphan (Jer 29:3): `shaphan` exists; no link written because the verse does not say it is Josiah's secretary. Could be added if the owner accepts the identification.
 - Gemariah son of Hilkiah: no link to `hilkiah-high-priest` (not stated).
 - Checklist: mark abdon-son-of-micah as covered by achbor-son-of-micaiah; rename the two ids above.
+
+## Review 2026-12-05
+
+Changes after the review (report g4b):
+
+- Ids that said "levite" where 2 Chr 31:13 and 31:15 do not: `jehiel-levite-overseer-hezekiah` -> `jehiel-commissioner-hezekiah`, and the same for `azaziah`, `nahath`, `asahel`, `jerimoth`, `jozabad`, `eliel`, `mahath`, `benaiah` (all `-commissioner-hezekiah`); `amariah-levite-helping-distribute` -> `amariah-helped-kore-distribute`, `jeshua-levite-helped-distribute` -> `jeshua-helped-kore-distribute`, `miniamin-...`, `shecaniah-...`, `shemaiah-...` likewise. The `levite` tag is removed from these 14 and from `ismachiah`; it stays on `kore-son-of-imnah` and the `conaniah-*` entries (31:12, 14 call them Levites).
+- `elnathan-son-of-achbor`: the single-year window 628 BCE is now `between 628 BCE and 618 BCE` (Jehoiakim's reign; Jer 26:20-23 gives no interval, same window as `urijah-son-of-shemaiah`). A second period is added, 624 BCE (Jer 36:9-12, 25: prince who pleads with the king not to burn the scroll; medium, same derivation as the other princes in batch 16), with refs and sources `Jer 36:12`, `Jer 36:25`.
+- Eden (2 Chr 31:15): not entered. The `eden` of batch 14 is the Gershonite of 2 Chr 29:12 and the verses do not say they are the same man; Eden of 31:15 has no checklist row in this batch. Project manager may add a row.
+- Elasah has no `parents` link to `shaphan` (kept; batch 16 `gemariah-son-of-shaphan` was made consistent, see its review).

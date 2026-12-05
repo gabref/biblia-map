@@ -248,16 +248,18 @@ notes = "Window: reign of Jehu, c. 904 - c. 877 BCE (entry jehu-son-of-nimshi). 
 [[people]]
 id = "jehosheba"
 name = { en = "Jehosheba", it = "Ieoseba" }
+aliases = ["Jehoshabeath"]
 sex = "female"
 parents = ["jehoram-king-of-judah"]
+spouses = ["jehoiada-the-priest"]
 relations = [{ person = "ahaziah-king-of-judah", kind = "sibling", label = { en = "sister of Ahaziah (2 Ki 11:2)", it = "sorella di Acazia (2 Re 11:2)" } }]
 region = "judah"
-refs = ["2 Ki 11:2-3"]
+refs = ["2 Ki 11:2-3", "2 Chr 22:11"]
 importance = "minor"
-tags = ["royal-family"]
+tags = ["royal-family", "king-family"]
 confidence = "high"
-sources = ["2 Ki 11:2-3"]
-notes = "Daughter of King Jehoram and sister of Ahaziah; she took the infant Jehoash from among the king’s sons Athaliah was killing and hid him six years in the house of Jehovah (2 Ki 11:2-3). The same woman is probably Jehoshabeath of 2 Chr 22:11 (batch 14, id jehoshabeath), where she is also Jehoiada’s wife; that is not stated in 2 Ki."
+sources = ["2 Ki 11:2-3", "2 Chr 22:11-12"]
+notes = "Daughter of King Jehoram and sister of Ahaziah; she took the infant Jehoash from among the king’s sons Athaliah was killing and hid him six years in the house of Jehovah (2 Ki 11:2-3). 2 Chr 22:11 tells the same act of Jehoshabeath, daughter of King Jehoram and sister of Ahaziah, and adds that she was the wife of the priest Jehoiada; the two spellings are kept as one entry (Kings spelling as the name, the Chronicles spelling in aliases), as entry jehoiada-the-priest also notes that she is called Jehosheba. The spouse link rests on 2 Chr 22:11."
 
 [[people.periods]]
 region = "judah"
@@ -265,8 +267,8 @@ when = { between = ["906 BCE", "899 BCE"] }
 role = "lived"
 label = { en = "Hid Jehoash from Athaliah in the house of Jehovah", it = "Nascose Ioas ad Atalia nella casa di Geova" }
 confidence = "low"
-sources = ["2 Ki 11:1-4"]
-notes = "Window: from the death of Ahaziah, c. 906 BCE (entry ahaziah-king-of-judah) to the seventh year (2 Ki 11:3-4), when Jehoash was shown to the guards; Athaliah’s rule is c. 905-899 (entry athaliah-queen-of-judah). Derived from stored reigns; the verses give six years of hiding."
+sources = ["2 Ki 11:1-4", "2 Chr 22:10-12"]
+notes = "Window: from the death of Ahaziah, c. 906 BCE (entry ahaziah-king-of-judah) to the seventh year (2 Ki 11:3-4), when Jehoash was shown to the guards; Athaliah’s rule is c. 905-899 (entry athaliah-queen-of-judah). Derived from stored reigns; the verses give six years of hiding (2 Ki 11:3; 2 Chr 22:12)."
 
 [[people]]
 id = "mattan-priest-of-baal"
@@ -456,7 +458,7 @@ role = "lived"
 label = { en = "Killed his father Sennacherib", it = "Uccise suo padre Sennacherib" }
 confidence = "low"
 sources = ["2 Ki 19:36-37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
-notes = "Derived: it-2 “Sennacherib” (opened) says his death is considered to have come some 20 years after the campaign against Judah, which it puts in Hezekiah’s 14th year; 732 - 20 = c. 712 BCE. The article states no exact year and says the figure rests on Assyrian and Babylonian records of doubtful reliability. This is the JW date; the secular death, 681 BCE, is in the entry sennacherib."
+notes = "Derived: it-2 “Sennacherib” (opened) says his death is considered to have come some 20 years after the campaign against Judah, which it puts in Hezekiah’s 14th year; 732 - 20 = c. 712 BCE. The article states no exact year and says the figure rests on Assyrian and Babylonian records of doubtful reliability. This is the JW date; the secular death, 681 BCE, is in the entry sennacherib. The c. 712 date cannot be placed inside the drawn reign of sennacherib (secular, 704-681 BCE): the lane shows the sons killing him eight years before that reign begins, because the two dates come from different chronologies."
 
 [[people]]
 id = "sharezer"
@@ -478,7 +480,7 @@ role = "lived"
 label = { en = "Killed his father Sennacherib", it = "Uccise suo padre Sennacherib" }
 confidence = "low"
 sources = ["2 Ki 19:36-37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
-notes = "Derived: it-2 “Sennacherib” (opened) puts his death some 20 years after the campaign of Hezekiah’s 14th year (732): c. 712 BCE; no exact year is given and the figure rests on records of doubtful reliability. JW date; the secular death, 681 BCE, is in the entry sennacherib."
+notes = "Derived: it-2 “Sennacherib” (opened) puts his death some 20 years after the campaign of Hezekiah’s 14th year (732): c. 712 BCE; no exact year is given and the figure rests on records of doubtful reliability. JW date; the secular death, 681 BCE, is in the entry sennacherib. The c. 712 date cannot be placed inside the drawn reign of sennacherib (secular, 704-681 BCE): the lane shows the sons killing him eight years before that reign begins, because the two dates come from different chronologies."
 
 [[people]]
 id = "achbor-son-of-micaiah"

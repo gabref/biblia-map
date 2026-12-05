@@ -176,12 +176,13 @@ notes = "Placed on the timeline only through Proverbs 31 (see writings/20-prover
 id = "jesse"
 name = { en = "Jesse", it = "Iesse" }
 sex = "male"
+parents = ["obed-son-of-boaz"]
 born = { year = "before 1107 BCE", confidence = "low", notes = "David was born c. 1107 BCE (derived); a father is born before that. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["1 Sam 16:1-13"]
 tags = ["king-family"]
 confidence = "high"
-sources = ["1 Sam 16:1"]
+sources = ["1 Sam 16:1", "Ruth 4:17", "Ruth 4:22"]
 
 [[people]]
 id = "kish-father-of-saul"

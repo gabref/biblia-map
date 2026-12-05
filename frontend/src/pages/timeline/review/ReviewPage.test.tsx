@@ -99,6 +99,7 @@ it.each([ false, true ])('asks once and exports retained marks, storage full = %
    fireEvent.click(exportButton);
    fireEvent.change(screen.getByRole('textbox', { name: 'Your name, written as reviewedBy' }), { target: { value: ' owner ' } });
    fireEvent.click(screen.getByRole('button', { name: 'Save and export' }));
+   await waitFor(() => expect(blobs).toHaveLength(1));
    expect(click.mock.instances[0]).toHaveProperty('download', 'review-marks.json');
    expect(blobs[0].type).toBe('application/json');
    const raw = await blobs[0].text();
@@ -107,7 +108,7 @@ it.each([ false, true ])('asks once and exports retained marks, storage full = %
    expect(raw).toBe(JSON.stringify(file, null, 2) + '\n');
    if (!full) expect(localStorage.getItem(BY_KEY)).toBe('owner');
    fireEvent.click(exportButton);
-   expect(blobs).toHaveLength(2);
+   await waitFor(() => expect(blobs).toHaveLength(2));
    expect(screen.getByText('1 mark not exported')).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Change name' }));
    expect(screen.getByRole('textbox')).toHaveValue('owner');
@@ -216,6 +217,7 @@ it('exports a session mark after visiting the research article and going back', 
    expect(await screen.findByRole('checkbox', { name: 'Verified: Fall of Jerusalem' })).toBeChecked();
    expect(screen.getByText(/export before you close/i)).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+   await waitFor(() => expect(blobs).toHaveLength(1));
    expect(JSON.parse(await blobs[0].text())).toMatchObject({ checked: [ 'fall-of-jerusalem' ], by: 'owner' });
 });
 
@@ -257,6 +259,24 @@ it('waits for an in-flight marks write in another tab before applying an edit', 
    expect(JSON.parse(localStorage.getItem(MARKS_KEY)!)).toEqual({ checked: [ 'obed', 'abraham' ], unchecked: [] });
 });
 
+it('waits for a queued edit before downloading the resulting marks', async () => {
+   mockTimelineFetch();
+   localStorage.setItem(BY_KEY, 'owner');
+   localStorage.setItem(MARKS_KEY, JSON.stringify({ checked: [ 'abraham' ], unchecked: [] }));
+   const { blobs } = captureDownloads();
+   let release!: () => void;
+   const held = new Promise<void>(resolve => { release = resolve; });
+   const request = (_key: string, edit: () => void) => held.then(edit);
+   vi.stubGlobal('navigator', Object.create(navigator, { locks: { value: { request } } }));
+   renderPage('?list=people');
+   fireEvent.click(await screen.findByRole('checkbox', { name: 'Verified: Obed' }));
+   fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+   expect(blobs).toHaveLength(0);
+   release();
+   await waitFor(() => expect(blobs).toHaveLength(1));
+   expect(JSON.parse(await blobs[0].text())).toMatchObject({ checked: [ 'abraham', 'obed' ], unchecked: [] });
+});
+
 it('keeps the requested checkbox state when two instances tick the same item before synchronizing', async () => {
    mockTimelineFetch();
    const first = within(renderPage('?list=people').container);
@@ -280,6 +300,19 @@ it('combines a failed write with later edits from another tab when storage recov
    expect(marks.unchecked).toEqual([ 'jeremiah' ]);
 });
 
+it('clears the storage warning once another tab has saved the outstanding edit', async () => {
+   mockTimelineFetch();
+   renderPage('?list=people');
+   const abraham = await screen.findByRole('checkbox', { name: 'Verified: Abraham' });
+   vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => { throw new Error('full'); });
+   fireEvent.click(abraham);
+   expect(screen.getByText(/export before you close/i)).toBeVisible();
+   localStorage.setItem(MARKS_KEY, JSON.stringify({ checked: [ 'abraham', 'obed' ], unchecked: [] }));
+   fireEvent(window, new StorageEvent('storage', { key: MARKS_KEY, storageArea: localStorage }));
+   expect(screen.getByText('2 marks not exported')).toBeVisible();
+   expect(screen.queryByText(/export before you close/i)).toBeNull();
+});
+
 it('saves a changed name with zero marks and downloads only on Export', async () => {
    mockTimelineFetch();
    localStorage.setItem(BY_KEY, 'old');
@@ -295,6 +328,7 @@ it('saves a changed name with zero marks and downloads only on Export', async ()
    expect(blobs).toHaveLength(0);
    fireEvent.click(abraham);
    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+   await waitFor(() => expect(blobs).toHaveLength(1));
    expect(JSON.parse(await blobs[0].text())).toMatchObject({ checked: [ 'abraham' ], by: 'new' });
 });
 

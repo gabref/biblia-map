@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { Sheet } from '../../../components/ui/Sheet';
 import { useT } from '../../../i18n';
-import { buildReviewMarks, BY_KEY, pendingCount, reviewMarksFileName, type Marks } from './marks';
+import { buildReviewMarks, BY_KEY, marksForExport, pendingCount, reviewMarksFileName, type Marks } from './marks';
 
-function download(marks: Marks, by: string): void {
+async function download(by: string): Promise<void> {
+   const marks = await marksForExport();
    const file = buildReviewMarks(marks, by, new Date());
    const blob = new Blob([ JSON.stringify(file, null, 2) + '\n' ], { type: 'application/json' });
    const link = document.createElement('a');
@@ -49,12 +50,12 @@ export function MarksBar({ marks, persistent, onClear }: {
       setBy(name);
       try { localStorage.setItem(BY_KEY, name); } catch { /* The name can still be reused this session. */ }
       close();
-      if (dialog === 'export') download(marks, name);
+      if (dialog === 'export') void download(name);
    }
    return <div className="review-marks">
       <strong role="status">{t('timeline.review.pendingMarks', { count })}</strong>
       {!persistent && <span role="status">{t('timeline.review.notPersistent')}</span>}
-      <Button variant="primary" disabled={!count} onClick={() => by ? download(marks, by) : setDialog('export')}>{t('timeline.review.export')}</Button>
+      <Button variant="primary" disabled={!count} onClick={() => by ? void download(by) : setDialog('export')}>{t('timeline.review.export')}</Button>
       {by && <Button variant="ghost" onClick={() => setDialog('name')}>{t('timeline.review.changeBy')}</Button>}
       <Button variant="danger" disabled={!count} onClick={() => setDialog('clear')}>{t('timeline.review.clear')}</Button>
       {(dialog === 'name' || dialog === 'export') && <ExportDialog by={by} exporting={dialog === 'export'} onClose={close} onSave={saveName} />}

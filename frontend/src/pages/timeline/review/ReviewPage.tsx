@@ -16,7 +16,7 @@ import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import type { SetFile, TimelineViewProps } from '../../../timeline/views';
 import { MarksBar } from './ExportDialog';
-import { effectiveStatus, loadMarks, MARKS_KEY, saveMarks, toggleMark, type Marks } from './marks';
+import { applyMarksEdit, effectiveStatus, loadMarks, MARKS_KEY, saveMarks, toggleMark, type Marks } from './marks';
 import { ReviewTable } from './ReviewTable';
 import './review.css';
 
@@ -102,14 +102,11 @@ export function ReviewPage({ params }: TimelineViewProps): React.ReactElement {
    }, []);
 
    function update(edit: (current: Marks) => Marks) {
-      function applyEdit() {
+      applyMarksEdit(() => {
          const current = loadMarks();
          const marks = edit(current.marks);
          setSaved(marks === current.marks ? current : { marks, persistent: saveMarks(marks) });
-      }
-      // Serialize the read and write across tabs when the browser grants Web Locks.
-      if (navigator.locks) void navigator.locks.request(MARKS_KEY, applyEdit).catch(applyEdit);
-      else applyEdit();
+      });
    }
    function toggle(item: ChecklistItem) {
       const shown = effectiveStatus(item, saved.marks);

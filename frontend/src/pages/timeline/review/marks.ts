@@ -36,6 +36,22 @@ function isIdList(value: unknown): value is string[] {
 const empty: Marks = { checked: [], unchecked: [] };
 let lastStored = empty;
 let sessionMarks = empty;
+const pendingEdits = new Set<Promise<void>>();
+
+export function applyMarksEdit(edit: () => void): void {
+   if (!navigator.locks) {
+      edit();
+      return;
+   }
+   const pending = navigator.locks.request(MARKS_KEY, edit).catch(edit);
+   pendingEdits.add(pending);
+   void pending.finally(() => pendingEdits.delete(pending));
+}
+
+export async function marksForExport(): Promise<Marks> {
+   await Promise.all(pendingEdits);
+   return loadMarks().marks;
+}
 
 function parseMarks(raw: string | null): Marks {
    if (raw) {
@@ -62,7 +78,12 @@ function reapplySessionEdits(stored: Marks): Marks {
    function merge(kind: keyof Marks) {
       return [...stored[kind].filter(id => !edited.has(id)), ...sessionMarks[kind].filter(id => edited.has(id))];
    }
-   return { checked: merge('checked'), unchecked: merge('unchecked') };
+   const merged = { checked: merge('checked'), unchecked: merge('unchecked') };
+   const matchesStorage = ([ 'checked', 'unchecked' ] as const).every(kind => {
+      const ids = new Set(stored[kind]);
+      return merged[kind].length === ids.size && merged[kind].every(id => ids.has(id));
+   });
+   return matchesStorage ? stored : merged;
 }
 
 export function loadMarks(): { marks: Marks; persistent: boolean } {

@@ -1,0 +1,1314 @@
+# Batch 50: people named only as relations, 1 Chr 7:2 to 7:36 (sons of Tola of Issachar; Benjamin's house through Bela,
+# Becher and Jediael; Manasseh's line through Machir; Ephraim's line to Joshua; Asher's house through Beriah).
+# Family links are exactly those the verses state. No one here acts in a dated scene (7:2 "in the days of David" counts
+# the warriors of Tola's houses, not a named man; the killing of Ezer and Elead in 7:21-22 has no date), so nobody gets
+# a born, died or period of their own: the time is estimated from dated relatives by scripts/timeline/estimate_genealogy.py.
+# No tribe groups exist in data/timeline/groups, so no `groups` are given.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "uzzi-son-of-tola"
+name = { en = "Uzzi", it = "Uzzi" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2", "1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:2", "1 Chr 7:3"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2", "1 Chr 7:3"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "rephaiah-son-of-tola"
+name = { en = "Rephaiah", it = "Refaia" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2"]
+importance = "minor"
+sources = ["1 Chr 7:2"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jeriel"
+name = { en = "Jeriel", it = "Ieriel" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2"]
+importance = "minor"
+sources = ["1 Chr 7:2"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jahmai"
+name = { en = "Jahmai", it = "Iamai" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2"]
+importance = "minor"
+sources = ["1 Chr 7:2"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ibsam"
+name = { en = "Ibsam", it = "Ibsam" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2"]
+importance = "minor"
+sources = ["1 Chr 7:2"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shemuel-son-of-tola"
+name = { en = "Shemuel", it = "Semuel" }
+sex = "male"
+parents = ["tola-son-of-issachar"]
+refs = ["1 Chr 7:2"]
+importance = "minor"
+sources = ["1 Chr 7:2"]
+notes = "1 Chr 7:2: one of the six sons of Tola, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:2"]
+notes = "Estimated: 2 generations below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "izrahiah"
+name = { en = "Izrahiah", it = "Izraia" }
+sex = "male"
+ancestors = [{ person = "uzzi-son-of-tola", refs = "1 Chr 7:3" }]
+refs = ["1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:3"]
+notes = "1 Chr 7:3: named among \"the descendants of Uzzi\"; the verse does not say how many generations lie between Uzzi and Izrahiah, so the link is a descent. A different Izrahiah (Neh 12:42, in the checklist) is not linked."
+
+[[people]]
+id = "michael-son-of-izrahiah"
+name = { en = "Michael", it = "Michele" }
+sex = "male"
+parents = ["izrahiah"]
+refs = ["1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:3"]
+notes = "1 Chr 7:3: one of \"the sons of Izrahiah\", chiefs of Issachar."
+
+[[people]]
+id = "obadiah-son-of-izrahiah"
+name = { en = "Obadiah", it = "Abdia" }
+sex = "male"
+parents = ["izrahiah"]
+refs = ["1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:3"]
+notes = "1 Chr 7:3: one of \"the sons of Izrahiah\", chiefs of Issachar."
+
+[[people]]
+id = "joel-son-of-izrahiah"
+name = { en = "Joel", it = "Gioele" }
+sex = "male"
+parents = ["izrahiah"]
+refs = ["1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:3"]
+notes = "1 Chr 7:3: one of \"the sons of Izrahiah\", chiefs of Issachar."
+
+[[people]]
+id = "isshiah-son-of-izrahiah"
+name = { en = "Isshiah", it = "Issia" }
+sex = "male"
+parents = ["izrahiah"]
+refs = ["1 Chr 7:3"]
+importance = "minor"
+sources = ["1 Chr 7:3"]
+notes = "1 Chr 7:3: one of \"the sons of Izrahiah\", chiefs of Issachar."
+
+[[people]]
+id = "jediael-son-of-benjamin"
+name = { en = "Jediael", it = "Iediael" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["1 Chr 7:6", "1 Chr 7:10", "1 Chr 7:11"]
+importance = "minor"
+sources = ["1 Chr 7:6", "1 Chr 7:10", "1 Chr 7:11"]
+notes = "1 Chr 7:6: son of Benjamin, with Bela and Becher; father of Bilhan (7:10). Gen 46:21 lists no Jediael among Benjamin's sons: possibly the same man as Ashbel of Gen 46:21 / 1 Chr 8:1, not linked (see report)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:6", "1 Chr 7:10", "1 Chr 7:11"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ezbon-son-of-bela"
+name = { en = "Ezbon", it = "Ezbon" }
+sex = "male"
+parents = ["bela-son-of-benjamin"]
+refs = ["1 Chr 7:7"]
+importance = "minor"
+sources = ["1 Chr 7:7"]
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:7"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "uzzi-son-of-bela"
+name = { en = "Uzzi", it = "Uzzi" }
+sex = "male"
+parents = ["bela-son-of-benjamin"]
+refs = ["1 Chr 7:7"]
+importance = "minor"
+sources = ["1 Chr 7:7"]
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:7"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "uzziel-son-of-bela"
+name = { en = "Uzziel", it = "Uzziel" }
+sex = "male"
+parents = ["bela-son-of-benjamin"]
+refs = ["1 Chr 7:7"]
+importance = "minor"
+sources = ["1 Chr 7:7"]
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:7"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jerimoth-son-of-bela"
+name = { en = "Jerimoth", it = "Ierimot" }
+sex = "male"
+parents = ["bela-son-of-benjamin"]
+refs = ["1 Chr 7:7"]
+importance = "minor"
+sources = ["1 Chr 7:7"]
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:7"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "iri"
+name = { en = "Iri", it = "Iri" }
+sex = "male"
+parents = ["bela-son-of-benjamin"]
+refs = ["1 Chr 7:7"]
+importance = "minor"
+sources = ["1 Chr 7:7"]
+notes = "1 Chr 7:7: one of the five sons of Bela, heads of their paternal houses."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:7"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zemirah"
+name = { en = "Zemirah", it = "Zemira" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "joash-son-of-becher"
+name = { en = "Joash", it = "Ioas" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eliezer-son-of-becher"
+name = { en = "Eliezer", it = "Eliezer" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elioenai-son-of-becher"
+name = { en = "Elioenai", it = "Elioenai" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "omri-son-of-becher"
+name = { en = "Omri", it = "Omri" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jeremoth-son-of-becher"
+name = { en = "Jeremoth", it = "Ieremot" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "abijah-son-of-becher"
+name = { en = "Abijah", it = "Abia" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "anathoth"
+name = { en = "Anathoth", it = "Anatot" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "alemeth-son-of-becher"
+name = { en = "Alemeth", it = "Alemet" }
+sex = "male"
+parents = ["becher-son-of-benjamin"]
+refs = ["1 Chr 7:8"]
+importance = "minor"
+sources = ["1 Chr 7:8"]
+notes = "1 Chr 7:8: one of the nine sons of Becher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:8"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bilhan-son-of-jediael"
+name = { en = "Bilhan", it = "Bilan" }
+sex = "male"
+parents = ["jediael-son-of-benjamin"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: \"the sons of Jediael were Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1700 BCE", "1570 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jeush-son-of-bilhan"
+name = { en = "Jeush", it = "Ieus" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ehud-son-of-bilhan"
+name = { en = "Ehud", it = "Eud" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\". A son of Ehud is named among the heads of Geba in 1 Chr 8:6; the verses do not say it is the same Ehud, so no link is made."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "chenaanah-son-of-bilhan"
+name = { en = "Chenaanah", it = "Chenaana" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zethan"
+name = { en = "Zethan", it = "Zetan" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tarshish-son-of-bilhan"
+name = { en = "Tarshish", it = "Tarsis" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ahishahar"
+name = { en = "Ahishahar", it = "Aisaar" }
+sex = "male"
+parents = ["bilhan-son-of-jediael"]
+refs = ["1 Chr 7:10"]
+importance = "minor"
+sources = ["1 Chr 7:10"]
+notes = "1 Chr 7:10: one of \"the sons of Bilhan\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1670 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:10"]
+notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ir"
+name = { en = "Ir", it = "Ir" }
+sex = "male"
+refs = ["1 Chr 7:12"]
+importance = "minor"
+sources = ["1 Chr 7:12"]
+notes = "1 Chr 7:12: \"the Shuppim and the Huppim were the sons of Ir\". The verse states no parent and no tribe for Ir. Possibly the same man as Iri (7:7); not merged."
+
+[[people]]
+id = "aher"
+name = { en = "Aher", it = "Aher" }
+sex = "male"
+refs = ["1 Chr 7:12"]
+importance = "minor"
+sources = ["1 Chr 7:12"]
+notes = "1 Chr 7:12: \"the Hushim were the sons of Aher\". The verse states no parent and no tribe for Aher."
+
+[[people]]
+id = "hushim-sons-of-aher"
+name = { en = "Hushim", it = "Usim" }
+sex = "male"
+parents = ["aher"]
+refs = ["1 Chr 7:12"]
+importance = "minor"
+sources = ["1 Chr 7:12"]
+notes = "1 Chr 7:12: \"the Hushim were the sons of Aher\"; the name is plural, a family listed as the sons of Aher. The checklist id said \"descendant ... Benjamin\"; the verse states neither. A man Hushim is already in the data as a son of Dan (Gen 46:23, hushim-son-of-dan): same name, different spelling in the lists, not merged."
+
+[[people]]
+id = "maacah-wife-of-machir"
+name = { en = "Maacah", it = "Maaca" }
+sex = "female"
+spouses = ["machir-son-of-manasseh"]
+refs = ["1 Chr 7:15", "1 Chr 7:16"]
+importance = "minor"
+sources = ["1 Chr 7:15", "1 Chr 7:16"]
+notes = "1 Chr 7:15-16: \"Maacah, Machir's wife\". 7:15 also says \"the name of his sister was Maacah\", but the verse is unclear whose sister she was; only the marriage to Machir is linked."
+
+[[people]]
+id = "peresh"
+name = { en = "Peresh", it = "Peres" }
+sex = "male"
+parents = ["maacah-wife-of-machir", "machir-son-of-manasseh"]
+refs = ["1 Chr 7:16"]
+importance = "minor"
+sources = ["1 Chr 7:16"]
+notes = "1 Chr 7:16: Maacah, Machir's wife, bore Peresh; Sheresh is \"his brother\". The father is Machir by the stated marriage."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1675 BCE", "1545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:16"]
+notes = "Estimated: 2 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "sheresh"
+name = { en = "Sheresh", it = "Seres" }
+sex = "male"
+parents = ["maacah-wife-of-machir", "machir-son-of-manasseh"]
+refs = ["1 Chr 7:16"]
+importance = "minor"
+sources = ["1 Chr 7:16"]
+notes = "1 Chr 7:16: \"the name of his brother was Sheresh\", the brother of Peresh, both born to Maacah, Machir's wife."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1675 BCE", "1545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:16"]
+notes = "Estimated: 2 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ulam-son-of-sheresh"
+name = { en = "Ulam", it = "Ulam" }
+sex = "male"
+parents = ["sheresh"]
+refs = ["1 Chr 7:16", "1 Chr 7:17"]
+importance = "minor"
+sources = ["1 Chr 7:16", "1 Chr 7:17"]
+notes = "1 Chr 7:16: \"and his sons were Ulam and Rekem\", straight after \"the name of his brother was Sheresh\". The verse leaves open whether \"his\" is Sheresh or Peresh; the nearest man named is Sheresh, which the checklist follows. Rekem is not in this batch. Do not confuse with Ulam first-born of Eshek (1 Chr 8:39)."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:16", "1 Chr 7:17"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bedan-son-of-ulam"
+name = { en = "Bedan", it = "Bedan" }
+sex = "male"
+parents = ["ulam-son-of-sheresh"]
+refs = ["1 Chr 7:17"]
+importance = "minor"
+sources = ["1 Chr 7:17"]
+notes = "1 Chr 7:17: \"the son of Ulam was Bedan\"."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1615 BCE", "1365 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:17"]
+notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hammolecheth"
+name = { en = "Hammolecheth", it = "Ammolechet" }
+sex = "female"
+relations = [{ person = "gilead-son-of-machir", kind = "sibling" }]
+refs = ["1 Chr 7:18"]
+importance = "minor"
+sources = ["1 Chr 7:18"]
+notes = "1 Chr 7:18: \"his sister was Hammolecheth\"; \"his\" follows 7:17 \"the sons of Gilead son of Machir\", so the sister of Gilead. The verse names no parent, so only a sibling tie is given."
+
+[[people]]
+id = "ishhod"
+name = { en = "Ishhod", it = "Isod" }
+parents = ["hammolecheth"]
+refs = ["1 Chr 7:18"]
+importance = "minor"
+sources = ["1 Chr 7:18"]
+notes = "1 Chr 7:18: \"she gave birth to Ishhod, Abi-ezer, and Mahlah\". The verse does not show sex; no father is stated. Abi-ezer is already in the data as a son of Gilead (Num 26:30, abi-ezer-son-of-gilead): possibly the same man, see report."
+
+[[people]]
+id = "mahlah-child-hammolecheth"
+name = { en = "Mahlah", it = "Mala" }
+parents = ["hammolecheth"]
+refs = ["1 Chr 7:18"]
+importance = "minor"
+sources = ["1 Chr 7:18"]
+notes = "1 Chr 7:18: \"she gave birth to ... Mahlah\". The verse does not show sex. Not the Mahlah daughter of Zelophehad (Num 26:33), who is in the data as mahlah-daughter-of-zelophehad; same name, no link in the verse."
+
+[[people]]
+id = "ahian"
+name = { en = "Ahian", it = "Aian" }
+sex = "male"
+parents = ["shemida"]
+refs = ["1 Chr 7:19"]
+importance = "minor"
+sources = ["1 Chr 7:19"]
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1615 BCE", "1365 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:19"]
+notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "likhi"
+name = { en = "Likhi", it = "Lichi" }
+sex = "male"
+parents = ["shemida"]
+refs = ["1 Chr 7:19"]
+importance = "minor"
+sources = ["1 Chr 7:19"]
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1615 BCE", "1365 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:19"]
+notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "aniam"
+name = { en = "Aniam", it = "Aniam" }
+sex = "male"
+parents = ["shemida"]
+refs = ["1 Chr 7:19"]
+importance = "minor"
+sources = ["1 Chr 7:19"]
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1615 BCE", "1365 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:19"]
+notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bered"
+name = { en = "Bered", it = "Bered" }
+sex = "male"
+parents = ["shuthelah-son-of-ephraim"]
+refs = ["1 Chr 7:20"]
+importance = "minor"
+sources = ["1 Chr 7:20"]
+notes = "1 Chr 7:20: \"The sons of Ephraim were Shuthelah, Bered his son\". The first Shuthelah is taken as the one already in the data (Num 26:35, shuthelah-son-of-ephraim): the same name and the same stated tie, son of Ephraim. Possibly the same man as Becher of Num 26:35 (becher-son-of-ephraim): different spelling, not merged."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1675 BCE", "1545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:20"]
+notes = "Estimated: 2 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tahath-son-of-bered"
+name = { en = "Tahath", it = "Taat" }
+sex = "male"
+parents = ["bered"]
+refs = ["1 Chr 7:20"]
+importance = "minor"
+sources = ["1 Chr 7:20"]
+notes = "1 Chr 7:20: \"Bered his son, Tahath his son\". Possibly the same man as Tahan of Num 26:35 (tahan-son-of-ephraim): different spelling, not merged."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:20"]
+notes = "Estimated: 3 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eleadah"
+name = { en = "Eleadah", it = "Eleada" }
+sex = "male"
+parents = ["tahath-son-of-bered"]
+refs = ["1 Chr 7:20"]
+importance = "minor"
+sources = ["1 Chr 7:20"]
+notes = "1 Chr 7:20: \"Tahath his son, Eleadah his son\". Possibly the same man as Eran son of Shuthelah (Num 26:36): different spelling, not merged."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1615 BCE", "1365 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:20"]
+notes = "Estimated: 4 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tahath-son-of-eleadah"
+name = { en = "Tahath", it = "Taat" }
+sex = "male"
+parents = ["eleadah"]
+refs = ["1 Chr 7:20"]
+importance = "minor"
+sources = ["1 Chr 7:20"]
+notes = "1 Chr 7:20: \"Eleadah his son, Tahath his son\"; the second Tahath of the chain, two generations below the first."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1585 BCE", "1270 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:20"]
+notes = "Estimated: 5 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zabad-son-of-tahath"
+name = { en = "Zabad", it = "Zabad" }
+sex = "male"
+parents = ["tahath-son-of-eleadah"]
+refs = ["1 Chr 7:21"]
+importance = "minor"
+sources = ["1 Chr 7:21"]
+notes = "1 Chr 7:21: \"Zabad his son\", son of the second Tahath. Renamed from the checklist id, which said less than the verse."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1555 BCE", "1180 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:21"]
+notes = "Estimated: 6 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shuthelah-son-of-zabad"
+name = { en = "Shuthelah", it = "Sutela" }
+sex = "male"
+parents = ["zabad-son-of-tahath"]
+refs = ["1 Chr 7:21"]
+importance = "minor"
+sources = ["1 Chr 7:21"]
+notes = "1 Chr 7:21: \"Zabad his son, Shuthelah his son\"; a second Shuthelah, son of Zabad, not the Shuthelah son of Ephraim (7:20, Num 26:35). Renamed from the checklist id."
+
+[[people]]
+id = "ezer-son-of-ephraim"
+name = { en = "Ezer", it = "Ezer" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["1 Chr 7:21"]
+importance = "minor"
+sources = ["1 Chr 7:21"]
+notes = "1 Chr 7:21-22: Ezer and Elead were killed by the men of Gath when they went down to take their livestock; \"Ephraim their father\" mourned them (7:22). The killing is told without a date or a named place of the raid; no period of its own."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:21"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elead"
+name = { en = "Elead", it = "Elead" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["1 Chr 7:21"]
+importance = "minor"
+sources = ["1 Chr 7:21"]
+notes = "1 Chr 7:21-22: killed with Ezer by the men of Gath; \"Ephraim their father\" mourned them. No date is given for the raid."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:21"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "beriah-son-of-ephraim"
+name = { en = "Beriah", it = "Beria" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["1 Chr 7:23"]
+importance = "minor"
+sources = ["1 Chr 7:23"]
+notes = "1 Chr 7:23: born to Ephraim after the killing of the two sons; named Beriah \"because it was with calamity that she was in his house\". Not Beriah son of Asher (1 Chr 7:30), a different man."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:23"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "sheerah"
+name = { en = "Sheerah", it = "Seera" }
+sex = "female"
+ancestors = [{ person = "ephraim", refs = "1 Chr 7:23-24" }]
+refs = ["1 Chr 7:24"]
+importance = "minor"
+sources = ["1 Chr 7:24"]
+notes = "1 Chr 7:24: \"his daughter was Sheerah, who built Lower and Upper Beth-horon and Uzzen-sheerah\". \"His\" is Ephraim (7:22-23) or Beriah (the checklist), the verse is not clear; as Ephraim's daughter or granddaughter she descends from him. She is undated: the verses give no year for the building, and Beth-horon has no fixed date in the data."
+
+[[people]]
+id = "rephah"
+name = { en = "Rephah", it = "Refa" }
+sex = "male"
+ancestors = [{ person = "ephraim", refs = "1 Chr 7:25" }]
+refs = ["1 Chr 7:25"]
+importance = "minor"
+sources = ["1 Chr 7:25"]
+notes = "1 Chr 7:25: \"Rephah his son\": the verse does not say whose son (Beriah or Ephraim, after Sheerah), so the link is a descent from Ephraim."
+
+[[people]]
+id = "resheph"
+name = { en = "Resheph", it = "Resef" }
+sex = "male"
+ancestors = [{ person = "ephraim", refs = "1 Chr 7:25" }]
+refs = ["1 Chr 7:25"]
+importance = "minor"
+sources = ["1 Chr 7:25"]
+notes = "1 Chr 7:25: named after \"Rephah his son\" with no tie stated (son or brother of Rephah is unclear), so only a descent from Ephraim."
+
+[[people]]
+id = "telah"
+name = { en = "Telah", it = "Tela" }
+sex = "male"
+parents = ["resheph"]
+refs = ["1 Chr 7:25"]
+importance = "minor"
+sources = ["1 Chr 7:25"]
+notes = "1 Chr 7:25: \"Telah his son\", linked to the one named before him."
+
+[[people]]
+id = "tahan-son-of-telah"
+name = { en = "Tahan", it = "Taan" }
+sex = "male"
+parents = ["telah"]
+refs = ["1 Chr 7:25"]
+importance = "minor"
+sources = ["1 Chr 7:25"]
+notes = "1 Chr 7:25: \"Tahan his son\", son of Telah. A Tahan is already in the data as a son of Ephraim (Num 26:35, tahan-son-of-ephraim): same name, different place in the line, not merged. Renamed from the checklist id."
+
+[[people]]
+id = "ladan-son-of-tahan"
+name = { en = "Ladan", it = "Ladan" }
+sex = "male"
+parents = ["tahan-son-of-telah"]
+refs = ["1 Chr 7:26"]
+importance = "minor"
+sources = ["1 Chr 7:26"]
+notes = "1 Chr 7:26: \"Ladan his son\", son of Tahan. Renamed from the checklist id. Ammihud, Elishama, Nun and Joshua follow in the chain (7:26-27); see report."
+
+[[people]]
+id = "birzaith"
+name = { en = "Birzaith", it = "Birzait" }
+sex = "male"
+parents = ["malchiel"]
+refs = ["1 Chr 7:31"]
+importance = "minor"
+sources = ["1 Chr 7:31"]
+notes = "1 Chr 7:31: Malchiel \"was the father of Birzaith\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:31"]
+notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "japhlet"
+name = { en = "Japhlet", it = "Iaflet" }
+sex = "male"
+parents = ["heber-son-of-beriah"]
+refs = ["1 Chr 7:32", "1 Chr 7:33"]
+importance = "minor"
+sources = ["1 Chr 7:32", "1 Chr 7:33"]
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:32", "1 Chr 7:33"]
+notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shomer-son-of-heber"
+name = { en = "Shomer", it = "Somer" }
+sex = "male"
+parents = ["heber-son-of-beriah"]
+refs = ["1 Chr 7:32"]
+importance = "minor"
+sources = ["1 Chr 7:32"]
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:32"]
+notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hotham-son-of-heber"
+name = { en = "Hotham", it = "Otam" }
+sex = "male"
+parents = ["heber-son-of-beriah"]
+refs = ["1 Chr 7:32"]
+importance = "minor"
+sources = ["1 Chr 7:32"]
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:32"]
+notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shua-sister-of-japhlet"
+name = { en = "Shua", it = "Sua" }
+sex = "female"
+parents = ["heber-son-of-beriah"]
+refs = ["1 Chr 7:32"]
+importance = "minor"
+sources = ["1 Chr 7:32"]
+notes = "1 Chr 7:32: \"and to Shua their sister\", daughter of Heber. Not Shua the Canaanite (Gen 38:2) nor Shuah son of Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:32"]
+notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "pasach"
+name = { en = "Pasach", it = "Pasac" }
+sex = "male"
+parents = ["japhlet"]
+refs = ["1 Chr 7:33"]
+importance = "minor"
+sources = ["1 Chr 7:33"]
+notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:33"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bimhal"
+name = { en = "Bimhal", it = "Bimal" }
+sex = "male"
+parents = ["japhlet"]
+refs = ["1 Chr 7:33"]
+importance = "minor"
+sources = ["1 Chr 7:33"]
+notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:33"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ashvath"
+name = { en = "Ashvath", it = "Asvat" }
+sex = "male"
+parents = ["japhlet"]
+refs = ["1 Chr 7:33"]
+importance = "minor"
+sources = ["1 Chr 7:33"]
+notes = "1 Chr 7:33: one of \"the sons of Japhlet\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:33"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ahi-son-of-shemer"
+name = { en = "Ahi", it = "Ahi" }
+sex = "male"
+parents = ["shemer-father-of-ahi"]
+refs = ["1 Chr 7:34"]
+importance = "minor"
+sources = ["1 Chr 7:34"]
+notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people]]
+id = "rohgah"
+name = { en = "Rohgah", it = "Roga" }
+sex = "male"
+parents = ["shemer-father-of-ahi"]
+refs = ["1 Chr 7:34"]
+importance = "minor"
+sources = ["1 Chr 7:34"]
+notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people]]
+id = "jehubbah"
+name = { en = "Jehubbah", it = "Ieubba" }
+sex = "male"
+parents = ["shemer-father-of-ahi"]
+refs = ["1 Chr 7:34"]
+importance = "minor"
+sources = ["1 Chr 7:34"]
+notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people]]
+id = "aram-son-of-shemer"
+name = { en = "Aram", it = "Aram" }
+sex = "male"
+parents = ["shemer-father-of-ahi"]
+refs = ["1 Chr 7:34"]
+importance = "minor"
+sources = ["1 Chr 7:34"]
+notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people]]
+id = "shemer-father-of-ahi"
+name = { en = "Shemer", it = "Semer" }
+sex = "male"
+refs = ["1 Chr 7:34"]
+importance = "minor"
+sources = ["1 Chr 7:34"]
+notes = "1 Chr 7:34: father of Ahi, Rohgah, Jehubbah and Aram; \"Helem his brother\" (7:35). Possibly the same man as Shomer, son of Heber (7:32): different spelling, not merged, so no parent is given. Not Shemer who owned the hill of Samaria (1 Ki 16:24)."
+
+[[people]]
+id = "helem"
+name = { en = "Helem", it = "Elem" }
+sex = "male"
+relations = [{ person = "shemer-father-of-ahi", kind = "sibling" }]
+refs = ["1 Chr 7:35"]
+importance = "minor"
+sources = ["1 Chr 7:35"]
+notes = "1 Chr 7:35: \"the sons of Helem his brother\", brother of Shemer. Possibly the same man as Hotham, son of Heber (7:32): not merged."
+
+[[people]]
+id = "zophah"
+name = { en = "Zophah", it = "Zofa" }
+sex = "male"
+parents = ["helem"]
+refs = ["1 Chr 7:35", "1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:35", "1 Chr 7:36"]
+notes = "1 Chr 7:35: one of \"the sons of Helem\"."
+
+[[people]]
+id = "imna"
+name = { en = "Imna", it = "Imna" }
+sex = "male"
+parents = ["helem"]
+refs = ["1 Chr 7:35"]
+importance = "minor"
+sources = ["1 Chr 7:35"]
+notes = "1 Chr 7:35: one of \"the sons of Helem\"."
+
+[[people]]
+id = "shelesh"
+name = { en = "Shelesh", it = "Seles" }
+sex = "male"
+parents = ["helem"]
+refs = ["1 Chr 7:35"]
+importance = "minor"
+sources = ["1 Chr 7:35"]
+notes = "1 Chr 7:35: one of \"the sons of Helem\"."
+
+[[people]]
+id = "amal"
+name = { en = "Amal", it = "Amal" }
+sex = "male"
+parents = ["helem"]
+refs = ["1 Chr 7:35"]
+importance = "minor"
+sources = ["1 Chr 7:35"]
+notes = "1 Chr 7:35: one of \"the sons of Helem\"."
+
+[[people]]
+id = "suah"
+name = { en = "Suah", it = "Sua" }
+sex = "male"
+parents = ["zophah"]
+refs = ["1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:36"]
+notes = "1 Chr 7:36: one of \"the sons of Zophah\". The sons of Zophah continue in 7:37 (batch 51)."
+
+[[people]]
+id = "harnepher"
+name = { en = "Harnepher", it = "Arnefer" }
+sex = "male"
+parents = ["zophah"]
+refs = ["1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:36"]
+notes = "1 Chr 7:36: one of \"the sons of Zophah\". The sons of Zophah continue in 7:37 (batch 51)."
+
+[[people]]
+id = "shual"
+name = { en = "Shual", it = "Sual" }
+sex = "male"
+parents = ["zophah"]
+refs = ["1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:36"]
+notes = "1 Chr 7:36: one of \"the sons of Zophah\". The sons of Zophah continue in 7:37 (batch 51)."
+
+[[people]]
+id = "beri"
+name = { en = "Beri", it = "Beri" }
+sex = "male"
+parents = ["zophah"]
+refs = ["1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:36"]
+notes = "1 Chr 7:36: one of \"the sons of Zophah\". The sons of Zophah continue in 7:37 (batch 51)."
+
+[[people]]
+id = "imrah"
+name = { en = "Imrah", it = "Imra" }
+sex = "male"
+parents = ["zophah"]
+refs = ["1 Chr 7:36"]
+importance = "minor"
+sources = ["1 Chr 7:36"]
+notes = "1 Chr 7:36: one of \"the sons of Zophah\". The sons of Zophah continue in 7:37 (batch 51)."

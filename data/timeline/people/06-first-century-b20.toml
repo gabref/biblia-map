@@ -1,0 +1,971 @@
+# People of Acts and Romans 16 who can be placed (batch 20): window-dated from the entries and events named in each period.
+# See docs/timeline/research-log/people-b20.md.
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "prochorus"
+name = { en = "Prochorus", it = "Procoro" }
+sex = "male"
+refs = ["Acts 6:5"]
+importance = "minor"
+sources = ["Acts 6:5"]
+notes = "Named in the list of the seven men chosen in Acts 6:5; the verses say nothing more about him."
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "served"
+label = { en = "One of the seven chosen to oversee the daily food distribution", it = "Uno dei sette scelti per sovrintendere alla distribuzione quotidiana del cibo" }
+confidence = "low"
+sources = ["Acts 6:1-6"]
+notes = "Window: Acts 6 comes after Pentecost 33 CE (entry pentecost-33) and before Stephen’s death, dated between 33 and 34 CE (event stephen-stoned, Acts 7:58-60). The verses give no year."
+
+[[people]]
+id = "timon"
+name = { en = "Timon", it = "Timone" }
+sex = "male"
+refs = ["Acts 6:5"]
+importance = "minor"
+sources = ["Acts 6:5"]
+notes = "Named in the list of the seven men chosen in Acts 6:5; the verses say nothing more about him."
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "served"
+label = { en = "One of the seven chosen to oversee the daily food distribution", it = "Uno dei sette scelti per sovrintendere alla distribuzione quotidiana del cibo" }
+confidence = "low"
+sources = ["Acts 6:1-6"]
+notes = "Window: Acts 6 comes after Pentecost 33 CE (entry pentecost-33) and before Stephen’s death, dated between 33 and 34 CE (event stephen-stoned, Acts 7:58-60). The verses give no year."
+
+[[people]]
+id = "simon-sorcerer"
+name = { en = "Simon", it = "Simone" }
+aliases = ["Simon the sorcerer", "Simone il mago"]
+sex = "male"
+refs = ["Acts 8:9", "Acts 8:13-24"]
+importance = "minor"
+sources = ["Acts 8:9"]
+notes = "Not the apostle Simon: a man of Samaria who had practised magic (Acts 8:9) and asked to buy the power to give holy spirit (Acts 8:18-19)."
+confidence = "high"
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["33 CE", "36 CE"] }
+label = { en = "Practised magic in Samaria; baptized under Philip", it = "Praticava la magia in Samaria; battezzato tramite Filippo" }
+confidence = "low"
+sources = ["Acts 8:9-24"]
+notes = "Window: from the event philip-in-samaria (between 33 and 36 CE, Acts 8:1-25); the verses give no year."
+
+[[people]]
+id = "ananias-of-damascus"
+name = { en = "Ananias", it = "Anania" }
+sex = "male"
+roles = ["disciple"]
+refs = ["Acts 9:10-17", "Acts 22:12"]
+importance = "minor"
+sources = ["Acts 9:10-17"]
+notes = "A disciple at Damascus (Acts 9:10); not the high priest Ananias (Acts 23:2) nor Ananias husband of Sapphira."
+confidence = "high"
+
+[[people.periods]]
+place = "damascus"
+when = "c. 34 CE"
+label = { en = "Sent to restore Saul’s sight at Damascus", it = "Mandato a restituire la vista a Saulo a Damasco" }
+confidence = "low"
+sources = ["Acts 9:10-17"]
+notes = "Window: instant of the event saul-conversion (c. 34 CE, medium); Acts 9:10-17 places Ananias three days after Saul’s vision. The verses give no year."
+
+[[people]]
+id = "judas-of-damascus"
+name = { en = "Judas", it = "Giuda" }
+refs = ["Acts 9:11"]
+importance = "minor"
+sources = ["Acts 9:11"]
+notes = "Named only as the owner of the house where Saul stayed; not stated to be a believer."
+confidence = "high"
+
+[[people.periods]]
+place = "damascus"
+when = "c. 34 CE"
+label = { en = "Host of Saul on the street called Straight", it = "Ospitò Saulo nella strada chiamata Diritta" }
+confidence = "low"
+sources = ["Acts 9:11"]
+notes = "Window: instant of the event saul-conversion (c. 34 CE, medium); Saul was lodging in his house when Ananias was sent (Acts 9:11). The verse gives no year."
+
+[[people]]
+id = "aeneas"
+name = { en = "Aeneas", it = "Enea" }
+sex = "male"
+refs = ["Acts 9:33-34"]
+importance = "minor"
+sources = ["Acts 9:33-34"]
+notes = "Acts 9:33: paralyzed eight years, healed at Lydda; the verse gives no more about him."
+confidence = "high"
+
+[[people.periods]]
+region = "judah"
+when = { between = ["34 CE", "36 CE"] }
+label = { en = "Paralyzed man healed by Peter at Lydda", it = "Paralitico guarito da Pietro a Lidda" }
+confidence = "low"
+sources = ["Acts 9:33-34"]
+notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Saul’s conversion (c. 34 CE, event saul-conversion) and before the baptism of Cornelius, 36 CE (event cornelius-baptized, Acts 10), which the account leads to. Same bounds as the Acts passage for Acts 9:20-43. The verses give no year."
+
+[[people]]
+id = "tabitha"
+name = { en = "Tabitha", it = "Tabita" }
+aliases = ["Dorcas", "Gazzella"]
+sex = "female"
+refs = ["Acts 9:36-41"]
+importance = "minor"
+sources = ["Acts 9:36-41"]
+notes = "Acts 9:36: Tabitha, translated Dorcas in the English text; the Italian text renders the meaning as “Gazzella”."
+confidence = "high"
+
+[[people.periods]]
+place = "joppa"
+when = { between = ["34 CE", "36 CE"] }
+label = { en = "Disciple raised by Peter at Joppa", it = "Discepola risuscitata da Pietro a Ioppe" }
+confidence = "low"
+sources = ["Acts 9:36-41"]
+notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Saul’s conversion (c. 34 CE, event saul-conversion) and before the baptism of Cornelius, 36 CE (event cornelius-baptized, Acts 10), which the account leads to. Same bounds as the Acts passage for Acts 9:20-43. The verses give no year."
+
+[[people]]
+id = "simon-tanner"
+name = { en = "Simon", it = "Simone" }
+refs = ["Acts 9:43", "Acts 10:6"]
+importance = "minor"
+sources = ["Acts 9:43"]
+notes = "Not Simon Peter; Peter stayed with him “for quite a few days” (Acts 9:43); his house is by the sea (Acts 10:6)."
+confidence = "high"
+
+[[people.periods]]
+place = "joppa"
+when = { between = ["34 CE", "36 CE"] }
+label = { en = "Tanner at Joppa who hosted Peter", it = "Conciatore di Ioppe che ospitò Pietro" }
+confidence = "low"
+sources = ["Acts 9:43"]
+notes = "Window: Peter’s tour of Lydda and Joppa (Acts 9:32-43) comes after Saul’s conversion (c. 34 CE, event saul-conversion) and before the baptism of Cornelius, 36 CE (event cornelius-baptized, Acts 10), which the account leads to. Same bounds as the Acts passage for Acts 9:20-43. The verses give no year."
+
+[[people]]
+id = "agabus"
+name = { en = "Agabus", it = "Agabo" }
+roles = ["prophet"]
+refs = ["Acts 11:27-28", "Acts 21:10-11"]
+importance = "minor"
+sources = ["Acts 11:27-28", "Acts 21:10-11", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
+notes = "A prophet from Jerusalem/Judea; the page opened (it-1 “Agabus”) states nothing of his origin, family or death."
+confidence = "high"
+
+[[people.periods]]
+place = "antioch-syria"
+when = "c. 46 CE"
+role = "prophesied"
+label = { en = "Foretells a great famine at Antioch", it = "Predice una grande carestia ad Antiochia" }
+confidence = "low"
+sources = ["Acts 11:27-28", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
+notes = "Window: instant of the event antioch-congregation-and-famine-relief (c. 46 CE, medium), the relief that followed his prophecy (Acts 11:27-30). it-1 “Agabus” gives no year for the visit, only that it was during Paul’s year at Antioch; the famine fell under Claudius (41-54 CE)."
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 56 CE"
+role = "prophesied"
+label = { en = "Foretells Paul’s arrest in Jerusalem", it = "Predice l’arresto di Paolo a Gerusalemme" }
+confidence = "medium"
+sources = ["Acts 21:10-11", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
+notes = "it-1 “Agabus” puts this meeting at Caesarea near the end of Paul’s last tour, about 56 CE; this agrees with the event paul-arrested-in-temple (c. 56 CE)."
+
+[[people]]
+id = "mary-mother-of-john-mark"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+refs = ["Acts 12:12"]
+importance = "minor"
+sources = ["Acts 12:12"]
+notes = "Mother of John called Mark (Acts 12:12). The link to the entry mark is not stated in this file (see report)."
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = "44 CE"
+label = { en = "Her house hosts the prayer meeting for Peter", it = "In casa sua si prega per Pietro" }
+confidence = "low"
+sources = ["Acts 12:12"]
+notes = "Window: instant of the event herod-agrippa-kills-james-peter-freed (44 CE, medium), the night Peter went to her house (Acts 12:12). The verse gives no year."
+
+[[people]]
+id = "rhoda"
+name = { en = "Rhoda", it = "Roda" }
+sex = "female"
+refs = ["Acts 12:13-15"]
+importance = "minor"
+sources = ["Acts 12:13-15"]
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = "44 CE"
+label = { en = "Servant girl who answers Peter’s knock", it = "Serva che va ad aprire a Pietro" }
+confidence = "low"
+sources = ["Acts 12:13-15"]
+notes = "Window: instant of the event herod-agrippa-kills-james-peter-freed (44 CE, medium); Acts 12:13-15 is the same night. The verses give no year."
+
+[[people]]
+id = "blastus"
+name = { en = "Blastus", it = "Blasto" }
+refs = ["Acts 12:20"]
+importance = "minor"
+sources = ["Acts 12:20"]
+notes = "Man in charge of the king’s household affairs (Acts 12:20); the king is Herod Agrippa I. Caesarea is where Acts 12:19 puts Herod."
+confidence = "high"
+
+[[people.periods]]
+place = "caesarea"
+when = "44 CE"
+label = { en = "Chamberlain persuaded by Tyre and Sidon to seek peace", it = "Amministratore della casa del re, persuaso da Tiro e Sidone" }
+confidence = "low"
+sources = ["Acts 12:19-23"]
+notes = "Window: Acts 12:20-23 leads straight to the death of Herod Agrippa I in 44 CE (entry herod-agrippa-i, died 44 CE, high). The verses give no year for the delegation."
+
+[[people]]
+id = "lucius-of-cyrene"
+name = { en = "Lucius of Cyrene", it = "Lucio di Cirene" }
+roles = ["prophet"]
+refs = ["Acts 13:1"]
+importance = "minor"
+sources = ["Acts 13:1"]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1)."
+confidence = "high"
+
+[[people.periods]]
+place = "antioch-syria"
+when = { between = ["46 CE", "47 CE"] }
+role = "served"
+label = { en = "Prophet and teacher in the Antioch congregation", it = "Profeta e maestro nella congregazione di Antiochia" }
+confidence = "low"
+sources = ["Acts 13:1"]
+notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation-and-famine-relief, Acts 12:25) and before the first tour began, c. 47 CE (Acts 13:1-3 sends Barnabas and Saul out). The verse gives no year."
+
+[[people]]
+id = "manaen"
+name = { en = "Manaen", it = "Manaèn" }
+roles = ["prophet"]
+refs = ["Acts 13:1"]
+importance = "minor"
+sources = ["Acts 13:1"]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1). He had been educated with Herod the district ruler."
+confidence = "high"
+
+[[people.periods]]
+place = "antioch-syria"
+when = { between = ["46 CE", "47 CE"] }
+role = "served"
+label = { en = "Prophet and teacher in the Antioch congregation", it = "Profeta e maestro nella congregazione di Antiochia" }
+confidence = "low"
+sources = ["Acts 13:1"]
+notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation-and-famine-relief, Acts 12:25) and before the first tour began, c. 47 CE (Acts 13:1-3 sends Barnabas and Saul out). The verse gives no year."
+
+[[people]]
+id = "symeon-prophet-teacher-antioch"
+name = { en = "Symeon called Niger", it = "Simeone chiamato Niger" }
+aliases = ["Simeon", "Niger", "Simeone"]
+roles = ["prophet"]
+refs = ["Acts 13:1"]
+importance = "minor"
+sources = ["Acts 13:1"]
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1)."
+confidence = "high"
+
+[[people.periods]]
+place = "antioch-syria"
+when = { between = ["46 CE", "47 CE"] }
+role = "served"
+label = { en = "Prophet and teacher in the Antioch congregation", it = "Profeta e maestro nella congregazione di Antiochia" }
+confidence = "low"
+sources = ["Acts 13:1"]
+notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation-and-famine-relief, Acts 12:25) and before the first tour began, c. 47 CE (Acts 13:1-3 sends Barnabas and Saul out). The verse gives no year."
+
+[[people]]
+id = "bar-jesus"
+name = { en = "Bar-Jesus", it = "Bar-Gesù" }
+aliases = ["Elymas", "Elima"]
+sex = "male"
+refs = ["Acts 13:6-12"]
+importance = "minor"
+sources = ["Acts 13:6-12"]
+notes = "A Jewish sorcerer and false prophet; Acts 13:8 gives Elymas as the translation of his name; struck blind."
+confidence = "high"
+
+[[people.periods]]
+place = "paphos"
+when = "c. 47 CE"
+label = { en = "Sorcerer who opposes Barnabas and Saul at Paphos", it = "Stregone che si oppone a Barnaba e Saulo a Pafo" }
+confidence = "low"
+sources = ["Acts 13:6-12"]
+notes = "Window: same visit as the proconsul Sergius Paulus (entry sergius-paulus, c. 47 CE, Acts 13:6-12). The verses give no year."
+
+[[people]]
+id = "judas-barsabbas"
+name = { en = "Judas called Barsabbas", it = "Giuda chiamato Barsabba" }
+aliases = ["Judas Barsabbas", "Giuda Barsabba"]
+sex = "male"
+roles = ["prophet"]
+refs = ["Acts 15:22", "Acts 15:27", "Acts 15:32"]
+importance = "minor"
+sources = ["Acts 15:22"]
+notes = "One of the leading men sent with Paul and Barnabas; Acts 15:32 calls him a prophet. Not Judas Iscariot or the apostle Judas."
+confidence = "high"
+
+[[people.periods]]
+place = "antioch-syria"
+when = "c. 49 CE"
+role = "travelled"
+label = { en = "Sent from Jerusalem to Antioch with the council’s letter", it = "Mandato da Gerusalemme ad Antiochia con la lettera del concilio" }
+confidence = "low"
+sources = ["Acts 15:22-32"]
+notes = "Window: instant of the event jerusalem-council (c. 49 CE, medium); Acts 15:22-32 follows the decision at once. The verses give no year."
+
+[[people]]
+id = "jason"
+name = { en = "Jason", it = "Giasone" }
+refs = ["Acts 17:5-9"]
+importance = "minor"
+sources = ["Acts 17:5-9"]
+notes = "Acts 17:5-9: the mob attacked his house and he was brought before the city rulers. Not stated to be the Jason of Rom 16:21."
+confidence = "high"
+
+[[people.periods]]
+place = "thessalonica"
+when = { between = ["49 CE", "50 CE"] }
+label = { en = "Hosts Paul and Silas at Thessalonica", it = "Ospita Paolo e Sila a Tessalonica" }
+confidence = "low"
+sources = ["Acts 17:5-9"]
+notes = "Window: Acts 17 lies in the second tour (c. 49-c. 52 CE, event/entry paul-second-journey) and before Paul’s stay at Corinth, which begins in 50 CE (event paul-in-corinth, Acts 18:1). The verses give no year."
+
+[[people]]
+id = "damaris"
+name = { en = "Damaris", it = "Damaride" }
+sex = "female"
+refs = ["Acts 17:34"]
+importance = "minor"
+sources = ["Acts 17:34"]
+confidence = "high"
+
+[[people.periods]]
+place = "athens"
+when = { between = ["49 CE", "50 CE"] }
+label = { en = "Becomes a believer at Athens", it = "Diventa credente ad Atene" }
+confidence = "low"
+sources = ["Acts 17:34"]
+notes = "Window: Acts 17 lies in the second tour (c. 49-c. 52 CE, event/entry paul-second-journey) and before Paul’s stay at Corinth, which begins in 50 CE (event paul-in-corinth, Acts 18:1). The verses give no year."
+
+[[people]]
+id = "dionysius"
+name = { en = "Dionysius", it = "Dionisio" }
+sex = "male"
+refs = ["Acts 17:34"]
+importance = "minor"
+sources = ["Acts 17:34"]
+notes = "A judge of the court of the Areopagus (Acts 17:34)."
+confidence = "high"
+
+[[people.periods]]
+place = "athens"
+when = { between = ["49 CE", "50 CE"] }
+label = { en = "Judge of the Areopagus; becomes a believer", it = "Giudice dell’Areopago; diventa credente" }
+confidence = "low"
+sources = ["Acts 17:34"]
+notes = "Window: Acts 17 lies in the second tour (c. 49-c. 52 CE, event/entry paul-second-journey) and before Paul’s stay at Corinth, which begins in 50 CE (event paul-in-corinth, Acts 18:1). The verses give no year."
+
+[[people]]
+id = "titius-justus"
+name = { en = "Titius Justus", it = "Tizio Giusto" }
+sex = "male"
+refs = ["Acts 18:7"]
+importance = "minor"
+sources = ["Acts 18:7"]
+confidence = "high"
+
+[[people.periods]]
+place = "corinth"
+when = { between = ["50 CE", "52 CE"] }
+label = { en = "Worshipper of God whose house is next to the synagogue; Paul moves in", it = "Adoratore di Dio, la cui casa è accanto alla sinagoga; Paolo vi si trasferisce" }
+confidence = "low"
+sources = ["Acts 18:7"]
+notes = "Window: Paul’s stay at Corinth, autumn 50 to spring 52 CE (event paul-in-corinth, medium); Acts 18:7-8 falls within it. The verses give no year."
+
+[[people]]
+id = "crispus"
+name = { en = "Crispus", it = "Crispo" }
+refs = ["Acts 18:8", "1 Cor 1:14"]
+importance = "minor"
+sources = ["Acts 18:8"]
+notes = "Acts 18:8; Paul says he baptized Crispus (1 Cor 1:14, verse not opened for this entry beyond the reference)."
+confidence = "high"
+
+[[people.periods]]
+place = "corinth"
+when = { between = ["50 CE", "52 CE"] }
+label = { en = "Presiding officer of the synagogue; believes with his household", it = "Capo della sinagoga; crede con la sua casa" }
+confidence = "low"
+sources = ["Acts 18:8"]
+notes = "Window: Paul’s stay at Corinth, autumn 50 to spring 52 CE (event paul-in-corinth, medium); Acts 18:7-8 falls within it. The verses give no year."
+
+[[people]]
+id = "sosthenes"
+name = { en = "Sosthenes", it = "Sostene" }
+sex = "male"
+refs = ["Acts 18:17"]
+importance = "minor"
+sources = ["Acts 18:17"]
+notes = "Whether he is the Sosthenes of 1 Cor 1:1 is not stated in Acts and is not asserted here."
+confidence = "high"
+
+[[people.periods]]
+place = "corinth"
+when = { between = ["51 CE", "52 CE"] }
+label = { en = "Presiding officer of the synagogue, beaten before Gallio’s judgment seat", it = "Capo della sinagoga, picchiato davanti al tribunale di Gallione" }
+confidence = "low"
+sources = ["Acts 18:12-17"]
+notes = "Window: Gallio’s term at Corinth, c. 51-c. 52 CE (entry gallio, medium; Acts 18:12-17) lies inside Paul’s stay (event paul-in-corinth, 50-52 CE). The verse gives no year."
+
+[[people]]
+id = "tyrannus"
+name = { en = "Tyrannus", it = "Tiranno" }
+refs = ["Acts 19:9"]
+importance = "minor"
+sources = ["Acts 19:9"]
+notes = "Named only for his school (Acts 19:9); the verse does not say whether he was a believer."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+label = { en = "Paul teaches daily in his school auditorium at Ephesus", it = "Paolo tiene discorsi ogni giorno nella sua scuola a Efeso" }
+confidence = "low"
+sources = ["Acts 19:9"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people]]
+id = "erastus"
+name = { en = "Erastus", it = "Erasto" }
+sex = "male"
+refs = ["Acts 19:22"]
+importance = "minor"
+sources = ["Acts 19:22"]
+notes = "One of those who ministered to Paul (Acts 19:22). Not merged with the Erastus of Rom 16:23 or 2 Tim 4:20; the verses do not say they are the same man."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+role = "served"
+label = { en = "Sent with Timothy from Ephesus to Macedonia", it = "Mandato con Timoteo da Efeso in Macedonia" }
+confidence = "low"
+sources = ["Acts 19:22"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people]]
+id = "demetrius-silversmith"
+name = { en = "Demetrius", it = "Demetrio" }
+sex = "male"
+refs = ["Acts 19:24-27"]
+importance = "minor"
+sources = ["Acts 19:24-27"]
+notes = "Silversmith making shrines of Artemis (Acts 19:24); different from the Demetrius of 3 John 12."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+label = { en = "Silversmith who stirs up the riot at Ephesus", it = "Argentiere che solleva il tumulto a Efeso" }
+confidence = "low"
+sources = ["Acts 19:23-41"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people]]
+id = "aristarchus"
+name = { en = "Aristarchus", it = "Aristarco" }
+sex = "male"
+refs = ["Acts 19:29", "Acts 20:4", "Acts 27:2"]
+importance = "minor"
+sources = ["Acts 19:29"]
+notes = "A Macedonian of Thessalonica (Acts 19:29; 20:4; 27:2)."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+label = { en = "Seized in the theater at Ephesus with Gaius", it = "Trascinato nel teatro di Efeso con Gaio" }
+confidence = "low"
+sources = ["Acts 19:29"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people.periods]]
+region = "central-mediterranean"
+when = { between = ["58 CE", "59 CE"] }
+role = "travelled"
+label = { en = "Sails with Paul toward Rome", it = "Salpa con Paolo verso Roma" }
+confidence = "low"
+sources = ["Acts 27:2"]
+notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, medium); Acts 27:2 names him aboard the ship from Adramyttium. The verse gives no year."
+
+[[people]]
+id = "gaius-the-macedonian"
+name = { en = "Gaius", it = "Gaio" }
+refs = ["Acts 19:29"]
+importance = "minor"
+sources = ["Acts 19:29"]
+notes = "A Macedonian, traveling companion of Paul (Acts 19:29). The text calls Gaius of Derbe (Acts 20:4) a man from another place; the verses do not say whether they are the same."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+label = { en = "Seized in the theater at Ephesus with Aristarchus", it = "Trascinato nel teatro di Efeso con Aristarco" }
+confidence = "low"
+sources = ["Acts 19:29"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people]]
+id = "alexander-of-ephesus"
+name = { en = "Alexander", it = "Alessandro" }
+refs = ["Acts 19:33-34"]
+importance = "minor"
+sources = ["Acts 19:33-34"]
+notes = "Acts 19:33-34: a man the Jews put forward in the theater; he was shouted down. Not identified with other men named Alexander (Acts 4:6; 1 Tim 1:20; 2 Tim 4:14)."
+confidence = "high"
+
+[[people.periods]]
+place = "ephesus"
+when = { between = ["52 CE", "56 CE"] }
+label = { en = "Pushed forward by the Jews to address the crowd", it = "Spinto avanti dai giudei per parlare alla folla" }
+confidence = "low"
+sources = ["Acts 19:33-34"]
+notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year for the events."
+
+[[people]]
+id = "sopater"
+name = { en = "Sopater", it = "Sopatro" }
+sex = "male"
+refs = ["Acts 20:4"]
+importance = "minor"
+sources = ["Acts 20:4"]
+notes = "Named in the list of Paul’s companions (Acts 20:4). Son of Pyrrhus of Beroea."
+confidence = "high"
+
+[[people.periods]]
+region = "greece"
+when = { between = ["55 CE", "56 CE"] }
+role = "travelled"
+label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
+confidence = "low"
+sources = ["Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+
+[[people]]
+id = "secundus"
+name = { en = "Secundus", it = "Secondo" }
+refs = ["Acts 20:4"]
+importance = "minor"
+sources = ["Acts 20:4"]
+notes = "Named in the list of Paul’s companions (Acts 20:4). Of the Thessalonians."
+confidence = "high"
+
+[[people.periods]]
+region = "greece"
+when = { between = ["55 CE", "56 CE"] }
+role = "travelled"
+label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
+confidence = "low"
+sources = ["Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+
+[[people]]
+id = "trophimus"
+name = { en = "Trophimus", it = "Trofimo" }
+refs = ["Acts 20:4", "Acts 21:29", "2 Tim 4:20"]
+importance = "minor"
+sources = ["Acts 20:4"]
+notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; Acts 21:29 calls him the Ephesian; 2 Tim 4:20 says he was left sick at Miletus (not dated here)."
+confidence = "high"
+
+[[people.periods]]
+region = "asia-minor"
+when = { between = ["55 CE", "56 CE"] }
+role = "travelled"
+label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
+confidence = "low"
+sources = ["Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+
+[[people]]
+id = "tychicus"
+name = { en = "Tychicus", it = "Tichico" }
+refs = ["Acts 20:4"]
+importance = "minor"
+sources = ["Acts 20:4"]
+notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; also named in Eph 6:21, Col 4:7, Titus 3:12, 2 Tim 4:12 (not dated here)."
+confidence = "high"
+
+[[people.periods]]
+region = "asia-minor"
+when = { between = ["55 CE", "56 CE"] }
+role = "travelled"
+label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
+confidence = "low"
+sources = ["Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+
+[[people]]
+id = "eutychus"
+name = { en = "Eutychus", it = "Eutico" }
+sex = "male"
+refs = ["Acts 20:9-12"]
+importance = "minor"
+sources = ["Acts 20:9-12"]
+notes = "A young man (Acts 20:9)."
+confidence = "high"
+
+[[people.periods]]
+place = "troas"
+when = "c. 56 CE"
+label = { en = "Falls from a window at Troas and is raised", it = "Cade da una finestra a Troas ed è risuscitato" }
+confidence = "low"
+sources = ["Acts 20:6-12"]
+notes = "Window: Acts 20:6-7 follows the Days of Unleavened Bread of the year Paul hurried to Jerusalem for Pentecost (Acts 20:16), the year of the arrest dated c. 56 CE (event paul-arrested-in-temple). Derived from the verses; no year is stated."
+
+[[people]]
+id = "mnason"
+name = { en = "Mnason", it = "Mnasone" }
+refs = ["Acts 21:16"]
+importance = "minor"
+sources = ["Acts 21:16"]
+notes = "Of Cyprus, “an early disciple” (Acts 21:16)."
+confidence = "high"
+
+[[people.periods]]
+region = "judah"
+when = "c. 56 CE"
+label = { en = "Host of Paul and his companions on the way to Jerusalem", it = "Ospita Paolo e i compagni durante il viaggio verso Gerusalemme" }
+confidence = "low"
+sources = ["Acts 21:16"]
+notes = "Window: Acts 21:15-17 comes just before the arrest in the temple, c. 56 CE (event paul-arrested-in-temple, medium). The verse gives no year and no town for the house."
+
+[[people]]
+id = "ananias-high-priest"
+name = { en = "Ananias", it = "Anania" }
+sex = "male"
+roles = ["priest"]
+refs = ["Acts 23:2", "Acts 24:1"]
+sources = ["Acts 23:2", "Acts 24:1", { cite = "it-1 “Ananias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000267" }]
+notes = "it-1 “Ananias”: son of Nedebaeus; sent to Rome in 52 CE and acquitted; at Paul’s hearing before the Sanhedrin about 56 CE he ordered Paul struck; killed near the start of the revolt of 66-70 CE (no exact year given on the page)."
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 48-c. 58 CE"
+role = "served"
+label = { en = "High priest", it = "Sommo sacerdote" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Ananias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000267" }, "Acts 23:2"]
+notes = "it-1 “Ananias” says he was high priest from about 48 to 58 CE, appointed by Herod of Chalcis; no year of death is stated."
+
+[[people]]
+id = "claudius-lysias"
+name = { en = "Claudius Lysias", it = "Claudio Lisia" }
+refs = ["Acts 23:26", "Acts 21:31-22:30"]
+importance = "minor"
+sources = ["Acts 23:26"]
+notes = "Named as the author of the letter to Felix (Acts 23:26); Acts 21:31 calls him the commander of the army unit."
+confidence = "high"
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 56 CE"
+role = "served"
+label = { en = "Commander of the army unit at Jerusalem; sends Paul to Felix", it = "Comandante della coorte a Gerusalemme; manda Paolo da Felice" }
+confidence = "low"
+sources = ["Acts 21:31-23:30"]
+notes = "Window: instant of the event paul-arrested-in-temple (c. 56 CE, medium); Acts 21:31-23:30 covers the arrest and the transfer. The verses give no year."
+
+[[people]]
+id = "tertullus"
+name = { en = "Tertullus", it = "Tertullo" }
+sex = "male"
+refs = ["Acts 24:1-9"]
+importance = "minor"
+sources = ["Acts 24:1-9"]
+confidence = "high"
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 56 CE"
+label = { en = "Public speaker who accuses Paul before Felix", it = "Oratore che accusa Paolo davanti a Felice" }
+confidence = "low"
+sources = ["Acts 24:1-9"]
+notes = "Window: Acts 24:1 puts the hearing five days after the transfer to Caesarea, so near the start of the detention dated c. 56-c. 58 CE (event paul-before-felix). Derived; no year is stated."
+
+[[people]]
+id = "drusilla"
+name = { en = "Drusilla", it = "Drusilla" }
+sex = "female"
+born = { year = "c. 38 CE", confidence = "medium", sources = [{ cite = "it-1 “Drusilla”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001227" }], notes = "it-1 “Drusilla”: born about 38 CE (youngest daughter of Herod Agrippa I and Cypros)." }
+parents = ["herod-agrippa-i"]
+spouses = ["felix"]
+relations = [{ person = "agrippa-ii", kind = "sibling", label = { en = "sister", it = "sorella" } }]
+refs = ["Acts 24:24"]
+sources = ["Acts 24:24", { cite = "it-1 “Drusilla”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001227" }]
+notes = "it-1 “Drusilla”: daughter of Herod Agrippa I; first married to Azizus of Emesa, then to Felix about 54 CE; sister of Agrippa II and Bernice. The reverse link on felix is not in this file."
+confidence = "high"
+
+[[people.periods]]
+place = "caesarea"
+when = { between = ["56 CE", "58 CE"] }
+label = { en = "Hears Paul with her husband Felix", it = "Ascolta Paolo con il marito Felice" }
+confidence = "low"
+sources = ["Acts 24:24", { cite = "it-1 “Drusilla”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001227" }]
+notes = "Window: Paul’s detention under Felix, c. 56-c. 58 CE (event paul-before-felix, medium); Acts 24:24 says some days after the first hearing. The verse gives no year."
+
+[[people]]
+id = "bernice"
+name = { en = "Bernice", it = "Berenice" }
+sex = "female"
+born = { year = "c. 28 CE", confidence = "medium", sources = [{ cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }], notes = "it-1 “Bernice”: born about 28 CE." }
+parents = ["herod-agrippa-i"]
+relations = [{ person = "agrippa-ii", kind = "sibling", label = { en = "sister", it = "sorella" } }]
+refs = ["Acts 25:13", "Acts 25:23", "Acts 26:30"]
+sources = ["Acts 25:13", { cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
+notes = "it-1 “Bernice”: daughter of Herod Agrippa I and Cypros; married Marcus, then her uncle Herod of Chalcis (d. 48 CE), then Polemo of Cilicia; lived with her brother Agrippa II."
+confidence = "high"
+
+[[people.periods]]
+place = "caesarea"
+when = "c. 58 CE"
+label = { en = "Visits Festus at Caesarea with Agrippa II and hears Paul", it = "Visita Festo a Cesarea con Agrippa II e ascolta Paolo" }
+confidence = "medium"
+sources = ["Acts 25:13", { cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
+notes = "Window: the same visit as Agrippa II’s (entry agrippa-ii, c. 58 CE); it-1 “Bernice” gives 58 CE for the visit."
+
+[[people.periods]]
+place = "jerusalem"
+when = "65 CE"
+label = { en = "Pleads with the governor Florus for the Jews at Jerusalem", it = "Intercede presso il governatore Floro per i giudei a Gerusalemme" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
+notes = "it-1 “Bernice” gives 65 CE for this event; the page does not say where the page’s date comes from."
+
+[[people]]
+id = "julius"
+name = { en = "Julius", it = "Giulio" }
+refs = ["Acts 27:1", "Acts 27:3", "Acts 27:43"]
+importance = "minor"
+sources = ["Acts 27:1"]
+notes = "Army officer of the unit of Augustus (Acts 27:1)."
+confidence = "high"
+
+[[people.periods]]
+region = ["central-mediterranean", "italy"]
+when = { between = ["58 CE", "59 CE"] }
+role = "served"
+label = { en = "Army officer in charge of Paul on the voyage to Italy", it = "Centurione che ha in custodia Paolo nel viaggio verso l’Italia" }
+confidence = "low"
+sources = ["Acts 27:1-28:16"]
+notes = "Window: the voyage c. 58-c. 59 CE (event paul-voyage-and-shipwreck, medium; Acts 27:1-28:16). The verses give no year."
+
+[[people]]
+id = "publius"
+name = { en = "Publius", it = "Publio" }
+refs = ["Acts 28:7-8"]
+importance = "minor"
+sources = ["Acts 28:7-8"]
+notes = "Acts 28:8: his father was sick with fever and Paul healed him."
+confidence = "high"
+
+[[people.periods]]
+place = "malta"
+when = { between = ["58 CE", "59 CE"] }
+label = { en = "Principal man of Malta; hosts the shipwrecked for three days", it = "Uomo principale dell’isola di Malta; ospita i naufraghi per tre giorni" }
+confidence = "low"
+sources = ["Acts 28:1-10"]
+notes = "Window: the voyage and winter on Malta, c. 58-c. 59 CE (event paul-voyage-and-shipwreck, place malta). The verses give no year."
+
+[[people]]
+id = "phoebe"
+name = { en = "Phoebe", it = "Febe" }
+sex = "female"
+refs = ["Rom 16:1-2"]
+importance = "minor"
+sources = ["Rom 16:1-2"]
+notes = "Called “our sister” and a minister of the congregation at Cenchreae (Rom 16:1)."
+confidence = "high"
+
+[[people.periods]]
+place = "cenchreae"
+when = "c. 56 CE"
+role = "served"
+label = { en = "Commended as a minister of the congregation at Cenchreae", it = "Raccomandata come ministro della congregazione di Cencrea" }
+confidence = "low"
+sources = ["Rom 16:1-2"]
+notes = "Window: the letter to the Romans, written c. 56 CE (writing romans, high); Rom 16:1-2 commends her in it. The verse gives no year."
+
+[[people]]
+id = "epaenetus"
+name = { en = "Epaenetus", it = "Epeneto" }
+refs = ["Rom 16:5"]
+importance = "minor"
+sources = ["Rom 16:5"]
+notes = "Named only in Paul’s greetings (Rom 16:5). “A firstfruits of Asia for Christ.”"
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted by Paul; first of Asia to believe", it = "Salutato da Paolo; primizia dell’Asia" }
+confidence = "low"
+sources = ["Rom 16:5"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "mary-of-rome"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+refs = ["Rom 16:6"]
+importance = "minor"
+sources = ["Rom 16:6"]
+notes = "Named only in Paul’s greetings (Rom 16:6)."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted by Paul for her hard work", it = "Salutata da Paolo per la sua fatica" }
+confidence = "low"
+sources = ["Rom 16:6"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "andronicus"
+name = { en = "Andronicus", it = "Andronico" }
+relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
+refs = ["Rom 16:7"]
+importance = "minor"
+sources = ["Rom 16:7"]
+notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Junias have been in union with Christ longer than he has and are well known to the apostles. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as Paul’s relative and fellow prisoner", it = "Salutato come parente e compagno di prigionia di Paolo" }
+confidence = "low"
+sources = ["Rom 16:7"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "junias"
+name = { en = "Junias", it = "Giunia" }
+relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
+refs = ["Rom 16:7"]
+importance = "minor"
+sources = ["Rom 16:7"]
+notes = "Named only in Paul’s greetings (Rom 16:7). Paul says he and Andronicus have been in union with Christ longer than he has and are well known to the apostles. The verse gives no sex. “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as Paul’s relative and fellow prisoner", it = "Salutato come parente e compagno di prigionia di Paolo" }
+confidence = "low"
+sources = ["Rom 16:7"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "ampliatus"
+name = { en = "Ampliatus", it = "Ampliato" }
+refs = ["Rom 16:8"]
+importance = "minor"
+sources = ["Rom 16:8"]
+notes = "Named only in Paul’s greetings (Rom 16:8)."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as Paul’s beloved in the Lord", it = "Salutato come caro a Paolo nel Signore" }
+confidence = "low"
+sources = ["Rom 16:8"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "stachys"
+name = { en = "Stachys", it = "Stachi" }
+refs = ["Rom 16:9"]
+importance = "minor"
+sources = ["Rom 16:9"]
+notes = "Named only in Paul’s greetings (Rom 16:9)."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as Paul’s beloved", it = "Salutato come caro a Paolo" }
+confidence = "low"
+sources = ["Rom 16:9"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "urbanus"
+name = { en = "Urbanus", it = "Urbano" }
+refs = ["Rom 16:9"]
+importance = "minor"
+sources = ["Rom 16:9"]
+notes = "Named only in Paul’s greetings (Rom 16:9)."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as a fellow worker in Christ", it = "Salutato come compagno d’opera in Cristo" }
+confidence = "low"
+sources = ["Rom 16:9"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "apelles"
+name = { en = "Apelles", it = "Apelle" }
+refs = ["Rom 16:10"]
+importance = "minor"
+sources = ["Rom 16:10"]
+notes = "Named only in Paul’s greetings (Rom 16:10)."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as the approved one in Christ", it = "Salutato come colui che ha il favore di Cristo" }
+confidence = "low"
+sources = ["Rom 16:10"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."
+
+[[people]]
+id = "herodion"
+name = { en = "Herodion", it = "Erodione" }
+relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
+refs = ["Rom 16:11"]
+importance = "minor"
+sources = ["Rom 16:11"]
+notes = "Named only in Paul’s greetings (Rom 16:11). “Relative” in the text may mean a fellow Jew or a kinsman; the verse does not say which."
+confidence = "high"
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+label = { en = "Greeted as Paul’s relative", it = "Salutato come parente di Paolo" }
+confidence = "low"
+sources = ["Rom 16:11"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16 greets or commends this person in it. The verse gives no year and does not say how long before the letter the person lived there. Rome is assumed from the address of the letter; the verse names no city for the person."

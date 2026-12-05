@@ -435,3 +435,216 @@ label = { en = "Father of the prince Delaiah", it = "Padre del principe Delaia" 
 confidence = "low"
 sources = ["Jer 36:12"]
 notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son sits among the princes in 624 BCE (entry delaiah-son-of-shemaiah)."
+
+[[people]]
+id = "zedekiah-son-of-hananiah"
+name = { en = "Zedekiah (son of Hananiah)", it = "Sedechia (figlio di Hanania)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:12"]
+importance = "minor"
+tags = ["prince"]
+confidence = "high"
+sources = ["Jer 36:12"]
+notes = "Named among the princes sitting in the secretary's chamber (Jer 36:12). Not King Zedekiah, and not Zedekiah son of Maaseiah (Jer 29:21)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Prince in the secretary's chamber", it = "Principe nella stanza del segretario" }
+confidence = "medium"
+sources = ["Jer 36:9-12"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "cushi-ancestor-jehudi"
+name = { en = "Cushi", it = "Cusi" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:14"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:14"]
+notes = "Named only as the father of Shelemiah and great-grandfather of Jehudi (Jer 36:14)."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Great-grandfather of Jehudi", it = "Bisnonno di Ieudi" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Window: named only as a relation, so the only bound is the one his descendant gives; no verse says how long he lived or when. Window: Jehudi acts in 624 BCE (entry jehudi)."
+
+[[people]]
+id = "jehudi"
+name = { en = "Jehudi", it = "Ieudi" }
+sex = "male"
+parents = ["nethaniah-father-of-jehudi"]
+region = "judah"
+refs = ["Jer 36:14", "Jer 36:21-23"]
+importance = "minor"
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 36:14", "Jer 36:21-23"]
+notes = "Son of Nethaniah son of Shelemiah son of Cushi (Jer 36:14). The princes sent him to Baruch for the scroll; the king then had him read it, and the king cut it up and burned it (Jer 36:21-23)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Sent by the princes; reads the scroll to the king", it = "Mandato dai principi; legge il rotolo al re" }
+confidence = "medium"
+sources = ["Jer 36:14-23"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "nethaniah-father-of-jehudi"
+name = { en = "Nethaniah (father of Jehudi)", it = "Netania (padre di Ieudi)" }
+sex = "male"
+parents = ["shelemiah-son-of-cushi"]
+region = "judah"
+refs = ["Jer 36:14"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:14"]
+notes = "Named only as the father of Jehudi and son of Shelemiah (Jer 36:14). Not Nethaniah the father of Ishmael."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Father of Jehudi", it = "Padre di Ieudi" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry jehudi)."
+
+[[people]]
+id = "shelemiah-son-of-cushi"
+name = { en = "Shelemiah (son of Cushi)", it = "Selemia (figlio di Cusi)" }
+sex = "male"
+parents = ["cushi-ancestor-jehudi"]
+region = "judah"
+refs = ["Jer 36:14"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:14"]
+notes = "Named only as the grandfather of Jehudi and son of Cushi (Jer 36:14)."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Grandfather of Jehudi", it = "Nonno di Ieudi" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Window: named only as a relation, so the only bound is the one his grandson gives; no verse says how long he lived or when. Window: his grandson acts in 624 BCE (entry jehudi)."
+
+[[people]]
+id = "abdeel"
+name = { en = "Abdeel", it = "Abdeel" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:26"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:26"]
+notes = "Named only as the father of Shelemiah, who was sent to seize Baruch and Jeremiah (Jer 36:26)."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Father of Shelemiah", it = "Padre di Selemia" }
+confidence = "low"
+sources = ["Jer 36:26"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry shelemiah-son-of-abdeel)."
+
+[[people]]
+id = "azriel-father-of-seraiah"
+name = { en = "Azriel", it = "Azriel" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:26"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 36:26"]
+notes = "Named only as the father of Seraiah, who was sent to seize Baruch and Jeremiah (Jer 36:26). Not Azriel of the tribe of Manasseh or the father of Jerimoth."
+
+[[people.periods]]
+region = "judah"
+when = "before 624 BCE"
+role = "lived"
+label = { en = "Father of Seraiah", it = "Padre di Seraia" }
+confidence = "low"
+sources = ["Jer 36:26"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son acts in 624 BCE (entry seraiah-son-of-azriel)."
+
+[[people]]
+id = "jerahmeel-son-king-sent"
+name = { en = "Jerahmeel (son of the king)", it = "Ierameel (figlio del re)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 36:26"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["Jer 36:26"]
+notes = "'The son of the king', ordered with Seraiah and Shelemiah to seize Baruch and Jeremiah (Jer 36:26). The verse means the king of the scene, Jehoiakim, but names no father, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Ordered by the king to seize Baruch and Jeremiah", it = "Incaricato dal re di arrestare Baruc e Geremia" }
+confidence = "medium"
+sources = ["Jer 36:9", "Jer 36:26"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "seraiah-son-of-azriel"
+name = { en = "Seraiah (son of Azriel)", it = "Seraia (figlio di Azriel)" }
+sex = "male"
+parents = ["azriel-father-of-seraiah"]
+region = "judah"
+refs = ["Jer 36:26"]
+importance = "minor"
+confidence = "high"
+sources = ["Jer 36:26"]
+notes = "Ordered by the king to seize Baruch and Jeremiah, but Jehovah hid them (Jer 36:26). Not Seraiah son of Neriah, nor the chief priest Seraiah."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Ordered by the king to seize Baruch and Jeremiah", it = "Incaricato dal re di arrestare Baruc e Geremia" }
+confidence = "medium"
+sources = ["Jer 36:9", "Jer 36:26"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "shelemiah-son-of-abdeel"
+name = { en = "Shelemiah (son of Abdeel)", it = "Selemia (figlio di Abdeel)" }
+sex = "male"
+parents = ["abdeel"]
+region = "judah"
+refs = ["Jer 36:26"]
+importance = "minor"
+confidence = "high"
+sources = ["Jer 36:26"]
+notes = "Ordered by the king to seize Baruch and Jeremiah, but Jehovah hid them (Jer 36:26)."
+
+[[people.periods]]
+region = "judah"
+when = "624 BCE"
+role = "served"
+label = { en = "Ordered by the king to seize Baruch and Jeremiah", it = "Incaricato dal re di arrestare Baruc e Geremia" }
+confidence = "medium"
+sources = ["Jer 36:9", "Jer 36:26"]
+notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."

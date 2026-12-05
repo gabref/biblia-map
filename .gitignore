@@ -21,3 +21,6 @@ __pycache__/
 frontend/test-results/
 frontend/playwright-report/
 frontend/blob-report/
+
+# staging directory and lock of the timeline compile step
+frontend/public/generated/.timeline.compile/

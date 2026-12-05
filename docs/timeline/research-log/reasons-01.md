@@ -71,3 +71,25 @@ All eleven prophets got `sex = "male"`, `roles = ["prophet"]`, `sources` (verse,
 - The Chronology article opened here (607 version) states the 70-year reasoning; no separate research article was written (out of scope).
 
 Strict check: 0 errors, 0 warnings.
+
+## Review 2026-12-05
+
+Pages re-opened for this pass: it-1 "Chronology" (Egyptian, Assyrian and Babylonian sections), it-2 "Persia, Persians", it-2 "Jeremiah", it-2 "Zephaniah", it-1 "Habakkuk, Book of", it-1 "Isaiah" (No. 1), Jewish Encyclopedia "Artaxerxes"; Jer 43:5-8 read on disk.
+
+| # | Finding | Done |
+| --- | --- | --- |
+| 1 | Berossus / Ptolemy "agree because of a common source" | `nebuchadnezzar` start alternative and `fall-of-nineveh` alternative rewritten: Berossus survives only in fragments, so not conclusive; Ptolemy wrote over 600 years later and drew on Seleucid-period sources; his figures agree with Berossus's (no "because"). |
+| 2 | Egyptian notes (shishak, tirhakah, necho, hophra, and two event notes) | Now report: Manetho survives only through later writers; perhaps several kings ruled at once; no Egyptian record of the Exodus; a ruler's record could be erased (Hatshepsut, Thutmose III). |
+| 3 | Assyrian notes (six reigns, four events) | Now: eponym lists give no dates of their own; count rests on the 763 eclipse; Assyriologists call the annals far from reliable; historians usually blame the annals; the article presents only the more definite synchronisms. |
+| 4 | ahasuerus start alternative | Tablets called unusual, offered as possible further evidence of the coregency. |
+| 5 | artaxerxes start alternative, "historians agree" | PAGE DIFFERED from the reviewer: it-2 "Persia, Persians" does say historians are unanimous on Darius II's first year, which began in spring 423. Kept, now worded as the article's statement. |
+| 6 | jeremiah end | Says 647 - 607 = 40 is slightly under "more than 40 years". PAGE DIFFERED: it-2 "Jeremiah" does not say whether the figure includes Egypt. Jer 43:6-8 (taken to Egypt, word at Tahpanhes) is cited as this batch's reasoning for service after 607. Still medium. |
+| 7 | zephaniah | Page says only "early part of Josiah's reign", no years; 659-629 stated as Josiah's reign as stored in this data. |
+| 8 | habakkuk | "Possibly ... about 628 BCE" (main text; the summary box says evidently); some hold he prophesied earlier, under Manasseh. |
+| 9 | isaiah | Confirmed: the page does not tie 778 / Uzziah's death to Isa 6:1; the note now says that link is this batch's reasoning (the old note wrongly called it the page's own reading). |
+| 10 | nebuchadnezzar end alternative | "605 to 562 is 43 by subtraction"; gaps 19 (start) and 20 (end) stated. |
+| 11 | sargon | 17 years allowed by the article only with Sennacherib as coregent; the eight years between 740 and 732 are this batch's arithmetic. |
+| 12 | "need not be taken as definite" | Reworded as a report (the article advises against insisting on the traditional figures) in the two places it occurred (fall-of-nineveh; nebuchadnezzar) and the nabopolassar note. |
+| 13 | Nebuchadnezzar years | No note in my files said the reign "begins in 625"; the person entry already reads accession 625, first official year 624. Nothing to change. Outside my files, still saying 625 for his start: `data/timeline/groups/groups.toml` line 47 ("Nebuchadnezzar's reign begins in 625 BCE"); `data/timeline/events/03-exile-and-return.toml` line 154, event jehoiachin-released alternative 561 ("counts Nebuchadnezzar from an accession in 625 BCE"; correct as accession, but 624 is the first official year). Other 625 hits are Carchemish / Jehoiakim's 4th year and are right. |
+| 14 | nehemiah-commissioned | Secular alternative 445 BCE added, Jewish Encyclopedia "Artaxerxes" (opened: accession 465, news in Kislew of the 20th year = December 446, work on the walls in summer 445; it gives no date for the Nisan of the 20th year, so 445 = 465 - 20 is stated as derived), with the same why-note as walls-rebuilt. Nothing else in that file touched. |
+| 15 | nabopolassar-becomes-king | JW value c. 645 stated plainly as this project's derivation (632 + 13, equivalently 626 shifted by the 632/612 gap); `low`; note now begins "Derived:". |

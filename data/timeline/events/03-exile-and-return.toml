@@ -336,7 +336,7 @@ notes = "The Jewish Encyclopedia gives Kislew of the twentieth year as December 
 [[events]]
 id = "nehemiah-commissioned"
 title = { en = "Artaxerxes sends Nehemiah to rebuild Jerusalem", it = "Artaserse manda Neemia a ricostruire Gerusalemme" }
-when = "455 BCE"
+when = { year = "455 BCE", alternatives = [{ year = "445 BCE", chronology = "secular", sources = [{ cite = "Jewish Encyclopedia, “Artaxerxes”", url = "https://www.jewishencyclopedia.com/articles/1827-artaxerxes" }], notes = "Derived: the Jewish Encyclopedia article counts Artaxerxes I from 465, speaks of news reaching Nehemiah in Kislew of the 20th year (December 446) and puts the start of the work on the walls in the summer of 445; it does not give the Nisan of the 20th year itself. Counting from 465, the 20th year gives 445 (465 - 20), the same step as the JW 455 from 475. Why the publications of Jehovah's Witnesses hold 455: they date Artaxerxes' accession to 475 BCE, not 465 (it-1 Artaxerxes says there is sound reason for 475 and points to it-2 Persia, Persians, which argues it from Greek sources that have Artaxerxes newly enthroned when Themistocles wrote to him, from Xerxes' death in 475 after a coregency with Darius, and from tablets of Artaxerxes' later years counted from 474); on that count the year is 455 (the 20th year)." }] }
 place = "shushan"
 people = ["nehemiah", "artaxerxes-king-persia-sent"]
 refs = ["Neh 2:1-8"]

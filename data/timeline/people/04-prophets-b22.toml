@@ -207,3 +207,25 @@ label = { en = "Born to Hosea as a sign", it = "Nato a Osea come segno" }
 confidence = "low"
 sources = ["Hos 1:1", "Hos 1:8-9"]
 notes = "Window: open start; born after Lo-ruhamah was weaned (Hos 1:8) and inside Hosea's stored period, no later than its end 745 BCE (entry hosea). No year is given."
+
+[[people]]
+id = "amaziah-priest-of-bethel"
+name = { en = "Amaziah (priest of Bethel)", it = "Amazia (sacerdote di Betel)" }
+sex = "male"
+roles = ["priest"]
+region = "samaria"
+refs = ["Amos 7:10-17"]
+importance = "minor"
+tags = ["priest"]
+relations = [{ person = "amos", kind = "opponent" }]
+sources = ["Amos 7:10", "Amos 7:12"]
+notes = "Priest of Bethel who reported Amos to King Jeroboam and told him to go prophesy in Judah (Amos 7:10-13); Jehovah's judgment on him and his family follows (Amos 7:16-17). Not King Amaziah of Judah."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["829 BCE", "804 BCE"] }
+role = "served"
+label = { en = "Priest of Bethel", it = "Sacerdote di Betel" }
+confidence = "low"
+sources = ["Amos 7:10", "Amos 1:1"]
+notes = "Window: Amos 7:10 has him writing to King Jeroboam while Amos prophesies at Bethel, so inside the window stored for Amos (entry amos, 829 to 804 BCE, the overlap of Uzziah and Jeroboam II per Amos 1:1). The verse gives no year."

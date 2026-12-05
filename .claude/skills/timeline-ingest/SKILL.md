@@ -38,8 +38,10 @@ entry would inherit `checked`, leave it unwritten and report the conflict to the
    [People vocabulary](../../../docs/timeline/data-model.md#people) applies. Put the main role
    first. Use only roles from that list.
 5. **Handle conflicts** by the rules below — never by replacing.
-6. **Validate** until clean: `cargo timeline-check --strict` (errors *and* warnings must be zero;
-   CI enforces it).
+6. **Validate and compile.** Run `cargo --offline timeline-check --strict` until errors and warnings
+   are both zero. Run `cargo run -q -p bibliamap-timeline --offline -- compile` and include
+   `frontend/public/generated/timeline/` with the source changes. The owner handles review marks.
+   An agent never runs `mark-checked` and never writes `review = "checked"`.
 7. **Report** in the format at the end. Commit only if the owner asks.
 
 ## Which file
@@ -545,8 +547,9 @@ on that stretch. Without a stated duration or a proposed route, leave `days` and
 ## Validate
 
 ```sh
-cargo timeline-check --strict        # must end with "0 errors, 0 warnings"
-cargo test -p bibliamap-timeline     # the same check as CI
+cargo --offline timeline-check --strict    # must end with "0 errors, 0 warnings"
+cargo run -q -p bibliamap-timeline --offline -- compile
+cargo test -p bibliamap-timeline --offline # includes the generated-file freshness check
 ```
 
 Messages show `file:line` when a line is available, otherwise just the path. For an entry
@@ -594,7 +597,8 @@ Not filed (2)
 - "la profezia riguarda il 1914": which prophecy, and is it a major fulfilment or an antitype?
 To check
 - Italian spelling "Manasse"; refs chosen by me for manasseh-king-of-judah; no coordinates for place X
-Validator: cargo timeline-check --strict → 0 errors, 0 warnings
+Validator: cargo --offline timeline-check --strict → 0 errors, 0 warnings
+Compile: done
 ```
 
 Every assertion from the notes appears in exactly one of these lists.

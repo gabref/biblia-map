@@ -30,7 +30,7 @@ sources = ["1 Chr 8:29", "1 Chr 9:35"]
 notes = "1 Chr 8:29 and 9:35: the wife of Jeiel, the father of Gibeon."
 
 [[people]]
-id = "abdon-son-of-jeiel"
+id = "abdon-firstborn-jeiel-benjamin"
 name = { en = "Abdon (son of Jeiel)", it = "Abdon" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
@@ -110,7 +110,7 @@ sources = ["1 Chr 8:31", "1 Chr 9:37"]
 notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
 
 [[people]]
-id = "zecher-son-of-jeiel"
+id = "zecher"
 name = { en = "Zecher (Zechariah, son of Jeiel)", it = "Zecher" }
 sex = "male"
 parents = ["jeiel-father-of-gibeon"]
@@ -130,7 +130,7 @@ sources = ["1 Chr 8:32", "1 Chr 9:37"]
 notes = "1 Chr 9:37 lists him last among Jeiel's sons; 1 Chr 8:32 names him as father of Shimeah. Not the Mikloth of 1 Chr 27:4."
 
 [[people]]
-id = "shimeah-son-of-mikloth"
+id = "shimeah"
 name = { en = "Shimeah (Shimeam, son of Mikloth)", it = "Simea" }
 sex = "male"
 parents = ["mikloth-son-of-jeiel"]
@@ -178,7 +178,7 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
-id = "melech-son-of-micah"
+id = "melech"
 name = { en = "Melech (son of Micah)", it = "Melec" }
 sex = "male"
 parents = ["mica-son-of-merib-baal"]
@@ -235,7 +235,7 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
-id = "jehoaddah-son-of-ahaz"
+id = "jehoaddah"
 name = { en = "Jehoaddah (Jarah, son of Ahaz)", it = "Ieoadda" }
 sex = "male"
 parents = ["ahaz-son-of-micah"]
@@ -257,7 +257,7 @@ notes = "Estimated: 3 generations below mephibosheth-son-of-jonathan (reference 
 id = "alemeth-son-of-jehoaddah"
 name = { en = "Alemeth (son of Jehoaddah)", it = "Alemet" }
 sex = "male"
-parents = ["jehoaddah-son-of-ahaz"]
+parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
@@ -276,7 +276,7 @@ notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference 
 id = "azmaveth-son-of-jehoaddah"
 name = { en = "Azmaveth (son of Jehoaddah)", it = "Azmavet" }
 sex = "male"
-parents = ["jehoaddah-son-of-ahaz"]
+parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
@@ -295,7 +295,7 @@ notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference 
 id = "zimri-son-of-jehoaddah"
 name = { en = "Zimri (son of Jehoaddah)", it = "Zimri" }
 sex = "male"
-parents = ["jehoaddah-son-of-ahaz"]
+parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
@@ -349,7 +349,7 @@ sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
-id = "raphah-son-of-binea"
+id = "raphah"
 name = { en = "Raphah (Rephaiah, son of Binea)", it = "Rafa" }
 sex = "male"
 parents = ["binea"]
@@ -371,14 +371,14 @@ notes = "Estimated: 6 generations below mica-son-of-merib-baal (reference year 1
 id = "eleasah-son-of-raphah"
 name = { en = "Eleasah (son of Raphah)", it = "Eleasa" }
 sex = "male"
-parents = ["raphah-son-of-binea"]
+parents = ["raphah"]
 refs = ["1 Chr 8:37", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 and 9:43: the son of Raphah (Rephaiah) and father of Azel. Not the Eleasah of 1 Chr 2:39."
 
 [[people]]
-id = "azel-son-of-eleasah"
+id = "azel"
 name = { en = "Azel (son of Eleasah)", it = "Azel" }
 sex = "male"
 parents = ["eleasah-son-of-raphah"]
@@ -391,17 +391,17 @@ notes = "1 Chr 8:37-38 and 9:43-44: the son of Eleasah, with six sons."
 id = "azrikam-son-of-azel"
 name = { en = "Azrikam (son of Azel)", it = "Azricam" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
 [[people]]
-id = "bocheru-son-of-azel"
+id = "bocheru"
 name = { en = "Bocheru (son of Azel)", it = "Bocheru" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
@@ -411,17 +411,17 @@ notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 id = "ishmael-son-of-azel"
 name = { en = "Ishmael (son of Azel)", it = "Ismaele" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
 notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 
 [[people]]
-id = "sheariah-son-of-azel"
+id = "sheariah"
 name = { en = "Sheariah (son of Azel)", it = "Searia" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
@@ -431,7 +431,7 @@ notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 id = "obadiah-son-of-azel"
 name = { en = "Obadiah (son of Azel)", it = "Abdia" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
@@ -441,7 +441,7 @@ notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 id = "hanan-son-of-azel"
 name = { en = "Hanan (son of Azel)", it = "Hanan" }
 sex = "male"
-parents = ["azel-son-of-eleasah"]
+parents = ["azel"]
 refs = ["1 Chr 8:38", "1 Chr 9:44"]
 importance = "minor"
 sources = ["1 Chr 8:38", "1 Chr 9:44"]
@@ -457,7 +457,7 @@ sources = ["1 Chr 8:39"]
 notes = "1 Chr 8:39: a brother of Azel; the verse gives no father for either."
 
 [[people]]
-id = "ulam-son-of-eshek"
+id = "ulam-firstborn-eshek-benjamin"
 name = { en = "Ulam (son of Eshek)", it = "Ulam" }
 sex = "male"
 parents = ["eshek"]

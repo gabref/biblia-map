@@ -1853,7 +1853,7 @@ jeush-son-of-rehoboam,Jeush,Ieus,,man,2 Chr 11:19,,son of Rehoboam,,jeush-son-of
 shemariah-son-of-rehoboam,Shemariah,Semaria,,man,2 Chr 11:19,,son of Rehoboam,,shemariah-son-of-rehoboam
 zaham,Zaham,Zaam,,man,2 Chr 11:19,,son of Rehoboam,,zaham
 attai-son-of-rehoboam,Attai,Attai,,man,2 Chr 11:20,,son of Rehoboam,,attai-son-of-rehoboam
-shelomith-son-of-rehoboam,Shelomith,Selomit,,man,2 Chr 11:20,,son of Rehoboam,,shelomith-son-of-rehoboam
+shelomith-son-of-rehoboam,Shelomith,Selomit,,man,2 Chr 11:20,,son of Rehoboam,,shelomith-child-of-rehoboam
 ziza-son-of-rehoboam,Ziza,Ziza,,man,2 Chr 11:20,,son of Rehoboam,,ziza-son-of-rehoboam
 naamah-wife-of-solomon,Naamah,Naama,,woman,2 Chr 12:13,,"Ammonite wife of Solomon, mother of Rehoboam",,naamah-wife-of-solomon
 uriel-father-of-micaiah,Uriel,Uriel,,man,2 Chr 13:2,,"of Gibeah, father of Micaiah",,uriel-father-of-micaiah
@@ -1881,7 +1881,7 @@ jehohanan-chief-commander-jehoshaphat,Jehohanan,Ieoanan,,man,2 Chr 17:15,,chief 
 amasiah,Amasiah,Amasia,,man,2 Chr 17:16,,"son of Zichri, commander under Jehoshaphat",,amasiah
 zichri-father-of-amasiah,Zichri,Zicri,,man,2 Chr 17:16,,"father of Amasiah, volunteer for Jehoshaphat",,zichri-father-of-amasiah
 eliada-benjamite-commander-jehoshaphat,Eliada,Eliada,,man,2 Chr 17:17,,Benjamite commander under Jehoshaphat,,eliada-benjamite-commander-jehoshaphat
-jehozabad-benjamite-commander-jehoshaphat,Jehozabad,Iozabad,,man,2 Chr 17:18,,Benjamite commander under Jehoshaphat,,jehozabad-benjamite-commander-jehoshaphat
+jehozabad-benjamite-commander-jehoshaphat,Jehozabad,Iozabad,,man,2 Chr 17:18,,Benjamite commander under Jehoshaphat,,jehozabad-under-eliada
 zebadiah-son-of-ishmael,Zebadiah,Zebadia,,man,2 Chr 19:11,,"son of Ishmael, governor of Judah",,zebadiah-son-of-ishmael
 benaiah-ancestor-jahaziel-levite,Benaiah,Benaia,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
 jahaziel-son-of-zechariah,Jahaziel,Iahaziel,,man,2 Chr 20:14,,"son of Zechariah, Levite who spoke to Jehoshaphat",,jahaziel-son-of-zechariah
@@ -1896,9 +1896,9 @@ jehiel-son-of-jehoshaphat,Jehiel,Iehiel,,man,2 Chr 21:2,,son of Jehoshaphat,,jeh
 michael-son-of-jehoshaphat,Michael,Michele,,man,2 Chr 21:2,,son of Jehoshaphat,,michael-son-of-jehoshaphat
 shephatiah-son-of-jehoshaphat,Shephatiah,Sefatia,,man,2 Chr 21:2,,son of Jehoshaphat,,shephatiah-son-of-jehoshaphat
 zechariah-son-of-jehoshaphat,Zechariah,Zaccaria,,man,2 Chr 21:2,,son of Jehoshaphat,,zechariah-son-of-jehoshaphat
-jehoshabeath,Jehoshabeath,Ieosabeat,,woman,2 Chr 22:11,,"daughter of Jehoram, wife of Jehoiada",,jehoshabeath
+jehoshabeath,Jehoshabeath,Ieosabeat,,woman,2 Chr 22:11,,"daughter of Jehoram, wife of Jehoiada",,jehosheba
 adaiah-father-of-maaseiah,Adaiah,Adaia,,man,2 Chr 23:1,,"father of Maaseiah, commander",,
-azariah-son-of-jehoram,Azariah,Azaria,,man,2 Chr 23:1,,"son of Jehoram, commander under Jehoiada",yes,azariah-son-of-jehoram
+azariah-son-of-jehoram,Azariah,Azaria,,man,2 Chr 23:1,,"son of Jehoram, commander under Jehoiada",yes,azariah-son-of-jeroham
 azariah-son-of-obed,Azariah,Azaria,,man,2 Chr 23:1,,"son of Obed, commander under Jehoiada",yes,azariah-son-of-obed
 elishaphat,Elishaphat,Elisafat,,man,2 Chr 23:1,,"son of Zichri, army commander",,elishaphat
 jehohanan-father-of-ishmael,Jehohanan,Ieoanan,,man,2 Chr 23:1,,"father of Ishmael, commander",,
@@ -1909,13 +1909,13 @@ zichri-father-of-elishaphat,Zichri,Zicri,,man,2 Chr 23:1,,"father of Elishaphat,
 zechariah-son-of-jehoiada,Zechariah,Zaccaria,,man,2 Chr 24:20,Matt 23:35; Luke 11:51,"son of Jehoiada, priest stoned in the temple",yes,zechariah-son-of-jehoiada
 shimrith,Shimrith,Simrit,,woman,2 Chr 24:26,,"Moabite woman, mother of Jehozabad",yes,
 jehoaddan,Jehoaddan,Ieoaddan,,woman,2 Chr 25:1,,mother of King Amaziah,,
-zechariah-counselor-taught-uzziah,Zechariah,Zaccaria,,man,2 Chr 26:5,,counselor who taught Uzziah to fear God,,zechariah-counselor-taught-uzziah
+zechariah-counselor-taught-uzziah,Zechariah,Zaccaria,,man,2 Chr 26:5,,counselor who taught Uzziah to fear God,,zechariah-who-taught-uzziah
 hananiah-officer-uzziah,Hananiah,Hanania,,man,2 Chr 26:11,,officer under Uzziah,,hananiah-officer-uzziah
 jeiel-scribe-uzziah,Jeiel,Ieiel,,man,2 Chr 26:11,,scribe under Uzziah,,jeiel-scribe-uzziah
 maaseiah-officer-uzziah,Maaseiah,Maaseia,,man,2 Chr 26:11,,officer under Uzziah,,maaseiah-officer-uzziah
-azariah-chief-priest-opposed,Azariah,Azaria,,man,2 Chr 26:17,2 Chr 26:20,chief priest who opposed Uzziah,,azariah-chief-priest-opposed
-azrikam-chief-palace-ahaz,Azrikam,Azricam,,man,2 Chr 28:7,,chief of the palace under Ahaz,,azrikam-chief-palace-ahaz
-elkanah-second-king-ahaz,Elkanah,Elcana,,man,2 Chr 28:7,,"second to king Ahaz, killed by Zichri",,elkanah-second-king-ahaz
+azariah-chief-priest-opposed,Azariah,Azaria,,man,2 Chr 26:17,2 Chr 26:20,chief priest who opposed Uzziah,,azariah-priest-opposed-uzziah
+azrikam-chief-palace-ahaz,Azrikam,Azricam,,man,2 Chr 28:7,,chief of the palace under Ahaz,,azrikam-over-the-palace
+elkanah-second-king-ahaz,Elkanah,Elcana,,man,2 Chr 28:7,,"second to king Ahaz, killed by Zichri",,elkanah-second-to-the-king
 maaseiah-kings-son-killed,Maaseiah,Maaseia,,man,2 Chr 28:7,,king's son killed by Zichri,,maaseiah-kings-son-killed
 zichri-ephraimite-warrior,Zichri,Zicri,,man,2 Chr 28:7,,Ephraimite warrior,,zichri-ephraimite-warrior
 oded-prophet-jehovah-samaria,Oded,Oded,,man,2 Chr 28:9,,prophet of Jehovah in Samaria,,oded-prophet-jehovah-samaria
@@ -1943,23 +1943,23 @@ uzziel-son-of-jeduthun,Uzziel,Uzziel,,man,2 Chr 29:14,,"son of Jeduthun, Levite"
 azariah-chief-priest-hezekiah,Azariah,Azaria,,man,2 Chr 31:10,2 Chr 31:13,chief priest under Hezekiah,yes,azariah-chief-priest-hezekiah
 conaniah-levite-charge-contributions,Conaniah,Conania,,man,2 Chr 31:12,2 Chr 31:13,Levite in charge of contributions,,conaniah-levite-charge-contributions
 shimei-brother-of-conaniah,Shimei,Simei,,man,2 Chr 31:12,2 Chr 31:13,"brother of Conaniah, Levite overseer",,shimei-brother-of-conaniah
-asahel-levite-overseer-hezekiah,Asahel,Asael,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,asahel-levite-overseer-hezekiah
-azaziah-levite-overseer-hezekiah,Azaziah,Azazia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,azaziah-levite-overseer-hezekiah
-benaiah-levite-overseer-hezekiah,Benaiah,Benaia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,benaiah-levite-overseer-hezekiah
-eliel-levite-overseer-hezekiah,Eliel,Eliel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,eliel-levite-overseer-hezekiah
+asahel-levite-overseer-hezekiah,Asahel,Asael,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,asahel-commissioner-hezekiah
+azaziah-levite-overseer-hezekiah,Azaziah,Azazia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,azaziah-commissioner-hezekiah
+benaiah-levite-overseer-hezekiah,Benaiah,Benaia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,benaiah-commissioner-hezekiah
+eliel-levite-overseer-hezekiah,Eliel,Eliel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,eliel-commissioner-hezekiah
 ismachiah,Ismachiah,Ismachia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,ismachiah
-jehiel-levite-overseer-hezekiah,Jehiel,Iehiel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jehiel-levite-overseer-hezekiah
-jerimoth-levite-overseer-hezekiah,Jerimoth,Ierimot,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jerimoth-levite-overseer-hezekiah
-jozabad-levite-overseer-hezekiah,Jozabad,Iozabad,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jozabad-levite-overseer-hezekiah
-mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-levite-overseer-hezekiah
-nahath-levite-overseer-hezekiah,Nahath,Naat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,nahath-levite-overseer-hezekiah
+jehiel-levite-overseer-hezekiah,Jehiel,Iehiel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jehiel-commissioner-hezekiah
+jerimoth-levite-overseer-hezekiah,Jerimoth,Ierimot,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jerimoth-commissioner-hezekiah
+jozabad-levite-overseer-hezekiah,Jozabad,Iozabad,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jozabad-commissioner-hezekiah
+mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-commissioner-hezekiah
+nahath-levite-overseer-hezekiah,Nahath,Naat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,nahath-commissioner-hezekiah
 imnah-father-of-kore,Imnah,Imna,,man,2 Chr 31:14,,"Levite, father of Kore",,
 kore-son-of-imnah,Kore,Core,,man,2 Chr 31:14,,"son of Imnah, Levite gatekeeper of the east",,kore-son-of-imnah
-amariah-levite-helping-distribute,Amariah,Amaria,,man,2 Chr 31:15,,Levite helping distribute portions,,amariah-levite-helping-distribute
-jeshua-levite-helped-distribute,Jeshua,Iesua,,man,2 Chr 31:15,,Levite who helped distribute portions,,jeshua-levite-helped-distribute
-miniamin-levite-helped-distribute,Miniamin,Miniamin,,man,2 Chr 31:15,,Levite who helped distribute portions,,miniamin-levite-helped-distribute
-shecaniah-levite-helped-distribute,Shecaniah,Secania,,man,2 Chr 31:15,,Levite who helped distribute portions,,shecaniah-levite-helped-distribute
-shemaiah-levite-helped-distribute,Shemaiah,Semaia,,man,2 Chr 31:15,,Levite who helped distribute portions,,shemaiah-levite-helped-distribute
+amariah-levite-helping-distribute,Amariah,Amaria,,man,2 Chr 31:15,,Levite helping distribute portions,,amariah-helped-kore-distribute
+jeshua-levite-helped-distribute,Jeshua,Iesua,,man,2 Chr 31:15,,Levite who helped distribute portions,,jeshua-helped-kore-distribute
+miniamin-levite-helped-distribute,Miniamin,Miniamin,,man,2 Chr 31:15,,Levite who helped distribute portions,,miniamin-helped-kore-distribute
+shecaniah-levite-helped-distribute,Shecaniah,Secania,,man,2 Chr 31:15,,Levite who helped distribute portions,,shecaniah-helped-kore-distribute
+shemaiah-levite-helped-distribute,Shemaiah,Semaia,,man,2 Chr 31:15,,Levite who helped distribute portions,,shemaiah-helped-kore-distribute
 joah-son-of-joahaz,Joah,Ioa,,man,2 Chr 34:8,,"son of Joahaz, the recorder",,joah-son-of-joahaz
 joahaz,Joahaz,Ioacaz,,man,2 Chr 34:8,,father of Joah the recorder,,
 maaseiah-city-chief-josiah,Maaseiah,Maaseia,,man,2 Chr 34:8,,city chief under Josiah,,maaseiah-city-chief-josiah
@@ -2593,44 +2593,44 @@ hananiah-son-of-azzur,Hananiah,Hanania,,man,Jer 28:1,Jer 28:5; Jer 28:17,"false 
 elasah,Elasah,Elasa,,man,Jer 29:3,,"son of Shaphan, sent to Babylon",,elasah
 gemariah-son-of-hilkiah,Gemariah,Ghemaria,,man,Jer 29:3,,"son of Hilkiah, sent to Babylon",yes,gemariah-son-of-hilkiah
 ahab-son-of-kolaiah,Ahab,Acab,,man,Jer 29:21,Jer 29:22,"son of Kolaiah, false prophet in Babylon",,ahab-son-of-kolaiah
-kolaiah-father-false-prophet,Kolaiah,Colaia,,man,Jer 29:21,,father of the false prophet Ahab,,kolaiah-father-false-prophet
+kolaiah-father-false-prophet,Kolaiah,Colaia,,man,Jer 29:21,,father of the false prophet Ahab,,
 zedekiah-son-of-maaseiah,Zedekiah,Sedechia,,man,Jer 29:21,Jer 29:22,"son of Maaseiah, false prophet in Babylon",,zedekiah-son-of-maaseiah
 shemaiah-nehelam-false-prophet,Shemaiah,Semaia,,man,Jer 29:24,Jer 29:31; Jer 29:32,"of Nehelam, false prophet among the exiles",,shemaiah-nehelam-false-prophet
 jehoiada-priest-replaced-zephaniah,Jehoiada,Ieoiada,,man,Jer 29:26,,"priest, replaced by Zephaniah",,jehoiada-priest-replaced-zephaniah
 hanamel,Hanamel,Hanamel,,man,Jer 32:7,Jer 32:8; Jer 32:9,"son of Shallum, Jeremiah's cousin",,hanamel
 baruch-son-of-neriah,Baruch,Baruc,,man,Jer 32:12,Jer 36:4; Jer 36:8,"son of Neriah, Jeremiah's secretary",,baruch-son-of-neriah
-mahseiah,Mahseiah,Maseia,,man,Jer 32:12,Jer 51:59,grandfather of Baruch,,mahseiah
-neriah,Neriah,Neria,,man,Jer 32:12,Jer 36:4,father of Baruch,,neriah
-habazziniah,Habazziniah,Abazzinia,,man,Jer 35:3,,ancestor of the Rechabite Jaazaniah,,habazziniah
+mahseiah,Mahseiah,Maseia,,man,Jer 32:12,Jer 51:59,grandfather of Baruch,,
+neriah,Neriah,Neria,,man,Jer 32:12,Jer 36:4,father of Baruch,,
+habazziniah,Habazziniah,Abazzinia,,man,Jer 35:3,,ancestor of the Rechabite Jaazaniah,,
 jaazaniah-son-of-jeremiah,Jaazaniah,Iaazania,,man,Jer 35:3,,son of Jeremiah the Rechabite,yes,jaazaniah-son-of-jeremiah
-jeremiah-father-of-jaazaniah,Jeremiah,Geremia,,man,Jer 35:3,,"Rechabite, father of Jaazaniah",yes,jeremiah-father-of-jaazaniah
-hanan-son-of-igdaliah,Hanan,Hanan,,man,Jer 35:4,,"son of Igdaliah, sons had a chamber",,hanan-son-of-igdaliah
-igdaliah,Igdaliah,Igdalia,,man,Jer 35:4,,father of Hanan,,igdaliah
+jeremiah-father-of-jaazaniah,Jeremiah,Geremia,,man,Jer 35:3,,"Rechabite, father of Jaazaniah",yes,
+hanan-son-of-igdaliah,Hanan,Hanan,,man,Jer 35:4,,"son of Igdaliah, sons had a chamber",,
+igdaliah,Igdaliah,Igdalia,,man,Jer 35:4,,father of Hanan,,
 maaseiah-son-of-shallum,Maaseiah,Maaseia,,man,Jer 35:4,,"son of Shallum, doorkeeper",yes,maaseiah-son-of-shallum
-shallum-father-doorkeeper-maaseiah,Shallum,Sallum,,man,Jer 35:4,,father of the doorkeeper Maaseiah,yes,shallum-father-doorkeeper-maaseiah
+shallum-father-doorkeeper-maaseiah,Shallum,Sallum,,man,Jer 35:4,,father of the doorkeeper Maaseiah,yes,
 gemariah-son-of-shaphan,Gemariah,Ghemaria,,man,Jer 36:10,Jer 36:11; Jer 36:12,son of Shaphan the scribe,,gemariah-son-of-shaphan
 micaiah-son-of-gemariah,Micaiah,Micaia,,man,Jer 36:11,Jer 36:13,"son of Gemariah, heard the scroll read",,micaiah-son-of-gemariah
 delaiah-son-of-shemaiah,Delaiah,Delaia,,man,Jer 36:12,Jer 36:25,"son of Shemaiah, prince",,delaiah-son-of-shemaiah
-elishama-secretary-prince-jehoiakim,Elishama,Elisama,,man,Jer 36:12,,"secretary, a prince under Jehoiakim",yes,elishama-secretary-prince-jehoiakim
-shemaiah-father-prince-delaiah,Shemaiah,Semaia,,man,Jer 36:12,,father of the prince Delaiah,yes,shemaiah-father-prince-delaiah
+elishama-secretary-prince-jehoiakim,Elishama,Elisama,,man,Jer 36:12,,"secretary, a prince under Jehoiakim",yes,elishama-the-secretary
+shemaiah-father-prince-delaiah,Shemaiah,Semaia,,man,Jer 36:12,,father of the prince Delaiah,yes,
 zedekiah-son-of-hananiah,Zedekiah,Sedechia,,man,Jer 36:12,,"son of Hananiah, prince under Jehoiakim",yes,zedekiah-son-of-hananiah
-cushi-ancestor-jehudi,Cushi,Cusi,,man,Jer 36:14,,ancestor of Jehudi,yes,cushi-ancestor-jehudi
+cushi-ancestor-jehudi,Cushi,Cusi,,man,Jer 36:14,,ancestor of Jehudi,yes,
 jehudi,Jehudi,Ieudi,,man,Jer 36:14,Jer 36:21; Jer 36:23,"son of Nethaniah, read scroll to king",,jehudi
-nethaniah-father-of-jehudi,Nethaniah,Netania,,man,Jer 36:14,,father of Jehudi,yes,nethaniah-father-of-jehudi
-shelemiah-son-of-cushi,Shelemiah,Selemia,,man,Jer 36:14,,"son of Cushi, ancestor of Jehudi",yes,shelemiah-son-of-cushi
-abdeel,Abdeel,Abdeel,,man,Jer 36:26,,father of Shelemiah,,abdeel
-azriel-father-of-seraiah,Azriel,Azriel,,man,Jer 36:26,,father of Seraiah,,azriel-father-of-seraiah
+nethaniah-father-of-jehudi,Nethaniah,Netania,,man,Jer 36:14,,father of Jehudi,yes,
+shelemiah-son-of-cushi,Shelemiah,Selemia,,man,Jer 36:14,,"son of Cushi, ancestor of Jehudi",yes,
+abdeel,Abdeel,Abdeel,,man,Jer 36:26,,father of Shelemiah,,
+azriel-father-of-seraiah,Azriel,Azriel,,man,Jer 36:26,,father of Seraiah,,
 jerahmeel-son-king-sent,Jerahmeel,Ierameel,,man,Jer 36:26,,"son of the king, sent to seize Baruch",,jerahmeel-son-king-sent
 seraiah-son-of-azriel,Seraiah,Seraia,,man,Jer 36:26,,"son of Azriel, sent to seize Baruch",yes,seraiah-son-of-azriel
 shelemiah-son-of-abdeel,Shelemiah,Selemia,,man,Jer 36:26,,"son of Abdeel, sent to seize Baruch",yes,shelemiah-son-of-abdeel
 jehucal,Jehucal,Ieucal,,man,Jer 37:3,,"son of Shelemiah, sent by Zedekiah (also Jucal)",,jehucal
-shelemiah-father-of-jehucal,Shelemiah,Selemia,,man,Jer 37:3,,father of Jehucal,yes,shelemiah-father-of-jehucal
-hananiah-grandfather-irijah,Hananiah,Hanania,,man,Jer 37:13,,grandfather of Irijah,yes,hananiah-grandfather-irijah
+shelemiah-father-of-jehucal,Shelemiah,Selemia,,man,Jer 37:3,,father of Jehucal,yes,
+hananiah-grandfather-irijah,Hananiah,Hanania,,man,Jer 37:13,,grandfather of Irijah,yes,
 irijah,Irijah,Ireia,,man,Jer 37:13,Jer 37:14,"son of Shelemiah, guard officer who arrested Jeremiah",,irijah
 jehonathan-scribe-whose-house,Jehonathan,Ieonatan,,man,Jer 37:15,Jer 37:20,scribe whose house was made a prison,,jehonathan-scribe-whose-house
 gedaliah-son-of-pashhur,Gedaliah,Ghedalia,,man,Jer 38:1,,"son of Pashhur, prince",yes,gedaliah-son-of-pashhur
-mattan-father-of-shephatiah,Mattan,Mattan,,man,Jer 38:1,,father of Shephatiah,,mattan-father-of-shephatiah
-pashhur-father-prince-gedaliah,Pashhur,Pasur,,man,Jer 38:1,,father of the prince Gedaliah,yes,pashhur-father-prince-gedaliah
+mattan-father-of-shephatiah,Mattan,Mattan,,man,Jer 38:1,,father of Shephatiah,,
+pashhur-father-prince-gedaliah,Pashhur,Pasur,,man,Jer 38:1,,father of the prince Gedaliah,yes,
 shephatiah-son-of-mattan,Shephatiah,Sefatia,,man,Jer 38:1,,"son of Mattan, prince",,shephatiah-son-of-mattan
 malchijah-son-king-owner,Malchijah,Malchia,,man,Jer 38:6,,"son of the king, owner of the cistern",yes,malchijah-son-king-owner
 ebed-melech,Ebed-melech,Ebed-Melec,,man,Jer 38:7,Jer 38:10; Jer 39:16,Ethiopian court official who rescued Jeremiah,,ebed-melech

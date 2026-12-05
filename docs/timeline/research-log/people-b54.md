@@ -55,7 +55,7 @@ Window: none for any of them (not reached by the estimator). The `parents` colum
 | imnah-father-of-kore |   | not placed | 2 Chr 31:14 |
 | joahaz |   | not placed | 2 Chr 34:8 |
 | micah-father-of-abdon |   | not placed | 2 Chr 34:20 |
-| jair-father-of-shimei | ["shimei-benjamite-ancestor-mordecai"]  | not placed | Esth 2:5 |
+| jair-father-of-mordecai | ["shimei-benjamite-ancestor-mordecai"]  | not placed | Esth 2:5 |
 | kish-benjamite-ancestor-mordecai |   | not placed | Esth 2:5 |
 | shimei-benjamite-ancestor-mordecai | ["kish-benjamite-ancestor-mordecai"]  | not placed | Esth 2:5 |
 | abihail-father-of-esther |   | not placed | Esth 2:15 |
@@ -120,7 +120,7 @@ Window: none for any of them (not reached by the estimator). The `parents` colum
 - `azariah-son-of-jehallelel|parents|jehallelel-father-of-azariah` (2 Chr 29:12)
 - `kore-son-of-imnah|parents|imnah-father-of-kore` (2 Chr 31:14)
 - `joah-son-of-joahaz|parents|joahaz` (2 Chr 34:8)
-- `mordecai|parents|jair-father-of-shimei` (Esth 2:5; the chain Jair, Shimei, Kish is inside this file)
+- `mordecai|parents|jair-father-of-mordecai` (Esth 2:5; the chain Jair, Shimei, Kish is inside this file)
 - `esther|parents|abihail-father-of-esther` (Esth 2:15, 9:29)
 - `haman|parents|hammedatha` (Esth 3:1, 9:24)
 - `agur|parents|jakeh` (Prov 30:1)
@@ -132,4 +132,4 @@ Window: none for any of them (not reached by the estimator). The `parents` colum
 
 ## People not placed by the estimator (60)
 
-All 60 above. Their links: Job's daughters (`jemimah`, `keziah`, `keren-happuch`) to `job`; `elihu-son-of-barachel` to `barachel` and (ancestor) `ram-ancestor-elihu-buzite`; the Jahaziel chain (`zechariah-ancestor-jahaziel-levite` to `benaiah-ancestor-jahaziel-levite` to `jeiel-ancestor-jahaziel-levite` to `mattaniah-ancestor-jahaziel-levite`); Mordecai's line (`jair-father-of-shimei` to `shimei-benjamite-ancestor-mordecai` to `kish-benjamite-ancestor-mordecai`). All others have no link inside the file. The project manager reruns the estimator after the links above are added.
+All 60 above. Their links: Job's daughters (`jemimah`, `keziah`, `keren-happuch`) to `job`; `elihu-son-of-barachel` to `barachel` and (ancestor) `ram-ancestor-elihu-buzite`; the Jahaziel chain (`zechariah-ancestor-jahaziel-levite` to `benaiah-ancestor-jahaziel-levite` to `jeiel-ancestor-jahaziel-levite` to `mattaniah-ancestor-jahaziel-levite`); Mordecai's line (`jair-father-of-mordecai` to `shimei-benjamite-ancestor-mordecai` to `kish-benjamite-ancestor-mordecai`). All others have no link inside the file. The project manager reruns the estimator after the links above are added.

@@ -244,6 +244,8 @@ notes = "Derived: the message came before the battle in which Ahab died (1 Ki 22
 id = "jahaziel-son-of-zechariah"
 name = { en = "Jahaziel (Levite prophet)", it = "Iahaziel (levita)" }
 sex = "male"
+ancestors = [{ person = "asaph", refs = "2 Chr 20:14" }]
+parents = ["zechariah-ancestor-jahaziel-levite"]
 roles = ["prophet"]
 region = "judah"
 refs = ["2 Chr 20:14-17"]
@@ -265,6 +267,7 @@ notes = "Window = the whole reign of Jehoshaphat, 936 to 912 in 04-divided-kingd
 id = "eliezer-son-of-dodavahu"
 name = { en = "Eliezer (son of Dodavahu)", it = "Eliezer (figlio di Dodavau)" }
 sex = "male"
+parents = ["dodavahu"]
 roles = ["prophet"]
 region = "judah"
 refs = ["2 Chr 20:35-37"]

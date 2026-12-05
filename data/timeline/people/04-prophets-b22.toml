@@ -71,6 +71,7 @@ notes = "Window: open start; birth in Isaiah's ministry, no year given. Upper bo
 id = "zechariah-son-of-jeberechiah"
 name = { en = "Zechariah (son of Jeberechiah)", it = "Zaccaria (figlio di Ieberechia)" }
 sex = "male"
+parents = ["jeberechiah"]
 region = "judah"
 refs = ["Isa 8:2"]
 importance = "minor"
@@ -112,6 +113,7 @@ notes = "Window: Jeremiah's stored period in Judah (entry jeremiah, 647-607 BCE)
 id = "pashhur-son-of-malchijah"
 name = { en = "Pashhur (son of Malchijah)", it = "Pasur (figlio di Malchia)" }
 sex = "male"
+parents = ["malchijah-father-pashhur-sent"]
 region = "judah"
 refs = ["Jer 21:1-2", "Jer 38:1"]
 importance = "minor"

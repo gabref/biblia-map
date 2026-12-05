@@ -142,6 +142,7 @@ notes = "Window: open start, because no verse gives the sonâ€™s birth. The end i
 id = "azariah-son-of-jeroham"
 name = { en = "Azariah (son of Jeroham)", it = "Azaria (figlio di Ieroam)" }
 sex = "male"
+parents = ["jeroham-father-of-azariah"]
 region = "judah"
 refs = ["2 Chr 23:1"]
 importance = "minor"
@@ -163,6 +164,7 @@ notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4).
 id = "azariah-son-of-obed"
 name = { en = "Azariah (son of Obed)", it = "Azaria (figlio di Obed)" }
 sex = "male"
+parents = ["obed-father-of-azariah"]
 region = "judah"
 refs = ["2 Chr 23:1"]
 importance = "minor"
@@ -184,6 +186,7 @@ notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4).
 id = "maaseiah-son-of-adaiah"
 name = { en = "Maaseiah (son of Adaiah)", it = "Maaseia (figlio di Adaia)" }
 sex = "male"
+parents = ["adaiah-father-of-maaseiah"]
 region = "judah"
 refs = ["2 Chr 23:1"]
 importance = "minor"
@@ -205,6 +208,7 @@ notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4).
 id = "elishaphat"
 name = { en = "Elishaphat", it = "Elisafat" }
 sex = "male"
+parents = ["zichri-father-of-elishaphat"]
 region = "judah"
 refs = ["2 Chr 23:1"]
 importance = "minor"
@@ -416,6 +420,7 @@ notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekahâ€
 id = "azariah-chief-of-ephraim"
 name = { en = "Azariah (son of Jehohanan)", it = "Azaria (figlio di Ieoanan)" }
 sex = "male"
+parents = ["jehohanan-father-of-azariah"]
 region = "samaria"
 refs = ["2 Chr 28:12"]
 importance = "minor"
@@ -437,6 +442,7 @@ notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekahâ€
 id = "berechiah-son-of-meshillemoth"
 name = { en = "Berechiah (son of Meshillemoth)", it = "Berechia (figlio di Mesillemot)" }
 sex = "male"
+parents = ["meshillemoth-father-of-berechiah"]
 region = "samaria"
 refs = ["2 Chr 28:12"]
 importance = "minor"
@@ -458,6 +464,7 @@ notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekahâ€
 id = "jehizkiah"
 name = { en = "Jehizkiah (son of Shallum)", it = "Ezechia (figlio di Sallum)" }
 sex = "male"
+parents = ["shallum-father-of-jehizkiah"]
 region = "samaria"
 refs = ["2 Chr 28:12"]
 importance = "minor"
@@ -479,6 +486,7 @@ notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekahâ€
 id = "amasa-son-of-hadlai"
 name = { en = "Amasa (son of Hadlai)", it = "Amasa (figlio di Hadlai)" }
 sex = "male"
+parents = ["hadlai"]
 region = "samaria"
 refs = ["2 Chr 28:12"]
 importance = "minor"
@@ -500,6 +508,7 @@ notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekahâ€
 id = "azariah-son-of-jehallelel"
 name = { en = "Azariah (son of Jehallelel)", it = "Azaria (figlio di Ieallelel)" }
 sex = "male"
+parents = ["jehallelel-father-of-azariah"]
 region = "judah"
 refs = ["2 Chr 29:12"]
 importance = "minor"

@@ -1736,7 +1736,7 @@ jaaziah,Jaaziah,Iaazia,,man,1 Chr 24:26,1 Chr 24:27,"son of Merari, Levite",,
 ibri,Ibri,Ibri,,man,1 Chr 24:27,,"son of Jaaziah, Merarite Levite",,
 shoham,Shoham,Soam,,man,1 Chr 24:27,,"son of Jaaziah, Merarite Levite",,
 zaccur-son-of-jaaziah,Zaccur,Zaccur,,man,1 Chr 24:27,,"son of Jaaziah, Merarite Levite",,
-jerahmeel-son-of-kish,Jerahmeel,Ierameel,,man,1 Chr 24:29,,"son of Kish, Merarite Levite",,
+jerahmeel-son-of-kish,Jerahmeel,Ierameel,,man,1 Chr 24:29,,"son of Kish, Merarite Levite",,jerahmeel-son-of-kish
 asharelah,Asharelah,Asarela,,man,1 Chr 25:2,,"son of Asaph, singer",,asharelah
 joseph-son-of-asaph,Joseph,Giuseppe,,man,1 Chr 25:2,1 Chr 25:9,"son of Asaph, singer",,joseph-son-of-asaph
 nethaniah-son-of-asaph,Nethaniah,Netania,,man,1 Chr 25:2,1 Chr 25:12,"son of Asaph, singer",,nethaniah-son-of-asaph
@@ -1796,7 +1796,7 @@ zichri-son-of-rehabiah,Zichri,Zicri,,man,1 Chr 26:25,,"son of Rehabiah, Levite",
 chenaniah-izharite-officer-judge,Chenaniah,Chenania,,man,1 Chr 26:29,,"Izharite, officer and judge",yes,chenaniah-izharite-officer-judge
 hashabiah-hebronite-levite-chief,Hashabiah,Asabia,,man,1 Chr 26:30,,Hebronite Levite chief,,hashabiah-hebronite-levite-chief
 jerijah,Jerijah,Ieria,,man,1 Chr 26:31,,chief of the Hebronites,yes,jerijah
-zabdiel-father-of-jashobeam,Zabdiel,Zabdiel,,man,1 Chr 27:2,,father of Jashobeam,,
+zabdiel-father-of-jashobeam,Zabdiel,Zabdiel,,man,1 Chr 27:2,,father of Jashobeam,,zabdiel-father-of-jashobeam
 dodai,Dodai,Dodai,,man,1 Chr 27:4,,commander of the second month's division,,dodai
 mikloth-chief-second-months,Mikloth,Miclot,,man,1 Chr 27:4,,chief in the second month's division,,mikloth-chief-second-months
 ammizabad,Ammizabad,Ammizabad,,man,1 Chr 27:6,,"son of Benaiah, commander",,ammizabad
@@ -1805,44 +1805,44 @@ shamhuth,Shamhuth,Samut,,man,1 Chr 27:8,,commander of the fifth month,,shamhuth
 heldai-commander-twelfth-month,Heldai,Eldai,,man,1 Chr 27:15,,commander of the twelfth month,,heldai-commander-twelfth-month
 eliezer-son-of-zichri,Eliezer,Eliezer,,man,1 Chr 27:16,,"son of Zichri, chief of Reuben",,eliezer-son-of-zichri
 shephatiah-son-of-maacah,Shephatiah,Sefatia,,man,1 Chr 27:16,,"son of Maacah, chief of Simeon",yes,shephatiah-son-of-maacah
-zichri-father-of-eliezer,Zichri,Zicri,,man,1 Chr 27:16,,"father of Eliezer, of Reuben",,
+zichri-father-of-eliezer,Zichri,Zicri,,man,1 Chr 27:16,,"father of Eliezer, of Reuben",,zichri-father-of-eliezer
 hashabiah-son-of-kemuel,Hashabiah,Asabia,,man,1 Chr 27:17,,"son of Kemuel, Levite chief",,hashabiah-son-of-kemuel
-kemuel-father-of-hashabiah,Kemuel,Chemuel,,man,1 Chr 27:17,,"father of Hashabiah, Levite chief",,
-michael-father-of-omri,Michael,Michele,,man,1 Chr 27:18,,"father of Omri, of Issachar",,
+kemuel-father-of-hashabiah,Kemuel,Chemuel,,man,1 Chr 27:17,,"father of Hashabiah, Levite chief",,kemuel-father-of-hashabiah
+michael-father-of-omri,Michael,Michele,,man,1 Chr 27:18,,"father of Omri, of Issachar",,michael-father-of-omri
 omri-son-of-michael,Omri,Omri,,man,1 Chr 27:18,,"son of Michael, chief of Issachar",,omri-son-of-michael
-azriel-father-of-jerimoth,Azriel,Azriel,,man,1 Chr 27:19,,"father of Jerimoth, of Naphtali",,
+azriel-father-of-jerimoth,Azriel,Azriel,,man,1 Chr 27:19,,"father of Jerimoth, of Naphtali",,azriel-father-of-jerimoth
 ishmaiah-son-of-obadiah,Ishmaiah,Ismaia,,man,1 Chr 27:19,,"son of Obadiah, chief of Zebulun",,ishmaiah-son-of-obadiah
 jerimoth-son-of-azriel,Jerimoth,Ierimot,,man,1 Chr 27:19,,"son of Azriel, chief of Naphtali",,jerimoth-son-of-azriel
-obadiah-father-of-ishmaiah,Obadiah,Abdia,,man,1 Chr 27:19,,"father of Ishmaiah, of Zebulun",,
-azaziah-father-of-hoshea,Azaziah,Azazia,,man,1 Chr 27:20,,"father of Hoshea, of Ephraim",,
+obadiah-father-of-ishmaiah,Obadiah,Abdia,,man,1 Chr 27:19,,"father of Ishmaiah, of Zebulun",,obadiah-father-of-ishmaiah
+azaziah-father-of-hoshea,Azaziah,Azazia,,man,1 Chr 27:20,,"father of Hoshea, of Ephraim",,azaziah-father-of-hoshea
 hoshea-son-of-azaziah,Hoshea,Osea,,man,1 Chr 27:20,,"son of Azaziah, chief of Ephraim",,hoshea-son-of-azaziah
 joel-son-of-pedaiah,Joel,Gioele,,man,1 Chr 27:20,,"son of Pedaiah, of half-tribe Manasseh",,joel-son-of-pedaiah
-pedaiah-father-of-joel,Pedaiah,Pedaia,,man,1 Chr 27:20,,"father of Joel, of Manasseh",,
+pedaiah-father-of-joel,Pedaiah,Pedaia,,man,1 Chr 27:20,,"father of Joel, of Manasseh",,pedaiah-father-of-joel
 iddo-son-of-zechariah,Iddo,Iddo,,man,1 Chr 27:21,,"son of Zechariah, over Manasseh in Gilead",,iddo-son-of-zechariah
 jaasiel-son-of-abner,Jaasiel,Iaasiel,,man,1 Chr 27:21,,"son of Abner, chief of Benjamin",,jaasiel-son-of-abner
-zechariah-father-of-iddo,Zechariah,Zaccaria,,man,1 Chr 27:21,,"father of Iddo, of Manasseh",,
+zechariah-father-of-iddo,Zechariah,Zaccaria,,man,1 Chr 27:21,,"father of Iddo, of Manasseh",,zechariah-father-of-iddo
 azarel-son-of-jeroham,Azarel,Azarel,,man,1 Chr 27:22,,"son of Jeroham, chief of Dan",,azarel-son-of-jeroham
-jeroham-father-of-azarel,Jeroham,Ieroam,,man,1 Chr 27:22,,"father of Azarel, of Dan",,
-adiel-father-of-azmaveth,Adiel,Adiel,,man,1 Chr 27:25,,"father of Azmaveth, over the storehouses",,
+jeroham-father-of-azarel,Jeroham,Ieroam,,man,1 Chr 27:22,,"father of Azarel, of Dan",,jeroham-father-of-azarel
+adiel-father-of-azmaveth,Adiel,Adiel,,man,1 Chr 27:25,,"father of Azmaveth, over the storehouses",,adiel-father-of-azmaveth
 azmaveth-son-of-adiel,Azmaveth,Azmavet,,man,1 Chr 27:25,,"son of Adiel, over the king's storehouses",,azmaveth-son-of-adiel
 jonathan-son-of-uzziah,Jonathan,Gionatan,,man,1 Chr 27:25,,"son of Uzziah, over the storehouses",,jonathan-son-of-uzziah
-uzziah-father-of-jonathan,Uzziah,Uzzia,,man,1 Chr 27:25,,"father of Jonathan, over the storehouses",,
-chelub-father-of-ezri,Chelub,Chelub,,man,1 Chr 27:26,,father of Ezri,,
+uzziah-father-of-jonathan,Uzziah,Uzzia,,man,1 Chr 27:25,,"father of Jonathan, over the storehouses",,uzziah-father-of-jonathan
+chelub-father-of-ezri,Chelub,Chelub,,man,1 Chr 27:26,,father of Ezri,,chelub-father-of-ezri
 ezri,Ezri,Ezri,,man,1 Chr 27:26,,over the workers who cultivated the soil,,ezri
 shimei-ramathite-charge-vineyards,Shimei,Simei,,man,1 Chr 27:27,,Ramathite in charge of the vineyards,,shimei-ramathite-charge-vineyards
 zabdi-shiphmite-charge-wine,Zabdi,Zabdi,,man,1 Chr 27:27,,Shiphmite in charge of the wine supplies,,zabdi-shiphmite-charge-wine
 baal-hanan-gederite-charge-olive,Baal-hanan,Baal-Hanan,,man,1 Chr 27:28,,Gederite in charge of olive trees,,baal-hanan-gederite-charge-olive
 joash-charge-oil-supplies,Joash,Ioas,,man,1 Chr 27:28,,in charge of the oil supplies,,joash-charge-oil-supplies
-adlai,Adlai,Adlai,,man,1 Chr 27:29,,"father of Shaphat, over the valley herds",,
+adlai,Adlai,Adlai,,man,1 Chr 27:29,,"father of Shaphat, over the valley herds",,adlai
 shaphat-son-of-adlai,Shaphat,Safat,,man,1 Chr 27:29,,"son of Adlai, over the valley herds",,shaphat-son-of-adlai
 shitrai,Shitrai,Sitrai,,man,1 Chr 27:29,,over the herds in Sharon,,shitrai
 jehdeiah-meronothite-over-donkeys,Jehdeiah,Iedeia,,man,1 Chr 27:30,,Meronothite over the donkeys,,jehdeiah-meronothite-over-donkeys
 obil,Obil,Obil,,man,1 Chr 27:30,,over the camels,,obil
 jaziz,Jaziz,Iaziz,,man,1 Chr 27:31,,over the flocks,,jaziz
-hachmoni,Hachmoni,Acmoni,,man,1 Chr 27:32,,"father of Jehiel, tutor of the king's sons",,
+hachmoni,Hachmoni,Acmoni,,man,1 Chr 27:32,,"father of Jehiel, tutor of the king's sons",,hachmoni
 jehiel-son-of-hachmoni,Jehiel,Iehiel,,man,1 Chr 27:32,,"son of Hachmoni, tutor of the king's sons",,jehiel-son-of-hachmoni
-jonathan-davids-uncle-counselor,Jonathan,Gionatan,,man,1 Chr 27:32,,"David's uncle, counselor",yes,
-benaiah-father-of-jehoiada,Benaiah,Benaia,,man,1 Chr 27:34,,"father of Jehoiada, adviser",yes,
+jonathan-davids-uncle-counselor,Jonathan,Gionatan,,man,1 Chr 27:32,,"David's uncle, counselor",yes,jonathan-davids-nephew-adviser
+benaiah-father-of-jehoiada,Benaiah,Benaia,,man,1 Chr 27:34,,"father of Jehoiada, adviser",yes,benaiah-father-of-jehoiada
 jehoiada-son-of-benaiah,Jehoiada,Ieoiada,,man,1 Chr 27:34,,"son of Benaiah, David's adviser",yes,jehoiada-son-of-benaiah
 hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-abi
 iddo-visionary-wrote-about,Iddo,Iddo,,man,2 Chr 9:29,2 Chr 12:15; 2 Chr 13:22,visionary who wrote about Solomon and Rehoboam,,iddo-visionary-wrote-about
@@ -1883,12 +1883,12 @@ zichri-father-of-amasiah,Zichri,Zicri,,man,2 Chr 17:16,,"father of Amasiah, volu
 eliada-benjamite-commander-jehoshaphat,Eliada,Eliada,,man,2 Chr 17:17,,Benjamite commander under Jehoshaphat,,eliada-benjamite-commander-jehoshaphat
 jehozabad-benjamite-commander-jehoshaphat,Jehozabad,Iozabad,,man,2 Chr 17:18,,Benjamite commander under Jehoshaphat,,jehozabad-under-eliada
 zebadiah-son-of-ishmael,Zebadiah,Zebadia,,man,2 Chr 19:11,,"son of Ishmael, governor of Judah",,zebadiah-son-of-ishmael
-benaiah-ancestor-jahaziel-levite,Benaiah,Benaia,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
+benaiah-ancestor-jahaziel-levite,Benaiah,Benaia,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,benaiah-ancestor-jahaziel-levite
 jahaziel-son-of-zechariah,Jahaziel,Iahaziel,,man,2 Chr 20:14,,"son of Zechariah, Levite who spoke to Jehoshaphat",,jahaziel-son-of-zechariah
-jeiel-ancestor-jahaziel-levite,Jeiel,Ieiel,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
-mattaniah-ancestor-jahaziel-levite,Mattaniah,Mattania,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",yes,
-zechariah-ancestor-jahaziel-levite,Zechariah,Zaccaria,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
-dodavahu,Dodavahu,Dodavau,,man,2 Chr 20:37,,father of the prophet Eliezer,,
+jeiel-ancestor-jahaziel-levite,Jeiel,Ieiel,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,jeiel-ancestor-jahaziel-levite
+mattaniah-ancestor-jahaziel-levite,Mattaniah,Mattania,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",yes,mattaniah-ancestor-jahaziel-levite
+zechariah-ancestor-jahaziel-levite,Zechariah,Zaccaria,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,zechariah-ancestor-jahaziel-levite
+dodavahu,Dodavahu,Dodavau,,man,2 Chr 20:37,,father of the prophet Eliezer,,dodavahu
 eliezer-son-of-dodavahu,Eliezer,Eliezer,,man,2 Chr 20:37,,"son of Dodavahu, prophet",,eliezer-son-of-dodavahu
 azariah-another-son-jehoshaphat,Azariah,Azaria,,man,2 Chr 21:2,,another son of Jehoshaphat of that name,yes,azariah-another-son-jehoshaphat
 azariah-son-jehoshaphat,Azariah,Azaria,,man,2 Chr 21:2,,son of Jehoshaphat,,azariah-son-jehoshaphat
@@ -1897,18 +1897,18 @@ michael-son-of-jehoshaphat,Michael,Michele,,man,2 Chr 21:2,,son of Jehoshaphat,,
 shephatiah-son-of-jehoshaphat,Shephatiah,Sefatia,,man,2 Chr 21:2,,son of Jehoshaphat,,shephatiah-son-of-jehoshaphat
 zechariah-son-of-jehoshaphat,Zechariah,Zaccaria,,man,2 Chr 21:2,,son of Jehoshaphat,,zechariah-son-of-jehoshaphat
 jehoshabeath,Jehoshabeath,Ieosabeat,,woman,2 Chr 22:11,,"daughter of Jehoram, wife of Jehoiada",,jehosheba
-adaiah-father-of-maaseiah,Adaiah,Adaia,,man,2 Chr 23:1,,"father of Maaseiah, commander",,
+adaiah-father-of-maaseiah,Adaiah,Adaia,,man,2 Chr 23:1,,"father of Maaseiah, commander",,adaiah-father-of-maaseiah
 azariah-son-of-jehoram,Azariah,Azaria,,man,2 Chr 23:1,,"son of Jehoram, commander under Jehoiada",yes,azariah-son-of-jeroham
 azariah-son-of-obed,Azariah,Azaria,,man,2 Chr 23:1,,"son of Obed, commander under Jehoiada",yes,azariah-son-of-obed
 elishaphat,Elishaphat,Elisafat,,man,2 Chr 23:1,,"son of Zichri, army commander",,elishaphat
-jehohanan-father-of-ishmael,Jehohanan,Ieoanan,,man,2 Chr 23:1,,"father of Ishmael, commander",,
-jeroham-father-of-azariah,Jeroham,Ieroam,,man,2 Chr 23:1,,"father of Azariah, commander",,
+jehohanan-father-of-ishmael,Jehohanan,Ieoanan,,man,2 Chr 23:1,,"father of Ishmael, commander",,jehohanan-father-of-ishmael
+jeroham-father-of-azariah,Jeroham,Ieroam,,man,2 Chr 23:1,,"father of Azariah, commander",,jeroham-father-of-azariah
 maaseiah-son-of-adaiah,Maaseiah,Maaseia,,man,2 Chr 23:1,,"son of Adaiah, commander under Jehoiada",,maaseiah-son-of-adaiah
-obed-father-of-azariah,Obed,Obed,,man,2 Chr 23:1,,"father of Azariah, under Jehoiada",,
-zichri-father-of-elishaphat,Zichri,Zicri,,man,2 Chr 23:1,,"father of Elishaphat, commander",,
+obed-father-of-azariah,Obed,Obed,,man,2 Chr 23:1,,"father of Azariah, under Jehoiada",,obed-father-of-azariah
+zichri-father-of-elishaphat,Zichri,Zicri,,man,2 Chr 23:1,,"father of Elishaphat, commander",,zichri-father-of-elishaphat
 zechariah-son-of-jehoiada,Zechariah,Zaccaria,,man,2 Chr 24:20,Matt 23:35; Luke 11:51,"son of Jehoiada, priest stoned in the temple",yes,zechariah-son-of-jehoiada
-shimrith,Shimrith,Simrit,,woman,2 Chr 24:26,,"Moabite woman, mother of Jehozabad",yes,
-jehoaddan,Jehoaddan,Ieoaddan,,woman,2 Chr 25:1,,mother of King Amaziah,,
+shimrith,Shimrith,Simrit,,woman,2 Chr 24:26,,"Moabite woman, mother of Jehozabad",yes,shimrith
+jehoaddan,Jehoaddan,Ieoaddan,,woman,2 Chr 25:1,,mother of King Amaziah,,jehoaddin
 zechariah-counselor-taught-uzziah,Zechariah,Zaccaria,,man,2 Chr 26:5,,counselor who taught Uzziah to fear God,,zechariah-who-taught-uzziah
 hananiah-officer-uzziah,Hananiah,Hanania,,man,2 Chr 26:11,,officer under Uzziah,,hananiah-officer-uzziah
 jeiel-scribe-uzziah,Jeiel,Ieiel,,man,2 Chr 26:11,,scribe under Uzziah,,jeiel-scribe-uzziah
@@ -1922,14 +1922,14 @@ oded-prophet-jehovah-samaria,Oded,Oded,,man,2 Chr 28:9,,prophet of Jehovah in Sa
 amasa-son-of-hadlai,Amasa,Amasa,,man,2 Chr 28:12,,"son of Hadlai, chief of Ephraim",,amasa-son-of-hadlai
 azariah-chief-of-ephraim,Azariah,Azaria,,man,2 Chr 28:12,,"son of Johanan, chief of Ephraim",,azariah-chief-of-ephraim
 berechiah-son-of-meshillemoth,Berechiah,Berechia,,man,2 Chr 28:12,,"son of Meshillemoth, chief of Ephraim",,berechiah-son-of-meshillemoth
-hadlai,Hadlai,Hadlai,,man,2 Chr 28:12,,"father of Amasa, chief of Ephraim",,
+hadlai,Hadlai,Hadlai,,man,2 Chr 28:12,,"father of Amasa, chief of Ephraim",,hadlai
 jehizkiah,Jehizkiah,Ezechia,,man,2 Chr 28:12,,"son of Shallum, chief of Ephraim",,jehizkiah
-jehohanan-father-of-azariah,Jehohanan,Ieoanan,,man,2 Chr 28:12,,"father of Azariah, chief of Ephraim",,
-meshillemoth-father-of-berechiah,Meshillemoth,Mesillemot,,man,2 Chr 28:12,,"father of Berechiah, of Ephraim",,
-shallum-father-of-jehizkiah,Shallum,Sallum,,man,2 Chr 28:12,,"father of Jehizkiah, of Ephraim",,
+jehohanan-father-of-azariah,Jehohanan,Ieoanan,,man,2 Chr 28:12,,"father of Azariah, chief of Ephraim",,jehohanan-father-of-azariah
+meshillemoth-father-of-berechiah,Meshillemoth,Mesillemot,,man,2 Chr 28:12,,"father of Berechiah, of Ephraim",,meshillemoth-father-of-berechiah
+shallum-father-of-jehizkiah,Shallum,Sallum,,man,2 Chr 28:12,,"father of Jehizkiah, of Ephraim",,shallum-father-of-jehizkiah
 azariah-son-of-jehallelel,Azariah,Azaria,,man,2 Chr 29:12,,"son of Jehallelel, Merarite Levite under Hezekiah",yes,azariah-son-of-jehallelel
 eden,Eden,Eden,,man,2 Chr 29:12,2 Chr 31:15,Levite who helped distribute contributions,,eden
-jehallelel-father-of-azariah,Jehallelel,Ieallelel,,man,2 Chr 29:12,,"Merarite, father of Azariah",,
+jehallelel-father-of-azariah,Jehallelel,Ieallelel,,man,2 Chr 29:12,,"Merarite, father of Azariah",,jehallelel-father-of-azariah
 joel-son-azariah-kohathite,Joel,Gioele,,man,2 Chr 29:12,,"son of Azariah, Kohathite Levite",,joel-son-azariah-kohathite
 kish-son-of-abdi,Kish,Chis,,man,2 Chr 29:12,,"son of Abdi, Merarite Levite",,kish-son-of-abdi
 jeuel-son-of-elizaphan,Jeuel,Ieuel,,man,2 Chr 29:13,,"son of Elizaphan, Levite",,jeuel-son-of-elizaphan
@@ -1953,7 +1953,7 @@ jerimoth-levite-overseer-hezekiah,Jerimoth,Ierimot,,man,2 Chr 31:13,,Levite over
 jozabad-levite-overseer-hezekiah,Jozabad,Iozabad,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jozabad-commissioner-hezekiah
 mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-commissioner-hezekiah
 nahath-levite-overseer-hezekiah,Nahath,Naat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,nahath-commissioner-hezekiah
-imnah-father-of-kore,Imnah,Imna,,man,2 Chr 31:14,,"Levite, father of Kore",,
+imnah-father-of-kore,Imnah,Imna,,man,2 Chr 31:14,,"Levite, father of Kore",,imnah-father-of-kore
 kore-son-of-imnah,Kore,Core,,man,2 Chr 31:14,,"son of Imnah, Levite gatekeeper of the east",,kore-son-of-imnah
 amariah-levite-helping-distribute,Amariah,Amaria,,man,2 Chr 31:15,,Levite helping distribute portions,,amariah-helped-kore-distribute
 jeshua-levite-helped-distribute,Jeshua,Iesua,,man,2 Chr 31:15,,Levite who helped distribute portions,,jeshua-helped-kore-distribute
@@ -1961,14 +1961,14 @@ miniamin-levite-helped-distribute,Miniamin,Miniamin,,man,2 Chr 31:15,,Levite who
 shecaniah-levite-helped-distribute,Shecaniah,Secania,,man,2 Chr 31:15,,Levite who helped distribute portions,,shecaniah-helped-kore-distribute
 shemaiah-levite-helped-distribute,Shemaiah,Semaia,,man,2 Chr 31:15,,Levite who helped distribute portions,,shemaiah-helped-kore-distribute
 joah-son-of-joahaz,Joah,Ioa,,man,2 Chr 34:8,,"son of Joahaz, the recorder",,joah-son-of-joahaz
-joahaz,Joahaz,Ioacaz,,man,2 Chr 34:8,,father of Joah the recorder,,
+joahaz,Joahaz,Ioacaz,,man,2 Chr 34:8,,father of Joah the recorder,,joahaz
 maaseiah-city-chief-josiah,Maaseiah,Maaseia,,man,2 Chr 34:8,,city chief under Josiah,,maaseiah-city-chief-josiah
 jahath-kohathite-overseer-temple,Jahath,Iaat,,man,2 Chr 34:12,,Kohathite overseer of the temple repairs,,jahath-merarite-overseer-temple
 meshullam-kohathite-overseer-temple,Meshullam,Mesullam,,man,2 Chr 34:12,,Kohathite overseer of the temple repairs,,meshullam-kohathite-overseer-temple
 obadiah-merarite-overseer-temple,Obadiah,Abdia,,man,2 Chr 34:12,,Merarite overseer of the temple repairs,,obadiah-merarite-overseer-temple
 zechariah-merarite-overseer-temple,Zechariah,Zaccaria,,man,2 Chr 34:12,,Merarite overseer of the temple repairs,,zechariah-kohathite-overseer-temple
 abdon-son-of-micah,Abdon,Abdon,,man,2 Chr 34:20,,"son of Micah, sent by Josiah",,achbor-son-of-micaiah
-micah-father-of-abdon,Micah,Mica,,man,2 Chr 34:20,,"father of Abdon, sent by Josiah",yes,
+micah-father-of-abdon,Micah,Mica,,man,2 Chr 34:20,,"father of Abdon, sent by Josiah",yes,micah-father-of-abdon
 jehiel-leader-house-god,Jehiel,Iehiel,,man,2 Chr 35:8,,leader of the house of God under Josiah,yes,jehiel-leader-house-god
 zechariah-leader-house-god,Zechariah,Zaccaria,,man,2 Chr 35:8,,leader of the house of God under Josiah,yes,zechariah-leader-house-god
 conaniah-chief-of-levites,Conaniah,Conania,,man,2 Chr 35:9,,chief of the Levites under Josiah,yes,conaniah-chief-of-levites
@@ -2533,17 +2533,17 @@ meres,Meres,Meres,,man,Esth 1:14,,wise man of Persia,,meres
 shethar,Shethar,Setar,,man,Esth 1:14,,wise man of Persia,,shethar
 tarshish-wise-man-persia,Tarshish,Tarsis,,man,Esth 1:14,,wise man of Persia,yes,tarshish-wise-man-persia
 hegai,Hegai,Egai,,man,Esth 2:3,Esth 2:8; Esth 2:15,king's eunuch in charge of the women,,hegai
-jair-father-of-shimei,Jair,Iair,,man,Esth 2:5,,"father of Shimei, ancestor of Mordecai",,
-kish-benjamite-ancestor-mordecai,Kish,Chis,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",yes,
+jair-father-of-mordecai,Jair,Iair,,man,Esth 2:5,,"father of Shimei, ancestor of Mordecai",,jair-father-of-mordecai
+kish-benjamite-ancestor-mordecai,Kish,Chis,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",yes,kish-benjamite-ancestor-mordecai
 mordecai,Mordecai,Mardocheo,,man,Esth 2:5,Esth 2:7; Esth 10:3,"Jewish Benjamite, guardian of Esther",,mordecai
-shimei-benjamite-ancestor-mordecai,Shimei,Simei,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",,
+shimei-benjamite-ancestor-mordecai,Shimei,Simei,,man,Esth 2:5,,"Benjamite, ancestor of Mordecai",,shimei-benjamite-ancestor-mordecai
 esther,Esther,Ester,,man,Esth 2:7,Esth 2:8; Esth 9:32,"Jewish queen of Persia, also called Hadassah",,esther
 shaashgaz,Shaashgaz,Saasgaz,,man,Esth 2:14,,king's eunuch in charge of the concubines,,shaashgaz
-abihail-father-of-esther,Abihail,Abiail,,man,Esth 2:15,Esth 9:29,father of Esther's uncle? father of Mordecai's uncle,yes,
+abihail-father-of-esther,Abihail,Abiail,,man,Esth 2:15,Esth 9:29,father of Esther's uncle? father of Mordecai's uncle,yes,abihail-father-of-esther
 bigthan,Bigthan,Bigtan,,man,Esth 2:21,Esth 6:2,king's doorkeeper who plotted against Ahasuerus,,bigthan
 teresh,Teresh,Teres,,man,Esth 2:21,Esth 6:2,king's doorkeeper who plotted against Ahasuerus,,teresh
 haman,Haman,Aman,,man,Esth 3:1,Esth 3:2; Esth 9:24,"Agagite, enemy of the Jews",,haman
-hammedatha,Hammedatha,Ammedata,,man,Esth 3:1,Esth 3:10; Esth 9:24,father of Haman,,
+hammedatha,Hammedatha,Ammedata,,man,Esth 3:1,Esth 3:10; Esth 9:24,father of Haman,,hammedatha
 hathach,Hathach,Atac,,man,Esth 4:5,Esth 4:6; Esth 4:10,king's eunuch who served Esther,,hathach
 zeresh,Zeresh,Zeres,,woman,Esth 5:10,Esth 5:14; Esth 6:13,wife of Haman,,zeresh
 aspatha,Aspatha,Aspata,,man,Esth 9:7,,son of Haman,,aspatha
@@ -2556,33 +2556,33 @@ aridai,Aridai,Aridai,,man,Esth 9:9,,son of Haman,,aridai
 arisai,Arisai,Arisai,,man,Esth 9:9,,son of Haman,,arisai
 parmashta,Parmashta,Parmasta,,man,Esth 9:9,,son of Haman,,parmashta
 vaizatha,Vaizatha,Vaizata,,man,Esth 9:9,,son of Haman,,vaizatha
-job,Job,Giobbe,,man,Job 1:1,Job 1:5; Ezek 14:14; Jas 5:11,"upright man of Uz, tested by Satan",,
-bildad,Bildad,Bildad,,man,Job 2:11,Job 8:1; Job 18:1,"Shuhite, companion of Job",,
-eliphaz-teman-man-three,Eliphaz,Elifaz,,man,Job 2:11,Job 4:1; Job 15:1,"Teman man, one of three companions of Job",,
-zophar,Zophar,Zofar,,man,Job 2:11,Job 11:1; Job 20:1,"Naamathite, companion of Job",,
-barachel,Barachel,Barachel,,man,Job 32:2,Job 32:6,"Buzite, father of Elihu",,
-elihu-son-of-barachel,Elihu,Eliu,,man,Job 32:2,Job 32:4; Job 32:5,"son of Barachel the Buzite, spoke to Job",,
-ram-ancestor-elihu-buzite,Ram,Ram,,man,Job 32:2,,ancestor of Elihu the Buzite,yes,
-jemimah,Jemimah,Iemima,,woman,Job 42:14,,first daughter of Job after his restoration,,
-keren-happuch,Keren-happuch,Cheren-Appuc,,woman,Job 42:14,,third daughter of Job after his restoration,,
-keziah,Keziah,Chezia,,woman,Job 42:14,,second daughter of Job after his restoration,,
+job,Job,Giobbe,,man,Job 1:1,Job 1:5; Ezek 14:14; Jas 5:11,"upright man of Uz, tested by Satan",,job
+bildad,Bildad,Bildad,,man,Job 2:11,Job 8:1; Job 18:1,"Shuhite, companion of Job",,bildad
+eliphaz-teman-man-three,Eliphaz,Elifaz,,man,Job 2:11,Job 4:1; Job 15:1,"Teman man, one of three companions of Job",,eliphaz-teman-man-three
+zophar,Zophar,Zofar,,man,Job 2:11,Job 11:1; Job 20:1,"Naamathite, companion of Job",,zophar
+barachel,Barachel,Barachel,,man,Job 32:2,Job 32:6,"Buzite, father of Elihu",,barachel
+elihu-son-of-barachel,Elihu,Eliu,,man,Job 32:2,Job 32:4; Job 32:5,"son of Barachel the Buzite, spoke to Job",,elihu-son-of-barachel
+ram-ancestor-elihu-buzite,Ram,Ram,,man,Job 32:2,,ancestor of Elihu the Buzite,yes,ram-ancestor-elihu-buzite
+jemimah,Jemimah,Iemima,,woman,Job 42:14,,first daughter of Job after his restoration,,jemimah
+keren-happuch,Keren-happuch,Cheren-Appuc,,woman,Job 42:14,,third daughter of Job after his restoration,,keren-happuch
+keziah,Keziah,Chezia,,woman,Job 42:14,,second daughter of Job after his restoration,,keziah
 agur,Agur,Agur,,man,Prov 30:1,,"son of Jakeh, author of Proverbs 30",,agur
-ithiel-man-addressed-agur,Ithiel,Itiel,,man,Prov 30:1,,man addressed by Agur,yes,
-jakeh,Jakeh,Iache,,man,Prov 30:1,,father of Agur,,
-ucal,Ucal,Ucal,,man,Prov 30:1,,man addressed by Agur,yes,
+ithiel-man-addressed-agur,Ithiel,Itiel,,man,Prov 30:1,,man addressed by Agur,yes,ithiel-man-addressed-agur
+jakeh,Jakeh,Iache,,man,Prov 30:1,,father of Agur,,jakeh
+ucal,Ucal,Ucal,,man,Prov 30:1,,man addressed by Agur,yes,ucal
 lemuel,Lemuel,Lemuel,,man,Prov 31:1,Prov 31:4,king taught by his mother in Proverbs 31,,lemuel
 shear-jashub,Shear-jashub,Sear-Iasub,,man,Isa 7:3,,son of the prophet Isaiah,,shear-jashub
-tabeel-father-man-syria,Tabeel,Tabeel,,man,Isa 7:6,,father of a man Syria planned to enthrone,,
+tabeel-father-man-syria,Tabeel,Tabeel,,man,Isa 7:6,,father of a man Syria planned to enthrone,,tabeel-father-man-syria
 immanuel,Immanuel,Emmanuele,,man,Isa 7:14,Isa 8:8,child whose name was a sign to Ahaz,yes,
 maher-shalal-hash-baz,Maher-shalal-hash-baz,Maher-Shalal-Hash-Baz,,man,Isa 8:1,Isa 8:3,son of the prophet Isaiah,,maher-shalal-hash-baz
-jeberechiah,Jeberechiah,Ieberechia,,man,Isa 8:2,,father of the Zechariah of Isaiah 8:2,,
+jeberechiah,Jeberechiah,Ieberechia,,man,Isa 8:2,,father of the Zechariah of Isaiah 8:2,,jeberechiah
 zechariah-son-of-jeberechiah,Zechariah,Zaccaria,,man,Isa 8:2,,"son of Jeberechiah, witness for Isaiah",,zechariah-son-of-jeberechiah
 sargon,Sargon,Sargon,,man,Isa 20:1,,king of Assyria,,sargon
 shebna,Shebna,Sebna,,man,Isa 22:15,Isa 36:3; Isa 36:11,secretary and steward in Hezekiah's court,,shebnah
-hilkiah-priest-of-anathoth,Hilkiah,Ilchia,,man,Jer 1:1,,"priest of Anathoth, father of Jeremiah",yes,
+hilkiah-priest-of-anathoth,Hilkiah,Ilchia,,man,Jer 1:1,,"priest of Anathoth, father of Jeremiah",yes,hilkiah-priest-of-anathoth
 pashhur-son-of-immer,Pashhur,Pasur,,man,Jer 20:1,Jer 20:2; Jer 20:6,"priest, son of Immer, struck Jeremiah",,pashhur-son-of-immer
-maaseiah-father-of-zephaniah,Maaseiah,Maaseia,,man,Jer 21:1,Jer 29:25; Jer 37:3,"priest, father of Zephaniah",yes,
-malchijah-father-pashhur-sent,Malchijah,Malchia,,man,Jer 21:1,Jer 38:1,father of the Pashhur sent by Zedekiah,yes,
+maaseiah-father-of-zephaniah,Maaseiah,Maaseia,,man,Jer 21:1,Jer 29:25; Jer 37:3,"priest, father of Zephaniah",yes,maaseiah-father-of-zephaniah
+malchijah-father-pashhur-sent,Malchijah,Malchia,,man,Jer 21:1,Jer 38:1,father of the Pashhur sent by Zedekiah,yes,malchijah-father-pashhur-sent
 pashhur-son-of-malchijah,Pashhur,Pasur,,man,Jer 21:1,Jer 38:1,"son of Malchijah, sent by Zedekiah",,pashhur-son-of-malchijah
 micah,Micah,Michea,,man,Jer 26:18,Mic 1:1,prophet from Moresheth,,micah
 shemaiah-father-prophet-urijah,Shemaiah,Semaia,,man,Jer 26:20,,father of the prophet Urijah,yes,

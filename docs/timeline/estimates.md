@@ -19,8 +19,12 @@ out, and every one ends with "Not a date stated by any source."
    - *birth gaps*: from the parent's birth to the child's birth, where both births are known to
      within ten years;
    - *floruit gaps*: from the start of the parent's first period to the start of the child's,
-     where both starts are known to within ten years. This brings in the kings, judges and
-     priests, whose reigns are dated but whose births mostly are not.
+     where both starts are known to within ten years (a single year, `c.`, or a window of at
+     most ten years; a period with an open or wider start is left out). This brings in the
+     kings, judges and priests, whose reigns are dated but whose births mostly are not. Two kinds
+     of pair are left out, because they do not measure a generation: a child whose first period
+     starts in the same year as the parent's (a mother given her son's reign, a wife her
+     husband's household), and any gap under ten years.
 
    A relative dated by birth is counted with birth gaps; one dated by a floruit is counted with
    floruit gaps. The note says which.
@@ -32,13 +36,16 @@ out, and every one ends with "Not a date stated by any source."
    Flood** (before 2370 BCE, Genesis 4 and 5), **Flood to Joseph** (2370 to 1700 BCE, Genesis 11
    and the patriarchs) and **after 1700 BCE**. In each era the shortest tenth and the longest
    tenth of the gaps are set aside; what is left is the range of a generation (for example
-   30–92 years). An era with fewer than five parents borrows the range of the nearest era, and
-   the note says so. If even that era has fewer than five, the estimates that would need it are
-   listed in the run but not written. Every run prints the ranges; `--pairs` also prints the
-   pairs.
+   30–92 years). When a measure has fewer than five parents in an era, it borrows, in this
+   order: the other measure of the same era (the same time is closer than the same kind of
+   gap: after 1700 BCE, where almost no births are dated, birth gaps use the floruit range),
+   then the same measure in the nearest era. The note says which range was used. If neither
+   has five, the estimates that would need it are listed in the run but not written. Every run
+   prints the ranges; `--pairs` also prints the pairs.
 3. **Counting generations.** For an undated person, the script walks up the parents and down the
-   children, passing only through other undated people, until it meets the nearest dated relative
-   in each direction. Three generations below a person born in 1000 BCE, with a generation of 20
+   children until it meets the nearest dated relative in each direction. It passes through
+   undated people, and through people whose birth is only a bound ("before 1107 BCE") and who
+   have no period: they count as a generation, but nothing is counted from them. Three generations below a person born in 1000 BCE, with a generation of 20
    to 40 years, gives a window of 940 to 880 BCE. Counting up from a dated descendant works the
    same way in reverse. When there is a dated relative both above and below, only the years both
    allow are kept. When they allow no common year, nothing is written and the person is reported
@@ -75,9 +82,10 @@ estimates stay `review = "pending"` until the owner checks them.
 ## Limits to keep in mind
 
 - A "first period" is not always the same kind of thing: for a king it is the start of his reign,
-  for others a residence that starts at birth, and a mother or a wife is often given the same
-  period as her son or husband. Floruit gaps of zero or less (a child "seen" in the same year as
-  the parent, or earlier) therefore occur, and they widen the range.
+  for others a residence that starts at birth. The filters above remove the worst pairs, not
+  all of them.
+- A relative whose first period is a wide window (Obed: some time between 1400 and 1301 BCE) is
+  counted from the middle of that window; the width of the window itself is not added.
 - Few births after 1700 BCE are dated (David's sons are almost the only ones), so birth gaps for
-  that era borrow the Flood-to-Joseph range, where people still had children late in long lives.
+  that era borrow the floruit range of the same era.
 - The windows are honest about all this: they are wide.

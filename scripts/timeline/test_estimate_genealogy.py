@@ -12,7 +12,8 @@ import estimate_genealogy as eg
 
 def gl(gmin=20, gmax=40, **over):
     """A generation length of gmin-gmax for every (measure, era); `over` replaces some."""
-    out = {(m, e): eg.GenLength(m, e, 5, gmin, gmax, e, 5) for m in eg.MEASURES for e in eg.ERAS}
+    out = {(m, e): eg.GenLength(m, e, 5, gmin, gmax, source_era=e, source_measure=m, own_n=5)
+           for m in eg.MEASURES for e in eg.ERAS}
     out.update(over)
     return out
 
@@ -235,6 +236,18 @@ class Measure(unittest.TestCase):
             name = "Estimated child"
             parents = ["fp1"]
             periods = [{ region = "judah", when = "1090 BCE", notes = "Estimated: test" }]
+
+            [[people]]
+            id = "same-start"
+            name = "Shares the parent's scene"
+            parents = ["fp2"]
+            periods = [{ region = "judah", when = "1100 BCE" }]
+
+            [[people]]
+            id = "close"
+            name = "Under ten years"
+            parents = ["fp2"]
+            periods = [{ region = "judah", when = "1095 BCE" }]
             """})
         try:
             pairs = eg.collect_pairs(fx.data().people)
@@ -244,7 +257,9 @@ class Measure(unittest.TestCase):
             multi = next(x for x in birth if x.parent == "multi")
             self.assertEqual((multi.age, len(multi.children)), (40, 3))
             self.assertEqual(len(birth), 7)  # mp0-4, multi, old: wide window and open bound left out
-            self.assertEqual(sorted(x.age for x in floru), [10, 20, 30, 40, 50])  # estimate left out
+            # estimate, same start year and a gap under 10 years left out
+            self.assertEqual(sorted(x.age for x in floru), [10, 20, 30, 40, 50])
+            self.assertEqual(next(x for x in floru if x.parent == "fp2").children, (("fc2", 30),))
             self.assertEqual([x.era for x in birth].count("pre-flood"), 1)
             gls, messages = eg.measure(pairs)
             g = gls[("birth", "after-1700")]
@@ -254,13 +269,31 @@ class Measure(unittest.TestCase):
             # Flood to Joseph has none: falls back to the neighbour with more pairs
             g = gls[("birth", "flood-to-joseph")]
             self.assertEqual((g.source_era, g.gmin, g.own_n), ("after-1700", 23, 0))
-            self.assertIn("used because Flood to Joseph", g.describe())
+            self.assertIn("used because birth gaps Flood to Joseph", g.describe())
             # before the Flood: 1 pair, and its nearest era has none of its own: not usable
             self.assertFalse(gls[("birth", "pre-flood")].usable)
             self.assertTrue(any("listed, not written" in m for m in messages))
-            self.assertTrue(any("falling back" in m for m in messages))
+            self.assertTrue(any("using the birth range of after 1700 BCE" in m for m in messages))
         finally:
             fx.close()
+
+    def test_same_era_other_measure_comes_first(self):
+        def pairs(measure, era, n, age):
+            return [eg.Pair(measure, era, f"{measure}-{era}-{i}", -1000, (("c", age + i),), age + i)
+                    for i in range(n)]
+        ps = pairs("birth", "after-1700", 1, 30) + pairs("floruit", "after-1700", 5, 20) \
+            + pairs("birth", "flood-to-joseph", 5, 60)
+        gls, messages = eg.measure(ps)
+        g = gls[("birth", "after-1700")]
+        self.assertEqual((g.source_measure, g.source_era, g.gmin, g.gmax), ("floruit", "after-1700", 20, 24))
+        self.assertIn("from first period to first period", g.describe())
+        self.assertIn("used because birth gaps after 1700 BCE have only 1 pair)", g.describe())
+        # no same-era range of the other measure: the neighbouring era of the same measure
+        g = gls[("floruit", "flood-to-joseph")]
+        self.assertEqual((g.source_measure, g.source_era), ("birth", "flood-to-joseph"))
+        g = gls[("floruit", "pre-flood")]
+        self.assertFalse(g.usable)  # neither birth gaps before the Flood nor floruit Flood to Joseph
+        self.assertTrue(any("listed, not written" in m for m in messages))
 
 
 FAMILY = """
@@ -438,7 +471,9 @@ class Windows(unittest.TestCase):
             parents = ["nobody"]
             """)
         lengths = gl()
-        lengths[("floruit", "after-1700")] = eg.GenLength("floruit", "after-1700", 7, 10, 15, "after-1700", 7)
+        lengths[("floruit", "after-1700")] = eg.GenLength("floruit", "after-1700", 7, 10, 15,
+                                                             source_era="after-1700", source_measure="floruit",
+                                                             own_n=7)
         # a birth anchor uses birth gaps (20-40)
         e = eg.estimate_one(data, lengths, data.people["mid"], 6, False)
         self.assertEqual(window(e), ("980 BCE", "960 BCE"))
@@ -463,6 +498,38 @@ class Windows(unittest.TestCase):
         self.assertIsNone(e.window)
         self.assertIn("birth gaps / after 1700 BCE", e.reason)
         self.assertEqual(eg.write_estimates(data, [e], None), [])
+
+    def test_walk_passes_through_before_after_births(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "bounded"
+            name = "Born before"
+            born = "before 960 BCE"
+            parents = ["top"]
+
+            [[people]]
+            id = "bounded-son"
+            name = "Son"
+            parents = ["bounded"]
+
+            [[people]]
+            id = "died-only"
+            name = "Died only"
+            died = "900 BCE"
+            parents = ["top"]
+
+            [[people]]
+            id = "died-only-son"
+            name = "Son"
+            parents = ["died-only"]
+            """)
+        self.assertTrue(data.people["bounded"].passable)
+        self.assertFalse(data.people["died-only"].passable)
+        e = est_for(data, "bounded-son")
+        self.assertEqual((e.status, e.above.anchor, e.above.gens), ("estimated", "top", 2))
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))  # counted, no extra bound
+        self.assertEqual(est_for(data, "died-only-son").status, "unreachable")  # only before/after births
+        self.assertFalse(any(x.person.id == "bounded" for x in eg.estimate_all(data, GL, 6, False)))
 
     def test_walk_only_through_unplaced(self):
         data = self.load(FAMILY)

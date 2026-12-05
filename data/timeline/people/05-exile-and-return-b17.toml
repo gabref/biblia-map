@@ -1,0 +1,196 @@
+# People of Ezra 1:8 to Esther 1:10 (batch 17 of the people triage).
+# Every period is a window from the event named in its notes, or from the verse's own date.
+# See docs/timeline/research-log/people-b17.md.
+
+[[people]]
+id = "mithredath-treasurer-cyrus"
+name = { en = "Mithredath (treasurer of Cyrus)", it = "Mitredat (tesoriere di Ciro)" }
+importance = "minor"
+refs = ["Ezra 1:8"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 1:8"]
+notes = "Cyrus' treasurer, who supervised the bringing out of the temple utensils and made the inventory for Sheshbazzar (Ezra 1:8). Not the Mithredath of Ezra 4:7, who wrote under a later king."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["538 BCE", "537 BCE"] }
+role = "served"
+label = { en = "Treasurer of Cyrus; inventories the temple utensils", it = "Tesoriere di Ciro; fa l’inventario degli utensili del tempio" }
+confidence = "low"
+sources = ["Ezra 1:1", "Ezra 1:8"]
+notes = "Window: Ezra 1:1-8 sets the bringing out of the utensils in the first year of Cyrus; the event cyrus-decree stores 537 BCE and its note records that Insight allows late 538 for the decree. The window is the two years; the verses give no day."
+
+[[people]]
+id = "sheshbazzar"
+name = { en = "Sheshbazzar", it = "Sesbassar" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 1:8", "Ezra 1:11", "Ezra 5:14-16"]
+tags = ["governor"]
+confidence = "high"
+sources = ["Ezra 1:8", "Ezra 1:11", "Ezra 5:14", { cite = "it-2 “Sheshbazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004025" }]
+notes = "Called chieftain of Judah (Ezra 1:8) and the governor Cyrus appointed (Ezra 5:14). The article says it appears more likely that he is the same man as Zerubbabel, and calls this scholars’ opinion, so the entry stays separate and the identity is not asserted. Existing entry zerubbabel notes the same point."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "governed"
+label = { en = "Chieftain of Judah; brings the temple utensils up from Babylon", it = "Capo di Giuda; riporta da Babilonia gli utensili del tempio" }
+confidence = "medium"
+sources = ["Ezra 1:11", "Ezra 5:14"]
+notes = "Derived: Ezra 1:11 says he brought the utensils up when the exiles were brought out of Babylon; the event return-from-exile stores that return as 537 BCE. The article gives no dates; the end of his time as governor is not stated."
+
+[[people]]
+id = "bishlam"
+name = { en = "Bishlam", it = "Bislam" }
+importance = "minor"
+refs = ["Ezra 4:7"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Named with Mithredath, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). The verse gives no office."
+
+[[people.periods]]
+region = "persia"
+when = "522 BCE"
+role = "lived"
+label = { en = "Writes to Artaxerxes against the Jews", it = "Scrive ad Artaserse contro i giudei" }
+confidence = "low"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 “Artaxerxes” (opened) says this ruler is Bardiya or Gaumata, whose rule lasted seven months in 522 BCE, and does not say which. The event temple-work-banned stores the ban as 522 BCE. The letter and the king’s answer (Ezra 4:17-23) fall inside that year; the verses give no month. Place: the verse names none; the Persian lane is used."
+
+[[people]]
+id = "mithredath-persian-official-wrote"
+name = { en = "Mithredath (wrote to Artaxerxes)", it = "Mitredat (scrisse ad Artaserse)" }
+importance = "minor"
+refs = ["Ezra 4:7"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Named with Bishlam, Tabeel and colleagues as writing to Artaxerxes (Ezra 4:7). Not Cyrus’ treasurer of Ezra 1:8: the verses do not say they are one man, and they act under different kings."
+
+[[people.periods]]
+region = "persia"
+when = "522 BCE"
+role = "lived"
+label = { en = "Writes to Artaxerxes against the Jews", it = "Scrive ad Artaserse contro i giudei" }
+confidence = "low"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 “Artaxerxes” (opened) says this ruler is Bardiya or Gaumata, whose rule lasted seven months in 522 BCE, and does not say which. The event temple-work-banned stores the ban as 522 BCE. The letter and the king’s answer (Ezra 4:17-23) fall inside that year; the verses give no month. Place: the verse names none; the Persian lane is used."
+
+[[people]]
+id = "tabeel-official-wrote-against"
+name = { en = "Tabeel (wrote to Artaxerxes)", it = "Tabeel (scrisse ad Artaserse)" }
+importance = "minor"
+refs = ["Ezra 4:7"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Named with Bishlam, Mithredath and colleagues as writing to Artaxerxes (Ezra 4:7). Not shown to be the Tabeel of Isa 7:6."
+
+[[people.periods]]
+region = "persia"
+when = "522 BCE"
+role = "lived"
+label = { en = "Writes to Artaxerxes against the Jews", it = "Scrive ad Artaserse contro i giudei" }
+confidence = "low"
+sources = ["Ezra 4:7", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 “Artaxerxes” (opened) says this ruler is Bardiya or Gaumata, whose rule lasted seven months in 522 BCE, and does not say which. The event temple-work-banned stores the ban as 522 BCE. The letter and the king’s answer (Ezra 4:17-23) fall inside that year; the verses give no month. Place: the verse names none; the Persian lane is used."
+
+[[people]]
+id = "rehum-chief-government-official"
+name = { en = "Rehum (chief government official)", it = "Reum (principale funzionario governativo)" }
+importance = "minor"
+refs = ["Ezra 4:8-23"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 4:8", "Ezra 4:17", "Ezra 4:23", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "With Shimshai the scribe he wrote the letter against Jerusalem (Ezra 4:8) and, after the king’s reply, went to Jerusalem and stopped the work by force (Ezra 4:23). The king addressed them as dwelling in Samaria and the rest of the region Beyond the River (Ezra 4:17)."
+
+[[people.periods]]
+region = "samaria"
+when = "522 BCE"
+role = "served"
+label = { en = "Chief government official; writes against Jerusalem", it = "Principale funzionario governativo; scrive contro Gerusalemme" }
+confidence = "low"
+sources = ["Ezra 4:8", "Ezra 4:17-23", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 “Artaxerxes” (opened) says this ruler is Bardiya or Gaumata, whose rule lasted seven months in 522 BCE, and does not say which. The event temple-work-banned stores the ban as 522 BCE. The letter and the king’s answer (Ezra 4:17-23) fall inside that year; the verses give no month."
+
+[[people]]
+id = "shimshai"
+name = { en = "Shimshai (scribe)", it = "Simsai (scriba)" }
+importance = "minor"
+refs = ["Ezra 4:8-23"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 4:8", "Ezra 4:17", "Ezra 4:23", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Scribe who wrote with Rehum the letter against Jerusalem (Ezra 4:8) and went with him to stop the work (Ezra 4:23)."
+
+[[people.periods]]
+region = "samaria"
+when = "522 BCE"
+role = "served"
+label = { en = "Scribe; writes against Jerusalem", it = "Scriba; scrive contro Gerusalemme" }
+confidence = "low"
+sources = ["Ezra 4:8", "Ezra 4:17-23", { cite = "it-1 “Artaxerxes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "Window: Ezra 4:7-8 places the letter in the days of Artaxerxes; it-1 “Artaxerxes” (opened) says this ruler is Bardiya or Gaumata, whose rule lasted seven months in 522 BCE, and does not say which. The event temple-work-banned stores the ban as 522 BCE. The letter and the king’s answer (Ezra 4:17-23) fall inside that year; the verses give no month."
+
+[[people]]
+id = "shethar-bozenai"
+name = { en = "Shethar-bozenai", it = "Setar-Bozenai" }
+importance = "minor"
+refs = ["Ezra 5:3", "Ezra 5:6", "Ezra 6:6", "Ezra 6:13"]
+tags = ["official"]
+confidence = "high"
+sources = ["Ezra 5:3", "Ezra 5:6", "Ezra 6:6", "Ezra 6:13"]
+notes = "Official of the region Beyond the River who with Tattenai questioned the builders (Ezra 5:3), joined in the letter to Darius (Ezra 5:6) and was ordered to keep away (Ezra 6:6), then carried out the decree (Ezra 6:13). Ezra 5:6 calls his group the lesser governors."
+
+[[people.periods]]
+region = "persia"
+when = { between = ["520 BCE", "515 BCE"] }
+role = "served"
+label = { en = "Official Beyond the River; questions the builders", it = "Funzionario dell’Oltrefiume; interroga i costruttori" }
+confidence = "low"
+sources = ["Ezra 5:3", "Ezra 6:13"]
+notes = "Window: the event tattenai-inquiry-and-archive-search is stored as between 520 and 515 BCE (after the work resumed in 520, before the completion in 515); Ezra 6:13 puts his carrying out the decree in the same account. The verses give no year. Place: the verses give none for him; the Persian lane is used as for Tattenai (existing entry)."
+
+[[people]]
+id = "asaph-keeper-royal-park"
+name = { en = "Asaph (keeper of the Royal Park)", it = "Asaf (custode del Parco Reale)" }
+importance = "minor"
+refs = ["Neh 2:8"]
+tags = ["official"]
+confidence = "high"
+sources = ["Neh 2:8"]
+notes = "Nehemiah asked the king for a letter to him so that he would give timber for the gates, the walls and Nehemiah’s house (Neh 2:8). The verse does not say where the park was and is the only mention of the man; not Asaph the singer."
+
+[[people.periods]]
+region = "persia"
+when = "455 BCE"
+role = "served"
+label = { en = "Keeper of the Royal Park; to give timber for Jerusalem", it = "Custode del Parco Reale; deve dare legname per Gerusalemme" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 2:8"]
+notes = "Window: Neh 2:8 is Nehemiah’s request in the Nisan of the 20th year (Neh 2:1); the event nehemiah-commissioned stores that as 455 BCE. The letter was meant for him on Nehemiah’s way, so the year is the same. Place: not stated; the Persian lane is used because the park lay in the king’s territory (Neh 2:7-8), the exact region is not given."
+
+[[people]]
+id = "shemaiah-son-of-delaiah"
+name = { en = "Shemaiah (son of Delaiah)", it = "Semaia (figlio di Delaia)" }
+sex = "male"
+importance = "minor"
+relations = [{ person = "nehemiah", kind = "opponent" }]
+refs = ["Neh 6:10-14"]
+tags = ["opponent"]
+confidence = "high"
+sources = ["Neh 6:10", "Neh 6:12-13"]
+notes = "Nehemiah went to his house; he urged Nehemiah to hide in the temple, and Nehemiah saw that Tobiah and Sanballat had hired him (Neh 6:10-13). Delaiah and Mehetabel, named after him, are left out as names in a line."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Hired to frighten Nehemiah", it = "Pagato per spaventare Neemia" }
+confidence = "low"
+sources = ["Neh 6:10", "Neh 6:15"]
+notes = "Window: Neh 6:15 puts the end of the wall on the 25th of Elul, after 52 days of work, and the event walls-rebuilt stores 455 BCE; the scene of Neh 6:10-14 is before that, in the same year. Place: the verse says he was in his house and mentions the temple of Jerusalem; no further place is given."

@@ -233,3 +233,222 @@ label = { en = "Father of Ishmael, who killed Gedaliah", it = "Padre di Ismaele,
 confidence = "low"
 sources = ["2 Ki 25:23", "2 Ki 25:25"]
 notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Ishmael acted at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "seraiah-son-of-tanhumeth"
+name = { en = "Seraiah (son of Tanhumeth)", it = "Seraia (figlio di Tanumet)" }
+sex = "male"
+parents = ["tanhumeth"]
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["army-chief"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Army chief, a Netophathite, who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8). Not the chief priest Seraiah of 2 Ki 25:18."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "served"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Comandante dell’esercito che va da Ghedalia a Mizpa" }
+confidence = "medium"
+sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
+notes = "Derived as for Jaazaniah: after Gedaliah’s appointment and before his murder in the seventh month of the year of the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "tanhumeth"
+name = { en = "Tanhumeth", it = "Tanumet" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Father of the army chief Seraiah, called the Netophathite (2 Ki 25:23). The text does not say whether Netophathite describes the father or the son."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of the army chief Seraiah", it = "Padre del comandante Seraia" }
+confidence = "low"
+sources = ["2 Ki 25:23"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Seraiah was at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "abihail-daughter-of-eliab"
+name = { en = "Abihail (daughter of Eliab)", it = "Abiail (figlia di Eliab)" }
+sex = "female"
+parents = ["eliab-brother-of-david"]
+region = "judah"
+refs = ["2 Chr 11:18"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18"]
+notes = "Named with Jerimoth as the parent of Mahalath, Rehoboam’s wife: Mahalath is the daughter of Jerimoth and of Abihail, and Abihail is the daughter of Jesse’s son Eliab (2 Chr 11:18). The verse does not say Jerimoth and Abihail were married to each other, so no spouse link is written. Not the wife of Abishur (1 Chr 2:29)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Mother of Mahalath, Rehoboam’s wife", it = "Madre di Maalat, moglie di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:18"]
+notes = "Window: Rehoboam married Mahalath during his reign, 997-980 BCE (entry rehoboam); her mother was alive as a parent of a bride of that generation at some point, but the verse says nothing about her years. The window is the reign of Rehoboam, not a dated life."
+
+[[people]]
+id = "jerimoth-son-of-david"
+name = { en = "Jerimoth (son of David)", it = "Ierimot (figlio di Davide)" }
+sex = "male"
+parents = ["david"]
+region = "judah"
+refs = ["2 Chr 11:18"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18"]
+notes = "David’s son, father of Mahalath (2 Chr 11:18). He is not in the lists of David’s sons (2 Sam 3:2-5; 5:13-16; 1 Chr 3:1-9), which may mean a son by a concubine (1 Chr 3:9 mentions sons of concubines); the verse does not say."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Father of Mahalath, Rehoboam’s wife", it = "Padre di Maalat, moglie di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:18"]
+notes = "Window: his daughter married Rehoboam during his reign, 997-980 BCE (entry rehoboam). The verse gives no dates for him; as a son of David he was an adult generation older than Rehoboam’s wife, so he lived before and into that window."
+
+[[people]]
+id = "mahalath-wife-of-rehoboam"
+name = { en = "Mahalath (wife of Rehoboam)", it = "Maalat (moglie di Roboamo)" }
+sex = "female"
+parents = ["jerimoth-son-of-david", "abihail-daughter-of-eliab"]
+spouses = ["rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:18-19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:18-19"]
+notes = "Rehoboam’s wife, daughter of Jerimoth son of David and of Abihail; she bore Jeush, Shemariah and Zaham (2 Chr 11:18-19). Not Esau’s wife Mahalath (Gen 28:9)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Wife of King Rehoboam", it = "Moglie del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:17-19"]
+notes = "Window: Rehoboam’s reign, 997-980 BCE (entry rehoboam). 2 Chr 11:18 follows the three years of 11:17 and says “then”, but it gives no year and the sequence may be thematic, so the whole reign is kept."
+
+[[people]]
+id = "jeush-son-of-rehoboam"
+name = { en = "Jeush (son of Rehoboam)", it = "Ieus (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19). Not Jeush son of Esau (Gen 36:5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window: born after his parents’ marriage, which was in Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given and the end is not known."
+
+[[people]]
+id = "shemariah-son-of-rehoboam"
+name = { en = "Shemariah (son of Rehoboam)", it = "Semaria (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "zaham"
+name = { en = "Zaham", it = "Zaam" }
+sex = "male"
+parents = ["rehoboam", "mahalath-wife-of-rehoboam"]
+region = "judah"
+refs = ["2 Chr 11:19"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:19"]
+notes = "Son of Rehoboam and Mahalath (2 Chr 11:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:19"]
+notes = "Window as for Jeush: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "attai-son-of-rehoboam"
+name = { en = "Attai (son of Rehoboam)", it = "Attai (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Son of Rehoboam and Maacah, the granddaughter of Absalom (2 Chr 11:20), listed after Abijah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window: Rehoboam married Maacah after Mahalath (2 Chr 11:20) and during his reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "shelomith-son-of-rehoboam"
+name = { en = "Shelomith (child of Rehoboam)", it = "Selomit (figlio di Roboamo)" }
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Listed among those Maacah bore to Rehoboam (2 Chr 11:20). The verse does not say whether Shelomith is a son or a daughter, so no sex is recorded; the checklist id says son and is kept as the id."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Child of King Rehoboam", it = "Figlio di Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."

@@ -84,7 +84,7 @@ sources = ["Ezra 10:15", "Ezra 10:9", "Ezra 7:8-9"]
 notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
 
 [[people]]
-id = "meshullam-levite-supported-plan"
+id = "meshullam-levite-of-ezra-10"
 name = { en = "Meshullam (Levite)", it = "Mesullam (levita)" }
 sex = "male"
 importance = "minor"
@@ -112,7 +112,7 @@ refs = ["Ezra 10:15"]
 tags = ["foreign-wives", "levite"]
 confidence = "high"
 sources = ["Ezra 10:15"]
-notes = "See meshullam-levite-supported-plan for the wording of the verse."
+notes = "See meshullam-levite-of-ezra-10 for the wording of the verse."
 
 [[people.periods]]
 place = "jerusalem"

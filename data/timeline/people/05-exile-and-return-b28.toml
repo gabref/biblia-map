@@ -15,7 +15,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:29)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:29)" }
 confidence = "low"
@@ -35,7 +35,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:29)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:29)" }
 confidence = "low"
@@ -55,7 +55,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:29)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:29)" }
 confidence = "low"
@@ -75,7 +75,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:29)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:29)" }
 confidence = "low"
@@ -95,7 +95,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -115,7 +115,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -135,7 +135,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -155,7 +155,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -175,7 +175,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -195,7 +195,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -215,7 +215,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -235,7 +235,7 @@ notes = "Named among the men of the house of Pahath-moab who had taken foreign w
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:30)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:30)" }
 confidence = "low"
@@ -255,7 +255,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:31)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:31)" }
 confidence = "low"
@@ -275,7 +275,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:31)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:31)" }
 confidence = "low"
@@ -295,7 +295,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:31)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:31)" }
 confidence = "low"
@@ -315,7 +315,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:31)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:31)" }
 confidence = "low"
@@ -335,7 +335,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:31)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:31)" }
 confidence = "low"
@@ -355,7 +355,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:32)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:32)" }
 confidence = "low"
@@ -375,7 +375,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:32)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:32)" }
 confidence = "low"
@@ -395,7 +395,7 @@ notes = "Named among the men of the house of Harim who had taken foreign wives (
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:32)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:32)" }
 confidence = "low"
@@ -415,7 +415,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -435,7 +435,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -455,7 +455,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -475,7 +475,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -495,7 +495,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -515,7 +515,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -535,7 +535,7 @@ notes = "Named among the men of the house of Hashum who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:33)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:33)" }
 confidence = "low"
@@ -555,7 +555,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:34)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:34)" }
 confidence = "low"
@@ -575,7 +575,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:34)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:34)" }
 confidence = "low"
@@ -595,7 +595,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:34)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:34)" }
 confidence = "low"
@@ -615,7 +615,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
 confidence = "low"
@@ -635,7 +635,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
 confidence = "low"
@@ -655,7 +655,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
 confidence = "low"
@@ -675,7 +675,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
 confidence = "low"
@@ -695,7 +695,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
 confidence = "low"
@@ -715,7 +715,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
 confidence = "low"
@@ -735,7 +735,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
 confidence = "low"
@@ -755,7 +755,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
 confidence = "low"
@@ -775,7 +775,7 @@ notes = "Named among the men of the house of Bani who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
 confidence = "low"
@@ -795,7 +795,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:38)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:38)" }
 confidence = "low"
@@ -815,7 +815,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:39)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:39)" }
 confidence = "low"
@@ -835,7 +835,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:39)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:39)" }
 confidence = "low"
@@ -855,7 +855,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:39)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:39)" }
 confidence = "low"
@@ -875,7 +875,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:40)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:40)" }
 confidence = "low"
@@ -895,7 +895,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:40)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:40)" }
 confidence = "low"
@@ -915,7 +915,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:40)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:40)" }
 confidence = "low"
@@ -935,7 +935,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:41)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:41)" }
 confidence = "low"
@@ -955,7 +955,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:41)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:41)" }
 confidence = "low"
@@ -975,7 +975,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:41)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:41)" }
 confidence = "low"
@@ -995,7 +995,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:42)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:42)" }
 confidence = "low"
@@ -1015,7 +1015,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:42)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:42)" }
 confidence = "low"
@@ -1035,7 +1035,7 @@ notes = "Named among the men of the house of Binnui who had taken foreign wives 
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:42)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:42)" }
 confidence = "low"
@@ -1055,7 +1055,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1075,7 +1075,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1095,7 +1095,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1115,7 +1115,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1135,7 +1135,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1155,7 +1155,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"
@@ -1175,7 +1175,7 @@ notes = "Named among the men of the house of Nebo who had taken foreign wives (E
 
 [[people.periods]]
 region = "judah"
-when = "468-467 BCE"
+when = { between = ["468 BCE", "467 BCE"] }
 role = "lived"
 label = { en = "Named among the men who had taken foreign wives (Ezra 10:43)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:43)" }
 confidence = "low"

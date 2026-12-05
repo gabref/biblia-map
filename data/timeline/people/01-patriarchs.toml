@@ -212,7 +212,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 9:18", "Gen 10:6", "Gen 10:15"]
-notes = "Estimated: 2 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; not before 2369 BCE: its own stated birth (after 2369 BCE). Not a date stated by any source."
+notes = "Estimated: 2 generations below noah (reference year 2970 BCE, from its born), each generation counted with the range of its parent's era: 66-187 years a generation (from birth to birth, measured on 12 parent-child pairs in the data, one per parent, before the Flood (parents before 2370 BCE)); 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at ham: the count (2904 BCE–2783 BCE) does not meet its stated birth (2470 BCE–2370 BCE), which is used instead; not before 2369 BCE: its own stated birth (after 2369 BCE). Not a date stated by any source."
 
 [[people]]
 id = "arpachshad"
@@ -827,7 +827,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 11:26-29", "Gen 22:20-23"]
-notes = "Estimated: 1 generation below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); and 1 generation above bethuel (reference year 1878 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); not before 2078 BCE: its own stated birth (after 2078 BCE); the birth window (2078 BCE–2056 BCE) and the first-period window (1977 BCE–1914 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
+notes = "Estimated: 1 generation below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above bethuel (reference year 1878 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); not before 2078 BCE: its own stated birth (after 2078 BCE); the birth window (2078 BCE–2056 BCE) and the first-period window (1975 BCE–1910 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "haran-son-of-terah"
@@ -853,12 +853,12 @@ notes = "Daughter of Haran (Gen 11:29), who was born after Terah was 70 (2078 BC
 
 [[people.periods]]
 region = "aram"
-when = { between = ["1980 BCE", "1910 BCE"] }
+when = { between = ["1975 BCE", "1910 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 11:29", "Gen 22:20-23"]
-notes = "Estimated: 1 generation above bethuel (reference year 1878 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above bethuel (reference year 1878 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "lot"
@@ -890,12 +890,12 @@ notes = "Born to Lot’s older daughter after the destruction of Sodom and Gomor
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1910 BCE", "1840 BCE"] }
+when = { between = ["1915 BCE", "1845 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 19:36-37"]
-notes = "Estimated: 1 generation below lot (reference year 1943 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below lot (reference year 1943 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ben-ammi"
@@ -910,12 +910,12 @@ notes = "Born to Lot’s younger daughter after the destruction of Sodom and Gom
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1910 BCE", "1840 BCE"] }
+when = { between = ["1915 BCE", "1845 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 19:36", "Gen 19:38"]
-notes = "Estimated: 1 generation below lot (reference year 1943 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below lot (reference year 1943 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hagar"

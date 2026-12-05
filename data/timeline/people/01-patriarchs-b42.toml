@@ -329,7 +329,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:9"]
-notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "pallu"
@@ -342,12 +342,12 @@ sources = ["Gen 46:9"]
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1740 BCE", "1675 BCE"] }
+when = { between = ["1740 BCE", "1535 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:9"]
-notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 2 generations above abiram-son-of-eliab (reference year 1493 BCE, from its first period; imprecise anchor: known only between 1512 BCE and 1474 BCE, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); the birth window (1740 BCE–1678 BCE) and the first-period window (1706 BCE–1538 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "hezron-son-of-reuben"
@@ -365,7 +365,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:9"]
-notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "carmi-son-of-reuben"
@@ -383,7 +383,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:9"]
-notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jemuel"
@@ -401,7 +401,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jamin-son-of-simeon"
@@ -419,7 +419,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ohad"
@@ -437,7 +437,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jachin-son-of-simeon"
@@ -455,7 +455,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zohar-son-of-simeon"
@@ -474,7 +474,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shaul-son-of-simeon"
@@ -493,7 +493,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:10"]
-notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gershon"
@@ -511,7 +511,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:11"]
-notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "merari"
@@ -529,7 +529,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:11"]
-notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hamul"
@@ -543,12 +543,12 @@ notes = "Gen 46:12: one of the sons of Perez (with Hezron)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
+when = { between = ["1710 BCE", "1635 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:12"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at perez: narrowed to its stated birth (before 1728 BCE). Not a date stated by any source."
 
 [[people]]
 id = "tola-son-of-issachar"
@@ -566,7 +566,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:13"]
-notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "puvah"
@@ -584,7 +584,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:13"]
-notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "iob-son-of-issachar"
@@ -603,7 +603,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:13"]
-notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimron"
@@ -621,7 +621,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:13"]
-notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sered"
@@ -639,7 +639,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:14"]
-notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elon-son-of-zebulun"
@@ -657,7 +657,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:14"]
-notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jahleel"
@@ -675,7 +675,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:14"]
-notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ziphion"
@@ -693,7 +693,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "haggi"
@@ -711,7 +711,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shuni"
@@ -729,7 +729,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ezbon-son-of-gad"
@@ -747,7 +747,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eri"
@@ -765,7 +765,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "arodi"
@@ -783,7 +783,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "areli"
@@ -801,7 +801,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:16"]
-notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "imnah-son-of-asher"
@@ -819,7 +819,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishvah"
@@ -837,7 +837,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishvi-son-of-asher"
@@ -855,7 +855,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "beriah-son-of-asher"
@@ -873,7 +873,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "serah"
@@ -893,7 +893,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "heber-son-of-beriah"
@@ -912,7 +912,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "malchiel"
@@ -931,7 +931,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:17"]
-notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bela-son-of-benjamin"
@@ -949,7 +949,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "becher-son-of-benjamin"
@@ -967,7 +967,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ashbel"
@@ -985,7 +985,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gera-son-of-benjamin"
@@ -1004,7 +1004,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "naaman-son-of-benjamin"
@@ -1023,7 +1023,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ehi"
@@ -1041,7 +1041,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "rosh"
@@ -1059,7 +1059,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "muppim"
@@ -1077,7 +1077,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "huppim"
@@ -1095,7 +1095,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ard"
@@ -1113,7 +1113,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hushim-son-of-dan"
@@ -1131,7 +1131,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:23"]
-notes = "Estimated: 1 generation below dan-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below dan-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jahzeel"
@@ -1149,7 +1149,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:24"]
-notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "guni-son-of-naphtali"
@@ -1167,7 +1167,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:24"]
-notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jezer"
@@ -1185,7 +1185,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:24"]
-notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shillem"
@@ -1203,4 +1203,4 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 46:24"]
-notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."

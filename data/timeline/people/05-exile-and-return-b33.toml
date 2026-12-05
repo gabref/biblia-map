@@ -1008,8 +1008,9 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 id = "sallu-son-of-meshullam"
 name = { en = "Sallu (son of Meshullam, of Benjamin)", it = "Sallu (figlio di Mesullam, di Beniamino)" }
 sex = "male"
+parents = ["meshullam-father-of-sallu"]
 importance = "minor"
-refs = ["Neh 11:7"]
+refs = ["Neh 11:7", "1 Chr 9:7"]
 tags = ["jerusalem-resident"]
 confidence = "high"
 sources = ["Neh 11:7"]
@@ -1029,6 +1030,7 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "judah-son-of-hassenuah"
 name = { en = "Judah (son of Hassenuah)", it = "Giuda (figlio di Assenua)" }
 sex = "male"
+parents = ["hassenuah"]
 importance = "minor"
 refs = ["Neh 11:9"]
 tags = ["jerusalem-resident", "official"]
@@ -1116,9 +1118,10 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "adaiah-son-of-jeroham"
 name = { en = "Adaiah (son of Jeroham)", it = "Adaia (figlio di Ieroam)" }
 sex = "male"
+parents = ["jeroham-father-of-adaiah"]
 roles = ["priest"]
 importance = "minor"
-refs = ["Neh 11:12"]
+refs = ["Neh 11:12", "1 Chr 9:12"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
 sources = ["Neh 11:12"]
@@ -1138,8 +1141,9 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "shemaiah-son-of-hasshub"
 name = { en = "Shemaiah (son of Hasshub, Levite)", it = "Semaia (figlio di Assub, levita)" }
 sex = "male"
+parents = ["hasshub-father-of-shemaiah"]
 importance = "minor"
-refs = ["Neh 11:15"]
+refs = ["Neh 11:15", "1 Chr 9:14"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
 sources = ["Neh 11:15"]
@@ -1223,7 +1227,7 @@ id = "akkub-gatekeeper"
 name = { en = "Akkub (gatekeeper)", it = "Accub (portinaio)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 11:19", "Neh 12:25"]
+refs = ["Neh 11:19", "Neh 12:25", "1 Chr 9:17"]
 tags = ["jerusalem-resident", "gatekeeper"]
 confidence = "high"
 sources = ["Neh 11:19", "Neh 12:25"]
@@ -1244,7 +1248,7 @@ id = "talmon-gatekeeper"
 name = { en = "Talmon (gatekeeper)", it = "Talmon (portinaio)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 11:19", "Neh 12:25"]
+refs = ["Neh 11:19", "Neh 12:25", "1 Chr 9:17"]
 tags = ["jerusalem-resident", "gatekeeper"]
 confidence = "high"
 sources = ["Neh 11:19", "Neh 12:25"]

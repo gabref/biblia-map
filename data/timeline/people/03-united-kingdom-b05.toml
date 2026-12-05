@@ -394,7 +394,7 @@ id = "mica-son-of-merib-baal"
 name = { en = "Mica (son of Mephibosheth)", it = "Mica (figlio di Mefiboset)" }
 sex = "male"
 parents = ["mephibosheth-son-of-jonathan"]
-refs = ["2 Sam 9:12"]
+refs = ["2 Sam 9:12", "1 Chr 8:34", "1 Chr 9:40"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 9:12"]

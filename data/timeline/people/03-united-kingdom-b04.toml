@@ -103,7 +103,7 @@ sex = "male"
 parents = ["saul"]
 died = { year = "1078 BCE", confidence = "medium", sources = ["1 Sam 31:2"], notes = "Derived: 1 Sam 31:2 has him struck down with Jonathan on the day Saul fell; Saul’s death is stored at 1078 BCE (entry saul)." }
 region = "canaan"
-refs = ["1 Sam 14:49", "1 Sam 31:2"]
+refs = ["1 Sam 14:49", "1 Sam 31:2", "1 Chr 8:33", "1 Chr 9:39"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
@@ -510,7 +510,7 @@ roles = ["king"]
 parents = ["saul"]
 died = { between = ["1077 BCE", "1075 BCE"], confidence = "low", sources = ["2 Sam 2:10", "2 Sam 4:7"], notes = "Derived: two-year reign (2 Sam 2:10) ending about two years after David’s accession at Hebron, as in entry abner. No source opened gives a year." }
 region = "canaan"
-refs = ["2 Sam 2:8-10", "2 Sam 3:6-15", "2 Sam 4:5-8"]
+refs = ["2 Sam 2:8-10", "2 Sam 3:6-15", "2 Sam 4:5-8", "1 Chr 8:33", "1 Chr 9:39"]
 tags = ["king-family"]
 confidence = "medium"
 sources = ["2 Sam 2:10", "2 Sam 4:7", { cite = "it-1 “Ish-bosheth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002211" }]
@@ -831,7 +831,7 @@ sex = "male"
 parents = ["jonathan-son-of-saul"]
 born = { year = "c. 1083 BCE", confidence = "medium", sources = ["2 Sam 4:4"], notes = "Derived: 1078 BCE (death of Saul and Jonathan) minus the five years of age stated in 2 Sam 4:4. Both the stored 1078 and the counting are approximate, so “c.”." }
 region = "canaan"
-refs = ["2 Sam 4:4", "2 Sam 9:1-13", "2 Sam 21:7"]
+refs = ["2 Sam 4:4", "2 Sam 9:1-13", "2 Sam 21:7", "1 Chr 8:34", "1 Chr 9:40"]
 tags = ["king-family"]
 confidence = "medium"
 sources = ["2 Sam 4:4", "2 Sam 9:13", "2 Sam 21:7"]

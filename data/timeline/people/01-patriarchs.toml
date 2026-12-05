@@ -973,7 +973,7 @@ sex = "male"
 roles = ["patriarch"]
 born = { year = "1858 BCE", confidence = "high", sources = [{ cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }, "Gen 25:26"] }
 parents = ["isaac", "rebekah"]
-spouses = ["judith", "basemath-daughter-of-elon", "mahalath-daughter-of-ishmael"]
+spouses = ["judith", "basemath-daughter-of-elon", "mahalath-daughter-of-ishmael", "adah-wife-of-esau", "oholibamah-wife-of-esau", "basemath-daughter-of-ishmael"]
 region = "canaan"
 refs = ["Gen 25:25-28", "Gen 26:34", "Gen 28:9", "Gen 33:4", "Gen 36:6-8", "Gen 36:9"]
 importance = "normal"
@@ -984,6 +984,7 @@ notes = "Twin of Jacob, born when Isaac was 60 (Gen 25:26; it-1 “Esau” gives
 id = "judith"
 name = { en = "Judith", it = "Giuditta" }
 sex = "female"
+parents = ["beeri-father-of-judith"]
 spouses = ["esau"]
 region = "canaan"
 refs = ["Gen 26:34"]
@@ -1001,6 +1002,7 @@ sources = ["Gen 26:34", { cite = "it-1 “Esau”", url = "https://wol.jw.org/en
 id = "basemath-daughter-of-elon"
 name = { en = "Basemath", it = "Basemat" }
 sex = "female"
+parents = ["elon-the-hittite"]
 spouses = ["esau"]
 region = "canaan"
 refs = ["Gen 26:34"]
@@ -1169,8 +1171,9 @@ notes = "Twin of Zerah (Gen 38:29-30). His sons Hezron and Hamul are listed amon
 id = "ephron"
 name = { en = "Ephron", it = "Efron" }
 sex = "male"
+parents = ["zohar"]
 region = "canaan"
-refs = ["Gen 23:16-19", "Gen 25:9-10"]
+refs = ["Gen 23:8", "Gen 23:16-19", "Gen 25:9-10"]
 importance = "minor"
 notes = "Hittite who sold the field of Machpelah to Abraham for Sarah’s burial (Gen 23:16-19), in 1881 BCE (Sarah’s death, it-1 “Abraham”)."
 

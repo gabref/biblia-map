@@ -854,18 +854,10 @@ id = "beriah-son-of-asher"
 name = { en = "Beriah", it = "Beria" }
 sex = "male"
 parents = ["asher"]
+born = { year = "before 1728 BCE", confidence = "medium", sources = ["Gen 46:17", "Gen 46:26-27"], notes = "Listed among those who came into Egypt with Jacob (1728 BCE)." }
 refs = ["Gen 46:17"]
 importance = "minor"
 sources = ["Gen 46:17"]
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1740 BCE", "1675 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Gen 46:17"]
-notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "serah"

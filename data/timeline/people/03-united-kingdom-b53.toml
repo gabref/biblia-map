@@ -569,21 +569,21 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "rehabiah"
 name = { en = "Rehabiah", it = "Reabia" }
 sex = "male"
-parents = ["eliezer-son-of-moses"]
+ancestors = [{ person = "eliezer-son-of-moses", refs = "1 Chr 23:17" }]
 refs = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
 importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
-notes = "1 Chr 23:17: of the descendants of Eliezer, Rehabiah was the head; Eliezer had no other sons, but the sons of Rehabiah were very many. 26:25 gives the line Rehabiah, Jeshaiah, Joram, Zichri, Shelomoth, each “his son” (entries jeshaiah-of-eliezers-line, joram-of-eliezers-line, zichri-of-eliezers-line and shelomoth-son-of-zichri). Linked to Eliezer as his only son (23:17); 24:21 names Isshiah among the sons of Rehabiah."
+notes = "1 Chr 23:17: of the descendants of Eliezer, Rehabiah was the head; Eliezer had no other sons, but the sons of Rehabiah were very many. 26:25 gives the line Rehabiah, Jeshaiah, Joram, Zichri, Shelomoth, each “his son” (entries jeshaiah-of-eliezers-line, joram-of-eliezers-line, zichri-of-eliezers-line and shelomoth-son-of-zichri); 24:21 names Isshiah among the sons of Rehabiah. A head in David's time (24:21, 26:25), so he is linked to Eliezer, Moses' son, by ancestors, not as his son."
 
 [[people.periods]]
-region = "egypt"
-when = { between = ["1575 BCE", "1490 BCE"] }
+region = "judah"
+when = { between = ["1135 BCE", "1055 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
-notes = "Estimated: 2 generations below moses (reference year 1593 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeshaiah-of-eliezers-line (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and not after 1059 BCE: isshiah-son-of-rehabiah is a descendant at least 2 generations down through an ancestors link (counted at the shortest gap of each generation). Not a date stated by any source."
 
 [[people]]
 id = "shelomith-son-of-izhar"

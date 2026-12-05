@@ -212,23 +212,31 @@ sources = ["1 Chr 8:4"]
 notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "gera-son-of-bela-exiler"
+id = "gera-son-of-bela"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
 parents = ["bela-son-of-benjamin"]
-refs = ["1 Chr 8:5", "1 Chr 8:7"]
+refs = ["1 Chr 8:3", "1 Chr 8:5"]
 importance = "minor"
-sources = ["1 Chr 8:5", "1 Chr 8:7"]
-notes = "1 Chr 8:5: Gera is among the sons of Bela; 8:7 names a Gera \"he led them into exile\" and his sons Uzza and Ahihud. Probably the same man as the Gera of 8:3, but 8:7 reads as the sons of Ehud; the tie is given as 8:5 states it. The Gera of Gen 46:21 is `gera-son-of-benjamin`: whether he is the same man is not decided."
-
+sources = ["1 Chr 8:3", "1 Chr 8:5"]
+notes = "1 Chr 8:3-5: the list of Bela's sons names a Gera twice (8:3 and 8:5); the verses do not say whether that is one son or two, so one entry holds both mentions. Not the Gera of 8:7, one of the sons of Ehud, who took the heads of Geba into exile (entry gera-son-of-ehud). The Gera of Gen 46:21 is `gera-son-of-benjamin`: whether he is the same man is not decided. This entry and gera-son-of-ehud replace gera-son-of-bela-exiler, which joined the Gera of 8:5 and the Gera of 8:7."
 [[people.periods]]
 region = "canaan"
 when = { between = ["1700 BCE", "1570 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 8:5", "1 Chr 8:7"]
+sources = ["1 Chr 8:3", "1 Chr 8:5"]
 notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "gera-son-of-ehud"
+name = { en = "Gera", it = "Ghera" }
+sex = "male"
+refs = ["1 Chr 8:7"]
+importance = "minor"
+sources = ["1 Chr 8:6", "1 Chr 8:7"]
+notes = "1 Chr 8:6-7: among the sons of Ehud, heads of the paternal houses of Geba, Naaman, Ahijah and Gera; \"he was the one who took them into exile and he became father to Uzza and Ahihud\". The Ehud of 8:6 is not shown to be any Ehud in the data (ehud-son-of-bilhan, 1 Chr 7:10, is not said to be him), so no parent link is made. Not the Gera son of Bela of 8:3 and 8:5 (entry gera-son-of-bela); split from gera-son-of-bela-exiler."
 
 [[people]]
 id = "huram"
@@ -272,58 +280,30 @@ notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from 
 id = "ahihud-son-of-gera"
 name = { en = "Ahihud", it = "Aiud" }
 sex = "male"
-parents = ["gera-son-of-bela-exiler"]
+parents = ["gera-son-of-ehud"]
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:7"]
 notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1670 BCE", "1480 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:7"]
-notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahijah-son-of-ehud"
 name = { en = "Ahijah", it = "Ahia" }
 sex = "male"
-parents = ["ehud-son-of-bilhan"]
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:7"]
-notes = "1 Chr 8:6-7: \"these are the sons of Ehud ... Naaman, Ahijah and Gera\". Placed under Ehud as the verses read; the checklist had read him as a son of Bela with a question mark."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1640 BCE", "1385 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:7"]
-notes = "Estimated: 4 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 8:6-7: \"these were the sons of Ehud ... Naaman, Ahijah, and Gera\", heads of the paternal houses of Geba. The Ehud of 8:6 is not shown to be Ehud son of Bilhan (1 Chr 7:10, entry ehud-son-of-bilhan), so no parent link is made; the checklist had read him as a son of Bela with a question mark."
 
 [[people]]
 id = "uzza-son-of-gera"
 name = { en = "Uzza", it = "Uzza" }
 sex = "male"
-parents = ["gera-son-of-bela-exiler"]
+parents = ["gera-son-of-ehud"]
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:7"]
 notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1670 BCE", "1480 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:7"]
-notes = "Estimated: 3 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "baara"

@@ -439,7 +439,7 @@ when = { between = ["1335 BCE", "1200 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Sam 1:1"]
+sources = ["1 Sam 1:1", "1 Chr 6:34"]
 notes = "Estimated: 2 generations above jeroham-father-of-elkanah (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]

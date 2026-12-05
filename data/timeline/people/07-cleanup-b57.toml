@@ -1,0 +1,142 @@
+# Batch 57 (cleanup): the last gap people and family links. Names and links are read from the verse text on disk; nothing here
+# gives a date of its own except Ishmael (2 Chr 23:1), who acts in a dated scene. The time of the others is estimated by
+# scripts/timeline/estimate_genealogy.py. Report: docs/timeline/research-log/people-b57.md
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "ishmael-son-of-jehohanan"
+name = { en = "Ishmael (son of Jehohanan)", it = "Ismaele (figlio di Ieoanan)" }
+sex = "male"
+parents = ["jehohanan-father-of-ishmael"]
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "2 Chr 23:1: one of the chiefs of hundreds with whom Jehoiada made a pact in the seventh year. The verse names his father Jehohanan. Not Ishmael the son of Nethaniah (Jer 41) nor the son of Abraham."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4), the same window as the other chiefs of hundreds named in the verse (entry azariah-son-of-jeroham). Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "mahath-son-of-amasai-hezekiah"
+name = { en = "Mahath (son of Amasai, Kohathite Levite)", it = "Maat (figlio di Amasai, cheatita)" }
+sex = "male"
+parents = ["amasai-father-of-mahath-hezekiah"]
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+sources = ["2 Chr 29:12"]
+notes = "2 Chr 29:12: of the Kohathites, Mahath the son of Amasai, one of the Levites who rose to work when Hezekiah called them together. Not shown to be the Mahath son of Amasai of 1 Chr 6:35 (entry mahath-son-of-amasai), a name in a genealogy of the same family; the two are not merged. Not Mahath the commissioner of 2 Chr 31:13."
+
+[[people]]
+id = "amasai-father-of-mahath-hezekiah"
+name = { en = "Amasai (father of Mahath)", it = "Amasai" }
+sex = "male"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+sources = ["2 Chr 29:12"]
+notes = "2 Chr 29:12: father of Mahath, a Kohathite Levite in the time of Hezekiah. Not shown to be the Amasai of 1 Chr 6:35 (entry amasai-son-of-elkanah)."
+
+[[people]]
+id = "joah-son-of-zimmah-hezekiah"
+name = { en = "Joah (son of Zimmah, Gershonite Levite)", it = "Ioa (figlio di Zimma, ghersonita)" }
+sex = "male"
+parents = ["zimmah-father-of-joah-hezekiah"]
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+sources = ["2 Chr 29:12"]
+notes = "2 Chr 29:12: of the Gershonites, Joah the son of Zimmah and Eden the son of Joah, Levites who rose to work in Hezekiah’s time. Not shown to be the Joah son of Zimmah of 1 Chr 6:21 (entry joah-gershonite-levite), a Gershonite named in a genealogy; the two are not merged."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["795 BCE", "755 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 29:12"]
+notes = "Estimated: 1 generation above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zimmah-father-of-joah-hezekiah"
+name = { en = "Zimmah (father of Joah)", it = "Zimma" }
+sex = "male"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+sources = ["2 Chr 29:12"]
+notes = "2 Chr 29:12: father of Joah, a Gershonite Levite in the time of Hezekiah. Not shown to be the Zimmah of 1 Chr 6:20 (entry zimmah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["845 BCE", "765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 29:12"]
+notes = "Estimated: 2 generations above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zabad-son-of-shimeath"
+name = { en = "Zabad (son of Shimeath)", it = "Zabad (figlio di Simeat)" }
+sex = "male"
+parents = ["shimeath"]
+refs = ["2 Chr 24:26"]
+importance = "minor"
+sources = ["2 Chr 24:26"]
+notes = "2 Chr 24:26: a conspirator against Jehoash, son of Shimeath the Ammonitess. 2 Ki 12:21 names Jozacar as the son of Shimeath in the same plot (entry jozacar); the two books may name one man, but no verse says so and they are not merged. Not Zabad son of Ahlai (1 Chr 11:41)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["900 BCE", "815 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 24:26"]
+notes = "Estimated: 1 generation up to shimeath and 1 generation down to jozacar (a sibling) (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jehozabad-son-of-shimrith"
+name = { en = "Jehozabad (son of Shimrith)", it = "Iozabad (figlio di Simrit)" }
+sex = "male"
+parents = ["shimrith"]
+refs = ["2 Chr 24:26"]
+importance = "minor"
+sources = ["2 Chr 24:26"]
+notes = "2 Chr 24:26: a conspirator against Jehoash, son of Shimrith the Moabitess. 2 Ki 12:21 names Jehozabad the son of Shomer in the same plot (entry jehozabad-son-of-shomer); the parent’s name differs, no verse says it is one man, and they are not merged."
+
+[[people]]
+id = "eliphal-son-of-ur"
+name = { en = "Eliphal (son of Ur)", it = "Elifal (figlio di Ur)" }
+sex = "male"
+parents = ["ur-father-of-eliphal"]
+region = "judah"
+refs = ["1 Chr 11:35"]
+importance = "minor"
+tags = ["military"]
+sources = ["1 Chr 11:35"]
+notes = "1 Chr 11:35: Eliphal the son of Ur, named among the mighty warriors of David’s military forces (11:26)."
+
+[[people]]
+id = "naarai-son-of-ezbai"
+name = { en = "Naarai (son of Ezbai)", it = "Naarai (figlio di Ezbai)" }
+sex = "male"
+parents = ["ezbai"]
+region = "judah"
+refs = ["1 Chr 11:37"]
+importance = "minor"
+tags = ["military"]
+sources = ["1 Chr 11:37"]
+notes = "1 Chr 11:37: Naarai the son of Ezbai, named among the mighty warriors of David’s military forces (11:26)."

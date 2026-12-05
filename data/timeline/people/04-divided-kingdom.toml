@@ -1229,6 +1229,7 @@ notes = "Estimated: 1 generation above josiah (reference year 659 BCE, from its 
 id = "hamutal"
 name = { en = "Hamutal", it = "Amutal" }
 sex = "female"
+parents = ["jeremiah-of-libnah"]
 born = { year = "before 651 BCE", confidence = "low", notes = "Mother of Jehoahaz (23 in 628 BCE, 2 Ki 23:31): born c. 651; also mother of Zedekiah (2 Ki 24:18). Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 23:31", "2 Ki 24:18"]
@@ -1249,6 +1250,7 @@ notes = "Estimated: 1 generation above jehoahaz-son-of-josiah (reference year 62
 id = "zebidah"
 name = { en = "Zebidah", it = "Zebida" }
 sex = "female"
+parents = ["pedaiah-father-of-zebidah"]
 born = { year = "before 653 BCE", confidence = "low", notes = "Jehoiakim was 25 in 628 BCE (2 Ki 23:36): born c. 653. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 23:36"]
@@ -1269,6 +1271,7 @@ notes = "Estimated: 1 generation above jehoiakim (reference year 628 BCE, from i
 id = "nehushta"
 name = { en = "Nehushta", it = "Neusta" }
 sex = "female"
+parents = ["elnathan-father-of-nehushta"]
 born = { year = "before 636 BCE", confidence = "low", notes = "Jehoiachin was 18 in 618 BCE (2 Ki 24:8): born c. 636. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 24:8"]

@@ -148,6 +148,7 @@ notes = "Window from the kings whose histories he wrote: Rehoboam (from 997) and
 id = "azariah-son-of-oded"
 name = { en = "Azariah (son of Oded)", it = "Azaria (figlio di Oded)" }
 sex = "male"
+parents = ["oded-father-prophet-azariah"]
 roles = ["prophet"]
 region = "judah"
 refs = ["2 Chr 15:1-8"]
@@ -550,6 +551,7 @@ notes = "Derived: appointed after Jerusalem fell (607) and killed in the seventh
 id = "ishmael-son-of-nethaniah"
 name = { en = "Ishmael (son of Nethaniah)", it = "Ismaele (figlio di Netania)" }
 sex = "male"
+parents = ["nethaniah-father-of-ishmael"]
 region = "judah"
 refs = ["Jer 40:13-16", "Jer 41:1-18"]
 tags = ["assassin"]
@@ -571,6 +573,7 @@ notes = "Derived as for Gedaliah: the seventh month after the fall of Jerusalem.
 id = "johanan-son-of-kareah"
 name = { en = "Johanan (son of Kareah)", it = "Ioanan (figlio di Carea)" }
 sex = "male"
+parents = ["kareah"]
 region = "judah"
 refs = ["Jer 40:13-16", "Jer 42-43"]
 tags = ["army-chief"]

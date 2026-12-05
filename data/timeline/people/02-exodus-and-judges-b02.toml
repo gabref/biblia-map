@@ -392,6 +392,15 @@ confidence = "high"
 sources = ["Num 13:6"]
 notes = "Named only as the father of the spy Caleb (caleb-son-of-jephunneh) (Num 13:6)."
 
+[[people.periods]]
+region = "sinai"
+when = { between = ["1645 BCE", "1580 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 13:6"]
+notes = "Estimated: 1 generation above caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "igal-son-of-joseph"
 name = { en = "Igal", it = "Igal" }
@@ -902,6 +911,15 @@ confidence = "high"
 sources = ["Num 22:2", "Num 22:4"]
 notes = "Father of Balak, king of Moab (Num 22:2,4). Named only as his father."
 
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1570 BCE", "1505 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 22:2"]
+notes = "Estimated: 1 generation above balak (reference year 1473 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "beor-father-of-balaam"
 name = { en = "Beor", it = "Beor" }
@@ -913,6 +931,15 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 22:5", "Deut 23:4", "Josh 13:22"]
 notes = "Father of Balaam of Pethor (Num 22:5; Deut 23:4)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1570 BCE", "1505 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 22:5", "Deut 23:4"]
+notes = "Estimated: 1 generation above balaam (reference year 1473 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "salu"

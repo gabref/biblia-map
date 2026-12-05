@@ -493,8 +493,10 @@ notes = "Derived: it-2 “Sennacherib” (opened) puts his death some 20 years a
 id = "achbor-son-of-micaiah"
 name = { en = "Achbor (son of Micaiah)", it = "Acbor (figlio di Micaia)" }
 sex = "male"
+parents = ["micah-father-of-abdon"]
+aliases = ["Abdon son of Micah"]
 region = "judah"
-refs = ["2 Ki 22:12", "2 Ki 22:14"]
+refs = ["2 Ki 22:12", "2 Ki 22:14", "2 Chr 34:20"]
 importance = "minor"
 tags = ["officer"]
 confidence = "high"
@@ -535,6 +537,7 @@ notes = "Derived: the book of the Law was found in the 18th year of Josiah (2 Ki
 id = "shallum-husband-of-huldah"
 name = { en = "Shallum (husband of Huldah)", it = "Sallum (marito di Ulda)" }
 sex = "male"
+parents = ["tikvah-father-of-shallum"]
 spouses = ["huldah"]
 region = "judah"
 refs = ["2 Ki 22:14"]

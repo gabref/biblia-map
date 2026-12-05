@@ -1212,6 +1212,15 @@ refs = ["Gen 38:29", "Gen 46:12"]
 importance = "minor"
 notes = "Twin of Zerah (Gen 38:29-30). His sons Hezron and Hamul are listed among those who went to Egypt in 1728 BCE (Gen 46:12), so he was born before that; no year is given."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1774 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 38:29", "Gen 46:12"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1774 BCE: judah-son-of-jacob, a parent, is dated by its birth (1774 BCE–1767 BCE); not after 1728 BCE: its own stated birth (before 1728 BCE); the generation lengths measured in the data cannot fit them when counting from judah-son-of-jacob (1 generation up), hezron-son-of-perez (1 generation down) (not after 1758 BCE: hamul, 1 generation down, has a stated birth (before 1728 BCE); this leaves no room for the window counted from relatives (1740 BCE–1678 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "ephron"
 name = { en = "Ephron", it = "Efron" }

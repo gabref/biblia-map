@@ -267,6 +267,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "jokshan"
 name = { en = "Jokshan", it = "Iocsan" }
@@ -276,6 +285,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "medan"
@@ -287,6 +305,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "midian-son-of-abraham"
 name = { en = "Midian", it = "Madian" }
@@ -296,6 +323,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishbak"
@@ -307,6 +343,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "shuah"
 name = { en = "Shuah", it = "Suah" }
@@ -316,6 +361,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sheba-son-of-jokshan"

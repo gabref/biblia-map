@@ -1,0 +1,141 @@
+# Batch 52: people named only as relations, 1 Chr 8:29 to 8:40 and its repeat in 1 Chr 9:35 to 9:44 (Jeiel the father of Gibeon
+# and his sons; Saul's house through Jonathan, Merib-baal and Micah down to Azel; Eshek's sons). The two lists are one family,
+# so each person carries both references and the spelling differences (Zecher/Zechariah, Jehoaddah/Jarah, Raphah/Rephaiah,
+# Shimeah/Shimeam, Tarea/Tahrea) are noted. Family links are exactly those the verses state. Saul, Jonathan, Merib-baal (as
+# Mephibosheth), Micah (as Mica), Malchi-shua and Eshbaal (as Ish-bosheth) already exist and are only used as parents.
+# Nobody here acts in a dated scene, so nobody gets a born, died or period of their own: the time is estimated from dated
+# relatives by scripts/timeline/estimate_genealogy.py. No tribe groups exist in data/timeline/groups, so no `groups` are given.
+# Not covered: 1 Chr 9:1-34 (the returned inhabitants of Jerusalem, parallel to Neh 11) and 8:1-28.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "jeiel-father-of-gibeon"
+name = { en = "Jeiel (father of Gibeon)", it = "Ieiel" }
+sex = "male"
+refs = ["1 Chr 8:29", "1 Chr 9:35"]
+importance = "minor"
+sources = ["1 Chr 8:29", "1 Chr 9:35"]
+notes = "1 Chr 8:29 and 9:35: the father of Gibeon, a Benjamite who lived in Gibeon; the verses give no father for him. His wife was Maacah."
+
+[[people]]
+id = "maacah-wife-of-jeiel"
+name = { en = "Maacah (wife of Jeiel)", it = "Maaca" }
+sex = "female"
+refs = ["1 Chr 8:29", "1 Chr 9:35"]
+importance = "minor"
+sources = ["1 Chr 8:29", "1 Chr 9:35"]
+notes = "1 Chr 8:29 and 9:35: the wife of Jeiel, the father of Gibeon."
+
+[[people]]
+id = "abdon-son-of-jeiel"
+name = { en = "Abdon (son of Jeiel)", it = "Abdon" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:30", "1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 8:30", "1 Chr 9:36"]
+notes = "1 Chr 8:30 and 9:36: the firstborn of Jeiel. The verses do not say whether Maacah was his mother, so only Jeiel is given as parent."
+
+[[people]]
+id = "zur-son-of-jeiel"
+name = { en = "Zur (son of Jeiel)", it = "Zur" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:30", "1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 8:30", "1 Chr 9:36"]
+notes = "1 Chr 8:30 and 9:36: a son of Jeiel, listed after Abdon the firstborn."
+
+[[people]]
+id = "kish-son-of-jeiel"
+name = { en = "Kish (son of Jeiel)", it = "Chis" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:30", "1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 8:30", "1 Chr 9:36"]
+notes = "1 Chr 8:30 and 9:36: a son of Jeiel. Not the same man as Kish the father of Saul (1 Chr 8:33), whose father the verses call Ner."
+
+[[people]]
+id = "baal-son-of-jeiel"
+name = { en = "Baal (son of Jeiel)", it = "Baal" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:30", "1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 8:30", "1 Chr 9:36"]
+notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
+
+[[people]]
+id = "ner-son-of-jeiel"
+name = { en = "Ner (son of Jeiel)", it = "Ner" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 9:36"]
+notes = "1 Chr 9:36: a son of Jeiel. The list of 1 Chr 8:30 does not name him; whether he is the Ner who became father to Kish (1 Chr 9:39) the verses do not say, so he is kept apart from that Ner."
+
+[[people]]
+id = "nadab-son-of-jeiel"
+name = { en = "Nadab (son of Jeiel)", it = "Nadab" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:30", "1 Chr 9:36"]
+importance = "minor"
+sources = ["1 Chr 8:30", "1 Chr 9:36"]
+notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
+
+[[people]]
+id = "gedor-son-of-jeiel"
+name = { en = "Gedor (son of Jeiel)", it = "Ghedor" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:31", "1 Chr 9:37"]
+importance = "minor"
+sources = ["1 Chr 8:31", "1 Chr 9:37"]
+notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
+
+[[people]]
+id = "ahio-son-of-jeiel"
+name = { en = "Ahio (son of Jeiel)", it = "Ahio" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:31", "1 Chr 9:37"]
+importance = "minor"
+sources = ["1 Chr 8:31", "1 Chr 9:37"]
+notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
+
+[[people]]
+id = "zecher-son-of-jeiel"
+name = { en = "Zecher (Zechariah, son of Jeiel)", it = "Zecher" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:31", "1 Chr 9:37"]
+importance = "minor"
+sources = ["1 Chr 8:31", "1 Chr 9:37"]
+notes = "1 Chr 8:31 calls him Zecher and 1 Chr 9:37 Zechariah (Italian Zaccaria); the two lists put him in the same place among Jeiel's sons, so he is taken as one man with two spellings."
+
+[[people]]
+id = "mikloth-son-of-jeiel"
+name = { en = "Mikloth (son of Jeiel)", it = "Miclot" }
+sex = "male"
+parents = ["jeiel-father-of-gibeon"]
+refs = ["1 Chr 8:32", "1 Chr 9:37"]
+importance = "minor"
+sources = ["1 Chr 8:32", "1 Chr 9:37"]
+notes = "1 Chr 9:37 lists him last among Jeiel's sons; 1 Chr 8:32 names him as father of Shimeah. Not the Mikloth of 1 Chr 27:4."
+
+[[people]]
+id = "shimeah-son-of-mikloth"
+name = { en = "Shimeah (Shimeam, son of Mikloth)", it = "Simea" }
+sex = "male"
+parents = ["mikloth-son-of-jeiel"]
+refs = ["1 Chr 8:32", "1 Chr 9:38"]
+importance = "minor"
+sources = ["1 Chr 8:32", "1 Chr 9:38"]
+notes = "1 Chr 8:32 calls him Shimeah and 1 Chr 9:38 Shimeam (Italian Simeam); Mikloth became his father. 1 Chr 8:32 adds that they all lived near their brothers in Jerusalem."
+

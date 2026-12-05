@@ -16,7 +16,7 @@
 
 - Branch `feat/research-submissions` (task worktrees branch from it). One commit per task. Never push.
 - Rust: edition 2024, toolchain 1.100.0, `rustfmt.toml` (3-space indent). Every new crate is pinned exactly (`=x.y.z`) in the root `[workspace.dependencies]` and used as `name.workspace = true`.
-- Every cargo command run on the host uses `--offline`, except the single build in Task 9 Step 3 that fetches `rpassword`. If an `--offline` resolution of a crate listed "cached" below fails, stop and report `BLOCKED`; do not go online. Never run `cargo update`.
+- Every cargo command run on the host uses `--offline` (no crate needs a download; `rpassword` was dropped by the PM: the admin password is read from stdin). If an `--offline` resolution of a crate listed "cached" below fails, stop and report `BLOCKED`; do not go online. Never run `cargo update`.
 - New Rust dependencies (versions checked against `~/.cargo/registry/cache` and `Cargo.lock` on 2026-12-05):
 
   | Crate | Pin | Status | Why |
@@ -32,7 +32,6 @@
   | `unicode-normalization` | `=0.1.25` | cached | NFC of every text field |
   | `tracing` | `=0.1.44` | in `Cargo.lock` | logs |
   | `tracing-subscriber` | `=0.3.23`, `default-features = false`, features `fmt`, `env-filter`, `std` | cached | `RUST_LOG` |
-  | `rpassword` | `=7.4.0` (confirm the latest 7.x on crates.io when fetching; pin what is fetched) | **needs download** | read the admin password from the terminal without echo |
 
   Already in the workspace and reused: `rusqlite`, `reqwest`, `serde`, `serde_json`, `sha2`, `chrono`, `clap`, `thiserror`, `anyhow`, `tempfile` (dev). Not used: `governor`, `tower_governor`, `axum-client-ip`, `altcha-lib-rs`, `resend-rs` (not cached or not needed: the limits are plain counts per window, the client IP is the rightmost `X-Forwarded-For` value, the proof of work is 40 lines). No new npm dependency.
 - Secrets: the service reads configuration only from process environment variables. No task reads, prints, sources, copies or commits any `.env` or `*.env` file. `Config`'s `Debug` and every error name the variable, never its value. Tests never call `api.resend.com`; they use `FakeMailer` or a local listener.
@@ -772,7 +771,7 @@ async fn privacy_contact_comes_from_the_environment() // {"controller":"Test Con
 ### Task 9: Admin account, login, sessions, password reset
 
 **Files:**
-- Modify: root `Cargo.toml` (pins `argon2`, `rpassword`), `src/main.rs` (`admin create`)
+- Modify: root `Cargo.toml` (pins `argon2`), `src/main.rs` (`admin create`)
 - Create: `src/admin/mod.rs`, `src/admin/auth.rs`, `src/admin/html.rs`, `src/admin/admin.css`
 - Modify: `tests/common/mod.rs` (helpers `post_form_with_origin`, `login() -> (cookie, csrf)`, `admin_get(uri)`)
 - Test: `tests/admin_auth.rs`, unit tests in `html.rs`
@@ -780,7 +779,7 @@ async fn privacy_contact_comes_from_the_environment() // {"controller":"Test Con
 **Interfaces:**
 - Consumes: `crypto`, `RateLimiter` (`LOGIN_FAILURES`, `FORGOT`), `outbox::send_now`, `templates::password_reset`.
 - Produces:
-  - `pub fn create_admin(conn: &Connection, email: &str, password: &str) -> Result<(), AdminError>` (argon2id default params; password ≥ 12 chars; replaces the single row); CLI `bibliamap-submissions admin create [--email <addr>] [--password-stdin]` (email defaults to `ADMIN_EMAIL`; password from `rpassword::prompt_password` twice, or one line of stdin with `--password-stdin`); needs only `DATABASE_PATH` (and `ADMIN_EMAIL` when `--email` is absent).
+  - `pub fn create_admin(conn: &Connection, email: &str, password: &str) -> Result<(), AdminError>` (argon2id default params; password ≥ 12 chars; replaces the single row); CLI `bibliamap-submissions admin create [--email <addr>]` (email defaults to `ADMIN_EMAIL`; password = one line of stdin, trailing newline stripped; the deploy docs show `read -rs PW && printf '%s\n' "$PW" | bibliamap-submissions admin create` so it is never echoed or put in shell history); needs only `DATABASE_PATH` (and `ADMIN_EMAIL` when `--email` is absent).
   - `pub struct AdminSession { pub id_hash: String, pub csrf: String }` extractor: reads cookie `__Host-bm_admin`, looks up `hmac_hex(SESSION_SECRET, id)`, rejects when `now - last_seen_at > 43_200` or `now - created_at > 604_800`, updates `last_seen_at`; `csrf = hmac_hex(SESSION_SECRET, "csrf:" + id)`. Without a valid session a GET gets the login redirect (or the hop below), a POST gets 403.
   - `pub fn check_post(headers: &HeaderMap, cfg: &Config, form_csrf: Option<&str>, session: Option<&AdminSession>) -> Result<(), StatusCode>`: `Origin` must equal the origin of `PUBLIC_BASE_URL` (missing → 403); with a session, `ct_eq(csrf, form_csrf)`.
   - `html::escape(s: &str) -> String` (`& < > " '`); `html::page(title: &str, body: &str) -> Response` (doctype, `lang="en"`, `<link rel="stylesheet" href="/api/admin/admin.css">`, header `Content-Security-Policy: default-src 'none'; form-action 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'`); `GET /api/admin/admin.css` (`include_str!`).
@@ -845,11 +844,11 @@ async fn a_cross_site_open_gets_one_same_site_hop() {
 async fn next_never_leaves_the_admin_area() // next "https://evil.example/" or "//evil.example" -> 303 to "/api/admin/"
 
 #[test]
-fn admin_create_reads_the_password_from_stdin() // run the binary: `admin create --email admin@example.test --password-stdin` with DATABASE_PATH in a tempdir, stdin "correct horse battery\n" -> exit 0; admin row exists; "short\n" -> exit 1, stderr mentions "at least 12 characters"
+fn admin_create_reads_the_password_from_stdin() // run the binary: `admin create --email admin@example.test` with DATABASE_PATH in a tempdir, stdin "correct horse battery\n" -> exit 0; admin row exists; "short\n" -> exit 1, stderr mentions "at least 12 characters"
 ```
 
 - [ ] **Step 2: Run them and see them fail** — `cargo test -p bibliamap-submissions --offline --test admin_auth` → FAIL.
-- [ ] **Step 3: Add the dependencies and implement.** Add the `argon2` and `rpassword` pins; run `cargo build -p bibliamap-submissions` **once without `--offline`** (this fetches `rpassword` only; pin the version actually fetched), then return to `--offline`. Implement `admin/auth.rs`, `admin/html.rs`, `admin.css`, the CLI.
+- [ ] **Step 3: Add the dependencies and implement.** Add the `argon2` pin; build with `--offline`. Implement `admin/auth.rs`, `admin/html.rs`, `admin.css`, the CLI.
 - [ ] **Step 4: Run the checks** — PASS; fmt, clippy exit 0.
 - [ ] **Step 5: Commit** — `git commit -m "feat(submissions): admin account, login, sessions and password reset"`.
 

@@ -58,10 +58,11 @@ sex = "male"
 roles = ["priest"]
 region = "canaan"
 refs = ["1 Sam 14:3", "1 Sam 14:18"]
+relations = [{ person = "ichabod", kind = "sibling" }]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Sam 14:3"]
-notes = "1 Sam 14:3: Ahijah, son of Ahitub (a descendant of Eli through Phinehas), was carrying the ephod when Saul fought the Philistines. Whether he is the same man as Ahimelech the priest (1 Sam 21:1; 22:9) is not settled by the verses, so no identification is made here. Ahitub is not in the data."
+notes = "1 Sam 14:3: Ahijah, son of Ahitub (a descendant of Eli through Phinehas), was carrying the ephod when Saul fought the Philistines. Whether he is the same man as Ahimelech the priest (1 Sam 21:1; 22:9) is not settled by the verses, so no identification is made here. Ahitub is not in the data. 1 Sam 14:3 calls him the brother of Ichabod."
 
 [[people.periods]]
 region = "canaan"
@@ -260,12 +261,12 @@ notes = "Philistine champion from Gath, six cubits and a span tall, killed by Da
 
 [[people.periods]]
 region = "philistia"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1078 BCE" }
 role = "lived"
 label = { en = "Philistine champion killed by David", it = "Campione filisteo ucciso da Davide" }
 confidence = "low"
 sources = ["1 Sam 17:4", "1 Sam 17:50", { cite = "it-1 “Goliath”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001739" }]
-notes = "Window: Saul’s reign and David’s youth (David’s derived birth 1107 BCE to the end of Saul’s reign 1078 BCE, entries david and saul); David is still a young man (1 Sam 17:33, 55-58). Neither the verses nor it-1 “Goliath” give a year."
+notes = "Window: up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for the champion (David is still a young man at the fight, 1 Sam 17:33, 55-58). Neither the verses nor it-1 “Goliath” give a year."
 
 [[people]]
 id = "adriel"
@@ -304,12 +305,12 @@ notes = "Priest at Nob who gave David bread and Goliath’s sword (1 Sam 21:1-9)
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1078 BCE" }
 role = "served"
 label = { en = "Priest at Nob; killed on Saul’s order", it = "Sacerdote a Nob; ucciso per ordine di Saul" }
 confidence = "low"
 sources = ["1 Sam 21:1", "1 Sam 22:18"]
-notes = "Window: David’s years before he became king, from his derived birth (1107 BCE) to the end of Saul’s reign (1078 BCE) (entries david and saul); the verses place this person in Saul’s lifetime and in David’s flight or youth. He is killed in Saul’s reign (1 Sam 22:18), after David’s flight began."
+notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. He is killed in Saul’s reign (1 Sam 22:18), after David’s flight began."
 
 [[people]]
 id = "doeg"
@@ -324,12 +325,12 @@ notes = "Doeg the Edomite, chief of Saul’s shepherds; he told Saul about David
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1078 BCE" }
 role = "served"
 label = { en = "Chief of Saul’s shepherds; killer of the priests", it = "Capo dei pastori di Saul; uccisore dei sacerdoti" }
 confidence = "low"
 sources = ["1 Sam 21:7", "1 Sam 22:18"]
-notes = "Window: David’s years before he became king, from his derived birth (1107 BCE) to the end of Saul’s reign (1078 BCE) (entries david and saul); the verses place this person in Saul’s lifetime and in David’s flight or youth. The events at Nob fall in David’s flight from Saul."
+notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. The events at Nob fall in David’s flight from Saul."
 
 [[people]]
 id = "achish-son-of-maoch"
@@ -345,12 +346,12 @@ notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1
 
 [[people.periods]]
 region = "philistia"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1078 BCE" }
 role = "reigned"
 label = { en = "King of Gath; David takes refuge with him", it = "Re di Gat; Davide si rifugia da lui" }
 confidence = "low"
 sources = ["1 Sam 21:10", "1 Sam 27:2"]
-notes = "Window: David’s years before he became king, from his derived birth (1107 BCE) to the end of Saul’s reign (1078 BCE) (entries david and saul); the verses place this person in Saul’s lifetime and in David’s flight or youth. David is with him while Saul still lives (1 Sam 27:1-4)."
+notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. David is with him while Saul still lives (1 Sam 27:1-4)."
 
 [[people]]
 id = "abiathar"
@@ -396,7 +397,7 @@ id = "nabal"
 name = { en = "Nabal", it = "Nabal" }
 sex = "male"
 spouses = ["abigail-wife-of-nabal"]
-died = { between = ["1107 BCE", "1078 BCE"], confidence = "low", sources = ["1 Sam 25:38"], notes = "Window of David’s flight (see period); 1 Sam 25:38 says Jehovah struck him and he died." }
+died = { year = "before 1078 BCE", confidence = "low", sources = ["1 Sam 25:38"], notes = "Window of David’s flight, open at the start (see period); 1 Sam 25:38 says Jehovah struck him and he died." }
 region = "judah"
 refs = ["1 Sam 25:2-38"]
 confidence = "medium"
@@ -405,12 +406,12 @@ notes = "A rich Calebite shepherd, husband of Abigail, who refused David’s men
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1107 BCE", "1078 BCE"] }
+when = { to = "1078 BCE" }
 role = "lived"
 label = { en = "Rich sheep-owner who insulted David", it = "Ricco allevatore che offese Davide" }
 confidence = "low"
 sources = ["1 Sam 25:3", "1 Sam 25:38"]
-notes = "Window: David’s years before he became king, from his derived birth (1107 BCE) to the end of Saul’s reign (1078 BCE) (entries david and saul); the verses place this person in Saul’s lifetime and in David’s flight or youth. The account (1 Sam 25) falls in David’s flight; he dies in it."
+notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. The account (1 Sam 25) falls in David’s flight; he dies in it."
 
 [[people]]
 id = "ahinoam-wife-of-david"

@@ -363,6 +363,15 @@ importance = "minor"
 sources = ["Matt 1:13"]
 notes = "Matt 1:13: “Zerubbabel became father to Abiud”. Luke 3:27 names Rhesa, not Abiud, as the next after Zerubbabel (see rhesa); the two verses are not reconciled here."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["530 BCE", "485 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13"]
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "eliakim-son-of-abiud"
 name = { en = "Eliakim (son of Abiud)", it = "Eliachim" }
@@ -372,6 +381,15 @@ refs = ["Matt 1:13"]
 importance = "minor"
 sources = ["Matt 1:13"]
 notes = "Matt 1:13: “Abiud became father to Eliakim”. Not the Eliakim of Luke 3:30 (batch 56) or of the kings' time."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["515 BCE", "435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13"]
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azor"
@@ -383,6 +401,15 @@ importance = "minor"
 sources = ["Matt 1:13", "Matt 1:14"]
 notes = "Matt 1:13: “Eliakim became father to Azor”; Matt 1:14: “Azor became father to Zadok”."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["505 BCE", "385 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13", "Matt 1:14"]
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "zadok-son-of-azor"
 name = { en = "Zadok (son of Azor)", it = "Zadoc" }
@@ -392,6 +419,15 @@ refs = ["Matt 1:14"]
 importance = "minor"
 sources = ["Matt 1:14"]
 notes = "Matt 1:14: “Azor became father to Zadok; Zadok became father to Achim”. Not the priest Zadok of David's time."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["495 BCE", "335 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14"]
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "achim"
@@ -403,6 +439,15 @@ importance = "minor"
 sources = ["Matt 1:14"]
 notes = "Matt 1:14: “Zadok became father to Achim; Achim became father to Eliud”."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["485 BCE", "285 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14"]
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "eliud"
 name = { en = "Eliud", it = "Eliud" }
@@ -412,6 +457,15 @@ refs = ["Matt 1:14", "Matt 1:15"]
 importance = "minor"
 sources = ["Matt 1:14", "Matt 1:15"]
 notes = "Matt 1:14: “Achim became father to Eliud”; Matt 1:15: “Eliud became father to Eleazar”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["475 BCE", "235 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14", "Matt 1:15"]
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eleazar-son-of-eliud"
@@ -452,6 +506,15 @@ refs = ["Matt 14:3"]
 importance = "minor"
 sources = ["Matt 14:3"]
 notes = "Matt 14:3: “Herodias, the wife of Philip his brother” (the brother of Herod, who had John arrested). The verse states the marriage. Whether this Philip is the district ruler of Luke 3:1 (philip-district-ruler-ituraea) the verse does not say, so they are two entries. Herodias already exists; her entry names Herod Antipas as spouse, and the first husband is added here."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["10 CE", "55 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 14:3"]
+notes = "Estimated: spouse of herodias (reference year 32 CE, from its first period), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "philip-district-ruler-ituraea"
@@ -500,6 +563,15 @@ importance = "minor"
 sources = ["Matt 27:56", "Mark 15:40"]
 notes = "Matt 27:56 and Mark 15:40: “Mary the mother of James and Joses”. Mary is the entry mary-mother-of-james-and-joses. Mark 6:3 names a Joseph (entry joseph-brother-of-jesus) among the brothers of Jesus; whether Joses is the same man the verses do not say."
 
+[[people.periods]]
+region = "galilee"
+when = { between = ["40 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "james-the-less"
 name = { en = "James the Less (son of Mary)", it = "Giacomo il minore" }
@@ -509,6 +581,15 @@ refs = ["Mark 15:40"]
 importance = "minor"
 sources = ["Mark 15:40"]
 notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["40 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "timaeus"
@@ -528,6 +609,15 @@ refs = ["Mark 15:21"]
 importance = "minor"
 sources = ["Mark 15:21"]
 notes = "Mark 15:21: “a certain Simon of Cyrene … the father of Alexander and Rufus”. Simon is the entry simon-of-cyrene and Rufus the entry rufus. Not the Alexander of Acts or the letters: no verse says so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["40 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 15:21"]
+notes = "Estimated: 1 generation below simon-of-cyrene (reference year 33 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "phanuel"
@@ -668,6 +758,15 @@ importance = "minor"
 sources = ["Luke 3:26"]
 notes = "Luke 3:26: “son of Mattathias, son of Semein”. A second Mattathias is named in Luke 3:25 (mattathias-son-of-amos); not merged."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["475 BCE", "235 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "semein"
 name = { en = "Semein", it = "Semein" }
@@ -677,6 +776,15 @@ refs = ["Luke 3:26"]
 importance = "minor"
 sources = ["Luke 3:26"]
 notes = "Luke 3:26: “son of Semein, son of Josech”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["485 BCE", "285 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "josech"
@@ -688,6 +796,15 @@ importance = "minor"
 sources = ["Luke 3:26"]
 notes = "Luke 3:26: “son of Josech, son of Joda”."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["495 BCE", "335 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "joda"
 name = { en = "Joda", it = "Ioda" }
@@ -697,6 +814,15 @@ refs = ["Luke 3:26"]
 importance = "minor"
 sources = ["Luke 3:26"]
 notes = "Luke 3:26-27: “son of Joda, son of Joanan”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["505 BCE", "385 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "joanan"
@@ -708,6 +834,15 @@ importance = "minor"
 sources = ["Luke 3:27"]
 notes = "Luke 3:27: “son of Joanan, son of Rhesa”. Not the Johanan of Jer 40-43."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["515 BCE", "435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:27"]
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "rhesa"
 name = { en = "Rhesa", it = "Resa" }
@@ -717,6 +852,15 @@ refs = ["Luke 3:27"]
 importance = "minor"
 sources = ["Luke 3:27"]
 notes = "Luke 3:27: “son of Rhesa, son of Zerubbabel”. Matt 1:13 names Abiud (entry abiud) as the son of Zerubbabel; the verses are not reconciled here."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["530 BCE", "485 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:27"]
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "neri"

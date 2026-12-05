@@ -1,0 +1,91 @@
+# Rough outlines of the lands of the world powers. Batch territories-01.
+# See docs/timeline/research-log/territories-01.md for the basis of every border stretch.
+# Points are [lon, lat], WGS 84; no published map was used or copied.
+
+[[territories]]
+id = "assyrian-empire-height"
+group = "assyrian-empire"
+when = { from = "671 BCE", to = "631 BCE", chronology = "secular" }
+importance = "major"
+points = [[32.61, 25.72], [30.84, 29.31], [29.90, 31.15], [32.31, 31.26], [34.46, 31.51], [35.00, 32.82], [35.51, 33.90], [35.78, 35.52], [34.90, 36.92], [38.32, 38.35], [48.51, 34.80], [48.26, 32.19], [46.11, 30.96], [39.87, 29.81], [32.55, 29.97]]
+confidence = "low"
+sources = [
+   { cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" },
+   { cite = "it-1 “Asenappar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000404" },
+   { cite = "it-1 “Esar-haddon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001416" },
+   { cite = "it-2 “Medes, Media”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002956" },
+   { cite = "Wikipedia, coordinates of the limit places (Faiyum, Lake Mariout, Port Said, Gaza City, Haifa, Beirut, Latakia, Tarsus, Malatya, Hamadan, Dumat al-Jandal, Suez)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Faiyum|Lake_Mariout|Port_Said|Gaza_City|Haifa|Beirut|Latakia|Tarsus,_Mersin|Malatya|Hamadan|Dumat_al-Jandal|Suez" },
+]
+notes = "Approximate outline: the empire at its widest, as it-1 “Assyria” lists it for the time of Ashurbanipal: Elam, part of Media, Cilicia in the west, Syria and Israel (but not Jerusalem), Egypt, Arabia and Babylonia. The span is secular (chronology = secular): the publications give no reign years for the Assyrian kings and no date for Egypt's conquest; the data already holds Esar-haddon's conquest of Egypt in 671 BCE and Ashurbanipal's reign to 631 BCE (events esar-haddon-conquers-egypt and the person of Asenappar, Livius). The JW chronology has the fall of Nineveh in 632 BCE (it-1 “Assyria”), one year before 631. Egypt was not held for the whole span; I did not find when it was lost. Stretches. (1) South: Thebes (places.toml 25.72, 32.61), sacked by Ashurbanipal (it-1 “Assyria”); Memphis lies on the way (Esar-haddon took it, it-1 “Esar-haddon”). (2) Egyptian sides: Faiyum (Wikipedia 29.31, 30.84) and Lake Mariout (31.15, 29.90) are my estimate of the west edge of the Delta and valley; Suez (29.97, 32.55) the east edge. (3) Coast: Port Said, Gaza (31.51, 34.46), Haifa, Beirut and Latakia (Wikipedia) follow the Mediterranean coast to Cilicia; the ring keeps to the coast there, so Jerusalem and the hills (which the article says were not taken) stay outside. (4) North-west: Tarsus (places.toml 36.92, 34.90) stands for Cilicia. (5) North: Malatya (Wikipedia 38.35, 38.32) is my estimate; the article names Ararat but not a point. (6) East: Hamadan, ancient Ecbatana (34.80, 48.51), for Media, with the Zagros between Media and Assyria (it-2 “Medes, Media”); Shushan/Susa (32.19, 48.26, places.toml), which Ashurbanipal destroyed (it-1 “Asenappar”), for Elam. (7) South-east and Arabia: Ur (30.96, 46.11, places.toml) for Babylonia, then Dumat al-Jandal (Wikipedia 29.81, 39.87) as my estimate of the Arabian edge; the articles name Arabia but give no place. Not supported: when each land was gained and lost, and any line in Arabia and the north."
+
+[[territories]]
+id = "babylonian-empire-after-607"
+group = "babylonian-empire"
+when = "607-539 BCE"
+importance = "major"
+points = [[38.02, 36.83], [43.15, 36.36], [45.40, 33.00], [47.81, 30.52], [46.11, 30.96], [34.95, 29.56], [33.80, 31.13], [34.46, 31.51], [35.00, 32.82], [35.51, 33.90], [35.78, 35.52]]
+confidence = "low"
+sources = [
+   "Jer 46:2", "Ezek 26:7", "Jer 27:3", "Dan 2:37-38", "Dan 5:30-31",
+   { cite = "it-1 “Babylon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000530" },
+   { cite = "Wikipedia, coordinates of the limit places (Carchemish, Basra, Eilat, Arish, Gaza City, Haifa, Beirut, Latakia)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Carchemish|Basra|Eilat|Arish|Gaza_City|Haifa|Beirut|Latakia" },
+]
+notes = "Approximate outline: the empire once Jerusalem had fallen. it-1 “Babylon” says it was centred on lower Mesopotamia and included Syria and Palestine down to the border of Egypt, and dates the fall of Jerusalem to 607 BCE and the fall of Babylon to 539 BCE; the span is 607-539. Secular history puts the fall of Jerusalem in 587 BCE (the data records that disagreement on its own events, not here), so the start would be 587; I did not add a secular alternative because I did not open a source for 587. Stretches. (1) North-west: Carchemish (Wikipedia 36.83, 38.02), where Nebuchadnezzar defeated Necho on the Euphrates (Jer 46:2). (2) West: the coast from Latakia through Beirut and Haifa to Gaza, with Tyre inside (Ezek 26:7 brings Nebuchadnezzar against it; Jer 27:3 lists Edom, Moab, Ammon, Tyre and Sidon beside Judah); the coast points are Wikipedia's, and the line north of Beirut is my estimate. (3) South-west: Arish (31.13, 33.80), the border of Egypt (it-1 “Babylon”; Wadi el-Arish as in it-1 “Egypt, Egyptian”). Whether Egypt itself was taken is unclear in the article, so Egypt is left out. (4) South: Eilat (29.56, 34.95) to cover Edom is my estimate; the desert edge between Eilat and Ur is a straight line, not supported. Basra (30.52, 47.81, Wikipedia) and Ur (places.toml 30.96, 46.11) for the lower land. (5) East and north-east: no opened page gives the east or north limit of the empire; Nineveh (places.toml 36.36, 43.15) is taken because the event fall-of-nineveh names Babylon among its conquerors, and a line from Nineveh south-east to the Basra side (about 45.40, 33.00, my estimate) follows the Tigris roughly. Elam and Media are not shown. Not supported: any eastern or northern limit, and Egypt."
+
+[[territories]]
+id = "medo-persian-empire-extent"
+group = "medo-persian-empire"
+when = "539-331 BCE"
+importance = "major"
+points = [[32.90, 24.09], [25.52, 29.21], [21.86, 32.82], [27.13, 38.42], [22.52, 40.75], [28.95, 41.01], [39.72, 41.01], [72.79, 33.75], [71.47, 30.20], [68.85, 27.71], [56.29, 27.20], [50.85, 28.93], [47.98, 29.37], [34.95, 29.56]]
+confidence = "low"
+sources = [
+   "Esth 1:1", "Dan 8:4", "Dan 5:28",
+   { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" },
+   { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" },
+   { cite = "Wikipedia, coordinates of the limit places (Aswan, Siwa Oasis, Cyrene, Izmir, Pella, Istanbul, Trabzon, Taxila, Multan, Sukkur, Bandar Abbas, Bushehr, Kuwait City, Eilat)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Aswan|Siwa_Oasis|Cyrene,_Libya|%C4%B0zmir|Pella|Istanbul|Trabzon|Taxila|Multan|Sukkur|Bandar_Abbas|Bushehr|Kuwait_City|Eilat" },
+]
+notes = "Approximate outline: the extent under the kings after Cyrus, from Esth 1:1 (127 provinces from India to Ethiopia) and it-2 “Persia, Persians” (under Darius I as far east as India and as far west as Thrace and Macedonia; satrapies named include Egypt, Ethiopia, Libya, Lydia, Ionia, Cappadocia and Armenia). The span 539-331 BCE is that of the group (Babylon taken 539, the empire ends at the Persian defeats of 334-331, which the article places at Granicus, Issus and Gaugamela); the empire did not have this extent from 539, it grew. Stretches. (1) South: Aswan, ancient Syene (Wikipedia 24.09, 32.90), the southern limit of Egypt in Ezek 29:10 and it-1 “Egypt, Egyptian”; Ethiopia lay beyond it, and only its edge is inside the ring, which is why the verse's word Ethiopia is not fully covered. (2) West, Libya: Siwa Oasis (29.21, 25.52) and Cyrene (32.82, 21.86), my estimate for the satrapy of Libya, whose place the article does not give. (3) Aegean: Izmir (38.42, 27.13) for Ionia and Lydia, Pella (40.75, 22.52) for Macedonia and Istanbul (41.01, 28.95) for the Thrace side, the article's western limit; the line between Cyrene and Izmir crosses the sea. (4) North: Trabzon (41.01, 39.72) is my estimate for the northern edge in Asia Minor and Armenia. (5) East, India: Taxila (33.75, 72.79), Multan (30.20, 71.47) and Sukkur (27.71, 68.85), a line along the Indus valley, my reading of India in Esth 1:1; the article names India but no place. The straight run from Trabzon to Taxila is a simplification across Iran and Central Asia and is not supported. (6) South: the Persian Gulf coast at Bandar Abbas (27.20, 56.29), Bushehr (28.93, 50.85) and Kuwait City (29.37, 47.98), then Eilat (29.56, 34.95) as my estimate of the Arabian side. Not supported: any line in Central Asia and in Arabia, and the extent in each reign."
+
+[[territories]]
+id = "greek-empire-alexander"
+group = "greek-empire"
+when = "331-323 BCE"
+importance = "major"
+points = [[22.52, 40.75], [28.95, 41.01], [39.72, 41.01], [69.63, 40.28], [73.73, 32.94], [68.37, 25.38], [56.29, 27.20], [47.98, 29.37], [34.95, 29.56], [32.90, 24.09], [25.52, 29.21], [22.88, 37.91]]
+confidence = "low"
+sources = [
+   { cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" },
+   { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" },
+   "Dan 8:5-8", "Dan 11:3-4",
+   { cite = "Wikipedia, coordinates of the limit places (Pella, Istanbul, Trabzon, Khujand, Jhelum, Hyderabad Pakistan, Bandar Abbas, Kuwait City, Eilat, Aswan, Siwa Oasis; Corinth from places.toml)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Pella|Istanbul|Trabzon|Khujand|Jhelum|Hyderabad,_Pakistan|Bandar_Abbas|Kuwait_City|Eilat|Aswan|Siwa_Oasis" },
+]
+notes = "Approximate outline: Alexander's empire at his death in 323 BCE (it-1 “Alexander”). The span starts in 331 BCE, the year the group's Medo-Persian span ends (Gaugamela, Livius; the data derives 331), and ends with his death in 323 BCE; the whole extent was only reached by degrees, and the Indian edge is later than 331, and no page opened gives the year. Stretches. (1) North-east: Livius calls the Jaxartes the north-eastern frontier of the empire, and Khujand (Wikipedia 40.28, 69.63) is the town on that river; the identification as the corner point is mine. (2) East: Livius names the Punjab, the battle on the Hydaspes (Jhelum) and the Indus valley, and says the soldiers refused to go beyond two further rivers; Jhelum (Wikipedia 32.94, 73.73) is therefore the furthest named point, and Hyderabad, Sindh (25.38, 68.37) stands for the lower Indus valley. (3) South: the return to the Indian Ocean (Livius) and the Gulf side: Bandar Abbas (27.20, 56.29), Kuwait City (29.37, 47.98) as in the Medo-Persian ring; Eilat (29.56, 34.95) is my estimate for the Arabian side. (4) Egypt: Aswan (24.09, 32.90) as the old southern limit, and Siwa Oasis (29.21, 25.52), tied to Alexander's visit to Ammon by Livius, as the west; the page says Egypt was added in 331. (5) West: Corinth (37.91, 22.88) and Pella (40.75, 22.52) for Greece and Macedonia, his home base (Livius), and Istanbul (41.01, 28.95) and Trabzon (41.01, 39.72) as my estimate for the north in Thrace and Asia Minor; neither page gives the Danube or any limit there. Not supported: the northern and southern limits and the Arabian side. The Persian line from Trabzon to the east is a straight chord."
+
+[[territories]]
+id = "roman-empire-first-century"
+group = "roman-empire"
+when = { from = "27 BCE", to = "98 CE" }
+importance = "major"
+points = [[4.42, 52.20], [6.95, 50.94], [8.27, 50.00], [7.59, 47.56], [9.18, 47.67], [12.08, 49.02], [16.37, 48.21], [19.05, 47.49], [20.46, 44.82], [28.63, 44.17], [39.72, 41.01], [38.32, 38.35], [37.87, 37.06], [35.01, 29.53], [32.90, 24.09], [25.52, 29.21], [14.00, 31.00], [-0.58, 32.75], [-5.55, 34.07], [-5.80, 35.78], [-6.30, 36.53], [-9.15, 38.73], [-8.40, 43.37], [-4.49, 48.39], [1.61, 50.73]]
+confidence = "low"
+sources = [
+   "Luke 2:1", "Luke 3:1", "Acts 25:11",
+   { cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" },
+   { cite = "Wikipedia, coordinates of the limit places (Katwijk, Cologne, Mainz, Basel, Konstanz, Regensburg, Vienna, Budapest, Belgrade, Constanta, Trabzon, Malatya, Zeugma, Aqaba, Aswan, Siwa Oasis, Ain Sefra, Volubilis, Tangier, Cadiz, Lisbon, A Coruna, Brest, Boulogne-sur-Mer)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Katwijk|Cologne|Mainz|Basel|Konstanz|Regensburg|Vienna|Budapest|Belgrade|Constan%C8%9Ba|Trabzon|Malatya|Zeugma_(Commagene)|Aqaba|Aswan|Siwa_Oasis|A%C3%AFn_Sefra|Volubilis|Tangier|C%C3%A1diz|Lisbon|A_Coru%C3%B1a|Brest,_France|Boulogne-sur-Mer" },
+]
+notes = "Approximate outline: the empire between the proclamation of Augustus in 27 BCE (the group's start, it-2 “Rome”) and 98 CE, the year before Trajan, because it-2 “Rome” gives the empire's greatest limits for Trajan (98-117 CE) and does not describe the first century; the ring follows those limits where they hold for the first century too, and leaves out lands gained later. The limits the article gives: the Rhine and the North Sea in the north-west, the Danube in the north, the Euphrates in the east, the cataracts of the Nile and the great African desert in the south, the Atlantic in the west. Stretches. (1) Rhine: Katwijk at the river's mouth (Wikipedia 52.20, 4.42), Cologne, Mainz and Basel; (2) Danube: Konstanz, Regensburg, Vienna, Budapest, Belgrade, then the mouth at Constanta (44.17, 28.63; the delta lies north of it); the points between the Rhine and the Danube are my own choice of towns on or near the line. (3) Black Sea to the Euphrates: Trabzon (41.01, 39.72) is my estimate for Pontus; Malatya (38.35, 38.32) and Zeugma (37.06, 37.87) are on the Euphrates. (4) South-east: Aqaba (29.53, 35.01), my estimate; Syria and Judea lie inside and the desert line is not supported. (5) Nile: Aswan (24.09, 32.90), the first cataract. (6) Desert: Siwa Oasis, a point at 14.00, 31.00 and Ain Sefra (32.75, -0.58) are my estimate of an inland edge for the 'great African desert'; the article names no place. (7) Atlantic: Volubilis and Tangier, then Cadiz, Lisbon, A Coruna and Brest (Wikipedia), a line of coast cities in order. Britain, the Mediterranean islands' coasts and the Black Sea north of the Danube mouth are not drawn: the article does not mention Britain. Not supported: Britain, the Sahara line, and the exact extent in 27 BCE against 98 CE."
+
+[[territories]]
+id = "kingdom-of-egypt-extent"
+group = "kingdom-of-egypt"
+when = { to = "525 BCE" }
+importance = "major"
+points = [[33.80, 31.13], [32.31, 31.26], [29.90, 31.15], [30.84, 29.31], [32.90, 24.09], [33.81, 27.26], [32.55, 29.97]]
+confidence = "low"
+sources = [
+   "Ezek 29:10", "Jer 46:2",
+   { cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" },
+   { cite = "Wikipedia, coordinates of the limit places (Arish, Port Said, Lake Mariout, Faiyum, Aswan, Hurghada, Suez)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Arish|Port_Said|Lake_Mariout|Faiyum|Aswan|Hurghada|Suez" },
+]
+notes = "Approximate outline: the land of the pharaohs as it-1 “Egypt, Egyptian” gives its limits: the Mediterranean in the north, the first cataract at Aswan in the south, the Libyan desert on the west, the Red Sea desert on the east, and the torrent valley of Egypt (Wadi el-Arish) at the north-east edge. The span has no start; it ends in 525 BCE, when the article says Cambyses made Egypt subject to Persia (the group's note repeats it); the 332 BCE conquest by Alexander is the later end of Persian rule. The Nubian domination of the 8th century (25th dynasty) and the extent under Necho (the article gives none) are not drawn. Stretches. (1) North-east: Arish (Wikipedia 31.13, 33.80), the town at the Wadi el-Arish. (2) North: Port Said (31.26, 32.31) and Lake Mariout (31.15, 29.90) on the Delta coast, the second my estimate of the western end of the Delta. (3) West: Faiyum (29.31, 30.84), the one oasis the article names, then Aswan; the western desert line is a chord and not supported. (4) South: Aswan, ancient Syene (24.09, 32.90): Ezek 29:10 gives 'from Migdol to Syene to the boundary of Ethiopia'. (5) East: Hurghada (27.26, 33.81) on the Red Sea and Suez (29.97, 32.55), my estimate for the Red Sea desert edge and the Sinai isthmus; the article places mines in Sinai but no line. Not supported: the western limit, Sinai, any larger extent under particular pharaohs."

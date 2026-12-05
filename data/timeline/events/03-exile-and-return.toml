@@ -4,7 +4,7 @@
 # The research batch exile-01 added sources, people and secular alternatives to the seed
 # entries (ids and preferred dates unchanged) and the events from daniel-taken-to-babylon on.
 # The fall of Jerusalem, Jehoiachin's exile and the kings are in 02-kingdom.toml. The Persian
-# and Babylonian kings of these accounts are world rulers (people/world/) and are named in notes.
+# and Babylonian kings of these accounts are world rulers (people/world/) and are linked in `people`.
 # See docs/timeline/research-log/exile-01.md.
 
 [defaults]
@@ -23,7 +23,7 @@ id = "fall-of-babylon"
 title = { en = "Babylon falls to the Medes and Persians", it = "Babilonia cade per mano di medi e persiani" }
 when = "539 BCE"
 place = "babylon"
-people = ["cyrus", "daniel"]
+people = ["cyrus", "daniel", "belshazzar", "nabonidus", "darius-mede-king-over"]
 refs = ["Dan 5:28-31", "Isa 45:1"]
 tags = ["anchor"]
 
@@ -41,7 +41,7 @@ sources = [{ cite = "it-1 “Ezra, Book of”", url = "https://wol.jw.org/en/wol
 id = "temple-rebuilt"
 title = { en = "The second temple completed", it = "Completato il secondo tempio" }
 place = "jerusalem"
-people = ["haggai", "zechariah", "zerubbabel", "jeshua-son-of-jozadak"]
+people = ["haggai", "zechariah", "zerubbabel", "jeshua-son-of-jozadak", "darius-king-of-persia"]
 refs = ["Ezra 6:14-15"]
 sources = ["Ezra 6:15", { cite = "it-1 “Ezra, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001476" }]
 notes = "Finished by the third day of Adar in the sixth year of Darius I (Ezra 6:15); Insight on Ezra, Book of dates it to 515 BCE."
@@ -53,13 +53,13 @@ year = "515 BCE"
 year = "516 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Jerusalem”", url = "https://www.jewishencyclopedia.com/articles/8604-jerusalem" }]
-notes = "The Jewish Encyclopedia article on Jerusalem gives 516 BCE for the completion of the Second Temple."
+notes = "The Jewish Encyclopedia article on Jerusalem gives 516 BCE for the completion of the Second Temple. The reasoning behind the one-year difference (515 in the publications of Jehovah's Witnesses) is not stated on any page opened for this entry: it-1 Ezra, Book of gives 515 for the sixth year of Darius without explaining how his years are counted."
 
 [[events]]
 id = "walls-rebuilt"
 title = { en = "Jerusalem’s walls rebuilt", it = "Ricostruite le mura di Gerusalemme" }
 place = "jerusalem"
-people = ["nehemiah", "sanballat", "tobiah-ammonite-official-opposed", "geshem"]
+people = ["nehemiah", "sanballat", "tobiah-ammonite-official-opposed", "geshem", "artaxerxes-king-persia-sent"]
 refs = ["Neh 2:1-8", "Neh 6:15"]
 sources = ["Neh 6:15", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
 notes = "20th year of Artaxerxes (Neh 2:1); start of the 70 weeks of Dan 9:25. Insight on Nehemiah, Book of puts the Nisan of the 20th year in 455 BCE; the wall was finished on the 25th of Elul, in 52 days (Neh 6:15), and the article gives no year for the finishing."
@@ -71,7 +71,7 @@ year = "455 BCE"
 year = "445 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Artaxerxes”", url = "https://www.jewishencyclopedia.com/articles/1827-artaxerxes" }]
-notes = "The Jewish Encyclopedia puts the start of the rebuilding of the fortifications in the summer of 445 BCE, counting Artaxerxes I from 465."
+notes = "The Jewish Encyclopedia puts the start of the rebuilding of the fortifications in the summer of 445 BCE, counting Artaxerxes I from 465. Why the publications of Jehovah's Witnesses hold 455: they date Artaxerxes' accession to 475 BCE, not 465 (it-1 Artaxerxes says there is sound reason for 475 and points to it-2 Persia, Persians, which argues it from Greek sources that have Artaxerxes newly enthroned when Themistocles wrote to him, from Xerxes' death in 475 after a coregency with Darius, and from tablets of Artaxerxes' later years counted from 474); on that count the year is 455 (the 20th year)."
 
 # --- exile-01 -------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ notes = "Dan 2:1 gives his second year; Insight says this was probably counted f
 id = "gedaliah-governor-and-murder"
 title = { en = "Gedaliah appointed governor and killed at Mizpah", it = "Ghedalia nominato governatore e ucciso a Mizpa" }
 when = "607 BCE"
-place = "mizpah-of-gedaliah"
+place = "mizpah-in-benjamin"
 people = ["gedaliah-son-of-ahikam", "ishmael-son-of-nethaniah", "johanan-son-of-kareah", "jeremiah", "nebuchadnezzar"]
 refs = ["Jer 40:5-41:3", "2 Ki 25:22-25"]
 sources = ["Jer 40:5", "Jer 41:1-3", { cite = "it-1 “Gedaliah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001632" }]
@@ -151,17 +151,17 @@ notes = "The article on Evil-merodach gives 581 BCE as the year he became king a
 year = "561 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Chronology”", url = "https://www.jewishencyclopedia.com/articles/4373-chronology" }]
-notes = "The Jewish Encyclopedia chronology table dates the release by Evil-merodach to 561 BCE."
+notes = "The Jewish Encyclopedia chronology table dates the release by Evil-merodach to 561 BCE. Why the publications of Jehovah's Witnesses hold 580 or 581: it-1 Chronology counts Nebuchadnezzar from an accession in 625 BCE, puts the fall of Jerusalem in his 19th year (607), and doubts the secular Babylonian king lengths, because the chronicle texts may be later copies, Ptolemy's canon is a second-century CE work, and the tablets for the late reigns are few. The article does not discuss the release itself, so the 580 and 581 rest on the pages named above."
 
 [[events]]
 id = "daniel-learns-seventy-years"
 title = { en = "Daniel discerns the seventy years of Jeremiah’s word", it = "Daniele comprende i settant’anni della parola di Geremia" }
 when = "between 539 and 538 BCE"
 place = "babylon"
-people = ["daniel"]
+people = ["daniel", "darius-mede-king-over"]
 refs = ["Dan 9:1-2", "Jer 25:11-12"]
 sources = ["Dan 9:1-2", "Dan 5:30-31"]
-notes = "Dan 9:1-2: the first year of Darius the Mede, who received the kingdom the night Belshazzar died (Dan 5:30-31). Derived: the fall of Babylon is 539 (event fall-of-babylon), so his first year falls in 539 or 538. Darius the Mede is a world ruler and has no entry here."
+notes = "Dan 9:1-2: the first year of Darius the Mede, who received the kingdom the night Belshazzar died (Dan 5:30-31). Derived: the fall of Babylon is 539 (event fall-of-babylon), so his first year falls in 539 or 538."
 
 [[events]]
 id = "cyrus-decree"
@@ -184,7 +184,7 @@ notes = "The same article allows late 538 for the decree."
 year = "538 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Chronology”", url = "https://www.jewishencyclopedia.com/articles/4373-chronology" }, { cite = "Jewish Encyclopedia, “Cyrus”", url = "https://jewishencyclopedia.com/articles/4828-cyrus" }]
-notes = "The Jewish Encyclopedia chronology table lists the edict of Cyrus in 538 BCE (its text mentions a signing in October 539); the article on Cyrus puts it in his first year as king of Babylon, counted from 538."
+notes = "The Jewish Encyclopedia chronology table lists the edict of Cyrus in 538 BCE (its text mentions a signing in October 539); the article on Cyrus puts it in his first year as king of Babylon, counted from 538. Why the publications of Jehovah's Witnesses hold 537: it-1 Chronology reads the seventy years as the desolation of the land, counted from about October 607 to the return of the Jews in 537, and it-1 Ezra, Book of says the decree came in late 538 or early 537, since the seventy years had to run out and winter travel was impractical."
 
 [[events]]
 id = "altar-rebuilt-at-jerusalem"
@@ -213,17 +213,18 @@ id = "temple-work-banned"
 title = { en = "Enemies obtain a ban on the temple work", it = "I nemici ottengono il divieto di costruire il tempio" }
 when = "522 BCE"
 place = "jerusalem"
-people = ["zerubbabel", "jeshua-son-of-jozadak"]
+people = ["zerubbabel", "jeshua-son-of-jozadak", "darius-king-of-persia"]
 refs = ["Ezra 4:1-5", "Ezra 4:24"]
+confidence = "high"
 sources = ["Ezra 4:4-5", "Ezra 4:24", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
-notes = "Zerubbabel and Jeshua refused the help of the people of the land (Ezra 4:1-3); the work then stood still until the second year of Darius (Ezra 4:24). Insight on Zerubbabel gives 522 BCE for the official ban; it does not name the ruler, and the Persian kings of Ezra 4:5-7 are world rulers with no entry here."
+notes = "Zerubbabel and Jeshua refused the help of the people of the land (Ezra 4:1-3); the work then stood still until the second year of Darius (Ezra 4:24). it-2 Zerubbabel states that the official ban came in 522 BCE (opened); it does not name the ruler. Darius is linked because Ezra 4:5 and 4:24 name him as the king in whose reign the work stood still, until his second year."
 
 [[events]]
 id = "temple-work-resumed"
 title = { en = "Haggai and Zechariah spur the building to resume", it = "Aggeo e Zaccaria spingono a riprendere la costruzione" }
 when = "520 BCE"
 place = "jerusalem"
-people = ["haggai", "zechariah", "zerubbabel", "jeshua-son-of-jozadak"]
+people = ["haggai", "zechariah", "zerubbabel", "jeshua-son-of-jozadak", "darius-king-of-persia"]
 refs = ["Ezra 5:1-2", "Hag 1:1-15"]
 confidence = "high"
 sources = ["Hag 1:1", "Hag 1:14-15", "Ezra 5:1-2", { cite = "it-1 “Ezra, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001476" }]
@@ -233,28 +234,28 @@ notes = "Haggai's first message came on the first of the sixth month of the seco
 id = "tattenai-inquiry-and-archive-search"
 title = { en = "Tattenai questions the builders; Cyrus’ memorandum found at Ecbatana", it = "Tattenai interroga i costruttori; trovato a Ecbatana il memoriale di Ciro" }
 when = "between 520 and 515 BCE"
-place = "ecbatana"
-people = ["tattenai", "zerubbabel", "jeshua-son-of-jozadak"]
+region = "judah"
+people = ["tattenai", "zerubbabel", "jeshua-son-of-jozadak", "darius-king-of-persia"]
 refs = ["Ezra 5:3-17", "Ezra 6:1-12"]
 sources = ["Ezra 5:3", "Ezra 6:1-2"]
-notes = "Derived: it falls after the resumed building (520) and before the completion in 515. The verses give no year. Darius, a world ruler, has no entry here."
+notes = "Derived: it falls after the resumed building (520) and before the completion in 515. The verses give no year. No single place: the inquiry is in Judah (Ezra 5:3, region used), the search for the record began in the archives at Babylon (Ezra 6:1), and the scroll with Cyrus' memorandum was found at the citadel of Ecbatana in Media (Ezra 6:2, place ecbatana)."
 
 [[events]]
 id = "ahasuerus-banquet"
 title = { en = "Ahasuerus’ banquet at Shushan", it = "Il banchetto di Assuero a Susa" }
 when = "493 BCE"
 place = "shushan"
-people = ["vashti"]
+people = ["vashti", "ahasuerus-king-of-persia"]
 refs = ["Esth 1:1-9"]
 sources = ["Esth 1:3", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
-notes = "In the third year of Ahasuerus (Esth 1:3), which Insight on Esther, Book of gives as 493 BCE, the first events of the book; it takes Ahasuerus to be Xerxes I, 'believed' rather than certain. Ahasuerus is a world ruler and has no entry here."
+notes = "Derived: Esth 1:3 puts the banquet in the third year of Ahasuerus. it-1 Esther, Book of gives 493 to about 475 BCE for the span of the book, which opens with this banquet, so 493 is taken for it; the page does not state the third year's date in so many words. It takes Ahasuerus to be Xerxes I, 'believed' rather than certain."
 
 [[events]]
 id = "esther-made-queen"
 title = { en = "Esther made queen", it = "Ester diventa regina" }
 when = "489 BCE"
 place = "shushan"
-people = ["esther", "mordecai", "vashti"]
+people = ["esther", "mordecai", "vashti", "ahasuerus-king-of-persia"]
 refs = ["Esth 2:15-18"]
 confidence = "medium"
 sources = ["Esth 2:16", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
@@ -265,7 +266,7 @@ id = "haman-plots-against-the-jews"
 title = { en = "Haman’s decree against the Jews", it = "Il decreto di Aman contro i giudei" }
 when = "484 BCE"
 place = "shushan"
-people = ["haman", "mordecai", "esther"]
+people = ["haman", "mordecai", "esther", "ahasuerus-king-of-persia"]
 refs = ["Esth 3:7-15"]
 confidence = "medium"
 sources = ["Esth 3:7", "Esth 3:13"]
@@ -276,7 +277,7 @@ id = "purim-established"
 title = { en = "The Jews saved; Purim established", it = "I giudei salvati; istituito Purim" }
 when = "483 BCE"
 place = "shushan"
-people = ["mordecai", "esther", "haman"]
+people = ["mordecai", "esther", "haman", "ahasuerus-king-of-persia"]
 refs = ["Esth 8-9"]
 confidence = "low"
 sources = ["Esth 3:13", "Esth 9:20-26"]
@@ -286,12 +287,12 @@ notes = "The day of the decree, the 13th of Adar, is in the same 12th regnal yea
 id = "ezra-journey-to-jerusalem"
 title = { en = "Ezra goes up from Babylon to Jerusalem", it = "Esdra sale da Babilonia a Gerusalemme" }
 place = "jerusalem"
-people = ["ezra"]
+people = ["ezra", "artaxerxes-king-persia-sent"]
 refs = ["Ezra 7:1-10", "Ezra 8:15-32"]
 tags = ["anchor"]
 confidence = "high"
 sources = ["Ezra 7:7-9", { cite = "it-1 “Ezra” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001475" }]
-notes = "Left Babylon on the first of the first month and arrived on the first of the fifth month of the seventh year of Artaxerxes (Ezra 7:9); Insight dates the journey to 468 BCE. The Persian king Artaxerxes is a world ruler and has no entry here. The Jewish Encyclopedia article on Ezra, Book of reads the king as Artaxerxes II and so gives 397 BCE; that reading is not kept as an alternative here."
+notes = "Left Babylon on the first of the first month and arrived on the first of the fifth month of the seventh year of Artaxerxes (Ezra 7:9); Insight dates the journey to 468 BCE. The Jewish Encyclopedia article on Ezra, Book of reads the king as Artaxerxes II and so gives 397 BCE; that reading is not kept as an alternative here."
 
 [events.when]
 year = "468 BCE"
@@ -300,7 +301,7 @@ year = "468 BCE"
 year = "458 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Artaxerxes”", url = "https://www.jewishencyclopedia.com/articles/1827-artaxerxes" }]
-notes = "The Jewish Encyclopedia article on Artaxerxes places the request that Ezra go up in the king's seventh year, 458 BCE, counting Artaxerxes I from 465."
+notes = "The Jewish Encyclopedia article on Artaxerxes places the request that Ezra go up in the king's seventh year, 458 BCE, counting Artaxerxes I from 465. Why the publications of Jehovah's Witnesses hold 468: they date Artaxerxes' accession to 475 BCE, not 465 (it-1 Artaxerxes says there is sound reason for 475 and points to it-2 Persia, Persians, which argues it from Greek sources that have Artaxerxes newly enthroned when Themistocles wrote to him, from Xerxes' death in 475 after a coregency with Darius, and from tablets of Artaxerxes' later years counted from 474); on that count the year is 468 (the 7th year)."
 
 [[events]]
 id = "ezra-ends-the-foreign-marriages"
@@ -317,7 +318,7 @@ notes = "Derived: the men met on the 20th of the ninth month (Ezra 10:9), after 
 id = "nehemiah-hears-of-jerusalem"
 title = { en = "Nehemiah hears of Jerusalem’s state at Shushan", it = "Neemia viene a sapere a Susa della situazione di Gerusalemme" }
 place = "shushan"
-people = ["nehemiah", "hanani-brother-of-nehemiah"]
+people = ["nehemiah", "hanani-brother-of-nehemiah", "artaxerxes-king-persia-sent"]
 refs = ["Neh 1:1-11"]
 confidence = "high"
 sources = ["Neh 1:1-2", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
@@ -330,14 +331,14 @@ year = "456 BCE"
 year = "446 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Artaxerxes”", url = "https://www.jewishencyclopedia.com/articles/1827-artaxerxes" }]
-notes = "The Jewish Encyclopedia gives Kislew of the twentieth year as December 446 BCE."
+notes = "The Jewish Encyclopedia gives Kislew of the twentieth year as December 446 BCE. Why the publications of Jehovah's Witnesses hold 456: they date Artaxerxes' accession to 475 BCE, not 465 (it-1 Artaxerxes says there is sound reason for 475 and points to it-2 Persia, Persians, which argues it from Greek sources that have Artaxerxes newly enthroned when Themistocles wrote to him, from Xerxes' death in 475 after a coregency with Darius, and from tablets of Artaxerxes' later years counted from 474); on that count the year is 456 (Chislev before the Nisan of 455)."
 
 [[events]]
 id = "nehemiah-commissioned"
 title = { en = "Artaxerxes sends Nehemiah to rebuild Jerusalem", it = "Artaserse manda Neemia a ricostruire Gerusalemme" }
 when = "455 BCE"
 place = "shushan"
-people = ["nehemiah"]
+people = ["nehemiah", "artaxerxes-king-persia-sent"]
 refs = ["Neh 2:1-8"]
 tags = ["anchor"]
 confidence = "high"
@@ -359,17 +360,17 @@ notes = "On the first day of the seventh month (Neh 8:2), after the wall was fin
 id = "nehemiah-second-stay"
 title = { en = "Nehemiah returns and puts the temple and the Sabbath in order", it = "Neemia ritorna e mette in ordine tempio e sabato" }
 place = "jerusalem"
-people = ["nehemiah", "tobiah-ammonite-official-opposed", "sanballat"]
+people = ["nehemiah", "tobiah-ammonite-official-opposed", "sanballat", "artaxerxes-king-persia-sent"]
 refs = ["Neh 13:6-31"]
-confidence = "medium"
+confidence = "low"
 sources = ["Neh 13:6-7", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
-notes = "Nehemiah went to the king in the 32nd year of Artaxerxes and some time later asked leave to return (Neh 13:6-7); Insight on Nehemiah, Book of says part of 443 BCE falls in that year, the last date in the book, and does not date his return."
+notes = "Nehemiah went to the king in the 32nd year of Artaxerxes and some time later asked leave to return (Neh 13:6-7). Insight on Nehemiah, Book of says part of 443 BCE falls in that year, the last date in the book, and does not date his return (it speaks of a long absence): the return is therefore after 443, not at 443."
 
 [events.when.from]
-year = "443 BCE"
+year = "after 443 BCE"
 
 [[events.when.from.alternatives]]
 year = "433 BCE"
 chronology = "secular"
 sources = [{ cite = "Jewish Encyclopedia, “Artaxerxes”", url = "https://www.jewishencyclopedia.com/articles/1827-artaxerxes" }]
-notes = "The Jewish Encyclopedia says Nehemiah returned to court in 433 BCE and was sent to Judea a second time."
+notes = "The Jewish Encyclopedia article on Artaxerxes dates Nehemiah's return to the court to 433 BCE and says he was sent to Judea a second time; it does not date that second visit. Why the publications of Jehovah's Witnesses hold 443 and not 433: they date Artaxerxes' accession to 475 BCE, so his 32nd year is 443 (it-2 Persia, Persians, argues the 475 date from Greek sources that have Artaxerxes newly enthroned when Themistocles wrote to him, from the death of Xerxes in 475 with an earlier coregency, and from tablets of Artaxerxes' later years counted from 474)."

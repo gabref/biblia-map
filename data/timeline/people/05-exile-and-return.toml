@@ -3,9 +3,8 @@
 # checked against Insight. See the header of 01-patriarchs.toml.
 # The research batch exile-01 added sex, roles, sources, family ties and further periods to the
 # seed entries (their ids and original values are unchanged) and the people below them.
-# The Persian and Babylonian kings named in these accounts (Darius, Ahasuerus, Artaxerxes,
-# Evil-merodach, Belshazzar) are world rulers and are not written here. See
-# docs/timeline/research-log/exile-01.md.
+# The Persian and Babylonian kings named in these accounts are world rulers (people/world/).
+# See docs/timeline/research-log/exile-01.md.
 
 [defaults]
 confidence = "medium"
@@ -36,9 +35,9 @@ place = "tel-abib"
 when = "613 BCE - c. 591 BCE"
 role = "prophesied"
 label = { en = "Prophet among the exiles by the Chebar", it = "Profeta tra gli esiliati presso il Chebar" }
-confidence = "medium"
+confidence = "high"
 sources = ["Ezek 1:1-3", "Ezek 3:15", "Ezek 29:17", { cite = "it-1 “Ezekiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001469" }]
-notes = "Insight: the call came in the fifth year of Jehoiachin's exile, 613 BCE (Ezek 1:2); he prophesied at least 22 years, to about 591. Check: 613 - 22 = 591, the 27th year of the exile of Ezek 29:17 if 617 is year 1 (the 25th year, Ezek 40:1, is then 593, the 14th after the fall in 607)."
+notes = "Insight: the call came in the fifth year of Jehoiachin's exile, 613 BCE (Ezek 1:2); he prophesied at least 22 years, to about 591 (stated in the article, opened again 2026-12-05). Check: 613 - 22 = 591, the 27th year of the exile of Ezek 29:17 if 617 is year 1 (the 25th year, Ezek 40:1, is then 593, the 14th after the fall in 607)."
 
 [[people]]
 id = "daniel"
@@ -254,9 +253,9 @@ notes = "Son of Berechiah, son of Iddo (Zech 1:1); Ezra 5:1 and 6:14 call him th
 region = "judah"
 when = "520-518 BCE"
 role = "prophesied"
-confidence = "medium"
-sources = ["Zech 1:1", "Zech 7:1", { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
-notes = "Second year of Darius = 520 (Insight on Haggai) and the fourth year = 520 + 2 = 518; Insight on Zechariah gives no years."
+confidence = "high"
+sources = ["Zech 1:1", "Zech 7:1", { cite = "it-2 “Malachi, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002861" }, { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
+notes = "it-2 Malachi, Book of (opened) states Zechariah 520-518 BCE and Haggai 520 BCE. It agrees with the verses: second year of Darius = 520 (Insight on Haggai) and the fourth year = 520 + 2 = 518."
 
 [[people]]
 id = "mordecai"
@@ -274,6 +273,8 @@ region = "persia"
 place = "shushan"
 when = "493 BCE - c. 475 BCE"
 label = { en = "Shushan", it = "Susa" }
+sources = [{ cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "The span 493 to about 475 BCE is the one it-1 Esther, Book of gives for the events of the book (opened), not a date from it-2 Mordecai; Mordecai is in Shushan throughout the account."
 
 [[people]]
 id = "esther"
@@ -285,23 +286,35 @@ refs = ["Esth 2-9"]
 tags = ["queen"]
 sources = ["Esth 2:7", "Esth 2:15", "Esth 2:16-17", { cite = "it-1 “Esther” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001430" }]
 relations = [{ person = "mordecai", kind = "relative", label = { en = "cousin and ward", it = "cugina e pupilla" } }]
-notes = "Hadassah, daughter of Abihail, who was Mordecai's uncle (Esth 2:7, 15); an orphan raised by Mordecai; taken to the king in the tenth month of his seventh year and made queen in place of Vashti (Esth 2:16-17). The stored period starts at the book's first year; she became queen in the seventh year (derived 489 BCE, event esther-made-queen). Abihail has no entry. Role `queen` is left out: the vocabulary is for queens of Israel and Judah."
+notes = "Hadassah, daughter of Abihail, who was Mordecai's uncle (Esth 2:7, 15); an orphan raised by Mordecai; taken to the king in the tenth month of his seventh year and made queen in place of Vashti (Esth 2:16-17). The first period is her life in Shushan from the book's first year; she became queen in the seventh year (derived 489 BCE, event esther-made-queen), where the second period starts. Abihail has no entry. Role `queen` is left out: the vocabulary is for queens of Israel and Judah."
 
 [[people.periods]]
 region = "persia"
-when = "493 BCE - c. 475 BCE"
+place = "shushan"
+when = "493 BCE - 489 BCE"
+label = { en = "Her life in Shushan, before the king takes her", it = "La sua vita a Susa, prima che il re la prenda" }
+sources = [{ cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "The book's span starts in 493 BCE (it-1 Esther, Book of); she is not queen until the seventh year, derived 489."
+
+[[people.periods]]
+region = "persia"
+place = "shushan"
+when = "489 BCE - c. 475 BCE"
 label = { en = "Queen of Persia", it = "Regina di Persia" }
+sources = ["Esth 2:16-17", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "Starts with her being made queen, 489 BCE (event esther-made-queen, Esth 2:16 derived); the end is the end of the book's span in it-1 Esther, Book of."
 
 [[people]]
 id = "vashti"
 name = { en = "Vashti", it = "Vasti" }
 sex = "female"
+spouses = ["ahasuerus-king-of-persia"]
 region = "persia"
 refs = ["Esth 1:9-19"]
 tags = ["queen"]
 confidence = "high"
 sources = ["Esth 1:9", "Esth 1:19"]
-notes = "Queen of Ahasuerus (Esth 1:9), replaced by Esther (Esth 2:17). Ahasuerus, a world ruler, has no entry here. Role `queen` is left out for the same reason as in Esther."
+notes = "Queen of Ahasuerus (Esth 1:9), replaced by Esther (Esth 2:17). Role `queen` is left out for the same reason as in Esther."
 
 [[people.periods]]
 place = "shushan"
@@ -310,7 +323,7 @@ role = "lived"
 label = { en = "Holds a banquet for the women", it = "Offre un banchetto alle donne" }
 confidence = "medium"
 sources = ["Esth 1:3", "Esth 1:9", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
-notes = "Derived: the king's banquet was in the third year of his reign (Esth 1:3), which Insight dates to 493 BCE; Vashti's banquet is told in the same account."
+notes = "Derived: the king's banquet was in the third year of his reign (Esth 1:3) and Vashti's banquet is told in the same account (Esth 1:9). it-1 Esther, Book of gives 493 to about 475 BCE for the span of the book, which begins at that banquet, so 493 is taken for the third year; the page does not state the year of the third year itself."
 
 [[people]]
 id = "haman"
@@ -381,8 +394,8 @@ region = "judah"
 when = "455-443 BCE"
 role = "served"
 label = { en = "Governor in Jerusalem", it = "Governatore a Gerusalemme" }
-sources = ["Neh 2:1", "Neh 13:6", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
-notes = "The article on the book gives no dates for the governorship: the span runs from the 20th year (455) to the 32nd (443), Neh 13:6."
+sources = ["Neh 2:1", "Neh 5:14", "Neh 13:6", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
+notes = "Neh 5:14 gives the governorship as the 20th to the 32nd year of Artaxerxes, 12 years. The article on the book puts the Nisan of the 20th year in 455 and part of the 32nd in 443 (opened again 2026-12-05) and gives no span of its own: 455 - 12 = 443."
 
 [[people.periods]]
 region = "judah"
@@ -497,15 +510,15 @@ id = "tattenai"
 name = { en = "Tattenai", it = "Tattenai" }
 sex = "male"
 roles = ["ruler"]
-region = "judah"
+region = "persia"
 refs = ["Ezra 5:3-17", "Ezra 6:6-13"]
 tags = ["governor", "foreign-ruler"]
 confidence = "high"
 sources = ["Ezra 5:3", "Ezra 6:6"]
-notes = "Governor of the region Beyond the River, who with Shethar-bozenai questioned the Jews about the temple work (Ezra 5:3) and wrote to Darius (Ezra 5:6-17). He governed a Persian province west of the Euphrates, not Judah itself, so the lane is only the nearest one."
+notes = "Governor of the region Beyond the River, who with Shethar-bozenai questioned the Jews about the temple work (Ezra 5:3) and wrote to Darius (Ezra 5:6-17). He governed a Persian province west of the Euphrates, not Judah itself. No region of the data is that province (Beyond the River), so the Persian lane, the empire's, is used as the nearest."
 
 [[people.periods]]
-region = "judah"
+region = "persia"
 when = "c. 520 BCE"
 role = "governed"
 label = { en = "Governor Beyond the River; questions the builders", it = "Governatore dell’Oltrefiume; interroga i costruttori" }

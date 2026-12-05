@@ -1982,16 +1982,16 @@ jeremiah,Jeremiah,Geremia,,man,2 Chr 35:25,2 Chr 36:12; Jer 1:1; Matt 2:17,proph
 cyrus,Cyrus,Ciro,,man,2 Chr 36:22,2 Chr 36:23; Ezra 6:14; Isa 44:28,king of Persia who freed the Jews,,cyrus
 mithredath-treasurer-cyrus,Mithredath,Mitredat,,man,Ezra 1:8,,treasurer of Cyrus,,mithredath-treasurer-cyrus
 sheshbazzar,Sheshbazzar,Sesbassar,,man,Ezra 1:8,Ezra 1:11; Ezra 5:16,"prince of Judah, led the return",yes,sheshbazzar
-baanah-returned-zerubbabel,Baanah,Baana,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,
-bigvai,Bigvai,Bigvai,,man,Ezra 2:2,Ezra 2:14; Ezra 8:14,"returned with Zerubbabel, ancestor of a family",yes,
-bilshan,Bilshan,Bilsan,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,,
+baanah-returned-zerubbabel,Baanah,Baana,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,baanah-returned-zerubbabel
+bigvai,Bigvai,Bigvai,,man,Ezra 2:2,Ezra 2:14; Ezra 8:14,"returned with Zerubbabel, ancestor of a family",yes,bigvai
+bilshan,Bilshan,Bilsan,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,,bilshan
 jeshua-son-of-jozadak,Jeshua,Iesua,,man,Ezra 2:2,Ezra 3:2; Neh 12:1; Hag 1:1,"high priest at the return, also called Joshua",,jeshua-son-of-jozadak
-mispar,Mispar,Mispar,,man,Ezra 2:2,,returned with Zerubbabel,,
-mordecai-returned-zerubbabel,Mordecai,Mardocheo,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,
-nehemiah-returned-zerubbabel,Nehemiah,Neemia,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,
-reelaiah,Reelaiah,Reelaia,,man,Ezra 2:2,,returned with Zerubbabel,,
-rehum-returned-zerubbabel,Rehum,Reum,,man,Ezra 2:2,,returned with Zerubbabel,,
-seraiah-returned-zerubbabel,Seraiah,Seraia,,man,Ezra 2:2,,returned with Zerubbabel,yes,
+mispar,Mispar,Mispar,,man,Ezra 2:2,,returned with Zerubbabel,,mispar
+mordecai-returned-zerubbabel,Mordecai,Mardocheo,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,mordecai-returned-zerubbabel
+nehemiah-returned-zerubbabel,Nehemiah,Neemia,,man,Ezra 2:2,Neh 7:7,returned with Zerubbabel,yes,nehemiah-returned-zerubbabel
+reelaiah,Reelaiah,Reelaia,,man,Ezra 2:2,,returned with Zerubbabel,,reelaiah
+rehum-returned-zerubbabel,Rehum,Reum,,man,Ezra 2:2,,returned with Zerubbabel,,rehum-returned-zerubbabel
+seraiah-returned-zerubbabel,Seraiah,Seraia,,man,Ezra 2:2,,returned with Zerubbabel,yes,seraiah-returned-zerubbabel
 parosh,Parosh,Paros,,man,Ezra 2:3,Ezra 8:3; Neh 10:14,ancestor of a returning family,yes,
 shephatiah-ancestor-returning-family,Shephatiah,Sefatia,,man,Ezra 2:4,Ezra 8:8; Neh 7:9,ancestor of a returning family,yes,
 arah-ancestor-returning-family,Arah,Ara,,man,Ezra 2:5,Neh 6:18; Neh 7:10,ancestor of a returning family,yes,
@@ -2019,7 +2019,7 @@ senaah,Senaah,Senaa,,man,Ezra 2:35,Neh 7:38,ancestor of a returning family,yes,
 pashhur-ancestor-priestly-family,Pashhur,Pasur,,man,Ezra 2:38,Ezra 10:22; Neh 7:41,ancestor of a priestly family,yes,
 hodaviah-ancestor-levite-family,Hodaviah,Odavia,,man,Ezra 2:40,,ancestor of a Levite family,yes,
 jeshua-ancestor-levite-family,Jeshua,Iesua,,man,Ezra 2:40,Ezra 3:9,ancestor of a Levite family,yes,
-kadmiel,Kadmiel,Cadmiel,,man,Ezra 2:40,Ezra 3:9; Neh 9:4,"Levite, led the temple work and prayers",yes,
+kadmiel,Kadmiel,Cadmiel,,man,Ezra 2:40,Ezra 3:9; Neh 9:4,"Levite, led the temple work and prayers",yes,kadmiel
 hatita,Hatita,Atita,,man,Ezra 2:42,Neh 7:45,ancestor of temple gatekeepers,yes,
 shallum-ancestor-family-gatekeepers,Shallum,Sallum,,man,Ezra 2:42,,ancestor of a family of gatekeepers,yes,
 shobai,Shobai,Sobai,,man,Ezra 2:42,Neh 7:45,ancestor of temple gatekeepers,yes,
@@ -2319,12 +2319,12 @@ shemaiah-son-of-delaiah,Shemaiah,Semaia,,man,Neh 6:10,,"son of Delaiah, hired to
 noadiah-prophetess-tried-frighten,Noadiah,Noadia,,woman,Neh 6:14,,prophetess who tried to frighten Nehemiah,,noadiah-prophetess-tried-frighten
 jehohanan-son-of-tobiah,Jehohanan,Ieoanan,,man,Neh 6:18,,"son of Tobiah, married a daughter of Meshullam",,jehohanan-son-of-tobiah
 shecaniah-son-of-arah,Shecaniah,Secania,,man,Neh 6:18,,"son of Arah, father-in-law of Tobiah",,shecaniah-son-of-arah
-hananiah-commander-fortress,Hananiah,Hanania,,man,Neh 7:2,,commander of the fortress,yes,
-azariah-returned-zerubbabel,Azariah,Azaria,,man,Neh 7:7,,returned with Zerubbabel,yes,
-mispereth,Mispereth,Misperet,,man,Neh 7:7,,returned with Zerubbabel,,
-nahamani,Nahamani,Naamani,,man,Neh 7:7,,returned with Zerubbabel,,
-nehum,Nehum,Neum,,man,Neh 7:7,,returned with Zerubbabel,,
-raamiah,Raamiah,Raamia,,man,Neh 7:7,,returned with Zerubbabel,,
+hananiah-commander-fortress,Hananiah,Hanania,,man,Neh 7:2,,commander of the fortress,yes,hananiah-commander-fortress
+azariah-returned-zerubbabel,Azariah,Azaria,,man,Neh 7:7,,returned with Zerubbabel,yes,azariah-returned-zerubbabel
+mispereth,Mispereth,Misperet,,man,Neh 7:7,,returned with Zerubbabel,,mispereth
+nahamani,Nahamani,Naamani,,man,Neh 7:7,,returned with Zerubbabel,,nahamani
+nehum,Nehum,Neum,,man,Neh 7:7,,returned with Zerubbabel,,nehum
+raamiah,Raamiah,Raamia,,man,Neh 7:7,,returned with Zerubbabel,,raamiah
 hariph,Hariph,Arif,,man,Neh 7:24,Neh 10:19,ancestor of a returning family,yes,
 hodevah,Hodevah,Odeva,,man,Neh 7:43,,ancestor of a Levite family,yes,
 sia,Sia,Sia,,man,Neh 7:47,,ancestor of a temple servant family,yes,

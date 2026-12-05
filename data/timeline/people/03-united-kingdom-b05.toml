@@ -400,3 +400,210 @@ label = { en = "A young son when Mephibosheth is brought to David", it = "Figlio
 confidence = "low"
 sources = ["2 Sam 9:12"]
 notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). A child at that scene (2 Sam 9:12); his birth year is not given and is not derived."
+
+[[people]]
+id = "shobach"
+name = { en = "Shobach", it = "Sobac" }
+sex = "male"
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 10:18"], notes = "Window: struck down at Helam in the war with the Syrians in David’s reign at Jerusalem, 1070-1037 BCE. No source gives the year." }
+refs = ["2 Sam 10:16-18"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 10:16-18", { cite = "it-2 “Shobach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004075" }]
+notes = "Chief of Hadadezer’s army; killed by David at Helam (2 Sam 10:18). Insight gives the other spelling Shophach (1 Chr 19:16)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of Hadadezer’s army", it = "Capo dell’esercito di Adadezer" }
+confidence = "low"
+sources = ["2 Sam 10:16-18"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). No year is given."
+
+[[people]]
+id = "tamar-sister-of-absalom"
+name = { en = "Tamar (sister of Absalom)", it = "Tamar (sorella di Absalom)" }
+sex = "female"
+parents = ["david"]
+refs = ["2 Sam 13:1-22", "1 Chr 3:9"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 13:1-22", "1 Chr 3:9", { cite = "it-2 “Tamar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004313" }]
+notes = "2 Sam 13:1 calls her Absalom’s beautiful sister, in the account of David’s son Amnon; 1 Chr 3:9 says she was the sister of David’s sons. Insight calls her David’s daughter and Absalom’s full sister but names no mother, so only David is linked. Different from Tamar daughter of Absalom."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Violated by Amnon; taken in by Absalom", it = "Violentata da Amnon; accolta da Absalom" }
+confidence = "low"
+sources = ["2 Sam 13:1-22"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). Her brother Absalom was born at Hebron, 1077-1070 BCE (entry absalom); the scene of 2 Sam 13 is not dated by any source, so no narrower window is claimed."
+
+[[people]]
+id = "jehonadab-nephew-of-david"
+name = { en = "Jehonadab (son of Shimeah)", it = "Gionadab (figlio di Simea)" }
+sex = "male"
+refs = ["2 Sam 13:3-5", "2 Sam 13:32-35"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 13:3", "2 Sam 13:32-35", { cite = "it-1 “Jehonadab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002379" }]
+notes = "Friend of Amnon, son of Shimeah, David’s brother (2 Sam 13:3); advised Amnon’s scheme and spoke to David after Amnon’s death (13:32-35). Shimeah is not in the data. Insight says he is possibly the Jonathan of 2 Sam 21:21; not assumed."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Advises Amnon; speaks to David after Amnon’s death", it = "Consiglia Amnon; parla a Davide dopo la morte di Amnon" }
+confidence = "low"
+sources = ["2 Sam 13:3-5", "2 Sam 13:32-35"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Amnon’s death is not dated by any source opened."
+
+[[people]]
+id = "tamar-daughter-of-absalom"
+name = { en = "Tamar (daughter of Absalom)", it = "Tamar (figlia di Absalom)" }
+sex = "female"
+parents = ["absalom"]
+refs = ["2 Sam 14:27"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 14:27"]
+notes = "One of Absalom’s children, the only daughter named (2 Sam 14:27). Different from Tamar, Absalom’s sister."
+
+[[people.periods]]
+region = "judah"
+when = { to = "1037 BCE" }
+role = "lived"
+label = { en = "A very beautiful woman, Absalom’s daughter", it = "Donna bellissima, figlia di Absalom" }
+confidence = "low"
+sources = ["2 Sam 14:27"]
+notes = "Open start: the verse gives no birth year and her father’s own birth is only a window (entry absalom). She is listed in the account of his life, which ends in David’s reign (before 1037 BCE)."
+
+[[people]]
+id = "ittai-the-gittite"
+name = { en = "Ittai the Gittite", it = "Ittai il gattita" }
+sex = "male"
+refs = ["2 Sam 15:19-22", "2 Sam 18:2-5"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 15:19-22", "2 Sam 18:2", { cite = "it-1 “Ittai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002245" }]
+notes = "A foreigner who stayed loyal to David in Absalom’s revolt (2 Sam 15:19-22) and was given command of a third of David’s men (2 Sam 18:2). Insight reads “Gittite” as presumably from Gath, and gives no dates. Different from Ithai son of Ribai."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Commands a third of David’s men against Absalom", it = "Comanda un terzo degli uomini di Davide contro Absalom" }
+confidence = "low"
+sources = ["2 Sam 15:19-22", "2 Sam 18:2-5"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). The revolt is in David’s reign at Jerusalem; no source opened gives its year."
+
+[[people]]
+id = "ahimaaz-son-of-zadok"
+name = { en = "Ahimaaz (son of Zadok)", it = "Ahimaaz (figlio di Zadoc)" }
+sex = "male"
+parents = ["zadok-son-ahitub-priest"]
+refs = ["2 Sam 15:27-36", "2 Sam 17:17-21", "2 Sam 18:19-30"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 15:27", "2 Sam 15:36", "1 Chr 6:8", { cite = "it-1 “Ahimaaz”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000156" }]
+notes = "Son of Zadok (2 Sam 15:27, 36; 1 Chr 6:8); carried word to David in Absalom’s revolt and ran with news of Absalom’s death (2 Sam 17:17; 18:19-30). Insight says some identify him with Solomon’s officer in Naphtali (1 Ki 4:15); not assumed here."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Messenger to David in Absalom’s revolt", it = "Messaggero di Davide nella rivolta di Absalom" }
+confidence = "low"
+sources = ["2 Sam 15:27-36", "2 Sam 17:17-21", "2 Sam 18:19-30"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). The revolt is not dated by any source opened."
+
+[[people]]
+id = "jonathan-son-of-abiathar"
+name = { en = "Jonathan (son of Abiathar)", it = "Gionatan (figlio di Abiatar)" }
+sex = "male"
+refs = ["2 Sam 15:27-36", "2 Sam 17:17-21"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 15:27", "2 Sam 15:36", "2 Sam 17:17"]
+notes = "Son of the priest Abiathar; with Ahimaaz he carried word to David in Absalom’s revolt (2 Sam 17:17). Abiathar is not in the data, so no parent link. Not Jonathan son of Saul."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Messenger to David in Absalom’s revolt", it = "Messaggero di Davide nella rivolta di Absalom" }
+confidence = "low"
+sources = ["2 Sam 15:27-36", "2 Sam 17:17-21"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). The revolt is not dated by any source opened."
+
+[[people]]
+id = "shimei-son-of-gera"
+name = { en = "Shimei (son of Gera)", it = "Simei (figlio di Ghera)" }
+sex = "male"
+died = { between = ["1037 BCE", "998 BCE"], confidence = "medium", sources = ["1 Ki 2:36-46"], notes = "Derived: executed by Solomon’s command (1 Ki 2:46), after three years in Jerusalem (1 Ki 2:39); Solomon reigned 1037-998 BCE (entry solomon). The exact year is not stated." }
+refs = ["2 Sam 16:5-13", "2 Sam 19:16-23", "1 Ki 2:8-9", "1 Ki 2:36-46"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 16:5", "1 Ki 2:36-46", { cite = "it-2 “Shimei”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004047" }]
+notes = "A Benjamite of Bahurim, of Saul’s house, who cursed David in Absalom’s revolt (2 Sam 16:5-13); David swore not to kill him (2 Sam 19:23; 1 Ki 2:8); Solomon confined him to Jerusalem and had Benaiah kill him after he left for Gath (1 Ki 2:36-46). Insight gives no calendar dates."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Curses David on his flight", it = "Maledice Davide durante la fuga" }
+confidence = "low"
+sources = ["2 Sam 16:5-13", "2 Sam 19:16-23"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). "
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Confined to Jerusalem by Solomon; put to death", it = "Confinato a Gerusalemme da Salomone; messo a morte" }
+confidence = "medium"
+sources = ["1 Ki 2:36-46"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the three years of 1 Ki 2:39 are counted from his confinement, the date of which is not given."
+
+[[people]]
+id = "amasa-son-of-abigail"
+name = { en = "Amasa", it = "Amasa" }
+sex = "male"
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 20:10"], notes = "Window: killed by Joab during Sheba’s revolt, in David’s reign at Jerusalem (2 Sam 20:3-10), 1070-1037 BCE. No source gives the year." }
+refs = ["2 Sam 17:25", "2 Sam 19:13", "2 Sam 20:4-12", "1 Ki 2:5", "1 Ki 2:32"]
+tags = ["army-chief"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 17:25", "2 Sam 20:4-12", "1 Ki 2:5", "1 Chr 2:17", { cite = "it-1 “Amasa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000220" }]
+notes = "Put over Absalom’s army in Joab’s place (2 Sam 17:25), later named by David to lead Judah’s army (2 Sam 19:13) and killed by Joab (2 Sam 20:10). His mother is Abigail, a sister of Zeruiah (1 Chr 2:16-17) and his father Ithra (Jether, 1 Chr 2:17); neither is entered, so no parent link. Insight gives no dates; says some identify him with Amasai."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Absalom’s army chief; then named chief of David’s army", it = "Capo dell’esercito di Absalom; poi designato capo dell’esercito di Davide" }
+confidence = "low"
+sources = ["2 Sam 17:25", "2 Sam 19:13", "2 Sam 20:4-12"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Absalom’s revolt and Sheba’s revolt are not dated by any source opened."
+
+[[people]]
+id = "barzillai"
+name = { en = "Barzillai the Gileadite", it = "Barzillai il galaadita" }
+sex = "male"
+refs = ["2 Sam 17:27-29", "2 Sam 19:31-39", "1 Ki 2:7"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 17:27", "2 Sam 19:32", { cite = "it-1 “Barzillai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000572" }]
+notes = "From Rogelim; brought supplies to David at Mahanaim (2 Sam 17:27), was 80 at the time of 2 Sam 19:32 and a wealthy man, and sent Chimham across in his place (19:37). David later asked Solomon to be kind to his sons (1 Ki 2:7). Not Barzillai the Meholathite (2 Sam 21:8). Insight gives no dates. The age 80 is for that scene only; no birth year is derived."
+
+[[people.periods]]
+place = "mahanaim"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Supplies David at Mahanaim; escorts him to the Jordan", it = "Rifornisce Davide a Maanaim; lo scorta al Giordano" }
+confidence = "low"
+sources = ["2 Sam 17:27-29", "2 Sam 19:31-39"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Absalom’s revolt is not dated by any source opened."

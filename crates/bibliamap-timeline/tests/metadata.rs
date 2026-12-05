@@ -137,7 +137,7 @@ reviewedBy = "Reviewer"
    assert!(
       summary
          .trim_end()
-         .ends_with("; review: 4 checked, 1 pending; 0 errors, 1 warnings"),
+         .ends_with("; review: 4 checked, 1 pending; 0 errors, 1 warnings, 0 unplaced people"),
       "{summary}\n{diagnostics}"
    );
 }

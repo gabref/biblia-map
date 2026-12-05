@@ -749,7 +749,10 @@ a journey will supply those periods without a second entry on the person.
 
 A single short period also fits inline: `periods = [{ region = "judah", when = "647-580 BCE" }]`.
 
-A person with no `born`, `died`, `periods` *and* no writings gets a warning ("cannot be placed").
+A person with no `born`, `died`, `periods` *and* no writings is listed as **unplaced** ("cannot be placed"):
+not an error or a warning (`--strict` passes), because many genealogy people are known only through
+family links; `check` prints each as `unplaced: …` and counts them in its summary. The genealogy
+estimator (`scripts/timeline/estimate_genealogy.py`, see [estimates.md](estimates.md)) places those it can.
 Writers with no other data (Joel, Agur) are placed through their writings. An office held
 outside the dates of its group (`of`) is a warning.
 
@@ -1238,7 +1241,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
 | ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
-| Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
+| Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | (Person that cannot be placed in time: listed as unplaced, not a warning) |
 | Research folder with an invalid name, a missing metadata file or body, or unexpected contents | Empty article `about` list |
 | Article id differs from folder name or repeats, invalid `updated`, unknown or repeated `about` id, missing English title or summary | Former id in `about` (the warning gives its replacement) |
 | An entry id or former id matches a chapter id | |

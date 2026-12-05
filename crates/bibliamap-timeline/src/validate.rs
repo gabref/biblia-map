@@ -126,6 +126,9 @@ pub struct Stats {
 pub struct Report {
    pub errors: Vec<Diagnostic>,
    pub warnings: Vec<Diagnostic>,
+   /// People with no date of their own: known only through family links (shown in the trees,
+   /// placed later by the genealogy estimator or by research). Not a warning: `--strict` ignores them.
+   pub unplaced: Vec<Diagnostic>,
    pub stats: Stats,
 }
 
@@ -466,6 +469,14 @@ impl Checker {
 
    fn warn(&mut self, at: At, message: impl Into<String>) {
       self.report.warnings.push(Diagnostic {
+         path: at.path.to_string(),
+         line: at.line,
+         message: message.into(),
+      });
+   }
+
+   fn unplaced(&mut self, at: At, message: impl Into<String>) {
+      self.report.unplaced.push(Diagnostic {
          path: at.path.to_string(),
          line: at.line,
          message: message.into(),
@@ -1989,7 +2000,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
 
    if born.is_none() && died.is_none() && person.periods.is_empty() && !checker.writers.contains(id)
    {
-      checker.warn(
+      checker.unplaced(
          at,
          format!(
             "`{id}` has no born, died, periods or writings, so it cannot be placed on the time axis"
@@ -3194,6 +3205,36 @@ periods = [{ region = "judah", when = "830-785 BCE", role = "lived" }]
             "`early` period ends (785 BCE) after death (800 BCE)"
          ),
          "{warnings:?}"
+      );
+   }
+
+   #[test]
+   fn a_person_with_no_dates_is_listed_as_unplaced_not_warned() {
+      let sources = [
+         source("regions/regions.toml", FileKind::Regions, REGIONS),
+         source(
+            "people/family.toml",
+            FileKind::People,
+            r#"
+[[people]]
+id = "linked-only"
+name = { en = "Linked only", it = "Solo legato" }
+"#,
+         ),
+      ];
+
+      let report = validate(&sources);
+
+      assert!(report.errors.is_empty(), "{:?}", report.errors);
+      assert!(report.warnings.is_empty(), "{:?}", report.warnings);
+      assert!(report.is_ok(true));
+      assert_eq!(report.unplaced.len(), 1, "{:?}", report.unplaced);
+      assert!(
+         report.unplaced[0]
+            .to_string()
+            .contains("`linked-only` has no born, died, periods or writings"),
+         "{:?}",
+         report.unplaced
       );
    }
 

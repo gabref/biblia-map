@@ -145,7 +145,7 @@ fn check(sources: &[Source], strict: bool) -> ExitCode {
 
    let stats = &report.stats;
    println!(
-      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} articles, {} checklist items, {} books ({} overrides covering {} chapters, {} verse sections); review: {} checked, {} pending; {} errors, {} warnings",
+      "{} files: {} regions, {} places, {} groups, {} territories ({} shape files), {} people, {} lineages, {} events, {} journeys ({} legs), {} prophecies ({} fulfilments), {} articles, {} checklist items, {} books ({} overrides covering {} chapters, {} verse sections); review: {} checked, {} pending; {} errors, {} warnings, {} unplaced people",
       sources.len(),
       stats.regions,
       stats.places,
@@ -168,7 +168,8 @@ fn check(sources: &[Source], strict: bool) -> ExitCode {
       stats.checked,
       stats.pending,
       report.errors.len(),
-      report.warnings.len()
+      report.warnings.len(),
+      report.unplaced.len()
    );
 
    if report.is_ok(strict) {
@@ -181,6 +182,9 @@ fn check(sources: &[Source], strict: bool) -> ExitCode {
 fn diagnostics(report: &Report) {
    for warning in &report.warnings {
       eprintln!("warning: {warning}");
+   }
+   for person in &report.unplaced {
+      eprintln!("unplaced: {person}");
    }
 
    for error in &report.errors {

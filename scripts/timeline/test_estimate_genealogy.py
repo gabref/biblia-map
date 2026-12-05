@@ -1047,6 +1047,129 @@ class Scenes(unittest.TestCase):
             fx.close()
 
 
+SIBLINGS = """
+[[people]]
+id = "nahshon"
+name = "Nahshon"
+periods = [{ region = "sinai", when = "1500 BCE" }]
+
+[[people]]
+id = "salmon"
+name = "Salmon"
+parents = ["nahshon"]
+
+[[people]]
+id = "boaz"
+name = "Boaz"
+parents = ["salmon"]
+
+[[people]]
+id = "obed"
+name = "Obed"
+parents = ["boaz"]
+periods = [{ region = "judah", when = { between = ["1400 BCE", "1301 BCE"] } }]
+
+[[people]]
+id = "jesse"
+name = "Jesse"
+born = "before 1107 BCE"
+parents = ["obed"]
+
+[[people]]
+id = "david"
+name = "David"
+born = "1107 BCE"
+parents = ["jesse"]
+region = "judah"
+
+[[people]]
+id = "nethanel"
+name = "Nethanel"
+parents = ["jesse"]
+
+[[people]]
+id = "amnon"
+name = "Amnon"
+parents = ["david"]
+
+[[people]]
+id = "nethanels-son"
+name = "Nethanel's son"
+parents = ["nethanel"]
+
+[[people]]
+id = "top4"
+name = "Top"
+born = "1000 BCE"
+region = "egypt"
+
+[[people]]
+id = "a4"
+name = "A"
+parents = ["top4"]
+
+[[people]]
+id = "b4"
+name = "B"
+parents = ["a4"]
+
+[[people]]
+id = "c4"
+name = "C"
+parents = ["b4"]
+
+[[people]]
+id = "x4"
+name = "X"
+parents = ["c4"]
+
+[[people]]
+id = "s4"
+name = "Sibling dated by death only"
+parents = ["c4"]
+died = "850 BCE"
+"""
+
+
+class Siblings(unittest.TestCase):
+    """Fix 5: up-then-down paths (siblings, cousins) and the far-region flag."""
+
+    def setUp(self):
+        self.fx = Fixture({"s.toml": SIBLINGS})
+        self.data = self.fx.data()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_sibling_is_the_nearest_anchor(self):
+        e = est_for(self.data, "nethanel")
+        self.assertEqual((e.above.anchor, e.above.gens), ("david", 2))
+        # David -1106 up one: -1146..-1126 (Jesse, born before 1107 BCE); down one: -1126..-1086
+        self.assertEqual(window(e), ("1130 BCE", "1085 BCE"))
+        self.assertEqual(e.region, "judah")
+        self.assertIn("1 generation up to jesse and 1 generation down to david (a sibling)", e.notes)
+
+    def test_cousin_through_two_steps_each_way(self):
+        e = est_for(self.data, "nethanels-son")
+        # up 2 (nethanel, jesse), down 1 (david): a first cousin once removed is 3 steps
+        self.assertEqual((e.above.anchor, e.above.gens), ("david", 3))
+        self.assertIn("2 generations up to jesse and 1 generation down to david", e.notes)
+
+    def test_side_paths_never_start_downwards(self):
+        hits = eg.walk_side(self.data.people, "jesse", 6)
+        self.assertNotIn("amnon", [h.anchor for h in hits])
+        self.assertEqual([h.anchor for h in eg.walk_side(self.data.people, "david", 6)], [])  # nobody dated
+
+    def test_far_region_is_flagged(self):
+        e = est_for(self.data, "x4")
+        self.assertEqual((e.above.anchor, e.above.gens, e.region), ("top4", 4, "egypt"))
+        self.assertIn("s4", e.flag)  # a placed sibling 2 steps away
+        self.assertEqual(est_for(self.data, "a4").flag, "")
+        out = io.StringIO()
+        eg.report(self.data, eg.estimate_all(self.data, GL, 6, False), out)
+        self.assertIn("Region from far away", out.getvalue())
+
+
 class Writing(unittest.TestCase):
     FILE = MEASURE + """
 # family

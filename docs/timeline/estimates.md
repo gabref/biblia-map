@@ -64,6 +64,18 @@ out, and every one ends with "Not a date stated by any source."
    to 40 years, gives a window of 940 to 880 BCE. Counting up from a dated descendant works the
    same way in reverse.
 
+   **Side lines.** Besides straight up and straight down, the walk also goes up and then down:
+   to a brother (one up, one down), an uncle, a nephew, a cousin. Each step counts as a
+   generation, so a brother is two steps away: Jesse's son Nethanel is counted from his brother
+   David (born 1107 BCE, two steps) and not from Nahshon five generations up. The anchor above
+   is the nearest precise relative, straight up or on a side line, by number of steps; at equal
+   distance the straight line wins. The walk never turns back down the line it came up, and
+   follows only `parents` links on a side line.
+
+   **A check on the region.** When the region comes from a relative more than three
+   generations away while a nearer relative is placed, the run lists the person under "Region
+   from far away" so the region can be checked by hand.
+
    **Birth and first period are kept apart.** Counting from a relative dated by birth gives a
    window for the person's birth; counting from a relative dated by a period (a reign, or a
    scene in adult life such as Korah's rebellion, Num 16) gives a window for the person's first

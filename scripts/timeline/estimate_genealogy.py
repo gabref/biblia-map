@@ -662,16 +662,62 @@ def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
     return walk_all(people, start, up)[0]
 
 
+def is_side(hit: Hit) -> bool:
+    """A sibling or cousin: the path goes up and then down."""
+    return any(m == "child" for m, _ in hit.path) and any(m == "parent" for m, _ in hit.path)
+
+
+def walk_side(people: dict[str, Person], start: str, max_gen: int) -> list[Hit]:
+    """Nearest placed relatives on a side line: k generations up to a common forefather, then m
+    down (a sibling is up 1 and down 1, a first cousin up 2 and down 2), at most max_gen steps.
+
+    Only `parents` links are followed (an `ancestors` link hides how many generations lie
+    between). The walk never comes back down the line it went up, passes through the same
+    people as the straight walks and stops at every other placed person.
+    """
+    heap: list[tuple[int, int, str, tuple]] = [(0, 0, start, ())]  # (steps, phase 0 up / 1 down, id, path)
+    seen: set[tuple[str, int]] = set()
+    hits: dict[str, Hit] = {}
+    while heap:
+        dist, phase, pid, path = heapq.heappop(heap)
+        if (pid, phase) in seen:
+            continue
+        seen.add((pid, phase))
+        p = people[pid]
+        if pid != start and p.placed:
+            if phase == 1 and p.ref is not None:
+                hits.setdefault(pid, Hit(pid, dist, False, p.precise_ref, path))
+            if p.ref is not None and p.precise_ref:
+                continue
+            if p.ref is None and not p.passable:
+                continue
+        if dist >= max_gen:
+            continue
+        came_from = path[-2][1] if len(path) >= 2 else start
+        moves = []
+        if phase == 0:
+            moves += [(x, 0, "parent") for x in p.parents]
+            if pid != start:  # turn down at a common forefather, not back down the line we came up
+                moves += [(x, 1, "child") for x in p.children if x != came_from]
+        else:
+            moves += [(x, 1, "child") for x in p.children]
+        for nid, nphase, move in moves:
+            if nid in people and nid != start and (nid, nphase) not in seen:
+                heapq.heappush(heap, (dist + 1, nphase, nid, path + ((move, nid),)))
+    return sorted(hits.values(), key=lambda h: (h.gens, h.anchor))
+
+
 def nearest(people: dict[str, Person], hits: list[Hit], max_gen: int) -> Hit | None:
-    """The anchor through `parents` only, within max_gen: the nearest precise one if any is
-    reachable, else the nearest imprecise one. Ties go to a born year, then by id."""
+    """The anchor through `parents` (straight, or up and then down a side line), within max_gen:
+    the nearest precise one if any is reachable, else the nearest imprecise one. Ties go to the
+    straight line, then to a born year, then by id."""
     usable = [h for h in hits if not h.via_ancestors and h.gens <= max_gen]
     usable = [h for h in usable if h.precise] or usable
     if not usable:
         return None
     best = min(h.gens for h in usable)
     tied = [h for h in usable if h.gens == best]
-    tied.sort(key=lambda h: (people[h.anchor].ref_from != "born", h.anchor))
+    tied.sort(key=lambda h: (is_side(h), people[h.anchor].ref_from != "born", h.anchor))
     return tied[0]
 
 
@@ -825,6 +871,7 @@ class Estimate:
     reason: str = ""
     target: str = "period"  # period | born (no region known: the window is written as the birth)
     region_from: tuple[str, int] | None = None  # (person, generations away) the region came from
+    flag: str = ""  # a check for the reader of the dry run (a region from far away)
 
 
 def gens_text(n: int) -> str:
@@ -836,6 +883,13 @@ def lengths_text(gl: dict[tuple[str, str], GenLength], measure: str, eras: set[s
     if len(used) == 1:
         return used[0]
     return "each generation counted with the range of its parent's era: " + "; ".join(used)
+
+
+SIDE_NAMES = {(1, 1): "a sibling", (2, 1): "an uncle or aunt", (1, 2): "a nephew or niece",
+              (2, 2): "a first cousin", (3, 1): "a great-uncle or great-aunt", (1, 3): "a grandnephew or grandniece",
+              (3, 2): "a first cousin once removed", (2, 3): "a first cousin once removed",
+              (3, 3): "a second cousin"}
+FAR_REGION = 3  # a region taken from further away than this is flagged when a nearer relative is placed
 
 
 def spouse_text(data: Data) -> str:
@@ -855,6 +909,13 @@ def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str, data: Data
         known = (f"known only between {fmt_year(lo)} and {fmt_year(hi)}" if lo != hi
                  else "its start is open")
         ref += f"; imprecise anchor: {known}, and the window carries that width"
+    if is_side(hit):
+        k = sum(1 for m, _ in hit.path if m == "parent")
+        m = len(hit.path) - k
+        pivot = hit.path[k - 1][1]
+        rel = SIDE_NAMES.get((k, m), "a relative on a side line")
+        return (f"{gens_text(k)} up to {pivot} and {gens_text(m)} down to {a.id} ({rel}) ({ref}), "
+                f"{lengths_text(gl, anchor_measure(a), eras)}")
     if hit.path and hit.path[0][0] == "spouse":
         if len(hit.path) == 1:
             return f"spouse of {a.id} ({ref}), {spouse_text(data)}"
@@ -940,7 +1001,8 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
 
     up_hits, up_met = walk_all(people, p.id, up=True)
     down_hits, down_met = walk_all(people, p.id, up=False)
-    above = nearest(people, up_hits, max_gen)
+    side_hits = walk_side(people, p.id, max_gen)
+    above = nearest(people, up_hits + side_hits, max_gen)
     below = nearest(people, down_hits, max_gen)
     if not above and not below and p.spouses:
         # no blood relative dated within reach: try once more with a spouse as the first step
@@ -1114,7 +1176,46 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
                    region_from=region_from)
     est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
                  + "".join(f"; {x}" for x in parts[2:]) + tail)
+    est.flag = far_region_flag(people, p, region_from, max_gen)
     return est
+
+
+def far_region_flag(people: dict[str, Person], p: Person, region_from: tuple[str, int] | None,
+                    max_gen: int) -> str:
+    """A region taken from a relative more than FAR_REGION steps away, while a placed relative is
+    nearer (up, down, or on a side line), may be the wrong place: say so in the dry run."""
+    if not region_from or region_from[1] <= FAR_REGION:
+        return ""
+    near = [(d, rid) for d, rid in kin(people, p.id, region_from[1] - 1) if people[rid].placed]
+    if not near:
+        return ""
+    d, rid = min(near)
+    return (f"region from {region_from[0]}, {gens_text(region_from[1])} away, while {rid} is placed "
+            f"{gens_text(d)} away")
+
+
+def kin(people: dict[str, Person], start: str, max_steps: int) -> list[tuple[int, str]]:
+    """Every relative within max_steps along parents and children, straight or up-then-down."""
+    out: dict[str, int] = {}
+    heap: list[tuple[int, int, str, str]] = [(0, 0, start, start)]
+    seen: set[tuple[str, int]] = set()
+    while heap:
+        dist, phase, pid, came = heapq.heappop(heap)
+        if (pid, phase) in seen:
+            continue
+        seen.add((pid, phase))
+        if pid != start:
+            out[pid] = min(out.get(pid, dist), dist)
+        if dist >= max_steps:
+            continue
+        p = people[pid]
+        nxt = [(x, 1) for x in p.children if x != came or phase == 1]
+        if phase == 0:
+            nxt += [(x, 0) for x in p.parents]
+        for nid, nphase in nxt:
+            if nid in people and nid != start:
+                heapq.heappush(heap, (dist + 1, nphase, nid, pid))
+    return sorted((d, rid) for rid, d in out.items())
 
 
 def estimable(p: Person) -> bool:
@@ -1389,6 +1490,13 @@ def report(data: Data, ests: list[Estimate], out) -> None:
             gens = " / ".join(f"{n} {h.gens}" for n, h in (("up", e.above), ("down", e.below)) if h)
             where = "as birth" if e.target == "born" else f"region {e.region}"
             print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}; {where}", file=out)
+        print(file=out)
+    flagged = [e for e in ests if e.status == "estimated" and e.flag]
+    if flagged:
+        print(f"Region from far away (more than {gens_text(FAR_REGION)}, with a nearer placed relative; "
+              "check by hand):", file=out)
+        for e in flagged:
+            print(f"  {e.person.id}: {e.flag}", file=out)
         print(file=out)
     for status, title in (("conflict", "Conflicts (nothing written)"), ("too-far", "Beyond --max-gen"),
                           ("too-few-pairs", "Too few pairs to measure (listed, not written)"),

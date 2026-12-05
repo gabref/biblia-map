@@ -52,12 +52,12 @@ Window for all: `468-467 BCE`, role `lived`, period confidence `low`, entry conf
 | machnadebai | Machnadebai | Ezra 10:40 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | sharai | Sharai | Ezra 10:40 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | shashai | Shashai | Ezra 10:40 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
-| azarel-son-of-bani | Azarel | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
-| shelemiah-son-of-bani | Shelemiah | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
-| shemariah-son-of-bani | Shemariah | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
+| azarel-house-of-binnui | Azarel | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
+| shelemiah-house-of-binnui | Shelemiah | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
+| shemariah-house-of-binnui | Shemariah | Ezra 10:41 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | shallum-married-foreign-wife | Shallum | Ezra 10:42 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | amariah-married-foreign-wife | Amariah | Ezra 10:42 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
-| joseph-son-of-bani | Joseph | Ezra 10:42 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
+| joseph-house-of-binnui | Joseph | Ezra 10:42 | Binnui | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | benaiah-son-of-nebo | Benaiah | Ezra 10:43 | Nebo | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | jaddai | Jaddai | Ezra 10:43 | Nebo | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
 | jeiel-son-of-nebo | Jeiel | Ezra 10:43 | Nebo | 468-467 BCE | Ezra 10:9, 16-17; 7:8-9 | low |
@@ -74,7 +74,7 @@ Window for all: `468-467 BCE`, role `lived`, period confidence `low`, entry conf
 - nathan-married-foreign-wife (Ezra 10:39, Natan): no checklist row; in the Binnui house.
 
 ## Disagreements with the checklist or triage
-- Ezra 10:38-42 is a single list under "sons of Binnui" (Shimei ... Joseph); the next house named is Nebo (10:43). The checklist ids azarel-son-of-bani, shelemiah-son-of-bani, shemariah-son-of-bani and joseph-son-of-bani (and the family_link hints parent:bani) say Bani; the entries keep those ids but name the house of Binnui. Suggest renaming the ids in a later pass.
+- Ezra 10:38-42 is a single list under "sons of Binnui" (Shimei ... Joseph); the next house named is Nebo (10:43). The checklist ids were azarel-son-of-bani, shelemiah-son-of-bani, shemariah-son-of-bani and joseph-son-of-bani (and the family_link hints parent:bani), which said Bani; the project manager renamed them to azarel-house-of-binnui, shelemiah-house-of-binnui, shemariah-house-of-binnui and joseph-house-of-binnui (commit bb292ee).
 - jeremai: triage said parent Bani; Ezra 10:33 puts him in the house of Hashum.
 - Two Shelemiahs in the Binnui list (10:39 and 10:41) are kept as two entries because the verses list the name twice.
 - No `parents` were written for any man: a house name ("sons of Bani") is a clan, not a stated father, and the ancestors bani-ancestor-returning-family, pahath-moab and hashum are ancestors of the Ezra 2 families.
@@ -82,3 +82,8 @@ Window for all: `468-467 BCE`, role `lived`, period confidence `low`, entry conf
 
 ## Needs outside this file
 - Rename of the four Bani ids above if wanted; checklists linking for the two new ids.
+
+## Review 2026-12-05
+
+- Report ids corrected: the four Binnui-house ids are `azarel-house-of-binnui`, `shelemiah-house-of-binnui`, `shemariah-house-of-binnui`, `joseph-house-of-binnui` (renamed by the project manager, bb292ee); the statement that this batch says 468-467 for all its men now matches the file (fb844ab).
+- Missing men: none belong to this batch; the Ezra 10:20-23 men are in b33.

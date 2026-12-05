@@ -6,12 +6,13 @@ id = "eliashib-high-priest"
 name = { en = "Eliashib (high priest)", it = "Eliasib (sommo sacerdote)" }
 sex = "male"
 roles = ["priest"]
+parents = ["joiakim"]
 importance = "minor"
 refs = ["Neh 3:1", "Neh 3:20-21"]
 tags = ["wall-builder"]
 confidence = "high"
 sources = ["Neh 3:1", "Neh 3:20-21", { cite = "it-1 “Eliashib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001298" }]
-notes = "New id, not in a checklist. Neh 3:1 names him high priest and has him build the Sheep Gate with his brothers the priests; his house is a landmark of the wall (Neh 3:20-21). Insight (it-1 Eliashib, opened 2026-12-05) calls him high priest in Nehemiah's day and gives no year. The same man appears again in Neh 13:4-7 (Tobiah's room); that scene is not dated here. No family link is written: his father (Neh 12:10) belongs to another batch."
+notes = "New id, not in a checklist. Neh 3:1 names him high priest and has him build the Sheep Gate with his brothers the priests; his house is a landmark of the wall (Neh 3:20-21). Insight (it-1 Eliashib, opened 2026-12-05) calls him high priest in Nehemiah's day and gives no year. The same man appears again in Neh 13:4-7 (Tobiah's room); that scene is not dated here. Parent: Neh 12:10 (Joiakim became father to Eliashib, and Eliashib to Joiada). That this Eliashib is the high priest of Neh 3:1 rests on Neh 13:28 (Joiada the son of Eliashib the high priest) and it-1 Eliashib (a grandson of Jeshua, opened 2026-12-05)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -206,7 +207,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "rephaiah-son-of-hur"
 name = { en = "Rephaiah (son of Hur)", it = "Refaia (figlio di Hur)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:9"]
 tags = ["wall-builder"]
@@ -307,7 +307,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "shallum-son-of-hallohesh"
 name = { en = "Shallum (son of Hallohesh)", it = "Sallum (figlio di Alloes)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:12"]
 tags = ["wall-builder"]
@@ -348,7 +347,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "malchijah-son-of-rechab"
 name = { en = "Malchijah (son of Rechab)", it = "Malchia (figlio di Recab)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:14"]
 tags = ["wall-builder"]
@@ -369,7 +367,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "shallun"
 name = { en = "Shallun (son of Colhozeh)", it = "Sallun (figlio di Coloze)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:15"]
 tags = ["wall-builder"]
@@ -390,7 +387,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "nehemiah-son-of-azbuk"
 name = { en = "Nehemiah (son of Azbuk)", it = "Neemia (figlio di Azbuc)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:16"]
 tags = ["wall-builder"]
@@ -431,7 +427,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "hashabiah-ruler-half-keilah"
 name = { en = "Hashabiah (prince of half the district of Keilah)", it = "Asabia (principe di metà del distretto di Cheila)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:17"]
 tags = ["wall-builder"]
@@ -452,7 +447,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "bavvai"
 name = { en = "Bavvai (son of Henadad)", it = "Bavvai (figlio di Enadad)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:18"]
 tags = ["wall-builder"]
@@ -473,7 +467,6 @@ notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of t
 id = "ezer-son-of-jeshua"
 name = { en = "Ezer (son of Jeshua)", it = "Ezer (figlio di Iesua)" }
 sex = "male"
-roles = ["ruler"]
 importance = "minor"
 refs = ["Neh 3:19"]
 tags = ["wall-builder"]
@@ -575,11 +568,11 @@ id = "binnui-son-of-henadad"
 name = { en = "Binnui (son of Henadad)", it = "Binnui (figlio di Enadad)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 3:24"]
-tags = ["wall-builder"]
+refs = ["Neh 3:24", "Neh 10:9"]
+tags = ["wall-builder", "covenant"]
 confidence = "high"
-sources = ["Neh 3:24"]
-notes = "Henadad has no entry. Bavvai son of Henadad (Neh 3:18) names the same father; no sibling link is written because no verse calls them brothers. Not stated to be the Levite Binnui of Ezra 8:33."
+sources = ["Neh 3:24", "Neh 10:9"]
+notes = "Neh 10:9 lists among the Levites who attested the covenant \"Binnui of the sons of Henadad\": same name and same father as Neh 3:24, so one entry (second period). Henadad has no entry. Bavvai son of Henadad (Neh 3:18) names the same father; no sibling link is written because no verse calls them brothers. Not stated to be the Levite Binnui of Ezra 8:33."
 
 [[people.periods]]
 place = "jerusalem"
@@ -589,6 +582,15 @@ label = { en = "Repairs from the house of Azariah to the corner (Neh 3:24)", it 
 confidence = "low"
 sources = ["Neh 2:1", "Neh 6:15"]
 notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:9)", it = "Levita che appone il sigillo al patto (Neemia 10:9)" }
+confidence = "low"
+sources = ["Neh 9:38", "Neh 10:1", "Neh 10:9", "Neh 6:15"]
+notes = "Window: as the other signers of Neh 10 (entry zedekiah-sealed-agreement): the seventh month of the year of the wall, 455 BCE (Neh 9:1; 10:1; entry law-read-at-the-water-gate)."
 
 [[people]]
 id = "palal"

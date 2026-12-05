@@ -92,8 +92,8 @@ sources = ["Neh 12:1", "Neh 12:7"]
 notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
 
 [[people]]
-id = "hilkiah-returned-priest-head"
-name = { en = "Hilkiah (head of the priests who went up with Zerubbabel)", it = "Ilchia (capo dei sacerdoti saliti con Zorobabele)" }
+id = "hilkiah-priest-returned-zerubbabel"
+name = { en = "Hilkiah (priest who went up with Zerubbabel)", it = "Ilchia (sacerdote salito con Zorobabele)" }
 sex = "male"
 roles = ["priest"]
 region = "judah"
@@ -101,7 +101,7 @@ refs = ["Neh 12:7"]
 importance = "minor"
 confidence = "high"
 sources = ["Neh 12:1", "Neh 12:7"]
-notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Hilkiah in Joiakim's days (Neh 12:21) is headed by Hashabiah (entry hashabiah-head-of-hilkiah)."
+notes = "Named, with Sallu, Amok and Jedaiah, among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Hilkiah in Joiakim's days (Neh 12:21) is headed by Hashabiah (entry hashabiah-head-of-hilkiah)."
 
 [[people.periods]]
 region = "judah"
@@ -163,16 +163,16 @@ refs = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
 importance = "minor"
 confidence = "high"
 sources = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
-notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which has no parent link to him yet)."
+notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which carries the parent link to him)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "lived"
 label = { en = "In whose days the priestly houses were listed (Neh 12:12, 26)", it = "Ai cui giorni furono elencate le case sacerdotali (Neemia 12:12, 26)" }
 confidence = "low"
-sources = ["Neh 12:10", "Neh 12:26", "Neh 3:1", "Neh 6:15"]
-notes = "Window: his days come after Jeshua's return in 537 BCE (entry jeshua-son-of-jozadak, from 537 with no end; Joiakim is Jeshua's son, Neh 12:10, 26) and before or at the time of his son Eliashib, the high priest when the wall work began in 455 BCE (Neh 3:1; event walls-rebuilt). Neh 12:26 says the Levites served in the days of Joiakim and also in those of Nehemiah and Ezra, so his days may reach the time of Ezra (468 BCE) and Nehemiah; the 455 end is the latest point at which the verses show his son already in office, not a death date. The verses give no year for Joiakim."
+sources = ["Neh 12:10", "Neh 12:26", "Neh 3:1", "Neh 6:15", "Hag 1:1"]
+notes = "Window: his days come after Jeshua's (entry jeshua-son-of-jozadak, high priest from 537 BCE and still named in 520, Hag 1:1; Joiakim is Jeshua's son, Neh 12:10, 26) and before or at the time of his son Eliashib, the high priest when the wall work began in 455 BCE (Neh 3:1; event walls-rebuilt). Neh 12:26 says the Levites served in the days of Joiakim and also in those of Nehemiah and Ezra, so his days may reach the time of Ezra (468 BCE) and Nehemiah; the 455 end is the latest point at which the verses show his son already in office, not a death date. The verses give no year for Joiakim. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "meraiah"
@@ -188,12 +188,12 @@ notes = "Named as the head of the priestly house of Seraiah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Seraiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Seraia ai giorni di Ioiachim (Neemia 12:12)" }
 confidence = "low"
-sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "hananiah-priest"
@@ -209,12 +209,12 @@ notes = "Named as the head of the priestly house of Jeremiah in the days of Joia
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Jeremiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Geremia ai giorni di Ioiachim (Neemia 12:12)" }
 confidence = "low"
-sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 
 [[people]]
@@ -231,12 +231,12 @@ notes = "Named as the head of the priestly house of Ezra in the days of Joiakim 
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Ezra in the days of Joiakim (Neh 12:13)", it = "Capo della casa sacerdotale di Esdra ai giorni di Ioiachim (Neemia 12:13)" }
 confidence = "low"
-sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "jehohanan-priestly-house-head"
@@ -252,12 +252,12 @@ notes = "Named as the head of the priestly house of Amariah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Amariah in the days of Joiakim (Neh 12:13)", it = "Capo della casa sacerdotale di Amaria ai giorni di Ioiachim (Neemia 12:13)" }
 confidence = "low"
-sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "jonathan-priest-of-malluchi"
@@ -273,12 +273,12 @@ notes = "Named as the head of the priestly house of Malluchi in the days of Joia
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Malluchi in the days of Joiakim (Neh 12:14)", it = "Capo della casa sacerdotale di Malluchi ai giorni di Ioiachim (Neemia 12:14)" }
 confidence = "low"
-sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "joseph-head-of-shebaniah"
@@ -294,12 +294,12 @@ notes = "Named as the head of the priestly house of Shebaniah in the days of Joi
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Shebaniah in the days of Joiakim (Neh 12:14)", it = "Capo della casa sacerdotale di Sebania ai giorni di Ioiachim (Neemia 12:14)" }
 confidence = "low"
-sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "adna-priestly-house-head"
@@ -315,12 +315,12 @@ notes = "Named as the head of the priestly house of Harim in the days of Joiakim
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Harim in the days of Joiakim (Neh 12:15)", it = "Capo della casa sacerdotale di Arim ai giorni di Ioiachim (Neemia 12:15)" }
 confidence = "low"
-sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "helkai"
@@ -336,12 +336,12 @@ notes = "Named as the head of the priestly house of Meraioth in the days of Joia
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Meraioth in the days of Joiakim (Neh 12:15)", it = "Capo della casa sacerdotale di Meraiot ai giorni di Ioiachim (Neemia 12:15)" }
 confidence = "low"
-sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "zechariah-head-of-iddo"
@@ -357,12 +357,12 @@ notes = "Named as the head of the priestly house of Iddo in the days of Joiakim 
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Iddo in the days of Joiakim (Neh 12:16)", it = "Capo della casa sacerdotale di Iddo ai giorni di Ioiachim (Neemia 12:16)" }
 confidence = "low"
-sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "meshullam-head-of-ginnethon"
@@ -378,12 +378,12 @@ notes = "Named as the head of the priestly house of Ginnethon in the days of Joi
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Ginnethon in the days of Joiakim (Neh 12:16)", it = "Capo della casa sacerdotale di Ghinneton ai giorni di Ioiachim (Neemia 12:16)" }
 confidence = "low"
-sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "zichri-head-of-abijah"
@@ -399,12 +399,12 @@ notes = "Named as the head of the priestly house of Abijah in the days of Joiaki
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Abijah in the days of Joiakim (Neh 12:17)", it = "Capo della casa sacerdotale di Abia ai giorni di Ioiachim (Neemia 12:17)" }
 confidence = "low"
-sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "piltai"
@@ -420,12 +420,12 @@ notes = "Named as the head of the priestly house of Moadiah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Moadiah in the days of Joiakim (Neh 12:17)", it = "Capo della casa sacerdotale di Moadia ai giorni di Ioiachim (Neemia 12:17)" }
 confidence = "low"
-sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 
 [[people]]
@@ -442,12 +442,12 @@ notes = "Named as the head of the priestly house of Bilgah in the days of Joiaki
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Bilgah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Bilga ai giorni di Ioiachim (Neemia 12:18)" }
 confidence = "low"
-sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "jehonathan-priestly-house-head"
@@ -463,12 +463,12 @@ notes = "Named as the head of the priestly house of Shemaiah in the days of Joia
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Shemaiah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Semaia ai giorni di Ioiachim (Neemia 12:18)" }
 confidence = "low"
-sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "mattenai-priestly-house-head"
@@ -484,12 +484,12 @@ notes = "Named as the head of the priestly house of Joiarib in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Joiarib in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Ioiarib ai giorni di Ioiachim (Neemia 12:19)" }
 confidence = "low"
-sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "uzzi-head-of-jedaiah"
@@ -505,12 +505,12 @@ notes = "Named as the head of the priestly house of Jedaiah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:19)" }
 confidence = "low"
-sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "kallai"
@@ -526,12 +526,12 @@ notes = "Named as the head of the priestly house of Sallai in the days of Joiaki
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Sallai in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Sallai ai giorni di Ioiachim (Neemia 12:20)" }
 confidence = "low"
-sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "eber-head-priestly-house"
@@ -547,12 +547,12 @@ notes = "Named as the head of the priestly house of Amok in the days of Joiakim 
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Amok in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Amoc ai giorni di Ioiachim (Neemia 12:20)" }
 confidence = "low"
-sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "hashabiah-head-of-hilkiah"
@@ -568,12 +568,12 @@ notes = "Named as the head of the priestly house of Hilkiah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Hilkiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Ilchia ai giorni di Ioiachim (Neemia 12:21)" }
 confidence = "low"
-sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "nethanel-head-of-jedaiah"
@@ -589,12 +589,12 @@ notes = "Named as the head of the priestly house of Jedaiah in the days of Joiak
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "455 BCE"] }
+when = { between = ["520 BCE", "455 BCE"] }
 role = "served"
 label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:21)" }
 confidence = "low"
-sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
-notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26", "Hag 1:1"]
+notes = "Window: the same as entry joiakim (520-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "hashabiah-levite-chief"
@@ -609,12 +609,12 @@ notes = "Named among the Levites who served in the days of Joiakim son of Jeshua
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "443 BCE"] }
+when = { between = ["520 BCE", "443 BCE"] }
 role = "served"
 label = { en = "Head of the Levites who praised and gave thanks", it = "Capo dei leviti che lodavano e ringraziavano" }
 confidence = "low"
-sources = ["Neh 12:24", "Neh 12:26"]
-notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+sources = ["Neh 12:24", "Neh 12:26", "Hag 1:1"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the earliest point of Joiakim's days (not before 520 BCE, see below) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "meshullam-gatekeeper"
@@ -629,12 +629,12 @@ notes = "Named among the Levites who served in the days of Joiakim son of Jeshua
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "443 BCE"] }
+when = { between = ["520 BCE", "443 BCE"] }
 role = "served"
 label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
 confidence = "low"
-sources = ["Neh 12:25", "Neh 12:26"]
-notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+sources = ["Neh 12:25", "Neh 12:26", "Hag 1:1"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the earliest point of Joiakim's days (not before 520 BCE, see below) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 
 [[people]]
@@ -650,12 +650,12 @@ notes = "Named among the Levites who served in the days of Joiakim son of Jeshua
 
 [[people.periods]]
 region = "judah"
-when = { between = ["537 BCE", "443 BCE"] }
+when = { between = ["520 BCE", "443 BCE"] }
 role = "served"
 label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
 confidence = "low"
-sources = ["Neh 12:25", "Neh 12:26"]
-notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+sources = ["Neh 12:25", "Neh 12:26", "Hag 1:1"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the earliest point of Joiakim's days (not before 520 BCE, see below) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say. Derived: Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's); Jeshua is still high priest in 520 BCE (Hag 1:1; entry jeshua-son-of-jozadak), so the list is not placed before 520. The verses give no year for it."
 
 [[people]]
 id = "hoshaiah-wall-dedication"

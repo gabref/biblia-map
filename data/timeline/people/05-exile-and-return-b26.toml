@@ -281,7 +281,7 @@ sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
 notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
 
 [[people]]
-id = "shemaiah-son-of-adonikam"
+id = "shemaiah-of-adonikam"
 name = { en = "Shemaiah (of the last sons of Adonikam)", it = "Semaia (degli ultimi figli di Adonicam)" }
 sex = "male"
 importance = "minor"
@@ -568,7 +568,7 @@ importance = "minor"
 refs = ["Ezra 8:17"]
 tags = ["returned-with-ezra"]
 confidence = "high"
-sources = ["Ezra 7:9", "Ezra 8:17", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:17"]
 notes = "Ezra told the men to go to Iddo, the leader at Casiphia, and his brothers the temple servants, to ask for ministers for the house of God (Ezra 8:17). Not shown to be any other Iddo of the data."
 
 [[people.periods]]
@@ -577,7 +577,7 @@ when = "468 BCE"
 role = "lived"
 label = { en = "Leader at Casiphia", it = "Capo a Casifia" }
 confidence = "medium"
-sources = ["Ezra 7:9", "Ezra 8:17", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:17"]
 notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
@@ -588,7 +588,7 @@ importance = "minor"
 refs = ["Ezra 8:19"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
-sources = ["Ezra 7:9", "Ezra 8:19", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
 notes = "Brought with his brothers and their sons, 20 men, when Iddo's people sent ministers (Ezra 8:18-19). The verse reads \"Hashabiah, and with him Jeshaiah from the Merarites\": it does not say whether Hashabiah himself was a Merarite. Ezra 8:24 names a Hashabiah beside Sherebiah among the chiefs of the priests; the verses do not say it is the same man, so he is kept as a separate entry."
 
 [[people.periods]]
@@ -597,7 +597,7 @@ when = "468 BCE"
 role = "lived"
 label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
 confidence = "medium"
-sources = ["Ezra 7:9", "Ezra 8:19", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
 notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
@@ -608,7 +608,7 @@ importance = "minor"
 refs = ["Ezra 8:19"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
-sources = ["Ezra 7:9", "Ezra 8:19", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
 notes = "Brought with Hashabiah, from the Merarites, with his brothers and their sons (Ezra 8:19). Not shown to be the Jeshaiah of Ezra 8:7."
 
 [[people.periods]]
@@ -617,19 +617,19 @@ when = "468 BCE"
 role = "lived"
 label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
 confidence = "medium"
-sources = ["Ezra 7:9", "Ezra 8:19", "Ezra 8:17"]
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
 notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "sherebiah"
-name = { en = "Sherebiah (Levite, of the sons of Mahli)", it = "Serebia (levita, dei figli di Mahli)" }
+name = { en = "Sherebiah (of the sons of Mahli)", it = "Serebia (dei figli di Mahli)" }
 sex = "male"
 importance = "minor"
 refs = ["Ezra 8:18", "Ezra 8:24"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
 sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:24", { cite = "it-2 “Sherebiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004020" }]
-notes = "A discreet man of the sons of Mahli, grandson of Levi, brought with his sons and brothers, 18 men (Ezra 8:18). Ezra 8:24 names a Sherebiah first among the 12 chiefs of the priests set apart to guard the gifts; Insight on Sherebiah (No. 2) says he is probably the same man, the verse itself does not say so. Later mentions (Neh 8:7; 12:24) are outside this batch and are not linked. Mahli is named only as an ancestor and is left out as genealogy."
+notes = "A discreet man of the sons of Mahli, grandson of Levi, brought with his sons and brothers, 18 men (Ezra 8:18). Ezra 8:24 names a Sherebiah first among the 12 chiefs of the priests set apart to guard the gifts; Insight on Sherebiah (No. 2) says he is probably the same man, the verse itself does not say so. Other Sherebiahs: Neh 12:8 (went up with Zerubbabel, 537 BCE), Neh 8:7, 12:24; not linked here (see the b33 entries). Mahli is named only as an ancestor and is left out as genealogy."
 
 [[people.periods]]
 region = "babylonia"
@@ -675,10 +675,10 @@ name = { en = "Meremoth (priest, son of Urijah)", it = "Meremot (sacerdote, figl
 sex = "male"
 roles = ["priest"]
 importance = "minor"
-refs = ["Ezra 8:33"]
+refs = ["Ezra 8:33", "Neh 3:4", "Neh 3:21"]
 confidence = "high"
-sources = ["Ezra 8:32-33", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
-notes = "The priest to whom the silver, gold and utensils were handed over in the house of God on the fourth day (Ezra 8:33). Insight on Meremoth calls him a prominent priest of the days of Ezra and Nehemiah and cites Ezra 8:31-34; the Meremoth of Neh 3:4, 21 is not linked here. Urijah is named only as his father and is left out as genealogy."
+sources = ["Ezra 8:32-33", "Neh 3:4", "Neh 3:21", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
+notes = "The priest to whom the silver, gold and utensils were handed over in the house of God on the fourth day (Ezra 8:33). Insight on Meremoth calls him a prominent priest of the days of Ezra and Nehemiah and cites Ezra 8:31-34; Neh 3:4 and 3:21 name \"Meremoth the son of Uriah the son of Hakkoz\" among the wall builders: same name, same father, a priestly house; read as the same man, though the verses do not say so outright (second period). Urijah is named only as his father and is left out as genealogy."
 
 [[people.periods]]
 place = "jerusalem"
@@ -688,6 +688,15 @@ label = { en = "Priest receiving the gifts in the temple", it = "Sacerdote che r
 confidence = "medium"
 sources = ["Ezra 8:32-33", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
 notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th month, Ezra 7:9), stayed three days and weighed the gifts on the fourth day, so the 5th month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). The exact day depends on whether the arrival day is counted; only the year is stored. Place: the house of God in Jerusalem (Ezra 8:33)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs two sections of the wall (Neh 3:4; 3:21)", it = "Ripara due tratti delle mura (Neemia 3:4; 3:21)" }
+confidence = "low"
+sources = ["Neh 3:4", "Neh 3:21", "Neh 6:15"]
+notes = "Window: as every builder of Neh 3, the wall work of the 20th year of Artaxerxes ended on the 25th of Elul (Neh 6:15, event walls-rebuilt, 455 BCE). Same man as Ezra 8:33 by name and father (Uriah), not stated outright. The Meremoth priest of Neh 10:5 (meremoth-priest-sealed-agreement) and of Neh 12:3 stay possible, not stated."
 
 [[people]]
 id = "eleazar-son-of-phinehas"

@@ -55,7 +55,7 @@ New ids not in a checklist: eliashib-high-priest (Insight it-1 "Eliashib", https
 
 ## Left out as genealogy (named only as father or grandfather in "son of")
 
-imri-father-of-zaccur, hassenaah (the sons of Hassenaah, a group, built the Fish Gate), baana-father-of-zadok, berechiah-father-of-meshullam, meshezabel-father-of-berechiah, besodeiah, harhaiah, hur-father-of-rephaiah, harumaph, hashabneiah-father-of-hattush, hallohesh, colhozeh, azbuk, bani-father-of-rehum, jeshua-father-of-ezer, zabbai-father-of-baruch, maaseiah-father-of-azariah, ananiah, uzai, immer-father-of-zadok, shecaniah-father-of-shemaiah, shelemiah-father-of-hananiah, zalaph.
+imri-father-of-zaccur, hassenaah (a house or clan, not genealogy: the sons of Hassenaah built the Fish Gate), baana-father-of-zadok, berechiah-father-of-meshullam, meshezabel-father-of-berechiah, besodeiah, harhaiah, hur-father-of-rephaiah, harumaph, hashabneiah-father-of-hattush, hallohesh, colhozeh, azbuk, bani-father-of-rehum, jeshua-father-of-ezer, zabbai-father-of-baruch, maaseiah-father-of-azariah, ananiah, uzai, immer-father-of-zadok, shecaniah-father-of-shemaiah, shelemiah-father-of-hananiah, zalaph.
 
 ## Disagreements and cautions
 
@@ -70,3 +70,11 @@ imri-father-of-zaccur, hassenaah (the sons of Hassenaah, a group, built the Fish
 - Meremoth son of Uriah (Neh 3:4, 3:21) is not in my ids; his checklist id meremoth-son-of-urijah is in batch 26. His entry should add the 455 BCE wall window.
 - Eliashib's father (Neh 12:10) and a `parents` link from eliashib-high-priest belong to batch 32 or the owner.
 - The men of Jericho, Tekoa, Gibeon, Zanoah, the priests, goldsmiths and traders are groups, not people: not added.
+
+## Review 2026-12-05
+
+- Important 1: `roles = ["ruler"]` deleted on the eight district princes (Rephaiah, Shallum son of Hallohesh, Malchijah son of Rechab, Shallun, Nehemiah son of Azbuk, Hashabiah, Bavvai, Ezer): the role means a ruler outside Israel and Judah; the period `served` and its label say the office.
+- Important 3: `eliashib-high-priest` now has `parents = ["joiakim"]` (Neh 12:10; that he is the high priest of Neh 3:1 rests on Neh 13:28 and it-1 "Eliashib").
+- Important 4 (b26/b29): Meremoth son of Uriah is tied to Neh 3:4 and 3:21 in his b26 entry; no second entry here.
+- Important 5: `binnui-son-of-henadad` gets Neh 10:9 ("Binnui of the sons of Henadad", same name and father) as a ref and a second period (455 BCE, covenant); no second Binnui is added in b33 or b30.
+- Minor 6: `hassenaah` is a house or clan, not genealogy: wording fixed above.

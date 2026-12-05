@@ -71,3 +71,8 @@ Each is named only as a father or forefather in a "son of … son of" line, neve
 ## Disagreements
 
 None between sources; the only conflicts are the two checklist ids above that say more than, or contradict, the verse.
+
+## Review 2026-12-05
+
+- Minor 3: `bakbukiah` label now "Levite, second among his brothers" (it "Levita, secondo tra i suoi fratelli"), as Neh 11:17.
+- Missing men of Neh 11:3-24 added in b33: Sallu son of Meshullam, Judah son of Hassenuah, Jedaiah son of Joiarib, Jachin, Seraiah son of Hilkiah, Adaiah son of Jeroham, Shemaiah son of Hasshub, Shabbethai and Jozabad (heads of the Levites), Mattaniah son of Micah, Akkub, Talmon, Ziha.

@@ -164,7 +164,7 @@ region = "judah"
 place = "jerusalem"
 when = { between = ["455 BCE", "443 BCE"] }
 role = "lived"
-label = { en = "Levite, second among those leading the praise, living in Jerusalem", it = "Levita, secondo tra quelli che guidano la lode, a Gerusalemme" }
+label = { en = "Levite, second among his brothers, living in Jerusalem", it = "Levita, secondo tra i suoi fratelli, a Gerusalemme" }
 confidence = "low"
 sources = ["Neh 11:17", "Neh 11:1-3", "Neh 5:14"]
 notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were cast, and the book belongs to Nehemiah's time. Entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the lots, so the whole span is the window."

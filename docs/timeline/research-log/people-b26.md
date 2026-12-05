@@ -34,7 +34,7 @@ Sources opened: Insight "Sherebiah" (wol 1200004020) and "Meremoth" (wol 1200002
 | johanan-son-of-hakkatan | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:12) | medium |
 | eliphelet-returned-ezra | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:13) | medium |
 | jeiel-returned-ezra | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:13) | medium |
-| shemaiah-son-of-adonikam | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:13) | medium |
+| shemaiah-of-adonikam | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:13) | medium |
 | uthai-son-of-bigvai | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:14) | medium |
 | zabbud | 468 BCE | Goes up from Babylon with Ezra as a head of a house (Ezra 7:7; Ezra 7:9; Ezra 8:14) | medium |
 | eliezer-leader-sent-iddo | 468 BCE | Leading man sent to Iddo (Ezra 7:9; Ezra 8:15-17) | medium |
@@ -87,3 +87,12 @@ Sources opened: Insight "Sherebiah" (wol 1200004020) and "Meremoth" (wol 1200002
 
 - Nathan and the instructor Elnathan: new ids (above); add to the checklist if wanted.
 - Later namesakes (Meremoth of Neh 3:4, 21; Sherebiah of Neh 8:7 and 12:24; Hattush of Ezra 8:2, not in this batch) are not linked.
+
+## Review 2026-12-05
+
+- Important 2: Hattush of Ezra 8:2 added as `hattush-sons-david-returned` in b33 (468 BCE, `travelled`, `medium`), as the other heads of this batch.
+- `sherebiah` note: lists the other Sherebiahs (Neh 12:8, 537 BCE; Neh 8:7; Neh 12:24), not linked; entry renamed "Sherebiah (of the sons of Mahli)" (it "Serebia (dei figli di Mahli)"), without "Levite", since Ezra 8:24 has him among the chiefs of the priests.
+- Left out as genealogy, added to the list: Jeshua (Ezra 8:33, "Jozabad son of Jeshua"), patronymic only; it is not the high priest of Ezra 3:2, no verse says so.
+- Duplicated source strings removed on `iddo-leader-casiphia` and on the Hashabiah and Jeshaiah entries of Ezra 8:19 (the cited verses are now 8:18 and 8:19).
+- `meremoth-son-of-urijah`: Neh 3:4 and 3:21 name "Meremoth the son of Uriah the son of Hakkoz": same name, same father, a priestly house. Refs and a second period (455 BCE, `lived`, `low`) added; the Meremoth of Neh 10:5 and 12:3 stay possible, not stated (b33 has Neh 12:3 as `meremoth-priest-returned-zerubbabel`).
+- Renamed: `shemaiah-son-of-adonikam` -> `shemaiah-of-adonikam` (the verse says "of the last sons of Adonikam").

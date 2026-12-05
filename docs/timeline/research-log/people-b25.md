@@ -45,3 +45,11 @@ None: nobody in this batch appears only as a relation.
 
 - `hanani-brother-of-nehemiah` already exists (Neh 7:2); nothing to change.
 - Optional: add the new Hananiah to the people of event walls-rebuilt, and the leaders to return-from-exile.
+
+## Review 2026-12-05
+
+- `kadmiel` note corrected: Neh 12:8 is not "in Nehemiah's day" but belongs to the list of those who went up with Zerubbabel (Neh 12:1), 537 BCE; Neh 9:4-5 (455 BCE) and Neh 12:24 are the later ones. The identity with the Kadmiel of Neh 12:8 is not stated, so it is not merged; the other Kadmiels are separate entries in b33 (`kadmiel-levite-returned-zerubbabel`, `kadmiel-levite-prayed-fast`, `kadmiel-levite-sealed-agreement`).
+- `hananiah-commander-fortress`: sentence added that the window moves with the alternative 445 BCE of `walls-rebuilt`.
+- `rehum-returned-zerubbabel`: pointer added to the Neh 12:3 priest Rehum (`rehum-priest-returned-zerubbabel`, b32); possible, not stated, kept separate.
+- Minor 8 (no change asked): the houses left out and the Ezra 2:61 families stay as reported.
+- Missing men: none belong to this batch.

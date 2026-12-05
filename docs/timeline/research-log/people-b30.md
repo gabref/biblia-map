@@ -52,7 +52,7 @@ Batches 25-29 are being merged at the same time; in my worktree only b25 (first 
 
 ## Names in Neh 10:1-27 that have no row in this batch (the triage matched them to other ids)
 
-Nehemiah (10:1, existing `nehemiah`); priests Harim, Daniel, Abijah, Mijamin, Maaziah (10:5-8); Levites Binnui, Kadmiel, Shebaniah, Hodiah (twice), Kelita, Pelaiah, Rehob, Sherebiah, Bani (10:9-13); heads Parosh, Pahath-moab, Elam, Zattu, Azgad, Bebai, Bigvai, Adin, Ater, Hashum, Bezai, Hariph, Anathoth (a place name), Meshezabel, Zadok, Hananiah, Anaiah, Hallohesh, Harim (10:14-27). I did not add them; the project manager should check that each has an entry from another batch, or decide on a follow-up batch (Harim, Daniel, Abijah, Mijamin, Maaziah, Binnui, Kadmiel, Kelita, Pelaiah, Rehob, Sherebiah, Anaiah and Anathoth have no obvious owner among batches 25-32).
+Nehemiah (10:1, existing `nehemiah`); priests Harim, Daniel, Abijah, Mijamin, Maaziah (10:5-8); Levites Binnui, Kadmiel, Shebaniah, Hodiah (twice), Kelita, Pelaiah, Rehob, Sherebiah, Bani (10:9-13); heads Parosh, Pahath-moab, Elam, Zattu, Azgad, Bebai, Bigvai, Adin, Ater, Hashum, Bezai, Hariph, Anathoth (name in the list; man or place not stated), Meshezabel, Zadok, Hananiah, Anaiah, Hallohesh, Harim (10:14-27). I did not add them; the project manager should check that each has an entry from another batch, or decide on a follow-up batch (Harim, Daniel, Abijah, Mijamin, Maaziah, Binnui, Kadmiel, Kelita, Pelaiah, Rehob, Sherebiah, Anaiah and Anathoth have no obvious owner among batches 25-32).
 
 ## Disagreements
 
@@ -64,3 +64,9 @@ None. The only tension: the checklist ids call every head "leader" and two peopl
 - Optional: an `Azaniah` entry or a `parents` link for `jeshua-son-of-azaniah` only if the project wants fathers without a period.
 - If the owner reads the signer lists as house heads, the b25 house entries (Bani, Ater, Hezekiah) could get a `relations` link to the signers; the verses do not say it, so I did not write it.
 - Source note: the year comes from existing entries, whose Insight article (it-2 "Nehemiah, Book of") I did not reopen; all cited facts here are verses.
+
+## Review 2026-12-05
+
+- Important 5: the other half of the lists is added in b33 (option a of the review): priests Harim, Daniel, Abijah, Mijamin, Maaziah (10:5-8); Levites Kadmiel, Shebaniah (twice), Hodiah (twice), Kelita, Pelaiah, Rehob, Sherebiah, Bani (10:9-13); heads Parosh, Pahath-moab, Elam, Zattu, Azgad, Bebai, Bigvai, Adin, Ater, Hashum, Bezai, Hariph, Anathoth, Meshezabel, Zadok, Anaiah, Hananiah, Hallohesh, Harim (10:14-27), same window and wording as here. Binnui of 10:9 is `binnui-son-of-henadad` (b29), not a new entry. Anathoth: "name in the list, man or place not stated".
+- Minor 1: `sex = "male"` added to the 25 heads of the people (10:14-27) that lacked it; `zedekiah-sealed-agreement` stays without, because the verse gives nothing about him.
+- Minor 4: the `*-leader-sealed-agreement` ids are kept: "heads of the people" (Neh 10:14) are leaders, so the id does not say more than the verse.

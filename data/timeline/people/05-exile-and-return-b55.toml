@@ -352,3 +352,188 @@ refs = ["Zech 6:10", "Zech 6:14"]
 importance = "minor"
 sources = ["Zech 6:10", "Zech 6:14"]
 notes = "Zech 6:10 names Josiah the son of Zephaniah (entry josiah-son-of-zephaniah) and Zech 6:14 names Hen the son of Zephaniah (entry hen). The two verses do not say Josiah and Hen are brothers or one man. Not the priest Zephaniah of 2 Ki 25:18 or the prophet Zephaniah."
+
+[[people]]
+id = "abiud"
+name = { en = "Abiud", it = "Abiud" }
+sex = "male"
+parents = ["zerubbabel"]
+refs = ["Matt 1:13"]
+importance = "minor"
+sources = ["Matt 1:13"]
+notes = "Matt 1:13: “Zerubbabel became father to Abiud”. Luke 3:27 names Rhesa, not Abiud, as the next after Zerubbabel (see rhesa); the two verses are not reconciled here."
+
+[[people]]
+id = "eliakim-son-of-abiud"
+name = { en = "Eliakim (son of Abiud)", it = "Eliachim" }
+sex = "male"
+parents = ["abiud"]
+refs = ["Matt 1:13"]
+importance = "minor"
+sources = ["Matt 1:13"]
+notes = "Matt 1:13: “Abiud became father to Eliakim”. Not the Eliakim of Luke 3:30 (batch 56) or of the kings' time."
+
+[[people]]
+id = "azor"
+name = { en = "Azor", it = "Azor" }
+sex = "male"
+parents = ["eliakim-son-of-abiud"]
+refs = ["Matt 1:13", "Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:13", "Matt 1:14"]
+notes = "Matt 1:13: “Eliakim became father to Azor”; Matt 1:14: “Azor became father to Zadok”."
+
+[[people]]
+id = "zadok-son-of-azor"
+name = { en = "Zadok (son of Azor)", it = "Zadoc" }
+sex = "male"
+parents = ["azor"]
+refs = ["Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:14"]
+notes = "Matt 1:14: “Azor became father to Zadok; Zadok became father to Achim”. Not the priest Zadok of David's time."
+
+[[people]]
+id = "achim"
+name = { en = "Achim", it = "Achim" }
+sex = "male"
+parents = ["zadok-son-of-azor"]
+refs = ["Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:14"]
+notes = "Matt 1:14: “Zadok became father to Achim; Achim became father to Eliud”."
+
+[[people]]
+id = "eliud"
+name = { en = "Eliud", it = "Eliud" }
+sex = "male"
+parents = ["achim"]
+refs = ["Matt 1:14", "Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:14", "Matt 1:15"]
+notes = "Matt 1:14: “Achim became father to Eliud”; Matt 1:15: “Eliud became father to Eleazar”."
+
+[[people]]
+id = "eleazar-son-of-eliud"
+name = { en = "Eleazar (son of Eliud)", it = "Eleazaro" }
+sex = "male"
+parents = ["eliud"]
+refs = ["Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:15"]
+notes = "Matt 1:15: “Eliud became father to Eleazar; Eleazar became father to Matthan”. Not the Eleazar son of Aaron."
+
+[[people]]
+id = "matthan"
+name = { en = "Matthan", it = "Mattan" }
+sex = "male"
+parents = ["eleazar-son-of-eliud"]
+refs = ["Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:15"]
+notes = "Matt 1:15: “Eleazar became father to Matthan; Matthan became father to Jacob”. Not the Matthat of Luke 3:24, 3:29 (the spelling differs); not linked to him."
+
+[[people]]
+id = "jacob-father-of-joseph"
+name = { en = "Jacob (father of Joseph, Mary's husband)", it = "Giacobbe" }
+sex = "male"
+parents = ["matthan"]
+refs = ["Matt 1:15", "Matt 1:16"]
+importance = "minor"
+sources = ["Matt 1:15", "Matt 1:16"]
+notes = "Matt 1:15-16: “Matthan became father to Jacob; Jacob became father to Joseph the husband of Mary”. Luke 3:23 names Heli (entry heli) as the father of Joseph; the verses are not reconciled here and the two fathers are not merged. Not the patriarch Jacob."
+
+[[people]]
+id = "philip-brother-of-herod"
+name = { en = "Philip (husband of Herodias)", it = "Filippo" }
+sex = "male"
+spouses = ["herodias"]
+refs = ["Matt 14:3"]
+importance = "minor"
+sources = ["Matt 14:3"]
+notes = "Matt 14:3: “Herodias, the wife of Philip his brother” (the brother of Herod, who had John arrested). The verse states the marriage. Whether this Philip is the district ruler of Luke 3:1 (philip-district-ruler-ituraea) the verse does not say, so they are two entries. Herodias already exists; her entry names Herod Antipas as spouse, and the first husband is added here."
+
+[[people]]
+id = "philip-district-ruler-ituraea"
+name = { en = "Philip (district ruler of Ituraea and Trachonitis)", it = "Filippo" }
+sex = "male"
+relations = [{ person = "herod-antipas", kind = "sibling", label = { en = "brother (Luke 3:1)", it = "fratello (Lc 3:1)" } }]
+refs = ["Luke 3:1"]
+importance = "minor"
+sources = ["Luke 3:1"]
+notes = "Luke 3:1: “Philip his brother was district ruler of the country of Ituraea and Trachonitis” in the 15th year of Tiberius Caesar, while Herod ruled Galilee. The ‘his brother’ is Herod, i.e. Herod Antipas (entry herod-antipas). New id (the checklist row philip-brother-of-herod carries both Matt 14:3 and Luke 3:1); the verses do not say whether this is the husband of Herodias."
+
+[[people.periods]]
+region = "aram"
+when = "29 CE"
+role = "governed"
+label = { en = "District ruler of Ituraea and Trachonitis", it = "Governatore di distretto dell’Iturèa e della Traconìtide" }
+confidence = "medium"
+sources = ["Luke 3:1"]
+notes = "Window: Luke 3:1 dates his rule to the 15th year of Tiberius; the entries herod-antipas and lysanias store that year as 29 CE for the same verse. The verse gives no start or end of his rule. Region: no region of the data covers Ituraea and Trachonitis; aram is the nearest one, as the entry lysanias uses for Abilene."
+
+[[people]]
+id = "jonah-father-of-peter"
+name = { en = "Jonah (father of Simon Peter)", it = "Giona" }
+sex = "male"
+refs = ["Matt 16:17"]
+importance = "minor"
+sources = ["Matt 16:17"]
+notes = "Matt 16:17: “Simon son of Jonah”, said by Jesus to Simon (entry peter). John 1:42 reads “Simon, the son of John” in the NWT, a different name; the verses are not reconciled here and no link is made to any John."
+
+[[people]]
+id = "barachiah"
+name = { en = "Barachiah (father of Zechariah)", it = "Barachia" }
+sex = "male"
+refs = ["Matt 23:35"]
+importance = "minor"
+sources = ["Matt 23:35"]
+notes = "Matt 23:35: “the blood of Zechariah son of Barachiah, whom you murdered between the sanctuary and the altar”. The verse names no other fact about Barachiah. Whether this Zechariah is the son of Jehoiada (2 Chr 24:20-22, entry zechariah-son-of-jehoiada) or the son of Jeberechiah (Isa 8:2) the verse does not say; no link is made."
+
+[[people]]
+id = "joses"
+name = { en = "Joses (son of Mary)", it = "Iose" }
+sex = "male"
+parents = ["mary-mother-of-james-and-joses"]
+refs = ["Matt 27:56", "Mark 15:40"]
+importance = "minor"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Matt 27:56 and Mark 15:40: “Mary the mother of James and Joses”. Mary is the entry mary-mother-of-james-and-joses. Mark 6:3 names a Joseph (entry joseph-brother-of-jesus) among the brothers of Jesus; whether Joses is the same man the verses do not say."
+
+[[people]]
+id = "james-the-less"
+name = { en = "James the Less (son of Mary)", it = "Giacomo il minore" }
+sex = "male"
+parents = ["mary-mother-of-james-and-joses"]
+refs = ["Mark 15:40"]
+importance = "minor"
+sources = ["Mark 15:40"]
+notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
+
+[[people]]
+id = "timaeus"
+name = { en = "Timaeus (father of Bartimaeus)", it = "Timeo" }
+sex = "male"
+refs = ["Mark 10:46"]
+importance = "minor"
+sources = ["Mark 10:46"]
+notes = "Mark 10:46: “Bartimaeus (the son of Timaeus), a blind beggar” (entry bartimaeus). The verse gives no father for him."
+
+[[people]]
+id = "alexander-son-of-simon"
+name = { en = "Alexander (son of Simon of Cyrene)", it = "Alessandro" }
+sex = "male"
+parents = ["simon-of-cyrene"]
+refs = ["Mark 15:21"]
+importance = "minor"
+sources = ["Mark 15:21"]
+notes = "Mark 15:21: “a certain Simon of Cyrene … the father of Alexander and Rufus”. Simon is the entry simon-of-cyrene and Rufus the entry rufus. Not the Alexander of Acts or the letters: no verse says so."
+
+[[people]]
+id = "phanuel"
+name = { en = "Phanuel (father of Anna)", it = "Fanuel" }
+sex = "male"
+refs = ["Luke 2:36"]
+importance = "minor"
+sources = ["Luke 2:36"]
+notes = "Luke 2:36: “Anna the daughter of Phanuel, of Asher's tribe” (entry anna). The verse names the tribe with Anna; no tribe is given to him. The verse gives no father for him."

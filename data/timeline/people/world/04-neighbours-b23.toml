@@ -1,0 +1,257 @@
+# Foreign rulers and officials of batches 23 and 24 (people-triage.md): Abimelech of Gerar in Isaac's time,
+# Nahash, Toi, Hanun, officials of Israel and Judah named once, the Artaxerxes of Ezra 4:7, Tertius,
+# Quartus and Quirinius. Report: docs/timeline/research-log/people-b23.md.
+# Windows are anchored on dated entries already in the data; none of these people has a year of their own.
+
+[defaults]
+scope = "world"
+confidence = "medium"
+
+# ---------------------------------------------------------------- Gerar
+
+[[people]]
+id = "abimelech-in-isaacs-time"
+name = { en = "Abimelech (king of Gerar, Isaac’s time)", it = "Abimelec (re di Gherar, ai tempi di Isacco)" }
+sex = "male"
+roles = ["ruler"]
+region = "philistia"
+refs = ["Gen 26:1", "Gen 26:8", "Gen 26:26"]
+importance = "minor"
+confidence = "low"
+sources = ["Gen 26:1", "Gen 26:8", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }]
+notes = "Gen 26:1: Isaac went to Abimelech king of the Philistines in Gerar. it-1 “Abimelech” calls him possibly another king of Gerar than the one of Abraham’s day (entry abimelech-in-abrahams-time), whom it calls his predecessor; it does not settle it, so no family or identity link is written."
+
+[[people.periods]]
+place = "gerar"
+when = { between = ["1843 BCE", "1738 BCE"] }
+role = "reigned"
+label = { en = "King of the Philistines at Gerar, when Isaac stays there", it = "Re dei filistei a Gherar, quando Isacco vi abita" }
+confidence = "low"
+sources = ["Gen 26:1-33", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }]
+notes = "Window: after Abraham’s death in 1843 BCE (it-1 “Abimelech”: Isaac went there after it; entry abraham) and before Isaac’s own death in 1738 BCE (entry isaac). The verses give no year; the account may fall earlier than 1818 BCE, since Esau’s wives (Gen 26:34, Esau 40) are mentioned after it, but that is only the order of the text."
+
+# ---------------------------------------------------------------- Ammon
+
+[[people]]
+id = "nahash-king-of-ammon"
+name = { en = "Nahash (king of Ammon)", it = "Naas (re di Ammon)" }
+aliases = ["Nahash the Ammonite", "Naas l’ammonita"]
+sex = "male"
+roles = ["ruler"]
+region = "ammon"
+refs = ["1 Sam 11:1-2", "1 Sam 12:12"]
+groups = ["kingdom-of-ammon"]
+importance = "minor"
+confidence = "low"
+sources = ["1 Sam 11:1-11", { cite = "it-2 “Nahash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003167" }]
+notes = "The Nahash who camped against Jabesh in Gilead and was beaten by Saul (1 Sam 11:1-11). The Nahash who showed loyal love to David (2 Sam 10:2) is, in it-2 “Nahash”, probably a son or successor of this one, and the name may be a dynastic title: the page does not settle it, so the period below covers only the siege of Jabesh. It gives no dates for him."
+
+[[people.periods]]
+region = "ammon"
+when = { between = ["1117 BCE", "1078 BCE"] }
+role = "reigned"
+of = "kingdom-of-ammon"
+label = { en = "King of Ammon, besieges Jabesh-gilead", it = "Re di Ammon, assedia Iabes di Galaad" }
+confidence = "low"
+sources = ["1 Sam 11:1-11", { cite = "it-2 “Nahash”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003167" }]
+notes = "Window: Saul’s reign, 1117-1078 BCE (entry saul, period King over all Israel). 1 Sam 11 is in the early part of it (Saul is made king again at Gilgal, 11:14-15) but no year is stated. Not an exact reign; no source opened dates his."
+
+[[people]]
+id = "hanun"
+name = { en = "Hanun (king of Ammon)", it = "Anun (re di Ammon)" }
+sex = "male"
+roles = ["ruler"]
+region = "ammon"
+parents = [{ person = "nahash-king-of-ammon", confidence = "low", notes = "2 Sam 10:2 names him ‘Hanun the son of Nahash’ and says his father showed loyal love to David. it-2 “Nahash” suggests that this Nahash may be a son or successor of the Nahash of 1 Sam 11, so the link points to the entry for the name, not to a proved identity." }]
+refs = ["2 Sam 10:1-4", "1 Chr 19:1-6"]
+groups = ["kingdom-of-ammon"]
+importance = "minor"
+confidence = "low"
+sources = ["2 Sam 10:1-4", { cite = "it-1 “Hanun” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001866" }]
+notes = "Became king when his father died; had David’s comforting envoys humiliated, which led to war with Israel (2 Sam 10:1-5). it-1 “Hanun” gives no dates."
+
+[[people.periods]]
+region = "ammon"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "reigned"
+of = "kingdom-of-ammon"
+label = { en = "King of Ammon, in David’s war with Ammon", it = "Re di Ammon, nella guerra di Davide contro Ammon" }
+confidence = "low"
+sources = ["2 Sam 10:1-5", "2 Sam 8:15"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david). 2 Sam 10 comes after the summary of 8:15 and is placed within it; no year is given and it-1 “Hanun” dates nothing."
+
+# ---------------------------------------------------------------- Hamath
+
+[[people]]
+id = "toi"
+name = { en = "Toi (king of Hamath)", it = "Toi (re di Amat)" }
+aliases = ["Tou", "Tou (king of Hamath)", "Tou (re di Amat)"]
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["2 Sam 8:9-10", "1 Chr 18:9-10"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 8:9-10", "1 Chr 18:9-10", { cite = "it-2 “Toi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004443" }]
+notes = "One entry for two spellings: 2 Sam 8:9-10 writes Toi and 1 Chr 18:9-10 Tou, and both tell the same event (he heard that David had beaten Hadadezer’s army and sent his son with gifts). it-2 “Toi” treats them as one man, titled Toi with Tou as the other spelling, though it does not argue it. The checklist id tou is therefore this entry. His son is Joram of 2 Sam 8:10 (Hadoram in 1 Chr 18:10), entry joram-son-of-toi; that entry has no parent link yet. Hamath lay north of Damascus; the data has no region for it, so aram (Syria) is used."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "reigned"
+label = { en = "King of Hamath, congratulates David", it = "Re di Amat, si congratula con Davide" }
+confidence = "low"
+sources = ["2 Sam 8:9-10", "1 Chr 18:9-10", { cite = "it-2 “Toi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004443" }]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david). The gifts followed the defeat of Hadadezer (2 Sam 8:3-10); it-2 “Toi” gives no dates and the verses no year."
+
+# ---------------------------------------------------------------- Officials of Israel and Judah
+
+[[people]]
+id = "amon-governor-of-samaria"
+name = { en = "Amon (chief of the city, Ahab’s time)", it = "Amon (capo della città, ai tempi di Acab)" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 22:26", "2 Chr 18:25"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Ki 22:26", { cite = "it-1 “Amon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }]
+notes = "The king of Israel orders Micaiah handed to Amon, chief of the city, and to Joash the king’s son (1 Ki 22:26). The verse does not name the city; it-1 “Amon” says Samaria. It calls him a chief, not a governor, and says nothing of his duties. Id from the checklist."
+
+[[people.periods]]
+place = "samaria-city"
+when = { between = ["940 BCE", "920 BCE"] }
+role = "served"
+label = { en = "Chief of the city, takes charge of Micaiah", it = "Capo della città, prende in custodia Micaia" }
+confidence = "low"
+sources = ["1 Ki 22:26", { cite = "it-1 “Amon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }, "1 Ki 16:29"]
+notes = "Window: Ahab’s reign, c. 940-c. 920 BCE (entry ahab; it-1 “Amon” gives the same span). The scene belongs to the last days of Ahab, before the battle at Ramoth-gilead (event ahab-killed-at-ramoth-gilead, c. 920 BCE), but the page does not say how long Amon held office, so only the reign is the window."
+
+[[people]]
+id = "joshua-governor"
+name = { en = "Joshua (chief of the city)", it = "Giosuè (capo della città)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:8"]
+importance = "minor"
+confidence = "low"
+sources = ["2 Ki 23:8", { cite = "it-1 “Gate, Gateway”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001617" }]
+notes = "Named only by ‘the gate of Joshua the chief of the city’ (2 Ki 23:8), which Josiah tore down among the high places. The verse does not name the city; it-1 “Gate, Gateway” calls it an inner gate leading to the governor’s residence and gives no date or city for him. Not Joshua son of Nun (entry joshua). Id from the checklist."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["648 BCE", "642 BCE"] }
+role = "served"
+label = { en = "Chief of the city, in Josiah’s clearing of the high places", it = "Capo della città, quando Giosia abbatte gli alti luoghi" }
+confidence = "low"
+sources = ["2 Ki 23:8", "2 Chr 34:3-7"]
+notes = "Window: Josiah’s campaign against idolatry, his 12th to 18th year (648-642 BCE, event josiah-reforms-and-passover), which 2 Ki 23 reports. The verse says only that the gate was his and still stood; the year he held office is not given."
+
+[[people]]
+id = "zebadiah-son-of-ishmael"
+name = { en = "Zebadiah (son of Ishmael)", it = "Zebadia (figlio di Ismaele)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 19:11"]
+importance = "minor"
+confidence = "low"
+sources = ["2 Chr 19:11", { cite = "it-2 “Zebadiah” (No. 7)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004670" }]
+notes = "Jehoshaphat’s appointment of judges ends by naming him leader of the house of Judah for every matter pertaining to the king (2 Chr 19:5-11). it-2 “Zebadiah” gives no date for him; the 934 BCE on that page belongs to another Zebadiah (the teaching Levite) and is not used. Not the other Zebadiahs of the data. Id from the checklist."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["920 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Leader of the house of Judah for the king’s matters", it = "Capo della casa di Giuda per le cose del re" }
+confidence = "low"
+sources = ["2 Chr 19:1-11", "2 Chr 18:1-34"]
+notes = "Window: 2 Chr 19:1 has Jehoshaphat back in Jerusalem after the battle at Ramoth-gilead (Ahab’s death, c. 920 BCE, event ahab-killed-at-ramoth-gilead), so the appointment comes after it; Jehoshaphat’s reign ends in 912 BCE (entry jehoshaphat-king-of-judah). No year is stated."
+
+# ---------------------------------------------------------------- Persia
+
+[[people]]
+id = "artaxerxes-king-persia-halted"
+name = { en = "Artaxerxes (king of Persia, Ezra 4:7)", it = "Artaserse (re di Persia, Esdra 4:7)" }
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Ezra 4:7", "Ezra 4:8", "Ezra 4:23"]
+groups = ["medo-persian-empire"]
+confidence = "medium"
+sources = ["Ezra 4:7-8", { cite = "it-1 “Artaxerxes” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "The king to whom the letter against the Jews was written. it-1 “Artaxerxes” (No. 1) identifies him as either Bardiya or the Magian Gaumata, who posed as Bardiya, and does not choose; it dates his rule, seven months, to 522 BCE, and says Darius lifted the ban in 520 BCE. He is not Artaxerxes Longimanus (entry artaxerxes-king-persia-sent). Id from the checklist."
+
+[[people.periods]]
+region = "persia"
+when = "522 BCE"
+role = "reigned"
+of = "medo-persian-empire"
+label = { en = "King of Persia, receives the letter against the Jews", it = "Re di Persia, riceve la lettera contro i Giudei" }
+confidence = "high"
+sources = ["Ezra 4:7-23", { cite = "it-1 “Artaxerxes” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }]
+notes = "it-1 “Artaxerxes” (No. 1) gives 522 BCE as the year of his rule (a few months). The event temple-work-banned (522 BCE) is the same ban, but names Darius for the years it lasted and not this king: the link is left to the owner."
+
+# ---------------------------------------------------------------- Rom 16
+
+[[people]]
+id = "tertius"
+name = { en = "Tertius", it = "Terzo" }
+sex = "male"
+region = "greece"
+refs = ["Rom 16:22"]
+importance = "minor"
+confidence = "medium"
+sources = ["Rom 16:22", { cite = "it-2 “Tertius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004371" }]
+notes = "Wrote down Paul’s letter to the Romans and added his own greeting (Rom 16:22). it-2 “Tertius” calls him the only one of Paul’s secretaries named, and says nothing of where or when the letter was written."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 56 CE"
+role = "served"
+label = { en = "Writes down Paul’s letter to the Romans", it = "Scrive la lettera di Paolo ai Romani" }
+confidence = "medium"
+sources = ["Rom 16:22", { cite = "it-2 “Tertius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004371" }]
+notes = "Derived: the date and place are those the data holds for the writing of Romans (writing romans: Corinth, c. 56 CE), where Paul’s host Gaius (Rom 16:23) lived. it-2 “Tertius” gives neither, so the place is carried from the writing and not from the page."
+
+[[people]]
+id = "quartus"
+name = { en = "Quartus", it = "Quarto" }
+sex = "male"
+region = "greece"
+refs = ["Rom 16:23"]
+importance = "minor"
+confidence = "medium"
+sources = ["Rom 16:23", { cite = "it-2 “Quartus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003604" }]
+notes = "A brother who greets the Romans (Rom 16:23, ‘his brother’ after Erastus; it-2 “Quartus” does not say whose brother). The page puts him in Corinth, dates his greeting to about 56 CE, and says he may have belonged earlier to the Roman congregation, as a possibility only."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "At Corinth, greets the Romans", it = "A Corinto, saluta i Romani" }
+confidence = "medium"
+sources = ["Rom 16:23", { cite = "it-2 “Quartus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003604" }]
+notes = "it-2 “Quartus”: lived in Corinth; his greeting is in Paul’s letter of about 56 CE (Rom 16:23)."
+
+# ---------------------------------------------------------------- Syria
+
+[[people]]
+id = "quirinius"
+name = { en = "Quirinius", it = "Quirinio" }
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+died = { year = "21 CE", confidence = "high", sources = [{ cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }] }
+refs = ["Luke 2:2"]
+importance = "minor"
+confidence = "medium"
+sources = ["Luke 2:2", { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }]
+notes = "Governor of Syria at the first registration (Luke 2:2). it-2 “Quirinius” notes that Luke’s word for governor can mean a legate with special powers, that an inscription says he went to Syria a second time (two terms, no dates), that he was consul in 12 BCE and died in 21 CE. Date of the registration: see the period."
+
+[[people.periods]]
+region = "aram"
+when = { year = "2 BCE", confidence = "medium", alternatives = [{ year = "6 CE", chronology = "secular", sources = [{ cite = "Josephus, Antiquities 18.1.1; 18.2.1 (Whiston translation, Wikisource)", url = "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII" }, { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }], notes = "Secular date: Josephus (Ant. 18.1.1) says Quirinius, a former consul, was sent to Syria to assess property and to deal with Archelaus’s estate, with Coponius over the Jews, and (18.2.1) that the assessments ended in the 37th year after Caesar’s victory over Antony at Actium, which it-2 “Quirinius” reads as 6 CE. Historians generally take this assessment as the one Luke names, after Herod’s death, which they place in 4 BCE. Why the publications do not follow it (it-2 “Quirinius”, opened): they hold that Herod died about 1 BCE, so the 4 BCE reasoning that puts Quirinius after him is erroneous; they put Jesus’ birth in 2 BCE, which needs a governorship of Quirinius that included that year or part of it; they think he may have served alongside Saturninus or Varus; and an inscription (Lapis Tiburtinus) points to two terms in Syria. The 6 CE assessment of Josephus is a later one, which the publications accept for the revolt of Judas." }] }
+role = "governed"
+label = { en = "Governor of Syria at the first registration", it = "Governatore della Siria al primo censimento" }
+confidence = "medium"
+sources = ["Luke 2:1-7", { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }, { cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
+notes = "Derived, not stated: Luke 2:2 puts Quirinius in office at the registration, and the registration brought Joseph to Bethlehem where Jesus was born (Luke 2:1-7), autumn 2 BCE in this chronology (event jesus-born). it-2 “Quirinius” gives no year for the registration itself, only that his governorship must have included 2 BCE or part of it; the start and end of his term are not given. The date of the registration is therefore the year of the birth, or a little before it. The secular date, 6 CE, is given in the alternative with its source and the reasons."

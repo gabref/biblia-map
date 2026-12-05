@@ -821,7 +821,7 @@ shilhi,Shilhi,Sili,,man,1 Ki 22:42,2 Chr 20:31,"father of Azubah, mother of Jeho
 jehoram-king-of-judah,Jehoram,Ieoram,,man,1 Ki 22:50,2 Ki 8:16; 1 Chr 3:11; Matt 1:8,"son of Jehoshaphat, king of Judah",yes,jehoram-king-of-judah
 jehoram-king-of-israel,Jehoram,Ieoram,,man,2 Ki 1:17,2 Ki 3:1; 2 Ki 9:21; 2 Chr 22:5,"son of Ahab, king of Israel",yes,jehoram-king-of-israel
 mesha-king-of-moab,Mesha,Mesa,,man,2 Ki 3:4,,king of Moab,,mesha-king-of-moab
-gehazi,Gehazi,Gheazi,,man,2 Ki 4:12,2 Ki 5:20; 2 Ki 8:5,servant of Elisha,,
+gehazi,Gehazi,Gheazi,,man,2 Ki 4:12,2 Ki 5:20; 2 Ki 8:5,servant of Elisha,,gehazi
 naaman-syrian-army-chief,Naaman,Naaman,,man,2 Ki 5:1,2 Ki 5:27; Luke 4:27,Syrian army chief healed of leprosy,,naaman-syrian-army-chief
 ahaziah-king-of-judah,Ahaziah,Acazia,,man,2 Ki 8:25,2 Ki 8:29; 2 Ki 9:16; 1 Chr 3:11,"son of Jehoram, king of Judah, also called Jehoahaz",yes,ahaziah-king-of-judah
 athaliah-queen-of-judah,Athaliah,Atalia,,woman,2 Ki 8:26,2 Ki 11:1; 2 Ki 11:20; 2 Chr 22:2,"queen of Judah, daughter of Ahab",,athaliah-queen-of-judah
@@ -2571,19 +2571,19 @@ ithiel-man-addressed-agur,Ithiel,Itiel,,man,Prov 30:1,,man addressed by Agur,yes
 jakeh,Jakeh,Iache,,man,Prov 30:1,,father of Agur,,
 ucal,Ucal,Ucal,,man,Prov 30:1,,man addressed by Agur,yes,
 lemuel,Lemuel,Lemuel,,man,Prov 31:1,Prov 31:4,king taught by his mother in Proverbs 31,,lemuel
-shear-jashub,Shear-jashub,Sear-Iasub,,man,Isa 7:3,,son of the prophet Isaiah,,
+shear-jashub,Shear-jashub,Sear-Iasub,,man,Isa 7:3,,son of the prophet Isaiah,,shear-jashub
 tabeel-father-man-syria,Tabeel,Tabeel,,man,Isa 7:6,,father of a man Syria planned to enthrone,,
 immanuel,Immanuel,Emmanuele,,man,Isa 7:14,Isa 8:8,child whose name was a sign to Ahaz,yes,
-maher-shalal-hash-baz,Maher-shalal-hash-baz,Maher-Shalal-Hash-Baz,,man,Isa 8:1,Isa 8:3,son of the prophet Isaiah,,
+maher-shalal-hash-baz,Maher-shalal-hash-baz,Maher-Shalal-Hash-Baz,,man,Isa 8:1,Isa 8:3,son of the prophet Isaiah,,maher-shalal-hash-baz
 jeberechiah,Jeberechiah,Ieberechia,,man,Isa 8:2,,father of the Zechariah of Isaiah 8:2,,
-zechariah-son-of-jeberechiah,Zechariah,Zaccaria,,man,Isa 8:2,,"son of Jeberechiah, witness for Isaiah",,
+zechariah-son-of-jeberechiah,Zechariah,Zaccaria,,man,Isa 8:2,,"son of Jeberechiah, witness for Isaiah",,zechariah-son-of-jeberechiah
 sargon,Sargon,Sargon,,man,Isa 20:1,,king of Assyria,,sargon
-shebna,Shebna,Sebna,,man,Isa 22:15,Isa 36:3; Isa 36:11,secretary and steward in Hezekiah's court,,
+shebna,Shebna,Sebna,,man,Isa 22:15,Isa 36:3; Isa 36:11,secretary and steward in Hezekiah's court,,shebnah
 hilkiah-priest-of-anathoth,Hilkiah,Ilchia,,man,Jer 1:1,,"priest of Anathoth, father of Jeremiah",yes,
-pashhur-son-of-immer,Pashhur,Pasur,,man,Jer 20:1,Jer 20:2; Jer 20:6,"priest, son of Immer, struck Jeremiah",,
+pashhur-son-of-immer,Pashhur,Pasur,,man,Jer 20:1,Jer 20:2; Jer 20:6,"priest, son of Immer, struck Jeremiah",,pashhur-son-of-immer
 maaseiah-father-of-zephaniah,Maaseiah,Maaseia,,man,Jer 21:1,Jer 29:25; Jer 37:3,"priest, father of Zephaniah",yes,
 malchijah-father-pashhur-sent,Malchijah,Malchia,,man,Jer 21:1,Jer 38:1,father of the Pashhur sent by Zedekiah,yes,
-pashhur-son-of-malchijah,Pashhur,Pasur,,man,Jer 21:1,Jer 38:1,"son of Malchijah, sent by Zedekiah",,
+pashhur-son-of-malchijah,Pashhur,Pasur,,man,Jer 21:1,Jer 38:1,"son of Malchijah, sent by Zedekiah",,pashhur-son-of-malchijah
 micah,Micah,Michea,,man,Jer 26:18,Mic 1:1,prophet from Moresheth,,micah
 shemaiah-father-prophet-urijah,Shemaiah,Semaia,,man,Jer 26:20,,father of the prophet Urijah,yes,
 urijah-son-of-shemaiah,Urijah,Uria,,man,Jer 26:20,Jer 26:21; Jer 26:23,"son of Shemaiah, prophet killed by Jehoiakim",,urijah-son-of-shemaiah
@@ -2670,15 +2670,15 @@ michael-archangel-prince-standing,Michael,Michele,,angel,Dan 10:13,Dan 10:21; Da
 beeri-father-prophet-hosea,Beeri,Beeri,,man,Hos 1:1,,father of the prophet Hosea,,
 hosea,Hosea,Osea,,man,Hos 1:1,Hos 1:2; Rom 9:25,"prophet, son of Beeri",,hosea
 diblaim,Diblaim,Diblaim,,man,Hos 1:3,,father of Gomer,,
-gomer-daughter-of-diblaim,Gomer,Gomer,,woman,Hos 1:3,,"daughter of Diblaim, wife of Hosea",,
-jezreel,Jezreel,Izreel,,man,Hos 1:4,,first son of Hosea,,
-lo-ruhamah,Lo-ruhamah,Lo-Ruama,,woman,Hos 1:6,Hos 1:8,daughter of Hosea,,
-lo-ammi,Lo-ammi,Lo-Ammi,,man,Hos 1:9,,son of Hosea,,
+gomer-daughter-of-diblaim,Gomer,Gomer,,woman,Hos 1:3,,"daughter of Diblaim, wife of Hosea",,gomer-daughter-of-diblaim
+jezreel,Jezreel,Izreel,,man,Hos 1:4,,first son of Hosea,,jezreel-son-of-hosea
+lo-ruhamah,Lo-ruhamah,Lo-Ruama,,woman,Hos 1:6,Hos 1:8,daughter of Hosea,,lo-ruhamah
+lo-ammi,Lo-ammi,Lo-Ammi,,man,Hos 1:9,,son of Hosea,,lo-ammi
 shalman,Shalman,Salman,,man,Hos 10:14,,ruler who devastated Beth-arbel,yes,
 joel,Joel,Gioele,,man,Joel 1:1,Acts 2:16,"prophet, son of Pethuel",,joel
 pethuel,Pethuel,Petuel,,man,Joel 1:1,,father of the prophet Joel,,
 amos,Amos,Amos,,man,Amos 1:1,Amos 7:11; Amos 7:14,"prophet, shepherd of Tekoa",,amos
-amaziah-priest-of-bethel,Amaziah,Amazia,,man,Amos 7:10,Amos 7:12; Amos 7:14,priest of Bethel,,
+amaziah-priest-of-bethel,Amaziah,Amazia,,man,Amos 7:10,Amos 7:12; Amos 7:14,priest of Bethel,,amaziah-priest-of-bethel
 obadiah,Obadiah,Abdia,,man,Obad 1:1,,prophet who saw the vision against Edom,,obadiah
 nahum,Nahum,Naum,,man,Nah 1:1,,"prophet, the Elkoshite",,nahum
 habakkuk,Habakkuk,Abacuc,,man,Hab 1:1,Hab 3:1,prophet,,habakkuk

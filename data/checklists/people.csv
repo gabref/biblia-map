@@ -2409,14 +2409,14 @@ hanan-3,Hanan,Hanan,,man,Neh 10:26,,leader who sealed the agreement,yes,hanan-3
 baanah-leader-sealed-agreement,Baanah,Baana,,man,Neh 10:27,,leader who sealed the agreement,yes,baanah-leader-sealed-agreement
 malluch-leader-sealed-agreement,Malluch,Malluc,,man,Neh 10:27,,leader who sealed the agreement,,malluch-leader-sealed-agreement
 amariah-ancestor-athaiah-judah,Amariah,Amaria,,man,Neh 11:4,,"ancestor of Athaiah, of Judah",,
-athaiah,Athaiah,Ataia,,man,Neh 11:4,,"son of Uzziah, of Judah, lived in Jerusalem",,
+athaiah,Athaiah,Ataia,,man,Neh 11:4,,"son of Uzziah, of Judah, lived in Jerusalem",,athaiah
 uzziah-father-of-athaiah,Uzziah,Uzzia,,man,Neh 11:4,,"father of Athaiah, of Judah",,
 zechariah-ancestor-uzziah-judah,Zechariah,Zaccaria,,man,Neh 11:4,,"ancestor of Uzziah, of Judah",,
 adaiah-ancestor-maaseiah-judah,Adaiah,Adaia,,man,Neh 11:5,,"ancestor of Maaseiah, of Judah",,
 baruch-father-of-maaseiah,Baruch,Baruc,,man,Neh 11:5,,"father of Maaseiah, of Judah",yes,
 hazaiah,Hazaiah,Azaia,,man,Neh 11:5,,"ancestor of Maaseiah, of Judah",,
 joiarib-ancestor-adaiah-judah,Joiarib,Ioiarib,,man,Neh 11:5,,"ancestor of Adaiah, of Judah",yes,
-maaseiah-son-of-baruch,Maaseiah,Maaseia,,man,Neh 11:5,,"son of Baruch, of Judah",,
+maaseiah-son-of-baruch,Maaseiah,Maaseia,,man,Neh 11:5,,"son of Baruch, of Judah",,maaseiah-son-of-baruch
 zechariah-ancestor-maaseiah-judah,Zechariah,Zaccaria,,man,Neh 11:5,,"ancestor of Maaseiah, of Judah",yes,
 ithiel-father-of-jesaiah,Ithiel,Itiel,,man,Neh 11:7,,"Benjamite, father of Jesaiah",,
 jeshaiah-ancestor-ithiel-benjamin,Jeshaiah,Isaia,,man,Neh 11:7,,"ancestor of Ithiel, of Benjamin",,
@@ -2424,30 +2424,30 @@ joed,Joed,Ioed,,man,Neh 11:7,,"Benjamite, son of Pedaiah",,
 kolaiah-father-of-maaseiah,Kolaiah,Colaia,,man,Neh 11:7,,"Benjamite, father of Maaseiah",,
 maaseiah-father-of-kolaiah,Maaseiah,Maaseia,,man,Neh 11:7,,"father of Kolaiah, of Benjamin",,
 pedaiah-ancestor-sallu-benjamin,Pedaiah,Pedaia,,man,Neh 11:7,,"ancestor of Sallu, of Benjamin",,
-gabbai,Gabbai,Gabbai,,man,Neh 11:8,,Benjamite who lived in Jerusalem,,
-sallai-benjamite-lived-jerusalem,Sallai,Sallai,,man,Neh 11:8,,Benjamite who lived in Jerusalem,,
-joel-son-of-zichri,Joel,Gioele,,man,Neh 11:9,,"son of Zichri, overseer in Jerusalem",,
+gabbai,Gabbai,Gabbai,,man,Neh 11:8,,Benjamite who lived in Jerusalem,,gabbai
+sallai-benjamite-lived-jerusalem,Sallai,Sallai,,man,Neh 11:8,,Benjamite who lived in Jerusalem,,sallai-benjamite-lived-jerusalem
+joel-son-of-zichri,Joel,Gioele,,man,Neh 11:9,,"son of Zichri, overseer in Jerusalem",,joel-son-of-zichri
 zichri-father-of-joel,Zichri,Zicri,,man,Neh 11:9,,"father of Joel, of Benjamin",yes,
 joiarib-priest,Joiarib,Ioiarib,,man,Neh 11:10,Neh 12:6; Neh 12:19,priest,yes,
 amzi-father-of-pelaliah,Amzi,Amzi,,man,Neh 11:12,,"father of Pelaliah, priest",,
 pelaliah,Pelaliah,Pelalia,,man,Neh 11:12,,"priest, father of Amzi",,
 ahzai,Ahzai,Azai,,man,Neh 11:13,,"priest, father of Meshillemoth",,
-amashsai,Amashsai,Amassai,,man,Neh 11:13,,"priest, son of Azarel",,
+amashsai,Amashsai,Amassai,,man,Neh 11:13,,"priest, son of Azarel",,amashsai
 azarel-father-of-amashsai,Azarel,Azarel,,man,Neh 11:13,,"priest, father of Amashsai",,
 meshillemoth-father-of-ahzai,Meshillemoth,Mesillemot,,man,Neh 11:13,,"priest, father of Ahzai",,
-zabdiel-overseer-priests-jerusalem,Zabdiel,Zabdiel,,man,Neh 11:14,,overseer of the priests in Jerusalem,,
+zabdiel-overseer-priests-jerusalem,Zabdiel,Zabdiel,,man,Neh 11:14,,overseer of the priests in Jerusalem,,zabdiel-overseer-of-the-128
 bunni-father-of-hashabiah,Bunni,Bunni,,man,Neh 11:15,,"father of Hashabiah, Levite",,
-abda-father-of-shammua,Abda,Abda,,man,Neh 11:17,,"Levite, father of Shammua",,
-bakbukiah,Bakbukiah,Bacbuchia,,man,Neh 11:17,Neh 12:9; Neh 12:25,"Levite, second among those leading the praise",yes,
+abda-father-of-shammua,Abda,Abda,,man,Neh 11:17,,"Levite, father of Shammua",,abda-son-of-shammua
+bakbukiah,Bakbukiah,Bacbuchia,,man,Neh 11:17,Neh 12:9; Neh 12:25,"Levite, second among those leading the praise",yes,bakbukiah
 shammua-son-of-galal,Shammua,Sammua,,man,Neh 11:17,,"son of Galal, father of Abda, Levite",,
 zabdi-father-of-mica,Zabdi,Zabdi,,man,Neh 11:17,,"father of Mica, Levite",,
-gishpa,Gishpa,Ghispa,,man,Neh 11:21,,overseer of the temple servants,,
+gishpa,Gishpa,Ghispa,,man,Neh 11:21,,overseer of the temple servants,,gishpa
 bani-father-of-uzzi,Bani,Bani,,man,Neh 11:22,,"father of Uzzi, Levite",,
 hashabiah-son-of-bani,Hashabiah,Asabia,,man,Neh 11:22,,"son of Bani, overseer of the Levites",,
 mattaniah-ancestor-uzzi-levite,Mattaniah,Mattania,,man,Neh 11:22,,"ancestor of Uzzi, Levite",yes,
-uzzi-son-of-bani,Uzzi,Uzzi,,man,Neh 11:22,,"son of Bani, overseer of the Levites",,
+uzzi-son-of-bani,Uzzi,Uzzi,,man,Neh 11:22,,"son of Bani, overseer of the Levites",,uzzi-son-of-bani
 meshezabel-father-of-pethahiah,Meshezabel,Mesezabel,,man,Neh 11:24,,"father of Pethahiah, of Zerah's line",yes,
-pethahiah-son-of-meshezabel,Pethahiah,Petaia,,man,Neh 11:24,,"son of Meshezabel, adviser to the king",,
+pethahiah-son-of-meshezabel,Pethahiah,Petaia,,man,Neh 11:24,,"son of Meshezabel, adviser to the king",,pethahiah-son-of-meshezabel
 jeremiah-priest-returned-zerubbabel,Jeremiah,Geremia,,man,Neh 12:1,Neh 12:12,priest who returned with Zerubbabel,yes,
 rehum-priest-returned-zerubbabel,Rehum,Reum,,man,Neh 12:3,,priest who returned with Zerubbabel,yes,
 maadiah,Maadiah,Maadia,,man,Neh 12:5,,returned priest,yes,

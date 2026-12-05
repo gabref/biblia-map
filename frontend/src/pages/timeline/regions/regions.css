@@ -18,7 +18,7 @@
 .regions-drawing text.regions-number { font-size: 9px; font-weight: 700; }
 .regions-hit, .regions-person-row { cursor: pointer; }
 .regions-event-hit {
-   position: absolute; transform: translateY(-50%); height: 12px; min-width: 8px; padding: 0;
+   position: absolute; transform: translateY(-50%); min-width: 8px; padding: 0;
    border: 0; background: transparent; cursor: pointer;
 }
 .regions-chevron {

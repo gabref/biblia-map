@@ -197,7 +197,8 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
          const open = () => showEvent(event, x, y);
          return <button type="button" className="regions-event-hit" key={event.id} aria-label={txt(event.title, locale)}
             aria-describedby={card?.item.eventId === event.id ? tooltipId : undefined}
-            style={{ left: (x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%', width: (11 + textWidth(label)) / VIEW_WIDTH * 100 + '%' }}
+            style={{ left: (x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%',
+               width: (11 + textWidth(label)) / VIEW_WIDTH * 100 + '%', height: family.eventRowHeight / height * 100 + '%' }}
             onPointerEnter={open} onPointerLeave={hover.leave} onFocus={open} onBlur={hover.leave}
             onClick={e => { e.stopPropagation(); open(); }} onKeyDown={e => { if (e.key === 'Escape') hover.leave(); }} />;
       }))}

@@ -172,11 +172,11 @@ interface Row {
 interface Connection { person: Person; fromX: number; fromY: number; toX: number; toY: number }
 export interface FamilyLayout {
    region: Region; rows: Row[]; top: number; height: number; connections: Connection[];
-   people: number; events: number;
+   people: number; events: number; eventRowHeight: number;
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
-function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>) {
+function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number) {
    let y = row.y + 8;
    const lane = row.lane;
    const groupRows = createRowPacker();
@@ -251,16 +251,18 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       const label = slot >= 0 ? name : '';
       if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
       if (slot < 0) continue;
-      row.events.push({ event, x, y: y + 6 + slot * 13, label });
+      row.events.push({ event, x, y: y + (slot + 0.5) * eventRowHeight, label });
       used = Math.max(used, slot + 1);
    }
-   row.height = Math.max(28, y - row.y + used * 13 + 10);
+   row.height = Math.max(28, y - row.y + used * eventRowHeight + 10);
 }
 
-export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null, locale: Locale): FamilyLayout[] {
+export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null, locale: Locale, chartWidth = VIEW_WIDTH): FamilyLayout[] {
    const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
    const families: FamilyLayout[] = [];
    const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
+   // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts.
+   const eventRowHeight = 13 * Math.max(1, VIEW_WIDTH / chartWidth);
    const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
@@ -269,13 +271,13 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    for (const root of contents.filter(l => !l.region.parent)) {
       const members = descendants(root);
       if (!members.some(hasContent)) continue;
-      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, ...summary(members) };
+      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, eventRowHeight, ...summary(members) };
       function add(lane: LaneContent, subtree: LaneContent[]) {
          if (!subtree.some(hasContent)) return;
          const row: Row = { lane, y: family.height, height: 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
          family.rows.push(row);
          if (collapsed.has(lane.region.id)) row.strip = compressed(subtree, scale, selected);
-         else openRow(row, scale, selected, locale, dots);
+         else openRow(row, scale, selected, locale, dots, eventRowHeight);
          family.height += row.height;
          for (const mark of [ ...row.periods, ...row.kings ]) {
             const periods = marks.get(mark.person) ?? new Map();

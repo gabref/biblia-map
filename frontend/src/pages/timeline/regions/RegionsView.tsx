@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
 import { useLocale, useT } from '../../../i18n';
 import type { TimelineStore } from '../../../timeline/data/store';
@@ -59,7 +59,19 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const scale = useMemo(() => createTimeScale({ axis: core.axis, extended: true, x0: GUTTER, width: AXIS_WIDTH,
       widths: { gap: 0, modern: 0, future: 0 }, eras: [], window: win }), [core, win]);
    const contents = useMemo(() => laneContents(store, scale, { lanes, regions }), [store, store.version, lanes, regions, scale]);
-   const families = useMemo(() => chartLayout(contents, scale, collapsed, selected?.id ?? null, locale), [contents, scale, collapsed, selected, locale]);
+   const drawing = useRef<HTMLDivElement>(null), well = useRef<HTMLDivElement>(null);
+   const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
+   useLayoutEffect(() => {
+      const el = drawing.current!;
+      const measure = () => setChartWidth(el.clientWidth || VIEW_WIDTH);
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      return () => observer.disconnect();
+   }, []);
+   const families = useMemo(() => chartLayout(contents, scale, collapsed, selected?.id ?? null, locale, chartWidth),
+      [contents, scale, collapsed, selected, locale, chartWidth]);
    const hidden = emptyLanes(contents);
    const extendedStrip = win !== null;
    const segments = useMemo(() => {
@@ -106,7 +118,6 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       setPinned(true);
       setViewParams({ year: String(next), ...(shift ? { win: formatWindow(clampWindow(range[0] + shift, range[1] + shift, bounds)) } : {}) });
    }
-   const drawing = useRef<HTMLDivElement>(null), well = useRef<HTMLDivElement>(null);
    useTimeChartWheel(well, (factor, fraction) => zoom(factor, scale.invert(Math.max(GUTTER, Math.min(scale.mainEnd, fraction * VIEW_WIDTH)))!));
    const dragStart = useRef<{ win: WindowRange; fraction: number } | null>(null);
    const pan = useDragPan(drawing, { enabled: !!win, onPan(dx) {

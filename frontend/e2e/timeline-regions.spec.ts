@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
 import { serveTimelineFixture } from './timelineFixture';
 
@@ -47,4 +48,32 @@ test('the period strip sits immediately above the first lane and starts at its l
    const gap = laneBox.y - (stripBox.y + stripBox.height);
    expect(gap).toBeGreaterThanOrEqual(-1);
    expect(gap).toBeLessThan(16);
+});
+
+test('tapping each of two same-date diamonds opens its own details at a 375px chart width', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 440, height: 844 });
+   const first = events.events.find(event => event.id === 'fall-of-jerusalem')!;
+   const second = { ...first, id: 'second-event', title: { en: 'Second event', it: 'Secondo evento' } };
+   await page.route(url => url.pathname.endsWith('/all/events.json'), route => route.fulfill({ json: { events: [first, second] } }));
+   await gotoReady(page, '/timeline/regions?win=-700..-500');
+   await page.addStyleTag({ content: '.regions-chart { width: 375px; }' });
+
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   await lane.evaluate(svg => svg.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   expect((await lane.boundingBox())!.width).toBe(375);
+   await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeVisible();
+   for (const name of [first.title.en, second.title.en]) {
+      const diamond = lane.getByText(name, { exact: true }).locator('..').locator('path');
+      const center = await diamond.evaluate(path => {
+         const box = path.getBoundingClientRect();
+         return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      });
+      expect(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('button')?.ariaLabel, center)).toBe(name);
+      await page.touchscreen.tap(center.x, center.y);
+      await expect(page.getByRole('tooltip').getByText(name, { exact: true })).toBeVisible();
+   }
+   await page.getByRole('button', { name: first.title.en, exact: true }).focus();
+   await page.keyboard.press('Tab');
+   await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeFocused();
 });

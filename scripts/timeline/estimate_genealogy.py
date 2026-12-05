@@ -31,6 +31,10 @@ ESTIMATE_PREFIX = "Estimated:"
 MIN_PAIRS = 5
 MIN_FLORUIT_GAP = 10  # floruit pairs closer than this are not counted (see collect_pairs)
 MAX_ANCHOR_WIDTH = 20  # a reference known within this many years makes a precise anchor
+# A spouse's birth is taken as within this many years of the other's. Fixed, not measured: the
+# data has too few couples with both births known (see Data.spouse_pairs); with MIN_PAIRS or more
+# the 90th percentile of their gaps is used instead.
+SPOUSE_ALLOWANCE = 20
 CREATION = -4025  # 4026 BCE, the earliest year the validator accepts without a warning
 LABEL_EN = "Estimated lifetime from the genealogy"
 LABEL_IT = "Epoca stimata dalla genealogia"
@@ -287,6 +291,7 @@ class Person:
     ancestors: list[str] = field(default_factory=list)
     children: list[str] = field(default_factory=list)
     descendants: list[str] = field(default_factory=list)  # reverse of `ancestors`
+    spouses: list[str] = field(default_factory=list)  # both ways: listed here or there
     born: Point | None = None
     periods: list[When] = field(default_factory=list)  # real periods (not estimates)
     estimated: bool = False  # has an `Estimated:` period
@@ -366,6 +371,12 @@ class Data:
     people: dict[str, Person]
     place_region: dict[str, object]
     files: dict[Path, str]  # original text of each people file
+    spouse_pairs: int = 0  # couples with both births known within 10 years
+    spouse_allowance: int = 20  # years a spouse's birth may lie from the other's
+
+    @property
+    def spouse_measured(self) -> bool:
+        return self.spouse_pairs >= MIN_PAIRS
 
 
 def load(data_dir: Path) -> Data:
@@ -403,7 +414,16 @@ def load(data_dir: Path) -> Data:
         for aid in p.ancestors:
             if aid in people:
                 people[aid].descendants.append(p.id)
-    return Data(people, place_region, files)
+        for sid in link_ids(p.raw.get("spouses")):
+            if sid in people and sid != p.id:
+                for x, y in ((p, people[sid]), (people[sid], p)):
+                    if y.id not in x.spouses:
+                        x.spouses.append(y.id)
+    couples = {tuple(sorted((p.id, s))) for p in people.values() for s in p.spouses}
+    gaps = [abs(people[a].born.mid() - people[b].born.mid()) for a, b in sorted(couples)
+            if precise(people[a].born) and precise(people[b].born)]
+    allowance = SPOUSE_ALLOWANCE if len(gaps) < MIN_PAIRS else round_half_up(percentile(gaps, 0.9))
+    return Data(people, place_region, files, len(gaps), allowance)
 
 
 def fill_dates(p: Person) -> None:
@@ -578,7 +598,7 @@ def measure(pairs: list[Pair]) -> tuple[dict[tuple[str, str], GenLength], list[s
 
 # A move on the walk, read from the person being estimated outwards, and how many generations it
 # crosses: an `ancestors` link counts 2 (its minimum).
-MOVE_GENS = {"parent": 1, "child": 1, "ancestor": 2, "descendant": 2}
+MOVE_GENS = {"parent": 1, "child": 1, "ancestor": 2, "descendant": 2, "spouse": 0}
 
 
 @dataclass(frozen=True)
@@ -590,13 +610,15 @@ class Hit:
     path: tuple[tuple[str, str], ...] = ()  # (move, person) from the start out to the anchor
 
 
-def walk_all(people: dict[str, Person], start: str, up: bool) -> tuple[list[Hit], list[Hit]]:
+def walk_all(people: dict[str, Person], start: str, up: bool,
+             spouse: bool = False) -> tuple[list[Hit], list[Hit]]:
     """Nearest placed relatives above (up) or below, and the relatives met on the way whose birth
     is stated only as a bound or a wide window (returned as the second list, for bounds).
 
     The walk goes through unplaced people, through people dated only by a before/after birth
     and through imprecise anchors (they count as a generation); it stops at every other placed
-    person.
+    person. With `spouse`, the first step may also go to a spouse (0 generations), and only the
+    first: a date reached through a spouse is an allowance, not counted on from.
     """
     heap: list[tuple[int, bool, str, tuple]] = [(0, False, start, ())]
     seen: set[tuple[str, bool]] = set()
@@ -608,11 +630,15 @@ def walk_all(people: dict[str, Person], start: str, up: bool) -> tuple[list[Hit]
             continue
         seen.add((pid, flag))
         p = people[pid]
-        if pid != start and p.born is not None and not p.precise_ref:
+        only_spouse = len(path) == 1 and path[0][0] == "spouse"
+        if only_spouse and not up:
+            pass  # the spouse itself is met by the upward walk; downward only beyond it
+        elif pid != start and p.born is not None and not p.precise_ref:
             met.setdefault((pid, flag), Hit(pid, dist, flag, False, path))
         if pid != start and p.placed:
             if p.ref is not None:
-                hits.setdefault((pid, flag), Hit(pid, dist, flag, p.precise_ref, path))
+                if not (only_spouse and not up):
+                    hits.setdefault((pid, flag), Hit(pid, dist, flag, p.precise_ref, path))
                 if p.precise_ref:
                     continue
                 # an imprecise anchor is kept in reserve, and the walk goes on through it
@@ -620,6 +646,8 @@ def walk_all(people: dict[str, Person], start: str, up: bool) -> tuple[list[Hit]
                 continue  # died only, or a writer: neither an anchor nor a way through
         steps = [(x, "parent" if up else "child") for x in (p.parents if up else p.children)]
         steps += [(x, "ancestor" if up else "descendant") for x in (p.ancestors if up else p.descendants)]
+        if spouse and pid == start:
+            steps += [(x, "spouse") for x in p.spouses]
         for nid, move in steps:
             if nid not in people or nid == start:
                 continue
@@ -756,12 +784,12 @@ def clamp(person: Person, measure: str, lo: float, hi: float, notes: list[str]) 
     return nlo, nhi
 
 
-INVERSE = {"parent": "down", "ancestor": "down", "child": "up", "descendant": "up"}
+INVERSE = {"parent": "down", "ancestor": "down", "child": "up", "descendant": "up", "spouse": "same"}
 
 
 def propagate(people: dict[str, Person], gl: dict[tuple[str, str], GenLength], measure: str,
               lo: float, hi: float, path: tuple[tuple[str, str], ...],
-              strict: bool = True) -> tuple[float, float, set[str], list[str]]:
+              strict: bool = True, allowance: int = SPOUSE_ALLOWANCE) -> tuple[float, float, set[str], list[str]]:
     """Count from the anchor at the end of `path` back to the person at its start, one generation
     at a time, keeping each relative on the way inside its stated birth. The person's own birth
     is not applied here."""
@@ -769,6 +797,8 @@ def propagate(people: dict[str, Person], gl: dict[tuple[str, str], GenLength], m
     notes: list[str] = []
     for i in range(len(path) - 1, -1, -1):
         move = path[i][0]
+        if move == "spouse":  # same generation: the spouse's range, widened by the allowance
+            lo, hi = lo - allowance, hi + allowance
         for _ in range(MOVE_GENS[move]):
             lo, hi, used = step(lo, hi, measure, gl, INVERSE[move] == "down", strict)
             eras |= used
@@ -808,7 +838,16 @@ def lengths_text(gl: dict[tuple[str, str], GenLength], measure: str, eras: set[s
     return "each generation counted with the range of its parent's era: " + "; ".join(used)
 
 
-def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str) -> str:
+def spouse_text(data: Data) -> str:
+    if data.spouse_measured:
+        return (f"the spouse's birth taken as within {data.spouse_allowance} years of this person's (measured on "
+                f"{data.spouse_pairs} couples with both births known)")
+    return (f"the spouse's birth taken as within {data.spouse_allowance} years of this person's (a fixed "
+            f"allowance, not measured: only {data.spouse_pairs} couple{'' if data.spouse_pairs == 1 else 's'} "
+            f"in the data have both births known)")
+
+
+def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str, data: Data | None = None) -> str:
     a = people[hit.anchor]
     ref = f"reference year {fmt_year(a.ref)}, from its {a.ref_from}"
     if not hit.precise:
@@ -816,6 +855,11 @@ def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str) -> str:
         known = (f"known only between {fmt_year(lo)} and {fmt_year(hi)}" if lo != hi
                  else "its start is open")
         ref += f"; imprecise anchor: {known}, and the window carries that width"
+    if hit.path and hit.path[0][0] == "spouse":
+        if len(hit.path) == 1:
+            return f"spouse of {a.id} ({ref}), {spouse_text(data)}"
+        return (f"through the spouse {hit.path[0][1]}, {gens_text(hit.gens)} {direction} {a.id} ({ref}), "
+                f"{lengths_text(gl, anchor_measure(a), eras)}, then {spouse_text(data)}")
     return f"{gens_text(hit.gens)} {direction} {a.id} ({ref}), {lengths_text(gl, anchor_measure(a), eras)}"
 
 
@@ -898,6 +942,14 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
     down_hits, down_met = walk_all(people, p.id, up=False)
     above = nearest(people, up_hits, max_gen)
     below = nearest(people, down_hits, max_gen)
+    if not above and not below and p.spouses:
+        # no blood relative dated within reach: try once more with a spouse as the first step
+        s_up, s_up_met = walk_all(people, p.id, up=True, spouse=True)
+        s_down, s_down_met = walk_all(people, p.id, up=False, spouse=True)
+        s_above, s_below = nearest(people, s_up, max_gen), nearest(people, s_down, max_gen)
+        if s_above or s_below:
+            up_hits, up_met, down_hits, down_met = s_up, s_up_met, s_down, s_down_met
+            above, below = s_above, s_below
     bound_hits = [h for h in up_hits + down_hits if h.via_ancestors and people[h.anchor].ref is not None]
 
     if not above and not below:
@@ -935,8 +987,9 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
             continue
         a = people[hit.anchor]
         alo, ahi = a.ref_range()
-        wlo, whi, eras, notes = propagate(people, gl, anchor_measure(a), alo, ahi, hit.path)
-        parts.append(anchor_text(people, hit, gl, eras, direction))
+        wlo, whi, eras, notes = propagate(people, gl, anchor_measure(a), alo, ahi, hit.path,
+                                          allowance=data.spouse_allowance)
+        parts.append(anchor_text(people, hit, gl, eras, direction, data))
         extra += notes
         sides.append((direction, wlo, whi))
     for direction, wlo, whi in sides:
@@ -954,22 +1007,22 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
         rlo, rhi = a.ref_range()
         m = anchor_measure(a)
         if h in up_hits:
-            v = propagate(people, gl, m, rlo, INF, h.path, strict=False)[0]
+            v = propagate(people, gl, m, rlo, INF, h.path, strict=False, allowance=data.spouse_allowance)[0]
             bounds.append(("after", v, f"{h.anchor} is an ancestor at least {gens_text(h.gens)} up through an "
                                        "ancestors link (counted at the shortest gap of each generation)"))
         else:
-            v = propagate(people, gl, m, -INF, rhi, h.path, strict=False)[1]
+            v = propagate(people, gl, m, -INF, rhi, h.path, strict=False, allowance=data.spouse_allowance)[1]
             bounds.append(("before", v, f"{h.anchor} is a descendant at least {gens_text(h.gens)} down through "
                                         "an ancestors link (counted at the shortest gap of each generation)"))
     for h in up_met:
         b = people[h.anchor].born
         if b.lo is not None and h.gens <= max_gen:
-            v = propagate(people, gl, "birth", b.lo, INF, h.path, strict=False)[0]
+            v = propagate(people, gl, "birth", b.lo, INF, h.path, strict=False, allowance=data.spouse_allowance)[0]
             bounds.append(("after", v, f"{h.anchor}, {gens_text(h.gens)} up, has a stated birth ({fmt_point(b)})"))
     for h in down_met:
         b = people[h.anchor].born
         if b.hi is not None and h.gens <= max_gen:
-            v = propagate(people, gl, "birth", -INF, b.hi, h.path, strict=False)[1]
+            v = propagate(people, gl, "birth", -INF, b.hi, h.path, strict=False, allowance=data.spouse_allowance)[1]
             bounds.append(("before", v, f"{h.anchor}, {gens_text(h.gens)} down, has a stated birth ({fmt_point(b)})"))
     own = p.born
     if own is not None:
@@ -1347,6 +1400,11 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
     pairs = collect_pairs(data.people)
     gl, messages = measure(pairs)
     report_lengths(gl, pairs, messages, args.pairs, out)
+    print(f"spouses (used only when no blood relative is dated, and only as the first step): "
+          f"{data.spouse_pairs} couple(s) with both births known within 10 years; "
+          + (f"allowance ±{data.spouse_allowance} years, measured (90th percentile)" if data.spouse_measured
+             else f"fewer than {MIN_PAIRS}, so a fixed allowance of ±{data.spouse_allowance} years is used")
+          + "\n", file=out)
     ests = estimate_all(data, gl, args.max_gen, args.refresh)
     report(data, ests, out)
     if args.write:

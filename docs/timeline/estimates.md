@@ -74,6 +74,14 @@ out, and every one ends with "Not a date stated by any source."
    "born after" bound plus the shortest gap of each generation in between, nor later than a
    descendant's "born before" bound minus the same. The person's own bound is applied last, and
    the rounding to five years never moves the window outside it.
+   **Spouses.** A person reachable only through a marriage (Esau's wives Adah and Oholibamah)
+   is counted from the spouse, as the same generation: the spouse's window widened by 20 years
+   each way. The 20 years are a fixed allowance, not a measurement: only two couples in the data
+   (Adam and Eve, Abraham and Sarah) have both births known, too few to measure; the run prints
+   the count, and with five or more couples the script would use the measured range instead.
+   A spouse is used only when no blood relative is dated within reach, and only as the first
+   step of the walk (a wife's own parents are not dated through her husband), because a date
+   that already rests on an allowance should not be carried further.
 5. **Skipped generations.** An `ancestors` link ("descendant of David") hides an unknown number of
    generations, at least two. It is therefore used only as a limit ("not before" or "not after"),
    never to count generations, and on its own it does not give a window.

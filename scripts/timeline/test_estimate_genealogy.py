@@ -878,6 +878,95 @@ class Regions(unittest.TestCase):
         self.assertEqual(len([x for x in lone["periods"] if eg.is_estimate(x)]), 1)
 
 
+SPOUSES = """
+[[people]]
+id = "husband"
+name = "Husband"
+born = "1000 BCE"
+region = "edom"
+spouses = ["wife"]
+
+[[people]]
+id = "wife"
+name = "Wife"
+
+[[people]]
+id = "grandpa"
+name = "Grandpa"
+born = "1050 BCE"
+region = "judah"
+
+[[people]]
+id = "undated-husband"
+name = "Undated husband"
+parents = ["grandpa"]
+
+[[people]]
+id = "second-wife"
+name = "Second wife"
+spouses = ["undated-husband"]
+
+[[people]]
+id = "blood-wife"
+name = "Wife with a dated father"
+parents = ["grandpa"]
+spouses = ["husband"]
+
+[[people]]
+id = "a"
+name = "A"
+born = "1000 BCE"
+spouses = ["b"]
+
+[[people]]
+id = "b"
+name = "B"
+born = "990 BCE"
+"""
+
+
+class Spouses(unittest.TestCase):
+    """Fix 3: a spouse is a link of 0 generations, crossed only as the first step and only when no
+    blood relative is dated."""
+
+    def setUp(self):
+        self.fx = Fixture({"s.toml": SPOUSES + '\n[[people]]\nid = "wifes-son"\nname = "Son"\nparents = ["wife"]\n'})
+        self.data = self.fx.data()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_spouse_links_both_ways(self):
+        self.assertIn("husband", self.data.people["wife"].spouses)
+        self.assertIn("wife", self.data.people["husband"].spouses)
+        self.assertEqual(self.data.spouse_pairs, 1)  # a/b: both births known
+
+    def test_dated_spouse(self):
+        e = est_for(self.data, "wife")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual((e.above.anchor, e.above.gens), ("husband", 0))
+        self.assertEqual(window(e), ("1020 BCE", "980 BCE"))  # ±20 years
+        self.assertIn("spouse of husband", e.notes)
+        self.assertIn("fixed allowance", e.notes)
+        self.assertEqual(e.region, "edom")
+
+    def test_spouse_first_then_parents(self):
+        e = est_for(self.data, "second-wife")
+        # grandpa -1049 -> undated husband -1029..-1009 -> ±20: -1049..-989
+        self.assertEqual(window(e), ("1050 BCE", "990 BCE"))
+        self.assertIn("through the spouse undated-husband", e.notes)
+
+    def test_blood_relatives_first(self):
+        e = est_for(self.data, "blood-wife")
+        self.assertEqual(e.above.anchor, "grandpa")  # not her husband
+        self.assertNotIn("spouse", e.notes)
+
+    def test_no_walking_on_beyond_the_spouse_hop(self):
+        # the son of a wife known only through her husband: counted through his mother and her
+        # husband would be two hops away from a date that is itself an allowance: not done
+        self.assertEqual(est_for(self.data, "wifes-son").status, "unreachable")
+
+
 class Writing(unittest.TestCase):
     FILE = MEASURE + """
 # family

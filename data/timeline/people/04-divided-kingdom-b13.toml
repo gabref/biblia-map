@@ -9,6 +9,7 @@ confidence = "medium"
 id = "tikvah-father-of-shallum"
 name = { en = "Tikvah", it = "Ticva" }
 sex = "male"
+parents = ["harhas"]
 region = "judah"
 refs = ["2 Ki 22:14"]
 importance = "minor"

@@ -74,6 +74,7 @@ id = "jonah"
 name = { en = "Jonah", it = "Giona" }
 region = "samaria"
 sex = "male"
+parents = ["amittai"]
 roles = ["prophet"]
 refs = ["2 Ki 14:25", "Jonah 1-4"]
 tags = ["prophet", "writer"]
@@ -144,6 +145,7 @@ id = "isaiah"
 name = { en = "Isaiah", it = "Isaia" }
 region = "judah"
 sex = "male"
+parents = ["amoz"]
 roles = ["prophet"]
 refs = ["Isa 1:1", "Isa 6"]
 tags = ["prophet", "writer"]
@@ -1006,6 +1008,7 @@ sources = ["1 Ki 14:21"]
 id = "maacah-mother-of-abijam"
 name = { en = "Maacah", it = "Maaca" }
 sex = "female"
+ancestors = [{ person = "abishalom", refs = "1 Ki 15:2" }]
 born = { year = "before 980 BCE", confidence = "low", notes = "Mother of Abijah (1 Ki 15:2), who became king in 980 BCE; no age is known. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["1 Ki 15:2"]
@@ -1018,6 +1021,7 @@ notes = "Mother of Abijah, also called Abijam (1 Ki 15:1-2). The id keeps the sp
 id = "azubah-daughter-of-shilhi"
 name = { en = "Azubah", it = "Azuba" }
 sex = "female"
+parents = ["shilhi"]
 born = { year = "before 971 BCE", confidence = "low", notes = "Jehoshaphat was 35 in 936 BCE (1 Ki 22:42): born c. 971. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["1 Ki 22:42"]
@@ -1062,6 +1066,7 @@ sources = ["2 Ki 15:2"]
 id = "jerusha"
 name = { en = "Jerusha", it = "Ierusa" }
 sex = "female"
+parents = ["zadok-father-of-jerusha"]
 born = { year = "before 802 BCE", confidence = "low", notes = "Jotham was 25 in 777 BCE (2 Ki 15:33): born c. 802. Called Jerushah at 2 Chr 27:1. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 15:33"]
@@ -1073,6 +1078,7 @@ sources = ["2 Ki 15:33"]
 id = "abi"
 name = { en = "Abi", it = "Abi" }
 sex = "female"
+parents = ["zechariah-father-of-abi"]
 born = { year = "before 770 BCE", confidence = "low", notes = "Hezekiah was 25 in 745 BCE (2 Ki 18:2): born c. 770. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 18:2"]
@@ -1095,6 +1101,7 @@ sources = ["2 Ki 21:1"]
 id = "meshullemeth"
 name = { en = "Meshullemeth", it = "Mesullemet" }
 sex = "female"
+parents = ["haruz"]
 born = { year = "before 683 BCE", confidence = "low", notes = "Amon was 22 in 661 BCE (2 Ki 21:19): born c. 683. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 21:19"]
@@ -1106,6 +1113,7 @@ sources = ["2 Ki 21:19"]
 id = "jedidah"
 name = { en = "Jedidah", it = "Iedida" }
 sex = "female"
+parents = ["adaiah-father-of-jedidah"]
 born = { year = "before 667 BCE", confidence = "low", notes = "Josiah was 8 in 659 BCE (2 Ki 22:1): born c. 667. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Ki 22:1"]
@@ -1195,6 +1203,7 @@ sources = ["1 Ki 16:31"]
 id = "jehoshaphat-father-of-jehu"
 name = { en = "Jehoshaphat (father of Jehu)", it = "Giosafat (padre di Ieu)" }
 sex = "male"
+parents = ["nimshi"]
 born = { year = "before 904 BCE", confidence = "low", notes = "Father of Jehu (2 Ki 9:2), who became king in 904 BCE. Only an upper bound: no source dates this person’s birth." }
 region = "samaria"
 refs = ["2 Ki 9:2"]

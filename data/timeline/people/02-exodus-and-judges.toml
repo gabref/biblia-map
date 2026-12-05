@@ -679,6 +679,7 @@ periods = [{ place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] },
 id = "hezron-son-of-perez"
 name = { en = "Hezron", it = "Ezron" }
 sex = "male"
+spouses = ["abijah-wife-of-hezron"]
 parents = ["perez"]
 region = "canaan"
 refs = ["Gen 46:12", "Ruth 4:18-19"]

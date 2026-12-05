@@ -69,6 +69,7 @@ notes = "Gen 36:32: the first king named; his city was Dinhabah. One of the king
 id = "jobab-king-of-edom"
 name = { en = "Jobab", it = "Iobab" }
 sex = "male"
+parents = ["zerah-father-of-jobab"]
 roles = ["ruler"]
 groups = ["kingdom-of-edom"]
 relations = [{ person = "bela-son-of-beor", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]

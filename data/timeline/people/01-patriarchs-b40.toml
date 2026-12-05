@@ -229,6 +229,7 @@ notes = "Gen 10:4: a son of Javan."
 id = "dodanim"
 name = { en = "Dodanim", it = "Dodanim" }
 sex = "male"
+aliases = ["Rodanim"]
 parents = ["javan"]
 refs = ["Gen 10:4"]
 importance = "minor"

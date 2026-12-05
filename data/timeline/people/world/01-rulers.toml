@@ -247,6 +247,7 @@ id = "berodach-baladan"
 name = { en = "Merodach-baladan", it = "Merodac-Baladan" }
 aliases = ["Berodach-baladan", "Berodac-Baladan"]
 sex = "male"
+parents = ["baladan"]
 roles = ["ruler"]
 region = "babylonia"
 refs = ["2 Ki 20:12-19", "Isa 39:1-8"]

@@ -249,6 +249,7 @@ notes = "Window derived: Insight puts the healing in the reign of Jehoram of Isr
 id = "tabrimmon"
 name = { en = "Tabrimmon", it = "Tabrimmon" }
 sex = "male"
+parents = ["hezion"]
 born = { year = "before 962 BCE", confidence = "low", notes = "His son Ben-hadad I is first attested about 962 BCE (entry ben-hadad-son-of-tabrimmon), so he was born before that. Only an upper bound: no source dates this person’s birth." }
 region = "aram"
 refs = ["1 Ki 15:18"]

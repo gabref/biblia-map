@@ -72,3 +72,80 @@ each stated fact was asked for specifically, together with what the page does no
 - A place or region for Lebo-hamath, Geba, Ekron, Tadmor, Aroer, the Zered and the Jabbok, if the owner wants them for later outlines.
 - The group `kingdom-of-tyre` needs a source for its extent before it can get a territory.
 - `frontend/public/generated/` must be regenerated after merge (the test `committed_compiled_output_is_up_to_date` fails in this worktree).
+
+## Review 2026-12-05
+
+An independent review (2 Critical, 9 Important, 9 Minor) asked for corrections. Territories before: 14; after: 19
+(Israel 3 become 5: dominion, Judah, three Israel spans; Aram 1 becomes 3; Medo-Persia 1 becomes 2; the others are
+unchanged in number). `check --strict`: 0 errors, 0 warnings. Principle used: an outline is drawn only over the span in
+which the land was held; where a larger extent has no date, the smaller extent is drawn for the long span and the larger
+one only in a window a source supports; the territories of one group follow each other without overlap.
+Every ring was tested with a script kept outside the repo: no ring of the 19 crosses itself (segment test), and known
+places were tested with point-in-polygon. Points in the notes are now written [lon, lat] like `points`.
+Pages opened in this pass: it-1 “Alexander” (the page does not say the empire kept its extent between 323 and the
+division, gives no year for the division, only "by 301 BCE four generals had separate sections", and mentions neither
+Cyrene nor an Indian limit); Wikipedia coordinates for Persepolis, Minya, Asyut, Luxor, Sinop (Lebweh gave none); the NWT
+verses on disk for 2 Ki 10:32-33, 14:25, 14:28, 23:8, 1 Ki 4:24, 11:23-25, 2 Sam 8:6, Jer 48:2, 49:3, 47:1, Gen 21:32, Josh 13:3.
+
+### What I did, per finding
+
+- **C1 (Assyria and Judah):** notch cut round Judah; the ring passes Gaza, Beer-sheba, Arad, En-gedi, Jericho, Gibeah,
+  Lachish, Haifa. Tested: Jerusalem, Hebron, Lachish, Ashdod, Joppa, Gaza outside; Samaria, Shechem, Damascus, Dan inside.
+  I kept the reviewer's side effect (Philistine plain outside) and say so in the notes. To close the south without crossing
+  the notch the ring goes Dumat al-Jandal, Arish, Gaza (Arish is my estimate of the south-west edge).
+- **C2 (Nile):** Egypt ring: points 0.3 degree west of the river beside Minya, Asyut and Luxor (estimate, marked).
+  Tested: Memphis, Minya, Asyut, Thebes inside. Assyria gets no Nile points, because of I3 (Egypt is out of that ring).
+- **I1 (Israel):** three consecutive spans: `kingdom-of-israel-core` 997 to c. 844 BCE (smaller ring, west of the Jordan),
+  `kingdom-of-israel-jeroboam-ii` c. 844 to c. 803 (2 Ki 14:25 extent), `kingdom-of-israel-after-jeroboam-ii` c. 803 to 740.
+  The reign is from the people entry `jeroboam-son-of-jehoash` (c. 844 - c. 803 BCE, sources there). Hazael's taking of Gilead
+  and Bashan (2 Ki 10:32-33) is not dated by any source in the data; I did not invent a window; the core ring has no
+  Transjordan, so the loss changes nothing in the drawing. Tested: Samaria, Bethel inside the core, Jerusalem outside;
+  Ramoth-gilead and Bosra inside only the Jeroboam II ring.
+- **I2 (Aram):** three consecutive territories: core ring round Damascus (1037 to 917 BCE), `aram-hazael-extent` with
+  Gilead and Bashan over Hazael's window as stored in his people entry (between 917 and 905; between 859 and 844), core
+  ring again 844 to 746. The checker compares a `between` by its years as written, so the neighbours stop at 917 and resume
+  at 844, the extremes of the window: the wide ring is drawn for the maximal window. 1037 is a first attestation (Rezon,
+  1 Ki 11:23-25), not a stated start. Tested: Damascus in all three; Ramoth-gilead and Bosra only in the wide ring.
+- **I3 (Assyria):** span 671 to 632 BCE, still `chronology = "secular"`; the end is the JW date of the fall of Nineveh (the
+  first draft ended in 631). Egypt, Elam and Cilicia are out of the ring: no opened source gives a window in which any of
+  them was held inside the span (Esar-haddon and Ashurbanipal appear in it-1 only as events). Tested: Susa and Tarsus
+  outside; Nineveh, Babylon, Samaria, Damascus inside. 671 stays as the stored secular start; it no longer rests on Egypt
+  being in the ring.
+- **I4 (Medo-Persia):** two territories: `medo-persian-empire-early` 539-526 (Babylonian lands plus Media and Persia proper:
+  Hamadan, Persepolis, Bushehr) and `medo-persian-empire-extent` 525-331 (Egypt from 525, it-1 “Egypt”; the India limit of
+  Esth 1:1). Pella and Istanbul removed (no opened page dates Thrace and Macedonia); Sinop added so that the chord does not
+  run through the coast of Bithynia. M9: the label says the Ethiopia limit stops at Aswan. Tested: Memphis, Minya, Asyut,
+  Thebes, Persepolis, Izmir inside; Istanbul and Pella outside. In the early ring Susa falls inside (Elam as part of the
+  Persian lands is not separately sourced; an estimate).
+- **I5 (Greece):** the span is the single year 323 BCE: it-1 “Alexander” does not say the extent was kept until the
+  division and gives no year for it. Not drawn from 331. M6: Cyrene not added (no page opened puts it in the empire); the
+  Caucasus/Caspian chord and the sea crossing are noted.
+- **I6 (dominion):** Damascus cut out by a notch that is the ring of Aram's core; the River and Tiphsah limit (1 Ki 4:21, 24)
+  kept; both verses are in the notes. Tested: Damascus outside; Hamath, Samaria, Hebron, Petra, Bozrah, Sidon inside.
+  David's extent with Damascus (2 Sam 8:6) is not a separate territory: no source dates the conquest within his reign.
+- **I7 (Ammon):** the Israel (Jeroboam II) and Aram (Hazael) rings walk round the Ammon box. Tested: Amman and Heshbon outside
+  both rings and inside the Ammon ring. Heshbon (35.81, 31.80) lies 0.01 degree east of the box's west side, so it is on the
+  Ammon side, contrary to the reviewer's expectation; Jer 49:3 names it beside Rabbah and Jer 48:2 in the Moab oracle (both
+  noted). Dibon is also outside the Israel ring.
+- **I8:** Moab, Edom, Ammon: spans kept; the notes call them first and last attestation, not stated spans. Philistia: start
+  left open (no verse dates the people on that plain at 1473; Gen 21:32 and Josh 13:3 give no year), end 607 as last attestation.
+- **I9:** north limit of Judah is Gibeah [35.23, 31.82] (approximating Geba, 2 Ki 23:8; Geba has no opened coordinates), in the
+  Judah ring, the Israel rings and the Assyria notch. Bethel is no longer a Judah vertex (it lies inside Israel, tested).
+- **M1:** the Wikipedia page for Lebweh gave no coordinates, so Hermel stays as the assumption; the notes say Lebweh is the usual
+  proposal, about 40 km south.
+- **M2:** no secular alternative added for 607-539: the stored event has 587 with no source and I opened no page that gives
+  it; the notes say so.
+- **M3:** `to = { year = "98 CE", chronology = "secular" }`; Britain noted as unsupported although Roman from 43 CE.
+- **M4:** Moab and Edom point [35.45, 31.03] moved to [35.52, 31.03]; the 100 km greatest extent is in the notes.
+- **M5:** the Ammon north side is described as an estimate (the Zarqa point is the river's meeting with the Jordan valley).
+- **M7:** the dominion's south-east corner moved to longitude 36.00 (Edom's east line); Petra and Bozrah now inside. Philistia
+  and Sidon inside the line are noted.
+- **M8:** all notes now give points as [lon, lat].
+
+### What remains unsupported
+
+- When Hazael took Gilead and Bashan within his reign, when Israel held them before, and any Transjordan window for Israel.
+- The year each land was gained or lost in the Assyrian and Persian rings; Egypt, Elam and Cilicia under Assyria.
+- The India and north limits of Persia, the dates of Thrace and Macedonia, the Arabian lines, the position of Geba,
+  Lebo-hamath (Lebweh), the Zered and the Ammon box.
+- A secular alternative for 587 BCE.

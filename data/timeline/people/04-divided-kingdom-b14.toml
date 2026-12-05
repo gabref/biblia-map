@@ -1,0 +1,225 @@
+# Batch 14 of the people program (2 Chr 20:14 to 2 Chr 29:13): research log docs/timeline/research-log/people-b14.md
+# Every person has a verse basis (verse text read on disk); periods are windows taken from entries already in the timeline (confidence low),
+# except the Levites of Hezekiah's first year (745 BCE, derived, medium). Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+
+[[people]]
+id = "azariah-son-jehoshaphat"
+name = { en = "Azariah (son of Jehoshaphat)", it = "Azaria (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4). He is the first of the two sons named Azariah in the verse; which is which is not stated, so the order of the list is the only distinction."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "azariah-another-son-jehoshaphat"
+name = { en = "Azariah (son of Jehoshaphat, second of that name)", it = "Azaria (figlio di Giosafat, secondo con questo nome)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4). He is the second of the two sons named Azariah in the verse; which is which is not stated, so the order of the list is the only distinction."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "jehiel-son-of-jehoshaphat"
+name = { en = "Jehiel (son of Jehoshaphat)", it = "Ieiel (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "zechariah-son-of-jehoshaphat"
+name = { en = "Zechariah (son of Jehoshaphat)", it = "Zaccaria (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "michael-son-of-jehoshaphat"
+name = { en = "Michael (son of Jehoshaphat)", it = "Michele (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "shephatiah-son-of-jehoshaphat"
+name = { en = "Shephatiah (son of Jehoshaphat)", it = "Sefatia (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year."
+
+[[people]]
+id = "jehoshabeath"
+name = { en = "Jehoshabeath", it = "Ieosabeat" }
+sex = "female"
+parents = ["jehoram-king-of-judah"]
+spouses = ["jehoiada-the-priest"]
+region = "judah"
+refs = ["2 Chr 22:11"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 22:11-12"]
+notes = "Daughter of King Jehoram, wife of the priest Jehoiada and sister of Ahaziah (2 Chr 22:11); she took the infant Jehoash from among the king’s sons who were to be put to death and hid him from Athaliah. Jehoiada’s entry (jehoiada-the-priest) notes that she is also called Jehosheba; that name is not used in the verse read here (2 Chr 22:11 reads Jehoshabeath)."
+
+[[people.periods]]
+region = "judah"
+when = "c. 905-899 BCE"
+role = "lived"
+label = { en = "Hides the infant Jehoash from Athaliah", it = "Nasconde il piccolo Ioas ad Atalia" }
+confidence = "low"
+sources = ["2 Chr 22:10-12"]
+notes = "Window: Athaliah’s rule, c. 905-899 BCE (entry athaliah-queen-of-judah, period “Queen of Judah for 6 years”). 2 Chr 22:11-12 has Jehoash hidden with her from Athaliah for six years; the verse gives no year for the rescue itself, so the window is the rule, not a date."
+
+[[people]]
+id = "azariah-son-of-jehoram"
+name = { en = "Azariah (son of Jeroham)", it = "Azaria (figlio di Ieroam)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse text on disk names his father Jeroham (the checklist id says jehoram, a different name); the id is kept from the checklist and the name follows the verse. His father is not an entry here (see the report, genealogy)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "azariah-son-of-obed"
+name = { en = "Azariah (son of Obed)", it = "Azaria (figlio di Obed)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "maaseiah-son-of-adaiah"
+name = { en = "Maaseiah (son of Adaiah)", it = "Maaseia (figlio di Adaia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."

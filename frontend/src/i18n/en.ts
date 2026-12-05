@@ -920,6 +920,8 @@ export const en = {
    'timeline.entry.close': 'Close',
    'timeline.entry.confidence': 'confidence {level}',
    'timeline.entry.altDating': 'alternative dating',
+   'timeline.entry.secular': 'secular chronology',
+   'timeline.entry.jwChronology': 'JW chronology',
    'timeline.entry.reviewedBy': 'Verified by {name}',
    'timeline.entry.written': 'Written',
    'timeline.entry.how': 'How it is dated',

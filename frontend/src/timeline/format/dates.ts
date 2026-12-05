@@ -34,6 +34,18 @@ export function formatWhen(when: When | null, locale: Locale): string {
    const year = when.lo ?? when.hi;
    return translate(locale, `timeline.year.${when.q}`, { date: year === null ? translate(locale, 'timeline.year.unknown') : formatYear(year, locale) });
 }
+export function formatDated(when: When | AltDate | null, locale: Locale): string {
+   if (when?.chronology === 'secular') return `${formatWhen(when, locale)} · ${translate(locale, 'timeline.entry.secular')}`;
+   if (when && isSpan(when) && (when.from?.chronology || when.to?.chronology)) {
+      return `${formatDated(when.from, locale)}–${formatDated(when.to, locale)}`;
+   }
+   return formatWhen(when, locale);
+}
+export function whenAlternatives(when: When | null): AltDate[] {
+   const alternatives = [ ...(when?.alt ?? []) ];
+   if (when && isSpan(when)) alternatives.push(...(when.from?.alt ?? []), ...(when.to?.alt ?? []));
+   return alternatives;
+}
 export function edgeKnown(instant: Instant | null): boolean {
    return instant !== null && instant.lo !== null && (instant.q === 'exact' || instant.q === 'circa');
 }

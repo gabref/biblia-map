@@ -6,7 +6,7 @@ import type { RouteParams } from '../../routing/routes';
 import type { When } from '../contract';
 import { useResolvedEntry } from '../data/hooks';
 import type { EntryRef, TimelineStore } from '../data/store';
-import { formatWhen } from '../format/dates';
+import { formatDated, whenAlternatives } from '../format/dates';
 import { entryHref, entryKindKey, entryName } from '../format/entries';
 import { txt } from '../format/text';
 import { verseRangeHref, verseRangeLabel } from '../format/verses';
@@ -31,6 +31,17 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
    const { row } = entry;
    const Heading = headingLevel === 2 ? 'h2' : 'h3';
    const details: Array<[ MessageKey, React.ReactNode ]> = [];
+   function dated(when: When | null) {
+      return <>
+         {formatDated(when, locale)}
+         {whenAlternatives(when).map((alt, i) => <Fragment key={i}>
+            {' '}<span className="tl-badge">
+               {t('timeline.entry.altDating')} · {formatDated(alt, locale)}
+               {alt.chronology !== 'secular' && ` · ${t('timeline.entry.jwChronology')}`}
+            </span>
+         </Fragment>)}
+      </>;
+   }
    let date: When | null | undefined;
    let dateKey: MessageKey = 'timeline.entry.when';
    const links = (ids: string[]) => ids.length > 0 && ids.map((id, i) => <Fragment key={id}>
@@ -84,9 +95,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
          details.push([ 'timeline.kind.person', links(entry.row.people) ]);
          break;
    }
-   if (date !== undefined) details.unshift([ dateKey, entry.kind === 'fulfilment' && entry.row.future ? t('timeline.year.future') : formatWhen(date, locale) ]);
-   const alternatives = [ ...(date?.alt ?? []) ];
-   if (date && 'from' in date) alternatives.push(...(date.from?.alt ?? []), ...(date.to?.alt ?? []));
+   if (date !== undefined) details.unshift([ dateKey, entry.kind === 'fulfilment' && entry.row.future ? t('timeline.year.future') : dated(date) ]);
    return <article className="tl-entry">
       <p className="eyebrow">{t(entryKindKey(entry.kind))}</p>
       <div className="tl-entry-heading">
@@ -94,8 +103,13 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
          {onClose && <button type="button" onClick={onClose}>{t('timeline.entry.close')}</button>}
       </div>
       {row.confidence !== 'high' && <span className="tl-badge">{t('timeline.entry.confidence', { level: t(`timeline.confidence.${row.confidence}`) })}</span>}
-      <dl>{details.map(([ key, value ]) => value || value === 0 ? <Fragment key={key}><dt>{t(key)}</dt><dd>{value}</dd></Fragment> : null)}</dl>
-      {alternatives.map((alt, i) => <span className="tl-badge" key={i}>{t('timeline.entry.altDating')} · {formatWhen(alt, locale)}</span>)}
+      <dl>
+         {details.map(([ key, value ]) => value || value === 0 ? <Fragment key={key}><dt>{t(key)}</dt><dd>{value}</dd></Fragment> : null)}
+         {entry.kind === 'person' && entry.row.periods.map((period, i) => <Fragment key={i}>
+            <dt>{t(`timeline.periodRole.${period.role}`)}{period.label && ` · ${txt(period.label, locale)}`}</dt>
+            <dd>{dated(period.when)}</dd>
+         </Fragment>)}
+      </dl>
       <strong>{t('timeline.entry.sources')}</strong><SourceList sources={row.sources} params={params} />
       <UnverifiedLinksNote count={row.unverifiedLinks} />
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}

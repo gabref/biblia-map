@@ -1,0 +1,225 @@
+# Batch 55: people named only as relations, Jer 26:20 to Luke 3:29 (fathers and grandfathers of Jeremiah's officials and
+# of the prophets Ezekiel, Daniel's time, Hosea, Joel, Zephaniah, Haggai and Zechariah; the two genealogies of Jesus,
+# Matt 1:12-16 and Luke 3:23-29; fathers named in the Gospels). Names and family links are exactly those of the verses
+# (NWT, English and Italian, read from the files on disk). The kings, Zerubbabel, Shealtiel and the prophets already exist:
+# they are only used as parents here. Nobody here acts in a dated scene, so nobody gets a born, died or period of their own
+# (one exception: philip-district-ruler-ituraea, Luke 3:1): the time is estimated from dated relatives by
+# scripts/timeline/estimate_genealogy.py. The links that run from an existing entry to a person here are listed in the
+# report (docs/timeline/research-log/people-b55.md), section "To add outside this file".
+# Angels (Gabriel, Michael), Beelzebub and Gog of Magog are left out: see the report.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "shemaiah-father-prophet-urijah"
+name = { en = "Shemaiah (father of Urijah)", it = "Semaia" }
+sex = "male"
+refs = ["Jer 26:20"]
+importance = "minor"
+sources = ["Jer 26:20"]
+notes = "Jer 26:20: the father of the prophet Urijah of Kiriath-jearim (entry urijah-son-of-shemaiah). The verse gives no father for him."
+
+[[people]]
+id = "azzur-father-prophet-hananiah"
+name = { en = "Azzur (father of Hananiah)", it = "Azzur" }
+sex = "male"
+refs = ["Jer 28:1"]
+importance = "minor"
+sources = ["Jer 28:1"]
+notes = "Jer 28:1: the father of the prophet Hananiah of Gibeon (entry hananiah-son-of-azzur). Not linked to the Azzur of Ezek 11:1 (azzur-father-prince-jaazaniah): no verse says they are one man."
+
+[[people]]
+id = "kolaiah-father-false-prophet"
+name = { en = "Kolaiah (father of Ahab)", it = "Colaia" }
+sex = "male"
+refs = ["Jer 29:21"]
+importance = "minor"
+sources = ["Jer 29:21"]
+notes = "Jer 29:21: the father of Ahab, who prophesies lies to the exiles (entry ahab-son-of-kolaiah). The verse calls Ahab a prophet of lies, not Kolaiah."
+
+[[people]]
+id = "mahseiah"
+name = { en = "Mahseiah", it = "Maseia" }
+sex = "male"
+refs = ["Jer 32:12", "Jer 51:59"]
+importance = "minor"
+sources = ["Jer 32:12", "Jer 51:59"]
+notes = "Jer 32:12 and 51:59: father of Neriah, so grandfather of Baruch (Jer 32:12) and of Seraiah the quartermaster (Jer 51:59). The verses give no father for him."
+
+[[people]]
+id = "neriah"
+name = { en = "Neriah", it = "Neria" }
+sex = "male"
+parents = ["mahseiah"]
+refs = ["Jer 32:12", "Jer 36:4", "Jer 51:59"]
+importance = "minor"
+sources = ["Jer 32:12", "Jer 36:4", "Jer 51:59"]
+notes = "Jer 32:12, 36:4 and 51:59: the father of Baruch (entry baruch-son-of-neriah) and of Seraiah (entry seraiah-son-of-neriah). Jer 32:12 and 51:59 name him as the son of Mahseiah."
+
+[[people]]
+id = "habazziniah"
+name = { en = "Habazziniah", it = "Abazzinia" }
+sex = "male"
+refs = ["Jer 35:3"]
+importance = "minor"
+sources = ["Jer 35:3"]
+notes = "Jer 35:3: father of Jeremiah, himself the father of Jaazaniah, whom Jeremiah the prophet brought with the house of the Rechabites. The verse gives no father for him."
+
+[[people]]
+id = "jeremiah-father-of-jaazaniah"
+name = { en = "Jeremiah (father of Jaazaniah)", it = "Geremia" }
+sex = "male"
+parents = ["habazziniah"]
+refs = ["Jer 35:3"]
+importance = "minor"
+sources = ["Jer 35:3"]
+notes = "Jer 35:3: “Jaazaniah the son of Jeremiah the son of Habazziniah”. Jaazaniah is the entry jaazaniah-son-of-jeremiah. The verse does not call him a prophet and he is not linked to the prophet Jeremiah (entry jeremiah)."
+
+[[people]]
+id = "igdaliah"
+name = { en = "Igdaliah", it = "Igdalia" }
+sex = "male"
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: father of Hanan, “a man of the true God”. The verse gives no father for him."
+
+[[people]]
+id = "hanan-son-of-igdaliah"
+name = { en = "Hanan (son of Igdaliah)", it = "Hanan" }
+sex = "male"
+parents = ["igdaliah"]
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: “the sons of Hanan the son of Igdaliah, a man of the true God”; the dining room of his sons was in the house of Jehovah. The verse says nothing of Hanan's time. The “man of the true God” is Hanan or Igdaliah; the verse does not settle which."
+
+[[people]]
+id = "shallum-father-doorkeeper-maaseiah"
+name = { en = "Shallum (father of Maaseiah the doorkeeper)", it = "Sallum" }
+sex = "male"
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: father of Maaseiah the doorkeeper (entry maaseiah-son-of-shallum). The verse gives no father for him."
+
+[[people]]
+id = "shemaiah-father-prince-delaiah"
+name = { en = "Shemaiah (father of Delaiah the prince)", it = "Semaia" }
+sex = "male"
+refs = ["Jer 36:12"]
+importance = "minor"
+sources = ["Jer 36:12"]
+notes = "Jer 36:12: the father of Delaiah, one of the princes in the secretary's chamber (entry delaiah-son-of-shemaiah). Not linked to the Shemaiah of Jer 26:20: no verse says they are one man."
+
+[[people]]
+id = "cushi-ancestor-jehudi"
+name = { en = "Cushi (father of Shelemiah)", it = "Cusi" }
+sex = "male"
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: “Jehudi the son of Nethaniah the son of Shelemiah the son of Cushi”. Cushi is the father of Shelemiah and the great-grandfather of Jehudi. The verse gives no father for him. Not the Cushi of Zeph 1:1 (cushi-father-prophet-zephaniah): no verse says they are one man."
+
+[[people]]
+id = "shelemiah-son-of-cushi"
+name = { en = "Shelemiah (son of Cushi)", it = "Selemia" }
+sex = "male"
+parents = ["cushi-ancestor-jehudi"]
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: the son of Cushi and the father of Nethaniah, the father of Jehudi."
+
+[[people]]
+id = "nethaniah-father-of-jehudi"
+name = { en = "Nethaniah (father of Jehudi)", it = "Netania" }
+sex = "male"
+parents = ["shelemiah-son-of-cushi"]
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: the son of Shelemiah and the father of Jehudi (entry jehudi). Not the Nethaniah of Jer 40:8; 41:1 (nethaniah-father-of-ishmael): no verse says they are one man."
+
+[[people]]
+id = "abdeel"
+name = { en = "Abdeel", it = "Abdeel" }
+sex = "male"
+refs = ["Jer 36:26"]
+importance = "minor"
+sources = ["Jer 36:26"]
+notes = "Jer 36:26: father of Shelemiah, whom the king sent to seize Baruch and Jeremiah (entry shelemiah-son-of-abdeel). The verse gives no father for him."
+
+[[people]]
+id = "azriel-father-of-seraiah"
+name = { en = "Azriel (father of Seraiah)", it = "Azriel" }
+sex = "male"
+refs = ["Jer 36:26"]
+importance = "minor"
+sources = ["Jer 36:26"]
+notes = "Jer 36:26: father of Seraiah, whom the king sent to seize Baruch and Jeremiah (entry seraiah-son-of-azriel). The verse gives no father for him."
+
+[[people]]
+id = "shelemiah-father-of-jehucal"
+name = { en = "Shelemiah (father of Jehucal)", it = "Selemia" }
+sex = "male"
+refs = ["Jer 37:3", "Jer 38:1"]
+importance = "minor"
+sources = ["Jer 37:3", "Jer 38:1"]
+notes = "Jer 37:3: father of Jehucal, whom Zedekiah sent to Jeremiah (Jer 38:1 spells the son Jucal). Jehucal is the entry jehucal. Not linked to the other Shelemiahs of Jer 36:14, 36:26 and 37:13: no verse says they are one man."
+
+[[people]]
+id = "hananiah-grandfather-irijah"
+name = { en = "Hananiah (grandfather of Irijah)", it = "Hanania" }
+sex = "male"
+refs = ["Jer 37:13"]
+importance = "minor"
+sources = ["Jer 37:13"]
+notes = "Jer 37:13: “Irijah the son of Shelemiah the son of Hananiah”, the officer in charge of the guard at the Gate of Benjamin (entry irijah). The verse also names Shelemiah, the father of Irijah and son of Hananiah; he has no entry in the data. Not linked to the other Hananiahs of Jer 28:1 and 36:12."
+
+[[people]]
+id = "mattan-father-of-shephatiah"
+name = { en = "Mattan (father of Shephatiah)", it = "Mattan" }
+sex = "male"
+refs = ["Jer 38:1"]
+importance = "minor"
+sources = ["Jer 38:1"]
+notes = "Jer 38:1: father of Shephatiah, who heard Jeremiah's words (entry shephatiah-son-of-mattan). The verse gives no father for him."
+
+[[people]]
+id = "pashhur-father-prince-gedaliah"
+name = { en = "Pashhur (father of Gedaliah)", it = "Pasur" }
+sex = "male"
+refs = ["Jer 38:1"]
+importance = "minor"
+sources = ["Jer 38:1"]
+notes = "Jer 38:1: father of Gedaliah, who heard Jeremiah's words (entry gedaliah-son-of-pashhur). Not linked to the other Pashhurs of Jer 20:1 and 38:1: no verse says they are one man."
+
+[[people]]
+id = "ephai"
+name = { en = "Ephai", it = "Efai" }
+sex = "male"
+refs = ["Jer 40:8"]
+importance = "minor"
+sources = ["Jer 40:8"]
+notes = "Jer 40:8: “the sons of Ephai the Netophathite” came to Gedaliah at Mizpah with their men. The verse does not name the sons. 2 Ki 25:23 does not list them. The verse gives no father for him."
+
+[[people]]
+id = "elishama-grandfather-ishmael-royal"
+name = { en = "Elishama (father of Nethaniah)", it = "Elisama" }
+sex = "male"
+refs = ["Jer 41:1"]
+importance = "minor"
+sources = ["Jer 41:1"]
+notes = "Jer 41:1: “Ishmael son of Nethaniah son of Elishama, who was of the royal line”. Elishama is the father of Nethaniah (entry nethaniah-father-of-ishmael) and grandfather of Ishmael (entry ishmael-son-of-nethaniah); the phrase “of the royal line” is said of Ishmael. Not linked to the secretary Elishama of Jer 36:12: no verse says they are one man."
+
+[[people]]
+id = "hoshaiah-father-of-jezaniah"
+name = { en = "Hoshaiah (father of Jezaniah)", it = "Osaia" }
+sex = "male"
+refs = ["Jer 42:1", "Jer 43:2"]
+importance = "minor"
+sources = ["Jer 42:1", "Jer 43:2"]
+notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (entry azariah-son-of-hoshaiah) in the same scene. The verses do not say whether Jezaniah and Azariah are one man (the two names stand in the same place in the two verses); there is no entry for Jezaniah son of Hoshaiah. The verse gives no father for Hoshaiah."

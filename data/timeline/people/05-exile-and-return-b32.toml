@@ -1,0 +1,218 @@
+# People of Neh 12:1-42 (batch 32 of the people triage): the priests and Levites of the return with Zerubbabel, the
+# heads of the priestly houses in the days of Joiakim, the Levites of 12:24-26 and the men of the dedication of the wall.
+# Windows come from entries already in the data (return-from-exile, jeshua-son-of-jozadak, walls-rebuilt, nehemiah).
+# The high-priestly line (Joiada, Jonathan, Jaddua, Johanan) and the ancestors of Zechariah (12:35) are left out as
+# genealogy. See docs/timeline/research-log/people-b32.md.
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "jeremiah-priest-returned-zerubbabel"
+name = { en = "Jeremiah (priest who went up with Zerubbabel)", it = "Geremia (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1). The verse gives the name only. Not written as the Jeremiah of Neh 12:12 (a house), of Neh 12:34, or the priest of Neh 10:2: the verses do not connect them."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "rehum-priest-returned-zerubbabel"
+name = { en = "Rehum (priest who went up with Zerubbabel)", it = "Reum (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:3"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:3"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1, 3). Not written as the Rehum of Ezra 2:2 (entry rehum-returned-zerubbabel), who is not called a priest; the verses do not say they are one man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:3"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "maadiah"
+name = { en = "Maadiah (priest who went up with Zerubbabel)", it = "Maadia (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:5"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:5"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1, 5). The house Moadiah of Neh 12:17 may be the same name; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:5"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "amok"
+name = { en = "Amok (priest who went up with Zerubbabel)", it = "Amoc (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Amok in Joiakim's days (Neh 12:20) is headed by Eber (entry eber-head-priestly-house); the verse does not call Amok himself that house's head."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "hilkiah-returned-priest-head"
+name = { en = "Hilkiah (head of the priests who went up with Zerubbabel)", it = "Ilchia (capo dei sacerdoti saliti con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Hilkiah in Joiakim's days (Neh 12:21) is headed by Hashabiah (entry hashabiah-head-of-hilkiah)."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "sallu-priest-returned-zerubbabel"
+name = { en = "Sallu (priest who went up with Zerubbabel)", it = "Sallu (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Sallai (Neh 12:20) may be the same name; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "unni-levite-returned-zerubbabel"
+name = { en = "Unni (Levite who went up with Zerubbabel)", it = "Unni (levita salito con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:9"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:9"]
+notes = "Named with Bakbukiah as a brother of the Levites of Neh 12:8, standing opposite them for the guard duties (Neh 12:9), in the list of those who went up with Zerubbabel (Neh 12:1). Not written as Unni the Levite musician of David's time (entry unni-levite-musician): a different age."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:9"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:9 puts him with the Levites of 12:8, in the same list. The text gives no birth or death."
+
+[[people]]
+id = "joiakim"
+name = { en = "Joiakim (son of Jeshua)", it = "Ioiachim (figlio di Iesua)" }
+sex = "male"
+parents = ["jeshua-son-of-jozadak"]
+region = "judah"
+refs = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
+notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which has no parent link to him yet)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "lived"
+label = { en = "In whose days the priestly houses were listed (Neh 12:12, 26)", it = "Ai cui giorni furono elencate le case sacerdotali (Neemia 12:12, 26)" }
+confidence = "low"
+sources = ["Neh 12:10", "Neh 12:26", "Neh 3:1", "Neh 6:15"]
+notes = "Window: his days come after Jeshua's return in 537 BCE (entry jeshua-son-of-jozadak, from 537 with no end; Joiakim is Jeshua's son, Neh 12:10, 26) and before or at the time of his son Eliashib, the high priest when the wall work began in 455 BCE (Neh 3:1; event walls-rebuilt). Neh 12:26 says the Levites served in the days of Joiakim and also in those of Nehemiah and Ezra, so his days may reach the time of Ezra (468 BCE) and Nehemiah; the 455 end is the latest point at which the verses show his son already in office, not a death date. The verses give no year for Joiakim."
+
+[[people]]
+id = "meraiah"
+name = { en = "Meraiah (head of Seraiah's house)", it = "Meraia (capo della casa di Seraia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:12"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:12"]
+notes = "Named as the head of the priestly house of Seraiah in the days of Joiakim (Neh 12:12-21: 'for Seraiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Seraiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Seraia ai giorni di Ioiachim (Neemia 12:12)" }
+confidence = "low"
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hananiah-priest"
+name = { en = "Hananiah (head of Jeremiah's house)", it = "Hanania (capo della casa di Geremia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:12"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:12"]
+notes = "Named as the head of the priestly house of Jeremiah in the days of Joiakim (Neh 12:12-21: 'for Jeremiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. The priest Hananiah of Neh 12:41 is not written as this man: the verses give no link."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jeremiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Geremia ai giorni di Ioiachim (Neemia 12:12)" }
+confidence = "low"
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+

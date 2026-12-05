@@ -142,6 +142,21 @@ it.each([true, false])('lands fulfilment periods on their designated end of the 
    check(/Babylon · literal/i, scale.x(-603)!, false);
 });
 
+it('draws the clipped fulfilment row without landing glyphs inside a span', async () => {
+   const { props } = await renderChart({ focus: 'daniel-2', window: [-590, -570] }, store => {
+      const prophecy = store.prophecies().find(p => p.id === 'statue-dream')!;
+      vi.spyOn(store, 'prophecies').mockReturnValue([{ ...prophecy, fulfilments: [
+         { ...prophecy.fulfilments[0], when: span(-603, -536) },
+      ] }]);
+   });
+   const scale = mainScale(props.store, props.window, props.widths);
+   const label = screen.getByText(/Babylon · literal/i);
+   const row = label.parentElement!;
+   const y = Number(label.getAttribute('y')) - 4;
+   expect(row.querySelector('path')).toHaveAttribute('d', `M${scale.mainStart} ${y}H${scale.mainEnd}`);
+   expect(row.parentElement!.querySelectorAll('circle')).toHaveLength(0);
+});
+
 it('accumulates small pointer movements across a slow drag at minimum zoom', async () => {
    const onWindow = vi.fn<MainChartProps['onWindow']>();
    const { props, container, rerender } = await renderChart({ window: [-620, -600], onWindow });
@@ -180,18 +195,37 @@ it('moves, pins and releases the same year line from the keyboard', async () => 
    expect(props.onTarget).not.toHaveBeenCalled();
 });
 
-it('preserves the flag label fill against the accent background', async () => {
+it('keeps the pinned year visible and announces when it leaves the window', async () => {
+   const { props, rerender } = await renderChart({ window: [-620, -600],
+      options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const slider = screen.getByRole('slider', { name: 'Year line' });
+   fireEvent.change(slider, { target: { value: '-610' } });
+   fireEvent.click(screen.getByRole('button', { name: 'Pin year' }));
+   for (const window of [[-590, -570], [-650, -630]] as const) {
+      rerender(<MainChart {...props} window={[...window]} />);
+      expect(slider).toBeDisabled();
+      expect(slider).toHaveValue('-610');
+      expect(slider.getAttribute('aria-valuetext')).toMatch(/611 B\.C\.E\..*outside the visible window/i);
+      expect(screen.getByText(/611 B\.C\.E\..*outside the visible window/i)).toBeVisible();
+   }
+   rerender(<MainChart {...props} />);
+   expect(slider).toHaveAttribute('aria-valuetext', '611 B.C.E.');
+   expect(screen.queryByText(/outside the visible window/i)).toBeNull();
+});
+
+it('preserves the flag label and axis tick fills', async () => {
    const { container } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
    const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
    const chartCss = readFileSync('src/pages/timeline/main/main.css', 'utf8');
    const style = document.createElement('style');
    // jsdom needs the SVG presentation attribute supplied at zero specificity.
-   style.textContent = `:root { --ink: #123; --on-accent: #fff; }
+   style.textContent = `:root { --ink: #123; --ink-2: #456; --on-accent: #fff; }
       :where(text[fill="var(--on-accent)"]) { fill: var(--on-accent); }` + chartCss;
    container.append(style);
    fireEvent.mouseMove(screen.getByRole('img', { name: /written/ }), { clientX: 350 });
    const label = container.querySelector('.tl-year-flag text')!;
    expect(getComputedStyle(label).fill).toBe('rgb(255, 255, 255)');
+   expect(getComputedStyle(container.querySelector('.main-tick')!).fill).toBe('rgb(68, 85, 102)');
 });
 
 it('shows a single chapter’s book label in a zoomed, unnumbered cluster', async () => {

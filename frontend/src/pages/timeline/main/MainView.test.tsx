@@ -49,6 +49,18 @@ it('writes the visible period to the URL without adding history', async () => {
    expect(location.search).toMatch(/win=-1\d{3}\.\.-\d{3}/);
    expect(history.length).toBe(n);
 });
+it('keeps a full-axis grip range selected until All clears it', async () => {
+   renderView('/timeline?win=-4025..100');
+   const end = await screen.findByRole('slider', { name: 'End of the window' });
+   fireEvent.keyDown(end, { key: 'ArrowRight' });
+   const all = within(end.closest<HTMLElement>('[role="group"]')!).getByRole('button', { name: 'All' });
+   expect(new URLSearchParams(location.search).get('win')).toBe('-4025..104');
+   expect(end).toHaveAttribute('aria-valuenow', '104');
+   expect(all).toHaveAttribute('aria-pressed', 'false');
+   fireEvent.click(all);
+   expect(new URLSearchParams(location.search).has('win')).toBe(false);
+   expect(all).toHaveAttribute('aria-pressed', 'true');
+});
 it('drops the oldest of five pins, steps canonically, unpins and clears on a background click', async () => {
    const { container } = renderView('/timeline');
    const chart = await screen.findByRole('img', { name: /written/ });

@@ -976,6 +976,7 @@ export const it: Partial<Messages> = {
    'timeline.main.yearLineNote': 'Riga dell’anno · {year}: {count, plural, one {# personaggio in vita} other {# personaggi in vita}} tra quelli mostrati, in evidenza.',
    'timeline.main.pinYear': 'Fissa anno',
    'timeline.main.releaseYear': 'Sblocca anno',
+   'timeline.main.yearOutsideWindow': '{year} (fuori dalla finestra visibile)',
    'timeline.main.yearLineHint': 'Passa col mouse sul grafico. Un clic sullo sfondo fissa la riga dell’anno, un altro la sblocca.',
    'timeline.main.selectedChapter': 'Capitolo selezionato',
    'timeline.main.writtenOn': 'scritto {date}',

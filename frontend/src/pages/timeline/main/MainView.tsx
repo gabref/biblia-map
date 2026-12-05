@@ -6,7 +6,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import { whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
-import { clampWindow } from '../../../timeline/scale/windows';
+import { clampWindow, WINDOW_BOUNDS } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
@@ -64,7 +64,7 @@ function MainContent({ store, params, datasetId, book, onBook, options, onOption
    const entry = candidate && (candidate.kind === 'person' || candidate.kind === 'event' || candidate.kind === 'group') ? candidate : null;
    const target: Target | null = entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection;
    const rawWindow = parseWindow(useViewParam('win'));
-   const window = rawWindow ? clampWindow(...rawWindow) : null;
+   const window: MainWindow = rawWindow ? clampWindow(...rawWindow) ?? [...WINDOW_BOUNDS] : null;
    const [hover, setHover] = useState<string | null>(null);
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
    const [yearNote, setYearNote] = useState('');

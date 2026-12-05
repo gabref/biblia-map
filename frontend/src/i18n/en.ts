@@ -982,6 +982,7 @@ export const en = {
    'timeline.main.yearLineNote': 'Year line · {year}: {count, plural, one {# person alive} other {# people alive}} among those shown.',
    'timeline.main.pinYear': 'Pin year',
    'timeline.main.releaseYear': 'Release year',
+   'timeline.main.yearOutsideWindow': '{year} (outside the visible window)',
    'timeline.main.yearLineHint': 'Move over the chart to follow a year. Click the background to pin or release it.',
    'timeline.main.selectedChapter': 'Selected chapter',
    'timeline.main.writtenOn': 'written {date}',

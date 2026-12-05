@@ -122,17 +122,18 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
       if (hideLow && (f.confidence === 'low' || f.confidence === 'unverified')) return [];
       const year = fulfilmentYear(f);
       const hidden = !scale.zoneOpen(f.zoneEnd ?? f.zone);
-      const inView = !hidden && (f.future || scale.visible(year, year));
-      if ((hidden && !hot) || (!visible(chapter.written, scale) && !inView)) return [];
+      const landingInView = !hidden && (f.future || scale.visible(year, year));
+      const span = pixels(f.when, scale);
+      if (hidden && !hot) return [];
+      if (!visible(chapter.written, scale) && !landingInView && !span) return [];
       const x2 = hidden ? scale.end - 5 : f.future ? scale.future(f.order) : year === null ? null : clippedX(year, scale);
       if (x2 === null) return [];
-      return [{ f, x2, hidden, showLanding: hidden || inView, y: detailStart === null ? null : detailStart + index * 15 }];
+      return [{ f, x2, hidden, showLanding: hidden || landingInView, span, y: detailStart === null ? null : detailStart + index * 15 }];
    });
    if (!landings.length) return null;
-   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, showLanding, y }) => {
+   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, showLanding, span, y }) => {
       const active = fulfilmentMatches(f, target);
       const opacity = hot ? 0.95 : active ? 0.7 : allCurves ? 0.1 : 0.022;
-      const span = pixels(f.when, scale);
       const parent = f.extends && landings.find(p => p.f.id === f.extends);
       const event = f.event && store.get(f.event);
       const label = txt(f.label, locale) || (event ? entryName(event, store, locale) : f.event ?? '—');
@@ -140,7 +141,7 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
          <path d={curve(x, offsets.writingAxis + 3, x2, offsets.referredAxis - 7)} fill="none" stroke={color}
             strokeWidth={kindWidth[f.kind]} strokeDasharray={f.kind === 'type' ? '4 3' : undefined} opacity={opacity} />
          {showLanding && <g opacity={hot || active ? 1 : 0.28}><Glyph x={x2} y={offsets.referredAxis} kind={f.kind} color={color} /></g>}
-         {showLanding && y !== null && <g>
+         {(showLanding || span) && y !== null && <g>
             {span && span.x2 > span.x1 && <g stroke={color} strokeWidth={4}>
                {span.x1 <= scale.mainEnd && span.x2 >= scale.gapEnd && f.zoneEnd ? <>
                   <path d={`M${span.x1} ${y}H${scale.mainEnd}M${scale.gapEnd} ${y}H${span.x2}`} />
@@ -148,7 +149,7 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
                </> : <path d={`M${span.x1} ${y}H${span.x2}`} />}</g>}
             {parent && parent.y !== null && <path d={`M${parent.x2} ${parent.y + 5}V${y - 4}H${x2 + (x2 < parent.x2 ? 7 : -7)}`}
                fill="none" stroke="var(--ink-2)" markerEnd={marker} />}
-            <Glyph x={x2} y={y} kind={f.kind} color={color} />
+            {showLanding && <Glyph x={x2} y={y} kind={f.kind} color={color} />}
             <text x={x2 + (x2 > W - 320 ? -9 : 9)} y={y + 4} textAnchor={x2 > W - 320 ? 'end' : 'start'}>
                {hidden && '→ '}{label} · {t(`timeline.fulfilment.${f.kind}`)} · {f.future ? t('timeline.year.future') : formatDated(f.when, locale)}
                {hidden && ' ' + t('timeline.main.hidden')}</text></g>}
@@ -166,16 +167,21 @@ function YearLineControls({ line, scale, store, window }: {
    // Consecutive slider positions skip the break between the biblical and modern axes.
    const skipped = modern ? modern.from! - hi - 1 : 0;
    const max = modern ? modern.to! - skipped : hi;
-   const year = line.year !== null && scale.visible(line.year, line.year) ? line.year : lo;
+   const inView = line.year !== null && scale.visible(line.year, line.year);
+   const year = (line.pinned || inView) && line.year !== null ? line.year : lo;
+   const outside = line.pinned && !inView;
+   const formatted = formatYear(year, locale);
+   const valueText = outside ? t('timeline.main.yearOutsideWindow', { year: formatted }) : formatted;
    return <div className="main-row">
-      <label>{t('timeline.yearLine.label')} <input type="range" min={lo} max={max}
-         value={year > hi ? year - skipped : year} aria-valuetext={formatYear(year, locale)} disabled={line.pinned}
+      <label>{t('timeline.yearLine.label')} <input type="range" min={outside ? year : lo} max={outside ? year : max}
+         value={!outside && year > hi ? year - skipped : year} aria-valuetext={valueText} disabled={line.pinned}
          onFocus={() => line.onMove(year)} onChange={e => {
             const position = e.currentTarget.valueAsNumber;
             line.onMove(position > hi ? position + skipped : position);
          }} /></label>
       <button type="button" className="main-mini" onClick={() => line.pinned ? line.release() : line.onClick(year)}>
          {t(line.pinned ? 'timeline.main.releaseYear' : 'timeline.main.pinYear')}</button>
+      <output>{outside && valueText}</output>
    </div>;
 }
 

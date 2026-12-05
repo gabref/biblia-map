@@ -12,7 +12,7 @@ export interface TreeLink {
 }
 export interface TreePill {
    id: string; x: number; y: number; w: number; label: string; kind: 'gap' | 'hidden' | 'close'; run: string[];
-   child: string; dash: string;
+   child: string; dash: string; after?: TreePill;
 }
 export interface TreeLayout {
    width: number; height: number; rowH: number; colW: number; nodes: TreeNode[]; links: TreeLink[]; pills: TreePill[];
@@ -226,12 +226,14 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    }
 
    const links: TreeLink[] = [], pills: TreePill[] = [];
-   function pill(edge: Edge, kind: TreePill['kind'], x: number, y: number) {
+   function pill(edge: Edge, kind: TreePill['kind'], x: number, y: number, after?: TreePill) {
       const count = edge.run.length;
       const label = kind === 'gap' ? '⋯' : translate(locale, kind === 'hidden' ? 'timeline.genealogy.hidden' : 'timeline.genealogy.closeRun', { count });
       const w = kind === 'hidden' ? 32 : 24;
-      pills.push({ kind, run: edge.run, child: edge.to, label, w, x, y,
-         id: [kind, edge.from, edge.to, pills.length].join('/'), dash: edge.kind === 'legal' ? '3 2' : 'none' });
+      const marker = { kind, run: edge.run, child: edge.to, label, w, x, y, after,
+         id: [kind, edge.from, edge.to, pills.length].join('/'), dash: edge.kind === 'legal' ? '3 2' : 'none' };
+      pills.push(marker);
+      return marker;
    }
    const linePosition = new Map(line?.path.map((id, i) => [id, i]));
    for (const edge of edges) {
@@ -243,8 +245,8 @@ export function treeLayout(people: People, options: Options): TreeLayout {
       links.push({ from: a.id, to: b.id, via: edge.via, kind: edge.kind, hiddenCount: edge.run.length,
          d: descentPath({ source: [a.x, a.y], target: [b.x, b.y] })!,
          dash: edge.kind === 'legal' ? '3 2' : 'none', lit: line ? onLine : a.lit && b.lit });
-      if (edge.via === 'ancestor') pill(edge, 'gap', x + (edge.run.length ? 32 : 0), y);
-      if (edge.run.length) pill(edge, 'hidden', x, y);
+      const hidden = edge.run.length ? pill(edge, 'hidden', x, y) : undefined;
+      if (edge.via === 'ancestor') pill(edge, 'gap', x, y, hidden);
    }
    if (open.size) {
       for (const edge of connections(people, basic, line)) {

@@ -114,6 +114,7 @@ export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Pro
       else select(id);
    }
    const font = Math.max(11, 8.5 / k);
+   function pillWidth(p: TreePill) { return Math.max(p.w, textWidth(p.label, font) + 8); }
    return <>
       <div className="tl-zoom gen-viewbar">
          <button type="button" aria-label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={() => pan.zoomBy(0.8)}>−</button>
@@ -152,13 +153,14 @@ export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Pro
                   </g>;
                })}
                {layout.pills.map(p => {
-                  const w = Math.max(p.w, textWidth(p.label, font) + 8), h = Math.max(14, font + 2);
-                  if (!inView(p.x - w / 2, p.y - h / 2, w, h)) return null;
+                  const w = pillWidth(p), h = Math.max(14, font + 2);
+                  const left = p.after ? p.after.x + pillWidth(p.after) / 2 + 4 / k : p.x - w / 2;
+                  if (!inView(left, p.y - h / 2, w, h)) return null;
                   return <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')}
                      onClick={() => { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }}>
                      <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.label}</title>
-                     <rect x={p.x - w / 2} y={p.y - h / 2} width={w} height={h} rx={h / 2} strokeDasharray={p.dash} />
-                     <text x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>
+                     <rect x={left} y={p.y - h / 2} width={w} height={h} rx={h / 2} strokeDasharray={p.dash} />
+                     <text x={left + w / 2} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>
                   </g>;
                })}
             </g>

@@ -119,6 +119,36 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
    expect(within(chart).getByText('1 hidden generation', { selector: 'text' })).toBeVisible();
 });
 
+it('keeps the gap marker clear of the hidden-generations pill when zooming a mixed run', async () => {
+   const [abraham, isaac] = people.people;
+   const paul = people.people.find(p => p.id === 'paul')!;
+   const descendant = { ...paul, ancestors: [{ ...paul.ancestors[0], person: isaac.id }] };
+   mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, descendant] }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=paul');
+   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
+   const chart = screen.getByRole('img', { name: /Family tree for Paul/ });
+   function bounds(label: string) {
+      const text = within(chart).getByText(label, { selector: 'text' });
+      expect(text).toBeVisible();
+      const rect = text.parentElement!.querySelector('rect')!;
+      const left = Number(rect.getAttribute('x'));
+      return { left, right: left + Number(rect.getAttribute('width')) };
+   }
+   function checkPills() {
+      const hidden = bounds('1 hidden generation'), gap = bounds('⋯');
+      expect(hidden.right).toBeLessThan(gap.left);
+   }
+   checkPills();
+   for (const [button, steps, limit] of [['Zoom out', 5, '35%'], ['Zoom in', 10, '300%']] as const) {
+      const zoom = screen.getByRole('button', { name: button });
+      for (let i = 0; i < steps; i++) {
+         fireEvent.click(zoom);
+         checkPills();
+      }
+      expect(screen.getByText(limit)).toBeVisible();
+   }
+});
+
 it('labels secular dates in the summary and renders each date with its chronology once in Sources', async () => {
    const p = people.people[0];
    const born = { ...p.born!, chronology: 'secular', alt: [year(-2015), { ...year(-2014), chronology: 'secular' }] };

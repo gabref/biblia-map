@@ -184,3 +184,35 @@ Nahshon, Salmon, Boaz, Obed; V Ruth 4:18-22, Gen 46:12; H).
   the owner's decision).
 * `places/places.toml` has `jericho` in region `judah`; Joshua's Jericho is in the lane of Jericho there,
   so `gilgal` follows it.
+
+## Review 2026-12-05
+
+Independent review applied. Pages opened: it-2 "Judges, Book of", it-1 "Chronology", it-1 "Caleb", it-2 "Jephthah",
+it-2 "Moses", it-2 "Miriam", it-1 "Aaron", it-1 "Boaz"; verses read on disk: Josh 18:21-26, Ruth 4:17 and 4:22,
+Judg 16:21-30, Ex 2:4-8, Ex 7:7, Num 10:11.
+
+1. joshua: died now `after 1467 BCE`, low (Josh 14, alive at the land division); born c. 1560 kept as `unverified` with a note (loose bound: about 1577); old c. 1450 kept in `notes` as an earlier unsourced value; periods adjusted. Opened: Josh 14, 24:29 on disk, it-2 "Joshua" (earlier).
+2. samuel: `born` removed (the data model allows it); the c. 1180 value is in `notes`; period start opened to `{ to = "before 1078 BCE" }`; the event `hannah-prays-samuel-born` note updated.
+3. period-of-judges: start is 1473 BCE (it-1 "Chronology", 356 years); the page calls the figure a deduction, so it stays low and says so; c. 1450 moved to `notes`; alternative removed. Deborah and Gideon windows now start at 1467.
+4. Judges windows: it-2 "Judges, Book of" says the main account (Judg 3:7-16) is basically in chronological order, so Othniel, Ehud, Shamgar, Deborah, Barak, Gideon, Abimelech, Jotham, Tola, Jair, Jael, Sisera, Eglon, Jabin and their events are now 1467 - 1173 BCE (the end is c. 1173, Jephthah, it-2 "Jephthah"; a `between` window takes no `c.`, so it is written 1173), low, each note says "a bound, not a length". Opened: it-2 "Judges, Book of", it-2 "Jephthah".
+5. abimelech `role` is now `reigned`; "this judge" sentences reworded for Jael, Jotham, Sisera, Eglon, Jabin (and Phinehas son of Eleazar).
+6. death-of-samson: retitled "Death of Samson"; `delilah` removed from its `people`. Read Judg 16:21-30: the town of the house is not named.
+7. mizpah-in-benjamin: Josh 18:21-26 (read) lists Mizpeh among Benjamin's cities; cited, but the identification with Samuel's Mizpah stays low; `mizpah-of-gedaliah` noted as possibly the same town, kept apart. Placeholder-region sentences added to ophrah, mizpah-in-benjamin, plains-of-moab.
+8. Obed and the two Ruth events: one sentence each on the 1400-1301 window not fitting David's 1107 by two generations. Opened: it-1 "Boaz" (only "about the 14th century" for Boaz; no date for Obed, Jesse or David).
+9. jesse (people/03-united-kingdom.toml): `parents = ["obed-son-of-boaz"]` added and Ruth 4:17, 22 added to its sources (verses read). The lineage note in lineages/exodus-judges.toml now says so.
+10. aaron: note now gives Ex 7:7 (83 and 80; 1513 + 83 = 1596), it-1 "Aaron" 1597 and "three years" apart: one year off. Value unchanged.
+11. miriam: note corrected. it-2 "Moses" does say "some years older" (comparison unnamed); it-2 "Miriam" states no age relation; Ex 2:4-8 cited and the age relation marked as inferred.
+12. moses `born`: table form, `high`, source it-2 "Moses" (page states 1593); death year stays medium.
+13. jephthah: period now medium, the whole-period-of-the-Judges sentence removed.
+14. twelve-spies / land-divided-caleb-hebron: no longer cite each other. 1467 rests on it-1 "Caleb" (declaration six years after 1473) and it-1 "Chronology" (conquest ends about 1467); 1512 is derived (1467 + 45) and agrees with Num 10:11. Opened both pages. Neither states the year 1467 or 1512 outright.
+15. Ibzan, Elon, Abdon, Samson: the "warns" wording removed; the no-overlap succession is called the batch's own inference, with it-2 "Judges, Book of" cited for the order of the main account (Ibzan's period and the event `ibzan-elon-abdon`).
+16. jethro: alias "Reuèl" removed.
+17. conquest-of-canaan: it-1 "Chronology" does state 1918 BCE (the 450 years "would seem" to start with the birth of Isaac and end about 1467), so the phrase is kept, now hedged and naming Isaac.
+
+### For the owner
+
+* Candidates to leave undated, since the windows are bounds and not lengths: events `othniel-delivers-israel`, `ehud-kills-eglon`, `shamgar-strikes-philistines`, `deborah-and-barak`, `gideon-defeats-midian`, `abimelech-king-at-shechem`, `tola-and-jair`, and the matching periods of Othniel, Ehud, Shamgar, Deborah, Barak, Gideon, Abimelech, Tola, Jair, Jael, Jotham, Sisera, Eglon, Jabin. Also the windows of Ibzan, Elon, Abdon and Samson (1167-1117), which rest on the batch's own inference of strict succession.
+* Joshua: born c. 1560 BCE is an old value with no source (`unverified`); his death after 1467 BCE is only a lower bound.
+* Samuel: no birth year any more; the old c. 1180 BCE had no source and contradicted the batch's own events.
+* Obed, Boaz, Ruth, Naomi, Elimelech: the 1400-1301 BCE window comes from a loose "about the 14th century" for Boaz and does not fit David's 1107 BCE; leaving them undated is an option.
+* Aaron: 1597 BCE (it-1 "Aaron") is one year off Ex 7:7 (1596); kept as the page states it.

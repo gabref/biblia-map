@@ -52,10 +52,12 @@ name = { en = "Medo-Persian Empire", it = "Impero medo-persiano" }
 kind = "empire"
 scope = "world"
 importance = "major"
-when = { from = "539 BCE" }
+when = { from = "539 BCE", to = "331 BCE" }
 region = "persia"
 refs = ["Dan 5:28", "Dan 8:20"]
-notes = "End left open until checked (fall to Greece under Alexander)."
+confidence = "medium"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
+notes = "End 331 BCE is the year of the event alexander-defeats-persia (Gaugamela), which is itself not sourced in the data. Neither page opened states that year: it-1 “Alexander” names the battle near Gaugamela and the later murder of Darius III without years; Livius has the crossing of the Euphrates in summer 331 and the winter in Persepolis in 330, so 331 is derived and the end is not a single dated event."
 
 # Added by research batch world-01 (world powers). See docs/timeline/research-log/world-01.md.
 

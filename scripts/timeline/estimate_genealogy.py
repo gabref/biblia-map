@@ -1162,9 +1162,11 @@ def from_stated(data: Data, p: Person, above: Hit | None, below: Hit | None, low
     if lo > hi:
         raise Conflict(f"{why}; the stated dates alone leave no room either (not before {fmt_year(lo)}: {lo_why}; "
                        f"not after {fmt_year(hi)}: {hi_why})")
-    parts = [f"the generation lengths measured in the data cannot fit the stated dates ({why}), so the window "
-             f"is taken from the stated dates alone, with no generation length counted; not before {fmt_year(lo)}: "
-             f"{lo_why}; not after {fmt_year(hi)}: {hi_why}"]
+    counted_from = ", ".join(f"{h.anchor} ({gens_text(h.gens)} {word})"
+                             for h, word in ((above, "up"), (below, "down")) if h)
+    parts = [f"from the stated dates alone, with no generation length counted: not before {fmt_year(lo)}: {lo_why}; "
+             f"not after {fmt_year(hi)}: {hi_why}; the generation lengths measured in the data cannot fit them "
+             f"when counting from {counted_from} ({why})"]
     est = finish(data, p, above, below, lo, hi, (lo, hi), None, parts, max_gen, lo, hi)
     est.fallback = (f"the count cannot fit the stated dates, so the window is {fmt_range(lo, hi)}, from the stated "
                     "dates alone")

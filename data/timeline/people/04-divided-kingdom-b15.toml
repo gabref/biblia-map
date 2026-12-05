@@ -426,3 +426,213 @@ label = { en = "Distributed the portions in the cities of the priests", it = "Di
 confidence = "low"
 sources = ["2 Chr 31:7", "2 Chr 31:15"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "jeshua-levite-helped-distribute"
+name = { en = "Jeshua (helped Kore distribute)", it = "Iesua (aiutò Core a distribuire)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:15"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:15"]
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Distributed the portions in the cities of the priests", it = "Distribuì le porzioni nelle città dei sacerdoti" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:15"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "miniamin-levite-helped-distribute"
+name = { en = "Miniamin (helped Kore distribute)", it = "Miniamin (aiutò Core a distribuire)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:15"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:15"]
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Distributed the portions in the cities of the priests", it = "Distribuì le porzioni nelle città dei sacerdoti" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:15"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "shecaniah-levite-helped-distribute"
+name = { en = "Shecaniah (helped Kore distribute)", it = "Secania (aiutò Core a distribuire)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:15"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:15"]
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Distributed the portions in the cities of the priests", it = "Distribuì le porzioni nelle città dei sacerdoti" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:15"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "shemaiah-levite-helped-distribute"
+name = { en = "Shemaiah (helped Kore distribute)", it = "Semaia (aiutò Core a distribuire)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 31:15"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 31:15"]
+notes = "Named among those under Kore’s direction who distributed the portions in the cities of the priests (2 Chr 31:15); the verse calls the office one of trust and does not call them Levites, which is the editor’s reading from the context (31:14)."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Distributed the portions in the cities of the priests", it = "Distribuì le porzioni nelle città dei sacerdoti" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:15"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
+
+[[people]]
+id = "joah-son-of-joahaz"
+name = { en = "Joah (son of Joahaz, the recorder)", it = "Ioa (figlio di Ioacaz, il cancelliere)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:8"]
+importance = "minor"
+tags = ["recorder", "official"]
+confidence = "high"
+sources = ["2 Chr 34:8"]
+notes = "The recorder sent by Josiah, with Shaphan and Maaseiah, to repair the house of Jehovah (2 Chr 34:8). His father Joahaz is only a name in the verse and is not entered. Not Joah son of Asaph, recorder of Hezekiah (entry joah-son-of-asaph)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Recorder sent to repair the house of Jehovah", it = "Cancelliere mandato a riparare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The verse gives the year of the sending itself."
+
+[[people]]
+id = "maaseiah-city-chief-josiah"
+name = { en = "Maaseiah (chief of the city under Josiah)", it = "Maaseia (capo della città sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:8"]
+importance = "minor"
+tags = ["official"]
+confidence = "high"
+sources = ["2 Chr 34:8"]
+notes = "Called the chief of the city; sent by Josiah, with Shaphan and Joah, to repair the house of Jehovah (2 Chr 34:8). The verse does not say which city; the context is Jerusalem, but only the title is written here."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the city sent to repair the house of Jehovah", it = "Capo della città mandato a riparare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The verse gives the year of the sending itself."
+
+[[people]]
+id = "jahath-merarite-overseer-temple"
+name = { en = "Jahath (Levite overseer of the temple repair)", it = "Iaat (levita soprintendente alla riparazione del tempio)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 34:12"]
+notes = "A Levite of the Merarites appointed as overseer of the men doing the repair of the temple (2 Chr 34:12). The checklist id said Kohathite; the verse (English and Italian) puts Jahath among the Merarites, so the id is changed."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Overseer of the work on the house of Jehovah", it = "Soprintendente ai lavori della casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8", "2 Chr 34:12", "2 Chr 34:14"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The overseers were already in place when the book of the Law was found during the work (34:14), and the work began in that 18th year (34:8); the verse does not date their appointment more closely."
+
+[[people]]
+id = "obadiah-merarite-overseer-temple"
+name = { en = "Obadiah (Levite overseer of the temple repair)", it = "Abdia (levita soprintendente alla riparazione del tempio)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 34:12"]
+notes = "A Levite of the Merarites appointed as overseer of the men doing the repair of the temple (2 Chr 34:12)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Overseer of the work on the house of Jehovah", it = "Soprintendente ai lavori della casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8", "2 Chr 34:12", "2 Chr 34:14"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The overseers were already in place when the book of the Law was found during the work (34:14), and the work began in that 18th year (34:8); the verse does not date their appointment more closely."
+
+[[people]]
+id = "zechariah-kohathite-overseer-temple"
+name = { en = "Zechariah (Levite overseer of the temple repair)", it = "Zaccaria (levita soprintendente alla riparazione del tempio)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 34:12"]
+notes = "A Levite of the Kohathites appointed as overseer of the men doing the repair of the temple (2 Chr 34:12). The checklist id said Merarite; the verse (English and Italian) puts Zechariah among the Kohathites, so the id is changed."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Overseer of the work on the house of Jehovah", it = "Soprintendente ai lavori della casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8", "2 Chr 34:12", "2 Chr 34:14"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The overseers were already in place when the book of the Law was found during the work (34:14), and the work began in that 18th year (34:8); the verse does not date their appointment more closely."
+
+[[people]]
+id = "meshullam-kohathite-overseer-temple"
+name = { en = "Meshullam (Levite overseer of the temple repair)", it = "Mesullam (levita soprintendente alla riparazione del tempio)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 34:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 34:12"]
+notes = "A Levite of the Kohathites appointed as overseer of the men doing the repair of the temple (2 Chr 34:12)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Overseer of the work on the house of Jehovah", it = "Soprintendente ai lavori della casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 34:8", "2 Chr 34:12", "2 Chr 34:14"]
+notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The overseers were already in place when the book of the Law was found during the work (34:14), and the work began in that 18th year (34:8); the verse does not date their appointment more closely."

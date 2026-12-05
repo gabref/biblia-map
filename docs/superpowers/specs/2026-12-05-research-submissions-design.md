@@ -21,7 +21,7 @@ source) is usable, and personal data must stay minimal and out of the public git
 
 Goals
 
-- A form in EN/IT/PT with fixed fields that mirror `docs/timeline/research-rules.md`, plus a
+- A form in the site's languages (EN/IT today; PT when the site gets PT) with fixed fields that mirror `docs/timeline/research-rules.md`, plus a
   Markdown reasoning field and written instructions.
 - An admin area on the site where the owner reads, moves through stages, asks questions and
   publishes.
@@ -130,9 +130,13 @@ point: no email goes to an address typed by a stranger until the owner acts (ant
 - Shows: reference, date, title, current state with its label, the owner's questions and the
   contributor's answers, links to the published entries, credit choice.
 - Actions (POST, same token): answer a question (text, same limits as the reasoning field);
-  change credit (add/edit name, or remove it); add, change or remove the email; withdraw the
+  change credit (remove the name at once; add or change it as a **proposed name** that the owner
+  approves on the admin page before it is shown); add, change or remove the email; withdraw the
   submission (wipes personal data and text, keeps a tombstone; facts already published stay
   under the licence, without the name).
+- A name (initial or proposed) is checked: ≤ 80 characters, letters, spaces, `.'-`, no digits
+  runs longer than 4, no URL or `@`. The first name is shown only when the owner publishes the
+  submission, so the owner sees it before it is public.
 - `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`. Rate
   limited per IP like the form. A lost link cannot be recovered except by the owner (the
   reference plus the email, if given, through the privacy contact).
@@ -156,9 +160,8 @@ point: no email goes to an address typed by a stranger until the owner acts (ant
   exists, Resend sends "There is a question about your submission RS-…; open your link"
   without the question text), "Copy as ingest notes" (study §5.2) and "Mark published" with the
   entry ids it became.
-- Contributors page: each credited contributor (id, display name, submissions); **merge** two
-  contributors (the same person sending twice: one id survives, the other becomes an alias that
-  resolves to it); edit or clear a name on request.
+- Credits page: every credit (id, display name, submission, state); approve or refuse a
+  proposed name; edit or clear a name on request.
 - "Delete personal data" on any submission, as in the study §6.7.
 
 ### 5.6 Email
@@ -179,15 +182,18 @@ the study §4.2 applies to all mail.
 
 ### 5.7 Contributors and credit
 
-- On submit with credit = yes, the service creates a contributor (`id`, display name,
-  `credited = true`). Id format `c_` + 10 characters of `[a-z0-9]` (random).
+- **One credit per submission** (my call; see §8): on submit with credit = yes, the service
+  creates a credit (`id`, display name, `credited = true`, submission). Id format `c_` + 10
+  characters of `[a-z0-9]` (random). The same person sending twice has two credits with the same
+  name; no merging, so each receipt link controls only its own credit, and withdrawing one
+  submission removes only that credit.
 - When the owner imports accepted research, the TOML entries get
   `contributedBy = ["c_…"]` (one or more ids). Only the id is committed.
 - Crate change (`bibliamap-timeline`): accept `contributedBy` on people, events, places,
   prophecies and the other entry kinds that take `sources`; validate the id format; pass it to
   the compiled output. No name anywhere in the data.
 - Public endpoint `GET /api/contributors?ids=c_a,c_b` → `{"c_a": "Name"}` for ids that are
-  credited, not withdrawn and resolve (aliases followed); unknown or uncredited ids are simply
+  credited, approved by publication, not withdrawn; unknown or uncredited ids are simply
   absent. Cached 10 minutes (`Cache-Control: public, max-age=600`), rate limited.
 - Frontend: an entry with `contributedBy` asks the endpoint (batched per page) and shows
   "Research by …" / "Ricerca di …"; if the call fails or returns nothing, nothing is shown.
@@ -197,12 +203,18 @@ the study §4.2 applies to all mail.
 
 Tables (SQLite, migrations by `user_version`): `submission` (as in the study §3, plus
 `receipt_hash`, `contributor_id`), `question` (submission, at, from owner|contributor, text),
-`event`, `contributor` (id, name, credited, alias_of), `admin` (email, password hash),
+`event`, `credit` (id, submission, name, proposed_name, credited), `admin` (email, password hash),
 `session`, `reset_token`, `email_outbox`, `ip_key` (daily HMAC keys).
 
 Retention as in the study §6.6, with: email address deleted 90 days after the decision;
-receipt tokens of withdrawn or purged submissions deleted with them; a credited name kept while
-it is credited; sessions and reset tokens deleted on expiry. Purge task hourly; nightly backup
+receipt tokens of withdrawn submissions deleted with them; a credited name kept while it is
+credited, and with it the receipt hash and the credit row (no content), so the contributor
+keeps control of the name after the content purge; sessions and reset tokens deleted on expiry.
+
+Open items cannot stay forever (my call; values adjustable): `needs_info` with no answer for
+60 days → `rejected` ("no answer"); any item in `received`, `in_review` or `accepted` untouched
+for 12 months → the owner gets one reminder email, and after 3 more months → `rejected`
+("expired"). Both are automatic moves logged as events; the privacy notice states them. Purge task hourly; nightly backup
 kept 7 days (study §3).
 
 ### 5.9 Deploy and config
@@ -210,16 +222,20 @@ kept 7 days (study §3).
 As in the study §8 (second container, Traefik `PathPrefix(/api)`, `/research/*` served by the
 frontend, Dockerfile, health check, workflow), with env vars: `RESEND_API_KEY` (secret),
 `MAIL_FROM`, `MAIL_TO`, `ADMIN_EMAIL`, `CHALLENGE_SECRET` (secret), `SESSION_SECRET` (secret),
-`DATABASE_PATH`, `PUBLIC_BASE_URL`, `GLOBAL_DAILY_LIMIT`, `RUST_LOG`. `MAIL_TO` and
-`ADMIN_EMAIL` live only in the VPS `.env`, never in git. The study's `MAIL_MODE` and
+`DATABASE_PATH`, `PUBLIC_BASE_URL`, `GLOBAL_DAILY_LIMIT`, `RUST_LOG`, `CONTROLLER_NAME`,
+`PRIVACY_CONTACT`. `MAIL_TO`, `ADMIN_EMAIL`, `CONTROLLER_NAME` and `PRIVACY_CONTACT` live only
+in the VPS `.env`, never in git. The study's `MAIL_MODE` and
 `ADMIN_LINK_SECRET` are dropped.
 
 ### 5.10 Privacy notice
 
 The study's notice (§6.8) changes: Resend carries only the notification emails above, and the
-contributor's email if given; data is read on the admin page. The full notice page in EN/IT/PT
-(Italian is the reference text) lists retention, rights, Resend as processor and the US
-transfer, and the privacy contact.
+contributor's email if given; data is read on the admin page. The full notice page (EN/IT;
+Italian is the reference text) lists retention (with the automatic moves of §5.8), rights,
+Resend as processor and the US transfer. The controller's name and the privacy contact are not
+in the frontend source: the page reads them from `GET /api/privacy-contact` (from the env
+vars), so they stay out of git. The builder writes the notice, consent and licence texts from
+the study's drafts; they are drafts until the legal check (§9).
 
 ## 6. Decided by the owner
 
@@ -239,7 +255,18 @@ exact error texts (EN/IT/PT); the proof-of-work implementation choice (study §4
 structure (handlers against in-memory SQLite and a fake `Mailer`); the frontend page layouts
 within the existing design system.
 
-## 8. Open before launch (not blocking the build)
+## 8. Calls made after the builder check
 
-The study's **[legal check]** list (§6.12); the Traefik forwarded-headers and access-log
+1. Credit is per submission, not per person (no merging): each receipt link controls only its
+   own name, withdrawal is exact, and control survives the content purge.
+2. Languages: EN and IT, as the site has today; PT comes with the site's PT.
+3. A new or changed name is shown only after the owner approves it; removing a name is
+   immediate.
+4. Automatic moves for stale items (60 days without answer; 12 + 3 months untouched).
+5. Controller name and privacy contact from env vars, served by the service.
+
+## 9. Open before launch (not blocking the build)
+
+The study's **[legal check]** list (§6.12); the controller name and privacy contact address to
+show (env vars; the mailbox must exist); the Traefik forwarded-headers and access-log
 settings on the VPS (study §4.1, §6.5); whether the site is public (nginx still sends `noindex`).

@@ -79,6 +79,16 @@ event = "later"
 people = ["solomon"]
 place = "jerusalem"
 
+[[prophecies.fulfilments]]
+id = "repeated-participants"
+event = "later"
+people = ["david", "david"]
+groups = ["kingdom-of-judah", "kingdom-of-judah"]
+
+[[prophecies.fulfilments]]
+id = "event-participants-only"
+event = "later"
+
 [[prophecies]]
 id = "second-word"
 title = "Second word"
@@ -285,6 +295,38 @@ fn section_carries_only_what_differs() {
 }
 
 #[test]
+fn pending_sections_clear_the_inherited_reviewer() {
+   let c = chapter("all", "jeremiah-25");
+   assert_eq!(c["review"], "checked");
+   assert_eq!(c["reviewedBy"], "Owner");
+   for (index, verses, review, reviewer) in [
+      (0, [2, 4], "checked", Some("Owner")),
+      (1, [5, 5], "pending", None),
+   ] {
+      let section = &c["sections"][index];
+      assert_eq!(section["verses"], json!(verses));
+      assert!(section.get("reviewedBy").is_none());
+      let effective_review = section.get("review").unwrap_or(&c["review"]);
+      let effective_reviewer = if effective_review == "checked" {
+         section
+            .get("reviewedBy")
+            .unwrap_or(&c["reviewedBy"])
+            .as_str()
+      } else {
+         None
+      };
+      assert_eq!(effective_review, review);
+      assert_eq!(effective_reviewer, reviewer);
+   }
+   let pending_chapter = chapter("all", "jeremiah-26");
+   let pending_entry = &prophecy("all", "tree")["fulfilments"][1];
+   for row in [&pending_chapter, pending_entry] {
+      assert_eq!(row["review"], "pending");
+      assert!(row.get("reviewedBy").is_none());
+   }
+}
+
+#[test]
 fn a_book_with_no_date_stops_the_compile() {
    let root = dataset(&[("writings/24-jeremiah.toml", "\nbook = 24")]);
    std::fs::remove_file(root.path().join("timeline/writings/65-jude.toml")).unwrap();
@@ -437,6 +479,24 @@ fn event_fulfilment_copies_the_date_and_people() {
    assert_eq!(f["people"], json!([]));
    assert_eq!(f["places"], json!([]));
    assert_eq!(f["unverifiedLinks"], 2); // Only Solomon and Jerusalem are written on the fulfilment.
+}
+
+#[test]
+fn fulfilment_counts_each_written_removal_and_skips_event_only_removals() {
+   let all = prophecy("all", "first-word");
+   let repeated = &all["fulfilments"][1];
+   assert_eq!(repeated["people"], json!(["david", "solomon"]));
+   assert_eq!(repeated["groups"], json!(["kingdom-of-judah"]));
+
+   let checked = prophecy("checked", "first-word");
+   let event_only = &checked["fulfilments"][2];
+   assert_eq!(event_only["people"], json!([]));
+   assert_eq!(event_only["groups"], json!([]));
+   assert_eq!(event_only["unverifiedLinks"], 0);
+   let repeated = &checked["fulfilments"][1];
+   assert_eq!(repeated["people"], json!([]));
+   assert_eq!(repeated["groups"], json!([]));
+   assert_eq!(repeated["unverifiedLinks"], 4);
 }
 
 #[test]

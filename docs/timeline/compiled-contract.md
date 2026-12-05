@@ -101,9 +101,9 @@ The two sets have the same files with the same shapes. Each set folder holds:
   research/<id>.<lang>.json     one article body per language, as a block tree
 ```
 
-**Why this split.** The first screen of every time chart (Main, Regions, Spiral, Prophecies)
-draws chapters, events, people and prophecies on one axis. Those four files plus `core` are
-therefore what a view waits for. Each one is a plain list of rows, and they load in parallel.
+**Why this split.** Every time chart loads `core`, `chapters` and `events` in parallel before
+first paint. Main also loads `people` and `prophecies` then. Regions and Spiral add `people`.
+Prophecies adds `prophecies` before first paint and loads `people` when idle.
 **Minor** people and events (most of the 3,000 people are genealogy names) are drawn only when a
 view is zoomed in, so they live in `people-minor.json` and `events-minor.json`. These files have
 the same row shapes as the main files and are fetched only when needed ([§2.1](#21-minor-entries-and-resolving-an-id)).
@@ -523,7 +523,9 @@ error.
 **Section.** `{ verses: [from, to], …only the keys that differ from the resolved chapter }`. The
 keys a section may carry are `written`, `writtenFrom`, `writers`, `writersLabel`, `regions`,
 `places`, `placeName`, `refersTo`, `confidence`, `sources`, `review` and `reviewedBy`. `from` and
-`to` are verse numbers. A key that is omitted is inherited from the chapter. A key that is
+`to` are verse numbers. A reader inherits omitted keys from the chapter, then ignores any
+inherited `reviewedBy` if the section's effective `review` is `pending`. The compiler omits
+`reviewedBy` on every pending chapter, section or entry. A key that is
 present has the same type as on the chapter, so `writersLabel`, `placeName` and `refersTo` may be
 `null` when the section clears the chapter's value. This is the one exception to the presence
 rule.

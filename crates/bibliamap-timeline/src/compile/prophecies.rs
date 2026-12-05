@@ -83,12 +83,16 @@ fn participants(
    given: &raw::ScalarList,
    links: &mut Links,
 ) -> Vec<String> {
-   ctx.list(
-      merged
-         .into_iter()
-         .filter(|&id| ctx.has(id) || given.iter().any(|own| own == id)),
-      links,
-   )
+   for id in given.iter() {
+      if !ctx.has(id) {
+         links.dropped += 1;
+      }
+   }
+   merged
+      .into_iter()
+      .filter(|id| ctx.has(id))
+      .map(str::to_owned)
+      .collect()
 }
 
 fn fulfilment(

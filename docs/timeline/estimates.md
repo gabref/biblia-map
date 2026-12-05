@@ -1,0 +1,97 @@
+# Estimated dates from genealogies
+
+About a thousand people in the Bible appear only in genealogies (Genesis, Numbers, 1 Chronicles
+1–9, Luke 3). The verses say who was whose son, but give no year. To place them on the timeline
+anyway, `scripts/timeline/estimate_genealogy.py` estimates when each one lived from the relatives
+who are already dated. These estimates are **never presented as a stated date**: they are always
+`confidence = "low"`, their `notes` begin with `Estimated:` and say how the window was worked
+out, and every one ends with "Not a date stated by any source."
+
+## How the estimate is made
+
+1. **Who is already dated.** A person is dated if the files give a birth, a death or at least one
+   period (an earlier estimate does not count). For each dated person the script takes one
+   *reference year*: the middle of the birth year if there is one, otherwise the start of the
+   earliest period (the *floruit*: the first time the person is seen alive). A birth given only
+   as a bound ("before 1107 BCE", "after 900 BCE") is not a reference: the floruit is used
+   instead, and a person with neither is dated but cannot be counted from.
+2. **How long a generation is.** This is measured on the data, not chosen, in two ways:
+   - *birth gaps*: from the parent's birth to the child's birth, where both births are known to
+     within ten years;
+   - *floruit gaps*: from the start of the parent's first period to the start of the child's,
+     where both starts are known to within ten years (a single year, `c.`, or a window of at
+     most ten years; a period with an open or wider start is left out). This brings in the
+     kings, judges and priests, whose reigns are dated but whose births mostly are not. Two kinds
+     of pair are left out, because they do not measure a generation: a child whose first period
+     starts in the same year as the parent's (a mother given her son's reign, a wife her
+     husband's household), and any gap under ten years.
+
+   A relative dated by birth is counted with birth gaps; one dated by a floruit is counted with
+   floruit gaps. The note says which.
+
+   A parent with several dated children counts once, with the middle (median) gap of the
+   children, so that Jacob's twelve sons do not outweigh everyone else.
+
+   The gaps are measured separately in three eras, by the parent's reference year: **before the
+   Flood** (before 2370 BCE, Genesis 4 and 5), **Flood to Joseph** (2370 to 1700 BCE, Genesis 11
+   and the patriarchs) and **after 1700 BCE**. In each era the shortest tenth and the longest
+   tenth of the gaps are set aside; what is left is the range of a generation (for example
+   30–92 years). When a measure has fewer than five parents in an era, it borrows, in this
+   order: the other measure of the same era (the same time is closer than the same kind of
+   gap: after 1700 BCE, where almost no births are dated, birth gaps use the floruit range),
+   then the same measure in the nearest era. The note says which range was used. If neither
+   has five, the estimates that would need it are listed in the run but not written. Every run
+   prints the ranges; `--pairs` also prints the pairs.
+3. **Counting generations.** For an undated person, the script walks up the parents and down the
+   children until it meets the nearest dated relative in each direction. It passes through
+   undated people, and through people whose birth is only a bound ("before 1107 BCE") and who
+   have no period: they count as a generation, but nothing is counted from them.
+
+   Only a relative whose reference year is known within 20 years is counted from directly (a
+   *precise* anchor). A relative dated more loosely, such as Obed, whose only period is "some
+   time between 1400 and 1301 BCE", is passed through like a bound birth while the walk looks for
+   a precise relative within the generation limit. Only when there is none does the script count
+   from the nearest loose relative. It then carries the relative's own uncertainty into the
+   window (from the earliest year it allows to the latest), and the note says "imprecise
+   anchor". The run counts these estimates. Three generations below a person born in 1000 BCE, with a generation of 20
+   to 40 years, gives a window of 940 to 880 BCE. Counting up from a dated descendant works the
+   same way in reverse. When there is a dated relative both above and below, only the years both
+   allow are kept. When they allow no common year, nothing is written and the person is reported
+   as a conflict for someone to look at.
+4. **Skipped generations.** An `ancestors` link ("descendant of David") hides an unknown number of
+   generations, at least two. It is therefore used only as a limit ("not before" or "not after"),
+   never to count generations, and on its own it does not give a window.
+5. **Too far.** Beyond six generations (`--max-gen`) the window would be too wide to mean
+   anything. Such a person is left undated and listed.
+6. **What is written.** One period is added at the end of the person's entry: the window (rounded
+   outward to multiples of five years), `role = "lived"`, the label "Estimated lifetime from the
+   genealogy", `confidence = "low"`, the person's own verses as `sources`, and the arithmetic in
+   `notes`. The region is the person's own, or else the region of the dated relative's longest
+   period. Nothing else in the file is changed. When the two sides leave only one year, the
+   window is kept as that single year; the run counts such "collapsed" windows.
+
+A writer of a Bible book (Joel, Agur) is already placed through the writing, so he gets no
+estimate. An estimate is never used to estimate someone else: only stated or derived dates are.
+
+## Running it
+
+```sh
+python3 scripts/timeline/estimate_genealogy.py                 # dry run: table and counts
+python3 scripts/timeline/estimate_genealogy.py --pairs         # also list the pairs measured
+python3 scripts/timeline/estimate_genealogy.py --write --only data/timeline/people/01-patriarchs.toml
+python3 scripts/timeline/estimate_genealogy.py --write --refresh   # recompute existing estimates
+cargo run -q -p bibliamap-timeline --offline -- check --strict  # then validate
+```
+
+Running it again does not add a second estimate: people who already have one are skipped unless
+`--refresh` is given, which replaces the old period in place. Like everything an agent writes, the
+estimates stay `review = "pending"` until the owner checks them.
+
+## Limits to keep in mind
+
+- A "first period" is not always the same kind of thing: for a king it is the start of his reign,
+  for others a residence that starts at birth. The filters above remove the worst pairs, not
+  all of them.
+- Few births after 1700 BCE are dated (David's sons are almost the only ones), so birth gaps for
+  that era borrow the floruit range of the same era.
+- The windows are honest about all this: they are wide.

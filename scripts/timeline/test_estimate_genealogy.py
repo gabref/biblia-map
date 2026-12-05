@@ -1,0 +1,740 @@
+"""Tests for estimate_genealogy.py. Run: python3 -I -m unittest discover -s scripts/timeline"""
+from __future__ import annotations
+
+import io
+import tempfile
+import textwrap
+import tomllib
+import unittest
+from pathlib import Path
+
+import estimate_genealogy as eg
+
+def gl(gmin=20, gmax=40, **over):
+    """A generation length of gmin-gmax for every (measure, era); `over` replaces some."""
+    out = {(m, e): eg.GenLength(m, e, 5, gmin, gmax, source_era=e, source_measure=m, own_n=5)
+           for m in eg.MEASURES for e in eg.ERAS}
+    out.update(over)
+    return out
+
+
+GL = gl()
+
+PLACES = """
+[[places]]
+id = "jerusalem"
+name = "Jerusalem"
+region = "judah"
+"""
+
+# Five measurable pairs, parents born 1500 BCE, ages 20 25 30 35 40: gmin 22, gmax 38.
+MEASURE = "".join(
+    textwrap.dedent(f"""
+    [[people]]
+    id = "mp{n}"
+    name = "MP{n}"
+    born = "1500 BCE"
+
+    [[people]]
+    id = "mc{n}"
+    name = "MC{n}"
+    born = "{1500 - age} BCE"
+    parents = ["mp{n}"]
+    """)
+    for n, age in enumerate([20, 25, 30, 35, 40])
+)
+
+
+class Fixture:
+    def __init__(self, files: dict[str, str]):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "people").mkdir()
+        (self.root / "places").mkdir()
+        (self.root / "places" / "places.toml").write_text(PLACES, encoding="utf-8")
+        for name, text in files.items():
+            (self.root / "people" / name).write_text(textwrap.dedent(text), encoding="utf-8")
+
+    def data(self) -> eg.Data:
+        return eg.load(self.root)
+
+    def run(self, *args: str) -> str:
+        out = io.StringIO()
+        eg.main(["--data", str(self.root), *args], out=out)
+        return out.getvalue()
+
+    def text(self, name: str) -> str:
+        return (self.root / "people" / name).read_text(encoding="utf-8")
+
+    def close(self):
+        self.tmp.cleanup()
+
+
+def est_for(data: eg.Data, pid: str, max_gen: int = 6, refresh: bool = False) -> eg.Estimate:
+    return eg.estimate_one(data, GL, data.people[pid], max_gen, refresh)
+
+
+def window(est: eg.Estimate) -> tuple[str, str]:
+    return eg.fmt_year(est.window[0]), eg.fmt_year(est.window[1])
+
+
+class DateParsing(unittest.TestCase):
+    def point(self, v):
+        w = eg.parse_when(v)
+        self.assertFalse(w.is_span)
+        return w.start
+
+    def test_single_year(self):
+        self.assertEqual(self.point("1513 BCE"), eg.Point(-1512, -1512, "exact"))
+        self.assertEqual(self.point("29 CE"), eg.Point(29, 29, "exact"))
+        self.assertEqual(self.point("1 BCE").lo, 0)
+
+    def test_era_spellings(self):
+        for s in ("607 BCE", "607 B.C.E.", "607 BC", "607 a.E.V.", "607 a.C.", "607 bce"):
+            self.assertEqual(self.point(s).lo, -606, s)
+        for s in ("33 CE", "33 C.E.", "33 AD", "33 E.V.", "33 d.C."):
+            self.assertEqual(self.point(s).lo, 33, s)
+
+    def test_circa(self):
+        for s in ("c. 1450 BCE", "ca. 1450 BCE", "circa 1450 BCE", "~1450 BCE"):
+            self.assertEqual(self.point(s), eg.Point(-1449, -1449, "circa"), s)
+
+    def test_before_after_use_the_year(self):
+        before = self.point("before 1000 BCE")
+        self.assertEqual(before, eg.Point(None, -999, "before"))
+        self.assertEqual(before.mid(), -999)
+        after = self.point("after 443 BCE")
+        self.assertEqual(after, eg.Point(-442, None, "after"))
+        self.assertEqual(after.mid(), -442)
+        self.assertEqual(self.point("prima del 1000 a.C.").hi, -999)
+        self.assertEqual(self.point("dopo il 443 a.C.").lo, -442)
+
+    def test_between(self):
+        self.assertEqual(self.point("between 60 and 65 CE"), eg.Point(60, 65, "between"))
+        self.assertEqual(self.point({"between": ["60", "65 CE"]}), eg.Point(60, 65, "between"))
+        p = self.point({"between": ["1774 BCE", "1767 BCE"], "confidence": "low"})
+        self.assertEqual((p.lo, p.hi, p.mid(), p.width()), (-1773, -1766, -1769.5, 7))
+
+    def test_spans(self):
+        w = eg.parse_when("1657-1512 BCE")
+        self.assertTrue(w.is_span)
+        self.assertEqual((w.start.lo, w.end.lo), (-1656, -1511))
+        w = eg.parse_when("c. 1450 BCE - c. 1120 BCE")
+        self.assertEqual((w.start.qualifier, w.start.lo, w.end.lo), ("circa", -1449, -1119))
+        w = eg.parse_when("2 BCE - 33 CE")
+        self.assertEqual((w.start.lo, w.end.lo), (-1, 33))
+        w = eg.parse_when("2-33 CE")
+        self.assertEqual(w.start.lo, 2)
+        w = eg.parse_when("1474 BCE - after 1467 BCE")
+        self.assertEqual((w.start.lo, w.end.lo, w.end.hi), (-1473, -1466, None))
+        self.assertEqual(eg.parse_when("29 to 33 CE").start_ref(), 29)
+
+    def test_open_spans(self):
+        w = eg.parse_when({"to": "1657 BCE"})
+        self.assertIsNone(w.start)
+        self.assertEqual(w.start_ref(), -1656)  # open start uses the known end
+        w = eg.parse_when({"from": "607 BCE"})
+        self.assertEqual((w.start_ref(), w.end), (-606, None))
+        w = eg.parse_when({"from": {"year": "659 BCE", "alternatives": [{"year": "660 BCE", "notes": "x"}]},
+                           "to": "before 1078 BCE"})
+        self.assertEqual((w.start.lo, w.end.hi), (-658, -1077))
+
+    def test_table_year(self):
+        self.assertEqual(self.point({"year": "c. 625 BCE", "label": {"en": "x"}}), eg.Point(-624, -624, "circa"))
+
+    def test_errors(self):
+        for bad in ("607", "0 BCE", "607 XYZ", {"between": ["65 CE", "60 CE"]}, {"label": "x"}):
+            with self.assertRaises(eg.DateError, msg=str(bad)):
+                eg.parse_when(bad)
+
+    def test_format_and_rounding(self):
+        self.assertEqual(eg.fmt_year(-606), "607 BCE")
+        self.assertEqual(eg.fmt_year(29), "29 CE")
+        self.assertEqual(eg.fmt_year(eg.round_outward(-955, earlier=True)), "960 BCE")
+        self.assertEqual(eg.fmt_year(eg.round_outward(-923, earlier=False)), "920 BCE")
+        self.assertEqual(eg.fmt_year(eg.round_outward(31, earlier=True)), "30 CE")
+        self.assertEqual(eg.fmt_year(eg.round_outward(31, earlier=False)), "35 CE")
+        self.assertEqual(eg.fmt_year(eg.round_outward(-1, earlier=False)), "5 CE")  # 2 BCE, no "0 BCE"
+        self.assertEqual(eg.fmt_year(eg.round_outward(3, earlier=True)), "5 BCE")
+
+
+class Measure(unittest.TestCase):
+    def test_percentile(self):
+        self.assertEqual(eg.percentile([20, 25, 30, 35, 40], 0.1), 22)
+        self.assertEqual(eg.percentile([20, 25, 30, 35, 40], 0.9), 38)
+        self.assertEqual(eg.percentile([7], 0.9), 7)
+
+    def test_eras(self):
+        self.assertEqual(eg.era_of_year(-2370), "pre-flood")  # 2371 BCE
+        self.assertEqual(eg.era_of_year(-2369), "flood-to-joseph")  # 2370 BCE
+        self.assertEqual(eg.era_of_year(-1699), "flood-to-joseph")  # 1700 BCE
+        self.assertEqual(eg.era_of_year(-1698), "after-1700")  # 1699 BCE
+
+    def test_pairs_one_per_parent_and_fallback(self):
+        floruit = "".join(f"""
+            [[people]]
+            id = "fp{n}"
+            name = "FP{n}"
+            periods = [{{ region = "judah", when = "c. 1100 BCE - 1060 BCE" }}]
+
+            [[people]]
+            id = "fc{n}"
+            name = "FC{n}"
+            parents = ["fp{n}"]
+            periods = [{{ region = "judah", when = "{1100 - gap} BCE" }}, {{ region = "judah", when = "800 BCE" }}]
+            """ for n, gap in enumerate([10, 20, 30, 40, 50]))
+        fx = Fixture({"m.toml": MEASURE + textwrap.dedent(floruit) + """
+            [[people]]
+            id = "old"
+            name = "Old"
+            born = "3000 BCE"
+
+            [[people]]
+            id = "old-son"
+            name = "Old son"
+            born = "2900 BCE"
+            parents = ["old"]
+
+            [[people]]
+            id = "multi"
+            name = "Many children"
+            born = "1500 BCE"
+
+            [[people]]
+            id = "k1"
+            name = "K1"
+            born = "1470 BCE"
+            parents = ["multi"]
+
+            [[people]]
+            id = "k2"
+            name = "K2"
+            born = "1460 BCE"
+            parents = ["multi"]
+
+            [[people]]
+            id = "k3"
+            name = "K3"
+            born = "1410 BCE"
+            parents = ["multi"]
+
+            [[people]]
+            id = "wide"
+            name = "Wide window"
+            born = { between = ["1500 BCE", "1480 BCE"] }
+            parents = ["mp0"]
+            periods = [{ region = "judah", when = { between = ["1500 BCE", "1400 BCE"] } }]
+
+            [[people]]
+            id = "bound"
+            name = "Open bound"
+            born = "before 1460 BCE"
+            parents = ["fp0"]
+
+            [[people]]
+            id = "est"
+            name = "Estimated child"
+            parents = ["fp1"]
+            periods = [{ region = "judah", when = "1090 BCE", notes = "Estimated: test" }]
+
+            [[people]]
+            id = "same-start"
+            name = "Shares the parent's scene"
+            parents = ["fp2"]
+            periods = [{ region = "judah", when = "1100 BCE" }]
+
+            [[people]]
+            id = "close"
+            name = "Under ten years"
+            parents = ["fp2"]
+            periods = [{ region = "judah", when = "1095 BCE" }]
+            """})
+        try:
+            pairs = eg.collect_pairs(fx.data().people)
+            birth = [x for x in pairs if x.measure == "birth"]
+            floru = [x for x in pairs if x.measure == "floruit"]
+            # multi's three children count once, at their median gap (30, 40, 90 -> 40)
+            multi = next(x for x in birth if x.parent == "multi")
+            self.assertEqual((multi.age, len(multi.children)), (40, 3))
+            self.assertEqual(len(birth), 7)  # mp0-4, multi, old: wide window and open bound left out
+            # estimate, same start year and a gap under 10 years left out
+            self.assertEqual(sorted(x.age for x in floru), [10, 20, 30, 40, 50])
+            self.assertEqual(next(x for x in floru if x.parent == "fp2").children, (("fc2", 30),))
+            self.assertEqual([x.era for x in birth].count("pre-flood"), 1)
+            gls, messages = eg.measure(pairs)
+            g = gls[("birth", "after-1700")]
+            self.assertEqual((g.gmin, g.gmax, g.n, g.source_era), (23, 40, 6, "after-1700"))
+            g = gls[("floruit", "after-1700")]
+            self.assertEqual((g.gmin, g.gmax, g.n), (14, 46, 5))
+            # Flood to Joseph has none: falls back to the neighbour with more pairs
+            g = gls[("birth", "flood-to-joseph")]
+            self.assertEqual((g.source_era, g.gmin, g.own_n), ("after-1700", 23, 0))
+            self.assertIn("used because birth gaps Flood to Joseph", g.describe())
+            # before the Flood: 1 pair, and its nearest era has none of its own: not usable
+            self.assertFalse(gls[("birth", "pre-flood")].usable)
+            self.assertTrue(any("listed, not written" in m for m in messages))
+            self.assertTrue(any("using the birth range of after 1700 BCE" in m for m in messages))
+        finally:
+            fx.close()
+
+    def test_same_era_other_measure_comes_first(self):
+        def pairs(measure, era, n, age):
+            return [eg.Pair(measure, era, f"{measure}-{era}-{i}", -1000, (("c", age + i),), age + i)
+                    for i in range(n)]
+        ps = pairs("birth", "after-1700", 1, 30) + pairs("floruit", "after-1700", 5, 20) \
+            + pairs("birth", "flood-to-joseph", 5, 60)
+        gls, messages = eg.measure(ps)
+        g = gls[("birth", "after-1700")]
+        self.assertEqual((g.source_measure, g.source_era, g.gmin, g.gmax), ("floruit", "after-1700", 20, 24))
+        self.assertIn("from first period to first period", g.describe())
+        self.assertIn("used because birth gaps after 1700 BCE have only 1 pair)", g.describe())
+        # no same-era range of the other measure: the neighbouring era of the same measure
+        g = gls[("floruit", "flood-to-joseph")]
+        self.assertEqual((g.source_measure, g.source_era), ("birth", "flood-to-joseph"))
+        g = gls[("floruit", "pre-flood")]
+        self.assertFalse(g.usable)  # neither birth gaps before the Flood nor floruit Flood to Joseph
+        self.assertTrue(any("listed, not written" in m for m in messages))
+
+
+FAMILY = """
+[[people]]
+id = "top"
+name = "Top"
+born = "1000 BCE"
+
+[[people.periods]]
+place = "jerusalem"
+when = "990-940 BCE"
+
+[[people]]
+id = "mid"
+name = "Mid"
+parents = ["top"]
+refs = ["1 Chr 2:10"]
+
+[[people]]
+id = "low"
+name = "Low"
+parents = ["mid"]
+refs = "1 Chr 2:11"
+"""
+
+
+class Windows(unittest.TestCase):
+    def setUp(self):
+        self.fx = None
+
+    def tearDown(self):
+        if self.fx:
+            self.fx.close()
+
+    def load(self, text: str) -> eg.Data:
+        if self.fx:
+            self.fx.close()
+        self.fx = Fixture({"f.toml": text})
+        return self.fx.data()
+
+    def test_from_above(self):
+        data = self.load(FAMILY)
+        e = est_for(data, "low")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual((e.above.anchor, e.above.gens, e.below), ("top", 2, None))
+        # -999 + 2*20 = -959, -999 + 2*40 = -919 -> 960 BCE .. 920 BCE
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))
+        self.assertEqual(e.region, "judah")  # the place of the anchor's longest period
+        self.assertTrue(e.notes.startswith("Estimated: 2 generations below top (reference year 1000 BCE, from its born)"))
+        self.assertTrue(e.notes.endswith("Not a date stated by any source."))
+        self.assertEqual(window(est_for(data, "mid")), ("980 BCE", "960 BCE"))
+
+    def test_from_below(self):
+        data = self.load("""
+            [[people]]
+            id = "anc"
+            name = "Anc"
+            region = "egypt"
+
+            [[people]]
+            id = "kid"
+            name = "Kid"
+            parents = ["anc"]
+
+            [[people]]
+            id = "dated"
+            name = "Dated"
+            parents = ["kid"]
+
+            [[people.periods]]
+            region = "canaan"
+            when = "c. 700 BCE - 650 BCE"
+            """)
+        e = est_for(data, "anc")
+        self.assertEqual((e.below.anchor, e.below.gens, e.above), ("dated", 2, None))
+        # reference year 700 BCE (-699, first period): -699 - 80 = -779, -699 - 40 = -739
+        self.assertEqual(window(e), ("780 BCE", "740 BCE"))
+        self.assertEqual(e.region, "egypt")  # the person's own region wins
+        self.assertIn("2 generations above dated (reference year 700 BCE, from its first period)", e.notes)
+
+    def test_intersection(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "grandchild"
+            name = "Grandchild"
+            born = "920 BCE"
+            parents = ["low"]
+            """)
+        e = est_for(data, "low")
+        # above: -959..-919; below: -919-40 = -959 .. -919-20 = -939 -> -959..-939
+        self.assertEqual(window(e), ("960 BCE", "940 BCE"))
+        self.assertIn("; and 1 generation above grandchild", e.notes)
+
+    def test_conflict(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "grandchild"
+            name = "Grandchild"
+            born = "990 BCE"
+            parents = ["low"]
+            """)
+        e = est_for(data, "low")
+        self.assertEqual(e.status, "conflict")
+        self.assertIsNone(e.window)
+
+    def test_ancestors_only_a_bound(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "far"
+            name = "Far descendant"
+            ancestors = [{ person = "top" }]
+            """)
+        e = est_for(data, "far")
+        self.assertEqual(e.status, "unreachable")
+        self.assertIn("only an ancestors bound", e.reason)
+
+    def test_ancestors_clip_a_window(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "early"
+            name = "Early"
+            born = "1100 BCE"
+
+            [[people]]
+            id = "late-kid"
+            name = "Late kid"
+            parents = ["early"]
+            ancestors = [{ person = "top" }]
+            """)
+        e = est_for(data, "late-kid")
+        # parent: -1099+20 .. -1099+40 = -1079..-1059; ancestors: after -999 + 2*20 = -959 -> conflict
+        self.assertEqual(e.status, "conflict")
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "early"
+            name = "Early"
+            born = "1000 BCE"
+            region = "judah"
+
+            [[people]]
+            id = "late-kid"
+            name = "Late kid"
+            parents = ["early"]
+            ancestors = [{ person = "top", kind = "blood" }]
+            """)
+        e = est_for(data, "late-kid")
+        # parent: -979..-959; ancestors: not before -959 -> -959..-959
+        self.assertEqual(window(e), ("960 BCE", "960 BCE"))  # collapsed: kept
+        self.assertIn("not before 960 BCE: top is an ancestor", e.notes)
+        out = io.StringIO()
+        eg.report(data, [e], out)
+        self.assertIn("collapsed windows (from = to): 1", out.getvalue())
+
+    def test_measure_matches_the_anchor(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "king"
+            name = "King"
+            born = "before 900 BCE"
+            periods = [{ region = "samaria", when = "c. 880 BCE - 860 BCE" }]
+
+            [[people]]
+            id = "prince"
+            name = "Prince"
+            parents = ["king"]
+
+            [[people]]
+            id = "nobody"
+            name = "Bound only"
+            born = "after 900 BCE"
+
+            [[people]]
+            id = "nobodys-son"
+            name = "Son of a bound"
+            parents = ["nobody"]
+            """)
+        lengths = gl()
+        lengths[("floruit", "after-1700")] = eg.GenLength("floruit", "after-1700", 7, 10, 15,
+                                                             source_era="after-1700", source_measure="floruit",
+                                                             own_n=7)
+        # a birth anchor uses birth gaps (20-40)
+        e = eg.estimate_one(data, lengths, data.people["mid"], 6, False)
+        self.assertEqual(window(e), ("980 BCE", "960 BCE"))
+        self.assertIn("from birth to birth, measured on 5 parent-child pairs", e.notes)
+        # "before 900 BCE" is not a birth reference: the king's floruit (880 BCE) and floruit gaps
+        self.assertEqual((data.people["king"].ref, data.people["king"].ref_from), (-879, "first period"))
+        e = eg.estimate_one(data, lengths, data.people["prince"], 6, False)
+        self.assertEqual(window(e), ("870 BCE", "865 BCE"))  # -879+10 = 870 BCE, -879+15 = 865 BCE
+        self.assertIn("from first period to first period, measured on 7 parent-child pairs", e.notes)
+        # "after 900 BCE" and no period: placed, but not an anchor
+        self.assertTrue(data.people["nobody"].placed)
+        self.assertIsNone(data.people["nobody"].ref)
+        self.assertEqual(eg.estimate_one(data, lengths, data.people["nobodys-son"], 6, False).status,
+                         "unreachable")
+
+    def test_too_few_pairs_listed_not_written(self):
+        data = self.load(FAMILY)
+        lengths = gl()
+        lengths[("birth", "after-1700")] = eg.GenLength("birth", "after-1700", 2, own_n=2)
+        e = eg.estimate_one(data, lengths, data.people["low"], 6, False)
+        self.assertEqual(e.status, "too-few-pairs")
+        self.assertIsNone(e.window)
+        self.assertIn("birth gaps / after 1700 BCE", e.reason)
+        self.assertEqual(eg.write_estimates(data, [e], None), [])
+
+    def test_walk_passes_through_before_after_births(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "bounded"
+            name = "Born before"
+            born = "before 960 BCE"
+            parents = ["top"]
+
+            [[people]]
+            id = "bounded-son"
+            name = "Son"
+            parents = ["bounded"]
+
+            [[people]]
+            id = "died-only"
+            name = "Died only"
+            died = "900 BCE"
+            parents = ["top"]
+
+            [[people]]
+            id = "died-only-son"
+            name = "Son"
+            parents = ["died-only"]
+            """)
+        self.assertTrue(data.people["bounded"].passable)
+        self.assertFalse(data.people["died-only"].passable)
+        e = est_for(data, "bounded-son")
+        self.assertEqual((e.status, e.above.anchor, e.above.gens), ("estimated", "top", 2))
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))  # counted, no extra bound
+        self.assertEqual(est_for(data, "died-only-son").status, "unreachable")  # only before/after births
+        self.assertFalse(any(x.person.id == "bounded" for x in eg.estimate_all(data, GL, 6, False)))
+
+    WIDE = FAMILY + """
+        [[people]]
+        id = "wide"
+        name = "Dated by a wide window"
+        parents = ["top"]
+        periods = [{ region = "judah", when = { between = ["990 BCE", "900 BCE"] } }]
+
+        [[people]]
+        id = "wide-kid"
+        name = "Kid"
+        parents = ["wide"]
+
+        [[people]]
+        id = "lone-wide"
+        name = "Wide, no dated parents"
+        periods = [{ region = "egypt", when = { between = ["990 BCE", "900 BCE"] } }]
+
+        [[people]]
+        id = "lone-kid"
+        name = "Kid"
+        parents = ["lone-wide"]
+
+        [[people]]
+        id = "open"
+        name = "Open start"
+        periods = [{ region = "egypt", when = { to = "950 BCE" } }]
+
+        [[people]]
+        id = "open-kid"
+        name = "Kid"
+        parents = ["open"]
+        """
+
+    def test_precise_anchor_preferred_over_a_nearer_wide_one(self):
+        data = self.load(self.WIDE)
+        self.assertTrue(data.people["top"].precise_ref)
+        self.assertFalse(data.people["wide"].precise_ref)  # a 90-year window
+        e = est_for(data, "wide-kid")
+        # the walk passes through "wide" and counts from top, 2 generations up
+        self.assertEqual((e.above.anchor, e.above.gens, e.above.precise), ("top", 2, True))
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))
+        self.assertNotIn("imprecise", e.notes)
+
+    def test_imprecise_anchor_widens_the_window(self):
+        data = self.load(self.WIDE)
+        e = est_for(data, "lone-kid")
+        self.assertEqual((e.above.anchor, e.above.precise), ("lone-wide", False))
+        # 990 BCE + 20 = 970 BCE; 900 BCE + 40 = 860 BCE (the midpoint would give 925-905 BCE)
+        self.assertEqual(window(e), ("970 BCE", "860 BCE"))
+        self.assertIn("imprecise anchor: known only between 990 BCE and 900 BCE", e.notes)
+        # no precise anchor within --max-gen: the nearer imprecise one is used
+        e = est_for(data, "wide-kid", max_gen=1)
+        self.assertEqual((e.above.anchor, e.above.precise), ("wide", False))
+        self.assertEqual(window(e), ("970 BCE", "860 BCE"))
+        # an open start is imprecise too; it can only be counted from the known end
+        e = est_for(data, "open-kid")
+        self.assertFalse(e.above.precise)
+        self.assertIn("imprecise anchor: its start is open", e.notes)
+        out = io.StringIO()
+        eg.report(data, eg.estimate_all(data, GL, 6, False), out)
+        self.assertIn("estimates from an imprecise anchor (no precise one within --max-gen): 2", out.getvalue())
+
+    def test_walk_only_through_unplaced(self):
+        data = self.load(FAMILY)
+        self.assertEqual([h.anchor for h in eg.walk(data.people, "low", up=True)], ["top"])
+        self.assertEqual(eg.walk(data.people, "top", up=False), [])  # top is placed: start only
+
+    def test_max_gen(self):
+        data = self.load(FAMILY)
+        e = est_for(data, "low", max_gen=1)
+        self.assertEqual(e.status, "too-far")
+        self.assertEqual(est_for(data, "mid", max_gen=1).status, "estimated")
+
+    def test_estimate_is_not_an_anchor(self):
+        data = self.load(FAMILY.replace('refs = "1 Chr 2:11"', 'refs = "1 Chr 2:11"\n\n[[people.periods]]\n'
+                                        'region = "judah"\nwhen = "900 BCE"\nnotes = "Estimated: test"'))
+        self.assertFalse(data.people["low"].placed)
+        self.assertTrue(data.people["low"].estimated)
+        self.assertEqual(est_for(data, "low").status, "skipped")
+        self.assertEqual(est_for(data, "low", refresh=True).status, "estimated")
+
+    def test_writer_is_placed_but_no_anchor(self):
+        data = self.load(FAMILY + """
+            [[people]]
+            id = "scribe"
+            name = "Scribe"
+            parents = ["mid"]
+            """)
+        (self.fx.root / "writings").mkdir()
+        (self.fx.root / "writings" / "01.toml").write_text('book = 1\nwriters = [{ person = "scribe" }]\n')
+        data = self.fx.data()
+        self.assertTrue(data.people["scribe"].placed)
+        self.assertIsNone(data.people["scribe"].ref)
+        self.assertFalse(any(e.person.id == "scribe" for e in eg.estimate_all(data, GL, 6, False)))
+
+
+class Writing(unittest.TestCase):
+    FILE = MEASURE + """
+# family
+[[people]]
+id = "top"
+name = "Top"
+born = "1000 BCE"
+region = "judah"
+
+[[people]]
+id = "mid"
+name = "Mid"
+parents = ["top"]
+refs = ["1 Chr 2:10", "Ruth 4:19"]
+
+[[people.passages]]
+refs = ["Matt 1:4"]
+mode = "recalls"
+
+# a comment about low
+[[people]]
+id = "low"
+name = { en = "Low \\"quoted\\"", it = "Basso" }
+parents = ["mid"]
+"""
+
+    def setUp(self):
+        self.fx = Fixture({"a.toml": self.FILE, "b.toml": """
+            [[people]]
+            id = "other"
+            name = "Other"
+            parents = ["top"]
+            """, "c.toml": """
+            [[people]]
+            id = "inline"
+            name = "Inline"
+            parents = ["top"]
+            periods = []
+            """})
+
+    def tearDown(self):
+        self.fx.close()
+
+    def estimates(self, doc, pid):
+        entry = next(p for p in doc["people"] if p["id"] == pid)
+        return [x for x in entry.get("periods", []) if eg.is_estimate(x)]
+
+    def test_insertion_keeps_valid_toml_and_other_lines(self):
+        before = self.fx.text("a.toml")
+        out = self.fx.run("--write", "--only", str(self.fx.root / "people" / "a.toml"))
+        self.assertIn("wrote 2 estimate(s)", out)
+        after = self.fx.text("a.toml")
+        doc = tomllib.loads(after)
+        self.assertEqual(len(self.estimates(doc, "mid")), 1)
+        self.assertEqual(len(self.estimates(doc, "low")), 1)
+        self.assertEqual(len(doc["people"]), len(tomllib.loads(before)["people"]))
+        mid = next(p for p in doc["people"] if p["id"] == "mid")
+        self.assertEqual(mid["passages"][0]["refs"], ["Matt 1:4"])
+        period = self.estimates(doc, "mid")[0]
+        self.assertEqual(period["sources"], ["1 Chr 2:10", "Ruth 4:19"])
+        self.assertEqual((period["confidence"], period["role"], period["region"]), ("low", "lived", "judah"))
+        self.assertEqual(period["when"], {"between": ["980 BCE", "960 BCE"]})  # 22-38 measured: -977..-961
+        self.assertNotIn("sources", self.estimates(doc, "low")[0])  # no refs, no sources
+        # only lines were added: every original line is still there, in order
+        added = after.splitlines()
+        it = iter(added)
+        self.assertTrue(all(line in it for line in before.splitlines()))
+        # the comment about low still sits right above low's header
+        self.assertIn('# a comment about low\n[[people]]\nid = "low"', after)
+        self.assertNotIn("Estimated:", self.fx.text("b.toml"))  # --only
+
+    def test_inline_periods_file_not_written(self):
+        out = self.fx.run("--write")
+        self.assertIn("NOT written", out)
+        self.assertIn("inline", out)
+        self.assertNotIn("Estimated:", self.fx.text("c.toml"))  # the whole file is left alone
+        self.assertIn("Estimated:", self.fx.text("a.toml"))
+        self.assertIn("Estimated:", self.fx.text("b.toml"))
+
+    def test_rerun_is_idempotent_and_refresh_replaces(self):
+        a = str(self.fx.root / "people" / "a.toml")
+        self.fx.run("--write", "--only", a)
+        first = self.fx.text("a.toml")
+        out = self.fx.run("--write", "--only", a)
+        self.assertEqual(self.fx.text("a.toml"), first)
+        self.assertIn("skipped: 2", out)
+        self.fx.run("--write", "--only", a, "--refresh")
+        self.assertEqual(self.fx.text("a.toml"), first)  # same data, same block, same place
+        # change the anchor: refresh replaces the period in place, keeping one
+        moved = first.replace('id = "top"\nname = "Top"\nborn = "1000 BCE"', 'id = "top"\nname = "Top"\nborn = "800 BCE"')
+        self.assertNotEqual(moved, first)
+        (self.fx.root / "people" / "a.toml").write_text(moved, encoding="utf-8")
+        self.fx.run("--write", "--only", a, "--refresh")
+        doc = tomllib.loads(self.fx.text("a.toml"))
+        mids = self.estimates(doc, "mid")
+        self.assertEqual(len(mids), 1)
+        self.assertEqual(mids[0]["when"], {"between": ["780 BCE", "760 BCE"]})
+
+    def test_dry_run_writes_nothing(self):
+        before = self.fx.text("a.toml")
+        out = self.fx.run("--pairs")
+        self.assertEqual(self.fx.text("a.toml"), before)
+        self.assertIn("dry run", out)
+        self.assertIn("mp0: 20  (mc0 20)", out)
+        self.assertIn("after 1700 BCE: 5 pairs; 22-38 years", out)
+        self.assertIn("collapsed windows (from = to): 0", out)
+        self.assertIn("estimated: 4", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

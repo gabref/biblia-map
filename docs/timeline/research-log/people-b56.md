@@ -55,3 +55,9 @@ Luke 3:29 chain: Jorim is "son of Matthat" and Eliezer "son of Jorim"; batch 55 
 - Luke 3:36 Cainan has no counterpart between Arpachshad and Shelah in Gen 11:12; not harmonised, not merged with `kenan` (son of Enosh).
 - Jezebel (Rev 2:20) is a different entry from `jezebel-wife-of-ahab`; Gog (Rev 20:8) from `gog-son-of-shemaiah`; Lazarus the beggar from `lazarus-of-bethany`. The verses do not identify them.
 - Periods use `region = "greco-roman-world"` (the schema needs a region or place; the verses name none for these people).
+
+## Project manager, 2026-12-05
+
+- Left out after merge: `lazarus-the-beggar` (a figure in an illustration, Luke 16:19-31), `abaddon` (the angel of the abyss, Rev 9:11, a symbolic title) and `gog-leader-named-magog` (Rev 20:8, symbolic). The timeline places historical people only, as with `immanuel`, `oholah`, `oholibamah` earlier.
+- Periods of Sceva, Aristobulus, Antipas and "that woman Jezebel" now use the place the verse names (Ephesus, Rome, Pergamum, Thyatira) instead of `greco-roman-world`.
+- Added outside: `judas-iscariot` parents `simon-father-of-judas-iscariot`; `sopater` parents `pyrrhus`; `mary-wife-of-clopas` spouse `clopas`.

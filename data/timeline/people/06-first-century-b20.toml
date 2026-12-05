@@ -573,6 +573,7 @@ notes = "Window: Paul’s third tour, c. 52-c. 56 CE (entry paul-third-journey),
 id = "sopater"
 name = { en = "Sopater", it = "Sopatro" }
 sex = "male"
+parents = ["pyrrhus"]
 refs = ["Acts 20:4"]
 importance = "minor"
 sources = ["Acts 20:4"]

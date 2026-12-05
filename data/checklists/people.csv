@@ -2788,17 +2788,17 @@ melchi-son-of-addi,Melchi,Melchi,,man,Luke 3:28,,"son of Addi, ancestor of Jesus
 eliezer-son-of-jorim,Eliezer,Eliezer,,man,Luke 3:29,,"son of Jorim, ancestor of Jesus",,
 jesus-son-of-eliezer,Jesus,Gesù,,man,Luke 3:29,,"son of Eliezer, ancestor of Jesus in Luke's list",,
 jorim,Jorim,Iorim,,man,Luke 3:29,,"son of Matthat, ancestor of Jesus",,
-levi-son-of-symeon,Levi,Levi,,man,Luke 3:29,,"son of Symeon, ancestor of Jesus",,
-matthat-son-of-jorim,Matthat,Mattat,,man,Luke 3:29,,"son of Jorim, son of Levi, ancestor of Jesus",,
-eliakim-son-of-melea,Eliakim,Eliachim,,man,Luke 3:30,,"son of Melea, ancestor of Jesus",,
-jonam,Jonam,Ionam,,man,Luke 3:30,,"son of Eliakim, ancestor of Jesus",,
-joseph-son-of-jonam,Joseph,Giuseppe,,man,Luke 3:30,,"son of Jonam, ancestor of Jesus",,
-judas-son-of-joseph,Judas,Giuda,,man,Luke 3:30,,"son of Joseph, ancestor of Jesus",,
-symeon-son-of-judas,Symeon,Simeone,,man,Luke 3:30,,"son of Judas, ancestor of Jesus",,
-mattatha,Mattatha,Mattata,,man,Luke 3:31,,"son of Nathan, ancestor of Jesus",,
-melea,Melea,Melea,,man,Luke 3:31,,"son of Menna, ancestor of Jesus",,
-menna,Menna,Menna,,man,Luke 3:31,,"son of Mattatha, ancestor of Jesus",,
-cainan,Cainan,Cainan,,man,Luke 3:36,,son of Arpachshad in Luke's list,yes,
+levi-son-of-symeon,Levi,Levi,,man,Luke 3:29,,"son of Symeon, ancestor of Jesus",,levi-son-of-symeon
+matthat-son-of-jorim,Matthat,Mattat,,man,Luke 3:29,,"son of Jorim, son of Levi, ancestor of Jesus",,matthat-son-of-levi
+eliakim-son-of-melea,Eliakim,Eliachim,,man,Luke 3:30,,"son of Melea, ancestor of Jesus",,eliakim-son-of-melea
+jonam,Jonam,Ionam,,man,Luke 3:30,,"son of Eliakim, ancestor of Jesus",,jonam
+joseph-son-of-jonam,Joseph,Giuseppe,,man,Luke 3:30,,"son of Jonam, ancestor of Jesus",,joseph-son-of-jonam
+judas-son-of-joseph,Judas,Giuda,,man,Luke 3:30,,"son of Joseph, ancestor of Jesus",,judas-son-of-joseph
+symeon-son-of-judas,Symeon,Simeone,,man,Luke 3:30,,"son of Judas, ancestor of Jesus",,symeon-son-of-judas
+mattatha,Mattatha,Mattata,,man,Luke 3:31,,"son of Nathan, ancestor of Jesus",,mattatha
+melea,Melea,Melea,,man,Luke 3:31,,"son of Menna, ancestor of Jesus",,melea
+menna,Menna,Menna,,man,Luke 3:31,,"son of Mattatha, ancestor of Jesus",,menna
+cainan,Cainan,Cainan,,man,Luke 3:36,,son of Arpachshad in Luke's list,yes,cainan
 simon-pharisee-hosted-jesus,Simon,Simone,,man,Luke 7:40,Luke 7:43,Pharisee who hosted Jesus,,simon-pharisee-hosted-jesus
 chuza,Chuza,Cuza,,man,Luke 8:3,,"Herod's man in charge, husband of Joanna",,chuza
 joanna,Joanna,Giovanna,,woman,Luke 8:3,Luke 24:10,"wife of Chuza, follower of Jesus",,joanna
@@ -2809,10 +2809,10 @@ lazarus-the-beggar,Lazarus,Lazzaro,,man,Luke 16:20,Luke 16:23,beggar in Jesus' i
 zacchaeus,Zacchaeus,Zaccheo,,man,Luke 19:2,,chief tax collector of Jericho,,zacchaeus
 cleopas,Cleopas,Cleopa,,man,Luke 24:18,,disciple on the road to Emmaus,yes,cleopas
 nicodemus,Nicodemus,Nicodemo,,man,John 3:1,John 7:50; John 19:39,"Pharisee, member of the Sanhedrin",,nicodemus
-simon-father-of-judas-iscariot,Simon,Simone,,man,John 6:71,John 13:2,father of Judas Iscariot,,
+simon-father-of-judas-iscariot,Simon,Simone,,man,John 6:71,John 13:2,father of Judas Iscariot,,simon-father-of-judas-iscariot
 lazarus-of-bethany,Lazarus,Lazzaro,,man,John 11:1,John 12:1,"brother of Mary and Martha, raised",,lazarus-of-bethany
 malchus,Malchus,Malco,,man,John 18:10,,"high priest's slave, ear cut off",,malchus
-clopas,Clopas,Clopa,,man,John 19:25,,husband of a Mary at the stake,yes,
+clopas,Clopas,Clopa,,man,John 19:25,,husband of a Mary at the stake,yes,clopas
 mary-wife-of-clopas,Mary,Maria,,woman,John 19:25,,"wife of Clopas, stood by the torture stake",yes,mary-wife-of-clopas
 joseph-barsabbas,Joseph Barsabbas,Giuseppe Barsabba,,man,Acts 1:23,,"candidate to replace Judas Iscariot, also called Justus",,joseph-barsabbas
 matthias,Matthias,Mattia,,man,Acts 1:23,Acts 1:26,chosen to replace Judas,,matthias
@@ -2866,13 +2866,13 @@ gallio,Gallio,Gallione,,man,Acts 18:12,,proconsul of Achaia,,gallio
 sosthenes,Sosthenes,Sostene,,man,Acts 18:17,1 Cor 1:1,presiding officer of the synagogue,yes,sosthenes
 apollos,Apollos,Apollo,,man,Acts 18:24,1 Cor 3:6; Titus 3:13,"Jew from Alexandria, eloquent teacher",,apollos
 tyrannus,Tyrannus,Tiranno,,man,Acts 19:9,,owner of a school hall in Ephesus,,tyrannus
-sceva,Sceva,Sceva,,man,Acts 19:14,,Jewish chief priest in Ephesus,,
+sceva,Sceva,Sceva,,man,Acts 19:14,,Jewish chief priest in Ephesus,,sceva
 erastus,Erastus,Erasto,,man,Acts 19:22,Rom 16:23; 2 Tim 4:20,helper of Paul sent to Macedonia,yes,erastus
 demetrius-silversmith,Demetrius,Demetrio,,man,Acts 19:24,Acts 19:38,silversmith who stirred up Ephesus,,demetrius-silversmith
 aristarchus,Aristarchus,Aristarco,,man,Acts 19:29,Acts 20:4; Col 4:10,Macedonian companion of Paul,,aristarchus
 gaius-the-macedonian,Gaius,Gaio,,man,Acts 19:29,Acts 20:4,"Macedonian, Paul's traveling companion",yes,gaius-the-macedonian
 alexander-of-ephesus,Alexander,Alessandro,,man,Acts 19:33,,Jew pushed forward in the crowd,yes,alexander-of-ephesus
-pyrrhus,Pyrrhus,Pirro,,man,Acts 20:4,,father of Sopater,,
+pyrrhus,Pyrrhus,Pirro,,man,Acts 20:4,,father of Sopater,,pyrrhus
 secundus,Secundus,Secondo,,man,Acts 20:4,,"of Thessalonica, companion of Paul",,secundus
 sopater,Sopater,Sopatro,,man,Acts 20:4,,"of Beroea, son of Pyrrhus",yes,sopater
 trophimus,Trophimus,Trofimo,,man,Acts 20:4,Acts 21:29; 2 Tim 4:20,Ephesian companion of Paul,,trophimus
@@ -2898,7 +2898,7 @@ ampliatus,Ampliatus,Ampliato,,man,Rom 16:8,,beloved in the Lord,,ampliatus
 stachys,Stachys,Stachi,,man,Rom 16:9,,beloved of Paul,,stachys
 urbanus,Urbanus,Urbano,,man,Rom 16:9,,fellow worker in Christ,,urbanus
 apelles,Apelles,Apelle,,man,Rom 16:10,,approved in Christ,,apelles
-aristobulus,Aristobulus,Aristobulo,,man,Rom 16:10,,whose household Paul greets,,
+aristobulus,Aristobulus,Aristobulo,,man,Rom 16:10,,whose household Paul greets,,aristobulus
 herodion,Herodion,Erodione,,man,Rom 16:11,,relative of Paul,,herodion
 narcissus,Narcissus,Narcisso,,man,Rom 16:11,,whose household Paul greets,,narcissus
 persis,Persis,Perside,,woman,Rom 16:12,,"beloved, worked hard in the Lord",,persis
@@ -2957,7 +2957,7 @@ philemon,Philemon,Filemone,,man,Philem 1:1,,beloved fellow worker of Paul,,phile
 apphia,Apphia,Affia,,woman,Philem 1:2,,"Christian woman, addressed in the letter",,apphia
 diotrephes,Diotrephes,Diotrefe,,man,3 John 1:9,,man who liked the first place,,diotrephes
 demetrius-3-john,Demetrius,Demetrio,,man,3 John 1:12,,spoken well of by all,yes,demetrius-3-john
-antipas,Antipas,Antipa,,man,Rev 2:13,,faithful witness killed in Pergamum,,
-jezebel-woman-called-jezebel,Jezebel,Izebel,,woman,Rev 2:20,,woman called Jezebel in Thyatira,yes,
+antipas,Antipas,Antipa,,man,Rev 2:13,,faithful witness killed in Pergamum,,antipas
+jezebel-woman-called-jezebel,Jezebel,Izebel,,woman,Rev 2:20,,woman called Jezebel in Thyatira,yes,jezebel-woman-called-jezebel
 abaddon,Abaddon,Abaddon,,angel,Rev 9:11,,"angel of the abyss, also called Apollyon",yes,
 gog-leader-named-magog,Gog,Gog,,man,Rev 20:8,,leader named with Magog,yes,

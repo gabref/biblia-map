@@ -178,16 +178,6 @@ sources = ["Luke 3:36"]
 notes = "Luke 3:36 lists “son of Cainan, son of Arpachshad, son of Shem”, so Cainan is Arpachshad’s son in Luke’s list. Genesis 11:12 has Arpachshad become father to Shelah with no Cainan between them; the two lists are not harmonised here. Not the Kenan son of Enosh (entry kenan)."
 
 [[people]]
-id = "lazarus-the-beggar"
-name = { en = "Lazarus", it = "Lazzaro" }
-sex = "male"
-importance = "minor"
-refs = ["Luke 16:20", "Luke 16:23"]
-confidence = "high"
-sources = ["Luke 16:20-23"]
-notes = "The beggar named Lazarus in Jesus’ illustration of the rich man (Luke 16:19-31); the verses call him a beggar and give no time. Not Lazarus of Bethany (entry lazarus-of-bethany)."
-
-[[people]]
 id = "simon-father-of-judas-iscariot"
 name = { en = "Simon", it = "Simone" }
 sex = "male"
@@ -196,6 +186,15 @@ refs = ["John 6:71", "John 13:2"]
 confidence = "high"
 sources = ["John 6:71", "John 13:2"]
 notes = "Father of Judas Iscariot (John 6:71; 13:2). The link belongs on the entry judas-iscariot (parents = [\"simon-father-of-judas-iscariot\"])."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["25 BCE", "20 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["John 6:71", "John 13:2"]
+notes = "Estimated: 1 generation above judas-iscariot (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "clopas"
@@ -228,7 +227,7 @@ sources = ["Acts 19:14"]
 notes = "A Jewish chief priest named Sceva, whose seven sons tried to cast out demons in the name of Jesus during Paul’s stay at Ephesus (Acts 19:13-16). Datable by that scene."
 
 [[people.periods]]
-region = "greco-roman-world"
+place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
 role = "lived"
 label = { en = "Father of seven sons who try to expel demons", it = "Padre di sette figli che tentano di espellere demòni" }
@@ -246,6 +245,15 @@ confidence = "high"
 sources = ["Acts 20:4"]
 notes = "Father of Sopater of Beroea (Acts 20:4). The link belongs on the entry sopater (parents = [\"pyrrhus\"])."
 
+[[people.periods]]
+region = "greece"
+when = { between = ["5 CE", "45 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Acts 20:4"]
+notes = "Estimated: 1 generation above sopater (reference year 56 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "aristobulus"
 name = { en = "Aristobulus", it = "Aristobulo" }
@@ -257,7 +265,7 @@ sources = ["Rom 16:10"]
 notes = "Paul greets “those from the household of Aristobulus” (Rom 16:10); the verse does not say whether Aristobulus himself was alive or a believer."
 
 [[people.periods]]
-region = "greco-roman-world"
+place = "rome"
 when = "c. 56 CE"
 role = "lived"
 label = { en = "His household greeted by Paul", it = "La sua casa salutata da Paolo" }
@@ -276,7 +284,7 @@ sources = ["Rev 2:13"]
 notes = "Called “my faithful witness, who was killed” at Pergamum, “in the days of Antipas” (Rev 2:13). The verse gives no year."
 
 [[people.periods]]
-region = "greco-roman-world"
+place = "pergamum"
 when = { to = "c. 96 CE" }
 role = "lived"
 label = { en = "Faithful witness killed at Pergamum", it = "Fedele testimone ucciso a Pergamo" }
@@ -295,29 +303,10 @@ sources = ["Rev 2:20"]
 notes = "“That woman Jezebel, who calls herself a prophetess”, tolerated in the congregation at Thyatira (Rev 2:20). Not the Jezebel wife of Ahab (entry jezebel-wife-of-ahab); the verse says nothing of her family."
 
 [[people.periods]]
-region = "greco-roman-world"
+place = "thyatira"
 when = "c. 96 CE"
 role = "lived"
 label = { en = "Tolerated in the congregation at Thyatira", it = "Tollerata nella congregazione di Tiatira" }
 confidence = "low"
 sources = ["Rev 2:20"]
 notes = "Window: Revelation was written c. 96 CE (writing entry revelation); the message to Thyatira speaks of her as present. The verse gives no year of her own."
-
-[[people]]
-id = "abaddon"
-name = { en = "Abaddon", it = "Abaddon" }
-sex = "male"
-importance = "minor"
-refs = ["Rev 9:11"]
-confidence = "high"
-sources = ["Rev 9:11"]
-notes = "“The angel of the abyss”, king over the locusts; in Hebrew his name is Abaddon, in Greek Apollyon (Rev 9:11). A spirit being in a vision, so left without a period."
-
-[[people]]
-id = "gog-leader-named-magog"
-name = { en = "Gog", it = "Gog" }
-importance = "minor"
-refs = ["Rev 20:8"]
-confidence = "medium"
-sources = ["Rev 20:8"]
-notes = "“Gog and Magog” are named in Rev 20:8 as the nations Satan misleads at the end of the thousand years; the verse does not say that Gog is one man. Id kept from the checklist. Not the Gog son of Shemaiah (entry gog-son-of-shemaiah). Future, so no period."

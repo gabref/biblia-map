@@ -347,6 +347,7 @@ notes = "The span of Jesus’ ministry as an outer bound; no year for his call i
 id = "judas-iscariot"
 name = { en = "Judas Iscariot", it = "Giuda Iscariota" }
 sex = "male"
+parents = ["simon-father-of-judas-iscariot"]
 roles = ["apostle"]
 died = { year = "33 CE", confidence = "medium", sources = ["Matt 27:3-5", "Acts 1:16-20"], notes = "Derived: he took his life after Jesus was condemned (Matt 27:3-5), so in 33 CE; Peter speaks of his replacement before Pentecost 33 (Acts 1:15-26)." }
 region = "judah"

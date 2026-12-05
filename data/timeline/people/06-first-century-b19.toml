@@ -672,6 +672,7 @@ notes = "Window: the arrest on the night of Nisan 14, 33 CE (event jesus-death).
 id = "mary-wife-of-clopas"
 name = { en = "Mary", it = "Maria" }
 sex = "female"
+spouses = ["clopas"]
 importance = "minor"
 refs = ["John 19:25"]
 confidence = "high"

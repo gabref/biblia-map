@@ -1,0 +1,206 @@
+# Batch 05: people of 2 Sam 5:15 to 2 Sam 21:19 (research log: docs/timeline/research-log/people-b05.md)
+
+[[people]]
+id = "elishua"
+name = { en = "Elishua", it = "Elisua" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "ibhar"
+name = { en = "Ibhar", it = "Ibar" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "japhia-son-of-david"
+name = { en = "Japhia", it = "Iafia" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "nepheg-son-of-david"
+name = { en = "Nepheg", it = "Nefeg" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "eliada-son-of-david"
+name = { en = "Eliada", it = "Eliada" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "eliphelet-son-of-david"
+name = { en = "Eliphelet", it = "Elifelet" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "elishama-son-of-david"
+name = { en = "Elishama", it = "Elisama" }
+sex = "male"
+parents = ["david"]
+refs = ["2 Sam 5:13-16"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Born to David in Jerusalem", it = "Nato a Davide a Gerusalemme" }
+confidence = "low"
+sources = ["2 Sam 5:13-16"]
+notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 Sam 5:13-14), so between 1070 BCE (start of the Jerusalem reign, entry david) and 1037 BCE (end of his reign). The verses give no year."
+
+[[people]]
+id = "ahio-son-of-abinadab"
+name = { en = "Ahio (son of Abinadab)", it = "Ahio (figlio di Abinadab)" }
+sex = "male"
+refs = ["2 Sam 6:3-4", "1 Chr 13:7-10"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 6:3-4", { cite = "it-1 “Ahio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000162" }]
+notes = "Walked ahead of the Ark when it was moved from his father Abinadab’s house on the hill (2 Sam 6:3-4). Insight places the house at Kiriath-jearim and names Uzzah as his brother. No date."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Leads the new wagon carrying the Ark", it = "Guida il carro nuovo con l’Arca" }
+confidence = "low"
+sources = ["2 Sam 6:3-4"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). The Ark was taken toward the City of David (2 Sam 6:10), after David held Jerusalem. No source gives the year."
+
+[[people]]
+id = "uzzah-son-of-abinadab"
+name = { en = "Uzzah (son of Abinadab)", it = "Uzza (figlio di Abinadab)" }
+sex = "male"
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 6:6-8"], notes = "Window: he died at the move of the Ark toward the City of David (2 Sam 6:6-10), in David’s reign at Jerusalem, 1070-1037 BCE. No source gives the year." }
+refs = ["2 Sam 6:3-8", "1 Chr 13:7-11"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 6:3-8", { cite = "it-2 “Uzzah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004531" }]
+notes = "Led the new wagon with Ahio; struck down when he grabbed the Ark at the threshing floor of Nacon (2 Sam 6:6-7). Insight calls him a Levite by inference. No date."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Struck down at the threshing floor of Nacon", it = "Abbattuto all’aia di Nacon" }
+confidence = "low"
+sources = ["2 Sam 6:6-8"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). No source gives the year."
+
+[[people]]
+id = "obed-edom"
+name = { en = "Obed-edom the Gittite", it = "Obed-Edom il gattita" }
+sex = "male"
+refs = ["2 Sam 6:10-12", "1 Chr 13:13-14"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 6:10-11", { cite = "it-2 “Obed-edom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003291" }]
+notes = "The Ark stayed three months in his house (2 Sam 6:11). Insight lists several men of this name and says it cannot decide whether No. 1 is the same as Nos. 2 or 3; this entry is only the man of 2 Sam 6."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Keeps the Ark in his house for three months", it = "Tiene l’Arca in casa per tre mesi" }
+confidence = "low"
+sources = ["2 Sam 6:10-11"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Three months is stated (2 Sam 6:11); the year is not."

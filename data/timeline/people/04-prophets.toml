@@ -366,6 +366,7 @@ notes = "Derived: the book was found in the 18th year of Josiah (2 Ki 22:3), 642
 id = "hilkiah-high-priest"
 name = { en = "Hilkiah (high priest)", it = "Ilchia (sommo sacerdote)" }
 sex = "male"
+parents = ["shallum-son-of-zadok"]
 roles = ["priest"]
 region = "judah"
 refs = ["2 Ki 22:4-14"]

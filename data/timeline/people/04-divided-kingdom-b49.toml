@@ -253,6 +253,15 @@ confidence = "high"
 sources = ["1 Chr 6:12"]
 notes = "1 Chr 6:12: Zadok became father to Shallum; 6:13: Shallum became father to Hilkiah. Insight on Hilkiah names Shallum as the high priest Hilkiah's father."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["695 BCE", "650 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 6:12"]
+notes = "Estimated: 1 generation above hilkiah-high-priest (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "azariah-son-of-hilkiah"
 name = { en = "Azariah", it = "Azaria" }

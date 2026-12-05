@@ -1040,6 +1040,7 @@ export const en = {
    'timeline.map.pick.territory': 'Territory',
    'timeline.map.pick.region': 'Region',
    'timeline.map.status.exists': 'In {year}: exists',
+   'timeline.map.positionUncertain': 'The position is not certain.',
    'timeline.map.status.notYet': 'In {year}: not yet founded',
    'timeline.map.status.gone': 'In {year}: no longer inhabited',
    'timeline.map.status.active': 'In {year}: active',

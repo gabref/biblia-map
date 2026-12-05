@@ -6,7 +6,7 @@ import type { RouteParams } from '../../../routing/routes';
 import type { Journey, Leg, Person, Territory, TravelBy } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatWhen, formatYear, whenBounds } from '../../../timeline/format/dates';
+import { formatYear, whenBounds } from '../../../timeline/format/dates';
 import { entryName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeHref, verseRangeJwHref, verseRangeLabel } from '../../../timeline/format/verses';
@@ -16,7 +16,8 @@ import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
-import { covers, eventsNear, legStyle, placeState, whereIs, type sceneAt, type MapPick } from './mapData';
+import { countPeriodMoves, covers, eventsNear, isUncertain, legStyle, placeState, whereIs, type sceneAt, type MapPick } from './mapData';
+import { formatMapDate } from './mapDates';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 
 interface Context { year: number; store: TimelineStore; params: RouteParams }
@@ -46,7 +47,7 @@ export function ScenePanels({ year, store, scene, selected, onSelect, onPick, sh
          {!scene.length && <p>{t('timeline.map.hereEmpty')}</p>}
       </section>}
       <section className="map-panel"><h2>{t('timeline.map.events')}</h2>
-         {events.map(e => <div className="map-row" key={e.id}><strong>{txt(e.title, locale)}</strong> {formatWhen(e.when, locale)}
+         {events.map(e => <div className="map-row" key={e.id}><strong>{txt(e.title, locale)}</strong> {formatMapDate(e.when, locale)}
             <small>{e.regions.map(id => nameOf(id, store, locale)).join(', ')} {covers(e.when, year) && <b>{t('timeline.map.now')}</b>}</small>
             <ReviewMark review={e.review} /><UnverifiedLinksNote count={e.unverifiedLinks} /></div>)}
          {!events.length && <p>{t('timeline.map.noEvents')}</p>}
@@ -61,7 +62,7 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
    const place = entry.kind === 'place' ? entry.row : null, territory = entry.kind === 'territory' ? entry.row : null;
    const status = place ? placeState(place, year) : territory ? covers(territory.when, year) ? 'active' : 'inactive' : null;
    const color = 'color' in row ? paletteVar(row.color) : 'var(--ink-2)';
-   const uncertain = territory && ['low', 'unverified'].includes(territory.confidence);
+   const uncertain = (place || territory) && isUncertain(row.confidence);
    const region = place?.region ?? (entry.kind === 'region' ? entry.row.parent : null);
    const ended = place?.ended;
    const endEvent = useResolvedEntry(store, ended && 'event' in ended ? ended.event : null);
@@ -70,7 +71,8 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
       <h2><i className="map-swatch" style={{ color, background: status === 'gone' ? 'transparent' : `color-mix(in oklab, ${color} 35%, transparent)`, borderStyle: uncertain ? 'dashed' : 'solid' }} />
          {txt(row.name, locale)}</h2><ReviewMark review={row.review} /><UnverifiedLinksNote count={row.unverifiedLinks} />
       {status && <p className="map-status">{t(`timeline.map.status.${status}`, { year: formatYear(year, locale) })}</p>}
-      <dl>{'when' in row && <><dt>{t('timeline.entry.when')}</dt><dd>{formatWhen(row.when, locale)}</dd></>}
+      {place && uncertain && <p>{t('timeline.map.positionUncertain')}</p>}
+      <dl>{'when' in row && <><dt>{t('timeline.entry.when')}</dt><dd>{formatMapDate(row.when, locale)}</dd></>}
          {region && <><dt>{t('timeline.kind.region')}</dt><dd>{nameOf(region, store, locale)}</dd></>}
          {territory && <><dt>{t('timeline.kind.group')}</dt><dd>{nameOf(territory.group, store, locale)}</dd></>}
          {place?.today && <><dt>{t('timeline.entry.today')}</dt><dd>{[ txt(place.today.name, locale), place.today.state && t(`timeline.map.today.${place.today.state}`) ].filter(Boolean).join(' · ') || t('timeline.map.unknown')}</dd></>}
@@ -95,7 +97,7 @@ export function TerritoryPanel({ year, store, pick, onPick }: Context & { pick: 
          aria-current={row.id === pick?.id ? 'true' : undefined} onClick={() => onPick({ kind: 'territory', id: row.id })}>
          <i className="map-dot" style={{ background: paletteVar(row.color) }} /><strong>{txt(row.name, locale)}</strong>
          {row.divisions.length > 0 && <small>{t('timeline.map.crumb.count', { count: row.divisions.length })}</small>}
-         <small>{formatWhen(row.when, locale)}</small></button>)}
+         <small>{formatMapDate(row.when, locale)}</small></button>)}
       <button aria-expanded={all} onClick={() => setAll(!all)}>{all ? '▾ ' : '▸ '}{t(all ? 'timeline.map.powersYear' : 'timeline.map.powersAll', { count: territories.length })}</button>
    </section>;
 }
@@ -141,7 +143,7 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
       <div className="map-journey-head"><button aria-label={t('timeline.map.changeColor', { name })} aria-expanded={palette}
          onClick={() => setPalette(!palette)}><i className="map-dot" style={{ background: color }} /></button>
          <button className="map-row" aria-expanded={open} onClick={() => onJourney(open ? null : route)}><strong>{name}</strong>
-            <small>{formatWhen(route.when, locale)} · {distance(route.distanceKm)} · {days === null ? t('timeline.map.duration') + ' ' + t('timeline.map.unknown') : t('timeline.map.days', { count: days })}</small>
+            <small>{formatMapDate(route.when, locale)} · {distance(route.distanceKm)} · {days === null ? t('timeline.map.duration') + ' ' + t('timeline.map.unknown') : t('timeline.map.days', { count: days })}</small>
             <small>{Array.from(ways, ([ by, km ]) => t(`timeline.map.by.${by}`) + ' ' + distance(km)).join(' · ')}</small></button></div>
       {palette && <div className="map-chips">{journeyColors.map(c => <button key={c} aria-label={t(`timeline.map.color.${c}`)} aria-pressed={color === journeyColor(c)}
          onClick={() => { onColor(route.id, c); setPalette(false); }}><i className="map-dot" style={{ background: journeyColor(c) }} /></button>)}</div>}
@@ -160,22 +162,23 @@ export function RoutePanel(props: RouteProps): React.ReactElement {
    const t = useT(), locale = useLocale();
    const journeys = store.journeys().filter(j => j.people[0] === person.id);
    const at = whereIs(person, year, store.core());
-   const regions = person.periods.flatMap(period => period.regions.map(region => ({ region, period })));
-   const moves = regions.filter((stop, i) => i > 0 && stop.region !== regions[i - 1].region).length;
+   const journeyMoves = store.journeys().reduce((total, route) => total + route.legs.filter(leg => leg.people.includes(person.id)).length, 0);
+   const moves = journeyMoves || countPeriodMoves(person.periods, store.core().regions);
    return <section className="map-panel"><header><span className="eyebrow">{t('timeline.map.routeOf')}</span>
       <button onClick={onClose}>{t('timeline.entry.close')}</button></header><h2>{txt(person.name, locale)}</h2>
       <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
-      <p>{formatWhen({ from: person.born, to: person.died }, locale)} · {t('timeline.map.moves', { count: journeys.length ? journeys.reduce((n, j) => n + j.legs.length, 0) : moves })}</p>
+      <p>{formatMapDate({ from: person.born, to: person.died }, locale)} · {t('timeline.map.moves', { count: moves })}</p>
       <p className="map-status">{t('timeline.map.status.person', { year: formatYear(year, locale),
          status: at ? t(`timeline.periodRole.${at.period.role}`) + ' · ' + txt(at.location.name, locale) : t('timeline.map.status.unknown') })}</p>
       {journeys.length > 0 && <div className="tl-seg">{([ 'journeys', 'stops' ] as const).map(tab => <button key={tab} aria-pressed={stops === (tab === 'stops')}
          onClick={() => onStops(tab === 'stops')}>{t(`timeline.map.tab.${tab}`)}</button>)}</div>}
       {!stops && journeys.length ? <><button aria-pressed={all} onClick={onAll}>{t('timeline.map.allJourneys')}</button>
          {journeys.map(route => <JourneyRow key={route.id} route={route} {...props} />)}<p className="caption">{t('timeline.map.routeHint')}</p></>
-         : <ol>{regions.map(({ region, period }, i) => {
+         : <ol>{person.periods.map((period, i) => {
             const { lo } = whenBounds(period.when);
             return <li key={i}><button className="map-row" disabled={lo === null} onClick={() => { if (lo !== null) onYear(lo); }}>
-               {nameOf(region, store, locale)} · {formatWhen(period.when, locale)}<small>{t(`timeline.periodRole.${period.role}`)} {txt(period.label, locale)}</small></button></li>;
+               {period.regions.map(id => nameOf(id, store, locale)).join(', ') || t('timeline.map.status.unknown')} · {formatMapDate(period.when, locale)}
+               <small>{t(`timeline.periodRole.${period.role}`)} {txt(period.label, locale)}</small></button></li>;
          })}</ol>}
       <PassagesPanel store={store} params={params} id={person.id} isPerson />
       {store.researchIndex() && <ResearchCards store={store} params={params} id={person.id} />}

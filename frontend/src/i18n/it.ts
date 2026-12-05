@@ -1034,6 +1034,7 @@ export const it: Partial<Messages> = {
    'timeline.map.pick.territory': 'Territorio',
    'timeline.map.pick.region': 'Regione',
    'timeline.map.status.exists': 'Nel {year}: esiste',
+   'timeline.map.positionUncertain': 'La posizione non è certa.',
    'timeline.map.status.notYet': 'Nel {year}: non è ancora stata fondata',
    'timeline.map.status.gone': 'Nel {year}: non è più abitata',
    'timeline.map.status.active': 'Nel {year}: attivo',

@@ -32,7 +32,8 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
       const node = slider.current!;
       function wheel(event: WheelEvent) {
          event.preventDefault();
-         if (event.deltaY) change(step(year, 4 * Math.sign(event.deltaY)));
+         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+         if (delta) change(step(year, 4 * Math.sign(delta)));
       }
       node.addEventListener('wheel', wheel, { passive: false });
       return () => node.removeEventListener('wheel', wheel);

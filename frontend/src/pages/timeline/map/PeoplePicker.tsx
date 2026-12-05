@@ -3,10 +3,10 @@ import { Sheet } from '../../../components/ui/Sheet';
 import { useLocale, useT } from '../../../i18n';
 import type { Person } from '../../../timeline/contract';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatWhen } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { importanceRank } from './mapData';
+import { formatMapDate } from './mapDates';
 
 type Level = 0 | 1 | 2;
 export interface PeopleChoice { level: Level; hidden: ReadonlySet<string>; extra: ReadonlySet<string> }
@@ -80,7 +80,7 @@ export function PeoplePicker({ open, onClose, people, level, hidden, extra, onCh
             <div className="map-picker-grid">{group.map(p => <label key={p.id}>
                <input type="checkbox" checked={isVisible(p, choice)} onChange={e => change([p], e.target.checked)} />
                <i className="map-dot" style={{ background: paletteVar(p.color) }} /><span>{txt(p.name, locale)}</span>
-               <small>{formatWhen({ from: p.born, to: p.died }, locale)}</small></label>)}</div>
+               <small>{formatMapDate({ from: p.born, to: p.died }, locale)}</small></label>)}</div>
          </section>;
       })}
       {!found.length && <p>{t('timeline.map.picker.empty')}</p>}

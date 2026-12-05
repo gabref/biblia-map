@@ -1,16 +1,38 @@
-import type { Leg, Person, Place, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
+import type { Confidence, Leg, Period, Person, Place, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
 import { whenBounds } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { KXW, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapView } from './projection';
 
 export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
+export function isUncertain(confidence: Confidence): boolean {
+   return confidence === 'low' || confidence === 'unverified';
+}
+export function countPeriodMoves(periods: Period[], regions: Region[]): number {
+   const parents = new Map(regions.map(region => [region.id, region.parent]));
+   function containsRegion(outer: string[], inner: string[]) {
+      return inner.some(id => {
+         for (let region: string | null | undefined = id; region; region = parents.get(region)) {
+            if (outer.includes(region)) return true;
+         }
+         return false;
+      });
+   }
+   const stops = periods.map(period => ({ regions: period.regions, ...whenBounds(period.when) }))
+      .sort((a, b) => (a.lo ?? -Infinity) - (b.lo ?? -Infinity));
+   return stops.filter((stop, i) => {
+      const previous = stops[i - 1];
+      return previous && previous.hi !== null && stop.lo !== null && previous.hi < stop.lo
+         && previous.regions.length && stop.regions.length
+         && !containsRegion(previous.regions, stop.regions) && !containsRegion(stop.regions, previous.regions);
+   }).length;
+}
 export function covers(when: When | null, year: number, margin = 0): boolean {
    const { lo, hi } = whenBounds(when);
    return (lo === null || year >= lo - margin) && (hi === null || year <= hi + margin);
 }
 export function territoriesAt(territories: readonly Territory[], year: number, [ w, s, e, n ]: Bounds) {
    return territories.filter(({ when, bbox }) => covers(when, year) && bbox[0] <= e && bbox[1] <= n && bbox[2] >= w && bbox[3] >= s)
-      .map(territory => ({ territory, dashed: territory.confidence === 'low' || territory.confidence === 'unverified' }));
+      .map(territory => ({ territory, dashed: isUncertain(territory.confidence) }));
 }
 export type PlaceState = 'notYet' | 'exists' | 'gone';
 export function placeState(place: Place, year: number): PlaceState {

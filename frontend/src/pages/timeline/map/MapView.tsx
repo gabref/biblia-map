@@ -5,7 +5,7 @@ import type { Journey, Territory } from '../../../timeline/contract';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
-import { formatWhen, formatYear, whenBounds } from '../../../timeline/format/dates';
+import { formatDated, formatYear, isSpan, whenBounds } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
@@ -17,6 +17,7 @@ import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
 import { MapCanvas } from './MapCanvas';
 import { covers, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { formatAlternatives, formatMapDate } from './mapDates';
 import { journeyColor, journeyColors, JourneyRow, PickPanel, RoutePanel, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
 import { fitBounds, pxPerDegree, START_VIEW, type Bounds, type MapView as View } from './projection';
@@ -145,6 +146,18 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const journeyProps = { store, params, journey, leg, onLeg: setLeg, onJourney, colorOf, onColor };
    const routes = selected ? store.journeys().filter(j => j.people[0] === selected.id) : [];
    const yearLabel = formatYear(year, locale), world = pxPerDegree(view) < 6;
+   const sceneRows = scene.map(({ person, location, period: { when } }) => {
+      function endpoint(side: 'from' | 'to') {
+         if (!isSpan(when)) return formatDated(when, locale);
+         const date = when[side];
+         return formatDated(date && { ...date, chronology: date.chronology ?? when.chronology }, locale);
+      }
+      return { who: txt(person.name, locale), where: txt(location.name, locale),
+         from: endpoint('from'), to: endpoint('to'), alt: formatAlternatives(when, locale) };
+   });
+   const sceneColumns: { key: string; label: string }[] = ([ 'who', 'where', 'from', 'to' ] as const)
+      .map(key => ({ key, label: t(`timeline.map.${key}`) }));
+   if (sceneRows.some(row => row.alt)) sceneColumns.push({ key: 'alt', label: t('timeline.entry.altDating') });
    const sourceError = [ peopleFile, eventFile, personEntry, journeyEntry, resolvedPick ].find(s => s.status === 'error');
    const unknown = (sel && (personEntry.status === 'notShown' || (personEntry.status === 'found' && !selected)))
       || (journeyParam && (journeyEntry.status === 'notShown' || (journeyEntry.status === 'found' && (!linkedJourney || (selected && !journey)))))
@@ -162,16 +175,10 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
          {!enlarged && <>
             <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} />
             <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'} />
-            {!world && <ChartTable caption={t('timeline.map.onScene', { year: yearLabel })}
-               columns={([ 'who', 'where', 'from', 'to' ] as const).map(key => ({ key, label: t(`timeline.map.${key}`) }))}
-               rows={scene.map(({ person, location, period }) => {
-                  const { lo, hi } = whenBounds(period.when);
-                  return { who: txt(person.name, locale), where: txt(location.name, locale),
-                     from: lo === null ? t('timeline.map.unknown') : formatYear(lo, locale), to: hi === null ? t('timeline.map.unknown') : formatYear(hi, locale) };
-               })} />}
+            {!world && <ChartTable caption={t('timeline.map.onScene', { year: yearLabel })} columns={sceneColumns} rows={sceneRows} />}
             <ChartTable caption={t('timeline.map.powers') + ' · ' + yearLabel}
                columns={[ { key: 'name', label: t('timeline.kind.territory') }, { key: 'when', label: t('timeline.entry.when') } ]}
-               rows={store.territories().filter(row => covers(row.when, year)).map(row => ({ name: txt(row.name, locale), when: formatWhen(row.when, locale) }))} />
+               rows={store.territories().filter(row => covers(row.when, year)).map(row => ({ name: txt(row.name, locale), when: formatMapDate(row.when, locale) }))} />
          </>}
       </div>
       {!enlarged && <aside className="map-side" aria-label={t('timeline.map.layers')}>

@@ -12,7 +12,7 @@ import { formatYear } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useBaseMap } from './baseMap';
-import { inside, legStyle, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { inside, isUncertain, legStyle, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, KYW, MAP_H, MAP_W, mapProjection, pxPerDegree, START_VIEW, viewBounds, ZOOM_MIN, zoomAt, type MapView } from './projection';
 import './map.css';
 
@@ -67,12 +67,15 @@ function Geography({ features, projection, land, borders, props, inset = false }
          const labelX = [ x + 6, x - 6 - labelWidth ].find(left => left >= 0 && left + labelWidth <= halfWidth * 2
             && boxes.fits(left, labelY - 10, labelWidth, 13, 1));
          const picked = props.pick?.id === place.id;
+         const uncertain = isUncertain(place.confidence);
+         const ink = showAncient ? 'var(--ink)' : 'var(--accent)';
          return <g key={place.id} data-place={inset ? undefined : place.id} transform={`translate(${x} ${y})`}
             onClick={e => { e.stopPropagation(); props.onPick({ kind: 'place', id: place.id }); }}>
             {picked && <circle r={7} fill="var(--select-soft)" stroke="var(--select)" />}
             {state === 'gone' && showAncient ? <path d="M0 -4L4 0 0 4 -4 0Z" fill="none" stroke="var(--ink)" />
-               : <circle r={place.importance === 'major' ? 3.4 : 2.6} fill={showAncient ? 'var(--ink)' : 'var(--accent)'} />}
-            {labelX !== undefined && <text x={labelX - x} y={labelY - y} className="map-label" fill={showAncient ? 'var(--ink)' : 'var(--accent)'}>{name}
+               : <circle r={place.importance === 'major' ? 3.4 : 2.6} fill={uncertain ? 'none' : ink}
+                  stroke={uncertain ? ink : undefined} pointerEvents="all" />}
+            {labelX !== undefined && <text x={labelX - x} y={labelY - y} className="map-label" fill={ink}>{name}
                <tspan fill="var(--accent)">{extra}</tspan></text>}
          </g>;
       })}
@@ -100,7 +103,8 @@ function Routes({ journeys, projection, props }: { journeys: Journey[]; projecti
             const { lon, lat } = entry.row;
             if (lon === null || lat === null || !inside(lon, lat, bounds)) return null;
             const [ x, y ] = projection([ lon, lat ])!;
-            return <g key={i} transform={`translate(${x} ${y})`}><circle r={7} stroke={color} fill="var(--surface)" />
+            return <g key={i} transform={`translate(${x} ${y})`}><circle r={7} stroke={color} fill="var(--surface)"
+               strokeDasharray={isUncertain(entry.row.confidence) ? '3 2' : undefined} />
                <text y={3} textAnchor="middle" fill="var(--ink)" fontSize={9}>{i + 1}</text></g>;
          })}
       </g>;

@@ -602,3 +602,203 @@ confidence = "low"
 sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
 
+[[people]]
+id = "bedeiah"
+name = { en = "Bedeiah (house of Bani)", it = "Bedeia (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:35"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:35", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:35). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "benaiah-son-of-bani"
+name = { en = "Benaiah (house of Bani)", it = "Benaia (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:35"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:35", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:35). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29. Not the Benaiah of the houses of Pahath-moab (Ezra 10:30) or Nebo (Ezra 10:43)."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "cheluhi"
+name = { en = "Cheluhi (house of Bani)", it = "Chelui (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:35"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:35", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:35). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:35)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:35)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "eliashib-son-of-bani"
+name = { en = "Eliashib (house of Bani)", it = "Eliasib (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:36"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:36", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:36). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29. Not the Eliashib of the singers (Ezra 10:24) or the high priest of Neh 3:1."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "meremoth-son-of-bani"
+name = { en = "Meremoth (house of Bani)", it = "Meremot (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:36"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:36", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:36). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29. Not the priest Meremoth son of Uriah (Ezra 8:33)."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "vaniah"
+name = { en = "Vaniah (house of Bani)", it = "Vania (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:36"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:36", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:36). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:36)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:36)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "jaasu"
+name = { en = "Jaasu (house of Bani)", it = "Iaasu (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:37"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:37", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:37). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "mattaniah-son-of-bani"
+name = { en = "Mattaniah (house of Bani)", it = "Mattania (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:37"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:37", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:37). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29. Not the Mattaniah of the house of Pahath-moab (Ezra 10:30)."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "mattenai-son-of-bani"
+name = { en = "Mattenai (house of Bani)", it = "Mattenai (casa di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:37"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:37", "Ezra 10:44"]
+notes = "Named among the men of the house of Bani who had taken foreign wives (Ezra 10:37). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:34-37 is a second list of the house of Bani, after Ezra 10:29. Not the Mattenai of the house of Hashum (Ezra 10:33)."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:37)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:37)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+
+[[people]]
+id = "shimei-son-of-binnui"
+name = { en = "Shimei (house of Binnui)", it = "Simei (casa di Binnui)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:38"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:38", "Ezra 10:44"]
+notes = "Named among the men of the house of Binnui who had taken foreign wives (Ezra 10:38). A house name in the list is a clan, not a parent: no family link is written. The verse names him and nothing more. Ezra 10:38-42 is one list of the house of Binnui. Not the Shimei of the house of Hashum (Ezra 10:33)."
+
+[[people.periods]]
+region = "judah"
+when = "468-467 BCE"
+role = "lived"
+label = { en = "Named among the men who had taken foreign wives (Ezra 10:38)", it = "Nominato tra gli uomini che avevano sposato donne straniere (Esdra 10:38)" }
+confidence = "low"
+sources = ["Ezra 10:9", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry opened on the 1st day of the 10th month and ended by the 1st day of the 1st month (Ezra 10:16-17). Ezra reached Jerusalem on the 1st day of the 5th month of the 7th year (Ezra 7:8-9), stored as 468 BCE in entry ezra and event ezra-journey-to-jerusalem; the 9th month (Ezra 10:9) and the 10th month follow in that same 7th year, 468 BCE by the Nisan count, and the 1st month is the next year, 467 BCE. Same window as event ezra-ends-the-foreign-marriages (468-467 BCE). The verse gives no day for this man's own case."
+

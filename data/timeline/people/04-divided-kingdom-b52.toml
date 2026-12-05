@@ -279,3 +279,102 @@ importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 8:38", "1 Chr 9:43", "1 Chr 9:44"]
 notes = "1 Chr 8:37-38 and 9:43-44: the son of Eleasah, with six sons."
 
+[[people]]
+id = "azrikam-son-of-azel"
+name = { en = "Azrikam (son of Azel)", it = "Azricam" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "bocheru-son-of-azel"
+name = { en = "Bocheru (son of Azel)", it = "Bocheru" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "ishmael-son-of-azel"
+name = { en = "Ishmael (son of Azel)", it = "Ismaele" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "sheariah-son-of-azel"
+name = { en = "Sheariah (son of Azel)", it = "Searia" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "obadiah-son-of-azel"
+name = { en = "Obadiah (son of Azel)", it = "Abdia" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "hanan-son-of-azel"
+name = { en = "Hanan (son of Azel)", it = "Hanan" }
+sex = "male"
+parents = ["azel-son-of-eleasah"]
+refs = ["1 Chr 8:38", "1 Chr 9:44"]
+importance = "minor"
+sources = ["1 Chr 8:38", "1 Chr 9:44"]
+notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
+
+[[people]]
+id = "eshek"
+name = { en = "Eshek", it = "Esec" }
+sex = "male"
+refs = ["1 Chr 8:39"]
+importance = "minor"
+sources = ["1 Chr 8:39"]
+notes = "1 Chr 8:39: a brother of Azel; the verse gives no father for either."
+
+[[people]]
+id = "ulam-son-of-eshek"
+name = { en = "Ulam (son of Eshek)", it = "Ulam" }
+sex = "male"
+parents = ["eshek"]
+refs = ["1 Chr 8:39", "1 Chr 8:40"]
+importance = "minor"
+sources = ["1 Chr 8:39", "1 Chr 8:40"]
+notes = "1 Chr 8:39: the firstborn of Eshek. 1 Chr 8:40: his sons were mighty warriors and archers, with 150 sons and grandsons; they are not named."
+
+[[people]]
+id = "jeush-son-of-eshek"
+name = { en = "Jeush (son of Eshek)", it = "Ieus" }
+sex = "male"
+parents = ["eshek"]
+refs = ["1 Chr 8:39"]
+importance = "minor"
+sources = ["1 Chr 8:39"]
+notes = "1 Chr 8:39: the second son of Eshek."
+
+[[people]]
+id = "eliphelet-son-of-eshek"
+name = { en = "Eliphelet (son of Eshek)", it = "Elifelet" }
+sex = "male"
+parents = ["eshek"]
+refs = ["1 Chr 8:39"]
+importance = "minor"
+sources = ["1 Chr 8:39"]
+notes = "1 Chr 8:39: the third son of Eshek."
+

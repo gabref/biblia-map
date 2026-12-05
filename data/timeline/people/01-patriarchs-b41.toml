@@ -267,6 +267,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "jokshan"
 name = { en = "Jokshan", it = "Iocsan" }
@@ -276,6 +285,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "medan"
@@ -287,6 +305,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "midian-son-of-abraham"
 name = { en = "Midian", it = "Madian" }
@@ -296,6 +323,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ishbak"
@@ -307,6 +343,15 @@ refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "shuah"
 name = { en = "Shuah", it = "Suah" }
@@ -316,6 +361,15 @@ born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2
 refs = ["Gen 25:2"]
 importance = "minor"
 notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sheba-son-of-jokshan"
@@ -328,12 +382,12 @@ notes = "Gen 25:3: Jokshan became father to Sheba and Dedan."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:3"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "dedan-son-of-jokshan"
@@ -346,12 +400,12 @@ notes = "Gen 25:3: son of Jokshan. His sons Asshurim, Letushim and Leummim (Gen 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:3"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "ephah-son-of-midian"
@@ -364,12 +418,12 @@ notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:4"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "epher-son-of-midian"
@@ -382,12 +436,12 @@ notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:4"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "hanoch-son-of-midian"
@@ -400,12 +454,12 @@ notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:4"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "abida"
@@ -418,12 +472,12 @@ notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:4"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "eldaah"
@@ -436,12 +490,12 @@ notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1960 BCE", "1830 BCE"] }
+when = { between = ["1881 BCE", "1830 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 25:4"]
-notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
 
 [[people]]
 id = "nebaioth"
@@ -746,7 +800,7 @@ when = { between = ["1880 BCE", "1835 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18"]
+sources = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18", "Gen 36:25"]
 notes = "Estimated: spouse of esau (reference year 1858 BCE, from its born), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]

@@ -622,7 +622,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Matt 1:13"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eliakim-son-of-abiud"
@@ -641,7 +641,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Matt 1:13"]
-notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azor"
@@ -660,7 +660,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Matt 1:13", "Matt 1:14"]
-notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zadok-son-of-azor"
@@ -852,6 +852,15 @@ importance = "minor"
 sources = ["Matt 27:56", "Mark 15:40"]
 notes = "Matt 27:56 and Mark 15:40: “Mary the mother of James and Joses”. Mary is the entry mary-mother-of-james-and-joses. Mark 6:3 names a Joseph (entry joseph-brother-of-jesus) among the brothers of Jesus; whether Joses is the same man the verses do not say."
 
+[[people.periods]]
+region = "galilee"
+when = { between = ["30 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
+
 
 [[people]]
 id = "james-the-less"
@@ -863,6 +872,15 @@ refs = ["Mark 15:40"]
 importance = "minor"
 sources = ["Mark 15:40"]
 notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["30 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
 
 
 [[people]]
@@ -900,7 +918,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Mark 15:21"]
-notes = "Estimated: 1 generation below simon-of-cyrene (reference year 33 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below simon-of-cyrene (reference year 33 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "phanuel"
@@ -1057,7 +1075,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:26"]
-notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "semein"
@@ -1076,7 +1094,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:26"]
-notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "josech"
@@ -1095,7 +1113,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:26"]
-notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "joda"
@@ -1114,7 +1132,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:26"]
-notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "joanan"
@@ -1133,7 +1151,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:27"]
-notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "rhesa"
@@ -1152,7 +1170,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Luke 3:27"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "neri"

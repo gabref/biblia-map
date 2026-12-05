@@ -1268,6 +1268,24 @@ parents = ["mid"]
         self.assertEqual(len(mids), 1)
         self.assertEqual(mids[0]["when"], {"between": ["780 BCE", "760 BCE"]})
 
+    def test_only_accepts_person_ids(self):
+        out = self.fx.run("--write", "--only", "mid", "other")
+        self.assertIn("wrote 1 estimate(s)", out)
+        doc = tomllib.loads(self.fx.text("a.toml"))
+        self.assertEqual(len(self.estimates(doc, "mid")), 1)
+        self.assertEqual(self.estimates(doc, "low"), [])  # same file, not named
+        self.assertIn("Estimated:", self.fx.text("b.toml"))
+
+    def test_only_mixes_files_and_ids_and_rejects_unknown(self):
+        out = self.fx.run("--write", "--only", str(self.fx.root / "people" / "b.toml"), "low")
+        doc = tomllib.loads(self.fx.text("a.toml"))
+        self.assertEqual((len(self.estimates(doc, "mid")), len(self.estimates(doc, "low"))), (0, 1))
+        self.assertIn("Estimated:", self.fx.text("b.toml"))
+        before = self.fx.text("a.toml")
+        out = self.fx.run("--write", "--refresh", "--only", "nobody-at-all")
+        self.assertIn("--only: not a file or a person id: nobody-at-all", out)
+        self.assertEqual(self.fx.text("a.toml"), before)
+
     def test_dry_run_writes_nothing(self):
         before = self.fx.text("a.toml")
         out = self.fx.run("--pairs")
@@ -1277,6 +1295,287 @@ parents = ["mid"]
         self.assertIn("kings and after (parents after 1100 BCE): 5 pairs; 22-38 years", out)
         self.assertIn("collapsed windows (from = to): 0", out)
         self.assertIn("estimated: 4", out)
+
+
+class ParentsFirst(unittest.TestCase):
+    """v6 (a): a child's window never starts before any parent's window or reference."""
+
+    def setUp(self):
+        self.fx = None
+
+    def tearDown(self):
+        if self.fx:
+            self.fx.close()
+
+    def load(self, text: str) -> eg.Data:
+        self.fx = Fixture({"f.toml": text})
+        return self.fx.data()
+
+    def test_mother_dated_by_a_period_bounds_the_child(self):
+        # the father (precise) is the anchor: -999+20..-999+40 = 980-960 BCE; the mother's period
+        # starts after 970 BCE, so the son cannot be born before then
+        data = self.load("""
+            [[people]]
+            id = "father"
+            name = "Father"
+            born = "1000 BCE"
+            region = "judah"
+
+            [[people]]
+            id = "mother"
+            name = "Mother"
+
+            [[people.periods]]
+            region = "judah"
+            when = { from = "after 970 BCE", to = "before 900 BCE" }
+
+            [[people]]
+            id = "son"
+            name = "Son"
+            parents = ["father", "mother"]
+            """)
+        e = est_for(data, "son")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(e.above.anchor, "father")
+        self.assertEqual(window(e), ("970 BCE", "960 BCE"))
+        self.assertIn("not before 970 BCE: mother, a parent", e.notes)
+
+    def mid_estimated(self, note: str) -> eg.Data:
+        return self.load(FAMILY.replace('refs = ["1 Chr 2:10"]', 'refs = ["1 Chr 2:10"]\n\n'
+                                        '[[people.periods]]\nregion = "judah"\n'
+                                        'when = { between = ["950 BCE", "930 BCE"] }\nrole = "lived"\n'
+                                        f'confidence = "low"\nnotes = "Estimated: {note}"\n'))
+
+    def test_estimated_parent_window_floors_the_child(self):
+        # mid's written estimate is a birth window (counted from a born anchor)
+        data = self.mid_estimated("1 generation below top (reference year 1000 BCE, from its born), by hand.")
+        ests = {e.person.id: e for e in eg.estimate_all(data, GL, 6, False)}
+        self.assertEqual(ests["mid"].status, "skipped")
+        e = ests["low"]
+        # counted through mid: 960-920 BCE; mid's estimate starts in 950 BCE
+        self.assertEqual(window(e), ("950 BCE", "920 BCE"))
+        self.assertIn("not before 950 BCE: the estimated window of its parent mid starts then", e.notes)
+        self.assertTrue(e.notes.endswith("Not a date stated by any source."))
+
+    def test_estimated_first_period_window_of_a_parent_does_not_floor(self):
+        # PM ruling: only a parent's birth (stated or estimated) limits the child's start
+        data = self.mid_estimated("1 generation above x (reference year 900 BCE, from its first period), by hand.")
+        e = {e.person.id: e for e in eg.estimate_all(data, GL, 6, False)}["low"]
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))
+        self.assertNotIn("its parent mid", e.notes)
+
+    def test_parent_scene_with_a_closed_start_does_not_limit(self):
+        # a scene shows the parent alive, not that the children came after it (Korah, Ex 6:24)
+        data = self.load("""
+            [[people]]
+            id = "father"
+            name = "Father"
+            born = "1000 BCE"
+            region = "judah"
+
+            [[people]]
+            id = "mother"
+            name = "Mother"
+
+            [[people.periods]]
+            region = "judah"
+            when = "970 BCE - 940 BCE"
+
+            [[people]]
+            id = "son"
+            name = "Son"
+            parents = ["father", "mother"]
+            """)
+        e = est_for(data, "son")
+        self.assertEqual(window(e), ("980 BCE", "960 BCE"))
+        self.assertNotIn("mother", e.notes)
+
+
+KETURAH = """
+[[people]]
+id = "abraham"
+name = "Abraham"
+born = "2018 BCE"
+region = "canaan"
+
+[[people]]
+id = "keturah"
+name = "Keturah"
+spouses = ["abraham"]
+
+[[people.periods]]
+region = "canaan"
+when = { from = "after 1881 BCE", to = "before 1843 BCE" }
+
+[[people]]
+id = "zimran"
+name = "Zimran"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", sources = ["Gen 25:1-2"] }
+
+[[people]]
+id = "judah"
+name = "Judah"
+born = { between = ["1774 BCE", "1767 BCE"] }
+region = "canaan"
+
+[[people]]
+id = "perez"
+name = "Perez"
+born = "before 1728 BCE"
+parents = ["judah"]
+
+[[people]]
+id = "hamul"
+name = "Hamul"
+born = "before 1728 BCE"
+parents = ["perez"]
+region = "egypt"
+
+[[people]]
+id = "hamuls-son"
+name = "Son of Hamul"
+parents = ["hamul"]
+region = "egypt"
+"""
+
+
+class StatedBounds(unittest.TestCase):
+    """v6 (b), (e): a stated birth bound wins over the measured generation length."""
+
+    def setUp(self):
+        self.fx = Fixture({"f.toml": KETURAH})
+        self.data = self.fx.data()
+        self.gl = eras_gl()  # Flood to the judges: 30-92 years
+
+    def tearDown(self):
+        self.fx.close()
+
+    def est(self, pid):
+        return eg.estimate_one(self.data, self.gl, self.data.people[pid], 6, False)
+
+    def test_keturahs_son_between_his_mother_and_his_fathers_death(self):
+        # counted from Abraham: 1988-1926 BCE, before Keturah's period (after 1881 BCE): the count
+        # cannot fit, so the window runs between the stated dates
+        e = self.est("zimran")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("1881 BCE", "1843 BCE"))
+        self.assertTrue(e.fallback)
+        self.assertIn("with no generation length counted", e.notes)
+        self.assertIn("not before 1881 BCE: keturah, a parent", e.notes)
+        self.assertIn("not after 1843 BCE: its own stated birth (before 1843 BCE)", e.notes)
+
+    def test_gen46_grandson_inside_his_stated_bound(self):
+        # Judah 1771 BCE + 2 x 30 = 1711 BCE at the earliest, but Hamul was born before 1728 BCE
+        e = self.est("hamul")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("1774 BCE", "1728 BCE"))
+        self.assertTrue(e.fallback)
+        self.assertEqual(e.region, "egypt")
+
+    def test_parent_whose_child_has_a_stated_bound(self):
+        e = self.est("perez")  # the count (1740-1728 BCE) leaves no shortest generation before Hamul's 1728 BCE
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("1774 BCE", "1728 BCE"))
+        self.assertTrue(e.fallback)
+
+    def test_count_goes_on_from_the_stated_bound(self):
+        # at Hamul the count misses "before 1728 BCE": Hamul is taken as 1774-1728 BCE, then +30..+92
+        e = self.est("hamuls-son")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(window(e), ("1745 BCE", "1635 BCE"))
+        self.assertIn("at hamul: the count", e.notes)
+        self.assertTrue(e.fallback)
+
+    def test_fallback_listed_in_the_dry_run(self):
+        fx = Fixture({"f.toml": MEASURE + KETURAH})  # measured pairs, so the report has lengths to use
+        try:
+            out = fx.run()
+        finally:
+            fx.close()
+        self.assertIn("Stated dates used instead of the count", out)
+        self.assertIn("  zimran:", out)
+        self.assertIn("from stated dates: ", out)
+
+    def test_before_bound_moves_a_first_period_window_back(self):
+        fx = Fixture({"f.toml": """
+            [[people]]
+            id = "mary"
+            name = "Mary"
+
+            [[people.periods]]
+            region = "galilee"
+            when = "c. 20 CE"
+
+            [[people]]
+            id = "joses"
+            name = "Joses"
+            parents = ["mary"]
+            born = { year = "before 33 CE", sources = ["Mark 15:40"] }
+            """})
+        try:
+            data = fx.data()
+            e = est_for(data, "joses")
+            # counted 40-60 CE (first period to first period), but he was alive in 33 CE
+            self.assertEqual(e.status, "estimated")
+            self.assertEqual(window(e), ("30 CE", "60 CE"))
+            self.assertIn("starts no later than 33 CE: its own stated birth (before 33 CE)", e.notes)
+        finally:
+            fx.close()
+
+
+class ExiledRegion(unittest.TestCase):
+    """v6 (c): a region is not copied from an exile or a prison."""
+
+    TEXT = """
+        [[people]]
+        id = "grandpa"
+        name = "Grandpa"
+        region = "israel"
+
+        [[people]]
+        id = "deported"
+        name = "Deported"
+        parents = ["grandpa"]
+
+        [[people.periods]]
+        region = "assyria"
+        when = "c. 740 BCE"
+        role = "exiled"
+
+        [[people]]
+        id = "jailed"
+        name = "Jailed"
+        periods = [{ region = "babylon", when = "c. 600 BCE", role = "imprisoned" }]
+
+        [[people]]
+        id = "son"
+        name = "Son"
+        parents = ["deported"]
+
+        [[people]]
+        id = "jailers-son"
+        name = "Jailer's son"
+        parents = ["jailed"]
+        """
+
+    def setUp(self):
+        self.fx = Fixture({"f.toml": self.TEXT})
+        self.data = self.fx.data()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_next_relative_gives_the_region(self):
+        e = est_for(self.data, "son")
+        self.assertEqual(e.status, "estimated")
+        self.assertEqual(e.region, "israel")
+        self.assertEqual(e.region_from, ("grandpa", 2))
+
+    def test_no_other_region_writes_no_region(self):
+        e = est_for(self.data, "jailers-son")
+        self.assertIsNone(e.region)
+        self.assertEqual(e.target, "born")
 
 
 if __name__ == "__main__":

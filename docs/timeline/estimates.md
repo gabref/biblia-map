@@ -96,11 +96,41 @@ out, and every one ends with "Not a date stated by any source."
    a bound ("born after 2370 BCE", Gen 10:1 for the sons of Shem, Ham and Japheth) or a window
    (Ham, "2470–2370 BCE") narrows the count at that person. If the count misses a stated window
    entirely, the stated window is used instead, since a stated date outweighs a measured
-   average; if it misses a bound, the person is reported as a conflict. A bound also reaches
-   relatives who are not on the counted line: a person cannot be born earlier than an ancestor's
-   "born after" bound plus the shortest gap of each generation in between, nor later than a
-   descendant's "born before" bound minus the same. The person's own bound is applied last, and
-   the rounding to five years never moves the window outside it.
+   average. A bound also reaches relatives who are not on the counted line: a person cannot be
+   born earlier than an ancestor's "born after" bound plus the shortest gap of each generation in
+   between, nor later than a descendant's "born before" bound minus the same. The person's own
+   bound is applied last, and the rounding to five years never moves the window outside it.
+
+   **Parents first.** A child's window never starts before the birth of any parent or forefather
+   on its own line, nor before a period of theirs whose start is open ("after X"): such a period
+   is a relationship that begins then. Keturah's period as Abraham's wife starts after Sarah's
+   death (1881 BCE), so her sons are not placed before it, although Abraham, the precise anchor,
+   would allow earlier. A period with a known start (a scene, such as Korah's rebellion,
+   1512–1474 BCE) does not limit the children: it shows the parent alive, not that the children
+   came after it (Ex 6:24 already lists Korah's sons before the Exodus). Nor does a child's window
+   start before an estimated parent's window when that window starts with a birth (counted from
+   a birth, or taken from the stated dates): the parent's estimate of the same run, or the one
+   already written when the parent is skipped; a raised parent raises its children in turn. A
+   parent's window counted only from first periods does not limit the children.
+
+   **A stated "born before" wins.** A person with a stated "born before X" (Joses and James the
+   less, alive at the execution in 33 CE, Mark 15:40) whose window is counted from a first period
+   gets a window that starts no later than X; the note says so.
+
+   **When the measured generation cannot fit a stated date.** The measured range is the middle
+   80% of the data, not a hard limit. When a stated date leaves the count no room (Hamul, Perez's
+   son, entered Egypt in 1728 BCE, Gen 46:12, but Judah, born 1774–1767 BCE, plus two generations
+   of at least 30 years comes after it; Keturah's sons, before Abraham's death in 1843 BCE, after
+   her period began), the window is taken from the stated dates alone, with no generation length
+   counted: not before the latest reference of a parent or forefather, any kind (or the person's
+   own "born after"), not after the earliest reference of a child or descendant (or the person's own "born
+   before"). So Keturah's sons get 1881–1843 BCE and Hamul 1774–1728 BCE. The note starts "from
+   the stated dates alone" and the run lists these people under "Stated dates used instead of the
+   count", to be checked by hand. When the stated dates alone leave the window open on one side,
+   nothing is written and the person is a conflict. The same is done on the way: where the count
+   misses a relative's "born before" bound (Heber, Gen 46:17), that relative is taken between the
+   bound and the stated dates above it, and the count goes on from there (Heber's sons). Two
+   counts that disagree are never resolved this way: they stay a conflict.
    **Spouses.** A person reachable only through a marriage (Esau's wives Adah and Oholibamah)
    is counted from the spouse, as the same generation: the spouse's window widened by 20 years
    each way. The 20 years are a fixed allowance, not a measurement: only two couples in the data
@@ -120,7 +150,11 @@ out, and every one ends with "Not a date stated by any source."
    `notes`. The region is the person's own; else that of the dated relative counted from (its
    longest period, else its own region); else that of the nearest relative straight up or down,
    within six generations, that has one (Cush takes his son Nimrod's, whose kingdom Gen 10:10-11
-   places in Shinar and Assyria). A region is never made up. When there is still none (Cain's
+   places in Shinar and Assyria). A region is never made up, and never copied from a period whose
+   role is `exiled` or `imprisoned`, which says where a relative was taken, not where the family
+   lived (Beerah's deportation to Assyria, 1 Chr 5:6, is not a region for the line of the
+   Reubenite Joel, 1 Chr 5:4-5); the next
+   relative's is taken instead. When there is still none (Cain's
    line, Joktan's sons), a period cannot be written, because a period needs a region, so the
    window goes in the person's `born` instead, as `born = { between = [...] }` with the same
    `confidence = "low"`, `sources` and `Estimated:` notes. This is done only when the window
@@ -131,8 +165,9 @@ out, and every one ends with "Not a date stated by any source."
    counts such "collapsed" windows.
 
 A writer of a Bible book (Joel, Agur) is already placed through the writing, so he gets no
-estimate. An estimate (a period or a birth marked `Estimated:`) is never used to estimate someone
-else: only stated or derived dates are.
+estimate. An estimate (a period or a birth marked `Estimated:`) is never counted from: only
+stated or derived dates are. The only use of an estimate is the "parents first" limit above, by
+which a child's window does not start before its parent's.
 
 ## Running it
 
@@ -140,12 +175,15 @@ else: only stated or derived dates are.
 python3 scripts/timeline/estimate_genealogy.py                 # dry run: table and counts
 python3 scripts/timeline/estimate_genealogy.py --pairs         # also list the pairs measured
 python3 scripts/timeline/estimate_genealogy.py --write --only data/timeline/people/01-patriarchs.toml
+python3 scripts/timeline/estimate_genealogy.py --write --refresh --only hamul perez   # files or person ids
 python3 scripts/timeline/estimate_genealogy.py --write --refresh   # recompute existing estimates
 cargo run -q -p bibliamap-timeline --offline -- check --strict  # then validate
 ```
 
 Running it again does not add a second estimate: people who already have one are skipped unless
-`--refresh` is given, which replaces the old period in place. Like everything an agent writes, the
+`--refresh` is given, which replaces the old period in place. A person that can no longer be
+estimated (a conflict, no region) keeps its older estimate, and the run says so: check it by hand.
+Like everything an agent writes, the
 estimates stay `review = "pending"` until the owner checks them.
 
 ## Limits to keep in mind

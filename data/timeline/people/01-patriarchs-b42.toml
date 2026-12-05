@@ -542,6 +542,15 @@ importance = "minor"
 sources = ["Gen 46:12"]
 notes = "Gen 46:12: one of the sons of Perez (with Hezron)."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1774 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:12"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1774 BCE: judah-son-of-jacob, an ancestor, 2 generations up, is dated by its birth (1774 BCE–1767 BCE); not after 1728 BCE: its own stated birth (before 1728 BCE); the generation lengths measured in the data cannot fit them when counting from judah-son-of-jacob (2 generations up) (not after 1728 BCE: its own stated birth (before 1728 BCE); this leaves no room for the window counted from relatives (1710 BCE–1636 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "tola-son-of-issachar"
 name = { en = "Tola", it = "Tola" }
@@ -859,6 +868,15 @@ refs = ["Gen 46:17"]
 importance = "minor"
 sources = ["Gen 46:17"]
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1774 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1774 BCE: asher, a parent, is dated by its birth (1774 BCE–1767 BCE); not after 1728 BCE: its own stated birth (before 1728 BCE); the generation lengths measured in the data cannot fit them when counting from asher (1 generation up) (not after 1758 BCE: heber-son-of-beriah, 1 generation down, has a stated birth (before 1728 BCE); this leaves no room for the window counted from relatives (1740 BCE–1678 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "serah"
 name = { en = "Serah", it = "Sera" }
@@ -890,6 +908,15 @@ importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1774 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1774 BCE: asher, an ancestor, 2 generations up, is dated by its birth (1774 BCE–1767 BCE); not after 1728 BCE: its own stated birth (before 1728 BCE); the generation lengths measured in the data cannot fit them when counting from asher (2 generations up) (not after 1728 BCE: its own stated birth (before 1728 BCE); this leaves no room for the window counted from relatives (1710 BCE–1636 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "malchiel"
 name = { en = "Malchiel", it = "Malchiel" }
@@ -900,6 +927,15 @@ refs = ["Gen 46:17"]
 importance = "minor"
 sources = ["Gen 46:17"]
 notes = "Gen 46:17: son of Beriah, grandson of Asher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1774 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1774 BCE: asher, an ancestor, 2 generations up, is dated by its birth (1774 BCE–1767 BCE); not after 1728 BCE: its own stated birth (before 1728 BCE); the generation lengths measured in the data cannot fit them when counting from asher (2 generations up) (not after 1728 BCE: its own stated birth (before 1728 BCE); this leaves no room for the window counted from relatives (1710 BCE–1636 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bela-son-of-benjamin"

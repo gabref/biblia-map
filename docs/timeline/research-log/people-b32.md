@@ -22,7 +22,7 @@ Basis for all: the verses (NWT text on disk, English and Italian). No Insight ar
 | rehum-priest-returned-zerubbabel | 537 BCE | Neh 12:1, 3 | low |
 | maadiah | 537 BCE | Neh 12:1, 5 | low |
 | amok | 537 BCE | Neh 12:1, 7 | low |
-| hilkiah-returned-priest-head | 537 BCE | Neh 12:1, 7 | low |
+| hilkiah-priest-returned-zerubbabel | 537 BCE | Neh 12:1, 7 | low |
 | sallu-priest-returned-zerubbabel | 537 BCE | Neh 12:1, 7 | low |
 | unni-levite-returned-zerubbabel | 537 BCE | Neh 12:1, 9 | low |
 | joiakim (parent: jeshua-son-of-jozadak, Neh 12:10, 26) | 537-455 BCE | Neh 12:10, 12, 26; Neh 3:1 | low |
@@ -93,7 +93,7 @@ Not identified: darius-darius-persian (12:22 "Darius the Persian"; the verse doe
 
 ## Possible overlap with other batches (not merged, not asserted)
 
-- Neh 12:1-7 houses recur in the covenant signers of Neh 10:2-8 (batch 30: Jeremiah, Amariah, Meshullam, Shemaiah, Malluch, Hattush, Meremoth, Ginnethon...) and in 12:12-21; the lists are 80 years apart, so I read them as different men, but nothing says so.
+- Neh 12:1-7 houses recur in the covenant signers of Neh 10:2-8 (batch 30: Jeremiah, Amariah, Meshullam, Shemaiah, Malluch, Hattush, Meremoth, Ginnethon...) and in 12:12-21; I read them as different men, but nothing says so.
 - Neh 3 (batch 29, merged): Meshullam son of Berechiah / son of Besodeiah (3:4, 6) vs `meshullam-wall-dedication`, `meshullam-gatekeeper`; Azariah son of Maaseiah (3:23) vs `azariah-wall-dedication`; Hashabiah ruler of half Keilah (3:17) vs `hashabiah-levite-chief`; Hananiah the perfumer (3:8) and Hananiah son of Shelemiah; Hanani brother of Nehemiah (`hanani-brother-of-nehemiah`) vs `hanani-musician-wall-dedication`. None assumed identical.
 - Batch 31 (Neh 11): bakbukiah (12:9, 12:25), joiarib-priest (Joiarib is a house in 12:6, 19), `zechariah-ancestor-*`. Not touched.
 - `unni-levite-musician` (1 Chr, David's time) is another Unni.
@@ -108,3 +108,11 @@ Not identified: darius-darius-persian (12:22 "Darius the Persian"; the verse doe
 
 - The 537-455 window of Joiakim and his houses is wide (82 years) and `low`: no verse or entry fixes his days more closely. The dedication window 455-443 assumes the first stay (order of the text).
 - Italian names from the verse text (inner stress accents dropped).
+
+## Review 2026-12-05
+
+- Important 2: Joiakim's days no longer start at 537 BCE. Neh 12:7 and 12:12 name separate days (Jeshua's, Joiakim's) and Jeshua is still high priest in 520 BCE (Hag 1:1), so `joiakim` and the 20 house heads (Neh 12:12-21) are `between 520 BCE and 455 BCE`, and the Levites of 12:24-25 `between 520 BCE and 443 BCE`, with the derivation in each note and `Hag 1:1` among the sources. The group of 12:1-9 stays at 537 BCE.
+- Important 3: link done in b29 (`eliashib-high-priest` has `parents = ["joiakim"]`); the `joiakim` note updated.
+- Important 6: the priests of Neh 12:1-7 and Levites of 12:8-9 left out above, and the Neh 12:24-25 and 12:31-42 men, are added in b33 (`537 BCE` for the first group, `520-443 BCE` for 12:24-25, 455-443 BCE for the dedication). Ezra of 12:1 is a house name (12:13 "for Ezra, Meshullam"): entered as `ezra-priest-returned-zerubbabel`, not linked to `ezra`. The Kadmiel of 12:8 is not linked to the Kadmiel of Ezra 2:40 (identity not stated).
+- Minor 2: renamed `hilkiah-returned-priest-head` -> `hilkiah-priest-returned-zerubbabel`; name "Hilkiah (priest who went up with Zerubbabel)" (it "Ilchia (sacerdote salito con Zorobabele)"); the head note stays in notes, with Sallu, Amok and Jedaiah.
+- Minor 5: the "80 years apart" claim deleted from the possible-overlap paragraph.

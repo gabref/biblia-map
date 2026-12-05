@@ -21,7 +21,7 @@ All entries: `importance = "minor"`, entry confidence `high` (the verse names th
 | jehohanan-son-of-eliashib | "468 BCE" | Ezra 10:6; 10:9 or 10:16-17; 7:8-9 | low |
 | jonathan-son-of-asahel | "468 BCE" | Ezra 10:15; 10:9 or 10:16-17; 7:8-9 | low |
 | jahzeiah | "468 BCE" | Ezra 10:15; 10:9 or 10:16-17; 7:8-9 | low |
-| meshullam-levite-supported-plan | "468 BCE" | Ezra 10:15; 10:9 or 10:16-17; 7:8-9 | low |
+| meshullam-levite-of-ezra-10 | "468 BCE" | Ezra 10:15; 10:9 or 10:16-17; 7:8-9 | low |
 | shabbethai | "468 BCE" | Ezra 10:15; 10:9 or 10:16-17; 7:8-9 | low |
 | eliezer-son-of-jeshua | { between = ["468 BCE", "467 BCE"] } | Ezra 10:18; 10:9 or 10:16-17; 7:8-9 | low |
 | maaseiah-son-of-jeshua | { between = ["468 BCE", "467 BCE"] } | Ezra 10:18; 10:9 or 10:16-17; 7:8-9 | low |
@@ -30,13 +30,13 @@ All entries: `importance = "minor"`, entry confidence `high` (the verse names th
 | hanani-son-of-immer | { between = ["468 BCE", "467 BCE"] } | Ezra 10:20; 10:9 or 10:16-17; 7:8-9 | low |
 | maaseiah-son-of-harim | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
 | elijah-son-of-harim | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
-| shemaiah-priest-son-of-harim | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
+| shemaiah-son-of-harim-10-21 | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
 | jehiel-son-of-harim | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
 | uzziah-son-of-harim | { between = ["468 BCE", "467 BCE"] } | Ezra 10:21; 10:9 or 10:16-17; 7:8-9 | low |
 | elioenai-son-of-pashhur | { between = ["468 BCE", "467 BCE"] } | Ezra 10:22; 10:9 or 10:16-17; 7:8-9 | low |
 | maaseiah-son-of-pashhur | { between = ["468 BCE", "467 BCE"] } | Ezra 10:22; 10:9 or 10:16-17; 7:8-9 | low |
 | nethanel-son-of-pashhur | { between = ["468 BCE", "467 BCE"] } | Ezra 10:22; 10:9 or 10:16-17; 7:8-9 | low |
-| jozabad-priest-married-foreign | { between = ["468 BCE", "467 BCE"] } | Ezra 10:22; 10:9 or 10:16-17; 7:8-9 | low |
+| jozabad-son-of-pashhur | { between = ["468 BCE", "467 BCE"] } | Ezra 10:22; 10:9 or 10:16-17; 7:8-9 | low |
 | jozabad-levite-married-foreign | { between = ["468 BCE", "467 BCE"] } | Ezra 10:23; 10:9 or 10:16-17; 7:8-9 | low |
 | shimei-levite-married-foreign | { between = ["468 BCE", "467 BCE"] } | Ezra 10:23; 10:9 or 10:16-17; 7:8-9 | low |
 | kelita | { between = ["468 BCE", "467 BCE"] } | Ezra 10:23; 10:9 or 10:16-17; 7:8-9 | low |
@@ -84,7 +84,7 @@ No house name (Parosh, Elam, Zattu, Bebai, Bani, Harim, Pashhur, Immer) is among
 ## Disagreements and cautions
 
 - Two Malchijah among the sons of Parosh (Ezra 10:25) are two men by the text. Which checklist id is the first and which the second is not given by the verse; I set `malchijah-son-parosh-married` as the first of the name and `malchijah-another-son-parosh` as the second, and the name says so.
-- The id `meshullam-levite-supported-plan` says "plan", but Ezra 10:15 says the Levites Meshullam and Shabbethai supported those who objected (Jonathan, Jahzeiah). The entries follow the verse.
+- The id `meshullam-levite-of-ezra-10` says "plan", but Ezra 10:15 says the Levites Meshullam and Shabbethai supported those who objected (Jonathan, Jahzeiah). The entries follow the verse.
 - The Eliezer, Maaseiah, Gedaliah, Jarib of Ezra 10:18 are "of the sons of Jeshua the son of Jehozadak and his brothers". No `parents` link to `jeshua-son-of-jozadak` is written: Jeshua came up in 537, 69 years before, so "sons" is read as a line of descendants, which the verse does not settle.
 - Jehohanan son of Eliashib (Ezra 10:6) is dated only because Ezra went to his chamber; the verse does not say he was present or which Eliashib is his father.
 - Shecaniah son of Jehiel (Ezra 10:2) is "of the sons of Elam" and a Jehiel of the sons of Elam is in 10:26; the verse does not say they are the same man, no link written.
@@ -94,3 +94,11 @@ No house name (Parosh, Elam, Zattu, Bebai, Bani, Harim, Pashhur, Immer) is among
 - Verse 10:20 Zebadiah, 10:22 Ishmael and Eleasah, 10:23 Judah are in Ezra 10 but not in the ids of this batch; the triage did not list them.
 - The `ezra-ends-the-foreign-marriages` event could list these men in `people` once merged.
 - Clan entries (`parosh`, `elam-ancestor-returning-family`, `zattu`, `bebai`, `harim-ancestor-returning-family`, `pashhur-ancestor-priestly-family`) belong to Batch 25.
+
+## Review 2026-12-05
+
+- Important 2: Zebadiah (10:20), Ishmael and Eleasah (10:22) and Judah the Levite (10:23) added in b33, same window (468-467 BCE, `lived`, `low`).
+- The ten men of Ezra 10:20-22: note now says "listed after the sons of the priests of Ezra 10:18 and before the Levites of 10:23, so probably a priest (inferred; the verse does not repeat the word)".
+- `kelita`: aliases Kelaiah / Chelaia added.
+- Report ids corrected to the ids the file carries (`meshullam-levite-of-ezra-10`; ids renamed by the project manager in fb844ab and bb292ee).
+- Renamed: `jozabad-priest-married-foreign` -> `jozabad-son-of-pashhur`; `shemaiah-priest-son-of-harim` -> `shemaiah-son-of-harim-10-21` (the priesthood is an inference; b28 has another `shemaiah-son-of-harim`, Ezra 10:31).

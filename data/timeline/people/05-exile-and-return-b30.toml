@@ -480,6 +480,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "bani-leader-sealed-agreement"
 name = { en = "Bani (head of the people, Neh 10:14)", it = "Bani (capo del popolo, Neemia 10:14)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:14"]
 tags = ["covenant", "head-of-the-people"]
@@ -499,6 +500,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "bunni-leader-sealed-agreement"
 name = { en = "Bunni (head of the people, Neh 10:15)", it = "Bunni (capo del popolo, Neemia 10:15)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:15"]
 tags = ["covenant", "head-of-the-people"]
@@ -518,6 +520,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "adonijah-leader-sealed-agreement"
 name = { en = "Adonijah (head of the people, Neh 10:16)", it = "Adonia (capo del popolo, Neemia 10:16)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:16"]
 tags = ["covenant", "head-of-the-people"]
@@ -537,6 +540,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "azzur-leader-sealed-agreement"
 name = { en = "Azzur (head of the people, Neh 10:17)", it = "Azzur (capo del popolo, Neemia 10:17)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:17"]
 tags = ["covenant", "head-of-the-people"]
@@ -556,6 +560,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hezekiah-leader-sealed-agreement"
 name = { en = "Hezekiah (head of the people, Neh 10:17)", it = "Ezechia (capo del popolo, Neemia 10:17)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:17"]
 tags = ["covenant", "head-of-the-people"]
@@ -575,6 +580,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hodiah-leader-sealed-agreement"
 name = { en = "Hodiah (head of the people, Neh 10:18)", it = "Odia (capo del popolo, Neemia 10:18)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:18"]
 tags = ["covenant", "head-of-the-people"]
@@ -594,6 +600,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "nebai"
 name = { en = "Nebai (head of the people, Neh 10:19)", it = "Nebai (capo del popolo, Neemia 10:19)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
@@ -613,6 +620,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hezir-leader-sealed-agreement"
 name = { en = "Hezir (head of the people, Neh 10:20)", it = "Ezir (capo del popolo, Neemia 10:20)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
@@ -632,6 +640,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "magpiash"
 name = { en = "Magpiash (head of the people, Neh 10:20)", it = "Magpias (capo del popolo, Neemia 10:20)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
@@ -651,6 +660,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "meshullam-leader-sealed-agreement"
 name = { en = "Meshullam (head of the people, Neh 10:20)", it = "Mesullam (capo del popolo, Neemia 10:20)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:20"]
 tags = ["covenant", "head-of-the-people"]
@@ -670,6 +680,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "jaddua-leader-sealed-agreement"
 name = { en = "Jaddua (head of the people, Neh 10:21)", it = "Iaddua (capo del popolo, Neemia 10:21)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:21"]
 tags = ["covenant", "head-of-the-people"]
@@ -689,6 +700,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hanan-2"
 name = { en = "Hanan (head of the people, Neh 10:22)", it = "Hanan (capo del popolo, Neemia 10:22)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:22"]
 tags = ["covenant", "head-of-the-people"]
@@ -708,6 +720,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "pelatiah-leader-sealed-agreement"
 name = { en = "Pelatiah (head of the people, Neh 10:22)", it = "Pelatia (capo del popolo, Neemia 10:22)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:22"]
 tags = ["covenant", "head-of-the-people"]
@@ -727,6 +740,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hasshub-leader-sealed-agreement"
 name = { en = "Hasshub (head of the people, Neh 10:23)", it = "Assub (capo del popolo, Neemia 10:23)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:23"]
 tags = ["covenant", "head-of-the-people"]
@@ -746,6 +760,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hoshea-leader-sealed-agreement"
 name = { en = "Hoshea (head of the people, Neh 10:23)", it = "Osea (capo del popolo, Neemia 10:23)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:23"]
 tags = ["covenant", "head-of-the-people"]
@@ -765,6 +780,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "pilha"
 name = { en = "Pilha (head of the people, Neh 10:24)", it = "Pilha (capo del popolo, Neemia 10:24)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:24"]
 tags = ["covenant", "head-of-the-people"]
@@ -784,6 +800,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "shobek"
 name = { en = "Shobek (head of the people, Neh 10:24)", it = "Sobec (capo del popolo, Neemia 10:24)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:24"]
 tags = ["covenant", "head-of-the-people"]
@@ -803,6 +820,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hashabnah"
 name = { en = "Hashabnah (head of the people, Neh 10:25)", it = "Asabna (capo del popolo, Neemia 10:25)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
@@ -822,6 +840,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "maaseiah-leader-sealed-agreement"
 name = { en = "Maaseiah (head of the people, Neh 10:25)", it = "Maaseia (capo del popolo, Neemia 10:25)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
@@ -841,6 +860,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "rehum-leader-sealed-agreement"
 name = { en = "Rehum (head of the people, Neh 10:25)", it = "Reum (capo del popolo, Neemia 10:25)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:25"]
 tags = ["covenant", "head-of-the-people"]
@@ -860,6 +880,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "ahijah-leader-sealed-agreement"
 name = { en = "Ahijah (head of the people, Neh 10:26)", it = "Ahia (capo del popolo, Neemia 10:26)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
@@ -879,6 +900,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "anan"
 name = { en = "Anan (head of the people, Neh 10:26)", it = "Anan (capo del popolo, Neemia 10:26)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
@@ -898,6 +920,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "hanan-3"
 name = { en = "Hanan (head of the people, Neh 10:26)", it = "Hanan (capo del popolo, Neemia 10:26)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:26"]
 tags = ["covenant", "head-of-the-people"]
@@ -917,6 +940,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "baanah-leader-sealed-agreement"
 name = { en = "Baanah (head of the people, Neh 10:27)", it = "Baana (capo del popolo, Neemia 10:27)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:27"]
 tags = ["covenant", "head-of-the-people"]
@@ -936,6 +960,7 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month 
 [[people]]
 id = "malluch-leader-sealed-agreement"
 name = { en = "Malluch (head of the people, Neh 10:27)", it = "Malluc (capo del popolo, Neemia 10:27)" }
+sex = "male"
 importance = "minor"
 refs = ["Neh 10:27"]
 tags = ["covenant", "head-of-the-people"]

@@ -148,7 +148,7 @@ region = "judah"
 refs = ["Ezra 2:2"]
 importance = "minor"
 sources = ["Ezra 2:2"]
-notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Nehum in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (nehum). Not the official Rehum of Ezra 4 (rehum-chief-government-official): no verse ties them."
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Nehum in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (nehum). Not the official Rehum of Ezra 4 (rehum-chief-government-official): no verse ties them. Neh 12:3 also lists a priest Rehum among those who went up with Zerubbabel (rehum-priest-returned-zerubbabel); the verses do not say whether he is this man, so the two are kept separate."
 
 [[people.periods]]
 region = "judah"
@@ -281,7 +281,7 @@ region = "judah"
 refs = ["Ezra 2:40", "Ezra 3:9", "Neh 7:43"]
 importance = "minor"
 sources = ["Ezra 2:40", "Ezra 3:9"]
-notes = "A Levite whose name is paired with Jeshua in the house of Hodaviah (Ezra 2:40; Neh 7:43). In Ezra 3:9 he and his sons, with Jeshua and his sons and the sons of Henadad, supervised the work on the house of God. A Kadmiel is named among Levites in Neh 9:4-5 and Neh 12:8, in Nehemiah's day, about 80 years later; the verses do not say it is the same man, so those passages are not used."
+notes = "A Levite whose name is paired with Jeshua in the house of Hodaviah (Ezra 2:40; Neh 7:43). In Ezra 3:9 he and his sons, with Jeshua and his sons and the sons of Henadad, supervised the work on the house of God. A Kadmiel is also named among the Levites who went up with Zerubbabel in Neh 12:8 (537 BCE), and in Neh 9:4-5 (455 BCE) and as father of Jeshua in Neh 12:24, in Nehemiah's day, about 80 years later; the verses do not say these are one man, so those passages are not used (Neh 12:8 and 9:4-5 are separate entries, see kadmiel-levite-returned-zerubbabel and kadmiel-levite-prayed-fast)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -310,4 +310,4 @@ role = "served"
 label = { en = "Chief of the Fortress, put in charge of Jerusalem", it = "Capo della Fortezza, preposto a Gerusalemme" }
 confidence = "low"
 sources = ["Neh 7:1-2", "Neh 6:15"]
-notes = "Window: Neh 7:1-2 follows the finishing of the wall (Neh 6:15), event walls-rebuilt (455 BCE, 20th year of Artaxerxes per that entry); the end is not stated."
+notes = "Window: Neh 7:1-2 follows the finishing of the wall (Neh 6:15), event walls-rebuilt (455 BCE, 20th year of Artaxerxes per that entry); the end is not stated. If the event's alternative 445 BCE is used, the window moves with it."

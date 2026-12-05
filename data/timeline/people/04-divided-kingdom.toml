@@ -257,6 +257,7 @@ id = "jeremiah"
 name = { en = "Jeremiah", it = "Geremia" }
 region = "judah"
 sex = "male"
+parents = ["hilkiah-priest-of-anathoth"]
 roles = ["prophet"]
 refs = ["Jer 1:1-3", "Jer 43:5-7"]
 tags = ["prophet", "writer"]

@@ -261,6 +261,7 @@ notes = "it-2 Malachi, Book of (opened) states Zechariah 520-518 BCE and Haggai 
 id = "mordecai"
 name = { en = "Mordecai", it = "Mardocheo" }
 sex = "male"
+parents = ["jair-father-of-mordecai"]
 region = "persia"
 refs = ["Esth 2:5-7", "Esth 10:3"]
 tags = ["writer"]
@@ -281,6 +282,7 @@ id = "esther"
 name = { en = "Esther", it = "Ester" }
 aliases = ["Hadassah", "Adassa"]
 sex = "female"
+parents = ["abihail-father-of-esther"]
 region = "persia"
 refs = ["Esth 2-9"]
 tags = ["queen"]
@@ -329,6 +331,7 @@ notes = "Derived: the king's banquet was in the third year of his reign (Esth 1:
 id = "haman"
 name = { en = "Haman", it = "Aman" }
 sex = "male"
+parents = ["hammedatha"]
 region = "persia"
 refs = ["Esth 3:1-15", "Esth 7:1-10"]
 tags = ["opponent"]

@@ -379,6 +379,7 @@ notes = "Window: the contributions were laid in heaps from the third month to th
 id = "kore-son-of-imnah"
 name = { en = "Kore (son of Imnah)", it = "Core (figlio di Imna)" }
 sex = "male"
+parents = ["imnah-father-of-kore"]
 region = "judah"
 refs = ["2 Chr 31:14"]
 importance = "minor"
@@ -500,6 +501,7 @@ notes = "Window: the contributions were laid in heaps from the third month to th
 id = "joah-son-of-joahaz"
 name = { en = "Joah (son of Joahaz, the recorder)", it = "Ioa (figlio di Ioacaz, il cancelliere)" }
 sex = "male"
+parents = ["joahaz"]
 region = "judah"
 refs = ["2 Chr 34:8"]
 importance = "minor"

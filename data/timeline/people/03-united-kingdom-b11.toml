@@ -117,6 +117,7 @@ notes = "Window: Named as the 12th chief, for the 12th month, a Netophathite of 
 id = "eliezer-son-of-zichri"
 name = { en = "Eliezer (son of Zichri)", it = "Eliezer (figlio di Zicri)" }
 sex = "male"
+parents = ["zichri-father-of-eliezer"]
 refs = ["1 Chr 27:16"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -153,6 +154,7 @@ notes = "Window: Leader of the Simeonites (1 Chr 27:16). Not the son of David na
 id = "hashabiah-son-of-kemuel"
 name = { en = "Hashabiah (son of Kemuel)", it = "Asabia (figlio di Chemuel)" }
 sex = "male"
+parents = ["kemuel-father-of-hashabiah"]
 refs = ["1 Chr 27:17"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -171,6 +173,7 @@ notes = "Window: Leader of Levi (1 Chr 27:17); his father Kemuel is named only a
 id = "omri-son-of-michael"
 name = { en = "Omri (son of Michael)", it = "Omri (figlio di Michele)" }
 sex = "male"
+parents = ["michael-father-of-omri"]
 refs = ["1 Chr 27:18"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -189,6 +192,7 @@ notes = "Window: Leader of Issachar (1 Chr 27:18); not the later king Omri of Is
 id = "ishmaiah-son-of-obadiah"
 name = { en = "Ishmaiah (son of Obadiah)", it = "Ismaia (figlio di Abdia)" }
 sex = "male"
+parents = ["obadiah-father-of-ishmaiah"]
 refs = ["1 Chr 27:19"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -207,6 +211,7 @@ notes = "Window: Leader of Zebulun (1 Chr 27:19). 1 Chr 23:1 says David was old 
 id = "jerimoth-son-of-azriel"
 name = { en = "Jerimoth (son of Azriel)", it = "Ierimot (figlio di Azriel)" }
 sex = "male"
+parents = ["azriel-father-of-jerimoth"]
 refs = ["1 Chr 27:19"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -225,6 +230,7 @@ notes = "Window: Leader of Naphtali (1 Chr 27:19). 1 Chr 23:1 says David was old
 id = "hoshea-son-of-azaziah"
 name = { en = "Hoshea (son of Azaziah)", it = "Osea (figlio di Azazia)" }
 sex = "male"
+parents = ["azaziah-father-of-hoshea"]
 refs = ["1 Chr 27:20"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -243,6 +249,7 @@ notes = "Window: Leader of the Ephraimites (1 Chr 27:20); not the later king Hos
 id = "joel-son-of-pedaiah"
 name = { en = "Joel (son of Pedaiah)", it = "Gioele (figlio di Pedaia)" }
 sex = "male"
+parents = ["pedaiah-father-of-joel"]
 refs = ["1 Chr 27:20"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -261,6 +268,7 @@ notes = "Window: Leader of the half tribe of Manasseh (1 Chr 27:20). 1 Chr 23:1 
 id = "iddo-son-of-zechariah"
 name = { en = "Iddo (son of Zechariah)", it = "Iddo (figlio di Zaccaria)" }
 sex = "male"
+parents = ["zechariah-father-of-iddo"]
 refs = ["1 Chr 27:21"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -297,6 +305,7 @@ notes = "Window: Leader of Benjamin (1 Chr 27:21); the verse does not say this A
 id = "azarel-son-of-jeroham"
 name = { en = "Azarel (son of Jeroham)", it = "Azarel (figlio di Ieroam)" }
 sex = "male"
+parents = ["jeroham-father-of-azarel"]
 refs = ["1 Chr 27:22"]
 tags = ["tribal-leader"]
 importance = "minor"
@@ -315,6 +324,7 @@ notes = "Window: Leader of Dan (1 Chr 27:22). 1 Chr 23:1 says David was old and 
 id = "azmaveth-son-of-adiel"
 name = { en = "Azmaveth (son of Adiel)", it = "Azmavet (figlio di Adiel)" }
 sex = "male"
+parents = ["adiel-father-of-azmaveth"]
 refs = ["1 Chr 27:25"]
 tags = ["king-property"]
 importance = "minor"
@@ -333,6 +343,7 @@ notes = "Window: Over the treasuries of the king (1 Chr 27:25). The verses do no
 id = "jonathan-son-of-uzziah"
 name = { en = "Jonathan (son of Uzziah)", it = "Gionatan (figlio di Uzzia)" }
 sex = "male"
+parents = ["uzziah-father-of-jonathan"]
 refs = ["1 Chr 27:25"]
 tags = ["king-property"]
 importance = "minor"
@@ -351,6 +362,7 @@ notes = "Window: Over the storehouses in the fields, the cities, the villages an
 id = "ezri"
 name = { en = "Ezri (son of Chelub)", it = "Ezri (figlio di Chelub)" }
 sex = "male"
+parents = ["chelub-father-of-ezri"]
 refs = ["1 Chr 27:26"]
 tags = ["king-property"]
 importance = "minor"
@@ -441,6 +453,7 @@ notes = "Window: Over the oil supplies (1 Chr 27:28); the verse gives no father 
 id = "shaphat-son-of-adlai"
 name = { en = "Shaphat (son of Adlai)", it = "Safat (figlio di Adlai)" }
 sex = "male"
+parents = ["adlai"]
 refs = ["1 Chr 27:29"]
 tags = ["king-property"]
 importance = "minor"
@@ -531,6 +544,7 @@ notes = "Window: Over the flocks (1 Chr 27:31); 1 Chr 27:31 calls all of these t
 id = "jehiel-son-of-hachmoni"
 name = { en = "Jehiel (son of Hachmoni)", it = "Iehiel (figlio di Acmoni)" }
 sex = "male"
+parents = ["hachmoni"]
 refs = ["1 Chr 27:32"]
 tags = ["officer"]
 importance = "minor"
@@ -549,6 +563,7 @@ notes = "Window: Looked after the king’s sons (1 Chr 27:32); his father Hachmo
 id = "jehoiada-son-of-benaiah"
 name = { en = "Jehoiada (son of Benaiah)", it = "Ieoiada (figlio di Benaia)" }
 sex = "male"
+parents = ["benaiah-father-of-jehoiada"]
 refs = ["1 Chr 27:34"]
 tags = ["officer"]
 importance = "minor"

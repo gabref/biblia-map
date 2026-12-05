@@ -145,6 +145,7 @@ notes = "23rd year of Nebuchadnezzar (Jer 52:30). The article dates it 602 BCE (
 id = "zephaniah-second-priest"
 name = { en = "Zephaniah (second priest)", it = "Sofonia (secondo sacerdote)" }
 sex = "male"
+parents = ["maaseiah-father-of-zephaniah"]
 roles = ["priest"]
 region = "judah"
 refs = ["2 Ki 25:18-21", "Jer 52:24-27", "Jer 21:1", "Jer 29:25", "Jer 37:3"]

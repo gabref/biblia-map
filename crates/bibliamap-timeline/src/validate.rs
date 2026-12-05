@@ -1929,7 +1929,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
          );
       }
 
-      if let (Some(start), Some(birth)) = (when.earliest(), born.and_then(|born| born.earliest()))
+      if let (Some(start), Some(birth)) = (when.earliest(), born.and_then(|born| born.lo))
          && start < birth
       {
          checker.warn(
@@ -1942,7 +1942,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
          );
       }
 
-      if let (Some(end), Some(death)) = (when.latest(), died.and_then(|died| died.latest()))
+      if let (Some(end), Some(death)) = (when.latest(), died.and_then(|died| died.hi))
          && end > death
       {
          checker.warn(
@@ -3154,6 +3154,46 @@ born = {{ year = "650 BCE"{extra} }}
             r#", confidence = "high", sources = ["Jer 1:2"]"#
          )
          .is_empty()
+      );
+   }
+
+   #[test]
+   fn open_birth_and_death_bounds_do_not_clash_with_periods() {
+      let (_, warnings) = check(&[(
+         "people/more.toml",
+         FileKind::People,
+         r#"
+[[people]]
+id = "elder"
+name = { en = "Elder", it = "Anziano" }
+born = "before 778 BCE"
+died = "after 900 BCE"
+periods = [{ region = "judah", when = "830-785 BCE", role = "lived" }]
+
+[[people]]
+id = "early"
+name = { en = "Early", it = "Presto" }
+born = "778 BCE"
+died = "800 BCE"
+periods = [{ region = "judah", when = "830-785 BCE", role = "lived" }]
+"#,
+      )]);
+
+      assert!(!has(&warnings, "`elder` period starts"), "{warnings:?}");
+      assert!(!has(&warnings, "`elder` period ends"), "{warnings:?}");
+      assert!(
+         has(
+            &warnings,
+            "`early` period starts (830 BCE) before birth (778 BCE)"
+         ),
+         "{warnings:?}"
+      );
+      assert!(
+         has(
+            &warnings,
+            "`early` period ends (785 BCE) after death (800 BCE)"
+         ),
+         "{warnings:?}"
       );
    }
 

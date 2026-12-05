@@ -562,3 +562,184 @@ label = { en = "Levite explaining the Law to the people", it = "Levita che spieg
 confidence = "low"
 sources = ["Neh 8:7", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "jamin-levite-explained-law"
+name = { en = "Jamin (Levite)", it = "Iamin (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "jeshua-levite-explained-law"
+name = { en = "Jeshua (Levite, Neh 8:7)", it = "Iesua (levita, Ne 8:7)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. Not shown to be the high priest Jeshua son of Jozadak."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "jozabad-levite-explained-law"
+name = { en = "Jozabad (Levite)", it = "Iozabad (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "maaseiah-levite-explained-law"
+name = { en = "Maaseiah (Levite)", it = "Maasea (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. A Maaseiah also stood beside Ezra (Neh 8:4); the verses do not say they are one man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "pelaiah-levite-explained-law"
+name = { en = "Pelaiah (Levite)", it = "Pelaia (levita)" }
+importance = "minor"
+refs = ["Neh 8:7"]
+confidence = "high"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite explaining the Law to the people", it = "Levita che spiega la Legge al popolo" }
+confidence = "low"
+sources = ["Neh 8:7", "Neh 8:2"]
+notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
+
+[[people]]
+id = "bunni-levite-prayed-fast"
+name = { en = "Bunni (Levite)", it = "Bunni (levita)" }
+importance = "minor"
+refs = ["Neh 9:4"]
+confidence = "high"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "A Levite named among those who cried out to Jehovah or called the people to praise him at the fast (Neh 9:4-5). Bunni is also a name in Neh 10:15 and 11:15, not shown to be this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "chenani"
+name = { en = "Chenani (Levite)", it = "Chenani (levita)" }
+importance = "minor"
+refs = ["Neh 9:4"]
+confidence = "high"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "A Levite named among those who cried out to Jehovah or called the people to praise him at the fast (Neh 9:4-5)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "shebaniah-levite-prayed-fast"
+name = { en = "Shebaniah (Levite)", it = "Sebania (levita)" }
+importance = "minor"
+refs = ["Neh 9:4"]
+confidence = "high"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "A Levite named among those who cried out to Jehovah or called the people to praise him at the fast (Neh 9:4-5). Named in both Neh 9:4 and 9:5."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hashabneiah-levite-prayed-fast"
+name = { en = "Hashabneiah (Levite)", it = "Asabneia (levita)" }
+importance = "minor"
+refs = ["Neh 9:5"]
+confidence = "high"
+sources = ["Neh 9:5", "Neh 9:1"]
+notes = "A Levite named among those who cried out to Jehovah or called the people to praise him at the fast (Neh 9:4-5)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:5", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hanan-son-of-zaccur"
+name = { en = "Hanan (son of Zaccur)", it = "Hanan (figlio di Zaccur)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 13:13"]
+confidence = "high"
+sources = ["Neh 13:13"]
+notes = "Chosen as assistant to the three men over the storerooms (Neh 13:13). Zaccur and Mattaniah, named as his father and grandfather, are left out as names in a line. Not the Hanan of Neh 8:7."
+
+[[people.periods]]
+place = "jerusalem"
+when = "after 443 BCE"
+role = "served"
+label = { en = "Assistant over the storerooms", it = "Assistente per i depositi" }
+confidence = "low"
+sources = ["Neh 13:6-7", "Neh 13:13"]
+notes = "Window: Neh 13:6-7 puts Nehemiah’s return after the 32nd year of Artaxerxes (443 BCE in the existing events); the event nehemiah-second-stay is stored as after 443 BCE, and the appointments of Neh 13:13 are part of that stay. The verses give no year or limit. Place: the storerooms were of the temple (Neh 13:12), in Jerusalem."

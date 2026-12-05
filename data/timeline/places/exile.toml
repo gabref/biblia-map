@@ -11,19 +11,21 @@ confidence = "medium"
 id = "tel-abib"
 name = { en = "Tel-abib", it = "Tel-Abib" }
 region = "babylonia"
+lat = 32.13
+lon = 45.23
 refs = ["Ezek 3:15"]
-confidence = "high"
-sources = ["Ezek 3:15", "Ezek 1:1-3"]
-notes = "Settlement of the Jewish exiles by the river Chebar in the land of the Chaldeans, where Ezekiel stayed (Ezek 3:15). No coordinates: the site and the river Chebar are not placed on a map by any source opened for this batch."
+confidence = "low"
+sources = ["Ezek 3:15", "Ezek 1:1-3", { cite = "it-2 “Tel-abib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004346" }, { cite = "it-1 “Chebar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000927" }, { cite = "Wikipedia, coordinates of “Nippur”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Nippur" }]
+notes = "Approximate position: the settlement of the Jewish exiles by the river Chebar in the land of the Chaldeans, where Ezekiel stayed (Ezek 3:15; the identification by the verse is high, the position is not). it-2 “Tel-abib” says its exact location is unknown; it-1 “Chebar” says the river’s precise location is unknown too, and that most geographers link it with the Shatt en-Nil, the “Grand Canal” of cuneiform tablets from Nippur, which leaves the Euphrates above Babylon and passes Nippur (about 85 km from Babylon). The point is Wikipedia’s for Nippur (32.126, 45.233), a place on that canal, not Tel-abib itself; the real settlement could be anywhere along the canal."
 
 [[places]]
 id = "ecbatana"
 name = { en = "Ecbatana (Achmetha)", it = "Ecbatana" }
 aliases = ["Achmetha", "Ahmetha"]
-region = "persia"
+region = "media"
 lat = 34.81
 lon = 48.52
 refs = ["Ezra 6:2"]
 confidence = "medium"
 sources = ["Ezra 6:2", { cite = "Wikipedia, coordinates of “Ecbatana”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Ecbatana|Hamadan|Susa&redirects=1&format=json" }]
-notes = "Citadel in the province of Media where the scroll with Cyrus' memorandum was found (Ezra 6:2). Wikipedia: Ecbatana 34.8064, 48.5161, at modern Hamadan (provisional). Media has no region of its own; the Persian lane is used."
+notes = "Citadel in the province of Media where the scroll with Cyrus' memorandum was found (Ezra 6:2). Wikipedia: Ecbatana 34.8064, 48.5161, at modern Hamadan (provisional). Region moved from persia to media (it-2 “Medes, Media”: Ecbatana was the Median capital) in batch positions-01."

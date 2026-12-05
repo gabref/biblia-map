@@ -1305,6 +1305,8 @@ export const it: Partial<Messages> = {
    'timeline.spiral.legend.person': 'Personaggio: passa sopra per il nome, tocca per fissarlo',
    'timeline.spiral.takeaway': 'Spirale del tempo · {era} · capitolo in evidenza: {chapter}',
    'timeline.spiral.era': 'Era',
+   'timeline.spiral.reviewStatus': 'Stato della verifica',
+   'timeline.spiral.verified': 'Verifica completata',
    'timeline.spiral.span': '{count, plural, one {# anno} other {# anni}}',
    'timeline.spiral.refersTo': 'Si riferisce a',
    'timeline.spiral.prophecy': 'Profezia {n}',

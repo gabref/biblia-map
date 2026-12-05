@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react';
-import { useLocale, useT } from '../../../i18n';
-import type { Chapter } from '../../../timeline/contract';
+import { useLocale, useT, type TranslateFn } from '../../../i18n';
+import type { Chapter, EntryMeta } from '../../../timeline/contract';
 import { useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
+import { TimelineEmpty } from '../../../timeline/ui/TimelineEmpty';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { setViewParams, useViewParam } from '../../../timeline/urlState';
@@ -15,6 +16,11 @@ import { ChapterPanel, EraPanel, spiralDate, writtenDate } from './SpiralPanels'
 import { layoutSpiral, type SpiralEra } from './spiralGeometry';
 import './spiral.css';
 
+function reviewText({ review, unverifiedLinks }: EntryMeta, t: TranslateFn): string {
+   const status = t(review === 'pending' ? 'timeline.review.pending' : 'timeline.spiral.verified');
+   return unverifiedLinks > 0 ? status + ' · ' + t('timeline.unverifiedLinks', { count: unverifiedLinks }) : status;
+}
+
 function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & { store: TimelineStore }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const pin = useViewParam('pin'), eraId = useViewParam('era');
@@ -22,6 +28,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const [pinnedPerson, setPinnedPerson] = useState<string | null>(null);
    const [labels, setLabels] = useState<Set<Label>>(() => new Set(['books', 'events', 'eras', 'years']));
    const layout = useMemo(() => layoutSpiral(store), [store, store.version]);
+   const emptyChart = store.set === 'checked' && !layout.positions.size && !store.events().length && !store.people().length;
    const selected = eraId ? store.get(eraId) : null;
    const selectedEra = layout.eras.find(e => e.event === selected?.row);
    const era = selectedEra
@@ -36,7 +43,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
    const rows = useMemo(() => store.chapters().map(c => ({
       chapter: chapterName(c.id, store, locale), written: writtenDate(c, locale),
       era: txt(layout.eraByChapter.get(c.id)?.event.title, locale) || '—',
-   })), [store, layout, locale]);
+      review: reviewText(c, t),
+   })), [store, layout, locale, t]);
    function toggle(label: Label) {
       setLabels(previous => {
          const next = new Set(previous);
@@ -50,7 +58,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
       {((pin && (!pinned || pinned.kind !== 'chapter')) || (eraId && !selectedEra)) &&
          <p>{t('timeline.notShown')}</p>}
       <div className="spiral-overview">
-         <SpiralChart {...{ store, layout, labels, era, chapter, summary, pinnedPerson }} onHover={setHovered} onPerson={setPinnedPerson} />
+         {emptyChart ? <div className="spiral-well"><TimelineEmpty /></div> :
+            <SpiralChart {...{ store, layout, labels, era, chapter, summary, pinnedPerson }} onHover={setHovered} onPerson={setPinnedPerson} />}
          <aside className="spiral-side">
             <section className="spiral-panel"><h2>{t('timeline.spiral.labels')}</h2>
                <div className="tl-seg">{LABELS.map(label => <button key={label} type="button" aria-pressed={labels.has(label)}
@@ -64,7 +73,8 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
             <section className="spiral-panel"><h2>{t('timeline.spiral.eras')}</h2>
                <div className="spiral-eras">{layout.eras.map(e => <button type="button" key={e.event.id}
                   aria-pressed={e === era} onClick={() => setViewParams({ era: e.event.id })}>
-                  <span><strong>{txt(e.event.title, locale)}</strong><small>{spiralDate(e.event.when, locale)}</small></span>
+                  <span><strong>{txt(e.event.title, locale)}</strong><small>{spiralDate(e.event.when, locale)}</small>
+                     <small>{reviewText(e.event, t)}</small></span>
                   <span>{t('timeline.spiral.chapters', { count: e.chapters.length })}</span>
                </button>)}</div>
                {!layout.eras.length && <p>{t('timeline.spiral.noEra')}</p>}
@@ -74,6 +84,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
       <ChartTable caption={t('timeline.spiral.title')} columns={[
          { key: 'chapter', label: t('timeline.spiral.chapter') }, { key: 'written', label: t('timeline.entry.written') },
          { key: 'era', label: t('timeline.spiral.era') },
+         { key: 'review', label: t('timeline.spiral.reviewStatus') },
       ]} rows={rows} />
       <div className="spiral-panels">
          {era && <EraPanel {...{ era, layout, params }} />}
@@ -85,7 +96,7 @@ function SpiralContents({ store, params }: Pick<TimelineViewProps, 'params'> & {
 export function SpiralView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT(), state = useTimeline(FIRST_FILES.spiral);
    return <TimelineLayout view="spiral" title={t('timeline.view.spiral.title')} description={t('timeline.view.spiral.description')}>
-      <TimelineGate state={state} isEmpty={s => !s.chapters().some(c => c.written) && !s.events().length && !s.people().length}>
+      <TimelineGate state={state} isEmpty={s => !s.chapters().length && !s.events().length && !s.people().length}>
          {store => <SpiralContents key={store.set} store={store} params={params} />}
       </TimelineGate>
    </TimelineLayout>;

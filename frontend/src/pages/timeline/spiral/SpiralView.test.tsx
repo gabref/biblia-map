@@ -4,8 +4,12 @@ import { getTimelineStore } from '../../../timeline/data/store';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
+import { chapters as checkedChapters } from '../../../timeline/__fixtures__/checked/chapters';
 import { year } from '../../../timeline/__fixtures__/all/core';
+import { events } from '../../../timeline/__fixtures__/all/events';
+import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { SpiralView } from './SpiralView';
+import { spiralPoint } from './spiralGeometry';
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -73,6 +77,32 @@ it('keeps checked chapters in the table when their dates or eras are missing', a
    expect(within(screen.getByRole('table')).getByRole('row', { name: /Genesis 12/ })).toHaveTextContent(/date not verified/i);
 });
 
+it('keeps the pinned panel and table beside an empty chart when all checked chapters are undated', async () => {
+   renderView('?set=checked&pin=jeremiah-25', {
+      'checked/chapters.json': { chapters: checkedChapters.chapters.map(c => ({ ...c, written: null, writtenFrom: null })) },
+      'checked/people.json': { people: [] },
+   });
+   expect(await screen.findByText('Nothing verified here yet')).toBeVisible();
+   expect(screen.queryByRole('img')).toBeNull();
+   expect(screen.getByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   const table = within(screen.getByRole('table'));
+   for (const name of [/Jeremiah 25/, /Genesis 12/]) {
+      expect(table.getByRole('row', { name })).toHaveTextContent(/date not verified/i);
+   }
+});
+
+it('includes review status and removed links in the chapter rows and era buttons', async () => {
+   const exile = events.events.find(e => e.id === 'era-exile')!;
+   renderView('?set=checked', { 'checked/events.json': { events: [{ ...exile, review: 'checked', unverifiedLinks: 2 }] } });
+   const button = await screen.findByRole('button', { name: /^Exile/ });
+   expect.soft(button).toHaveAccessibleName(/verified.*2 links not yet verified/i);
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   const table = within(screen.getByRole('table'));
+   expect.soft(table.getByRole('row', { name: /Genesis 12/ })).toHaveTextContent(/to be verified/);
+   expect(table.getByRole('row', { name: /Jeremiah 25/ })).toHaveTextContent(/Verified.*1 link not yet verified/);
+});
+
 it('hits batched chapter marks in a scaled SVG and keeps a pinned chapter ahead of hover', async () => {
    renderView('?pin=matthew-24');
    const svg = await screen.findByRole('img');
@@ -111,7 +141,17 @@ it('batches a dense book into one path and chooses the era containing the most c
    expect(svg.querySelector('[tabindex]')).toBeNull();
 });
 
-it('shows cached prophecy titles and their dated and future fulfilments without loading another file', async () => {
+it('clears tagged fulfilment marks on chapter change without a prophecy cache', async () => {
+   const requests = renderView('?pin=jeremiah-25');
+   const svg = await screen.findByRole('img');
+   expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(1);
+   fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+   expect(screen.getByRole('heading', { name: 'Jeremiah 52' })).toBeVisible();
+   expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(0);
+   expect(requests).not.toContain('all/prophecies.json');
+});
+
+it('shows only the highlighted chapter’s cached fulfilments and clears them on chapter change', async () => {
    const { requests } = mockTimelineFetch();
    const store = getTimelineStore('all', await loadTimelineManifest());
    await store.load(['prophecies.json']);
@@ -120,8 +160,35 @@ it('shows cached prophecy titles and their dated and future fulfilments without 
    render(<SpiralView datasetId="nwt" params={{}} />);
    const svg = await screen.findByRole('img');
    expect(screen.getByRole('link', { name: 'The statue dream' })).toHaveAttribute('href', '/timeline/prophecies?sel=statue-dream');
-   expect(svg.querySelectorAll('[data-fulfilment-mark]').length).toBeGreaterThanOrEqual(5);
+   expect.soft(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(4);
+   fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+   expect(screen.getByRole('heading', { name: 'Matthew 24' })).toBeVisible();
+   expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(0);
    expect(requests.slice(alreadyLoaded).sort()).toEqual(['all/core.json', 'all/chapters.json', 'all/events.json', 'all/people.json'].sort());
+});
+
+it('fits orders eight and nine inside the future band and leaves the final slot for unordered marks', async () => {
+   const prophecy = prophecies.prophecies.find(p => p.id === 'statue-dream')!;
+   const future = prophecy.fulfilments.find(f => f.future)!;
+   const fulfilments = [null, 8, 9].map(order => ({ ...future, id: 'future-' + order, order }));
+   mockTimelineFetch({ override: { 'all/prophecies.json': { prophecies: [{ ...prophecy, fulfilments }] } } });
+   const store = getTimelineStore('all', await loadTimelineManifest());
+   await store.load(['prophecies.json']);
+   window.history.replaceState(null, '', '/timeline/spiral?pin=daniel-2');
+   render(<SpiralView datasetId="nwt" params={{}} />);
+   const svg = await screen.findByRole('img');
+   const paths = [...svg.querySelectorAll('[data-fulfilment-mark]')].map(mark => mark.getAttribute('d'));
+   const expected = [9, 7, 8].map(slot => {
+      const t = 1.11 + 0.06 * (slot + 0.7) / (9 + 1.4);
+      return `M${spiralPoint(t, -6)}L${spiralPoint(t, 6)}`;
+   });
+   expect(paths).toEqual(expected);
+});
+
+it('places intermediate year labels where the main spiral has room', async () => {
+   renderView();
+   const svg = await screen.findByRole('img');
+   expect(within(svg).getAllByText(/B\.C\.E\.$/).length).toBeGreaterThan(3);
 });
 
 it('keeps reference numbers distinct when several rows land on the same future slot', async () => {

@@ -1311,6 +1311,8 @@ export const en = {
    'timeline.spiral.legend.person': 'Person · hover for their name, click to pin',
    'timeline.spiral.takeaway': 'Time spiral · {era} · highlighted chapter: {chapter}',
    'timeline.spiral.era': 'Era',
+   'timeline.spiral.reviewStatus': 'Review status',
+   'timeline.spiral.verified': 'Verified',
    'timeline.spiral.span': '{count, plural, one {# year} other {# years}}',
    'timeline.spiral.refersTo': 'Refers to',
    'timeline.spiral.prophecy': 'Prophecy {n}',

@@ -14,7 +14,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { setViewParams } from '../../../timeline/urlState';
 import { sectionLegend } from '../../../timeline/ui/DotLegend';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
-import { SPIRAL, referenceChords, spiralArc, spiralPoint, type SpiralEra, type SpiralLayout } from './spiralGeometry';
+import { SPIRAL, chapterFulfilments, referenceChords, spiralArc, spiralPoint, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
 export type Label = typeof LABELS[number];
@@ -44,7 +44,7 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
       place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
    }
    if (labels.has('years')) {
-      const ticks = [...layout.scale.ticks(0.055, locale).map(t => t.year), 1914, 2000];
+      const ticks = [...layout.scale.ticks(12, locale).map(t => t.year), 1914, 2000];
       for (const year of ticks) place(layout.time(year), -9, formatDated({ lo: year, hi: year, q: 'exact', p: 'year' }, locale));
    }
    place(1.015, 28, translate(locale, 'timeline.zone.gap'));
@@ -75,6 +75,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const [card, setCard] = useState<{ item: Hit; x: number; y: number } | null>(null);
    const dismissed = useRef<Hit | null>(null);
    const chords = useMemo(() => referenceChords(layout, chapter), [layout, chapter]);
+   const fulfilments = useMemo(() => chapterFulfilments(layout, store, chapter), [layout, store, chapter]);
    const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords), [layout, labels, locale, chords]);
    const bands = useMemo(() => layout.eras.map(e => spiralArc(layout.time(e.lo), layout.time(e.hi), 4)), [layout]);
    const position = chapter && layout.positions.get(chapter.id);
@@ -139,7 +140,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                <g pointerEvents="none">
                   {labels.has('events') && layout.events.map(({ event, point: [x, y] }) => <path key={event.id}
                      d={`M${x},${y - 4}l4,4 -4,4 -4,-4z`} fill={paletteVar(event.color)} />)}
-                  {[...layout.fulfilments].map(time => <path key={time} data-fulfilment-mark="" d={`M${spiralPoint(time, -6)}L${spiralPoint(time, 6)}`} stroke="var(--gilt)" strokeWidth={3} />)}
+                  {[...fulfilments].map(time => <path key={time} data-fulfilment-mark="" d={`M${spiralPoint(time, -6)}L${spiralPoint(time, 6)}`} stroke="var(--gilt)" strokeWidth={3} />)}
                   {[...layout.paths].map(([color, d]) => <path key={color} data-chapter-marks="" d={d} fill={color} />)}
                   {labelsToDraw.map(({ x, y, text, fill }, i) => <text key={i} x={x} y={y} textAnchor="middle" fill={fill}>{text}</text>)}
                   {position && <circle cx={position[0]} cy={position[1]} r={6} fill="none" stroke="var(--select)" strokeWidth={2} />}

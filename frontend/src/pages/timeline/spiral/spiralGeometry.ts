@@ -14,9 +14,9 @@ export function spiralT(year: number | null, main: (year: number) => number): nu
    return 1.03 + 0.08 * (Math.min(2050, year) - 1870) / 180;
 }
 
-export function spiralFutureT(order: number | null): number {
-   const slot = order === null ? SPIRAL.SLOTS : order - 1;
-   return 1.11 + 0.06 * (slot + 0.7) / (SPIRAL.SLOTS + 1.4);
+export function spiralFutureT(order: number | null, slots = Math.max(SPIRAL.SLOTS, order ?? 0)): number {
+   const slot = order === null ? slots : order - 1;
+   return 1.11 + 0.06 * (slot + 0.7) / (slots + 1.4);
 }
 
 export function spiralPoint(t: number, offset = 0): [ number, number ] {
@@ -93,8 +93,8 @@ export function layoutSpiral(store: TimelineStore) {
       const { lo, hi } = whenBounds(event.when);
       return lo === null || hi === null ? [] : [{ event, lo, hi, chapters: [], books: new Map() }];
    });
-   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: 1, widths: { gap: 0, modern: 0, future: 0 }, window: null, eras });
-   const time = (year: number) => spiralT(year, y => Math.max(0, Math.min(1, scale.x(y)!)))!;
+   const scale = createTimeScale({ axis: store.core().axis, x0: 0, width: lengthAt(1), widths: { gap: 0, modern: 0, future: 0 }, window: null, eras });
+   const time = (year: number) => spiralT(year, y => Math.max(0, Math.min(1, scale.x(y)! / scale.mainEnd)))!;
    const eraByChapter = new Map<string, SpiralEra>();
    const chapters = store.chapters().flatMap(chapter => {
       const year = whenMid(chapter.written);
@@ -154,26 +154,37 @@ export function layoutSpiral(store: TimelineStore) {
          });
       return [{ person, d: spiralArc(t1, t2, offset), edges }];
    });
-   // Contract §8 tags chapter landings that coincide with an explicit prophecy fulfilment.
-   const fulfilments = new Set<number>();
-   for (const { chapter } of chapters) {
-      for (const ref of chapter.refersTo ?? []) {
-         const year = whenMid(ref.at);
-         if (ref.prophecy && year !== null) fulfilments.add(time(year));
-      }
-   }
-   // A previous view may already have loaded the full prophecy table into this set's store.
+   let futureSlots: number = SPIRAL.SLOTS;
    for (const prophecy of store.prophecies()) {
       for (const fulfilment of prophecy.fulfilments) {
-         const year = whenMid(fulfilment.when);
-         if (fulfilment.future) fulfilments.add(spiralFutureT(fulfilment.order));
-         else if (year !== null) fulfilments.add(time(year));
+         if (fulfilment.future && fulfilment.order !== null) futureSlots = Math.max(futureSlots, fulfilment.order);
       }
    }
-   return { eras, eraByChapter, scale, time, positions, paths, books, grid, events, people, arcs, fulfilments };
+   const future = (order: number | null) => spiralFutureT(order, futureSlots);
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;
+
+export function chapterFulfilments(layout: SpiralLayout, store: TimelineStore, chapter?: Chapter) {
+   const times = new Set<number>();
+   if (!chapter?.prophecies.length) return times;
+   // Tagged chapter references are available even before the prophecy file is cached.
+   for (const ref of chapter.refersTo ?? []) {
+      const year = whenMid(ref.at);
+      if (ref.prophecy && chapter.prophecies.includes(ref.prophecy) && year !== null) times.add(layout.time(year));
+   }
+   for (const id of chapter.prophecies) {
+      const entry = store.get(id);
+      if (entry?.kind !== 'prophecy') continue;
+      for (const fulfilment of entry.row.fulfilments) {
+         const year = whenMid(fulfilment.when);
+         if (fulfilment.future) times.add(layout.future(fulfilment.order));
+         else if (year !== null) times.add(layout.time(year));
+      }
+   }
+   return times;
+}
 
 export function referenceChords(layout: SpiralLayout, chapter: Chapter | undefined) {
    const start = chapter && layout.positions.get(chapter.id);
@@ -182,7 +193,7 @@ export function referenceChords(layout: SpiralLayout, chapter: Chapter | undefin
    return chapter.refersTo.flatMap((ref, i) => {
       const year = whenMid(ref.at);
       if (ref.target !== 'future' && year === null) return [];
-      const t = year === null ? spiralFutureT(null) : layout.time(year);
+      const t = year === null ? layout.future(null) : layout.time(year);
       const end = spiralPoint(t);
       let label = end;
       // Keep every chord anchored to its date. Stagger only the numbered badges.

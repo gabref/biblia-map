@@ -36,10 +36,11 @@
    --gilt: light-dark(#a06e0a, #e2b44c);
    --gilt-ink: light-dark(#7a5608, #ebc56d);
    --gilt-soft: light-dark(#f6ecce, rgb(226 180 76 / 0.16));
-   /* Rubric: the one red mark — selected verse, active location, verse numerals. */
-   --rubric: light-dark(#c2321f, #f0705a);
-   --rubric-soft: light-dark(#fbe6e1, rgb(240 112 90 / 0.15));
-   --on-rubric: light-dark(#ffffff, #1b0b07);
+   /* Rubric: legacy name for "selected / you are here" (selected verse, active location, verse
+      numerals). It was vermilion; red is now kept for danger only, so it follows --select. */
+   --rubric: var(--select);
+   --rubric-soft: var(--select-soft);
+   --on-rubric: var(--on-select);
 
    /* ---------- Status ---------- */
    --success: light-dark(#2a7550, #63c796);

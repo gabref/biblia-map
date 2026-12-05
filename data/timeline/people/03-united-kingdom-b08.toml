@@ -204,3 +204,205 @@ label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò 
 confidence = "low"
 sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
 notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jeziel"
+name = { en = "Jeziel", it = "Ieziel" }
+sex = "male"
+relations = [{ person = "pelet-son-of-azmaveth", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Son of Azmaveth, with his brother Pelet (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "pelet-son-of-azmaveth"
+name = { en = "Pelet", it = "Pelet" }
+sex = "male"
+relations = [{ person = "jeziel", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Son of Azmaveth, with his brother Jeziel (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "beracah"
+name = { en = "Beracah", it = "Beraca" }
+sex = "male"
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Named after the sons of Azmaveth (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jehu-anathothite-warrior-joined"
+name = { en = "Jehu", it = "Ieu" }
+sex = "male"
+refs = ["1 Chr 12:3"]
+tags = ["benjamite", "archer", "anathothite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:3"]
+notes = "Jehu the Anathothite (1 Chr 12:3). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "ishmaiah-gibeonite-warrior-joined"
+name = { en = "Ishmaiah", it = "Ismaia" }
+sex = "male"
+refs = ["1 Chr 12:4"]
+tags = ["benjamite", "gibeonite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:4"]
+notes = "Ishmaiah the Gibeonite, a mighty warrior among the thirty and over the thirty (1 Chr 12:4). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jeremiah-warrior-joined-david"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+refs = ["1 Chr 12:4"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:4"]
+notes = "Named after Ishmaiah the Gibeonite (1 Chr 12:4); not the Gadite Jeremiahs of 12:10, 13 nor the prophet. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jahaziel-benjamite-warrior-joined"
+name = { en = "Jahaziel", it = "Iahaziel" }
+sex = "male"
+refs = ["1 Chr 12:4"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:4"]
+notes = "Named after Jeremiah (1 Chr 12:4). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "johanan-benjamite-warrior-joined"
+name = { en = "Johanan", it = "Ioanan" }
+sex = "male"
+refs = ["1 Chr 12:4"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:4"]
+notes = "Named after Jahaziel (1 Chr 12:4); not the Gadite Johanan of 12:12. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jozabad-gederathite-warrior-joined"
+name = { en = "Jozabad", it = "Iozabad" }
+sex = "male"
+refs = ["1 Chr 12:4"]
+tags = ["benjamite", "gederathite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:4"]
+notes = "Jozabad the Gederathite (1 Chr 12:4). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "eluzai"
+name = { en = "Eluzai", it = "Eluzai" }
+sex = "male"
+refs = ["1 Chr 12:5"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:5"]
+notes = "Named in the list (1 Chr 12:5). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."

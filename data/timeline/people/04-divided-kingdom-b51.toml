@@ -1,5 +1,5 @@
-# Batch 51: people named only as relations, 1 Chr 7:37 to 8:40 (Zophah's sons and the rest of Asher's house, 7:37-40; Benjamin's
-# sons and their houses, 8:1-32; Saul's line to the sons of Eshek, 8:33-40). Family links are exactly those the verses state.
+# Batch 51: people named only as relations, 1 Chr 7:37 to 8:27 (Zophah's sons and the rest of Asher's house, 7:37-40; Benjamin's
+# sons and their houses, 8:1-27). Family links are exactly those the verses state.
 # No one here acts in a dated scene, so nobody gets a born, died or period of their own: the time is estimated from dated
 # relatives by scripts/timeline/estimate_genealogy.py. No tribe groups exist in data/timeline/groups, so no `groups` are given.
 # Schema: docs/timeline/data-model.md#people
@@ -219,7 +219,7 @@ parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:5", "1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:5", "1 Chr 8:7"]
-notes = "1 Chr 8:5: Gera is among the sons of Bela; 8:7 names a Gera \"he led them into exile\" and his sons Uzza and Ahihud. Probably the same man as the Gera of 8:3, but 8:7 reads as the sons of Ehud; the tie is given as 8:5 states it. Possibly the Gera of Gen 46:21 (gera-son-of-benjamin): not decided."
+notes = "1 Chr 8:5: Gera is among the sons of Bela; 8:7 names a Gera \"he led them into exile\" and his sons Uzza and Ahihud. Probably the same man as the Gera of 8:3, but 8:7 reads as the sons of Ehud; the tie is given as 8:5 states it. The Gera of Gen 46:21 is `gera-son-of-benjamin`: whether he is the same man is not decided."
 
 [[people.periods]]
 region = "canaan"
@@ -257,7 +257,7 @@ parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:5"]
 importance = "minor"
 sources = ["1 Chr 8:5"]
-notes = "1 Chr 8:5: one of the sons of Bela (Gera, Shephuphan, Huram). Possibly the Shephupham of Num 26:39: not decided."
+notes = "1 Chr 8:5: one of the sons of Bela (Gera, Shephuphan, Huram). "
 
 [[people.periods]]
 region = "canaan"
@@ -276,7 +276,7 @@ parents = ["gera-son-of-bela-exiler"]
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:7"]
-notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\". Not Ahihud son of Shelomi of Asher (Num 34:27)."
+notes = "1 Chr 8:7: Gera \"became father to Uzza and Ahihud\"."
 
 [[people.periods]]
 region = "canaan"
@@ -295,7 +295,7 @@ parents = ["ehud-son-of-bilhan"]
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:7"]
-notes = "1 Chr 8:6-7: \"these are the sons of Ehud ... Naaman, Ahijah and Gera\". Placed under Ehud as the verses read; the checklist had read him as a son of Bela with a question mark. Not Ahijah of Shiloh or Ahijah the priest."
+notes = "1 Chr 8:6-7: \"these are the sons of Ehud ... Naaman, Ahijah and Gera\". Placed under Ehud as the verses read; the checklist had read him as a son of Bela with a question mark."
 
 [[people.periods]]
 region = "canaan"
@@ -333,7 +333,7 @@ spouses = ["shaharaim"]
 refs = ["1 Chr 8:8"]
 importance = "minor"
 sources = ["1 Chr 8:8"]
-notes = "1 Chr 8:8: one of the two wives Shaharaim sent away; no children are named for her."
+notes = "1 Chr 8:8: \"Hushim and Baara were his wives\" (8:8); no children are named for her."
 
 [[people]]
 id = "hushim-wife-of-shaharaim"
@@ -343,7 +343,7 @@ spouses = ["shaharaim"]
 refs = ["1 Chr 8:8", "1 Chr 8:11"]
 importance = "minor"
 sources = ["1 Chr 8:8", "1 Chr 8:11"]
-notes = "1 Chr 8:8, 8:11: wife Shaharaim sent away; by her he fathered Abitub and Elpaal. Not Hushim son of Dan (Gen 46:23) or the Hushim of 1 Chr 7:12."
+notes = "1 Chr 8:8, 8:11: one of Shaharaim's two wives (8:8); \"by Hushim he became father to Abitub and Elpaal\" (8:11). Not the Hushim of 1 Chr 7:12 or Hushim son of Dan unless a source says so."
 
 [[people]]
 id = "shaharaim"
@@ -352,7 +352,7 @@ sex = "male"
 refs = ["1 Chr 8:8"]
 importance = "minor"
 sources = ["1 Chr 8:8"]
-notes = "1 Chr 8:8: fathered children in the country of Moab after he sent away his wives Hushim and Baara; the verse names no parent."
+notes = "1 Chr 8:8: became father to children in the territory of Moab after he sent them away; Hushim and Baara were his wives, Hodesh another wife (8:9). The verses name no parent."
 
 [[people]]
 id = "hodesh"
@@ -488,21 +488,21 @@ notes = "1 Chr 8:12: \"the sons of Elpaal were Eber, Misham and Shemed\". Shemed
 id = "beriah-head-house-aijalon"
 name = { en = "Beriah", it = "Beria" }
 sex = "male"
-ancestors = [{ person = "elpaal", refs = "1 Chr 8:13" }]
+parents = ["elpaal"]
 refs = ["1 Chr 8:13", "1 Chr 8:16"]
 importance = "minor"
 sources = ["1 Chr 8:13", "1 Chr 8:16"]
-notes = "1 Chr 8:13: Beriah and Shema, heads of paternal houses in Aijalon, who put the inhabitants of Gath to flight. The verse follows the sons of Elpaal (8:12) without saying \"son\", so only a descent from Elpaal is linked. Not Beriah son of Ephraim or of Asher."
+notes = "1 Chr 8:12-13: \"the sons of Elpaal were Eber, Misham, Shemed ... Beriah, and Shema\"; Beriah and Shema were heads of paternal houses of the inhabitants of Aijalon, who drove out the inhabitants of Gath. Not Beriah son of Ephraim or of Asher."
 
 [[people]]
 id = "shema-head-house-aijalon"
 name = { en = "Shema", it = "Sema" }
 sex = "male"
-ancestors = [{ person = "elpaal", refs = "1 Chr 8:13" }]
+parents = ["elpaal"]
 refs = ["1 Chr 8:13"]
 importance = "minor"
 sources = ["1 Chr 8:13"]
-notes = "1 Chr 8:13: Beriah and Shema, heads of paternal houses in Aijalon. The verse follows the sons of Elpaal (8:12) without saying \"son\", so only a descent from Elpaal is linked."
+notes = "1 Chr 8:12-13: \"the sons of Elpaal were Eber, Misham, Shemed ... Beriah, and Shema\"; Beriah and Shema were heads of paternal houses of the inhabitants of Aijalon."
 
 [[people]]
 id = "ahio-son-of-beriah"
@@ -751,7 +751,7 @@ sex = "male"
 refs = ["1 Chr 8:21"]
 importance = "minor"
 sources = ["1 Chr 8:21"]
-notes = "1 Chr 8:19-21: father of Jakim, Zichri, Zabdi, Elienai, Zillethai, Eliel, Adaiah, Beraiah and Shimrath; the verses name no parent. Not Shimei of other lists."
+notes = "1 Chr 8:19-21: father of Jakim, Zichri, Zabdi, Elienai, Zillethai, Eliel, Adaiah, Beraiah and Shimrath; the verses name no parent. "
 
 [[people]]
 id = "shimrath"
@@ -930,7 +930,7 @@ sex = "male"
 refs = ["1 Chr 8:27"]
 importance = "minor"
 sources = ["1 Chr 8:27"]
-notes = "1 Chr 8:26-27 (also 9:8): father of Shamsherai, Shehariah, Athaliah, Jaareshiah, Elijah and Zichri, heads of paternal houses who lived in Jerusalem (8:28); the verse names no parent. Not Jeroham of other lists."
+notes = "1 Chr 8:26-27 : father of Shamsherai, Shehariah, Athaliah, Jaareshiah, Elijah and Zichri, heads of paternal houses who lived in Jerusalem (8:28); the verse names no parent. "
 
 [[people]]
 id = "zichri-son-of-jeroham"
@@ -943,453 +943,6 @@ sources = ["1 Chr 8:27"]
 notes = "1 Chr 8:26-27: listed among the sons of Jeroham (8:27 \"these were the sons of Jeroham\")."
 
 [[people]]
-id = "jeiel-father-of-gibeon"
-name = { en = "Jeiel", it = "Gabaon" }
-sex = "male"
-refs = ["1 Chr 8:29"]
-importance = "minor"
-sources = ["1 Chr 8:29"]
-notes = "1 Chr 8:29 (also 9:35): the father (founder) of Gibeon, who lived in Gibeon; his wife was Maacah. The verse names no parent. The checklist row `gibeon` repeats this man (\"Gibeon\" is the place) and is not a second person."
-
-[[people]]
-id = "maacah-wife-of-jeiel"
-name = { en = "Maacah", it = "Maaca" }
-sex = "female"
-spouses = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:29"]
-importance = "minor"
-sources = ["1 Chr 8:29"]
-notes = "1 Chr 8:29: \"the name of his wife was Maacah\"; her children are not named as hers."
-
-[[people]]
-id = "abdon-firstborn-jeiel-benjamin"
-name = { en = "Abdon", it = "Abdon" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:30"]
-importance = "minor"
-sources = ["1 Chr 8:30"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth). The firstborn."
-
-[[people]]
-id = "kish-son-of-jeiel"
-name = { en = "Kish", it = "Chis" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:30"]
-importance = "minor"
-sources = ["1 Chr 8:30"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth). Not stated to be Kish the father of Saul; 8:33 names Ner as the father of that Kish."
-
-[[people]]
-id = "nadab-son-of-jeiel"
-name = { en = "Nadab", it = "Nadab" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:30"]
-importance = "minor"
-sources = ["1 Chr 8:30"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth)."
-
-[[people]]
-id = "zur-son-of-jeiel"
-name = { en = "Zur", it = "Zur" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:30"]
-importance = "minor"
-sources = ["1 Chr 8:30"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth)."
-
-[[people]]
-id = "ahio-son-of-jeiel"
-name = { en = "Ahio", it = "Ahio" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:31"]
-importance = "minor"
-sources = ["1 Chr 8:31"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth)."
-
-[[people]]
-id = "gedor-son-of-jeiel"
-name = { en = "Gedor", it = "Ghedor" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:31"]
-importance = "minor"
-sources = ["1 Chr 8:31"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth)."
-
-[[people]]
-id = "zecher"
-name = { en = "Zecher", it = "Zecher" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:31"]
-importance = "minor"
-sources = ["1 Chr 8:31"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth)."
-
-[[people]]
-id = "mikloth-son-of-jeiel"
-name = { en = "Mikloth", it = "Miclot" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:32"]
-importance = "minor"
-sources = ["1 Chr 8:32"]
-notes = "1 Chr 8:30-32: listed among the sons of Jeiel (Abdon the firstborn, Zur, Kish, Baal, Ner, Nadab, Gedor, Ahio, Zecher, Mikloth). He became father to Shimeah (8:32)."
-
-[[people]]
-id = "shimeah"
-name = { en = "Shimeah", it = "Simea" }
-sex = "male"
-parents = ["mikloth-son-of-jeiel"]
-refs = ["1 Chr 8:32"]
-importance = "minor"
-sources = ["1 Chr 8:32"]
-notes = "1 Chr 8:32: Mikloth became father to Shimeah (Shimeam in 1 Chr 9:38)."
-
-[[people]]
-id = "abinadab-son-of-saul"
-name = { en = "Abinadab", it = "Abinadab" }
-sex = "male"
-parents = ["saul"]
-refs = ["1 Chr 8:33"]
-importance = "minor"
-sources = ["1 Chr 8:33"]
-notes = "1 Chr 8:33: Saul became father to Jonathan, Malchi-shua, Abinadab and Eshbaal; Abinadab died with Saul (1 Chr 10:2)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1110 BCE", "1065 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:33"]
-notes = "Estimated: 1 generation below saul (reference year 1117 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
-
-[[people]]
-id = "ahaz-son-of-micah"
-name = { en = "Ahaz", it = "Acaz" }
-sex = "male"
-parents = ["mica-son-of-merib-baal"]
-refs = ["1 Chr 8:35"]
-importance = "minor"
-sources = ["1 Chr 8:35"]
-notes = "1 Chr 8:35: one of the sons of Micah (Pithon, Melech, Tarea, Ahaz; Tahrea in 9:41)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1065 BCE", "980 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:35"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "melech"
-name = { en = "Melech", it = "Melec" }
-sex = "male"
-parents = ["mica-son-of-merib-baal"]
-refs = ["1 Chr 8:35"]
-importance = "minor"
-sources = ["1 Chr 8:35"]
-notes = "1 Chr 8:35: one of the sons of Micah (Pithon, Melech, Tarea, Ahaz; Tahrea in 9:41)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1065 BCE", "980 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:35"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "pithon"
-name = { en = "Pithon", it = "Piton" }
-sex = "male"
-parents = ["mica-son-of-merib-baal"]
-refs = ["1 Chr 8:35"]
-importance = "minor"
-sources = ["1 Chr 8:35"]
-notes = "1 Chr 8:35: one of the sons of Micah (Pithon, Melech, Tarea, Ahaz; Tahrea in 9:41)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1065 BCE", "980 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:35"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "tarea"
-name = { en = "Tarea", it = "Tarea" }
-sex = "male"
-parents = ["mica-son-of-merib-baal"]
-refs = ["1 Chr 8:35"]
-importance = "minor"
-sources = ["1 Chr 8:35"]
-notes = "1 Chr 8:35: one of the sons of Micah (Pithon, Melech, Tarea, Ahaz; Tahrea in 9:41)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1065 BCE", "980 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:35"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "alemeth-son-of-jehoaddah"
-name = { en = "Alemeth", it = "Alemet" }
-sex = "male"
-parents = ["jehoaddah"]
-refs = ["1 Chr 8:36"]
-importance = "minor"
-sources = ["1 Chr 8:36"]
-notes = "1 Chr 8:36: Jehoaddah became father to Alemeth, Azmaveth and Zimri."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "azmaveth-son-of-jehoaddah"
-name = { en = "Azmaveth", it = "Azmavet" }
-sex = "male"
-parents = ["jehoaddah"]
-refs = ["1 Chr 8:36"]
-importance = "minor"
-sources = ["1 Chr 8:36"]
-notes = "1 Chr 8:36: Jehoaddah became father to Alemeth, Azmaveth and Zimri."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "jehoaddah"
-name = { en = "Jehoaddah", it = "Ieoadda" }
-sex = "male"
-parents = ["ahaz-son-of-micah"]
-refs = ["1 Chr 8:36"]
-importance = "minor"
-sources = ["1 Chr 8:36"]
-notes = "1 Chr 8:36: Ahaz became father to Jehoaddah (Jarah in 9:42)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1050 BCE", "930 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36"]
-notes = "Estimated: 3 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "moza-son-of-zimri"
-name = { en = "Moza", it = "Moza" }
-sex = "male"
-parents = ["zimri-son-of-jehoaddah"]
-refs = ["1 Chr 8:36"]
-importance = "minor"
-sources = ["1 Chr 8:36"]
-notes = "1 Chr 8:36: Zimri became father to Moza."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1030 BCE", "830 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36"]
-notes = "Estimated: 5 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "zimri-son-of-jehoaddah"
-name = { en = "Zimri", it = "Zimri" }
-sex = "male"
-parents = ["jehoaddah"]
-refs = ["1 Chr 8:36"]
-importance = "minor"
-sources = ["1 Chr 8:36"]
-notes = "1 Chr 8:36: Jehoaddah became father to Alemeth, Azmaveth and Zimri."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "azel"
-name = { en = "Azel", it = "Azel" }
-sex = "male"
-parents = ["eleasah-son-of-raphah"]
-refs = ["1 Chr 8:37", "1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:37", "1 Chr 8:38"]
-notes = "1 Chr 8:37: \"Azel his son\"; he had six sons (8:38)."
-
-[[people]]
-id = "binea"
-name = { en = "Binea", it = "Binea" }
-sex = "male"
-parents = ["moza-son-of-zimri"]
-refs = ["1 Chr 8:37"]
-importance = "minor"
-sources = ["1 Chr 8:37"]
-notes = "1 Chr 8:37: Moza became father to Binea."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1020 BCE", "780 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:37"]
-notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
-
-[[people]]
-id = "eleasah-son-of-raphah"
-name = { en = "Eleasah", it = "Eleasa" }
-sex = "male"
-parents = ["raphah"]
-refs = ["1 Chr 8:37"]
-importance = "minor"
-sources = ["1 Chr 8:37"]
-notes = "1 Chr 8:37: \"Eleasah his son\". Not Eleasah son of Helez."
-
-[[people]]
-id = "raphah"
-name = { en = "Raphah", it = "Rafa" }
-sex = "male"
-parents = ["binea"]
-refs = ["1 Chr 8:37"]
-importance = "minor"
-sources = ["1 Chr 8:37"]
-notes = "1 Chr 8:37: \"Raphah was his son\" (Rephaiah in 9:43)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1005 BCE", "735 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:37"]
-notes = "Estimated: 6 generations below mica-son-of-merib-baal (reference year 1053 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
-
-[[people]]
-id = "azrikam-son-of-azel"
-name = { en = "Azrikam", it = "Azricam" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan)."
-
-[[people]]
-id = "bocheru"
-name = { en = "Bocheru", it = "Bocheru" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan)."
-
-[[people]]
-id = "hanan-son-of-azel"
-name = { en = "Hanan", it = "Hanan" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan)."
-
-[[people]]
-id = "obadiah-son-of-azel"
-name = { en = "Obadiah", it = "Abdia" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan)."
-
-[[people]]
-id = "sheariah"
-name = { en = "Sheariah", it = "Searia" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan)."
-
-[[people]]
-id = "eliphelet-son-of-eshek"
-name = { en = "Eliphelet", it = "Elifelet" }
-sex = "male"
-parents = ["eshek"]
-refs = ["1 Chr 8:39"]
-importance = "minor"
-sources = ["1 Chr 8:39"]
-notes = "1 Chr 8:39: a son of Eshek, the third."
-
-[[people]]
-id = "eshek"
-name = { en = "Eshek", it = "Esec" }
-sex = "male"
-relations = [{ person = "azel", kind = "sibling" }]
-refs = ["1 Chr 8:39"]
-importance = "minor"
-sources = ["1 Chr 8:39"]
-notes = "1 Chr 8:39: \"Eshek his brother\", the brother of Azel; the verse names no parent."
-
-[[people]]
-id = "jeush-son-of-eshek"
-name = { en = "Jeush", it = "Ieus" }
-sex = "male"
-parents = ["eshek"]
-refs = ["1 Chr 8:39"]
-importance = "minor"
-sources = ["1 Chr 8:39"]
-notes = "1 Chr 8:39: a son of Eshek, the second."
-
-[[people]]
-id = "ulam-firstborn-eshek-benjamin"
-name = { en = "Ulam", it = "Ulam" }
-sex = "male"
-parents = ["eshek"]
-refs = ["1 Chr 8:39", "1 Chr 8:40"]
-importance = "minor"
-sources = ["1 Chr 8:39", "1 Chr 8:40"]
-notes = "1 Chr 8:39: a son of Eshek, the firstborn; his own sons were mighty warriors and archers, 150 sons and grandsons (8:40), none named."
-
-[[people]]
 id = "abishua-son-of-bela"
 name = { en = "Abishua", it = "Abisua" }
 sex = "male"
@@ -1397,7 +950,7 @@ parents = ["bela-son-of-benjamin"]
 refs = ["1 Chr 8:4"]
 importance = "minor"
 sources = ["1 Chr 8:4"]
-notes = "1 Chr 8:4: one of the sons of Bela (Abishua, Naaman, Ahoah). No checklist row. Not Abishua the priest (`abishua`)."
+notes = "1 Chr 8:4: one of the sons of Bela (Abishua, Naaman, Ahoah). No checklist row; in 1 Chr 7:37-8:27. Not Abishua the priest (`abishua`)."
 
 [[people.periods]]
 region = "canaan"
@@ -1409,21 +962,11 @@ sources = ["1 Chr 8:4"]
 notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), each generation counted with the range of its parent's era: 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
 
 [[people]]
-id = "baal-son-of-jeiel"
-name = { en = "Baal", it = "Baal" }
+id = "bezer"
+name = { en = "Bezer", it = "Bezer" }
 sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 8:30"]
+parents = ["zophah"]
+refs = ["1 Chr 7:37"]
 importance = "minor"
-sources = ["1 Chr 8:30"]
-notes = "1 Chr 8:30: listed among the sons of Jeiel (also 9:36). No checklist row. Not Baal the god."
-
-[[people]]
-id = "ishmael-son-of-azel"
-name = { en = "Ishmael", it = "Ismaele" }
-sex = "male"
-parents = ["azel"]
-refs = ["1 Chr 8:38"]
-importance = "minor"
-sources = ["1 Chr 8:38"]
-notes = "1 Chr 8:38: one of the six sons of Azel (Azrikam, Bocheru, Ishmael, Sheariah, Obadiah, Hanan). No checklist row. Not Ishmael son of Abraham."
+sources = ["1 Chr 7:37"]
+notes = "1 Chr 7:37: first of the six names (Bezer, Hod, Shamma, Shilshah, Ithran, Beera) that follow the sons of Zophah (7:36). No checklist row; in 1 Chr 7:37-8:27."

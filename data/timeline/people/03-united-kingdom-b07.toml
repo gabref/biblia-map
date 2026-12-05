@@ -1,0 +1,245 @@
+# Batch 07 of the people program (1 Ki 4:3 to 1 Chr 11:45): research log docs/timeline/research-log/people-b07.md
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low).
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+# ---------------------------------------------------------------- Solomon's officials (1 Ki 4:1-19)
+
+[[people]]
+id = "azariah-son-of-nathan"
+name = { en = "Azariah (son of Nathan)", it = "Azaria (figlio di Natan)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:5"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-5"]
+notes = "One of Solomon’s high officials: over the deputies (1 Ki 4:5). The verse does not say whether this Nathan is the prophet Nathan, so no parent is linked. Distinct from Azariah son of Zadok, the priest (1 Ki 4:2)."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Over Solomon’s deputies", it = "Capo dei delegati di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:5"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). 1 Ki 4:1-19 lists the officials of the reign without a year for any appointment."
+
+[[people]]
+id = "zabud"
+name = { en = "Zabud", it = "Zabud" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Ki 4:5"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-5"]
+notes = "Son of Nathan, a priest and the king’s friend under Solomon (1 Ki 4:5). The verse does not say which Nathan, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Priest and friend of the king", it = "Sacerdote e amico del re" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:5"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). No year of appointment is given."
+
+[[people]]
+id = "ahishar"
+name = { en = "Ahishar", it = "Aisar" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:6"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-6"]
+notes = "Over Solomon’s household (1 Ki 4:6)."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Over the royal household", it = "Incaricato della casa reale" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:6"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). No year of appointment is given."
+
+[[people]]
+id = "ahinadab"
+name = { en = "Ahinadab (son of Iddo)", it = "Ainadab (figlio di Iddo)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:14"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:14"]
+notes = "One of Solomon’s twelve deputies, in Mahanaim (1 Ki 4:14). His father Iddo is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Mahanaim", it = "Delegato di Salomone a Maanaim" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:14"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "baana-son-of-ahilud"
+name = { en = "Baana (son of Ahilud)", it = "Baana (figlio di Ailud)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:12"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:12"]
+notes = "One of Solomon’s twelve deputies, over Taanach, Megiddo and Beth-shean (1 Ki 4:12). Ahilud is only named (the recorder Jehoshaphat is also a son of Ahilud, 1 Ki 4:3, but the verses do not call the two brothers)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon at Taanach, Megiddo and Beth-shean", it = "Delegato di Salomone a Taanac, Meghiddo e Bet-Sean" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:12"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "baana-son-of-hushai"
+name = { en = "Baana (son of Hushai)", it = "Baana (figlio di Husai)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:16"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:16"]
+notes = "One of Solomon’s twelve deputies, in Asher and Bealoth (1 Ki 4:16). The verse does not say whether his father Hushai is David’s friend Hushai the Archite (entry hushai), so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Asher and Bealoth", it = "Delegato di Salomone in Aser e Bealot" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:16"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "jehoshaphat-son-of-paruah"
+name = { en = "Jehoshaphat (son of Paruah)", it = "Giosafat (figlio di Parua)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:17"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:17"]
+notes = "One of Solomon’s twelve deputies, in Issachar (1 Ki 4:17). Not the recorder Jehoshaphat son of Ahilud (1 Ki 4:3)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Issachar", it = "Delegato di Salomone in Issacar" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:17"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "shimei-son-of-ela"
+name = { en = "Shimei (son of Ela)", it = "Simei (figlio di Ela)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:18"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:18"]
+notes = "One of Solomon’s twelve deputies, in Benjamin (1 Ki 4:18). The verse does not link him to any other Shimei."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Benjamin", it = "Delegato di Salomone in Beniamino" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:18"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "geber"
+name = { en = "Geber", it = "Gheber" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:19"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:19"]
+notes = "Geber son of Uri was Solomon’s deputy in Gilead (1 Ki 4:19). 1 Ki 4:13 also names a deputy at Ramoth-gilead only as “the son of Geber”; the verses do not say whether this is the same Geber, so 1 Ki 4:13 is not used here. Uri is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Gilead", it = "Delegato di Salomone in Galaad" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:19"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list has no year."
+
+[[people]]
+id = "basemath-daughter-of-solomon"
+name = { en = "Basemath (daughter of Solomon)", it = "Basemat (figlia di Salomone)" }
+sex = "female"
+parents = ["solomon"]
+region = "judah"
+refs = ["1 Ki 4:15"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:15"]
+notes = "Another of Solomon’s daughters, married to Ahimaaz, his deputy in Naphtali (1 Ki 4:15). Ahimaaz has no entry in the data, so no spouse is linked. Not the Basemath wife of Esau."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:15"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given for her birth or marriage."
+
+[[people]]
+id = "taphath"
+name = { en = "Taphath", it = "Tafat" }
+sex = "female"
+parents = ["solomon"]
+region = "judah"
+refs = ["1 Ki 4:11"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:11"]
+notes = "Solomon’s daughter, who became the wife of the deputy over the slopes of Dor, named only as the son of Abinadab (1 Ki 4:11). He has no name in the verse, so no spouse is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:11"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given."

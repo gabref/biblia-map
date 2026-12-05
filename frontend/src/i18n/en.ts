@@ -1334,6 +1334,7 @@ export const en = {
    'timeline.review.byTitle': 'Who is reviewing?',
    'timeline.review.byLabel': 'Your name, written as reviewedBy',
    'timeline.review.saveExport': 'Save and export',
+   'timeline.review.bodyError': 'Could not load the article text',
    'timeline.review.articleLink': 'Open the research',
    // ---- end timeline.review.* ----
 

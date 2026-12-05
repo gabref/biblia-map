@@ -9,6 +9,7 @@ function item(id: string, status: ChecklistStatus): ChecklistItem {
 
 afterEach(() => {
    vi.restoreAllMocks();
+   saveMarks({ checked: [], unchecked: [] });
    localStorage.clear();
 });
 

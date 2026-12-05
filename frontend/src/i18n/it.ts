@@ -1328,6 +1328,7 @@ export const it: Partial<Messages> = {
    'timeline.review.byTitle': 'Chi sta verificando?',
    'timeline.review.byLabel': 'Il tuo nome, scritto come reviewedBy',
    'timeline.review.saveExport': 'Salva ed esporta',
+   'timeline.review.bodyError': 'Impossibile caricare il testo dell’articolo',
    'timeline.review.articleLink': 'Apri la ricerca',
    // ---- end timeline.review.* ----
 

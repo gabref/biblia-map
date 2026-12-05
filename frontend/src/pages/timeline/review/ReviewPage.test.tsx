@@ -1,12 +1,13 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { useRoute } from '../../../routing/routes';
+import * as loader from '../../../timeline/data/loader';
 import { checklists } from '../../../timeline/__fixtures__';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { year } from '../../../timeline/__fixtures__/all/core';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
-import { clearTimelineCache } from '../../../timeline/data/loader';
 import { ReviewPage } from './ReviewPage';
-import { BY_KEY, MARKS_KEY } from './marks';
+import { BY_KEY, MARKS_KEY, saveMarks } from './marks';
 
 function renderPage(search = '') {
    window.history.replaceState(null, '', '/timeline/review' + search);
@@ -15,13 +16,24 @@ function renderPage(search = '') {
 function openRow(name: string) {
    fireEvent.click(within(screen.getByRole('row', { name: new RegExp(name) })).getByRole('button', { name: 'Open' }));
 }
+function captureDownloads() {
+   const blobs: Blob[] = [];
+   vi.stubGlobal('URL', class extends URL {
+      static createObjectURL(blob: Blob) { blobs.push(blob); return 'blob:review'; }
+      static revokeObjectURL() {}
+   });
+   const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+   return { blobs, click };
+}
+
 beforeEach(() => {
-   clearTimelineCache();
+   loader.clearTimelineCache();
    localStorage.clear();
 });
 afterEach(() => {
    vi.restoreAllMocks();
    vi.unstubAllGlobals();
+   saveMarks({ checked: [], unchecked: [] });
 });
 
 it('loads only the manifest and checklists, with progress for each list', async () => {
@@ -78,12 +90,7 @@ it('keeps filters in the URL and respects combined filters', async () => {
 
 it.each([ false, true ])('asks once and exports retained marks, storage full = %s', async full => {
    mockTimelineFetch();
-   const blobs: Blob[] = [];
-   vi.stubGlobal('URL', class extends URL {
-      static createObjectURL(blob: Blob) { blobs.push(blob); return 'blob:review'; }
-      static revokeObjectURL() {}
-   });
-   const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+   const { blobs, click } = captureDownloads();
    if (full) vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('full'); });
    renderPage('?list=people');
    fireEvent.click(await screen.findByRole('checkbox', { name: 'Verified: Abraham' }));
@@ -188,4 +195,125 @@ it('renders a window of a large list and scrolls to later rows', async () => {
    expect(within(table).getAllByRole('row').length).toBeLessThan(40);
    fireEvent.scroll(table.closest('[tabindex="0"]')!, { target: { scrollTop: 40000 } });
    await waitFor(() => expect(within(table).getByText('Item 1000')).toBeVisible());
+});
+
+it('exports a session mark after visiting the research article and going back', async () => {
+   mockTimelineFetch();
+   const { blobs } = captureDownloads();
+   localStorage.setItem(BY_KEY, 'owner');
+   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('full'); });
+   function Routes() {
+      const { route, params } = useRoute();
+      return route.name === 'timeline' ? <ReviewPage params={params} datasetId="nwt" /> : <p>{route.name}</p>;
+   }
+   window.history.replaceState(null, '', '/timeline/review?list=events');
+   render(<Routes />);
+   fireEvent.click(await screen.findByRole('checkbox', { name: 'Verified: Fall of Jerusalem' }));
+   openRow('Why 607');
+   fireEvent.click(await screen.findByRole('link', { name: 'Open the research' }));
+   expect(screen.getByText('research')).toBeVisible();
+   window.history.back();
+   expect(await screen.findByRole('checkbox', { name: 'Verified: Fall of Jerusalem' })).toBeChecked();
+   expect(screen.getByText(/export before you close/i)).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+   expect(JSON.parse(await blobs[0].text())).toMatchObject({ checked: [ 'fall-of-jerusalem' ], by: 'owner' });
+});
+
+it('merges edits from two open instances and reflects edits and Clear on storage events', async () => {
+   mockTimelineFetch();
+   const first = within(renderPage('?list=people').container);
+   const second = within(renderPage('?list=people').container);
+   const abraham = { name: 'Verified: Abraham' }, obed = { name: 'Verified: Obed' };
+   const firstAbraham = await first.findByRole('checkbox', abraham);
+   const secondObed = await second.findByRole('checkbox', obed);
+   fireEvent.click(firstAbraham);
+   fireEvent.click(secondObed); // Before the second tab receives the first storage event.
+   expect(JSON.parse(localStorage.getItem(MARKS_KEY)!)).toEqual({ checked: [ 'abraham', 'obed' ], unchecked: [] });
+   const notify = () => fireEvent(window, new StorageEvent('storage', {
+      key: MARKS_KEY, newValue: localStorage.getItem(MARKS_KEY), storageArea: localStorage,
+   }));
+   notify();
+   expect(first.getByRole('checkbox', obed)).toBeChecked();
+   expect(second.getByRole('checkbox', abraham)).toBeChecked();
+   fireEvent.click(first.getByRole('button', { name: 'Clear marks' }));
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Clear marks' }));
+   notify();
+   expect(secondObed).not.toBeChecked();
+   expect(second.getByRole('button', { name: 'Export' })).toBeDisabled();
+});
+
+it('waits for an in-flight marks write in another tab before applying an edit', async () => {
+   mockTimelineFetch();
+   let release!: () => void;
+   const pending = new Promise<void>(resolve => { release = resolve; });
+   const request = vi.fn(async (_key: string, edit: () => void) => { await pending; edit(); });
+   vi.stubGlobal('navigator', Object.create(navigator, { locks: { value: { request } } }));
+   renderPage('?list=people');
+   fireEvent.click(await screen.findByRole('checkbox', { name: 'Verified: Abraham' }));
+   localStorage.setItem(MARKS_KEY, JSON.stringify({ checked: [ 'obed' ], unchecked: [] }));
+   release();
+   await waitFor(() => expect(screen.getByText('2 marks not exported')).toBeVisible());
+   expect(request).toHaveBeenCalledWith(MARKS_KEY, expect.any(Function));
+   expect(JSON.parse(localStorage.getItem(MARKS_KEY)!)).toEqual({ checked: [ 'obed', 'abraham' ], unchecked: [] });
+});
+
+it('keeps the requested checkbox state when two instances tick the same item before synchronizing', async () => {
+   mockTimelineFetch();
+   const first = within(renderPage('?list=people').container);
+   const second = within(renderPage('?list=people').container);
+   const abraham = { name: 'Verified: Abraham' };
+   fireEvent.click(await first.findByRole('checkbox', abraham));
+   fireEvent.click(await second.findByRole('checkbox', abraham));
+   expect(JSON.parse(localStorage.getItem(MARKS_KEY)!)).toEqual({ checked: [ 'abraham' ], unchecked: [] });
+});
+
+it('combines a failed write with later edits from another tab when storage recovers', async () => {
+   mockTimelineFetch();
+   renderPage('?list=people');
+   const abraham = await screen.findByRole('checkbox', { name: 'Verified: Abraham' });
+   vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => { throw new Error('full'); });
+   fireEvent.click(abraham);
+   localStorage.setItem(MARKS_KEY, JSON.stringify({ checked: [ 'obed' ], unchecked: [] }));
+   fireEvent.click(screen.getByRole('checkbox', { name: 'Verified: Jeremiah' }));
+   const marks = JSON.parse(localStorage.getItem(MARKS_KEY)!);
+   expect(marks.checked.sort()).toEqual([ 'abraham', 'obed' ]);
+   expect(marks.unchecked).toEqual([ 'jeremiah' ]);
+});
+
+it('saves a changed name with zero marks and downloads only on Export', async () => {
+   mockTimelineFetch();
+   localStorage.setItem(BY_KEY, 'old');
+   const { blobs } = captureDownloads();
+   renderPage('?list=people');
+   const abraham = await screen.findByRole('checkbox', { name: 'Verified: Abraham' });
+   const change = screen.getByRole('button', { name: 'Change name' });
+   expect(change).toBeEnabled();
+   fireEvent.click(change);
+   fireEvent.change(screen.getByRole('textbox'), { target: { value: ' new ' } });
+   fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+   expect(localStorage.getItem(BY_KEY)).toBe('new');
+   expect(blobs).toHaveLength(0);
+   fireEvent.click(abraham);
+   fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+   expect(JSON.parse(await blobs[0].text())).toMatchObject({ checked: [ 'abraham' ], by: 'new' });
+});
+
+it('shows the index summary and research link while the body is pending and after a body error', async () => {
+   mockTimelineFetch();
+   let fail!: (error: Error) => void;
+   const body = vi.spyOn(loader, 'loadArticleBody').mockImplementationOnce(() => new Promise((_, reject) => { fail = reject; }));
+   renderPage('?list=events');
+   await screen.findByRole('tab', { name: /Events/ });
+   openRow('Why 607');
+   const dialog = within(screen.getByRole('dialog'));
+   expect(await dialog.findByText('Reading Jeremiah 25')).toBeVisible();
+   const link = dialog.getByRole('link', { name: 'Open the research' });
+   expect(link).toHaveAttribute('href', '/research/seventy-years');
+   fail(new Error('body unavailable'));
+   const retry = await dialog.findByRole('button', { name: 'Try again' });
+   expect(dialog.getByText('Reading Jeremiah 25')).toBeVisible();
+   expect(link).toBeVisible();
+   fireEvent.click(retry);
+   await waitFor(() => expect(body).toHaveBeenCalledTimes(2));
+   expect(dialog.queryByRole('alert')).toBeNull();
 });

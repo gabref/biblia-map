@@ -33,30 +33,55 @@ function isIdList(value: unknown): value is string[] {
    return Array.isArray(value) && value.every(id => typeof id === 'string' && id.length > 0);
 }
 
-export function loadMarks(): { marks: Marks; persistent: boolean } {
-   const empty = { checked: [], unchecked: [] };
-   let raw: string | null;
-   try {
-      raw = localStorage.getItem(MARKS_KEY);
-   } catch {
-      return { marks: empty, persistent: false };
-   }
+const empty: Marks = { checked: [], unchecked: [] };
+let lastStored = empty;
+let sessionMarks = empty;
+
+function parseMarks(raw: string | null): Marks {
    if (raw) {
       try {
          const parsed = JSON.parse(raw);
          if (isIdList(parsed?.checked) && isIdList(parsed?.unchecked)) {
             const checked = new Set<string>(parsed.checked);
             const unchecked = new Set<string>(parsed.unchecked);
-            return { marks: { checked: [...checked], unchecked: [...unchecked].filter(id => !checked.has(id)) }, persistent: true };
+            return { checked: [...checked], unchecked: [...unchecked].filter(id => !checked.has(id)) };
          }
       } catch { /* An unreadable record should not prevent a new review. */ }
    }
-   return { marks: empty, persistent: true };
+   return empty;
+}
+
+// After a failed write, replay only this tab's outstanding edits over the latest stored marks.
+function reapplySessionEdits(stored: Marks): Marks {
+   const edited = new Set<string>();
+   for (const kind of [ 'checked', 'unchecked' ] as const) {
+      const before = new Set(lastStored[kind]), after = new Set(sessionMarks[kind]);
+      for (const id of before) if (!after.has(id)) edited.add(id);
+      for (const id of after) if (!before.has(id)) edited.add(id);
+   }
+   function merge(kind: keyof Marks) {
+      return [...stored[kind].filter(id => !edited.has(id)), ...sessionMarks[kind].filter(id => edited.has(id))];
+   }
+   return { checked: merge('checked'), unchecked: merge('unchecked') };
+}
+
+export function loadMarks(): { marks: Marks; persistent: boolean } {
+   let stored: Marks;
+   try {
+      stored = parseMarks(localStorage.getItem(MARKS_KEY));
+   } catch {
+      return { marks: sessionMarks, persistent: false };
+   }
+   sessionMarks = sessionMarks === lastStored ? stored : reapplySessionEdits(stored);
+   lastStored = stored;
+   return { marks: sessionMarks, persistent: sessionMarks === lastStored };
 }
 
 export function saveMarks(marks: Marks): boolean {
+   sessionMarks = marks;
    try {
       localStorage.setItem(MARKS_KEY, JSON.stringify(marks));
+      lastStored = marks;
       return true;
    } catch {
       return false;

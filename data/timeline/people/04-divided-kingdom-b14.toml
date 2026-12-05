@@ -434,3 +434,234 @@ label = { en = "Ephraimite warrior who killed three men of Judah", it = "Guerrie
 confidence = "low"
 sources = ["2 Chr 28:6-7"]
 notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+
+[[people]]
+id = "azariah-chief-of-ephraim"
+name = { en = "Azariah (son of Jehohanan)", it = "Azaria (figlio di Ieoanan)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Jehohanan is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+
+[[people]]
+id = "berechiah-son-of-meshillemoth"
+name = { en = "Berechiah (son of Meshillemoth)", it = "Berechia (figlio di Mesillemot)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Meshillemoth is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+
+[[people]]
+id = "jehizkiah"
+name = { en = "Jehizkiah (son of Shallum)", it = "Ezechia (figlio di Sallum)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Shallum is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+
+[[people]]
+id = "amasa-son-of-hadlai"
+name = { en = "Amasa (son of Hadlai)", it = "Amasa (figlio di Hadlai)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Hadlai is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in Ahaz’s time."
+
+[[people]]
+id = "azariah-son-of-jehallelel"
+name = { en = "Azariah (son of Jehallelel)", it = "Azaria (figlio di Ieallelel)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Merarites named among those who rose to work when Hezekiah called the Levites together (2 Chr 29:12). His father Jehallelel is named only as a relation, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "joel-son-azariah-kohathite"
+name = { en = "Joel (son of Azariah, Kohathite)", it = "Gioele (figlio di Azaria, cheatita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Kohathites named among those who rose to work (2 Chr 29:12). His father Azariah is named without a further description in a verse that has two other Azariahs; no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "kish-son-of-abdi"
+name = { en = "Kish (son of Abdi)", it = "Chis (figlio di Abdi)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Merarites named among those who rose to work (2 Chr 29:12). His father Abdi is not an entry here, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "eden"
+name = { en = "Eden (son of Joah)", it = "Eden (figlio di Ioa)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father is not an entry here, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "jeuel-son-of-elizaphan"
+name = { en = "Jeuel (of the sons of Elizaphan)", it = "Ieuel (dei figli di Elizafan)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "shimri-son-of-elizaphan"
+name = { en = "Shimri (of the sons of Elizaphan)", it = "Simri (dei figli di Elizafan)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "mattaniah-son-of-asaph"
+name = { en = "Mattaniah (of the sons of Asaph)", it = "Mattania (dei figli di Asaf)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."

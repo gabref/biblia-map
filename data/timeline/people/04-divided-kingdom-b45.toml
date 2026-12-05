@@ -975,6 +975,7 @@ notes = "1 Chr 2:38: Jehu became father to Azariah; 2:39: Azariah became father 
 id = "eleasah-son-of-helez"
 name = { en = "Eleasah", it = "Eleasa" }
 sex = "male"
+parents = ["helez-son-of-azariah"]
 refs = ["1 Chr 2:39", "1 Chr 2:40"]
 importance = "minor"
 notes = "1 Chr 2:39: Helez became father to Eleasah. The parent (helez-son-of-azariah) is created in Batch 46, so its link is added there."

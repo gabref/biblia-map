@@ -5,6 +5,7 @@
 id = "reaiah-son-of-shobal"
 name = { en = "Reaiah", it = "Reaia" }
 sex = "male"
+parents = ["shobal-son-of-hur"]
 ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-2" }]
 refs = ["1 Chr 4:2"]
 importance = "minor"
@@ -80,6 +81,7 @@ notes = "1 Chr 4:3: a son of the father of Etam (unnamed)."
 id = "penuel-father-of-gedor"
 name = { en = "Penuel", it = "Penuel" }
 sex = "male"
+parents = ["hur-firstborn-of-ephrathah"]
 ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
 refs = ["1 Chr 4:4"]
 importance = "minor"
@@ -102,6 +104,7 @@ notes = "1 Chr 4:4: Penuel was the father of Gedor. Gedor of 4:18 (son of Jered)
 id = "ezer-son-of-hur"
 name = { en = "Ezer", it = "Ezer" }
 sex = "male"
+parents = ["hur-firstborn-of-ephrathah"]
 ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
 refs = ["1 Chr 4:4"]
 importance = "minor"

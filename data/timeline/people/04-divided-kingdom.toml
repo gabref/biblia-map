@@ -638,6 +638,7 @@ notes = "Age 23 and 3 months (2 Ki 23:31); the article places the reign in the e
 id = "jehoiachin"
 name = { en = "Jehoiachin", it = "Ioiachin" }
 sex = "male"
+aliases = ["Jeconiah", "Ieconia"]
 roles = ["king"]
 parents = ["jehoiakim", "nehushta"]
 region = "judah"

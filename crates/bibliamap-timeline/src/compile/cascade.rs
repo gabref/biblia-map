@@ -31,6 +31,7 @@ pub struct ResolvedSection<'a> {
    pub writers_label: Option<&'a raw::Text>,
    pub place: Option<&'a raw::WritingPlace>,
    pub refers_to: Option<Vec<RawItem<'a, raw::RefersTo>>>,
+   pub has_own_refers_to: bool,
    pub meta: Vec<MetaLayer<'a>>,
    pub checked: bool,
 }
@@ -215,6 +216,7 @@ impl<'a> ResolvedChapter<'a> {
                writers_label: row.writers_label,
                place: row.place,
                refers_to: row.refers_to,
+               has_own_refers_to: change.refers_to.is_some(),
                meta: row.meta,
                checked: row.checked,
             });

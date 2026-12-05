@@ -445,6 +445,34 @@ refersTo=[{person="abraham", refs="Gen 1:2"}]
 }
 
 #[test]
+fn writer_only_section_keeps_one_chapter_refers_to_passage() {
+   let out = compile_fixture(&[
+      (
+         "events/more.toml",
+         "events=[{id='visit',title='Visit',when='10 CE',region='judah'}]",
+      ),
+      (
+         "writings/01-genesis.toml",
+         r#"
+book=1
+written="1500 BCE"
+[[overrides]]
+chapters=2
+refersTo=["visit"]
+[[overrides]]
+chapters=2
+verses="3-4"
+writers=["david"]
+"#,
+      ),
+   ]);
+   let event = passages(&out, "all", "visit");
+   assert_eq!(event.as_array().unwrap().len(), 1);
+   assert_eq!(event[0]["from"], "refersTo");
+   assert_eq!(event[0]["refs"], json!([[1002000, 1002000]]));
+}
+
+#[test]
 fn a_whole_chapter_refers_to_gives_the_chapter() {
    let out = compile_fixture(&[
       (
@@ -464,13 +492,16 @@ chapters=2
 verses="3-4"
 confidence="medium"
 sources="Gen 2:3"
-refersTo=[{person="david",mode="recalls",label="Remembered",confidence="low"}]
+refersTo=["visit",{person="david",mode="recalls",label="Remembered",confidence="low"}]
 "#,
       ),
    ]);
-   let event = &passages(&out, "all", "visit")[0];
-   assert_eq!(event["chapter"], "genesis-2");
-   assert_eq!(event["refs"], json!([[1002000, 1002000]]));
+   let event = passages(&out, "all", "visit");
+   assert_eq!(event.as_array().unwrap().len(), 2);
+   assert_eq!(event[0]["chapter"], "genesis-2");
+   assert_eq!(event[0]["refs"], json!([[1002000, 1002000]]));
+   assert_eq!(event[1]["from"], "refersTo");
+   assert_eq!(event[1]["refs"], json!([[1002003, 1002004]]));
    let section = &passages(&out, "all", "david")[0];
    assert_eq!(section["chapter"], "genesis-2");
    assert_eq!(section["refs"], json!([[1002003, 1002004]]));

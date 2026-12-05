@@ -170,7 +170,7 @@ fn writings(ctx: &Context, out: &mut ByEntry) {
       }
       let base = verse_id(ch.book, ch.chapter, 0).expect("canonical chapter");
       refers_to(ctx, out, ch.refers_to.as_deref(), &ch.id, [base, base]);
-      for section in &ch.sections {
+      for section in ch.sections.iter().filter(|s| s.has_own_refers_to) {
          let range = [
             base + i32::from(section.verses.0),
             base + i32::from(section.verses.1),

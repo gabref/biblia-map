@@ -1,0 +1,235 @@
+# Batch 13 of the people program (2 Ki 22:14 to 2 Chr 20:14): research log docs/timeline/research-log/people-b13.md
+# Every person has a verse basis; periods are windows from entries already in the timeline (confidence low) unless a verse or the Insight article states the year.
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "tikvah-father-of-shallum"
+name = { en = "Tikvah", it = "Ticva" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 22:14"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 22:14"]
+notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Shallum and Harhas have no entry here, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = "before 642 BCE"
+role = "lived"
+label = { en = "Father of Huldah’s husband Shallum", it = "Padre di Sallum, marito di Ulda" }
+confidence = "low"
+sources = ["2 Ki 22:14", "2 Ki 22:3"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: Huldah was consulted in Josiah’s 18th year, 642 BCE (entry huldah, event josiah-finds-the-law-book; 2 Ki 22:3, 22:14); her husband Shallum was already grown, so his father Tikvah lived before 642. Whether he was still alive then is not stated."
+
+[[people]]
+id = "nathan-melech"
+name = { en = "Nathan-melech", it = "Natan-Melec" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:11"]
+importance = "minor"
+tags = ["court-official"]
+confidence = "high"
+sources = ["2 Ki 23:11"]
+notes = "A court official after whom a chamber near the temple porticoes was named (2 Ki 23:11). Josiah barred the horses dedicated to the sun from entering the temple by that chamber; the text does not say whether Nathan-melech was alive then."
+
+[[people.periods]]
+region = "judah"
+when = "before 629 BCE"
+role = "served"
+label = { en = "Court official; a temple chamber bears his name", it = "Funzionario di corte; una stanza del tempio porta il suo nome" }
+confidence = "low"
+sources = ["2 Ki 23:11"]
+notes = "Window: the chamber is named in the account of Josiah’s reforms (2 Ki 23:4-24), and Josiah reigned 659-629 BCE (entry josiah). The text does not say when Nathan-melech served, so only the upper bound (the end of Josiah’s reign) is written."
+
+[[people]]
+id = "jeremiah-of-libnah"
+name = { en = "Jeremiah (of Libnah)", it = "Geremia (di Libna)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:31"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 23:31"]
+notes = "Father of Hamutal, mother of King Jehoahaz (2 Ki 23:31); from Libnah. A different man from the prophet Jeremiah. Hamutal (entry hamutal) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 651 BCE"
+role = "lived"
+label = { en = "Father of Hamutal, queen mother of Judah", it = "Padre di Amutal, madre del re Ioacaz" }
+confidence = "low"
+sources = ["2 Ki 23:31"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry hamutal has her born before 651 BCE (Jehoahaz 23 in 628, 2 Ki 23:31); her father lived before that."
+
+[[people]]
+id = "pedaiah-father-of-zebidah"
+name = { en = "Pedaiah", it = "Pedaia" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 23:36"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 23:36"]
+notes = "Father of Zebidah, mother of King Jehoiakim (2 Ki 23:36); from Rumah. Zebidah (entry zebidah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 653 BCE"
+role = "lived"
+label = { en = "Father of Zebidah, queen mother of Judah", it = "Padre di Zebida, madre del re Ioiachim" }
+confidence = "low"
+sources = ["2 Ki 23:36"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry zebidah has her born before 653 BCE (Jehoiakim 25 in 628, 2 Ki 23:36); her father lived before that."
+
+[[people]]
+id = "elnathan-father-of-nehushta"
+name = { en = "Elnathan (father of Nehushta)", it = "Elnatan (padre di Neusta)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 24:8"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Ki 24:8"]
+notes = "Father of Nehushta, mother of King Jehoiachin (2 Ki 24:8); of Jerusalem. Not stated to be the Elnathan son of Achbor of Jer 26:22. Nehushta (entry nehushta) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 636 BCE"
+role = "lived"
+label = { en = "Father of Nehushta, queen mother of Judah", it = "Padre di Neusta, madre del re Ioiachin" }
+confidence = "low"
+sources = ["2 Ki 24:8"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry nehushta has her born before 636 BCE (Jehoiachin 18 in 618, 2 Ki 24:8); her father lived before that."
+
+[[people]]
+id = "nebuzaradan"
+name = { en = "Nebuzaradan", it = "Nebuzaradan" }
+sex = "male"
+region = "babylonia"
+refs = ["2 Ki 25:8-20", "Jer 39:9-13", "Jer 40:1-5", "Jer 52:12-30"]
+importance = "minor"
+tags = ["babylonian-official", "chief-of-the-guard"]
+confidence = "high"
+sources = ["2 Ki 25:8", "Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "Chief of the guard of the king of Babylon, who came to Jerusalem in the 19th year of Nebuchadnezzar and burned the temple and the city (2 Ki 25:8-9), took the leading men to Riblah (2 Ki 25:18-20) and carried out a further deportation in the 23rd year (Jer 52:30). The Insight article gives 607 and 602 BCE."
+
+[[people.periods]]
+region = "babylonia"
+when = "607 BCE"
+role = "served"
+label = { en = "Chief of the guard: burns Jerusalem and exiles its people", it = "Capo della guardia: incendia Gerusalemme e ne deporta gli abitanti" }
+confidence = "high"
+sources = ["2 Ki 25:8", "Jer 52:12", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "The 19th year of Nebuchadnezzar (2 Ki 25:8) is the fall of Jerusalem, 607 BCE in the data (event fall-of-jerusalem); it-2 “Nebuzaradan” gives 607. The verses give the 7th (2 Ki 25:8) and the 10th (Jer 52:12) day of the fifth month; the article explains the two as his arrival and his entry into the city."
+
+[[people.periods]]
+region = "babylonia"
+when = "602 BCE"
+role = "served"
+label = { en = "Takes 745 more Jews into exile", it = "Deporta altri 745 Giudei" }
+confidence = "medium"
+sources = ["Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
+notes = "23rd year of Nebuchadnezzar (Jer 52:30). The article dates it 602 BCE (about five years after the fall). Counting the 19th year as 607 would give 603 for the 23rd; the one-year difference is not explained by the article, and the data follows the article. See the report."
+
+[[people]]
+id = "zephaniah-second-priest"
+name = { en = "Zephaniah (second priest)", it = "Sofonia (secondo sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Ki 25:18-21", "Jer 52:24-27", "Jer 21:1", "Jer 29:25", "Jer 37:3"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Ki 25:18", "Jer 52:24", { cite = "it-2 “Zephaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004696" }]
+notes = "The second priest, taken by Nebuzaradan to Riblah and put to death (2 Ki 25:18-21). The Insight article treats him as the Zephaniah, a leading priest, whom Zedekiah sent to Jeremiah (Jer 21:1; 37:3) and who received Shemaiah’s letter (Jer 29:25), and says he served in the last decade of Judah; the article does not argue the identification and the verses do not state it. Not the prophet Zephaniah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["617 BCE", "607 BCE"] }
+role = "served"
+label = { en = "Priest under Zedekiah, called the second priest", it = "Sacerdote sotto Sedechia, detto secondo sacerdote" }
+confidence = "low"
+sources = ["Jer 21:1", "Jer 37:3", "Jer 52:24", { cite = "it-2 “Zephaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004696" }]
+notes = "Window: the reign of Zedekiah, 617-607 BCE (entry zedekiah), the “last decade” of the article; Jer 29:25 is a letter after Jehoiachin’s exile in 617. The verses give no year for his service. Depends on the identification noted above."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Put to death at Riblah", it = "Messo a morte a Ribla" }
+confidence = "medium"
+sources = ["2 Ki 25:18-21", "Jer 52:24-27"]
+notes = "Taken after the fall of Jerusalem (2 Ki 25:8, 25:18) and struck down at Riblah (2 Ki 25:21); the fall is 607 BCE in the data (event fall-of-jerusalem). The article says he was killed following the fall, with no year."
+
+[[people]]
+id = "jaazaniah-son-of-maacathite"
+name = { en = "Jaazaniah (son of the Maacathite)", it = "Iaazania (figlio del maacatita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23"]
+importance = "minor"
+tags = ["army-chief"]
+confidence = "high"
+sources = ["2 Ki 25:23"]
+notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23). The list at Jer 40:8 names Jezaniah the son of the Maacathite in the same group, evidently the same man; the verses do not say so and no alias is written."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "served"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Comandante dell’esercito che va da Ghedalia a Mizpa" }
+confidence = "medium"
+sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
+notes = "Derived: the chiefs came after Nebuchadnezzar appointed Gedaliah (2 Ki 25:23), who was killed in the seventh month (2 Ki 25:25), the same year as the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "kareah"
+name = { en = "Kareah", it = "Carea" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "Jer 40:8"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Father of Johanan (2 Ki 25:23) and of Jonathan (Jer 40:8). Johanan (entry johanan-son-of-kareah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of the army chief Johanan", it = "Padre del comandante Ioanan" }
+confidence = "low"
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his sons were army chiefs at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+
+[[people]]
+id = "nethaniah-father-of-ishmael"
+name = { en = "Nethaniah", it = "Netania" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 25:23", "2 Ki 25:25", "Jer 41:1"]
+importance = "minor"
+tags = ["father", "royal-line"]
+confidence = "high"
+sources = ["2 Ki 25:23", "2 Ki 25:25"]
+notes = "Father of Ishmael, who killed Gedaliah; Ishmael was also a son of Elishama of the royal line (2 Ki 25:25; Jer 41:1), so Nethaniah is probably of that line, but the verses do not say how. Ishmael (entry ishmael-son-of-nethaniah) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of Ishmael, who killed Gedaliah", it = "Padre di Ismaele, che uccise Ghedalia" }
+confidence = "low"
+sources = ["2 Ki 25:23", "2 Ki 25:25"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Ishmael acted at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."

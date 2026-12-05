@@ -56,6 +56,7 @@ confidence = "high"
 [[people.periods]]
 region = "samaria"
 when = { between = ["33 CE", "36 CE"] }
+role = "lived"
 label = { en = "Practised magic in Samaria; baptized under Philip", it = "Praticava la magia in Samaria; battezzato tramite Filippo" }
 confidence = "low"
 sources = ["Acts 8:9-24"]
@@ -75,6 +76,7 @@ confidence = "high"
 [[people.periods]]
 place = "damascus"
 when = "c. 34 CE"
+role = "lived"
 label = { en = "Sent to restore Saul’s sight at Damascus", it = "Mandato a restituire la vista a Saulo a Damasco" }
 confidence = "low"
 sources = ["Acts 9:10-17"]
@@ -92,6 +94,7 @@ confidence = "high"
 [[people.periods]]
 place = "damascus"
 when = "c. 34 CE"
+role = "lived"
 label = { en = "Host of Saul on the street called Straight", it = "Ospitò Saulo nella strada chiamata Diritta" }
 confidence = "low"
 sources = ["Acts 9:11"]
@@ -110,6 +113,7 @@ confidence = "high"
 [[people.periods]]
 region = "judah"
 when = { between = ["34 CE", "36 CE"] }
+role = "lived"
 label = { en = "Paralyzed man healed by Peter at Lydda", it = "Paralitico guarito da Pietro a Lidda" }
 confidence = "low"
 sources = ["Acts 9:33-34"]
@@ -129,6 +133,7 @@ confidence = "high"
 [[people.periods]]
 place = "joppa"
 when = { between = ["34 CE", "36 CE"] }
+role = "lived"
 label = { en = "Disciple raised by Peter at Joppa", it = "Discepola risuscitata da Pietro a Ioppe" }
 confidence = "low"
 sources = ["Acts 9:36-41"]
@@ -146,6 +151,7 @@ confidence = "high"
 [[people.periods]]
 place = "joppa"
 when = { between = ["34 CE", "36 CE"] }
+role = "lived"
 label = { en = "Tanner at Joppa who hosted Peter", it = "Conciatore di Ioppe che ospitò Pietro" }
 confidence = "low"
 sources = ["Acts 9:43"]
@@ -192,6 +198,7 @@ confidence = "high"
 [[people.periods]]
 place = "jerusalem"
 when = "44 CE"
+role = "lived"
 label = { en = "Her house hosts the prayer meeting for Peter", it = "In casa sua si prega per Pietro" }
 confidence = "low"
 sources = ["Acts 12:12"]
@@ -209,6 +216,7 @@ confidence = "high"
 [[people.periods]]
 place = "jerusalem"
 when = "44 CE"
+role = "lived"
 label = { en = "Servant girl who answers Peter’s knock", it = "Serva che va ad aprire a Pietro" }
 confidence = "low"
 sources = ["Acts 12:13-15"]
@@ -226,6 +234,7 @@ confidence = "high"
 [[people.periods]]
 place = "caesarea"
 when = "44 CE"
+role = "lived"
 label = { en = "Chamberlain persuaded by Tyre and Sidon to seek peace", it = "Amministratore della casa del re, persuaso da Tiro e Sidone" }
 confidence = "low"
 sources = ["Acts 12:19-23"]
@@ -271,13 +280,13 @@ notes = "Window: after the famine relief of c. 46 CE (event antioch-congregation
 
 [[people]]
 id = "symeon-prophet-teacher-antioch"
-name = { en = "Symeon called Niger", it = "Simeone chiamato Niger" }
-aliases = ["Simeon", "Niger", "Simeone"]
+name = { en = "Symeon", it = "Simeone" }
+aliases = ["Symeon called Niger", "Simeon", "Niger", "Simeone chiamato Niger"]
 roles = ["prophet"]
 refs = ["Acts 13:1"]
 importance = "minor"
 sources = ["Acts 13:1"]
-notes = "Named among the prophets and teachers of Antioch (Acts 13:1)."
+notes = "Named among the prophets and teachers of Antioch (Acts 13:1); the verse calls him Symeon “who was called Niger”, which tells him apart from other men named Symeon."
 confidence = "high"
 
 [[people.periods]]
@@ -303,6 +312,7 @@ confidence = "high"
 [[people.periods]]
 place = "paphos"
 when = "c. 47 CE"
+role = "lived"
 label = { en = "Sorcerer who opposes Barnabas and Saul at Paphos", it = "Stregone che si oppone a Barnaba e Saulo a Pafo" }
 confidence = "low"
 sources = ["Acts 13:6-12"]
@@ -310,8 +320,8 @@ notes = "Window: same visit as the proconsul Sergius Paulus (entry sergius-paulu
 
 [[people]]
 id = "judas-barsabbas"
-name = { en = "Judas called Barsabbas", it = "Giuda chiamato Barsabba" }
-aliases = ["Judas Barsabbas", "Giuda Barsabba"]
+name = { en = "Judas Barsabbas", it = "Giuda Barsabba" }
+aliases = ["Judas called Barsabbas", "Giuda chiamato Barsabba"]
 sex = "male"
 roles = ["prophet"]
 refs = ["Acts 15:22", "Acts 15:27", "Acts 15:32"]
@@ -341,6 +351,7 @@ confidence = "high"
 [[people.periods]]
 place = "thessalonica"
 when = { between = ["49 CE", "50 CE"] }
+role = "lived"
 label = { en = "Hosts Paul and Silas at Thessalonica", it = "Ospita Paolo e Sila a Tessalonica" }
 confidence = "low"
 sources = ["Acts 17:5-9"]
@@ -358,6 +369,7 @@ confidence = "high"
 [[people.periods]]
 place = "athens"
 when = { between = ["49 CE", "50 CE"] }
+role = "lived"
 label = { en = "Becomes a believer at Athens", it = "Diventa credente ad Atene" }
 confidence = "low"
 sources = ["Acts 17:34"]
@@ -376,6 +388,7 @@ confidence = "high"
 [[people.periods]]
 place = "athens"
 when = { between = ["49 CE", "50 CE"] }
+role = "lived"
 label = { en = "Judge of the Areopagus; becomes a believer", it = "Giudice dell’Areopago; diventa credente" }
 confidence = "low"
 sources = ["Acts 17:34"]
@@ -393,6 +406,7 @@ confidence = "high"
 [[people.periods]]
 place = "corinth"
 when = { between = ["50 CE", "52 CE"] }
+role = "lived"
 label = { en = "Worshipper of God whose house is next to the synagogue; Paul moves in", it = "Adoratore di Dio, la cui casa è accanto alla sinagoga; Paolo vi si trasferisce" }
 confidence = "low"
 sources = ["Acts 18:7"]
@@ -410,6 +424,7 @@ confidence = "high"
 [[people.periods]]
 place = "corinth"
 when = { between = ["50 CE", "52 CE"] }
+role = "lived"
 label = { en = "Presiding officer of the synagogue; believes with his household", it = "Capo della sinagoga; crede con la sua casa" }
 confidence = "low"
 sources = ["Acts 18:8"]
@@ -428,6 +443,7 @@ confidence = "high"
 [[people.periods]]
 place = "corinth"
 when = { between = ["51 CE", "52 CE"] }
+role = "lived"
 label = { en = "Presiding officer of the synagogue, beaten before Gallio’s judgment seat", it = "Capo della sinagoga, picchiato davanti al tribunale di Gallione" }
 confidence = "low"
 sources = ["Acts 18:12-17"]
@@ -445,6 +461,7 @@ confidence = "high"
 [[people.periods]]
 place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
+role = "lived"
 label = { en = "Paul teaches daily in his school auditorium at Ephesus", it = "Paolo tiene discorsi ogni giorno nella sua scuola a Efeso" }
 confidence = "low"
 sources = ["Acts 19:9"]
@@ -482,6 +499,7 @@ confidence = "high"
 [[people.periods]]
 place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
+role = "lived"
 label = { en = "Silversmith who stirs up the riot at Ephesus", it = "Argentiere che solleva il tumulto a Efeso" }
 confidence = "low"
 sources = ["Acts 19:23-41"]
@@ -500,6 +518,7 @@ confidence = "high"
 [[people.periods]]
 place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
+role = "lived"
 label = { en = "Seized in the theater at Ephesus with Gaius", it = "Trascinato nel teatro di Efeso con Gaio" }
 confidence = "low"
 sources = ["Acts 19:29"]
@@ -526,6 +545,7 @@ confidence = "high"
 [[people.periods]]
 place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
+role = "lived"
 label = { en = "Seized in the theater at Ephesus with Aristarchus", it = "Trascinato nel teatro di Efeso con Aristarco" }
 confidence = "low"
 sources = ["Acts 19:29"]
@@ -543,6 +563,7 @@ confidence = "high"
 [[people.periods]]
 place = "ephesus"
 when = { between = ["52 CE", "56 CE"] }
+role = "lived"
 label = { en = "Pushed forward by the Jews to address the crowd", it = "Spinto avanti dai giudei per parlare alla folla" }
 confidence = "low"
 sources = ["Acts 19:33-34"]
@@ -634,6 +655,7 @@ confidence = "high"
 [[people.periods]]
 place = "troas"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Falls from a window at Troas and is raised", it = "Cade da una finestra a Troas ed è risuscitato" }
 confidence = "low"
 sources = ["Acts 20:6-12"]
@@ -651,6 +673,7 @@ confidence = "high"
 [[people.periods]]
 region = "judah"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Host of Paul and his companions on the way to Jerusalem", it = "Ospita Paolo e i compagni durante il viaggio verso Gerusalemme" }
 confidence = "low"
 sources = ["Acts 21:16"]
@@ -705,6 +728,7 @@ confidence = "high"
 [[people.periods]]
 place = "caesarea"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Public speaker who accuses Paul before Felix", it = "Oratore che accusa Paolo davanti a Felice" }
 confidence = "low"
 sources = ["Acts 24:1-9"]
@@ -726,6 +750,7 @@ confidence = "high"
 [[people.periods]]
 place = "caesarea"
 when = { between = ["56 CE", "58 CE"] }
+role = "lived"
 label = { en = "Hears Paul with her husband Felix", it = "Ascolta Paolo con il marito Felice" }
 confidence = "low"
 sources = ["Acts 24:24", { cite = "it-1 “Drusilla”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001227" }]
@@ -746,6 +771,7 @@ confidence = "high"
 [[people.periods]]
 place = "caesarea"
 when = "c. 58 CE"
+role = "lived"
 label = { en = "Visits Festus at Caesarea with Agrippa II and hears Paul", it = "Visita Festo a Cesarea con Agrippa II e ascolta Paolo" }
 confidence = "medium"
 sources = ["Acts 25:13", { cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
@@ -754,6 +780,7 @@ notes = "Window: the same visit as Agrippa II’s (entry agrippa-ii, c. 58 CE); 
 [[people.periods]]
 place = "jerusalem"
 when = "65 CE"
+role = "lived"
 label = { en = "Pleads with the governor Florus for the Jews at Jerusalem", it = "Intercede presso il governatore Floro per i giudei a Gerusalemme" }
 confidence = "medium"
 sources = [{ cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
@@ -789,6 +816,7 @@ confidence = "high"
 [[people.periods]]
 place = "malta"
 when = { between = ["58 CE", "59 CE"] }
+role = "lived"
 label = { en = "Principal man of Malta; hosts the shipwrecked for three days", it = "Uomo principale dell’isola di Malta; ospita i naufraghi per tre giorni" }
 confidence = "low"
 sources = ["Acts 28:1-10"]
@@ -807,7 +835,7 @@ confidence = "high"
 [[people.periods]]
 place = "cenchreae"
 when = "c. 56 CE"
-role = "served"
+role = "ministered"
 label = { en = "Commended as a minister of the congregation at Cenchreae", it = "Raccomandata come ministro della congregazione di Cencrea" }
 confidence = "low"
 sources = ["Rom 16:1-2"]
@@ -825,6 +853,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted by Paul; first of Asia to believe", it = "Salutato da Paolo; primizia dell’Asia" }
 confidence = "low"
 sources = ["Rom 16:5"]
@@ -843,6 +872,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted by Paul for her hard work", it = "Salutata da Paolo per la sua fatica" }
 confidence = "low"
 sources = ["Rom 16:6"]
@@ -861,6 +891,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as Paul’s relative and fellow prisoner", it = "Salutato come parente e compagno di prigionia di Paolo" }
 confidence = "low"
 sources = ["Rom 16:7"]
@@ -879,6 +910,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as Paul’s relative and fellow prisoner", it = "Salutato come parente e compagno di prigionia di Paolo" }
 confidence = "low"
 sources = ["Rom 16:7"]
@@ -896,6 +928,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as Paul’s beloved in the Lord", it = "Salutato come caro a Paolo nel Signore" }
 confidence = "low"
 sources = ["Rom 16:8"]
@@ -913,6 +946,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as Paul’s beloved", it = "Salutato come caro a Paolo" }
 confidence = "low"
 sources = ["Rom 16:9"]
@@ -930,6 +964,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as a fellow worker in Christ", it = "Salutato come compagno d’opera in Cristo" }
 confidence = "low"
 sources = ["Rom 16:9"]
@@ -947,6 +982,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as the approved one in Christ", it = "Salutato come colui che ha il favore di Cristo" }
 confidence = "low"
 sources = ["Rom 16:10"]
@@ -965,6 +1001,7 @@ confidence = "high"
 [[people.periods]]
 place = "rome"
 when = "c. 56 CE"
+role = "lived"
 label = { en = "Greeted as Paul’s relative", it = "Salutato come parente di Paolo" }
 confidence = "low"
 sources = ["Rom 16:11"]

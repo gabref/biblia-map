@@ -84,3 +84,9 @@ Counts: added 51; left out as genealogy 0; already present 0; could not place 1 
 - Add `parents = ["jephunneh-father-of-caleb"]` to caleb-son-of-jephunneh; `parents = ["zippor"]` to balak; `parents = ["beor-father-of-balaam"]` to balaam; `parents = ["nun"]` to joshua.
 - Checklist ids `reba` and `rekem-king-of-midian` (Num 31:8) are not in my batch; `nemuel` is genealogy. Zur king of Midian has no checklist row.
 - Ahiman/Sheshai/Talmai expulsion (Josh 15:14; Judg 1:10) is undated in the data; an event could be added.
+
+## Review 2026-12-05
+
+- Important 2 applied: puah-hebrew-midwife-egypt and shiphrah now `before 1593 BCE`. 1593 BCE is the birth of Moses, not the decree; Ex 1:15-22 gives no interval before Ex 2:1-2, and Aaron was already born (Ex 7:7). Confidence stays low; the notes say the window is open at the start.
+- Minor: `hur-king-of-midian` name is now the plain NWT "Hur" (it "Hur"); the distinction from the Hur who helped Moses is in the notes and the id (id unchanged).
+- All periods already carry a `role`.

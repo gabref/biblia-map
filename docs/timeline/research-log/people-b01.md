@@ -33,3 +33,11 @@ Er and Onan: `died = before 1728 BCE` (Gen 46:12). Zerah and Machir have no `bor
 ## Needs outside my file
 - `tamar-wife-of-er`: add `spouses = ["er-son-of-judah"]`.
 - `judith` and `basemath-daughter-of-elon` have no `parents`; Beeri and Elon were left out as genealogy (the owner may want them as people for the family tree).
+
+## Review 2026-12-05
+
+- Important 1 applied: hirah, er-son-of-judah, onan, shelah-son-of-judah, zerah-son-of-judah now start at 1750 BCE (Gen 38:1 comes after Joseph's sale, 1750 BCE, by text order; basis low) and end at 1728 BCE (Gen 46:12). Their start no longer sits at Judah's own birth window.
+- Important 1, Machir: `when = { to = "1657 BCE" }`, open start; no source gives the interval after Manasseh's birth (1737-1730 BCE), so none is drawn.
+- Minor: `bera` (king of Sodom) and `birsha` (king of Gomorrah), Gen 14:2, added with the same window as the other kings of Gen 14 (1943-1933 BCE, low, it-1 "Abraham" opened as in the rest of the file). Names checked in the Italian text (Bera, Birsa). Counts now: added 21.
+- All periods already carried a `role`.
+- The "Needs outside my file" list (tamar-wife-of-er spouse link; parents of judith and basemath) stands.

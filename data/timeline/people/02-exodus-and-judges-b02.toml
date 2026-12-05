@@ -18,12 +18,12 @@ notes = "A Hebrew midwife who did not carry out the king’s order to kill the n
 
 [[people.periods]]
 region = "egypt"
-when = "1593 BCE"
+when = "before 1593 BCE"
 role = "served"
 label = { en = "Hebrew midwife", it = "Levatrice ebrea" }
 confidence = "low"
 sources = ["Ex 1:15-22", "Ex 2:1-2"]
-notes = "Window: the decree to the midwives (Ex 1:15-16) belongs to the persecution that leads to the birth of Moses (Ex 2:1-2), dated 1593 BCE in the entry birth-of-moses (it-2 “Moses”). The verses give no year for the decree itself; the date is the anchor’s, not hers."
+notes = "Window: the decree to the midwives (Ex 1:15-16) belongs to the persecution that leads to the birth of Moses (Ex 2:1-2), dated 1593 BCE in the entry birth-of-moses (it-2 “Moses”). The verses give no year and no interval for the decree (Ex 1:15-22 stands before Ex 2:1-2, and Aaron was already born, Ex 7:7), so it may precede the birth by years: the window is open at the start and ends at 1593 BCE."
 
 [[people]]
 id = "shiphrah"
@@ -38,12 +38,12 @@ notes = "A Hebrew midwife named with Puah (Ex 1:15); same decree and same placem
 
 [[people.periods]]
 region = "egypt"
-when = "1593 BCE"
+when = "before 1593 BCE"
 role = "served"
 label = { en = "Hebrew midwife", it = "Levatrice ebrea" }
 confidence = "low"
 sources = ["Ex 1:15-22", "Ex 2:1-2"]
-notes = "Window: same as Puah (id puah-hebrew-midwife-egypt): the decree of Ex 1:15-16 is tied to the time of the birth of Moses, 1593 BCE (entry birth-of-moses). No year for the decree is given in the verses."
+notes = "Window: same as Puah (id puah-hebrew-midwife-egypt): the decree of Ex 1:15-16 is tied to the time of the birth of Moses, 1593 BCE (entry birth-of-moses). The verses give no year and no interval for the decree, so the window is open at the start and ends at the birth of Moses, 1593 BCE."
 
 [[people]]
 id = "gershom-son-of-moses"
@@ -864,7 +864,7 @@ notes = "Window: Num 31:2 sends the war before Moses dies, so within the 40th ye
 
 [[people]]
 id = "hur-king-of-midian"
-name = { en = "Hur (king of Midian)", it = "Hur (re di Madian)" }
+name = { en = "Hur", it = "Hur" }
 sex = "male"
 roles = ["ruler"]
 region = "midian"
@@ -872,7 +872,7 @@ refs = ["Num 31:8", "Josh 13:21"]
 importance = "minor"
 confidence = "high"
 sources = ["Num 31:8", "Josh 13:21"]
-notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). Not the Hur who helped Moses (entry hur-friend-of-moses)."
+notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). Not the Hur who helped Moses (entry hur-friend-of-moses): the name is the same in the NWT, the id carries the distinction."
 
 [[people.periods]]
 region = "midian"

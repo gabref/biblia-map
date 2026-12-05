@@ -121,6 +121,44 @@ notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75
 
 
 [[people]]
+id = "bera"
+name = { en = "Bera", it = "Bera" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Sodom, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Sodom, in the war of Gen 14", it = "Re di Sodoma, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "birsha"
+name = { en = "Birsha", it = "Birsa" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Gomorrah, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Gomorrah, in the war of Gen 14", it = "Re di Gomorra, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
 id = "aner"
 name = { en = "Aner", it = "Aner" }
 sex = "male"
@@ -272,12 +310,12 @@ notes = "Adullamite, Judah’s companion and friend; Judah stayed near him and l
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1774 BCE", "1728 BCE"] }
+when = { between = ["1750 BCE", "1728 BCE"] }
 role = "lived"
 label = { en = "Judah’s Adullamite friend", it = "Amico adullamita di Giuda" }
 confidence = "low"
 sources = ["Gen 38:1", "Gen 38:12", "Gen 38:20"]
-notes = "Window: Judah was born between 1774 and 1767 BCE (entry judah-son-of-jacob) and Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. Gen 38:1 says only “about that time” after Joseph’s sale (1750 BCE), so the real time may be narrower."
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
 
 
 [[people]]
@@ -293,12 +331,12 @@ notes = "Judah’s firstborn; his wife was Tamar; Jehovah put him to death for b
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1774 BCE", "1728 BCE"] }
+when = { between = ["1750 BCE", "1728 BCE"] }
 role = "lived"
 label = { en = "Son of Judah", it = "Figlio di Giuda" }
 confidence = "low"
 sources = ["Gen 38:3", "Gen 46:12"]
-notes = "Window: Judah was born between 1774 and 1767 BCE (entry judah-son-of-jacob) and Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. Gen 38:1 says only “about that time” after Joseph’s sale (1750 BCE), so the real time may be narrower."
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
 
 
 [[people]]
@@ -313,12 +351,12 @@ notes = "Judah’s second son; refused to raise offspring for his brother Er and
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1774 BCE", "1728 BCE"] }
+when = { between = ["1750 BCE", "1728 BCE"] }
 role = "lived"
 label = { en = "Son of Judah", it = "Figlio di Giuda" }
 confidence = "low"
 sources = ["Gen 38:4", "Gen 46:12"]
-notes = "Window: Judah was born between 1774 and 1767 BCE (entry judah-son-of-jacob) and Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. Gen 38:1 says only “about that time” after Joseph’s sale (1750 BCE), so the real time may be narrower."
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
 
 
 [[people]]
@@ -332,12 +370,12 @@ notes = "Judah’s third son, born at Achzib; Tamar was not given to him (Gen 38
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1774 BCE", "1728 BCE"] }
+when = { between = ["1750 BCE", "1728 BCE"] }
 role = "lived"
 label = { en = "Son of Judah", it = "Figlio di Giuda" }
 confidence = "low"
 sources = ["Gen 38:5", "Gen 46:12"]
-notes = "Window: Judah was born between 1774 and 1767 BCE (entry judah-son-of-jacob) and Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. Gen 38:1 says only “about that time” after Joseph’s sale (1750 BCE), so the real time may be narrower."
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
 
 
 [[people]]
@@ -351,12 +389,12 @@ notes = "Twin of Perez, born to Judah and Tamar, with the scarlet thread on his 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1774 BCE", "1728 BCE"] }
+when = { between = ["1750 BCE", "1728 BCE"] }
 role = "lived"
 label = { en = "Son of Judah", it = "Figlio di Giuda" }
 confidence = "low"
 sources = ["Gen 38:30", "Gen 46:12"]
-notes = "Window: Judah was born between 1774 and 1767 BCE (entry judah-son-of-jacob) and Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. Gen 38:1 says only “about that time” after Joseph’s sale (1750 BCE), so the real time may be narrower."
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
 
 
 [[people]]
@@ -370,10 +408,10 @@ notes = "Manasseh’s son; Joseph saw Machir’s sons born on his knees (Gen 50:
 
 [[people.periods]]
 region = "egypt"
-when = { between = ["1737 BCE", "1657 BCE"] }
+when = { to = "1657 BCE" }
 role = "lived"
 label = { en = "Manasseh’s son; his sons born in Joseph’s lifetime", it = "Figlio di Manasse; i suoi figli nascono ai tempi di Giuseppe" }
 confidence = "low"
 sources = ["Gen 50:23", "Gen 50:26"]
-notes = "Window: Manasseh’s birth, 1737 BCE at the earliest (entry manasseh-son-of-joseph) to Joseph’s death in 1657 BCE (entry joseph, Gen 50:26). Joseph lived in Egypt (entry joseph)."
+notes = "Window: open start, ending at Joseph’s death in 1657 BCE (Gen 50:26, entry joseph), by which time Machir’s sons were born (Gen 50:23). He was born after Manasseh (1737-1730 BCE, entry manasseh-son-of-joseph) but no source gives the interval, so no start is drawn. Joseph lived in Egypt (entry joseph)."
 

@@ -79,7 +79,7 @@ Dates that come from a publication rather than from an anchor window: herodias 3
 
 ## Left out
 
-- Genealogy, no time anchor: `barachiah` (father of the Zechariah of Matt 23:35, an earlier figure), `jonah-father-of-peter`, `simon-father-of-judas-iscariot`, `clopas`, `timaeus`, `phanuel`, `alexander-son-of-simon`, `rufus`, `joses`, `james-the-less`, `philip-brother-of-herod` (Matt 14:3 names him only as Herodias' husband; no date for him).
+- Genealogy, no time anchor: `barachiah` (father of the Zechariah of Matt 23:35, an earlier figure), `jonah-father-of-peter`, `simon-father-of-judas-iscariot`, `clopas`, `timaeus`, `phanuel`, `alexander-son-of-simon`, `joses`, `james-the-less`, `philip-brother-of-herod` (Matt 14:3 names him only as Herodias' husband; no date for him).
 - Not a person: `lazarus-the-beggar`.
 - `james-the-less` may be the existing `james-son-of-alphaeus`; the verses do not say, so nothing was merged.
 
@@ -97,3 +97,14 @@ Dates that come from a publication rather than from an anchor window: herodias 3
 - `paul`: a relation (Gamaliel as teacher, Acts 22:3, per Insight "Gamaliel") pointing at `gamaliel-pharisee-teacher-law`.
 - A region for Abilene (Lysanias uses `aram`, noted in the entry).
 - Italian spelling: the prophetess (`anna`) and the high priest (`annas`) are both "Anna" in the Italian text.
+
+## Review 2026-12-05
+
+- Important 3 applied: `joseph-brother-of-jesus` and `simon-brother-of-jesus` lose `parents = ["mary-mother-of-jesus"]`. Matt 13:55 and Mark 6:3 name "his mother called Mary" and "his brothers" side by side without saying she is their mother, and no page was opened that states it. The sibling relation to Jesus stays; the notes say so.
+- Important 4 applied: `name` of alexander-high-priestly-family and john-high-priestly-family is now plain "Alexander" / "John" (it Alessandro, Giovanni); the doubt (Acts 4:6 does not say they are relatives) is in notes. Ids unchanged (the file's ids are referenced by the checklist and the earlier report).
+- Important 5 applied: `rufus` added (Rom 16:13 greets him in the letter to the Romans, dated c. 56 CE in the entry writing romans, high). Rome is assumed from the address of the letter, `low`. No link to Simon of Cyrene (Mark 15:21 names a Rufus as his son; no verse says it is the same man). The leave-out note of Simon of Cyrene is reworded; the earlier statement that Rufus was left out as genealogy is withdrawn. Counts now: added 44; Alexander son of Simon remains left out.
+- Minor, role: all 41 periods without `role` now carry one: `lived` (a scene's window has the scene in `label`), `ministered` for Mary Magdalene, Mary mother of James and Joses, Salome, Joanna and Susanna (Luke 8:3, serving Jesus), `prophesied` for Anna.
+- Minor, names: every disambiguated name is now the plain NWT name (Joseph, Simon, Mary, Simeon, Anna, Lazarus, Ananias, Gamaliel, Alexander, John, and so on) with the distinction in notes. Ids unchanged.
+- Minor, archelaus: the secular reign added as an alternative on both ends, 4 BCE to 6 CE, from Livius.org "Herod Archelaus" (opened; banished to Vienna in Gaul in 6 CE). JW value kept (1 BCE to c. 9 CE, derived).
+- Minor, malchus: the `relations` link to Caiaphas removed; the notes keep it as an inference (John 18:13), low, with Annas as the other possible high priest.
+- Minor, theophilus: no `sex` (kept as left out).

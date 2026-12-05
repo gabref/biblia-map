@@ -93,3 +93,13 @@ Every name and `it` spelling comes from the verse text on disk (inner stress acc
 - `felix`: add `spouses = ["drusilla"]`.
 - `agrippa-ii`: sibling relations back to drusilla and bernice (children of herod-agrippa-i are derived from my `parents`).
 - Tychicus, Trophimus: later periods (Eph 6:21, Col 4:7, 2 Tim 4:20) need the dates of those letters, not opened in this batch.
+
+## Review 2026-12-05
+
+Sweep of this file against the six rules of "What the first review found". 41 changes in all.
+
+- Rule 5, roles (37 changes): 37 periods had no `role`; each now has one (`lived` for scenes and the Rom 16 greetings, the scene being in `label`).
+- Rule 5, one more: phoebe `served` changed to `ministered` (Rom 16:1 calls her a minister).
+- Rule 4, names (3 changes): `symeon-prophet-teacher-antioch` name is now "Symeon" (it "Simeone"), the NWT name, with "called Niger" in aliases and notes; `judas-barsabbas` name is now "Judas Barsabbas" (it "Giuda Barsabba"), as the file of b19 names Joseph Barsabbas, the "called" form kept in aliases. Ids unchanged.
+- Rule 1 (child window at the parent's birth): none found. Rule 2 (anchor year for every scene): checked blastus, mary-mother-of-john-mark and rhoda (44 CE: Passover to Agrippa's death in the same year), eutychus, mnason, claudius-lysias (56 CE of the arrest year, the verses put them in it), the Rom 16 people (the letter's year, stated in each note); no change. Rule 3 (family links): drusilla and bernice parents and siblings rest on it-1 "Drusilla" and "Bernice" (opened); drusilla's spouse on Acts 24:24; relative links of andronicus, junias, herodion state Paul's own word; no change. Rule 6: sceva, pyrrhus and aristobulus appear only as relations or as a household, so the leave-out stands.
+- Rufus (Rom 16:13) is placed in b19, not here, as he is outside the batch range (Rom 16:11).

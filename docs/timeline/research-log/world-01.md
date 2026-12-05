@@ -173,3 +173,42 @@ Confidence is that of the entry unless stated.
 - `jehoiachin-released` was also written by the exile batch; that entry is kept (in
   `events/03-exile-and-return.toml`, 580 BCE with alternatives 581 and 561 secular) and this
   batch's copy was removed. The Livius-derived 562 BCE alternative is therefore not in the data.
+
+## Review 2026-12-05
+
+Pages opened for this review: it-1 “Jehoiachin”, “Evil-merodach”, “Ahasuerus”, “Darius”, “Asenappar”, “Alexander”; it-2 “Tiglath-pileser (III)”, “Pul”, “Tirhakah”, “Nabonidus”, “Sargon”, “Nebuchadnezzar”; Livius: Achaemenid kings, Aššurbanipal, 25th Dynasty, Nebuchadnezzar II, Babylonian Empire, Alexander the Great; Italian wol searches for Asenappar, Nabonedo, Assuero; Italian verses 2 Re 19:9 and Isaia 37:9 (on disk).
+
+1. evil-merodach / jehoiachin-released: no value changed; note added to `evil-merodach` (it-1 “Jehoiachin” says evidently 580 BCE; it-1 “Evil-merodach” says 581 and gives no date for the release's calendar year); see "For the owner".
+2. cambyses-ii, ahasuerus-king-of-persia, tiglath-pileser, asenappar, tirhakah, nabonidus: person `confidence = "medium"`, reign periods untouched; hedges confirmed on the pages (“may have been Cambyses”; “believed to be Xerxes I”, 496 'this would mean'; “most scholars conclude” in Pul and “commonly suggested” in Tiglath-pileser; “evidently a clipped rendering”; “usually identified”; “apparently indicated”) and written in `notes`.
+3. tirhakah: `name.it = "Tiraca"` (Italian 2 Re 19:9 and Isaia 37:9 read Tiràca); "Tirhaca" kept as alias.
+4. ashurbanipal-sacks-thebes: window cut to 667-666 (secular, medium). The 25th Dynasty page says the fourth campaign of 667/666 took Memphis and sacked Thebes, with no year for the sack. The Aššurbanipal page says he reconquers Egypt up to Thebes in 667-664 and puts the sack of Thebes (by Psammetichus) in the 664 entry on Taharqo's death and Tanwetamani's attack; it does not date a sack by Ashurbanipal to 664. Asked twice with different wording; same answer. 664 removed; not kept as an alternative because the page ties it to another sack.
+5. Event links: `sennacherib` and `tirhakah` added to sennacherib-invades-judah (2 Ki 19:9 / Isa 37:9 read: Tirhakah sets out to fight Sennacherib during the campaign); `necho` added to josiah-killed-at-megiddo and battle-of-carchemish. Only `people` lists changed. The checker reported nothing for these links, so none was undone.
+6. sargon: note rewritten; the page says 17 years possible only with Sennacherib as coregent and error equally likely; the 8-year gap and 740/732 are marked as derived by the batch.
+7. shalmaneser: alias “Salmanèser” removed.
+8. cambyses-ii: 530 alternative reworded to what it-1 “Darius” says (evidently took the title King of Babylon on 1 Nisan 530, made coregent with Cyrus; the page text does contain "coregent", checked twice); `chronology = "jw"` because it is a JW figure (the model has only jw and secular); the Livius bounds ('before 31 August 530') are noted separately.
+9. augustus: NOT done; tiberius, claudius: `of = "roman-empire"` added. For augustus the checker warns that his reign (from 31 BCE) is outside the group's dates (from 27 BCE); no date changed, link not added. The PM can decide whether the group should start at 31 BCE or Augustus' period at 27.
+10. nebuchadnezzar: NOT done. The entry is in `people/04-divided-kingdom.toml`, not 05, which is outside my allowed files (an edit there was refused). Findings from it-2 “Nebuchadnezzar” (opened twice): ruled 43 years (624-582); first official year 624; the accession year is not given as 625 (625 is the year given for Carchemish, Jehoiakim's 4th year); no statement of when he died. Livius, Nebuchadnezzar II: became king August 605, died 562. Proposed edit: period `when = { from = { year = "625 BCE", confidence = "medium" (derived), alternatives = [605 BCE secular, Livius] }, to = { year = "582 BCE", alternatives = [562 BCE secular, Livius] } }`, period `confidence = "high"`, sources it-2 “Nebuchadnezzar”, and a note replacing "from memory".
+11. medo-persian-empire: closed at 331 BCE, medium, sources it-1 “Alexander” and Livius. Neither page states the year of Gaugamela: Livius has the Euphrates crossing in summer 331 and the winter at Persepolis in 330, so 331 is derived; note says so. The event alexander-defeats-persia itself stays unverified.
+12. berodach-baladan: note and source added: Livius, Babylonian Empire, gives Marduk-apla-iddin 721-710 and 703.
+13. "Check it" text removed from asenappar, ahasuerus-king-of-persia, xerxes-invades-greece; nabonidus' Italian name was already Nabonedo (Italian Insight article of that title found); Assurbanipal and Serse seen on Italian wol pages.
+14. darius-i-becomes-king: sources and notes now say it-1 “Darius” ties 522 to Cambyses' death without stating Darius' accession year, and the Livius list starts Darius' row at 29 September 522 (unlabelled table).
+
+Check: `check --strict` shows no error or warning from the files of this batch; the remaining errors are in other agents' files (`between 1467 BCE and c. 1173 BCE` in people/02 and events/01).
+
+### For the owner
+
+- evil-merodach / jehoiachin-released: it-1 “Jehoiachin” gives 580 BCE for the release (evidently, in the accession year of Evil-merodach); it-1 “Evil-merodach” gives 581 for his accession. The two JW articles differ by a year. Nothing changed: the event is drawn at 580 with 581 as an alternative, and the reign of Evil-merodach starts in 581.
+- Secular reigns that do not contain the same ruler's JW-dated events (basis for deciding how to draw them):
+
+| Ruler | Reign drawn (secular) | JW-dated event | JW year | Gap (years) |
+| --- | --- | --- | --- | --- |
+| shishak | 945–924 | invades Judah, Rehoboam's 5th year | 993 | 48 |
+| tirhakah | c. 690–664 | campaign in Hezekiah's 14th year | 732 | 42 |
+| necho | 610–595 | Josiah killed at Megiddo | 629 | 19 |
+| necho | 610–595 | defeated at Carchemish | 625 | 15 |
+| hophra | 589–567 | Jews flee to Egypt (Jer 44) | 607 | 18 |
+| tiglath-pileser | 744–727 | tribute of Menahem (reign ends c. 781) | c. 781 | 37 |
+| shalmaneser | 726–722 | fall of Samaria | 740 | 14 |
+| sargon | 721–705 | fall of Samaria | 740 | 19 |
+| sennacherib | 704–681 | campaign against Judah | 732 | 28 |
+| esar-haddon | 680–669 | Sennacherib killed about 20 years after 732 | about 712 | 31 |

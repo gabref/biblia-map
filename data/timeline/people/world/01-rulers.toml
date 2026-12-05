@@ -61,14 +61,15 @@ notes = "Derived: Hoshea reigned c. 758-740 BCE in it-2 “Shalmaneser”, and 2
 
 [[people]]
 id = "tirhakah"
-name = { en = "Tirhakah", it = "Tirhaca" }
-aliases = ["Taharqa", "Taharqo", "Tiraca"]
+name = { en = "Tirhakah", it = "Tiraca" }
+aliases = ["Taharqa", "Taharqo", "Tirhaca"]
 sex = "male"
 roles = ["ruler"]
 region = "egypt"
+confidence = "medium"
 refs = ["2 Ki 19:9", "Isa 37:9"]
 sources = [{ cite = "it-2 “Tirhakah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004422" }, "2 Ki 19:9"]
-notes = "Insight: usually identified with Pharaoh Taharqa, 'the Ethiopian king of Egypt'; the article says the dates historians give for Taharqa do not fit Bible chronology (it puts him in Hezekiah's time, 732 BCE in the JW chronology). The reign below is the secular one."
+notes = "Medium because the identification is hedged: it-2 “Tirhakah” says he is usually identified with Pharaoh Taharqa, and that the dates historians give for Taharqa do not fit Bible chronology (the page gives no year of its own). 2 Ki 19:9 / Isa 37:9 (Italian: Tiràca): the king, Sennacherib, hears that Tirhakah king of Ethiopia has set out to fight him; the article places this in Hezekiah's reign, and Hezekiah's 14th year is 732 BCE in the JW chronology (it-1 “Hezekiah”). Italian name read in the Italian verses 2 Re 19:9 and Isaia 37:9, accent dropped. The reign below is the secular one."
 
 [[people.periods]]
 region = "egypt"
@@ -128,9 +129,10 @@ aliases = ["Pul", "Tilgath-pilneser", "Tilgat-Pilneser"]
 sex = "male"
 roles = ["ruler"]
 region = "assyria"
+confidence = "medium"
 refs = ["2 Ki 15:19-20", "2 Ki 15:29", "2 Ki 16:7-10", "1 Chr 5:6", "1 Chr 5:26"]
 sources = [{ cite = "it-2 “Tiglath-pileser (III)”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004402" }, { cite = "it-2 “Pul” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003579" }, "2 Ki 15:29"]
-notes = "Pul (2 Ki 15:19) and Tiglath-pileser III are the same king (it-2 “Pul”: most scholars; “Perhaps 'Pul' was his personal name”). Insight says Assyrian records give him 18 years and that the Bible may point to a longer reign. Italian form from the verse 2 Re 15:29 (Tiglàt-Pilèser). The reign below is the secular one; it starts about 40 years after the dates the JW chronology gives Menahem (c. 790-781 BCE), the king who paid him tribute (2 Ki 15:19)."
+notes = "Medium for the person because the identification is hedged: it-2 “Pul” says most scholars conclude that Pul and Tiglath-pileser III were the same king, and it-2 “Tiglath-pileser (III)” says it is commonly suggested that Pul was his personal name (the same page adds that secular records apply both names to one man). Insight says Assyrian records give him 18 years and that the Bible may point to a longer reign. Italian form from the verse 2 Re 15:29 (Tiglàt-Pilèser). The reign below is the secular one; it starts about 40 years after the dates the JW chronology gives Menahem (c. 790-781 BCE), the king who paid him tribute (2 Ki 15:19)."
 
 [[people.periods]]
 region = "assyria"
@@ -143,7 +145,7 @@ notes = "Livius: r. 744-727."
 [[people]]
 id = "shalmaneser"
 name = { en = "Shalmaneser V", it = "Salmaneser" }
-aliases = ["Shalmaneser", "Salmanèser"]
+aliases = ["Shalmaneser"]
 sex = "male"
 roles = ["ruler"]
 region = "assyria"
@@ -168,7 +170,7 @@ roles = ["ruler"]
 region = "assyria"
 refs = ["Isa 20:1"]
 sources = [{ cite = "it-2 “Sargon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003842" }, "Isa 20:1"]
-notes = "Insight: successor of Shalmaneser V; named once in the Bible (Isa 20:1); historians credit him 17 years, which Insight doubts (Sennacherib's invasion in Hezekiah's 14th year, 732 BCE, comes only 8 years after the fall of Samaria in 740 BCE in the JW chronology)."
+notes = "Insight: successor of Shalmaneser V; named once in the Bible (Isa 20:1); historians credit him 17 years. The article says that is possible only if Sennacherib was coregent when he attacked Judah (Hezekiah's 14th year, 2 Ki 18:13), and that it seems equally likely the historians' figure is in error. Derived by this batch, not stated on the page: Samaria fell in Hezekiah's 6th year (2 Ki 18:10) and the invasion came in his 14th, 8 years later, i.e. 740 and 732 BCE with the JW years of the other entries, so 17 years does not fit."
 
 [[people.periods]]
 region = "assyria"
@@ -223,10 +225,11 @@ aliases = ["Ashurbanipal", "Asnappar"]
 sex = "male"
 roles = ["ruler"]
 region = "assyria"
+confidence = "medium"
 refs = ["Ezra 4:10"]
 parents = ["esar-haddon"]
 sources = [{ cite = "it-1 “Asenappar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000404" }, "Ezra 4:10"]
-notes = "Ezra 4:10 names Asenappar; Insight says this is a clipped form of the Assyrian king Ashurbanipal, son of Esar-haddon. The Italian name is from Esdra 4:10 (Asnappàr); the form Assurbanipal was not read on a page and is only my spelling of the king's name: check it. Insight: under him Assyria reached its greatest heights; he sacked Thebes."
+notes = "Ezra 4:10 names Asenappar; it-1 “Asenappar” says this is evidently a clipped rendering of the name of the Assyrian king Ashurbanipal (it ties the two through his destruction of Susa), hence medium for the person. The Italian name is from Esdra 4:10 (Asnappàr); Assurbanipal is the spelling of the Italian wol pages (the it-1 article of that title and the Italian “Asenappar” entry). Insight: under him Assyria reached its greatest heights; he sacked Thebes."
 
 [[people.periods]]
 region = "assyria"
@@ -256,8 +259,8 @@ when = "c. 732 BCE"
 role = "reigned"
 label = { en = "King of Babylon when he sent envoys to Hezekiah", it = "Re di Babilonia quando mandò messaggeri a Ezechia" }
 confidence = "medium"
-sources = [{ cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }]
-notes = "Only the moment the Bible shows him is drawn (14th year of Hezekiah = 732 BCE or shortly after, per Insight). The reign (about 12 years) has no absolute dates in Insight."
+sources = [{ cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }, { cite = "Livius, Babylonian Empire", url = "https://www.livius.org/articles/place/babylonian-empire/" }]
+notes = "Only the moment the Bible shows him is drawn (14th year of Hezekiah = 732 BCE or shortly after, per Insight). The reign (about 12 years) has no absolute dates in Insight. Secular history dates his reigns in Babylon differently: Livius, Babylonian Empire, gives Marduk-apla-iddin (the biblical Merodach-baladan) 721-710 and again 703."
 
 [[people]]
 id = "evil-merodach"
@@ -269,7 +272,7 @@ region = "babylonia"
 refs = ["2 Ki 25:27-30", "Jer 52:31-34"]
 parents = ["nebuchadnezzar"]
 sources = [{ cite = "it-1 “Evil-merodach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001453" }, "2 Ki 25:27"]
-notes = "Insight: succeeded Nebuchadnezzar in 581 BCE and in the year he became king released Jehoiachin (37th year of the exile). Berossus gives him a reign of two years (Josephus says 18, rejected as unreliable by Insight); he was replaced by Neriglissar."
+notes = "Insight: succeeded Nebuchadnezzar in 581 BCE and in the year he became king released Jehoiachin (37th year of the exile). Note: it-1 “Jehoiachin” instead says the release came, evidently, in 580 BCE; the event jehoiachin-released is drawn at 580 with 581 as an alternative, and the two JW articles are not reconciled here. Berossus gives him a reign of two years (Josephus says 18, rejected as unreliable by Insight); he was replaced by Neriglissar."
 
 [[people.periods]]
 place = "babylon"
@@ -285,9 +288,10 @@ name = { en = "Nabonidus", it = "Nabonedo" }
 sex = "male"
 roles = ["ruler"]
 region = "babylonia"
+confidence = "medium"
 refs = ["Dan 5:16"]
 sources = [{ cite = "it-2 “Nabonidus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003156" }, { cite = "Livius, Nabonidus", url = "https://www.livius.org/articles/person/nabonidus/" }]
-notes = "Not named in the Bible. Insight: his rulership is apparently indicated by Daniel 5:7, 16, 29, where Belshazzar offers to make Daniel 'third ruler', implying Nabonidus first. Last king of Babylon; Cyrus took the city in 539 BCE. The Italian form Nabonedo is the title of the Italian Insight article (wol.jw.org/it, same article number)."
+notes = "Not named in the Bible. Insight: his rulership is apparently indicated by Daniel 5:7, 16, 29, where Belshazzar offers to make Daniel 'third ruler', implying Nabonidus first. Last king of Babylon; Cyrus took the city in 539 BCE. Medium for the person because the Bible does not name him and the link is inferred. The Italian form Nabonedo is the title of the Italian Insight article it-2 “Nabonedo” (wol.jw.org/it, same article number)."
 
 [[people.periods]]
 place = "babylon"
@@ -347,14 +351,15 @@ name = { en = "Cambyses II", it = "Cambise II" }
 sex = "male"
 roles = ["ruler"]
 region = "persia"
+confidence = "medium"
 refs = ["Ezra 4:6"]
 parents = ["cyrus"]
 sources = [{ cite = "it-1 “Ahasuerus” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
-notes = "Not named in the Bible. Insight: evidently the 'Ahasuerus' of Ezra 4:6 (an identification, not a statement of the verse); conquered Egypt (525 BCE); his reign ended in 522 BCE. The Italian name is the title of the Italian Insight article “Cambise II”."
+notes = "Not named in the Bible. it-1 “Ahasuerus” (No. 2) says only that the Ahasuerus of Ezra 4:6 may have been Cambyses, successor of Cyrus: a possibility, not a statement of the verse, hence medium for the person; the reign periods keep their own level. Conquered Egypt (525 BCE); his reign ended in 522 BCE. The Italian name is the title of the Italian Insight article “Cambise II”."
 
 [[people.periods]]
 region = "persia"
-when = { from = { year = "529 BCE", alternatives = [{ year = "530 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: 'before 31 August 530 - after 18 April 522'. it-1 “Darius” also says he became King of Babylon on 1 Nisan 530 as coregent of Cyrus." }] }, to = "522 BCE" }
+when = { from = { year = "529 BCE", alternatives = [{ year = "530 BCE", chronology = "jw", sources = [{ cite = "it-1 “Darius” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "This figure comes from a JW publication, not from a secular source: it-1 “Darius” (No. 2) says cuneiform research indicates that Cambyses evidently took the title King of Babylon only on 1 Nisan 530, being made coregent with Cyrus. The Livius page gives his reign as 'before 31 August 530' to 'after 18 April 522' (bounds, not an accession date)." }] }, to = "522 BCE" }
 role = "reigned"
 of = "medo-persian-empire"
 sources = [{ cite = "it-1 “Ahasuerus” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
@@ -386,10 +391,11 @@ aliases = ["Xerxes", "Xerxes I", "Serse"]
 sex = "male"
 roles = ["ruler"]
 region = "persia"
+confidence = "medium"
 refs = ["Esth 1:1-10:3", "Dan 11:2"]
 parents = ["darius-king-of-persia"]
 sources = [{ cite = "it-1 “Ahasuerus” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, "Esth 1:1"]
-notes = "Id from the checklist (the Ahasuerus of Esther). Insight: believed to be Xerxes I, son of Darius the Great, and the 'fourth king' of Dan 11:2; he invaded Greece in 480 BCE. The Italian alias Serse was not read on a page. JW chronology: coregent with his father from 496 BCE (accession year), alone from 486, died 475; secular: 486-465."
+notes = "Id from the checklist (the Ahasuerus of Esther). Medium for the person because it-1 “Ahasuerus” (No. 3) says only that he is believed to be Xerxes I, son of Darius the Great, and that the regnal years apparently count from the coregency with his father; the 496 BCE accession year is the page's own inference ('this would mean'). Insight (it-2 “Persia”): the 'fourth king' of Dan 11:2; he invaded Greece in 480 BCE. The Italian alias Serse is the spelling of the Italian wol pages (articles on Ester and Assuero). JW chronology: coregent with his father from 496 BCE (accession year), alone from 486, died 475; secular: 486-465."
 
 [[people.periods]]
 place = "shushan"
@@ -397,7 +403,7 @@ when = { from = { year = "496 BCE", alternatives = [{ year = "486 BCE", chronolo
 role = "reigned"
 of = "medo-persian-empire"
 sources = [{ cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "it-1 “Ahasuerus” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }]
-notes = "Insight: accession year 496 BCE (coregency), first regnal year 495, 21st and last year 475; 10 years with Darius and 11 alone."
+notes = "Insight: accession year 496 BCE (coregency), first regnal year 495, 21st and last year 475; 10 years with Darius and 11 alone. On the Ahasuerus page the 496 is a consequence of counting from the coregency ('this would mean'), not a separately dated fact."
 
 [[people]]
 id = "artaxerxes-king-persia-sent"

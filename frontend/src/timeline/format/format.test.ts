@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { chapters } from '../__fixtures__/all/chapters';
-import { formatYear, formatRange, formatWhen } from './dates';
+import { span, year } from '../__fixtures__/all/core';
+import { formatDated, formatYear, formatRange, formatWhen, whenAlternatives } from './dates';
 import { verseRangeLabel, verseRangeHref } from './verses';
 import { chapterColor, paletteVar } from './colors';
 import { refersState, entryHref } from './entries';
@@ -19,6 +20,23 @@ it('formats qualifiers', () => {
    expect(formatWhen({ lo: -580, hi: -580, q: 'circa', p: 'year' }, 'en')).toBe('c. 581 B.C.E.');
    expect(formatWhen({ lo: null, hi: -606, q: 'before', p: 'year' }, 'it')).toBe('prima del 607 a.E.V.');
    expect(formatWhen(null, 'en')).toBe('?');
+});
+it('marks a secular date in the requested language', () => {
+   expect(formatDated({ ...span(12, 24), chronology: 'secular' }, 'it')).toBe('12–24 E.V. · cronologia secolare');
+   expect(formatDated(year(12), 'en')).toBe('12 C.E.');
+   expect(formatDated(null, 'en')).toBe('?');
+});
+it('collects alternatives from a span and both ends in source order', () => {
+   const alt = span(11, 23), fromAlt = year(11), toAlt = year(23);
+   const from = { ...year(12), alt: [ fromAlt ] };
+   const to = { ...year(24), alt: [ toAlt ] };
+   expect(whenAlternatives({ from, to, alt: [ alt ] })).toEqual([ alt, fromAlt, toAlt ]);
+   expect(whenAlternatives(from)).toEqual([ fromAlt ]);
+   expect(whenAlternatives(null)).toEqual([]);
+});
+it('keeps a secular endpoint labelled within a mixed-chronology life span', () => {
+   const from = { ...year(12), chronology: 'secular' as const };
+   expect(formatDated({ from, to: year(24) }, 'en')).toBe('12 C.E. · secular chronology–24 C.E.');
 });
 it('labels and links verse ranges', () => {
    expect(verseRangeLabel([ 24025011, 24025012 ], 'en')).toBe('Jeremiah 25:11-12');

@@ -684,8 +684,8 @@ place = "kadesh-barnea"
 people = ["moses", "joshua", "caleb-son-of-jephunneh"]
 refs = ["Num 13:1-14:45"]
 confidence = "medium"
-sources = ["Num 13:3", "Num 13:26", "Num 14:33-34", "Josh 14:7-10", "Deut 2:14"]
-notes = "Sent from the wilderness of Paran, returning to Kadesh (Num 13:3,26). Year counted from Caleb: he was 40 then and 85 forty-five years later (Josh 14:7,10), and the land was divided about 1467 BCE; 1467 + 45 = 1512. Consistent with the 38 years of Deut 2:14 between Kadesh and the Zered, and with the 40 years of Num 14:33-34. The year is derived, not stated."
+sources = ["Num 13:3", "Num 13:26", "Num 14:33-34", "Num 10:11", "Josh 14:7-10", "Deut 2:14", { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Sent from the wilderness of Paran, returning to Kadesh (Num 13:3,26). The year 1512 is derived from 1467: it-1 “Caleb” has Caleb making his declaration at 85, six years after the entry in 1473, and it-1 “Chronology” has the initial conquest ending about 1467; he was 40 at the spying and 85 forty-five years later (Josh 14:7,10), so 1467 + 45 = 1512. This agrees with Num 10:11 (the cloud lifted in the second year after 1513, before the spies went out). Consistent with the 38 years of Deut 2:14 between Kadesh and the Zered, and with the 40 years of Num 14:33-34. The year is derived, not stated."
 
 [[events]]
 id = "korah-rebellion"
@@ -809,7 +809,7 @@ people = ["joshua", "caleb-son-of-jephunneh"]
 refs = ["Josh 6-12"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Joshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002523" }, "Josh 11:18"]
-notes = "it-2 “Joshua” says the campaigns took about six years; it-1 “Chronology” says the initial conquest ended about 1467 BCE (it reaches that from the 450 years of Acts 13:20 counted from 1918 BCE). 1473 − 6 = 1467 agrees. New id (not in the checklists)."
+notes = "it-2 “Joshua” says the campaigns took about six years; it-1 “Chronology” says the initial conquest ended about 1467 BCE (the page reads the 450 years of Acts 13:20 as running from 1918 BCE, which it says the period “would seem” to start with the birth of Isaac, to about 1467). 1473 − 6 = 1467 agrees. New id (not in the checklists)."
 
 [[events]]
 id = "land-divided-caleb-hebron"
@@ -821,7 +821,7 @@ people = ["joshua", "caleb-son-of-jephunneh", "eleazar-son-of-aaron"]
 refs = ["Josh 13:1-19:51", "Josh 14:6-15"]
 confidence = "medium"
 sources = ["Josh 14:6-11", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }]
-notes = "Josh 14:10: Caleb was 85, 45 years after the promise at Kadesh; the spying was in 1512 BCE (see twelve-spies-sent-into-canaan), so 1512 − 45 = 1467. it-1 “Chronology” has the initial conquest ending about 1467 BCE. Written c. because the spying year itself is derived."
+notes = "Josh 14:10: Caleb was 85 when he asked for Hebron. The year rests on two pages: it-1 “Caleb” puts his declaration at 85, six years after the entry in 1473 (1473 − 6 = 1467), and it-1 “Chronology” has the initial conquest ending about 1467 BCE. Neither page states the year of the land division itself, hence c. The spying year (1512) is derived from this year, not the other way round."
 
 [[events]]
 id = "death-of-joshua"
@@ -832,95 +832,95 @@ people = ["joshua", "eleazar-son-of-aaron"]
 refs = ["Josh 24:29-33", "Judg 2:8-9"]
 confidence = "low"
 sources = ["Josh 24:29", "Josh 14:10", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "Josh 24:29: died aged 110, buried at Timnath-serah in Ephraim; Eleazar’s death is recorded next (Josh 24:33). No article opened gives the year; the only lower bound is the land division of c. 1467 BCE, in which he took part. The person entry for Joshua keeps the seed value c. 1450 BCE, which no source opened supports."
+notes = "Josh 24:29: died aged 110, buried at Timnath-serah in Ephraim; Eleazar’s death is recorded next (Josh 24:33). No article opened gives the year; the only lower bound is the land division of c. 1467 BCE, in which he took part. The person entry for Joshua now agrees (died after 1467 BCE, low); the earlier value c. 1450 BCE had no source."
 
 [[events]]
 id = "period-of-judges"
 title = { en = "Period of the Judges", it = "Periodo dei Giudici" }
-when = { from = { year = "c. 1450 BCE", alternatives = [{ year = "1473 BCE", chronology = "jw", sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "it-1 “Chronology” counts 356 years from 1473 to 1117 BCE for the time of the Judges as one block, including Joshua’s leadership; the 1473 start is implicit in its table." }] }, to = "1117 BCE" }
+when = { from = "1473 BCE", to = "1117 BCE" }
 region = "canaan"
 people = ["deborah", "gideon", "samuel"]
 refs = ["Judg 2:16-19", "Acts 13:20"]
 confidence = "low"
 sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Judge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002545" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, "Judg 2:16-19", "Acts 13:20"]
-notes = "Seed entry, value kept. it-1 “Chronology” says the length is reached only by deduction (479 years from the Exodus to the temple foundation in 1034, less the known periods, leaves 356 for the Judges) and that the stated lengths of the Judges would total 410 years if successive, so some overlapped. it-2 “Judge” says the period ran about 300 years from Othniel to Samuel and “Judges, Book of” says the book covers some 330 years. The seed note said the start follows Joshua’s death (c. 1450) and the end is Saul’s anointing; the 1450 figure is the seed estimate and is not found in those articles."
+notes = "it-1 “Chronology” counts 356 years from 1473 to 1117 BCE for the time of the Judges as one block, including Joshua’s leadership; it says the length is not stated directly and is reached only by deduction (479 years from the Exodus to the temple foundation in 1034, less the known periods), so the value stays low. It also says the stated lengths of the Judges would total 410 years if successive, so some overlapped. it-2 “Judge” says the period ran about 300 years from Othniel to Samuel and “Judges, Book of” says the book covers some 330 years. The start c. 1450 BCE drawn earlier was an unsourced seed value, kept here only as that earlier value; the start is now 1473 BCE, the one the page states. The end is Saul’s rule, 1117 BCE."
 
 [[events]]
 id = "othniel-delivers-israel"
 title = { en = "Othniel delivers Israel from Cushan", it = "Otniel libera Israele" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 region = "canaan"
 people = ["othniel", "caleb-son-of-jephunneh"]
 refs = ["Judg 3:7-11"]
 confidence = "low"
-sources = ["Judg 3:8-11", { cite = "it-2 “Othniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003349" }]
-notes = "Judg 3:8: 8 years of servitude to Cushan-rishathaim of Mesopotamia; Judg 3:11: 40 years of rest. Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 3:8-11", { cite = "it-2 “Othniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003349" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:8: 8 years of servitude to Cushan-rishathaim of Mesopotamia; Judg 3:11: 40 years of rest. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "ehud-kills-eglon"
 title = { en = "Ehud kills Eglon of Moab", it = "Eud uccide Eglon" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 region = ["canaan", "transjordan"]
 people = ["ehud-son-of-gera", "eglon-king-of-moab"]
 refs = ["Judg 3:12-30"]
 confidence = "low"
-sources = ["Judg 3:14", "Judg 3:30", { cite = "it-1 “Ehud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001268" }, { cite = "it-1 “Eglon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001264" }]
-notes = "Judg 3:14: 18 years under Eglon; Judg 3:30: 80 years of rest. Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 3:14", "Judg 3:30", { cite = "it-1 “Ehud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001268" }, { cite = "it-1 “Eglon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001264" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:14: 18 years under Eglon; Judg 3:30: 80 years of rest. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "shamgar-strikes-philistines"
 title = { en = "Shamgar strikes Philistines", it = "Samgar" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 region = "canaan"
 people = ["shamgar"]
 refs = ["Judg 3:31"]
 confidence = "low"
-sources = ["Judg 3:31"]
-notes = "Judg 3:31 gives no length. Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 3:31", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:31 gives no length. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "deborah-and-barak"
 title = { en = "Deborah and Barak defeat Sisera", it = "Debora e Barac" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 place = "mount-tabor"
 people = ["deborah", "barak", "jael", "sisera-canaanite-army-chief", "jabin-king-of-canaan"]
 refs = ["Judg 4:1-5:31"]
 confidence = "low"
-sources = ["Judg 4:3", "Judg 5:31", { cite = "it-1 “Deborah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001138" }, { cite = "it-1 “Jabin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002272" }, { cite = "it-2 “Sisera”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004147" }]
-notes = "Judg 4:3: 20 years of Jabin’s oppression; Judg 5:31: 40 years of rest. Barak was to gather at Mount Tabor (Judg 4:6); the battle was at the Kishon (it-2 “Sisera”). Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 4:3", "Judg 5:31", { cite = "it-1 “Deborah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001138" }, { cite = "it-1 “Jabin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002272" }, { cite = "it-2 “Sisera”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004147" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 4:3: 20 years of Jabin’s oppression; Judg 5:31: 40 years of rest. Barak was to gather at Mount Tabor (Judg 4:6); the battle was at the Kishon (it-2 “Sisera”). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "gideon-defeats-midian"
 title = { en = "Gideon's 300 defeat Midian", it = "Gedeone sconfigge Madian" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 region = "canaan"
 people = ["gideon"]
 refs = ["Judg 6:1-8:35"]
 confidence = "low"
-sources = ["Judg 6:1", "Judg 8:28", { cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }]
-notes = "Judg 6:1: 7 years under Midian; Judg 8:28: 40 years of rest in Gideon’s days. Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 6:1", "Judg 8:28", { cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 6:1: 7 years under Midian; Judg 8:28: 40 years of rest in Gideon’s days. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "abimelech-king-at-shechem"
 title = { en = "Abimelech's kingship and death", it = "Abimelec re di Sichem" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 place = "shechem"
 people = ["abimelech-son-of-gideon", "jotham-son-of-gideon"]
 refs = ["Judg 9:1-57"]
 confidence = "low"
-sources = ["Judg 9:22", "Judg 9:53-54", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }]
-notes = "Judg 9:22: ruled three years; he followed Gideon (Judg 8:31) and Tola came after him (Judg 10:1). Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 9:22", "Judg 9:53-54", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 9:22: ruled three years; he followed Gideon (Judg 8:31) and Tola came after him (Judg 10:1). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "tola-and-jair"
 title = { en = "Judges Tola and Jair", it = "Tola e Iair" }
-when = { between = ["1467 BCE", "1117 BCE"] }
+when = { between = ["1467 BCE", "1173 BCE"] }
 region = ["canaan", "transjordan"]
 people = ["tola-son-of-puah", "jair-the-gileadite"]
 refs = ["Judg 10:1-5"]
 confidence = "low"
-sources = ["Judg 10:2", "Judg 10:3", { cite = "it-2 “Tola”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004444" }, { cite = "it-1 “Jair”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002305" }]
-notes = "Judg 10:2: Tola judged 23 years; Judg 10:3: Jair judged 22 years (45 together, if one after the other, which the text does not require). Window: after the land was divided (c. 1467 BCE, Josh 14:10) and before Saul’s rule (1117 BCE, it-1 “Chronology”); no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+sources = ["Judg 10:2", "Judg 10:3", { cite = "it-2 “Tola”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004444" }, { cite = "it-1 “Jair”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002305" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 10:2: Tola judged 23 years; Judg 10:3: Jair judged 22 years (45 together, if one after the other, which the text does not require). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
 
 [[events]]
 id = "jephthah-defeats-ammon"
@@ -942,7 +942,7 @@ people = ["ibzan", "elon-the-zebulunite", "abdon-son-of-hillel"]
 refs = ["Judg 12:8-15"]
 confidence = "low"
 sources = ["Judg 12:9", "Judg 12:11", "Judg 12:14", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }]
-notes = "Judg 12:9,11,14: 7, 10 and 8 years (25 together; it-2 “Judges, Book of” says about 25). The window runs from the end of Jephthah’s six years (c. 1167 BCE) to 1117 BCE: they follow Jephthah in the text but the order is not proved to be a strict succession."
+notes = "Judg 12:9,11,14: 7, 10 and 8 years (25 together; it-2 “Judges, Book of” says about 25). The window runs from the end of Jephthah’s six years (c. 1167 BCE) to 1117 BCE: they follow Jephthah in the text (it-2 “Judges, Book of” says the main account, Judg 3:7-16, is basically in chronological order), but that they followed with no overlap is the batch’s own inference: it-1 “Chronology” says only that the stated lengths would total 410 years in succession against 356."
 
 [[events]]
 id = "birth-of-samson"
@@ -957,10 +957,10 @@ notes = "Judg 13:1: 40 years under the Philistines began before his birth; Judg 
 
 [[events]]
 id = "death-of-samson"
-title = { en = "Samson's death at Gaza", it = "Morte di Sansone" }
+title = { en = "Death of Samson", it = "Morte di Sansone" }
 when = { between = ["1167 BCE", "1117 BCE"] }
 region = "canaan"
-people = ["samson", "delilah"]
+people = ["samson"]
 refs = ["Judg 16:23-31"]
 confidence = "low"
 sources = ["Judg 15:20", "Judg 16:21", "Judg 16:31", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }]
@@ -975,7 +975,7 @@ people = ["elimelech", "naomi"]
 refs = ["Ruth 1:1-5"]
 confidence = "low"
 sources = ["Ruth 1:1-4", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }]
-notes = "Ruth 1:1: in the days of the judges, during a famine. it-1 “Boaz” says “about the 14th century BCE” for Boaz; neither it-2 “Ruth” nor “Ruth, Book of” dates the account (about 11 years, per the latter). The window is that vague century."
+notes = "Ruth 1:1: in the days of the judges, during a famine. it-1 “Boaz” says “about the 14th century BCE” for Boaz; neither it-2 “Ruth” nor “Ruth, Book of” dates the account (about 11 years, per the latter). The window is that vague century and does not fit David’s birth in 1107 BCE by two generations (Obed, Jesse, David would span about 200 years); the century is the loose figure of it-1 “Boaz”, said of Boaz only."
 
 [[events]]
 id = "boaz-marries-ruth"
@@ -986,7 +986,7 @@ people = ["boaz", "ruth", "naomi", "obed-son-of-boaz"]
 refs = ["Ruth 4:1-22"]
 confidence = "low"
 sources = ["Ruth 4:9-17", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }, { cite = "it-2 “Ruth, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003777" }]
-notes = "Ruth 4:13-17: Boaz took Ruth and Obed was born. Same vague century window as above (it-1 “Boaz”)."
+notes = "Ruth 4:13-17: Boaz took Ruth and Obed was born. Same vague century window as above (it-1 “Boaz”); it does not fit David’s birth in 1107 BCE by two generations (Obed → Jesse → David would span about 200 years), and the century is the page’s loose figure, said of Boaz only."
 
 [[events]]
 id = "hannah-prays-samuel-born"
@@ -997,7 +997,7 @@ people = ["hannah", "elkanah-father-of-samuel", "samuel", "eli"]
 refs = ["1 Sam 1:1-28"]
 confidence = "low"
 sources = ["1 Sam 1:20", { cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }, { cite = "it-1 “Hannah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001861" }]
-notes = "No article gives the year (it-2 “Samuel” and it-1 “Hannah” state none). Samuel was a young servant at Shiloh when Eli died (1 Sam 3, 4); Eli’s death is bounded below as before 1137 BCE, so the birth is earlier still. The seed birth of c. 1180 BCE on Samuel’s person entry has no source."
+notes = "No article gives the year (it-2 “Samuel” and it-1 “Hannah” state none). Samuel was a young servant at Shiloh when Eli died (1 Sam 3, 4); Eli’s death is bounded below as before 1137 BCE, so the birth is earlier still. The earlier unsourced birth year c. 1180 BCE was removed from Samuel’s person entry in the review."
 
 [[events]]
 id = "ark-captured-eli-dies"

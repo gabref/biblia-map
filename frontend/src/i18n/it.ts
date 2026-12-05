@@ -914,6 +914,8 @@ export const it: Partial<Messages> = {
    'timeline.entry.close': 'Chiudi',
    'timeline.entry.confidence': 'confidenza {level}',
    'timeline.entry.altDating': 'datazione alternativa',
+   'timeline.entry.secular': 'cronologia secolare',
+   'timeline.entry.jwChronology': 'cronologia TdG',
    'timeline.entry.reviewedBy': 'Verificato da {name}',
    'timeline.entry.written': 'Scritto',
    'timeline.entry.how': 'Come è datato',

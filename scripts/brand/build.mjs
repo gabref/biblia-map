@@ -103,7 +103,7 @@ if (only !== '--icons') {
    const faviconRow = sizes.map((s) => `<figure><img src="${img.favicon}" width="${s}" height="${s}"><figcaption>${s}</figcaption></figure>`).join('');
    const swatches = [
       [ 'Ink-slate', '#0d1015', '--bg · tile' ], [ 'Ink', '#e9ebef', 'the margin rule' ], [ 'Lapis', '#8faef5', 'reference arcs' ],
-      [ 'Rubric', '#f0705a', 'you are here' ], [ 'Gilt', '#e2b44c', 'outgoing reference' ],
+      [ 'Gilt', '#e2b44c', 'notch: you are here; outgoing arc' ],
    ].map(([ name, hex, use ]) => `<div class="sw"><i style="background:${hex}"></i><b>${name}</b><code>${hex}</code><span>${use}</span></div>`).join('');
    const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Literata;font-weight:200 900;src:url('${await font('literata')}') format('woff2')}
@@ -134,7 +134,7 @@ figcaption{font:500 11px Mono,monospace;color:#8a92a1}
 .og{display:flex;gap:20px;align-items:flex-start}.og img{border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(233,235,239,.1)}
 .round{border-radius:50%}.squircle{border-radius:22.5%}
 </style>
-<header><h1>BibliaMap — brand sheet</h1><p>The margin rule, two reference arcs leaving it, and a rubric thumb-index notch marking where you are. Together they draw a B.</p></header>
+<header><h1>BibliaMap — brand sheet</h1><p>The margin rule, two reference arcs leaving it, and a gilt thumb-index notch marking where you are. Together they draw a B.</p></header>
 <div class="grid">
  <section style="grid-column:span 4;grid-row:span 2"><h2>Mark · 512</h2><div class="center"><img src="${img.icon}" width="360" height="360"></div></section>
  <section style="grid-column:span 8"><h2>Lockup on dark</h2><div class="center" style="padding:28px 0"><img src="${img.lockupDark}" height="112"></div></section>

@@ -6,5 +6,5 @@
   <rect class="t" width="512" height="512" rx="112"/>
   <path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/>
   <path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/>
-  <rect x="96" y="208" width="128" height="64" rx="8" fill="#f0705a"/>
+  <rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/>
 </svg>

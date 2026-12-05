@@ -12,7 +12,7 @@ N = len(M)
 T = dict(
     bg="#0d1015", sunken="#080a0e", surface="#151920", ink="#e9ebef", ink2="#b4bac6", ink3="#8a92a1",
     line="rgba(233,235,239,.10)", line_strong="rgba(233,235,239,.22)",
-    accent="#8faef5", gilt="#e2b44c", rubric="#f0705a",
+    accent="#8faef5", gilt="#e2b44c", rubric="#e2b44c",
 )
 SECTIONS = [  # (key, label, colour, first book idx, last idx inclusive) 0-based
     ("law", "Law", "#d9a05b", 0, 4),

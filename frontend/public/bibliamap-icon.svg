@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
   <title>BibliaMap</title>
   <!-- The margin rule (ink), two reference arcs leaving it (lapis, one nested gilt), and the
-       rubric thumb-index notch that says "you are here". Together they draw a B. -->
+       gilt thumb-index notch that says "you are here". Together they draw a B. -->
   <g id="tile">
     <rect width="512" height="512" rx="112" fill="#0d1015"/>
     <rect x="3" y="3" width="506" height="506" rx="109" stroke="#e9ebef" stroke-opacity=".1" stroke-width="6"/>
@@ -10,6 +10,6 @@
     <path d="M198 250A86 43 0 0 1 198 336" stroke="#e2b44c" stroke-width="14" stroke-linecap="round"/>
     <path d="M198 112A118 69 0 0 1 198 250A148 78 0 0 1 198 406" stroke="#8faef5" stroke-width="42" stroke-linejoin="round"/>
     <path d="M198 78V434" stroke="#e9ebef" stroke-width="42"/>
-    <rect x="152" y="223" width="92" height="54" rx="8" fill="#f0705a"/>
+    <rect x="152" y="223" width="92" height="54" rx="8" fill="#e2b44c"/>
   </g>
 </svg>

@@ -10,8 +10,9 @@ mark is that column, reduced to four strokes:
 - **The margin rule** (ink) — the thin vertical rule every verse hangs from.
 - **Two reference arcs** (lapis) leaving the rule and returning to it — a cross-reference drawn the
   way the app draws it. Lapis is the pigment for "anything you can act on".
-- **The rubric notch** — the thumb-index notch from the shell's navigation, sitting where the arcs
-  meet the rule: *you are here*, the verse being studied.
+- **The gilt notch** — the thumb-index notch from the shell's navigation, sitting where the arcs
+  meet the rule: *you are here*, the verse being studied. It was rubric red until 2026-12-05; red
+  is now kept for danger only, and gilt is the app's "you are here in the text" pigment.
 - **One nested gilt arc** (full mark only) — an outgoing reference, the app's `--outgoing` colour.
 
 Rule + arcs draw a **B**. Dark-first: the tile is `--bg` dark (`#0d1015`), the same desk at night.
@@ -21,8 +22,7 @@ Rule + arcs draw a **B**. Dark-first: the tile is `--bg` dark (`#0d1015`), the s
 | Ink-slate | `#0d1015` (`--bg`) | Tile |
 | Ink | `#e9ebef` (`--ink`) | Margin rule |
 | Lapis | `#8faef5` (`--accent`) | Reference arcs |
-| Rubric | `#f0705a` (`--rubric`) | Notch |
-| Gilt | `#e2b44c` (`--gilt`) | Nested arc (≥ 64px only) |
+| Gilt | `#e2b44c` (`--gilt`) | Notch; nested arc (≥ 64px only) |
 
 ## Files
 

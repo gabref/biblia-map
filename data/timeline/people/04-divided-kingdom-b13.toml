@@ -664,3 +664,342 @@ label = { en = "Levite sent to teach in the cities of Judah", it = "Levita invia
 confidence = "medium"
 sources = ["2 Chr 17:7-9"]
 notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "asahel-levite-teacher-jehoshaphat"
+name = { en = "Asahel (Levite teacher)", it = "Asael (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "elishama-priest-teacher-jehoshaphat"
+name = { en = "Elishama (priest teacher)", it = "Elisama (sacerdote insegnante)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["priest", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the two priests Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Priest sent to teach in the cities of Judah", it = "Sacerdote inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "jehonathan-levite-teacher-jehoshaphat"
+name = { en = "Jehonathan (Levite teacher)", it = "Ieonatan (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "jehoram-priest-teacher-jehoshaphat"
+name = { en = "Jehoram (priest teacher)", it = "Ieoram (sacerdote insegnante)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["priest", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the two priests Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Priest sent to teach in the cities of Judah", it = "Sacerdote inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "nethaniah-levite-teacher-jehoshaphat"
+name = { en = "Nethaniah (Levite teacher)", it = "Netania (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "shemaiah-levite-teacher-jehoshaphat"
+name = { en = "Shemaiah (Levite teacher)", it = "Semaia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "shemiramoth-levite-teacher-jehoshaphat"
+name = { en = "Shemiramoth", it = "Semiramot" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "tob-adonijah"
+name = { en = "Tob-adonijah", it = "Tob-Adonia" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9). Listed after Adonijah and Tobijah, as a third man."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "tobijah-levite-teacher-jehoshaphat"
+name = { en = "Tobijah (Levite teacher)", it = "Tobia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "zebadiah-levite-teacher-jehoshaphat"
+name = { en = "Zebadiah (Levite teacher)", it = "Zebadia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "adnah-chief-commander-jehoshaphat"
+name = { en = "Adnah (chief commander)", it = "Adna (comandante capo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:14"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:14"]
+notes = "Chief of the thousands of Judah, first in the muster of Jehoshaphat’s forces (2 Chr 17:14)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Chief of thousands of Judah under Jehoshaphat, with 300,000 men", it = "Capo di migliaia di Giuda sotto Giosafat, con 300.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:14"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "jehohanan-chief-commander-jehoshaphat"
+name = { en = "Jehohanan (chief commander)", it = "Ieoanan (comandante capo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:15"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:15"]
+notes = "Chief second in the muster of Jehoshaphat’s forces (2 Chr 17:15)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Chief under Jehoshaphat, with 280,000 men", it = "Capo sotto Giosafat, con 280.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:15"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "amasiah"
+name = { en = "Amasiah (son of Zichri)", it = "Amasia (figlio di Zicri)" }
+sex = "male"
+parents = ["zichri-father-of-amasiah"]
+region = "judah"
+refs = ["2 Chr 17:16"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:16"]
+notes = "Son of Zichri, who volunteered for Jehovah’s service, commander of 200,000 under Jehoshaphat (2 Chr 17:16)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Volunteer for Jehovah’s service, commanding 200,000 men", it = "Volontario per il servizio di Geova, al comando di 200.000 uomini" }
+confidence = "low"
+sources = ["2 Chr 17:16"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "eliada-benjamite-commander-jehoshaphat"
+name = { en = "Eliada (Benjamite warrior)", it = "Eliada (guerriero beniaminita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:17"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:17"]
+notes = "A mighty warrior of Benjamin under Jehoshaphat (2 Chr 17:17). Not Eliada son of David."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Benjamite warrior commanding 200,000 archers and shield-men", it = "Guerriero di Beniamino al comando di 200.000 uomini con arco e scudo" }
+confidence = "low"
+sources = ["2 Chr 17:17"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "jehozabad-benjamite-commander-jehoshaphat"
+name = { en = "Jehozabad (under Eliada)", it = "Iozabad (agli ordini di Eliada)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:18"]
+importance = "minor"
+tags = ["commander"]
+confidence = "high"
+sources = ["2 Chr 17:18"]
+notes = "Served under the Benjamite Eliada, with 180,000 men (2 Chr 17:18). The verse does not itself say he was a Benjamite; the checklist id does and is kept as the id."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["936 BCE", "912 BCE"] }
+role = "served"
+label = { en = "Commander of 180,000 men equipped for the army", it = "Comandante di 180.000 uomini equipaggiati per la guerra" }
+confidence = "low"
+sources = ["2 Chr 17:18"]
+notes = "Window: Jehoshaphat’s reign, 936-912 BCE (entry jehoshaphat-king-of-judah). 2 Chr 17:12-19 follows the third year of 17:7 in the telling but gives no year for the muster, so the whole reign is kept. "
+
+[[people]]
+id = "zichri-father-of-amasiah"
+name = { en = "Zichri", it = "Zicri" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:16"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["2 Chr 17:16"]
+notes = "Father of Amasiah, a commander under Jehoshaphat (2 Chr 17:16)."
+
+[[people.periods]]
+region = "judah"
+when = "before 912 BCE"
+role = "lived"
+label = { en = "Father of the commander Amasiah", it = "Padre del comandante Amasia" }
+confidence = "low"
+sources = ["2 Chr 17:16"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Amasiah served in Jehoshaphat’s reign, which ended in 912 BCE (entry jehoshaphat-king-of-judah)."

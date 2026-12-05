@@ -572,6 +572,7 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "eden"
 name = { en = "Eden (son of Joah)", it = "Eden (figlio di Ioa)" }
 sex = "male"
+parents = ["joah-son-of-zimmah-hezekiah"]
 region = "judah"
 refs = ["2 Chr 29:12"]
 importance = "minor"

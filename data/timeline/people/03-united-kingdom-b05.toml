@@ -232,6 +232,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "joram-son-of-toi"
 name = { en = "Joram (son of Toi)", it = "Ioram (figlio di Toi)" }
 sex = "male"
+parents = ["toi"]
 refs = ["2 Sam 8:9-10"]
 importance = "minor"
 confidence = "medium"

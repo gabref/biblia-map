@@ -272,6 +272,7 @@ periods = [{ region = "canaan", when = { between = ["1467 BCE", "1117 BCE"] }, r
 id = "caleb-son-of-jephunneh"
 name = { en = "Caleb", it = "Caleb" }
 sex = "male"
+parents = ["jephunneh-father-of-caleb"]
 born = { year = "c. 1552 BCE", confidence = "medium", sources = ["Josh 14:7"], notes = "Josh 14:7: he was 40 when sent from Kadesh-barnea to spy; the spying is placed in 1512 BCE (second year after the Exodus). 1512 + 40 = 1552." }
 relations = [{ person = "joshua", kind = "companion", label = { en = "fellow spy", it = "esploratore con lui" } }]
 region = "judah"
@@ -284,6 +285,7 @@ periods = [{ region = "sinai", when = "1513-1473 BCE", confidence = "medium", no
 id = "balak"
 name = { en = "Balak", it = "Balac" }
 sex = "male"
+parents = ["zippor"]
 roles = ["ruler"]
 region = "transjordan"
 refs = ["Num 22:2-6", "Num 23-24"]
@@ -296,6 +298,7 @@ periods = [{ region = "transjordan", when = { between = ["1474 BCE", "1473 BCE"]
 id = "balaam"
 name = { en = "Balaam", it = "Balaam" }
 sex = "male"
+parents = ["beor-father-of-balaam"]
 region = "aram"
 refs = ["Num 22-24", "Num 31:8"]
 importance = "minor"

@@ -1,0 +1,1044 @@
+# People of Neh 12:1-42 (batch 32 of the people triage): the priests and Levites of the return with Zerubbabel, the
+# heads of the priestly houses in the days of Joiakim, the Levites of 12:24-26 and the men of the dedication of the wall.
+# Windows come from entries already in the data (return-from-exile, jeshua-son-of-jozadak, walls-rebuilt, nehemiah).
+# The high-priestly line (Joiada, Jonathan, Jaddua, Johanan) and the ancestors of Zechariah (12:35) are left out as
+# genealogy. See docs/timeline/research-log/people-b32.md.
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "jeremiah-priest-returned-zerubbabel"
+name = { en = "Jeremiah (priest who went up with Zerubbabel)", it = "Geremia (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1). The verse gives the name only. Not written as the Jeremiah of Neh 12:12 (a house), of Neh 12:34, or the priest of Neh 10:2: the verses do not connect them."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "rehum-priest-returned-zerubbabel"
+name = { en = "Rehum (priest who went up with Zerubbabel)", it = "Reum (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:3"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:3"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1, 3). Not written as the Rehum of Ezra 2:2 (entry rehum-returned-zerubbabel), who is not called a priest; the verses do not say they are one man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:3"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "maadiah"
+name = { en = "Maadiah (priest who went up with Zerubbabel)", it = "Maadia (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:5"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:5"]
+notes = "Named in the list of priests and Levites who went up with Zerubbabel and Jeshua (Neh 12:1, 5). The house Moadiah of Neh 12:17 may be the same name; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:5"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. The text gives no birth or death."
+
+[[people]]
+id = "amok"
+name = { en = "Amok (priest who went up with Zerubbabel)", it = "Amoc (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Amok in Joiakim's days (Neh 12:20) is headed by Eber (entry eber-head-priestly-house); the verse does not call Amok himself that house's head."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "hilkiah-returned-priest-head"
+name = { en = "Hilkiah (head of the priests who went up with Zerubbabel)", it = "Ilchia (capo dei sacerdoti saliti con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Hilkiah in Joiakim's days (Neh 12:21) is headed by Hashabiah (entry hashabiah-head-of-hilkiah)."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "sallu-priest-returned-zerubbabel"
+name = { en = "Sallu (priest who went up with Zerubbabel)", it = "Sallu (sacerdote salito con Zorobabele)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Named among the heads of the priests in the days of Jeshua (Neh 12:7), in the list of those who went up with Zerubbabel (Neh 12:1). The house of Sallai (Neh 12:20) may be the same name; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:7"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
+
+[[people]]
+id = "unni-levite-returned-zerubbabel"
+name = { en = "Unni (Levite who went up with Zerubbabel)", it = "Unni (levita salito con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:9"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:1", "Neh 12:9"]
+notes = "Named with Bakbukiah as a brother of the Levites of Neh 12:8, standing opposite them for the guard duties (Neh 12:9), in the list of those who went up with Zerubbabel (Neh 12:1). Not written as Unni the Levite musician of David's time (entry unni-levite-musician): a different age."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
+confidence = "low"
+sources = ["Neh 12:1", "Neh 12:9"]
+notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:9 puts him with the Levites of 12:8, in the same list. The text gives no birth or death."
+
+[[people]]
+id = "joiakim"
+name = { en = "Joiakim (son of Jeshua)", it = "Ioiachim (figlio di Iesua)" }
+sex = "male"
+parents = ["jeshua-son-of-jozadak"]
+region = "judah"
+refs = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
+notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which has no parent link to him yet)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "lived"
+label = { en = "In whose days the priestly houses were listed (Neh 12:12, 26)", it = "Ai cui giorni furono elencate le case sacerdotali (Neemia 12:12, 26)" }
+confidence = "low"
+sources = ["Neh 12:10", "Neh 12:26", "Neh 3:1", "Neh 6:15"]
+notes = "Window: his days come after Jeshua's return in 537 BCE (entry jeshua-son-of-jozadak, from 537 with no end; Joiakim is Jeshua's son, Neh 12:10, 26) and before or at the time of his son Eliashib, the high priest when the wall work began in 455 BCE (Neh 3:1; event walls-rebuilt). Neh 12:26 says the Levites served in the days of Joiakim and also in those of Nehemiah and Ezra, so his days may reach the time of Ezra (468 BCE) and Nehemiah; the 455 end is the latest point at which the verses show his son already in office, not a death date. The verses give no year for Joiakim."
+
+[[people]]
+id = "meraiah"
+name = { en = "Meraiah (head of Seraiah's house)", it = "Meraia (capo della casa di Seraia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:12"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:12"]
+notes = "Named as the head of the priestly house of Seraiah in the days of Joiakim (Neh 12:12-21: 'for Seraiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Seraiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Seraia ai giorni di Ioiachim (Neemia 12:12)" }
+confidence = "low"
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hananiah-priest"
+name = { en = "Hananiah (head of Jeremiah's house)", it = "Hanania (capo della casa di Geremia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:12"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:12"]
+notes = "Named as the head of the priestly house of Jeremiah in the days of Joiakim (Neh 12:12-21: 'for Jeremiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. The priest Hananiah of Neh 12:41 is not written as this man: the verses give no link."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jeremiah in the days of Joiakim (Neh 12:12)", it = "Capo della casa sacerdotale di Geremia ai giorni di Ioiachim (Neemia 12:12)" }
+confidence = "low"
+sources = ["Neh 12:12", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+
+[[people]]
+id = "meshullam-priestly-house-head"
+name = { en = "Meshullam (head of Ezra's house)", it = "Mesullam (capo della casa di Esdra)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:13"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:13"]
+notes = "Named as the head of the priestly house of Ezra in the days of Joiakim (Neh 12:12-21: 'for Ezra, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. A different Meshullam heads the house of Ginnethon (Neh 12:16, entry meshullam-head-of-ginnethon). The house of Ezra is a priestly house named in Neh 12:1, 12:13, not the scribe Ezra."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Ezra in the days of Joiakim (Neh 12:13)", it = "Capo della casa sacerdotale di Esdra ai giorni di Ioiachim (Neemia 12:13)" }
+confidence = "low"
+sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "jehohanan-priestly-house-head"
+name = { en = "Jehohanan (head of Amariah's house)", it = "Ieoanan (capo della casa di Amaria)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:13"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:13"]
+notes = "Named as the head of the priestly house of Amariah in the days of Joiakim (Neh 12:12-21: 'for Amariah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Amariah in the days of Joiakim (Neh 12:13)", it = "Capo della casa sacerdotale di Amaria ai giorni di Ioiachim (Neemia 12:13)" }
+confidence = "low"
+sources = ["Neh 12:13", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "jonathan-priest-of-malluchi"
+name = { en = "Jonathan (head of Malluchi's house)", it = "Gionatan (capo della casa di Malluchi)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:14"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:14"]
+notes = "Named as the head of the priestly house of Malluchi in the days of Joiakim (Neh 12:12-21: 'for Malluchi, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Malluchi is the name of the house, not a head: the checklist id malluchi has no man behind it."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Malluchi in the days of Joiakim (Neh 12:14)", it = "Capo della casa sacerdotale di Malluchi ai giorni di Ioiachim (Neemia 12:14)" }
+confidence = "low"
+sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "joseph-head-of-shebaniah"
+name = { en = "Joseph (head of Shebaniah's house)", it = "Giuseppe (capo della casa di Sebania)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:14"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:14"]
+notes = "Named as the head of the priestly house of Shebaniah in the days of Joiakim (Neh 12:12-21: 'for Shebaniah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Shebaniah in the days of Joiakim (Neh 12:14)", it = "Capo della casa sacerdotale di Sebania ai giorni di Ioiachim (Neemia 12:14)" }
+confidence = "low"
+sources = ["Neh 12:14", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "adna-priestly-house-head"
+name = { en = "Adna (head of Harim's house)", it = "Adna (capo della casa di Arim)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:15"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:15"]
+notes = "Named as the head of the priestly house of Harim in the days of Joiakim (Neh 12:12-21: 'for Harim, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Harim in the days of Joiakim (Neh 12:15)", it = "Capo della casa sacerdotale di Arim ai giorni di Ioiachim (Neemia 12:15)" }
+confidence = "low"
+sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "helkai"
+name = { en = "Helkai (head of Meraioth's house)", it = "Elcai (capo della casa di Meraiot)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:15"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:15"]
+notes = "Named as the head of the priestly house of Meraioth in the days of Joiakim (Neh 12:12-21: 'for Meraioth, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Meraioth is the house, not its head: the checklist id meraioth-priestly-house-head has no man behind it."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Meraioth in the days of Joiakim (Neh 12:15)", it = "Capo della casa sacerdotale di Meraiot ai giorni di Ioiachim (Neemia 12:15)" }
+confidence = "low"
+sources = ["Neh 12:15", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "zechariah-head-of-iddo"
+name = { en = "Zechariah (head of Iddo's house)", it = "Zaccaria (capo della casa di Iddo)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:16"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:16"]
+notes = "Named as the head of the priestly house of Iddo in the days of Joiakim (Neh 12:12-21: 'for Iddo, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Other men named Zechariah in Neh 12 are not written as this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Iddo in the days of Joiakim (Neh 12:16)", it = "Capo della casa sacerdotale di Iddo ai giorni di Ioiachim (Neemia 12:16)" }
+confidence = "low"
+sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "meshullam-head-of-ginnethon"
+name = { en = "Meshullam (head of Ginnethon's house)", it = "Mesullam (capo della casa di Ghinneton)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:16"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:16"]
+notes = "Named as the head of the priestly house of Ginnethon in the days of Joiakim (Neh 12:12-21: 'for Ginnethon, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. New id: the checklist put this Meshullam and the head of Ezra's house (Neh 12:13) in one entry, but they head two different houses."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Ginnethon in the days of Joiakim (Neh 12:16)", it = "Capo della casa sacerdotale di Ghinneton ai giorni di Ioiachim (Neemia 12:16)" }
+confidence = "low"
+sources = ["Neh 12:16", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "zichri-head-of-abijah"
+name = { en = "Zichri (head of Abijah's house)", it = "Zicri (capo della casa di Abia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:17"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:17"]
+notes = "Named as the head of the priestly house of Abijah in the days of Joiakim (Neh 12:12-21: 'for Abijah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Abijah in the days of Joiakim (Neh 12:17)", it = "Capo della casa sacerdotale di Abia ai giorni di Ioiachim (Neemia 12:17)" }
+confidence = "low"
+sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "piltai"
+name = { en = "Piltai (head of Moadiah's house)", it = "Piltai (capo della casa di Moadia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:17"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:17"]
+notes = "Named as the head of the priestly house of Moadiah in the days of Joiakim (Neh 12:12-21: 'for Moadiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Moadiah is the house, not its head."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Moadiah in the days of Joiakim (Neh 12:17)", it = "Capo della casa sacerdotale di Moadia ai giorni di Ioiachim (Neemia 12:17)" }
+confidence = "low"
+sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+
+[[people]]
+id = "shammua-priestly-house-head"
+name = { en = "Shammua (head of Bilgah's house)", it = "Sammua (capo della casa di Bilga)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:18"]
+notes = "Named as the head of the priestly house of Bilgah in the days of Joiakim (Neh 12:12-21: 'for Bilgah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Shemaiah in this verse is a house (see jehonathan-priestly-house-head), not the head of Bilgah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Bilgah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Bilga ai giorni di Ioiachim (Neemia 12:18)" }
+confidence = "low"
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "jehonathan-priestly-house-head"
+name = { en = "Jehonathan (head of Shemaiah's house)", it = "Ieonatan (capo della casa di Semaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:18"]
+notes = "Named as the head of the priestly house of Shemaiah in the days of Joiakim (Neh 12:12-21: 'for Shemaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Shemaiah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Semaia ai giorni di Ioiachim (Neemia 12:18)" }
+confidence = "low"
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "mattenai-priestly-house-head"
+name = { en = "Mattenai (head of Joiarib's house)", it = "Mattenai (capo della casa di Ioiarib)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:19"]
+notes = "Named as the head of the priestly house of Joiarib in the days of Joiakim (Neh 12:12-21: 'for Joiarib, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Joiarib in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Ioiarib ai giorni di Ioiachim (Neemia 12:19)" }
+confidence = "low"
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "uzzi-head-of-jedaiah"
+name = { en = "Uzzi (head of Jedaiah's house)", it = "Uzzi (capo della casa di Iedaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:19"]
+notes = "Named as the head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:12-21: 'for Jedaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. A second house of Jedaiah has Nethanel as head (Neh 12:21). The Uzzi of Neh 12:42 is not written as this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:19)" }
+confidence = "low"
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "kallai"
+name = { en = "Kallai (head of Sallai's house)", it = "Callai (capo della casa di Sallai)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:20"]
+notes = "Named as the head of the priestly house of Sallai in the days of Joiakim (Neh 12:12-21: 'for Sallai, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Sallai is the house, not its head: the checklist id sallai-priestly-house-head has no man behind it."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Sallai in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Sallai ai giorni di Ioiachim (Neemia 12:20)" }
+confidence = "low"
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "eber-head-priestly-house"
+name = { en = "Eber (head of Amok's house)", it = "Eber (capo della casa di Amoc)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:20"]
+notes = "Named as the head of the priestly house of Amok in the days of Joiakim (Neh 12:12-21: 'for Amok, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Amok in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Amoc ai giorni di Ioiachim (Neemia 12:20)" }
+confidence = "low"
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hashabiah-head-of-hilkiah"
+name = { en = "Hashabiah (head of Hilkiah's house)", it = "Asabia (capo della casa di Ilchia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:21"]
+notes = "Named as the head of the priestly house of Hilkiah in the days of Joiakim (Neh 12:12-21: 'for Hilkiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Not written as the Levite Hashabiah of Neh 12:24."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Hilkiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Ilchia ai giorni di Ioiachim (Neemia 12:21)" }
+confidence = "low"
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "nethanel-head-of-jedaiah"
+name = { en = "Nethanel (head of Jedaiah's house)", it = "Netanel (capo della casa di Iedaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:21"]
+notes = "Named as the head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:12-21: 'for Jedaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. The second house of Jedaiah in the list (the first is under Uzzi, Neh 12:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:21)" }
+confidence = "low"
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hashabiah-levite-chief"
+name = { en = "Hashabiah (head of the Levites)", it = "Asabia (capo dei leviti)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:24"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only. The checklist id said 'wall'; Neh 12:24 does not tie this list to the dedication of the wall, so the id is plain. Not written as the Hashabiah of Neh 3:17 (entry hashabiah-ruler-half-keilah) or the priest of Neh 12:21."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Head of the Levites who praised and gave thanks", it = "Capo dei leviti che lodavano e ringraziavano" }
+confidence = "low"
+sources = ["Neh 12:24", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+
+[[people]]
+id = "meshullam-gatekeeper"
+name = { en = "Meshullam (gatekeeper)", it = "Mesullam (portinaio)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:25"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only. Not written as any other Meshullam of Nehemiah (Neh 3:4, 12:13, 12:16, 12:33)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
+confidence = "low"
+sources = ["Neh 12:25", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+
+
+[[people]]
+id = "obadiah-gatekeeper"
+name = { en = "Obadiah (gatekeeper)", it = "Abdia (portinaio)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:25"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
+confidence = "low"
+sources = ["Neh 12:25", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+
+[[people]]
+id = "hoshaiah-wall-dedication"
+name = { en = "Hoshaiah", it = "Osaia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:32"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:32"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'leader'; Neh 12:32 only says he walked with half of the princes of Judah, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall with half of the princes of Judah", it = "Camminava dietro al primo coro sulle mura con metà dei principi di Giuda" }
+confidence = "low"
+sources = ["Neh 12:32", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "azariah-wall-dedication"
+name = { en = "Azariah", it = "Azaria" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:33"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:33"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:33 says only that he went along with Hoshaiah and half of the princes, so the id is plain. Not written as Azariah son of Maaseiah (Neh 3:23)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:33", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "meshullam-wall-dedication"
+name = { en = "Meshullam", it = "Mesullam" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:33"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:33"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:33 does not say it, so the id is plain. Not written as Meshullam son of Berechiah or son of Besodeiah (Neh 3:4, 3:6): the verses give no link."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:33", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "jeremiah-wall-dedication"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:34"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:34"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'prince of Judah'; Neh 12:34 does not say it, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked behind the first choir on the wall", it = "Camminava dietro al primo coro sulle mura" }
+confidence = "low"
+sources = ["Neh 12:34", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "zechariah-son-of-jonathan"
+name = { en = "Zechariah (son of Jonathan)", it = "Zaccaria (figlio di Gionatan)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:35"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Neh 12:35 gives his line up to Asaph (Jonathan, Shemaiah, Mattaniah, Micaiah, Zaccur); those names are only links in a line and have no entries (see the report), so no parent link is written. The priest Zechariah with the trumpets of Neh 12:41 may be the same man; the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Trumpeter among the sons of the priests in the procession", it = "Tra i figli dei sacerdoti con le trombe nel corteo" }
+confidence = "low"
+sources = ["Neh 12:35", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "azarel-musician-wall-dedication"
+name = { en = "Azarel", it = "Azarel" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "gilalai"
+name = { en = "Gilalai", it = "Ghilalai" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "hanani-musician-wall-dedication"
+name = { en = "Hanani", it = "Hanani" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written. Not written as Hanani the brother of Nehemiah (entry hanani-brother-of-nehemiah): the verses do not say so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "maai"
+name = { en = "Maai", it = "Maai" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+
+[[people]]
+id = "milalai"
+name = { en = "Milalai", it = "Milalai" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "nethanel-musician-wall-dedication"
+name = { en = "Nethanel", it = "Netanel" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:36"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the 'brothers' of Zechariah (Neh 12:36); the verse does not say whether this means blood brothers, so no family link is written. Not written as the Nethanel who heads a house (Neh 12:21)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Walked with David's musical instruments in the procession", it = "Camminava con gli strumenti musicali di Davide nel corteo" }
+confidence = "low"
+sources = ["Neh 12:36", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "elioenai-priest-trumpeter-wall"
+name = { en = "Elioenai", it = "Elioenai" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:41"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:41"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Priest with a trumpet at the dedication", it = "Sacerdote con una tromba all'inaugurazione" }
+confidence = "low"
+sources = ["Neh 12:41", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "maaseiah-priest-wall-dedication"
+name = { en = "Maaseiah", it = "Maaseia" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:41"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:41"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41). A Maaseiah is named again in Neh 12:42; the verses do not say whether it is the same man, so only 12:41 is cited."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Priest with a trumpet at the dedication", it = "Sacerdote con una tromba all'inaugurazione" }
+confidence = "low"
+sources = ["Neh 12:41", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "micaiah-priest-trumpeter-wall"
+name = { en = "Micaiah", it = "Micaia" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:41"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:41"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41). Not written as the Micaiah in the line of Zechariah (Neh 12:35)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Priest with a trumpet at the dedication", it = "Sacerdote con una tromba all'inaugurazione" }
+confidence = "low"
+sources = ["Neh 12:41", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "miniamin-priest-trumpeter-wall"
+name = { en = "Miniamin", it = "Miniamin" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:41"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:41"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41). Miniamin in Neh 12:17 is a house with no head named; the verses do not link the two."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Priest with a trumpet at the dedication", it = "Sacerdote con una tromba all'inaugurazione" }
+confidence = "low"
+sources = ["Neh 12:41", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "elam-wall-dedication"
+name = { en = "Elam", it = "Elam" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:42"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:42"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'singer'; Neh 12:42 names him in a list and then says the singers sang under Izrahiah, without placing him among them, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Named among those in the procession after the priests with trumpets", it = "Nominato nel corteo dopo i sacerdoti con le trombe" }
+confidence = "low"
+sources = ["Neh 12:42", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "eleazar-wall-dedication"
+name = { en = "Eleazar", it = "Eleazaro" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:42"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:42"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'priest'; the verse does not say it, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Named among those in the procession after the priests with trumpets", it = "Nominato nel corteo dopo i sacerdoti con le trombe" }
+confidence = "low"
+sources = ["Neh 12:42", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "ezer-wall-dedication"
+name = { en = "Ezer", it = "Ezer" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:42"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:42"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'singer'; the verse does not say it, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Named among those in the procession after the priests with trumpets", it = "Nominato nel corteo dopo i sacerdoti con le trombe" }
+confidence = "low"
+sources = ["Neh 12:42", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+
+[[people]]
+id = "jehohanan-wall-dedication"
+name = { en = "Jehohanan", it = "Ieoanan" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:42"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:42"]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. The checklist id said 'priest or singer'; the verse says neither, so the id is plain."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["455 BCE", "443 BCE"] }
+role = "lived"
+label = { en = "Named among those in the procession after the priests with trumpets", it = "Nominato nel corteo dopo i sacerdoti con le trombe" }
+confidence = "low"
+sources = ["Neh 12:42", "Neh 12:27", "Neh 12:31", "Neh 6:15"]
+notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the wall was finished on the 25th of Elul (Neh 6:15), in the year of event walls-rebuilt (455 BCE); his first governorship runs 455-443 BCE in entry nehemiah. The verses give no year or day for the dedication, and do not say that it came before Nehemiah's return to the king in the 32nd year (Neh 13:6); the first stay is read from the order of the text."
+

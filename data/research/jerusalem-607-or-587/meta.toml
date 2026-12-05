@@ -1,0 +1,21 @@
+id = "jerusalem-607-or-587"
+title = { en = "Jerusalem: 607 or 587 BCE?", it = "Gerusalemme: 607 o 587 a.E.V.?", pt = "Jerusalém: 607 ou 587 AEC?" }
+summary = { en = "Why the publications of Jehovah's Witnesses date the destruction of Jerusalem to 607 BCE and historians to 587 or 586 BCE: the evidence on each side and the reasons the publications give.", it = "Perché le pubblicazioni dei Testimoni di Geova datano la distruzione di Gerusalemme al 607 a.E.V. e gli storici al 587 o 586 a.E.V.: le prove dell'una e dell'altra parte e le ragioni date dalle pubblicazioni.", pt = "Por que as publicações das Testemunhas de Jeová datam a destruição de Jerusalém em 607 AEC e os historiadores em 587 ou 586 AEC: as evidências de cada lado e as razões dadas pelas publicações." }
+about = ["fall-of-jerusalem", "babylonian-exile", "return-from-exile", "seventy-years", "jehoiachin-exiled"]
+updated = "2026-12-05"
+refs = ["Jer 25:11-12", "Jer 29:10", "Jer 52:28", "2 Chr 36:20-21", "Dan 9:2", "Ezra 1:1", "Ezra 3:1", "2 Ki 24:12", "2 Ki 25:8"]
+sources = [
+  { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" },
+  { cite = "it-1 “Cronologia” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000970" },
+  { cite = "it-1 “Cronologia” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200000970" },
+  { cite = "w11 10/1 pp. 26-31, “When Was Ancient Jerusalem Destroyed?—Part One”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2011736" },
+  { cite = "w11 10/1, Italian page", url = "https://wol.jw.org/it/wol/d/r6/lp-i/2011736" },
+  { cite = "w11 10/1, Portuguese page", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/2011736" },
+  { cite = "w11 11/1 pp. 22-28, “When Was Ancient Jerusalem Destroyed?—Part Two”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2011810" },
+  { cite = "w11 11/1, Italian page", url = "https://wol.jw.org/it/wol/d/r6/lp-i/2011810" },
+  { cite = "w11 11/1, Portuguese page", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/2011810" },
+  { cite = "Livius.org, Nebuchadnezzar II", url = "https://www.livius.org/articles/person/nebuchadnezzar-ii/" },
+  { cite = "Livius.org, ABC 5 (Jerusalem Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" },
+  { cite = "Livius.org, Babylonian Empire", url = "https://www.livius.org/articles/place/babylonian-empire/" },
+  { cite = "Livius.org, Mesopotamian Chronology", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" },
+]

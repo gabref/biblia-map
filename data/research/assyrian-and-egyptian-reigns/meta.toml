@@ -1,0 +1,29 @@
+id = "assyrian-and-egyptian-reigns"
+title = { en = "Assyrian and Egyptian reigns: why the dates do not line up", it = "I regni assiri ed egiziani: perché le date non coincidono", pt = "Os reinados assírios e egípcios: por que as datas não coincidem" }
+summary = { en = "Why the timeline draws Assyrian and Egyptian kings with secular reigns while the Bible events that name them carry dates from the publications of Jehovah's Witnesses, and why those publications do not build on the king lists, the eponym lists or Manetho.", it = "Perché la timeline disegna i re assiri ed egiziani con regni secolari mentre gli eventi biblici che li nominano portano date delle pubblicazioni dei Testimoni di Geova, e perché queste non si basano su liste di re, liste degli eponimi o Manetone.", pt = "Por que a linha do tempo desenha os reis assírios e egípcios com reinados seculares enquanto os eventos bíblicos que os nomeiam trazem datas das publicações das Testemunhas de Jeová, e por que essas publicações não se baseiam em listas de reis, listas de epônimos ou Manetão." }
+about = ["shishak", "shishak-invades-judah", "sennacherib", "sennacherib-invades-judah", "sennacherib-killed", "tirhakah", "necho", "josiah-killed-at-megiddo", "battle-of-carchemish"]
+updated = "2026-12-05"
+refs = ["1 Ki 14:25", "2 Chr 12:2", "2 Ki 18:13", "2 Ki 19:9", "2 Ki 19:37", "2 Ki 23:29"]
+sources = [
+  { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" },
+  { cite = "it-1 “Cronologia” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000970" },
+  { cite = "it-1 “Cronologia” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200000970" },
+  { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" },
+  { cite = "it-2 “Sennacherib” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003897" },
+  { cite = "it-2 “Senaqueribe” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200003897" },
+  { cite = "it-2 “Shishak”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004069" },
+  { cite = "it-2 “Sisac” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004069" },
+  { cite = "it-2 “Sisaque” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200004069" },
+  { cite = "it-2 “Tirhakah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004422" },
+  { cite = "it-2 “Tiraca” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004422" },
+  { cite = "it-2 “Tiraca” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200004422" },
+  { cite = "it-2 “Necho(h)”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003203" },
+  { cite = "it-2 “Neco” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003203" },
+  { cite = "it-2 “Neco” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200003203" },
+  { cite = "Livius.org, Mesopotamian Chronology", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" },
+  { cite = "Livius.org, Limmu List (858-699 BCE)", url = "https://www.livius.org/articles/concept/limmu/limmu-list-858-699-bce/" },
+  { cite = "Livius.org, Assyria", url = "https://www.livius.org/articles/place/assyria/" },
+  { cite = "Livius.org, 22nd Dynasty (Tanis)", url = "https://www.livius.org/articles/dynasty/22-dynasty-tanis/" },
+  { cite = "Livius.org, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" },
+  { cite = "Livius.org, 26th Dynasty (Saites)", url = "https://www.livius.org/articles/dynasty/26th-dynasty-saites" },
+]

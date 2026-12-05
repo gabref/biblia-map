@@ -1,0 +1,796 @@
+# Batch 44: people named only as relations, Num 34:20 to 1 Ki 4:31 (Num 34 chieftains and their fathers, Joshua to
+# Judges ancestors, the lines of Elkanah and Kish, fathers named in David's and Solomon's lists, 1 Ki 4:31).
+# Family links are exactly those the verses state; the tribe chieftains of Num 34 are dated from the scene
+# (Num 33:50-34:29), everyone else gets no born/died: the time is estimated from dated relatives by
+# scripts/timeline/estimate_genealogy.py. Fathers whose children are existing entries wait for the
+# child-to-father links listed in docs/timeline/research-log/people-b44.md.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+
+[[people]]
+id = "ammihud-father-of-shemuel"
+name = { en = "Ammihud", it = "Ammiud" }
+sex = "male"
+refs = ["Num 34:20"]
+importance = "minor"
+notes = "Num 34:20: father of Shemuel, the chieftain of the tribe of Simeon named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:20"]
+notes = "Estimated: 1 generation above shemuel-son-of-ammihud (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shemuel-son-of-ammihud"
+name = { en = "Shemuel", it = "Semuel" }
+sex = "male"
+parents = ["ammihud-father-of-shemuel"]
+refs = ["Num 34:20"]
+importance = "minor"
+notes = "Num 34:20: Shemuel, son of Ammihud, named as the chieftain of the tribe of Simeon among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Simeon named to divide the land", it = "Capo di Simeone designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "chislon"
+name = { en = "Chislon", it = "Chislon" }
+sex = "male"
+refs = ["Num 34:21"]
+importance = "minor"
+notes = "Num 34:21: father of Elidad, the chieftain of the tribe of Benjamin named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:21"]
+notes = "Estimated: 1 generation above elidad (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "elidad"
+name = { en = "Elidad", it = "Elidad" }
+sex = "male"
+parents = ["chislon"]
+refs = ["Num 34:21"]
+importance = "minor"
+notes = "Num 34:21: Elidad, son of Chislon, named as the chieftain of the tribe of Benjamin among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Benjamin named to divide the land", it = "Capo di Beniamino designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "bukki-son-of-jogli"
+name = { en = "Bukki", it = "Bucchi" }
+sex = "male"
+parents = ["jogli"]
+refs = ["Num 34:22"]
+importance = "minor"
+notes = "Num 34:22: Bukki, son of Jogli, named as the chieftain of the tribe of Dan among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Dan named to divide the land", it = "Capo di Dan designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jogli"
+name = { en = "Jogli", it = "Iogli" }
+sex = "male"
+refs = ["Num 34:22"]
+importance = "minor"
+notes = "Num 34:22: father of Bukki, the chieftain of the tribe of Dan named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:22"]
+notes = "Estimated: 1 generation above bukki-son-of-jogli (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ephod"
+name = { en = "Ephod", it = "Efod" }
+sex = "male"
+refs = ["Num 34:23"]
+importance = "minor"
+notes = "Num 34:23: father of Hanniel, the chieftain of the tribe of Manasseh named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:23"]
+notes = "Estimated: 1 generation above hanniel-son-of-ephod (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "hanniel-son-of-ephod"
+name = { en = "Hanniel", it = "Anniel" }
+sex = "male"
+parents = ["ephod"]
+refs = ["Num 34:23"]
+importance = "minor"
+notes = "Num 34:23: Hanniel, son of Ephod, named as the chieftain of the tribe of Manasseh among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Manasseh named to divide the land", it = "Capo di Manasse designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "kemuel-son-of-shiphtan"
+name = { en = "Kemuel", it = "Chemuel" }
+sex = "male"
+parents = ["shiphtan"]
+refs = ["Num 34:24"]
+importance = "minor"
+notes = "Num 34:24: Kemuel, son of Shiphtan, named as the chieftain of the tribe of Ephraim among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Ephraim named to divide the land", it = "Capo di Efraim designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "shiphtan"
+name = { en = "Shiphtan", it = "Siftan" }
+sex = "male"
+refs = ["Num 34:24"]
+importance = "minor"
+notes = "Num 34:24: father of Kemuel, the chieftain of the tribe of Ephraim named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:24"]
+notes = "Estimated: 1 generation above kemuel-son-of-shiphtan (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "elizaphan-son-of-parnach"
+name = { en = "Elizaphan", it = "Elizafan" }
+sex = "male"
+parents = ["parnach"]
+refs = ["Num 34:25"]
+importance = "minor"
+notes = "Num 34:25: Elizaphan, son of Parnach, named as the chieftain of the tribe of Zebulun among the men who were to divide the land of Canaan (Num 34:17-18, 29). Not the Elizaphan son of Uzziel of the Kohathites (Num 3:30)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Zebulun named to divide the land", it = "Capo di Zabulon designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "parnach"
+name = { en = "Parnach", it = "Parnac" }
+sex = "male"
+refs = ["Num 34:25"]
+importance = "minor"
+notes = "Num 34:25: father of Elizaphan, the chieftain of the tribe of Zebulun named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:25"]
+notes = "Estimated: 1 generation above elizaphan-son-of-parnach (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "azzan"
+name = { en = "Azzan", it = "Azzan" }
+sex = "male"
+refs = ["Num 34:26"]
+importance = "minor"
+notes = "Num 34:26: father of Paltiel, the chieftain of the tribe of Issachar named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:26"]
+notes = "Estimated: 1 generation above paltiel-son-of-azzan (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "paltiel-son-of-azzan"
+name = { en = "Paltiel", it = "Paltiel" }
+sex = "male"
+parents = ["azzan"]
+refs = ["Num 34:26"]
+importance = "minor"
+notes = "Num 34:26: Paltiel, son of Azzan, named as the chieftain of the tribe of Issachar among the men who were to divide the land of Canaan (Num 34:17-18, 29). Do not confuse him with Palti son of Laish (1 Sam 25:44), also called Paltiel (2 Sam 3:15)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Issachar named to divide the land", it = "Capo di Issacar designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "ahihud-son-of-shelomi"
+name = { en = "Ahihud", it = "Aiud" }
+sex = "male"
+parents = ["shelomi"]
+refs = ["Num 34:27"]
+importance = "minor"
+notes = "Num 34:27: Ahihud, son of Shelomi, named as the chieftain of the tribe of Asher among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Asher named to divide the land", it = "Capo di Aser designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "shelomi"
+name = { en = "Shelomi", it = "Selomi" }
+sex = "male"
+refs = ["Num 34:27"]
+importance = "minor"
+notes = "Num 34:27: father of Ahihud, the chieftain of the tribe of Asher named to divide the land. Nothing else is said of him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:27"]
+notes = "Estimated: 1 generation above ahihud-son-of-shelomi (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ammihud-father-of-pedahel"
+name = { en = "Ammihud", it = "Ammiud" }
+sex = "male"
+refs = ["Num 34:28"]
+importance = "minor"
+notes = "Num 34:28: father of Pedahel, the chieftain of the tribe of Naphtali named to divide the land. Nothing else is said of him. A different Ammihud from the father of Shemuel (Num 34:20): the same name, another tribe."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 34:28"]
+notes = "Estimated: 1 generation above pedahel (reference year 1473 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "pedahel"
+name = { en = "Pedahel", it = "Pedahel" }
+sex = "male"
+parents = ["ammihud-father-of-pedahel"]
+refs = ["Num 34:28"]
+importance = "minor"
+notes = "Num 34:28: Pedahel, son of Ammihud, named as the chieftain of the tribe of Naphtali among the men who were to divide the land of Canaan (Num 34:17-18, 29)."
+
+[[people.periods]]
+place = "plains-of-moab"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "served"
+label = { en = "Chieftain of Naphtali named to divide the land", it = "Capo di Neftali designato per dividere il paese" }
+confidence = "low"
+sources = ["Num 33:50", "Num 34:16-29"]
+notes = "Window: the command to divide the land is spoken on the plains of Moab (Num 33:50), after the war against Midian and before the death of Moses, whose entries (war-against-midian, death-of-moses) lie in 1474-1473 BCE. The verse names him as a man then living; it gives no age and no year of birth. Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "zabdi-son-of-zerah"
+name = { en = "Zabdi", it = "Zabdi" }
+sex = "male"
+parents = ["zerah-son-of-judah"]
+refs = ["Josh 7:1", "Josh 7:17-18"]
+importance = "minor"
+notes = "Josh 7:1, 18: Achan was the son of Carmi, son of Zabdi, son of Zerah of the tribe of Judah. Josh 7:17: the family of the Zerahites was selected, then Zabdi (the household of Zabdi, Josh 7:18). The checklist reads him as the Zimri of 1 Chr 2:6, where Zimri is the first son of Zerah; no verse says so, and 1 Chr 2:7 names Carmi as father of Achar without naming Zimri, so no alias is written. The link to Zerah son of Judah rests on Josh 7:1, 17 with Num 26:20 (the Zerahites descend from Zerah)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Josh 7:1", "Josh 7:17-18"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "arba"
+name = { en = "Arba", it = "Arba" }
+sex = "male"
+refs = ["Josh 14:15", "Josh 15:13"]
+tags = ["anakim"]
+importance = "minor"
+notes = "Josh 15:13: Arba was the father of Anak; Kiriath-arba (Hebron) was named after him. Josh 14:15 calls him the great man among the Anakim. The verses give no other relative."
+
+[[people]]
+id = "achsah"
+name = { en = "Achsah", it = "Acsa" }
+sex = "female"
+parents = ["caleb-son-of-jephunneh"]
+spouses = ["othniel"]
+refs = ["Josh 15:16-17", "Judg 1:12-13"]
+importance = "minor"
+notes = "Daughter of Caleb, whom he promised to the man who took Kiriath-sepher; Othniel took it and received her as wife (Josh 15:16-17; Judg 1:12-13). 1 Chr 2:49 also names Caleb's daughter Achsah, in a list of the descendants of Caleb son of Hezron; whether that is the same Caleb is not decided here, so the parent link follows Josh 15 and Judg 1."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1545 BCE", "1500 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Josh 15:16-17", "Judg 1:12-13"]
+notes = "Estimated: 1 generation below caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
+[[people]]
+id = "kenaz-father-of-othniel"
+name = { en = "Kenaz", it = "Chenaz" }
+sex = "male"
+refs = ["Josh 15:17", "Judg 1:13", "Judg 3:9"]
+importance = "minor"
+notes = "Othniel the son of Kenaz (Josh 15:17; Judg 1:13; 3:9); 1 Chr 4:13 gives Kenaz the sons Othniel and Seraiah. The verses call Othniel Caleb's brother (younger brother, Judg 1:13), so Kenaz may also be Caleb's relative: no verse states the tie, so none is written. Not the Kenaz son of Eliphaz (Gen 36:11) nor the Kenaz son of Elah (1 Chr 4:15)."
+
+[[people]]
+id = "dodo-grandfather-of-tola"
+name = { en = "Dodo", it = "Dodo" }
+sex = "male"
+refs = ["Judg 10:1"]
+importance = "minor"
+notes = "Judg 10:1: Tola was the son of Puah, the son of Dodo, a man of Issachar. Nothing else is said of him."
+
+[[people]]
+id = "elihu-ancestor-of-samuel"
+name = { en = "Elihu", it = "Eliu" }
+sex = "male"
+parents = ["tohu"]
+refs = ["1 Sam 1:1"]
+importance = "minor"
+notes = "1 Sam 1:1: Elkanah (father of Samuel), son of Jeroham, son of Elihu, son of Tohu. The checklist suggests Elihu is the Eliel of 1 Chr 6:34 and the Eliab of 1 Chr 6:27; the verses do not say so and the lines differ, so no identification is made. Jeroham (id jeroham-father-of-elkanah) is already in the data."
+
+[[people]]
+id = "tohu"
+name = { en = "Tohu", it = "Tohu" }
+sex = "male"
+parents = ["zuph"]
+refs = ["1 Sam 1:1"]
+importance = "minor"
+notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34 has a similar line (Jeroham, Eliel, Toah, Zuph); Toah is another entry (batch 49) and no verse says the two are the same man."
+
+[[people]]
+id = "zuph"
+name = { en = "Zuph", it = "Zuf" }
+sex = "male"
+refs = ["1 Sam 1:1"]
+importance = "minor"
+notes = "1 Sam 1:1: the earliest father named in the line of Elkanah, an Ephraimite. 1 Chr 6:35 names a Zuph son of Elkanah in a Kohathite line; no verse says the two are the same, so no parent is written."
+
+[[people]]
+id = "abiel"
+name = { en = "Abiel", it = "Abiel" }
+sex = "male"
+parents = ["zeror"]
+refs = ["1 Sam 9:1", "1 Sam 14:51"]
+importance = "minor"
+notes = "1 Sam 9:1: Kish, Saul's father, was the son of Abiel, son of Zeror. 1 Sam 14:51: Ner, the father of Abner, was the son of Abiel. 1 Chr 8:33, however, says Ner became father to Kish. The entry kish-father-of-saul (outside this file) gives Ner as Kish's father; the sources are not reconciled here, and the links to Abiel's sons are left to be added outside this file."
+
+[[people]]
+id = "aphiah"
+name = { en = "Aphiah", it = "Afia" }
+sex = "male"
+refs = ["1 Sam 9:1"]
+importance = "minor"
+notes = "1 Sam 9:1: Kish the Benjaminite was the son of Abiel, son of Zeror, son of Becorath, son of Aphiah. Aphiah is the earliest of them; his own father is not named. Italian Afia (1 Sam 9:1)."
+
+[[people]]
+id = "becorath"
+name = { en = "Becorath", it = "Becorat" }
+sex = "male"
+parents = ["aphiah"]
+refs = ["1 Sam 9:1"]
+importance = "minor"
+notes = "1 Sam 9:1: son of Aphiah and father of Zeror, in the line of Kish."
+
+[[people]]
+id = "zeror"
+name = { en = "Zeror", it = "Zeror" }
+sex = "male"
+parents = ["becorath"]
+refs = ["1 Sam 9:1"]
+importance = "minor"
+notes = "1 Sam 9:1: son of Becorath and father of Abiel, in the line of Kish."
+
+[[people]]
+id = "bedan-who-rescued-israel"
+name = { en = "Bedan", it = "Bedan" }
+sex = "male"
+refs = ["1 Sam 12:11"]
+importance = "minor"
+notes = "1 Sam 12:11: Samuel names Jerubbaal, Bedan, Jephthah and Samuel as those Jehovah sent to rescue Israel from its enemies. The verse says nothing else of Bedan: no father, tribe, place or time. Not the Bedan of 1 Chr 7:17 (a descendant of Benjamin or Manasseh, batch 50). No Insight page was opened, so no identification is offered."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1467 BCE", "1117 BCE"] }
+role = "led"
+label = { en = "Sent by Jehovah to rescue Israel", it = "Mandato da Geova per liberare Israele" }
+confidence = "low"
+sources = ["1 Sam 12:11"]
+notes = "Window: he is named among deliverers sent before Samuel's address at the time Saul became king (1 Sam 12:1-12; reign of Saul from 1117 BCE, entry saul) and so lived in Israel's years in Canaan, after the land division (c. 1467 BCE, entry land-divided-caleb-hebron). The verse gives no more; the window is only a bound."
+
+[[people]]
+id = "ahitub-father-of-ahimelech"
+name = { en = "Ahitub", it = "Ahitub" }
+sex = "male"
+refs = ["1 Sam 14:3", "1 Sam 22:9", "1 Sam 22:11-12"]
+importance = "minor"
+notes = "1 Sam 14:3: father of Ahijah the priest; 1 Sam 22:9, 11: father of Ahimelech the priest of Nob. 1 Sam 14:3 also names Ichabod, son of Phinehas, son of Eli; the existing entry ahijah-priest reads him as Ahijah's brother, so no tie to Phinehas is written for Ahitub here. A different Ahitub is the father of Zadok (2 Sam 8:17)."
+
+[[people]]
+id = "ahimaaz-father-of-ahinoam"
+name = { en = "Ahimaaz", it = "Ahimaaz" }
+sex = "male"
+refs = ["1 Sam 14:50"]
+importance = "minor"
+notes = "1 Sam 14:50: father of Ahinoam, the wife of Saul. Not the Ahimaaz son of Zadok (2 Sam 15:27) nor the Ahimaaz of Naphtali (1 Ki 4:15)."
+
+[[people]]
+id = "laish"
+name = { en = "Laish", it = "Lais" }
+sex = "male"
+refs = ["1 Sam 25:44", "2 Sam 3:15"]
+importance = "minor"
+notes = "1 Sam 25:44; 2 Sam 3:15: father of Palti (Paltiel), who was given Michal."
+
+[[people]]
+id = "maoch"
+name = { en = "Maoch", it = "Maoc" }
+sex = "male"
+refs = ["1 Sam 27:2"]
+importance = "minor"
+notes = "1 Sam 27:2: father of Achish, king of Gath. 1 Ki 2:39 names the king of Gath as Achish son of Maacah (see maacah-father-of-achish); the two may be one family or one man, but no verse says so."
+
+[[people]]
+id = "aiah-father-of-rizpah"
+name = { en = "Aiah", it = "Aia" }
+sex = "male"
+refs = ["2 Sam 3:7", "2 Sam 21:8"]
+importance = "minor"
+notes = "2 Sam 3:7; 21:8: father of Rizpah, Saul's concubine. Not the Aiah son of Zibeon of Edom (Gen 36:24)."
+
+[[people]]
+id = "rimmon"
+name = { en = "Rimmon", it = "Rimmon" }
+sex = "male"
+refs = ["2 Sam 4:2", "2 Sam 4:5", "2 Sam 4:9"]
+importance = "minor"
+notes = "2 Sam 4:2, 5, 9: a Beerothite, of Benjamin, father of Baanah and Rechab, the two raiding-band leaders who killed Ish-bosheth."
+
+[[people]]
+id = "ahilud"
+name = { en = "Ahilud", it = "Ailud" }
+sex = "male"
+refs = ["2 Sam 8:16", "1 Ki 4:12"]
+importance = "minor"
+notes = "2 Sam 8:16; 20:24: father of Jehoshaphat the recorder; 1 Ki 4:12: father of Baana, Solomon's deputy. The two verses give the same father's name; no verse says it is one man, but both sons are in the data and one Ahilud serves for both."
+
+[[people]]
+id = "ahitub-father-of-zadok"
+name = { en = "Ahitub", it = "Ahitub" }
+sex = "male"
+refs = ["2 Sam 8:17", "1 Chr 18:16"]
+importance = "minor"
+notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8 names an Ahitub son of Amariah as father of Zadok (batch 49, id ahitub-son-amariah-father): the same man, but this file does not merge them."
+
+[[people]]
+id = "jehoiada-father-of-benaiah"
+name = { en = "Jehoiada", it = "Ieoiada" }
+sex = "male"
+refs = ["2 Sam 8:18", "1 Ki 1:8", "1 Ki 4:4"]
+importance = "minor"
+notes = "2 Sam 8:18; 1 Ki 4:4: father of Benaiah, over the Cherethites and Pelethites and later over the army. Not the priest Jehoiada of Joash's day (entry jehoiada-the-priest)."
+
+[[people]]
+id = "ammiel-father-of-machir"
+name = { en = "Ammiel", it = "Ammiel" }
+sex = "male"
+refs = ["2 Sam 9:4"]
+importance = "minor"
+notes = "2 Sam 9:4: father of Machir of Lo-debar, in whose house Mephibosheth stayed. Not the Ammiel of 2 Sam 11 and 1 Chr 3:5 (see eliam-father-of-bath-sheba)."
+
+[[people]]
+id = "eliam-father-of-bath-sheba"
+name = { en = "Eliam", it = "Eliam" }
+aliases = ["Ammiel"]
+sex = "male"
+refs = ["2 Sam 11:3", "1 Chr 3:5"]
+importance = "minor"
+notes = "2 Sam 11:3: Bath-sheba the daughter of Eliam; 1 Chr 3:5 gives her father as Ammiel. 2 Sam 23:34 names an Eliam son of Ahithophel the Gilonite (entry eliam-son-of-ahithophel); no verse says he is the same man."
+
+[[people]]
+id = "ammihud-father-of-talmai"
+name = { en = "Ammihud", it = "Ammiud" }
+sex = "male"
+refs = ["2 Sam 13:37"]
+importance = "minor"
+notes = "2 Sam 13:37: father of Talmai, king of Geshur, to whom Absalom fled. Not the Ammihud of Num 34 (two entries in this file)."
+
+[[people]]
+id = "abigail-sister-of-zeruiah"
+name = { en = "Abigail", it = "Abigail" }
+sex = "female"
+parents = ["nahash-father-of-abigail"]
+relations = [{ person = "zeruiah", kind = "sibling", label = { en = "sister", it = "sorella" } }]
+refs = ["2 Sam 17:25", "1 Chr 2:16-17"]
+importance = "minor"
+notes = "2 Sam 17:25: daughter of Nahash and sister of Zeruiah, with whom Ithra had relations; she was the mother of Amasa (1 Chr 2:17). The verse states no marriage, so no spouse is written. Not Abigail the wife of Nabal and David (entry abigail-wife-of-nabal)."
+
+[[people]]
+id = "ithra"
+name = { en = "Ithra", it = "Itra" }
+aliases = ["Jether", "Ieter"]
+sex = "male"
+refs = ["2 Sam 17:25", "1 Chr 2:17"]
+importance = "minor"
+notes = "2 Sam 17:25: Amasa was the son of Ithra the Israelite who had relations with Abigail. 1 Chr 2:17 and 1 Ki 2:5 name Amasa's father Jether (Jether the Ishmaelite in the Hebrew of 1 Chr 2:17); the checklist treats Ithra and Jether as one man, since both are Amasa's father. 1 Chr 2:17 says Jether the Ishmaelite while 2 Sam 17:25 says Israelite: the verses differ on his descent and no group is written. No marriage is stated."
+
+[[people]]
+id = "nahash-father-of-abigail"
+name = { en = "Nahash", it = "Naas" }
+sex = "male"
+refs = ["2 Sam 17:25"]
+importance = "minor"
+notes = "2 Sam 17:25: father of Abigail, who is called the sister of Zeruiah; the verse names Nahash only as Abigail's father, so no parent is written for Zeruiah. 1 Chr 2:16 calls Zeruiah and Abigail the sisters of Jesse's sons, which fits neither a father Nahash nor a father Jesse without explanation; the two verses are not reconciled here. Not Nahash king of Ammon (entry nahash-king-of-ammon), and nothing says he is."
+
+[[people]]
+id = "bichri"
+name = { en = "Bichri", it = "Bicri" }
+sex = "male"
+refs = ["2 Sam 20:1"]
+importance = "minor"
+notes = "2 Sam 20:1: father of Sheba, the Benjaminite troublemaker. The verse calls Sheba a Benjaminite; it does not state Bichri's tribe."
+
+[[people]]
+id = "jaare-oregim"
+name = { en = "Jaare-oregim", it = "Iaare-Oreghim" }
+sex = "male"
+refs = ["2 Sam 21:19"]
+importance = "minor"
+notes = "2 Sam 21:19: father of Elhanan the Bethlehemite, who struck down Goliath the Gittite. 1 Chr 20:5 reads Jair for this name (not opened here)."
+
+[[people]]
+id = "ahohi"
+name = { en = "Ahohi", it = "Aoi" }
+sex = "male"
+refs = ["2 Sam 23:9"]
+importance = "minor"
+notes = "2 Sam 23:9: Eleazar was the son of Dodo, the son of an Ahohi (Ahohite). The Hebrew name may be that of a man or of a clan; Ahoah son of Bela (1 Chr 8:4, batch 51) may be the same name. No verse settles it."
+
+[[people]]
+id = "dodo-the-ahohite"
+name = { en = "Dodo", it = "Dodo" }
+sex = "male"
+ancestors = [{ person = "ahohi", refs = "2 Sam 23:9" }]
+refs = ["2 Sam 23:9", "1 Chr 11:12"]
+importance = "minor"
+notes = "2 Sam 23:9; 1 Chr 11:12: father of Eleazar, one of the three mighty warriors; 1 Chr 11:12 calls him the Ahohite. 1 Chr 27:4 names Dodai the Ahohite over the second division (entry dodai): the same name in another form, but no verse says it is the same man. Not Dodo of Bethlehem, father of Elhanan (2 Sam 23:24)."
+
+[[people]]
+id = "agee"
+name = { en = "Agee", it = "Aghee" }
+sex = "male"
+refs = ["2 Sam 23:11"]
+importance = "minor"
+notes = "2 Sam 23:11: father of Shammah the Hararite, one of David's mighty warriors. 1 Chr 11:34 names Shagee the Hararite as father of Jonathan; the names are close, but no verse says it is the same man."
+
+[[people]]
+id = "ikkesh"
+name = { en = "Ikkesh", it = "Icches" }
+sex = "male"
+refs = ["2 Sam 23:26", "1 Chr 11:28", "1 Chr 27:9"]
+importance = "minor"
+notes = "2 Sam 23:26; 1 Chr 11:28; 27:9: father of Ira the Tekoite, one of David's thirty."
+
+[[people]]
+id = "baanah-the-netophathite"
+name = { en = "Baanah", it = "Baana" }
+sex = "male"
+refs = ["2 Sam 23:29", "1 Chr 11:30"]
+importance = "minor"
+notes = "2 Sam 23:29; 1 Chr 11:30: a Netophathite, father of Heleb (Heled), one of David's thirty. Not Baanah son of Rimmon (2 Sam 4:2)."
+
+[[people]]
+id = "ribai"
+name = { en = "Ribai", it = "Ribai" }
+sex = "male"
+refs = ["2 Sam 23:29", "1 Chr 11:31"]
+importance = "minor"
+notes = "2 Sam 23:29; 1 Chr 11:31: of Gibeah of the Benjaminites, father of Ittai (Ithai), one of David's thirty."
+
+[[people]]
+id = "jashen"
+name = { en = "Jashen", it = "Iasen" }
+aliases = ["Hashem", "Asem"]
+sex = "male"
+refs = ["2 Sam 23:32"]
+importance = "minor"
+notes = "2 Sam 23:32: the sons of Jashen, Jonathan, among David's thirty. 1 Chr 11:34 reads Hashem the Gizonite, and then Jonathan son of Shagee the Hararite; the lists are not reconciled here, so the link to Jonathan is left to the entry that names him."
+
+[[people]]
+id = "sharar"
+name = { en = "Sharar", it = "Sarar" }
+aliases = ["Sacar"]
+sex = "male"
+refs = ["2 Sam 23:33", "1 Chr 11:35"]
+importance = "minor"
+notes = "2 Sam 23:33: a Hararite, father of Ahiam, one of David's thirty; 1 Chr 11:35 reads Sacar the Hararite. Not Sacar the son of Obed-edom (entry sacar)."
+
+[[people]]
+id = "ahasbai"
+name = { en = "Ahasbai", it = "Aasbai" }
+sex = "male"
+refs = ["2 Sam 23:34"]
+importance = "minor"
+notes = "2 Sam 23:34: father of Eliphelet, one of David's thirty; the verse adds that he was the son of the Maacathite (a man of Maacah)."
+
+[[people]]
+id = "nathan-of-zobah"
+name = { en = "Nathan", it = "Natan" }
+sex = "male"
+refs = ["2 Sam 23:36"]
+importance = "minor"
+notes = "2 Sam 23:36: father of Igal, one of David's thirty, of Zobah. Not Nathan the prophet nor Nathan the son of David."
+
+[[people]]
+id = "maacah-father-of-achish"
+name = { en = "Maacah", it = "Maaca" }
+sex = "male"
+refs = ["1 Ki 2:39"]
+importance = "minor"
+notes = "1 Ki 2:39: father of Achish, king of Gath, in Solomon's time. 1 Sam 27:2 names Achish son of Maoch (see maoch); no verse says whether this is the same Achish or the same father. A man, not the women named Maacah."
+
+[[people]]
+id = "shisha"
+name = { en = "Shisha", it = "Sisa" }
+sex = "male"
+refs = ["1 Ki 4:3"]
+importance = "minor"
+notes = "1 Ki 4:3: father of Elihoreph and Ahijah, Solomon's secretaries."
+
+[[people]]
+id = "abda-father-of-adoniram"
+name = { en = "Abda", it = "Abda" }
+sex = "male"
+refs = ["1 Ki 4:6"]
+importance = "minor"
+notes = "1 Ki 4:6: father of Adoniram, over the forced labor. Not Abda son of Shammua (Neh 11:17)."
+
+[[people]]
+id = "deker"
+name = { en = "Deker", it = "Decher" }
+sex = "male"
+refs = ["1 Ki 4:9"]
+importance = "minor"
+notes = "1 Ki 4:9: the verse names Solomon's deputy for Makaz, Shaalbim, Beth-shemesh and Elon-beth-hanan only as the son of Deker; the deputy's own name is not given in the text, so no child is in the data."
+
+[[people]]
+id = "hesed"
+name = { en = "Hesed", it = "Hesed" }
+sex = "male"
+refs = ["1 Ki 4:10"]
+importance = "minor"
+notes = "1 Ki 4:10: the verse names Solomon's deputy for Arubboth, Socoh and Hepher only as the son of Hesed; his own name is not given, so no child is in the data."
+
+[[people]]
+id = "abinadab-father-of-an-official"
+name = { en = "Abinadab", it = "Abinadab" }
+sex = "male"
+refs = ["1 Ki 4:11"]
+importance = "minor"
+notes = "1 Ki 4:11: the verse names Solomon's deputy for the slopes of Dor, husband of Taphath, only as the son of Abinadab. His own name is not given; Taphath is in the data (entry taphath). Not Abinadab of Kiriath-jearim, nor Abinadab son of Jesse or of Saul."
+
+[[people]]
+id = "iddo-father-of-ahinadab"
+name = { en = "Iddo", it = "Iddo" }
+sex = "male"
+refs = ["1 Ki 4:14"]
+importance = "minor"
+notes = "1 Ki 4:14: father of Ahinadab, Solomon's deputy at Mahanaim."
+
+[[people]]
+id = "paruah"
+name = { en = "Paruah", it = "Parua" }
+sex = "male"
+refs = ["1 Ki 4:17"]
+importance = "minor"
+notes = "1 Ki 4:17: father of Jehoshaphat, Solomon's deputy in Issachar."
+
+[[people]]
+id = "ela"
+name = { en = "Ela", it = "Ela" }
+sex = "male"
+refs = ["1 Ki 4:18"]
+importance = "minor"
+notes = "1 Ki 4:18: father of Shimei, Solomon's deputy in Benjamin. Not Elah king of Israel."
+
+[[people]]
+id = "uri-father-of-geber"
+name = { en = "Uri", it = "Uri" }
+sex = "male"
+refs = ["1 Ki 4:19"]
+importance = "minor"
+notes = "1 Ki 4:19: father of Geber, Solomon's deputy in Gilead. Not Uri son of Hur (Ex 31:2)."
+
+[[people]]
+id = "calcol"
+name = { en = "Calcol", it = "Calcol" }
+sex = "male"
+parents = ["mahol"]
+refs = ["1 Ki 4:31", "1 Chr 2:6"]
+importance = "minor"
+notes = "1 Ki 4:31: a son of Mahol. 1 Chr 2:6 lists a Calcol among the sons of Zerah (son of Judah): the two may be one man, with Mahol perhaps a name or a title of the line, but the verses do not say. Only the link the verse states in 1 Ki 4:31 is written; if the two are one man the generations differ by centuries."
+
+[[people]]
+id = "darda"
+name = { en = "Darda", it = "Darda" }
+aliases = ["Dara"]
+sex = "male"
+parents = ["mahol"]
+refs = ["1 Ki 4:31", "1 Chr 2:6"]
+importance = "minor"
+notes = "1 Ki 4:31: a son of Mahol. 1 Chr 2:6 lists a Dara among the sons of Zerah; same question as for Calcol, and the same choice: only 1 Ki 4:31 is followed."
+
+[[people]]
+id = "mahol"
+name = { en = "Mahol", it = "Maol" }
+sex = "male"
+refs = ["1 Ki 4:31"]
+importance = "minor"
+notes = "1 Ki 4:31: father of Heman, Calcol and Darda, men Solomon surpassed in wisdom. Heman is not in this batch."

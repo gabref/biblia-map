@@ -6,7 +6,7 @@ import type { Chapter, Fulfilment, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor } from '../../../timeline/data/hooks';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { formatWhen, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { createRowPacker, textWidth } from '../../../timeline/scale/packing';
@@ -108,10 +108,10 @@ function Glyph({ x, y, kind, color }: { x: number; y: number; kind: Fulfilment['
       ? <path d={diamond(x, y, 4.5)} fill={kind === 'type' ? 'var(--bg-sunken)' : color} stroke={color} />
       : <circle cx={x} cy={y} r={kind === 'major' ? 4.7 : 3.2} fill={kind === 'partial' ? 'var(--bg-sunken)' : color} stroke={color} />;
 }
-function fulfilmentX(f: Fulfilment, scale: TimeScale) {
-   if (f.future) return scale.zoneOpen('future') ? scale.future(f.order) : null;
-   const year = whenMid(f.when);
-   return year === null ? null : clippedX(year, scale);
+function fulfilmentYear(f: Fulfilment) {
+   if (!f.when || !isSpan(f.when)) return whenMid(f.when);
+   const { lo, hi } = whenBounds(f.when);
+   return f.zoneEnd ? hi ?? lo : lo ?? hi;
 }
 function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailStart, target, allCurves, hideLow, marker }: {
    prop: Prophecy; chapter: Chapter; store: TimelineStore; x: number; scale: TimeScale; offsets: LaneOffsets; hot: boolean;
@@ -120,16 +120,18 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
    const t = useT(), locale = useLocale(), color = chapterColor(chapter.book);
    const landings = prop.fulfilments.flatMap((f, index) => {
       if (hideLow && (f.confidence === 'low' || f.confidence === 'unverified')) return [];
-      const landing = fulfilmentX(f, scale);
-      if (landing === null && !hot) return [];
-      if (!visible(chapter.written, scale) && !(f.future ? scale.zoneOpen('future') : visible(f.when, scale))) return [];
-      return [{ f, x2: landing ?? scale.end - 5, hidden: landing === null, y: detailStart === null ? null : detailStart + index * 15 }];
+      const year = fulfilmentYear(f);
+      const hidden = !scale.zoneOpen(f.zoneEnd ?? f.zone);
+      const inView = !hidden && (f.future || scale.visible(year, year));
+      if ((hidden && !hot) || (!visible(chapter.written, scale) && !inView)) return [];
+      const x2 = hidden ? scale.end - 5 : f.future ? scale.future(f.order) : year === null ? null : clippedX(year, scale);
+      if (x2 === null) return [];
+      return [{ f, x2, hidden, showLanding: hidden || inView, y: detailStart === null ? null : detailStart + index * 15 }];
    });
    if (!landings.length) return null;
-   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, y }) => {
+   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, showLanding, y }) => {
       const active = fulfilmentMatches(f, target);
       const opacity = hot ? 0.95 : active ? 0.7 : allCurves ? 0.1 : 0.022;
-      const showLanding = hidden || f.future || visible(f.when, scale);
       const span = pixels(f.when, scale);
       const parent = f.extends && landings.find(p => p.f.id === f.extends);
       const event = f.event && store.get(f.event);
@@ -148,10 +150,33 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
                fill="none" stroke="var(--ink-2)" markerEnd={marker} />}
             <Glyph x={x2} y={y} kind={f.kind} color={color} />
             <text x={x2 + (x2 > W - 320 ? -9 : 9)} y={y + 4} textAnchor={x2 > W - 320 ? 'end' : 'start'}>
-               {hidden && '→ '}{label} · {t(`timeline.fulfilment.${f.kind}`)} · {f.future ? t('timeline.year.future') : formatWhen(f.when, locale)}
+               {hidden && '→ '}{label} · {t(`timeline.fulfilment.${f.kind}`)} · {f.future ? t('timeline.year.future') : formatDated(f.when, locale)}
                {hidden && ' ' + t('timeline.main.hidden')}</text></g>}
       </g>;
    })}</g>;
+}
+
+function YearLineControls({ line, scale, store, window }: {
+   line: ReturnType<typeof useYearLine>; scale: TimeScale; store: TimelineStore; window: MainWindow;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const axis = store.core().axis;
+   const lo = window?.[0] ?? axis.start, hi = Math.min(window?.[1] ?? axis.end, axis.end);
+   const modern = scale.zoneOpen('modern') && axis.zones.find(z => z.id === 'modern');
+   // Consecutive slider positions skip the break between the biblical and modern axes.
+   const skipped = modern ? modern.from! - hi - 1 : 0;
+   const max = modern ? modern.to! - skipped : hi;
+   const year = line.year !== null && scale.visible(line.year, line.year) ? line.year : lo;
+   return <div className="main-row">
+      <label>{t('timeline.yearLine.label')} <input type="range" min={lo} max={max}
+         value={year > hi ? year - skipped : year} aria-valuetext={formatYear(year, locale)} disabled={line.pinned}
+         onFocus={() => line.onMove(year)} onChange={e => {
+            const position = e.currentTarget.valueAsNumber;
+            line.onMove(position > hi ? position + skipped : position);
+         }} /></label>
+      <button type="button" className="main-mini" onClick={() => line.pinned ? line.release() : line.onClick(year)}>
+         {t(line.pinned ? 'timeline.main.releaseYear' : 'timeline.main.pinYear')}</button>
+   </div>;
 }
 
 export function MainChart(props: MainChartProps): React.ReactElement {
@@ -162,16 +187,24 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const minor = !!window && window[1] - window[0] <= 300;
    const peopleFile = useEnsureMinor(store, 'people', minor), eventsFile = useEnsureMinor(store, 'events', minor);
    const scale = useMemo(() => mainScale(store, window, widths), [store, window?.[0], window?.[1], widths.gap, widths.modern, widths.future]);
-   const line = useYearLine({ enabled: options.yearLine, yearAt: x => {
+   const line = useYearLine({ enabled: options.yearLine, yearAt: year => year });
+   function pointerYear(clientX: number) {
+      const x = localX(clientX);
       const year = scale.invert(x);
       return year === null ? null : snapYear(year, Math.abs((scale.invert(x + 1) ?? year) - year));
-   } });
+   }
    const year = line.year;
    useTimeChartWheel(host, (factor, fraction) => props.onWindow(zoomWindow(window, factor,
       scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined)));
    const resizing = useRef(false);
-   const pan = useDragPan(host, { enabled: !!window, onPan: fraction => !resizing.current && window &&
-      props.onWindow(panWindow(window, -fraction * W / (scale.mainEnd - scale.mainStart))) });
+   const drag = useRef<{ origin: [number, number]; fraction: number } | null>(null);
+   const pan = useDragPan(host, { enabled: !!window, onPan(fraction, firstMove) {
+      if (!window || resizing.current) return;
+      if (firstMove || !drag.current) drag.current = { origin: window, fraction: 0 };
+      drag.current.fraction -= fraction * W / (scale.mainEnd - scale.mainStart);
+      const next = panWindow(drag.current.origin, drag.current.fraction);
+      if (next[0] !== window[0]) props.onWindow(next);
+   } });
    const hover = useHoverCard<{ name: string; date: string }>();
    // Removing a hovered SVG node during zoom does not dispatch mouseleave.
    useEffect(() => { hover.leave(); }, [scale, lanes, props.book, store]);
@@ -241,14 +274,14 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }).map(c => ({ ...c, x1: markById.get(ch.id)?.x ?? c.x1, color: chapterColor(ch.book) }))).sort((a, b) =>
       Number(a.chapter === focus || pins.includes(a.chapter)) - Number(b.chapter === focus || pins.includes(b.chapter))) : [];
    const dateRows = createRowPacker(), nameRows = createRowPacker(), modeRows = createRowPacker();
-   const targetEvents = new Map([...bible.map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
-      ...world.map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
+   const targetEvents = new Map([...bible.filter(e => e.label).map(e => [e.event.id, offsets.events! + 22 + e.row * 15] as const),
+      ...world.filter(e => e.label).map(e => [e.event.id, offsets.world! + 40 + e.row * 13] as const)]);
    let nextDetail = (offsets.fulfilments ?? 0) + 22;
-   const summary = t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatWhen(focused?.written ?? null, locale),
+   const summary = t('timeline.main.takeaway', { chapter: chapterName(focus, store, locale), date: formatDated(focused?.written ?? null, locale),
       count: focused?.refersTo?.length ?? 0, forward: focused?.refersTo?.filter(r => r.forward).length ?? 0 });
    const segments = useMemo(() => buildPeriodSegments(store.eras(), locale), [store, store.version, locale]);
    const chapterRows = useMemo(() => [...marks.map(m => m.chapter), ...chapters.filter(c => !c.written)].flatMap(ch => {
-      const base = { chapter: chapterName(ch.id, store, locale), written: ch.written ? formatWhen(ch.written, locale) : t('timeline.main.dateNotVerified') };
+      const base = { chapter: chapterName(ch.id, store, locale), written: ch.written ? formatDated(ch.written, locale) : t('timeline.main.dateNotVerified') };
       const state = refersState(ch, store.set, ch.unverifiedLinks);
       if (state !== 'items') return [{ ...base, name: t(`timeline.refers.${state}`), mode: '', date: '' }];
       return ch.refersTo!.map(r => ({ ...base, ...referenceText(r, store, locale) }));
@@ -260,7 +293,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          Math.abs((scale.invert(yearX + 2) ?? year) - (scale.invert(yearX - 2) ?? year)) / 2);
       const live = alive(lo === null ? null : lo - tolerance, hi === null ? null : hi + tolerance), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
-      return <g key={event.id} {...entryHit('event', event.id, name, formatWhen(event.when, locale))}>
+      return <g key={event.id} {...entryHit('event', event.id, name, formatDated(event.when, locale))}>
          <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
@@ -271,16 +304,24 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    return <>
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
+      {options.yearLine && <YearLineControls {...{ line, scale, store, window }} />}
       <PeriodStrip segments={segments} window={window} onWindow={props.onWindow} yearMark={year} />
       <div ref={host} className="main-drawing"
          onPointerDownCapture={e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); }} onMouseLeave={() => { hover.leave(); line.onLeave(); }}>
          <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}
-            onMouseMove={e => line.onMove(localX(e.clientX))}
+            onMouseMove={e => {
+               const year = pointerYear(e.clientX);
+               if (year === null) line.onLeave();
+               else line.onMove(year);
+            }}
             onClick={e => {
                if (pan.dragged()) return;
                hover.click();
-               if (options.yearLine) line.onClick(localX(e.clientX));
-               else if (props.onClear) props.onClear();
+               if (options.yearLine) {
+                  const year = pointerYear(e.clientX);
+                  if (year === null) line.release();
+                  else line.onClick(year);
+               } else if (props.onClear) props.onClear();
                else { pins.forEach(props.onPin); props.onTarget(null); props.onHover(null); }
             }}>
             <defs><marker id={id} viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto">
@@ -350,7 +391,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   {level === 'focus' && <circle cx={x} cy={y} r={r+2} fill="none" stroke="var(--select)" strokeWidth={1.6} />}
                </g>;
             })}
-            {lanes.has('writing') && bookLabels(marks, cell, numbered, writingAxis, store, locale).map(b =>
+            {lanes.has('writing') && bookLabels(marks, cell, !!window, writingAxis, store, locale).map(b =>
                <text key={b.book+'/'+b.x} x={b.x} y={b.y} textAnchor="middle" style={{ fill: chapterColor(b.book) }} pointerEvents="none">{b.label}</text>)}
             <rect data-axis-hit="" className="main-hit" x={scale.mainStart} y={referredAxis-12} width={scale.end-scale.mainStart}
                height={26} fill="transparent" onClick={e => { e.stopPropagation(); selectAxis(localX(e.clientX)); }} />
@@ -358,7 +399,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             {people.map(p => {
                const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
                const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
-               return <g key={p.person.id} {...entryHit('person', p.person.id, name, formatWhen({ from: p.person.born, to: p.person.died }, locale))}>
+               return <g key={p.person.id} {...entryHit('person', p.person.id, name, formatDated({ from: p.person.born, to: p.person.died }, locale))}>
                   {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name)) + 8}
                      height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
                   <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
@@ -368,7 +409,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             {powers.map(({ group, x1, x2 }) => {
                const name = txt(group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
                const max = Math.floor((x2-x1-4)/6);
-               return <g key={group.id} {...entryHit('group', group.id, name, formatWhen(group.when,locale))}>
+               return <g key={group.id} {...entryHit('group', group.id, name, formatDated(group.when,locale))}>
                   <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
                      stroke={selected === group.id ? 'var(--select)' : color} /><text x={x1+2} y={y+12}>{name.length <= max ? name : max > 0 ? name.slice(0,max-1)+'…' : ''}</text>
                </g>;

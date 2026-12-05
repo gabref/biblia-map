@@ -980,6 +980,8 @@ export const en = {
    'timeline.main.pill.fulfilments': 'Fulfilments',
    'timeline.main.arrowLabels': 'Labels on the arrows',
    'timeline.main.yearLineNote': 'Year line · {year}: {count, plural, one {# person alive} other {# people alive}} among those shown.',
+   'timeline.main.pinYear': 'Pin year',
+   'timeline.main.releaseYear': 'Release year',
    'timeline.main.yearLineHint': 'Move over the chart to follow a year. Click the background to pin or release it.',
    'timeline.main.selectedChapter': 'Selected chapter',
    'timeline.main.writtenOn': 'written {date}',

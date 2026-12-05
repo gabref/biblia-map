@@ -4,7 +4,7 @@ import { AppLink } from '../../../routing/AppLink';
 import { timelineHref, type RouteParams } from '../../../routing/routes';
 import type { Chapter, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { formatRange, formatWhen } from '../../../timeline/format/dates';
+import { formatRange, formatDated } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
@@ -21,7 +21,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
    return <header className="main-chapter-header">
       <div className="main-chapter-heading"><span className="eyebrow">{t('timeline.main.selectedChapter')}</span>
          <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} /></div>
-      <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatWhen(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>
+      <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>
       {chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.name} <small>{ref.date}</small></span>;

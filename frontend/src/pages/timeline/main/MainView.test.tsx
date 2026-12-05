@@ -2,6 +2,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { chapters } from '../../../timeline/__fixtures__/all/chapters';
+import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
+import { year } from '../../../timeline/__fixtures__/all/core';
 import { MainView } from './MainView';
 
 beforeEach(clearTimelineCache);
@@ -106,4 +109,31 @@ it('keeps filters closed on entry and loads only first files before idle', async
    fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
    fireEvent.click(screen.getByRole('button', { name: 'Writing' }));
    expect(document.querySelector('[data-chapter]')).toBeNull();
+});
+
+it('labels chapter, reference and fulfilment dates and lists each alternative beside its date', async () => {
+   history.replaceState(null, '', '/timeline?pin=jeremiah-25');
+   const ch = chapters.chapters.find(c => c.id === 'jeremiah-25')!;
+   const p = prophecies.prophecies.find(p => p.id === 'seventy-years')!;
+   const secular = (n: number) => ({ ...year(n), chronology: 'secular' as const });
+   mockTimelineFetch({ override: {
+      'all/chapters.json': { chapters: [{ ...ch, written: { ...secular(-624), alt: [year(-621)] },
+         refersTo: [{ ...ch.refersTo![0], at: { from: { ...secular(-606), alt: [secular(-605)] }, to: year(-600) } }] }] },
+      'all/prophecies.json': { prophecies: [{ ...p, fulfilments: [{ ...p.fulfilments[0],
+         when: { ...secular(-538), alt: [secular(-537)] } }] }] },
+   } });
+   const { container } = render(<MainView params={{}} datasetId="nwt" />);
+   await screen.findByText('Selected chapter');
+   const header = container.querySelector('.main-chapter-header');
+   expect(header).toHaveTextContent('625 B.C.E. · secular chronology');
+   expect(header).toHaveTextContent('607 B.C.E. · secular chronology–601 B.C.E.');
+   const written = container.querySelector('.main-detail dd');
+   expect(written).toHaveTextContent('625 B.C.E. · secular chronology');
+   expect(written).toHaveTextContent('alternative dating · 622 B.C.E. · JW chronology');
+   const ref = container.querySelector('.main-detail-ref');
+   expect(ref).toHaveTextContent('607 B.C.E. · secular chronology–601 B.C.E.');
+   expect(ref).toHaveTextContent('alternative dating · 606 B.C.E. · secular chronology');
+   const fulfilment = container.querySelector('.main-fulfilments li');
+   expect(fulfilment).toHaveTextContent('539 B.C.E. · secular chronology');
+   expect(fulfilment).toHaveTextContent('alternative dating · 538 B.C.E. · secular chronology');
 });

@@ -22,7 +22,8 @@
 .main-well > .tl-period { margin-top: 10px; }
 .main-drawing { position: relative; min-width: 0; }
 .main-drawing > svg { width: 100%; height: auto; display: block; color: var(--ink); user-select: none; }
-.main-drawing text { fill: var(--ink); font-size: 11px; }
+.main-drawing text { font-size: 11px; }
+.main-drawing text:not([fill]) { fill: var(--ink); }
 .main-drawing .main-number { stroke: none; font-weight: 700; }
 .main-drawing .main-tick { font-size: 9px; fill: var(--ink-2); }
 .main-drawing .main-pill { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }

@@ -1,11 +1,11 @@
 import { Fragment } from 'react';
+import { ErrorState } from '../../components/ErrorState';
 import { useLocale, useT, type MessageKey } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { RouteParams } from '../../routing/routes';
 import type { When } from '../contract';
 import { useResolvedEntry } from '../data/hooks';
 import type { EntryRef, TimelineStore } from '../data/store';
-import { ROLE_GROUPS } from '../format/colors';
 import { formatWhen } from '../format/dates';
 import { entryHref, entryKindKey, entryName } from '../format/entries';
 import { txt } from '../format/text';
@@ -18,9 +18,12 @@ interface Props {
    entry: EntryRef; store: TimelineStore; params: RouteParams; onClose?(): void; headingLevel?: 2 | 3; children?: React.ReactNode;
 }
 function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { id: string }): React.ReactElement {
-   const locale = useLocale();
-   const { entry } = useResolvedEntry(store, id);
-   return entry ? <AppLink href={entryHref(entry.row.id, entry.kind, params, store)}>{entryName(entry, store, locale)}</AppLink> : <>{id}</>;
+   const locale = useLocale(), t = useT();
+   const state = useResolvedEntry(store, id);
+   if (state.status === 'error') return <ErrorState title={t('timeline.error.title')} error={state.error} onRetry={state.retry} />;
+   if (state.status !== 'found') return <>{t(state.status === 'notShown' ? 'timeline.notShown' : 'timeline.loading')}</>;
+   const { entry } = state;
+   return <AppLink href={entryHref(entry.row.id, entry.kind, params, store)}>{entryName(entry, store, locale)}</AppLink>;
 }
 
 export function EntryCard({ entry, store, params, headingLevel = 2, onClose, children }: Props): React.ReactElement {
@@ -37,7 +40,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
       case 'person': {
          const p = entry.row;
          date = { from: p.born, to: p.died }; dateKey = 'timeline.entry.life';
-         details.push([ 'timeline.entry.roles', ROLE_GROUPS.filter(group => group.roles.some(role => p.roles.includes(role))).map(group => t(group.label)).join(', ') ],
+         details.push([ 'timeline.entry.roles', p.roles.map(role => t(`timeline.personRole.${role}`)).join(', ') ],
             [ 'timeline.entry.home', p.region && links([ p.region ]) ]);
          break;
       }
@@ -59,7 +62,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
          break;
       case 'group':
          date = entry.row.when;
-         details.push([ 'timeline.kind.group', entry.row.kind ]);
+         details.push([ 'timeline.kind.group', t(`timeline.groupKind.${entry.row.kind}`) ]);
          break;
       case 'prophecy':
          date = entry.row.spoken;

@@ -4,7 +4,10 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
 import type { DatasetRegistryEntry } from './types/generated';
+
+vi.mock('./timeline/ui/TimelineSubnav', { spy: true });
 
 vi.mock('./data/generated', async (importOriginal) => ({
    ...(await importOriginal<typeof import('./data/generated')>()),
@@ -74,6 +77,7 @@ describe('App routing', () => {
 
    it('shows Timeline and Research with links to the six public views', async () => {
       await renderAt('/timeline/regions');
+      expect(vi.mocked(TimelineSubnav).mock.calls.some(([props]) => props.active === 'regions')).toBe(true);
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
       expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
       expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('href', '/research');

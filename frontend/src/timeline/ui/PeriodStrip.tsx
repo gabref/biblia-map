@@ -51,16 +51,21 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
       return lo + (f - a) * (hi - lo) / (b - a);
    }
    const a = fraction(range[0]), b = fraction(range[1]);
+   const movedEdge = useRef<'start' | 'end' | null>(null);
    useLayoutEffect(() => {
       const el = box.current;
       if (!el) return;
       const left = a * track, right = b * track;
-      if (!selected) el.scrollLeft = 0;
-      else if (left < el.scrollLeft || right - left >= boxWidth) el.scrollLeft = left;
+      const edge = movedEdge.current;
+      movedEdge.current = null;
+      if (!selected && !edge) el.scrollLeft = 0;
+      else if (right - left >= boxWidth) el.scrollLeft = edge === 'end' ? right - boxWidth : left;
+      else if (left < el.scrollLeft) el.scrollLeft = left;
       else if (right > el.scrollLeft + boxWidth) el.scrollLeft = right - boxWidth;
    }, [ a, b, track, boxWidth, !!selected ]);
 
    function edge(part: 'start' | 'end', value: number, [ lo, hi ]: WindowRange) {
+      movedEdge.current = part;
       const year = Math.round(value);
       onWindow(part === 'start'
          ? clampWindow(Math.max(bounds[0], Math.min(hi - MIN_WINDOW, year)), hi, bounds)
@@ -118,13 +123,13 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
             {segments.map((s, i) => <button type="button" key={s.lo + ':' + i} className="tl-period-segment"
                data-visible={s.hi > range[0] && s.lo < range[1]} style={{ width: (spans[i].b - spans[i].a) * track }}
                title={t('timeline.period.snap', { name: s.title, range: formatRange(s.lo, s.hi, locale) })}
-               onClick={() => onWindow(segmentWindow(s))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
+               onClick={() => onWindow(segmentWindow(s, bounds))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
             {segments.length > 0 && <>
                <button type="button" className="tl-period-window" style={{ left: a * track, width: (b - a) * track }}
                   aria-label={t('timeline.period.window')} {...handlers('window')} onClick={e => {
                      if (skipClick.current && e.detail) return;
                      const f = e.detail ? (e.clientX - trackRef.current!.getBoundingClientRect().left) / track : (a + b) / 2;
-                     onWindow(segmentWindow(segments[indexAt(f)]));
+                     onWindow(segmentWindow(segments[indexAt(f)], bounds));
                   }} />
                {([ 'start', 'end' ] as const).map(part => {
                   const left = part === 'start';
@@ -141,6 +146,10 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
       </div>
       <button type="button" disabled={scroll + boxWidth >= track - 1} aria-label={t('timeline.period.next')}
          onClick={() => { box.current!.scrollLeft += scrollStep; }}>›</button>
-      <button type="button" aria-pressed={!selected} onClick={() => onWindow(null)}>{t('timeline.period.all')}</button>
+      <button type="button" aria-pressed={!selected} onClick={() => {
+         movedEdge.current = null;
+         box.current!.scrollLeft = 0;
+         onWindow(null);
+      }}>{t('timeline.period.all')}</button>
    </div>;
 }

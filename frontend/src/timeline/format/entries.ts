@@ -28,7 +28,8 @@ export function entryHref(id: string, kind: EntryKind, params: RouteParams, stor
       default: return timelineHref('map', params, [ [ 'pick', `${kind}:${id}` ] ]);
    }
 }
-export function refersState({ refersTo }: Chapter | Section, set: SetId, unverifiedLinks: number) {
+export function refersState(chapter: Chapter, set: SetId, unverifiedLinks: number, section?: Section) {
+   const refersTo = section?.refersTo === undefined ? chapter.refersTo : section.refersTo;
    if (refersTo?.length) return 'items';
    if (set === 'checked' && unverifiedLinks > 0) return 'notVerified';
    return refersTo ? 'selfAnchored' : 'notResearched';

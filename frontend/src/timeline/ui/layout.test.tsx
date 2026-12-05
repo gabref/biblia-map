@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { TimelineOutOfDateError, clearTimelineCache } from '../data/loader';
 import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
+import { RegionsView } from '../../pages/timeline/regions/RegionsView';
+import { GenealogyView } from '../../pages/timeline/genealogy/GenealogyView';
 import { PropheciesView } from '../../pages/timeline/prophecies/PropheciesView';
 import { manifest } from '../__fixtures__';
 import { SetSwitch } from './SetSwitch';
@@ -35,4 +37,20 @@ it('opens the checked Prophecies stub and restores the complete view with its pi
    expect(window.location.search).toBe('?sel=statue-dream');
    expect(await screen.findByText('This view is being built.')).toBeVisible();
    expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it.each([
+   [ 'people-minor.json', GenealogyView ],
+   [ 'research/index.json', RegionsView ],
+] as const)('retries a failed %s on the mounted timeline view', async (file, View) => {
+   const path = 'all/' + file;
+   const fail = [ path ];
+   const { requests } = mockTimelineFetch({ fail });
+   render(<View datasetId="nwt" params={{}} />);
+   expect(await screen.findByRole('alert', {}, { timeout: 3500 })).toHaveTextContent(path);
+   fail.pop();
+   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+   await screen.findByText('This view is being built.');
+   await waitFor(() => expect(requests.filter(request => request === path)).toHaveLength(2), { timeout: 3500 });
+   expect(screen.queryByRole('alert')).toBeNull();
 });

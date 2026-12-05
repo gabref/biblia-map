@@ -4,7 +4,10 @@ import type {
    TimelinePassagesFile, TimelinePeopleFile, TimelinePropheciesFile, TimelineTerritoriesFile,
 } from '../contract';
 import type { SetFile } from '../views';
+import { cached } from './cache';
 import { passageBucket } from './fnv';
+
+export { clearTimelineCache } from './cache';
 
 export const TIMELINE_BASE = '/generated/timeline';
 export class TimelineOutOfDateError extends Error {}
@@ -20,20 +23,6 @@ export interface SetFileShapes {
    'territories.json': TimelineTerritoriesFile;
    'journeys.json': TimelineJourneysFile;
    'research/index.json': ResearchIndex;
-}
-
-const cache = new Map<string, Promise<unknown>>();
-
-function cached<T>(url: string, load: () => Promise<T>): Promise<T> {
-   const previous = cache.get(url);
-   if (previous) return previous as Promise<T>;
-
-   const request = load().catch((error: unknown) => {
-      if (cache.get(url) === request) cache.delete(url);
-      throw error;
-   });
-   cache.set(url, request);
-   return request;
 }
 
 async function fetchFile<T>(url: string, path: string, options?: RequestInit): Promise<T> {
@@ -79,9 +68,4 @@ export async function loadArticleBody(set: SetId, summary: ArticleSummary, lang:
 export async function loadChecklists(): Promise<ChecklistsFile> {
    const manifest = await loadTimelineManifest();
    return versionedFile('checklists.json', manifest.checklists);
-}
-
-/** Tests use this to start a new page lifetime. */
-export function clearTimelineCache(): void {
-   cache.clear();
 }

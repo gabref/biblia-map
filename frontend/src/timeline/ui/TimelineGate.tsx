@@ -10,7 +10,9 @@ export function TimelineGate({ state, isEmpty, children }: {
 }): React.ReactElement {
    const t = useT();
    if (state.status === 'loading') return <LoadingShimmer rows={6} label={t('timeline.loading')} />;
-   if (state.status === 'error') return <ErrorState title={t(state.outOfDate ? 'timeline.error.outOfDate' : 'timeline.error.title')} error={state.error} />;
+   if (state.status === 'error') return <ErrorState
+      title={t(state.outOfDate ? 'timeline.error.outOfDate' : 'timeline.error.title')}
+      error={state.error} onRetry={state.outOfDate ? undefined : state.retry} />;
    if (state.set === 'checked' && isEmpty?.(state.store)) return <TimelineEmpty />;
    return <>{children(state.store)}</>;
 }

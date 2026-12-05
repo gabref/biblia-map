@@ -1,3 +1,4 @@
+import { stores } from './cache';
 import type {
    Chapter, Fulfilment, Group, Journey, Lineage, Person, Place, Prophecy, Region, SetId,
    Territory, TimelineEvent, TimelineManifest,
@@ -95,7 +96,6 @@ export class TimelineStore {
    ensureMinor(kind: 'people' | 'events') { return this.loadOne(`${kind}-minor.json`); }
 }
 
-const stores = new Map<string, TimelineStore>();
 export function getTimelineStore(set: SetId, manifest: TimelineManifest): TimelineStore {
    const key = `${set}/${manifest.sets[set].dataHash}`;
    let store = stores.get(key);

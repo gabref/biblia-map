@@ -38,3 +38,14 @@ it.each([ 'fall-of-babylon', 'babylonian-empire' ])('loads the reverse fulfilmen
    }));
    expect(await loadPassages('checked', id)).toEqual([]);
 });
+
+it('starts a new page lifetime with fresh tables and file requests for the same hash', async () => {
+   const { requests } = mockTimelineFetch();
+   const first = getTimelineStore('all', manifest);
+   await first.load([ 'core.json' ]);
+   clearTimelineCache();
+   const next = getTimelineStore('all', manifest);
+   expect(next.has('core.json')).toBe(false);
+   await next.load([ 'core.json' ]);
+   expect(requests.filter(path => path === 'all/core.json')).toHaveLength(2);
+});

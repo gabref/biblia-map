@@ -37,7 +37,7 @@ export function layoutSegments(segments: readonly PeriodSegment[], boxWidth: num
    });
    return { track, spans, fits };
 }
-export function segmentWindow({ lo, hi, gap }: PeriodSegment): [ number, number ] | null {
+export function segmentWindow({ lo, hi, gap }: PeriodSegment, bounds: readonly [ number, number ] = WINDOW_BOUNDS): [ number, number ] | null {
    const pad = Math.max(gap ? 4 : 12, (hi - lo) * 0.06);
-   return clampWindow(Math.max(WINDOW_BOUNDS[0], lo - pad), Math.min(WINDOW_BOUNDS[1], hi + pad));
+   return clampWindow(Math.max(bounds[0], lo - pad), Math.min(bounds[1], hi + pad), bounds);
 }

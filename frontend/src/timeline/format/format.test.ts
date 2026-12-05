@@ -46,3 +46,15 @@ it('recognizes removed references in the compiled checked shape', () => {
    expect(refersState({ ...chapterStub, refersTo: null }, 'checked', 1)).toBe('notVerified');
    expect(chapterColor(23)).toBe('var(--tl-c4)');
 });
+
+const jeremiah = chapters.chapters.find(ch => ch.id === 'jeremiah-25')!;
+it('inherits the chapter references when a section omits refersTo', () => {
+   expect(refersState(jeremiah, 'checked', 1, jeremiah.sections[0])).toBe('items');
+   expect(refersState({ ...jeremiah, refersTo: [] }, 'all', 0, jeremiah.sections[0])).toBe('selfAnchored');
+});
+it('honours an explicit null section reference list', () => {
+   expect(refersState(jeremiah, 'all', 0, { verses: [ 1, 2 ], refersTo: null })).toBe('notResearched');
+});
+it('honours an explicit empty section reference list', () => {
+   expect(refersState(jeremiah, 'all', 0, { verses: [ 1, 2 ], refersTo: [] })).toBe('selfAnchored');
+});

@@ -1,14 +1,20 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { clearTimelineCache } from '../data/loader';
-import { readyStore } from '../__fixtures__/testing';
+import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
 import { ReviewMark } from './ReviewMark';
+import { setLocale } from '../../i18n';
+import type { GroupKind, PersonRole } from '../contract';
+import { chapters } from '../__fixtures__/all/chapters';
 import { EntryCard } from './EntryCard';
 import { PassagesPanel } from './PassagesPanel';
 import { ResearchCards } from './ResearchCards';
 
 beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+   act(() => setLocale('en'));
+   vi.restoreAllMocks();
+});
 
 it('marks pending entries only', () => {
    const { rerender } = render(<ReviewMark review="pending" />);
@@ -43,4 +49,68 @@ it('loads the checked research note by entry and preserves the set', async () =>
    const store = await readyStore('checked', [ 'core.json' ]);
    render(<ResearchCards store={store} id="jeremiah-25" params={{ set: 'checked' }} />);
    expect(await screen.findByRole('link', { name: 'Read the research' })).toHaveAttribute('href', '/research/seventy-years?set=checked');
+   expect(screen.getByText('2 links not yet verified')).toBeVisible();
+});
+
+it('retries a failed research card request without leaving the view', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const fail = [ 'all/research/index.json' ];
+   mockTimelineFetch({ fail });
+   render(<ResearchCards store={store} id="jeremiah-25" params={{}} />);
+   expect(await screen.findByRole('alert')).toHaveTextContent(fail[0]);
+   fail.pop();
+   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+   expect(await screen.findByRole('link', { name: 'Read the research' })).toBeVisible();
+});
+
+it('retries a failed minor linked entry without leaving the card', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const fail = [ 'all/people-minor.json' ];
+   mockTimelineFetch({ fail });
+   const row = { ...chapters.chapters[0], writers: [ 'obed' ] };
+   render(<EntryCard entry={{ kind: 'chapter', row }} store={store} params={{}} />);
+   expect(await screen.findByRole('alert')).toHaveTextContent(fail[0]);
+   fail.pop();
+   fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+   expect(await screen.findByRole('link', { name: 'Obed' })).toBeVisible();
+});
+
+it.each([
+   [ 'en', 'Loading the timeline…', 'Not shown in this view.' ],
+   [ 'it', 'Carico la linea del tempo…', 'Non mostrato in questa vista.' ],
+] as const)('distinguishes loading from an unavailable linked writer in %s', async (locale, loading, missing) => {
+   setLocale(locale);
+   const store = await readyStore('all', [ 'core.json', 'chapters.json' ]);
+   render(<EntryCard entry={store.get('jeremiah-25')!} store={store} params={{}} />);
+   expect(screen.getByText(loading)).toBeVisible();
+   expect(await screen.findByText(missing)).toBeVisible();
+   expect(screen.queryByText(loading)).toBeNull();
+   expect(screen.queryByText('jeremiah')).toBeNull();
+});
+
+const groupLabels: Record<GroupKind, string> = {
+   nation: 'nazione', kingdom: 'regno', empire: 'impero', tribe: 'tribù', dynasty: 'dinastia',
+   sect: 'setta', congregation: 'congregazione', other: 'altro',
+};
+it.each([ 'en', 'it' ] as const)('names each group kind in %s', async (locale) => {
+   setLocale(locale);
+   const store = await readyStore('all', [ 'core.json' ]);
+   const group = store.core().groups[0];
+   for (const kind of Object.keys(groupLabels) as GroupKind[]) {
+      const card = render(<EntryCard entry={{ kind: 'group', row: { ...group, kind } }} store={store} params={{}} />);
+      expect(screen.getByText(locale === 'it' ? groupLabels[kind] : kind, { selector: 'dd' })).toBeVisible();
+      card.unmount();
+   }
+});
+
+it.each([
+   [ 'en', 'queen, priest, king, apostle, judge, prophet, patriarch, ruler, disciple' ],
+   [ 'it', 'regina, sacerdote, re, apostolo, giudice, profeta, patriarca, sovrano, discepolo' ],
+] as const)('names the individual roles in their source order in %s', async (locale, label) => {
+   setLocale(locale);
+   const store = await readyStore('all', [ 'people.json' ]);
+   const roles: PersonRole[] = [ 'queen', 'priest', 'king', 'apostle', 'judge', 'prophet', 'patriarch', 'ruler', 'disciple' ];
+   const row = { ...store.people()[0], region: null, roles };
+   render(<EntryCard entry={{ kind: 'person', row }} store={store} params={{}} />);
+   expect(screen.getByText(label)).toBeVisible();
 });

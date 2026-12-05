@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { PeriodStrip } from './PeriodStrip';
@@ -102,4 +103,66 @@ it('reopens a virtual table at its first visible row', () => {
    fireEvent.click(toggle);
    fireEvent.click(toggle);
    expect(screen.getByText('row-0')).toBeVisible();
+});
+
+const modern = { lo: 1850, hi: 2050, title: 'Modern', label: 'Modern', gap: false };
+it('pads a modern segment inside the extended Regions bounds', () => {
+   expect(segmentWindow(modern, [ -4025, 2050 ])).toEqual([ 1838, 2050 ]);
+});
+it.each([ 'segment', 'overlay' ])('snaps a modern period through the %s button', (button) => {
+   const onWindow = vi.fn();
+   render(<PeriodStrip segments={[ ...segs, modern ]} window={[ 1850, 2050 ]} onWindow={onWindow} />);
+   fireEvent.click(screen.getByRole('button', { name: button === 'segment' ? /Modern/ : /Window: drag/ }));
+   expect(onWindow).toHaveBeenLastCalledWith([ 1838, 2050 ]);
+});
+
+it.each([ 'pointer', 'keyboard' ])('keeps the moved grip of a wide window visible for %s resizing', (input) => {
+   const width = 120;
+   const measure = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(width);
+   function Strip() {
+      const [range, setRange] = useState<[number, number] | null>([ -3800, -600 ]);
+      return <PeriodStrip segments={segs} window={range} onWindow={setRange} />;
+   }
+   try {
+      render(<Strip />);
+      const [start, end] = screen.getAllByRole('slider');
+      const box = end.parentElement!.parentElement!;
+      for (const [grip, delta] of [[end, 8], [start, -8]] as const) {
+         const before = grip.getAttribute('aria-valuenow');
+         box.scrollLeft = Math.max(0, parseFloat(grip.style.left) - width / 2);
+         if (input === 'keyboard') fireEvent.keyDown(grip, { key: delta > 0 ? 'ArrowRight' : 'ArrowLeft' });
+         else {
+            Object.defineProperty(grip, 'setPointerCapture', { value: vi.fn() });
+            fireEvent.pointerDown(grip, { clientX: 40, pointerId: 1, button: 0 });
+            fireEvent.pointerMove(grip, { clientX: 40 + delta, pointerId: 1 });
+            fireEvent.lostPointerCapture(grip);
+         }
+         expect(grip.getAttribute('aria-valuenow')).not.toBe(before);
+         const offset = Math.round(parseFloat(grip.style.left) - box.scrollLeft);
+         expect(offset).toBeGreaterThanOrEqual(0);
+         expect(offset + 10).toBeLessThanOrEqual(width);
+      }
+   } finally {
+      measure.mockRestore();
+   }
+});
+
+it('keeps the end visible when resizing to the full extent, then resets scrolling with All', () => {
+   const measure = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(120);
+   function Strip() {
+      const [range, setRange] = useState<[number, number] | null>([ -4025, 2000 ]);
+      return <PeriodStrip segments={[ ...segs, modern ]} window={range} onWindow={setRange} />;
+   }
+   try {
+      render(<Strip />);
+      const end = screen.getByRole('slider', { name: 'End of the window' });
+      const box = end.parentElement!.parentElement!;
+      fireEvent.keyDown(end, { key: 'ArrowRight' });
+      expect(end).toHaveAttribute('aria-valuenow', '2050');
+      expect(Math.round(parseFloat(end.style.left) + 10 - box.scrollLeft)).toBe(120);
+      fireEvent.click(screen.getByRole('button', { name: 'All' }));
+      expect(box.scrollLeft).toBe(0);
+   } finally {
+      measure.mockRestore();
+   }
 });

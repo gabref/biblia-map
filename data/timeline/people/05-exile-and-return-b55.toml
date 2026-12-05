@@ -537,3 +537,272 @@ refs = ["Luke 2:36"]
 importance = "minor"
 sources = ["Luke 2:36"]
 notes = "Luke 2:36: “Anna the daughter of Phanuel, of Asher's tribe” (entry anna). The verse names the tribe with Anna; no tribe is given to him. The verse gives no father for him."
+
+[[people]]
+id = "heli"
+name = { en = "Heli", it = "Eli" }
+sex = "male"
+parents = ["matthat-father-of-heli"]
+refs = ["Luke 3:23"]
+importance = "minor"
+sources = ["Luke 3:23"]
+notes = "Luke 3:23: “Jesus … being the son, as the opinion was, of Joseph, son of Heli”. Heli is the father of Joseph, the husband of Mary (entry joseph-husband-of-mary). Matt 1:16 names Jacob (entry jacob-father-of-joseph) as the father of Joseph; the verses are not reconciled here and the two are not merged. Luke 3:24: the son of Matthat."
+
+[[people]]
+id = "matthat-father-of-heli"
+name = { en = "Matthat (father of Heli)", it = "Mattat" }
+sex = "male"
+parents = ["levi-son-of-melchi"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Matthat, son of Levi”. Matthat is the son of Levi (levi-son-of-melchi). A second Matthat is named in Luke 3:29 (batch 56, the son of Jorim in the checklist; in the verse he is the father of Jorim); not merged."
+
+[[people]]
+id = "levi-son-of-melchi"
+name = { en = "Levi (son of Melchi)", it = "Levi" }
+sex = "male"
+parents = ["melchi-son-of-jannai"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Levi, son of Melchi”. A second Levi is named in Luke 3:29 and 3:30 (batch 56); not merged. Not the son of Jacob."
+
+[[people]]
+id = "melchi-son-of-jannai"
+name = { en = "Melchi (son of Jannai)", it = "Melchi" }
+sex = "male"
+parents = ["jannai"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Melchi, son of Jannai”. A second Melchi is named in Luke 3:28 (melchi-son-of-addi); not merged."
+
+[[people]]
+id = "jannai"
+name = { en = "Jannai", it = "Iannai" }
+sex = "male"
+parents = ["joseph-son-of-mattathias"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Jannai, son of Joseph”."
+
+[[people]]
+id = "joseph-son-of-mattathias"
+name = { en = "Joseph (son of Mattathias)", it = "Giuseppe" }
+sex = "male"
+parents = ["mattathias-son-of-amos"]
+refs = ["Luke 3:24", "Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:24", "Luke 3:25"]
+notes = "Luke 3:24-25: “son of Joseph, son of Mattathias”. Other Josephs of Luke 3:23 (Mary's husband) and 3:30 (batch 56) are different men in the chain; not merged."
+
+[[people]]
+id = "mattathias-son-of-amos"
+name = { en = "Mattathias (son of Amos)", it = "Mattatia" }
+sex = "male"
+parents = ["amos-son-of-nahum"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Mattathias, son of Amos”. A second Mattathias is named in Luke 3:26 (mattathias-son-of-semein); not merged."
+
+[[people]]
+id = "amos-son-of-nahum"
+name = { en = "Amos (son of Nahum)", it = "Amos" }
+sex = "male"
+parents = ["nahum-son-of-esli"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Amos, son of Nahum”. Not the prophet Amos."
+
+[[people]]
+id = "nahum-son-of-esli"
+name = { en = "Nahum (son of Esli)", it = "Naum" }
+sex = "male"
+parents = ["esli"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Nahum, son of Esli”."
+
+[[people]]
+id = "esli"
+name = { en = "Esli", it = "Esli" }
+sex = "male"
+parents = ["naggai"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Esli, son of Naggai”."
+
+[[people]]
+id = "naggai"
+name = { en = "Naggai", it = "Naggai" }
+sex = "male"
+parents = ["maath"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25-26: “son of Naggai, son of Maath”."
+
+[[people]]
+id = "maath"
+name = { en = "Maath", it = "Maat" }
+sex = "male"
+parents = ["mattathias-son-of-semein"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Maath, son of Mattathias”."
+
+[[people]]
+id = "mattathias-son-of-semein"
+name = { en = "Mattathias (son of Semein)", it = "Mattatia" }
+sex = "male"
+parents = ["semein"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Mattathias, son of Semein”. A second Mattathias is named in Luke 3:25 (mattathias-son-of-amos); not merged."
+
+[[people]]
+id = "semein"
+name = { en = "Semein", it = "Semein" }
+sex = "male"
+parents = ["josech"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Semein, son of Josech”."
+
+[[people]]
+id = "josech"
+name = { en = "Josech", it = "Iosec" }
+sex = "male"
+parents = ["joda"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Josech, son of Joda”."
+
+[[people]]
+id = "joda"
+name = { en = "Joda", it = "Ioda" }
+sex = "male"
+parents = ["joanan"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26-27: “son of Joda, son of Joanan”."
+
+[[people]]
+id = "joanan"
+name = { en = "Joanan", it = "Ioanan" }
+sex = "male"
+parents = ["rhesa"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Joanan, son of Rhesa”. Not the Johanan of Jer 40-43."
+
+[[people]]
+id = "rhesa"
+name = { en = "Rhesa", it = "Resa" }
+sex = "male"
+parents = ["zerubbabel"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Rhesa, son of Zerubbabel”. Matt 1:13 names Abiud (entry abiud) as the son of Zerubbabel; the verses are not reconciled here."
+
+[[people]]
+id = "neri"
+name = { en = "Neri", it = "Neri" }
+sex = "male"
+parents = ["melchi-son-of-addi"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Shealtiel, son of Neri”: the father of Shealtiel. Matt 1:12 and 1 Chr 3:17 (entry shealtiel) have Jeconiah as the father of Shealtiel; the verses are not reconciled here and Neri is not merged with Jeconiah."
+
+[[people]]
+id = "melchi-son-of-addi"
+name = { en = "Melchi (son of Addi)", it = "Melchi" }
+sex = "male"
+parents = ["addi"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Melchi, son of Addi”: the father of Neri in the verse order. A second Melchi is named in Luke 3:24 (melchi-son-of-jannai); not merged."
+
+[[people]]
+id = "addi"
+name = { en = "Addi", it = "Addi" }
+sex = "male"
+parents = ["cosam"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Addi, son of Cosam”."
+
+[[people]]
+id = "cosam"
+name = { en = "Cosam", it = "Cosam" }
+sex = "male"
+parents = ["elmadam"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Cosam, son of Elmadam”."
+
+[[people]]
+id = "elmadam"
+name = { en = "Elmadam", it = "Elmadam" }
+sex = "male"
+parents = ["er-son-of-jesus"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Elmadam, son of Er”."
+
+[[people]]
+id = "er-son-of-jesus"
+name = { en = "Er (son of Jesus)", it = "Er" }
+sex = "male"
+parents = ["jesus-son-of-eliezer"]
+refs = ["Luke 3:28", "Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:28", "Luke 3:29"]
+notes = "Luke 3:28-29: “son of Er, son of Jesus”. Not Er the son of Judah (Gen 38)."
+
+[[people]]
+id = "jesus-son-of-eliezer"
+name = { en = "Jesus (son of Eliezer)", it = "Gesù" }
+sex = "male"
+parents = ["eliezer-son-of-jorim"]
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Jesus, son of Eliezer”. An ancestor named Jesus, not Jesus Christ (entry jesus) and not Joshua."
+
+[[people]]
+id = "eliezer-son-of-jorim"
+name = { en = "Eliezer (son of Jorim)", it = "Eliezer" }
+sex = "male"
+parents = ["jorim"]
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Eliezer, son of Jorim”. Not Eliezer the servant of Abraham or the son of Moses."
+
+[[people]]
+id = "jorim"
+name = { en = "Jorim", it = "Iorim" }
+sex = "male"
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Jorim, son of Matthat, son of Levi”: the father of Eliezer and the son of the second Matthat of Luke 3:29, who has no entry yet (batch 56, whose checklist id matthat-son-of-jorim reads the verse the other way round). His parent is therefore not linked here."

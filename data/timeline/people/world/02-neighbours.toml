@@ -1,0 +1,232 @@
+# Rulers and people of the nations around Israel and Judah in the time of the kings.
+# Research batch gaps-kingdom-01 (research log: docs/timeline/research-log/gaps-kingdom-01.md).
+#
+# How the reigns were chosen (docs/timeline/research-rules.md §2). None of these rulers has reign years in
+# the Insight articles opened, and none of them is dated by a historical page that was opened, so every
+# reign below is a "Derived reign:" (confidence low): it is drawn from the dated kings of Israel and Judah
+# named in the verses. A derived span is the stretch in which the verses show the ruler on the throne,
+# not a claimed accession or death; each note gives the arithmetic. Hazael is the exception: Insight
+# gives him a start inside the reign of Jehoram of Israel and an end inside that of Jehoash of Israel.
+
+[defaults]
+scope = "world"
+confidence = "medium"
+
+# ---------------------------------------------------------------- Tyre
+
+[[people]]
+id = "hiram-king-of-tyre"
+name = { en = "Hiram (king of Tyre)", it = "Hiram (re di Tiro)" }
+sex = "male"
+roles = ["ruler"]
+region = "phoenicia"
+refs = ["2 Sam 5:11", "1 Ki 5:1-12", "1 Ki 9:10-14", "1 Ki 9:26-27"]
+groups = ["kingdom-of-tyre"]
+tags = ["king-of-tyre"]
+confidence = "low"
+sources = [{ cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }, "1 Ki 5:1"]
+notes = "Insight places him in the time of David and Solomon and gives no reign years, and the Livius page on Tyre (opened) gives none either, so the reign is derived (see the period)."
+
+[[people.periods]]
+place = "tyre"
+when = "c. 1070 BCE - c. 1014 BCE"
+role = "reigned"
+of = "kingdom-of-tyre"
+label = { en = "King of Tyre, friend of David and Solomon", it = "Re di Tiro, amico di Davide e Salomone" }
+confidence = "low"
+sources = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }, { cite = "Livius, Tyre", url = "https://www.livius.org/articles/place/tyre/" }]
+notes = "Derived reign: first attested when David had taken Jerusalem and built his house (2 Sam 5:11; David in Jerusalem from 1070 BCE in this chronology), last attested in the 20th year of Solomon’s building works (1 Ki 9:10: 1034 + 20 = 1014 BCE). The real reign began earlier or ended later than these attestations; no source opened gives years. The Livius page says only that Hiram probably lived in the 10th century BCE."
+
+# ---------------------------------------------------------------- Sheba
+
+[[people]]
+id = "queen-of-sheba"
+name = { en = "Queen of Sheba", it = "Regina di Seba" }
+sex = "female"
+roles = ["ruler"]
+refs = ["1 Ki 10:1-13", "2 Chr 9:1-12", "Matt 12:42"]
+tags = ["queen"]
+confidence = "low"
+sources = [{ cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }, "1 Ki 10:1"]
+notes = "Her name is not given. Insight places Sheba in southwestern Arabia, probably in the area of present-day Yemen, and dates her visit only as after Solomon had finished his building works."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1026 BCE", "998 BCE"] }
+label = { en = "Visits Solomon", it = "Visita Salomone" }
+confidence = "low"
+sources = ["1 Ki 10:1-2", "1 Ki 9:10", { cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }]
+notes = "Window derived, not stated: after the temple was dedicated (1026 BCE, event temple-dedication) and before the end of Solomon’s reign (998 BCE). The article gives no year."
+
+# ---------------------------------------------------------------- Aram (Syria of Damascus)
+
+[[people]]
+id = "ben-hadad-son-of-tabrimmon"
+name = { en = "Ben-hadad I", it = "Ben-Adad I" }
+aliases = ["Ben-hadad (son of Tabrimmon)"]
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["1 Ki 15:16-21", "2 Chr 16:1-6"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["king-of-syria"]
+confidence = "low"
+sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "1 Ki 15:18"]
+notes = "Insight: son of Tabrimmon, king of Syria in the days of Asa of Judah and Baasha of Israel. It dates his attack on Israel (at Asa’s request) to about 962 BCE and gives no reign years. Tabrimmon is not in the data yet."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = "c. 962 BCE - c. 941 BCE"
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
+confidence = "low"
+sources = ["1 Ki 15:18-20", "2 Chr 16:1", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }]
+notes = "Derived reign: first attested about 962 BCE, when he attacked Israel (Insight: the 36th year counted from the division of the kingdom in 997 BCE, 997 - 35 = 962). It ends where Ben-hadad II is first the king (Ahab, from c. 940 BCE), taken as c. 941. His accession was earlier than 962 and the end is not stated: no source opened gives reign years."
+
+[[people]]
+id = "ben-hadad-contemporary-of-ahab"
+name = { en = "Ben-hadad II", it = "Ben-Adad II" }
+aliases = ["Ben-hadad (contemporary of Ahab)"]
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["1 Ki 20:1-34", "1 Ki 22:31-37", "2 Ki 6:24-7:7", "2 Ki 8:7-15"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["king-of-syria"]
+confidence = "low"
+sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "1 Ki 20:1", "2 Ki 8:15"]
+notes = "Insight: the Syrian king who fought Ahab and later besieged Samaria, killed by Hazael, who took the throne (2 Ki 8:7-15); Insight identifies him with Hadadezer of Assyrian records and links him with the healing of Naaman. Whether he was the son of Ben-hadad I is not stated in the article. No reign years given."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = { from = "c. 941 BCE", to = { between = ["917 BCE", "905 BCE"] } }
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
+confidence = "low"
+sources = ["1 Ki 20:1", "2 Ki 8:7-15", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, { cite = "it-1 “Hazael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001923" }]
+notes = "Derived reign: start c. 941 BCE follows the end drawn for Ben-hadad I and falls before Ahab’s reign (c. 940-920 BCE), in which the verses show him; end: he was killed by Hazael, who Insight says began to rule during the reign of Jehoram of Israel (c. 917-905 BCE). Neither end is stated."
+
+[[people]]
+id = "hazael"
+name = { en = "Hazael", it = "Azael" }
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["1 Ki 19:15", "2 Ki 8:7-15", "2 Ki 10:32-33", "2 Ki 12:17-18", "2 Ki 13:3-7", "2 Ki 13:22-25"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["king-of-syria"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Hazael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001923" }, "2 Ki 8:15"]
+notes = "Insight: not of royal descent; killed Ben-hadad II and took the throne; oppressed Israel under Jehu and Jehoahaz and took tribute from Jehoash of Judah; his son Ben-hadad III followed. The article gives no exact years, only the reigns of Israel’s kings in which he began and died."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = { from = { between = ["917 BCE", "905 BCE"] }, to = { between = ["859 BCE", "845 BCE"] } }
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
+confidence = "medium"
+sources = ["2 Ki 8:15", "2 Ki 13:24", { cite = "it-1 “Hazael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001923" }]
+notes = "Insight: he apparently began to rule during the reign of Jehoram of Israel (c. 917-905 BCE) and died during that of Jehoash of Israel (c. 859-845 BCE in the article). Each end is therefore a window, not a year."
+
+[[people]]
+id = "ben-hadad-son-of-hazael"
+name = { en = "Ben-hadad III", it = "Ben-Adad III" }
+aliases = ["Ben-hadad (son of Hazael)"]
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+parents = ["hazael"]
+refs = ["2 Ki 13:3-5", "2 Ki 13:22-25"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["king-of-syria"]
+confidence = "low"
+sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "2 Ki 13:24-25"]
+notes = "Insight: son of Hazael, who followed him as king of Syria; Jehoash of Israel beat him three times and recovered Israelite cities. The article gives no reign years."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = { from = { between = ["859 BCE", "845 BCE"] }, to = "c. 844 BCE" }
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
+confidence = "low"
+sources = ["2 Ki 13:24-25", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }]
+notes = "Derived reign: he follows Hazael, who died in the reign of Jehoash of Israel (c. 859-845 BCE, it-1 Hazael); the last time the verses show him is Jehoash’s third victory (2 Ki 13:25), at the latest the end of Jehoash’s reign, c. 844 BCE. 2 Ki 13:3 also names him next to Hazael under Jehoahaz (876-c. 860 BCE), so he may have shared rule earlier. Neither end is stated."
+
+[[people]]
+id = "rezin-king-of-syria"
+name = { en = "Rezin", it = "Rezin" }
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["2 Ki 15:37", "2 Ki 16:5-9", "Isa 7:1-9"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["king-of-syria"]
+confidence = "low"
+sources = [{ cite = "it-2 “Rezin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003721" }, "2 Ki 16:9"]
+notes = "Insight: king of Syria who allied with Pekah against Judah near the end of Jotham’s reign and in that of Ahaz; Tiglath-pileser III took Damascus and put him to death. The article gives no year for his reign or death."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = "c. 762 BCE - c. 746 BCE"
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
+confidence = "low"
+sources = ["2 Ki 15:37", "2 Ki 16:5-9", { cite = "it-2 “Rezin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003721" }]
+notes = "Derived reign: first shown against Judah near the end of Jotham’s reign (Jotham 777-762 BCE in the chronology of Insight), last at his death under Tiglath-pileser during the reign of Ahaz (761-746 BCE), so no later than 746. Start and end are the bounds of the verses, not a stated accession or death. A secular chronology dates the fall of Damascus to 732 BCE; that was not opened here."
+
+# ---------------------------------------------------------------- Moab
+
+[[people]]
+id = "mesha-king-of-moab"
+name = { en = "Mesha (king of Moab)", it = "Mesa (re di Moab)" }
+sex = "male"
+roles = ["ruler"]
+region = "transjordan"
+refs = ["2 Ki 3:4-27"]
+groups = ["kingdom-of-moab"]
+tags = ["king-of-moab"]
+confidence = "low"
+sources = [{ cite = "it-2 “Mesha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003006" }, "2 Ki 3:4"]
+notes = "Insight: a sheep breeder who paid Ahab tribute, rebelled after Ahab’s death and was attacked by Jehoram of Israel with Jehoshaphat of Judah and the king of Edom; the Moabite Stone is generally attributed to him. The article gives no year for him, the revolt, or the stone."
+
+[[people.periods]]
+region = "transjordan"
+when = "c. 920 BCE - c. 905 BCE"
+role = "reigned"
+of = "kingdom-of-moab"
+label = { en = "King of Moab", it = "Re di Moab" }
+confidence = "low"
+sources = ["2 Ki 1:1", "2 Ki 3:4-5", { cite = "it-2 “Mesha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003006" }]
+notes = "Derived reign: already king and paying tribute under Ahab (2 Ki 3:4; Ahab c. 940-920 BCE) and rebelling after his death (2 Ki 1:1), so on the throne by c. 920; last shown in the campaign of Jehoram of Israel, whose reign ends c. 905 BCE. The real reign began earlier and may have ended later; no source opened gives years."
+
+# ---------------------------------------------------------------- Syria
+
+[[people]]
+id = "naaman-syrian-army-chief"
+name = { en = "Naaman (Syrian army chief)", it = "Naaman (capo dell’esercito siriano)" }
+sex = "male"
+region = "aram"
+refs = ["2 Ki 5:1-27", "Luke 4:27"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["syrian"]
+confidence = "low"
+sources = [{ cite = "it-2 “Naaman”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003149" }, "2 Ki 5:1"]
+notes = "Insight: army chief of the Syrian king (Ben-hadad II), healed of leprosy by Elisha; the Israelite king he first went to is Jehoram. It gives no years."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["917 BCE", "905 BCE"] }
+label = { en = "Healed of leprosy through Elisha", it = "Guarito dalla lebbra tramite Eliseo" }
+confidence = "low"
+sources = ["2 Ki 5:5-8", { cite = "it-2 “Naaman”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003149" }]
+notes = "Window derived: Insight puts the healing in the reign of Jehoram of Israel, c. 917-905 BCE (dates of the existing entry jehoram-king-of-israel). The verses do not name the king; the article does."

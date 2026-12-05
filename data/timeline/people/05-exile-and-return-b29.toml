@@ -406,3 +406,206 @@ label = { en = "Repairs; prince of half the district of Beth-zur (Neh 3:16)", it
 confidence = "low"
 sources = ["Neh 2:1", "Neh 6:15"]
 notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "rehum-son-of-bani"
+name = { en = "Rehum (son of Bani)", it = "Reum (figlio di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:17"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:17"]
+notes = "Bani, named only as his father, is left out as genealogy."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs; the Levites work under him (Neh 3:17)", it = "Ripara; i leviti lavorano sotto di lui (Neemia 3:17)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "hashabiah-ruler-half-keilah"
+name = { en = "Hashabiah (prince of half the district of Keilah)", it = "Asabia (principe di metà del distretto di Chèila)" }
+sex = "male"
+roles = ["ruler"]
+importance = "minor"
+refs = ["Neh 3:17"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:17"]
+notes = "Neh 3:17 sets him next to Rehum and the Levites; the verse does not call him a Levite. Id kept from the checklist."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Repairs for his district (Neh 3:17)", it = "Ripara in rappresentanza del suo distretto (Neemia 3:17)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "bavvai"
+name = { en = "Bavvai (son of Henadad)", it = "Bavvai (figlio di Enadad)" }
+sex = "male"
+roles = ["ruler"]
+importance = "minor"
+refs = ["Neh 3:18"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:18"]
+notes = "Plain id kept. Henadad has no entry. Binnui son of Henadad (Neh 3:24) names the same father, but no verse calls the two brothers, so no sibling link is written."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Repairs; prince of half the district of Keilah (Neh 3:18)", it = "Ripara; principe di metà del distretto di Chèila (Neemia 3:18)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "ezer-son-of-jeshua"
+name = { en = "Ezer (son of Jeshua)", it = "Ezer (figlio di Iesua)" }
+sex = "male"
+roles = ["ruler"]
+importance = "minor"
+refs = ["Neh 3:19"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:19"]
+notes = "Jeshua, named only as his father, is left out as genealogy."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Repairs in front of the ascent to the Armory; prince of Mizpah (Neh 3:19)", it = "Ripara di fronte alla salita dell’Armeria; principe di Mizpa (Neemia 3:19)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "baruch-son-of-zabbai"
+name = { en = "Baruch (son of Zabbai)", it = "Baruc (figlio di Zabbai)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:20"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:20"]
+notes = "Zabbai, named only as his father, is left out as genealogy. Not Baruch son of Neriah (entry baruch-son-of-neriah)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs another section with fervor, as far as the house of Eliashib (Neh 3:20)", it = "Ripara con impegno un altro tratto, fino alla casa di Eliasib (Neemia 3:20)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "azariah-son-of-maaseiah"
+name = { en = "Azariah (son of Maaseiah)", it = "Azaria (figlio di Maaseia)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:23"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:23"]
+notes = "Neh 3:23 gives his father Maaseiah and grandfather Ananiah; both are named only in the line and are left out as genealogy."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs near his own house (Neh 3:23)", it = "Ripara vicino alla propria casa (Neemia 3:23)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "hasshub-with-benjamin"
+name = { en = "Hasshub (repairing with Benjamin)", it = "Assub (ripara con Beniamino)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:23"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:23"]
+notes = "Plain id: the checklist id was hasshub-repaired-wall-near, but Neh 3:23 says in front of their own house (near is said of Azariah). The verse gives no father; not stated to be the Hasshub of Neh 3:11."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs in front of their own house, with Benjamin (Neh 3:23)", it = "Ripara di fronte alla propria casa, con Beniamino (Neemia 3:23)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "benjamin-with-hasshub"
+name = { en = "Benjamin (repairing with Hasshub)", it = "Beniamino (ripara con Assub)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:23"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:23"]
+notes = "New id, not in a checklist: Neh 3:23 names him with Hasshub as a builder. Not stated to be the Benjamin of Ezra 10:32 (entry benjamin-married-foreign-wife) or Jacob's son."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs in front of their own house, with Hasshub (Neh 3:23)", it = "Ripara di fronte alla propria casa, con Assub (Neemia 3:23)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "binnui-son-of-henadad"
+name = { en = "Binnui (son of Henadad)", it = "Binnui (figlio di Enadad)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:24"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:24"]
+notes = "Henadad has no entry. Bavvai son of Henadad (Neh 3:18) names the same father; no sibling link is written because no verse calls them brothers. Not stated to be the Levite Binnui of Ezra 8:33."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs from the house of Azariah to the corner (Neh 3:24)", it = "Ripara dalla casa di Azaria fino all’angolo (Neemia 3:24)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."
+
+[[people]]
+id = "palal"
+name = { en = "Palal (son of Uzai)", it = "Palal (figlio di Uzai)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 3:25"]
+tags = ["wall-builder"]
+confidence = "high"
+sources = ["Neh 3:25"]
+notes = "Plain id kept. Uzai, named only as his father, is left out as genealogy."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs in front of the Buttress and the upper tower (Neh 3:25)", it = "Ripara di fronte al Contrafforte e alla torre superiore (Neemia 3:25)" }
+confidence = "low"
+sources = ["Neh 2:1", "Neh 6:15"]
+notes = "Window: one window for every builder of Neh 3. Neh 2:1 dates Nisan of the 20th year of Artaxerxes, stored as 455 BCE in event nehemiah-commissioned and entry nehemiah; Nehemiah then came to Jerusalem and surveyed the wall (Neh 2:11-18), and the wall was finished on the 25th of Elul, 52 days (Neh 6:15), in the sixth month of that same year, stored as 455 BCE for the wall (event walls-rebuilt, which gives no separate year for the finishing). Chislev of Neh 1:1 is 456 (event nehemiah-hears-of-jerusalem), before that Nisan. The 52 days fall inside 455, so the year is the window. Neh 3 gives no order of days, so no man gets a narrower date."

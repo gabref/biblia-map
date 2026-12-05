@@ -45,7 +45,15 @@ out, and every one ends with "Not a date stated by any source."
 3. **Counting generations.** For an undated person, the script walks up the parents and down the
    children until it meets the nearest dated relative in each direction. It passes through
    undated people, and through people whose birth is only a bound ("before 1107 BCE") and who
-   have no period: they count as a generation, but nothing is counted from them. Three generations below a person born in 1000 BCE, with a generation of 20
+   have no period: they count as a generation, but nothing is counted from them.
+
+   Only a relative whose reference year is known within 20 years is counted from directly (a
+   *precise* anchor). A relative dated more loosely, such as Obed, whose only period is "some
+   time between 1400 and 1301 BCE", is passed through like a bound birth while the walk looks for
+   a precise relative within the generation limit. Only when there is none does the script count
+   from the nearest loose relative. It then carries the relative's own uncertainty into the
+   window (from the earliest year it allows to the latest), and the note says "imprecise
+   anchor". The run counts these estimates. Three generations below a person born in 1000 BCE, with a generation of 20
    to 40 years, gives a window of 940 to 880 BCE. Counting up from a dated descendant works the
    same way in reverse. When there is a dated relative both above and below, only the years both
    allow are kept. When they allow no common year, nothing is written and the person is reported
@@ -84,8 +92,6 @@ estimates stay `review = "pending"` until the owner checks them.
 - A "first period" is not always the same kind of thing: for a king it is the start of his reign,
   for others a residence that starts at birth. The filters above remove the worst pairs, not
   all of them.
-- A relative whose first period is a wide window (Obed: some time between 1400 and 1301 BCE) is
-  counted from the middle of that window; the width of the window itself is not added.
 - Few births after 1700 BCE are dated (David's sons are almost the only ones), so birth gaps for
   that era borrow the floruit range of the same era.
 - The windows are honest about all this: they are wide.

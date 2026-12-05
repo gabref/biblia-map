@@ -30,6 +30,7 @@ DEFAULT_DATA = REPO_ROOT / "data" / "timeline"
 ESTIMATE_PREFIX = "Estimated:"
 MIN_PAIRS = 5
 MIN_FLORUIT_GAP = 10  # floruit pairs closer than this are not counted (see collect_pairs)
+MAX_ANCHOR_WIDTH = 20  # a reference known within this many years makes a precise anchor
 CREATION = -4025  # 4026 BCE, the earliest year the validator accepts without a warning
 LABEL_EN = "Estimated lifetime from the genealogy"
 LABEL_IT = "Epoca stimata dalla genealogia"
@@ -295,11 +296,27 @@ class Person:
     floruit: float | None = None  # reference of that start (an open start uses the end)
     ref: int | None = None
     ref_from: str | None = None  # "born" | "first period"
+    ref_lo: int | None = None  # how far the reference itself may run (None: open)
+    ref_hi: int | None = None
     errors: list[str] = field(default_factory=list)
 
     @property
     def placed(self) -> bool:
         return self.born is not None or self.has_died or bool(self.periods) or self.writer
+
+    @property
+    def precise_ref(self) -> bool:
+        """The reference year is known within MAX_ANCHOR_WIDTH years (a precise anchor)."""
+        return (self.ref is not None and self.ref_lo is not None and self.ref_hi is not None
+                and self.ref_hi - self.ref_lo <= MAX_ANCHOR_WIDTH)
+
+    def ref_range(self) -> tuple[int, int]:
+        """The reference as a range: the midpoint for a precise anchor, else its own lo/hi."""
+        if self.precise_ref:
+            return self.ref, self.ref
+        lo = self.ref_lo if self.ref_lo is not None else self.ref
+        hi = self.ref_hi if self.ref_hi is not None else self.ref
+        return lo, hi
 
     @property
     def passable(self) -> bool:
@@ -414,8 +431,11 @@ def fill_dates(p: Person) -> None:
     # "after X" is only a bound, so the person's floruit is used instead, if there is one.
     if p.born is not None and p.born.lo is not None and p.born.hi is not None:
         p.ref, p.ref_from = round_half_up(p.born.mid()), "born"
+        p.ref_lo, p.ref_hi = p.born.lo, p.born.hi
     elif p.floruit is not None:
         p.ref, p.ref_from = round_half_up(p.floruit), "first period"
+        if p.first_start is not None:  # an open start ({ to = X }) leaves both None: imprecise
+            p.ref_lo, p.ref_hi = p.first_start.lo, p.first_start.hi
 
 
 def anchor_measure(p: Person) -> str:
@@ -560,6 +580,7 @@ class Hit:
     anchor: str
     gens: int  # generations; an `ancestors` link counts 2 (its minimum)
     via_ancestors: bool  # True: an `ancestors` link is on the way, so only a bound
+    precise: bool = True  # the anchor's reference is known within MAX_ANCHOR_WIDTH years
 
 
 def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
@@ -577,9 +598,14 @@ def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
             continue
         seen.add((pid, flag))
         p = people[pid]
-        if pid != start and p.placed and not p.passable:
-            hits.setdefault((pid, flag), Hit(pid, dist, flag))
-            continue
+        if pid != start and p.placed:
+            if p.ref is not None:
+                hits.setdefault((pid, flag), Hit(pid, dist, flag, p.precise_ref))
+                if p.precise_ref:
+                    continue
+                # an imprecise anchor is kept in reserve, and the walk goes on through it
+            elif not p.passable:
+                continue  # died only, or a writer: neither an anchor nor a way through
         steps = [(x, 1, False) for x in (p.parents if up else p.children)]
         steps += [(x, 2, True) for x in (p.ancestors if up else p.descendants)]
         for nid, w, via in steps:
@@ -591,9 +617,11 @@ def walk(people: dict[str, Person], start: str, up: bool) -> list[Hit]:
     return sorted(hits.values(), key=lambda h: (h.gens, h.anchor))
 
 
-def nearest(people: dict[str, Person], hits: list[Hit]) -> Hit | None:
-    """The nearest anchor through `parents` only; ties go to a born year, then by id."""
-    usable = [h for h in hits if not h.via_ancestors and people[h.anchor].ref is not None]
+def nearest(people: dict[str, Person], hits: list[Hit], max_gen: int) -> Hit | None:
+    """The anchor through `parents` only, within max_gen: the nearest precise one if any is
+    reachable, else the nearest imprecise one. Ties go to a born year, then by id."""
+    usable = [h for h in hits if not h.via_ancestors and h.gens <= max_gen]
+    usable = [h for h in usable if h.precise] or usable
     if not usable:
         return None
     best = min(h.gens for h in usable)
@@ -626,8 +654,13 @@ def gens_text(n: int) -> str:
 
 def anchor_text(people, hit: Hit, gl: GenLength, direction: str) -> str:
     a = people[hit.anchor]
-    return (f"{gens_text(hit.gens)} {direction} {a.id} (reference year {fmt_year(a.ref)}, "
-            f"from its {a.ref_from}), {gl.describe()}")
+    ref = f"reference year {fmt_year(a.ref)}, from its {a.ref_from}"
+    if not hit.precise:
+        lo, hi = a.ref_range()
+        known = (f"known only between {fmt_year(lo)} and {fmt_year(hi)}" if lo != hi
+                 else "its start is open")
+        ref += f"; imprecise anchor: {known}, and the window carries that width"
+    return f"{gens_text(hit.gens)} {direction} {a.id} ({ref}), {gl.describe()}"
 
 
 def longest_period_region(person: Person, place_region: dict) -> object:
@@ -677,10 +710,10 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
 
     up_hits = walk(people, p.id, up=True)
     down_hits = walk(people, p.id, up=False)
-    above_any = nearest(people, up_hits)
-    below_any = nearest(people, down_hits)
-    above = above_any if above_any and above_any.gens <= max_gen else None
-    below = below_any if below_any and below_any.gens <= max_gen else None
+    above = nearest(people, up_hits, max_gen)
+    below = nearest(people, down_hits, max_gen)
+    far = [min((h for h in hs if not h.via_ancestors), key=lambda h: h.gens, default=None)
+           for hs in (up_hits, down_hits)]
 
     bound_hits = [h for h in up_hits + down_hits if h.via_ancestors and people[h.anchor].ref is not None]
     short = sorted({(g.measure, g.era) for h in [x for x in (above, below) if x] + bound_hits
@@ -694,12 +727,14 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
     if above:
         a = people[above.anchor]
         g = gl_for(gl, a)
-        lo, hi = a.ref + above.gens * g.gmin, a.ref + above.gens * g.gmax
+        alo, ahi = a.ref_range()
+        lo, hi = alo + above.gens * g.gmin, ahi + above.gens * g.gmax
         parts.append(anchor_text(people, above, g, "below"))
     if below:
         b = people[below.anchor]
         g = gl_for(gl, b)
-        blo, bhi = b.ref - below.gens * g.gmax, b.ref - below.gens * g.gmin
+        slo, shi = b.ref_range()
+        blo, bhi = slo - below.gens * g.gmax, shi - below.gens * g.gmin
         parts.append(anchor_text(people, below, g, "above"))
         if above and (blo > hi or bhi < lo):
             return Estimate(p, "conflict", above, below, raw_window=(blo, bhi),
@@ -711,14 +746,15 @@ def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, ma
     for h in bound_hits:
         a = people[h.anchor]
         g = gl_for(gl, a)
+        rlo, rhi = a.ref_range()
         if h in up_hits:
-            bounds.append(("after", a.ref + h.gens * g.gmin, h))
+            bounds.append(("after", rlo + h.gens * g.gmin, h))
         else:
-            bounds.append(("before", a.ref - h.gens * g.gmin, h))
+            bounds.append(("before", rhi - h.gens * g.gmin, h))
 
     if not parts:
-        if above_any or below_any:
-            far = [h for h in (above_any, below_any) if h]
+        far = [h for h in far if h]
+        if far:
             return Estimate(p, "too-far", reason="nearest dated relative is " + ", ".join(
                 f"{h.anchor} at {gens_text(h.gens)}" for h in far) + f" (more than --max-gen {max_gen})")
         why = "no dated relative through parents"
@@ -959,7 +995,7 @@ def report(data: Data, ests: list[Estimate], out) -> None:
         print(f"{'id':32} {'window':26} {'anchors':48} generations", file=out)
         for e in done:
             anchors = "; ".join(f"{d} {h.anchor} ({anchor_measure(data.people[h.anchor])} "
-                                f"{fmt_year(data.people[h.anchor].ref)})"
+                                f"{fmt_year(data.people[h.anchor].ref)}{'' if h.precise else ', imprecise'})"
                                 for d, h in (("up:", e.above), ("down:", e.below)) if h)
             gens = " / ".join(f"{n} {h.gens}" for n, h in (("up", e.above), ("down", e.below)) if h)
             print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}", file=out)
@@ -984,6 +1020,9 @@ def report(data: Data, ests: list[Estimate], out) -> None:
           f"skipped: {count('skipped')}", file=out)
     collapsed = sum(1 for e in ests if e.status == "estimated" and e.window[0] == e.window[1])
     print(f"collapsed windows (from = to): {collapsed}", file=out)
+    imprecise = sum(1 for e in ests if e.status == "estimated"
+                    and any(h and not h.precise for h in (e.above, e.below)))
+    print(f"estimates from an imprecise anchor (no precise one within --max-gen): {imprecise}", file=out)
     no_ref = sorted(p.id for p in data.people.values() if p.placed and p.ref is None)
     if no_ref:
         print(f"placed but no reference year, so not used as anchors (died only, a birth given only as "

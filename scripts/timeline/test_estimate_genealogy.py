@@ -531,6 +531,68 @@ class Windows(unittest.TestCase):
         self.assertEqual(est_for(data, "died-only-son").status, "unreachable")  # only before/after births
         self.assertFalse(any(x.person.id == "bounded" for x in eg.estimate_all(data, GL, 6, False)))
 
+    WIDE = FAMILY + """
+        [[people]]
+        id = "wide"
+        name = "Dated by a wide window"
+        parents = ["top"]
+        periods = [{ region = "judah", when = { between = ["990 BCE", "900 BCE"] } }]
+
+        [[people]]
+        id = "wide-kid"
+        name = "Kid"
+        parents = ["wide"]
+
+        [[people]]
+        id = "lone-wide"
+        name = "Wide, no dated parents"
+        periods = [{ region = "egypt", when = { between = ["990 BCE", "900 BCE"] } }]
+
+        [[people]]
+        id = "lone-kid"
+        name = "Kid"
+        parents = ["lone-wide"]
+
+        [[people]]
+        id = "open"
+        name = "Open start"
+        periods = [{ region = "egypt", when = { to = "950 BCE" } }]
+
+        [[people]]
+        id = "open-kid"
+        name = "Kid"
+        parents = ["open"]
+        """
+
+    def test_precise_anchor_preferred_over_a_nearer_wide_one(self):
+        data = self.load(self.WIDE)
+        self.assertTrue(data.people["top"].precise_ref)
+        self.assertFalse(data.people["wide"].precise_ref)  # a 90-year window
+        e = est_for(data, "wide-kid")
+        # the walk passes through "wide" and counts from top, 2 generations up
+        self.assertEqual((e.above.anchor, e.above.gens, e.above.precise), ("top", 2, True))
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))
+        self.assertNotIn("imprecise", e.notes)
+
+    def test_imprecise_anchor_widens_the_window(self):
+        data = self.load(self.WIDE)
+        e = est_for(data, "lone-kid")
+        self.assertEqual((e.above.anchor, e.above.precise), ("lone-wide", False))
+        # 990 BCE + 20 = 970 BCE; 900 BCE + 40 = 860 BCE (the midpoint would give 925-905 BCE)
+        self.assertEqual(window(e), ("970 BCE", "860 BCE"))
+        self.assertIn("imprecise anchor: known only between 990 BCE and 900 BCE", e.notes)
+        # no precise anchor within --max-gen: the nearer imprecise one is used
+        e = est_for(data, "wide-kid", max_gen=1)
+        self.assertEqual((e.above.anchor, e.above.precise), ("wide", False))
+        self.assertEqual(window(e), ("970 BCE", "860 BCE"))
+        # an open start is imprecise too; it can only be counted from the known end
+        e = est_for(data, "open-kid")
+        self.assertFalse(e.above.precise)
+        self.assertIn("imprecise anchor: its start is open", e.notes)
+        out = io.StringIO()
+        eg.report(data, eg.estimate_all(data, GL, 6, False), out)
+        self.assertIn("estimates from an imprecise anchor (no precise one within --max-gen): 2", out.getvalue())
+
     def test_walk_only_through_unplaced(self):
         data = self.load(FAMILY)
         self.assertEqual([h.anchor for h in eg.walk(data.people, "low", up=True)], ["top"])

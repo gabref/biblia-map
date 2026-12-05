@@ -1150,3 +1150,255 @@ label = { en = "Head of the 24th priestly division", it = "Capo della ventiquatt
 confidence = "low"
 sources = ["1 Chr 24:18", "1 Chr 24:3-19", "1 Chr 23:1-6", "1 Chr 26:31"]
 notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:3-19 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jehdeiah-son-of-shubael"
+name = { en = "Jehdeiah (son of Shubael)", it = "Iedeia (figlio di Subael)" }
+sex = "male"
+parents = ["shebuel-son-of-gershom"]
+region = "judah"
+refs = ["1 Chr 24:20"]
+importance = "minor"
+tags = ["levite"]
+sources = ["1 Chr 24:20"]
+notes = "1 Chr 24:20: of the sons of Amram, Shubael; of the sons of Shubael, Jehdeiah. Shubael is taken as the Shebuel of 1 Chr 23:16 and 26:24 (entry shebuel-son-of-gershom), as the checklist does: the verse names him among the sons of Amram, and Shebuel is of Moses’ line, a son of Amram; the verse does not say the spellings are one man. Not Jehdeiah the Meronothite (1 Chr 27:30)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:20", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "isshiah-son-of-rehabiah"
+name = { en = "Isshiah (head, of the sons of Rehabiah)", it = "Issia (capo, dei figli di Reabia)" }
+sex = "male"
+ancestors = [{ person = "rehabiah", refs = "1 Chr 24:21" }]
+region = "judah"
+refs = ["1 Chr 24:21"]
+importance = "minor"
+tags = ["levite"]
+sources = ["1 Chr 24:21"]
+notes = "1 Chr 24:21: of the sons of Rehabiah, Isshiah the head. Rehabiah’s sons were very many (23:17) and he is the only son of Eliezer son of Moses, so the generations are skipped and the link is by ancestors. Not Isshiah son of Uzziel (1 Chr 23:20, 24:25)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:21", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "shelomoth-izharite-levite"
+name = { en = "Shelomoth (the Izharite)", it = "Selomot (l’Izarita)" }
+sex = "male"
+ancestors = [{ person = "izhar-son-of-kohath", refs = "1 Chr 24:22" }]
+region = "judah"
+refs = ["1 Chr 24:22"]
+importance = "minor"
+tags = ["levite", "kohathite"]
+sources = ["1 Chr 24:22"]
+notes = "1 Chr 24:22: of the Izharites, Shelomoth; of the sons of Shelomoth, Jahath. Probably the Shelomith of 23:18, head of the sons of Izhar (entry shelomith-son-of-izhar), but the verses do not say so. The checklist row also listed 1 Chr 26:25-26, where a Shelomoth is the last of the line of Eliezer over the treasuries (a descendant of Moses, not of Izhar); that man is kept as a separate entry, shelomoth-son-of-zichri, and the id is changed because the old one added “over” from 26:26 (old id shelomoth-izharite-levite-over)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:22", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jahath-son-of-shelomoth"
+name = { en = "Jahath (son of Shelomoth)", it = "Iaat (figlio di Selomot)" }
+sex = "male"
+parents = ["shelomoth-izharite-levite"]
+region = "judah"
+refs = ["1 Chr 24:22"]
+importance = "minor"
+tags = ["levite", "kohathite"]
+sources = ["1 Chr 24:22"]
+notes = "1 Chr 24:22: of the sons of Shelomoth, Jahath. Not Jahath son of Shimei (1 Chr 23:10), Jahath son of Libni (1 Chr 6:20) nor the Merarite overseer Jahath (2 Chr 34:12)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:22", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "shamir"
+name = { en = "Shamir", it = "Samir" }
+sex = "male"
+parents = ["micah-son-of-uzziel"]
+region = "judah"
+refs = ["1 Chr 24:24"]
+importance = "minor"
+tags = ["levite", "kohathite"]
+sources = ["1 Chr 24:24"]
+notes = "1 Chr 24:24: of the sons of Micah, Shamir."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:24", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "zechariah-son-of-isshiah"
+name = { en = "Zechariah (son of Isshiah)", it = "Zaccaria (figlio di Issia)" }
+sex = "male"
+parents = ["isshiah-son-of-uzziel"]
+region = "judah"
+refs = ["1 Chr 24:25"]
+importance = "minor"
+tags = ["levite", "kohathite"]
+sources = ["1 Chr 24:25"]
+notes = "1 Chr 24:25: the brother of Micah was Isshiah; of the sons of Isshiah, Zechariah. Not the other Zechariahs of David’s time (entries zechariah-son-of-meshelemiah, zechariah-levite-musician, zechariah-son-of-hosah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:25", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "jaaziah"
+name = { en = "Jaaziah", it = "Iaazia" }
+sex = "male"
+ancestors = [{ person = "merari", refs = "1 Chr 24:27" }]
+region = "judah"
+refs = ["1 Chr 24:26", "1 Chr 24:27"]
+importance = "minor"
+tags = ["levite", "merarite"]
+sources = ["1 Chr 24:26", "1 Chr 24:27"]
+notes = "1 Chr 24:26-27: the Merarites were Mahli and Mushi; of Jaaziah, Beno, Shoham, Zaccur and Ibri. The text reads “of Jaaziah” (or “of the sons of Jaaziah”) among the descendants of Merari and does not say he is a third son of Merari, so he is linked to Merari by ancestors only. The checklist row calls him a son of Merari; the verse does not state it."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:26", "1 Chr 24:27", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "beno"
+name = { en = "Beno", it = "Beno" }
+sex = "male"
+parents = ["jaaziah"]
+region = "judah"
+refs = ["1 Chr 24:26", "1 Chr 24:27"]
+importance = "minor"
+tags = ["levite", "merarite"]
+sources = ["1 Chr 24:26", "1 Chr 24:27"]
+notes = "1 Chr 24:26-27: of the sons of Jaaziah, Beno, named first of four. Not the Ben of 1 Chr 15:18 (entry ben): no verse links them."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:26", "1 Chr 24:27", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "shoham"
+name = { en = "Shoham", it = "Soam" }
+sex = "male"
+parents = ["jaaziah"]
+region = "judah"
+refs = ["1 Chr 24:27"]
+importance = "minor"
+tags = ["levite", "merarite"]
+sources = ["1 Chr 24:27"]
+notes = "1 Chr 24:27: of the sons of Jaaziah, Shoham, second of four."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:27", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "zaccur-son-of-jaaziah"
+name = { en = "Zaccur (son of Jaaziah)", it = "Zaccur (figlio di Iaazia)" }
+sex = "male"
+parents = ["jaaziah"]
+region = "judah"
+refs = ["1 Chr 24:27"]
+importance = "minor"
+tags = ["levite", "merarite"]
+sources = ["1 Chr 24:27"]
+notes = "1 Chr 24:27: of the sons of Jaaziah, Zaccur, third of four. Not Zaccur son of Imri (Neh 3:2), Zaccur son of Asaph (1 Chr 25:2) or Zaccur son of Hammuel (1 Chr 4:26)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:27", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "ibri"
+name = { en = "Ibri", it = "Ibri" }
+sex = "male"
+parents = ["jaaziah"]
+region = "judah"
+refs = ["1 Chr 24:27"]
+importance = "minor"
+tags = ["levite", "merarite"]
+sources = ["1 Chr 24:27"]
+notes = "1 Chr 24:27: of the sons of Jaaziah, Ibri, fourth of four."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Head of a Levite paternal house, who cast lots under David", it = "Capo di una casa paterna levita, che tirò a sorte sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 24:27", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 24:20-31 give no separate year for this appointment, so the window is 1038-1037 BCE."
+
+[[people]]
+id = "shelomoth-son-of-zichri"
+name = { en = "Shelomoth (of the line of Eliezer)", it = "Selomot (della linea di Eliezer)" }
+sex = "male"
+parents = ["zichri-of-eliezers-line"]
+region = "judah"
+refs = ["1 Chr 26:25", "1 Chr 26:26"]
+importance = "minor"
+tags = ["levite", "treasurer"]
+sources = ["1 Chr 26:25", "1 Chr 26:26"]
+notes = "1 Chr 26:25-26: the last of the line Rehabiah, Jeshaiah, Joram, Zichri, Shelomoth, each “his son”; he and his brothers were in charge of all the treasuries of the things made holy by David, the heads of the paternal houses and the army chiefs. Not in the checklist as its own row (the row shelomoth-izharite-levite-over lists 26:25-26 as other references); added because the line is of Eliezer, not of Izhar. Possibly the same man as the Izharite of 24:22 (shelomoth-izharite-levite): no verse says so. Linked to the Zichri of the existing entry zichri-of-eliezers-line, as the chain “his son” states."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the treasuries of the things made holy", it = "Incaricato dei tesori delle cose consacrate" }
+confidence = "low"
+sources = ["1 Chr 26:25", "1 Chr 26:26", "1 Chr 24:31", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 26:25-28 give no separate year for this appointment, so the window is 1038-1037 BCE."

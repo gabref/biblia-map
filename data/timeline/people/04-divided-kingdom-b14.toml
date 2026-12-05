@@ -223,3 +223,214 @@ label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia
 confidence = "low"
 sources = ["2 Chr 23:1", "2 Ki 11:4"]
 notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "elishaphat"
+name = { en = "Elishaphat", it = "Elisafat" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). Called the son of Zichri in the verse."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "zechariah-counselor-taught-uzziah"
+name = { en = "Zechariah (who taught Uzziah)", it = "Zaccaria (che istruì Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:5"]
+importance = "minor"
+tags = ["advisor"]
+confidence = "high"
+sources = ["2 Chr 26:5"]
+notes = "Uzziah kept searching for God in the days of Zechariah, who taught him to fear God (2 Chr 26:5). The verse says no more about him; the data has no father or office for him, and he is not identified with any other Zechariah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "lived"
+label = { en = "Teaches King Uzziah to fear God", it = "Insegna al re Uzzia a temere Dio" }
+confidence = "low"
+sources = ["2 Chr 26:5"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "hananiah-officer-uzziah"
+name = { en = "Hananiah (prince under Uzziah)", it = "Hanania (principe sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "One of the king’s princes, under whose command the army was numbered and registered (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "One of the king’s princes commanding the army’s registration", it = "Uno dei principi del re al comando del censimento dell’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "jeiel-scribe-uzziah"
+name = { en = "Jeiel (secretary under Uzziah)", it = "Ieiel (segretario sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["scribe"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "The secretary who, with the officer Maaseiah, numbered and registered Uzziah’s army (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Secretary who registered the army", it = "Segretario che registrava l’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "maaseiah-officer-uzziah"
+name = { en = "Maaseiah (officer under Uzziah)", it = "Maaseia (ufficiale sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "The officer who, with the secretary Jeiel, numbered and registered Uzziah’s army (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Officer who registered the army", it = "Ufficiale che registrava l’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "azariah-chief-priest-opposed"
+name = { en = "Azariah (priest who opposed Uzziah)", it = "Azaria (sacerdote che si oppose a Uzzia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 26:17"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Chr 26:16-17"]
+notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). The verse calls him “the priest”, not chief priest (the id comes from the checklist). He is not Uzziah’s other name Azariah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Priest who confronted Uzziah in the temple", it = "Sacerdote che affrontò Uzzia nel tempio" }
+confidence = "low"
+sources = ["2 Chr 26:16-17"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date. The scene comes after Uzziah had grown strong (2 Chr 26:15-16); no year is given, and the date of his leprosy is not stated in the verses read."
+
+[[people]]
+id = "azrikam-chief-palace-ahaz"
+name = { en = "Azrikam (in charge of the palace)", it = "Azricam (responsabile del palazzo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["court"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "Killed by the Ephraimite warrior Zichri; he was in charge of the palace (2 Chr 28:7) in the time of Pekah’s attack on Judah (2 Chr 28:6)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "served"
+label = { en = "In charge of the palace; killed by Zichri", it = "Responsabile del palazzo; ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+
+[[people]]
+id = "elkanah-second-king-ahaz"
+name = { en = "Elkanah (second to the king)", it = "Elcana (secondo dopo il re)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["court"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "Killed by the Ephraimite warrior Zichri; he was second to the king (2 Chr 28:7). The verse does not name the king; the chapter is about Ahaz (2 Chr 28:1), so Ahaz’s reign is the window."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "served"
+label = { en = "Second to the king; killed by Zichri", it = "Secondo dopo il re; ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+
+[[people]]
+id = "maaseiah-kings-son-killed"
+name = { en = "Maaseiah (the king’s son)", it = "Maaseia (figlio del re)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "The king’s son, killed by the Ephraimite warrior Zichri (2 Chr 28:7). The verse says only “the king’s son”; the chapter is about Ahaz (2 Chr 28:1), but no parent link is written because the verse does not name the king."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "The king’s son, killed by Zichri", it = "Figlio del re, ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."
+
+[[people]]
+id = "zichri-ephraimite-warrior"
+name = { en = "Zichri (Ephraimite warrior)", it = "Zicri (guerriero efraimita)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "An Ephraimite warrior who killed the king’s son Maaseiah, Azrikam and Elkanah (2 Chr 28:7), during the attack on Judah that 2 Chr 28:5-8 sets in Ahaz’s time. Not the Zichri of other entries."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "lived"
+label = { en = "Ephraimite warrior who killed three men of Judah", it = "Guerriero efraimita che uccise tre uomini di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: Ahaz’s reign, 761-746 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”). 2 Chr 28:5-8 places the war in his reign without a year, so the window is the whole reign, not a date."

@@ -96,8 +96,8 @@ arioch-king-of-ellasar,Arioch,Arioc,,man,Gen 14:1,Gen 14:9,king of Ellasar,,ario
 chedorlaomer,Chedorlaomer,Chedorlaomer,,man,Gen 14:1,Gen 14:4; Gen 14:5,king of Elam,,chedorlaomer
 tidal,Tidal,Tidal,,man,Gen 14:1,Gen 14:9,king of Goiim,,tidal
 bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,
-bera,Bera,Bera,,man,Gen 14:2,,king of Sodom,,
-birsha,Birsha,Birsa,,man,Gen 14:2,,king of Gomorrah,,
+bera,Bera,Bera,,man,Gen 14:2,,king of Sodom,,bera
+birsha,Birsha,Birsa,,man,Gen 14:2,,king of Gomorrah,,birsha
 shemeber,Shemeber,Semeber,,man,Gen 14:2,,king of Zeboiim,,shemeber
 shinab,Shinab,Sinab,,man,Gen 14:2,,king of Admah,,shinab
 aner,Aner,Aner,,man,Gen 14:13,Gen 14:24,"Amorite, ally of Abraham",,aner
@@ -453,10 +453,10 @@ tahan-son-of-ephraim,Tahan,Taan,,man,Num 26:35,,son of Ephraim,,
 eran,Eran,Eran,,man,Num 26:36,,son of Shuthelah,,
 evi,Evi,Evi,,man,Num 31:8,Josh 13:21,king of Midian,,evi
 hur-king-of-midian,Hur,Hur,,man,Num 31:8,Josh 13:21,"king of Midian, Midianite chieftain killed with Balaam",yes,hur-king-of-midian
-reba,Reba,Reba,,man,Num 31:8,Josh 13:21,king of Midian,,
-rekem-king-of-midian,Rekem,Rechem,,man,Num 31:8,Josh 13:21,king of Midian,,
-jair-son-of-manasseh,Jair,Iair,,man,Num 32:41,Deut 3:14; Josh 13:30; 1 Chr 2:22,"son of Manasseh, took villages in Gilead",yes,
-nobah,Nobah,Noba,,man,Num 32:42,,Manassite who took Kenath,,
+reba,Reba,Reba,,man,Num 31:8,Josh 13:21,king of Midian,,reba
+rekem-king-of-midian,Rekem,Rechem,,man,Num 31:8,Josh 13:21,king of Midian,,rekem-king-of-midian
+jair-son-of-manasseh,Jair,Iair,,man,Num 32:41,Deut 3:14; Josh 13:30; 1 Chr 2:22,"son of Manasseh, took villages in Gilead",yes,jair-son-of-manasseh
+nobah,Nobah,Noba,,man,Num 32:42,,Manassite who took Kenath,,nobah
 ammihud-father-of-shemuel,Ammihud,Ammiud,,man,Num 34:20,,"father of Shemuel, of Simeon",yes,
 shemuel-son-of-ammihud,Shemuel,Semuel,,man,Num 34:20,,"son of Ammihud, chief of Simeon",,
 chislon,Chislon,Chislon,,man,Num 34:21,,father of Elidad,,
@@ -475,70 +475,70 @@ ahihud-son-of-shelomi,Ahihud,Aiud,,man,Num 34:27,,"son of Shelomi, chief of Ashe
 shelomi,Shelomi,Selomi,,man,Num 34:27,,father of Ahihud,,
 ammihud-father-of-pedahel,Ammihud,Ammiud,,man,Num 34:28,,"father of Pedahel, of Naphtali",yes,
 pedahel,Pedahel,Pedahel,,man,Num 34:28,,"son of Ammihud, chief of Naphtali",,
-rahab,Rahab,Raab,,woman,Josh 2:1,Josh 6:17; Josh 6:25; Matt 1:5,Jericho woman who sheltered the spies,,
-achan,Achan,Acan,,man,Josh 7:1,Josh 22:20; 1 Chr 2:7,"son of Carmi, took devoted things, also called Achar",yes,
-carmi-father-of-achar,Carmi,Carmi,,man,Josh 7:1,Josh 7:18; 1 Chr 2:7; 1 Chr 4:1,"father of Achar, of Judah",,
+rahab,Rahab,Raab,,woman,Josh 2:1,Josh 6:17; Josh 6:25; Matt 1:5,Jericho woman who sheltered the spies,,rahab
+achan,Achan,Acan,,man,Josh 7:1,Josh 22:20; 1 Chr 2:7,"son of Carmi, took devoted things, also called Achar",yes,achan
+carmi-father-of-achar,Carmi,Carmi,,man,Josh 7:1,Josh 7:18; 1 Chr 2:7; 1 Chr 4:1,"father of Achar, of Judah",,carmi-father-of-achar
 zabdi-son-of-zerah,Zabdi,Zabdi,,man,Josh 7:1,Josh 7:17; 1 Chr 2:6,"son of Zerah, grandfather of Achan, also called Zimri",yes,
-adoni-zedek,Adoni-zedek,Adoni-Zedec,,man,Josh 10:1,Josh 10:3,king of Jerusalem,,
-debir,Debir,Debir,,man,Josh 10:3,,king of Eglon,yes,
-hoham,Hoham,Oam,,man,Josh 10:3,,king of Hebron,,
-japhia-king-of-lachish,Japhia,Iafia,,man,Josh 10:3,,king of Lachish,,
-piram,Piram,Piram,,man,Josh 10:3,,king of Jarmuth,,
-horam,Horam,Oram,,man,Josh 10:33,,king of Gezer,,
-jabin-king-of-hazor,Jabin,Iabin,,man,Josh 11:1,,king of Hazor in Joshua's day,,
-jobab-king-of-madon,Jobab,Iobab,,man,Josh 11:1,,king of Madon,,
+adoni-zedek,Adoni-zedek,Adoni-Zedec,,man,Josh 10:1,Josh 10:3,king of Jerusalem,,adoni-zedek
+debir,Debir,Debir,,man,Josh 10:3,,king of Eglon,yes,debir
+hoham,Hoham,Oam,,man,Josh 10:3,,king of Hebron,,hoham
+japhia-king-of-lachish,Japhia,Iafia,,man,Josh 10:3,,king of Lachish,,japhia-king-of-lachish
+piram,Piram,Piram,,man,Josh 10:3,,king of Jarmuth,,piram
+horam,Horam,Oram,,man,Josh 10:33,,king of Gezer,,horam
+jabin-king-of-hazor,Jabin,Iabin,,man,Josh 11:1,,king of Hazor in Joshua's day,,jabin-king-of-hazor
+jobab-king-of-madon,Jobab,Iobab,,man,Josh 11:1,,king of Madon,,jobab-king-of-madon
 arba,Arba,Arba,,man,Josh 14:15,Josh 15:13,"father of Anak, founder of Kiriath-arba",,
 achsah,Achsah,Acsa,,woman,Josh 15:16,Judg 1:12; Judg 1:13; 1 Chr 2:49,"daughter of Caleb, wife of Othniel",,
 kenaz-father-of-othniel,Kenaz,Chenaz,,man,Josh 15:17,Judg 1:13; 1 Chr 4:13,"father of Othniel, of Judah",,
 othniel,Othniel,Otniel,,man,Josh 15:17,Judg 1:13; Judg 3:11; 1 Chr 4:13,"son of Kenaz, first judge of Israel",,othniel
-adoni-bezek,Adoni-bezek,Adoni-Bezec,,man,Judg 1:5,Judg 1:7,Canaanite king captured by Judah,,
-cushan-rishathaim,Cushan-rishathaim,Cusan-Risataim,,man,Judg 3:8,Judg 3:10,king of Mesopotamia who oppressed Israel,,
+adoni-bezek,Adoni-bezek,Adoni-Bezec,,man,Judg 1:5,Judg 1:7,Canaanite king captured by Judah,,adoni-bezek
+cushan-rishathaim,Cushan-rishathaim,Cusan-Risataim,,man,Judg 3:8,Judg 3:10,king of Mesopotamia who oppressed Israel,,cushan-rishathaim
 eglon,Eglon,Eglon,,man,Judg 3:12,Judg 3:14,"king of Moab, killed by Ehud",,
 ehud-son-of-gera,Ehud,Eud,,man,Judg 3:15,Judg 4:1,"Benjaminite judge, son of Gera",,ehud-son-of-gera
-gera-father-of-ehud,Gera,Ghera,,man,Judg 3:15,,"Benjaminite, father of Ehud",yes,
-anath,Anath,Anat,,man,Judg 3:31,Judg 5:6,father of Shamgar,,
+gera-father-of-ehud,Gera,Ghera,,man,Judg 3:15,,"Benjaminite, father of Ehud",yes,gera-father-of-ehud
+anath,Anath,Anat,,man,Judg 3:31,Judg 5:6,father of Shamgar,,anath
 shamgar,Shamgar,Samgar,,man,Judg 3:31,Judg 5:6,"judge, son of Anath",,shamgar
 jabin-king-of-canaan,Jabin,Iabin,,man,Judg 4:2,Judg 4:7; Ps 83:9,king of Canaan reigning in Hazor,yes,jabin-king-of-canaan
 sisera-canaanite-army-chief,Sisera,Sisera,,man,Judg 4:2,Judg 5:20; 1 Sam 12:9; Ps 83:9,Canaanite army chief under Jabin,,sisera-canaanite-army-chief
 deborah,Deborah,Debora,,woman,Judg 4:4,Judg 5:1; Judg 5:15,prophetess and judge,,deborah
-lappidoth,Lappidoth,Lappidot,,man,Judg 4:4,,husband of Deborah,,
-abinoam,Abinoam,Abinoam,,man,Judg 4:6,Judg 5:12,father of Barak,,
+lappidoth,Lappidoth,Lappidot,,man,Judg 4:4,,husband of Deborah,,lappidoth
+abinoam,Abinoam,Abinoam,,man,Judg 4:6,Judg 5:12,father of Barak,,abinoam
 barak,Barak,Barac,,man,Judg 4:6,Judg 5:1; Judg 5:15; Heb 11:32,"son of Abinoam, led Israel against Sisera",,barak
-heber-husband-of-jael,Heber,Heber,,man,Judg 4:11,Judg 5:24,"Kenite, husband of Jael",,
+heber-husband-of-jael,Heber,Heber,,man,Judg 4:11,Judg 5:24,"Kenite, husband of Jael",,heber-husband-of-jael
 jael,Jael,Iael,,woman,Judg 4:17,Judg 5:6; Judg 5:24,"wife of Heber, killed Sisera",,jael
 gideon,Gideon,Gedeone,,man,Judg 6:11,Judg 7:1; Judg 8:35; Heb 11:32,"judge, also called Jerubbaal",,gideon
-joash-father-of-gideon,Joash,Ioas,,man,Judg 6:11,Judg 6:29; Judg 8:32,"Abi-ezrite, father of Gideon",,
-purah,Purah,Pura,,man,Judg 7:10,Judg 7:11,servant of Gideon,,
-oreb,Oreb,Oreb,,man,Judg 7:25,Judg 8:3; Ps 83:11; Isa 10:26,Midianite prince,,
-zeeb,Zeeb,Zeeb,,man,Judg 7:25,Judg 8:3; Ps 83:11,Midianite prince,,
-zalmunna,Zalmunna,Zalmunna,,man,Judg 8:5,Judg 8:21; Ps 83:11,Midianite king,,
-zebah,Zebah,Zeba,,man,Judg 8:5,Judg 8:21; Ps 83:11,Midianite king,,
-jether-son-of-gideon,Jether,Ieter,,man,Judg 8:20,,firstborn son of Gideon,,
+joash-father-of-gideon,Joash,Ioas,,man,Judg 6:11,Judg 6:29; Judg 8:32,"Abi-ezrite, father of Gideon",,joash-father-of-gideon
+purah,Purah,Pura,,man,Judg 7:10,Judg 7:11,servant of Gideon,,purah
+oreb,Oreb,Oreb,,man,Judg 7:25,Judg 8:3; Ps 83:11; Isa 10:26,Midianite prince,,oreb
+zeeb,Zeeb,Zeeb,,man,Judg 7:25,Judg 8:3; Ps 83:11,Midianite prince,,zeeb
+zalmunna,Zalmunna,Zalmunna,,man,Judg 8:5,Judg 8:21; Ps 83:11,Midianite king,,zalmunna
+zebah,Zebah,Zeba,,man,Judg 8:5,Judg 8:21; Ps 83:11,Midianite king,,zebah
+jether-son-of-gideon,Jether,Ieter,,man,Judg 8:20,,firstborn son of Gideon,,jether-son-of-gideon
 abimelech-son-of-gideon,Abimelech,Abimelec,,man,Judg 8:31,Judg 9:1; 2 Sam 11:21,"son of Gideon, made himself king in Shechem",,abimelech-son-of-gideon
 jotham-son-of-gideon,Jotham,Iotam,,man,Judg 9:5,Judg 9:7; Judg 9:57,youngest son of Gideon,,jotham-son-of-gideon
-ebed-father-of-gaal,Ebed,Ebed,,man,Judg 9:26,Judg 9:28,father of Gaal,,
-gaal,Gaal,Gaal,,man,Judg 9:26,Judg 9:41,"son of Ebed, rebelled against Abimelech",,
-zebul,Zebul,Zebul,,man,Judg 9:28,Judg 9:41,ruler of Shechem under Abimelech,,
+ebed-father-of-gaal,Ebed,Ebed,,man,Judg 9:26,Judg 9:28,father of Gaal,,ebed-father-of-gaal
+gaal,Gaal,Gaal,,man,Judg 9:26,Judg 9:41,"son of Ebed, rebelled against Abimelech",,gaal
+zebul,Zebul,Zebul,,man,Judg 9:28,Judg 9:41,ruler of Shechem under Abimelech,,zebul
 dodo-grandfather-of-tola,Dodo,Dodo,,man,Judg 10:1,,"grandfather of Tola, father of Puah",yes,
-puah-father-of-tola,Puah,Pua,,man,Judg 10:1,,father of Tola,,
+puah-father-of-tola,Puah,Pua,,man,Judg 10:1,,father of Tola,,puah-father-of-tola
 tola-son-of-puah,Tola,Tola,,man,Judg 10:1,,"judge, son of Puah",,tola-son-of-puah
 jair-the-gileadite,Jair,Iair,,man,Judg 10:3,Judg 10:5,judge of Israel,yes,jair-the-gileadite
-gilead-father-of-jephthah,Gilead,Galaad,,man,Judg 11:1,,father of Jephthah,yes,
+gilead-father-of-jephthah,Gilead,Galaad,,man,Judg 11:1,,father of Jephthah,yes,gilead-father-of-jephthah
 jephthah,Jephthah,Iefte,,man,Judg 11:1,Judg 12:1; 1 Sam 12:11; Heb 11:32,judge of Israel,,jephthah
 ibzan,Ibzan,Ibzan,,man,Judg 12:8,Judg 12:10,judge from Bethlehem,,ibzan
 elon-the-zebulunite,Elon,Elon,,man,Judg 12:11,,judge from Zebulun,,elon-the-zebulunite
 abdon-son-of-hillel,Abdon,Abdon,,man,Judg 12:13,,"son of Hillel, judge from Pirathon",yes,abdon-son-of-hillel
-hillel,Hillel,Hillel,,man,Judg 12:13,,father of Abdon,,
+hillel,Hillel,Hillel,,man,Judg 12:13,,father of Abdon,,hillel
 manoah,Manoah,Manoa,,man,Judg 13:2,Judg 16:31,father of Samson,,manoah
 samson,Samson,Sansone,,man,Judg 13:24,Judg 14:1; Judg 16:30; Heb 11:32,"Danite judge, Nazirite",,samson
 delilah,Delilah,Dalila,,woman,Judg 16:4,Judg 16:18,woman Samson loved,,delilah
-micah-ephraimite-carved-image,Micah,Mica,,man,Judg 17:1,Judg 18:2; Judg 18:31,Ephraimite with the carved image,,
-jonathan-son-of-gershom,Jonathan,Gionatan,,man,Judg 18:30,,"son of Gershom, Levite priest, grandson of Moses",yes,
-chilion,Chilion,Chilion,,man,Ruth 1:2,Ruth 4:9,"son of Elimelech, husband of Orpah",,
+micah-ephraimite-carved-image,Micah,Mica,,man,Judg 17:1,Judg 18:2; Judg 18:31,Ephraimite with the carved image,,micah-ephraimite-carved-image
+jonathan-son-of-gershom,Jonathan,Gionatan,,man,Judg 18:30,,"son of Gershom, Levite priest, grandson of Moses",yes,jonathan-son-of-gershom
+chilion,Chilion,Chilion,,man,Ruth 1:2,Ruth 4:9,"son of Elimelech, husband of Orpah",,chilion
 elimelech,Elimelech,Elimelec,,man,Ruth 1:2,Ruth 2:1; Ruth 4:9,husband of Naomi,,elimelech
-mahlon,Mahlon,Malon,,man,Ruth 1:2,Ruth 4:9; Ruth 4:10,"son of Elimelech, first husband of Ruth",,
+mahlon,Mahlon,Malon,,man,Ruth 1:2,Ruth 4:9; Ruth 4:10,"son of Elimelech, first husband of Ruth",,mahlon
 naomi,Naomi,Naomi,,woman,Ruth 1:2,Ruth 2:1; Ruth 4:17,"mother-in-law of Ruth, also called Mara",,naomi
-orpah,Orpah,Orpa,,woman,Ruth 1:4,Ruth 1:14,"Moabitess, wife of Chilion",,
+orpah,Orpah,Orpa,,woman,Ruth 1:4,Ruth 1:14,"Moabitess, wife of Chilion",,orpah
 ruth,Ruth,Rut,,woman,Ruth 1:4,Ruth 2:2; Ruth 4:13; Matt 1:5,"Moabitess, wife of Boaz",,ruth
 boaz,Boaz,Boaz,,man,Ruth 2:1,Ruth 3:2; 1 Chr 2:11; Matt 1:5,"Bethlehemite, husband of Ruth",,boaz
 david,David,Davide,,man,Ruth 4:17,1 Chr 2:15; Ps 18:50; Matt 1:1,"king of Israel, son of Jesse",,david
@@ -548,21 +548,21 @@ ram-son-of-hezron,Ram,Ram,,man,Ruth 4:19,Matt 1:3; Luke 3:33,"son of Hezron, anc
 salmon,Salmon,Salmon,,man,Ruth 4:20,Ruth 4:21; 1 Chr 2:11; Matt 1:4,"son of Nahshon, father of Boaz, also called Salma",,salmon
 elihu-ancestor-of-samuel,Elihu,Eliu,,man,1 Sam 1:1,1 Chr 6:27; 1 Chr 6:34,"son of Tohu, ancestor of Samuel, also called Eliab, Eliel",yes,
 elkanah-father-of-samuel,Elkanah,Elcana,,man,1 Sam 1:1,1 Sam 2:11; 1 Sam 2:20; 1 Chr 6:27,"Ephraimite, father of Samuel",,elkanah-father-of-samuel
-jeroham-father-of-elkanah,Jeroham,Ieroam,,man,1 Sam 1:1,1 Chr 6:27; 1 Chr 6:34,"father of Elkanah, Kohathite",,
+jeroham-father-of-elkanah,Jeroham,Ieroam,,man,1 Sam 1:1,1 Chr 6:27; 1 Chr 6:34,"father of Elkanah, Kohathite",,jeroham-father-of-elkanah
 tohu,Tohu,Tohu,,man,1 Sam 1:1,,ancestor of Samuel,,
 zuph,Zuph,Zuf,,man,1 Sam 1:1,1 Chr 6:35,"Kohathite, son of Elkanah",yes,
 hannah,Hannah,Anna,,woman,1 Sam 1:2,1 Sam 2:1; 1 Sam 2:21,"wife of Elkanah, mother of Samuel",,hannah
-peninnah,Peninnah,Peninna,,woman,1 Sam 1:2,1 Sam 1:4,other wife of Elkanah,,
+peninnah,Peninnah,Peninna,,woman,1 Sam 1:2,1 Sam 1:4,other wife of Elkanah,,peninnah
 eli,Eli,Eli,,man,1 Sam 1:3,1 Sam 2:11; 1 Ki 2:27,high priest and judge at Shiloh,,eli
 hophni,Hophni,Ofni,,man,1 Sam 1:3,1 Sam 2:34; 1 Sam 4:17,"son of Eli, priest",,hophni
 phinehas-son-of-eli,Phinehas,Fineas,,man,1 Sam 1:3,1 Sam 4:11,"priest, son of Eli",,phinehas-son-of-eli
 samuel,Samuel,Samuele,,man,1 Sam 1:20,1 Chr 6:28; Ps 99:6; Acts 3:24,"prophet and judge, son of Elkanah",,samuel
-ichabod,Ichabod,Icabod,,man,1 Sam 4:21,1 Sam 14:3,"son of Phinehas, born as Ark fell",,
-joshua-of-beth-shemesh,Joshua,Giosuè,,man,1 Sam 6:14,1 Sam 6:18,owner of the field where the Ark halted,yes,
-abinadab-of-kiriath-jearim,Abinadab,Abinadab,,man,1 Sam 7:1,2 Sam 6:3; 1 Chr 13:7,man in whose house the Ark stayed,,
-eleazar-son-of-abinadab,Eleazar,Eleazaro,,man,1 Sam 7:1,,"son of Abinadab, sanctified to guard the Ark",,
-abijah-son-of-samuel,Abijah,Abia,,man,1 Sam 8:2,1 Chr 6:28,"second son of Samuel, judge",,
-joel-son-of-samuel,Joel,Gioele,,man,1 Sam 8:2,1 Chr 6:28; 1 Chr 6:33,"firstborn son of Samuel, judge",,
+ichabod,Ichabod,Icabod,,man,1 Sam 4:21,1 Sam 14:3,"son of Phinehas, born as Ark fell",,ichabod
+joshua-of-beth-shemesh,Joshua,Giosuè,,man,1 Sam 6:14,1 Sam 6:18,owner of the field where the Ark halted,yes,joshua-of-beth-shemesh
+abinadab-of-kiriath-jearim,Abinadab,Abinadab,,man,1 Sam 7:1,2 Sam 6:3; 1 Chr 13:7,man in whose house the Ark stayed,,abinadab-of-kiriath-jearim
+eleazar-son-of-abinadab,Eleazar,Eleazaro,,man,1 Sam 7:1,,"son of Abinadab, sanctified to guard the Ark",,eleazar-son-of-abinadab
+abijah-son-of-samuel,Abijah,Abia,,man,1 Sam 8:2,1 Chr 6:28,"second son of Samuel, judge",,abijah-son-of-samuel
+joel-son-of-samuel,Joel,Gioele,,man,1 Sam 8:2,1 Chr 6:28; 1 Chr 6:33,"firstborn son of Samuel, judge",,joel-son-of-samuel
 abiel,Abiel,Abiel,,man,1 Sam 9:1,1 Sam 14:51,father of Kish,,
 aphiah,Aphiah,Afia,,man,1 Sam 9:1,,ancestor of Saul,,
 becorath,Becorath,Becorat,,man,1 Sam 9:1,,ancestor of Saul,,
@@ -572,169 +572,169 @@ saul,Saul,Saul,,man,1 Sam 9:2,1 Sam 31:2; 1 Chr 5:10; Isa 10:29,first king of Is
 nahash-king-of-ammon,Nahash,Naas,,man,1 Sam 11:1,1 Sam 12:12; 2 Sam 10:2; 1 Chr 19:1,"king of Ammon, Ammonite king, father of Hanun",,
 bedan-judge-israel,Bedan,Bedan,,man,1 Sam 12:11,,judge of Israel,yes,
 jonathan-son-of-saul,Jonathan,Gionatan,,man,1 Sam 13:2,1 Sam 14:1; 2 Sam 1:26; 1 Chr 8:33,"son of Saul, friend of David",,jonathan-son-of-saul
-ahijah-priest,Ahijah,Ahia,,man,1 Sam 14:3,1 Sam 14:18,"priest, son of Ahitub, with Saul",,
+ahijah-priest,Ahijah,Ahia,,man,1 Sam 14:3,1 Sam 14:18,"priest, son of Ahitub, with Saul",,ahijah-priest
 ahitub-father-of-ahimelech,Ahitub,Ahitub,,man,1 Sam 14:3,1 Sam 22:9,"father of Ahimelech, priest, father of Ahijah and Ahimelech",yes,
-ishvi-son-of-saul,Ishvi,Isvi,,man,1 Sam 14:49,,"son of Saul, perhaps Ish-bosheth",yes,
-malchi-shua,Malchi-shua,Malchi-Sua,,man,1 Sam 14:49,1 Sam 31:2; 1 Chr 8:33; 1 Chr 9:39,son of Saul,,
-merab,Merab,Merab,,woman,1 Sam 14:49,1 Sam 18:17; 1 Sam 18:19,elder daughter of Saul,,
+ishvi-son-of-saul,Ishvi,Isvi,,man,1 Sam 14:49,,"son of Saul, perhaps Ish-bosheth",yes,ishvi-son-of-saul
+malchi-shua,Malchi-shua,Malchi-Sua,,man,1 Sam 14:49,1 Sam 31:2; 1 Chr 8:33; 1 Chr 9:39,son of Saul,,malchi-shua
+merab,Merab,Merab,,woman,1 Sam 14:49,1 Sam 18:17; 1 Sam 18:19,elder daughter of Saul,,merab
 michal,Michal,Mical,,woman,1 Sam 14:49,1 Sam 18:20; 2 Sam 21:8; 1 Chr 15:29,"younger daughter of Saul, wife of David",,michal
 abner,Abner,Abner,,man,1 Sam 14:50,1 Sam 17:55; 1 Ki 2:32; 1 Chr 26:28,"son of Ner, chief of Saul's army",,abner
 ahimaaz-father-of-ahinoam,Ahimaaz,Ahimaaz,,man,1 Sam 14:50,,"father of Ahinoam, father of Saul's wife Ahinoam",,
-ahinoam-wife-of-saul,Ahinoam,Ahinoam,,woman,1 Sam 14:50,,"wife of Saul, daughter of Ahimaaz",,
+ahinoam-wife-of-saul,Ahinoam,Ahinoam,,woman,1 Sam 14:50,,"wife of Saul, daughter of Ahimaaz",,ahinoam-wife-of-saul
 ner,Ner,Ner,,man,1 Sam 14:50,1 Sam 26:5; 1 Ki 2:32; 1 Chr 8:33,"father of Kish, of Benjamin",yes,ner
-agag-amalekite-king-spared,Agag,Agag,,man,1 Sam 15:8,1 Sam 15:33,"Amalekite king spared by Saul, killed by Samuel",yes,
-eliab-brother-of-david,Eliab,Eliab,,man,1 Sam 16:6,1 Sam 17:13; 1 Sam 17:28; 1 Chr 2:13,"eldest brother of David, also called Elihu",yes,
-abinadab-son-of-jesse,Abinadab,Abinadab,,man,1 Sam 16:8,1 Sam 17:13; 1 Chr 2:13,second son of Jesse,,
-shammah-brother-of-david,Shammah,Samma,,man,1 Sam 16:9,1 Sam 17:13; 2 Sam 13:3; 1 Chr 2:13,"son of Jesse, David's brother, also called Shimeah, Shimea",yes,
-goliath,Goliath,Golia,,man,1 Sam 17:4,1 Sam 21:9; 2 Sam 21:19; 1 Chr 20:5,Philistine champion from Gath,,
-adriel,Adriel,Adriel,,man,1 Sam 18:19,2 Sam 21:8,"Meholathite, husband of Merab",,
-ahimelech-priest-of-nob,Ahimelech,Ahimelec,,man,1 Sam 21:1,1 Sam 22:9; 1 Sam 22:20,"priest at Nob, son of Ahitub",,
-doeg,Doeg,Doeg,,man,1 Sam 21:7,1 Sam 22:9; 1 Sam 22:22,"Edomite, Saul's chief herdsman",,
-achish-son-of-maoch,Achish,Achis,,man,1 Sam 21:10,1 Sam 27:2,"Philistine king of Gath, son of Maoch",,
-abiathar,Abiathar,Abiatar,,man,1 Sam 22:20,1 Sam 23:6; 1 Chr 15:11; Mark 2:26,"priest, son of Ahimelech, David's priest",,
+agag-amalekite-king-spared,Agag,Agag,,man,1 Sam 15:8,1 Sam 15:33,"Amalekite king spared by Saul, killed by Samuel",yes,agag-amalekite-king-spared
+eliab-brother-of-david,Eliab,Eliab,,man,1 Sam 16:6,1 Sam 17:13; 1 Sam 17:28; 1 Chr 2:13,"eldest brother of David, also called Elihu",yes,eliab-brother-of-david
+abinadab-son-of-jesse,Abinadab,Abinadab,,man,1 Sam 16:8,1 Sam 17:13; 1 Chr 2:13,second son of Jesse,,abinadab-son-of-jesse
+shammah-brother-of-david,Shammah,Samma,,man,1 Sam 16:9,1 Sam 17:13; 2 Sam 13:3; 1 Chr 2:13,"son of Jesse, David's brother, also called Shimeah, Shimea",yes,shammah-brother-of-david
+goliath,Goliath,Golia,,man,1 Sam 17:4,1 Sam 21:9; 2 Sam 21:19; 1 Chr 20:5,Philistine champion from Gath,,goliath
+adriel,Adriel,Adriel,,man,1 Sam 18:19,2 Sam 21:8,"Meholathite, husband of Merab",,adriel
+ahimelech-priest-of-nob,Ahimelech,Ahimelec,,man,1 Sam 21:1,1 Sam 22:9; 1 Sam 22:20,"priest at Nob, son of Ahitub",,ahimelech-priest-of-nob
+doeg,Doeg,Doeg,,man,1 Sam 21:7,1 Sam 22:9; 1 Sam 22:22,"Edomite, Saul's chief herdsman",,doeg
+achish-son-of-maoch,Achish,Achis,,man,1 Sam 21:10,1 Sam 27:2,"Philistine king of Gath, son of Maoch",,achish-son-of-maoch
+abiathar,Abiathar,Abiatar,,man,1 Sam 22:20,1 Sam 23:6; 1 Chr 15:11; Mark 2:26,"priest, son of Ahimelech, David's priest",,abiathar
 abigail-wife-of-nabal,Abigail,Abigail,,woman,1 Sam 25:3,1 Sam 27:3; 2 Sam 3:3; 1 Chr 3:1,"wife of Nabal, later of David",,abigail-wife-of-nabal
-nabal,Nabal,Nabal,,man,1 Sam 25:3,1 Sam 27:3; 2 Sam 3:3,"rich Carmelite, husband of Abigail",,
-ahinoam-wife-of-david,Ahinoam,Ahinoam,,woman,1 Sam 25:43,1 Sam 27:3; 2 Sam 3:2; 1 Chr 3:1,"Jezreelite, wife of David",,
+nabal,Nabal,Nabal,,man,1 Sam 25:3,1 Sam 27:3; 2 Sam 3:3,"rich Carmelite, husband of Abigail",,nabal
+ahinoam-wife-of-david,Ahinoam,Ahinoam,,woman,1 Sam 25:43,1 Sam 27:3; 2 Sam 3:2; 1 Chr 3:1,"Jezreelite, wife of David",,ahinoam-wife-of-david
 laish,Laish,Lais,,man,1 Sam 25:44,2 Sam 3:15,father of Palti,yes,
-palti-son-of-laish,Palti,Palti,,man,1 Sam 25:44,2 Sam 3:15,"son of Laish, husband of Michal (Paltiel)",,
-abishai,Abishai,Abisai,,man,1 Sam 26:6,2 Sam 2:18; 2 Sam 23:18; 1 Chr 2:16,"son of Zeruiah, David's nephew",,
-ahimelech-the-hittite,Ahimelech,Ahimelec,,man,1 Sam 26:6,,Hittite who went with David,yes,
+palti-son-of-laish,Palti,Palti,,man,1 Sam 25:44,2 Sam 3:15,"son of Laish, husband of Michal (Paltiel)",,palti-son-of-laish
+abishai,Abishai,Abisai,,man,1 Sam 26:6,2 Sam 2:18; 2 Sam 23:18; 1 Chr 2:16,"son of Zeruiah, David's nephew",,abishai
+ahimelech-the-hittite,Ahimelech,Ahimelec,,man,1 Sam 26:6,,Hittite who went with David,yes,ahimelech-the-hittite
 joab-son-of-zeruiah,Joab,Gioab,,man,1 Sam 26:6,2 Sam 2:13; 1 Ki 11:21; 1 Chr 2:16,"son of Zeruiah, chief of David's army",,joab-son-of-zeruiah
 zeruiah,Zeruiah,Zeruia,,woman,1 Sam 26:6,2 Sam 2:13; 1 Ki 2:22; 1 Chr 2:16,"sister of David, mother of Joab",,zeruiah
 maoch,Maoch,Maoc,,man,1 Sam 27:2,,father of Achish,,
-ish-bosheth,Ish-bosheth,Is-Boset,,man,2 Sam 2:8,2 Sam 3:7; 2 Sam 4:12; 1 Chr 8:33,"son of Saul, made king by Abner, also called Eshbaal",,
-asahel-son-of-zeruiah,Asahel,Asael,,man,2 Sam 2:18,2 Sam 3:27; 2 Sam 23:24; 1 Chr 2:16,"son of Zeruiah, brother of Joab",,
-amnon-son-of-david,Amnon,Amnon,,man,2 Sam 3:2,2 Sam 13:1; 1 Chr 3:1,firstborn son of David,,
+ish-bosheth,Ish-bosheth,Is-Boset,,man,2 Sam 2:8,2 Sam 3:7; 2 Sam 4:12; 1 Chr 8:33,"son of Saul, made king by Abner, also called Eshbaal",,ish-bosheth
+asahel-son-of-zeruiah,Asahel,Asael,,man,2 Sam 2:18,2 Sam 3:27; 2 Sam 23:24; 1 Chr 2:16,"son of Zeruiah, brother of Joab",,asahel-son-of-zeruiah
+amnon-son-of-david,Amnon,Amnon,,man,2 Sam 3:2,2 Sam 13:1; 1 Chr 3:1,firstborn son of David,,amnon-son-of-david
 absalom,Absalom,Absalom,,man,2 Sam 3:3,2 Sam 13:1; 1 Ki 2:28; 1 Chr 3:2,"son of David, rebelled against him",yes,absalom
-chileab,Chileab,Chileab,,man,2 Sam 3:3,,son of David and Abigail,,
+chileab,Chileab,Chileab,,man,2 Sam 3:3,,son of David and Abigail,,chileab
 maacah-wife-of-david,Maacah,Maaca,,woman,2 Sam 3:3,1 Chr 3:2,"wife of David, daughter of Talmai, mother of Absalom",,maacah-wife-of-david
-talmai-king-of-geshur,Talmai,Talmai,,man,2 Sam 3:3,2 Sam 13:37; 1 Chr 3:2,"king of Geshur, father of Maacah",,
-abital,Abital,Abital,,woman,2 Sam 3:4,1 Chr 3:3,wife of David,,
-adonijah-son-of-david,Adonijah,Adonia,,man,2 Sam 3:4,1 Ki 1:5; 1 Ki 2:25; 1 Chr 3:2,son of David and Haggith,,
-haggith,Haggith,Agghit,,woman,2 Sam 3:4,1 Ki 1:5; 1 Ki 2:13; 1 Chr 3:2,"wife of David, mother of Adonijah",,
-shephatiah-son-of-david,Shephatiah,Sefatia,,man,2 Sam 3:4,1 Chr 3:3,son of David and Abital,,
-eglah,Eglah,Egla,,woman,2 Sam 3:5,1 Chr 3:3,wife of David,,
-ithream,Ithream,Itream,,man,2 Sam 3:5,1 Chr 3:3,son of David and Eglah,,
+talmai-king-of-geshur,Talmai,Talmai,,man,2 Sam 3:3,2 Sam 13:37; 1 Chr 3:2,"king of Geshur, father of Maacah",,talmai-king-of-geshur
+abital,Abital,Abital,,woman,2 Sam 3:4,1 Chr 3:3,wife of David,,abital
+adonijah-son-of-david,Adonijah,Adonia,,man,2 Sam 3:4,1 Ki 1:5; 1 Ki 2:25; 1 Chr 3:2,son of David and Haggith,,adonijah-son-of-david
+haggith,Haggith,Agghit,,woman,2 Sam 3:4,1 Ki 1:5; 1 Ki 2:13; 1 Chr 3:2,"wife of David, mother of Adonijah",,haggith
+shephatiah-son-of-david,Shephatiah,Sefatia,,man,2 Sam 3:4,1 Chr 3:3,son of David and Abital,,shephatiah-son-of-david
+eglah,Eglah,Egla,,woman,2 Sam 3:5,1 Chr 3:3,wife of David,,eglah
+ithream,Ithream,Itream,,man,2 Sam 3:5,1 Chr 3:3,son of David and Eglah,,ithream
 aiah-father-of-rizpah,Aiah,Aia,,man,2 Sam 3:7,2 Sam 21:8,father of Rizpah,,
-rizpah,Rizpah,Rizpa,,woman,2 Sam 3:7,2 Sam 21:8; 2 Sam 21:11,"concubine of Saul, daughter of Aiah",,
-baanah-son-of-rimmon,Baanah,Baana,,man,2 Sam 4:2,2 Sam 4:6; 2 Sam 4:9,"son of Rimmon, Beerothite who killed Ish-bosheth",,
-rechab-son-of-rimmon,Rechab,Recab,,man,2 Sam 4:2,2 Sam 4:6; 2 Sam 4:9,"son of Rimmon, Beerothite who killed Ish-bosheth",,
+rizpah,Rizpah,Rizpa,,woman,2 Sam 3:7,2 Sam 21:8; 2 Sam 21:11,"concubine of Saul, daughter of Aiah",,rizpah
+baanah-son-of-rimmon,Baanah,Baana,,man,2 Sam 4:2,2 Sam 4:6; 2 Sam 4:9,"son of Rimmon, Beerothite who killed Ish-bosheth",,baanah-son-of-rimmon
+rechab-son-of-rimmon,Rechab,Recab,,man,2 Sam 4:2,2 Sam 4:6; 2 Sam 4:9,"son of Rimmon, Beerothite who killed Ish-bosheth",,rechab-son-of-rimmon
 rimmon,Rimmon,Rimmon,,man,2 Sam 4:2,2 Sam 4:5; 2 Sam 4:9,father of Baanah and Rechab,yes,
-mephibosheth-son-of-jonathan,Mephibosheth,Mefiboset,,man,2 Sam 4:4,2 Sam 9:6; 2 Sam 19:24; 1 Chr 8:34,"lame son of Jonathan, also called Merib-baal",,
+mephibosheth-son-of-jonathan,Mephibosheth,Mefiboset,,man,2 Sam 4:4,2 Sam 9:6; 2 Sam 19:24; 1 Chr 8:34,"lame son of Jonathan, also called Merib-baal",,mephibosheth-son-of-jonathan
 hiram-king-of-tyre,Hiram,Hiram,,man,2 Sam 5:11,1 Ki 5:1; 1 Ki 9:11; 1 Chr 14:1,"king of Tyre, friend of David and Solomon",,hiram-king-of-tyre
-nathan-son-of-david,Nathan,Natan,,man,2 Sam 5:14,1 Chr 3:5; Zech 12:12; Luke 3:31,son of David born in Jerusalem,yes,
-shammua-son-of-david,Shammua,Sammua,,man,2 Sam 5:14,1 Chr 3:5; 1 Chr 14:4,"son of David born in Jerusalem, also called Shimea",yes,
-shobab-son-of-david,Shobab,Sobab,,man,2 Sam 5:14,1 Chr 3:5; 1 Chr 14:4,son of David born in Jerusalem,,
+nathan-son-of-david,Nathan,Natan,,man,2 Sam 5:14,1 Chr 3:5; Zech 12:12; Luke 3:31,son of David born in Jerusalem,yes,nathan-son-of-david
+shammua-son-of-david,Shammua,Sammua,,man,2 Sam 5:14,1 Chr 3:5; 1 Chr 14:4,"son of David born in Jerusalem, also called Shimea",yes,shammua-son-of-david
+shobab-son-of-david,Shobab,Sobab,,man,2 Sam 5:14,1 Chr 3:5; 1 Chr 14:4,son of David born in Jerusalem,,shobab-son-of-david
 solomon,Solomon,Salomone,,man,2 Sam 5:14,1 Chr 3:5; Prov 1:1; Matt 1:6,"son of David, king, also Jedidiah",,solomon
-elishua,Elishua,Elisua,,man,2 Sam 5:15,1 Chr 3:6; 1 Chr 14:5,son of David born in Jerusalem,yes,
-ibhar,Ibhar,Ibar,,man,2 Sam 5:15,1 Chr 3:6; 1 Chr 14:5,son of David born in Jerusalem,,
-japhia-son-of-david,Japhia,Iafia,,man,2 Sam 5:15,1 Chr 3:7; 1 Chr 14:6,son of David born in Jerusalem,,
-nepheg-son-of-david,Nepheg,Nefeg,,man,2 Sam 5:15,1 Chr 3:7; 1 Chr 14:6,son of David born in Jerusalem,,
-eliada-son-of-david,Eliada,Eliada,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,,
-eliphelet-son-of-david,Eliphelet,Elifelet,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,yes,
-elishama-son-of-david,Elishama,Elisama,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,,
-ahio-son-of-abinadab,Ahio,Ahio,,man,2 Sam 6:3,2 Sam 6:4; 1 Chr 13:7,"son of Abinadab, drove the Ark's wagon",,
-uzzah-son-of-abinadab,Uzzah,Uzza,,man,2 Sam 6:3,2 Sam 6:8; 1 Chr 13:7; 1 Chr 13:9,"son of Abinadab, struck down at the Ark",,
-obed-edom,Obed-edom,Obed-Edom,,man,2 Sam 6:10,2 Sam 6:12; 1 Chr 13:13; 1 Chr 15:18,Gittite who housed the Ark,yes,
+elishua,Elishua,Elisua,,man,2 Sam 5:15,1 Chr 3:6; 1 Chr 14:5,son of David born in Jerusalem,yes,elishua
+ibhar,Ibhar,Ibar,,man,2 Sam 5:15,1 Chr 3:6; 1 Chr 14:5,son of David born in Jerusalem,,ibhar
+japhia-son-of-david,Japhia,Iafia,,man,2 Sam 5:15,1 Chr 3:7; 1 Chr 14:6,son of David born in Jerusalem,,japhia-son-of-david
+nepheg-son-of-david,Nepheg,Nefeg,,man,2 Sam 5:15,1 Chr 3:7; 1 Chr 14:6,son of David born in Jerusalem,,nepheg-son-of-david
+eliada-son-of-david,Eliada,Eliada,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,,eliada-son-of-david
+eliphelet-son-of-david,Eliphelet,Elifelet,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,yes,eliphelet-son-of-david
+elishama-son-of-david,Elishama,Elisama,,man,2 Sam 5:16,1 Chr 3:8; 1 Chr 14:7,son of David born in Jerusalem,,elishama-son-of-david
+ahio-son-of-abinadab,Ahio,Ahio,,man,2 Sam 6:3,2 Sam 6:4; 1 Chr 13:7,"son of Abinadab, drove the Ark's wagon",,ahio-son-of-abinadab
+uzzah-son-of-abinadab,Uzzah,Uzza,,man,2 Sam 6:3,2 Sam 6:8; 1 Chr 13:7; 1 Chr 13:9,"son of Abinadab, struck down at the Ark",,uzzah-son-of-abinadab
+obed-edom,Obed-edom,Obed-Edom,,man,2 Sam 6:10,2 Sam 6:12; 1 Chr 13:13; 1 Chr 15:18,Gittite who housed the Ark,yes,obed-edom
 nathan,Nathan,Natan,,man,2 Sam 7:2,2 Sam 12:1; 1 Ki 1:8; 1 Chr 17:1,prophet in David's time,yes,nathan
-hadadezer,Hadadezer,Adadezer,,man,2 Sam 8:3,2 Sam 10:16; 1 Ki 11:23; 1 Chr 18:3,king of Zobah,,
+hadadezer,Hadadezer,Adadezer,,man,2 Sam 8:3,2 Sam 10:16; 1 Ki 11:23; 1 Chr 18:3,king of Zobah,,hadadezer
 toi,Toi,Toi,,man,2 Sam 8:9,2 Sam 8:10,king of Hamath,,
-joram-son-of-toi,Joram,Ioram,,man,2 Sam 8:10,1 Chr 18:10,"son of Toi, sent to David, also called Hadoram",yes,
+joram-son-of-toi,Joram,Ioram,,man,2 Sam 8:10,1 Chr 18:10,"son of Toi, sent to David, also called Hadoram",yes,joram-son-of-toi
 ahilud,Ahilud,Ailud,,man,2 Sam 8:16,2 Sam 20:24; 1 Ki 4:12; 1 Chr 18:15,father of Jehoshaphat the recorder,,
-jehoshaphat-son-of-ahilud,Jehoshaphat,Giosafat,,man,2 Sam 8:16,2 Sam 20:24; 1 Ki 4:3; 1 Chr 18:15,"son of Ahilud, recorder under David and Solomon",,
-ahimelech-son-of-abiathar,Ahimelech,Ahimelec,,man,2 Sam 8:17,1 Chr 18:16; 1 Chr 24:3; 1 Chr 24:6,"priest under David, son of Abiathar",yes,
+jehoshaphat-son-of-ahilud,Jehoshaphat,Giosafat,,man,2 Sam 8:16,2 Sam 20:24; 1 Ki 4:3; 1 Chr 18:15,"son of Ahilud, recorder under David and Solomon",,jehoshaphat-son-of-ahilud
+ahimelech-son-of-abiathar,Ahimelech,Ahimelec,,man,2 Sam 8:17,1 Chr 18:16; 1 Chr 24:3; 1 Chr 24:6,"priest under David, son of Abiathar",yes,ahimelech-son-of-abiathar
 ahitub-father-of-zadok,Ahitub,Ahitub,,man,2 Sam 8:17,1 Chr 6:7; 1 Chr 18:16,"father of Zadok, father of the priest Zadok",yes,
-seraiah-secretary,Seraiah,Seraia,,man,2 Sam 8:17,2 Sam 20:25; 1 Chr 18:16,"David's secretary, also called Sheva and Shavsha",yes,
-zadok-son-ahitub-priest,Zadok,Zadoc,,man,2 Sam 8:17,2 Sam 15:24; 1 Chr 6:8; Ezek 40:46,"son of Ahitub, priest under David and Solomon",,
-benaiah-son-of-jehoiada,Benaiah,Benaia,,man,2 Sam 8:18,2 Sam 23:20; 1 Ki 2:35; 1 Chr 11:22,"son of Jehoiada, over the Cherethites, later army chief",,
+seraiah-secretary,Seraiah,Seraia,,man,2 Sam 8:17,2 Sam 20:25; 1 Chr 18:16,"David's secretary, also called Sheva and Shavsha",yes,seraiah-secretary
+zadok-son-ahitub-priest,Zadok,Zadoc,,man,2 Sam 8:17,2 Sam 15:24; 1 Chr 6:8; Ezek 40:46,"son of Ahitub, priest under David and Solomon",,zadok-son-ahitub-priest
+benaiah-son-of-jehoiada,Benaiah,Benaia,,man,2 Sam 8:18,2 Sam 23:20; 1 Ki 2:35; 1 Chr 11:22,"son of Jehoiada, over the Cherethites, later army chief",,benaiah-son-of-jehoiada
 jehoiada-father-of-benaiah,Jehoiada,Ieoiada,,man,2 Sam 8:18,1 Ki 1:8; 1 Ki 4:4; 1 Chr 11:22,"father of Benaiah, leader of the Aaronites",yes,
-ziba,Ziba,Ziba,,man,2 Sam 9:2,2 Sam 16:1; 2 Sam 19:29,servant of Saul's house,,
+ziba,Ziba,Ziba,,man,2 Sam 9:2,2 Sam 16:1; 2 Sam 19:29,servant of Saul's house,,ziba
 ammiel-father-of-machir,Ammiel,Ammiel,,man,2 Sam 9:4,,father of Machir of Lo-debar,,
-machir-son-of-ammiel,Machir,Machir,,man,2 Sam 9:4,2 Sam 9:5; 2 Sam 17:27,"son of Ammiel, man of Lo-debar who sheltered Mephibosheth",,
-mica-son-of-merib-baal,Mica,Mica,,man,2 Sam 9:12,1 Chr 8:34; 1 Chr 9:40,"son of Merib-baal, descendant of Saul, also called Micah",,
+machir-son-of-ammiel,Machir,Machir,,man,2 Sam 9:4,2 Sam 9:5; 2 Sam 17:27,"son of Ammiel, man of Lo-debar who sheltered Mephibosheth",,machir-son-of-ammiel
+mica-son-of-merib-baal,Mica,Mica,,man,2 Sam 9:12,1 Chr 8:34; 1 Chr 9:40,"son of Merib-baal, descendant of Saul, also called Micah",,mica-son-of-merib-baal
 hanun,Hanun,Anun,,man,2 Sam 10:1,2 Sam 10:4; 1 Chr 19:2; 1 Chr 19:3,"king of Ammon, son of Nahash",,
-shobach,Shobach,Sobac,,man,2 Sam 10:16,2 Sam 10:18,army chief of Hadadezer,,
+shobach,Shobach,Sobac,,man,2 Sam 10:16,2 Sam 10:18,army chief of Hadadezer,,shobach
 bath-sheba,Bath-sheba,Betsabea,,woman,2 Sam 11:3,2 Sam 12:24; 1 Ki 2:19; 1 Chr 3:5,"wife of Uriah, then David; Solomon's mother",,bath-sheba
 eliam-father-of-bath-sheba,Eliam,Eliam,,man,2 Sam 11:3,1 Chr 3:5,"father of Bath-sheba, also called Ammiel",yes,
 uriah-husband-of-bath-sheba,Uriah,Uria,,man,2 Sam 11:3,2 Sam 12:9; 1 Chr 11:41; Matt 1:6,"Hittite, husband of Bath-sheba",,uriah-husband-of-bath-sheba
-tamar-sister-of-absalom,Tamar,Tamar,,woman,2 Sam 13:1,2 Sam 13:19; 1 Chr 3:9,"sister of Absalom, daughter of David, violated by Amnon",,
-jehonadab-nephew-of-david,Jehonadab,Gionadab,,man,2 Sam 13:3,2 Sam 13:5; 2 Sam 13:32,"nephew of David, son of Shimeah, advised Amnon",,
+tamar-sister-of-absalom,Tamar,Tamar,,woman,2 Sam 13:1,2 Sam 13:19; 1 Chr 3:9,"sister of Absalom, daughter of David, violated by Amnon",,tamar-sister-of-absalom
+jehonadab-nephew-of-david,Jehonadab,Gionadab,,man,2 Sam 13:3,2 Sam 13:5; 2 Sam 13:32,"nephew of David, son of Shimeah, advised Amnon",,jehonadab-nephew-of-david
 ammihud-father-of-talmai,Ammihud,Ammiud,,man,2 Sam 13:37,,father of Talmai king of Geshur,,
-tamar-daughter-of-absalom,Tamar,Tamar,,woman,2 Sam 14:27,,daughter of Absalom,,
+tamar-daughter-of-absalom,Tamar,Tamar,,woman,2 Sam 14:27,,daughter of Absalom,,tamar-daughter-of-absalom
 ahithophel,Ahithophel,Ahitofel,,man,2 Sam 15:12,2 Sam 16:15; 2 Sam 23:34; 1 Chr 27:33,"counselor of David, joined Absalom",,ahithophel
-ittai-the-gittite,Ittai,Ittai,,man,2 Sam 15:19,2 Sam 15:21,Gittite who stayed loyal to David,,
-ahimaaz-son-of-zadok,Ahimaaz,Ahimaaz,,man,2 Sam 15:27,2 Sam 18:23; 1 Ki 4:15; 1 Chr 6:8,"son of Zadok, runner for David",,
-jonathan-son-of-abiathar,Jonathan,Gionatan,,man,2 Sam 15:27,2 Sam 15:36; 2 Sam 17:17,"son of Abiathar, runner for David",,
+ittai-the-gittite,Ittai,Ittai,,man,2 Sam 15:19,2 Sam 15:21,Gittite who stayed loyal to David,,ittai-the-gittite
+ahimaaz-son-of-zadok,Ahimaaz,Ahimaaz,,man,2 Sam 15:27,2 Sam 18:23; 1 Ki 4:15; 1 Chr 6:8,"son of Zadok, runner for David",,ahimaaz-son-of-zadok
+jonathan-son-of-abiathar,Jonathan,Gionatan,,man,2 Sam 15:27,2 Sam 15:36; 2 Sam 17:17,"son of Abiathar, runner for David",,jonathan-son-of-abiathar
 hushai,Hushai,Husai,,man,2 Sam 15:32,2 Sam 16:16; 1 Ki 4:16; 1 Chr 27:33,"Archite, David's friend and counselor",,hushai
-shimei-son-of-gera,Shimei,Simei,,man,2 Sam 16:5,2 Sam 19:16; 1 Ki 2:8,"son of Gera, Benjaminite who cursed David",,
+shimei-son-of-gera,Shimei,Simei,,man,2 Sam 16:5,2 Sam 19:16; 1 Ki 2:8,"son of Gera, Benjaminite who cursed David",,shimei-son-of-gera
 abigail-sister-of-zeruiah,Abigail,Abigail,,woman,2 Sam 17:25,1 Chr 2:16; 1 Chr 2:17,"sister of Zeruiah, mother of Amasa, daughter of Nahash",,
-amasa-son-of-abigail,Amasa,Amasa,,man,2 Sam 17:25,2 Sam 19:13; 1 Ki 2:32; 1 Chr 2:17,"Absalom's army chief, nephew of David",,
+amasa-son-of-abigail,Amasa,Amasa,,man,2 Sam 17:25,2 Sam 19:13; 1 Ki 2:32; 1 Chr 2:17,"Absalom's army chief, nephew of David",,amasa-son-of-abigail
 ithra,Ithra,Itra,,man,2 Sam 17:25,1 Chr 2:17,"father of Amasa, called Jether (1 Ki 2:5)",yes,
 nahash-father-of-abigail,Nahash,Naas,,man,2 Sam 17:25,,father of Abigail and Zeruiah,yes,
-barzillai,Barzillai,Barzillai,,man,2 Sam 17:27,2 Sam 19:32; 1 Ki 2:7; Ezra 2:61,Gileadite who supplied David,yes,
-shobi,Shobi,Sobi,,man,2 Sam 17:27,,son of Nahash of Rabbah,,
-chimham,Chimham,Chimam,,man,2 Sam 19:37,2 Sam 19:38; Jer 41:17,"servant of David, perhaps son of Barzillai",yes,
+barzillai,Barzillai,Barzillai,,man,2 Sam 17:27,2 Sam 19:32; 1 Ki 2:7; Ezra 2:61,Gileadite who supplied David,yes,barzillai
+shobi,Shobi,Sobi,,man,2 Sam 17:27,,son of Nahash of Rabbah,,shobi
+chimham,Chimham,Chimam,,man,2 Sam 19:37,2 Sam 19:38; Jer 41:17,"servant of David, perhaps son of Barzillai",yes,chimham
 bichri,Bichri,Bicri,,man,2 Sam 20:1,,"Benjaminite, father of Sheba",,
-sheba-son-of-bichri,Sheba,Seba,,man,2 Sam 20:1,2 Sam 20:2,"son of Bichri, Benjaminite who rebelled against David",,
-adoniram,Adoniram,Adoniram,,man,2 Sam 20:24,1 Ki 4:6; 1 Ki 12:18; 2 Chr 10:18,"over forced labor, also called Adoram and Hadoram",yes,
-ira-the-jairite,Ira,Ira,,man,2 Sam 20:26,,chief minister of David,,
-armoni,Armoni,Armoni,,man,2 Sam 21:8,,son of Saul and Rizpah,,
-mephibosheth-son-of-rizpah,Mephibosheth,Mefiboset,,man,2 Sam 21:8,,"son of Rizpah, son of Saul and Rizpah",,
-ishbi-benob,Ishbi-benob,Isbi-Benob,,man,2 Sam 21:16,,"Philistine giant, killed by Abishai",,
-saph,Saph,Saf,,man,2 Sam 21:18,,Philistine giant killed at Gob,,
-sibbecai,Sibbecai,Sibbecai,,man,2 Sam 21:18,2 Sam 23:27; 1 Chr 11:29; 1 Chr 20:4,"Hushathite, killed the giant Saph, also called Mebunnai",yes,
-elhanan-son-of-jaare-oregim,Elhanan,Elanan,,man,2 Sam 21:19,1 Chr 20:5,"son of Jaare-oregim, Bethlehemite who killed Goliath's brother",yes,
+sheba-son-of-bichri,Sheba,Seba,,man,2 Sam 20:1,2 Sam 20:2,"son of Bichri, Benjaminite who rebelled against David",,sheba-son-of-bichri
+adoniram,Adoniram,Adoniram,,man,2 Sam 20:24,1 Ki 4:6; 1 Ki 12:18; 2 Chr 10:18,"over forced labor, also called Adoram and Hadoram",yes,adoniram
+ira-the-jairite,Ira,Ira,,man,2 Sam 20:26,,chief minister of David,,ira-the-jairite
+armoni,Armoni,Armoni,,man,2 Sam 21:8,,son of Saul and Rizpah,,armoni
+mephibosheth-son-of-rizpah,Mephibosheth,Mefiboset,,man,2 Sam 21:8,,"son of Rizpah, son of Saul and Rizpah",,mephibosheth-son-of-rizpah
+ishbi-benob,Ishbi-benob,Isbi-Benob,,man,2 Sam 21:16,,"Philistine giant, killed by Abishai",,ishbi-benob
+saph,Saph,Saf,,man,2 Sam 21:18,,Philistine giant killed at Gob,,saph
+sibbecai,Sibbecai,Sibbecai,,man,2 Sam 21:18,2 Sam 23:27; 1 Chr 11:29; 1 Chr 20:4,"Hushathite, killed the giant Saph, also called Mebunnai",yes,sibbecai
+elhanan-son-of-jaare-oregim,Elhanan,Elanan,,man,2 Sam 21:19,1 Chr 20:5,"son of Jaare-oregim, Bethlehemite who killed Goliath's brother",yes,elhanan-son-of-jaare-oregim
 jaare-oregim,Jaare-oregim,Iaare-Oreghim,,man,2 Sam 21:19,,father of Elhanan,,
-jonathan-nephew-of-david,Jonathan,Gionatan,,man,2 Sam 21:21,1 Chr 20:7,"nephew of David, son of Shimei, killed a Philistine giant",yes,
-josheb-basshebeth,Josheb-basshebeth,Ioseb-Bassebet,,man,2 Sam 23:8,1 Chr 11:11; 1 Chr 27:2,"Tahchemonite, chief of David's three, also called Jashobeam",yes,
+jonathan-nephew-of-david,Jonathan,Gionatan,,man,2 Sam 21:21,1 Chr 20:7,"nephew of David, son of Shimei, killed a Philistine giant",yes,jonathan-nephew-of-david
+josheb-basshebeth,Josheb-basshebeth,Ioseb-Bassebet,,man,2 Sam 23:8,1 Chr 11:11; 1 Chr 27:2,"Tahchemonite, chief of David's three, also called Jashobeam",yes,josheb-basshebeth
 ahohi,Ahohi,Aoi,,man,2 Sam 23:9,,ancestor of Eleazar,yes,
 dodo-the-ahohite,Dodo,Dodo,,man,2 Sam 23:9,1 Chr 11:12,"Ahohite, father of Eleazar",yes,
-eleazar-son-of-dodo,Eleazar,Eleazaro,,man,2 Sam 23:9,1 Chr 11:12,"son of Dodo, among David's three",,
+eleazar-son-of-dodo,Eleazar,Eleazaro,,man,2 Sam 23:9,1 Chr 11:12,"son of Dodo, among David's three",,eleazar-son-of-dodo
 agee,Agee,Aghee,,man,2 Sam 23:11,,father of Shammah,,
-shammah-son-of-agee,Shammah,Samma,,man,2 Sam 23:11,,"son of Agee, Hararite, one of David's three",,
-elika,Elika,Elica,,man,2 Sam 23:25,,"Harodite, one of David's thirty",,
-shammah-the-harodite,Shammah,Samma,,man,2 Sam 23:25,1 Chr 11:27,"one of David's thirty, also called Shammoth",yes,
-helez-paltite-davids-thirty,Helez,Elez,,man,2 Sam 23:26,1 Chr 11:27; 1 Chr 27:10,"Paltite, one of David's thirty",,
+shammah-son-of-agee,Shammah,Samma,,man,2 Sam 23:11,,"son of Agee, Hararite, one of David's three",,shammah-son-of-agee
+elika,Elika,Elica,,man,2 Sam 23:25,,"Harodite, one of David's thirty",,elika
+shammah-the-harodite,Shammah,Samma,,man,2 Sam 23:25,1 Chr 11:27,"one of David's thirty, also called Shammoth",yes,shammah-the-harodite
+helez-paltite-davids-thirty,Helez,Elez,,man,2 Sam 23:26,1 Chr 11:27; 1 Chr 27:10,"Paltite, one of David's thirty",,helez-paltite-davids-thirty
 ikkesh,Ikkesh,Icches,,man,2 Sam 23:26,1 Chr 11:28; 1 Chr 27:9,father of Ira the Tekoite,,
-ira-son-of-ikkesh,Ira,Ira,,man,2 Sam 23:26,1 Chr 11:28; 1 Chr 27:9,"son of Ikkesh, Tekoite, one of David's thirty",,
-abi-ezer-the-anathothite,Abi-ezer,Abiezer,,man,2 Sam 23:27,1 Chr 11:28; 1 Chr 27:12,one of David's thirty,,
-maharai,Maharai,Maarai,,man,2 Sam 23:28,1 Chr 11:30; 1 Chr 27:13,"Netophathite, one of David's thirty",,
-zalmon,Zalmon,Zalmon,,man,2 Sam 23:28,1 Chr 11:29,"one of David's thirty, also called Ilai",yes,
+ira-son-of-ikkesh,Ira,Ira,,man,2 Sam 23:26,1 Chr 11:28; 1 Chr 27:9,"son of Ikkesh, Tekoite, one of David's thirty",,ira-son-of-ikkesh
+abi-ezer-the-anathothite,Abi-ezer,Abiezer,,man,2 Sam 23:27,1 Chr 11:28; 1 Chr 27:12,one of David's thirty,,abi-ezer-the-anathothite
+maharai,Maharai,Maarai,,man,2 Sam 23:28,1 Chr 11:30; 1 Chr 27:13,"Netophathite, one of David's thirty",,maharai
+zalmon,Zalmon,Zalmon,,man,2 Sam 23:28,1 Chr 11:29,"one of David's thirty, also called Ilai",yes,zalmon
 baanah-the-netophathite,Baanah,Baana,,man,2 Sam 23:29,1 Chr 11:30,"father of Heled, Netophathite",yes,
-heleb,Heleb,Eleb,,man,2 Sam 23:29,1 Chr 11:30,"son of Baanah, one of David's thirty, also called Heled",yes,
-ittai-son-of-ribai,Ittai,Ittai,,man,2 Sam 23:29,1 Chr 11:31,"son of Ribai, one of David's thirty, also called Ithai",yes,
+heleb,Heleb,Eleb,,man,2 Sam 23:29,1 Chr 11:30,"son of Baanah, one of David's thirty, also called Heled",yes,heleb
+ittai-son-of-ribai,Ittai,Ittai,,man,2 Sam 23:29,1 Chr 11:31,"son of Ribai, one of David's thirty, also called Ithai",yes,ittai-son-of-ribai
 ribai,Ribai,Ribai,,man,2 Sam 23:29,1 Chr 11:31,"Benjamite, father of Ithai",,
-benaiah-the-pirathonite,Benaiah,Benaia,,man,2 Sam 23:30,1 Chr 11:31; 1 Chr 27:14,"Pirathonite, one of David's mighty men",yes,
-hiddai,Hiddai,Iddai,,man,2 Sam 23:30,1 Chr 11:32,"one of David's thirty, also called Hurai",yes,
-abi-albon,Abi-albon,Abi-Albon,,man,2 Sam 23:31,1 Chr 11:32,"Arbathite, one of David's thirty, also called Abiel",yes,
-azmaveth-bar-humite-davids-thirty,Azmaveth,Azmavet,,man,2 Sam 23:31,1 Chr 11:33,"Bar-humite, one of David's thirty",,
-eliahba,Eliahba,Eliaba,,man,2 Sam 23:32,1 Chr 11:33,"Shaalbonite, one of David's thirty",,
+benaiah-the-pirathonite,Benaiah,Benaia,,man,2 Sam 23:30,1 Chr 11:31; 1 Chr 27:14,"Pirathonite, one of David's mighty men",yes,benaiah-the-pirathonite
+hiddai,Hiddai,Iddai,,man,2 Sam 23:30,1 Chr 11:32,"one of David's thirty, also called Hurai",yes,hiddai
+abi-albon,Abi-albon,Abi-Albon,,man,2 Sam 23:31,1 Chr 11:32,"Arbathite, one of David's thirty, also called Abiel",yes,abi-albon
+azmaveth-bar-humite-davids-thirty,Azmaveth,Azmavet,,man,2 Sam 23:31,1 Chr 11:33,"Bar-humite, one of David's thirty",,azmaveth-bar-humite-davids-thirty
+eliahba,Eliahba,Eliaba,,man,2 Sam 23:32,1 Chr 11:33,"Shaalbonite, one of David's thirty",,eliahba
 jashen,Jashen,Iasen,,man,2 Sam 23:32,1 Chr 11:34,"father of Jonathan, one of David's thirty, also called Hashem",yes,
-jonathan-one-of-the-thirty,Jonathan,Gionatan,,man,2 Sam 23:32,1 Chr 11:34,one of David's thirty,yes,
-ahiam,Ahiam,Aiam,,man,2 Sam 23:33,1 Chr 11:35,"son of Sharar, one of David's thirty",,
-shammah-the-hararite,Shammah,Samma,,man,2 Sam 23:33,,one of David's thirty,yes,
+jonathan-one-of-the-thirty,Jonathan,Gionatan,,man,2 Sam 23:32,1 Chr 11:34,one of David's thirty,yes,jonathan-one-of-the-thirty
+ahiam,Ahiam,Aiam,,man,2 Sam 23:33,1 Chr 11:35,"son of Sharar, one of David's thirty",,ahiam
+shammah-the-hararite,Shammah,Samma,,man,2 Sam 23:33,,one of David's thirty,yes,shammah-the-hararite
 sharar,Sharar,Sarar,,man,2 Sam 23:33,1 Chr 11:35,"Hararite, father of Ahiam, also called Sacar",yes,
 ahasbai,Ahasbai,Aasbai,,man,2 Sam 23:34,,father of Eliphelet,,
-eliam-son-of-ahithophel,Eliam,Eliam,,man,2 Sam 23:34,,"son of Ahithophel, Gilonite, one of David's thirty",yes,
-eliphelet-son-of-ahasbai,Eliphelet,Elifelet,,man,2 Sam 23:34,1 Chr 11:35,"son of Ahasbai, one of David's thirty, also called Eliphal",yes,
-hezro,Hezro,Ezro,,man,2 Sam 23:35,1 Chr 11:37,"Carmelite, one of David's thirty",,
-paarai,Paarai,Paarai,,man,2 Sam 23:35,1 Chr 11:37,"Arbite, one of David's thirty, also called Naarai",yes,
-bani-gadite-davids-thirty,Bani,Bani,,man,2 Sam 23:36,,"Gadite, one of David's thirty",,
-igal-son-of-nathan,Igal,Igal,,man,2 Sam 23:36,,"son of Nathan, one of the thirty",,
+eliam-son-of-ahithophel,Eliam,Eliam,,man,2 Sam 23:34,,"son of Ahithophel, Gilonite, one of David's thirty",yes,eliam-son-of-ahithophel
+eliphelet-son-of-ahasbai,Eliphelet,Elifelet,,man,2 Sam 23:34,1 Chr 11:35,"son of Ahasbai, one of David's thirty, also called Eliphal",yes,eliphelet-son-of-ahasbai
+hezro,Hezro,Ezro,,man,2 Sam 23:35,1 Chr 11:37,"Carmelite, one of David's thirty",,hezro
+paarai,Paarai,Paarai,,man,2 Sam 23:35,1 Chr 11:37,"Arbite, one of David's thirty, also called Naarai",yes,paarai
+bani-gadite-davids-thirty,Bani,Bani,,man,2 Sam 23:36,,"Gadite, one of David's thirty",,bani-gadite-davids-thirty
+igal-son-of-nathan,Igal,Igal,,man,2 Sam 23:36,,"son of Nathan, one of the thirty",,igal-son-of-nathan
 nathan-of-zobah,Nathan,Natan,,man,2 Sam 23:36,,father of Igal,,
-naharai,Naharai,Naharai,,man,2 Sam 23:37,1 Chr 11:39,"Beerothite, armor-bearer of Joab",,
-zelek,Zelek,Zelec,,man,2 Sam 23:37,1 Chr 11:39,"Ammonite, one of David's thirty",,
-gareb,Gareb,Gareb,,man,2 Sam 23:38,1 Chr 11:40,"Ithrite, one of David's thirty",,
-ira-the-ithrite,Ira,Ira,,man,2 Sam 23:38,1 Chr 11:40,one of David's thirty,,
-araunah,Araunah,Arauna,,man,2 Sam 24:16,2 Sam 24:24,Jebusite who sold his threshing floor to David,,
-abishag,Abishag,Abisag,,woman,1 Ki 1:3,1 Ki 2:17; 1 Ki 2:22,Shunammite who attended David,,
-rei,Rei,Rei,,man,1 Ki 1:8,,supporter of Solomon,yes,
-shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,
-achish-son-of-maacah,Achish,Achis,,man,1 Ki 2:39,,"son of Maacah, king of Gath in Solomon's day",yes,
+naharai,Naharai,Naharai,,man,2 Sam 23:37,1 Chr 11:39,"Beerothite, armor-bearer of Joab",,naharai
+zelek,Zelek,Zelec,,man,2 Sam 23:37,1 Chr 11:39,"Ammonite, one of David's thirty",,zelek
+gareb,Gareb,Gareb,,man,2 Sam 23:38,1 Chr 11:40,"Ithrite, one of David's thirty",,gareb
+ira-the-ithrite,Ira,Ira,,man,2 Sam 23:38,1 Chr 11:40,one of David's thirty,,ira-the-ithrite
+araunah,Araunah,Arauna,,man,2 Sam 24:16,2 Sam 24:24,Jebusite who sold his threshing floor to David,,araunah
+abishag,Abishag,Abisag,,woman,1 Ki 1:3,1 Ki 2:17; 1 Ki 2:22,Shunammite who attended David,,abishag
+rei,Rei,Rei,,man,1 Ki 1:8,,supporter of Solomon,yes,rei
+shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,shimei-supporter-of-solomon
+achish-son-of-maacah,Achish,Achis,,man,1 Ki 2:39,,"son of Maacah, king of Gath in Solomon's day",yes,achish-son-of-maacah
 maacah-father-of-achish,Maacah,Maaca,,man,1 Ki 2:39,,"father of Achish, king of Gath",yes,
-azariah-son-of-zadok,Azariah,Azaria,,man,1 Ki 4:2,,"son of Zadok, priest under Solomon",yes,
-ahijah-son-of-shisha,Ahijah,Ahia,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,
-elihoreph,Elihoreph,Elioref,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,
+azariah-son-of-zadok,Azariah,Azaria,,man,1 Ki 4:2,,"son of Zadok, priest under Solomon",yes,azariah-son-of-zadok
+ahijah-son-of-shisha,Ahijah,Ahia,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,ahijah-son-of-shisha
+elihoreph,Elihoreph,Elioref,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,elihoreph
 shisha,Shisha,Sisa,,man,1 Ki 4:3,,father of Elihoreph and Ahijah,,
 azariah-son-of-nathan,Azariah,Azaria,,man,1 Ki 4:5,,"son of Nathan, over Solomon's officers",,
 zabud,Zabud,Zabud,,man,1 Ki 4:5,,"son of Nathan, Solomon's friend",,
@@ -2747,7 +2747,7 @@ jairus,Jairus,Iairo,,man,Mark 5:22,Luke 8:41,presiding officer of a synagogue,,j
 bartimaeus,Bartimaeus,Bartimeo,,man,Mark 10:46,,blind beggar of Jericho,,bartimaeus
 timaeus,Timaeus,Timeo,,man,Mark 10:46,,father of Bartimaeus,,
 alexander-son-of-simon,Alexander,Alessandro,,man,Mark 15:21,,son of Simon of Cyrene,,
-rufus,Rufus,Rufo,,man,Mark 15:21,Rom 16:13,son of Simon of Cyrene,yes,
+rufus,Rufus,Rufo,,man,Mark 15:21,Rom 16:13,son of Simon of Cyrene,yes,rufus
 james-the-less,James the Less,Giacomo il minore,,man,Mark 15:40,Luke 24:10,"son of Mary, called the Less",yes,
 salome,Salome,Salome,,woman,Mark 15:40,Mark 16:1,woman at the stake and tomb,,salome
 theophilus,Theophilus,Teofilo,,man,Luke 1:3,Acts 1:1,addressee of Luke and Acts,,theophilus
@@ -2900,63 +2900,63 @@ urbanus,Urbanus,Urbano,,man,Rom 16:9,,fellow worker in Christ,,urbanus
 apelles,Apelles,Apelle,,man,Rom 16:10,,approved in Christ,,apelles
 aristobulus,Aristobulus,Aristobulo,,man,Rom 16:10,,whose household Paul greets,,
 herodion,Herodion,Erodione,,man,Rom 16:11,,relative of Paul,,herodion
-narcissus,Narcissus,Narcisso,,man,Rom 16:11,,whose household Paul greets,,
-persis,Persis,Perside,,woman,Rom 16:12,,"beloved, worked hard in the Lord",,
-tryphaena,Tryphaena,Trifena,,woman,Rom 16:12,,worker in the Lord,,
-tryphosa,Tryphosa,Trifosa,,woman,Rom 16:12,,worker in the Lord,,
-asyncritus,Asyncritus,Asincrito,,man,Rom 16:14,,greeted by Paul,,
-hermas,Hermas,Erma,,man,Rom 16:14,,greeted by Paul,,
-hermes,Hermes,Erme,,man,Rom 16:14,,greeted by Paul,yes,
-patrobas,Patrobas,Patroba,,man,Rom 16:14,,greeted by Paul,,
-phlegon,Phlegon,Flegonte,,man,Rom 16:14,,greeted by Paul,,
-julia,Julia,Giulia,,woman,Rom 16:15,,greeted by Paul,,
-nereus,Nereus,Nereo,,man,Rom 16:15,,greeted by Paul,,
-olympas,Olympas,Olimpa,,man,Rom 16:15,,greeted by Paul,,
-philologus,Philologus,Filologo,,man,Rom 16:15,,greeted by Paul,,
-sosipater,Sosipater,Sosipatro,,man,Rom 16:21,,relative of Paul,yes,
+narcissus,Narcissus,Narcisso,,man,Rom 16:11,,whose household Paul greets,,narcissus
+persis,Persis,Perside,,woman,Rom 16:12,,"beloved, worked hard in the Lord",,persis
+tryphaena,Tryphaena,Trifena,,woman,Rom 16:12,,worker in the Lord,,tryphaena
+tryphosa,Tryphosa,Trifosa,,woman,Rom 16:12,,worker in the Lord,,tryphosa
+asyncritus,Asyncritus,Asincrito,,man,Rom 16:14,,greeted by Paul,,asyncritus
+hermas,Hermas,Erma,,man,Rom 16:14,,greeted by Paul,,hermas
+hermes,Hermes,Erme,,man,Rom 16:14,,greeted by Paul,yes,hermes
+patrobas,Patrobas,Patroba,,man,Rom 16:14,,greeted by Paul,,patrobas
+phlegon,Phlegon,Flegonte,,man,Rom 16:14,,greeted by Paul,,phlegon
+julia,Julia,Giulia,,woman,Rom 16:15,,greeted by Paul,,julia
+nereus,Nereus,Nereo,,man,Rom 16:15,,greeted by Paul,,nereus
+olympas,Olympas,Olimpa,,man,Rom 16:15,,greeted by Paul,,olympas
+philologus,Philologus,Filologo,,man,Rom 16:15,,greeted by Paul,,philologus
+sosipater,Sosipater,Sosipatro,,man,Rom 16:21,,relative of Paul,yes,sosipater
 tertius,Tertius,Terzo,,man,Rom 16:22,,wrote down the letter to Romans,,
-gaius-of-corinth,Gaius,Gaio,,man,Rom 16:23,1 Cor 1:14,host of Paul and the congregation,yes,
+gaius-of-corinth,Gaius,Gaio,,man,Rom 16:23,1 Cor 1:14,host of Paul and the congregation,yes,gaius-of-corinth
 quartus,Quartus,Quarto,,man,Rom 16:23,,brother greeting the Romans,,
-chloe,Chloe,Cloe,,woman,1 Cor 1:11,,woman whose household reported to Paul,,
-stephanas,Stephanas,Stefana,,man,1 Cor 1:16,1 Cor 16:15,baptized by Paul in Corinth,,
-achaicus,Achaicus,Acaico,,man,1 Cor 16:17,,visited Paul from Corinth,,
-fortunatus,Fortunatus,Fortunato,,man,1 Cor 16:17,,visited Paul from Corinth,,
+chloe,Chloe,Cloe,,woman,1 Cor 1:11,,woman whose household reported to Paul,,chloe
+stephanas,Stephanas,Stefana,,man,1 Cor 1:16,1 Cor 16:15,baptized by Paul in Corinth,,stephanas
+achaicus,Achaicus,Acaico,,man,1 Cor 16:17,,visited Paul from Corinth,,achaicus
+fortunatus,Fortunatus,Fortunato,,man,1 Cor 16:17,,visited Paul from Corinth,,fortunatus
 titus,Titus,Tito,,man,2 Cor 2:13,Gal 2:3; Titus 1:4,companion of Paul,,titus
-aretas,Aretas,Areta,,man,2 Cor 11:32,,king whose governor was in Damascus,,
-epaphroditus,Epaphroditus,Epafrodito,,man,Phil 2:25,Phil 4:18,messenger of the Philippians,,
-euodia,Euodia,Evodia,,woman,Phil 4:2,,Christian woman at Philippi,,
-syntyche,Syntyche,Sintiche,,woman,Phil 4:2,,Christian woman at Philippi,,
-clement,Clement,Clemente,,man,Phil 4:3,,fellow worker of Paul,,
-epaphras,Epaphras,Epafra,,man,Col 1:7,Col 4:12; Philem 1:23,fellow slave of Paul from Colossae,,
-onesimus,Onesimus,Onesimo,,man,Col 4:9,Philem 1:10,faithful brother from Colossae,,
-jesus-called-justus,Jesus,Gesù,,man,Col 4:11,,"called Justus, fellow worker of Paul",,
-demas,Demas,Dema,,man,Col 4:14,2 Tim 4:10; Philem 1:24,fellow worker of Paul,,
+aretas,Aretas,Areta,,man,2 Cor 11:32,,king whose governor was in Damascus,,aretas
+epaphroditus,Epaphroditus,Epafrodito,,man,Phil 2:25,Phil 4:18,messenger of the Philippians,,epaphroditus
+euodia,Euodia,Evodia,,woman,Phil 4:2,,Christian woman at Philippi,,euodia
+syntyche,Syntyche,Sintiche,,woman,Phil 4:2,,Christian woman at Philippi,,syntyche
+clement,Clement,Clemente,,man,Phil 4:3,,fellow worker of Paul,,clement
+epaphras,Epaphras,Epafra,,man,Col 1:7,Col 4:12; Philem 1:23,fellow slave of Paul from Colossae,,epaphras
+onesimus,Onesimus,Onesimo,,man,Col 4:9,Philem 1:10,faithful brother from Colossae,,onesimus
+jesus-called-justus,Jesus,Gesù,,man,Col 4:11,,"called Justus, fellow worker of Paul",,jesus-called-justus
+demas,Demas,Dema,,man,Col 4:14,2 Tim 4:10; Philem 1:24,fellow worker of Paul,,demas
 luke,Luke,Luca,,man,Col 4:14,2 Tim 4:11; Philem 1:24,"beloved physician, companion of Paul",,luke
-nympha,Nympha,Ninfa,,woman,Col 4:15,,hosted a congregation at her house,,
-archippus,Archippus,Archippo,,man,Col 4:17,Philem 1:2,told to complete his ministry,,
-alexander-handed-over-to-satan,Alexander,Alessandro,,man,1 Tim 1:20,2 Tim 4:14,handed over to Satan,yes,
-hymenaeus,Hymenaeus,Imeneo,,man,1 Tim 1:20,2 Tim 2:17,handed over to Satan,,
-eunice,Eunice,Eunice,,woman,2 Tim 1:5,,mother of Timothy,,
-lois,Lois,Loide,,woman,2 Tim 1:5,,grandmother of Timothy,,
-hermogenes,Hermogenes,Ermogene,,man,2 Tim 1:15,,left Paul in Asia,,
-phygelus,Phygelus,Figello,,man,2 Tim 1:15,,left Paul in Asia,,
-onesiphorus,Onesiphorus,Onesiforo,,man,2 Tim 1:16,2 Tim 4:19,refreshed Paul in Rome,,
-philetus,Philetus,Fileto,,man,2 Tim 2:17,,teacher of false doctrine,,
-jambres,Jambres,Iambre,,man,2 Tim 3:8,,opposed Moses,,
-jannes,Jannes,Ianne,,man,2 Tim 3:8,,opposed Moses,,
-crescens,Crescens,Crescente,,man,2 Tim 4:10,,went to Galatia,,
-carpus,Carpus,Carpo,,man,2 Tim 4:13,,host of Paul in Troas,,
-alexander-coppersmith,Alexander,Alessandro,,man,2 Tim 4:14,,did Paul harm,yes,
-claudia,Claudia,Claudia,,woman,2 Tim 4:21,,sends greetings from Rome,,
-eubulus,Eubulus,Eubulo,,man,2 Tim 4:21,,sends greetings from Rome,,
-linus,Linus,Lino,,man,2 Tim 4:21,,sends greetings from Rome,,
-pudens,Pudens,Pudente,,man,2 Tim 4:21,,sends greetings from Rome,,
-artemas,Artemas,Artema,,man,Titus 3:12,,possible replacement for Titus,,
-zenas,Zenas,Zena,,man,Titus 3:13,,"lawyer, sent with Apollos",,
-philemon,Philemon,Filemone,,man,Philem 1:1,,beloved fellow worker of Paul,,
-apphia,Apphia,Affia,,woman,Philem 1:2,,"Christian woman, addressed in the letter",,
-diotrephes,Diotrephes,Diotrefe,,man,3 John 1:9,,man who liked the first place,,
-demetrius-3-john,Demetrius,Demetrio,,man,3 John 1:12,,spoken well of by all,yes,
+nympha,Nympha,Ninfa,,woman,Col 4:15,,hosted a congregation at her house,,nympha
+archippus,Archippus,Archippo,,man,Col 4:17,Philem 1:2,told to complete his ministry,,archippus
+alexander-handed-over-to-satan,Alexander,Alessandro,,man,1 Tim 1:20,2 Tim 4:14,handed over to Satan,yes,alexander-handed-over-to-satan
+hymenaeus,Hymenaeus,Imeneo,,man,1 Tim 1:20,2 Tim 2:17,handed over to Satan,,hymenaeus
+eunice,Eunice,Eunice,,woman,2 Tim 1:5,,mother of Timothy,,eunice
+lois,Lois,Loide,,woman,2 Tim 1:5,,grandmother of Timothy,,lois
+hermogenes,Hermogenes,Ermogene,,man,2 Tim 1:15,,left Paul in Asia,,hermogenes
+phygelus,Phygelus,Figello,,man,2 Tim 1:15,,left Paul in Asia,,phygelus
+onesiphorus,Onesiphorus,Onesiforo,,man,2 Tim 1:16,2 Tim 4:19,refreshed Paul in Rome,,onesiphorus
+philetus,Philetus,Fileto,,man,2 Tim 2:17,,teacher of false doctrine,,philetus
+jambres,Jambres,Iambre,,man,2 Tim 3:8,,opposed Moses,,jambres
+jannes,Jannes,Ianne,,man,2 Tim 3:8,,opposed Moses,,jannes
+crescens,Crescens,Crescente,,man,2 Tim 4:10,,went to Galatia,,crescens
+carpus,Carpus,Carpo,,man,2 Tim 4:13,,host of Paul in Troas,,carpus
+alexander-coppersmith,Alexander,Alessandro,,man,2 Tim 4:14,,did Paul harm,yes,alexander-coppersmith
+claudia,Claudia,Claudia,,woman,2 Tim 4:21,,sends greetings from Rome,,claudia
+eubulus,Eubulus,Eubulo,,man,2 Tim 4:21,,sends greetings from Rome,,eubulus
+linus,Linus,Lino,,man,2 Tim 4:21,,sends greetings from Rome,,linus
+pudens,Pudens,Pudente,,man,2 Tim 4:21,,sends greetings from Rome,,pudens
+artemas,Artemas,Artema,,man,Titus 3:12,,possible replacement for Titus,,artemas
+zenas,Zenas,Zena,,man,Titus 3:13,,"lawyer, sent with Apollos",,zenas
+philemon,Philemon,Filemone,,man,Philem 1:1,,beloved fellow worker of Paul,,philemon
+apphia,Apphia,Affia,,woman,Philem 1:2,,"Christian woman, addressed in the letter",,apphia
+diotrephes,Diotrephes,Diotrefe,,man,3 John 1:9,,man who liked the first place,,diotrephes
+demetrius-3-john,Demetrius,Demetrio,,man,3 John 1:12,,spoken well of by all,yes,demetrius-3-john
 antipas,Antipas,Antipa,,man,Rev 2:13,,faithful witness killed in Pergamum,,
 jezebel-woman-called-jezebel,Jezebel,Izebel,,woman,Rev 2:20,,woman called Jezebel in Thyatira,yes,
 abaddon,Abaddon,Abaddon,,angel,Rev 9:11,,"angel of the abyss, also called Apollyon",yes,

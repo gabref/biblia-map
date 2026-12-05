@@ -15,6 +15,8 @@
 .tl-period > button:disabled { opacity: .5; cursor: default; }
 .tl-layout :focus-visible, .tl-zone-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .tl-layout .caption, .tl-layout small { color: var(--ink-3); }
+/* --ink-3 at 12px falls under 4.5:1 on the pressed and hover backgrounds. */
+.tl-layout button[aria-pressed="true"] small, .tl-layout button:hover small { color: var(--ink-2); }
 .tl-zoom, .tl-period, .tl-seg, .tl-entry-heading, .tl-row-links, .tl-legend { display: flex; align-items: center; gap: 6px; }
 .tl-zoom, .tl-seg, .tl-entry-heading, .tl-row-links, .tl-legend { flex-wrap: wrap; }
 .tl-zoom button { min-width: 30px; height: 30px; }
@@ -67,7 +69,7 @@
 .tl-legend [data-shape="diamond"] { transform: rotate(45deg); }
 .tl-legend [data-shape="bar"] { width: 14px; height: 4px; }
 .tl-review-mark {
-   font-size: 12px; font-weight: 400; color: var(--ink-3); border: 1px dashed var(--line-strong);
+   font-size: 12px; font-weight: 400; color: var(--ink-2); border: 1px dashed var(--line-strong);
    border-radius: 999px; padding: 0 6px;
 }
 .tl-set p { margin-block: 4px 0; }

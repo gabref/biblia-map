@@ -115,10 +115,11 @@ id = "achan"
 name = { en = "Achan", it = "Acan" }
 aliases = ["Achar", "Acar"]
 sex = "male"
+parents = ["carmi-father-of-achar"]
 region = "canaan"
 refs = ["Josh 7:1", "Josh 7:18-26", "1 Chron 2:7"]
 sources = ["Josh 7:1", "1 Chron 2:7", { cite = "it-1 “Achan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000074" }]
-notes = "Josh 7:1: son of Carmi, son of Zabdi, son of Zerah, of Judah; took what was devoted to destruction at Jericho. 1 Chron 2:7 calls him Achar. it-1 “Achan” (opened) says he and his household were stoned in the Valley of Achor and gives no date."
+notes = "Josh 7:1: son of Carmi (entry carmi-father-of-achar), son of Zabdi, son of Zerah, of Judah; took what was devoted to destruction at Jericho. 1 Chron 2:7 calls him Achar. it-1 “Achan” (opened) says he and his household were stoned in the Valley of Achor and gives no date."
 
 [[people.periods]]
 region = "canaan"
@@ -733,11 +734,11 @@ notes = "A man of the mountainous region of Ephraim who made a carved image and 
 
 [[people.periods]]
 region = "canaan"
-when = { from = "1473 BCE", to = "1117 BCE" }
+when = { from = "1467 BCE", to = "1117 BCE" }
 role = "lived"
 confidence = "low"
 sources = ["Judg 17:1", "Judg 17:6"]
-notes = "Window: the whole period of the judges (event period-of-judges, 1473-1117 BCE): Judg 17:6 and 18:1 say there was no king in Israel. The account is an appendix with no year; the book does not place it inside the sequence of the judges."
+notes = "Window: the period of the judges after the division of the land (event period-of-judges, 1467-1117 BCE, the start used for the other early-judges entries): Judg 17:6 and 18:1 say there was no king in Israel, and Judg 18:1 says Dan “had not received an inheritance” yet, which fits the time after the land was divided among the tribes (no year is given). The account is an appendix with no year; the book does not place it inside the sequence of the judges."
 
 
 [[people]]
@@ -753,12 +754,12 @@ notes = "A young Levite, priest to Micah and then to the tribe of Dan. Judg 18:3
 
 [[people.periods]]
 place = "dan"
-when = { from = "1473 BCE", to = "before 1137 BCE" }
+when = { from = "1467 BCE", to = "before 1137 BCE" }
 role = "served"
 label = { en = "Priest of Micah’s image, then of the Danites", it = "Sacerdote dell’immagine di Mica, poi dei daniti" }
 confidence = "low"
 sources = ["Judg 18:30", { cite = "it-2 “Jonathan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }, "1 Sam 4:11"]
-notes = "Window: the period of the judges (event period-of-judges, from 1473 BCE) to the capture of the Ark (event ark-captured-eli-dies, before 1137 BCE), the end that it-2 “Jonathan” prefers for Judg 18:30. The exact years of his service are not given anywhere read."
+notes = "Window: the period of the judges after the division of the land (event period-of-judges, from 1467 BCE, as for the other early-judges entries; Judg 18:1) to the capture of the Ark (event ark-captured-eli-dies, before 1137 BCE), the end that it-2 “Jonathan” prefers for Judg 18:30. The exact years of his service are not given anywhere read."
 
 
 [[people]]

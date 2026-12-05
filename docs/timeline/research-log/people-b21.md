@@ -84,3 +84,11 @@ None.
 - `timothy`: add `parents = ["eunice"]` (2 Tim 1:5 states your mother Eunice). Lois is the grandmother; no tie between Lois and Eunice is stated.
 - `onesimus` to `philemon`: a `servant` relation (Phlm 10-16, Insight Onesimus) was not written; Apphia as Philemon's wife is only Insight's probable reading, not written.
 - A Colossae place, if Onesimus, Philemon, Apphia and Archippus should be pinned to the city.
+
+## Review 2026-12-05
+
+- `chloe`: period `when = { to = "c. 55 CE" }` (1 Cor 1:11 "have informed me": earlier than the letter, date not given); note says so.
+- `hermogenes`, `phygelus`: period `when = { to = "c. 65 CE" }` (2 Tim 1:15, perfect tense: earlier than the letter); notes say so.
+- `gaius-of-corinth`: id kept (checklist row); note says "Corinth" comes from the writing entry, not Rom 16:23.
+- `onesimus`: `Phlm 10` added to the period sources and notes.
+- Kept as acceptable: Aretas, Epaphroditus, Narcissus, Nympha (low), Jannes and Jambres, region choices, Olympas without sex.

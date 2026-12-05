@@ -263,7 +263,7 @@ importance = "minor"
 refs = ["Rom 16:23"]
 confidence = "high"
 sources = ["Rom 16:23"]
-notes = "Rom 16:23: host to Paul and to all the congregation. The Gaius baptized by Paul (1 Cor 1:14) is not said to be the same man, and neither are the Gaius of Acts 19:29, Acts 20:4 or 3 John 1; no merger is made."
+notes = "Rom 16:23: host to Paul and to all the congregation. The “Corinth” in the id comes from the checklist row and from the place where Romans was written, not from the verse. The Gaius baptized by Paul (1 Cor 1:14) is not said to be the same man, and neither are the Gaius of Acts 19:29, Acts 20:4 or 3 John 1; no merger is made."
 
 [[people.periods]]
 place = "corinth"
@@ -286,12 +286,12 @@ notes = "1 Cor 1:11 names the house (household) of Chloe, from whom some informe
 
 [[people.periods]]
 region = "greco-roman-world"
-when = "c. 55 CE"
+when = { to = "c. 55 CE" }
 role = "lived"
 label = { en = "Her household informs Paul about Corinth", it = "Gente della sua casa informa Paolo su Corinto" }
 confidence = "low"
 sources = ["1 Cor 1:11"]
-notes = "Window: 1 Corinthians was written c. 55 CE (writing entry 1-corinthians); the report reached Paul before he wrote. The verse gives no other time or place."
+notes = "Window: 1 Corinthians was written c. 55 CE (writing entry 1-corinthians); the report reached Paul before he wrote (“have informed me”), so the window is open at the start and ends at the letter. The verse gives no other time or place."
 
 [[people]]
 id = "stephanas"
@@ -476,8 +476,8 @@ when = { between = ["60 CE", "61 CE"] }
 role = "lived"
 label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
 confidence = "low"
-sources = ["Col 4:9", { cite = "it-2 “Onesimus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003328" }]
-notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:9 has him coming to Colossae with Tychicus."
+sources = ["Col 4:9", "Phlm 10", { cite = "it-2 “Onesimus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003328" }]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:9 has him coming to Colossae with Tychicus; Phlm 10 (“whose father I became while in prison”) places him with Paul."
 
 [[people]]
 id = "jesus-called-justus"
@@ -696,12 +696,12 @@ sources = ["2 Tim 1:15"]
 
 [[people.periods]]
 region = "asia-minor"
-when = "c. 65 CE"
+when = { to = "c. 65 CE" }
 role = "lived"
 label = { en = "Turned away from Paul", it = "Si è allontanato da Paolo" }
 confidence = "low"
 sources = ["2 Tim 1:15"]
-notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away."
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away: the event precedes the letter and its date is not given, so the window is open at the start and ends at the letter."
 
 [[people]]
 id = "phygelus"
@@ -714,12 +714,12 @@ sources = ["2 Tim 1:15"]
 
 [[people.periods]]
 region = "asia-minor"
-when = "c. 65 CE"
+when = { to = "c. 65 CE" }
 role = "lived"
 label = { en = "Turned away from Paul", it = "Si è allontanato da Paolo" }
 confidence = "low"
 sources = ["2 Tim 1:15"]
-notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away."
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away: the event precedes the letter and its date is not given, so the window is open at the start and ends at the letter."
 
 [[people]]
 id = "onesiphorus"

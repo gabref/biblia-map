@@ -88,3 +88,8 @@ Family links to add to existing entries (children derive from `parents` on the c
 - `ruth`: spouses currently ["boaz"]; add "mahlon" (Ruth 4:10). `deborah` and `jael`: spouses "lappidoth" and "heber-husband-of-jael" (Judg 4:4, 4:17). `salmon`: spouses ["rahab"]. `elkanah-father-of-samuel`: spouses add "peninnah". `elimelech`/`naomi`: no change needed (children derive).
 - `gershom` (son of Moses, Judg 18:30) is not in the data; `jonathan-son-of-gershom` has no parent link for that reason.
 - Events could list the new people: war-against-midian (reba, rekem), conquest-of-canaan, gideon-defeats-midian, abimelech-king-at-shechem, ark events.
+
+## Review 2026-12-05
+
+- `micah-ephraimite-carved-image` and `jonathan-son-of-gershom`: period start `from 1467 BCE` instead of 1473 BCE (Judg 17:6 and 18:1: no king in Israel, Dan had not yet received an inheritance; same start as the other early-judges entries). Notes updated.
+- `achan`: `parents = ["carmi-father-of-achar"]` (Josh 7:1 "son of Carmi"; both people exist).

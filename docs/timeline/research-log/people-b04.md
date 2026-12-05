@@ -89,3 +89,9 @@ bedan-judge-israel: named once among deliverers (1 Sam 12:11); the verse gives n
 - No region for Gath, Geshur, Amalek or Nob exists: Goliath and Achish use `philistia`, the others `canaan` or `judah`. A Geshur and an Amalek region would help.
 - `role = "active"` (brief) is rejected by the schema (`unknown variant active`); every period has a role, scenes use `lived`, offices `judged`/`reigned`/`served`.
 - Review fixes applied: abital and haggith carry no `spouses` (2 Sam 3:4 says only that the sons were born to David by them; add the tie if the owner accepts 1 Chr 3 / the list as stating it); Ahijah is named "son of Ahitub" as the verse says; no child window starts at a parent's birth.
+
+## Review 2026-12-05
+
+- `goliath`, `ahimelech-priest-of-nob`, `doeg`, `achish-son-of-maoch`, `nabal`: period window opened at the start (`to 1078 BCE`) instead of David's derived birth (1107 BCE), because David's own age does not matter for them; Nabal's `died` is `before 1078 BCE`. Notes updated. The other David's-flight entries keep 1107 BCE, where David's own age matters.
+- `ahijah-priest`: `relations = [{ person = "ichabod", kind = "sibling" }]` (1 Sam 14:3 "the brother of Ichabod"; Ichabod exists).
+- Italian inner accents and Asael were fixed earlier by the project manager.

@@ -9,8 +9,8 @@ refs = ["2 Sam 5:13-16"]
 tags = ["king-family"]
 importance = "minor"
 confidence = "high"
-sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
-notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+sources = ["2 Sam 5:13-16"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem. 2 Sam 5:15 names him among them. No age or year of birth is given."
 
 [[people.periods]]
 place = "jerusalem"
@@ -151,11 +151,12 @@ notes = "Window: born after David came from Hebron and reigned in Jerusalem (2 S
 id = "ahio-son-of-abinadab"
 name = { en = "Ahio (son of Abinadab)", it = "Ahio (figlio di Abinadab)" }
 sex = "male"
+parents = ["abinadab-of-kiriath-jearim"]
 refs = ["2 Sam 6:3-4", "1 Chr 13:7-10"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 6:3-4", { cite = "it-1 “Ahio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000162" }]
-notes = "Walked ahead of the Ark when it was moved from his father Abinadab’s house on the hill (2 Sam 6:3-4). Insight places the house at Kiriath-jearim and names Uzzah as his brother. No date."
+notes = "Walked ahead of the Ark when it was moved from his father Abinadab’s house on the hill (2 Sam 6:3-4). Insight places the house at Kiriath-jearim and names Uzzah as his brother. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date."
 
 [[people.periods]]
 place = "jerusalem"
@@ -171,11 +172,12 @@ id = "uzzah-son-of-abinadab"
 name = { en = "Uzzah (son of Abinadab)", it = "Uzza (figlio di Abinadab)" }
 sex = "male"
 died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 6:6-8"], notes = "Window: he died at the move of the Ark toward the City of David (2 Sam 6:6-10), in David’s reign at Jerusalem, 1070-1037 BCE. No source gives the year." }
+parents = ["abinadab-of-kiriath-jearim"]
 refs = ["2 Sam 6:3-8", "1 Chr 13:7-11"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 6:3-8", { cite = "it-2 “Uzzah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004531" }]
-notes = "Led the new wagon with Ahio; struck down when he grabbed the Ark at the threshing floor of Nacon (2 Sam 6:6-7). Insight calls him a Levite by inference. No date."
+notes = "Led the new wagon with Ahio; struck down when he grabbed the Ark at the threshing floor of Nacon (2 Sam 6:6-7). Insight calls him a Levite by inference. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date."
 
 [[people.periods]]
 place = "jerusalem"
@@ -268,12 +270,13 @@ notes = "Window: from David’s reign over all Israel (1070 BCE, entry david; 2 
 id = "ahimelech-son-of-abiathar"
 name = { en = "Ahimelech (son of Abiathar)", it = "Ahimelec (figlio di Abiatar)" }
 sex = "male"
+parents = ["abiathar"]
 roles = ["priest"]
 refs = ["2 Sam 8:17"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 8:17"]
-notes = "Named with Zadok as a priest of David (2 Sam 8:17). Abiathar is not yet in the data, so no parent link."
+notes = "Named with Zadok as a priest of David (2 Sam 8:17). 2 Sam 8:17 calls him the son of Abiathar (entry abiathar)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -386,11 +389,12 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "mica-son-of-merib-baal"
 name = { en = "Mica (son of Mephibosheth)", it = "Mica (figlio di Mefiboset)" }
 sex = "male"
+parents = ["mephibosheth-son-of-jonathan"]
 refs = ["2 Sam 9:12"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 9:12"]
-notes = "A young son of Mephibosheth at the time of 2 Sam 9:12. Mephibosheth son of Jonathan is not in the data, so no parent link."
+notes = "A young son of Mephibosheth at the time of 2 Sam 9:12. 2 Sam 9:12 makes him the son of Mephibosheth son of Jonathan (entry mephibosheth-son-of-jonathan). The id comes from the checklist row; the cited verse says only “Mephibosheth” and “Mica”, and the name Merib-baal is from 1 Chr 8:34, so the id is kept and the divergence is noted here."
 
 [[people.periods]]
 place = "jerusalem"
@@ -524,11 +528,12 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "jonathan-son-of-abiathar"
 name = { en = "Jonathan (son of Abiathar)", it = "Gionatan (figlio di Abiatar)" }
 sex = "male"
+parents = ["abiathar"]
 refs = ["2 Sam 15:27-36", "2 Sam 17:17-21"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 15:27", "2 Sam 15:36", "2 Sam 17:17"]
-notes = "Son of the priest Abiathar; with Ahimaaz he carried word to David in Absalom’s revolt (2 Sam 17:17). Abiathar is not in the data, so no parent link. Not Jonathan son of Saul."
+notes = "Son of the priest Abiathar; with Ahimaaz he carried word to David in Absalom’s revolt (2 Sam 17:17). 2 Sam 15:27 calls him the son of Abiathar (entry abiathar). Not Jonathan son of Saul."
 
 [[people.periods]]
 region = "judah"
@@ -710,13 +715,13 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "armoni"
 name = { en = "Armoni", it = "Armoni" }
 sex = "male"
-parents = ["saul"]
+parents = ["saul", "rizpah"]
 died = { between = ["1077 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 21:8-9"], notes = "Window: killed in David’s reign, at the start of the barley harvest after a three-year famine (2 Sam 21:1, 9); no year is given." }
 refs = ["2 Sam 21:8-9"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 21:8-9"]
-notes = "Son of Saul by Rizpah; handed to the Gibeonites with Mephibosheth and killed (2 Sam 21:8-9)."
+notes = "Son of Saul by Rizpah (2 Sam 21:8 “whom she bore to Saul”; entry rizpah); handed to the Gibeonites with Mephibosheth and killed (2 Sam 21:8-9)."
 
 [[people.periods]]
 region = "judah"
@@ -731,7 +736,7 @@ notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5)
 id = "mephibosheth-son-of-rizpah"
 name = { en = "Mephibosheth (son of Rizpah)", it = "Mefiboset (figlio di Rizpa)" }
 sex = "male"
-parents = ["saul"]
+parents = ["saul", "rizpah"]
 died = { between = ["1077 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 21:8-9"], notes = "Window: killed in David’s reign, at the start of the barley harvest after a three-year famine (2 Sam 21:1, 9); no year is given." }
 refs = ["2 Sam 21:8-9"]
 importance = "minor"

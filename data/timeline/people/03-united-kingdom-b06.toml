@@ -15,7 +15,7 @@ notes = "Son of Shimei, David’s brother (2 Sam 21:21); he struck down a man of
 confidence = "high"
 
 [[people.periods]]
-region = "judah"
+region = "philistia"
 when = { between = ["1077 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Killed a giant of Gath in David’s war with the Philistines", it = "Uccise un gigante di Gat nella guerra di Davide con i filistei" }
@@ -40,7 +40,7 @@ role = "served"
 label = { en = "Head of the three, David’s foremost mighty warriors", it = "Capo dei tre, i principali valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:8"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "eleazar-son-of-dodo"
@@ -60,7 +60,7 @@ role = "served"
 label = { en = "One of David’s three foremost mighty warriors", it = "Uno dei tre principali valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:9-10"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "shammah-son-of-agee"
@@ -79,7 +79,7 @@ role = "served"
 label = { en = "One of David’s three foremost mighty warriors", it = "Uno dei tre principali valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:11-12"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "elika"
@@ -98,7 +98,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:25"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "shammah-the-harodite"
@@ -117,7 +117,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:25"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "helez-paltite-davids-thirty"
@@ -136,7 +136,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:26"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "ira-son-of-ikkesh"
@@ -155,7 +155,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:26"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "abi-ezer-the-anathothite"
@@ -174,7 +174,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:27"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "maharai"
@@ -193,7 +193,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:28"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "zalmon"
@@ -212,7 +212,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:28"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "heleb"
@@ -231,7 +231,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:29"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "ittai-son-of-ribai"
@@ -250,7 +250,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:29"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "benaiah-the-pirathonite"
@@ -269,7 +269,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:30"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "hiddai"
@@ -288,7 +288,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:30"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "abi-albon"
@@ -307,7 +307,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:31"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "azmaveth-bar-humite-davids-thirty"
@@ -326,7 +326,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:31"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "eliahba"
@@ -345,7 +345,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:32"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "jonathan-one-of-the-thirty"
@@ -364,7 +364,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:32"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "ahiam"
@@ -383,7 +383,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:33"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "shammah-the-hararite"
@@ -402,7 +402,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:33"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "eliphelet-son-of-ahasbai"
@@ -421,7 +421,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:34"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "eliam-son-of-ahithophel"
@@ -441,7 +441,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:34"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "hezro"
@@ -460,7 +460,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:35"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "paarai"
@@ -479,7 +479,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:35"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "bani-gadite-davids-thirty"
@@ -498,7 +498,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:36"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "igal-son-of-nathan"
@@ -517,7 +517,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:36"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "zelek"
@@ -536,7 +536,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:37"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "naharai"
@@ -555,7 +555,7 @@ role = "served"
 label = { en = "Armor-bearer of Joab; one of David’s thirty mighty warriors", it = "Scudiero di Giòab; uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:37"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "ira-the-ithrite"
@@ -574,7 +574,7 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:38"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "gareb"
@@ -593,17 +593,17 @@ role = "served"
 label = { en = "One of David’s thirty mighty warriors", it = "Uno dei trenta valorosi guerrieri di Davide" }
 confidence = "low"
 sources = ["2 Sam 23:38"]
-notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the whole reign is the widest the verses support."
+notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david: 7 years at Hebron, 33 at Jerusalem, 2 Sam 5:5; 1 Ki 2:11). The list of 2 Sam 23:8-39 carries no date, so the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier, in David’s flight from Saul."
 
 [[people]]
 id = "araunah"
 name = { en = "Araunah", it = "Arauna" }
 aliases = ["Ornan"]
 sex = "male"
-refs = ["2 Sam 24:16-25"]
+refs = ["2 Sam 24:16-25", "1 Chr 21:15"]
 importance = "minor"
-sources = ["2 Sam 24:16-25"]
-notes = "A Jebusite who owned the threshing floor near Jerusalem where the pestilence stopped; he offered it to David, who bought it for 50 silver shekels and built an altar (2 Sam 24:16-25)."
+sources = ["2 Sam 24:16-25", "1 Chr 21:15"]
+notes = "A Jebusite who owned the threshing floor near Jerusalem where the pestilence stopped; he offered it to David, who bought it for 50 silver shekels and built an altar (2 Sam 24:16-25). 1 Chr 21:15 calls him Ornan."
 confidence = "high"
 
 [[people.periods]]
@@ -612,7 +612,7 @@ when = { between = ["1070 BCE", "1037 BCE"] }
 role = "lived"
 label = { en = "Owner of the threshing floor David bought for an altar", it = "Proprietario dell’aia che Davide comprò per un altare" }
 confidence = "low"
-sources = ["2 Sam 24:16-25"]
+sources = ["2 Sam 24:16-25", "1 Chr 21:15"]
 notes = "Window: David’s reign at Jerusalem, 1070 to 1037 BCE (entry david); 2 Sam 24 gives no year for the census and pestilence."
 
 [[people]]
@@ -632,7 +632,16 @@ role = "lived"
 label = { en = "Nurse of the aged King David", it = "Assistente dell’anziano re Davide" }
 confidence = "low"
 sources = ["1 Ki 1:3-4", "1 Ki 1:15"]
-notes = "Window: 1 Ki 1 is set when David was old and near his death, which entry david dates to 1037 BCE; the start is only the beginning of his reign at Jerusalem (1070 BCE). Adonijah’s request in 1 Ki 2:17-22 falls after David’s death, early in Solomon’s reign, and is not drawn."
+notes = "Window: 1 Ki 1 is set when David was old and near his death, which entry david dates to 1037 BCE; the start is only the beginning of his reign at Jerusalem (1070 BCE). Adonijah’s request in 1 Ki 2:17-22 falls after David’s death, early in Solomon’s reign, and is drawn as a second period. The first period is not her lifespan."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Adonijah asks for her as wife", it = "Adonia la chiede in moglie" }
+confidence = "low"
+sources = ["1 Ki 2:17-22"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). 1 Ki 2:17-22 has Adonijah ask for her through Bathsheba after David’s death; the verses give no year and no place."
 
 [[people]]
 id = "rei"
@@ -660,7 +669,7 @@ sex = "male"
 refs = ["1 Ki 1:8"]
 importance = "minor"
 sources = ["1 Ki 1:8"]
-notes = "Named with Zadok, Benaiah, Nathan and Rei among those who did not support Adonijah (1 Ki 1:8). The verse gives no father; he is not shown to be Shimei son of Gera (1 Ki 2:8) or Shimei brother of David (2 Sam 21:21)."
+notes = "Named with Zadok, Benaiah, Nathan and Rei among those who did not support Adonijah (1 Ki 1:8). 1 Ki 1:8 says only that he did not support Adonijah, not that he supported Solomon: the id “supporter-of-solomon” comes from the checklist row and is kept. The verse gives no father; he is not shown to be Shimei son of Gera (1 Ki 2:8) or Shimei brother of David (2 Sam 21:21)."
 confidence = "medium"
 
 [[people.periods]]
@@ -700,7 +709,7 @@ roles = ["priest"]
 refs = ["1 Ki 4:2"]
 importance = "minor"
 sources = ["1 Ki 4:2"]
-notes = "Listed first among Solomon’s high officials as the priest (1 Ki 4:2). His father Zadok is not yet in the data, so no parent link is written."
+notes = "Listed first among Solomon’s high officials as the priest (1 Ki 4:2). The verse says Zadok but not which Zadok: the Zadok of the data (zadok-son-ahitub-priest) is probably meant but is not stated, and 1 Chr 6:8-9 has an Azariah as a grandson of Zadok, so no parent link is written."
 confidence = "high"
 
 [[people.periods]]

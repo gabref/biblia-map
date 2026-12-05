@@ -79,3 +79,13 @@ Basis for all: the verses cited in each entry (read on disk, NWT English and Ita
 - Add Zadok (father of Azariah) and Shisha (batch 07) then link parents for Azariah son of Zadok, Ahijah and Elihoreph.
 - Elhanan son of Jaare-oregim, Abishai, Benaiah son of Jehoiada, Asahel, Elhanan son of Dodo, Mebunnai, Sibbecai are not in my batch (other batches or absent).
 - Eleazar son of Dodo could take parents once Dodo is entered (batch ownership unclear; Dodo left out here).
+
+## Review 2026-12-05
+
+- `jonathan-nephew-of-david`: `region = "philistia"` (2 Sam 21:20, war at Gath).
+- `araunah`: `1 Chr 21:15` added to refs and sources (it gives the alias Ornan); note says so.
+- `abishag`: second period, between 1037 and 998 BCE, "Adonijah asks for her as wife" (1 Ki 2:17-22), low; the first period's note says it is not her lifespan.
+- `shimei-supporter-of-solomon`: id kept (checklist row); note says 1 Ki 1:8 only says he did not support Adonijah.
+- `azariah-son-of-zadok`: stale note replaced: the verse says Zadok but not which one (zadok-son-ahitub-priest probably, not stated; 1 Chr 6:8-9 has an Azariah as a grandson); no parent link.
+- Mighty-men notes reworded: the reign is the period the list can be placed in; some deeds (2 Sam 23:13-17) are earlier.
+- The "needs outside this file" line about Zadok is out of date (he exists in b05).

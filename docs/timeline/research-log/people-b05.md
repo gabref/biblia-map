@@ -96,3 +96,12 @@ Family links written (each stated by a verse): the seven sons of David (2 Sam 5:
 - Mephibosheth son of Jonathan (2 Sam 9) is not in the data: needed for the parent link of mica-son-of-merib-baal.
 - No entries yet for Toi of Hamath (joram-son-of-toi), Shimeah (jehonadab-nephew-of-david), Nahash of Rabbah (shobi) or Abda (adoniram).
 - If Eliam, Ahitub, Jehoiada, Ammiel, Ithra and Abigail are ever entered, links to add: bath-sheba, zadok, benaiah, machir, amasa.
+
+## Review 2026-12-05
+
+- `elishua`: source `1 Chr 3:5-9` dropped (it does not name Elishua); 2 Sam 5:13-16 only.
+- `mica-son-of-merib-baal`: `parents = ["mephibosheth-son-of-jonathan"]` (2 Sam 9:12); stale note replaced. Id kept (checklist row); the note says the cited verse has "Mica" and "Mephibosheth" and that Merib-baal is from 1 Chr 8:34.
+- `jonathan-son-of-abiathar`, `ahimelech-son-of-abiathar`: `parents = ["abiathar"]` (2 Sam 15:27; 8:17); stale notes replaced.
+- `ahio-son-of-abinadab`, `uzzah-son-of-abinadab`: `parents = ["abinadab-of-kiriath-jearim"]` (2 Sam 6:3 "the sons of Abinadab", the house on the hill of 1 Sam 7:1).
+- `armoni`, `mephibosheth-son-of-rizpah`: `rizpah` added as second parent (2 Sam 21:8 "whom she bore to Saul").
+- The "not in the data" lines for Abiathar and Mephibosheth son of Jonathan are out of date (both exist in b04).

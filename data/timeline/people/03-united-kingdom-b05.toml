@@ -204,3 +204,199 @@ label = { en = "Keeps the Ark in his house for three months", it = "Tiene l’Ar
 confidence = "low"
 sources = ["2 Sam 6:10-11"]
 notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Three months is stated (2 Sam 6:11); the year is not."
+
+[[people]]
+id = "hadadezer"
+name = { en = "Hadadezer", it = "Adadezer" }
+sex = "male"
+roles = ["ruler"]
+refs = ["2 Sam 8:3-12", "2 Sam 10:16-19"]
+tags = ["ruler"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 8:3", "2 Sam 10:16", { cite = "it-1 “Hadadezer”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001798" }]
+notes = "Son of Rehob, king of Zobah (2 Sam 8:3). David defeated him; his army chief Shobach was killed at Helam (2 Sam 10:16-18). The Insight article gives no dates for his reign or the wars; Toi of Hamath had often fought him (2 Sam 8:10)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "reigned"
+label = { en = "King of Zobah, defeated by David", it = "Re di Zoba, sconfitto da Davide" }
+confidence = "low"
+sources = ["2 Sam 8:3-12", "2 Sam 10:16-19"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). 2 Sam 8 follows David’s reign over all Israel (8:15); 2 Sam 10 is placed within it. Not an exact reign; no source opened dates his reign."
+
+[[people]]
+id = "joram-son-of-toi"
+name = { en = "Joram (son of Toi)", it = "Ioram (figlio di Toi)" }
+sex = "male"
+refs = ["2 Sam 8:9-10"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 8:9-10", "1 Chr 18:9-10", { cite = "it-2 “Joram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002510" }]
+notes = "Sent by his father Toi, king of Hamath, to congratulate David after the defeat of Hadadezer (2 Sam 8:10); 1 Chr 18:10 spells the name Hadoram. Toi is not in the data, so no parent link."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Brings gifts to David", it = "Porta doni a Davide" }
+confidence = "low"
+sources = ["2 Sam 8:9-10"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). After David’s victory over Hadadezer (2 Sam 8:3-10); no year is given."
+
+[[people]]
+id = "jehoshaphat-son-of-ahilud"
+name = { en = "Jehoshaphat (son of Ahilud)", it = "Giosafat (figlio di Ailud)" }
+sex = "male"
+refs = ["2 Sam 8:16", "2 Sam 20:24", "1 Ki 4:3"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 8:16", "2 Sam 20:24", "1 Ki 4:3"]
+notes = "Recorder under David (2 Sam 8:16; 20:24) and again listed among Solomon’s officials (1 Ki 4:3). Not the king Jehoshaphat of Judah. His father Ahilud appears only here and is not entered."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Recorder to David and Solomon", it = "Cancelliere di Davide e di Salomone" }
+confidence = "low"
+sources = ["2 Sam 8:16", "2 Sam 20:24", "1 Ki 4:3"]
+notes = "Window: from David’s reign over all Israel (1070 BCE, entry david; 2 Sam 8:15-16) to the end of Solomon’s reign (998 BCE, entry solomon; 1 Ki 4:3). No year of appointment is given."
+
+[[people]]
+id = "ahimelech-son-of-abiathar"
+name = { en = "Ahimelech (son of Abiathar)", it = "Ahimelec (figlio di Abiatar)" }
+sex = "male"
+roles = ["priest"]
+refs = ["2 Sam 8:17"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 8:17"]
+notes = "Named with Zadok as a priest of David (2 Sam 8:17). Abiathar is not yet in the data, so no parent link."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest in David’s time", it = "Sacerdote al tempo di Davide" }
+confidence = "low"
+sources = ["2 Sam 8:17"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). No year is given."
+
+[[people]]
+id = "seraiah-secretary"
+name = { en = "Seraiah (secretary)", it = "Seraia (segretario)" }
+sex = "male"
+refs = ["2 Sam 8:17"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 8:17"]
+notes = "Secretary in David’s list of officials (2 Sam 8:17). 2 Sam 20:25 gives the secretary as Sheva; whether this is one man under two spellings is not stated and is not assumed. Not the Seraiah of Jeremiah’s time."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Secretary to David", it = "Segretario di Davide" }
+confidence = "low"
+sources = ["2 Sam 8:17"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). No year is given."
+
+[[people]]
+id = "zadok-son-ahitub-priest"
+name = { en = "Zadok (son of Ahitub)", it = "Zadoc (figlio di Ahitub)" }
+sex = "male"
+roles = ["priest"]
+refs = ["2 Sam 8:17", "2 Sam 15:24-29", "1 Ki 1:32-45", "1 Ki 2:35"]
+tags = ["priest"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 8:17", "1 Ki 2:35", { cite = "it-2 “Zadok”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004652" }]
+notes = "2 Sam 8:17 names him as son of Ahitub and a priest of David; he returned the Ark to Jerusalem with Abiathar in Absalom’s revolt (2 Sam 15:29); Solomon put him in Abiathar’s place (1 Ki 2:35). The Insight article names no father and gives no dates; it says he anointed Solomon and became high priest. Father Ahitub appears only as a name in 2 Sam 8:17 and is not entered."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Priest under David; in Abiathar’s place under Solomon", it = "Sacerdote sotto Davide; al posto di Abiatar sotto Salomone" }
+confidence = "low"
+sources = ["2 Sam 8:17", "2 Sam 15:29", "1 Ki 2:35"]
+notes = "Window: from David’s reign over all Israel (1070 BCE, entry david; 2 Sam 8:17) to the end of Solomon’s reign (998 BCE, entry solomon; 1 Ki 2:35, 4:4). The Insight article gives no years."
+
+[[people]]
+id = "benaiah-son-of-jehoiada"
+name = { en = "Benaiah (son of Jehoiada)", it = "Benaia (figlio di Ieoiada)" }
+sex = "male"
+refs = ["2 Sam 8:18", "2 Sam 23:20-23", "1 Ki 2:29-46"]
+tags = ["army-chief"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 8:18", "1 Ki 2:34-35", { cite = "it-1 “Benaiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000632" }]
+notes = "Over the Cherethites and Pelethites under David (2 Sam 8:18; 20:23); on Solomon’s order he struck down Joab and Shimei (1 Ki 2:34, 46) and was put over the army in Joab’s place (1 Ki 2:35; 4:4). His father Jehoiada (1 Chr 27:5 calls him chief priest) is left out as a name in a relation only; he is not Jehoiada the priest of Athaliah’s time."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Over the Cherethites and Pelethites; later chief of the army", it = "A capo dei cheretei e dei peletei; poi capo dell’esercito" }
+confidence = "low"
+sources = ["2 Sam 8:18", "1 Ki 2:35", "1 Ki 4:4"]
+notes = "Window: from David’s reign over all Israel (1070 BCE, entry david) to the end of Solomon’s reign (998 BCE, entry solomon). No year of appointment is given. Joab’s death (entry joab-son-of-zeruiah) fell in Solomon’s reign."
+
+[[people]]
+id = "ziba"
+name = { en = "Ziba", it = "Ziba" }
+sex = "male"
+refs = ["2 Sam 9:2-12", "2 Sam 16:1-4", "2 Sam 19:17-29"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 9:2-12", { cite = "it-2 “Ziba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004724" }]
+notes = "Servant of Saul’s house; David put him over Saul’s land for Mephibosheth (2 Sam 9:9-10); brought David supplies in Absalom’s revolt (2 Sam 16:1-4) and met him on his return (2 Sam 19:17). 2 Sam 9:10 gives him 15 sons and 20 servants. The Insight article gives no dates."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Servant of Saul’s house; steward of Saul’s land", it = "Servitore della casa di Saul; amministratore delle terre di Saul" }
+confidence = "low"
+sources = ["2 Sam 9:9-10", "2 Sam 16:1-4", "2 Sam 19:17"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). His scenes (2 Sam 9, 16, 19) all fall in David’s reign at Jerusalem; no year is given."
+
+[[people]]
+id = "machir-son-of-ammiel"
+name = { en = "Machir (son of Ammiel)", it = "Machir (figlio di Ammiel)" }
+sex = "male"
+refs = ["2 Sam 9:4-5", "2 Sam 17:27"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 9:4-5", "2 Sam 17:27"]
+notes = "Of Lo-debar: Mephibosheth lived in his house (2 Sam 9:4-5); he brought supplies to David at Mahanaim (2 Sam 17:27). Not Machir son of Manasseh (entry machir-son-of-manasseh). His father Ammiel appears only in this name and is not entered."
+
+[[people.periods]]
+place = "mahanaim"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Shelters Mephibosheth at Lo-debar; supplies David", it = "Ospita Mefiboset a Lo-Debar; rifornisce Davide" }
+confidence = "low"
+sources = ["2 Sam 9:4-5", "2 Sam 17:27-29"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Both scenes are in David’s reign at Jerusalem; no year is given."
+
+[[people]]
+id = "mica-son-of-merib-baal"
+name = { en = "Mica (son of Mephibosheth)", it = "Mica (figlio di Mefiboset)" }
+sex = "male"
+refs = ["2 Sam 9:12"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 9:12"]
+notes = "A young son of Mephibosheth at the time of 2 Sam 9:12. Mephibosheth son of Jonathan is not in the data, so no parent link."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "A young son when Mephibosheth is brought to David", it = "Figlio piccolo quando Mefiboset è portato da Davide" }
+confidence = "low"
+sources = ["2 Sam 9:12"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). A child at that scene (2 Sam 9:12); his birth year is not given and is not derived."

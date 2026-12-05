@@ -849,3 +849,24 @@ label = { en = "Sent by Zedekiah to Babylon, carrying Jeremiah’s letter", it =
 confidence = "low"
 sources = ["Jer 29:1-3"]
 notes = "Window: the letter followed the exile of Jeconiah (Jer 29:2; 617 BCE in the event jehoiachin-exiled) and Zedekiah sent the envoys as king (Jer 29:3; reign 617-607 BCE, entry zedekiah). The chapter gives no year, so the window is the reign."
+
+[[people]]
+id = "gemariah-son-of-hilkiah"
+name = { en = "Gemariah (son of Hilkiah)", it = "Ghemaria (figlio di Ilchia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 29:3"]
+importance = "minor"
+tags = ["envoy"]
+confidence = "high"
+sources = ["Jer 29:3"]
+notes = "Carried, with Elasah, Jeremiah’s letter to the exiles in Babylon, sent by King Zedekiah to Nebuchadnezzar (Jer 29:1-3). The verse does not say which Hilkiah is his father (entry hilkiah-high-priest is not linked). Not Gemariah son of Shaphan."
+
+[[people.periods]]
+region = "judah"
+when = "between 617 and 607 BCE"
+role = "served"
+label = { en = "Sent by Zedekiah to Babylon, carrying Jeremiah’s letter", it = "Mandato da Sedechia a Babilonia con la lettera di Geremia" }
+confidence = "low"
+sources = ["Jer 29:1-3"]
+notes = "Window: the letter followed the exile of Jeconiah (Jer 29:2; 617 BCE in the event jehoiachin-exiled) and Zedekiah sent the envoys as king (Jer 29:3; reign 617-607 BCE, entry zedekiah). The chapter gives no year, so the window is the reign."

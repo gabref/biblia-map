@@ -636,3 +636,216 @@ label = { en = "Overseer of the work on the house of Jehovah", it = "Soprintende
 confidence = "medium"
 sources = ["2 Chr 34:8", "2 Chr 34:12", "2 Chr 34:14"]
 notes = "Derived: the 18th year of Josiah (2 Chr 34:8) is 642 BCE in the event josiah-finds-the-law-book (reign 659-629 BCE, entry josiah; 659 counted as year 1, so 659 - 17 = 642). The overseers were already in place when the book of the Law was found during the work (34:14), and the work began in that 18th year (34:8); the verse does not date their appointment more closely."
+
+[[people]]
+id = "jehiel-leader-house-god"
+name = { en = "Jehiel (leader of the house of God under Josiah)", it = "Iehiel (preposto alla casa di Dio sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:8"]
+importance = "minor"
+tags = ["priest-family"]
+confidence = "high"
+sources = ["2 Chr 35:8-9"]
+notes = "Named with Hilkiah and Zechariah as leaders of the house of the true God who gave 2,600 Passover sacrifices and 300 cattle to the priests (2 Chr 35:8). Hilkiah is not linked here (the verse does not say which Hilkiah)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Leader of the house of God who gave Passover offerings", it = "Preposto alla casa di Dio che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:8-9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "zechariah-leader-house-god"
+name = { en = "Zechariah (leader of the house of God under Josiah)", it = "Zaccaria (preposto alla casa di Dio sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:8"]
+importance = "minor"
+tags = ["priest-family"]
+confidence = "high"
+sources = ["2 Chr 35:8-9"]
+notes = "Named with Hilkiah and Jehiel as leaders of the house of the true God who gave 2,600 Passover sacrifices and 300 cattle to the priests (2 Chr 35:8)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Leader of the house of God who gave Passover offerings", it = "Preposto alla casa di Dio che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:8-9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "conaniah-chief-of-levites"
+name = { en = "Conaniah (chief of the Levites under Josiah)", it = "Conania (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9). The verse calls Shemaiah and Nethanel his brothers. Not the Conaniah of Hezekiah’s day (entry conaniah-levite-charge-contributions)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "hashabiah-chief-of-levites"
+name = { en = "Hashabiah (chief of the Levites under Josiah)", it = "Asabia (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "jeiel-chief-of-levites"
+name = { en = "Jeiel (chief of the Levites under Josiah)", it = "Ieiel (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "jozabad-chief-of-levites"
+name = { en = "Jozabad (chief of the Levites under Josiah)", it = "Iozabad (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "nethanel-chief-of-levites"
+name = { en = "Nethanel (chief of the Levites under Josiah)", it = "Netanel (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+relations = [{ person = "conaniah-chief-of-levites", kind = "sibling" }]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9). The verse calls Shemaiah and Nethanel “his brothers” (Conaniah’s)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "shemaiah-chief-of-levites"
+name = { en = "Shemaiah (chief of the Levites under Josiah)", it = "Semaia (capo dei leviti sotto Giosia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 35:9"]
+relations = [{ person = "conaniah-chief-of-levites", kind = "sibling" }]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 35:9"]
+notes = "One of the chiefs of the Levites who gave 5,000 Passover sacrifices and 500 cattle to the Levites (2 Chr 35:9). The verse calls Shemaiah and Nethanel “his brothers” (Conaniah’s)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Chief of the Levites who gave Passover offerings", it = "Capo dei leviti che diede offerte per la Pasqua" }
+confidence = "medium"
+sources = ["2 Chr 35:1", "2 Chr 35:9", "2 Chr 35:19"]
+notes = "Derived: the Passover was held in the 18th year of Josiah’s reign (2 Chr 35:19, 35:1: slaughtered on the 14th day of the first month), 642 BCE in the events josiah-finds-the-law-book and josiah-reforms-and-passover (659 - 17 = 642). The contributions were made for that Passover (2 Chr 35:7-9)."
+
+[[people]]
+id = "elnathan-son-of-achbor"
+name = { en = "Elnathan (son of Achbor)", it = "Elnatan (figlio di Acbor)" }
+sex = "male"
+parents = ["achbor-son-of-micaiah"]
+region = "judah"
+refs = ["Jer 26:22"]
+importance = "minor"
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 26:22"]
+notes = "Sent by King Jehoiakim to Egypt with other men to bring back the prophet Urijah, who had fled (Jer 26:21-23). Jer 26:22 says “son of Achbor”; the parent link goes to achbor-son-of-micaiah (2 Ki 22:12), the only Achbor of the period in the data, as it-1 “Achbor” names Elnathan as his son (page opened). Not the Elnathan who is father of Nehushta (entry elnathan-father-of-nehushta; the verse does not say they are one man)."
+
+[[people.periods]]
+region = "judah"
+when = { from = "628 BCE", to = "628 BCE" }
+role = "served"
+label = { en = "Sent by Jehoiakim to bring Urijah back from Egypt", it = "Mandato da Ioiachim in Egitto a riportare Uria" }
+confidence = "low"
+sources = ["Jer 26:1", "Jer 26:20-23"]
+notes = "Window: the scene is told by the elders in the past tense (Jer 26:20-23), inside a passage dated to the beginning of Jehoiakim’s reign (Jer 26:1; 628 BCE, as the writings override for Jer 26 and entry jehoiakim, reign 628-618 BCE). It happened after he was king and before that passage, so both ends are the year the reign begins; the verse gives no interval, hence low and not widened to the whole reign."
+
+[[people]]
+id = "elasah"
+name = { en = "Elasah (son of Shaphan)", it = "Elasa (figlio di Safan)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 29:3"]
+importance = "minor"
+tags = ["envoy"]
+confidence = "high"
+sources = ["Jer 29:3"]
+notes = "Carried, with Gemariah, Jeremiah’s letter to the exiles in Babylon, sent by King Zedekiah to Nebuchadnezzar (Jer 29:1-3). The verse says “son of Shaphan” without saying he is the secretary Shaphan of Josiah (entry shaphan), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "between 617 and 607 BCE"
+role = "served"
+label = { en = "Sent by Zedekiah to Babylon, carrying Jeremiah’s letter", it = "Mandato da Sedechia a Babilonia con la lettera di Geremia" }
+confidence = "low"
+sources = ["Jer 29:1-3"]
+notes = "Window: the letter followed the exile of Jeconiah (Jer 29:2; 617 BCE in the event jehoiachin-exiled) and Zedekiah sent the envoys as king (Jer 29:3; reign 617-607 BCE, entry zedekiah). The chapter gives no year, so the window is the reign."

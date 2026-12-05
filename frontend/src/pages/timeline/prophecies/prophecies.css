@@ -1,0 +1,38 @@
+.pf-page, .pf-well, .pf-panel { display: flex; flex-direction: column; min-width: 0; gap: 10px; }
+.pf-page { gap: 18px; }
+.pf-well, .pf-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.pf-well { background: var(--bg-sunken); padding-bottom: 8px; }
+.pf-page :is(h2, p, dl, dd, ol) { margin: 0; }
+.pf-page h2 { font: 550 22px/1.2 var(--font-serif); }
+.pf-page .pf-panel h2 { font-size: 19px; }
+.pf-page button { cursor: pointer; }
+.pf-page .caption, .pf-page small { color: var(--ink-2); }
+.pf-toolbar, .pf-controls, .pf-panels, .pf-chain, .pf-hit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pf-toolbar { justify-content: space-between; gap: 12px; }
+.pf-controls > span, .pf-page dt { font-weight: 600; }
+.pf-controls button, .pf-hit, .pf-card, .pf-list-row {
+   color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px;
+}
+.pf-page button svg { display: inline-block; vertical-align: middle; }
+.pf-page button[aria-pressed=true] { border-color: var(--select); color: var(--select); background: var(--select-soft); }
+.pf-drawing { position: relative; min-width: 0; }
+.pf-drawing > svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.pf-drawing text { fill: var(--ink); font-size: 11px; }
+.pf-drawing .tl-pop { display: grid; gap: 4px; }
+.pf-ch-number { pointer-events: none; }
+.pf-drawing [data-landing], .pf-pick { cursor: pointer; }
+.pf-panels { align-items: flex-start; gap: 16px; }
+.pf-list { flex: 2 1 340px; }
+.pf-detail { flex: 3 1 560px; }
+.pf-list-columns, .pf-list-row { display: grid; grid-template-columns: minmax(0,1fr) min(52%,176px); align-items: center; gap: 8px; }
+.pf-list-columns { font-size: 11px; padding-inline: 8px; }
+.pf-list-row { width: 100%; height: 50px; text-align: start; }
+.pf-list-row > span :is(strong,small) { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.pf-list-row > svg { width: 100%; }
+.pf-chain { padding: 0; align-items: stretch; list-style: none; }
+.pf-chain li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pf-card { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 240px; padding: 10px 12px; text-align: start; overflow-wrap: anywhere; }
+.pf-detail dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 12px; }
+.pf-hit { width: 100%; text-align: start; padding: 8px; }
+.pf-hit small { margin-inline-start: auto; }
+.pf-band { touch-action: pan-y; }

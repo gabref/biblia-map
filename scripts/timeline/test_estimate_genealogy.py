@@ -27,18 +27,18 @@ name = "Jerusalem"
 region = "judah"
 """
 
-# Five measurable pairs, parents born 1500 BCE, ages 20 25 30 35 40: gmin 22, gmax 38.
+# Five measurable pairs, parents born 1050 BCE, ages 20 25 30 35 40: gmin 22, gmax 38.
 MEASURE = "".join(
     textwrap.dedent(f"""
     [[people]]
     id = "mp{n}"
     name = "MP{n}"
-    born = "1500 BCE"
+    born = "1050 BCE"
 
     [[people]]
     id = "mc{n}"
     name = "MC{n}"
-    born = "{1500 - age} BCE"
+    born = "{1050 - age} BCE"
     parents = ["mp{n}"]
     """)
     for n, age in enumerate([20, 25, 30, 35, 40])
@@ -166,22 +166,22 @@ class Measure(unittest.TestCase):
 
     def test_eras(self):
         self.assertEqual(eg.era_of_year(-2370), "pre-flood")  # 2371 BCE
-        self.assertEqual(eg.era_of_year(-2369), "flood-to-joseph")  # 2370 BCE
-        self.assertEqual(eg.era_of_year(-1699), "flood-to-joseph")  # 1700 BCE
-        self.assertEqual(eg.era_of_year(-1698), "after-1700")  # 1699 BCE
+        self.assertEqual(eg.era_of_year(-2369), "flood-to-judges")  # 2370 BCE
+        self.assertEqual(eg.era_of_year(-1099), "flood-to-judges")  # 1100 BCE
+        self.assertEqual(eg.era_of_year(-1098), "kings")  # 1099 BCE
 
     def test_pairs_one_per_parent_and_fallback(self):
         floruit = "".join(f"""
             [[people]]
             id = "fp{n}"
             name = "FP{n}"
-            periods = [{{ region = "judah", when = "c. 1100 BCE - 1060 BCE" }}]
+            periods = [{{ region = "judah", when = "c. 1000 BCE - 960 BCE" }}]
 
             [[people]]
             id = "fc{n}"
             name = "FC{n}"
             parents = ["fp{n}"]
-            periods = [{{ region = "judah", when = "{1100 - gap} BCE" }}, {{ region = "judah", when = "800 BCE" }}]
+            periods = [{{ region = "judah", when = "{1000 - gap} BCE" }}, {{ region = "judah", when = "800 BCE" }}]
             """ for n, gap in enumerate([10, 20, 30, 40, 50]))
         fx = Fixture({"m.toml": MEASURE + textwrap.dedent(floruit) + """
             [[people]]
@@ -198,56 +198,56 @@ class Measure(unittest.TestCase):
             [[people]]
             id = "multi"
             name = "Many children"
-            born = "1500 BCE"
+            born = "1050 BCE"
 
             [[people]]
             id = "k1"
             name = "K1"
-            born = "1470 BCE"
+            born = "1020 BCE"
             parents = ["multi"]
 
             [[people]]
             id = "k2"
             name = "K2"
-            born = "1460 BCE"
+            born = "1010 BCE"
             parents = ["multi"]
 
             [[people]]
             id = "k3"
             name = "K3"
-            born = "1410 BCE"
+            born = "960 BCE"
             parents = ["multi"]
 
             [[people]]
             id = "wide"
             name = "Wide window"
-            born = { between = ["1500 BCE", "1480 BCE"] }
+            born = { between = ["1050 BCE", "1030 BCE"] }
             parents = ["mp0"]
-            periods = [{ region = "judah", when = { between = ["1500 BCE", "1400 BCE"] } }]
+            periods = [{ region = "judah", when = { between = ["1050 BCE", "950 BCE"] } }]
 
             [[people]]
             id = "bound"
             name = "Open bound"
-            born = "before 1460 BCE"
+            born = "before 1010 BCE"
             parents = ["fp0"]
 
             [[people]]
             id = "est"
             name = "Estimated child"
             parents = ["fp1"]
-            periods = [{ region = "judah", when = "1090 BCE", notes = "Estimated: test" }]
+            periods = [{ region = "judah", when = "990 BCE", notes = "Estimated: test" }]
 
             [[people]]
             id = "same-start"
             name = "Shares the parent's scene"
             parents = ["fp2"]
-            periods = [{ region = "judah", when = "1100 BCE" }]
+            periods = [{ region = "judah", when = "1000 BCE" }]
 
             [[people]]
             id = "close"
             name = "Under ten years"
             parents = ["fp2"]
-            periods = [{ region = "judah", when = "1095 BCE" }]
+            periods = [{ region = "judah", when = "995 BCE" }]
             """})
         try:
             pairs = eg.collect_pairs(fx.data().people)
@@ -262,18 +262,18 @@ class Measure(unittest.TestCase):
             self.assertEqual(next(x for x in floru if x.parent == "fp2").children, (("fc2", 30),))
             self.assertEqual([x.era for x in birth].count("pre-flood"), 1)
             gls, messages = eg.measure(pairs)
-            g = gls[("birth", "after-1700")]
-            self.assertEqual((g.gmin, g.gmax, g.n, g.source_era), (23, 40, 6, "after-1700"))
-            g = gls[("floruit", "after-1700")]
+            g = gls[("birth", "kings")]
+            self.assertEqual((g.gmin, g.gmax, g.n, g.source_era), (23, 40, 6, "kings"))
+            g = gls[("floruit", "kings")]
             self.assertEqual((g.gmin, g.gmax, g.n), (14, 46, 5))
-            # Flood to Joseph has none: falls back to the neighbour with more pairs
-            g = gls[("birth", "flood-to-joseph")]
-            self.assertEqual((g.source_era, g.gmin, g.own_n), ("after-1700", 23, 0))
-            self.assertIn("used because birth gaps Flood to Joseph", g.describe())
+            # Flood to the judges has none: falls back to the neighbour with more pairs
+            g = gls[("birth", "flood-to-judges")]
+            self.assertEqual((g.source_era, g.gmin, g.own_n), ("kings", 23, 0))
+            self.assertIn("used because birth gaps Flood to the judges", g.describe())
             # before the Flood: 1 pair, and its nearest era has none of its own: not usable
             self.assertFalse(gls[("birth", "pre-flood")].usable)
             self.assertTrue(any("listed, not written" in m for m in messages))
-            self.assertTrue(any("using the birth range of after 1700 BCE" in m for m in messages))
+            self.assertTrue(any("using the birth range of kings and after (parents after 1100 BCE)" in m for m in messages))
         finally:
             fx.close()
 
@@ -281,18 +281,18 @@ class Measure(unittest.TestCase):
         def pairs(measure, era, n, age):
             return [eg.Pair(measure, era, f"{measure}-{era}-{i}", -1000, (("c", age + i),), age + i)
                     for i in range(n)]
-        ps = pairs("birth", "after-1700", 1, 30) + pairs("floruit", "after-1700", 5, 20) \
-            + pairs("birth", "flood-to-joseph", 5, 60)
+        ps = pairs("birth", "kings", 1, 30) + pairs("floruit", "kings", 5, 20) \
+            + pairs("birth", "flood-to-judges", 5, 60)
         gls, messages = eg.measure(ps)
-        g = gls[("birth", "after-1700")]
-        self.assertEqual((g.source_measure, g.source_era, g.gmin, g.gmax), ("floruit", "after-1700", 20, 24))
+        g = gls[("birth", "kings")]
+        self.assertEqual((g.source_measure, g.source_era, g.gmin, g.gmax), ("floruit", "kings", 20, 24))
         self.assertIn("from first period to first period", g.describe())
-        self.assertIn("used because birth gaps after 1700 BCE have only 1 pair)", g.describe())
+        self.assertIn("used because birth gaps kings and after (parents after 1100 BCE) have only 1 pair)", g.describe())
         # no same-era range of the other measure: the neighbouring era of the same measure
-        g = gls[("floruit", "flood-to-joseph")]
-        self.assertEqual((g.source_measure, g.source_era), ("birth", "flood-to-joseph"))
+        g = gls[("floruit", "flood-to-judges")]
+        self.assertEqual((g.source_measure, g.source_era), ("birth", "flood-to-judges"))
         g = gls[("floruit", "pre-flood")]
-        self.assertFalse(g.usable)  # neither birth gaps before the Flood nor floruit Flood to Joseph
+        self.assertFalse(g.usable)  # neither birth gaps before the Flood nor floruit Flood to the judges
         self.assertTrue(any("listed, not written" in m for m in messages))
 
 
@@ -471,8 +471,8 @@ class Windows(unittest.TestCase):
             parents = ["nobody"]
             """)
         lengths = gl()
-        lengths[("floruit", "after-1700")] = eg.GenLength("floruit", "after-1700", 7, 10, 15,
-                                                             source_era="after-1700", source_measure="floruit",
+        lengths[("floruit", "kings")] = eg.GenLength("floruit", "kings", 7, 10, 15,
+                                                             source_era="kings", source_measure="floruit",
                                                              own_n=7)
         # a birth anchor uses birth gaps (20-40)
         e = eg.estimate_one(data, lengths, data.people["mid"], 6, False)
@@ -492,11 +492,11 @@ class Windows(unittest.TestCase):
     def test_too_few_pairs_listed_not_written(self):
         data = self.load(FAMILY)
         lengths = gl()
-        lengths[("birth", "after-1700")] = eg.GenLength("birth", "after-1700", 2, own_n=2)
+        lengths[("birth", "kings")] = eg.GenLength("birth", "kings", 2, own_n=2)
         e = eg.estimate_one(data, lengths, data.people["low"], 6, False)
         self.assertEqual(e.status, "too-few-pairs")
         self.assertIsNone(e.window)
-        self.assertIn("birth gaps / after 1700 BCE", e.reason)
+        self.assertIn("birth gaps / kings and after (parents after 1100 BCE)", e.reason)
         self.assertEqual(eg.write_estimates(data, [e], None), [])
 
     def test_walk_passes_through_before_after_births(self):
@@ -713,7 +713,7 @@ class Bounds(unittest.TestCase):
         self.assertTrue(any(x.person.id == "gomer" for x in eg.estimate_all(self.data, self.gl, 6, False)))
 
     def test_bound_propagates_with_the_era_of_each_parent(self):
-        # Gomer is now -2369..-2282 (after the Flood), so his son is counted with Flood-to-Joseph gaps
+        # Gomer is now -2369..-2282 (after the Flood), so his son is counted with Flood-to-judges gaps
         e = self.est("ashkenaz")
         self.assertEqual(window(e), ("2340 BCE", "2190 BCE"))  # -2369+30 = -2339, -2282+92 = -2190
         self.assertIn("2 generations below japheth", e.notes)
@@ -745,8 +745,8 @@ class Bounds(unittest.TestCase):
         # latest from a 2371 BCE parent (+187)
         lo, hi, eras = eg.step(-2399, -2299, "birth", g, down=True)
         self.assertEqual((lo, hi), (-2339, -2183))
-        self.assertEqual(eras, {"pre-flood", "flood-to-joseph"})
-        # going up from a child born 2368 BCE: a Flood-to-Joseph parent (2460-2398 BCE) is impossible
+        self.assertEqual(eras, {"pre-flood", "flood-to-judges"})
+        # going up from a child born 2368 BCE: a Flood-to-judges parent (2460-2398 BCE) is impossible
         # (the parent would be born before 2370 BCE), a pre-Flood one is 2555-2434 BCE
         lo, hi, eras = eg.step(-2367, -2367, "birth", g, down=False)
         self.assertEqual((lo, hi, eras), (-2554, -2433, {"pre-flood"}))
@@ -1047,6 +1047,129 @@ class Scenes(unittest.TestCase):
             fx.close()
 
 
+SIBLINGS = """
+[[people]]
+id = "nahshon"
+name = "Nahshon"
+periods = [{ region = "sinai", when = "1500 BCE" }]
+
+[[people]]
+id = "salmon"
+name = "Salmon"
+parents = ["nahshon"]
+
+[[people]]
+id = "boaz"
+name = "Boaz"
+parents = ["salmon"]
+
+[[people]]
+id = "obed"
+name = "Obed"
+parents = ["boaz"]
+periods = [{ region = "judah", when = { between = ["1400 BCE", "1301 BCE"] } }]
+
+[[people]]
+id = "jesse"
+name = "Jesse"
+born = "before 1107 BCE"
+parents = ["obed"]
+
+[[people]]
+id = "david"
+name = "David"
+born = "1107 BCE"
+parents = ["jesse"]
+region = "judah"
+
+[[people]]
+id = "nethanel"
+name = "Nethanel"
+parents = ["jesse"]
+
+[[people]]
+id = "amnon"
+name = "Amnon"
+parents = ["david"]
+
+[[people]]
+id = "nethanels-son"
+name = "Nethanel's son"
+parents = ["nethanel"]
+
+[[people]]
+id = "top4"
+name = "Top"
+born = "1000 BCE"
+region = "egypt"
+
+[[people]]
+id = "a4"
+name = "A"
+parents = ["top4"]
+
+[[people]]
+id = "b4"
+name = "B"
+parents = ["a4"]
+
+[[people]]
+id = "c4"
+name = "C"
+parents = ["b4"]
+
+[[people]]
+id = "x4"
+name = "X"
+parents = ["c4"]
+
+[[people]]
+id = "s4"
+name = "Sibling dated by death only"
+parents = ["c4"]
+died = "850 BCE"
+"""
+
+
+class Siblings(unittest.TestCase):
+    """Fix 5: up-then-down paths (siblings, cousins) and the far-region flag."""
+
+    def setUp(self):
+        self.fx = Fixture({"s.toml": SIBLINGS})
+        self.data = self.fx.data()
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_sibling_is_the_nearest_anchor(self):
+        e = est_for(self.data, "nethanel")
+        self.assertEqual((e.above.anchor, e.above.gens), ("david", 2))
+        # David -1106 up one: -1146..-1126 (Jesse, born before 1107 BCE); down one: -1126..-1086
+        self.assertEqual(window(e), ("1130 BCE", "1085 BCE"))
+        self.assertEqual(e.region, "judah")
+        self.assertIn("1 generation up to jesse and 1 generation down to david (a sibling)", e.notes)
+
+    def test_cousin_through_two_steps_each_way(self):
+        e = est_for(self.data, "nethanels-son")
+        # up 2 (nethanel, jesse), down 1 (david): a first cousin once removed is 3 steps
+        self.assertEqual((e.above.anchor, e.above.gens), ("david", 3))
+        self.assertIn("2 generations up to jesse and 1 generation down to david", e.notes)
+
+    def test_side_paths_never_start_downwards(self):
+        hits = eg.walk_side(self.data.people, "jesse", 6)
+        self.assertNotIn("amnon", [h.anchor for h in hits])
+        self.assertEqual([h.anchor for h in eg.walk_side(self.data.people, "david", 6)], [])  # nobody dated
+
+    def test_far_region_is_flagged(self):
+        e = est_for(self.data, "x4")
+        self.assertEqual((e.above.anchor, e.above.gens, e.region), ("top4", 4, "egypt"))
+        self.assertIn("s4", e.flag)  # a placed sibling 2 steps away
+        self.assertEqual(est_for(self.data, "a4").flag, "")
+        out = io.StringIO()
+        eg.report(self.data, eg.estimate_all(self.data, GL, 6, False), out)
+        self.assertIn("Region from far away", out.getvalue())
+
+
 class Writing(unittest.TestCase):
     FILE = MEASURE + """
 # family
@@ -1151,7 +1274,7 @@ parents = ["mid"]
         self.assertEqual(self.fx.text("a.toml"), before)
         self.assertIn("dry run", out)
         self.assertIn("mp0: 20  (mc0 20)", out)
-        self.assertIn("after 1700 BCE: 5 pairs; 22-38 years", out)
+        self.assertIn("kings and after (parents after 1100 BCE): 5 pairs; 22-38 years", out)
         self.assertIn("collapsed windows (from = to): 0", out)
         self.assertIn("estimated: 4", out)
 

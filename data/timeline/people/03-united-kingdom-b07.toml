@@ -1,0 +1,631 @@
+# Batch 07 of the people program (1 Ki 4:3 to 1 Chr 11:45): research log docs/timeline/research-log/people-b07.md
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low).
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+# ---------------------------------------------------------------- Solomon's officials (1 Ki 4:1-19)
+
+[[people]]
+id = "azariah-son-of-nathan"
+name = { en = "Azariah (son of Nathan)", it = "Azaria (figlio di Natan)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:5"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-5"]
+notes = "One of Solomon’s high officials: over the deputies (1 Ki 4:5). The verse does not say whether this Nathan is the prophet Nathan, so no parent is linked. Distinct from Azariah son of Zadok, the priest (1 Ki 4:2)."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Over Solomon’s deputies", it = "Capo dei delegati di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:5"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). 1 Ki 4:1-19 lists the officials of the reign without a year for any appointment."
+
+[[people]]
+id = "zabud"
+name = { en = "Zabud", it = "Zabud" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Ki 4:5"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-5"]
+notes = "Son of Nathan, a priest and the king’s friend under Solomon (1 Ki 4:5). The verse does not say which Nathan, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Priest and friend of the king", it = "Sacerdote e amico del re" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:5"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). No year of appointment is given."
+
+[[people]]
+id = "ahishar"
+name = { en = "Ahishar", it = "Aisar" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:6"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:1-6"]
+notes = "Over Solomon’s household (1 Ki 4:6)."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Over the royal household", it = "Incaricato della casa reale" }
+confidence = "low"
+sources = ["1 Ki 4:1", "1 Ki 4:6"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). No year of appointment is given."
+
+[[people]]
+id = "ahinadab"
+name = { en = "Ahinadab (son of Iddo)", it = "Ainadab (figlio di Iddo)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:14"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:14"]
+notes = "One of Solomon’s twelve deputies, in Mahanaim (1 Ki 4:14). His father Iddo is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Mahanaim", it = "Delegato di Salomone a Maanaim" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:14"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "baana-son-of-ahilud"
+name = { en = "Baana (son of Ahilud)", it = "Baana (figlio di Ailud)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:12"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:12"]
+notes = "One of Solomon’s twelve deputies, over Taanach, Megiddo and Beth-shean (1 Ki 4:12). Ahilud is only named (the recorder Jehoshaphat is also a son of Ahilud, 1 Ki 4:3, but the verses do not call the two brothers)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon at Taanach, Megiddo and Beth-shean", it = "Delegato di Salomone a Taanac, Meghiddo e Bet-Sean" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:12"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "baana-son-of-hushai"
+name = { en = "Baana (son of Hushai)", it = "Baana (figlio di Husai)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:16"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:16"]
+notes = "One of Solomon’s twelve deputies, in Asher and Bealoth (1 Ki 4:16). The verse does not say whether his father Hushai is David’s friend Hushai the Archite (entry hushai), so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Asher and Bealoth", it = "Delegato di Salomone in Aser e Bealot" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:16"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "jehoshaphat-son-of-paruah"
+name = { en = "Jehoshaphat (son of Paruah)", it = "Giosafat (figlio di Parua)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:17"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:17"]
+notes = "One of Solomon’s twelve deputies, in Issachar (1 Ki 4:17). Not the recorder Jehoshaphat son of Ahilud (1 Ki 4:3)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Issachar", it = "Delegato di Salomone in Issacar" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:17"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "shimei-son-of-ela"
+name = { en = "Shimei (son of Ela)", it = "Simei (figlio di Ela)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:18"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:18"]
+notes = "One of Solomon’s twelve deputies, in Benjamin (1 Ki 4:18). The verse does not link him to any other Shimei."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Benjamin", it = "Delegato di Salomone in Beniamino" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:18"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of the twelve deputies has no year."
+
+[[people]]
+id = "geber"
+name = { en = "Geber", it = "Gheber" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 4:19"]
+tags = ["official"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:7", "1 Ki 4:19"]
+notes = "Geber son of Uri was Solomon’s deputy in Gilead (1 Ki 4:19). 1 Ki 4:13 also names a deputy at Ramoth-gilead only as “the son of Geber”; the verses do not say whether this is the same Geber, so 1 Ki 4:13 is not used here. Uri is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "served"
+label = { en = "Deputy of Solomon in Gilead", it = "Delegato di Salomone in Galaad" }
+confidence = "low"
+sources = ["1 Ki 4:7", "1 Ki 4:19"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list has no year."
+
+[[people]]
+id = "basemath-daughter-of-solomon"
+name = { en = "Basemath (daughter of Solomon)", it = "Basemat (figlia di Salomone)" }
+sex = "female"
+parents = ["solomon"]
+region = "judah"
+refs = ["1 Ki 4:15"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:15"]
+notes = "Another of Solomon’s daughters, married to Ahimaaz, his deputy in Naphtali (1 Ki 4:15). Ahimaaz has no entry in the data, so no spouse is linked. Not the Basemath wife of Esau."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:15"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given for her birth or marriage."
+
+[[people]]
+id = "taphath"
+name = { en = "Taphath", it = "Tafat" }
+sex = "female"
+parents = ["solomon"]
+region = "judah"
+refs = ["1 Ki 4:11"]
+tags = ["king-family"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 4:11"]
+notes = "Solomon’s daughter, who became the wife of the deputy over the slopes of Dor, named only as the son of Abinadab (1 Ki 4:11). He has no name in the verse, so no spouse is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
+confidence = "low"
+sources = ["1 Ki 4:11"]
+notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given."
+
+# ---------------------------------------------------------------- Solomon's building and his resisters
+
+[[people]]
+id = "hiram-craftsman"
+name = { en = "Hiram (craftsman)", it = "Hiram (artigiano)" }
+sex = "male"
+region = "judah"
+refs = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14"]
+tags = ["craftsman"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14", { cite = "it-1 “Hiram-abi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002036" }]
+notes = "Brought from Tyre by Solomon; a skilled coppersmith who made the temple’s copper work (1 Ki 7:13-14, 40). 2 Chr 2:13-14 calls him Huram-abi (Hiram-abi), sent by the king of Tyre. Disagreement in the verses: his mother is of Naphtali (1 Ki 7:14) or a Danite woman (2 Chr 2:14); both say his father was a man of Tyre. it-1 “Hiram-abi” (opened) gives no parentage and no date. He is not the king of Tyre (entry hiram-king-of-tyre). Mother and father are not named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+place = "jerusalem"
+when = { between = ["1034 BCE", "1027 BCE"] }
+role = "served"
+label = { en = "Coppersmith for the temple", it = "Lavoratore del rame per il tempio" }
+confidence = "low"
+sources = ["1 Ki 7:13-14", "1 Ki 7:40", "1 Ki 7:51", "1 Ki 6:37-38"]
+notes = "Window: his work was done for the house of Jehovah (1 Ki 7:40), which Solomon built 1034-1027 BCE (entry temple-built, 1 Ki 6:37-38). The verses give no year for his arrival or for the casting."
+
+[[people]]
+id = "hadad-the-edomite"
+name = { en = "Hadad (the Edomite)", it = "Adad (l’edomita)" }
+sex = "male"
+region = "edom"
+refs = ["1 Ki 11:14-22"]
+tags = ["resister"]
+confidence = "medium"
+sources = ["1 Ki 11:14-22", "1 Ki 11:25", { cite = "it-1 “Hadad” (entry 4)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001797" }]
+notes = "Of the royal family of Edom; fled to Egypt as a young boy when Joab wiped out Edom’s males after David’s victory, was favoured by Pharaoh, and after hearing that David and Joab were dead asked to return and became a resister of Solomon (1 Ki 11:14-22, 25). it-1 “Hadad” (opened) gives no years and does not name the Pharaoh. Birth and death are not dated. His wife is Tahpenes’s sister, who is not named (1 Ki 11:19), so no spouse is linked."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Returns from Egypt and resists Solomon", it = "Torna dall’Egitto e si oppone a Salomone" }
+confidence = "low"
+sources = ["1 Ki 11:14", "1 Ki 11:21-22", "1 Ki 11:25"]
+notes = "Window: he asked to leave Egypt after David’s death (1 Ki 11:21; David died 1037 BCE, entry david) and was a resister in Solomon’s reign (until 998 BCE, entry solomon). The verses give no year for his return; his earlier years in Egypt fall in David’s reign without a stated year."
+
+[[people]]
+id = "tahpenes"
+name = { en = "Tahpenes", it = "Tahpenès" }
+sex = "female"
+roles = ["queen"]
+region = "egypt"
+refs = ["1 Ki 11:19-20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 11:19-20"]
+notes = "The queen of the Pharaoh who received Hadad; Hadad married her sister, and she brought up his son Genubath in Pharaoh’s house (1 Ki 11:19-20). The Pharaoh is not named. Her sister is not named, so no relation is linked."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1077 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Queen at Pharaoh’s court", it = "Regina alla corte del faraone" }
+confidence = "low"
+sources = ["1 Ki 11:17-22"]
+notes = "Window: Hadad fled to Egypt in David’s reign (1077-1037 BCE, entry david; the year is not stated) and left Egypt after David’s death, in Solomon’s reign (ends 998 BCE, entry solomon). She is shown at the court throughout his stay; no year is given."
+
+[[people]]
+id = "genubath"
+name = { en = "Genubath", it = "Ghenubàt" }
+sex = "male"
+parents = ["hadad-the-edomite"]
+region = "egypt"
+refs = ["1 Ki 11:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 11:20"]
+notes = "Son of Hadad by the sister of Tahpenes; brought up by Tahpenes in Pharaoh’s house among Pharaoh’s sons (1 Ki 11:20). Nothing more is said of him. His mother is not named, so only Hadad is linked."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1077 BCE", "998 BCE"] }
+role = "lived"
+label = { en = "Raised in Pharaoh’s house", it = "Cresciuto nella casa del faraone" }
+confidence = "low"
+sources = ["1 Ki 11:17-22"]
+notes = "Window: he was born after Hadad’s marriage in Egypt, which followed Hadad’s flight in David’s reign (1077-1037 BCE, entry david; no year stated), and Hadad’s return came in Solomon’s reign (ends 998 BCE, entry solomon). The verses give no year for his birth."
+
+[[people]]
+id = "rezon"
+name = { en = "Rezon", it = "Rezon" }
+sex = "male"
+roles = ["ruler"]
+region = "aram"
+refs = ["1 Ki 11:23-25"]
+groups = ["kingdom-of-aram-damascus"]
+tags = ["resister"]
+confidence = "medium"
+sources = ["1 Ki 11:23-25", "1 Chr 18:3-6", { cite = "it-2 “Rezon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003722" }]
+notes = "Son of Eliada, who fled from Hadadezer of Zobah, led a raiding band after David’s victory, settled in Damascus and began to reign there; a resister of Solomon all his days (1 Ki 11:23-25). it-2 “Rezon” (opened) says he began to reign at an undisclosed time, gives no dates, and offers the identification with Hezion (1 Ki 15:18) only as “some suggest”; that identification is not used. Birth and death are not dated."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = { from = { between = ["1077 BCE", "1037 BCE"] }, to = "after 1037 BCE" }
+role = "reigned"
+of = "kingdom-of-aram-damascus"
+label = { en = "King at Damascus, resister of Solomon", it = "Re a Damasco, avversario di Salomone" }
+confidence = "low"
+sources = ["1 Ki 11:23-25", "1 Chr 18:3-6", { cite = "it-2 “Rezon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003722" }]
+notes = "Derived reign: he fled and gathered his band when David defeated Hadadezer (1 Ki 11:24; 1 Chr 18:3-6), in David’s reign (1077-1037 BCE, entry david), so the start is a window in that reign; the verses then make him a resister all the days of Solomon while he reigned over Syria (1 Ki 11:25), so the reign goes past 1037 BCE. No source opened gives years, an end, or a successor; the end is left open."
+
+# ---------------------------------------------------------------- David's mighty warriors (1 Chr 11:10-47)
+# Window for all: David's reign, 1077-1037 BCE (entry david). 1 Chr 11:10 says the heads of the warriors backed David's kingship; the list gives no year for any man.
+
+[[people]]
+id = "elhanan-son-of-dodo"
+name = { en = "Elhanan (son of Dodo)", it = "Elanan (figlio di Dodo)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:26", "2 Sam 23:24"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:26", "2 Sam 23:24"]
+notes = "Of Bethlehem, one of David’s mighty warriors, among the thirty (1 Chr 11:26; 2 Sam 23:24). Dodo is only named, so no parent is linked. The verses do not identify him with Elhanan son of Jair (1 Chr 20:5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:26"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "ahijah-pelonite-davids-warrior"
+name = { en = "Ahijah (the Pelonite)", it = "Ahia (il pelonita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:36"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:36"]
+notes = "One of David’s mighty warriors, called the Pelonite (1 Chr 11:36). Not linked to any other Ahijah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:36"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "hepher-mecherathite-davids-warrior"
+name = { en = "Hepher (the Mecherathite)", it = "Efer (il mecheratita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:36"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:36"]
+notes = "One of David’s mighty warriors, called the Mecherathite (1 Chr 11:36)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:36"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "joel-brother-of-nathan"
+name = { en = "Joel (brother of Nathan)", it = "Gioele (fratello di Natan)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:38"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:38"]
+notes = "One of David’s mighty warriors, named as the brother of Nathan (1 Chr 11:38). Nathan is only named and has no entry, so no sibling is linked. Not linked to the prophet Joel."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:38"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "mibhar"
+name = { en = "Mibhar", it = "Mibar" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:38"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:38"]
+notes = "Son of Hagri, one of David’s mighty warriors (1 Chr 11:38). Hagri is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:38"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "zabad-son-of-ahlai"
+name = { en = "Zabad (son of Ahlai)", it = "Zabad (figlio di Alai)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:41"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:41"]
+notes = "One of David’s mighty warriors (1 Chr 11:41). Ahlai is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:41"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "adina"
+name = { en = "Adina", it = "Adina" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:42"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:42"]
+notes = "A Reubenite, head of the Reubenites, with 30 men, among David’s warriors (1 Chr 11:42). Son of Shiza, who is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Reubenite head among David’s warriors", it = "Capo dei rubeniti tra i guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:42"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "hanan-son-of-maacah"
+name = { en = "Hanan (son of Maacah)", it = "Hanan (figlio di Maaca)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:43"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:43"]
+notes = "One of David’s mighty warriors (1 Chr 11:43). Maacah is only named (the text does not say whether a man or a woman), so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:43"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "joshaphat-mithnite-davids-warrior"
+name = { en = "Joshaphat (the Mithnite)", it = "Iosafat (il mitnita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:43"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:43"]
+notes = "One of David’s mighty warriors, called the Mithnite (1 Chr 11:43). Not linked to any other Jehoshaphat."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:43"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "uzzia"
+name = { en = "Uzzia (the Ashterathite)", it = "Uzzia (l’asteratita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "One of David’s mighty warriors, called the Ashterathite (1 Chr 11:44). Not linked to King Uzziah of Judah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "shama"
+name = { en = "Shama (son of Hotham)", it = "Sama (figlio di Otam)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "With Jeiel, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked; the two sons are not linked as siblings because no entry gives the father."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "jeiel-son-of-hotham"
+name = { en = "Jeiel (son of Hotham)", it = "Ieiel (figlio di Otam)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "With Shama, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "jediael-son-of-shimri"
+name = { en = "Jediael (son of Shimri)", it = "Iediael (figlio di Simri)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:45"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:45"]
+notes = "One of David’s mighty warriors, with his brother Joha the Tizite (1 Chr 11:45). Shimri is only named, so no parent is linked. The verses do not identify him with any other Jediael."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."

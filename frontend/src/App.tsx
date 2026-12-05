@@ -1,5 +1,5 @@
-import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, GitBranch, Home, Keyboard } from 'lucide-react';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard } from 'lucide-react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
@@ -25,8 +25,10 @@ import {
    chapterHref,
    insightsHref,
    navigate,
+   researchHref,
    routeHref,
    studyHref,
+   timelineHref,
    useRoute,
    verseHref,
    type AppRoute,
@@ -34,6 +36,7 @@ import {
    type RouteParams,
    type VerseLocation,
 } from './routing/routes';
+import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
 import type { SearchData } from './search/searchData';
 
 const STYLEGUIDE_PATH = /^\/styleguide\/?$/;
@@ -45,7 +48,7 @@ const VerseSearchPalette = lazy(loadPalette);
 const ErrorState = lazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
 const ShortcutsSheet = lazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
-type NavId = 'home' | 'verse' | 'read' | 'insights' | 'study';
+type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'study';
 
 interface NavItem {
    id: NavId;
@@ -102,6 +105,12 @@ export function routeTitle(route: AppRoute, styleguide: boolean, locale: Locale,
             break;
          case 'insights':
             title = t('shell.nav.insights');
+            break;
+         case 'timeline':
+            title = t(`timeline.view.${route.view}.title`);
+            break;
+         case 'research':
+            title = t('research.title');
             break;
          case 'study':
             title = t('shell.nav.study');
@@ -339,13 +348,16 @@ export function App(): React.ReactElement {
          { id: 'verse', href: verseHref(verseTarget, linkParams), label: 'shell.nav.verse', icon: <GitBranch size={18} /> },
          { id: 'read', href: chapterHref(readTarget, linkParams), label: 'shell.nav.read', icon: <BookOpen size={18} /> },
          { id: 'insights', href: insightsHref(undefined, linkParams), label: 'shell.nav.insights', icon: <BarChart3 size={18} /> },
+         { id: 'timeline', href: timelineHref('main', linkParams), label: 'timeline.nav.group', icon: <History size={18} /> },
+         { id: 'research', href: researchHref(undefined, linkParams), label: 'timeline.nav.research', icon: <FileText size={18} /> },
          { id: 'study', href: studyHref(undefined, undefined, linkParams), label: 'shell.nav.study', icon: <Bookmark size={18} /> },
       ];
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [ linkParams, lastVisited, currentVerse?.bookNumber, currentVerse?.chapterNumber, currentVerse?.verseNumber, route ]);
 
    const activeNav: NavId | null =
-      !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study')
+      !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
+         || route.name === 'research' || (route.name === 'timeline' && route.view !== 'review'))
          ? route.name
          : route.name === 'book' && !isStyleguide
             ? 'insights'
@@ -402,23 +414,28 @@ export function App(): React.ReactElement {
                   const active = item.id === activeNav;
 
                   return (
-                     <AppLink
-                        key={item.id}
-                        href={item.href}
-                        className={active ? 'nav-link active' : 'nav-link'}
-                        aria-current={active ? 'page' : undefined}
-                        data-active={active}
-                        onPointerEnter={() => preloadPage(item.id, datasetId)}
-                        onFocus={() => preloadPage(item.id, datasetId)}
-                     >
-                        {item.icon}
-                        <span>{t(item.label)}</span>
-                        {item.id === 'study' && savedCount > 0 ? (
-                           <span className="nav-count" aria-label={t('home.nav.savedCount', { count: savedCount })}>
-                              {savedCount > 99 ? '99+' : savedCount}
-                           </span>
-                        ) : null}
-                     </AppLink>
+                     <Fragment key={item.id}>
+                        <AppLink
+                           data-nav={item.id}
+                           href={item.href}
+                           className={active ? 'nav-link active' : 'nav-link'}
+                           aria-current={active ? 'page' : undefined}
+                           data-active={active}
+                           onPointerEnter={() => preloadPage(item.id, datasetId)}
+                           onFocus={() => preloadPage(item.id, datasetId)}
+                        >
+                           {item.icon}
+                           <span>{t(item.label)}</span>
+                           {item.id === 'study' && savedCount > 0 ? (
+                              <span className="nav-count" aria-label={t('home.nav.savedCount', { count: savedCount })}>
+                                 {savedCount > 99 ? '99+' : savedCount}
+                              </span>
+                           ) : null}
+                        </AppLink>
+                        {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
+                           <TimelineSubnav active={route.view} params={linkParams} />
+                        )}
+                     </Fragment>
                   );
                })}
             </nav>
@@ -499,6 +516,10 @@ function renderPage({ route, pageName, datasetId, params, lang, datasets, onData
          return <pages.insights datasetId={datasetId} params={params} tab={route.tab} />;
       case 'book':
          return bookByNumber(route.book) ? <pages.book datasetId={datasetId} params={params} book={route.book} /> : null;
+      case 'timeline':
+         return <pages.timeline datasetId={datasetId} params={params} view={route.view} />;
+      case 'research':
+         return <pages.research datasetId={datasetId} params={params} articleId={route.articleId} />;
       case 'study':
          return <pages.study datasetId={datasetId} params={params} collectionId={route.collectionId} print={route.print} />;
       case 'about':

@@ -1,0 +1,92 @@
+.tl-layout { display: flex; flex-direction: column; min-width: 0; gap: 18px; }
+.tl-view-switch { display: none; }
+@media (width < 900px) {
+   .tl-view-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+   .tl-view-switch select { max-width: 100%; }
+}
+
+.tl-layout button, .tl-view-switch select { font: inherit; }
+.tl-zoom button, .tl-period > button, .tl-seg button, .tl-view-switch select,
+.tl-passages button, .tl-entry-heading button {
+   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px;
+   cursor: pointer; padding: 4px 8px;
+}
+.tl-layout button[aria-pressed="true"] { background: var(--select-soft); border-color: var(--select); color: var(--select); }
+.tl-period > button:disabled { opacity: .5; cursor: default; }
+.tl-layout :focus-visible, .tl-zone-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tl-layout .caption, .tl-layout small { color: var(--ink-3); }
+.tl-zoom, .tl-period, .tl-seg, .tl-entry-heading, .tl-row-links, .tl-legend { display: flex; align-items: center; gap: 6px; }
+.tl-zoom, .tl-seg, .tl-entry-heading, .tl-row-links, .tl-legend { flex-wrap: wrap; }
+.tl-zoom button { min-width: 30px; height: 30px; }
+.tl-zoom-label { min-width: 150px; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tl-period { min-width: 0; }
+.tl-period .eyebrow { min-width: 76px; }
+.tl-period-box {
+   flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border: 1px solid var(--line);
+   background: var(--bg-sunken); border-radius: 8px;
+}
+.tl-period-track { height: 40px; position: relative; display: flex; align-items: stretch; }
+.tl-period-segment {
+   flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; text-align: left;
+   padding: 2px 6px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink-2);
+}
+.tl-period .tl-period-segment { font-size: 11px; font-weight: 650; }
+.tl-period-segment[data-visible="true"] { color: var(--ink); }
+.tl-period-segment small { display: block; color: var(--ink-3); font-size: 10px; }
+.tl-period-window {
+   position: absolute; inset-block: 0; min-width: 14px; cursor: grab; padding: 0; touch-action: none;
+   border-radius: 7px; border: 1.5px solid var(--accent); background: color-mix(in oklab, var(--accent) 17%, transparent);
+}
+.tl-period-window:active { cursor: grabbing; }
+.tl-period-grip { position: absolute; inset-block: 0; width: 10px; cursor: ew-resize; display: grid; place-items: center; touch-action: none; }
+.tl-period-grip::after { content: ''; width: 3px; height: 16px; border-radius: 2px; background: var(--accent); }
+.tl-period-year { width: 1.5px; background: var(--ink); opacity: .75; position: absolute; inset-block: 0; pointer-events: none; }
+.tl-zone-handle { cursor: ew-resize; touch-action: none; }
+.tl-chart-label { font-size: 11px; fill: var(--ink); }
+.tl-layout svg text, .tl-chart-label { paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 3px; stroke-linejoin: round; }
+.tl-year-flag text:first-of-type { stroke: none; }
+
+.tl-disclosure > button {
+   display: inline-flex; align-items: center; gap: 6px; padding: 5px 0; border: 0; background: transparent;
+   color: var(--ink); font: inherit; cursor: pointer;
+}
+.tl-disclosure > button svg { transition: transform 160ms; }
+.tl-disclosure > button[aria-expanded="true"] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .tl-disclosure > button svg { transition: none; } }
+.tl-scroll { overflow: auto; min-width: 0; }
+.tl-table { border-collapse: collapse; width: 100%; text-align: start; }
+.tl-table :is(td, th) { height: 32px; padding-inline: 8px; border-bottom: 1px solid var(--line); }
+.tl-pop {
+   position: absolute; z-index: 3; pointer-events: none; max-width: min(320px, 100%); background: var(--surface-raised);
+   color: var(--ink); padding: 12px; border-radius: 10px; box-shadow: var(--shadow-2); overflow-wrap: anywhere;
+}
+.tl-legend { gap: 6px 12px; font-size: var(--text-sm); }
+.tl-legend span, .tl-review-mark { display: inline-flex; align-items: center; gap: 4px; }
+.tl-legend i { width: 8px; height: 8px; }
+.tl-legend [data-shape="dot"] { border-radius: 50%; }
+.tl-legend [data-shape="diamond"] { transform: rotate(45deg); }
+.tl-legend [data-shape="bar"] { width: 14px; height: 4px; }
+.tl-review-mark {
+   font-size: 12px; font-weight: 400; color: var(--ink-3); border: 1px dashed var(--line-strong);
+   border-radius: 999px; padding: 0 6px;
+}
+.tl-set p { margin-block: 4px 0; }
+.tl-selection { display: flex; flex-wrap: wrap; gap: 20px 28px; padding: 20px 22px; background: var(--surface); border-radius: 10px; }
+.tl-selection > div { flex: 3 1 520px; min-width: 0; }
+.tl-selection > div + div { flex: 2 1 340px; }
+.tl-entry, .tl-passages, .tl-research { display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.tl-passages { margin-top: 16px; }
+.tl-entry-heading { border-inline-start: 4px solid var(--select); padding-inline-start: 10px; }
+.tl-entry-heading button { margin-inline-start: auto; }
+.tl-entry dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.tl-entry dd, .tl-entry dl, .tl-entry p, .tl-entry h2, .tl-entry h3 { margin: 0; }
+.tl-entry dt { color: var(--ink-2); }
+.tl-sources { margin: 0; padding-inline-start: 18px; font-family: var(--font-mono); }
+.tl-badge { display: inline-block; justify-self: start; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.tl-passage-list { list-style: none; margin: 0; padding: 0; }
+.tl-vrow { display: grid; grid-template-columns: minmax(0, 158px) minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-block: 6px; border-bottom: 1px solid var(--line); }
+.tl-row-links > span { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 650px) { .tl-vrow { grid-template-columns: 1fr; } }
+.tl-no-research, .tl-research-card { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.tl-no-research { border-style: dashed; }
+.tl-read { display: table; margin-top: 8px; padding: 5px 9px; border-radius: 6px; color: var(--on-select); background: var(--select); }

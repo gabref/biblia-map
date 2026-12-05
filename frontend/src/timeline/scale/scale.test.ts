@@ -1,0 +1,71 @@
+import { expect, it } from 'vitest';
+import { fixtureAxis, fixtureEras } from '../__fixtures__';
+import { createTimeScale } from './timeScale';
+import { clampWindow, zoomWindow, panWindow } from './windows';
+import { buildPeriodSegments, layoutSegments } from './periods';
+import { createRowPacker, createLabelBoxes } from './packing';
+const manySegments = Array.from({ length: 12 }, (_, i) => ({ lo: i, hi: i+1, label: String(i), title: '', gap: false }));
+
+const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
+it('places the zones like the prototype', () => {
+   const s = createTimeScale({ ...zones, window: [ -4025, 100 ] });
+   expect(s.mainEnd).toBe(764); expect(s.gapEnd).toBe(816); expect(s.modernEnd).toBe(976); expect(s.end).toBe(1116);
+   expect(s.x(100)).toBe(764); expect(s.x(455)).toBe(790);
+   expect(s.x(1914)).toBeCloseTo(855.1, 1);
+   expect(s.future(1)).toBeCloseTo(987.7, 1);
+   expect(s.future(null)).toBeGreaterThan(s.future(7));
+});
+it('returns null for a closed zone', () => {
+   const s = createTimeScale({ ...zones, widths: { gap: 0, modern: 0, future: 140 }, window: null });
+   expect(s.x(1914)).toBeNull(); expect(s.zoneOpen('modern')).toBe(false); expect(s.mainEnd).toBe(976);
+});
+it('weights the main zone by era when not zoomed', () => {
+   const s = createTimeScale({ ...zones, window: null, eras: [ { lo: -4025, hi: -2370 }, { lo: -2370, hi: 100 } ] });
+   expect(s.x(-2370)).toBeCloseTo(357.1, 1);
+});
+it('is linear inside a window', () => {
+   const s = createTimeScale({ ...zones, window: [ -1010, -425 ] });
+   expect(s.x(-1010)).toBe(24); expect(s.x(-425)).toBe(764); expect(s.inMain(s.x(-1200)!)).toBe(false);
+});
+it('clamps, zooms and pans windows', () => {
+   expect(clampWindow(-5000, 200)).toBeNull();
+   expect(clampWindow(-100, -95)).toEqual([ -107, -87 ]);        // widened to MIN_WINDOW around the centre
+   expect(zoomWindow(null, 2, -2000)).toEqual([ -3032, -968 ]);   // span 4129 → 2064.5 around −2000, rounded
+   expect(panWindow([ -1000, -500 ], 0.3)).toEqual([ -850, -350 ]);
+});
+it('builds period segments with gaps', () => {
+   const segs = buildPeriodSegments(fixtureEras, 'en');
+   expect(segs.map((s) => s.gap)).toContain(true);
+   expect(segs[0].lo).toBe(-4025); expect(segs.at(-1)!.hi).toBe(100);
+});
+it('gives every segment at least 86 px', () => {
+   const { spans, track } = layoutSegments(manySegments, 400);
+   for (const { a, b } of spans) expect((b - a) * track).toBeGreaterThanOrEqual(85.9);
+});
+it('packs rows and avoids label overlap', () => {
+   const rows = createRowPacker();
+   expect(rows.place(0, 50, 2)).toBe(0); expect(rows.place(10, 60, 2)).toBe(1); expect(rows.place(20, 30, 2)).toBe(-1);
+   const boxes = createLabelBoxes();
+   expect(boxes.fits(0, 0, 10, 10)).toBe(true); expect(boxes.fits(5, 5, 10, 10)).toBe(false);
+});
+it('inverts the weighted axis and inverts its linear extension', () => {
+   const s = createTimeScale({ ...zones, window: null, eras: [ { lo: -900, hi: -500 } ] });
+   for (const year of [ -4025, -901, -899, -500, 33, 100, 1914 ]) expect(s.invert(s.x(year)!)).toBeCloseTo(year);
+   expect(s.invert(s.x(455)!)).toBeNull();
+   const extended = createTimeScale({ ...zones, extended: true, window: [ 20, 2000 ] });
+   expect(extended.invert(extended.x(500)!)).toBeCloseTo(500);
+   expect(extended.visible(2001, null)).toBe(false);
+});
+
+it('keeps years past the biblical axis in their contract zone', () => {
+   const s = createTimeScale({ ...zones, window: [ -200, 104 ] });
+   expect(s.x(102)).toBe((s.mainEnd + s.gapEnd) / 2);
+});
+
+it('uses a regular tick step even when era weighting compresses a long era', () => {
+   const s = createTimeScale({ ...zones, window: null, eras: [ { lo: -4000, hi: -3999 }, { lo: -3998, hi: -3990 }, { lo: -3980, hi: -3500 } ] });
+   const ticks = s.ticks(30, 'en').filter(t => t.zone === 'main');
+   const steps = ticks.slice(1).map((tick, i) => tick.year - ticks[i].year);
+   expect(new Set(steps).size).toBe(1);
+   expect(ticks.every((tick, i) => !i || tick.x - ticks[i - 1].x >= 30)).toBe(true);
+});

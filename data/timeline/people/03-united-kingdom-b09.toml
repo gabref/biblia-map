@@ -426,3 +426,216 @@ label = { en = "Levite musician: stringed instruments before the Ark", it = "Mus
 confidence = "low"
 sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
 notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "unni-levite-musician"
+name = { en = "Unni (Levite musician)", it = "Unni (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "zechariah-levite-musician"
+name = { en = "Zechariah (Levite musician)", it = "Zaccaria (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20); at 16:5 he is second to Asaph in the service before the Ark. Not the priest Zechariah (entry zechariah-priest-blew-trumpets)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "azaziah-levite-harpist"
+name = { en = "Azaziah (Levite harpist)", it = "Azazia (levita suonatore di cetra)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:21"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:21"]
+notes = "Levite of the second division who played harps and was a director when the Ark was brought up (1 Chr 15:18, 21)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician and director: harps before the Ark", it = "Musicista levita e direttore: cetre davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:21"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "chenaniah-chief-of-levite"
+name = { en = "Chenaniah (chief of the Levites)", it = "Chenania (capo dei leviti)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:22", "1 Chr 15:27"]
+tags = ["levite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:22", "1 Chr 15:27", { cite = "it-1 “Chenaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000939" }]
+notes = "Chief of the Levites who supervised the transport of the Ark, an expert (1 Chr 15:22). it-1 “Chenaniah” describes him as a contemporary of David, with no date."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the Levites supervising the transport of the Ark", it = "Capo dei leviti a capo del trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:22", { cite = "it-1 “Chenaniah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000939" }]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "berechiah-gatekeeper-ark"
+name = { en = "Berechiah (gatekeeper for the Ark)", it = "Berechia (portinaio presso l’Arca)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:23"]
+tags = ["levite", "gatekeeper"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:23"]
+notes = "A gatekeeper for the Ark (1 Chr 15:23). Not Berechiah the father of Asaph (15:17)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Gatekeeper for the Ark", it = "Portinaio presso l’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:23"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "elkanah-gatekeeper-ark"
+name = { en = "Elkanah (gatekeeper for the Ark)", it = "Elcana (portinaio presso l’Arca)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:23"]
+tags = ["levite", "gatekeeper"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:23"]
+notes = "A gatekeeper for the Ark (1 Chr 15:23). Not the Elkanah of the entry elkanah-father-of-samuel (Samuel’s father)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Gatekeeper for the Ark", it = "Portinaio presso l’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:23"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "amasai-priest-blew-trumpets"
+name = { en = "Amasai (priest)", it = "Amasài (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "benaiah-priest-blew-trumpets"
+name = { en = "Benaiah (priest)", it = "Benaia (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24", "1 Chr 16:6"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24", "1 Chr 16:6"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24). With Jahaziel he blew the trumpets constantly before the ark of the covenant (16:6)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24", "1 Chr 16:6"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "eliezer-priest-blew-trumpets"
+name = { en = "Eliezer (priest)", it = "Eliezer (sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["priest"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "A priest who sounded the trumpets before the Ark when it was brought up (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Priest sounding the trumpets before the Ark", it = "Sacerdote che suona le trombe davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "jehiah"
+name = { en = "Jehiah (gatekeeper for the Ark)", it = "Ieia (portinaio presso l’Arca)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:24"]
+tags = ["levite", "gatekeeper"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:24"]
+notes = "Served as a gatekeeper for the Ark, with Obed-edom (1 Chr 15:24)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Gatekeeper for the Ark", it = "Portinaio presso l’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:24"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."

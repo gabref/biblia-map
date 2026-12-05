@@ -1,0 +1,21 @@
+id = "nineveh-632-or-612"
+title = { en = "The fall of Nineveh: 632 or 612 BCE?", it = "La caduta di Ninive: 632 o 612 a.E.V.?", pt = "A queda de Nínive: 632 ou 612 AEC?" }
+summary = { en = "Why the publications of Jehovah's Witnesses date the fall of Nineveh to 632 BCE and historians to 612 BCE, and how this twenty-year gap is tied to the one for Jerusalem.", it = "Perché le pubblicazioni dei Testimoni di Geova datano la caduta di Ninive al 632 a.E.V. e gli storici al 612 a.E.V., e come questo scarto di vent'anni si lega a quello di Gerusalemme.", pt = "Por que as publicações das Testemunhas de Jeová datam a queda de Nínive em 632 AEC e os historiadores em 612 AEC, e como essa diferença de vinte anos se liga à de Jerusalém." }
+about = ["fall-of-nineveh", "nineveh", "nabopolassar-becomes-king", "battle-of-carchemish", "josiah-killed-at-megiddo"]
+updated = "2026-12-05"
+refs = ["Nah 3:7", "Zeph 2:13", "Jer 46:2"]
+sources = [
+  { cite = "it-2 “Nineveh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003261" },
+  { cite = "it-2 “Ninive” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003261" },
+  { cite = "it-2 “Nínive” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200003261" },
+  { cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" },
+  { cite = "it-1 “Assiria” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000447" },
+  { cite = "it-1 “Assíria” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200000447" },
+  { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" },
+  { cite = "it-1 “Cronologia” (Italian)", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000970" },
+  { cite = "it-1 “Cronologia” (Portuguese)", url = "https://wol.jw.org/pt/wol/d/r5/lp-t/1200000970" },
+  { cite = "Livius.org, ABC 3 (Fall of Nineveh Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-3-fall-of-nineveh-chronicle/" },
+  { cite = "Livius.org, Nabopolassar", url = "https://www.livius.org/articles/person/nabopolassar" },
+  { cite = "Livius.org, ABC 5 (Jerusalem Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" },
+  { cite = "Livius.org, Mesopotamian Chronology", url = "https://www.livius.org/articles/misc/mesopotamian-chronology" },
+]

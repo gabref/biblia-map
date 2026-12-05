@@ -1,0 +1,41 @@
+.spiral-overview, .spiral-panels, .spiral-summary-lists { display: flex; flex-wrap: wrap; gap: 20px; }
+.spiral-overview { align-items: flex-start; }
+.spiral-well {
+   flex: 3 1 640px; min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px;
+   background: var(--bg-sunken);
+}
+.spiral-drawing { position: relative; }
+.spiral-drawing svg { display: block; width: 100%; height: auto; }
+.spiral-drawing svg text { font-size: 12px; }
+.spiral-drawing :is([data-era], [data-person]) { cursor: pointer; }
+.spiral-legend { padding: 6px 8px; color: var(--ink-2); }
+.spiral-legend i, .spiral-swatch { display: inline-block; background: currentColor; border-radius: 1px; }
+.spiral-legend [data-mark="book"] { border-radius: 50%; }
+.spiral-legend [data-mark="composed"] { background: transparent; border: 1.5px solid currentColor; }
+.spiral-swatch { width: 8px; height: 8px; }
+.spiral-side { flex: 1 1 270px; max-width: 330px; min-width: 0; display: grid; gap: 16px; }
+.spiral-panel {
+   display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: 18px; border: 1px solid var(--line);
+   border-radius: 12px; background: var(--surface); overflow-wrap: anywhere;
+}
+.spiral-panel :is(h2,h3,p,dl,dd,ol,ul) { margin: 0; }
+.spiral-side h2, .spiral-panel h3 { font-size: 1rem; }
+.spiral-panel ul, .spiral-panel ol { padding: 0; list-style: none; }
+.spiral-panel li + li { margin-block-start: 6px; }
+.spiral-eras { display: grid; gap: 4px; }
+.spiral-eras button {
+   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; text-align: start;
+   color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 7px; cursor: pointer;
+}
+.spiral-eras small { display: block; }
+.spiral-summary { flex: 3 1 460px; }
+.spiral-chapter { flex: 2 1 340px; }
+.spiral-summary-lists > div { flex: 1 1 180px; min-width: 0; }
+.spiral-summary-lists > div:first-child { flex-basis: 240px; }
+.spiral-summary-lists h3 { margin-bottom: 6px; }
+.spiral-panel-head { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.spiral-panel dl, .spiral-event-row, .spiral-ref-row { display: grid; gap: 4px 10px; }
+.spiral-panel dl { grid-template-columns: auto minmax(0, 1fr); }
+.spiral-event-row { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); }
+.spiral-ref-row { grid-template-columns: minmax(0, 128px) minmax(0, 1fr); padding: 8px; border-radius: 8px; background: var(--surface-raised); }
+.spiral-panel > .tl-row-links:last-child { margin-top: auto; gap: 10px 16px; }

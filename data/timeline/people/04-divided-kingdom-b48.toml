@@ -480,15 +480,6 @@ refs = ["1 Chr 5:4"]
 importance = "minor"
 notes = "1 Chr 5:4: Shemaiah, 'his son' of Joel."
 
-[[people.periods]]
-region = "assyria"
-when = { between = ["1115 BCE", "830 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:4"]
-notes = "Estimated: 6 generations above beerah (reference year 768 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "gog-son-of-shemaiah"
 name = { en = "Gog", it = "Gog" }
@@ -497,15 +488,6 @@ parents = ["shemaiah-son-of-joel"]
 refs = ["1 Chr 5:4"]
 importance = "minor"
 notes = "1 Chr 5:4: Gog, 'his son' of Shemaiah. Not the Gog of Ezekiel."
-
-[[people.periods]]
-region = "assyria"
-when = { between = ["1020 BCE", "820 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:4"]
-notes = "Estimated: 5 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimei-son-of-gog"
@@ -516,15 +498,6 @@ refs = ["1 Chr 5:4"]
 importance = "minor"
 notes = "1 Chr 5:4: Shimei, 'his son' of Gog. Renamed from the checklist id shimei-descendant-joel-reuben to what the verse says."
 
-[[people.periods]]
-region = "assyria"
-when = { between = ["970 BCE", "810 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:4"]
-notes = "Estimated: 4 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "micah-father-of-reaiah"
 name = { en = "Micah", it = "Mica" }
@@ -533,15 +506,6 @@ parents = ["shimei-son-of-gog"]
 refs = ["1 Chr 5:5"]
 importance = "minor"
 notes = "1 Chr 5:5: Micah, 'his son' of Shimei and father of Reaiah."
-
-[[people.periods]]
-region = "assyria"
-when = { between = ["920 BCE", "800 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:5"]
-notes = "Estimated: 3 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "reaiah-son-of-micah"
@@ -552,15 +516,6 @@ refs = ["1 Chr 5:5"]
 importance = "minor"
 notes = "1 Chr 5:5: Reaiah, 'his son' of Micah."
 
-[[people.periods]]
-region = "assyria"
-when = { between = ["870 BCE", "790 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:5"]
-notes = "Estimated: 2 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "baal-son-of-reaiah"
 name = { en = "Baal", it = "Baal" }
@@ -569,15 +524,6 @@ parents = ["reaiah-son-of-micah"]
 refs = ["1 Chr 5:5"]
 importance = "minor"
 notes = "1 Chr 5:5: Baal, 'his son' of Reaiah and father of Beerah. A man's name here, not the god. Not in the checklist (new id, reported)."
-
-[[people.periods]]
-region = "assyria"
-when = { between = ["820 BCE", "775 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:5"]
-notes = "Estimated: 1 generation above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "beerah"

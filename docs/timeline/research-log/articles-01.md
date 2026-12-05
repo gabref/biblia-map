@@ -132,3 +132,50 @@ Italian: names follow the verse text on disk (Sedechia, Ezechia, Acab, Ieu, Neem
 - The words per article count the body without the "Sources" list; with its links they are 566 to 911.
 - Article 3 states that the 632 and 607 gaps are "not independent". That is my derivation from two stated anchors (625 for the publications, 605 for Livius), not a sentence of a publication; the owner may prefer to cut it.
 - The word "secular" in the articles follows the data model (`chronology = "secular"`).
+
+## Review 2026-12-05
+
+Corrections after the independent review (`articles-review-01.md`). This time the pages were read in full as plain text (the Watchtower Online Library pages in English, Italian and Portuguese: it-1 Chronology, it-2 Nebuchadnezzar, Nineveh, Assyria, Persia, Seventy Weeks, Tirhakah, Shishak, Necho, Sennacherib, w11 10/1 and w11 11/1; Livius.org: ABC 3, ABC 5, Nebuchadnezzar II, Nabopolassar, Mesopotamian Chronology, Babylonian Empire, 25th Dynasty, Limmu List), so the 100,000-character cut of the earlier reading no longer applies to Chronology. Italian stays the base; English and Portuguese follow with the same paragraphs, `[[id]]` links and numbers.
+
+| # | Result | Basis |
+| --- | --- | --- |
+| 1 | Applied (article 4, three languages). The eclipse sentence now says 763 is by far the most accepted date and some scholars prefer 809; the Ahab-at-Qarqar and Jehu points are marked as the article's own arguments, not historians' views. | it-1 Chronology, "Astronomical Calculations" |
+| 2 | Applied (article 3). The chronicle records that the Assyrian king died in those months; the introduction adds the suicide report; the looting "until 10 August" is attributed to the introduction, and the chronicle's own 20 Ululu (14 September 612) is stated beside it, with the note that the page does not reconcile them. | Livius ABC 3 |
+| 3 | Applied (article 4, "What follows"). The false "they do not claim the secular reigns are wrong" is gone; the paragraph now reports "Chronology" (no coordination beyond the clearest synchronisms; Egypt's difference narrows to about 20 years by Necho) and "Tirhakah" (the dates historians give for Taharqa do not fit Bible chronology). | it-1 Chronology; it-2 Tirhakah (EN, IT, PT checked; PT verb forms read on the Portuguese pages) |
+| 4 | Applied with the PM ruling (article 3). The Nineveh/Jerusalem observation is moved out of "what the publications' date rests on" into its own section "An observation of the timeline", labelled the timeline's own reckoning, and says no cited page links the two cases. The `meta.toml` summary (three languages) says "by the timeline's own reckoning". The opening paragraph no longer says "as the article on Jerusalem explains". The "what the article does not say" bullet is now "What the article gives". The absence of 612 was checked in it-2 Nineveh and it-1 Assyria (EN, IT, PT: no "612"). | Own derivation (632 - 625 = 7; 612 - 605 = 7) |
+| 5 | Applied differently (article 2). The reviewer read older data. The entries today: `artaxerxes-i-becomes-king` 465 (Livius, Achaemenid kings); `ezra-journey-to-jerusalem` 458 (Jewish Encyclopedia, "Artaxerxes"); `walls-rebuilt` 445 (same article); `nehemiah-commissioned` 445 (same article, marked "Derived" in the data note: the 20th year counted from 465). All four now carry a secular alternative ten years later. The text says exactly that. The Jewish Encyclopedia page was not opened (not in `sources`, named as the data notes' source). | `data/timeline/events/world/01-world-powers.toml`, `03-exile-and-return.toml` |
+| 6 | Applied (article 2). The secular 20th year (445) is marked as counted from the first regnal year 464; "popular/tradizionale/tradicional" now follows the page. Chronology was already in `sources`. | it-1 Chronology (EN "popular", IT "tradizionale") |
+| 7 | Applied (article 1). Added the sentence that the 19th year counting the accession year (625) and the 18th regnal year are the same year, with it-2 "Nebuchadnezzar" in `meta.toml` and in the source list of each language. Also "from 625" now says "from the accession year (625)". | it-2 Nebuchadnezzar ("11th year of Zedekiah ... 19th year if counting from his accession year or his 18th regnal year") |
+| 8 | Applied (article 1). "According to Livius.org, ABC 5 dates ... Addaru of Nebuchadnezzar's seventh year (February or March 597) the attack on Jerusalem and the deportation of its king Jehoiachin"; "city of Judah" removed; 587/586 attributed to the Nebuchadnezzar II page, "ten years later" to the ABC 5 page; 16 March 597 is "roughly". Jehoiachin: Italian Ioiachin, Portuguese Joaquim (printed on the Portuguese it-2 Nebuchadnezzar page). | Livius ABC 5, Nebuchadnezzar II, Mesopotamian Chronology |
+| 9 | Applied (article 1). The "overlap" wording is replaced with the review's content (dates that sit awkwardly with the traditional succession; the article asks whether other rulers reigned between them). | w11 11/1 |
+| 10 | Applied; see the list below. | |
+| 11 | Applied. Article 1: one neutral sentence on the historians' reading (about 609-539), with Jeremiah 25:11 quoted from the verse text on disk (English and Italian; Portuguese paraphrased, no quotation) and the note that many translations read "for Babylon" in Jeremiah 29:10, which w11 10/1 states in all three languages. Article 2: a sentence says the historians' case is given only as far as the Livius.org pages state it. | `nwtsty`, `nwtsty-i` verse text; w11 10/1 |
+| 12 | Applied (article 3). "Nahum (2:8-3:19) and Zephaniah (2:13-15)", also in `refs`. | it-2 Nineveh |
+| 13 | No change, as ruled. The identification Umakishtar = Cyaxares is now attributed to the page's introduction. | Livius ABC 3 |
+| 14 | Applied (article 4). "Shebitqo was involved in a major war against Sennacherib in 701", Taharqa not named; the question mark on the Limmu entry is now explained (whether the line records the start of the reign). | Livius 25th Dynasty, Limmu List |
+| 15 | Applied (article 4, three languages): the chatty opening replaced with the neutral statement of how the data are built. | |
+| 16 | Applied (article 1). 539: w11 10/1 gives it and attributes it to secular chronology, "Livius.org also gives 539"; 537: w11 11/1 says Bible and secular history agree. | w11 10/1, w11 11/1, Livius Babylonian Empire |
+| 17 | Applied. One term for the accession year: Portuguese "ano de ascensão" (it-1 Cronologia and w11 print it; it-2 Persia prints "acessão", also used in the page), Italian "anno di ascesa" (the Italian it-2 Persia prints "accessione"). Bible persons follow the Portuguese pages: Sisaque and Taarca, with the Livius spelling (Sheshonq, Taharqa) in parentheses at the first mention only; Joaquim for Jehoiachin; Amel-Marduque. Italian gets the same parenthesis for Sisac and Tiraca (Livius: Sheshonq, Taharqa). | PT pages: it-2 Sisaque, Tiraca, Nabucodonosor; w11 11/1 |
+
+Also changed, from the review's data comparison: article 4 now says "a gap of the same kind, though not of twenty years" for `sennacherib-killed` (about 30 years: 712 against 681).
+
+### Sentences rewritten for finding 10 (all three languages)
+
+- Article 1: reign lengths not definite; late texts (accuracy of astronomy); Berossus and Ptolemy (including the closing "neither source is enough"); the closing sentence on scholars who do not support 607 (now a note about the footnote's content, in other words).
+- Article 2: Thucydides (a letter to the new king, no quotation), Plutarch, the reliefs. Then the whole list of the five reasons was reordered and reworded against it-2 Persia, which I had open: the 21 years, Themistocles/Diodorus/Thucydides, the Alexandrian Chronicle and Justin, the Persian evidence, the Babylonian tablets.
+- Article 3: the sentence on the combined forces of Nabopolassar and Cyaxares; the effaced date; the Carchemish chronicle in the 21st year.
+- Article 4: Manetho's surviving work; the eponym lists "adjust the count" (dropped, I found no such sentence on the page; now "the fault is assigned to the annals, not the lists"); "to within one year" (now "no uncertainty greater than one year").
+
+### Could not check
+
+- The Jewish Encyclopedia article behind 458 and 445 (not opened, named only as the data notes' source).
+- Chronology was read in full, but the claim that "none of the sentences are close to a source" is mine: I compared against the pages by eye, not mechanically; a human pass for closeness is still advisable, especially the Italian bodies.
+- No Portuguese verse text is on disk; the Portuguese Jeremiah 25:11 sentence is a paraphrase. The Portuguese names of Livius-only persons (Umakishtar, Shebitqo) are kept as transliterated.
+- The Portuguese pages for it-2 Sennacherib, Shishak and Necho were fetched but only the passages used were read.
+
+### Data notes that should change (outside this task's files)
+
+- `fall-of-nineveh` (note): it-1 "Assyria" does not argue the conversion of the 14th year to 632; it-2 "Nineveh" does (21st year of Nabopolassar = Jehoiakim's 4th year = 625, minus about seven years). The note attributes it to it-1 and to Chronology; correct it to it-2 "Nineveh".
+- `sennacherib-killed` (note): the gap is about 30 years (712 against 681), not twenty; make clear it is "the same kind of gap" as the article says.
+- `nebuchadnezzar`: the data draws 624-582 (first official year 624, accession year 625); the articles say "accession year 625". The "twenty years" is 19 to 20 in that note; no change needed beyond consistent wording.
+- `jehoiachin-exiled` (note): the 8th-year vs 7th-year point is in article 1; it-2 "Nebuchadnezzar" has the 7th regnal year ending Nisan 617. Optional cross-link.

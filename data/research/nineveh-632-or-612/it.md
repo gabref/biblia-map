@@ -1,24 +1,26 @@
 ## Le due date
 
-Ninive, capitale dell'Assiria, cadde per mano dei babilonesi e dei medi. Le pubblicazioni dei Testimoni di Geova pongono l'evento nel 632 a.E.V., gli storici nel 612 a.E.V. Lo scarto è di vent'anni, lo stesso che separa le due cronologie del periodo neobabilonese e che si ritrova anche nel caso di Gerusalemme: come spiega l'articolo su Gerusalemme (607 o 587). La timeline mostra la caduta di Ninive in [[fall-of-nineveh]].
+Ninive, capitale dell'Assiria, cadde per mano dei babilonesi e dei medi. Le pubblicazioni dei Testimoni di Geova pongono l'evento nel 632 a.E.V., gli storici nel 612 a.E.V. Lo scarto è di vent'anni, lo stesso che separa le due cronologie del periodo neobabilonese. La timeline mostra la caduta di Ninive in [[fall-of-nineveh]].
 
 ## Su che cosa poggia la data degli storici
 
-Livius.org presenta la *Cronaca della caduta di Ninive* (ABC 3), un testo babilonese che copre il decimo-diciottesimo anno di Nabopolassar. Secondo la pagina, il 14º anno di Nabopolassar corrisponde al 612-611 a.E.V. L'assedio cominciò nel mese di simanu, in maggio del 612; dopo circa tre mesi, nel mese di abu, la città fu vinta (luglio) e il saccheggio durò fino al 10 agosto. Vi presero parte Nabopolassar e il capo dei medi Umakishtar, che la pagina identifica con Ciassare; il re assiro morì durante i combattimenti.
+Livius.org presenta la *Cronaca della caduta di Ninive* (ABC 3), un testo babilonese che copre il decimo-diciottesimo anno di Nabopolassar. Secondo la pagina, il 14º anno di Nabopolassar corrisponde al 612-611 a.E.V. L'assedio cominciò nel mese di simanu, in maggio del 612; dopo circa tre mesi, nel mese di abu, la città fu vinta (luglio). Vi presero parte Nabopolassar e il capo dei medi Umakishtar, che l'introduzione della pagina identifica con Ciassare. La cronaca registra che nel corso di quei mesi morì il re assiro (l'introduzione della pagina aggiunge che si sarebbe tolto la vita). Secondo la stessa introduzione il saccheggio durò fino al 10 agosto; il testo della cronaca dice invece che Ciassare tornò a casa il 20 di ululu, indicato come 14 settembre 612, e la pagina non concilia le due indicazioni.
 
 Questa data si lega a un quadro più ampio. Sempre secondo Livius.org, Nabopolassar fu riconosciuto re di Babilonia il 23 novembre 626 e morì nell'agosto 605, quando salì al trono Nabucodonosor; la pagina elenca il saccheggio di Ninive al 612. Il testo babilonese ABC 5 colloca il 21º anno di Nabopolassar nel 605-604. Per il periodo, Livius.org considera il canone di Tolomeo la fonte più precisa, confermata dai diari astronomici.
 
 ## Su che cosa poggia la data delle pubblicazioni
 
-*Perspicacia* (it-2 "Ninive" e it-1 "Assiria") racconta che la città fu assediata e conquistata dalle forze unite di Nabopolassar, re di Babilonia, e di Ciassare il Medo, e rinvia alla cronaca babilonese B.M. 21901 (citata anche con A. K. Grayson). Quanto all'anno, ecco il ragionamento.
+*Perspicacia* (it-2 "Ninive" e it-1 "Assiria") attribuisce la caduta alle forze alleate di Nabopolassar, re di Babilonia, e di Ciassare il Medo, e rinvia alla cronaca babilonese B.M. 21901 (citata anche tramite A. K. Grayson). Quanto all'anno, ecco il ragionamento.
 
-- **Lo stesso anno di regno.** L'articolo dice che nella cronaca la data è cancellata, ma che il 14º anno di Nabopolassar si ricava dal contesto. Su questo i due schemi concordano.
-- **L'ancora biblica.** Una cronaca babilonese pone la sconfitta dell'Egitto a Carchemis nel 21º anno di Nabopolassar, e *Perspicacia* la fa corrispondere al 4º anno di Ioiachim, cioè al 625 a.E.V. (Geremia 46:2). Poiché la presa di Ninive viene circa sette anni prima, l'articolo arriva al 632.
-- **Che cosa l'articolo non dice.** Non nomina il 612 e non presenta il 632 come confermato da fonti secolari: l'anno è dedotto dal contesto della cronaca e dalla cronologia biblica.
+- **Lo stesso anno di regno.** Nella cronaca superstite il numero dell'anno non si legge più, ma secondo l'articolo il contesto indica il 14º anno di Nabopolassar. Su questo i due schemi concordano.
+- **L'ancora biblica.** Una cronaca babilonese pone la sconfitta egiziana a Carchemis nel 21º anno di Nabopolassar; per la Bibbia quell'evento cade nel 4º anno di Ioiachim, cioè nel 625 a.E.V. (Geremia 46:2). Poiché la presa di Ninive viene circa sette anni prima, l'articolo arriva al 632.
+- **Che cosa dà l'articolo.** Fonda l'anno sul contesto della cronaca e sulla cronologia biblica; il 612 non vi compare e il 632 non è presentato come confermato da fonti secolari.
 
-Ecco dunque come i due calcoli si incontrano: la sequenza degli eventi è la stessa (14º anno, 21º anno, sette anni di distanza) e cambia solo l'anno assoluto a cui si aggancia la serie. Per gli storici il 21º anno di Nabopolassar è il 605-604, e il regno di Nabucodonosor comincia nel 605; per le pubblicazioni è il 625 (4º anno di Ioiachim, Geremia 46:2), lo stesso anno da cui l'articolo "Cronologia" fa cominciare il regno di Nabucodonosor. È la stessa differenza di vent'anni che separa il 607 dal 587: le due questioni non sono indipendenti.
+## Un'osservazione della timeline
 
-*Perspicacia* richiama anche le profezie di Naum (3:7) e di Sofonia (2:13) sulla distruzione della città.
+Quanto segue è un conteggio proprio della timeline, non l'affermazione di una pubblicazione. La sequenza degli eventi è la stessa in entrambi gli schemi (14º anno, 21º anno, sette anni di distanza) e cambia solo l'anno assoluto a cui si aggancia la serie. Per gli storici il 21º anno di Nabopolassar è il 605-604 e il regno di Nabucodonosor comincia nel 605; per le pubblicazioni quel 21º anno è il 625 (4º anno di Ioiachim, Geremia 46:2), che "Cronologia" indica come anno di ascesa di Nabucodonosor. La differenza è di vent'anni in entrambi i casi (632 contro 612, 625 contro 605), la stessa che separa il 607 dal 587 nella questione di Gerusalemme: per questo la timeline li tratta come legati. L'articolo su Gerusalemme (607 o 587) spiega però solo Gerusalemme, e nessuna delle pagine citate collega i due casi.
+
+*Perspicacia* richiama anche le profezie di Naum (2:8-3:19) e di Sofonia (2:13-15) sulla distruzione della città.
 
 ## Come la mostra la timeline
 

@@ -1,0 +1,1044 @@
+# Batch 47: 1 Chr 4:2-34, the Judah and Simeon lines. Family links as the verses state them; times from the estimator.
+# Parents not yet in the data (ashhur, shobal-son-of-hur, kenaz-father-of-othniel, hur) are listed in docs/timeline/research-log/people-b47.md.
+
+[[people]]
+id = "reaiah-son-of-shobal"
+name = { en = "Reaiah", it = "Reaia" }
+sex = "male"
+parents = ["shobal-son-of-hur"]
+ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-2" }]
+refs = ["1 Chr 4:2"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:2"]
+notes = "1 Chr 4:2: son of Shobal. 4:1 lists Shobal among the sons of Judah, so the link to Judah is an ancestors bound; 1 Chr 2:50 makes Shobal a son of Hur (shobal-son-of-hur, batch 46): link Reaiah to him when it exists."
+
+[[people]]
+id = "jahath-son-of-reaiah"
+name = { en = "Jahath", it = "Iaat" }
+sex = "male"
+parents = ["reaiah-son-of-shobal"]
+refs = ["1 Chr 4:2"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:2"]
+notes = "1 Chr 4:2: Reaiah became father to Jahath. Not the Gershonite or Levite Jahaths of 1 Chr 6 and 23."
+
+[[people]]
+id = "ahumai"
+name = { en = "Ahumai", it = "Aumai" }
+parents = ["jahath-son-of-reaiah"]
+refs = ["1 Chr 4:2"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:2"]
+notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
+
+[[people]]
+id = "lahad"
+name = { en = "Lahad", it = "Laad" }
+parents = ["jahath-son-of-reaiah"]
+refs = ["1 Chr 4:2"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:2"]
+notes = "1 Chr 4:2: Jahath became father to Ahumai and Lahad; these were the Zorathite families."
+
+[[people]]
+id = "hazzelelponi"
+name = { en = "Hazzelelponi", it = "Azzelelponi" }
+sex = "female"
+relations = [{ person = "ishma", kind = "sibling", label = { en = "sister", it = "sorella" } }, { person = "idbash", kind = "sibling", label = { en = "sister", it = "sorella" } }]
+refs = ["1 Chr 4:3"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:3"]
+notes = "1 Chr 4:3: sister of the sons of the father of Etam (Jezreel, Ishma, Idbash). The father of Etam is not named, so no parent is linked."
+
+[[people]]
+id = "ishma"
+name = { en = "Ishma", it = "Isma" }
+sex = "male"
+relations = [{ person = "idbash", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 4:3"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:3"]
+notes = "1 Chr 4:3: a son of the father of Etam (unnamed). Brother of Jezreel (not added: no checklist row) and Idbash."
+
+[[people]]
+id = "idbash"
+name = { en = "Idbash", it = "Idbas" }
+sex = "male"
+relations = [{ person = "ishma", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 4:3"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:3"]
+notes = "1 Chr 4:3: a son of the father of Etam (unnamed)."
+
+[[people]]
+id = "penuel-father-of-gedor"
+name = { en = "Penuel", it = "Penuel" }
+sex = "male"
+parents = ["hur-firstborn-of-ephrathah"]
+ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
+refs = ["1 Chr 4:4"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:4"]
+notes = "1 Chr 4:4: father of Gedor, listed among the sons (descendants) of Hur, whom 4:1 lists among the sons of Judah. Hur is not linked directly: the Hur of 4:4 (firstborn of Ephrathah) is Caleb's son by Ephrath (2:19, 2:50), not yet in the data as a separate entry."
+
+[[people]]
+id = "gedor-son-of-penuel"
+name = { en = "Gedor", it = "Ghedor" }
+sex = "male"
+parents = ["penuel-father-of-gedor"]
+refs = ["1 Chr 4:4"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:4"]
+notes = "1 Chr 4:4: Penuel was the father of Gedor. Gedor of 4:18 (son of Jered) is a separate entry; the lists may name the same man, not stated."
+
+[[people]]
+id = "ezer-son-of-hur"
+name = { en = "Ezer", it = "Ezer" }
+sex = "male"
+parents = ["hur-firstborn-of-ephrathah"]
+ancestors = [{ person = "judah-son-of-jacob", refs = "1 Chr 4:1-4" }]
+refs = ["1 Chr 4:4"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:4"]
+notes = "1 Chr 4:4: Ezer was the father of Hushah; counted among the sons of Hur (see penuel-father-of-gedor on Hur)."
+
+[[people]]
+id = "hushah"
+name = { en = "Hushah", it = "Husa" }
+sex = "male"
+parents = ["ezer-son-of-hur"]
+refs = ["1 Chr 4:4"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:4"]
+notes = "1 Chr 4:4: Ezer was the father of Hushah."
+
+[[people]]
+id = "helah"
+name = { en = "Helah", it = "Hela" }
+sex = "female"
+refs = ["1 Chr 4:5", "1 Chr 4:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:5", "1 Chr 4:7"]
+notes = "1 Chr 4:5: wife of Ashhur, mother of Zereth, Izhar and Ethnan (4:7). Spouse link to Ashhur missing until ashhur exists (batch 45)."
+
+[[people]]
+id = "naarah"
+name = { en = "Naarah", it = "Naara" }
+sex = "female"
+refs = ["1 Chr 4:5", "1 Chr 4:6"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:5", "1 Chr 4:6"]
+notes = "1 Chr 4:5-6: wife of Ashhur, mother of Ahuzzam, Hepher, Temeni and Haahashtari. Spouse link to Ashhur missing until ashhur exists (batch 45)."
+
+[[people]]
+id = "ahuzzam"
+name = { en = "Ahuzzam", it = "Auzzam" }
+sex = "male"
+parents = ["naarah", "ashhur"]
+refs = ["1 Chr 4:6"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:6"]
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "hepher-son-of-ashhur"
+name = { en = "Hepher", it = "Hefer" }
+sex = "male"
+parents = ["naarah", "ashhur"]
+refs = ["1 Chr 4:6"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:6"]
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Not the Hepher of Num 26:32 (Manasseh), a separate entry. Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "temeni"
+name = { en = "Temeni", it = "Temeni" }
+sex = "male"
+parents = ["naarah", "ashhur"]
+refs = ["1 Chr 4:6"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:6"]
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "haahashtari"
+name = { en = "Haahashtari", it = "Aastari" }
+sex = "male"
+parents = ["naarah", "ashhur"]
+refs = ["1 Chr 4:6"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:6"]
+notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "zereth"
+name = { en = "Zereth", it = "Zeret" }
+sex = "male"
+parents = ["helah", "ashhur"]
+refs = ["1 Chr 4:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:7"]
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "izhar-son-of-helah"
+name = { en = "Izhar", it = "Izar" }
+sex = "male"
+parents = ["helah", "ashhur"]
+refs = ["1 Chr 4:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:7"]
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists. Not Izhar son of Kohath (Ex 6:18)."
+
+[[people]]
+id = "ethnan"
+name = { en = "Ethnan", it = "Etnan" }
+sex = "male"
+parents = ["helah", "ashhur"]
+refs = ["1 Chr 4:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:7"]
+notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
+
+[[people]]
+id = "koz"
+name = { en = "Koz", it = "Coz" }
+sex = "male"
+refs = ["1 Chr 4:8"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:8"]
+notes = "1 Chr 4:8: Koz became father to Anub, Zobebah and the families of Aharhel. No tie to an earlier person is stated."
+
+[[people]]
+id = "anub"
+name = { en = "Anub", it = "Anub" }
+sex = "male"
+parents = ["koz"]
+refs = ["1 Chr 4:8"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:8"]
+notes = "1 Chr 4:8: son of Koz."
+
+[[people]]
+id = "zobebah"
+name = { en = "Zobebah", it = "Zobeba" }
+sex = "male"
+parents = ["koz"]
+refs = ["1 Chr 4:8"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:8"]
+notes = "1 Chr 4:8: son of Koz; the checklist marks the name for checking (it may stand for a family)."
+
+[[people]]
+id = "harum"
+name = { en = "Harum", it = "Arum" }
+sex = "male"
+refs = ["1 Chr 4:8"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:8"]
+notes = "1 Chr 4:8: father of Aharhel."
+
+[[people]]
+id = "aharhel"
+name = { en = "Aharhel", it = "Aarel" }
+parents = ["harum"]
+refs = ["1 Chr 4:8"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:8"]
+notes = "1 Chr 4:8: the families of Aharhel son of Harum."
+
+[[people]]
+id = "jabez"
+name = { en = "Jabez", it = "Iabez" }
+sex = "male"
+refs = ["1 Chr 4:9", "1 Chr 4:10"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:9", "1 Chr 4:10"]
+notes = "1 Chr 4:9-10: more honorable than his brothers (not named); his mother named him Jabez; he prayed to God and God granted it. The verses give no parent, no time and no place, so he is not dated."
+
+[[people]]
+id = "shuhah"
+name = { en = "Shuhah", it = "Suha" }
+sex = "male"
+relations = [{ person = "chelub-brother-of-shuhah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 4:11"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:11"]
+notes = "1 Chr 4:11: brother of Chelub."
+
+[[people]]
+id = "chelub-brother-of-shuhah"
+name = { en = "Chelub", it = "Chelub" }
+sex = "male"
+relations = [{ person = "shuhah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 4:11"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:11"]
+notes = "1 Chr 4:11: brother of Shuhah, father of Mehir. Another Chelub (1 Chr 27:26) is a separate entry; \"Chelub\" may be a form of Caleb (2:9 Chelubai), not stated here."
+
+[[people]]
+id = "mehir"
+name = { en = "Mehir", it = "Meir" }
+sex = "male"
+parents = ["chelub-brother-of-shuhah"]
+refs = ["1 Chr 4:11"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:11"]
+notes = "1 Chr 4:11: Chelub became father to Mehir."
+
+[[people]]
+id = "eshton"
+name = { en = "Eshton", it = "Eston" }
+sex = "male"
+parents = ["mehir"]
+refs = ["1 Chr 4:11", "1 Chr 4:12"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:11", "1 Chr 4:12"]
+notes = "1 Chr 4:11: Mehir was the father of Eshton."
+
+[[people]]
+id = "beth-rapha"
+name = { en = "Beth-rapha", it = "Bet-Rafa" }
+parents = ["eshton"]
+refs = ["1 Chr 4:12"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:12"]
+notes = "1 Chr 4:12: Eshton became father to Beth-rapha, Paseah and Tehinnah. The name could be a place name."
+
+[[people]]
+id = "paseah-son-of-eshton"
+name = { en = "Paseah", it = "Pasea" }
+parents = ["eshton"]
+refs = ["1 Chr 4:12"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:12"]
+notes = "1 Chr 4:12: Eshton became father to Paseah. Not Paseah of Neh 3:6 (Jehoiada's son)."
+
+[[people]]
+id = "tehinnah"
+name = { en = "Tehinnah", it = "Teinna" }
+sex = "male"
+parents = ["eshton"]
+refs = ["1 Chr 4:12"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:12"]
+notes = "1 Chr 4:12: Eshton became father to Tehinnah, the father of Ir-nahash. These were the men of Recah."
+
+[[people]]
+id = "hathath"
+name = { en = "Hathath", it = "Atat" }
+sex = "male"
+parents = ["othniel"]
+refs = ["1 Chr 4:13"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:13"]
+notes = "1 Chr 4:13: the son of Othniel was Hathath."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1460 BCE", "1120 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:13"]
+notes = "Estimated: 1 generation below othniel (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "seraiah-son-of-kenaz"
+name = { en = "Seraiah", it = "Seraia" }
+sex = "male"
+parents = ["kenaz-father-of-othniel"]
+relations = [{ person = "othniel", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 4:13", "1 Chr 4:14"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:13", "1 Chr 4:14"]
+notes = "1 Chr 4:13: the sons of Kenaz were Othniel and Seraiah. Parent kenaz-father-of-othniel (checklist, batch 44) not yet in the data: add parents when it exists."
+
+[[people]]
+id = "joab-son-of-seraiah"
+name = { en = "Joab", it = "Gioab" }
+sex = "male"
+parents = ["seraiah-son-of-kenaz"]
+refs = ["1 Chr 4:14"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:14"]
+notes = "1 Chr 4:14: Seraiah became father to Joab, the father of Ge-harashim (craftsmen). Not David's Joab."
+
+[[people]]
+id = "meonothai"
+name = { en = "Meonothai", it = "Meonotai" }
+sex = "male"
+refs = ["1 Chr 4:14"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:14"]
+notes = "1 Chr 4:14: Meonothai became father to Ophrah. The English text of 4:13-14 does not say Meonothai is a son of Othniel (the checklist guessed so): no link written."
+
+[[people]]
+id = "ophrah-son-of-meonothai"
+name = { en = "Ophrah", it = "Ofra" }
+parents = ["meonothai"]
+refs = ["1 Chr 4:14"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:14"]
+notes = "1 Chr 4:14: Meonothai became father to Ophrah. Id shared in spelling with the town Ophrah; here a person."
+
+[[people]]
+id = "iru"
+name = { en = "Iru", it = "Iru" }
+sex = "male"
+parents = ["caleb-son-of-jephunneh"]
+refs = ["1 Chr 4:15"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:15"]
+notes = "1 Chr 4:15: son of Caleb the son of Jephunneh. Not Caleb son of Hezron (1 Chr 2:9)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1545 BCE", "1500 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:15"]
+notes = "Estimated: 1 generation below caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
+[[people]]
+id = "elah-son-of-caleb"
+name = { en = "Elah", it = "Ela" }
+sex = "male"
+parents = ["caleb-son-of-jephunneh"]
+refs = ["1 Chr 4:15"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:15"]
+notes = "1 Chr 4:15: son of Caleb the son of Jephunneh. Not Caleb son of Hezron (1 Chr 2:9). Not Elah king of Israel or Elah of Edom."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1545 BCE", "1500 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:15"]
+notes = "Estimated: 1 generation below caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
+[[people]]
+id = "naam"
+name = { en = "Naam", it = "Naam" }
+sex = "male"
+parents = ["caleb-son-of-jephunneh"]
+refs = ["1 Chr 4:15"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:15"]
+notes = "1 Chr 4:15: son of Caleb the son of Jephunneh. Not Caleb son of Hezron (1 Chr 2:9)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1545 BCE", "1500 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:15"]
+notes = "Estimated: 1 generation below caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
+[[people]]
+id = "kenaz-son-of-elah"
+name = { en = "Kenaz", it = "Chenaz" }
+sex = "male"
+parents = ["elah-son-of-caleb"]
+refs = ["1 Chr 4:15"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:15"]
+notes = "1 Chr 4:15: the son of Elah was Kenaz. Not Kenaz the father of Othniel (4:13) nor Kenaz of Edom."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1530 BCE", "1450 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:15"]
+notes = "Estimated: 2 generations below caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
+[[people]]
+id = "jehallelel-father-of-ziph"
+name = { en = "Jehallelel", it = "Ieallelel" }
+sex = "male"
+refs = ["1 Chr 4:16"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:16"]
+notes = "1 Chr 4:16: father of Ziph, Ziphah, Tiria and Asarel. No tie to an earlier person is stated."
+
+[[people]]
+id = "ziph-son-of-jehallelel"
+name = { en = "Ziph", it = "Zif" }
+sex = "male"
+parents = ["jehallelel-father-of-ziph"]
+refs = ["1 Chr 4:16"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:16"]
+notes = "1 Chr 4:16: son of Jehallelel."
+
+[[people]]
+id = "ziphah"
+name = { en = "Ziphah", it = "Zifa" }
+sex = "male"
+parents = ["jehallelel-father-of-ziph"]
+refs = ["1 Chr 4:16"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:16"]
+notes = "1 Chr 4:16: son of Jehallelel."
+
+[[people]]
+id = "tiria"
+name = { en = "Tiria", it = "Tiria" }
+sex = "male"
+parents = ["jehallelel-father-of-ziph"]
+refs = ["1 Chr 4:16"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:16"]
+notes = "1 Chr 4:16: son of Jehallelel."
+
+[[people]]
+id = "asarel"
+name = { en = "Asarel", it = "Asarel" }
+sex = "male"
+parents = ["jehallelel-father-of-ziph"]
+refs = ["1 Chr 4:16"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:16"]
+notes = "1 Chr 4:16: son of Jehallelel."
+
+[[people]]
+id = "ezrah"
+name = { en = "Ezrah", it = "Ezra" }
+sex = "male"
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17: father of Jether, Mered, Epher and Jalon. No tie to an earlier person is stated."
+
+[[people]]
+id = "jether-son-of-ezrah"
+name = { en = "Jether", it = "Ieter" }
+sex = "male"
+parents = ["ezrah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17: son of Ezrah. Not Jether of Gideon or Jether of 1 Chr 2:32 (separate entries)."
+
+[[people]]
+id = "epher-son-of-ezrah"
+name = { en = "Epher", it = "Efer" }
+sex = "male"
+parents = ["ezrah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17: son of Ezrah."
+
+[[people]]
+id = "jalon"
+name = { en = "Jalon", it = "Ialon" }
+sex = "male"
+parents = ["ezrah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17: son of Ezrah."
+
+[[people]]
+id = "mered"
+name = { en = "Mered", it = "Mered" }
+sex = "male"
+parents = ["ezrah"]
+spouses = ["bithiah"]
+refs = ["1 Chr 4:17", "1 Chr 4:18"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:17", "1 Chr 4:18"]
+notes = "1 Chr 4:17: son of Ezrah; 4:18: he married Bithiah, the daughter of Pharaoh. 4:18 also names his Jewish wife (not named)."
+
+[[people]]
+id = "bithiah"
+name = { en = "Bithiah", it = "Bitia" }
+sex = "female"
+spouses = ["mered"]
+refs = ["1 Chr 4:18"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:18"]
+notes = "1 Chr 4:18: daughter of Pharaoh (which Pharaoh is not stated), whom Mered married."
+
+[[people]]
+id = "miriam-child-of-bithiah"
+name = { en = "Miriam", it = "Miriam" }
+parents = ["bithiah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17: \"she conceived and bore Miriam, Shammai and Ishbah\"; 4:18 closes \"these were the sons of Bithiah\". The woman of 4:17 is not named, so the tie to Bithiah rests on that closing sentence (medium). Not Miriam sister of Moses."
+
+[[people]]
+id = "shammai-child-of-bithiah"
+name = { en = "Shammai", it = "Sammai" }
+parents = ["bithiah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17-18: see miriam-child-of-bithiah for the tie to Bithiah. Not Shammai of 1 Chr 2:28."
+
+[[people]]
+id = "ishbah"
+name = { en = "Ishbah", it = "Isba" }
+sex = "male"
+parents = ["bithiah"]
+refs = ["1 Chr 4:17"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:17"]
+notes = "1 Chr 4:17-18: father of Eshtemoa; see miriam-child-of-bithiah for the tie to Bithiah."
+
+[[people]]
+id = "jered"
+name = { en = "Jered", it = "Iered" }
+sex = "male"
+parents = ["mered"]
+refs = ["1 Chr 4:18"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:18"]
+notes = "1 Chr 4:18: son of \"his Jewish wife\" (not named); \"his\" is read as Mered's, the man of 4:17-18 (medium). Father of Gedor."
+
+[[people]]
+id = "gedor-son-of-jered"
+name = { en = "Gedor", it = "Ghedor" }
+parents = ["jered"]
+refs = ["1 Chr 4:18"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:18"]
+notes = "1 Chr 4:18: Jered the father of Gedor. May be the Gedor of 4:4 (son of Penuel) or a place-name; not stated, not merged."
+
+[[people]]
+id = "heber-father-of-soco"
+name = { en = "Heber", it = "Heber" }
+sex = "male"
+parents = ["mered"]
+refs = ["1 Chr 4:18"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:18"]
+notes = "1 Chr 4:18: born to Mered's Jewish wife (see jered); father of Soco. Not Heber of Gen 46:17 (id heber)."
+
+[[people]]
+id = "jekuthiel"
+name = { en = "Jekuthiel", it = "Iecutiel" }
+sex = "male"
+parents = ["mered"]
+refs = ["1 Chr 4:18"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:18"]
+notes = "1 Chr 4:18: born to Mered's Jewish wife (see jered); father of Zanoah."
+
+[[people]]
+id = "hodiah-husband-of-naham"
+name = { en = "Hodiah", it = "Odia" }
+sex = "male"
+relations = [{ person = "naham", kind = "relative", label = { en = "brother-in-law", it = "cognato" } }]
+refs = ["1 Chr 4:19"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:19"]
+notes = "1 Chr 4:19: his wife was the sister of Naham (neither wife nor Hodiah's parents named). The sons of this wife were the fathers of Keilah and Eshtemoa."
+
+[[people]]
+id = "naham"
+name = { en = "Naham", it = "Naam" }
+sex = "male"
+relations = [{ person = "hodiah-husband-of-naham", kind = "relative", label = { en = "brother-in-law", it = "cognato" } }]
+refs = ["1 Chr 4:19"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:19"]
+notes = "1 Chr 4:19: brother of the wife of Hodiah. Italian text spells the name Naam, as for Caleb's son in 4:15 (a separate entry here)."
+
+[[people]]
+id = "shimon"
+name = { en = "Shimon", it = "Simon" }
+sex = "male"
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: father of Amnon, Rinnah, Ben-hanan and Tilon."
+
+[[people]]
+id = "amnon-son-of-shimon"
+name = { en = "Amnon", it = "Amnon" }
+sex = "male"
+parents = ["shimon"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Shimon. Not David's son Amnon."
+
+[[people]]
+id = "rinnah"
+name = { en = "Rinnah", it = "Rinna" }
+sex = "male"
+parents = ["shimon"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Shimon."
+
+[[people]]
+id = "ben-hanan"
+name = { en = "Ben-hanan", it = "Ben-Hanan" }
+sex = "male"
+parents = ["shimon"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Shimon."
+
+[[people]]
+id = "tilon"
+name = { en = "Tilon", it = "Tilon" }
+sex = "male"
+parents = ["shimon"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Shimon."
+
+[[people]]
+id = "ishi-father-of-zoheth"
+name = { en = "Ishi", it = "Isi" }
+sex = "male"
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: father of Zoheth and Ben-zoheth."
+
+[[people]]
+id = "zoheth"
+name = { en = "Zoheth", it = "Zoet" }
+sex = "male"
+parents = ["ishi-father-of-zoheth"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Ishi."
+
+[[people]]
+id = "ben-zoheth"
+name = { en = "Ben-zoheth", it = "Ben-Zoet" }
+sex = "male"
+parents = ["ishi-father-of-zoheth"]
+refs = ["1 Chr 4:20"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:20"]
+notes = "1 Chr 4:20: son of Ishi."
+
+[[people]]
+id = "er-son-of-shelah"
+name = { en = "Er", it = "Er" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:21"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:21"]
+notes = "1 Chr 4:21: son of Shelah the son of Judah; father of Lecah. Not Er son of Judah (Gen 38:3, id er)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:21"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "laadah"
+name = { en = "Laadah", it = "Laada" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:21"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:21"]
+notes = "1 Chr 4:21: son of Shelah the son of Judah; father of Mareshah."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:21"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jokim"
+name = { en = "Jokim", it = "Iochim" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:22"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:22"]
+notes = "1 Chr 4:21-22: named in the list that continues \"the sons of Shelah were ...\"; tie to Shelah read from that list (medium). The records are called ancient (4:22)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:22"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "joash-married-moabite-women"
+name = { en = "Joash", it = "Ioas" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:22"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:22"]
+notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); with Saraph, became husbands of Moabite women. The verse in this translation does not say \"ruled\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:22"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "saraph"
+name = { en = "Saraph", it = "Saraf" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:22"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:22"]
+notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); with Joash, became husband of Moabite women."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:22"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jashubi-lehem"
+name = { en = "Jashubi-lehem", it = "Iasubi-Leem" }
+sex = "male"
+parents = ["shelah-son-of-judah"]
+refs = ["1 Chr 4:22"]
+importance = "minor"
+confidence = "medium"
+sources = ["1 Chr 4:22"]
+notes = "1 Chr 4:21-22: last name of the list of Shelah's line (medium)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:22"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shallum-son-of-shaul"
+name = { en = "Shallum", it = "Sallum" }
+sex = "male"
+parents = ["shaul-son-of-simeon"]
+refs = ["1 Chr 4:25"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:25"]
+notes = "1 Chr 4:24-25: Shaul among the sons of Simeon; \"Shallum was his son\". The \"his\" follows Shaul, the last name in the list."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:25"]
+notes = "Estimated: 2 generations below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mibsam-son-of-shallum"
+name = { en = "Mibsam", it = "Mibsam" }
+sex = "male"
+parents = ["shallum-son-of-shaul"]
+refs = ["1 Chr 4:25"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:25"]
+notes = "1 Chr 4:25: Mibsam his (Shallum's) son. Not Mibsam son of Ishmael (Gen 25:13)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:25"]
+notes = "Estimated: 3 generations below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mishma-son-of-mibsam"
+name = { en = "Mishma", it = "Misma" }
+sex = "male"
+parents = ["mibsam-son-of-shallum"]
+refs = ["1 Chr 4:25", "1 Chr 4:26"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:25", "1 Chr 4:26"]
+notes = "1 Chr 4:25: Mishma his son. Not Mishma son of Ishmael."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:25", "1 Chr 4:26"]
+notes = "Estimated: 4 generations below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hammuel"
+name = { en = "Hammuel", it = "Ammuel" }
+sex = "male"
+parents = ["mishma-son-of-mibsam"]
+refs = ["1 Chr 4:26"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:26"]
+notes = "1 Chr 4:26: the sons of Mishma: Hammuel his son, Zaccur his son, Shimei his son (a chain, each the son of the one before)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1620 BCE", "1310 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:26"]
+notes = "Estimated: 5 generations below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zaccur-son-of-hammuel"
+name = { en = "Zaccur", it = "Zaccur" }
+sex = "male"
+parents = ["hammuel"]
+refs = ["1 Chr 4:26"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:26"]
+notes = "1 Chr 4:26: Zaccur his (Hammuel's) son. Not Zaccur of Num 13:4."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1590 BCE", "1215 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:26"]
+notes = "Estimated: 6 generations below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shimei-son-of-zaccur"
+name = { en = "Shimei", it = "Simei" }
+sex = "male"
+parents = ["zaccur-son-of-hammuel"]
+refs = ["1 Chr 4:26", "1 Chr 4:27"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:26", "1 Chr 4:27"]
+notes = "1 Chr 4:26-27: Shimei his (Zaccur's) son; he had 16 sons and 6 daughters, none named. The cities of the clan lasted until David (4:31): no date for him."
+
+[[people]]
+id = "amaziah-father-of-joshah"
+name = { en = "Amaziah", it = "Amazia" }
+sex = "male"
+refs = ["1 Chr 4:34"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 4:34"]
+notes = "1 Chr 4:34: father of Joshah (batch 48). Joshah is one of the names of the Simeonite leaders of 4:34-38; no other tie in 4:34."

@@ -44,6 +44,7 @@ id = "joshua"
 name = { en = "Joshua", it = "Giosuè" }
 aliases = ["Hoshea", "Osea"]
 sex = "male"
+parents = ["nun"]
 relations = [{ person = "moses", kind = "successor", label = { en = "successor of Moses", it = "successore di Mosè" } }]
 born = { year = "c. 1560 BCE", confidence = "unverified", notes = "An old value with no source. The verses bound it only loosely: Josh 24:29 gives 110 years, and he was alive at the land division (c. 1467 BCE, Josh 14), so he died after 1467 at 110, born no earlier than about 1577." }
 died = { year = "after 1467 BCE", confidence = "low", sources = ["Josh 14:6-15", "Josh 24:29"], notes = "Derived: Josh 14 has him alive at the land division (c. 1467 BCE); Josh 24:29 gives only his age, 110. No source states the year." }
@@ -330,6 +331,8 @@ periods = [{ region = "transjordan", when = { to = "1473 BCE" }, role = "reigned
 id = "othniel"
 name = { en = "Othniel", it = "Otniel" }
 sex = "male"
+spouses = ["achsah"]
+parents = ["kenaz-father-of-othniel"]
 roles = ["judge"]
 relations = [{ person = "caleb-son-of-jephunneh", kind = "relative", label = { en = "nephew of Caleb", it = "nipote di Caleb" }, confidence = "medium", notes = "Judg 3:9 calls Kenaz Caleb’s younger brother; it-2 “Othniel” reads the Hebrew so that Othniel is Caleb’s nephew." }]
 region = "canaan"
@@ -594,6 +597,7 @@ periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "served
 id = "elkanah-father-of-samuel"
 name = { en = "Elkanah", it = "Elcana" }
 sex = "male"
+parents = ["jeroham-father-of-elkanah"]
 spouses = ["hannah"]
 region = "canaan"
 refs = ["1 Sam 1:1-2:11"]
@@ -679,6 +683,7 @@ periods = [{ place = "bethlehem", when = { between = ["1400 BCE", "1301 BCE"] },
 id = "hezron-son-of-perez"
 name = { en = "Hezron", it = "Ezron" }
 sex = "male"
+spouses = ["abijah-wife-of-hezron"]
 parents = ["perez"]
 region = "canaan"
 refs = ["Gen 46:12", "Ruth 4:18-19"]

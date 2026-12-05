@@ -1,0 +1,1134 @@
+# Batch 48: people named only as relations, 1 Chr 4:34 to 5:24 (princes of Simeon, Reubenites, Gadites, heads of
+# the half tribe of Manasseh). Family links are exactly those the verses state. The men who act in a dated scene
+# (1 Chr 4:41-43 Hezekiah's days, 5:6 the exile under Tiglath-pileser, 5:7-17 the enrolment in the days of Jotham
+# and Jeroboam) get a period from that scene; everyone else gets no born/died: the time is estimated from dated
+# relatives by scripts/timeline/estimate_genealogy.py.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "meshobab"
+name = { en = "Meshobab", it = "Mesobab" }
+sex = "male"
+refs = ["1 Chr 4:34", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:34: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jamlech"
+name = { en = "Jamlech", it = "Iamlec" }
+sex = "male"
+refs = ["1 Chr 4:34", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:34: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "joshah"
+name = { en = "Joshah", it = "Iosa" }
+sex = "male"
+parents = ["amaziah-father-of-joshah"]
+refs = ["1 Chr 4:34", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:34: Joshah, son of Amaziah, among the chieftains of the Simeonite families (4:38) who came to Gedor in Hezekiah's days (4:41). His father Amaziah is in batch 47 (amaziah-father-of-joshah); the parent link is listed in the report."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "joel-prince-of-simeon"
+name = { en = "Joel", it = "Gioele" }
+sex = "male"
+refs = ["1 Chr 4:35", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:35: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jehu-son-of-joshibiah"
+name = { en = "Jehu", it = "Ieu" }
+sex = "male"
+parents = ["joshibiah"]
+refs = ["1 Chr 4:35", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:35: Jehu, son of Joshibiah son of Seraiah son of Asiel, among the chieftains of the Simeonite families (4:38) who came to Gedor in Hezekiah's days (4:41)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "joshibiah"
+name = { en = "Joshibiah", it = "Iosibia" }
+sex = "male"
+parents = ["seraiah-father-of-joshibiah"]
+refs = ["1 Chr 4:35"]
+importance = "minor"
+notes = "1 Chr 4:35: Joshibiah, son of Seraiah and father of Jehu. Named only in the line of Jehu."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["795 BCE", "725 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:35"]
+notes = "Estimated: 1 generation above jehu-son-of-joshibiah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "seraiah-father-of-joshibiah"
+name = { en = "Seraiah", it = "Seraia" }
+sex = "male"
+parents = ["asiel"]
+refs = ["1 Chr 4:35"]
+importance = "minor"
+notes = "1 Chr 4:35: Seraiah, son of Asiel and father of Joshibiah. Named only in the line of Jehu."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["845 BCE", "735 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:35"]
+notes = "Estimated: 2 generations above jehu-son-of-joshibiah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "asiel"
+name = { en = "Asiel", it = "Asiel" }
+sex = "male"
+refs = ["1 Chr 4:35"]
+importance = "minor"
+notes = "1 Chr 4:35: Asiel, father of Seraiah, at the head of the line of Jehu. The checklist row called him son of Seraiah; the verse (Jehu son of Joshibiah son of Seraiah son of Asiel) makes him Seraiah's father."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["895 BCE", "750 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:35"]
+notes = "Estimated: 3 generations above jehu-son-of-joshibiah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "adiel-prince-of-simeon"
+name = { en = "Adiel", it = "Adiel" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "asaiah-prince-of-simeon"
+name = { en = "Asaiah", it = "Asaia" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "benaiah-prince-of-simeon"
+name = { en = "Benaiah", it = "Benaia" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "elioenai-prince-of-simeon"
+name = { en = "Elioenai", it = "Elioenai" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jaakobah"
+name = { en = "Jaakobah", it = "Iaacoba" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jeshohaiah"
+name = { en = "Jeshohaiah", it = "Iesoaia" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "jesimiel"
+name = { en = "Jesimiel", it = "Iesimiel" }
+sex = "male"
+refs = ["1 Chr 4:36", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:36: named among the chieftains of the Simeonite families listed in 4:34-38, who came to Gedor in Hezekiah's days (4:39-41). The verse states no parent."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "allon"
+name = { en = "Allon", it = "Allon" }
+sex = "male"
+parents = ["jedaiah-father-of-allon"]
+refs = ["1 Chr 4:37"]
+importance = "minor"
+notes = "1 Chr 4:37: Allon, son of Jedaiah and father of Shiphi, in the line of Ziza. Named only in that line."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["845 BCE", "735 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:37"]
+notes = "Estimated: 2 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "jedaiah-father-of-allon"
+name = { en = "Jedaiah", it = "Iedaia" }
+sex = "male"
+parents = ["shimri-father-of-jedaiah"]
+refs = ["1 Chr 4:37"]
+importance = "minor"
+notes = "1 Chr 4:37: Jedaiah, son of Shimri and father of Allon, in the line of Ziza. Named only in that line."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["895 BCE", "750 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:37"]
+notes = "Estimated: 3 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shemaiah-father-of-shimri"
+name = { en = "Shemaiah", it = "Semaia" }
+sex = "male"
+refs = ["1 Chr 4:37"]
+importance = "minor"
+notes = "1 Chr 4:37: Shemaiah, father of Shimri, at the head of the line of Ziza. The verse names no father for him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["995 BCE", "770 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:37"]
+notes = "Estimated: 5 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shimri-father-of-jedaiah"
+name = { en = "Shimri", it = "Simri" }
+sex = "male"
+parents = ["shemaiah-father-of-shimri"]
+refs = ["1 Chr 4:37"]
+importance = "minor"
+notes = "1 Chr 4:37: Shimri, son of Shemaiah and father of Jedaiah, in the line of Ziza. Named only in that line."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["945 BCE", "760 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:37"]
+notes = "Estimated: 4 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shiphi"
+name = { en = "Shiphi", it = "Sifi" }
+sex = "male"
+parents = ["allon"]
+refs = ["1 Chr 4:37"]
+importance = "minor"
+notes = "1 Chr 4:37: Shiphi, son of Allon and father of Ziza. Named only in the line of Ziza."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["795 BCE", "725 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:37"]
+notes = "Estimated: 1 generation above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ziza-son-of-shiphi"
+name = { en = "Ziza", it = "Ziza" }
+sex = "male"
+parents = ["shiphi"]
+refs = ["1 Chr 4:37", "1 Chr 4:38", "1 Chr 4:41"]
+importance = "minor"
+notes = "1 Chr 4:37: Ziza, son of Shiphi son of Allon son of Jedaiah son of Shimri son of Shemaiah, among the chieftains of the Simeonite families (4:38) who came to Gedor in Hezekiah's days (4:41)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Came to Gedor in the days of Hezekiah", it = "Arrivato a Gedor ai giorni di Ezechia" }
+confidence = "low"
+sources = ["1 Chr 4:34-38", "1 Chr 4:41"]
+notes = "Window: 1 Chr 4:41 says the men listed by name (the chieftains of 4:38, named in 4:34-37) came during the days of King Hezekiah of Judah; the reign is the one stored in the hezekiah entry (745-717 BCE). The verse gives no year within the reign. The region is approximate: Gedor (4:39) has no place entry and Simeon's towns lay in the south of the land (4:28-33). Dated as a man named in a scene, not from the genealogy."
+
+[[people]]
+id = "ishi-father-of-simeonite"
+name = { en = "Ishi", it = "Isi" }
+sex = "male"
+refs = ["1 Chr 4:42"]
+importance = "minor"
+notes = "1 Chr 4:42: Ishi, father of Pelatiah, Neariah, Rephaiah and Uzziel, the leaders of 500 Simeonites. The verse names no father for him. Another Ishi is in 1 Chr 2:31 and a third heads a house of Manasseh in 5:24; the verses do not tie them together."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["795 BCE", "725 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:42"]
+notes = "Estimated: 1 generation above neariah-prince-of-simeon (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "neariah-prince-of-simeon"
+name = { en = "Neariah", it = "Nearia" }
+sex = "male"
+parents = ["ishi-father-of-simeonite"]
+refs = ["1 Chr 4:42"]
+importance = "minor"
+notes = "1 Chr 4:42: one of the four sons of Ishi who led 500 Simeonites to Mount Seir; the verse then says they struck down the rest of the Amalekites (4:43)."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Led 500 Simeonites to Mount Seir", it = "Guidò 500 simeoniti sul monte Seir" }
+confidence = "low"
+sources = ["1 Chr 4:41-43"]
+notes = "Window: 1 Chr 4:41 dates the coming of the listed men to the days of King Hezekiah (hezekiah entry, 745-717 BCE); 4:42-43 goes on with the sons of Ishi leading 500 men to Mount Seir and striking down the rest of the Amalekites. The verses give no separate date for 4:42-43, so the same window is used and it stays low. Region: Mount Seir lay in Edom (Seir has no place entry)."
+
+[[people]]
+id = "pelatiah-prince-of-simeon"
+name = { en = "Pelatiah", it = "Pelatia" }
+sex = "male"
+parents = ["ishi-father-of-simeonite"]
+refs = ["1 Chr 4:42"]
+importance = "minor"
+notes = "1 Chr 4:42: one of the four sons of Ishi who led 500 Simeonites to Mount Seir; the verse then says they struck down the rest of the Amalekites (4:43)."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Led 500 Simeonites to Mount Seir", it = "Guidò 500 simeoniti sul monte Seir" }
+confidence = "low"
+sources = ["1 Chr 4:41-43"]
+notes = "Window: 1 Chr 4:41 dates the coming of the listed men to the days of King Hezekiah (hezekiah entry, 745-717 BCE); 4:42-43 goes on with the sons of Ishi leading 500 men to Mount Seir and striking down the rest of the Amalekites. The verses give no separate date for 4:42-43, so the same window is used and it stays low. Region: Mount Seir lay in Edom (Seir has no place entry)."
+
+[[people]]
+id = "rephaiah-prince-of-simeon"
+name = { en = "Rephaiah", it = "Refaia" }
+sex = "male"
+parents = ["ishi-father-of-simeonite"]
+refs = ["1 Chr 4:42"]
+importance = "minor"
+notes = "1 Chr 4:42: one of the four sons of Ishi who led 500 Simeonites to Mount Seir; the verse then says they struck down the rest of the Amalekites (4:43)."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Led 500 Simeonites to Mount Seir", it = "Guidò 500 simeoniti sul monte Seir" }
+confidence = "low"
+sources = ["1 Chr 4:41-43"]
+notes = "Window: 1 Chr 4:41 dates the coming of the listed men to the days of King Hezekiah (hezekiah entry, 745-717 BCE); 4:42-43 goes on with the sons of Ishi leading 500 men to Mount Seir and striking down the rest of the Amalekites. The verses give no separate date for 4:42-43, so the same window is used and it stays low. Region: Mount Seir lay in Edom (Seir has no place entry)."
+
+[[people]]
+id = "uzziel-son-of-ishi"
+name = { en = "Uzziel", it = "Uzziel" }
+sex = "male"
+parents = ["ishi-father-of-simeonite"]
+refs = ["1 Chr 4:42"]
+importance = "minor"
+notes = "1 Chr 4:42: one of the four sons of Ishi who led 500 Simeonites to Mount Seir; the verse then says they struck down the rest of the Amalekites (4:43)."
+
+[[people.periods]]
+region = "edom"
+when = { between = ["745 BCE", "717 BCE"] }
+role = "lived"
+label = { en = "Led 500 Simeonites to Mount Seir", it = "Guidò 500 simeoniti sul monte Seir" }
+confidence = "low"
+sources = ["1 Chr 4:41-43"]
+notes = "Window: 1 Chr 4:41 dates the coming of the listed men to the days of King Hezekiah (hezekiah entry, 745-717 BCE); 4:42-43 goes on with the sons of Ishi leading 500 men to Mount Seir and striking down the rest of the Amalekites. The verses give no separate date for 4:42-43, so the same window is used and it stays low. Region: Mount Seir lay in Edom (Seir has no place entry)."
+
+[[people]]
+id = "joel-father-of-shemaiah"
+name = { en = "Joel", it = "Gioele" }
+sex = "male"
+refs = ["1 Chr 5:4", "1 Chr 5:8"]
+importance = "minor"
+notes = "1 Chr 5:4: Joel, whose sons are listed as Shemaiah, Gog, Shimei, Micah, Reaiah, Baal and Beerah, each 'his son' of the one before; 5:8 names Shema 'son of Joel'. The verses are in the Reubenite section (5:1-10) but do not say which son of Reuben he came from. The checklist row (joel-son-of-shemaiah) called him son of Shemaiah; the verse makes Shemaiah his son. The Joel of 5:4 and the Joel of 5:8 are read as one man, as the checklist has them; the verses do not say so."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["995 BCE", "795 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:4", "1 Chr 5:8"]
+notes = "Estimated: 3 generations above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shemaiah-son-of-joel"
+name = { en = "Shemaiah", it = "Semaia" }
+sex = "male"
+parents = ["joel-father-of-shemaiah"]
+refs = ["1 Chr 5:4"]
+importance = "minor"
+notes = "1 Chr 5:4: Shemaiah, 'his son' of Joel."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["1070 BCE", "830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:4"]
+notes = "Estimated: 6 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "gog-son-of-shemaiah"
+name = { en = "Gog", it = "Gog" }
+sex = "male"
+parents = ["shemaiah-son-of-joel"]
+refs = ["1 Chr 5:4"]
+importance = "minor"
+notes = "1 Chr 5:4: Gog, 'his son' of Shemaiah. Not the Gog of Ezekiel."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["1020 BCE", "820 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:4"]
+notes = "Estimated: 5 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shimei-son-of-gog"
+name = { en = "Shimei", it = "Simei" }
+sex = "male"
+parents = ["gog-son-of-shemaiah"]
+refs = ["1 Chr 5:4"]
+importance = "minor"
+notes = "1 Chr 5:4: Shimei, 'his son' of Gog. Renamed from the checklist id shimei-descendant-joel-reuben to what the verse says."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["970 BCE", "810 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:4"]
+notes = "Estimated: 4 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "micah-father-of-reaiah"
+name = { en = "Micah", it = "Mica" }
+sex = "male"
+parents = ["shimei-son-of-gog"]
+refs = ["1 Chr 5:5"]
+importance = "minor"
+notes = "1 Chr 5:5: Micah, 'his son' of Shimei and father of Reaiah."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["920 BCE", "800 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:5"]
+notes = "Estimated: 3 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "reaiah-son-of-micah"
+name = { en = "Reaiah", it = "Reaia" }
+sex = "male"
+parents = ["micah-father-of-reaiah"]
+refs = ["1 Chr 5:5"]
+importance = "minor"
+notes = "1 Chr 5:5: Reaiah, 'his son' of Micah."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["870 BCE", "790 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:5"]
+notes = "Estimated: 2 generations above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "baal-son-of-reaiah"
+name = { en = "Baal", it = "Baal" }
+sex = "male"
+parents = ["reaiah-son-of-micah"]
+refs = ["1 Chr 5:5"]
+importance = "minor"
+notes = "1 Chr 5:5: Baal, 'his son' of Reaiah and father of Beerah. A man's name here, not the god. Not in the checklist (new id, reported)."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["820 BCE", "775 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:5"]
+notes = "Estimated: 1 generation above beerah (reference year 768 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "beerah"
+name = { en = "Beerah", it = "Beera" }
+sex = "male"
+parents = ["baal-son-of-reaiah"]
+refs = ["1 Chr 5:6", "1 Chr 5:26"]
+importance = "minor"
+notes = "1 Chr 5:6: Beerah, 'his son' of Baal, a chieftain of the Reubenites, whom King Tiglath-pileser of Assyria took into exile."
+
+[[people.periods]]
+region = "assyria"
+when = { between = ["778 BCE", "759 BCE"] }
+role = "exiled"
+label = { en = "Taken into exile by Tiglath-pileser", it = "Portato in esilio da Tilgat-Pilneser" }
+confidence = "low"
+sources = ["1 Chr 5:6", "1 Chr 5:26", "2 Ki 15:29"]
+notes = "Window: 1 Chr 5:6 says Tiglath-pileser of Assyria took Beerah into exile; 2 Ki 15:29 places Tiglath-pileser's taking of Gilead and its people into exile in the days of Pekah of Israel (pekah entry, c. 778-759 BCE), and 1 Chr 5:26 says he took the Reubenites, Gadites and half tribe of Manasseh into exile. Linking Beerah's exile to that campaign is a reading, not a stated year. The reign of Tiglath-pileser stored in his own entry is the secular one (744-727 BCE), which does not fit Pekah's JW dates; see the report."
+
+[[people]]
+id = "jeiel-chief-of-reuben"
+name = { en = "Jeiel", it = "Ieiel" }
+sex = "male"
+refs = ["1 Chr 5:7", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:7: Jeiel, the head of the brothers of Beerah in the genealogical enrolment by families. The verse names no father. The enrolment is dated by 5:17."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "zechariah-chief-of-reuben"
+name = { en = "Zechariah", it = "Zaccaria" }
+sex = "male"
+refs = ["1 Chr 5:7", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:7: Zechariah, named with Jeiel among the brothers of Beerah in the genealogical enrolment. The verse names no father. The enrolment is dated by 5:17."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "shema-son-of-joel"
+name = { en = "Shema", it = "Sema" }
+sex = "male"
+parents = ["joel-father-of-shemaiah"]
+refs = ["1 Chr 5:8"]
+importance = "minor"
+notes = "1 Chr 5:8: Shema, son of Joel and father of Azaz. The Joel is read as the Joel of 5:4 (the verse does not say so)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["945 BCE", "780 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:8"]
+notes = "Estimated: 2 generations above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "azaz"
+name = { en = "Azaz", it = "Azaz" }
+sex = "male"
+parents = ["shema-son-of-joel"]
+refs = ["1 Chr 5:8"]
+importance = "minor"
+notes = "1 Chr 5:8: Azaz, son of Shema and father of Bela."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["895 BCE", "770 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:8"]
+notes = "Estimated: 1 generation above bela-son-of-azaz (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "bela-son-of-azaz"
+name = { en = "Bela", it = "Bela" }
+sex = "male"
+parents = ["azaz"]
+refs = ["1 Chr 5:7-9", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:8: Bela, son of Azaz son of Shema son of Joel, a Reubenite who lived from Aroer to Nebo and Baal-meon (5:8-9). He is among the brothers listed in the genealogical enrolment dated by 5:17. The war against the Hagrites 'in the days of Saul' (5:10) is told of 'they', not of him by name, so it is not used to date him."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "joel-chief-of-gad"
+name = { en = "Joel", it = "Gioele" }
+sex = "male"
+ancestors = [{ person = "gad-son-of-jacob", refs = "1 Chr 5:11-12" }]
+refs = ["1 Chr 5:11-12", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:12: the head of the Gadite chiefs in Bashan (5:11-12), among those enrolled genealogically in the days of Jotham and Jeroboam (5:17). A different man from the Reubenite Joel of 5:4. The checklist row gave the Italian as Basan (the names of 5:12 were shifted in its Italian column); the verse reads Gioele."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "shapham"
+name = { en = "Shapham", it = "Safam" }
+sex = "male"
+ancestors = [{ person = "gad-son-of-jacob", refs = "1 Chr 5:11-12" }]
+refs = ["1 Chr 5:11-12", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:12: the second of the Gadite chiefs in Bashan (5:11-12), among those enrolled genealogically in the days of Jotham and Jeroboam (5:17). Italian from the verse (Safam); the checklist row had a shifted name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "janai"
+name = { en = "Janai", it = "Ianai" }
+sex = "male"
+ancestors = [{ person = "gad-son-of-jacob", refs = "1 Chr 5:11-12" }]
+refs = ["1 Chr 5:11-12", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:12: one of the Gadite chiefs in Bashan (5:11-12), among those enrolled genealogically in the days of Jotham and Jeroboam (5:17). Italian from the verse (Ianai); the checklist row had a shifted name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "shaphat-chief-of-gad"
+name = { en = "Shaphat", it = "Safat" }
+sex = "male"
+ancestors = [{ person = "gad-son-of-jacob", refs = "1 Chr 5:11-12" }]
+refs = ["1 Chr 5:11-12", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:12: one of the Gadite chiefs in Bashan (5:11-12), among those enrolled genealogically in the days of Jotham and Jeroboam (5:17). Italian from the verse (Safat); the checklist row had a shifted name. Not the Shaphat of Num 13:5 or the father of Elisha."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "michael-gadite-head-house"
+name = { en = "Michael", it = "Michele" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "meshullam-gadite"
+name = { en = "Meshullam", it = "Mesullam" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "sheba-gadite-head-house"
+name = { en = "Sheba", it = "Seba" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "jorai"
+name = { en = "Jorai", it = "Iorai" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "jacan"
+name = { en = "Jacan", it = "Iacan" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "zia"
+name = { en = "Zia", it = "Zia" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "eber-gadite-head-house"
+name = { en = "Eber", it = "Eber" }
+sex = "male"
+parents = ["abihail-son-of-huri"]
+refs = ["1 Chr 5:13-14", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:13: one of the seven brothers belonging to the paternal houses of the Gadites (Michael, Meshullam, Sheba, Jorai, Jacan, Zia, Eber). 5:14 then says 'These were the sons of Abihail'; the seven are read as those sons, the 'These' following their list. Enrolled genealogically in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "abihail-son-of-huri"
+name = { en = "Abihail", it = "Abiail" }
+sex = "male"
+parents = ["huri"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Abihail, son of Huri son of Jaroah son of Gilead son of Michael son of Jeshishai son of Jahdo son of Buz; the seven brothers of 5:13 are read as his sons. Not Abihail the Merarite of Num 3:35 or the wife of Abishur."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["895 BCE", "770 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 1 generation above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "huri"
+name = { en = "Huri", it = "Huri" }
+sex = "male"
+parents = ["jaroah"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Huri, son of Jaroah and father of Abihail."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["945 BCE", "780 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 2 generations above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "jaroah"
+name = { en = "Jaroah", it = "Iaroa" }
+sex = "male"
+parents = ["gilead-father-of-jaroah"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Jaroah, son of Gilead and father of Huri."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["995 BCE", "795 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 3 generations above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "gilead-father-of-jaroah"
+name = { en = "Gilead", it = "Galaad" }
+sex = "male"
+parents = ["michael-gadite-ancestor-abihail"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Gilead, son of Michael and father of Jaroah, a Gadite. Not Gilead son of Machir, whom the verses give another line (gilead-son-of-machir); the two are not tied."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1045 BCE", "805 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 4 generations above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "michael-gadite-ancestor-abihail"
+name = { en = "Michael", it = "Michele" }
+sex = "male"
+parents = ["jeshishai"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Michael, son of Jeshishai and father of Gilead, in the line of Abihail. Not the Michael of 5:13."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1095 BCE", "815 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 5 generations above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "jeshishai"
+name = { en = "Jeshishai", it = "Iesisai" }
+sex = "male"
+parents = ["jahdo"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Jeshishai, son of Jahdo and father of Michael."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1145 BCE", "825 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:14"]
+notes = "Estimated: 6 generations above eber-gadite-head-house (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "jahdo"
+name = { en = "Jahdo", it = "Iado" }
+sex = "male"
+parents = ["buz-gadite"]
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Jahdo, son of Buz and father of Jeshishai."
+
+[[people]]
+id = "buz-gadite"
+name = { en = "Buz", it = "Buz" }
+sex = "male"
+refs = ["1 Chr 5:14"]
+importance = "minor"
+notes = "1 Chr 5:14: Buz, father of Jahdo, at the head of the line of Abihail. Not Buz son of Nahor (Gen 22:21); the verses do not tie them. The verse names no father for him."
+
+[[people]]
+id = "guni-father-of-abdiel"
+name = { en = "Guni", it = "Guni" }
+sex = "male"
+refs = ["1 Chr 5:15"]
+importance = "minor"
+notes = "1 Chr 5:15: Guni, father of Abdiel, at the head of the line of Ahi. Not Guni son of Naphtali (Gen 46:24); the verses do not tie them."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["945 BCE", "780 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:15"]
+notes = "Estimated: 2 generations above ahi-son-of-abdiel (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "abdiel"
+name = { en = "Abdiel", it = "Abdiel" }
+sex = "male"
+parents = ["guni-father-of-abdiel"]
+refs = ["1 Chr 5:15"]
+importance = "minor"
+notes = "1 Chr 5:15: Abdiel, son of Guni and father of Ahi."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["895 BCE", "770 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 5:15"]
+notes = "Estimated: 1 generation above ahi-son-of-abdiel (reference year 803 BCE, from its first period; imprecise anchor: known only between 844 BCE and 762 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ahi-son-of-abdiel"
+name = { en = "Ahi", it = "Ahi" }
+sex = "male"
+parents = ["abdiel"]
+refs = ["1 Chr 5:15", "1 Chr 5:17"]
+importance = "minor"
+notes = "1 Chr 5:15: Ahi, son of Abdiel son of Guni, head of the paternal house of the Gadites listed in 5:13-14; enrolled in the days of Jotham and Jeroboam (5:17)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["844 BCE", "762 BCE"] }
+role = "lived"
+label = { en = "Enrolled in the genealogy in the days of Jotham and Jeroboam", it = "Registrato nella genealogia ai giorni di Iotam e Geroboamo" }
+confidence = "low"
+sources = ["1 Chr 5:7-17"]
+notes = "Window: 1 Chr 5:17 says they were all enrolled genealogically in the days of King Jotham of Judah (777-762 BCE, jotham-king-of-judah) and of King Jeroboam of Israel, read as Jeroboam II (c. 844-803 BCE, jeroboam-son-of-jehoash) because Jotham's days are named with him; the stored reigns do not overlap, so the window runs from the start of Jeroboam's reign to the end of Jotham's. The verse gives no year of its own. Region: 5:8-9 and 5:16 place the Reubenites and Gadites in Gilead, Bashan and east of it. Dated as a man named in the enrolment, not from the genealogy."
+
+[[people]]
+id = "epher-head-house-half-tribe"
+name = { en = "Epher", it = "Efer" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "ishi-head-house-half-tribe"
+name = { en = "Ishi", it = "Isi" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "eliel-head-house-half-tribe"
+name = { en = "Eliel", it = "Eliel" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "azriel-head-house-half-tribe"
+name = { en = "Azriel", it = "Azriel" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "jeremiah-head-house-half-tribe"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "hodaviah-head-house-half-tribe"
+name = { en = "Hodaviah", it = "Odavia" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."
+
+[[people]]
+id = "jahdiel"
+name = { en = "Jahdiel", it = "Iadiel" }
+sex = "male"
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "1 Chr 5:23-24" }]
+refs = ["1 Chr 5:23-24"]
+importance = "minor"
+notes = "1 Chr 5:24: one of the seven heads of paternal houses of the half tribe of Manasseh (Epher, Ishi, Eliel, Azriel, Jeremiah, Hodaviah, Jahdiel), mighty warriors and men of fame. The verse names no father and gives no scene of its own; the half tribe lived east of the Jordan until the exile (5:22-26)."

@@ -34,6 +34,7 @@ notes = "Outer window only. Insight: he began in Ahab's reign (Ahab from c. 940 
 id = "elisha"
 name = { en = "Elisha", it = "Eliseo" }
 sex = "male"
+parents = ["shaphat-father-of-elisha"]
 roles = ["prophet"]
 region = "samaria"
 refs = ["1 Ki 19:16-21", "2 Ki 2-9", "2 Ki 13:14-21"]
@@ -220,6 +221,7 @@ notes = "Window = the whole reign of Jehoshaphat of Judah, 936 to 912 in 04-divi
 id = "micaiah-son-of-imlah"
 name = { en = "Micaiah (son of Imlah)", it = "Micaia (figlio di Imla)" }
 sex = "male"
+parents = ["imlah"]
 roles = ["prophet"]
 region = "samaria"
 refs = ["1 Ki 22:8-28"]
@@ -385,6 +387,7 @@ notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law
 id = "shaphan"
 name = { en = "Shaphan", it = "Safan" }
 sex = "male"
+parents = ["azaliah"]
 region = "judah"
 refs = ["2 Ki 22:3-14"]
 tags = ["scribe"]

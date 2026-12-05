@@ -1,0 +1,1245 @@
+# Batch 43: Levi's line (Ex 6), the tribal chiefs of Numbers and the Num 26 clan founders.
+# Fathers and clan heads get their time from the estimator (scripts/timeline/estimate_genealogy.py); chiefs and others in dated scenes carry a period.
+# Parents gershon and merari are added by batch 42 (01-patriarchs-b42.toml).
+
+[[people]]
+id = "libni-son-of-gershon"
+name = { en = "Libni", it = "Libni" }
+sex = "male"
+parents = ["gershon"]
+refs = ["Ex 6:17", "Num 3:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:17", "Num 3:18"]
+notes = "Ex 6:17 and Num 3:18: son of Gershon, by his family; Num 3:21: head of the Libnite family. Num 26:58 lists the Libnites among the Levite families."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:17", "Num 3:18"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shimei-son-of-gershon"
+name = { en = "Shimei", it = "Simei" }
+sex = "male"
+parents = ["gershon"]
+refs = ["Ex 6:17", "Num 3:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:17", "Num 3:18"]
+notes = "Ex 6:17 and Num 3:18: son of Gershon; Num 3:21 gives the Shimeite family. Not the same entry as other Shimeis of the data."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:17", "Num 3:18"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "izhar-son-of-kohath"
+name = { en = "Izhar", it = "Izar" }
+sex = "male"
+parents = ["kohath"]
+refs = ["Ex 6:18", "Num 3:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:18", "Num 3:19"]
+notes = "Ex 6:18 and Num 3:19: son of Kohath; father of Korah, Nepheg and Zichri (Ex 6:21). Num 3:27: the Izharite family."
+
+[[people]]
+id = "uzziel-son-of-kohath"
+name = { en = "Uzziel", it = "Uzziel" }
+sex = "male"
+parents = ["kohath"]
+refs = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
+notes = "Ex 6:18 and Num 3:19: son of Kohath; Lev 10:4 calls him Aaron's uncle; father of Mishael, Elzaphan and Sithri (Ex 6:22)."
+
+[[people]]
+id = "mahli-son-of-merari"
+name = { en = "Mahli", it = "Mahli" }
+sex = "male"
+parents = ["merari"]
+refs = ["Ex 6:19", "Num 3:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:19", "Num 3:20"]
+notes = "Ex 6:19 and Num 3:20: son of Merari; Num 3:33: the Mahlite family."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:19", "Num 3:20"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mushi"
+name = { en = "Mushi", it = "Musi" }
+sex = "male"
+parents = ["merari"]
+refs = ["Ex 6:19", "Num 3:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:19", "Num 3:20"]
+notes = "Ex 6:19 and Num 3:20: son of Merari; Num 3:33: the Mushite family."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:19", "Num 3:20"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "korah-son-of-izhar"
+name = { en = "Korah", it = "Cora" }
+sex = "male"
+parents = ["izhar-son-of-kohath"]
+refs = ["Ex 6:21", "Num 16:1", "Num 26:9-11"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:21", "Num 16:1", "Num 26:9-11"]
+notes = "Ex 6:21: son of Izhar; Ex 6:24: father of Assir, Elkanah and Abiasaph. Num 16:1-3 and 26:9-10: led the group that fought Moses and Aaron and died when fire consumed 250 men; Num 26:11: his sons did not die. Num 3:27 and 26:58 name the Korahite family. The checklist lists him as the Korah of Jude 1:11; that verse was not read here."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1512 BCE", "1474 BCE"] }
+role = "lived"
+label = { en = "Led the rebellion against Moses and Aaron", it = "Guidò la ribellione contro Mosè e Aronne" }
+confidence = "low"
+sources = ["Num 16:1-3", "Num 26:9-10"]
+notes = "Window: the rebellion fell in the 38 years of wandering after the spies; the entry korah-rebellion has the window 1512-1474 BCE (it stops at Aaron's death). The verses give no year."
+
+[[people]]
+id = "nepheg-son-of-izhar"
+name = { en = "Nepheg", it = "Nefeg" }
+sex = "male"
+parents = ["izhar-son-of-kohath"]
+refs = ["Ex 6:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:21"]
+notes = "Ex 6:21: son of Izhar."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:21"]
+notes = "Estimated: 3 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zichri-son-of-izhar"
+name = { en = "Zichri", it = "Zicri" }
+sex = "male"
+parents = ["izhar-son-of-kohath"]
+refs = ["Ex 6:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:21"]
+notes = "Ex 6:21: son of Izhar."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:21"]
+notes = "Estimated: 3 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elizaphan-son-of-uzziel"
+name = { en = "Elizaphan", it = "Elizafan" }
+aliases = ["Elzaphan", "Elzafan"]
+sex = "male"
+parents = ["uzziel-son-of-kohath"]
+refs = ["Ex 6:22", "Lev 10:4", "Num 3:30"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:22", "Lev 10:4", "Num 3:30"]
+notes = "Ex 6:22 and Lev 10:4 spell the name Elzaphan; Num 3:30 spells it Elizaphan; one man by the same father in all three. Num 3:30: chieftain of the paternal house of the Kohathite families. Lev 10:4: with his brother Mishael carried Nadab and Abihu out of the camp."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the Kohathite paternal house", it = "Capo della casa paterna dei cheatiti" }
+confidence = "low"
+sources = ["Num 3:30", "Lev 10:4"]
+notes = "Window: Lev 10:4 follows the installation of the priests (first month of 1512 BCE, entry aaron-and-sons-installed) and Num 3:30 belongs to the Levite census between Num 1:1 and the departure of Num 10:11 (both 1512 BCE, entries census-at-sinai and departure-from-sinai). The verses give no day."
+
+[[people]]
+id = "mishael-son-of-uzziel"
+name = { en = "Mishael", it = "Misael" }
+sex = "male"
+parents = ["uzziel-son-of-kohath"]
+refs = ["Ex 6:22", "Lev 10:4"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:22", "Lev 10:4"]
+notes = "Ex 6:22: son of Uzziel. Lev 10:4: with Elzaphan carried the bodies of Nadab and Abihu out of the camp."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "lived"
+label = { en = "Carried Nadab and Abihu out of the camp", it = "Portò fuori dall'accampamento Nadab e Abiu" }
+confidence = "low"
+sources = ["Lev 10:4"]
+notes = "Window: Lev 10:1-4 follows the installation of Aaron's sons (Lev 9:1; first month of 1512 BCE, entry aaron-and-sons-installed). The verses give no day."
+
+[[people]]
+id = "sithri"
+name = { en = "Sithri", it = "Sitri" }
+sex = "male"
+parents = ["uzziel-son-of-kohath"]
+refs = ["Ex 6:22"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:22"]
+notes = "Ex 6:22: son of Uzziel."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:22"]
+notes = "Estimated: 3 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "nadab-son-of-aaron"
+name = { en = "Nadab", it = "Nadab" }
+sex = "male"
+parents = ["aaron", "elisheba"]
+refs = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
+notes = "Ex 6:23: son of Aaron and Elisheba; went up the mountain with Moses and Aaron (Ex 24:1,9); installed as priest; died before Jehovah for offering unauthorized fire, leaving no sons (Lev 10:1-2; Num 3:4; 26:61)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1513 BCE", "1512 BCE"] }
+role = "served"
+label = { en = "Priest; killed for unauthorized fire", it = "Sacerdote; ucciso per il fuoco non autorizzato" }
+confidence = "low"
+sources = ["Ex 24:1", "Ex 24:9", "Lev 10:1-2", "Num 3:4"]
+notes = "Window: Ex 24:1,9 falls at the covenant at Sinai (1513 BCE, entry law-covenant) and Lev 10:1-2 follows the installation of the priests (Lev 9:1; first month of 1512 BCE, entry aaron-and-sons-installed); Lev 10:1 says only \"later\". Nothing else gives a year."
+
+[[people]]
+id = "abihu"
+name = { en = "Abihu", it = "Abiu" }
+sex = "male"
+parents = ["aaron", "elisheba"]
+refs = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:23", "Ex 24:1", "Lev 10:1-2", "Num 3:2-4"]
+notes = "Ex 6:23: son of Aaron and Elisheba; went up the mountain with Moses and Aaron (Ex 24:1,9); installed as priest; died before Jehovah for offering unauthorized fire, leaving no sons (Lev 10:1-2; Num 3:4; 26:61)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1513 BCE", "1512 BCE"] }
+role = "served"
+label = { en = "Priest; killed for unauthorized fire", it = "Sacerdote; ucciso per il fuoco non autorizzato" }
+confidence = "low"
+sources = ["Ex 24:1", "Ex 24:9", "Lev 10:1-2", "Num 3:4"]
+notes = "Window: Ex 24:1,9 falls at the covenant at Sinai (1513 BCE, entry law-covenant) and Lev 10:1-2 follows the installation of the priests (Lev 9:1; first month of 1512 BCE, entry aaron-and-sons-installed); Lev 10:1 says only \"later\". Nothing else gives a year."
+
+[[people]]
+id = "ithamar"
+name = { en = "Ithamar", it = "Itamar" }
+sex = "male"
+parents = ["aaron", "elisheba"]
+refs = ["Ex 6:23", "Ex 38:21", "Num 3:4", "Num 4:28"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:23", "Ex 38:21", "Num 3:4", "Num 4:28"]
+notes = "Ex 6:23: son of Aaron and Elisheba. Ex 38:21: the Levites inventoried the tabernacle under his direction; Num 3:4: served as priest with Aaron after Nadab and Abihu died; Num 4:28: the Gershonites worked under his direction."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1513 BCE", "1512 BCE"] }
+role = "served"
+label = { en = "Priest; directed the Levites' work at the tabernacle", it = "Sacerdote; diresse il lavoro dei leviti al tabernacolo" }
+confidence = "low"
+sources = ["Ex 38:21", "Num 3:4", "Num 4:28"]
+notes = "Window: the tabernacle inventory of Ex 38:21 comes between the golden calf (1513-1512 BCE) and the setting up of the tabernacle (first month of 1512 BCE, Ex 40:17); Num 3:4 and 4:28 fall in the second year (Num 1:1). He served longer; only the scenes read are covered."
+
+[[people]]
+id = "abiasaph"
+name = { en = "Abiasaph", it = "Abiasaf" }
+sex = "male"
+parents = ["korah-son-of-izhar"]
+refs = ["Ex 6:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:24"]
+notes = "Ex 6:24: son of Korah."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:24"]
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "assir-son-of-korah"
+name = { en = "Assir", it = "Assir" }
+sex = "male"
+parents = ["korah-son-of-izhar"]
+refs = ["Ex 6:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:24"]
+notes = "Ex 6:24: son of Korah. The checklist also cites 1 Chr 6:22; that chain is another batch's."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:24"]
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elkanah-son-of-korah"
+name = { en = "Elkanah", it = "Elcana" }
+sex = "male"
+parents = ["korah-son-of-izhar"]
+refs = ["Ex 6:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:24"]
+notes = "Ex 6:24: son of Korah. Not the Elkanah of 1 Chr 6 or of Samuel's family (those are separate entries); no verse read here says so."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1650 BCE", "1400 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:24"]
+notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "putiel"
+name = { en = "Putiel", it = "Putiel" }
+sex = "male"
+relations = [{ person = "eleazar-son-of-aaron", kind = "relative", label = { en = "father of Eleazar's wife", it = "padre della moglie di Eleazaro" } }]
+refs = ["Ex 6:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Ex 6:25"]
+notes = "Ex 6:25: Eleazar took one of Putiel's daughters as his wife; she bore Phinehas. The daughter is not named, so no parent link can be written for her; the tie is recorded as a relation."
+
+[[people]]
+id = "elizur"
+name = { en = "Elizur", it = "Elizur" }
+sex = "male"
+parents = ["shedeur"]
+refs = ["Num 1:5", "Num 2:10", "Num 7:30", "Num 10:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:5", "Num 2:10", "Num 7:30", "Num 10:18"]
+notes = "Chieftain of the tribe of Reuben, son of shedeur (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Reuben", it = "Capo della tribù di Ruben" }
+confidence = "medium"
+sources = ["Num 1:5", "Num 10:18"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "shelumiel"
+name = { en = "Shelumiel", it = "Selumiel" }
+sex = "male"
+parents = ["zurishaddai"]
+refs = ["Num 1:6", "Num 2:12", "Num 7:36", "Num 10:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:6", "Num 2:12", "Num 7:36", "Num 10:19"]
+notes = "Chieftain of the tribe of Simeon, son of zurishaddai (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Simeon", it = "Capo della tribù di Simeone" }
+confidence = "medium"
+sources = ["Num 1:6", "Num 10:19"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "nethanel-son-of-zuar"
+name = { en = "Nethanel", it = "Netanel" }
+sex = "male"
+parents = ["zuar"]
+refs = ["Num 1:8", "Num 2:5", "Num 7:18", "Num 10:15"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:8", "Num 2:5", "Num 7:18", "Num 10:15"]
+notes = "Chieftain of the tribe of Issachar, son of zuar (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Issachar", it = "Capo della tribù di Issacar" }
+confidence = "medium"
+sources = ["Num 1:8", "Num 10:15"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "eliab-son-of-helon"
+name = { en = "Eliab", it = "Eliab" }
+sex = "male"
+parents = ["helon"]
+refs = ["Num 1:9", "Num 2:7", "Num 7:24", "Num 10:16"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:9", "Num 2:7", "Num 7:24", "Num 10:16"]
+notes = "Chieftain of the tribe of Zebulun, son of helon (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Zebulun", it = "Capo della tribù di Zabulon" }
+confidence = "medium"
+sources = ["Num 1:9", "Num 10:16"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "elishama-son-of-ammihud"
+name = { en = "Elishama", it = "Elisama" }
+sex = "male"
+parents = ["ammihud-father-of-elishama"]
+refs = ["Num 1:10", "Num 2:18", "Num 7:48", "Num 10:22"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:10", "Num 2:18", "Num 7:48", "Num 10:22"]
+notes = "Chieftain of the tribe of Ephraim, son of ammihud-father-of-elishama (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Ephraim", it = "Capo della tribù di Efraim" }
+confidence = "medium"
+sources = ["Num 1:10", "Num 10:22"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "gamaliel-son-of-pedahzur"
+name = { en = "Gamaliel", it = "Gamaliele" }
+sex = "male"
+parents = ["pedahzur"]
+refs = ["Num 1:10", "Num 2:20", "Num 7:54", "Num 10:23"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:10", "Num 2:20", "Num 7:54", "Num 10:23"]
+notes = "Chieftain of the tribe of Manasseh, son of pedahzur (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Manasseh", it = "Capo della tribù di Manasse" }
+confidence = "medium"
+sources = ["Num 1:10", "Num 10:23"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "abidan"
+name = { en = "Abidan", it = "Abidan" }
+sex = "male"
+parents = ["gideoni"]
+refs = ["Num 1:11", "Num 2:22", "Num 7:60", "Num 10:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:11", "Num 2:22", "Num 7:60", "Num 10:24"]
+notes = "Chieftain of the tribe of Benjamin, son of gideoni (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Benjamin", it = "Capo della tribù di Beniamino" }
+confidence = "medium"
+sources = ["Num 1:11", "Num 10:24"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "ahiezer-son-of-ammishaddai"
+name = { en = "Ahiezer", it = "Ahiezer" }
+sex = "male"
+parents = ["ammishaddai"]
+refs = ["Num 1:12", "Num 2:25", "Num 7:66", "Num 10:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:12", "Num 2:25", "Num 7:66", "Num 10:25"]
+notes = "Chieftain of the tribe of Dan, son of ammishaddai (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Dan", it = "Capo della tribù di Dan" }
+confidence = "medium"
+sources = ["Num 1:12", "Num 10:25"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "pagiel"
+name = { en = "Pagiel", it = "Paghiel" }
+sex = "male"
+parents = ["ochran"]
+refs = ["Num 1:13", "Num 2:27", "Num 7:72", "Num 10:26"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:13", "Num 2:27", "Num 7:72", "Num 10:26"]
+notes = "Chieftain of the tribe of Asher, son of ochran (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Asher", it = "Capo della tribù di Aser" }
+confidence = "medium"
+sources = ["Num 1:13", "Num 10:26"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "eliasaph-son-of-deuel"
+name = { en = "Eliasaph", it = "Eliasaf" }
+sex = "male"
+parents = ["deuel"]
+refs = ["Num 1:14", "Num 2:14", "Num 7:42", "Num 10:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:14", "Num 2:14", "Num 7:42", "Num 10:20"]
+notes = "Chieftain of the tribe of Gad, son of deuel (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Gad", it = "Capo della tribù di Gad" }
+confidence = "medium"
+sources = ["Num 1:14", "Num 10:20"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "ahira"
+name = { en = "Ahira", it = "Aira" }
+sex = "male"
+parents = ["enan"]
+refs = ["Num 1:15", "Num 2:29", "Num 7:78", "Num 10:27"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:15", "Num 2:29", "Num 7:78", "Num 10:27"]
+notes = "Chieftain of the tribe of Naphtali, son of enan (Num 1:5-16)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the tribe of Naphtali", it = "Capo della tribù di Neftali" }
+confidence = "medium"
+sources = ["Num 1:15", "Num 10:27"]
+notes = "Window: Num 1:1 dates the census to the first day of the second month of the second year after leaving Egypt (1513 - 1 = 1512 BCE, entry census-at-sinai); the chieftains are named in that scene (Num 1:5-16), present at the offerings of Num 7 and at the departure of Num 10:11-28 (second month, 20th day, same year, entry departure-from-sinai). No day inside the year is given for the office."
+
+[[people]]
+id = "shedeur"
+name = { en = "Shedeur", it = "Sedeur" }
+sex = "male"
+refs = ["Num 1:5"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:5"]
+notes = "Named only as the father of Elizur, chieftain of Reuben (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:5"]
+notes = "Estimated: 1 generation above elizur (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "zurishaddai"
+name = { en = "Zurishaddai", it = "Zurisaddai" }
+sex = "male"
+refs = ["Num 1:6"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:6"]
+notes = "Named only as the father of Shelumiel, chieftain of Simeon (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:6"]
+notes = "Estimated: 1 generation above shelumiel (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "zuar"
+name = { en = "Zuar", it = "Zuar" }
+sex = "male"
+refs = ["Num 1:8"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:8"]
+notes = "Named only as the father of Nethanel, chieftain of Issachar (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:8"]
+notes = "Estimated: 1 generation above nethanel-son-of-zuar (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "helon"
+name = { en = "Helon", it = "Helon" }
+sex = "male"
+refs = ["Num 1:9"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:9"]
+notes = "Named only as the father of Eliab, chieftain of Zebulun (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:9"]
+notes = "Estimated: 1 generation above eliab-son-of-helon (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ammihud-father-of-elishama"
+name = { en = "Ammihud", it = "Ammiud" }
+sex = "male"
+refs = ["Num 1:10"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:10"]
+notes = "Named only as the father of Elishama, chieftain of Ephraim (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:10"]
+notes = "Estimated: 1 generation above elishama-son-of-ammihud (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "pedahzur"
+name = { en = "Pedahzur", it = "Pedazur" }
+sex = "male"
+refs = ["Num 1:10"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:10"]
+notes = "Named only as the father of Gamaliel, chieftain of Manasseh (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:10"]
+notes = "Estimated: 1 generation above gamaliel-son-of-pedahzur (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "gideoni"
+name = { en = "Gideoni", it = "Ghideoni" }
+sex = "male"
+refs = ["Num 1:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:11"]
+notes = "Named only as the father of Abidan, chieftain of Benjamin (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:11"]
+notes = "Estimated: 1 generation above abidan (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ammishaddai"
+name = { en = "Ammishaddai", it = "Ammisaddai" }
+sex = "male"
+refs = ["Num 1:12"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:12"]
+notes = "Named only as the father of Ahiezer, chieftain of Dan (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:12"]
+notes = "Estimated: 1 generation above ahiezer-son-of-ammishaddai (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ochran"
+name = { en = "Ochran", it = "Ocran" }
+sex = "male"
+refs = ["Num 1:13"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:13"]
+notes = "Named only as the father of Pagiel, chieftain of Asher (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:13"]
+notes = "Estimated: 1 generation above pagiel (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "deuel"
+name = { en = "Deuel", it = "Deuel" }
+sex = "male"
+refs = ["Num 1:14"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:14"]
+notes = "Named only as the father of Eliasaph, chieftain of Gad (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:14"]
+notes = "Estimated: 1 generation above eliasaph-son-of-deuel (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "enan"
+name = { en = "Enan", it = "Enan" }
+sex = "male"
+refs = ["Num 1:15"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 1:15"]
+notes = "Named only as the father of Ahira, chieftain of Naphtali (Num 1:5-16); the verse states no tie to the tribal forefather."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 1:15"]
+notes = "Estimated: 1 generation above ahira (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "eliasaph-son-of-lael"
+name = { en = "Eliasaph", it = "Eliasaf" }
+sex = "male"
+parents = ["lael"]
+refs = ["Num 3:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 3:24"]
+notes = "Num 3:24: chieftain of the paternal house of the Gershonites, son of Lael. A different man from Eliasaph son of Deuel of Gad."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the Gershonite paternal house", it = "Capo della casa paterna dei ghersoniti" }
+confidence = "low"
+sources = ["Num 3:24"]
+notes = "Window: Num 3 (the Levite registration) lies between the census of Num 1:1 and the departure of Num 10:11, both in 1512 BCE (entries census-at-sinai, departure-from-sinai); Num 3 itself gives no date."
+
+[[people]]
+id = "lael"
+name = { en = "Lael", it = "Lael" }
+sex = "male"
+refs = ["Num 3:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 3:24"]
+notes = "Named only as the father of the Gershonite chieftain Eliasaph (Num 3:24). Num 3:21 makes the Gershonite families descend from Gershon, but the verse does not say how Lael is related to him."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 3:24"]
+notes = "Estimated: 1 generation above eliasaph-son-of-lael (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "zuriel"
+name = { en = "Zuriel", it = "Zuriel" }
+sex = "male"
+parents = ["abihail-father-of-zuriel"]
+refs = ["Num 3:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 3:35"]
+notes = "Num 3:35: chieftain of the paternal house of the Merarite families, son of Abihail; camped on the north side of the tabernacle."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "served"
+label = { en = "Chieftain of the Merarite paternal house", it = "Capo della casa paterna dei merariti" }
+confidence = "low"
+sources = ["Num 3:35"]
+notes = "Window: Num 3 (the Levite registration) lies between the census of Num 1:1 and the departure of Num 10:11, both in 1512 BCE (entries census-at-sinai, departure-from-sinai); Num 3 itself gives no date."
+
+[[people]]
+id = "abihail-father-of-zuriel"
+name = { en = "Abihail", it = "Abiail" }
+sex = "male"
+refs = ["Num 3:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 3:35"]
+notes = "Named only as the father of Zuriel (Num 3:35)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1565 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 3:35"]
+notes = "Estimated: 1 generation above zuriel (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "hobab"
+name = { en = "Hobab", it = "Obab" }
+sex = "male"
+parents = ["jethro"]
+refs = ["Num 10:29", "Judg 4:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 10:29", "Judg 4:11", { cite = "it-2 “Jethro”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002454" }]
+notes = "Num 10:29: son of Reuel the Midianite, Moses' father-in-law (the verse's grammar can apply the title to Reuel or Hobab); Moses asked him to come with Israel and guide them. The parent link rests on it-2 \"Jethro\", which says Reuel is another name of Jethro and calls Hobab his son; the existing entry jethro carries Reuel as an alias. it-2 does not state it in so many words and notes the difficulty of Judg 4:11 (which also calls Hobab Moses' father-in-law)."
+
+[[people.periods]]
+region = "sinai"
+when = "1512 BCE"
+role = "lived"
+label = { en = "Asked by Moses to guide Israel", it = "Invitato da Mosè a guidare Israele" }
+confidence = "low"
+sources = ["Num 10:29-32"]
+notes = "Window: Num 10:29 follows the departure from Sinai on the 20th day of the second month of the second year (Num 10:11-12; 1512 BCE, entry departure-from-sinai); his answer and later movements are not dated."
+
+[[people]]
+id = "nemuel"
+name = { en = "Nemuel", it = "Nemuel" }
+sex = "male"
+parents = ["eliab-son-of-pallu"]
+refs = ["Num 26:9"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:9"]
+notes = "Num 26:9: son of Eliab of Reuben, brother of Dathan and Abiram. A different man from Nemuel of Simeon (Num 26:12, the Jemuel of Gen 46:10 in batch 42)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:9"]
+notes = "Estimated: 3 generations below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "gilead-son-of-machir"
+name = { en = "Gilead", it = "Galaad" }
+sex = "male"
+parents = ["machir-son-of-manasseh"]
+refs = ["Num 26:29", "Num 27:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:29", "Num 27:1"]
+notes = "Num 26:29: Machir became father to Gilead; Gilead is the head of the Gileadite family. Num 27:1 names him in the chain Zelophehad, Hepher, Gilead, Machir, Manasseh. Not Gilead father of Jephthah (separate entry; no verse read links them)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1625 BCE", "1545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:29", "Num 27:1"]
+notes = "Estimated: 2 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); and 3 generations above hoglah (reference year 1473 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "abi-ezer-son-of-gilead"
+name = { en = "Abi-ezer", it = "Abiezer" }
+aliases = ["Iezer", "Iezer"]
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:30", "Josh 17:2"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:30", "Josh 17:2", { cite = "it-1 “Abi-ezer”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000035" }]
+notes = "Num 26:30 names Iezer among the sons of Gilead; Josh 17:2 names Abi-ezer in the Manassite families beside Helek, Asriel, Shechem, Hepher and Shemida. it-1 \"Abi-ezer\" (opened) says Iezer is the shortened form of Abi-ezer, so one man; it calls him a family head and an ancestor of Gideon. The article also mentions an Abi-ezer of 1 Chr 7:18 (son of Hammolecheth) whom some take for the same man; it does not decide, and that is left to batch 50."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:30", "Josh 17:2"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "helek"
+name = { en = "Helek", it = "Helec" }
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:30", "Josh 17:2"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:30", "Josh 17:2"]
+notes = "Num 26:30: son of Gilead, head of the Helekite family."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:30", "Josh 17:2"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "asriel"
+name = { en = "Asriel", it = "Asriel" }
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:31", "Josh 17:2"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:31", "Josh 17:2"]
+notes = "Num 26:31: son of Gilead, head of the Asrielite family. 1 Chr 7:14 (batch 50) has an Asriel in the Manasseh line; whether it is the same man was not checked."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:31", "Josh 17:2"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shechem-son-of-gilead"
+name = { en = "Shechem", it = "Sichem" }
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:31", "Josh 17:2"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:31", "Josh 17:2"]
+notes = "Num 26:31: son of Gilead, head of the Shechemite family. Not Shechem son of Hamor."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:31", "Josh 17:2"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hepher-son-of-gilead"
+name = { en = "Hepher", it = "Hefer" }
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:32", "Num 26:33", "Num 27:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:32", "Num 26:33", "Num 27:1"]
+notes = "Num 26:32: son of Gilead, head of the Hepherite family; Num 26:33: father of Zelophehad."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1575 BCE", "1495 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:32", "Num 26:33", "Num 27:1"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); and 2 generations above hoglah (reference year 1473 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "shemida"
+name = { en = "Shemida", it = "Semida" }
+sex = "male"
+parents = ["gilead-son-of-machir"]
+refs = ["Num 26:32", "Josh 17:2"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:32", "Josh 17:2"]
+notes = "Num 26:32: son of Gilead, head of the Shemidaite family."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1645 BCE", "1455 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:32", "Josh 17:2"]
+notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zelophehad"
+name = { en = "Zelophehad", it = "Zelofead" }
+sex = "male"
+parents = ["hepher-son-of-gilead"]
+refs = ["Num 26:33", "Num 27:1", "Josh 17:3"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Josh 17:3"]
+notes = "Num 26:33: son of Hepher; had no sons, only five daughters. Num 27:1 and Josh 17:3 give the chain Hepher, Gilead, Machir, Manasseh."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1525 BCE", "1480 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:33", "Num 27:1", "Josh 17:3"]
+notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); and 1 generation above hoglah (reference year 1473 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
+[[people]]
+id = "mahlah-daughter-of-zelophehad"
+name = { en = "Mahlah", it = "Mala" }
+sex = "female"
+parents = ["zelophehad"]
+refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
+notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Asked Moses for their father's inheritance", it = "Chiesero a Mosè l'eredità del padre" }
+confidence = "low"
+sources = ["Num 27:1-7", "Num 36:10-11"]
+notes = "Window: Num 27:1-11 follows the census of Num 26 on the plains of Moab in the 40th year (Num 26:1-3), after Aaron's death (1474 BCE, Num 20:28) and before Moses' death (1473 BCE, entry death-of-moses); the entries balaam-and-balak and war-against-midian carry the same window. Num 36:11 (their marriages) is in the same camp. The verses give no day."
+
+[[people]]
+id = "noah-daughter-of-zelophehad"
+name = { en = "Noah", it = "Noa" }
+sex = "female"
+parents = ["zelophehad"]
+refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
+notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Asked Moses for their father's inheritance", it = "Chiesero a Mosè l'eredità del padre" }
+confidence = "low"
+sources = ["Num 27:1-7", "Num 36:10-11"]
+notes = "Window: Num 27:1-11 follows the census of Num 26 on the plains of Moab in the 40th year (Num 26:1-3), after Aaron's death (1474 BCE, Num 20:28) and before Moses' death (1473 BCE, entry death-of-moses); the entries balaam-and-balak and war-against-midian carry the same window. Num 36:11 (their marriages) is in the same camp. The verses give no day."
+
+[[people]]
+id = "hoglah"
+name = { en = "Hoglah", it = "Ogla" }
+sex = "female"
+parents = ["zelophehad"]
+refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
+notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Asked Moses for their father's inheritance", it = "Chiesero a Mosè l'eredità del padre" }
+confidence = "low"
+sources = ["Num 27:1-7", "Num 36:10-11"]
+notes = "Window: Num 27:1-11 follows the census of Num 26 on the plains of Moab in the 40th year (Num 26:1-3), after Aaron's death (1474 BCE, Num 20:28) and before Moses' death (1473 BCE, entry death-of-moses); the entries balaam-and-balak and war-against-midian carry the same window. Num 36:11 (their marriages) is in the same camp. The verses give no day."
+
+[[people]]
+id = "milcah-daughter-of-zelophehad"
+name = { en = "Milcah", it = "Milca" }
+sex = "female"
+parents = ["zelophehad"]
+refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
+notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Asked Moses for their father's inheritance", it = "Chiesero a Mosè l'eredità del padre" }
+confidence = "low"
+sources = ["Num 27:1-7", "Num 36:10-11"]
+notes = "Window: Num 27:1-11 follows the census of Num 26 on the plains of Moab in the 40th year (Num 26:1-3), after Aaron's death (1474 BCE, Num 20:28) and before Moses' death (1473 BCE, entry death-of-moses); the entries balaam-and-balak and war-against-midian carry the same window. Num 36:11 (their marriages) is in the same camp. The verses give no day."
+
+[[people]]
+id = "tirzah-daughter-of-zelophehad"
+name = { en = "Tirzah", it = "Tirza" }
+sex = "female"
+parents = ["zelophehad"]
+refs = ["Num 26:33", "Num 27:1", "Num 36:11"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:33", "Num 27:1", "Num 36:11"]
+notes = "Num 26:33 and 27:1: one of the five daughters of Zelophehad of Manasseh (Mahlah, Noah, Hoglah, Milcah, Tirzah); they asked Moses for their father's inheritance (Num 27:1-7). Num 36:11: they married sons of their father's brothers (not named). Not the town or the other women of the same name."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Asked Moses for their father's inheritance", it = "Chiesero a Mosè l'eredità del padre" }
+confidence = "low"
+sources = ["Num 27:1-7", "Num 36:10-11"]
+notes = "Window: Num 27:1-11 follows the census of Num 26 on the plains of Moab in the 40th year (Num 26:1-3), after Aaron's death (1474 BCE, Num 20:28) and before Moses' death (1473 BCE, entry death-of-moses); the entries balaam-and-balak and war-against-midian carry the same window. Num 36:11 (their marriages) is in the same camp. The verses give no day."
+
+[[people]]
+id = "shuthelah-son-of-ephraim"
+name = { en = "Shuthelah", it = "Sutela" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["Num 26:35", "Num 26:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:35", "Num 26:36"]
+notes = "Num 26:35: son of Ephraim, head of the Shuthelahite family; Num 26:36: father of Eran. 1 Chr 7:20 (batch 50) also names a Shuthelah in Ephraim's line; whether it is the same man was not checked."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:35", "Num 26:36"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "becher-son-of-ephraim"
+name = { en = "Becher", it = "Becher" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["Num 26:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:35"]
+notes = "Num 26:35: son of Ephraim, head of the Becherite family. Not Becher son of Benjamin (Gen 46:21, batch 42)."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:35"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tahan-son-of-ephraim"
+name = { en = "Tahan", it = "Taan" }
+sex = "male"
+parents = ["ephraim"]
+refs = ["Num 26:35"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:35"]
+notes = "Num 26:35: son of Ephraim, head of the Tahanite family."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1705 BCE", "1640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:35"]
+notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eran"
+name = { en = "Eran", it = "Eran" }
+sex = "male"
+parents = ["shuthelah-son-of-ephraim"]
+refs = ["Num 26:36"]
+importance = "minor"
+confidence = "high"
+sources = ["Num 26:36"]
+notes = "Num 26:36: son of Shuthelah, head of the Eranite family."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1675 BCE", "1545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:36"]
+notes = "Estimated: 2 generations below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."

@@ -78,6 +78,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon). No year of app
 id = "ahinadab"
 name = { en = "Ahinadab (son of Iddo)", it = "Ainadab (figlio di Iddo)" }
 sex = "male"
+parents = ["iddo-father-of-ahinadab"]
 region = "judah"
 refs = ["1 Ki 4:14"]
 tags = ["official"]
@@ -99,6 +100,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of th
 id = "baana-son-of-ahilud"
 name = { en = "Baana (son of Ahilud)", it = "Baana (figlio di Ailud)" }
 sex = "male"
+parents = ["ahilud"]
 region = "judah"
 refs = ["1 Ki 4:12"]
 tags = ["official"]
@@ -141,6 +143,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of th
 id = "jehoshaphat-son-of-paruah"
 name = { en = "Jehoshaphat (son of Paruah)", it = "Giosafat (figlio di Parua)" }
 sex = "male"
+parents = ["paruah"]
 region = "judah"
 refs = ["1 Ki 4:17"]
 tags = ["official"]
@@ -162,6 +165,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of th
 id = "shimei-son-of-ela"
 name = { en = "Shimei (son of Ela)", it = "Simei (figlio di Ela)" }
 sex = "male"
+parents = ["ela"]
 region = "judah"
 refs = ["1 Ki 4:18"]
 tags = ["official"]
@@ -183,6 +187,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of th
 id = "geber"
 name = { en = "Geber", it = "Gheber" }
 sex = "male"
+parents = ["uri-father-of-geber"]
 region = "judah"
 refs = ["1 Ki 4:19"]
 tags = ["official"]

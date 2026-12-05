@@ -135,6 +135,7 @@ notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” 
 id = "carmi-father-of-achar"
 name = { en = "Carmi", it = "Carmi" }
 sex = "male"
+parents = ["zabdi-son-of-zerah"]
 region = "canaan"
 refs = ["Josh 7:1", "1 Chron 2:7"]
 importance = "minor"
@@ -421,6 +422,7 @@ notes = "Window: father of Barak (entry barak), who acted in the window of the e
 id = "puah-father-of-tola"
 name = { en = "Puah", it = "Pua" }
 sex = "male"
+parents = ["dodo-grandfather-of-tola"]
 region = "canaan"
 refs = ["Judg 10:1"]
 importance = "minor"
@@ -827,6 +829,7 @@ notes = "Window: the window of Naomi and Elimelech (entries naomi, elimelech: �
 id = "jeroham-father-of-elkanah"
 name = { en = "Jeroham", it = "Ieroam" }
 sex = "male"
+parents = ["elihu-ancestor-of-samuel"]
 region = "canaan"
 refs = ["1 Sam 1:1"]
 importance = "minor"

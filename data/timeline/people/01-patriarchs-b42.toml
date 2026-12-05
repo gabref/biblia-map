@@ -1,0 +1,1206 @@
+# Batch 42: Gen 36:27-43 (the rest of the Horites, the kings and sheikhs of Edom), Shua (Gen 38:2) and the
+# sons and grandsons of Jacob who went down to Egypt (Gen 46:8-24).
+# Only family links the verses state. Times are estimated by scripts/timeline/estimate_genealogy.py
+# from the dated relatives (Jacob's sons are anchors); nothing here is dated by hand.
+# Everything is review = pending (the default). Verses read: frontend/public/generated/nwtsty (en) and nwtsty-i (it).
+
+[defaults]
+confidence = "high"
+
+
+[[people]]
+id = "bilhan-son-of-ezer"
+name = { en = "Bilhan", it = "Bilan" }
+sex = "male"
+parents = ["ezer-son-of-seir"]
+refs = ["Gen 36:27"]
+importance = "minor"
+sources = ["Gen 36:27"]
+
+[[people]]
+id = "zaavan"
+name = { en = "Zaavan", it = "Zaavan" }
+sex = "male"
+parents = ["ezer-son-of-seir"]
+refs = ["Gen 36:27"]
+importance = "minor"
+sources = ["Gen 36:27"]
+
+[[people]]
+id = "akan"
+name = { en = "Akan", it = "Acan" }
+sex = "male"
+parents = ["ezer-son-of-seir"]
+refs = ["Gen 36:27"]
+importance = "minor"
+sources = ["Gen 36:27"]
+
+[[people]]
+id = "uz-son-of-dishan"
+name = { en = "Uz", it = "Uz" }
+sex = "male"
+parents = ["dishan"]
+refs = ["Gen 36:28"]
+importance = "minor"
+sources = ["Gen 36:28"]
+
+[[people]]
+id = "aran"
+name = { en = "Aran", it = "Aran" }
+sex = "male"
+parents = ["dishan"]
+refs = ["Gen 36:28"]
+importance = "minor"
+sources = ["Gen 36:28"]
+
+[[people]]
+id = "bela-son-of-beor"
+name = { en = "Bela", it = "Bela" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+parents = ["beor-father-of-bela"]
+refs = ["Gen 36:32"]
+importance = "minor"
+sources = ["Gen 36:32"]
+notes = "Gen 36:32: the first king named; his city was Dinhabah. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, the first of the eight named."
+
+[[people]]
+id = "jobab-king-of-edom"
+name = { en = "Jobab", it = "Iobab" }
+sex = "male"
+parents = ["zerah-father-of-jobab"]
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+relations = [{ person = "bela-son-of-beor", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:33"]
+importance = "minor"
+sources = ["Gen 36:33"]
+notes = "Gen 36:33: son of Zerah, from Bozrah. Which Zerah is not stated here, so no parent link is made. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "husham"
+name = { en = "Husham", it = "Usam" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+relations = [{ person = "jobab-king-of-edom", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:34"]
+importance = "minor"
+sources = ["Gen 36:34"]
+notes = "Gen 36:34: from the land of the Temanites. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "hadad-son-of-bedad"
+name = { en = "Hadad", it = "Adad" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+parents = ["bedad"]
+relations = [{ person = "husham", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:35"]
+importance = "minor"
+sources = ["Gen 36:35"]
+notes = "Gen 36:35: defeated the Midianites in the territory of Moab; his city was Avith. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "samlah"
+name = { en = "Samlah", it = "Samla" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+relations = [{ person = "hadad-son-of-bedad", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:36"]
+importance = "minor"
+sources = ["Gen 36:36"]
+notes = "Gen 36:36: from Masrekah. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "shaul-king-of-edom"
+name = { en = "Shaul", it = "Saul" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+relations = [{ person = "samlah", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:37"]
+importance = "minor"
+sources = ["Gen 36:37"]
+notes = "Gen 36:37: from Rehoboth by the River. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "baal-hanan-son-of-achbor"
+name = { en = "Baal-hanan", it = "Baal-Hanan" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+parents = ["achbor-father-of-king-baal-hanan"]
+relations = [{ person = "shaul-king-of-edom", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:38"]
+importance = "minor"
+sources = ["Gen 36:38"]
+notes = "Gen 36:38-39. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "hadar"
+name = { en = "Hadar", it = "Adar" }
+sex = "male"
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+spouses = ["mehetabel-wife-of-hadar"]
+relations = [{ person = "baal-hanan-son-of-achbor", kind = "successor", label = { en = "began to reign in his place when the one before died", it = "cominciò a regnare al suo posto alla morte del precedente" } }]
+refs = ["Gen 36:39"]
+importance = "minor"
+sources = ["Gen 36:39"]
+notes = "Gen 36:39: reigned from the city Pau; his wife was Mehetabel. One of the kings who reigned in Edom before any king reigned over the Israelites (Gen 36:31); a sequence, each began to reign when the one before died."
+
+[[people]]
+id = "beor-father-of-bela"
+name = { en = "Beor", it = "Beor" }
+sex = "male"
+refs = ["Gen 36:32"]
+importance = "minor"
+sources = ["Gen 36:32"]
+
+[[people]]
+id = "bedad"
+name = { en = "Bedad", it = "Bedad" }
+sex = "male"
+refs = ["Gen 36:35"]
+importance = "minor"
+sources = ["Gen 36:35"]
+
+[[people]]
+id = "achbor-father-of-king-baal-hanan"
+name = { en = "Achbor", it = "Acbor" }
+sex = "male"
+refs = ["Gen 36:38"]
+importance = "minor"
+sources = ["Gen 36:38"]
+
+[[people]]
+id = "mehetabel-wife-of-hadar"
+name = { en = "Mehetabel", it = "Meetabel" }
+sex = "female"
+parents = ["matred"]
+spouses = ["hadar"]
+refs = ["Gen 36:39"]
+importance = "minor"
+sources = ["Gen 36:39"]
+notes = "Gen 36:39: wife of Hadar; called daughter of Matred."
+
+[[people]]
+id = "matred"
+name = { en = "Matred", it = "Matred" }
+sex = "female"
+parents = ["mezahab"]
+refs = ["Gen 36:39"]
+importance = "minor"
+sources = ["Gen 36:39"]
+notes = "Gen 36:39: named as the daughter of Mezahab."
+
+[[people]]
+id = "mezahab"
+name = { en = "Mezahab", it = "Mezaab" }
+refs = ["Gen 36:39"]
+importance = "minor"
+sources = ["Gen 36:39"]
+notes = "Gen 36:39: father or mother of Matred; the verse does not show which, so no sex is given."
+
+[[people]]
+id = "timna-sheikh-edom"
+name = { en = "Timna", it = "Timna" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:40"]
+importance = "minor"
+sources = ["Gen 36:40"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "alvah"
+name = { en = "Alvah", it = "Alva" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:40"]
+importance = "minor"
+sources = ["Gen 36:40"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "jetheth"
+name = { en = "Jetheth", it = "Ietet" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:40"]
+importance = "minor"
+sources = ["Gen 36:40"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "elah-chief-of-edom"
+name = { en = "Elah", it = "Ela" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:41"]
+importance = "minor"
+sources = ["Gen 36:41"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "pinon"
+name = { en = "Pinon", it = "Pinon" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:41"]
+importance = "minor"
+sources = ["Gen 36:41"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "mibzar"
+name = { en = "Mibzar", it = "Mibzar" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:42"]
+importance = "minor"
+sources = ["Gen 36:42"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "magdiel"
+name = { en = "Magdiel", it = "Magdiel" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:43"]
+importance = "minor"
+sources = ["Gen 36:43"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "iram"
+name = { en = "Iram", it = "Iram" }
+roles = ["ruler"]
+groups = ["kingdom-of-edom"]
+ancestors = [{ person = "esau", refs = "Gen 36:40-43" }]
+refs = ["Gen 36:43"]
+importance = "minor"
+sources = ["Gen 36:43"]
+confidence = "medium"
+notes = "Gen 36:40-43: named among the sheikhs of Esau according to their families, and Esau is called the father of Edom. The verses do not say how many generations lie between Esau and each sheikh, so the link is a descent across unknown generations (`ancestors`). The sheikhs are a list, not a father-son line."
+
+[[people]]
+id = "shua-the-canaanite"
+name = { en = "Shua", it = "Sua" }
+sex = "male"
+relations = [{ person = "judah-son-of-jacob", kind = "relative", label = { en = "father of the woman Judah took as wife", it = "padre della donna che Giuda prese in moglie" } }]
+refs = ["Gen 38:2"]
+importance = "minor"
+sources = ["Gen 38:2"]
+confidence = "medium"
+notes = "Gen 38:2: a Canaanite whose daughter Judah took as wife. The verse gives no other fact; he is not tied by `parents`, so the estimator cannot place him."
+
+[[people]]
+id = "hanoch-son-of-reuben"
+name = { en = "Hanoch", it = "Anoc" }
+sex = "male"
+parents = ["reuben"]
+refs = ["Gen 46:9"]
+importance = "minor"
+sources = ["Gen 46:9"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:9"]
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "pallu"
+name = { en = "Pallu", it = "Pallu" }
+sex = "male"
+parents = ["reuben"]
+refs = ["Gen 46:9"]
+importance = "minor"
+sources = ["Gen 46:9"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:9"]
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hezron-son-of-reuben"
+name = { en = "Hezron", it = "Ezron" }
+sex = "male"
+parents = ["reuben"]
+refs = ["Gen 46:9"]
+importance = "minor"
+sources = ["Gen 46:9"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:9"]
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "carmi-son-of-reuben"
+name = { en = "Carmi", it = "Carmi" }
+sex = "male"
+parents = ["reuben"]
+refs = ["Gen 46:9"]
+importance = "minor"
+sources = ["Gen 46:9"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:9"]
+notes = "Estimated: 1 generation below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jemuel"
+name = { en = "Jemuel", it = "Iemuel" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jamin-son-of-simeon"
+name = { en = "Jamin", it = "Iamin" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ohad"
+name = { en = "Ohad", it = "Oad" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jachin-son-of-simeon"
+name = { en = "Jachin", it = "Iachin" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zohar-son-of-simeon"
+name = { en = "Zohar", it = "Zohar" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+notes = "Spelled Zohar in Gen 46:10."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shaul-son-of-simeon"
+name = { en = "Shaul", it = "Saul" }
+sex = "male"
+parents = ["simeon-son-of-jacob"]
+refs = ["Gen 46:10"]
+importance = "minor"
+sources = ["Gen 46:10"]
+notes = "Gen 46:10: son of a Canaanite woman; her name is not given."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:10"]
+notes = "Estimated: 1 generation below simeon-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "gershon"
+name = { en = "Gershon", it = "Gherson" }
+sex = "male"
+parents = ["levi-son-of-jacob"]
+refs = ["Gen 46:11"]
+importance = "minor"
+sources = ["Gen 46:11"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:11"]
+notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "merari"
+name = { en = "Merari", it = "Merari" }
+sex = "male"
+parents = ["levi-son-of-jacob"]
+refs = ["Gen 46:11"]
+importance = "minor"
+sources = ["Gen 46:11"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:11"]
+notes = "Estimated: 1 generation below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hamul"
+name = { en = "Hamul", it = "Amul" }
+sex = "male"
+parents = ["perez"]
+refs = ["Gen 46:12"]
+importance = "minor"
+sources = ["Gen 46:12"]
+notes = "Gen 46:12: one of the sons of Perez (with Hezron)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:12"]
+notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tola-son-of-issachar"
+name = { en = "Tola", it = "Tola" }
+sex = "male"
+parents = ["issachar"]
+refs = ["Gen 46:13"]
+importance = "minor"
+sources = ["Gen 46:13"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:13"]
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "puvah"
+name = { en = "Puvah", it = "Puva" }
+sex = "male"
+parents = ["issachar"]
+refs = ["Gen 46:13"]
+importance = "minor"
+sources = ["Gen 46:13"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:13"]
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "iob-son-of-issachar"
+name = { en = "Iob", it = "Iob" }
+sex = "male"
+parents = ["issachar"]
+refs = ["Gen 46:13"]
+importance = "minor"
+sources = ["Gen 46:13"]
+notes = "Spelled Iob in Gen 46:13."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:13"]
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shimron"
+name = { en = "Shimron", it = "Simron" }
+sex = "male"
+parents = ["issachar"]
+refs = ["Gen 46:13"]
+importance = "minor"
+sources = ["Gen 46:13"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:13"]
+notes = "Estimated: 1 generation below issachar (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "sered"
+name = { en = "Sered", it = "Sered" }
+sex = "male"
+parents = ["zebulun"]
+refs = ["Gen 46:14"]
+importance = "minor"
+sources = ["Gen 46:14"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:14"]
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elon-son-of-zebulun"
+name = { en = "Elon", it = "Elon" }
+sex = "male"
+parents = ["zebulun"]
+refs = ["Gen 46:14"]
+importance = "minor"
+sources = ["Gen 46:14"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:14"]
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jahleel"
+name = { en = "Jahleel", it = "Ialeel" }
+sex = "male"
+parents = ["zebulun"]
+refs = ["Gen 46:14"]
+importance = "minor"
+sources = ["Gen 46:14"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:14"]
+notes = "Estimated: 1 generation below zebulun (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ziphion"
+name = { en = "Ziphion", it = "Zifion" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "haggi"
+name = { en = "Haggi", it = "Agghi" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shuni"
+name = { en = "Shuni", it = "Suni" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ezbon-son-of-gad"
+name = { en = "Ezbon", it = "Ezbon" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eri"
+name = { en = "Eri", it = "Eri" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "arodi"
+name = { en = "Arodi", it = "Arodi" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "areli"
+name = { en = "Areli", it = "Areli" }
+sex = "male"
+parents = ["gad-son-of-jacob"]
+refs = ["Gen 46:16"]
+importance = "minor"
+sources = ["Gen 46:16"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:16"]
+notes = "Estimated: 1 generation below gad-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "imnah-son-of-asher"
+name = { en = "Imnah", it = "Imna" }
+sex = "male"
+parents = ["asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ishvah"
+name = { en = "Ishvah", it = "Isva" }
+sex = "male"
+parents = ["asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ishvi-son-of-asher"
+name = { en = "Ishvi", it = "Isvi" }
+sex = "male"
+parents = ["asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "beriah-son-of-asher"
+name = { en = "Beriah", it = "Beria" }
+sex = "male"
+parents = ["asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "serah"
+name = { en = "Serah", it = "Sera" }
+sex = "female"
+parents = ["asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+confidence = "medium"
+notes = "Gen 46:17 names her as the sister of the sons of Asher; Asher is taken as her father from that."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 1 generation below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "heber-son-of-beriah"
+name = { en = "Heber", it = "Heber" }
+sex = "male"
+parents = ["beriah-son-of-asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+notes = "Gen 46:17: son of Beriah, grandson of Asher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "malchiel"
+name = { en = "Malchiel", it = "Malchiel" }
+sex = "male"
+parents = ["beriah-son-of-asher"]
+refs = ["Gen 46:17"]
+importance = "minor"
+sources = ["Gen 46:17"]
+notes = "Gen 46:17: son of Beriah, grandson of Asher."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1710 BCE", "1585 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:17"]
+notes = "Estimated: 2 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bela-son-of-benjamin"
+name = { en = "Bela", it = "Bela" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "becher-son-of-benjamin"
+name = { en = "Becher", it = "Becher" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ashbel"
+name = { en = "Ashbel", it = "Asbel" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "gera-son-of-benjamin"
+name = { en = "Gera", it = "Ghera" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+notes = "Gen 46:21 lists him among the sons of Benjamin."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "naaman-son-of-benjamin"
+name = { en = "Naaman", it = "Naaman" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+notes = "Gen 46:21 lists him among the sons of Benjamin."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ehi"
+name = { en = "Ehi", it = "Ehi" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "rosh"
+name = { en = "Rosh", it = "Ros" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "muppim"
+name = { en = "Muppim", it = "Muppim" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "huppim"
+name = { en = "Huppim", it = "Uppim" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ard"
+name = { en = "Ard", it = "Ard" }
+sex = "male"
+parents = ["benjamin"]
+refs = ["Gen 46:21"]
+importance = "minor"
+sources = ["Gen 46:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1730 BCE", "1660 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:21"]
+notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hushim-son-of-dan"
+name = { en = "Hushim", it = "Usim" }
+sex = "male"
+parents = ["dan-son-of-jacob"]
+refs = ["Gen 46:23"]
+importance = "minor"
+sources = ["Gen 46:23"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:23"]
+notes = "Estimated: 1 generation below dan-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jahzeel"
+name = { en = "Jahzeel", it = "Iazeel" }
+sex = "male"
+parents = ["naphtali"]
+refs = ["Gen 46:24"]
+importance = "minor"
+sources = ["Gen 46:24"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:24"]
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "guni-son-of-naphtali"
+name = { en = "Guni", it = "Guni" }
+sex = "male"
+parents = ["naphtali"]
+refs = ["Gen 46:24"]
+importance = "minor"
+sources = ["Gen 46:24"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:24"]
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jezer"
+name = { en = "Jezer", it = "Iezer" }
+sex = "male"
+parents = ["naphtali"]
+refs = ["Gen 46:24"]
+importance = "minor"
+sources = ["Gen 46:24"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:24"]
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shillem"
+name = { en = "Shillem", it = "Sillem" }
+sex = "male"
+parents = ["naphtali"]
+refs = ["Gen 46:24"]
+importance = "minor"
+sources = ["Gen 46:24"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1740 BCE", "1675 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 46:24"]
+notes = "Estimated: 1 generation below naphtali (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."

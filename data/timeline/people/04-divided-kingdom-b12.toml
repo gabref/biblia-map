@@ -52,6 +52,7 @@ notes = "Derived: Elah was struck down in the 27th year of Asa (1 Ki 16:10); Asa
 id = "tibni"
 name = { en = "Tibni", it = "Tibni" }
 sex = "male"
+parents = ["ginath"]
 region = "samaria"
 refs = ["1 Ki 16:21-22"]
 importance = "minor"
@@ -157,6 +158,7 @@ notes = "Window: reign of Ahab, c. 940 - c. 920 BCE (entry ahab); the doors were
 id = "zedekiah-son-of-chenaanah"
 name = { en = "Zedekiah (son of Chenaanah)", it = "Sedechia (figlio di Chenaana)" }
 sex = "male"
+parents = ["chenaanah-father-of-zedekiah"]
 roles = ["prophet"]
 region = "samaria"
 refs = ["1 Ki 22:11", "1 Ki 22:24"]
@@ -229,6 +231,7 @@ notes = "Window: event naboths-vineyard, 923-922 BCE. 2 Ki 9:25-26 has Jehu reca
 id = "jehonadab-son-of-rechab"
 name = { en = "Jehonadab (son of Rechab)", it = "Gionadab (figlio di Recab)" }
 sex = "male"
+parents = ["rechab-father-of-jehonadab"]
 region = "samaria"
 refs = ["2 Ki 10:15", "2 Ki 10:23"]
 importance = "minor"
@@ -295,6 +298,7 @@ notes = "Derived: the overthrow of Athaliah took place in the seventh year (2 Ki
 id = "jozacar"
 name = { en = "Jozacar", it = "Iozacar" }
 sex = "male"
+parents = ["shimeath"]
 region = "judah"
 refs = ["2 Ki 12:21"]
 importance = "minor"
@@ -316,6 +320,7 @@ notes = "Window: the end of the reign of Jehoash, 898-859 BCE, and the accession
 id = "jehozabad-son-of-shomer"
 name = { en = "Jehozabad (son of Shomer)", it = "Iozabad (figlio di Somer)" }
 sex = "male"
+parents = ["shomer-father-of-jehozabad"]
 region = "judah"
 refs = ["2 Ki 12:21"]
 importance = "minor"
@@ -379,6 +384,7 @@ notes = "Window: reign of Ahaz, 761-746 BCE (entry ahaz-king-of-judah). The alta
 id = "eliakim-son-of-hilkiah"
 name = { en = "Eliakim (son of Hilkiah)", it = "Eliachim (figlio di Ilchia)" }
 sex = "male"
+parents = ["hilkiah-father-of-eliakim"]
 region = "judah"
 refs = ["2 Ki 18:18", "2 Ki 19:2"]
 importance = "minor"
@@ -421,6 +427,7 @@ notes = "Derived: Hezekiah’s 14th year, Sennacherib’s campaign, 732 BCE (eve
 id = "joah-son-of-asaph"
 name = { en = "Joah (son of Asaph)", it = "Ioa (figlio di Asaf)" }
 sex = "male"
+parents = ["asaph-father-of-joah"]
 region = "judah"
 refs = ["2 Ki 18:18"]
 importance = "minor"

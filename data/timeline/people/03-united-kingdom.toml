@@ -200,6 +200,7 @@ sources = ["Acts 13:21"]
 id = "bath-sheba"
 name = { en = "Bath-sheba", it = "Betsabea" }
 sex = "female"
+parents = ["eliam-father-of-bath-sheba"]
 born = { year = "before 1037 BCE", confidence = "low", notes = "Mother of Solomon (1 Chr 3:5); Solomon’s reign starts 1037 BCE. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
 refs = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
@@ -466,6 +467,7 @@ notes = "2 Sam 2:18: the three sons of Zeruiah were Joab, Abishai and Asahel. it
 id = "ner"
 name = { en = "Ner", it = "Ner" }
 sex = "male"
+parents = ["abiel"]
 born = { year = "before 1117 BCE", confidence = "low", notes = "His son Kish is the father of Saul (1 Chr 8:33), who began to reign in 1117 BCE; no age is given, so the bound is that date (a loose one, since Ner was older than Saul). Only an upper bound: no source dates this person’s birth." }
 region = "canaan"
 refs = ["1 Sam 14:50-51", "1 Chr 8:33"]

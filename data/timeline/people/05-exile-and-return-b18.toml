@@ -11,7 +11,6 @@ confidence = "high"
 [[people]]
 id = "zethar"
 name = { en = "Zethar", it = "Zetar" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:10"]
 importance = "minor"
@@ -30,7 +29,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "carshena"
 name = { en = "Carshena", it = "Carsena" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -49,7 +47,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "shethar"
 name = { en = "Shethar (prince of Persia and Media)", it = "Setar (principe di Persia e di Media)" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -68,7 +65,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "admatha"
 name = { en = "Admatha", it = "Admata" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -87,7 +83,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "tarshish-wise-man-persia"
 name = { en = "Tarshish (prince of Persia and Media)", it = "Tarsis (principe di Persia e di Media)" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -106,7 +101,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "meres"
 name = { en = "Meres", it = "Meres" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -125,7 +119,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "marsena"
 name = { en = "Marsena", it = "Marsena" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -144,7 +137,6 @@ notes = "Window: from event ahasuerus-banquet, third year of Ahasuerus = 493 BCE
 [[people]]
 id = "memucan"
 name = { en = "Memucan", it = "Memucan" }
-sex = "male"
 region = "persia"
 refs = ["Esth 1:14"]
 importance = "minor"
@@ -182,12 +174,11 @@ role = "served"
 label = { en = "Eunuch of the king, guardian of the women", it = "Eunuco del re, guardiano delle donne" }
 confidence = "low"
 sources = ["Esth 2:3", "Esth 2:8", "Esth 2:15", "Esth 2:16"]
-notes = "Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE."
+notes = "Window: from event esther-made-queen, tenth month of the seventh year = 489 BCE (Esth 2:16; 495 - 6 = 489 in that entry). The care of the women (Esth 2:3, 8, 15) starts after the Vashti affair of Esth 1:10-22 (between 493 and 492 BCE above) and runs to the turn of Esther in 489: between 493 and 489 BCE. The start follows the Vashti affair, which can run into 492 (Esth 2:1 puts the gathering of the young women after it); no source gives a later year, so 493 stays as the earliest start."
 
 [[people]]
 id = "shaashgaz"
 name = { en = "Shaashgaz", it = "Saasgaz" }
-sex = "male"
 region = "persia"
 refs = ["Esth 2:14"]
 importance = "minor"
@@ -206,7 +197,6 @@ notes = "Window: same as Hegai, whose care of the women the verse describes in t
 [[people]]
 id = "bigthan"
 name = { en = "Bigthan", it = "Bigtan" }
-sex = "male"
 region = "persia"
 refs = ["Esth 2:21-23"]
 importance = "minor"
@@ -225,7 +215,6 @@ notes = "Window: Esth 2:21 says 'in those days', after Esther is made queen (Est
 [[people]]
 id = "teresh"
 name = { en = "Teresh", it = "Teres" }
-sex = "male"
 region = "persia"
 refs = ["Esth 2:21-23"]
 importance = "minor"
@@ -264,11 +253,12 @@ notes = "Esth 4:1-5 follows the decree of the 13th of Nisan (Esth 3:12-15). Esth
 id = "zeresh"
 name = { en = "Zeresh", it = "Zeres" }
 sex = "female"
+spouses = ["haman"]
 region = "persia"
 refs = ["Esth 5:10-14", "Esth 6:13"]
 importance = "minor"
 sources = ["Esth 5:10", "Esth 5:14"]
-notes = "Wife of Haman; with his friends she advised him to put up a 50-cubit stake for Mordecai (Esth 5:10-14), and spoke again when his fall began (Esth 6:13). Spouse link to Haman not written: Haman's entry is not in this file."
+notes = "Wife of Haman; with his friends she advised him to put up a 50-cubit stake for Mordecai (Esth 5:10-14), and spoke again when his fall began (Esth 6:13)."
 
 [[people.periods]]
 region = "persia"
@@ -656,12 +646,12 @@ notes = "One of those who came from Babylon with silver and gold from the people
 
 [[people.periods]]
 region = "judah"
-when = { between = ["520 BCE", "518 BCE"] }
+when = { between = ["519 BCE", "518 BCE"] }
 role = "lived"
 label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
 confidence = "low"
 sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
-notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519, so it is early 519. So the scene lies between 519 and 518 BCE (11th month of the 2nd year is early 519). It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
 
 [[people]]
 id = "tobijah-exile-babylon-given"
@@ -675,12 +665,12 @@ notes = "One of those who came from Babylon with silver and gold from the people
 
 [[people.periods]]
 region = "judah"
-when = { between = ["520 BCE", "518 BCE"] }
+when = { between = ["519 BCE", "518 BCE"] }
 role = "lived"
 label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
 confidence = "low"
 sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
-notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519, so it is early 519. So the scene lies between 519 and 518 BCE (11th month of the 2nd year is early 519). It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
 
 [[people]]
 id = "jedaiah-exile-babylon-given"
@@ -694,12 +684,12 @@ notes = "One of those who came from Babylon with silver and gold from the people
 
 [[people.periods]]
 region = "judah"
-when = { between = ["520 BCE", "518 BCE"] }
+when = { between = ["519 BCE", "518 BCE"] }
 role = "lived"
 label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
 confidence = "low"
 sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
-notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519, so it is early 519. So the scene lies between 519 and 518 BCE (11th month of the 2nd year is early 519). It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
 
 [[people]]
 id = "josiah-son-of-zephaniah"
@@ -713,12 +703,12 @@ notes = "Zechariah was told to go to his house on the appointed day, where those
 
 [[people.periods]]
 region = "judah"
-when = { between = ["520 BCE", "518 BCE"] }
+when = { between = ["519 BCE", "518 BCE"] }
 role = "lived"
 label = { en = "Host of those from Babylon; the crown is made for Joshua", it = "Ospita quelli venuti da Babilonia; si fa la corona per Giosuè" }
 confidence = "low"
 sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
-notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519, so it is early 519. So the scene lies between 519 and 518 BCE (11th month of the 2nd year is early 519). It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
 
 [[people]]
 id = "hen"
@@ -732,9 +722,9 @@ notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would
 
 [[people.periods]]
 region = "judah"
-when = { between = ["520 BCE", "518 BCE"] }
+when = { between = ["519 BCE", "518 BCE"] }
 role = "lived"
 label = { en = "Named in the memorial of the crown", it = "Nominato nel memoriale della corona" }
 confidence = "low"
 sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
-notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519, so it is early 519. So the scene lies between 519 and 518 BCE (11th month of the 2nd year is early 519). It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."

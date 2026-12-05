@@ -108,3 +108,10 @@ Not a datable person:
   because he has no date.
 - Jezaniah son of Hoshaiah (Jer 42:1-8) appears to have no entry in any batch of the data I found; Jezaniah is acting
   in Jer 42:1-8 and is datable (607 BCE window like Jonathan). Check the batch that owns Jer 42.
+
+## Review 2026-12-05
+- Zech 6:9-15: the five entries (heldai-exile-brought-gifts, tobijah-exile-babylon-given, jedaiah-exile-babylon-given, josiah-son-of-zephaniah, hen) now `between 519 and 518 BCE`: the 11th month of the 2nd year (Zech 1:7) is early 519, the 4th year (Zech 7:1) is 518.
+- zeresh: `spouses = ["haman"]` written (Esth 5:10 "Haman ... and Zeresh his wife"; haman exists).
+- hegai: note says the start follows the Vashti affair, which can run into 492; no source gives a later year, so 493 stays.
+- `sex` removed where only "princes" or "court officials" support it (zethar, carshena, shethar, admatha, tarshish-wise-man-persia, meres, marsena, memucan, shaashgaz, bigthan, teresh), the same policy as b17. Kept where the verse marks it (hegai Esth 2:9 "him", hathach Esth 4:5-6, sons, patronymics).
+- Kept: zethar window 493-492 (unchanged; the b17 officials now match it).

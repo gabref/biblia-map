@@ -107,7 +107,8 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 # ---------------------------------------------------------------- Officials of Israel and Judah
 
 [[people]]
-id = "amon-governor-of-samaria"
+id = "amon-chief-of-the-city"
+scope = "bible"
 name = { en = "Amon (chief of the city, Ahab’s time)", it = "Amon (capo della città, ai tempi di Acab)" }
 sex = "male"
 region = "samaria"
@@ -115,19 +116,20 @@ refs = ["1 Ki 22:26", "2 Chr 18:25"]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Ki 22:26", { cite = "it-1 “Amon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }]
-notes = "The king of Israel orders Micaiah handed to Amon, chief of the city, and to Joash the king’s son (1 Ki 22:26). The verse does not name the city; it-1 “Amon” says Samaria. It calls him a chief, not a governor, and says nothing of his duties. Id from the checklist."
+notes = "The king of Israel orders Micaiah handed to Amon, chief of the city, and to Joash the king’s son (1 Ki 22:26). The verse does not name the city; it-1 “Amon” says Samaria. It calls him a chief, not a governor, and says nothing of his duties. Id renamed from amon-governor-of-samaria to say no more than the verse."
 
 [[people.periods]]
 place = "samaria-city"
-when = { between = ["940 BCE", "920 BCE"] }
+when = "c. 920 BCE"
 role = "served"
 label = { en = "Chief of the city, takes charge of Micaiah", it = "Capo della città, prende in custodia Micaia" }
 confidence = "low"
 sources = ["1 Ki 22:26", { cite = "it-1 “Amon” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000244" }, "1 Ki 16:29"]
-notes = "Window: Ahab’s reign, c. 940-c. 920 BCE (entry ahab; it-1 “Amon” gives the same span). The scene belongs to the last days of Ahab, before the battle at Ramoth-gilead (event ahab-killed-at-ramoth-gilead, c. 920 BCE), but the page does not say how long Amon held office, so only the reign is the window."
+notes = "Window: 1 Ki 22:26-28 is the day before Ahab goes to Ramoth-gilead; it-1 “Amon” (opened): Micaiah was in his care while Ahab warred there; event ahab-killed-at-ramoth-gilead c. 920 BCE. The page does not say how long he held office."
 
 [[people]]
-id = "joshua-governor"
+id = "joshua-chief-of-the-city"
+scope = "bible"
 name = { en = "Joshua (chief of the city)", it = "Giosuè (capo della città)" }
 sex = "male"
 region = "judah"
@@ -135,19 +137,20 @@ refs = ["2 Ki 23:8"]
 importance = "minor"
 confidence = "low"
 sources = ["2 Ki 23:8", { cite = "it-1 “Gate, Gateway”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001617" }]
-notes = "Named only by ‘the gate of Joshua the chief of the city’ (2 Ki 23:8), which Josiah tore down among the high places. The verse does not name the city; it-1 “Gate, Gateway” calls it an inner gate leading to the governor’s residence and gives no date or city for him. Not Joshua son of Nun (entry joshua). Id from the checklist."
+notes = "Named only by ‘the gate of Joshua the chief of the city’ (2 Ki 23:8), which Josiah tore down among the high places. The verse does not name the city; it-1 “Gate, Gateway” calls it an inner gate leading to the governor’s residence and gives no date or city for him. Not Joshua son of Nun (entry joshua). Id renamed from joshua-governor to say no more than the verse."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["648 BCE", "642 BCE"] }
-role = "served"
-label = { en = "Chief of the city, in Josiah’s clearing of the high places", it = "Capo della città, quando Giosia abbatte gli alti luoghi" }
+when = { to = "642 BCE" }
+role = "lived"
+label = { en = "Gate named for him stands in Josiah’s day", it = "La porta che porta il suo nome esiste ai giorni di Giosia" }
 confidence = "low"
 sources = ["2 Ki 23:8", "2 Chr 34:3-7"]
-notes = "Window: Josiah’s campaign against idolatry, his 12th to 18th year (648-642 BCE, event josiah-reforms-and-passover), which 2 Ki 23 reports. The verse says only that the gate was his and still stood; the year he held office is not given."
+notes = "Window: 2 Ki 23:8 names the gate after him; it stood when Josiah cleared the high places (event josiah-reforms-and-passover, ends 642 BCE). He may have held office well before; no source dates him."
 
 [[people]]
 id = "zebadiah-son-of-ishmael"
+scope = "bible"
 name = { en = "Zebadiah (son of Ishmael)", it = "Zebadia (figlio di Ismaele)" }
 sex = "male"
 region = "judah"
@@ -194,6 +197,7 @@ notes = "it-1 “Artaxerxes” (No. 1) gives 522 BCE as the year of his rule (a 
 
 [[people]]
 id = "tertius"
+scope = "bible"
 name = { en = "Tertius", it = "Terzo" }
 sex = "male"
 region = "greece"
@@ -214,6 +218,7 @@ notes = "Derived: the date and place are those the data holds for the writing of
 
 [[people]]
 id = "quartus"
+scope = "bible"
 name = { en = "Quartus", it = "Quarto" }
 sex = "male"
 region = "greece"
@@ -236,6 +241,7 @@ notes = "it-2 “Quartus”: lived in Corinth; his greeting is in Paul’s lette
 
 [[people]]
 id = "quirinius"
+scope = "bible"
 name = { en = "Quirinius", it = "Quirinio" }
 sex = "male"
 roles = ["ruler"]
@@ -245,11 +251,11 @@ refs = ["Luke 2:2"]
 importance = "minor"
 confidence = "medium"
 sources = ["Luke 2:2", { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }]
-notes = "Governor of Syria at the first registration (Luke 2:2). it-2 “Quirinius” notes that Luke’s word for governor can mean a legate with special powers, that an inscription says he went to Syria a second time (two terms, no dates), that he was consul in 12 BCE and died in 21 CE. Date of the registration: see the period."
+notes = "Governor of Syria at the first registration (Luke 2:2). it-2 “Quirinius” notes that Luke’s word for governor can mean a legate with special powers, that an inscription that scholars apply to him points to a second time in Syria (two terms, no dates), that he was consul in 12 BCE and died in 21 CE. Date of the registration: see the period."
 
 [[people.periods]]
 region = "aram"
-when = { year = "2 BCE", confidence = "medium", alternatives = [{ year = "6 CE", chronology = "secular", sources = [{ cite = "Josephus, Antiquities 18.1.1; 18.2.1 (Whiston translation, Wikisource)", url = "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII" }, { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }], notes = "Secular date: Josephus (Ant. 18.1.1) says Quirinius, a former consul, was sent to Syria to assess property and to deal with Archelaus’s estate, with Coponius over the Jews, and (18.2.1) that the assessments ended in the 37th year after Caesar’s victory over Antony at Actium, which it-2 “Quirinius” reads as 6 CE. Historians generally take this assessment as the one Luke names, after Herod’s death, which they place in 4 BCE. Why the publications do not follow it (it-2 “Quirinius”, opened): they hold that Herod died about 1 BCE, so the 4 BCE reasoning that puts Quirinius after him is erroneous; they put Jesus’ birth in 2 BCE, which needs a governorship of Quirinius that included that year or part of it; they think he may have served alongside Saturninus or Varus; and an inscription (Lapis Tiburtinus) points to two terms in Syria. The 6 CE assessment of Josephus is a later one, which the publications accept for the revolt of Judas." }] }
+when = { year = "2 BCE", confidence = "medium", alternatives = [{ year = "6 CE", chronology = "secular", sources = [{ cite = "Josephus, Antiquities 18.1.1; 18.2.1 (Whiston translation, Wikisource)", url = "https://en.wikisource.org/wiki/The_Antiquities_of_the_Jews/Book_XVIII" }, { cite = "it-2 “Quirinius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003607" }], notes = "Secular date: Josephus (Ant. 18.1.1) says Quirinius, a former consul, was sent to Syria to assess property and to deal with Archelaus’s estate, with Coponius over the Jews, and (18.2.1) that Josephus (18.2.1) also reckons by the 37th year after Caesar’s victory over Antony at Actium, in which it-2 “Quirinius” puts the revolt of Judas (Acts 5:37); it reads that year as 6 CE. Historians generally take this assessment as the one Luke names, after Herod’s death, which they place in 4 BCE. Why the publications do not follow it (it-2 “Quirinius”, opened): they hold that Herod died about 1 BCE, so the 4 BCE reasoning that puts Quirinius after him is erroneous; they put Jesus’ birth in 2 BCE, which needs a governorship of Quirinius that included that year or part of it; they think he may have served alongside Saturninus or Varus; and an inscription (Lapis Tiburtinus) points to two terms in Syria. The 6 CE assessment of Josephus is a later one, which the publications accept for the revolt of Judas." }] }
 role = "governed"
 label = { en = "Governor of Syria at the first registration", it = "Governatore della Siria al primo censimento" }
 confidence = "medium"

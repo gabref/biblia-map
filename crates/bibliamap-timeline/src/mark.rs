@@ -202,9 +202,71 @@ fn single_chapter(value: &DeValue, book: u8, chapter: u16) -> bool {
    }
 }
 
+fn chapter_fields(chapter: u16, action: &Action, eol: &str) -> String {
+   let mut fields = format!("chapters = {chapter}{eol}review = \"{}\"", action.state());
+   if let Some(by) = action.reviewer() {
+      fields.push_str(&format!("{eol}reviewedBy = {by}"));
+   }
+   fields
+}
+
+fn insert_chapter(
+   text: &str,
+   chapter: u16,
+   action: &Action,
+   empty: Option<(usize, Range<usize>)>,
+) -> String {
+   let mut out = text.to_owned();
+   if let Some((key, array)) = empty {
+      let tail = &text[array.end..];
+      let (line, rest) = tail.split_once('\n').unwrap_or((tail, ""));
+      let comment = line.trim_end_matches('\r');
+      let inside = &text[array.start + 1..array.end - 1];
+      let comments = if inside.contains('\n') { inside } else { "" };
+      let next = rest
+         .lines()
+         .map(str::trim)
+         .find(|s| !s.is_empty() && !s.starts_with('#'));
+      if next.is_none_or(|s| s.starts_with('[')) {
+         let eol = if tail.contains('\n') {
+            newline(tail)
+         } else {
+            newline(text)
+         };
+         let fields = chapter_fields(chapter, action, eol);
+         out.replace_range(
+            key..array.end + comment.len(),
+            &format!("[[overrides]]{comments}{comment}{eol}{fields}"),
+         );
+         return out;
+      }
+      // A table here would capture the remaining root fields. Leave comments in place.
+      if comments.is_empty() && comment.trim().is_empty() {
+         out.replace_range(line_start(text, key)..text.len() - rest.len(), "");
+      } else {
+         out.replace_range(key..array.end, comments);
+      }
+   }
+   let eol = newline(text);
+   if !out.is_empty() && !out.ends_with('\n') {
+      out.push_str(eol);
+   }
+   let fields = chapter_fields(chapter, action, eol);
+   out.push_str(&format!("{eol}[[overrides]]{eol}{fields}{eol}"));
+   out
+}
+
 pub fn apply_chapter(text: &str, chapter: u16, action: &Action) -> Result<String, String> {
    let root = DeTable::parse(text).map_err(|e| e.to_string())?;
-   if let Some(overrides) = root.get_ref().get("overrides") {
+   if let Some((key, overrides)) = root.get_ref().get_key_value("overrides") {
+      if overrides.get_ref().as_array().is_some_and(|a| a.is_empty()) {
+         return Ok(insert_chapter(
+            text,
+            chapter,
+            action,
+            Some((key.span().start, overrides.span())),
+         ));
+      }
       // An inline array cannot be extended with a [[table]] declaration in TOML.
       if !text[overrides.span()].starts_with("[[") {
          return Err(format!(
@@ -228,19 +290,7 @@ pub fn apply_chapter(text: &str, chapter: u16, action: &Action) -> Result<String
          }
       }
    }
-   let eol = newline(text);
-   let mut out = text.to_owned();
-   if !text.is_empty() && !text.ends_with('\n') {
-      out.push_str(eol);
-   }
-   out.push_str(&format!(
-      "{eol}[[overrides]]{eol}chapters = {chapter}{eol}review = \"{}\"{eol}",
-      action.state()
-   ));
-   if let Some(by) = action.reviewer() {
-      out.push_str(&format!("reviewedBy = {by}{eol}"));
-   }
-   Ok(out)
+   Ok(insert_chapter(text, chapter, action, None))
 }
 
 fn read_marks(path: &Path, by: Option<&str>) -> Result<ReviewMarks> {
@@ -308,11 +358,18 @@ fn writing_slug(path: &str) -> Option<&str> {
 
 fn resolve<'a>(id: &str, index: &'a Index, parsed: &'a Parsed) -> Result<(&'a str, Target)> {
    if let Some(slug) = id.strip_prefix("book:") {
-      if let Some(file) = parsed
+      let mut matches = parsed
          .writings
          .iter()
-         .find(|f| writing_slug(&f.path) == Some(slug))
-      {
+         .filter(|f| writing_slug(&f.path) == Some(slug));
+      if let Some(file) = matches.next() {
+         if let Some(other) = matches.next() {
+            bail!(
+               "ambiguous book mark `{id}` matches {} and {}",
+               file.path,
+               other.path
+            );
+         }
          return Ok((&file.path, Target::Book(*file.data.book.get_ref())));
       }
    } else {
@@ -507,7 +564,7 @@ pub fn run(marks: &Path, data: &Path, research: &Path, by: Option<&str>) -> Resu
       }
    }
    verify(&sources, &marks)?;
-   write_changes(data, research, &sources, &originals)?;
+   write_changes(data, research, &sources, &originals, replace)?;
 
    let mut report = MarkReport::default();
    for m in marks {
@@ -523,11 +580,19 @@ pub fn run(marks: &Path, data: &Path, research: &Path, by: Option<&str>) -> Resu
    Ok(report)
 }
 
+fn replace(file: &mut fs::File, text: &str) -> std::io::Result<()> {
+   file.rewind()?;
+   file.write_all(text.as_bytes())?;
+   file.set_len(text.len() as u64)?;
+   file.flush()
+}
+
 fn write_changes(
    data: &Path,
    research: &Path,
    sources: &[Source],
    originals: &BTreeMap<usize, String>,
+   mut replace: impl FnMut(&mut fs::File, &str) -> std::io::Result<()>,
 ) -> Result<()> {
    let mut files = Vec::new();
    for (&i, original) in originals {
@@ -553,23 +618,18 @@ fn write_changes(
       );
       files.push((i, file));
    }
-   fn replace(file: &mut fs::File, text: &str) -> std::io::Result<()> {
-      file.rewind()?;
-      file.write_all(text.as_bytes())?;
-      file.set_len(text.len() as u64)?;
-      file.flush()
-   }
    for pos in 0..files.len() {
       let (i, file) = &mut files[pos];
       if let Err(error) = replace(file, &sources[*i].text) {
          let path = &sources[*i].path;
+         let mut failures = Vec::new();
          for (j, f) in files[..=pos].iter_mut().rev() {
-            replace(f, &originals[j]).with_context(|| {
-               format!(
-                  "write failed for {path} ({error}); failed to restore {}",
-                  sources[*j].path
-               )
-            })?;
+            if let Err(restore) = replace(f, &originals[j]) {
+               failures.push(format!("failed to restore {}: {restore}", sources[*j].path));
+            }
+         }
+         if !failures.is_empty() {
+            bail!("failed to write {path}: {error}\n{}", failures.join("\n"));
          }
          return Err(error).with_context(|| format!("failed to write {path}"));
       }
@@ -585,6 +645,69 @@ mod tests {
 
    fn check() -> Action {
       Action::Check { by: "Owner".into() }
+   }
+
+   #[test]
+   fn rollback_continues_after_restore_errors() {
+      let dir = tempfile::tempdir().unwrap();
+      let mut originals = BTreeMap::new();
+      let mut sources = Vec::new();
+      for (i, path) in ["first.toml", "second.toml", "third.toml"]
+         .into_iter()
+         .enumerate()
+      {
+         let original = format!("original {path}");
+         fs::write(dir.path().join(path), &original).unwrap();
+         originals.insert(i, original);
+         sources.push(Source {
+            path: path.into(),
+            kind: crate::FileKind::People,
+            text: format!("updated {path}"),
+         });
+      }
+      let error = write_changes(
+         dir.path(),
+         dir.path(),
+         &sources,
+         &originals,
+         |file, text| match text {
+            "updated third.toml" => Err(std::io::Error::other("write error")),
+            "original third.toml" | "original second.toml" => {
+               Err(std::io::Error::other("restore error"))
+            }
+            _ => replace(file, text),
+         },
+      )
+      .unwrap_err();
+      assert_eq!(
+         fs::read_to_string(dir.path().join("first.toml")).unwrap(),
+         "original first.toml"
+      );
+      let message = format!("{error:#}");
+      for detail in [
+         "third.toml",
+         "write error",
+         "failed to restore third.toml",
+         "failed to restore second.toml",
+      ] {
+         assert!(message.contains(detail), "{message}");
+      }
+   }
+
+   #[test]
+   fn empty_override_array_before_a_root_field_keeps_its_comments_and_scope() {
+      let book =
+         "book = 24\noverrides = [ # chapters\n  # none yet\n]  # end\nwritten = '607 BCE'\n";
+      let once = apply_chapter(book, 25, &check()).unwrap();
+      for comment in ["# chapters", "  # none yet", "  # end"] {
+         assert_eq!(once.matches(comment).count(), 1);
+      }
+      let root = DeTable::parse(&once).unwrap();
+      assert_eq!(
+         root.get_ref()["written"].get_ref().as_str(),
+         Some("607 BCE")
+      );
+      assert_eq!(apply_chapter(&once, 25, &check()).unwrap(), once);
    }
 
    #[test]

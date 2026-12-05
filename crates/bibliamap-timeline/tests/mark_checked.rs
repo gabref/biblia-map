@@ -87,6 +87,73 @@ fn refuses_unknown_and_renamed_ids_and_writes_nothing() {
 }
 
 #[test]
+fn ambiguous_book_slug_refuses_the_whole_batch() {
+   let first = "writings/01-study.toml";
+   let second = "writings/02-study.toml";
+   let dir = common::dataset(&[
+      (first, "book = 1\nwritten = '1513 BCE'\n"),
+      (second, "book = 2\nwritten = '1513 BCE'\n"),
+   ]);
+   let root = dir.path();
+   let before = snapshot(root);
+   let error = run(root, &marks(&["david", "book:study"], &[]), None)
+      .unwrap_err()
+      .to_string();
+   for detail in ["book:study", first, second] {
+      assert!(error.contains(detail), "{error}");
+   }
+   assert_eq!(snapshot(root), before);
+}
+
+#[test]
+fn empty_overrides_becomes_a_chapter_block_once() {
+   let path = "writings/24-jeremiah.toml";
+   let book = "book = 24\r\nwritten = '607 BCE'\r\n# Chapters\r\noverrides = []  # reviewed individually\r\n# Defaults\r\n[defaults]\r\nconfidence = 'high'\r\n";
+   let dir = common::dataset(&[(path, book)]);
+   let root = dir.path();
+   let doc = marks(&["jeremiah-25"], &[]);
+   let expected = book.replace(
+      "overrides = []  # reviewed individually",
+      "[[overrides]]  # reviewed individually\r\nchapters = 25\r\nreview = \"checked\"\r\nreviewedBy = \"Owner\"",
+   );
+   for counts in [(1, 0), (0, 1)] {
+      let report = run(root, &doc, None).unwrap();
+      assert_eq!((report.changed.len(), report.unchanged.len()), counts);
+      assert_eq!(
+         fs::read_to_string(root.join("timeline").join(path)).unwrap(),
+         expected
+      );
+   }
+}
+
+#[test]
+fn cli_prints_totals_after_the_marks_including_an_empty_batch() {
+   let dir = common::dataset(&[]);
+   let root = dir.path();
+   run(root, &marks(&["david"], &[]), None).unwrap();
+   for (doc, expected) in [
+      (
+         marks(&["david", "solomon", "judah"], &[]),
+         "checked people/kings.toml solomon\nchecked regions/regions.toml judah\nunchanged people/kings.toml david\n2 changed, 1 unchanged\n",
+      ),
+      (marks(&[], &[]), "0 changed, 0 unchanged\n"),
+   ] {
+      fs::write(root.join("marks.json"), doc.to_string()).unwrap();
+      let output = Command::new(env!("CARGO_BIN_EXE_bibliamap-timeline"))
+         .current_dir(root)
+         .args(["mark-checked", "--data", "timeline", "marks.json"])
+         .output()
+         .unwrap();
+      assert!(
+         output.status.success(),
+         "{}",
+         String::from_utf8_lossy(&output.stderr)
+      );
+      assert_eq!(String::from_utf8(output.stdout).unwrap(), expected);
+   }
+}
+
+#[test]
 fn refuses_an_inline_fulfilment_and_reports_invalid_source_locations() {
    let path = "prophecies/p.toml";
    let dir = common::dataset(&[(

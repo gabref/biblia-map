@@ -223,3 +223,132 @@ refs = ["Jer 42:1", "Jer 43:2"]
 importance = "minor"
 sources = ["Jer 42:1", "Jer 43:2"]
 notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (entry azariah-son-of-hoshaiah) in the same scene. The verses do not say whether Jezaniah and Azariah are one man (the two names stand in the same place in the two verses); there is no entry for Jezaniah son of Hoshaiah. The verse gives no father for Hoshaiah."
+
+[[people]]
+id = "buzi"
+name = { en = "Buzi", it = "Buzi" }
+sex = "male"
+refs = ["Ezek 1:3"]
+importance = "minor"
+sources = ["Ezek 1:3"]
+notes = "Ezek 1:3: “Ezekiel son of Buzi the priest”. The English and Italian verses do not make clear whether “the priest” is said of Ezekiel or of Buzi, so no role is given. The entry ezekiel exists."
+
+[[people]]
+id = "azzur-father-prince-jaazaniah"
+name = { en = "Azzur (father of Jaazaniah the prince)", it = "Azzur" }
+sex = "male"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "Ezek 11:1: the father of Jaazaniah, a prince of the people (entry jaazaniah-son-of-azzur). Not linked to the Azzur of Jer 28:1: no verse says they are one man."
+
+[[people]]
+id = "benaiah-father-of-pelatiah"
+name = { en = "Benaiah (father of Pelatiah)", it = "Benaia" }
+sex = "male"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "Ezek 11:1: the father of Pelatiah, a prince of the people (entry pelatiah-son-of-benaiah). The verse gives no father for him."
+
+[[people]]
+id = "ahasuerus-father-of-darius"
+name = { en = "Ahasuerus (father of Darius the Mede)", it = "Assuero" }
+sex = "male"
+refs = ["Dan 9:1"]
+importance = "minor"
+sources = ["Dan 9:1"]
+notes = "Dan 9:1: “Darius the son of Ahasuerus—a descendant of the Medes who had been made king over the kingdom of the Chaldeans”. Darius is the entry darius-mede-king-over. This Ahasuerus is not the Ahasuerus of Esther (ahasuerus-king-of-persia, Xerxes I), a Persian: Dan 9:1 says the son was of the Medes; no verse equates the two."
+
+[[people]]
+id = "beeri-father-prophet-hosea"
+name = { en = "Beeri (father of Hosea)", it = "Beeri" }
+sex = "male"
+refs = ["Hos 1:1"]
+importance = "minor"
+sources = ["Hos 1:1"]
+notes = "Hos 1:1: the father of the prophet Hosea (entry hosea). The verse gives no father for him."
+
+[[people]]
+id = "diblaim"
+name = { en = "Diblaim", it = "Diblaim" }
+sex = "male"
+refs = ["Hos 1:3"]
+importance = "minor"
+sources = ["Hos 1:3"]
+notes = "Hos 1:3: Hosea married Gomer, the daughter of Diblaim (entry gomer-daughter-of-diblaim). The verse gives no father for him."
+
+[[people]]
+id = "pethuel"
+name = { en = "Pethuel", it = "Petuel" }
+sex = "male"
+refs = ["Joel 1:1"]
+importance = "minor"
+sources = ["Joel 1:1"]
+notes = "Joel 1:1: the father of the prophet Joel (entry joel). The verse gives no father for him."
+
+[[people]]
+id = "hezekiah-ancestor-zephaniah-perhaps"
+name = { en = "Hezekiah (father of Amariah)", it = "Ezechia" }
+sex = "male"
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: “Zephaniah son of Cushi son of Gedaliah son of Amariah son of Hezekiah”. The verse does not say Hezekiah was king, and gives no father for him; he is not linked to the king Hezekiah (entry hezekiah): no verse says they are one man."
+
+[[people]]
+id = "amariah-ancestor-prophet-zephaniah"
+name = { en = "Amariah (father of Gedaliah)", it = "Amaria" }
+sex = "male"
+parents = ["hezekiah-ancestor-zephaniah-perhaps"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Hezekiah and the father of Gedaliah, in the line of the prophet Zephaniah (entry zephaniah)."
+
+[[people]]
+id = "gedaliah-ancestor-prophet-zephaniah"
+name = { en = "Gedaliah (father of Cushi)", it = "Ghedalia" }
+sex = "male"
+parents = ["amariah-ancestor-prophet-zephaniah"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Amariah and the father of Cushi, in the line of the prophet Zephaniah (entry zephaniah)."
+
+[[people]]
+id = "cushi-father-prophet-zephaniah"
+name = { en = "Cushi (father of Zephaniah)", it = "Cusi" }
+sex = "male"
+parents = ["gedaliah-ancestor-prophet-zephaniah"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Gedaliah and the father of the prophet Zephaniah (entry zephaniah). Not linked to the Cushi of Jer 36:14: no verse says they are one man."
+
+[[people]]
+id = "jehozadak-father-high-priest"
+name = { en = "Jehozadak (father of Joshua the high priest)", it = "Iozadac" }
+sex = "male"
+refs = ["Hag 1:1"]
+importance = "minor"
+sources = ["Hag 1:1"]
+notes = "Hag 1:1: “Joshua son of Jehozadak, the high priest” (entry jeshua-son-of-jozadak). Probably the Jehozadak son of Seraiah of 1 Chr 6:14-15 (entry jehozadak-son-of-seraiah), but Hag 1:1 does not name his father, so the two are kept apart; the project manager may merge them."
+
+[[people]]
+id = "berechiah-father-prophet-zechariah"
+name = { en = "Berechiah (father of Zechariah)", it = "Berechia" }
+sex = "male"
+refs = ["Zech 1:1", "Zech 1:7"]
+importance = "minor"
+sources = ["Zech 1:1", "Zech 1:7"]
+notes = "Zech 1:1 and 1:7: “Zechariah son of Berechiah son of Iddo”. Berechiah is the father of the prophet Zechariah (entry zechariah). His father Iddo is not in this file (no row in this batch; see the report). Not linked to other Berechiahs."
+
+[[people]]
+id = "zephaniah-father-of-josiah"
+name = { en = "Zephaniah (father of Josiah and Hen)", it = "Sofonia" }
+sex = "male"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "Zech 6:10 names Josiah the son of Zephaniah (entry josiah-son-of-zephaniah) and Zech 6:14 names Hen the son of Zephaniah (entry hen). The two verses do not say Josiah and Hen are brothers or one man. Not the priest Zephaniah of 2 Ki 25:18 or the prophet Zephaniah."

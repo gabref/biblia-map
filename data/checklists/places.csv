@@ -80,7 +80,7 @@ shibah,Shibah,Siba,,city,Gen 26:33,,City named first at Gen 26:33,,
 luz,Luz,Luz,,city,Gen 28:19,Gen 35:6; Josh 16:2; Judg 1:23,City named first at Gen 28:19,,
 gilead,Gilead,Galaad,,region,Gen 31:21,Gen 31:23; Josh 22:9; 2 Ki 10:33,Region east of the Jordan,yes,
 jegar-sahadutha,Jegar-sahadutha,Iegar-Saaduta,,city,Gen 31:47,,City named first at Gen 31:47,,
-mahanaim,Mahanaim,Maanaim,,city,Gen 32:2,Josh 13:26; 2 Sam 2:12; 2 Sam 19:32,City named first at Gen 32:2,yes,
+mahanaim,Mahanaim,Maanaim,,city,Gen 32:2,Josh 13:26; 2 Sam 2:12; 2 Sam 19:32,City named first at Gen 32:2,yes,mahanaim
 edom,Edom,Edom,,region,Gen 32:3,Gen 25:30; 1 Ki 11:15; Isa 34:5,"Land south of the Dead Sea, Esau's descendants",yes,
 jabbok,Jabbok,Iabboc,,river,Gen 32:22,Num 21:24; Deut 3:16; Judg 11:13,River where Jacob wrestled,,
 peniel,Peniel,Peniel,,city,Gen 32:30,,City named first at Gen 32:30,yes,
@@ -245,7 +245,7 @@ beth-aven,Beth-aven,Bet-Aven,,city,Josh 7:2,Josh 18:12; 1 Sam 14:23; Hos 5:8,Cit
 shebarim,Shebarim,Sebarim,,town,Josh 7:5,,Town named first at Josh 7:5,,
 achor,Achor,Acor,,valley,Josh 7:24,Josh 7:26; Josh 15:7; Isa 65:10,Valley named first at Josh 7:24,,
 chephirah,Chephirah,Chefira,,city,Josh 9:17,Josh 18:26; Ezra 2:25; Neh 7:29,City named first at Josh 9:17,,
-kiriath-jearim,Kiriath-jearim,Chiriat-Iearim,,city,Josh 9:17,Josh 15:9; 1 Sam 6:21; 1 Chr 2:53,Town where the ark stayed twenty years,,
+kiriath-jearim,Kiriath-jearim,Chiriat-Iearim,,city,Josh 9:17,Josh 15:9; 1 Sam 6:21; 1 Chr 2:53,Town where the ark stayed twenty years,,kiriath-jearim
 jerusalem,Jerusalem,Gerusalemme,,city,Josh 10:1,Josh 10:3; 2 Chr 35:18; Jer 44:9,Capital of David and Solomon; site of the temple,,jerusalem
 eglon,Eglon,Eglon,,city,Josh 10:3,Josh 10:5; Josh 10:36; Josh 15:39,City named first at Josh 10:3,,
 jarmuth,Jarmuth,Iarmut,,city,Josh 10:3,Josh 10:5; Josh 12:11; Josh 21:29,City named first at Josh 10:3,yes,
@@ -267,7 +267,7 @@ mizpeh,Mizpeh,Mizpe,,city,Josh 11:8,Josh 15:38; Josh 18:26; Judg 11:29,City name
 baal-gad,Baal-gad,Baal-Gad,,city,Josh 11:17,Josh 12:7; Josh 13:5,City named first at Josh 11:17,,
 halak,Halak,Halac,,mountain,Josh 11:17,Josh 12:7,Mountain named first at Josh 11:17,,
 anab,Anab,Anab,,town,Josh 11:21,Josh 15:50,Town named first at Josh 11:21,,
-ashdod,Ashdod,Asdod,,city,Josh 11:22,Josh 15:46; 1 Sam 5:6; Isa 20:1,"Philistine city, site of Dagon's temple",,
+ashdod,Ashdod,Asdod,,city,Josh 11:22,Josh 15:46; 1 Sam 5:6; Isa 20:1,"Philistine city, site of Dagon's temple",,ashdod
 gath,Gath,Gat,,city,Josh 11:22,1 Sam 5:8; 1 Sam 27:3; 1 Ki 2:41,"Philistine city, home of Goliath",yes,
 geder,Geder,Gheder,,town,Josh 12:13,,Town named first at Josh 12:13,,
 adullam,Adullam,Adullam,,city,Josh 12:15,Josh 15:35; 2 Sam 23:13; 2 Chr 11:7,City named first at Josh 12:15,,
@@ -297,7 +297,7 @@ en-shemesh,En-shemesh,En-Semes,,town,Josh 15:7,Josh 18:17,Town in the allotment 
 valley-of-rephaim,Valley of Rephaim,,,valley,Josh 15:8,Josh 18:16; 2 Sam 5:22; 1 Chr 11:15,Valley in the allotment lists of Joshua,yes,
 valley-of-hinnom,Valley of Hinnom,Valle di Innom,,valley,Josh 15:8,Josh 18:16; 2 Chr 33:6; Jer 7:32,Valley south of Jerusalem,,
 baalah,Baalah,Baala,,mountain,Josh 15:9,Josh 15:10; Josh 15:11; Josh 15:29,Mountain in the allotment lists of Joshua,,
-beth-shemesh,Beth-shemesh,Bet-Semes,,city,Josh 15:10,Josh 19:22; 1 Sam 6:13; 2 Ki 14:13,Town where the ark returned from Philistines,yes,
+beth-shemesh,Beth-shemesh,Bet-Semes,,city,Josh 15:10,Josh 19:22; 1 Sam 6:13; 2 Ki 14:13,Town where the ark returned from Philistines,yes,beth-shemesh
 chesalon,Chesalon,Chesalon,,town,Josh 15:10,,Town in the allotment lists of Joshua,,
 jearim,Jearim,Iearim,,mountain,Josh 15:10,,Mountain in the allotment lists of Joshua,,
 jabneel,Jabneel,Iabneel,,town,Josh 15:11,Josh 19:33,Town in the allotment lists of Joshua,,
@@ -607,7 +607,7 @@ samaria,Samaria,Samaria,,region,1 Ki 13:32,1 Ki 16:24; 2 Ki 13:13; Isa 10:9,Capi
 abel-beth-maacah,Abel-beth-maacah,Abel-Bet-Maaca,,city,1 Ki 15:20,2 Ki 15:29,City named first at 1 Ki 15:20,,
 ijon,Ijon,Iion,,city,1 Ki 15:20,2 Ki 15:29; 2 Chr 16:4,City named first at 1 Ki 15:20,,
 cherith,Cherith,Cherit,,river,1 Ki 17:3,1 Ki 17:5,River named first at 1 Ki 17:3,,
-zarephath,Zarephath,Sarepta,,city,1 Ki 17:9,1 Ki 17:10; Obad 1:20; Luke 4:26,Phoenician town where Elijah lived with a widow,,
+zarephath,Zarephath,Sarepta,,city,1 Ki 17:9,1 Ki 17:10; Obad 1:20; Luke 4:26,Phoenician town where Elijah lived with a widow,,zarephath
 wilderness-of-damascus,Wilderness of Damascus,Deserto di Damasco,,desert,1 Ki 19:15,,Desert named first at 1 Ki 19:15,,
 wilderness-of-edom,Wilderness of Edom,Deserto di Edom,,desert,2 Ki 3:8,,Desert named first at 2 Ki 3:8,,
 kir-hareseth,Kir-hareseth,Chir-Areset,,city,2 Ki 3:25,Isa 16:7; Isa 16:11,City named first at 2 Ki 3:25,,

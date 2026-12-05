@@ -77,8 +77,8 @@ sex = "male"
 roles = ["prophet"]
 refs = ["2 Ki 14:25", "Jonah 1-4"]
 tags = ["prophet", "writer"]
-sources = ["2 Ki 14:25", "Jonah 1:1", { cite = "it-1 “Jonah” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002503" }, { cite = "it-1 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
-notes = "it-1 “Jonah” (No. 1): son of Amittai, prophet from Gath-hepher (2 Ki 14:25), evidently the Jonah sent to Nineveh and the writer of the book; it appears he served in the reign of Jeroboam II, and the article gives no year for him. it-1 “Jonah, Book of” says he must have prophesied under Jeroboam II (c. 844-804 BCE). An earlier value, the single year c. 844 BCE for the preaching in Nineveh, had no support in the person article: 844 is the start of Jeroboam II's reign in the book article (which also gives it as the approximate writing date), not a date for the preaching. It is replaced by the window below."
+sources = ["2 Ki 14:25", "Jonah 1:1", { cite = "it-2 “Jonah” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002503" }, { cite = "it-2 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
+notes = "it-2 “Jonah” (No. 1): son of Amittai, prophet from Gath-hepher (2 Ki 14:25), evidently the Jonah sent to Nineveh and the writer of the book; it appears he served in the reign of Jeroboam II, and the article gives no year for him. it-2 “Jonah, Book of” says he must have prophesied under Jeroboam II (c. 844-804 BCE). An earlier value, the single year c. 844 BCE for the preaching in Nineveh, had no support in the person article: 844 is the start of Jeroboam II's reign in the book article (which also gives it as the approximate writing date), not a date for the preaching. It is replaced by the window below."
 
 [[people.periods]]
 region = "assyria"
@@ -87,8 +87,8 @@ when = "between 844 and 804 BCE"
 role = "prophesied"
 label = { en = "Preaches in Nineveh", it = "Predica a Ninive" }
 confidence = "medium"
-sources = ["2 Ki 14:25", { cite = "it-1 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
-notes = "Window, not a date: the Bible and Insight do not date the preaching in Nineveh. It is tied to the reign of Jeroboam II named in 2 Ki 14:25, which it-1 “Jonah, Book of” gives as c. 844-804 BCE (the reign stored for him in this file is c. 844 - c. 803, see jeroboam-son-of-jehoash). Derived: the preaching fell somewhere in his reign, so the one moment is placed between its two ends."
+sources = ["2 Ki 14:25", { cite = "it-2 “Jonah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002504" }]
+notes = "Window, not a date: the Bible and Insight do not date the preaching in Nineveh. It is tied to the reign of Jeroboam II named in 2 Ki 14:25, which it-2 “Jonah, Book of” gives as c. 844-804 BCE (the reign stored for him in this file is c. 844 - c. 803, see jeroboam-son-of-jehoash). Derived: the preaching fell somewhere in his reign, so the one moment is placed between its two ends."
 
 [[people]]
 id = "joel"
@@ -98,8 +98,8 @@ sex = "male"
 roles = ["prophet"]
 refs = ["Joel 1:1"]
 tags = ["prophet", "writer"]
-sources = ["Joel 1:1", { cite = "it-1 “Joel” (No. 9)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002481" }, { cite = "it-1 “Joel, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002482" }]
-notes = "Joel 1:1: son of Pethuel. it-1 “Joel” (No. 9) says only that he was a prophet and the writer of the book. No active period is drawn: it-1 “Joel, Book of” says scholars date the book anywhere from before 800 BCE to about 400 BCE and itself proposes only that it was possibly written about 820 BCE, nine years after Uzziah became king; that is a writing date, not the span of his prophesying."
+sources = ["Joel 1:1", { cite = "it-2 “Joel” (No. 9)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002481" }, { cite = "it-2 “Joel, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002482" }]
+notes = "Joel 1:1: son of Pethuel. it-2 “Joel” (No. 9) says only that he was a prophet and the writer of the book. No active period is drawn: it-2 “Joel, Book of” says scholars date the book anywhere from before 800 BCE to about 400 BCE and itself proposes only that it was possibly written about 820 BCE, nine years after Uzziah became king; that is a writing date, not the span of his prophesying."
 
 [[people]]
 id = "amos"

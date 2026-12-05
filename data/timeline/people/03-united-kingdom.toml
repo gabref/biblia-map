@@ -216,11 +216,11 @@ name = { en = "Jonathan (son of Saul)", it = "Gionatan (figlio di Saul)" }
 sex = "male"
 region = "canaan"
 parents = ["saul"]
-died = { year = "1078 BCE", confidence = "high", sources = ["1 Sam 31:2", { cite = "it-1 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }], notes = "Stated: the article says he died in about 1078 BCE, and 1 Sam 31:2 has him struck down by the Philistines with Saul, whose death is stored at 1078 BCE (entry saul)." }
+died = { year = "1078 BCE", confidence = "high", sources = ["1 Sam 31:2", { cite = "it-2 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }], notes = "Stated: the article says he died in about 1078 BCE, and 1 Sam 31:2 has him struck down by the Philistines with Saul, whose death is stored at 1078 BCE (entry saul)." }
 refs = ["1 Sam 13:2-3", "1 Sam 14:1-46", "1 Sam 18:1-4", "1 Sam 20:1-42", "1 Sam 31:2", "2 Sam 1:25-26"]
 tags = ["king-family"]
 confidence = "medium"
-sources = ["1 Sam 14:49", "1 Sam 31:2", { cite = "it-1 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+sources = ["1 Sam 14:49", "1 Sam 31:2", { cite = "it-2 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
 
 [[people.periods]]
 region = "canaan"

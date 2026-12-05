@@ -6,7 +6,7 @@ use bibliamap_submissions::clock::SystemClock;
 use bibliamap_submissions::config::Config;
 use bibliamap_submissions::db::Db;
 use bibliamap_submissions::http::{AppState, app};
-use bibliamap_submissions::mail::{Mailer, NoopMailer};
+use bibliamap_submissions::mail::{Mailer, NoopMailer, ResendMailer, outbox};
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -71,10 +71,16 @@ fn serve() -> ExitCode {
          return ExitCode::from(1);
       }
    };
-   if cfg.resend_api_key.expose() != "disabled" {
-      tracing::warn!("no real mailer is wired yet; mail is suppressed");
-   }
-   let mailer: Arc<dyn Mailer> = Arc::new(NoopMailer);
+   let mailer: Arc<dyn Mailer> = if cfg.resend_api_key.expose() == "disabled" {
+      tracing::warn!("RESEND_API_KEY is disabled; mail is suppressed");
+      Arc::new(NoopMailer)
+   } else {
+      Arc::new(ResendMailer::new(
+         cfg.resend_api_key.clone(),
+         cfg.mail_from.clone(),
+         "https://api.resend.com".into(),
+      ))
+   };
    let addr = cfg.listen_addr;
    let state = AppState::new(cfg, db, Arc::new(SystemClock), mailer);
    let runtime = match tokio::runtime::Builder::new_multi_thread()
@@ -89,6 +95,7 @@ fn serve() -> ExitCode {
    };
    let result: std::io::Result<()> = runtime.block_on(async move {
       let listener = tokio::net::TcpListener::bind(addr).await?;
+      outbox::spawn_worker(state.clone());
       tracing::info!("listening on {addr}");
       axum::serve(listener, app(state))
          .with_graceful_shutdown(shutdown_signal())

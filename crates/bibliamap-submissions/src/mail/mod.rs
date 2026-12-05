@@ -1,4 +1,11 @@
-//! Outgoing mail behind a trait; the real sender arrives with the email task.
+//! Outgoing mail behind a trait: Resend client, fixed text templates and the retrying outbox.
+
+pub mod outbox;
+pub mod resend;
+pub mod templates;
+
+pub use outbox::Recipient;
+pub use resend::ResendMailer;
 
 use std::future::Future;
 use std::pin::Pin;

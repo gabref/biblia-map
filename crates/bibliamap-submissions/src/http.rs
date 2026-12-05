@@ -9,6 +9,7 @@ use axum::http::{HeaderValue, Method, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::Response;
 use axum::routing::get;
+use tokio::sync::Notify;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
 
@@ -27,6 +28,7 @@ pub struct AppState {
    pub mailer: Arc<dyn Mailer>,
    limits: Arc<RateLimiter>,
    challenges: Arc<UsedChallenges>,
+   outbox_wake: Arc<Notify>,
 }
 
 impl AppState {
@@ -38,7 +40,17 @@ impl AppState {
          mailer,
          limits: Arc::default(),
          challenges: Arc::default(),
+         outbox_wake: Arc::default(),
       }
+   }
+
+   /// Tells the outbox worker there is mail to deliver now; call after committing an enqueue.
+   pub fn wake_outbox(&self) {
+      self.outbox_wake.notify_one();
+   }
+
+   pub(crate) async fn outbox_woken(&self) {
+      self.outbox_wake.notified().await;
    }
 
    pub fn limits(&self) -> &RateLimiter {

@@ -48,6 +48,8 @@ export interface EntryMeta {
    confidence: Confidence;
    review: Review;
    reviewedBy?: string;
+   /** Contributor ids (`c_` + 10 characters), present only when a contribution credits the entry. */
+   contributedBy?: string[];
    sources: Source[];
    /** Links removed from this entry in the `checked` set; always 0 in `all`. */
    unverifiedLinks: number;
@@ -463,6 +465,7 @@ export interface Section {
    sources?: Source[];
    review?: Review;
    reviewedBy?: string;
+   contributedBy?: string[];
 }
 
 export interface Chapter extends EntryMeta {
@@ -655,6 +658,7 @@ export interface ArticleSummary {
    bodies: { it?: FileRef; en?: FileRef; pt?: FileRef };
    review: Review;
    reviewedBy?: string;
+   contributedBy?: string[];
    sources: Source[];
    unverifiedLinks: number;
 }

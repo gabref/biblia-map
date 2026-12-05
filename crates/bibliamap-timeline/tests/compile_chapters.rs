@@ -558,3 +558,40 @@ refersTo = [
    assert_eq!(items[4]["at"]["to"]["hi"], -899);
    assert_eq!(items[5]["at"], items[5]["when"]);
 }
+
+#[test]
+fn chapters_take_contributed_by_from_override_then_book() {
+   let output = compile_fixture(&[(
+      "writings/24-jeremiah.toml",
+      r#"
+book = 24
+written = "625 BCE"
+review = "checked"
+reviewedBy = "Owner"
+contributedBy = ["c_book000001"]
+
+[[overrides]]
+chapters = 25
+contributedBy = ["c_over000001"]
+"#,
+   )]);
+   for set in ["all", "checked"] {
+      let chapter = |id: &str| {
+         json(&output, &format!("{set}/chapters.json"))["chapters"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == id)
+            .unwrap()
+            .clone()
+      };
+      assert_eq!(
+         chapter("jeremiah-25")["contributedBy"],
+         json!(["c_over000001"])
+      );
+      assert_eq!(
+         chapter("jeremiah-1")["contributedBy"],
+         json!(["c_book000001"])
+      );
+   }
+}

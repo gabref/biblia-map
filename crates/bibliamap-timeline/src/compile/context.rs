@@ -18,21 +18,22 @@ pub struct MetaLayer<'a> {
    pub sources: &'a raw::Sources,
    pub review: Option<Review>,
    pub reviewed_by: Option<&'a str>,
+   pub contributed_by: &'a [String],
 }
 
-// These raw records all have the same four entry-level metadata fields.
+// These raw records all have the same entry-level metadata fields.
 macro_rules! meta_layers {
    ($($record:ty),+ $(,)?) => {$(
       impl<'a> From<&'a $record> for MetaLayer<'a> {
          fn from(value: &'a $record) -> Self {
             Self { confidence: value.confidence, sources: &value.sources,
-               review: value.review, reviewed_by: value.reviewed_by.as_deref() }
+               review: value.review, reviewed_by: value.reviewed_by.as_deref(),
+               contributed_by: value.contributed_by.as_deref().unwrap_or_default() }
          }
       }
    )+};
 }
 meta_layers!(
-   raw::Defaults,
    raw::Region,
    raw::Place,
    raw::Group,
@@ -46,6 +47,19 @@ meta_layers!(
    raw::WritingFile,
    raw::Override
 );
+
+// Defaults never credit anyone: `contributedBy` belongs to the entry.
+impl<'a> From<&'a raw::Defaults> for MetaLayer<'a> {
+   fn from(d: &'a raw::Defaults) -> Self {
+      Self {
+         confidence: d.confidence,
+         sources: &d.sources,
+         review: d.review,
+         reviewed_by: d.reviewed_by.as_deref(),
+         contributed_by: &[],
+      }
+   }
+}
 
 impl<'a> MetaLayer<'a> {
    pub fn defaults(d: &'a raw::Defaults) -> Self {
@@ -281,6 +295,14 @@ impl<'a> Context<'a> {
       (confidence, sources)
    }
 
+   pub fn contributed_by(&self, chain: &[MetaLayer]) -> Vec<String> {
+      chain
+         .iter()
+         .find(|m| !m.contributed_by.is_empty())
+         .map(|m| m.contributed_by.to_vec())
+         .unwrap_or_default()
+   }
+
    pub fn meta(&self, chain: &[MetaLayer], links: &Links) -> EntryMeta {
       let (confidence, sources) = self.sub_meta(chain);
       let (review, reviewed_by) = self.effective_review(chain);
@@ -288,6 +310,7 @@ impl<'a> Context<'a> {
          confidence,
          review,
          reviewed_by,
+         contributed_by: self.contributed_by(chain),
          sources,
          unverified_links: if self.set == Set::Checked {
             links.dropped

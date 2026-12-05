@@ -2,6 +2,9 @@ use super::{At, Checker, EntryReview, Loaded, Parsed, is_kebab_case, research_bo
 use crate::{index::Index, raw};
 use std::collections::BTreeSet;
 
+/// Paths of the research pages of the site, which an article id would shadow.
+const RESERVED_IDS: [&str; 3] = ["submit", "status", "privacy"];
+
 fn valid_date(date: &str) -> bool {
    let bytes = date.as_bytes();
    if bytes.len() != 10
@@ -72,6 +75,12 @@ pub(super) fn check_articles(checker: &mut Checker, parsed: &Parsed, index: &Ind
             format!("`id` must be the folder name `{folder}`"),
          );
       }
+      if RESERVED_IDS.contains(&id.as_str()) {
+         checker.error(
+            src.at(&meta.id),
+            format!("article id `{id}` is reserved for the research pages; choose another"),
+         );
+      }
       if !ids.insert(id) {
          checker.error(src.at(&meta.id), format!("duplicate article id `{id}`"));
       }
@@ -120,6 +129,7 @@ pub(super) fn check_articles(checker: &mut Checker, parsed: &Parsed, index: &Ind
       };
       checker.check_refs(&meta.refs, field("refs"));
       checker.check_sources(&meta.sources, field("sources"));
+      checker.check_contributors(meta.contributed_by.as_deref(), field("contributedBy"));
       checker.check_review(
          EntryReview {
             status: raw::Review::Pending,

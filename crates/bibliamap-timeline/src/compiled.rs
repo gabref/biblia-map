@@ -199,6 +199,8 @@ pub struct EntryMeta {
    pub review: Review,
    #[serde(skip_serializing_if = "Option::is_none")]
    pub reviewed_by: Option<String>,
+   #[serde(skip_serializing_if = "Vec::is_empty")]
+   pub contributed_by: Vec<String>,
    pub sources: Vec<Source>,
    pub unverified_links: u32,
 }
@@ -631,6 +633,8 @@ pub struct Section {
    pub review: Option<Review>,
    #[serde(skip_serializing_if = "Option::is_none")]
    pub reviewed_by: Option<String>,
+   #[serde(skip_serializing_if = "Vec::is_empty")]
+   pub contributed_by: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -808,6 +812,8 @@ pub struct ArticleMeta {
    pub review: Review,
    #[serde(skip_serializing_if = "Option::is_none")]
    pub reviewed_by: Option<String>,
+   #[serde(skip_serializing_if = "Vec::is_empty")]
+   pub contributed_by: Vec<String>,
    pub sources: Vec<Source>,
    pub unverified_links: u32,
 }
@@ -1071,6 +1077,7 @@ mod tests {
             confidence: Confidence::Unverified,
             review: Review::Pending,
             reviewed_by: None,
+            contributed_by: vec![],
             sources: vec![],
             unverified_links: 0,
          },

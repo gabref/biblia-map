@@ -259,6 +259,7 @@ pub(super) fn books(ctx: &Context) -> Vec<Book> {
                         sources: &obj.sources,
                         review: None,
                         reviewed_by: None,
+                        contributed_by: &[],
                      });
                   }
                   chain.extend_from_slice(&row.chain);
@@ -324,6 +325,7 @@ fn section(
       sources: changed(meta.sources, &c.meta.sources),
       review: changed(meta.review, &c.meta.review),
       reviewed_by: changed(meta.reviewed_by, &c.meta.reviewed_by).flatten(),
+      contributed_by: changed(meta.contributed_by, &c.meta.contributed_by).unwrap_or_default(),
       ..Default::default()
    };
    if first_item(&s.writers) != first_item(&parent.writers) {

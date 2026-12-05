@@ -97,6 +97,7 @@ fn assertions<'a, T>(
                sources,
                review: None,
                reviewed_by: None,
+               contributed_by: &[],
             });
          }
          chain.extend([container, MetaLayer::defaults(defaults)]);

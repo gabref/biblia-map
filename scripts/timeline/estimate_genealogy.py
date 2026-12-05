@@ -18,6 +18,7 @@ import argparse
 import heapq
 import math
 import re
+import statistics
 import sys
 import tomllib
 from dataclasses import dataclass, field
@@ -27,16 +28,31 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA = REPO_ROOT / "data" / "timeline"
 
 ESTIMATE_PREFIX = "Estimated:"
-ERA_SPLIT = -1999  # astronomical year of 2000 BCE: parents born before it are the "early" era
 MIN_PAIRS = 5
 CREATION = -4025  # 4026 BCE, the earliest year the validator accepts without a warning
 LABEL_EN = "Estimated lifetime from the genealogy"
 LABEL_IT = "Epoca stimata dalla genealogia"
 
+# Eras, by the parent's reference year (astronomical: 2370 BCE = -2369, 1700 BCE = -1699).
+FLOOD = -2369
+JOSEPH = -1699
+ERAS = ("pre-flood", "flood-to-joseph", "after-1700")
 ERA_LABELS = {
-    "early": "parents born before 2000 BCE",
-    "late": "parents born in 2000 BCE or later",
+    "pre-flood": "before the Flood (parents before 2370 BCE)",
+    "flood-to-joseph": "Flood to Joseph (parents 2370-1700 BCE)",
+    "after-1700": "after 1700 BCE",
 }
+NEIGHBOURS = {  # the nearest era to fall back on
+    "pre-flood": ("flood-to-joseph",),
+    "flood-to-joseph": ("pre-flood", "after-1700"),
+    "after-1700": ("flood-to-joseph",),
+}
+MEASURES = ("birth", "floruit")
+MEASURE_LABELS = {
+    "birth": "birth gaps (parent's birth to child's birth)",
+    "floruit": "floruit gaps (parent's first period to child's first period)",
+}
+MEASURE_SHORT = {"birth": "from birth to birth", "floruit": "from first period to first period"}
 
 # --------------------------------------------------------------------------------------------
 # Dates (docs/timeline/data-model.md §3)
@@ -273,6 +289,8 @@ class Person:
     estimated: bool = False  # has an `Estimated:` period
     has_died: bool = False
     writer: bool = False  # named as a writer of a Bible book
+    first_start: Point | None = None  # start of the earliest real period (None: open start)
+    floruit: float | None = None  # reference of that start (an open start uses the end)
     ref: int | None = None
     ref_from: str | None = None  # "born" | "first period"
     errors: list[str] = field(default_factory=list)
@@ -381,11 +399,19 @@ def fill_dates(p: Person) -> None:
             p.periods.append(parse_when(period["when"]))
         except (DateError, KeyError) as e:
             p.errors.append(f"period: {e}")
-    if p.born is not None:
+    if p.periods:
+        first = min(p.periods, key=lambda w: w.start_ref())
+        p.first_start, p.floruit = first.start, first.start_ref()
+    # A birth is a reference only when it is closed (a year, `c.`, a window); "before X" or
+    # "after X" is only a bound, so the person's floruit is used instead, if there is one.
+    if p.born is not None and p.born.lo is not None and p.born.hi is not None:
         p.ref, p.ref_from = round_half_up(p.born.mid()), "born"
-    elif p.periods:
-        p.ref = round_half_up(min(w.start_ref() for w in p.periods))
-        p.ref_from = "first period"
+    elif p.floruit is not None:
+        p.ref, p.ref_from = round_half_up(p.floruit), "first period"
+
+
+def anchor_measure(p: Person) -> str:
+    return "birth" if p.ref_from == "born" else "floruit"
 
 
 # --------------------------------------------------------------------------------------------
@@ -395,34 +421,49 @@ def fill_dates(p: Person) -> None:
 
 @dataclass(frozen=True)
 class Pair:
-    parent: str
-    child: str
-    parent_born: float
-    age: float
+    """One parent's gap to its dated children: the median when there are several."""
+
+    measure: str  # birth | floruit
     era: str
+    parent: str
+    parent_ref: int  # the parent's reference year (decides the era)
+    children: tuple[tuple[str, float], ...]  # (child id, gap in years)
+    age: float  # median gap
 
 
 def era_of_year(astro: float) -> str:
-    return "early" if astro < ERA_SPLIT else "late"
+    if astro < FLOOD:
+        return "pre-flood"
+    if astro <= JOSEPH:
+        return "flood-to-joseph"
+    return "after-1700"
 
 
-def measurable(p: Person) -> bool:
-    w = p.born.width() if p.born is not None else None
+def precise(pt: Point | None) -> bool:
+    """A single year (also `c.`) or a window of at most 10 years."""
+    w = pt.width() if pt is not None else None
     return w is not None and w <= 10
 
 
 def collect_pairs(people: dict[str, Person]) -> list[Pair]:
-    pairs = []
+    gaps: dict[tuple[str, str], list[tuple[str, float]]] = {}
     for child in people.values():
-        if not measurable(child):
-            continue
         for pid in child.parents:
             parent = people.get(pid)
-            if parent is None or not measurable(parent):
+            if parent is None or parent.ref is None:
                 continue
-            pb = parent.born.mid()
-            pairs.append(Pair(pid, child.id, pb, child.born.mid() - pb, era_of_year(pb)))
-    pairs.sort(key=lambda x: (x.parent_born, x.parent, x.child))
+            if precise(child.born) and precise(parent.born):
+                gaps.setdefault(("birth", pid), []).append((child.id, child.born.mid() - parent.born.mid()))
+            if precise(child.first_start) and precise(parent.first_start):
+                gaps.setdefault(("floruit", pid), []).append(
+                    (child.id, child.first_start.mid() - parent.first_start.mid()))
+    pairs = []
+    for (measure_, pid), kids in gaps.items():
+        parent = people[pid]
+        kids.sort()
+        pairs.append(Pair(measure_, era_of_year(parent.ref), pid, parent.ref, tuple(kids),
+                          statistics.median(g for _, g in kids)))
+    pairs.sort(key=lambda x: (MEASURES.index(x.measure), x.parent_ref, x.parent))
     return pairs
 
 
@@ -439,47 +480,50 @@ def percentile(values: list[float], q: float) -> float:
 
 @dataclass(frozen=True)
 class GenLength:
-    gmin: int
-    gmax: int
-    n: int
-    era: str  # the era the pairs come from
-    fallback_from: str | None = None  # the anchor era that had too few pairs
+    measure: str
+    era: str  # the era the anchor is in
+    n: int  # pairs (one per parent) the range was measured on
+    gmin: int | None = None
+    gmax: int | None = None
+    source_era: str | None = None  # the era the pairs come from (differs after a fallback)
+    own_n: int = 0  # pairs in the anchor's own era
+
+    @property
+    def usable(self) -> bool:
+        return self.gmin is not None
 
     def describe(self) -> str:
-        what = ERA_LABELS.get(self.era, "all eras")
-        text = f"{self.gmin}-{self.gmax} years a generation (measured on {self.n} parent-child pairs in the data, {what}"
-        if self.fallback_from:
-            text += f", used because the era of {ERA_LABELS[self.fallback_from]} has fewer than {MIN_PAIRS} pairs"
+        text = (f"{self.gmin}-{self.gmax} years a generation ({MEASURE_SHORT[self.measure]}, measured on "
+                f"{self.n} parent-child pairs in the data, one per parent, {ERA_LABELS[self.source_era]}")
+        if self.source_era != self.era:
+            text += (f", used because {ERA_LABELS[self.era]} has only {self.own_n} such "
+                     f"pair{'' if self.own_n == 1 else 's'}")
         return text + ")"
 
 
-def measure(pairs: list[Pair]) -> tuple[dict[str, GenLength], list[str]]:
-    by_era = {"early": [x.age for x in pairs if x.era == "early"],
-              "late": [x.age for x in pairs if x.era == "late"]}
-    own = {}
-    for era, ages in by_era.items():
-        if len(ages) >= MIN_PAIRS:
-            own[era] = GenLength(round_half_up(percentile(ages, 0.1)),
-                                 round_half_up(percentile(ages, 0.9)), len(ages), era)
-    out: dict[str, GenLength] = {}
+def measure(pairs: list[Pair]) -> tuple[dict[tuple[str, str], GenLength], list[str]]:
+    """gmin-gmax per (measure, era): 10th-90th percentile, with a fallback to the nearest era."""
+    ages = {(m, e): [x.age for x in pairs if x.measure == m and x.era == e] for m in MEASURES for e in ERAS}
+    out: dict[tuple[str, str], GenLength] = {}
     messages = []
-    for era in ("early", "late"):
-        other = "late" if era == "early" else "early"
-        if era in own:
-            out[era] = own[era]
-        elif other in own:
-            g = own[other]
-            out[era] = GenLength(g.gmin, g.gmax, g.n, other, fallback_from=era)
-            messages.append(f"era {ERA_LABELS[era]}: only {len(by_era[era])} pairs, "
-                            f"falling back to {ERA_LABELS[other]}")
-        else:
-            ages = by_era["early"] + by_era["late"]
-            if not ages:
-                raise SystemExit("no parent-child pairs with usable birth years: cannot measure a generation")
-            out[era] = GenLength(round_half_up(percentile(ages, 0.1)),
-                                 round_half_up(percentile(ages, 0.9)), len(ages), "all")
-            messages.append(f"era {ERA_LABELS[era]}: fewer than {MIN_PAIRS} pairs in both eras, "
-                            f"using all {len(ages)} pairs together")
+    for m in MEASURES:
+        for e in ERAS:
+            own = ages[(m, e)]
+            src = e
+            if len(own) < MIN_PAIRS:
+                src = max(NEIGHBOURS[e], key=lambda x: (len(ages[(m, x)]), NEIGHBOURS[e].index(x)))
+            xs = ages[(m, src)]
+            if len(xs) < MIN_PAIRS:
+                out[(m, e)] = GenLength(m, e, len(own), own_n=len(own))
+                messages.append(f"{m} / {ERA_LABELS[e]}: {len(own)} pairs, and {len(xs)} in the nearest era "
+                                f"({ERA_LABELS[src]}): fewer than {MIN_PAIRS}, so estimates that need it are "
+                                f"listed, not written")
+                continue
+            out[(m, e)] = GenLength(m, e, len(xs), round_half_up(percentile(xs, 0.1)),
+                                    round_half_up(percentile(xs, 0.9)), src, len(own))
+            if src != e:
+                messages.append(f"{m} / {ERA_LABELS[e]}: only {len(own)} pairs, falling back to "
+                                f"{ERA_LABELS[src]} ({len(xs)} pairs)")
     return out, messages
 
 
@@ -539,7 +583,7 @@ def nearest(people: dict[str, Person], hits: list[Hit]) -> Hit | None:
 @dataclass
 class Estimate:
     person: Person
-    status: str  # estimated | conflict | unreachable | too-far | no-region | skipped
+    status: str  # estimated | conflict | unreachable | too-far | too-few-pairs | no-region | skipped
     above: Hit | None = None
     below: Hit | None = None
     window: tuple[int, int] | None = None  # rounded, astronomical
@@ -593,7 +637,13 @@ def pick_region(data: Data, p: Person, anchors: list[Hit]) -> object:
     return None
 
 
-def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, refresh: bool) -> Estimate:
+def gl_for(gl: dict[tuple[str, str], GenLength], anchor: Person) -> GenLength:
+    """The generation length matched to the anchor: its measure (birth or floruit) and era."""
+    return gl[(anchor_measure(anchor), era_of_year(anchor.ref))]
+
+
+def estimate_one(data: Data, gl: dict[tuple[str, str], GenLength], p: Person, max_gen: int,
+                 refresh: bool) -> Estimate:
     people = data.people
     if p.estimated and not refresh:
         return Estimate(p, "skipped", reason="already has an Estimated: period (use --refresh)")
@@ -605,16 +655,23 @@ def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, 
     above = above_any if above_any and above_any.gens <= max_gen else None
     below = below_any if below_any and below_any.gens <= max_gen else None
 
+    bound_hits = [h for h in up_hits + down_hits if h.via_ancestors and people[h.anchor].ref is not None]
+    short = sorted({(g.measure, g.era) for h in [x for x in (above, below) if x] + bound_hits
+                    if not (g := gl_for(gl, people[h.anchor])).usable})
+    if short:
+        return Estimate(p, "too-few-pairs", above, below, reason="fewer than "
+                        f"{MIN_PAIRS} pairs for " + ", ".join(f"{m} gaps / {ERA_LABELS[e]}" for m, e in short))
+
     lo, hi = -math.inf, math.inf
     parts, bounds = [], []
     if above:
         a = people[above.anchor]
-        g = gl[era_of_year(a.ref)]
+        g = gl_for(gl, a)
         lo, hi = a.ref + above.gens * g.gmin, a.ref + above.gens * g.gmax
         parts.append(anchor_text(people, above, g, "below"))
     if below:
         b = people[below.anchor]
-        g = gl[era_of_year(b.ref)]
+        g = gl_for(gl, b)
         blo, bhi = b.ref - below.gens * g.gmax, b.ref - below.gens * g.gmin
         parts.append(anchor_text(people, below, g, "above"))
         if above and (blo > hi or bhi < lo):
@@ -624,18 +681,13 @@ def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, 
         lo, hi = max(lo, blo), min(hi, bhi)
 
     # `ancestors` links: at least two generations, so only a bound on one side
-    for h in up_hits:
+    for h in bound_hits:
         a = people[h.anchor]
-        if h.via_ancestors and a.ref is not None:
-            g = gl[era_of_year(a.ref)]
-            bound = a.ref + h.gens * g.gmin
-            bounds.append(("after", bound, h))
-    for h in down_hits:
-        b = people[h.anchor]
-        if h.via_ancestors and b.ref is not None:
-            g = gl[era_of_year(b.ref)]
-            bound = b.ref - h.gens * g.gmin
-            bounds.append(("before", bound, h))
+        g = gl_for(gl, a)
+        if h in up_hits:
+            bounds.append(("after", a.ref + h.gens * g.gmin, h))
+        else:
+            bounds.append(("before", a.ref - h.gens * g.gmin, h))
 
     if not parts:
         if above_any or below_any:
@@ -649,7 +701,7 @@ def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, 
         return Estimate(p, "unreachable", reason=why)
 
     for kind, value, h in bounds:
-        g = gl[era_of_year(people[h.anchor].ref)]
+        g = gl_for(gl, people[h.anchor])
         if kind == "after" and value > lo:
             lo = value
             parts.append(f"not before {fmt_year(math.floor(value))}: {h.anchor} is an ancestor at least "
@@ -683,7 +735,7 @@ def estimate_one(data: Data, gl: dict[str, GenLength], p: Person, max_gen: int, 
     return est
 
 
-def estimate_all(data: Data, gl: dict[str, GenLength], max_gen: int, refresh: bool) -> list[Estimate]:
+def estimate_all(data: Data, gl: dict[tuple[str, str], GenLength], max_gen: int, refresh: bool) -> list[Estimate]:
     out = []
     for p in data.people.values():
         if not p.placed:
@@ -848,28 +900,45 @@ def window_text(w: tuple[int, int]) -> str:
     return f"{fmt_year(w[0])} – {fmt_year(w[1])}"
 
 
-def report(data: Data, gl: dict[str, GenLength], ests: list[Estimate], messages: list[str], out) -> None:
-    print("Generation length (10th-90th percentile of parent's age at the child's birth):", file=out)
-    for era in ("early", "late"):
-        g = gl[era]
-        print(f"  {ERA_LABELS[era]}: {g.gmin}-{g.gmax} years"
-              + (f" (pairs: {g.n})" if not g.fallback_from else f" (fallback: {g.n} pairs of {ERA_LABELS.get(g.era, 'all eras')})"),
-              file=out)
-    for m in messages:
-        print(f"  note: {m}", file=out)
+def report_lengths(gl: dict[tuple[str, str], GenLength], pairs: list[Pair], messages: list[str],
+                   show_pairs: bool, out) -> None:
+    print("Generation length: 10th-90th percentile of the gap, one pair per parent (the median of its "
+          "dated children)", file=out)
+    for m in MEASURES:
+        print(f"{MEASURE_LABELS[m]}:", file=out)
+        for e in ERAS:
+            g = gl[(m, e)]
+            own = [x for x in pairs if x.measure == m and x.era == e]
+            if not g.usable:
+                rng = "not usable, too few pairs"
+            elif g.source_era != e:
+                rng = f"{g.gmin}-{g.gmax} years, from {ERA_LABELS[g.source_era]} ({g.n} pairs)"
+            else:
+                rng = f"{g.gmin}-{g.gmax} years"
+            print(f"  {ERA_LABELS[e]}: {len(own)} pairs; {rng}", file=out)
+            if show_pairs:
+                for x in own:
+                    kids = ", ".join(f"{c} {a:g}" for c, a in x.children)
+                    print(f"      {fmt_year(x.parent_ref):>9}  {x.parent}: {x.age:g}"
+                          + (f"  (median of {kids})" if len(x.children) > 1 else f"  ({kids})"), file=out)
+    for msg in messages:
+        print(f"  note: {msg}", file=out)
     print(file=out)
 
+
+def report(data: Data, ests: list[Estimate], out) -> None:
     done = [e for e in ests if e.status == "estimated"]
     if done:
         print(f"{'id':32} {'window':26} {'anchors':48} generations", file=out)
         for e in done:
-            anchors = "; ".join(f"{d} {h.anchor} ({data.people[h.anchor].ref_from} "
+            anchors = "; ".join(f"{d} {h.anchor} ({anchor_measure(data.people[h.anchor])} "
                                 f"{fmt_year(data.people[h.anchor].ref)})"
                                 for d, h in (("up:", e.above), ("down:", e.below)) if h)
             gens = " / ".join(f"{n} {h.gens}" for n, h in (("up", e.above), ("down", e.below)) if h)
             print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}", file=out)
         print(file=out)
     for status, title in (("conflict", "Conflicts (nothing written)"), ("too-far", "Beyond --max-gen"),
+                          ("too-few-pairs", "Too few pairs to measure (listed, not written)"),
                           ("no-region", "No region found (nothing written)"),
                           ("unreachable", "Unreachable (no dated relative)"),
                           ("skipped", "Skipped (already estimated)")):
@@ -884,11 +953,15 @@ def report(data: Data, gl: dict[str, GenLength], ests: list[Estimate], messages:
     print(f"people: {len(data.people)}, unplaced: {unplaced}", file=out)
     print(f"estimated: {count('estimated')}, conflicts: {count('conflict')}, "
           f"unreachable: {count('unreachable')}, beyond max-gen: {count('too-far')}, "
-          f"no region: {count('no-region')}, skipped: {count('skipped')}", file=out)
-    died_only = sorted(p.id for p in data.people.values() if p.placed and p.ref is None)
-    if died_only:
-        print(f"placed but no reference year, so not used as anchors (died only, or a writer placed "
-              f"through a writing): {', '.join(died_only)}", file=out)
+          f"too few pairs: {count('too-few-pairs')}, no region: {count('no-region')}, "
+          f"skipped: {count('skipped')}", file=out)
+    collapsed = sum(1 for e in ests if e.status == "estimated" and e.window[0] == e.window[1])
+    print(f"collapsed windows (from = to): {collapsed}", file=out)
+    no_ref = sorted(p.id for p in data.people.values() if p.placed and p.ref is None)
+    if no_ref:
+        print(f"placed but no reference year, so not used as anchors (died only, a birth given only as "
+              f"before/after with no period, or a writer placed through a writing): {', '.join(no_ref)}",
+              file=out)
 
 
 def main(argv: list[str] | None = None, out=sys.stdout) -> int:
@@ -907,13 +980,9 @@ def main(argv: list[str] | None = None, out=sys.stdout) -> int:
         print(f"date not understood: {e}", file=out)
     pairs = collect_pairs(data.people)
     gl, messages = measure(pairs)
-    if args.pairs:
-        print("Parent-child pairs (parent born, parent -> child, age):", file=out)
-        for x in pairs:
-            print(f"  [{x.era}] {fmt_year(round_half_up(x.parent_born)):>9}  {x.parent} -> {x.child}: {x.age:g}", file=out)
-        print(file=out)
+    report_lengths(gl, pairs, messages, args.pairs, out)
     ests = estimate_all(data, gl, args.max_gen, args.refresh)
-    report(data, gl, ests, messages, out)
+    report(data, ests, out)
     if args.write:
         only = {p.resolve() for p in args.only} if args.only else None
         for m in write_estimates(data, ests, only):

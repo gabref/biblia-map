@@ -913,6 +913,7 @@ class Estimate:
     fallback: str = ""  # the stated dates were used where the count could not fit them (checked by hand)
     parts: list[str] = field(default_factory=list)  # the pieces of `notes`, before the tail
     tail: str = ""
+    birth_start: bool = False  # the window starts with a birth (not a first period): it limits children
 
     def set_notes(self) -> None:
         self.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(self.parts[:2])
@@ -1138,6 +1139,32 @@ def stated_limits(data: Data, p: Person, up_hits: list[Hit], down_hits: list[Hit
     return lows, highs
 
 
+def limits_start(a: Person) -> bool:
+    """Whether a forefather's reference limits a descendant's start (rule "parents first"): a
+    birth does, and so does a period with an open start ("after 1881 BCE": a relationship that
+    begins then, as Keturah's marriage); a period with a known start is a scene that shows the
+    parent alive, not that the children came after it (Korah's rebellion, Ex 6:24)."""
+    if a.ref_from == "born":
+        return True
+    return a.first_start is not None and a.first_start.lo is not None and a.first_start.hi is None
+
+
+def start_limits(data: Data, up_hits: list[Hit], up_met: list[Hit]) -> list[tuple[int, str]]:
+    """The lows of `stated_limits` that bound the counted window from below: births of relatives
+    up the own line and their open-start periods."""
+    people = data.people
+    out = []
+    for h in own_line(up_hits):
+        a = people[h.anchor]
+        if a.ref_lo is not None and limits_start(a):
+            out.append((a.ref_lo, f"{a.id}, {relation(h, True)}, is dated by {dated_text(a)}"))
+    for h in own_line(up_met):
+        b = people[h.anchor].born
+        if b.lo is not None:
+            out.append((b.lo, f"{h.anchor}, {relation(h, True)}, has a stated birth ({fmt_point(b)})"))
+    return out
+
+
 def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_hits: list[Hit],
             bound_hits: list[Hit], up_met: list[Hit], down_met: list[Hit], max_gen: int,
             down_hits: list[Hit] | None = None) -> Estimate:
@@ -1145,8 +1172,10 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
     the count (the measured generation lengths are too long or too short for it), the window the
     stated dates alone allow is written instead, flagged; two counts that disagree stay a conflict."""
     lows, highs = stated_limits(data, p, up_hits, down_hits or [], up_met, down_met)
+    own_lows = [x for x in lows if x[1].startswith("its own stated birth")]
     try:
-        return counted(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen, lows)
+        return counted(data, gl, p, above, below, up_hits, bound_hits, up_met, down_met, max_gen,
+                       own_lows + start_limits(data, up_hits, up_met))
     except Disagree:
         raise
     except Conflict as e:
@@ -1352,7 +1381,8 @@ def finish(data: Data, p: Person, above: Hit | None, below: Hit | None, lo: floa
         raise Disagree("window lies before the creation of Adam")
 
     est = Estimate(p, status, above, below, (wlo, whi), (lo, hi), region, reason=reason, target=target,
-                   region_from=region_from, parts=parts, tail=tail)
+                   region_from=region_from, parts=parts, tail=tail,
+                   birth_start=has is None or "birth" in has or target == "born")
     est.set_notes()
     est.flag = far_region_flag(people, p, region_from, max_gen)
     return est
@@ -1415,8 +1445,13 @@ def estimate_all(data: Data, gl: dict[tuple[str, str], GenLength], max_gen: int,
 
 
 def written_window_start(p: Person) -> int | None:
-    """Start of the Estimated: window already in the file (period or birth), if any."""
-    items = [x for x in as_list(p.raw.get("periods")) if isinstance(x, dict) and is_estimate(x)]
+    """Start of the Estimated: window already in the file (period or birth), if it starts with a
+    birth: written as the birth, counted from a relative's birth (a window joined with a first
+    period starts with the birth too), or taken from the stated dates. A window counted only from
+    first periods does not limit the children."""
+    items = [x for x in as_list(p.raw.get("periods")) if isinstance(x, dict) and is_estimate(x)
+             and ("from its born)" in x["notes"] or "from its born;" in x["notes"]
+                  or "from the stated dates alone" in x["notes"])]
     whens = [x.get("when") for x in items]
     if isinstance(p.raw.get("born"), dict) and is_estimate(p.raw["born"]):
         whens.append(p.raw["born"])
@@ -1441,7 +1476,7 @@ def parents_first(data: Data, ests: list[Estimate]) -> None:
         if e is None:
             return None
         if e.status == "estimated":
-            return e.window[0]
+            return e.window[0] if e.birth_start else None
         if e.status == "skipped":
             return written_window_start(e.person)
         return None

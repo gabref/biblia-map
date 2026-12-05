@@ -1340,11 +1340,15 @@ class ParentsFirst(unittest.TestCase):
         self.assertEqual(window(e), ("970 BCE", "960 BCE"))
         self.assertIn("not before 970 BCE: mother, a parent", e.notes)
 
-    def test_estimated_parent_window_floors_the_child(self):
-        data = self.load(FAMILY.replace('refs = ["1 Chr 2:10"]', 'refs = ["1 Chr 2:10"]\n\n'
+    def mid_estimated(self, note: str) -> eg.Data:
+        return self.load(FAMILY.replace('refs = ["1 Chr 2:10"]', 'refs = ["1 Chr 2:10"]\n\n'
                                         '[[people.periods]]\nregion = "judah"\n'
                                         'when = { between = ["950 BCE", "930 BCE"] }\nrole = "lived"\n'
-                                        'confidence = "low"\nnotes = "Estimated: by hand for the test."\n'))
+                                        f'confidence = "low"\nnotes = "Estimated: {note}"\n'))
+
+    def test_estimated_parent_window_floors_the_child(self):
+        # mid's written estimate is a birth window (counted from a born anchor)
+        data = self.mid_estimated("1 generation below top (reference year 1000 BCE, from its born), by hand.")
         ests = {e.person.id: e for e in eg.estimate_all(data, GL, 6, False)}
         self.assertEqual(ests["mid"].status, "skipped")
         e = ests["low"]
@@ -1352,6 +1356,39 @@ class ParentsFirst(unittest.TestCase):
         self.assertEqual(window(e), ("950 BCE", "920 BCE"))
         self.assertIn("not before 950 BCE: the estimated window of its parent mid starts then", e.notes)
         self.assertTrue(e.notes.endswith("Not a date stated by any source."))
+
+    def test_estimated_first_period_window_of_a_parent_does_not_floor(self):
+        # PM ruling: only a parent's birth (stated or estimated) limits the child's start
+        data = self.mid_estimated("1 generation above x (reference year 900 BCE, from its first period), by hand.")
+        e = {e.person.id: e for e in eg.estimate_all(data, GL, 6, False)}["low"]
+        self.assertEqual(window(e), ("960 BCE", "920 BCE"))
+        self.assertNotIn("its parent mid", e.notes)
+
+    def test_parent_scene_with_a_closed_start_does_not_limit(self):
+        # a scene shows the parent alive, not that the children came after it (Korah, Ex 6:24)
+        data = self.load("""
+            [[people]]
+            id = "father"
+            name = "Father"
+            born = "1000 BCE"
+            region = "judah"
+
+            [[people]]
+            id = "mother"
+            name = "Mother"
+
+            [[people.periods]]
+            region = "judah"
+            when = "970 BCE - 940 BCE"
+
+            [[people]]
+            id = "son"
+            name = "Son"
+            parents = ["father", "mother"]
+            """)
+        e = est_for(data, "son")
+        self.assertEqual(window(e), ("980 BCE", "960 BCE"))
+        self.assertNotIn("mother", e.notes)
 
 
 KETURAH = """

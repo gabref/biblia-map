@@ -161,6 +161,24 @@ refs = ["Acts 2:1-41"]
 notes = "Insight “Pentecost” states that the spirit was poured out in 33 CE and, separately, that Pentecost falls on Sivan 6 in the Jewish calendar. It does not join the two; Sivan 6 for this year is derived from the festival’s general date."
 
 [[events]]
+id = "stephen-stoned"
+title = { en = "Stephen’s defense and death", it = "Stefano lapidato" }
+when = { between = ["33 CE", "34 CE"], confidence = "low", sources = ["Acts 7:58-60", { cite = "it-2 “Stephen”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004230" }] }
+place = "jerusalem"
+people = ["stephen", "paul"]
+refs = ["Acts 6:8-7:60"]
+notes = "it-2 “Stephen” gives no year. Bounded by Pentecost 33 CE (the seven are chosen after it, Acts 6) and Saul’s conversion c. 34 CE (Acts 9, after he approved the killing, Acts 8:1); an inference from the order of Acts. Saul was present (Acts 7:58)."
+
+[[events]]
+id = "philip-in-samaria"
+title = { en = "Philip preaches in Samaria", it = "Filippo predica in Samaria" }
+when = { between = ["33 CE", "36 CE"], confidence = "low", sources = ["Acts 8:1-25", { cite = "it-2 “Philip”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003466" }] }
+place = "samaria-city"
+people = ["philip-evangelizer", "peter", "apostle-john"]
+refs = ["Acts 8:1-25"]
+notes = "it-2 “Philip” states no year for Samaria. It follows the persecution after Stephen’s death (Acts 8:1) and precedes Cornelius (autumn 36 CE). Peter and John come from Jerusalem (Acts 8:14)."
+
+[[events]]
 id = "saul-conversion"
 title = { en = "Saul’s conversion on the road to Damascus", it = "La conversione di Saulo sulla via di Damasco" }
 when = { year = "c. 34 CE", confidence = "medium", sources = [{ cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000310" }] }

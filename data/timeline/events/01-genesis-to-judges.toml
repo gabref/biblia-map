@@ -247,6 +247,17 @@ sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/
 notes = "it-1 “Abraham” and it-1 “Ishmael” give 1913 BCE (Ishmael 19; the weaning of Isaac). Hagar wandered in the wilderness of Beer-sheba (Gen 21:14)."
 
 [[events]]
+id = "binding-of-isaac"
+title = { en = "Abraham offers Isaac on Moriah", it = "Abraamo offre Isacco" }
+when = { between = ["1913 BCE", "1881 BCE"], confidence = "low", sources = ["Gen 21:8", "Gen 22:19", "Gen 23:1", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }] }
+region = "canaan"
+people = ["abraham", "isaac"]
+refs = ["Gen 22:1-19"]
+confidence = "low"
+sources = ["Gen 22:1-19", "Heb 11:17-19", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }]
+notes = "No year is stated: it-1 “Isaac” gives none (it mentions Isaac as 25 from Jewish tradition via Josephus, which is not used). The window runs from Isaac’s weaning (1913 BCE, Gen 21:8, dated in it-1 “Isaac”) to Sarah’s death (1881 BCE, Gen 23:1), as the account stands between them in Genesis. Place: the “land of Moriah” (Gen 22:2); no place entry for it, so a region is used. Abraham went back to Beer-sheba (Gen 22:19)."
+
+[[events]]
 id = "death-of-sarah"
 title = { en = "Death of Sarah; Machpelah", it = "Morte di Sara" }
 when = "1881 BCE"
@@ -400,6 +411,17 @@ refs = ["Gen 37:2", "Gen 37:28", "Gen 37:36"]
 confidence = "high"
 sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 37:2"]
 notes = "Joseph was 17 (Gen 37:2); it-1 “Jacob” gives 1750 BCE for the sale."
+
+[[events]]
+id = "judah-and-tamar"
+title = { en = "Judah and Tamar", it = "Giuda e Tamar" }
+when = { between = ["1750 BCE", "1728 BCE"], confidence = "low", sources = ["Gen 38:1", "Gen 46:12"] }
+region = "canaan"
+people = ["judah-son-of-jacob", "tamar-wife-of-er", "perez"]
+refs = ["Gen 38:1-30"]
+confidence = "low"
+sources = ["Gen 38:1", "Gen 38:27-30", "Gen 46:12", { cite = "it-1 “Judah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002538" }]
+notes = "No year is stated; it-1 “Judah” (opened) gives none and only a six-month gap from the encounter to the birth of the twins. The window is a bound from the text: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE), and Gen 46:12 has Perez with two sons when Jacob’s house went to Egypt (1728 BCE). That leaves only 22 years for Perez to be born and have sons, a tension in the text as read here; it is recorded, not resolved."
 
 [[events]]
 id = "joseph-in-potiphars-house"
@@ -791,7 +813,7 @@ notes = "Seed entry (place added). it-1 “Chronology” states 1473 BCE for the
 [[events]]
 id = "fall-of-jericho"
 title = { en = "Fall of Jericho", it = "La caduta di Gerico" }
-when = { year = "1473 BCE", alternatives = [{ year = "c. 1400 BCE", chronology = "secular", sources = [{ cite = "it-2 “Jericho”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002426" }], notes = "it-2 “Jericho” reports this as the date the archaeologist Garstang gave to a destruction he linked to Joshua; it says other scholars read the evidence differently, so it is a disputed excavation view, not a settled secular date." }] }
+when = { year = "1473 BCE", alternatives = [{ year = "c. 1400 BCE", chronology = "secular", sources = [{ cite = "it-2 “Jericho”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002426" }], notes = "it-2 “Jericho” reports this as the date the archaeologist Garstang gave to a destruction he linked to Joshua; it says other scholars read the evidence differently, so it is a disputed excavation view, not a settled secular date. Why the publications hold 1473 BCE (it-2 “Jericho”, opened): the article rests it on the Bible’s own chronology and calls the archaeologists’ differing views no cause for concern, noting that excavators disagree among themselves (it quotes scholars who say the evidence at the site cannot fix the date). It gives no further reason for 1473 itself; the count from the Exodus (1513 BCE) is not on that page." }] }
 place = "jericho"
 people = ["joshua"]
 refs = ["Josh 5:13-6:27"]
@@ -1020,3 +1042,13 @@ refs = ["1 Sam 7:1-17"]
 confidence = "low"
 sources = ["1 Sam 7:2", "1 Sam 7:5-16", { cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 notes = "1 Sam 7:2: 20 years from the Ark’s coming to Kiriath-jearim; 1 Sam 7:5-14 the assembly at Mizpah and the victory over the Philistines; 1 Sam 7:15: Samuel judged all his life. It precedes the request for a king (1 Sam 8:4-5) and so Saul (1117 BCE). No year is stated."
+
+[[events]]
+id = "ark-among-philistines"
+title = { en = "The Ark among the Philistines", it = "L’Arca fra i filistei" }
+when = "before 1137 BCE"
+region = "canaan"
+refs = ["1 Sam 5:1-6:21"]
+confidence = "low"
+sources = ["1 Sam 5:1", "1 Sam 6:1", "1 Sam 7:2", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "1 Sam 6:1: seven months in Philistine territory, from Ashdod to the return to Beth-shemesh (1 Sam 5:1, 6:13) and then Kiriath-jearim. It follows the capture (event ark-captured-eli-dies) and so carries the same bound: before 1137 BCE (20 years from the Ark’s coming to Kiriath-jearim until Mizpah, 1 Sam 7:2, before Saul in 1117 BCE). No year is stated. Ashdod, Beth-shemesh and Kiriath-jearim have no place entries, so a region is used."

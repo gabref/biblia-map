@@ -406,3 +406,403 @@ label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò 
 confidence = "low"
 sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
 notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jerimoth-benjamite-warrior-joined"
+name = { en = "Jerimoth", it = "Ierimot" }
+sex = "male"
+refs = ["1 Chr 12:5"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:5"]
+notes = "Named after Eluzai (1 Chr 12:5). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "bealiah"
+name = { en = "Bealiah", it = "Bealia" }
+sex = "male"
+refs = ["1 Chr 12:5"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:5"]
+notes = "Named after Jerimoth (1 Chr 12:5). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "shemariah-benjamite-warrior-joined"
+name = { en = "Shemariah", it = "Semaria" }
+sex = "male"
+refs = ["1 Chr 12:5"]
+tags = ["benjamite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:5"]
+notes = "Named after Bealiah (1 Chr 12:5). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "shephatiah-hariphite-warrior-joined"
+name = { en = "Shephatiah", it = "Sefatia" }
+sex = "male"
+refs = ["1 Chr 12:5"]
+tags = ["benjamite", "hariphite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:5"]
+notes = "Shephatiah the Hariphite (1 Chr 12:5). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "elkanah-korahite-warrior-joined"
+name = { en = "Elkanah", it = "Elcana" }
+sex = "male"
+refs = ["1 Chr 12:6"]
+tags = ["korahite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:6"]
+notes = "One of the Korahites named in 1 Chr 12:6. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "isshiah-korahite-warrior-joined"
+name = { en = "Isshiah", it = "Issia" }
+sex = "male"
+refs = ["1 Chr 12:6"]
+tags = ["korahite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:6"]
+notes = "One of the Korahites named in 1 Chr 12:6. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "azarel-korahite-warrior-joined"
+name = { en = "Azarel", it = "Azarel" }
+sex = "male"
+refs = ["1 Chr 12:6"]
+tags = ["korahite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:6"]
+notes = "One of the Korahites named in 1 Chr 12:6. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "joezer"
+name = { en = "Joezer", it = "Ioezer" }
+sex = "male"
+refs = ["1 Chr 12:6"]
+tags = ["korahite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:6"]
+notes = "One of the Korahites named in 1 Chr 12:6. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "jashobeam"
+name = { en = "Jashobeam", it = "Iasobeam" }
+sex = "male"
+refs = ["1 Chr 12:6"]
+tags = ["korahite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:6"]
+notes = "One of the Korahites named in 1 Chr 12:6. The verse does not say whether he is the Jashobeam son of a Hachmonite who headed the three (1 Chr 11:11); no link is made. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "joelah"
+name = { en = "Joelah", it = "Ioela" }
+sex = "male"
+relations = [{ person = "zebadiah-son-of-jeroham", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:7"]
+notes = "Son of Jeroham of Gedor, with his brother Zebadiah (1 Chr 12:7). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "zebadiah-son-of-jeroham"
+name = { en = "Zebadiah", it = "Zebadia" }
+sex = "male"
+relations = [{ person = "joelah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["1 Chr 12:7"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:7"]
+notes = "Son of Jeroham of Gedor, with his brother Joelah (1 Chr 12:7). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Warrior who came to David at Ziklag", it = "Guerriero che andò da Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1-7", "1 Sam 27:6-7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul still kept him from moving freely. David lived in the Philistine countryside for a year and four months (1 Sam 27:7) and was still at Ziklag when Saul died (1 Sam 30:1-31:6; 2 Sam 1:1). Saul’s reign ends in 1078 BCE in the data (entry saul), so the stay lies between 1080 and 1078 BCE counting inclusively. No verse says in which month the man came."
+
+[[people]]
+id = "ezer-gadite-warrior-joined"
+name = { en = "Ezer", it = "Ezer" }
+sex = "male"
+refs = ["1 Chr 12:9"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:9"]
+notes = "The head of the Gadite warriors (1 Chr 12:9). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "obadiah-gadite-warrior-joined"
+name = { en = "Obadiah", it = "Abdia" }
+sex = "male"
+refs = ["1 Chr 12:9"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:9"]
+notes = "Second in rank among the Gadites (1 Chr 12:9). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "eliab-gadite-warrior-joined"
+name = { en = "Eliab", it = "Eliab" }
+sex = "male"
+refs = ["1 Chr 12:9"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:9"]
+notes = "Third in rank among the Gadites (1 Chr 12:9). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "mishmannah"
+name = { en = "Mishmannah", it = "Mismanna" }
+sex = "male"
+refs = ["1 Chr 12:10"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:10"]
+notes = "Fourth in rank among the Gadites (1 Chr 12:10). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "jeremiah-gadite-warrior-joined"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+refs = ["1 Chr 12:10"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:10"]
+notes = "Fifth in rank among the Gadites (1 Chr 12:10); the tenth is another Jeremiah (12:13). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "attai-gadite-warrior-joined"
+name = { en = "Attai", it = "Attai" }
+sex = "male"
+refs = ["1 Chr 12:11"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:11"]
+notes = "Sixth in rank among the Gadites (1 Chr 12:11). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "eliel-gadite-warrior-joined"
+name = { en = "Eliel", it = "Eliel" }
+sex = "male"
+refs = ["1 Chr 12:11"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:11"]
+notes = "Seventh in rank among the Gadites (1 Chr 12:11). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "johanan-gadite-warrior-joined"
+name = { en = "Johanan", it = "Ioanan" }
+sex = "male"
+refs = ["1 Chr 12:12"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:12"]
+notes = "Eighth in rank among the Gadites (1 Chr 12:12). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "elzabad-gadite-warrior-joined"
+name = { en = "Elzabad", it = "Elzabad" }
+sex = "male"
+refs = ["1 Chr 12:12"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:12"]
+notes = "Ninth in rank among the Gadites (1 Chr 12:12). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."

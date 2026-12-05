@@ -185,3 +185,183 @@ confidence = "low"
 sources = ["1 Chr 27:18"]
 notes = "Window: Leader of Issachar (1 Chr 27:18); not the later king Omri of Israel (entry omri-king-of-israel). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
 
+[[people]]
+id = "ishmaiah-son-of-obadiah"
+name = { en = "Ishmaiah (son of Obadiah)", it = "Ismaia (figlio di Abdia)" }
+sex = "male"
+refs = ["1 Chr 27:19"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:19"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Zebulun under David", it = "Capo di Zabulon sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:19"]
+notes = "Window: Leader of Zebulun (1 Chr 27:19). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jerimoth-son-of-azriel"
+name = { en = "Jerimoth (son of Azriel)", it = "Ierimot (figlio di Azriel)" }
+sex = "male"
+refs = ["1 Chr 27:19"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:19"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Naphtali under David", it = "Capo di Neftali sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:19"]
+notes = "Window: Leader of Naphtali (1 Chr 27:19). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "hoshea-son-of-azaziah"
+name = { en = "Hoshea (son of Azaziah)", it = "Osea (figlio di Azazia)" }
+sex = "male"
+refs = ["1 Chr 27:20"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:20"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the Ephraimites under David", it = "Capo degli efraimiti sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:20"]
+notes = "Window: Leader of the Ephraimites (1 Chr 27:20); not the later king Hoshea of Israel. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "joel-son-of-pedaiah"
+name = { en = "Joel (son of Pedaiah)", it = "Gioele (figlio di Pedaia)" }
+sex = "male"
+refs = ["1 Chr 27:20"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:20"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the half tribe of Manasseh under David", it = "Capo della mezza tribù di Manasse sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:20"]
+notes = "Window: Leader of the half tribe of Manasseh (1 Chr 27:20). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "iddo-son-of-zechariah"
+name = { en = "Iddo (son of Zechariah)", it = "Iddo (figlio di Zaccaria)" }
+sex = "male"
+refs = ["1 Chr 27:21"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:21"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the half tribe of Manasseh in Gilead under David", it = "Capo della mezza tribù di Manasse in Galaad sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:21"]
+notes = "Window: Leader of the half tribe of Manasseh in Gilead (1 Chr 27:21). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jaasiel-son-of-abner"
+name = { en = "Jaasiel (son of Abner)", it = "Iaasiel (figlio di Abner)" }
+sex = "male"
+refs = ["1 Chr 27:21"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:21"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Benjamin under David", it = "Capo di Beniamino sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:21"]
+notes = "Window: Leader of Benjamin (1 Chr 27:21); the verse does not say this Abner is Saul’s commander. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "azarel-son-of-jeroham"
+name = { en = "Azarel (son of Jeroham)", it = "Azarel (figlio di Ieroam)" }
+sex = "male"
+refs = ["1 Chr 27:22"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:22"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Dan under David", it = "Capo di Dan sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:22"]
+notes = "Window: Leader of Dan (1 Chr 27:22). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "azmaveth-son-of-adiel"
+name = { en = "Azmaveth (son of Adiel)", it = "Azmavet (figlio di Adiel)" }
+sex = "male"
+refs = ["1 Chr 27:25"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:25"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the king’s treasuries", it = "Responsabile dei tesori del re" }
+confidence = "low"
+sources = ["1 Chr 27:25"]
+notes = "Window: Over the treasuries of the king (1 Chr 27:25). The verses do not say he is Azmaveth the Baharumite of David’s thirty (entry azmaveth-bar-humite-davids-thirty). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jonathan-son-of-uzziah"
+name = { en = "Jonathan (son of Uzziah)", it = "Gionatan (figlio di Uzzia)" }
+sex = "male"
+refs = ["1 Chr 27:25"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:25", { cite = "it-2 “Jonathan” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the storehouses in the fields, cities, villages and towers", it = "Responsabile dei depositi nei campi, nelle città, nei villaggi e nelle torri" }
+confidence = "low"
+sources = ["1 Chr 27:25", { cite = "it-2 “Jonathan” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+notes = "Window: Over the storehouses in the fields, the cities, the villages and the towers (1 Chr 27:25). it-2 “Jonathan” (No. 6) does not link him to the other Jonathans. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "ezri"
+name = { en = "Ezri (son of Chelub)", it = "Ezri (figlio di Chelub)" }
+sex = "male"
+refs = ["1 Chr 27:26"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:26"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the field workers who cultivated the soil", it = "Responsabile dei lavoratori dei campi" }
+confidence = "low"
+sources = ["1 Chr 27:26"]
+notes = "Window: Over the field workers (1 Chr 27:26); his father Chelub is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+

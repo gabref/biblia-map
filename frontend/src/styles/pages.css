@@ -142,7 +142,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-md);
-      box-shadow: inset 3px 0 0 var(--rubric);
+      box-shadow: inset 3px 0 0 var(--select);
       font-family: var(--font-serif);
       font-size: var(--text-lg);
       line-height: var(--leading-scripture);
@@ -306,12 +306,12 @@
    }
 
    .center-label {
-      fill: var(--on-rubric);
+      fill: var(--on-select);
       font-weight: 700;
    }
 
    .center-label.small {
-      fill: var(--on-rubric);
+      fill: var(--on-select);
       font-size: 0.66rem;
       font-weight: 600;
       opacity: 0.88;

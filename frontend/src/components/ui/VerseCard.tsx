@@ -9,7 +9,7 @@ export interface VerseCardProps {
    text?: string | null;
    /**
     * default  — a verse in a list.
-    * selected — the verse being studied (rubric rule, gilt wash).
+    * selected — the verse being studied (select rule, gilt wash).
     * outgoing / incoming — a neighbour, tinted by direction.
     */
    tone?: 'default' | 'selected' | 'outgoing' | 'incoming';

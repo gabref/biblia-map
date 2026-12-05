@@ -64,15 +64,16 @@ boards:
 - **India paper and ink, not parchment.** Bible paper is thin, cool and nearly white; the ink is
   blue-black. Light theme is a cool paper (`#f3f4f1`) with blue-black ink. Dark theme is the same
   desk at night — deep ink-slate, not brown, not green. No cream, no texture, no terracotta.
-- **Three pigments, each with one job.** Scribes had lapis, gold leaf and vermilion.
-  **Lapis** = anything you can act on. **Gilt** = highlight, "this is marked". **Rubric**
-  (vermilion) = *you are here*: the selected verse, the active page, verse numerals. Rubric is
-  used sparingly enough that it always means location.
+- **Three pigments, each with one job.** Scribes had lapis and gold leaf; the third pigment is plain ink.
+  **Lapis** = anything you can act on. **Gilt** = highlight, "this is marked". **Select**
+  (full ink) = *you are here*: the selected verse, the active page, verse numerals. Red is kept
+  for danger and destructive actions only; select is used sparingly enough that it always means
+  location.
 - **Scripture is set as scripture.** Verse text is always the serif (Literata), at reading size,
   on a bounded measure, hung from a thin vertical rule — the "margin rule" — that carries the
   verse's state colour. Everything else is quiet sans.
 - **The thumb index.** Printed Bibles have notches cut into the fore-edge to find a book. The
-  active nav item gets a small rubric notch at the edge of the sidebar (top edge of the tab bar on
+  active nav item gets a small select notch at the edge of the sidebar (top edge of the tab bar on
   phones). It is the one signature flourish; nothing else decorates.
 - **Dense where it's data, generous where it's reading.** Lists, legends and filters are compact
   (14px, 4px grid). Anywhere a verse is read gets air.
@@ -115,8 +116,8 @@ Brand mark, icon set and share cards: see `docs/design/brand/README.md`.
 | `--accent-hover`, `--accent-soft`, `--on-accent` | | | Hover, tinted fills, text on accent |
 | `--gilt` | `#a06e0a` | `#e2b44c` | Highlight marks, fills |
 | `--gilt-ink`, `--gilt-soft` | `#7a5608`, `#f6ecce` | `#ebc56d`, gilt 16% | Text on gilt wash; the highlighter wash |
-| `--rubric` | `#c2321f` | `#f0705a` | Selected verse, active location |
-| `--rubric-soft`, `--on-rubric` | | | Tinted fill; text on rubric |
+| `--select` | `#0b0e14` | `#ffffff` | Selected verse, active location (full ink) |
+| `--select-soft`, `--on-select` | | | Tinted fill; text on select |
 | `--success`, `--danger` (+ `-soft`) | | | Status only |
 
 Contrast was computed for every text pair; all body pairs are ≥ 4.5:1 and all viz marks ≥ 3:1
@@ -129,7 +130,7 @@ against the canvas in both themes.
 | `--outgoing` (= gilt) | Reference *from* the studied verse to another |
 | `--incoming` (blue) | Reference *to* the studied verse |
 | `--both` (verdigris) | Linked both ways |
-| `--selected` (= rubric) | The studied verse / the selected mark |
+| `--selected` (= select) | The studied verse / the selected mark |
 | `--viz-bar`, `--viz-bar-track` | Single-series magnitude bars (always one hue, never a gradient) |
 | `--viz-canvas`, `--viz-grid`, `--viz-label`, `--viz-node-ring` | Graph surface, dot grid, labels, node outline |
 | `--canon-law`, `-history`, `-poetry`, `-prophets` | Hebrew-Aramaic Scriptures — warm family |
@@ -160,7 +161,7 @@ Sequential needs (heat, density) use `color-mix(in oklch, var(--accent) N%, var(
 ### 3.3 Tailwind
 
 Tailwind 4 is loaded. Colour tokens are mapped in `styles/index.css` (`@theme inline`), so
-`bg-surface text-ink-2 border-line text-rubric bg-gilt-soft` work and follow the theme.
+`bg-surface text-ink-2 border-line text-select bg-gilt-soft` work and follow the theme.
 `font-serif`, `rounded-lg`, `text-sm` etc. already resolve to our tokens (same variable names).
 Component CSS lives in `@layer components`, so a utility on the same element wins.
 
@@ -207,11 +208,11 @@ Primitives: `frontend/src/components/ui/` (import from `../components/ui`), styl
 | --- | --- | --- |
 | **Button** | `variant: primary \| secondary \| ghost \| danger`, `size: sm \| md \| lg`, `leading`, `trailing`, `loading`, `block` + button attrs | One primary per view. Press scales to 0.97. |
 | **IconButton** | `label` (required), `variant`, `size` | `label` becomes `aria-label` and the native title. Wrap in `Tooltip` for a styled hint. |
-| **Chip** | `tone: neutral \| accent \| gilt \| rubric \| outgoing \| incoming \| both`, `size`, `selected`, `leading`, `count`, `onClick`, `onRemove` | Static `<span>` unless `onClick` (then a toggle button with `aria-pressed`). |
+| **Chip** | `tone: neutral \| accent \| gilt \| select \| outgoing \| incoming \| both`, `size`, `selected`, `leading`, `count`, `onClick`, `onRemove` | Static `<span>` unless `onClick` (then a toggle button with `aria-pressed`). |
 | **ReferenceChip** | `reference`, `direction?: outgoing \| incoming \| both`, + Chip props | The unit of navigation. Direction = colour + arrow + hidden text. |
 | **Card / Panel** | `as`, `variant: surface \| raised \| sunken \| outline`, `padding: none \| sm \| md \| lg`, `interactive` | `sunken` is the chart well. |
 | **CardHeader** | `title`, `description`, `icon`, `action`, `level` | Action slot holds one control group. |
-| **Tabs** | `label`, `items[{value,label,icon,count,disabled}]`, `value`, `onChange`, `variant: underline \| pill`, `size`, `block`, `idBase` | Roving tabindex, arrows/Home/End, sliding indicator (rubric underline or raised pill). |
+| **Tabs** | `label`, `items[{value,label,icon,count,disabled}]`, `value`, `onChange`, `variant: underline \| pill`, `size`, `block`, `idBase` | Roving tabindex, arrows/Home/End, sliding indicator (select underline or raised pill). |
 | **TabPanel** | `idBase`, `value`, `activeValue` | Fades in. |
 | **SegmentedControl** (`components/`) | `label`, `options`, `value`, `onChange` | Existing API kept; now `aria-pressed` + sliding thumb. Use for filters; use `Tabs` for views. |
 | **Tooltip** | `content`, `side`, `delay`, `variant: label \| card` | Hover (350ms) / keyboard focus (instant); Esc, scroll, press dismiss; auto-flip. `card` = hover preview. Never the only route to information (no touch). |
@@ -294,7 +295,7 @@ Sprint 2 rule: any new JS-driven animation must take its duration from `motionDu
 ### Choreography
 
 - **Route change** — outgoing page is removed; incoming `.route-view` fades up 8px over 360ms.
-  Scroll resets instantly. The nav highlight slides to the new item (220ms) and the rubric notch
+  Scroll resets instantly. The nav highlight slides to the new item (220ms) and the select notch
   slides in.
 - **Page load** — skeleton shaped like the page → content fades in; stat tiles stagger 40ms; bars
   grow from zero (560ms) once in view (`useInView`).
@@ -323,7 +324,7 @@ Anywhere a citation appears (`ReferenceChip`, list row, graph node, chord toolti
 
 The studied verse is one persistent object. When it changes:
 
-1. The clicked neighbour's node/row is marked selected immediately (rubric ring, < 100ms).
+1. The clicked neighbour's node/row is marked selected immediately (select ring, < 100ms).
 2. `withViewTransition()` wraps the state update. Give the studied verse's `VerseCard`
    `transitionName="studied-verse"` and each neighbour `transitionName={`verse-${id}`}` so the
    clicked card morphs into the header position.
@@ -345,7 +346,7 @@ does a CSS-only version of this for ribbons; Sprint 2 extends it to arcs and to 
 
 Selecting a book (arc click, legend click, or keyboard):
 
-- Its arc lifts outward 6px and gains a rubric outer stroke; its label goes ink + 600.
+- Its arc lifts outward 6px and gains a select outer stroke; its label goes ink + 600.
 - Its ribbons rise to 0.9 opacity, re-coloured by direction (outgoing gilt / incoming blue);
   all other ribbons drop to 0.06. Partner arcs stay at full opacity, the rest dim to 0.3.
 - Ribbons transition opacity over 220ms; when the matrix itself changes (filters), tween arc
@@ -474,7 +475,7 @@ Goal: trust and orientation. Readable prose, not three metadata cards.
 
 ### 8.6 Shell (done in Sprint 1; remaining work)
 
-Done: sidebar with sliding highlight and rubric notch, top bar + bottom tab bar under 1100px,
+Done: sidebar with sliding highlight and select notch, top bar + bottom tab bar under 1100px,
 theme toggle, skip link, `aria-current`, per-route titles, route entrance animation.
 Remaining: verse search in the shell, friendlier dataset names in the switcher (it shows the
 publication symbol today), nav relabelling, `?` shortcuts sheet.
@@ -509,7 +510,7 @@ publication symbol today), nav relabelling, `?` shortcuts sheet.
 2. Reach for a primitive before writing CSS. If a primitive is missing a variant, add the variant
    to the primitive (and to `/styleguide`), not a one-off.
 3. Verse text is always a `VerseCard` or `.t-scripture`.
-4. Rubric means *location/selection* only. Gilt means *highlight/outgoing* only. Lapis means
+4. Select means *location/selection* only. Gilt means *highlight/outgoing* only. Lapis means
    *interactive* only.
 5. Every async view has four designed states: loading (skeleton), empty, error (with retry),
    ready.

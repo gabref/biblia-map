@@ -134,8 +134,8 @@
 }
 
 .vs-picker__cell[aria-current="true"] {
-   color: var(--rubric);
-   background: var(--rubric-soft);
+   color: var(--select);
+   background: var(--select-soft);
    font-weight: 650;
 }
 
@@ -200,8 +200,8 @@
 }
 
 .vs-trail__link.is-current {
-   color: var(--rubric);
-   background: var(--rubric-soft);
+   color: var(--select);
+   background: var(--select-soft);
    font-weight: 650;
 }
 
@@ -264,8 +264,8 @@
 }
 
 .vs-studied__card .ui-verse__ref {
-   /* On the tinted "selected" surface the plain rubric falls just under 4.5:1 in dark; lean it toward the ink. */
-   color: color-mix(in oklab, var(--rubric) 80%, var(--ink));
+   /* On the tinted "selected" surface the plain select colour falls just under 4.5:1 in dark; lean it toward the ink. */
+   color: color-mix(in oklab, var(--select) 80%, var(--ink));
    font-size: var(--text-md);
 }
 
@@ -296,7 +296,7 @@
 
 .vs-context__num {
    margin-right: 1px;
-   color: var(--rubric);
+   color: var(--select);
    font-family: var(--font-sans);
    font-size: 0.72em;
    font-weight: 650;
@@ -990,7 +990,7 @@
 
 .vs-detail__num {
    margin-right: 2px;
-   color: var(--rubric);
+   color: var(--select);
    font-family: var(--font-sans);
    font-size: 0.68em;
    font-weight: 650;

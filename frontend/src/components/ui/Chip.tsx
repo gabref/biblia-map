@@ -3,7 +3,7 @@ import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, X } from 'lucide-react';
 import { useT, type MessageKey } from '../../i18n';
 import { cx } from '../../lib/cx';
 
-export type ChipTone = 'neutral' | 'accent' | 'gilt' | 'rubric' | 'outgoing' | 'incoming' | 'both';
+export type ChipTone = 'neutral' | 'accent' | 'gilt' | 'select' | 'outgoing' | 'incoming' | 'both';
 
 export interface ChipProps {
    tone?: ChipTone;

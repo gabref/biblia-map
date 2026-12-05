@@ -319,12 +319,12 @@ jahzeel,Jahzeel,Iazeel,,man,Gen 46:24,Num 26:48; 1 Chr 7:13,"son of Naphtali, al
 jezer,Jezer,Iezer,,man,Gen 46:24,Num 26:49; 1 Chr 7:13,son of Naphtali,,
 shillem,Shillem,Sillem,,man,Gen 46:24,Num 26:49; 1 Chr 7:13,"son of Naphtali, also called Shallum",,
 machir-son-of-manasseh,Machir,Machir,,man,Gen 50:23,Num 26:29; Josh 13:31; 1 Chr 2:21,"son of Manasseh, father of Gilead",,machir-son-of-manasseh
-puah-hebrew-midwife-egypt,Puah,Pua,,woman,Ex 1:15,,Hebrew midwife in Egypt,,
-shiphrah,Shiphrah,Sifra,,woman,Ex 1:15,,Hebrew midwife in Egypt,,
+puah-hebrew-midwife-egypt,Puah,Pua,,woman,Ex 1:15,,Hebrew midwife in Egypt,,puah-hebrew-midwife-egypt
+shiphrah,Shiphrah,Sifra,,woman,Ex 1:15,,Hebrew midwife in Egypt,,shiphrah
 moses,Moses,Mosè,,man,Ex 2:10,Josh 1:1; 1 Chr 6:3; Ps 77:20,prophet who led Israel out of Egypt,,moses
 jethro,Jethro,Ietro,,man,Ex 2:18,Ex 3:1; Ex 4:18; Ex 18:1,"priest of Midian, Moses' father-in-law, also called Reuel",yes,jethro
 zipporah,Zipporah,Zippora,,woman,Ex 2:21,Ex 4:25; Ex 18:2,"wife of Moses, daughter of Jethro",,zipporah
-gershom-son-of-moses,Gershom,Ghersom,,man,Ex 2:22,Ex 18:3; Judg 18:30; 1 Chr 23:15,son of Moses,yes,
+gershom-son-of-moses,Gershom,Ghersom,,man,Ex 2:22,Ex 18:3; Judg 18:30; 1 Chr 23:15,son of Moses,yes,gershom-son-of-moses
 aaron,Aaron,Aronne,,man,Ex 4:14,Josh 21:4; 1 Chr 6:3; Ps 77:20,"brother of Moses, first high priest",,aaron
 libni-son-of-gershon,Libni,Libni,,man,Ex 6:17,Num 3:18; 1 Chr 6:17; 1 Chr 6:20,son of Gershon,,
 shimei-son-of-gershon,Shimei,Simei,,man,Ex 6:17,Num 3:18; 1 Chr 6:17; 1 Chr 23:7,"son of Gershon, son of Gershom, Levite",,
@@ -354,15 +354,15 @@ phinehas-son-of-eleazar,Phinehas,Fineas,,man,Ex 6:25,Josh 22:13; 1 Chr 6:4; Ps 1
 putiel,Putiel,Putiel,,man,Ex 6:25,,father-in-law of Eleazar,,
 miriam-sister-of-moses,Miriam,Miriam,,woman,Ex 15:20,Num 12:1; 1 Chr 6:3; Mic 6:4,"sister of Moses, prophetess",,miriam-sister-of-moses
 joshua,Joshua,Giosuè,,man,Ex 17:9,Josh 1:1; 1 Chr 7:27; Acts 7:45,"son of Nun, attendant of Moses, also called Hoshea",yes,joshua
-hur-friend-of-moses,Hur,Hur,,man,Ex 17:10,Ex 24:14; Ex 31:2; 1 Chr 2:19,helped hold up Moses' hands,yes,
-eliezer-son-of-moses,Eliezer,Eliezer,,man,Ex 18:4,1 Chr 23:15; 1 Chr 23:17,son of Moses,,
-bezalel-son-of-uri,Bezalel,Bezalel,,man,Ex 31:2,Ex 35:30; Ex 36:1; 1 Chr 2:20,"craftsman of the tabernacle, of Judah",,
-uri-son-of-hur,Uri,Uri,,man,Ex 31:2,Ex 35:30; Ex 38:22; 1 Chr 2:20,"son of Hur, father of Bezalel",,
-ahisamach,Ahisamach,Aisamac,,man,Ex 31:6,Ex 35:34; Ex 38:23,father of Oholiab,,
-oholiab,Oholiab,Ooliab,,man,Ex 31:6,Ex 35:34; Ex 36:1,"craftsman of the tabernacle, of Dan",,
-nun,Nun,Nun,,man,Ex 33:11,Num 11:28; Josh 1:1; 1 Chr 7:27,father of Joshua,,
-dibri,Dibri,Dibri,,man,Lev 24:11,,father of Shelomith,,
-shelomith-daughter-of-dibri,Shelomith,Selomit,,woman,Lev 24:11,,"mother of the blasphemer, daughter of Dibri",,
+hur-friend-of-moses,Hur,Hur,,man,Ex 17:10,Ex 24:14; Ex 31:2; 1 Chr 2:19,helped hold up Moses' hands,yes,hur-friend-of-moses
+eliezer-son-of-moses,Eliezer,Eliezer,,man,Ex 18:4,1 Chr 23:15; 1 Chr 23:17,son of Moses,,eliezer-son-of-moses
+bezalel-son-of-uri,Bezalel,Bezalel,,man,Ex 31:2,Ex 35:30; Ex 36:1; 1 Chr 2:20,"craftsman of the tabernacle, of Judah",,bezalel-son-of-uri
+uri-son-of-hur,Uri,Uri,,man,Ex 31:2,Ex 35:30; Ex 38:22; 1 Chr 2:20,"son of Hur, father of Bezalel",,uri-son-of-hur
+ahisamach,Ahisamach,Aisamac,,man,Ex 31:6,Ex 35:34; Ex 38:23,father of Oholiab,,ahisamach
+oholiab,Oholiab,Ooliab,,man,Ex 31:6,Ex 35:34; Ex 36:1,"craftsman of the tabernacle, of Dan",,oholiab
+nun,Nun,Nun,,man,Ex 33:11,Num 11:28; Josh 1:1; 1 Chr 7:27,father of Joshua,,nun
+dibri,Dibri,Dibri,,man,Lev 24:11,,father of Shelomith,,dibri
+shelomith-daughter-of-dibri,Shelomith,Selomit,,woman,Lev 24:11,,"mother of the blasphemer, daughter of Dibri",,shelomith-daughter-of-dibri
 elizur,Elizur,Elizur,,man,Num 1:5,Num 2:10; Num 7:30,"son of Shedeur, chief of Reuben",,
 shedeur,Shedeur,Sedeur,,man,Num 1:5,Num 2:10; Num 7:30,father of Elizur,,
 shelumiel,Shelumiel,Selumiel,,man,Num 1:6,Num 2:12; Num 7:36,"son of Zurishaddai, chief of Simeon",,
@@ -390,49 +390,49 @@ lael,Lael,Lael,,man,Num 3:24,,father of Eliasaph the Gershonite,,
 abihail-father-of-zuriel,Abihail,Abiail,,man,Num 3:35,,father of Zuriel,,
 zuriel,Zuriel,Zuriel,,man,Num 3:35,,"son of Abihail, Merarite leader",,
 hobab,Hobab,Obab,,man,Num 10:29,Judg 4:11,"son of Reuel, brother-in-law of Moses",yes,
-eldad,Eldad,Eldad,,man,Num 11:26,Num 11:27,elder who prophesied in the camp,,
-medad,Medad,Medad,,man,Num 11:26,Num 11:27,elder who prophesied in the camp,,
-shammua-son-of-zaccur,Shammua,Sammua,,man,Num 13:4,,"son of Zaccur, spy from Reuben",,
-zaccur-father-of-shammua,Zaccur,Zaccur,,man,Num 13:4,,father of Shammua,,
-hori-father-of-shaphat,Hori,Ori,,man,Num 13:5,,"father of Shaphat, of Simeon",yes,
-shaphat-son-of-hori,Shaphat,Safat,,man,Num 13:5,,"son of Hori, spy from Simeon",,
+eldad,Eldad,Eldad,,man,Num 11:26,Num 11:27,elder who prophesied in the camp,,eldad
+medad,Medad,Medad,,man,Num 11:26,Num 11:27,elder who prophesied in the camp,,medad
+shammua-son-of-zaccur,Shammua,Sammua,,man,Num 13:4,,"son of Zaccur, spy from Reuben",,shammua-son-of-zaccur
+zaccur-father-of-shammua,Zaccur,Zaccur,,man,Num 13:4,,father of Shammua,,zaccur-father-of-shammua
+hori-father-of-shaphat,Hori,Ori,,man,Num 13:5,,"father of Shaphat, of Simeon",yes,hori-father-of-shaphat
+shaphat-son-of-hori,Shaphat,Safat,,man,Num 13:5,,"son of Hori, spy from Simeon",,shaphat-son-of-hori
 caleb-son-of-jephunneh,Caleb,Caleb,,man,Num 13:6,Num 14:6; Josh 14:6; 1 Chr 4:15,"son of Jephunneh, spy from Judah",,caleb-son-of-jephunneh
-jephunneh-father-of-caleb,Jephunneh,Iefunne,,man,Num 13:6,Num 14:6; Josh 14:6; 1 Chr 4:15,father of Caleb,,
-igal-son-of-joseph,Igal,Igal,,man,Num 13:7,,"son of Joseph, spy from Issachar",,
-palti-son-of-raphu,Palti,Palti,,man,Num 13:9,,"son of Raphu, spy from Benjamin",,
-raphu,Raphu,Rafu,,man,Num 13:9,,father of Palti,,
-gaddiel,Gaddiel,Gaddiel,,man,Num 13:10,,"son of Sodi, spy from Zebulun",,
-sodi,Sodi,Sodi,,man,Num 13:10,,father of Gaddiel,,
-gaddi,Gaddi,Gaddi,,man,Num 13:11,,"son of Susi, spy from Manasseh",,
-susi,Susi,Susi,,man,Num 13:11,,father of Gaddi,,
-ammiel-son-of-gemalli,Ammiel,Ammiel,,man,Num 13:12,,"son of Gemalli, spy from Dan",,
-gemalli,Gemalli,Ghemalli,,man,Num 13:12,,father of Ammiel,,
-michael-father-of-sethur,Michael,Michele,,man,Num 13:13,,father of Sethur,,
-sethur,Sethur,Setur,,man,Num 13:13,,"son of Michael, spy from Asher",,
-nahbi,Nahbi,Nabi,,man,Num 13:14,,"son of Vophsi, spy from Naphtali",,
-vophsi,Vophsi,Vofsi,,man,Num 13:14,,father of Nahbi,,
-geuel,Geuel,Gheuel,,man,Num 13:15,,"son of Machi, spy from Gad",,
-machi,Machi,Machi,,man,Num 13:15,,father of Geuel,,
-ahiman-son-of-anak,Ahiman,Ahiman,,man,Num 13:22,Josh 15:14; Judg 1:10,Anakite in Hebron,,
-sheshai,Sheshai,Sesai,,man,Num 13:22,Josh 15:14; Judg 1:10,Anakite in Hebron,,
-talmai-son-of-anak,Talmai,Talmai,,man,Num 13:22,Josh 15:14; Judg 1:10,"son of Anak, Anakite in Hebron",,
-anak,Anak,Anac,,man,Num 13:33,Deut 9:2; Josh 15:13; Josh 15:14,ancestor of the Anakim,,
-abiram-son-of-eliab,Abiram,Abiram,,man,Num 16:1,Num 26:9; Deut 11:6; Ps 106:17,"son of Eliab, rebelled with Korah",,
-dathan,Dathan,Datan,,man,Num 16:1,Num 26:9; Deut 11:6; Ps 106:17,"son of Eliab, rebelled with Korah",,
-eliab-son-of-pallu,Eliab,Eliab,,man,Num 16:1,Num 26:8; Deut 11:6,"son of Pallu, father of Dathan and Abiram",yes,
-on,On,On,,man,Num 16:1,,"son of Peleth, rebelled with Korah",,
-peleth-father-of-on,Peleth,Pelet,,man,Num 16:1,,"father of On, of Reuben",,
+jephunneh-father-of-caleb,Jephunneh,Iefunne,,man,Num 13:6,Num 14:6; Josh 14:6; 1 Chr 4:15,father of Caleb,,jephunneh-father-of-caleb
+igal-son-of-joseph,Igal,Igal,,man,Num 13:7,,"son of Joseph, spy from Issachar",,igal-son-of-joseph
+palti-son-of-raphu,Palti,Palti,,man,Num 13:9,,"son of Raphu, spy from Benjamin",,palti-son-of-raphu
+raphu,Raphu,Rafu,,man,Num 13:9,,father of Palti,,raphu
+gaddiel,Gaddiel,Gaddiel,,man,Num 13:10,,"son of Sodi, spy from Zebulun",,gaddiel
+sodi,Sodi,Sodi,,man,Num 13:10,,father of Gaddiel,,sodi
+gaddi,Gaddi,Gaddi,,man,Num 13:11,,"son of Susi, spy from Manasseh",,gaddi
+susi,Susi,Susi,,man,Num 13:11,,father of Gaddi,,susi
+ammiel-son-of-gemalli,Ammiel,Ammiel,,man,Num 13:12,,"son of Gemalli, spy from Dan",,ammiel-son-of-gemalli
+gemalli,Gemalli,Ghemalli,,man,Num 13:12,,father of Ammiel,,gemalli
+michael-father-of-sethur,Michael,Michele,,man,Num 13:13,,father of Sethur,,michael-father-of-sethur
+sethur,Sethur,Setur,,man,Num 13:13,,"son of Michael, spy from Asher",,sethur
+nahbi,Nahbi,Nabi,,man,Num 13:14,,"son of Vophsi, spy from Naphtali",,nahbi
+vophsi,Vophsi,Vofsi,,man,Num 13:14,,father of Nahbi,,vophsi
+geuel,Geuel,Gheuel,,man,Num 13:15,,"son of Machi, spy from Gad",,geuel
+machi,Machi,Machi,,man,Num 13:15,,father of Geuel,,machi
+ahiman-son-of-anak,Ahiman,Ahiman,,man,Num 13:22,Josh 15:14; Judg 1:10,Anakite in Hebron,,ahiman-son-of-anak
+sheshai,Sheshai,Sesai,,man,Num 13:22,Josh 15:14; Judg 1:10,Anakite in Hebron,,sheshai
+talmai-son-of-anak,Talmai,Talmai,,man,Num 13:22,Josh 15:14; Judg 1:10,"son of Anak, Anakite in Hebron",,talmai-son-of-anak
+anak,Anak,Anac,,man,Num 13:33,Deut 9:2; Josh 15:13; Josh 15:14,ancestor of the Anakim,,anak
+abiram-son-of-eliab,Abiram,Abiram,,man,Num 16:1,Num 26:9; Deut 11:6; Ps 106:17,"son of Eliab, rebelled with Korah",,abiram-son-of-eliab
+dathan,Dathan,Datan,,man,Num 16:1,Num 26:9; Deut 11:6; Ps 106:17,"son of Eliab, rebelled with Korah",,dathan
+eliab-son-of-pallu,Eliab,Eliab,,man,Num 16:1,Num 26:8; Deut 11:6,"son of Pallu, father of Dathan and Abiram",yes,eliab-son-of-pallu
+on,On,On,,man,Num 16:1,,"son of Peleth, rebelled with Korah",,on
+peleth-father-of-on,Peleth,Pelet,,man,Num 16:1,,"father of On, of Reuben",,peleth-father-of-on
 sihon,Sihon,Sihon,,man,Num 21:21,Josh 2:10; Neh 9:22; Ps 135:11,Amorite king of Heshbon,,sihon
 og,Og,Og,,man,Num 21:33,Josh 2:10; Neh 9:22; Ps 135:11,king of Bashan,,og
 balak,Balak,Balac,,man,Num 22:2,Josh 24:9; Mic 6:5; Rev 2:14,"son of Zippor, king of Moab",,balak
-zippor,Zippor,Zippor,,man,Num 22:2,Num 22:4; Num 23:18; Josh 24:9,father of Balak,,
+zippor,Zippor,Zippor,,man,Num 22:2,Num 22:4; Num 23:18; Josh 24:9,father of Balak,,zippor
 balaam,Balaam,Balaam,,man,Num 22:5,Josh 13:22; Neh 13:2; Mic 6:5,"son of Beor, prophet hired by Balak",,balaam
-beor-father-of-balaam,Beor,Beor,,man,Num 22:5,Josh 13:22; Mic 6:5; 2 Pet 2:15,father of Balaam,,
+beor-father-of-balaam,Beor,Beor,,man,Num 22:5,Josh 13:22; Mic 6:5; 2 Pet 2:15,father of Balaam,,beor-father-of-balaam
 agag-amalekite-king-named,Agag,Agag,,man,Num 24:7,,Amalekite king named in Balaam's prophecy,yes,
-salu,Salu,Salu,,man,Num 25:14,,"father of Zimri, of Simeon",,
-zimri-son-of-salu,Zimri,Zimri,,man,Num 25:14,,"Israelite son of Salu, killed with Cozbi",,
-cozbi,Cozbi,Cozbi,,woman,Num 25:15,Num 25:18,Midianite woman killed by Phinehas,,
-zur-father-of-cozbi,Zur,Zur,,man,Num 25:15,Num 31:8; Josh 13:21,"Midianite chief, father of Cozbi",,
+salu,Salu,Salu,,man,Num 25:14,,"father of Zimri, of Simeon",,salu
+zimri-son-of-salu,Zimri,Zimri,,man,Num 25:14,,"Israelite son of Salu, killed with Cozbi",,zimri-son-of-salu
+cozbi,Cozbi,Cozbi,,woman,Num 25:15,Num 25:18,Midianite woman killed by Phinehas,,cozbi
+zur-father-of-cozbi,Zur,Zur,,man,Num 25:15,Num 31:8; Josh 13:21,"Midianite chief, father of Cozbi",,zur-father-of-cozbi
 nemuel,Nemuel,Nemuel,,man,Num 26:9,,"son of Eliab, of Reuben",yes,
 gilead-son-of-machir,Gilead,Galaad,,man,Num 26:29,Num 27:1; Deut 3:15; 1 Chr 2:21,"son of Machir, of Manasseh",,
 abi-ezer-son-of-gilead,Abi-ezer,Abiezer,,man,Num 26:30,Josh 17:2; 1 Chr 7:18,"Manassite clan ancestor, Gideon's family, also called Iezer",yes,
@@ -451,8 +451,8 @@ becher-son-of-ephraim,Becher,Becher,,man,Num 26:35,,son of Ephraim,,
 shuthelah-son-of-ephraim,Shuthelah,Sutela,,man,Num 26:35,Num 26:36; 1 Chr 7:20,son of Ephraim,,
 tahan-son-of-ephraim,Tahan,Taan,,man,Num 26:35,,son of Ephraim,,
 eran,Eran,Eran,,man,Num 26:36,,son of Shuthelah,,
-evi,Evi,Evi,,man,Num 31:8,Josh 13:21,king of Midian,,
-hur-king-of-midian,Hur,Hur,,man,Num 31:8,Josh 13:21,"king of Midian, Midianite chieftain killed with Balaam",yes,
+evi,Evi,Evi,,man,Num 31:8,Josh 13:21,king of Midian,,evi
+hur-king-of-midian,Hur,Hur,,man,Num 31:8,Josh 13:21,"king of Midian, Midianite chieftain killed with Balaam",yes,hur-king-of-midian
 reba,Reba,Reba,,man,Num 31:8,Josh 13:21,king of Midian,,
 rekem-king-of-midian,Rekem,Rechem,,man,Num 31:8,Josh 13:21,king of Midian,,
 jair-son-of-manasseh,Jair,Iair,,man,Num 32:41,Deut 3:14; Josh 13:30; 1 Chr 2:22,"son of Manasseh, took villages in Gilead",yes,

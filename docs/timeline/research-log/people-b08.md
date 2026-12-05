@@ -81,3 +81,12 @@ Because the fathers are not entries, no `parents` link is written for their sons
 
 - Batch 07 people (Jediael son of Shimri, etc.) could get sibling links to Joha.
 - Fathers left out as genealogy could be added elsewhere if a link is wanted.
+
+## Review 2026-12-05
+
+Applied from the review of batches b07-b10:
+
+- Manasseh chiefs `adnah-`, `elihu-`, `jediael-manassite-chief-joined`: window `1080-1078 BCE` replaced by `1078 BCE`, the same as the three in b09 (one window for one scene). Basis: 1 Chr 12:19-20 puts the desertion on David's return to Ziklag from the Aphek muster (1 Sam 29:1-11; 30:1), days before Saul's death (1 Sam 31:6), 1078 BCE in entry `saul`. Sources extended.
+- The 12 Gadites and Amasai (1 Chr 12:8-18): window `1107-1078 BCE` (started at David's derived birth) replaced by `to 1080 BCE` (open start). 1 Sam 22:4-5, 23:14, 24:22 (stronghold and wilderness) come before 1 Sam 27:1-7 (a year and four months at Ziklag ending with Saul's death in 1078 BCE, so from 1080 BCE inclusive). Notes and sources updated.
+- `joha-son-of-shimri`: `relations` sibling `jediael-son-of-shimri` added (1 Chr 11:45 "Joha his brother").
+- Id renamed `eliel-another-davids-warriors` -> `eliel-another-warrior` (cosmetic: plural in the id).

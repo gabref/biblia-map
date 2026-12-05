@@ -215,12 +215,12 @@ notes = "Another of Solomon’s daughters, married to Ahimaaz, his deputy in Nap
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1037 BCE", "998 BCE"] }
+when = { to = "998 BCE" }
 role = "lived"
 label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
 confidence = "low"
 sources = ["1 Ki 4:15"]
-notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given for her birth or marriage."
+notes = "Window: no year is given for her birth or marriage. The list of the deputies (1 Ki 4:7-19) belongs to Solomon’s reign, which ends in 998 BCE (entry solomon); the marriage is after her birth, and Solomon was a youth when he became king (1 Ki 3:7), so the start is left open."
 
 [[people]]
 id = "taphath"
@@ -237,12 +237,12 @@ notes = "Solomon’s daughter, who became the wife of the deputy over the slopes
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1037 BCE", "998 BCE"] }
+when = { to = "998 BCE" }
 role = "lived"
 label = { en = "Married a deputy of Solomon", it = "Sposò un delegato di Salomone" }
 confidence = "low"
 sources = ["1 Ki 4:11"]
-notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon), the span of the list in which the marriage is mentioned. No year is given."
+notes = "Window: no year is given for her birth or marriage. The list of the deputies (1 Ki 4:7-19) belongs to Solomon’s reign, which ends in 998 BCE (entry solomon); the marriage is after her birth, and Solomon was a youth when he became king (1 Ki 3:7), so the start is left open."
 
 # ---------------------------------------------------------------- Solomon's building and his resisters
 
@@ -286,13 +286,12 @@ role = "lived"
 label = { en = "Returns from Egypt and resists Solomon", it = "Torna dall’Egitto e si oppone a Salomone" }
 confidence = "low"
 sources = ["1 Ki 11:14", "1 Ki 11:21-22", "1 Ki 11:25"]
-notes = "Window: he asked to leave Egypt after David’s death (1 Ki 11:21; David died 1037 BCE, entry david) and was a resister in Solomon’s reign (until 998 BCE, entry solomon). The verses give no year for his return; his earlier years in Egypt fall in David’s reign without a stated year."
+notes = "Window: he asked to leave Egypt after David’s death (1 Ki 11:21; David died 1037 BCE, entry david) and was a resister in Solomon’s reign (until 998 BCE, entry solomon). The verses give no year for his return; his earlier years in Egypt fall in David’s reign without a stated year. 1 Ki 11:4 and 11:9-14 put the raising up of the resister after Solomon’s turning from Jehovah in his old age, so the resistance is late in the reign; no year can be given."
 
 [[people]]
 id = "tahpenes"
 name = { en = "Tahpenes", it = "Tahpenes" }
 sex = "female"
-roles = ["queen"]
 region = "egypt"
 refs = ["1 Ki 11:19-20"]
 importance = "minor"
@@ -571,13 +570,14 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "shama"
 name = { en = "Shama (son of Hotham)", it = "Sama (figlio di Otam)" }
 sex = "male"
+relations = [{ person = "jeiel-son-of-hotham", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "judah"
 refs = ["1 Chr 11:44"]
 tags = ["warrior"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 11:44"]
-notes = "With Jeiel, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked; the two sons are not linked as siblings because no entry gives the father."
+notes = "With Jeiel, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked; the verse names Shama and Jeiel together as the sons of Hotham, so they are linked as siblings."
 
 [[people.periods]]
 region = "judah"

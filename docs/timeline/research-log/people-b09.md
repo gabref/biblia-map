@@ -4,7 +4,7 @@ File: `data/timeline/people/03-united-kingdom-b09.toml`. All entries `review` pe
 
 ## Counts
 
-- Added: 48
+- Added: 46 after the review (48 first written; `ornan` and `sippai` dropped as duplicates)
 - Left out as genealogy: 2 (kushaiah, jair-father-of-elhanan)
 - Already present: 0 (no name or id in the data matched)
 - Not added because duplicate of an added person: 1 (aziel = jaaziel)
@@ -93,3 +93,13 @@ Jaaziel 1200002266, Jeiel 1200002406, Hosah 1200002085, Chenaniah 1200000939, Or
 - Jeduthun is not in the data: the four sons of Jeduthun have no parent link; add `parents = ["jeduthun"]` once an entry exists (also Obed-edom, mentioned in notes only).
 - Hosah's sons (batch 10) could take `parents = ["hosah"]`; Asaph's sons here already point to `asaph`.
 - Beeliada's brothers (Elishama, Eliphelet) are not checked for existing entries.
+
+## Review 2026-12-05
+
+Applied from the review of batches b07-b10:
+
+- `ornan` dropped (duplicate of `araunah`, b06). Ornan the Jebusite (1 Chr 21:15, 18-28; 2 Chr 3:1) and Araunah the Jebusite (2 Sam 24:16-25) are the one threshing floor; it-2 "Ornan" (opened in this batch) says he is also called Araunah. Refs `1 Chr 21:18-28`, `2 Chr 3:1`, the it-2 source and a note moved to `araunah` (b06).
+- `sippai` dropped (duplicate of `saph`, b05). 1 Chr 20:4 has Sibbecai strike down Sippai, a descendant of the Rephaim; 2 Sam 21:18 the same act on Saph. Alias `Sippai`/`Sippài`, ref `1 Chr 20:4` and a note moved to `saph` (b05).
+- `jozabad-`, `michael-`, `zillethai-manassite-chief-joined`: window `1107-1078 BCE` (started at David's derived birth, unsupported) replaced by `1078 BCE`, as in b08 (1 Chr 12:19-20; 1 Sam 29:1-11; 30:1; 31:6; entry `saul`).
+- Sons of Asaph and Jeduthun (`asharelah`, `joseph-`, `nethaniah-`, `zaccur-son-of-asaph`, `gedaliah-`, `hashabiah-`, `jeshaiah-`, `mattithiah-son-of-jeduthun`; 1 Chr 25:1-3): window `1070-1037 BCE` replaced by `1038-1037 BCE`. Basis: 1 Chr 23:1-6 (arrangement when David was old and had made Solomon king), 1 Chr 26:31 (40th year of David = 1038 BCE, entry `jerijah`), Solomon king 1037 BCE (entry `adonijah-bid-solomon-anointed`). Sources extended.
+- Counts: added 48 -> 46.

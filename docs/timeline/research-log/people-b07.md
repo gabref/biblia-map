@@ -69,3 +69,12 @@ calcol, darda, mahol: 1 Ki 4:31 only says Solomon was wiser than Ethan, Heman, C
 
 - Ahimaaz (deputy in Naphtali, 1 Ki 4:15) has no entry: a spouse link to basemath-daughter-of-solomon would be possible once he exists (and Elihoreph, Ahijah son of Shisha, Jehoshaphat son of Ahilud, Azariah son of Zadok of the same list).
 - Hadad could gain a link to the Pharaoh if one is ever named; none is named in the verses.
+
+## Review 2026-12-05
+
+Applied from the review of batches b07-b10:
+
+- `basemath-daughter-of-solomon`, `taphath`: window `1037-998 BCE` replaced by `to 998 BCE` (open start). A daughter does not marry a deputy at the year Solomon becomes king (1 Ki 3:7 "a youth"); 1 Ki 4:7-19 lies in his reign (ends 998 BCE, entry `solomon`). Notes say so.
+- `tahpenes`: `roles = ["queen"]` removed (the role is for a queen of Israel or Judah; the period label already says "Queen at Pharaoh's court").
+- `hadad-the-edomite`: period notes now say 1 Ki 11:4, 9-14 put the resister after Solomon's turning away in his old age, so late in the reign; the window is unchanged (no year can be given).
+- `shama`: `relations` sibling `jeiel-son-of-hotham` added (1 Chr 11:44 "the sons of Hotham"); note updated.

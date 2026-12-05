@@ -144,7 +144,7 @@ id = "sennacherib-invades-judah"
 title = { en = "Sennacherib invades Judah", it = "Sennacherib invade Giuda" }
 when = "732 BCE"
 region = ["judah", "assyria"]
-people = ["hezekiah", "isaiah"]
+people = ["hezekiah", "isaiah", "sennacherib", "tirhakah"]
 refs = ["2 Ki 18:13-19:37", "Isa 36-37"]
 confidence = "high"
 sources = ["2 Ki 18:13", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
@@ -177,7 +177,7 @@ id = "josiah-killed-at-megiddo"
 title = { en = "Josiah killed at Megiddo", it = "Giosia muore a Meghiddo" }
 when = "629 BCE"
 place = "megiddo"
-people = ["josiah"]
+people = ["josiah", "necho"]
 refs = ["2 Ki 23:28-30", "2 Chr 35:20-27"]
 confidence = "medium"
 sources = ["2 Ki 23:29", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
@@ -188,7 +188,7 @@ id = "battle-of-carchemish"
 title = { en = "Nebuchadnezzar defeats Egypt at Carchemish", it = "Nabucodonosor sconfigge l’Egitto a Carchemis" }
 when = "625 BCE"
 region = "aram"
-people = ["nebuchadnezzar"]
+people = ["nebuchadnezzar", "necho"]
 refs = ["Jer 46:2"]
 notes = "4th year of Jehoiakim (Jer 46:2), 1st year of Nebuchadnezzar (Jer 25:1)."
 

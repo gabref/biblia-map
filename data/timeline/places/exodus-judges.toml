@@ -66,7 +66,7 @@ kind = "area"
 region = "transjordan"
 refs = ["Num 22:1", "Deut 34:1-8"]
 sources = ["Num 22:1", "Deut 34:1"]
-notes = "Num 22:1: Israel camped on the desert plains of Moab across the Jordan from Jericho; Moses spoke there and went up from them to Mount Nebo (Deut 34:1). No coordinates: the text gives only the position across the Jordan from Jericho."
+notes = "Num 22:1: Israel camped on the desert plains of Moab across the Jordan from Jericho; Moses spoke there and went up from them to Mount Nebo (Deut 34:1). No coordinates: the text gives only the position across the Jordan from Jericho. Region is a placeholder: transjordan is the nearest existing lane, as Moab has no region of its own."
 
 [[places]]
 id = "mount-hor"
@@ -94,7 +94,7 @@ region = "canaan"
 refs = ["Judg 6:11", "Judg 8:32", "Judg 9:5"]
 confidence = "low"
 sources = ["Judg 6:11", "Judg 8:32", { cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }]
-notes = "Gideon's town (Judg 6:11) and burial place (Judg 8:32); it-1 “Gideon” puts it evidently west of the Jordan. No coordinates: no identification was opened."
+notes = "Gideon's town (Judg 6:11) and burial place (Judg 8:32); it-1 “Gideon” puts it evidently west of the Jordan. No coordinates: no identification was opened. Region is a placeholder: canaan stands for the whole land west of the Jordan, as no region fits the town."
 
 [[places]]
 id = "mizpah-in-benjamin"
@@ -102,5 +102,5 @@ name = { en = "Mizpah (in Benjamin)", it = "Mizpa" }
 region = "canaan"
 refs = ["1 Sam 7:5-16"]
 confidence = "low"
-sources = ["1 Sam 7:5", "1 Sam 7:16"]
-notes = "Place where Samuel gathered Israel (1 Sam 7:5-6) and judged on his yearly circuit (1 Sam 7:16). The site was not opened in any gazetteer, so no coordinates are written. Not to be confused with Mizpeh of Gilead (Judg 11:29)."
+sources = ["1 Sam 7:5", "1 Sam 7:16", "Josh 18:21-26"]
+notes = "Place where Samuel gathered Israel (1 Sam 7:5-6) and judged on his yearly circuit (1 Sam 7:16). The site was not opened in any gazetteer, so no coordinates are written. Not to be confused with Mizpeh of Gilead (Judg 11:29). Josh 18:21-26 lists Mizpeh among the cities of the tribe of Benjamin (read on disk); the tie of that Mizpeh to Samuel’s Mizpah is an identification the verses cited here do not make, hence low. It may be the same town as mizpah-of-gedaliah (places/exile.toml, Jer 40-41); the two are kept apart until a source is checked. Region is a placeholder: canaan stands for the whole land, as there is no region for Benjamin’s territory."

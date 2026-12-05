@@ -11,8 +11,8 @@ no `major`).
 - Added: 39 people (26 in 04-prophets, 13 in 05), 23 events, 3 places.
 - Changed (ids and original values kept): 10 seed people in 05 (sex, roles, sources, notes, relations,
   periods added; `daniel` keeps `confidence = "low"` and `died`); 3 seed events (`return-from-exile`,
-  `temple-rebuilt`, `walls-rebuilt`: sources/people/secular alternative added; `walls-rebuilt` and
-  `temple-rebuilt` `when` turned from a plain string into the table form with the same year;
+  `temple-rebuilt`, `walls-rebuilt`: sources/people/secular alternative added; only `walls-rebuilt` and
+  `temple-rebuilt` had `when` turned from a plain string into the table form with the same year (`return-from-exile` kept its `when` as it was);
   `fall-of-babylon` and `babylonian-exile` untouched).
 - Not created because they already exist (another batch's files, not edited): gad, nathan, jonah,
   joel, amos, hosea, isaiah, micah, nahum, zephaniah, habakkuk, jeremiah, obadiah, jehoiachin,
@@ -223,3 +223,56 @@ sources, secular alternative 516 from JE “Jerusalem”); `walls-rebuilt` (peop
 - `jehoiachin-released` existed in both this batch and the world-powers batch. This batch's entry
   is kept (580 BCE, alternatives 581 and 561 secular); it now links `evil-merodach` and the two
   groups. The world batch's copy (581 BCE drawn, alternative 562 from Livius) was removed.
+
+## Review 2026-12-05
+
+Applied from the independent review. Opened this session: it-1 Asa (1200000397), it-1 Elisha
+(1200001316), it-2 Mizpah, Mizpeh (1200003093), it-2 Malachi, Book of (1200002861), it-1 Esther,
+Book of (1200001431), it-2 Zerubbabel (1200004716), it-1 Ezekiel (1200001469), it-2 Zechariah
+(1200004681), it-2 Nehemiah, Book of (1200003213), it-1 Artaxerxes (1200000389), it-2 Persia,
+Persians (1200003447), it-1 Chronology (1200000970, first 100,000 characters), it-1 Ezra, Book of
+(1200001476), Jewish Encyclopedia Artaxerxes (1827); verses from disk. `check --strict`: 0 errors,
+0 warnings.
+
+1. `hanani-father-of-jehu`: 942 replaced by c. 962 BCE, `low`; arithmetic 997 - 35, both explanations of it-1 Asa
+   (copyist's slip; count from the division), and the statement that the verse's year cannot be placed on Asa's own count. Opened it-1 Asa.
+2. `oded-prophet-jehovah-samaria`: window and note now 761-746 (Ahaz in the data).
+3. Whole-reign windows set to `low`: obadiah-steward-of-ahab, ahijah-the-shilonite (the 997-976 period; the "before 997" period stays medium), both periods
+   of jehu-son-of-hanani, jahaziel, eliezer, zechariah-son-of-jehoiada, oded, urijah, micaiah, ebed-melech.
+4. `elisha`: end c. 851 BCE, `medium`; 917 - 6 = 911, 911 - 60 = c. 851; inside Jehoash of Israel (c. 859 to c. 844); c. 844 was
+   an upper bound. it-1 Elisha opened: no death year, and it does not say how the 60 was reckoned.
+5. `nehemiah-second-stay`: `from` is "after 443 BCE", event `low`; 433 alternative reworded (JE Artaxerxes opened: return to court in 433, second visit undated). Neh 13:6-7 read.
+6. Mizpah: it-2 "Mizpah, Mizpeh" (opened) treats 1 Sam 7:5-16 and Jer 40-41 together under the town of Benjamin; most favour Tell en-Nasbeh,
+   about 12 km north of Jerusalem, Nebi Samwil (about 8 km north-west) as an alternative; the page gives no reasoning for either and no explicit
+   argument for the identity. Ruling applied: one town. `mizpah-of-gedaliah` deleted from places/exile.toml; the event and the three
+   periods (gedaliah, ishmael in 04-prophets, the event) point to `mizpah-in-benjamin`.
+7. World rulers linked: fall-of-babylon (belshazzar, nabonidus, darius-mede-king-over; Dan 5:30-31 names Belshazzar and Darius, not Nabonidus; he was added as instructed),
+   daniel-learns-seventy-years (darius-mede-king-over), the four Darius events, the four Ahasuerus events, the five Artaxerxes events; vashti
+   got `spouses = ["ahasuerus-king-of-persia"]`. The "no entry here" sentences and both file headers are gone. The checker reported nothing, so no link was undone.
+8. `zechariah`: it-2 Malachi, Book of states Zechariah 520-518 and Haggai 520; added as source, period `high`, note corrected.
+9. `esther`: split into "life in Shushan" 493-489 and "queen" 489-c. 475.
+10. `mordecai`: period now cites it-1 Esther, Book of (opened).
+11. ahasuerus-banquet and vashti reworded as derived: the page gives 493 to about 475 for the book and does not state the third year.
+12. `temple-work-banned`: `high` (it-2 Zerubbabel states 522; opened); Darius linked on Ezra 4:5, 24.
+13. `nehemiah`: Neh 5:14 added to the 455-443 period (the verse says 20th to 32nd year, 12 years); it-2 Nehemiah, Book of gives 455 and part of 443.
+14. `tattenai`: region and period region changed to `persia` (no region exists for Beyond the River; said in `notes`). `tattenai-inquiry-and-archive-search`: no
+    `place`; `region = "judah"`; Babylon (Ezra 6:1) and Ecbatana (6:2) named in `notes`. The place `ecbatana` is no longer used by an event; it is still the place of the scroll in the note.
+15. `elijah`: label now "from Ahab's reign to Jehoram of Judah's"; window kept (c. 940-c. 906), note says only 2 Chr 21:12 carries it to c. 906; 2 Ki 1-2 reach Ahaziah and the start of Jehoram of Israel; `low`.
+16. `zechariah-son-of-jehoiada`: role `priest` added; 2 Chr 24:20 names only his father as priest, it-2 Zechariah (opened) calls him prophet-priest, so the source is Insight.
+17. `ezekiel` 613-c. 591: `high` (it-1 Ezekiel states at least 22 years to about 591).
+18. This log's counts corrected (see "Counts").
+19. See below. 20. See below.
+
+Why the dates differ (new rule), added to the secular alternatives: temple-rebuilt 516 (reasoning not found: it-1 Ezra, Book of gives 515 for Darius' sixth year without
+saying how his years are counted; not supplied), walls-rebuilt 445, ezra-journey 458, nehemiah-hears 446, nehemiah-second-stay 433 (all: accession of Artaxerxes in 475, from it-2 Persia, Persians;
+it-1 Artaxerxes only asserts "sound reason" and sends there), jehoiachin-released 561 (it-1 Chronology: accession of Nebuchadnezzar 625, fall in his 19th year, doubts about the secular Babylonian
+lengths; it does not treat the release), cyrus-decree 538 (it-1 Chronology: seventy years of desolation to 537; it-1 Ezra, Book of: decree late 538 or early 537). The first 100,000 characters of
+it-1 Chronology were read; the last 7,000 were not. The Ezra 458/397 alternative (JE Ezra, Book of, Artaxerxes II) is still not stored.
+
+### For the project manager
+
+- Place `mizpah-in-benjamin` (places/exodus-judges.toml, not edited here) still needs `Jer 40:6` (and Jer 41:1-3) in `refs`, the site note (Tell en-Nasbeh about 12 km north of Jerusalem, Nebi Samwil
+  an alternative, it-2 "Mizpah, Mizpeh") and coordinates; its note still says it "may be the same town as mizpah-of-gedaliah", an id that no longer exists.
+- Checklist ids: `elijah` = row `elijah-prophet-be-sent`; `shadrach` = `hananiah-companion-daniel-named`; `meshach` = `mishael-companion-daniel-named`; `abednego` = `azariah-companion-daniel-named`.
+- Out of my files (people/04-divided-kingdom.toml): `jonah` c. 844 BCE and `jeremiah` 647-607 BCE: per the reviewer the Insight pages give no year for Jonah and no end year for Jeremiah. Not checked by me.
+- No world-ruler link was undone. The `ecbatana` place has no event any more.

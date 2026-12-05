@@ -73,14 +73,14 @@ notes = "Livius: Esarhaddon's forces captured Memphis on 11 July 671; Taharqo ha
 [[events]]
 id = "ashurbanipal-sacks-thebes"
 title = { en = "Ashurbanipal sacks Thebes (No-amon)", it = "Assurbanipal saccheggia Tebe (No-Amon)" }
-when = { between = ["667 BCE", "664 BCE"], chronology = "secular", confidence = "low" }
+when = { between = ["667 BCE", "666 BCE"], chronology = "secular", confidence = "medium" }
 place = "thebes"
 people = ["asenappar"]
 groups = ["assyrian-empire", "kingdom-of-egypt"]
 refs = ["Nah 3:8-10"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Asenappar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000404" }, { cite = "Livius, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }, { cite = "Livius, Aššurbanipal", url = "https://www.livius.org/articles/person/assurbanipal/" }]
-notes = "Insight (it-1 “Asenappar”) says Ashurbanipal conquered and ravaged Thebes and compares Nah 3:8-10. No year there. Livius gives two dates: 667/666 (his fourth campaign took Memphis and sacked Thebes, 25th Dynasty page) and 664 (Aššurbanipal page), so a window is drawn. Italian title: the spelling Assurbanipal is mine (see the note on asenappar)."
+notes = "Insight (it-1 “Asenappar”) says Ashurbanipal conquered and ravaged Thebes and compares Nah 3:8-10; the page gives no year. Livius, 25th Dynasty page: his fourth campaign, in 667/666, took Memphis and sacked Thebes; the page gives no year for the sack itself, only that campaign range, which is the window drawn. Livius, Aššurbanipal page: 667-664 he reconquers Egypt up to Thebes, and its entry for 664 (death of Taharqo, attack of Tanwetamani) says Psammetichus sacks Thebes; that page does not date a sack by Ashurbanipal to 664, so 664 is no longer the end of the window (an earlier version used it: an inference). Italian title: Assurbanipal is the spelling of the Italian wol articles."
 
 [[events]]
 id = "fall-of-nineveh"
@@ -134,8 +134,8 @@ people = ["darius-king-of-persia"]
 groups = ["medo-persian-empire"]
 refs = ["Ezra 4:24"]
 confidence = "high"
-sources = [{ cite = "it-1 “Darius” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
-notes = "After Cambyses' end and the seven-month rule that followed, both in 522 BCE (it-2 “Persia”); Livius: Darius king from 29 September 522. The ban on the temple work ended in his second year, 520 BCE (it-1 “Darius”; Ezra 4:24)."
+sources = [{ cite = "it-1 “Darius” (No. 2): Cambyses' death in 522, Darius takes the throne after the short rule that followed", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "Livius, Achaemenid kings: Darius' row starts 29 September 522", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "it-1 “Darius” ties 522 to the end of Cambyses (his death) and does not itself state Darius' accession year; the Livius list states Darius' start as 29 September 522 (the table is unlabelled and does not call it an accession). After Cambyses' end and the seven-month rule that followed, both in 522 BCE (it-2 “Persia”); Livius: Darius king from 29 September 522. The ban on the temple work ended in his second year, 520 BCE (it-1 “Darius”; Ezra 4:24)."
 
 [[events]]
 id = "xerxes-invades-greece"
@@ -147,7 +147,7 @@ groups = ["medo-persian-empire"]
 refs = ["Dan 11:2"]
 confidence = "high"
 sources = [{ cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, "Dan 11:2"]
-notes = "it-2 “Persia”: to retaliate for the Persian defeat at Marathon Xerxes launched massive forces against the Greek mainland in 480 BCE, fitting the 'fourth king' of Dan 11:2. The Italian name Serse in the title was not read on a page (the verse says only 'il regno di Grecia'): check it."
+notes = "it-2 “Persia”: to retaliate for the Persian defeat at Marathon Xerxes launched massive forces against the Greek mainland in 480 BCE, fitting the 'fourth king' of Dan 11:2. Serse in the Italian title is the spelling of the Italian wol pages on Esther and Assuero."
 
 [[events]]
 id = "artaxerxes-i-becomes-king"

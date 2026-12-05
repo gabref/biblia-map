@@ -928,6 +928,7 @@ refs = ["Luke 3:1"]
 place = "rome"
 when = "14-37 CE"
 role = "reigned"
+of = "roman-empire"
 label = { en = "Roman emperor", it = "Imperatore romano" }
 confidence = "medium"
 sources = ["Luke 3:1", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]
@@ -946,6 +947,7 @@ refs = ["Acts 11:28", "Acts 18:2"]
 place = "rome"
 when = "41-54 CE"
 role = "reigned"
+of = "roman-empire"
 label = { en = "Roman emperor", it = "Imperatore romano" }
 confidence = "medium"
 sources = ["Acts 11:28", { cite = "it-1 “Caesar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000852" }]

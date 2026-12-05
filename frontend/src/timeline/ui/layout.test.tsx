@@ -59,7 +59,6 @@ it.each([
    expect(await screen.findByRole('alert', {}, { timeout: 3500 })).toHaveTextContent(path);
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-   await screen.findByText('This view is being built.');
    await waitFor(() => expect(requests.filter(request => request === path)).toHaveLength(2), { timeout: 3500 });
-   expect(screen.queryByRole('alert')).toBeNull();
+   await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
 });

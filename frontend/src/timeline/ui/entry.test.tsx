@@ -6,6 +6,7 @@ import { ReviewMark } from './ReviewMark';
 import { setLocale } from '../../i18n';
 import type { GroupKind, PersonRole } from '../contract';
 import { chapters } from '../__fixtures__/all/chapters';
+import { span, year } from '../__fixtures__/all/core';
 import { EntryCard } from './EntryCard';
 import { PassagesPanel } from './PassagesPanel';
 import { ResearchCards } from './ResearchCards';
@@ -27,6 +28,32 @@ it('shows unverified links in the checked set', async () => {
    render(<EntryCard entry={store.get('jeremiah')!} store={store} params={{ set: 'checked' }} />);
    expect(screen.getByText('2 links not yet verified')).toBeInTheDocument();
    expect(screen.queryByText('to be verified')).toBeNull();
+});
+it('labels a secular main date', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const row = { ...store.core().groups[0], when: { ...year(18), chronology: 'secular' as const } };
+   render(<EntryCard entry={{ kind: 'group', row }} store={store} params={{}} />);
+   expect(screen.getByText('18 C.E. · secular chronology')).toBeVisible();
+});
+it('labels the secular alternative to a JW date', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const when = { ...year(18), alt: [ { ...year(17), chronology: 'secular' as const } ] };
+   render(<EntryCard entry={{ kind: 'group', row: { ...store.core().groups[0], when } }} store={store} params={{}} />);
+   expect(screen.getByText('18 C.E.')).toBeVisible();
+   expect(screen.getByText('alternative dating · 17 C.E. · secular chronology')).toBeVisible();
+});
+it('lists a secular reign with its JW alternative alongside other periods', async () => {
+   setLocale('it');
+   const store = await readyStore('all', [ 'people.json' ]);
+   const person = store.people()[0], period = person.periods[0];
+   const reign = { ...period, role: 'reigned' as const,
+      when: { ...span(12, 24), chronology: 'secular' as const, alt: [ span(11, 23) ] } };
+   const row = { ...person, region: null, periods: [ reign, { ...period, when: year(25) } ] };
+   render(<EntryCard entry={{ kind: 'person', row }} store={store} params={{}} />);
+   expect(screen.getByText('regnò')).toBeVisible();
+   expect(screen.getByText('12–24 E.V. · cronologia secolare')).toBeVisible();
+   expect(screen.getByText('datazione alternativa · 11–23 E.V. · cronologia TdG')).toBeVisible();
+   expect(screen.getByText('25 E.V.')).toBeVisible();
 });
 it('links sources by url and by verse', async () => {
    const store = await readyStore('all', [ 'core.json', 'chapters.json' ]);

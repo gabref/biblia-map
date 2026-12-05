@@ -128,6 +128,11 @@ fn main() -> Result<ExitCode> {
          for line in report.changed.iter().chain(&report.unchanged) {
             println!("{line}");
          }
+         println!(
+            "{} changed, {} unchanged",
+            report.changed.len(),
+            report.unchanged.len()
+         );
          Ok(ExitCode::SUCCESS)
       }
    }

@@ -452,3 +452,215 @@ label = { en = "Child of King Rehoboam", it = "Figlio di Roboamo" }
 confidence = "low"
 sources = ["2 Chr 11:20"]
 notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "ziza-son-of-rehoboam"
+name = { en = "Ziza (son of Rehoboam)", it = "Ziza (figlio di Roboamo)" }
+sex = "male"
+parents = ["rehoboam", "maacah-mother-of-abijam"]
+region = "judah"
+refs = ["2 Chr 11:20"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 11:20"]
+notes = "Son of Rehoboam and Maacah (2 Chr 11:20). Not Ziza of Simeon (1 Chr 4:37)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["997 BCE", "980 BCE"] }
+role = "lived"
+label = { en = "Son of King Rehoboam", it = "Figlio del re Roboamo" }
+confidence = "low"
+sources = ["2 Chr 11:20"]
+notes = "Window as for Attai: Rehoboam’s reign, 997-980 BCE (entry rehoboam); no birth year is given."
+
+[[people]]
+id = "uriel-father-of-micaiah"
+name = { en = "Uriel (of Gibeah)", it = "Uriel (di Ghibea)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 13:2"]
+importance = "minor"
+tags = ["father", "king-family"]
+confidence = "high"
+sources = ["2 Chr 13:2"]
+notes = "Father of Micaiah, Abijah’s mother, from Gibeah (2 Chr 13:2). 1 Ki 15:2 and 2 Chr 11:20 name Abijah’s mother Maacah, the granddaughter of Absalom; the verses give both, and this entry does not decide how Micaiah and Maacah relate. No parent link is written for either."
+
+[[people.periods]]
+region = "judah"
+when = "before 980 BCE"
+role = "lived"
+label = { en = "Father of Micaiah, mother of King Abijah", it = "Padre di Micaia, madre del re Abia" }
+confidence = "low"
+sources = ["2 Chr 13:2"]
+notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his daughter was the mother of Abijah, who became king in 980 BCE (entry abijah-son-of-rehoboam); the father lived before that."
+
+[[people]]
+id = "zerah-ethiopian-attacked-asa"
+name = { en = "Zerah (the Ethiopian)", it = "Zera (l’etiope)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 14:9-15"]
+importance = "minor"
+tags = ["invader", "ethiopian"]
+confidence = "high"
+sources = ["2 Chr 14:9-13", { cite = "it-2 “Zerah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004704" }]
+notes = "An Ethiopian who came against Asa with an army of 1,000,000 and 300 chariots as far as Mareshah, and was defeated (2 Chr 14:9-13). The Insight article dates the battle 967 BCE and says an identification with a ruler known from secular history is uncertain. Not any other Zerah."
+
+[[people.periods]]
+region = "judah"
+when = "967 BCE"
+role = "led"
+label = { en = "Leads an Ethiopian army against Asa", it = "Guida un esercito etiope contro Asa" }
+confidence = "high"
+sources = ["2 Chr 14:9-13", { cite = "it-2 “Zerah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004704" }]
+notes = "it-2 “Zerah” gives 967 BCE for the battle, which falls in Asa’s reign, 977-937 BCE (entry asa-king-of-judah). It also fits 2 Chr 15:10: the gathering after the victory was in the third month of Asa’s 15th year, 977 - 14 = 963 BCE. The article does not say how it reached 967."
+
+[[people]]
+id = "oded-father-prophet-azariah"
+name = { en = "Oded", it = "Oded" }
+sex = "male"
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 15:1", "2 Chr 15:8"]
+importance = "minor"
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Chr 15:1", "2 Chr 15:8"]
+notes = "Father of the prophet Azariah (2 Chr 15:1); 2 Chr 15:8 speaks of “the prophecy of Oded the prophet” for the words Azariah delivered, so the verse calls him a prophet. Azariah (entry azariah-son-of-oded) has no parent link yet; see the report."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["977 BCE", "963 BCE"] }
+role = "prophesied"
+label = { en = "Prophecy ascribed to him urges Asa to reform", it = "Profezia attribuita a lui che spinge Asa alla riforma" }
+confidence = "low"
+sources = ["2 Chr 15:1-8", "2 Chr 15:10"]
+notes = "Window: from Asa’s accession, 977 BCE, to the third month of his 15th year, 963 BCE (2 Chr 15:10; entry azariah-son-of-oded counts 977 - 14 = 963), when the assembly took place after the words of 15:2-8. The verses do not say when Oded himself lived beyond the scene."
+
+[[people]]
+id = "ben-hail"
+name = { en = "Ben-hail", it = "Ben-Ail" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "micaiah-prince-sent-teach"
+name = { en = "Micaiah (prince sent to teach)", it = "Micaia (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "nethanel-prince-sent-teach"
+name = { en = "Nethanel (prince sent to teach)", it = "Netanel (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "obadiah-prince-sent-teach"
+name = { en = "Obadiah (prince sent to teach)", it = "Abdia (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "zechariah-prince-sent-teach"
+name = { en = "Zechariah (prince sent to teach)", it = "Zaccaria (principe inviato a insegnare)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:7"]
+importance = "minor"
+tags = ["prince", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:7"]
+notes = "One of the five princes Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Prince sent to teach in the cities of Judah", it = "Principe inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."
+
+[[people]]
+id = "adonijah-levite-teacher-jehoshaphat"
+name = { en = "Adonijah (Levite teacher)", it = "Adonia (levita insegnante)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 17:8"]
+importance = "minor"
+tags = ["levite", "teacher"]
+confidence = "high"
+sources = ["2 Chr 17:8"]
+notes = "One of the nine Levites Jehoshaphat sent with the princes to teach in the cities of Judah in the third year of his reign (2 Chr 17:7-9)."
+
+[[people.periods]]
+region = "judah"
+when = "934 BCE"
+role = "served"
+label = { en = "Levite sent to teach in the cities of Judah", it = "Levita inviato a insegnare nelle città di Giuda" }
+confidence = "medium"
+sources = ["2 Chr 17:7-9"]
+notes = "Derived: “the third year of his reign” (2 Chr 17:7); Jehoshaphat began in 936 BCE (entry jehoshaphat-king-of-judah), and counting 936 as year 1 gives 936 - 2 = 934 BCE, as the data counts Asa’s and Josiah’s years. The teaching tour went on beyond that year; the verse gives the start."

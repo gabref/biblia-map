@@ -172,10 +172,10 @@ and fails the build when one is over budget.
 
 | Budget | Limit | Current |
 | --- | --- | --- |
-| Initial JS (entry + React vendor), gz | **≤ 90 KB** | 74.4 KB |
-| Any single lazy chunk, gz | **≤ 25 KB** | 10.3 KB (d3-vendor) |
-| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 222.6 KB |
-| Initial CSS, gz | **≤ 20 KB** | 16.8 KB |
+| Initial JS (entry + React vendor), gz | **≤ 90 KB** | 85.9 KB (2026-12-05, with the Timeline) |
+| Any single lazy chunk, gz | **≤ 25 KB** | 21.4 KB (Italian strings; 2026-12-05) |
+| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 331.0 KB (2026-12-05) |
+| Initial CSS, gz | **≤ 20 KB** | 16.7 KB |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
 | Mobile LCP, Verse | **≤ 3.0 s** | 2.7 s |

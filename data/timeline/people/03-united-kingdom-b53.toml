@@ -16,6 +16,15 @@ tags = ["levite", "korahite"]
 sources = ["1 Chr 9:19", "1 Chr 26:1"]
 notes = "1 Chr 9:19: Shallum son of Kore son of Ebiasaph son of Korah. 1 Chr 26:1: Meshelemiah the son of Kore, of the sons of Asaph (probably the short form of Ebiasaph; the verse does not say). So he is the father of Shallum and of Meshelemiah. Linked to ebiasaph by an ancestors link, not as a parent: Kore’s son Meshelemiah acts in David’s time (1 Chr 26), while Ebiasaph and Korah belong to Moses’ time, so the verse skips generations. Not Kore son of Imnah (2 Chr 31:14, entry kore-son-of-imnah)."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1090 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:19", "1 Chr 26:1"]
+notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "shallum-son-of-kore"
 name = { en = "Shallum (son of Kore)", it = "Sallum (figlio di Core)" }
@@ -500,6 +509,15 @@ tags = ["levite"]
 sources = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
 notes = "1 Chr 23:17: of the descendants of Eliezer, Rehabiah was the head; Eliezer had no other sons, but the sons of Rehabiah were very many. 26:25 gives the line Rehabiah, Jeshaiah, Joram, Zichri, Shelomoth, each “his son” (entries jeshaiah-of-eliezers-line, joram-of-eliezers-line, zichri-of-eliezers-line and shelomoth-son-of-zichri). Linked to Eliezer as his only son (23:17); 24:21 names Isshiah among the sons of Rehabiah."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1575 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
+notes = "Estimated: 2 generations below moses (reference year 1593 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair). Not a date stated by any source."
+
 [[people]]
 id = "shelomith-son-of-izhar"
 name = { en = "Shelomith (son of Izhar)", it = "Selomit (figlio di Izhar)" }
@@ -730,6 +748,15 @@ importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 24:6"]
 notes = "1 Chr 24:6: Shemaiah the son of Nethanel, the secretary of the Levites. Nethanel is only named as the father; no tribe line beyond Levi is given. Not any of the other Nethanels of the data (entries nethanel-son-of-obed-edom, nethanel-priest-blew-trumpets and others). Link: shemaiah-son-of-nethanel has him as parent."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1090 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 24:6"]
+notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-son-of-nethanel"

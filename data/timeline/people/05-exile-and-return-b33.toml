@@ -1205,12 +1205,13 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "mattaniah-son-of-micah"
 name = { en = "Mattaniah (son of Micah)", it = "Mattania (figlio di Mica)" }
 sex = "male"
+parents = ["mica-son-of-zichri"]
 importance = "minor"
-refs = ["Neh 11:17"]
+refs = ["1 Chr 9:15", "Neh 11:17"]
 tags = ["jerusalem-resident", "levite", "singer"]
 confidence = "high"
 sources = ["Neh 11:17"]
-notes = "The conductor of the singing, who led the praises during prayer (Neh 11:17); his line (Micah, Zabdi, Asaph) is left out as genealogy; Bakbukiah is his \"second of his brothers\" (entry bakbukiah). The Mattaniah of Neh 12:8 and 12:25 are separate entries: no verse says they are one man."
+notes = "The conductor of the singing, who led the praises during prayer (Neh 11:17: Mattaniah son of Micah son of Zabdi son of Asaph); Bakbukiah is his \"second of his brothers\" (entry bakbukiah). 1 Chr 9:15: Mattaniah son of Mica son of Zichri son of Asaph, among the Levites who settled in Jerusalem. 1 Chr 9:15 Mica and Zichri, Neh 11:17 Micah and Zabdi: the same man in the two parallel lists (same name, same father, same line from Asaph); the entry mattaniah-son-of-mica was merged into this one. The Mattaniah of Neh 12:8 and 12:25 are separate entries: no verse says they are one man."
 
 [[people.periods]]
 place = "jerusalem"

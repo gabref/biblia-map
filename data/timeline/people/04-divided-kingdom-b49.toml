@@ -630,7 +630,7 @@ refs = ["1 Chr 6:26"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 6:26"]
-notes = "1 Chr 6:26: Elkanah, his son Zophai, Nahath his son, Eliab his son, Jeroham his son, Elkanah his son. Insight on Zophai gives Zuph as the other form of the name, so Zuph is the parent. Nahath fills the place that 6:35 gives to Toah and 1 Sam 1:1 to Tohu: no page opened says they are one man, so three entries stand (nahath-son-of-zophai, toah, tohu)."
+notes = "1 Chr 6:26: Elkanah, his son Zophai, Nahath his son, Eliab his son, Jeroham his son, Elkanah his son. Insight on Zophai gives Zuph as the other form of the name, so Zuph is the parent. Nahath fills the place that 6:35 gives to Toah and 1 Sam 1:1 to Tohu: no page opened says they are one man, so three entries stand (nahath-son-of-zophai, tohu, tohu)."
 
 [[people.periods]]
 region = "canaan"
@@ -639,26 +639,6 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 6:26"]
-notes = "Estimated: 1 generation up to zuph and 3 generations down to jeroham-father-of-elkanah (a grandnephew or grandniece) (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
-[[people]]
-id = "toah"
-name = { en = "Toah", it = "Toa" }
-sex = "male"
-parents = ["zuph"]
-refs = ["1 Chr 6:34"]
-importance = "minor"
-confidence = "high"
-sources = ["1 Chr 6:34"]
-notes = "1 Chr 6:34-35: Eliel son of Toah son of Zuph. The existing tohu (1 Sam 1:1) is also a son of Zuph in Samuel's forefathers and nahath-son-of-zophai (6:26) is the same place in the list; no page opened says they are one, so they are left separate."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1400 BCE", "1135 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 6:34"]
 notes = "Estimated: 1 generation up to zuph and 3 generations down to jeroham-father-of-elkanah (a grandnephew or grandniece) (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
@@ -1092,9 +1072,11 @@ notes = "1 Chr 6:44: Ethan son of Kishi son of Abdi son of Malluch. Id kept from
 id = "kishi"
 name = { en = "Kishi", it = "Chisi" }
 sex = "male"
+aliases = ["Kushaiah", "Cusaia"]
 parents = ["abdi-father-of-kish"]
-refs = ["1 Chr 6:44"]
+refs = ["1 Chr 6:44", "1 Chr 15:17"]
 importance = "minor"
+tags = ["levite", "merarite"]
 confidence = "high"
 sources = ["1 Chr 6:44"]
-notes = "1 Chr 6:44: Ethan, the Merarite singer at the left hand, son of Kishi son of Abdi. The existing ethan entry (the singer, 1 Chr 15:17-19) has no parent: Insight on Ethan (entry 3) makes the singer a son of Kishi (see report)."
+notes = "1 Chr 6:44: Ethan, the Merarite singer at the left hand, son of Kishi son of Abdi. 1 Chr 15:17: of the Merarites, Ethan the son of Kushaiah, appointed a singer with Heman and Asaph. 1 Chr 6:44 Kishi, 1 Chr 15:17 Kushaiah: the same man in the two lists (father of the same Merarite singer Ethan); the entry kushaiah was merged into this one, so ethan has one father."

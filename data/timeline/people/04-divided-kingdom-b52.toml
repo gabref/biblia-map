@@ -113,11 +113,13 @@ notes = "1 Chr 8:31 and 9:37: a son of Jeiel."
 id = "zecher"
 name = { en = "Zecher (Zechariah, son of Jeiel)", it = "Zecher" }
 sex = "male"
+aliases = ["Zechariah", "Zaccaria"]
 parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:31", "1 Chr 9:37"]
 importance = "minor"
+tags = ["benjamite"]
 sources = ["1 Chr 8:31", "1 Chr 9:37"]
-notes = "1 Chr 8:31 calls him Zecher and 1 Chr 9:37 Zechariah (Italian Zaccaria); the two lists put him in the same place among Jeiel's sons, so he is taken as one man with two spellings."
+notes = "1 Chr 8:31 calls him Zecher and 1 Chr 9:37 Zechariah (Italian Zaccaria); the two lists put him in the same place among the sons of Jeiel the father of Gibeon, so he is one man with two spellings. The entry zechariah-son-of-jeiel was merged into this one."
 
 [[people]]
 id = "mikloth-son-of-jeiel"
@@ -1320,7 +1322,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:15"]
-notes = "Estimated: 2 generations above mattaniah-son-of-mica (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above mattaniah-son-of-micah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "mica-son-of-zichri"
@@ -1340,28 +1342,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:15"]
-notes = "Estimated: 1 generation above mattaniah-son-of-mica (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
-[[people]]
-id = "mattaniah-son-of-mica"
-name = { en = "Mattaniah (son of Mica)", it = "Mattania" }
-sex = "male"
-parents = ["mica-son-of-zichri"]
-refs = ["1 Chr 9:15"]
-importance = "minor"
-tags = ["jerusalem-resident", "levite"]
-sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: Mattaniah son of Mica son of Zichri son of Asaph, among the Levites who settled in Jerusalem. Neh 11:17 names a Mattaniah son of Micah son of Zabdi son of Asaph (entry mattaniah-son-of-micah), who led the praises; likely the same man, but no verse or page opened here says so, so the two entries stay separate."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Levite settled in Jerusalem among the first to return", it = "Levita che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:15", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window."
+notes = "Estimated: 1 generation above mattaniah-son-of-micah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elkanah-ancestor-berechiah-levite"

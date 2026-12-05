@@ -427,10 +427,11 @@ notes = "Estimated: 1 generation above jeroham-father-of-elkanah (reference year
 id = "tohu"
 name = { en = "Tohu", it = "Tohu" }
 sex = "male"
+aliases = ["Toah", "Toa"]
 parents = ["zuph"]
-refs = ["1 Sam 1:1"]
+refs = ["1 Sam 1:1", "1 Chr 6:34"]
 importance = "minor"
-notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34 has a similar line (Jeroham, Eliel, Toah, Zuph); Toah is another entry (batch 49) and no verse says the two are the same man."
+notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34-35: Elkanah son of Jeroham son of Eliel son of Toah son of Zuph. 1 Sam 1:1 Tohu, 1 Chr 6:34 Toah: the same man in the two lists (same father Zuph, same line down to Jeroham and Elkanah); the entry toah was merged into this one. In the parallel line 1 Chr 6:26 Nahath stands in this place (entry nahath-son-of-zophai), left apart."
 
 [[people.periods]]
 region = "canaan"

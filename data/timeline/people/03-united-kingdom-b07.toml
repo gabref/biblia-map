@@ -353,3 +353,279 @@ label = { en = "King at Damascus, resister of Solomon", it = "Re a Damasco, avve
 confidence = "low"
 sources = ["1 Ki 11:23-25", "1 Chr 18:3-6", { cite = "it-2 “Rezon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003722" }]
 notes = "Derived reign: he fled and gathered his band when David defeated Hadadezer (1 Ki 11:24; 1 Chr 18:3-6), in David’s reign (1077-1037 BCE, entry david), so the start is a window in that reign; the verses then make him a resister all the days of Solomon while he reigned over Syria (1 Ki 11:25), so the reign goes past 1037 BCE. No source opened gives years, an end, or a successor; the end is left open."
+
+# ---------------------------------------------------------------- David's mighty warriors (1 Chr 11:10-47)
+# Window for all: David's reign, 1077-1037 BCE (entry david). 1 Chr 11:10 says the heads of the warriors backed David's kingship; the list gives no year for any man.
+
+[[people]]
+id = "elhanan-son-of-dodo"
+name = { en = "Elhanan (son of Dodo)", it = "Elanan (figlio di Dodo)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:26", "2 Sam 23:24"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:26", "2 Sam 23:24"]
+notes = "Of Bethlehem, one of David’s mighty warriors, among the thirty (1 Chr 11:26; 2 Sam 23:24). Dodo is only named, so no parent is linked. The verses do not identify him with Elhanan son of Jair (1 Chr 20:5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:26"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "ahijah-pelonite-davids-warrior"
+name = { en = "Ahijah (the Pelonite)", it = "Ahia (il pelonita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:36"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:36"]
+notes = "One of David’s mighty warriors, called the Pelonite (1 Chr 11:36). Not linked to any other Ahijah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:36"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "hepher-mecherathite-davids-warrior"
+name = { en = "Hepher (the Mecherathite)", it = "Efer (il mecheratita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:36"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:36"]
+notes = "One of David’s mighty warriors, called the Mecherathite (1 Chr 11:36)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:36"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "joel-brother-of-nathan"
+name = { en = "Joel (brother of Nathan)", it = "Gioele (fratello di Natan)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:38"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:38"]
+notes = "One of David’s mighty warriors, named as the brother of Nathan (1 Chr 11:38). Nathan is only named and has no entry, so no sibling is linked. Not linked to the prophet Joel."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:38"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "mibhar"
+name = { en = "Mibhar", it = "Mibar" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:38"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:38"]
+notes = "Son of Hagri, one of David’s mighty warriors (1 Chr 11:38). Hagri is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:38"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "zabad-son-of-ahlai"
+name = { en = "Zabad (son of Ahlai)", it = "Zabad (figlio di Alai)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:41"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:41"]
+notes = "One of David’s mighty warriors (1 Chr 11:41). Ahlai is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:41"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "adina"
+name = { en = "Adina", it = "Adina" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:42"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:42"]
+notes = "A Reubenite, head of the Reubenites, with 30 men, among David’s warriors (1 Chr 11:42). Son of Shiza, who is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Reubenite head among David’s warriors", it = "Capo dei rubeniti tra i guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:42"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "hanan-son-of-maacah"
+name = { en = "Hanan (son of Maacah)", it = "Hanan (figlio di Maaca)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:43"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:43"]
+notes = "One of David’s mighty warriors (1 Chr 11:43). Maacah is only named (the text does not say whether a man or a woman), so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:43"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "joshaphat-mithnite-davids-warrior"
+name = { en = "Joshaphat (the Mithnite)", it = "Iosafat (il mitnita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:43"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:43"]
+notes = "One of David’s mighty warriors, called the Mithnite (1 Chr 11:43). Not linked to any other Jehoshaphat."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:43"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "uzzia"
+name = { en = "Uzzia (the Ashterathite)", it = "Uzzia (l’asteratita)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "One of David’s mighty warriors, called the Ashterathite (1 Chr 11:44). Not linked to King Uzziah of Judah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "shama"
+name = { en = "Shama (son of Hotham)", it = "Sama (figlio di Otam)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "With Jeiel, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked; the two sons are not linked as siblings because no entry gives the father."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "jeiel-son-of-hotham"
+name = { en = "Jeiel (son of Hotham)", it = "Ieiel (figlio di Otam)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:44"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:44"]
+notes = "With Shama, a son of Hotham the Aroerite, one of David’s mighty warriors (1 Chr 11:44). Hotham is only named, so no parent is linked."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:44"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."
+
+[[people]]
+id = "jediael-son-of-shimri"
+name = { en = "Jediael (son of Shimri)", it = "Iediael (figlio di Simri)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 11:45"]
+tags = ["warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 11:45"]
+notes = "One of David’s mighty warriors, with his brother Joha the Tizite (1 Chr 11:45). Shimri is only named, so no parent is linked. The verses do not identify him with any other Jediael."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "One of David’s mighty warriors", it = "Uno dei valorosi guerrieri di Davide" }
+confidence = "low"
+sources = ["1 Chr 11:10", "1 Chr 11:45"]
+notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the warriors gives no year for any of them."

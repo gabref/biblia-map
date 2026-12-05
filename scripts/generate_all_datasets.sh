@@ -3,7 +3,7 @@
 #
 # Usage: ./scripts/generate_all_datasets.sh [--only assets/<file>.jwpub ...]
 #   Without --only, every known asset present is regenerated and
-#   frontend/public/generated/datasets.json is rebuilt from scratch.
+#   frontend/public/generated/datasets.json is rebuilt if any known asset is present.
 #   With --only, just the given assets are regenerated; datasets.json keeps
 #   the entries of the other datasets (the extractor upserts its own entry).
 #   Afterwards the cross-edition diffs in frontend/public/generated/compare/ are rebuilt for
@@ -52,9 +52,10 @@ while [[ $# -gt 0 ]]; do
    shift
 done
 
+rebuild_registry=false
 if [[ ${#selected[@]} -eq 0 ]]; then
    selected=("${!DATASET_IDS[@]}")
-   rm -f frontend/public/generated/datasets.json
+   rebuild_registry=true
 fi
 
 assets_dir="${BIBLIAMAP_ASSETS_DIR:-assets}"
@@ -63,6 +64,10 @@ for asset in "${selected[@]}"; do
    asset_file="$assets_dir/$(basename "$asset")"
    if [[ ! -f "$asset_file" ]]; then
       continue
+   fi
+   if [[ "$rebuild_registry" == true ]]; then
+      rm -f frontend/public/generated/datasets.json
+      rebuild_registry=false
    fi
 
    dataset_id="${DATASET_IDS[$asset]}"

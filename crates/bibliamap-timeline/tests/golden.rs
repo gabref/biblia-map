@@ -309,9 +309,9 @@ order = 1
 "#,
    ),
    (
-      "research/ford-record/meta.toml",
+      "research/valley-flood/meta.toml",
       r#"
-id = "ford-record"
+id = "valley-flood"
 title = { en = "The ford record", it = "Il guado" }
 summary = { en = "Dating the treaty", it = "La data del trattato" }
 about = ["ford-treaty", "valley-flood"]
@@ -323,7 +323,7 @@ reviewedBy = "Owner"
 "#,
    ),
    (
-      "research/ford-record/en.md",
+      "research/valley-flood/en.md",
       r#"## The ford
 
 *Before* the **treaty**, see `ford` and [[valley-flood]].\
@@ -349,7 +349,7 @@ Treaty | [[ford-treaty]]
 "#,
    ),
    (
-      "research/ford-record/it.md",
+      "research/valley-flood/it.md",
       "## Il guado\n\nPrima di [[valley-flood]].",
    ),
    (
@@ -357,7 +357,7 @@ Treaty | [[ford-treaty]]
       r#"id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
 ford-treaty,Ford treaty,Trattato,,event,Jer 25:1,,,,
 valley-flood,Flood,,,,,,,,
-record,Record,,,,,,,,article:ford-record
+record,Record,,,,,,,,article:valley-flood
 missing,Missing,,,,,,"Date, witness",yes,
 "#,
    ),
@@ -493,7 +493,7 @@ fn every_minor_id_is_in_a_minor_file() {
 
 // Only actual rows define ids. Links (in particular, article inline nodes) cannot
 // accidentally count as definitions and thereby hide a dangling reference.
-fn definitions() -> BTreeSet<String> {
+fn checked_entry_ids() -> BTreeSet<String> {
    let mut defined = BTreeSet::new();
    for (file, tables) in [
       ("core", &["regions", "places", "groups", "lineages"][..]),
@@ -505,7 +505,6 @@ fn definitions() -> BTreeSet<String> {
       ("territories", &["territories"]),
       ("journeys", &["journeys"]),
       ("prophecies", &["prophecies"]),
-      ("research/index", &["articles"]),
    ] {
       let value = json(&OUTPUT, &format!("checked/{file}.json"));
       for &table in tables {
@@ -523,12 +522,13 @@ fn definitions() -> BTreeSet<String> {
 fn walk_links(
    value: &Value,
    field: &str,
-   check_id: &impl Fn(&str),
+   check_entry: &impl Fn(&str),
+   check_article: &impl Fn(&str),
    check_count: &mut impl FnMut(u64),
 ) {
    if let Some(values) = value.as_array() {
       for item in values {
-         walk_links(item, field, check_id, check_count);
+         walk_links(item, field, check_entry, check_article, check_count);
       }
       return;
    }
@@ -543,27 +543,28 @@ fn walk_links(
          "byEntry" | "entries" | "redirects" => {
             for (id, mapped) in child.as_object().unwrap() {
                if key == "redirects" {
-                  check_id(mapped.as_str().unwrap());
+                  check_entry(mapped.as_str().unwrap());
                } else {
-                  check_id(id);
+                  check_entry(id);
                   // The research index maps to article ids; passage buckets map to rows.
-                  walk_links(mapped, key, check_id, check_count);
+                  walk_links(mapped, key, check_entry, check_article, check_count);
                   if key == "byEntry" {
                      for article in mapped.as_array().unwrap().iter().filter_map(Value::as_str) {
-                        check_id(article);
+                        check_article(article);
                      }
                   }
                }
             }
             continue;
          }
-         "id" if value["type"] == "entry" || object.contains_key("blocks") => {
-            check_id(child.as_str().unwrap())
+         "id" if value["type"] == "entry" => check_entry(child.as_str().unwrap()),
+         "id" if object.contains_key("blocks") => check_article(child.as_str().unwrap()),
+         "from" | "to" if matches!(field, "lineages" | "legs") => {
+            check_entry(child.as_str().unwrap())
          }
-         "from" | "to" if matches!(field, "lineages" | "legs") => check_id(child.as_str().unwrap()),
          "path" if field == "lineages" => {
             for person in child.as_array().unwrap() {
-               check_id(person.as_str().unwrap());
+               check_entry(person.as_str().unwrap());
             }
          }
          "by" if field == "legs" => {} // Travel mode.
@@ -574,23 +575,25 @@ fn walk_links(
          | "about" | "lineages" | "through" | "via" | "stops" => {
             // Some names also occur on row arrays or numeric book/chapter fields.
             if let Some(id) = child.as_str() {
-               check_id(id);
+               check_entry(id);
             }
             if let Some(items) = child.as_array() {
                for id in items.iter().filter_map(Value::as_str) {
-                  check_id(id);
+                  check_entry(id);
                }
             }
          }
          _ => {}
       }
-      walk_links(child, key, check_id, check_count);
+      walk_links(child, key, check_entry, check_article, check_count);
    }
 }
 
 #[test]
 fn checked_set_is_closed() {
-   let defined = definitions();
+   let entries = checked_entry_ids();
+   let index = json(&OUTPUT, "checked/research/index.json");
+   let articles = ids(&index["articles"]);
    let mut removed = 0;
    for (path, bytes) in OUTPUT.iter() {
       let Some((set, _)) = path.split_once('/') else {
@@ -601,7 +604,15 @@ fn checked_set_is_closed() {
          "",
          &|id| {
             if set == "checked" {
-               assert!(defined.contains(id), "{path} references missing id {id}");
+               assert!(entries.contains(id), "{path} references missing entry {id}");
+            }
+         },
+         &|id| {
+            if set == "checked" {
+               assert!(
+                  articles.contains(id),
+                  "{path} references missing article {id}"
+               );
             }
          },
          &mut |count| {
@@ -630,11 +641,18 @@ fn checked_set_is_closed() {
    assert!(ford["ended"].is_null());
    let minor = json(&OUTPUT, "checked/people-minor.json");
    assert_eq!(minor["people"][0]["parents"], serde_json::json!([]));
-   assert!(!defined.contains("flood-fulfilment"));
-   assert!(defined.contains("ford-agreement"));
-   let article = json(&OUTPUT, "checked/research/index.json");
-   assert_eq!(article["articles"][0]["unverifiedLinks"], 3); // one about item + max(2, 1)
-   let body = json(&OUTPUT, "checked/research/ford-record.it.json");
+   assert_eq!(minor["people"][0]["unverifiedLinks"], 1);
+   assert!(
+      !entries.contains("valley-flood"),
+      "pending event counted as checked"
+   );
+   assert!(!entries.contains("flood-fulfilment"));
+   assert!(entries.contains("ford-agreement"));
+   let article = &index["articles"][0];
+   assert_eq!(article["id"], "valley-flood");
+   assert_eq!(article["about"], serde_json::json!(["ford-treaty"]));
+   assert_eq!(article["unverifiedLinks"], 3); // one about item + max(2, 1)
+   let body = json(&OUTPUT, "checked/research/valley-flood.it.json");
    assert_eq!(
       body["blocks"][1]["children"],
       serde_json::json!(["Prima di Inondazione della valle."])

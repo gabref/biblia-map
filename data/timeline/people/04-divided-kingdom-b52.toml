@@ -1227,20 +1227,21 @@ notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their 
 id = "jeduthun"
 name = { en = "Jeduthun", it = "Iedutun" }
 sex = "male"
-refs = ["1 Chr 9:16"]
+region = "judah"
+refs = ["1 Chr 16:41", "1 Chr 16:42", "1 Chr 25:1", "1 Chr 25:3", "1 Chr 25:6", "1 Chr 9:16"]
 importance = "minor"
-tags = ["levite"]
-sources = ["1 Chr 9:16"]
-notes = "1 Chr 9:16: named as the father of Galal (entry galal-son-of-jeduthun). The checklist adds Levite singer (1 Chr 16:38; 25:1); only the verse above is used here, and no verse in this passage gives his own father."
+tags = ["levite", "musician"]
+sources = ["1 Chr 16:41-42", "1 Chr 25:1", "1 Chr 25:3", "1 Chr 25:6", "1 Chr 9:16"]
+notes = "Levite singer of David's time: with Heman he sounded the instruments (1 Chr 16:41-42), and his six sons prophesied with the harp under his direction, under the king's direction (1 Chr 25:1, 3, 6). 1 Chr 9:16 names a Galal “son of Jeduthun” among the resettled Levites; read there as a descendant (entry galal-son-of-jeduthun, ancestors link). No verse gives his own father."
 
 [[people.periods]]
-region = "judah"
-when = { between = ["600 BCE", "480 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+place = "jerusalem"
+when = { between = ["1038 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Directs his sons in the singing at the house of Jehovah", it = "Dirige i figli nel canto alla casa di Geova" }
 confidence = "low"
-sources = ["1 Chr 9:16"]
-notes = "Estimated: 3 generations above obadiah-son-of-shemaiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 25:1", "1 Chr 25:6", "1 Chr 23:1-6", "1 Chr 26:31"]
+notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 gives no separate year, so the window is 1038-1037 BCE. He was active earlier too (1 Chr 16:41-42, when the Ark was brought to Jerusalem)."
 
 [[people]]
 id = "galal"
@@ -1265,7 +1266,7 @@ notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their 
 id = "galal-son-of-jeduthun"
 name = { en = "Galal (son of Jeduthun)", it = "Galal (figlio di Iedutun)" }
 sex = "male"
-parents = ["jeduthun"]
+ancestors = [{ person = "jeduthun", refs = "1 Chr 9:16" }]
 refs = ["1 Chr 9:16"]
 importance = "minor"
 tags = ["levite"]

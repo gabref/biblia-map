@@ -72,6 +72,7 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "shemaiah-son-of-jeduthun"
 name = { en = "Shemaiah (of the sons of Jeduthun)", it = "Semaia (dei figli di Iedutun)" }
 sex = "male"
+ancestors = [{ person = "jeduthun", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
 importance = "minor"
@@ -93,6 +94,7 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "uzziel-son-of-jeduthun"
 name = { en = "Uzziel (of the sons of Jeduthun)", it = "Uzziel (dei figli di Iedutun)" }
 sex = "male"
+ancestors = [{ person = "jeduthun", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
 importance = "minor"

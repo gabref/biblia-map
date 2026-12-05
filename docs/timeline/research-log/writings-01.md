@@ -242,3 +242,76 @@ exist, so the chapters carry bare `when` values copied from the journey dates), 
 People missing from `data/timeline/people/` that these chapters feature: `elijah`, `elisha`, `eli`, `absalom`, `joab`, `hiram`,
 `jonathan-son-of-saul`, `naaman`, `hazael`, `ben-hadad`, `stephen`, `philip-evangelist`, `cornelius`.
 Places that would sharpen items: `gerar`, `moriah`, `gibeon`, `ziklag`, `ramoth-gilead`, `cyprus`.
+
+## Second check 2026-12-05
+
+Every `refersTo` item of the first pass was re-read against its chapter (English verse text on disk), against the dated entries
+as they stand now (events, people with periods, journeys, regions, loaded by script), and, for the Italian labels, against the
+Italian verse text. No web page was opened; no `review` field written.
+
+### Counts
+
+- Items checked: 145 (all of them, in 111 overrides).
+- Items changed: 25 (value, confidence, mode, label or notes). Items added: 3 (one in Genesis 11, two from splitting Acts 22-23).
+  Items left as they were: 120. Now 148 items in 112 overrides (high 77, medium 47, low 24).
+- Re-sync with the corrected dates: 4 items changed (2 Ki 10, 15, 16; the Jehu event note in 2 Ki 9). All other copied or derived
+  `when` values were recomputed from the current entries and agree (Uzziah, Jotham, Hezekiah, Manasseh, Josiah, Jehoiakim, Zedekiah,
+  Hoshea's neighbours, Paul's three journeys, the Flood and Noah dates). `noah-builds-ark` is linked by id and no date is copied.
+- `refersTo = []` is used nowhere (no chapter here is itself the event), as it should be.
+- `check --strict`: 0 errors, 0 warnings.
+
+### Changes
+
+| Book and chapters | Field | Before → after | Reason |
+| --- | --- | --- | --- |
+| 2 Ki 10 [10:29-36] | `when`, notes | 904 BCE - 877 BCE → c. 904 BCE - c. 877 BCE | Jehu's reign is now c. 904 - c. 877 BCE in `jehu-son-of-nimshi`. |
+| 2 Ki 15 | `when`, notes | 829 BCE - c. 748 BCE → 829 BCE - c. 758 BCE | Hoshea's reign now starts c. 758 BCE. |
+| 2 Ki 15 | notes | added the 15:30 oddity | "20th year of Jotham" against 16 years (777-762): Hoshea's entry draws c. 758 and keeps c. 748 for the nine years of 17:1; 777 - 19 = 758 agrees with counting from the start of Jotham's kingship. Stays unreconciled and says so. |
+| 2 Ki 16 | `when`, notes | 762 BCE - 746 BCE → 761 BCE - 746 BCE | Ahaz now starts 761 BCE. |
+| 2 Ki 9 | notes | none → added | `jehu-anointed-and-kills-joram` is c. 904 BCE, Jehoram of Israel ends c. 905 BCE: one year, both circa, and Jehoram's entry says his last year touches Jehu's first. Not a contradiction. |
+| 2 Ki 2-7 | `when`, notes | c. 919 BCE - c. 905 BCE → c. 917 BCE - c. 905 BCE | Ch. 2 follows Ahaziah's death (2 Ki 1:17), so it cannot start before Jehoram of Israel (c. 917). |
+| 2 Ki 8 | Italian label | Ioram e Acazia → Ieoram e Acazia | Italian text writes Ieoràm. |
+| Gen 5 | notes | added | The chapter also lists deaths down to Methuselah (2370 BCE); only the births are drawn, as before. |
+| Gen 9 [9:18-29] | notes | "after the Flood (2369) ... 350 years ... 2020" → counted from the Flood's start 2370 (Noah 600) | The old arithmetic was off by one; the dates are unchanged. |
+| Gen 11 [11:10-32] | `when`, label | 2370 BCE - 1943 BCE, "From Shem to the death of Terah" / "Da Sem alla morte di Terach" → 2368 BCE - 1943 BCE, "From Arpachshad ..." / "Da Arpacsad alla morte di Tera" | Gen 11:10 gives Arpachshad's birth (2368, stored), not the Flood year; the Italian text writes Tera. |
+| Gen 11 [11:27-32] | new item | none → event `abraham-leaves-ur` (high) | Gen 11:31 narrates leaving Ur; the event exists (dated only "before 1943 BCE"). |
+| Gen 20 | Italian label | a Gerar → a Gherar | Italian text: Gherar. |
+| Gen 26 | Italian label | Gerar, Beer-Sheba → Gherar, Beer-Seba | Italian text. |
+| Gen 25 [25:19-34] | `refs`, `sources`, notes | Gen 25:19-34 → Gen 25:19-26 | Only 25:19-26 narrates the birth (1858 BCE); the grown boys and the birthright (25:27-34) are undated. |
+| Gen 48 | notes | reworded | The year rests on the sequence into ch. 49 (c. 1711 in `jacob-blesses-twelve-sons`), not on an invented count. Confidence kept (medium). |
+| 1 Sam 8-12 | confidence, notes | high → medium | Only 9:1-10:27 narrates the anointing; ch. 8 leads up to it, 11-12 follow. |
+| 2 Sam 1 | confidence, notes | medium → low | Only bounded by two dated entries (1078, 1077): the rule for `low`. |
+| 2 Sam 6-24 | notes | added | Ch. 21-24 are an appendix out of time order and 22:1, 23:8-39 look back to before David reigned. |
+| 1 Ki 2 | `when`, confidence | 1037 BCE (medium) → 1037 BCE - c. 1034 BCE (low) | The chapter runs to Shimei's three years (2:36-46); the end is a bounded guess. |
+| 1 Ki 5-6 | confidence, notes | high → medium | Ch. 6 narrates the building (`temple-built`); ch. 5 is the preparation before it starts (6:1). |
+| 1 Ki 9 [9:1-9] | item | event `temple-dedication` (medium) → `when = "1014 BCE"`, "Jehovah appears to Solomon a second time" (medium) | 9:1 places it after both houses were finished (20 years from 1034 = 1014), not at the dedication of 1026; 7:1-12 already uses 1014. |
+| 1 Ki 12 | Italian label | Jeroboamo → Geroboamo | Italian text. |
+| 1 Ki 22 | Italian label | Ramot di Galaad → Ramot-Galaad | Italian text. |
+| Acts 9 | Italian label | Giaffa → Ioppe | Italian text. |
+| Acts 11 [11:1-18] | `mode`, confidence | narrates, high → recalls, medium | Peter's report to the brothers looks back on ch. 10. |
+| Acts 13-14 | `region` | aram, asia-minor → aram, cyprus, asia-minor | The first tour crosses Cyprus (13:4-12); the region exists. |
+| Acts 22-23 | override | one override "22-23" (arrest event, medium) → ch. 22 (arrest event, medium) and ch. 23: 23:1-22 (arrest event, medium) + 23:23-35 `paul-before-felix` (high) | The event's own verses start at 23:23. |
+
+### Checked and left (no change needed)
+
+- All `high` items on a single event: verses read, and the item's `refs` inside the chapter. Gen 29-30, 42-44, 2 Ki 25, Acts 25-26
+  and the other high ranges fit their event; the split points (Gen 8/9, 11, 12, 21, 41, 45, 47, 49/50; 1 Ki 7/8/9, 12; 2 Ki 10, 17/18, 22/23,
+  24/25; Acts 1, 9, 11, 18, 28) fall at the verses named.
+- Paul's tours: the data model lets `refersTo` name an event, a person, a period or the future, not a journey, so the three tours stay
+  bare `when` values equal to the journey dates (c. 47-48, c. 49-52, c. 52-56 CE), and agree with `paul-missionary-tours` (c. 47-56 CE),
+  which covers the three together and would be too wide for Acts 13-14.
+- Names in the Italian labels were all checked in the Italian verse text; the ones not listed above are as printed there (Abraamo,
+  Abimelec, Noè, Ghilboa, Ebron, Acab, Giosafat, Ieu, Atalia, Ioas, Ioacaz, Osea, Peca, Ezechia, Sedechia, Ghedalia, Nabucodonosor).
+
+### Doubts, left for the owner
+
+- Gen 3, 4, 10, 20, 22, 26, 38: `low` spans bounded by two entries; Gen 26 starts at the twins' birth (1858) only because the text order puts
+  Gerar after Gen 25, and Gen 22 starts at Isaac's weaning (1913) as a guess for "a boy".
+- Gen 27 is `medium` on the sequence into `jacob-dream-at-bethel` (1781, medium); the blessing itself could be earlier.
+- 1 Sam 1-7 (medium): the start (Samuel's birth, c. 1180) is derived, the end (1117) is only the point where Saul comes in.
+- 1 Sam 17-30 starts at David's birth (1107), the loosest possible bound; the data has no anointing year to tighten it.
+- 1 Ki 9:10-28 could start at 1014 ("at the end of 20 years"), but 9:15-25 looks back over the whole reign; left at 1037-998.
+- 2 Ki 2-7: Elisha's miracles of ch. 4-6 do not name the king of Israel; they are placed in Jehoram's reign by sequence only.
+- Event dates the items inherit and that were not re-derived here: `noah-builds-ark` (low, c. 2420-2370), `jehu-anointed-and-kills-joram`
+  (c. 904 against Jehoram's end c. 905), `hezekiah-reforms` (745) against 2 Ki 20 (732) and the 14th-year count of 18:13.
+- Gen 20: `abimelech-in-abrahams-time` exists as a person with a point period (c. 1919); not linked, the bare span is richer.

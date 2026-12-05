@@ -32,7 +32,7 @@ refersTo = [
 [[overrides]]
 chapters = "8-12"
 refersTo = [
-  { event = "saul-anointed", mode = "narrates", refs = "1 Sam 8:1-12:25", confidence = "high", sources = ["1 Sam 8:1-12:25"], notes = "Ch. 8 (the request for a king) leads to the anointing (9-10); 11-12 confirm Saul at Gilgal." },
+  { event = "saul-anointed", mode = "narrates", refs = "1 Sam 8:1-12:25", confidence = "medium", sources = ["1 Sam 8:1-12:25"], notes = "Only 1 Sam 9:1-10:27 narrates the anointing and the public choice of Saul, the dated event; ch. 8 (the request for a king) leads up to it and ch. 11-12 (the victory over Ammon, the kingship renewed at Gilgal, Samuel’s farewell) follow it." },
 ]
 
 [[overrides]]

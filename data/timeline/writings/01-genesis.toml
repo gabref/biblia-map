@@ -41,7 +41,7 @@ refersTo = [
 [[overrides]]
 chapters = 5
 refersTo = [
-  { when = "4026 BCE - 2470 BCE", label = { en = "From Adam to the birth of Noah’s sons", it = "Da Adamo alla nascita dei figli di Noè" }, mode = "narrates", confidence = "medium", sources = ["Gen 5:1-32"], notes = "Derived: the genealogy runs from Adam (4026 BCE) to Noah’s 500th year (Gen 5:32), when Shem, Ham and Japheth begin to be born; 2970 - 500 = 2470 BCE, the date stored for Japheth." },
+  { when = "4026 BCE - 2470 BCE", label = { en = "From Adam to the birth of Noah’s sons", it = "Da Adamo alla nascita dei figli di Noè" }, mode = "narrates", confidence = "medium", sources = ["Gen 5:1-32"], notes = "Derived: the genealogy runs from Adam (4026 BCE) to Noah’s 500th year (Gen 5:32), when Shem, Ham and Japheth begin to be born; 2970 - 500 = 2470 BCE, the date stored for Japheth. The chapter also gives the deaths of the line (to Methuselah, Gen 5:27, 2370 BCE in the data); those later years are not drawn, only the births of the line." },
 ]
 
 [[overrides]]
@@ -67,7 +67,7 @@ refersTo = [
 chapters = 9
 refersTo = [
   { event = "noah-sacrifice-and-rainbow", mode = "narrates", refs = "Gen 9:1-17", confidence = "high", sources = ["Gen 9:1-17"] },
-  { person = "noah", when = "2369 BCE - 2020 BCE", mode = "narrates", refs = "Gen 9:18-29", confidence = "medium", sources = ["Gen 9:18-29"], notes = "Derived: after the Flood (2369 BCE) Noah lived 350 years (Gen 9:28), to 2020 BCE, the death year stored for him." },
+  { person = "noah", when = "2369 BCE - 2020 BCE", mode = "narrates", refs = "Gen 9:18-29", confidence = "medium", sources = ["Gen 9:18-29"], notes = "Derived: Noah lived 350 years after the Flood (Gen 9:28); counted from the Flood’s start (2370 BCE, Noah 600 years old, Gen 7:6) that is 2020 BCE, the death year stored for him. The span starts when he left the ark (2369 BCE)." },
 ]
 
 [[overrides]]
@@ -80,7 +80,8 @@ refersTo = [
 chapters = 11
 refersTo = [
   { event = "tower-of-babel", mode = "narrates", refs = "Gen 11:1-9", confidence = "high", sources = ["Gen 11:1-9"] },
-  { when = "2370 BCE - 1943 BCE", label = { en = "From Shem to the death of Terah", it = "Da Sem alla morte di Terach" }, mode = "narrates", refs = "Gen 11:10-32", confidence = "medium", sources = ["Gen 11:10-32"], notes = "Derived: the line from Shem (Arpachshad born 2 years after the Flood, Gen 11:10) to the death of Terah in Haran (Gen 11:32), 1943 BCE in the data." },
+  { when = "2368 BCE - 1943 BCE", label = { en = "From Arpachshad to the death of Terah", it = "Da Arpacsad alla morte di Tera" }, mode = "narrates", refs = "Gen 11:10-32", confidence = "medium", sources = ["Gen 11:10-32"], notes = "Derived: Arpachshad was born 2 years after the Flood (Gen 11:10), 2370 - 2 = 2368 BCE (stored on arpachshad), and the line runs to the death of Terah in Haran (Gen 11:32), 1943 BCE in the data. The lifespans the verses add for later generations run past that end (Eber to 1839 BCE, for example) and are not drawn." },
+  { event = "abraham-leaves-ur", mode = "narrates", refs = "Gen 11:27-32", confidence = "high", sources = ["Gen 11:27-32"], notes = "Gen 11:31: Terah takes Abram, Sarai and Lot out of Ur for Canaan and they settle at Haran. The event is dated only as before 1943 BCE." },
 ]
 
 [[overrides]]
@@ -135,7 +136,7 @@ refersTo = [
 [[overrides]]
 chapters = 20
 refersTo = [
-  { when = "c. 1919 BCE - 1918 BCE", region = "canaan", label = { en = "Abraham and Abimelech at Gerar", it = "Abraamo e Abimelec a Gerar" }, mode = "narrates", confidence = "low", sources = ["Gen 20:1-18", "Gen 21:1-2"], notes = "Bounded only: after Sodom (c. 1919 BCE, Gen 19) and before Isaac’s birth (1918 BCE), which Sarah’s pregnancy at Gen 20:17-18 and 21:1-2 puts right after." },
+  { when = "c. 1919 BCE - 1918 BCE", region = "canaan", label = { en = "Abraham and Abimelech at Gerar", it = "Abraamo e Abimelec a Gherar" }, mode = "narrates", confidence = "low", sources = ["Gen 20:1-18", "Gen 21:1-2"], notes = "Bounded only: after Sodom (c. 1919 BCE, Gen 19) and before Isaac’s birth (1918 BCE), which Sarah’s pregnancy at Gen 20:17-18 and 21:1-2 puts right after." },
 ]
 
 [[overrides]]
@@ -167,13 +168,13 @@ refersTo = [
 chapters = 25
 refersTo = [
   { event = "death-of-abraham", mode = "narrates", refs = "Gen 25:7-11", confidence = "high", sources = ["Gen 25:7-11"] },
-  { event = "birth-of-esau-and-jacob", mode = "narrates", refs = "Gen 25:19-34", confidence = "high", sources = ["Gen 25:19-34"] },
+  { event = "birth-of-esau-and-jacob", mode = "narrates", refs = "Gen 25:19-26", confidence = "high", sources = ["Gen 25:19-26"], notes = "Gen 25:27-34 (the boys grown up, the sale of the birthright) is not dated and is not covered by this link." },
 ]
 
 [[overrides]]
 chapters = 26
 refersTo = [
-  { when = "1858 BCE - 1818 BCE", region = "canaan", label = { en = "Isaac in Gerar and Beer-sheba", it = "Isacco a Gerar e a Beer-Sheba" }, mode = "narrates", confidence = "low", sources = ["Gen 26:1-35"], notes = "Bounded only: Isaac has the twins (born 1858 BCE) and the chapter closes with Esau marrying at 40 (Gen 26:34), 1858 - 40 = 1818 BCE; the famine itself is undated." },
+  { when = "1858 BCE - 1818 BCE", region = "canaan", label = { en = "Isaac in Gerar and Beer-sheba", it = "Isacco a Gherar e a Beer-Seba" }, mode = "narrates", confidence = "low", sources = ["Gen 26:1-35"], notes = "Bounded only: Isaac has the twins (born 1858 BCE) and the chapter closes with Esau marrying at 40 (Gen 26:34), 1858 - 40 = 1818 BCE; the famine itself is undated." },
 ]
 
 [[overrides]]
@@ -294,7 +295,7 @@ refersTo = [
 [[overrides]]
 chapters = 48
 refersTo = [
-  { when = "c. 1711 BCE", region = "egypt", label = { en = "Jacob blesses Ephraim and Manasseh", it = "Giacobbe benedice Efraim e Manasse" }, mode = "narrates", confidence = "medium", sources = ["Gen 48:1-21"], notes = "Derived: Jacob is dying (Gen 48:1-2, 21), so shortly before his death in 1711 BCE; no year is given." },
+  { when = "c. 1711 BCE", region = "egypt", label = { en = "Jacob blesses Ephraim and Manasseh", it = "Giacobbe benedice Efraim e Manasse" }, mode = "narrates", confidence = "medium", sources = ["Gen 48:1-21"], notes = "Derived by sequence: Jacob is dying (Gen 47:29-31; 48:1-2, 21) and ch. 49 (his last words and death, c. 1711 BCE in jacob-blesses-twelve-sons) follows at once; no year is given in the chapter." },
 ]
 
 [[overrides]]

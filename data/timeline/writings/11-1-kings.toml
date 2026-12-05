@@ -20,7 +20,7 @@ refersTo = [
 [[overrides]]
 chapters = 2
 refersTo = [
-  { when = "1037 BCE", place = "jerusalem", label = { en = "David’s death; Solomon secures the throne", it = "Morte di Davide; Salomone consolida il trono" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 2:1-46"], notes = "Derived: David’s death year as stored (1037 BCE, 1 Ki 2:10-12) where Solomon’s reign begins." },
+  { when = "1037 BCE - c. 1034 BCE", place = "jerusalem", label = { en = "David’s death; Solomon secures the throne", it = "Morte di Davide; Salomone consolida il trono" }, mode = "narrates", confidence = "low", sources = ["1 Ki 2:1-46"], notes = "Bounded only: David’s death year as stored (1037 BCE, 1 Ki 2:10-12) where Solomon’s reign begins; the chapter ends with Shimei, who after being confined in Jerusalem left it at the end of three years (2:36-46), so about 1037 - 3 = c. 1034 BCE; the chapter gives no year of its own." },
 ]
 
 [[overrides]]
@@ -32,7 +32,7 @@ refersTo = [
 [[overrides]]
 chapters = "5-6"
 refersTo = [
-  { event = "temple-built", mode = "narrates", refs = "1 Ki 5:1-6:38", confidence = "high", sources = ["1 Ki 5:1-6:38"] },
+  { event = "temple-built", mode = "narrates", refs = "1 Ki 5:1-6:38", confidence = "medium", sources = ["1 Ki 5:1-6:38"], notes = "Ch. 6 narrates the building, begun in Solomon’s 4th year (6:1) and finished in his 11th (6:37-38), the dated event; ch. 5 (the arrangements with Hiram of Tyre and the labour levies) leads up to it." },
 ]
 
 [[overrides]]
@@ -51,7 +51,7 @@ refersTo = [
 [[overrides]]
 chapters = 9
 refersTo = [
-  { event = "temple-dedication", mode = "narrates", refs = "1 Ki 9:1-9", confidence = "medium", sources = ["1 Ki 9:1-9"], notes = "God’s reply to the dedication prayer (9:1-9)." },
+  { when = "1014 BCE", place = "jerusalem", label = { en = "Jehovah appears to Solomon a second time", it = "Geova appare a Salomone una seconda volta" }, mode = "narrates", refs = "1 Ki 9:1-9", confidence = "medium", sources = ["1 Ki 9:1-9"], notes = "Derived: 9:1 sets it when Solomon had finished the temple and his own house, 20 years in all (1 Ki 9:10; 6:37-38 and 7:1): 1034 - 20 = 1014 BCE. It answers the prayer of the dedication (9:3), which is the earlier event temple-dedication, 1026 BCE." },
   { when = "1037 BCE - 998 BCE", place = "jerusalem", label = { en = "Solomon’s building projects and trade", it = "Le costruzioni e i commerci di Salomone" }, mode = "narrates", refs = "1 Ki 9:10-28", confidence = "low", sources = ["1 Ki 9:10-28"], notes = "Bounded only: within Solomon’s reign (1037-998 BCE); 9:10 counts 20 years after the temple and palace, not dated further." },
 ]
 
@@ -65,7 +65,7 @@ refersTo = [
 chapters = 12
 refersTo = [
   { event = "kingdom-divided", mode = "narrates", refs = "1 Ki 12:1-24", confidence = "high", sources = ["1 Ki 12:1-24"] },
-  { when = "997 BCE", region = "samaria", label = { en = "Jeroboam’s calf worship at Bethel and Dan", it = "Jeroboamo e i vitelli a Betel e Dan" }, mode = "narrates", refs = "1 Ki 12:25-33", confidence = "low", sources = ["1 Ki 12:25-33"], notes = "Bounded only: set at the start of Jeroboam’s reign (997 BCE, stored on jeroboam); the text gives no year." },
+  { when = "997 BCE", region = "samaria", label = { en = "Jeroboam’s calf worship at Bethel and Dan", it = "Geroboamo e i vitelli a Betel e Dan" }, mode = "narrates", refs = "1 Ki 12:25-33", confidence = "low", sources = ["1 Ki 12:25-33"], notes = "Bounded only: set at the start of Jeroboam’s reign (997 BCE, stored on jeroboam); the text gives no year." },
 ]
 
 [[overrides]]
@@ -95,5 +95,5 @@ refersTo = [
 [[overrides]]
 chapters = 22
 refersTo = [
-  { when = "c. 920 BCE", region = ["samaria", "judah"], label = { en = "Ahab’s death at Ramoth-gilead; Jehoshaphat of Judah", it = "Morte di Acab a Ramot di Galaad; Giosafat di Giuda" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 22:1-53"], notes = "Derived: the end of Ahab’s reign as stored (c. 920 BCE; an alternative c. 919 BCE is recorded on ahab), 1 Ki 22:34-40." },
+  { when = "c. 920 BCE", region = ["samaria", "judah"], label = { en = "Ahab’s death at Ramoth-gilead; Jehoshaphat of Judah", it = "Morte di Acab a Ramot-Galaad; Giosafat di Giuda" }, mode = "narrates", confidence = "medium", sources = ["1 Ki 22:1-53"], notes = "Derived: the end of Ahab’s reign as stored (c. 920 BCE; an alternative c. 919 BCE is recorded on ahab), 1 Ki 22:34-40." },
 ]

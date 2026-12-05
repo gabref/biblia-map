@@ -14,7 +14,7 @@ sources = ["nwtsty Table of the Books of the Bible"]
 [[overrides]]
 chapters = 1
 refersTo = [
-  { when = "1078 BCE - 1077 BCE", region = "canaan", label = { en = "David hears of Saul’s death", it = "Davide apprende la morte di Saul" }, mode = "narrates", confidence = "medium", sources = ["2 Sam 1:1-27", "2 Sam 2:1-4"], notes = "Derived: Saul dies 1078 BCE and David becomes king in Hebron 1077 BCE (david-king-of-judah); the news comes between (2 Sam 1:1; 2:1-4)." },
+  { when = "1078 BCE - 1077 BCE", region = "canaan", label = { en = "David hears of Saul’s death", it = "Davide apprende la morte di Saul" }, mode = "narrates", confidence = "low", sources = ["2 Sam 1:1-27", "2 Sam 2:1-4"], notes = "Bounded only: Saul dies 1078 BCE and David becomes king in Hebron 1077 BCE (david-king-of-judah); the news reaches Ziklag and David moves to Hebron between (2 Sam 1:1; 2:1-4), but the chapter gives no year of its own." },
 ]
 
 [[overrides]]
@@ -39,5 +39,5 @@ refersTo = [
 [[overrides]]
 chapters = "6-24"
 refersTo = [
-  { when = "1070 BCE - 1037 BCE", region = "canaan", label = { en = "David’s reign in Jerusalem", it = "Il regno di Davide a Gerusalemme" }, mode = "narrates", refs = "2 Sam 6:1-24:25", confidence = "low", sources = ["2 Sam 6:1-24:25"], notes = "Bounded only: after the capture of Jerusalem (1070 BCE) and before David’s death (1037 BCE, stored on david); 33 years in Jerusalem (2 Sam 5:5). The chapters give no years of their own." },
+  { when = "1070 BCE - 1037 BCE", region = "canaan", label = { en = "David’s reign in Jerusalem", it = "Il regno di Davide a Gerusalemme" }, mode = "narrates", refs = "2 Sam 6:1-24:25", confidence = "low", sources = ["2 Sam 6:1-24:25"], notes = "Bounded only: after the capture of Jerusalem (1070 BCE) and before David’s death (1037 BCE, stored on david); 33 years in Jerusalem (2 Sam 5:5). The chapters give no years of their own. Ch. 21-24 are an appendix not set in time order (22:1 recalls the day Jehovah rescued David from Saul; 23:8-39 lists deeds, some from before David was king), so the span is the whole reign, not a sequence." },
 ]

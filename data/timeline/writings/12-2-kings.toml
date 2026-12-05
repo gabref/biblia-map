@@ -20,26 +20,26 @@ refersTo = [
 [[overrides]]
 chapters = "2-7"
 refersTo = [
-  { when = "c. 919 BCE - c. 905 BCE", region = ["samaria", "aram"], label = { en = "Elijah taken up; Elisha’s early ministry; the wars with Moab and Syria", it = "Elia portato via; i primi anni di Eliseo; le guerre con Moab e Siria" }, mode = "narrates", refs = "2 Ki 2:1-7:20", confidence = "low", sources = ["2 Ki 2:1-7:20"], notes = "Bounded only: from Ahaziah of Israel (c. 919 BCE) to the end of Jehoram of Israel (c. 905 BCE), both stored in the people file; the chapters name no year and the order of Elisha’s miracles within it is not dated." },
+  { when = "c. 917 BCE - c. 905 BCE", region = ["samaria", "aram"], label = { en = "Elijah taken up; Elisha’s early ministry; the wars with Moab and Syria", it = "Elia portato via; i primi anni di Eliseo; le guerre con Moab e Siria" }, mode = "narrates", refs = "2 Ki 2:1-7:20", confidence = "low", sources = ["2 Ki 2:1-7:20"], notes = "Bounded only: ch. 2 follows the death of Ahaziah of Israel (2 Ki 1:17), so the span runs from the start of Jehoram of Israel (c. 917 BCE) to the end of his reign (c. 905 BCE), both stored in the people file; the chapters name no year and the order of Elisha’s miracles within it is not dated." },
 ]
 
 [[overrides]]
 chapters = 8
 refersTo = [
-  { when = "913 BCE - c. 905 BCE", region = ["judah", "aram"], label = { en = "Elisha and Hazael; Jehoram and Ahaziah of Judah", it = "Eliseo e Azael; Ioram e Acazia di Giuda" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 8:1-29"], notes = "Derived: from the start of Jehoram of Judah (913 BCE) to the end of Jehoram of Israel (c. 905 BCE), stored in the people file. 8:1-6 (the Shunammite’s land) is not dated within it." },
+  { when = "913 BCE - c. 905 BCE", region = ["judah", "aram"], label = { en = "Elisha and Hazael; Jehoram and Ahaziah of Judah", it = "Eliseo e Azael; Ieoram e Acazia di Giuda" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 8:1-29"], notes = "Derived: from the start of Jehoram of Judah (913 BCE) to the end of Jehoram of Israel (c. 905 BCE), stored in the people file. 8:1-6 (the Shunammite’s land) is not dated within it." },
 ]
 
 [[overrides]]
 chapters = 9
 refersTo = [
-  { event = "jehu-anointed-and-kills-joram", mode = "narrates", confidence = "high", sources = ["2 Ki 9:1-37"] },
+  { event = "jehu-anointed-and-kills-joram", mode = "narrates", confidence = "high", sources = ["2 Ki 9:1-37"], notes = "The event is c. 904 BCE (Jehu’s start in the data) and Jehoram of Israel’s reign ends c. 905 BCE: one year apart, both circa, and the Jehoram entry says its last year touches Jehu’s first. Ch. 8 therefore ends where this chapter begins, within a year." },
 ]
 
 [[overrides]]
 chapters = 10
 refersTo = [
   { event = "jehu-anointed-and-kills-joram", mode = "narrates", refs = "2 Ki 10:1-28", confidence = "medium", sources = ["2 Ki 10:1-28"], notes = "The destruction of Ahab’s house and Baal worship continues the coup of ch. 9." },
-  { when = "904 BCE - 877 BCE", region = "samaria", label = { en = "Jehu’s reign over Israel", it = "Il regno di Ieu su Israele" }, mode = "narrates", refs = "2 Ki 10:29-36", confidence = "medium", sources = ["2 Ki 10:29-36"], notes = "Derived: 28 years (2 Ki 10:36) from 904 BCE (stored on jehu-son-of-nimshi), to 877 BCE." },
+  { when = "c. 904 BCE - c. 877 BCE", region = "samaria", label = { en = "Jehu’s reign over Israel", it = "Il regno di Ieu su Israele" }, mode = "narrates", refs = "2 Ki 10:29-36", confidence = "medium", sources = ["2 Ki 10:29-36"], notes = "Derived: 28 years (2 Ki 10:36) from c. 904 BCE (stored on jehu-son-of-nimshi), to c. 877 BCE as stored." },
 ]
 
 [[overrides]]
@@ -69,13 +69,13 @@ refersTo = [
 [[overrides]]
 chapters = 15
 refersTo = [
-  { when = "829 BCE - c. 748 BCE", region = ["judah", "samaria"], label = { en = "Azariah (Uzziah) and Jotham of Judah; the kings of Israel to Pekah and Hoshea", it = "Azaria (Uzzia) e Iotam di Giuda; i re di Israele fino a Peca e Osea" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 15:1-38"], notes = "Derived: from the start of Uzziah (829 BCE) to Hoshea’s conspiracy against Pekah (c. 748 BCE, start of Hoshea’s reign in the data), 2 Ki 15:30. Where the chapter counts years it does not match the stored reigns exactly; the stored values are used." },
+  { when = "829 BCE - c. 758 BCE", region = ["judah", "samaria"], label = { en = "Azariah (Uzziah) and Jotham of Judah; the kings of Israel to Pekah and Hoshea", it = "Azaria (Uzzia) e Iotam di Giuda; i re di Israele fino a Peca e Osea" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 15:1-38"], notes = "Derived: from the start of Uzziah (829 BCE) to Hoshea’s conspiracy against Pekah (c. 758 BCE, start of Hoshea’s reign in the data), 2 Ki 15:30. Where the chapter counts years it does not match the stored reigns exactly; the stored values are used. Open point, 2 Ki 15:30 (“20th year of Jotham”) against Jotham’s 16 years (15:33; 777-762 BCE in the data): the Hoshea entry now draws his reign from c. 758 BCE, which agrees with counting the 20 years from the start of Jotham’s kingship (777 - 19 = 758); it keeps c. 748 BCE as the year his rule was fully established, from which the nine years of 2 Ki 17:1 run to 740 BCE. The Pekah entry ends c. 759 BCE and carries the same tension. The chapter is read here with the stored values, not reconciled." },
 ]
 
 [[overrides]]
 chapters = 16
 refersTo = [
-  { person = "ahaz-king-of-judah", when = "762 BCE - 746 BCE", place = "jerusalem", mode = "narrates", confidence = "medium", sources = ["2 Ki 16:1-20"], notes = "Derived: Ahaz’s 16 years (2 Ki 16:2) as stored: 762-746 BCE." },
+  { person = "ahaz-king-of-judah", when = "761 BCE - 746 BCE", place = "jerusalem", mode = "narrates", confidence = "medium", sources = ["2 Ki 16:1-20"], notes = "Derived: Ahaz’s 16 years (2 Ki 16:2) as stored: 761-746 BCE." },
 ]
 
 [[overrides]]

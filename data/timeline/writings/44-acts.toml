@@ -40,7 +40,7 @@ refersTo = [
 chapters = 9
 refersTo = [
   { event = "saul-conversion", mode = "narrates", refs = "Acts 9:1-19", confidence = "high", sources = ["Acts 9:1-19"] },
-  { when = "c. 34 CE - 36 CE", label = { en = "Saul’s first preaching; Peter at Lydda and Joppa", it = "Prime predicazioni di Saulo; Pietro a Lidda e Giaffa" }, mode = "narrates", refs = "Acts 9:20-43", confidence = "low", sources = ["Acts 9:20-43"], notes = "Bounded only: after the conversion (c. 34 CE) and before Cornelius (36 CE, Acts 10), which the account leads to." },
+  { when = "c. 34 CE - 36 CE", label = { en = "Saul’s first preaching; Peter at Lydda and Joppa", it = "Prime predicazioni di Saulo; Pietro a Lidda e Ioppe" }, mode = "narrates", refs = "Acts 9:20-43", confidence = "low", sources = ["Acts 9:20-43"], notes = "Bounded only: after the conversion (c. 34 CE) and before Cornelius (36 CE, Acts 10), which the account leads to." },
 ]
 
 [[overrides]]
@@ -52,7 +52,7 @@ refersTo = [
 [[overrides]]
 chapters = 11
 refersTo = [
-  { event = "cornelius-baptized", mode = "narrates", refs = "Acts 11:1-18", confidence = "high", sources = ["Acts 11:1-18"] },
+  { event = "cornelius-baptized", mode = "recalls", refs = "Acts 11:1-18", confidence = "medium", sources = ["Acts 11:1-18"], notes = "Peter reports to the Jerusalem brothers what happened at Cornelius’s house (ch. 10); it looks back on the event rather than narrating it." },
   { event = "antioch-congregation-and-famine-relief", mode = "narrates", refs = "Acts 11:19-30", confidence = "medium", sources = ["Acts 11:19-30"], notes = "The founding of the Antioch congregation (Acts 11:19-26) comes before the dated famine relief (11:27-30); the event is dated c. 46 CE." },
 ]
 
@@ -65,7 +65,7 @@ refersTo = [
 [[overrides]]
 chapters = "13-14"
 refersTo = [
-  { when = "c. 47 CE - c. 48 CE", region = ["aram", "asia-minor"], label = { en = "Paul’s first missionary tour", it = "Il primo viaggio missionario di Paolo" }, mode = "narrates", refs = "Acts 13:1-14:28", confidence = "medium", sources = ["Acts 13:1-14:28"], notes = "Dates taken from the entry paul-first-journey (c. 47-48 CE), whose legs run Acts 13:1-14:28." },
+  { when = "c. 47 CE - c. 48 CE", region = ["aram", "cyprus", "asia-minor"], label = { en = "Paul’s first missionary tour", it = "Il primo viaggio missionario di Paolo" }, mode = "narrates", refs = "Acts 13:1-14:28", confidence = "medium", sources = ["Acts 13:1-14:28"], notes = "Dates taken from the entry paul-first-journey (c. 47-48 CE), whose legs run Acts 13:1-14:28." },
 ]
 
 [[overrides]]
@@ -100,9 +100,16 @@ refersTo = [
 ]
 
 [[overrides]]
-chapters = "22-23"
+chapters = 22
 refersTo = [
-  { event = "paul-arrested-in-temple", mode = "narrates", refs = "Acts 22:1-23:35", confidence = "medium", sources = ["Acts 22:1-23:35"], notes = "Paul’s defence, the Sanhedrin and the transfer to Caesarea follow the arrest in the temple (c. 56 CE)." },
+  { event = "paul-arrested-in-temple", mode = "narrates", refs = "Acts 22:1-30", confidence = "medium", sources = ["Acts 22:1-30"], notes = "Paul’s defence on the temple steps and the commander’s questioning follow the arrest in the temple (c. 56 CE); the speech also recalls his conversion (22:6-16)." },
+]
+
+[[overrides]]
+chapters = 23
+refersTo = [
+  { event = "paul-arrested-in-temple", mode = "narrates", refs = "Acts 23:1-22", confidence = "medium", sources = ["Acts 23:1-22"], notes = "Paul before the Sanhedrin and the plot against him, in the days after the arrest in the temple (c. 56 CE)." },
+  { event = "paul-before-felix", mode = "narrates", refs = "Acts 23:23-35", confidence = "high", sources = ["Acts 23:23-35"], notes = "The transfer to Caesarea and the governor’s first hearing; the event’s own verses begin at 23:23." },
 ]
 
 [[overrides]]

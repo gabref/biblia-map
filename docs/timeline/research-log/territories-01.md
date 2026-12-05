@@ -149,3 +149,9 @@ verses on disk for 2 Ki 10:32-33, 14:25, 14:28, 23:8, 1 Ki 4:24, 11:23-25, 2 Sam
 - The India and north limits of Persia, the dates of Thrace and Macedonia, the Arabian lines, the position of Geba,
   Lebo-hamath (Lebweh), the Zered and the Ammon box.
 - A secular alternative for 587 BCE.
+
+## Re-review 2026-12-05 (project manager)
+
+- N1: `assyrian-empire-height` now marks only its start (671 BCE) as secular; the end, 632 BCE, is the JW date of the fall of Nineveh (it-1 “Assyria”).
+- N2: verses the notes rely on added to `sources`: 2 Sam 8:6, 8:14, 1 Ki 5:1, 9:10-14 (dominion); 1 Ki 12:29 (Judah, Israel rings); 2 Ki 23:8 (Israel core). Each read on disk.
+- N3: `aram-core-after-hazael` keeps the end 746 BCE; the notes already say the year is not supported (2 Ki 16:9 puts the fall of Damascus within Ahaz's reign without a year). Left as flagged.

@@ -12,7 +12,7 @@ label = { en = "Dominion of Solomon", it = "Dominio di Salomone" }
 points = [[38.08, 35.89], [35.78, 35.52], [35.51, 33.90], [35.00, 32.82], [34.46, 31.51], [33.80, 31.13], [34.41, 30.64], [34.95, 29.56], [36.00, 29.75], [36.00, 30.74], [36.81, 31.83], [36.80, 33.20], [36.10, 33.15], [35.86, 33.42], [36.35, 33.75], [36.95, 33.60], [38.27, 34.55]]
 confidence = "low"
 sources = [
-   "1 Ki 4:21", "1 Ki 4:24", "1 Ki 4:25", "1 Ki 9:26", "1 Ki 11:23-25", "2 Chr 8:3-6", "Num 34:3-5",
+   "1 Ki 4:21", "1 Ki 4:24", "1 Ki 4:25", "1 Ki 5:1", "1 Ki 9:10-14", "1 Ki 9:26", "1 Ki 11:23-25", "2 Chr 8:3-6", "Num 34:3-5", "2 Sam 8:6", "2 Sam 8:14",
    { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" },
    { cite = "it-2 “Tiphsah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004419" },
    { cite = "Wikipedia, coordinates of the limit places (Latakia, Beirut, Haifa, Gaza City, Arish, Eilat, Busaira, Azraq, Palmyra, Aleppo)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Latakia|Beirut|Haifa|Gaza_City|Arish|Eilat|Busaira,_Jordan|Azraq,_Jordan|Palmyra|Aleppo" },
@@ -27,7 +27,7 @@ importance = "major"
 points = [[35.23, 31.82], [35.44, 31.87], [35.39, 31.47], [35.22, 31.26], [34.84, 31.24], [34.85, 31.57]]
 confidence = "low"
 sources = [
-   "2 Ki 23:8", "2 Ki 18:8",
+   "2 Ki 23:8", "2 Ki 18:8", "1 Ki 12:29",
    { cite = "Wikipedia, coordinates of “Ein Gedi Nature Reserve” and “Arad, Israel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Ein_Gedi_Nature_Reserve|Arad,_Israel" },
 ]
 notes = "Approximate outline: the core of Judah in the divided kingdom, drawn as a six-point ring from the limit places of the verses. No Insight article of Judah or Israel as a kingdom was found by the search, so only verses and coordinates are the basis. Stretches. (1) North: 2 Ki 23:8 gives the extent of Judah's cities as from Geba to Beer-sheba. Geba has no coordinates in the data and none were opened, so the north-west corner is Gibeah ([35.23, 31.82], places.toml, itself a low-confidence point), a nearby site; this is an approximation of Geba, not its position. Bethel (places.toml [35.24, 31.93]), where Jeroboam put a calf (1 Ki 12:29), was Israel's, so it is no longer the corner (correction after the review). Jericho ([35.44, 31.87]) is the north-east corner. (2) East: the Dead Sea shore at En-gedi (Wikipedia, Ein Gedi Nature Reserve [35.39, 31.47]); the sea itself is not followed. (3) South-east and south: Arad (Wikipedia [35.22, 31.26]) and Beer-sheba ([34.84, 31.24], places.toml); Judah reached further into the Negeb but no source opened sets that line. (4) West: Lachish ([34.85, 31.57], places.toml) stands for the edge of the hills; 2 Ki 18:8 says Hezekiah struck the Philistines as far as Gaza, which this ring does not show. Not supported: Judah's border in the Negeb and the Shephelah in each reign."
@@ -40,7 +40,7 @@ importance = "major"
 points = [[35.00, 32.82], [35.65, 33.25], [35.58, 32.83], [35.50, 32.50], [35.44, 31.87], [35.23, 31.82], [34.75, 32.05]]
 confidence = "low"
 sources = [
-   "2 Ki 10:32-33", "2 Ki 14:25",
+   "2 Ki 10:32-33", "2 Ki 14:25", "1 Ki 12:29", "2 Ki 23:8",
    { cite = "Wikipedia, coordinates of “Beit She'an” and “Haifa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Beit_She%27an|Haifa" },
 ]
 notes = "Approximate outline: the ten-tribe kingdom without the extension of Jeroboam II, drawn from the start of the group (997) to the start of his reign, c. 844 BCE (people entry jeroboam-son-of-jehoash, 'c. 844 BCE - c. 803 BCE'; see its sources). Only the land west of the Jordan is drawn. The Israelite tribes held land east of the Jordan too, and 2 Ki 10:32-33 shows Hazael taking all Gilead and Bashan from the Jordan eastward, but no source in the data dates when that land was held or lost, so I draw the smaller extent for the long span and do not invent a window; the larger extent is drawn only for Jeroboam II (kingdom-of-israel-jeroboam-ii). Stretches. (1) North: Dan ([35.65, 33.25], places.toml), the end of the line of 1 Ki 12:29. (2) East: the Jordan, by the Sea of Galilee ([35.58, 32.83], places.toml), Beit She'an (Wikipedia [35.50, 32.50]) and Jericho ([35.44, 31.87], places.toml). (3) South: Jericho and Gibeah ([35.23, 31.82], places.toml, approximating Geba), the same corner as the north limit of the Judah outline (2 Ki 23:8; Bethel, which was Israel's, lies inside). (4) West: Joppa ([34.75, 32.05], places.toml) and Haifa (Wikipedia [35.00, 32.82]) on the coast; the line between them is straight and the Phoenician coast north of Haifa is left out. Not supported: any window for the Transjordan, the Jordan valley line and the coast."
@@ -54,7 +54,7 @@ label = { en = "Israel under Jeroboam II", it = "Israele sotto Geroboamo II" }
 points = [[35.00, 32.82], [35.65, 33.25], [36.40, 34.39], [36.48, 32.52], [36.40, 32.19], [35.80, 32.19], [35.80, 31.70], [35.57, 31.47], [35.44, 31.87], [35.23, 31.82], [34.75, 32.05]]
 confidence = "low"
 sources = [
-   "2 Ki 14:23-25", "2 Ki 14:28", "2 Ki 10:32-33", "Jer 48:2", "Jer 49:3",
+   "2 Ki 14:23-25", "2 Ki 14:28", "2 Ki 10:32-33", "Jer 48:2", "Jer 49:3", "1 Ki 12:29",
    { cite = "it-1 “Damascus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001114" },
    { cite = "Wikipedia, coordinates of “Hermel”, “Bosra” and “Wadi Mujib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Hermel|Bosra|Wadi_Mujib|Haifa" },
 ]

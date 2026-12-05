@@ -5,7 +5,7 @@
 [[territories]]
 id = "assyrian-empire-height"
 group = "assyrian-empire"
-when = { from = "671 BCE", to = "632 BCE", chronology = "secular" }
+when = { from = { year = "671 BCE", chronology = "secular" }, to = "632 BCE" }
 importance = "major"
 label = { en = "Assyria in its core lands (without Egypt, Elam and Cilicia)", it = "Assiria nelle terre centrali (senza Egitto, Elam e Cilicia)" }
 points = [[35.00, 32.82], [35.51, 33.90], [35.78, 35.52], [38.32, 38.35], [48.51, 34.80], [46.11, 30.96], [39.87, 29.81], [33.80, 31.13], [34.46, 31.51], [34.84, 31.24], [35.22, 31.26], [35.39, 31.47], [35.44, 31.87], [35.23, 31.82], [34.85, 31.57]]

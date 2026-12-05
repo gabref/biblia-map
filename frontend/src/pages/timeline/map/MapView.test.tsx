@@ -79,6 +79,19 @@ it.each([
 });
 const ruler = people.people.find(p => p.id === 'nebuchadnezzar')!;
 it.each([
+   { q: 'between', lo: -624, hi: -581, from: '625 B.C.E.', to: '582 B.C.E.' },
+   { q: 'before', lo: null, hi: -581, chronology: 'secular', from: '?', to: 'before 582 B.C.E. · secular chronology' },
+   { q: 'after', lo: -624, hi: null, from: 'after 625 B.C.E.', to: '?' },
+   { q: 'circa', lo: -600, hi: -600, chronology: 'secular', from: 'c. 601 B.C.E. · secular chronology', to: 'c. 601 B.C.E.' },
+])('shows the $q instant bounds in the scene table', async ({ from, to, ...instant }) => {
+   const period = { ...ruler.periods[0], when: { ...instant, p: 'year' } };
+   renderView('?year=-600', { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
+   fireEvent.click((await screen.findAllByRole('button', { name: 'Show as a table' }))[0]);
+   const table = screen.getByRole('table', { name: /On the scene/ });
+   const row = within(table).getByRole('row', { name: /Nebuchadnezzar/ });
+   expect(within(row).getAllByRole('cell').slice(2).map(cell => cell.textContent)).toEqual([ from, to ]);
+});
+it.each([
    [ 'en', 'Show as a table', 'B.C.E.', 'secular chronology', 'JW chronology', 'alternative dating' ],
    [ 'it', 'Mostra come tabella', 'a.E.V.', 'cronologia secolare', 'cronologia TdG', 'datazione alternativa' ],
 ] as const)('labels the reign and its alternative in the selected route and scene table in %s', async (locale, show, era, secular, jw, altLabel) => {

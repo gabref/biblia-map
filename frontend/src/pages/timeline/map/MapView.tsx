@@ -148,9 +148,14 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const yearLabel = formatYear(year, locale), world = pxPerDegree(view) < 6;
    const sceneRows = scene.map(({ person, location, period: { when } }) => {
       function endpoint(side: 'from' | 'to') {
-         if (!isSpan(when)) return formatDated(when, locale);
-         const date = when[side];
-         return formatDated(date && { ...date, chronology: date.chronology ?? when.chronology }, locale);
+         if (isSpan(when)) {
+            const date = when[side];
+            return formatDated(date && { ...date, chronology: date.chronology ?? when.chronology }, locale);
+         }
+         const bound = side === 'from' ? when.lo : when.hi;
+         if (bound === null) return formatDated(null, locale);
+         const chronology = side === 'from' || when.lo === null ? when.chronology : undefined;
+         return formatDated({ ...when, lo: bound, hi: bound, chronology }, locale);
       }
       return { who: txt(person.name, locale), where: txt(location.name, locale),
          from: endpoint('from'), to: endpoint('to'), alt: formatAlternatives(when, locale) };

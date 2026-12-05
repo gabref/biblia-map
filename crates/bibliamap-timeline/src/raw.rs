@@ -113,6 +113,86 @@ impl<'de> Deserialize<'de> for ScalarList {
    }
 }
 
+/// A citation, optionally linked to the page where the claim was checked.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Source {
+   pub cite: String,
+   pub url: Option<String>,
+}
+
+/// One citation or a list of citations. Each may be a string or a table.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Sources(pub Vec<Source>);
+
+impl Sources {
+   pub fn is_empty(&self) -> bool {
+      self.0.is_empty()
+   }
+}
+
+struct CitationVisitor;
+
+impl<'de> Visitor<'de> for CitationVisitor {
+   type Value = Source;
+
+   fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+      formatter.write_str("a citation string or a source table")
+   }
+
+   fn visit_str<E: de::Error>(self, value: &str) -> Result<Source, E> {
+      Ok(Source {
+         cite: value.to_owned(),
+         url: None,
+      })
+   }
+
+   fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Source, A::Error> {
+      Source::deserialize(MapAccessDeserializer::new(map))
+   }
+}
+
+// Each list element uses the same string and table forms as a single citation.
+impl<'de> de::DeserializeSeed<'de> for CitationVisitor {
+   type Value = Source;
+
+   fn deserialize<D: Deserializer<'de>>(self, deserializer: D) -> Result<Source, D::Error> {
+      deserializer.deserialize_any(self)
+   }
+}
+
+impl<'de> Deserialize<'de> for Sources {
+   fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+      struct SourcesVisitor;
+
+      impl<'de> Visitor<'de> for SourcesVisitor {
+         type Value = Sources;
+
+         fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+            formatter.write_str("a citation string, a source table or a list of either")
+         }
+
+         fn visit_str<E: de::Error>(self, value: &str) -> Result<Sources, E> {
+            Ok(Sources(vec![CitationVisitor.visit_str(value)?]))
+         }
+
+         fn visit_map<A: MapAccess<'de>>(self, map: A) -> Result<Sources, A::Error> {
+            Ok(Sources(vec![CitationVisitor.visit_map(map)?]))
+         }
+
+         fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Sources, A::Error> {
+            let mut sources = Vec::new();
+            while let Some(source) = seq.next_element_seed(CitationVisitor)? {
+               sources.push(source);
+            }
+            Ok(Sources(sources))
+         }
+      }
+
+      deserializer.deserialize_any(SourcesVisitor)
+   }
+}
+
 /// Either a string shorthand or the full object form `T`.
 #[derive(Debug, Clone, PartialEq)]
 pub enum StrOr<T> {
@@ -153,10 +233,10 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for StrOr<T> {
 }
 
 /// How sure we are of an assertion.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Confidence {
-   /// Stated in Scripture or in a JW reference work, and checked there.
+   /// Directly stated in a permitted source opened and checked this session.
    High,
    /// Derived from stated data (e.g. counting regnal years) or the usual JW reading.
    Medium,
@@ -166,12 +246,22 @@ pub enum Confidence {
    Unverified,
 }
 
-/// Bilingual text: `{ en: ..., it: ... }`, or a plain string (English).
+/// Whether the project owner or a designated reviewer has checked an entry.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Review {
+   #[default]
+   Pending,
+   Checked,
+}
+
+/// English and Italian text with an optional Portuguese translation, or English shorthand.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct TextObj {
    pub en: Option<String>,
    pub it: Option<String>,
+   pub pt: Option<String>,
 }
 
 pub type Text = StrOr<TextObj>;
@@ -187,7 +277,7 @@ pub enum Chronology {
 }
 
 /// How much an entry matters at a glance: decides what stays visible when zoomed out.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Importance {
    Major,
@@ -197,7 +287,7 @@ pub enum Importance {
 }
 
 /// Bible history, or secular history shown on the World lane.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Scope {
    #[default]
@@ -228,8 +318,8 @@ pub struct WhenObj {
    #[serde(default)]
    pub alternatives: Vec<When>,
    pub confidence: Option<Confidence>,
-   #[serde(default)]
-   pub sources: ScalarList,
+   /// Omitted inherits the containing record's sources; an empty list overrides them.
+   pub sources: Option<Sources>,
    pub notes: Option<String>,
 }
 
@@ -241,11 +331,13 @@ pub type When = StrOr<WhenObj>;
 
 /// Values applied to every entry of a file that does not set them itself.
 #[derive(Debug, Clone, Default, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct Defaults {
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    /// `world` for a file of secular history (`events/world/…`); people, events and groups only.
    pub scope: Option<Scope>,
 }
@@ -277,8 +369,10 @@ pub struct Region {
    #[serde(default)]
    pub aliases: ScalarList,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -294,7 +388,7 @@ pub struct PlacesFile {
 }
 
 /// What a place is; only affects its icon and whether it is labelled when zoomed out.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PlaceKind {
    /// Any settlement: city, town, village.
@@ -311,7 +405,7 @@ pub enum PlaceKind {
 }
 
 /// Present-day state of a historical place.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum TodayState {
    Inhabited,
@@ -351,8 +445,10 @@ pub struct Place {
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -367,7 +463,7 @@ pub struct GroupsFile {
    pub groups: Vec<Group>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum GroupKind {
    #[default]
@@ -413,8 +509,10 @@ pub struct Group {
    pub scope: Option<Scope>,
    pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -447,8 +545,10 @@ pub struct Territory {
    pub importance: Option<Importance>,
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -464,7 +564,7 @@ pub struct PeopleFile {
 }
 
 /// How a parent or ancestor is related to a person.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum DescentKind {
    #[default]
@@ -478,9 +578,10 @@ pub enum DescentKind {
 pub struct ParentObj {
    pub person: String,
    pub kind: Option<DescentKind>,
+   pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -540,11 +641,12 @@ impl<'de> Deserialize<'de> for Parents {
 pub struct Ancestor {
    pub person: String,
    pub kind: Option<DescentKind>,
+   pub label: Option<Text>,
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -569,8 +671,69 @@ pub struct Passage {
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Sex {
+   Male,
+   Female,
+}
+
+/// A person's first role determines their compiled colour.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Role {
+   Patriarch,
+   Judge,
+   King,
+   Queen,
+   Prophet,
+   Priest,
+   Apostle,
+   Disciple,
+   Ruler,
+}
+
+impl fmt::Display for Role {
+   fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+      formatter.write_str(match self {
+         Self::Patriarch => "patriarch",
+         Self::Judge => "judge",
+         Self::King => "king",
+         Self::Queen => "queen",
+         Self::Prophet => "prophet",
+         Self::Priest => "priest",
+         Self::Apostle => "apostle",
+         Self::Disciple => "disciple",
+         Self::Ruler => "ruler",
+      })
+   }
+}
+
+fn deserialize_roles<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Vec<Role>, D::Error> {
+   struct RolesVisitor;
+
+   impl<'de> Visitor<'de> for RolesVisitor {
+      type Value = Vec<Role>;
+
+      fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+         formatter.write_str("a role or a list of roles")
+      }
+
+      fn visit_str<E: de::Error>(self, value: &str) -> Result<Vec<Role>, E> {
+         let role = Role::deserialize(de::value::StrDeserializer::new(value))?;
+         Ok(vec![role])
+      }
+
+      fn visit_seq<A: SeqAccess<'de>>(self, seq: A) -> Result<Vec<Role>, A::Error> {
+         Vec::deserialize(de::value::SeqAccessDeserializer::new(seq))
+      }
+   }
+
+   deserializer.deserialize_any(RolesVisitor)
 }
 
 #[derive(Debug, Deserialize)]
@@ -582,6 +745,9 @@ pub struct Person {
    pub name: Text,
    #[serde(default)]
    pub aliases: ScalarList,
+   pub sex: Option<Sex>,
+   #[serde(default, deserialize_with = "deserialize_roles")]
+   pub roles: Vec<Role>,
    pub born: Option<When>,
    pub died: Option<When>,
    /// Region the people lane groups this person under; defaults to the longest period's region.
@@ -610,13 +776,15 @@ pub struct Person {
    pub scope: Option<Scope>,
    pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
 /// How this person relates to `person`: read "this person is the <kind> of `person`".
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum RelationKind {
    Sibling,
@@ -638,14 +806,14 @@ pub struct Relation {
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
 /// What a person was doing during a period.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Role {
+pub enum PeriodRole {
    Lived,
    Reigned,
    Judged,
@@ -673,13 +841,13 @@ pub struct Period {
    #[serde(default)]
    pub place: ScalarList,
    pub when: When,
-   pub role: Option<Role>,
+   pub role: Option<PeriodRole>,
    /// The group the office belongs to: `role = "reigned"`, `of = "kingdom-of-judah"`.
    pub of: Option<String>,
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -709,8 +877,10 @@ pub struct Lineage {
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -726,7 +896,7 @@ pub struct EventsFile {
 }
 
 /// A happening, or a named era drawn as a band behind the lanes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum EventKind {
    #[default]
@@ -766,8 +936,10 @@ pub struct Event {
    pub scope: Option<Scope>,
    pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -799,13 +971,15 @@ pub struct Journey {
    #[serde(default)]
    pub legs: Vec<Leg>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
 /// Means of travel for one leg.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Travel {
    Land,
@@ -823,7 +997,7 @@ pub struct Route {
    pub points: Vec<[f64; 2]>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -839,14 +1013,14 @@ pub struct Leg {
    #[serde(default)]
    pub refs: ScalarList,
    pub label: Option<Text>,
-   #[serde(default)]
-   pub people: ScalarList,
+   /// Omitted inherits the journey's travellers; an empty list means nobody.
+   pub people: Option<ScalarList>,
    #[serde(default)]
    pub via: ScalarList,
    pub route: Option<Route>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -885,15 +1059,17 @@ pub struct Prophecy {
    pub tags: ScalarList,
    pub importance: Option<Importance>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
    #[serde(default)]
    pub fulfilments: Vec<Fulfilment>,
 }
 
 /// What kind of fulfilment this is.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum FulfilmentKind {
    /// The plain, direct fulfilment.
@@ -941,8 +1117,10 @@ pub struct Fulfilment {
    #[serde(default)]
    pub refs: ScalarList,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -964,8 +1142,10 @@ pub struct WritingFile {
    pub composed: Option<When>,
    pub refers_to: Option<Vec<RefersTo>>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
    #[serde(default)]
    pub overrides: Vec<Override>,
@@ -986,8 +1166,10 @@ pub struct Override {
    pub written: Option<When>,
    pub refers_to: Option<Vec<RefersTo>>,
    pub confidence: Option<Confidence>,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -997,7 +1179,7 @@ pub struct WriterObj {
    pub person: String,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -1014,7 +1196,7 @@ pub struct WritingPlaceObj {
    pub name: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
@@ -1023,7 +1205,7 @@ pub struct WritingPlaceObj {
 pub type WritingPlace = StrOr<WritingPlaceObj>;
 
 /// How a text relates to what it refers to. Omitted = derived from the dates (later → foretells).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
    /// The text tells the story of it (Exodus 14 → the Exodus).
@@ -1054,10 +1236,28 @@ pub struct RefersToObj {
    pub label: Option<Text>,
    pub confidence: Option<Confidence>,
    #[serde(default)]
-   pub sources: ScalarList,
+   pub sources: Sources,
    pub notes: Option<String>,
 }
 
 /// An event id, or `{ event: ... }`, `{ person: ... }`, `{ when: ..., region: ... }` or
 /// `{ future: true }`.
 pub type RefersTo = StrOr<RefersToObj>;
+
+/// Metadata in research/<id>/meta.toml. Bodies are separate Markdown sources.
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct ArticleMeta {
+   pub id: Spanned<String>,
+   pub title: Spanned<Text>,
+   pub summary: Spanned<Text>,
+   pub about: Spanned<Vec<String>>,
+   #[serde(default)]
+   pub refs: ScalarList,
+   pub updated: Spanned<String>,
+   #[serde(default)]
+   pub sources: Sources,
+   pub review: Option<Review>,
+   pub reviewed_by: Option<String>,
+   pub notes: Option<String>,
+}

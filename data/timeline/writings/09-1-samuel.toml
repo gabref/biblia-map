@@ -22,3 +22,39 @@ chapters = "25-31"
 writers = ["gad", "nathan"]
 confidence = "medium"
 sources = ["1 Chr 29:29"]
+
+[[overrides]]
+chapters = "1-7"
+refersTo = [
+  { person = "samuel", when = "c. 1180 BCE - 1117 BCE", region = "canaan", mode = "narrates", refs = "1 Sam 1:1-7:17", confidence = "medium", sources = ["1 Sam 1:1-7:17"], notes = "Derived: Samuel’s birth (c. 1180 BCE, stored on samuel) to the anointing of Saul (1117 BCE), when his years as judge give way to the kingship (1 Sam 8-10)." },
+]
+
+[[overrides]]
+chapters = "8-12"
+refersTo = [
+  { event = "saul-anointed", mode = "narrates", refs = "1 Sam 8:1-12:25", confidence = "medium", sources = ["1 Sam 8:1-12:25"], notes = "Only 1 Sam 9:1-10:27 narrates the anointing and the public choice of Saul, the dated event; ch. 8 (the request for a king) leads up to it and ch. 11-12 (the victory over Ammon, the kingship renewed at Gilgal, Samuel’s farewell) follow it." },
+]
+
+[[overrides]]
+chapters = "13-15"
+refersTo = [
+  { when = "1117 BCE - 1078 BCE", region = "canaan", label = { en = "Saul’s reign: wars and his rejection", it = "Il regno di Saul: guerre e rigetto" }, mode = "narrates", refs = "1 Sam 13:1-15:35", confidence = "low", sources = ["1 Sam 13:1-15:35"], notes = "Bounded only: the events fall within Saul’s reign (1117-1078 BCE, stored on saul); the chapters give no year (1 Sam 13:1 has no number in the text)." },
+]
+
+[[overrides]]
+chapters = 16
+refersTo = [
+  { event = "david-anointed-by-samuel", mode = "narrates", refs = "1 Sam 16:1-13", confidence = "high", sources = ["1 Sam 16:1-13"] },
+]
+
+[[overrides]]
+chapters = "17-30"
+refersTo = [
+  { when = "1107 BCE - 1078 BCE", region = "canaan", label = { en = "David in Saul’s service and on the run", it = "Davide al servizio di Saul e in fuga" }, mode = "narrates", refs = "1 Sam 17:1-30:31", confidence = "low", sources = ["1 Sam 17:1-30:31"], notes = "Bounded only: from David’s birth (c. 1107 BCE, the start of the window of david-anointed-by-samuel) to Saul’s death (1078 BCE); the chapters give no years." },
+]
+
+[[overrides]]
+chapters = 31
+refersTo = [
+  { when = "1078 BCE", region = "canaan", label = { en = "Death of Saul and Jonathan on Mount Gilboa", it = "Morte di Saul e Gionatan sul monte Ghilboa" }, mode = "narrates", confidence = "medium", sources = ["1 Sam 31:1-13"], notes = "Derived: the year stored for Saul’s death (1117 + 40 years of reign, counted inclusively: 1078 BCE); 1 Sam 31 narrates it." },
+]

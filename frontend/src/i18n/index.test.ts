@@ -7,6 +7,7 @@ import {
    datasetLocale,
    formatDateIn,
    getLocale,
+   initI18n,
    interpolate,
    normalizeLocale,
    resolveLocale,
@@ -41,6 +42,16 @@ afterEach(() => {
    window.localStorage.clear();
    window.history.replaceState({}, '', '/');
    resetLocaleForTests();
+});
+
+it('has the shared timeline keys in both languages', async () => {
+   await initI18n();
+   setLocale('it');
+   expect(t('timeline.set.checked')).toBe('Solo verificata');
+   expect(t('timeline.unverifiedLinks', { count: 2 })).toBe('2 collegamenti non ancora verificati');
+   setLocale('en');
+   expect(t('timeline.review.pending')).toBe('to be verified');
+   expect(t('timeline.year.bce', { year: '607' })).toBe('607 B.C.E.');
 });
 
 describe('normalizeLocale / datasetLocale', () => {

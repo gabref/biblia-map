@@ -14,6 +14,8 @@ import {
    parseLocation,
    routeHref,
    studyHref,
+   timelineHref,
+   researchHref,
    useRoute,
    verseHref,
 } from './routes';
@@ -23,6 +25,26 @@ const datasetBooks = import.meta.glob<Book[]>('../../public/generated/*/books.js
 function parse(path: string): ReturnType<typeof parseLocation> {
    return parseLocation(new URL(path, 'https://bibliamap.test'));
 }
+
+it('parses the timeline routes', () => {
+   expect(parse('/timeline').route).toEqual({ name: 'timeline', view: 'main' });
+   expect(parse('/timeline/map').route).toEqual({ name: 'timeline', view: 'map' });
+   expect(parse('/timeline/review').route).toEqual({ name: 'timeline', view: 'review' });
+   expect(parse('/timeline/nope').route).toEqual({ name: 'notFound' });
+   expect(parse('/research').route).toEqual({ name: 'research' });
+   expect(parse('/research/why-607').route).toEqual({ name: 'research', articleId: 'why-607' });
+   expect(parse('/research/Why_607').route).toEqual({ name: 'notFound' });
+});
+it('keeps set=checked and drops any other value', () => {
+   expect(parse('/timeline?set=checked').params.set).toBe('checked');
+   expect(parse('/timeline?set=all').params.set).toBeUndefined();
+   expect(parse('/timeline?set=CHECKED').params.set).toBeUndefined();
+});
+it('carries the set across views', () => {
+   expect(timelineHref('regions', { set: 'checked', ds: 'nwt' })).toBe('/timeline/regions?ds=nwt&set=checked');
+   expect(researchHref('why-607', { set: 'checked' })).toBe('/research/why-607?set=checked');
+   expect(timelineHref('main', undefined, [ [ 'pin', 'jeremiah-25' ] ])).toBe('/timeline?pin=jeremiah-25');
+});
 
 describe('book slug table', () => {
    it('has 66 books matching every dataset books.json', () => {

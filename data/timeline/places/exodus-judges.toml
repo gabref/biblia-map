@@ -1,0 +1,117 @@
+# Places needed by the Exodus-to-Judges entries and not in places.toml.
+# Coordinates (provisional) come from the Wikipedia coordinates API, opened in this session; the
+# identification of each site is the one in the verses or, where marked, uncertain, in which case
+# no coordinates are written (batch positions-01 later gave the unplaced ones an approximate position). Everything is review = pending.
+# Schema: docs/timeline/data-model.md#places
+
+[defaults]
+confidence = "medium"
+
+[[places]]
+id = "hazor"
+name = { en = "Hazor", it = "Hazor" }
+region = "galilee"
+lat = 33.0167
+lon = 35.5669
+today = { name = { en = "Tel Hazor", it = "Tel Hazor" }, state = "ruins" }
+refs = ["Josh 11:1-11", "Judg 4:2"]
+sources = ["Judg 4:2", { cite = "it-1 “Jabin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002272" }, { cite = "Wikipedia, coordinates of “Tel Hazor”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tel_Hazor|Mount_Tabor|Gaza_City|Zorah|Heshbon&redirects=1&format=json&colprimary=1" }]
+notes = "Judg 4:2: Jabin reigned in Hazor. it-1 “Jabin” says the city was rebuilt after Joshua burned it (Josh 11:10-11). The site is taken as Tel Hazor from the Wikipedia coordinates answer, used for coordinates only; the Insight article on Hazor was not opened."
+
+[[places]]
+id = "mount-tabor"
+name = { en = "Mount Tabor", it = "Monte Tabor" }
+kind = "mountain"
+region = "galilee"
+lat = 32.6872
+lon = 35.3903
+refs = ["Judg 4:6"]
+sources = ["Judg 4:6", { cite = "Wikipedia, coordinates of “Mount Tabor”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tel_Hazor|Mount_Tabor|Gaza_City|Zorah|Heshbon&redirects=1&format=json&colprimary=1" }]
+notes = "Judg 4:6: Barak was to march to Mount Tabor with 10,000 men of Naphtali and Zebulun. The mountain is the well-known one at the edge of the Jezreel plain."
+
+[[places]]
+id = "gaza"
+name = { en = "Gaza", it = "Gaza" }
+region = "philistia"
+lat = 31.5075
+lon = 34.4597
+refs = ["Judg 16:1-3", "Judg 16:21-30"]
+sources = ["Judg 16:1", "Judg 16:21",{ cite = "Wikipedia, coordinates of “Gaza City”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tel_Hazor|Mount_Tabor|Gaza_City|Zorah|Heshbon&redirects=1&format=json&colprimary=1" }]
+notes = "A Philistine city on the southern coast. Judg 16:21: the Philistines brought the blinded Samson down to Gaza. The verses read do not say where the house of Dagon stood (Judg 16:23-30), so the place of his death is not stated by the text. Region moved from judah to philistia (Philistia, the coast from near Joppa down to Gaza and the Philistines’ five cities, it-2 “Philistia”, opened in batch positions-01)."
+
+[[places]]
+id = "zorah"
+name = { en = "Zorah", it = "Zora" }
+region = "judah"
+lat = 31.7751
+lon = 34.9854
+refs = ["Judg 13:2", "Judg 16:31"]
+sources = ["Judg 13:2", "Judg 16:31", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }, { cite = "Wikipedia, coordinates of “Zorah”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tel_Hazor|Mount_Tabor|Gaza_City|Zorah|Heshbon&redirects=1&format=json&colprimary=1" }]
+notes = "Manoah's town of the Danites (Judg 13:2); Samson was buried between Zorah and Eshtaol (Judg 16:31). Region is the nearest existing lane; Zorah later lay in Judah's land."
+
+[[places]]
+id = "heshbon"
+name = { en = "Heshbon", it = "Esbon" }
+region = "transjordan"
+lat = 31.8008
+lon = 35.8089
+refs = ["Num 21:21-26"]
+sources = ["Num 21:26", { cite = "it-2 “Sihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004117" }, { cite = "Wikipedia, coordinates of “Heshbon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&titles=Tel_Hazor|Mount_Tabor|Gaza_City|Zorah|Heshbon&redirects=1&format=json&colprimary=1" }]
+notes = "Num 21:26 and it-2 “Sihon”: city of Sihon, king of the Amorites, east of the north end of the Dead Sea. Coordinates are those of the ruins usually called Hesban."
+
+[[places]]
+id = "plains-of-moab"
+name = { en = "Plains of Moab", it = "Pianure desertiche di Moab" }
+kind = "area"
+region = "transjordan"
+lat = 31.86
+lon = 35.58
+refs = ["Num 22:1", "Deut 34:1-8"]
+confidence = "low"
+sources = ["Num 22:1", "Deut 34:1", { cite = "it-2 “Moab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003097" }, { cite = "Wikipedia, coordinates of “Jericho”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Jericho|Beth_Nimrah|Mount_Nebo" }]
+notes = "Approximate position: Num 22:1 puts the camp on the desert plains of Moab across the Jordan from Jericho, and it-2 “Moab” (opened) repeats that reference and gives no coordinates or distance. Point worked out from the description: the latitude of Jericho (Wikipedia 31.856) and a longitude a few kilometres east of the Jordan; the offset is my own estimate, not a sourced figure. Wikipedia places Beth Nimrah at 31.909, 35.638 and Mount Nebo at 31.767, 35.725, both in the same stretch of the east bank. Region: transjordan, not land-of-moab: in the time of Num 22 this strip lay north of the Arnon, which it-2 “Moab” gives as the northern limit of Moab’s land then, so it was outside that land; the region decides the lane."
+
+[[places]]
+id = "mount-hor"
+name = { en = "Mount Hor", it = "Monte Hor" }
+kind = "mountain"
+region = "edom"
+lat = 30.83
+lon = 35.05
+refs = ["Num 20:22-29", "Num 33:38-39"]
+confidence = "low"
+sources = ["Num 20:22", "Num 20:23", "Num 33:38", { cite = "it-1 “Hor”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002071" }]
+notes = "Approximate position: it-1 “Hor” prefers Jebel Madurah, which many scholars favour: about 40 km SW of the Dead Sea and about 60 km ENE of Kadesh, on the frontier of Edom as Num 20:23 says; the traditional Jebel Harun near Petra is rejected there because it lies inside Edom. No coordinates for Jebel Madurah were found in a gazetteer, so the point is worked out from those two distances: 60 km ENE of kadesh-barnea (30.64, 34.41) gives about 30.85, 34.99; 40 km SW of the south end of the Dead Sea (about 31.0, 35.45, my own estimate) gives about 30.75, 35.15 (28 km south and 28 km west: 0.26 and 0.30 degrees); the 60 km ENE figure is 23 km north and 55 km east, 0.21 and 0.58 degrees, about 30.85, 34.99; the middle of the two is about 30.80, 35.07, within 0.03 degrees of the stored point, which is kept. Alternatives: Jebel Harun (Wikipedia 30.317, 35.407, near Petra); the other Mount Hor of Num 34:7-8 (northern border) is a different mountain. Region edom: the article puts the mountain on Edom’s border (Num 20:23) and edom is the lane chosen; the point lies west of the Arabah."
+
+[[places]]
+id = "gilgal"
+name = { en = "Gilgal", it = "Ghilgal" }
+region = "judah"
+lat = 31.8825
+lon = 35.4596
+refs = ["Josh 4:19-20", "Josh 5:9-10", "Josh 14:6"]
+confidence = "low"
+sources = ["Josh 4:19", "Josh 5:10", { cite = "it-1 “Gilgal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001695" }, { cite = "Wikipedia, coordinates of “Hisham's Palace” (Khirbet al-Mafjar)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Khirbet_al-Mafjar" }]
+notes = "Approximate position: it-1 “Gilgal” puts Joshua’s Gilgal about 2 km NE of ancient Jericho (Tell es-Sultan) and prefers Khirbet el-Mafjir (suggested since 1931); the alternative it names is Khirbet en-Nitleh, which most geographers favoured earlier but where no pre-Common Era settlement was found. The Wikipedia article reached by the name Khirbet al-Mafjar (Hisham’s Palace, 31.8825, 35.4596) gives the coordinates; that this is the Khirbet el-Mafjir of the article is read from the matching name and the distance (about 2 km NE of Tell es-Sultan). The article grants that Khirbet el-Mafjir is not due east of Jericho and takes “eastern border” (Josh 4:19) to allow the north-east. The other Gilgals of the article (north of Bethel; the one of Josh 12:23) are not this entry."
+
+[[places]]
+id = "ophrah"
+name = { en = "Ophrah", it = "Ofra" }
+region = "samaria"
+lat = 32.6064
+lon = 35.2881
+refs = ["Judg 6:11", "Judg 8:32", "Judg 9:5"]
+confidence = "low"
+sources = ["Judg 6:11", "Judg 8:32", { cite = "it-2 “Ophrah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003338" }, { cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }, { cite = "Wikipedia, coordinates of “Afula”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Afula" }]
+notes = "Approximate position: Gideon’s Ophrah (Judg 6:11; buried there, Judg 8:32). it-2 “Ophrah” says it lay west of the Jordan and is tentatively identified with el-Affuleh (Afula), about 45 km N of Shechem; coordinates are Wikipedia’s for Afula. The article does not give the reasoning, so this stays low. The Ophrah of Benjamin (tentatively et-Taiyiba) is another town. Region samaria, as the other towns of the Jezreel plain (jezreel, megiddo) in places.toml."
+
+[[places]]
+id = "mizpah-in-benjamin"
+name = { en = "Mizpah (in Benjamin)", it = "Mizpa" }
+region = "judah"
+lat = 31.8853
+lon = 35.2164
+refs = ["1 Sam 7:5-16", "Jer 40:6", "Jer 41:1-3"]
+confidence = "low"
+sources = ["1 Sam 7:5", "1 Sam 7:16", "Josh 18:21-26", "Jer 40:6", "Jer 41:1-3", { cite = "it-2 “Mizpah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003093" }, { cite = "Wikipedia, coordinates of “Mizpah in Benjamin”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Mizpah_in_Benjamin|Nabi_Samwil" }]
+notes = "Approximate position: where Samuel gathered Israel (1 Sam 7:5-6) and judged (1 Sam 7:16); Gedaliah the governor held office at Mizpah, Jeremiah stayed with him there, and Ishmael killed Gedaliah (Jer 40:6; 41:1-3). it-2 “Mizpah, Mizpeh” treats Gedaliah’s Mizpah (Jer 40-41) under this same entry (the Benjamin section), and notes that most favour Tell en-Nasbeh (about 12 km N of Jerusalem), with jar handles bearing possible m-s-p letters cited in support; the alternative it names is Nebi Samwil (about 8 km NW of Jerusalem; Wikipedia 31.833, 35.180). The coordinates are Wikipedia’s for Mizpah in Benjamin (31.8853, 35.2164), the Tell en-Nasbeh area. Not Mizpeh of Gilead (Judg 11:29). Josh 18:21-26 lists Mizpeh among Benjamin’s cities. Region judah: Benjamin’s land has no region of its own and lay by Judah."

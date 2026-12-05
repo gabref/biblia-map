@@ -1,0 +1,75 @@
+# Places that the kingdom-period events and people name and that no other places file had, added by
+# research batch gaps-02 (research log: docs/timeline/research-log/gaps-02.md).
+# Identification: the Insight article of each place (opened, link in each entry) and the verse.
+# Coordinates: Wikipedia (MediaWiki API, opened), coordinates only and provisional. Where a site is
+# debated the entry is low and the note says what the article prefers; where no site is known the
+# position is approximate (research-rules.md §6). Everything is review = pending.
+# Horeb is not added: it is an alias of the place mount-sinai.
+# Schema: docs/timeline/data-model.md#places
+
+[defaults]
+confidence = "medium"
+
+[[places]]
+id = "ashdod"
+name = { en = "Ashdod", it = "Asdod" }
+region = "philistia"
+lat = 31.7536
+lon = 34.6617
+refs = ["Josh 11:22", "1 Sam 5:1"]
+sources = ["1 Sam 5:1", { cite = "it-1 “Ashdod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000412" }, { cite = "Wikipedia, coordinates of “Ashdod (ancient city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Ashdod" }]
+notes = "1 Sam 5:1: the Philistines brought the captured Ark from Ebenezer to Ashdod. it-1 “Ashdod”: one of the five principal Philistine cities, seat of the worship of Dagon; the article places it at Esdud (Tel Ashdod), a few kilometres (about 6 km) south-south-east of the present-day port city and away from the coast. The coordinates are provisional: they are Wikipedia’s for the ancient city and agree with that description."
+
+[[places]]
+id = "beth-shemesh"
+name = { en = "Beth-shemesh", it = "Bet-Semes" }
+region = "judah"
+lat = 31.7506
+lon = 34.975
+refs = ["Josh 15:10", "1 Sam 6:13"]
+sources = ["1 Sam 6:13", { cite = "it-1 “Beth-shemesh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000710" }, { cite = "Wikipedia, coordinates of “Tel Beit Shemesh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Beit_Shemesh" }]
+notes = "This is the Beth-shemesh of Judah, No. 1 in it-1 “Beth-shemesh” (the article lists four places of that name): on Judah’s northern boundary (Josh 15:10), a priestly city, to which the cows brought the Ark (1 Sam 6:9-20). The article identifies it with Tell er-Rumeileh (Tel Bet Shemesh), about 26 km W of Jerusalem, on the road to Ashdod and Ashkelon. The coordinates are provisional: they are Wikipedia’s for Tel Beit Shemesh."
+
+[[places]]
+id = "kiriath-jearim"
+name = { en = "Kiriath-jearim", it = "Chiriat-Iearim" }
+region = "judah"
+lat = 31.8047
+lon = 35.1108
+refs = ["Josh 9:17", "Josh 15:60", "1 Sam 7:1"]
+confidence = "low"
+sources = ["1 Sam 7:1", { cite = "it-2 “Kiriath-jearim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002627" }, { cite = "Wikipedia, coordinates of “Abu Ghosh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Abu_Ghosh|Kiriath-Jearim" }]
+notes = "Approximate position: 1 Sam 7:1: the men of Kiriath-jearim took the Ark into Abinadab’s house on the hill. it-2 “Kiriath-jearim” gives Deir el-Azar (Tel Qiryat Yearim) as the site commonly suggested, a hill about 14 km ENE of Beth-shemesh and 13 km WNW of Jerusalem, in the hill country on the Judah-Benjamin border (Josh 15:60). The Wikipedia article “Kiriath-Jearim” says the biblical place was identified with Abu Ghosh but gives no coordinates, and Deir el-Azar has none in the API. The point is Wikipedia’s for Abu Ghosh, a village in the same area, so it only marks the neighbourhood and is not the identification of the article."
+
+[[places]]
+id = "zarephath"
+name = { en = "Zarephath", it = "Sarepta" }
+region = "phoenicia"
+lat = 33.4575
+lon = 35.2958
+refs = ["1 Ki 17:9", "Luke 4:26"]
+sources = ["1 Ki 17:9", { cite = "it-2 “Zarephath”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004663" }, { cite = "Wikipedia, coordinates of “Sarepta”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Sarepta|Sarafand" }]
+notes = "1 Ki 17:9: Zarephath belongs to Sidon; Elijah stayed there with a widow (17:10-24). it-2 “Zarephath”: the modern village of Sarafand, c. 13 km SSW of Sidon, keeps the name, while the ancient town may lie slightly nearer the shore. The coordinates are provisional: they are Wikipedia’s for Sarepta and lie about that distance SSW of Sidon. Region phoenicia."
+
+[[places]]
+id = "mahanaim"
+name = { en = "Mahanaim", it = "Maanaim" }
+region = "transjordan"
+lat = 32.1856
+lon = 35.6866
+refs = ["Gen 32:2", "2 Sam 2:8", "2 Sam 17:24"]
+confidence = "low"
+sources = ["2 Sam 17:24", { cite = "it-2 “Mahanaim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002842" }, { cite = "Wikipedia, coordinates of “Tulul adh-Dhahab”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tulul_adh-Dhahab" }]
+notes = "2 Sam 17:24: David went to Mahanaim when Absalom crossed the Jordan; it-2 “Mahanaim”: Ish-bosheth’s capital, east of the Jordan and evidently north of the Jabbok. The exact site is uncertain: the article names Khirbet Mahneh (which many think too far north) and Aharoni’s Tell edh-Dhahab el-Gharbi, on the north bank of the Jabbok about 12 km E of the Jordan. The coordinates are Wikipedia’s for Tulul adh-Dhahab, the twin tells of which the western one is that identification (the Wikipedia article on Mahanaim has no coordinates)."
+
+[[places]]
+id = "forest-of-ephraim"
+name = { en = "Forest of Ephraim", it = "Foresta di Efraim" }
+kind = "area"
+region = "transjordan"
+lat = 32.1856
+lon = 35.6866
+refs = ["2 Sam 18:6-8"]
+confidence = "low"
+sources = ["2 Sam 18:6", "2 Sam 17:24", { cite = "it-1 “Ephraim” (No. 4)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001401" }]
+notes = "Approximate position: 2 Sam 18:6 puts the battle against Absalom in the forest of Ephraim; it-1 “Ephraim” (No. 4) says it was east of the Jordan, in Gilead, that its actual site is unknown, and that it was probably near Mahanaim. The point is therefore Mahanaim’s (place mahanaim, itself approximate), not a known site; the forest was an area, not a point."

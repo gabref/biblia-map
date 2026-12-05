@@ -13,3 +13,301 @@ sources = ["nwtsty Table of the Books of the Bible"]
 [[refersTo]]
 when = { to = "1657 BCE" }
 label = { en = "From “the beginning” to 1657 BCE", it = "Dal “principio” al 1657 a.E.V." }
+
+[[overrides]]
+chapters = 1
+refersTo = [
+  { when = { to = "4026 BCE" }, label = { en = "From “the beginning” to the creation of man", it = "Dal “principio” alla creazione dell’uomo" }, mode = "narrates", confidence = "medium", sources = ["Gen 1:1-31"], notes = "The creation days end with the making of man (Gen 1:26-31), dated by the event creation-of-adam; the start is not dated by the chapter." },
+]
+
+[[overrides]]
+chapters = 2
+refersTo = [
+  { event = "creation-of-adam", mode = "narrates", refs = "Gen 2:7-25", confidence = "high", sources = ["Gen 2:7-8", "Gen 2:21-22"] },
+]
+
+[[overrides]]
+chapters = 3
+refersTo = [
+  { when = "4026 BCE - 3896 BCE", region = "mesopotamia", label = { en = "Adam and Eve in Eden and expelled", it = "Adamo ed Eva nell’Eden e cacciati" }, mode = "narrates", confidence = "low", sources = ["Gen 3:23-24", "Gen 4:1", "Gen 4:25"], notes = "Bounded only: after Adam was created (4026 BCE) and before Seth was born (3896 BCE), since Cain and Abel are born after the expulsion (Gen 4:1-2, 4:25)." },
+]
+
+[[overrides]]
+chapters = 4
+refersTo = [
+  { when = "4026 BCE - 3791 BCE", label = { en = "Cain and Abel; Cain’s line; Seth and Enosh", it = "Caino e Abele; la linea di Caino; Set ed Enos" }, mode = "narrates", confidence = "low", sources = ["Gen 4:1-26", "Gen 5:6"], notes = "Bounded only: from Adam’s creation (4026 BCE) to the birth of Enosh, Seth’s son (3791 BCE, Gen 4:26 with Gen 5:6)." },
+]
+
+[[overrides]]
+chapters = 5
+refersTo = [
+  { when = "4026 BCE - 2470 BCE", label = { en = "From Adam to the birth of Noah’s sons", it = "Da Adamo alla nascita dei figli di Noè" }, mode = "narrates", confidence = "medium", sources = ["Gen 5:1-32"], notes = "Derived: the genealogy runs from Adam (4026 BCE) to Noah’s 500th year (Gen 5:32), when Shem, Ham and Japheth begin to be born; 2970 - 500 = 2470 BCE, the date stored for Japheth. The chapter also gives the deaths of the line (to Methuselah, Gen 5:27, 2370 BCE in the data); those later years are not drawn, only the births of the line." },
+]
+
+[[overrides]]
+chapters = 6
+refersTo = [
+  { event = "noah-builds-ark", mode = "narrates", confidence = "high", sources = ["Gen 6:13-22"], notes = "Gen 6:1-8 sets the scene (wickedness before the Flood); the ark is commanded at 6:13-22." },
+]
+
+[[overrides]]
+chapters = 7
+refersTo = [
+  { event = "flood", mode = "narrates", confidence = "high", sources = ["Gen 7:1-24"] },
+]
+
+[[overrides]]
+chapters = 8
+refersTo = [
+  { event = "flood", mode = "narrates", refs = "Gen 8:1-19", confidence = "high", sources = ["Gen 8:1-19"] },
+  { event = "noah-sacrifice-and-rainbow", mode = "narrates", refs = "Gen 8:20-22", confidence = "high", sources = ["Gen 8:20-22"] },
+]
+
+[[overrides]]
+chapters = 9
+refersTo = [
+  { event = "noah-sacrifice-and-rainbow", mode = "narrates", refs = "Gen 9:1-17", confidence = "high", sources = ["Gen 9:1-17"] },
+  { person = "noah", when = "2369 BCE - 2020 BCE", mode = "narrates", refs = "Gen 9:18-29", confidence = "medium", sources = ["Gen 9:18-29"], notes = "Derived: Noah lived 350 years after the Flood (Gen 9:28); counted from the Flood’s start (2370 BCE, Noah 600 years old, Gen 7:6) that is 2020 BCE, the death year stored for him. The span starts when he left the ark (2369 BCE)." },
+]
+
+[[overrides]]
+chapters = 10
+refersTo = [
+  { when = "2369 BCE - 2030 BCE", label = { en = "Nations descended from Noah’s sons", it = "Le nazioni discese dai figli di Noè" }, mode = "narrates", confidence = "low", sources = ["Gen 10:1-32"], notes = "Bounded only: after the Flood (2369 BCE) and in the days of Peleg (Gen 10:25), whose life ends 2030 BCE; the chapter gives no dates." },
+]
+
+[[overrides]]
+chapters = 11
+refersTo = [
+  { event = "tower-of-babel", mode = "narrates", refs = "Gen 11:1-9", confidence = "high", sources = ["Gen 11:1-9"] },
+  { when = "2368 BCE - 1943 BCE", label = { en = "From Arpachshad to the death of Terah", it = "Da Arpacsad alla morte di Tera" }, mode = "narrates", refs = "Gen 11:10-32", confidence = "medium", sources = ["Gen 11:10-32"], notes = "Derived: Arpachshad was born 2 years after the Flood (Gen 11:10), 2370 - 2 = 2368 BCE (stored on arpachshad), and the line runs to the death of Terah in Haran (Gen 11:32), 1943 BCE in the data. The lifespans the verses add for later generations run past that end (Eber to 1839 BCE, for example) and are not drawn." },
+  { event = "abraham-leaves-ur", mode = "narrates", refs = "Gen 11:27-32", confidence = "high", sources = ["Gen 11:27-32"], notes = "Gen 11:31: Terah takes Abram, Sarai and Lot out of Ur for Canaan and they settle at Haran. The event is dated only as before 1943 BCE." },
+]
+
+[[overrides]]
+chapters = 12
+refersTo = [
+  { event = "abraham-enters-canaan", mode = "narrates", refs = "Gen 12:1-9", confidence = "high", sources = ["Gen 12:1-9"] },
+  { event = "abram-in-egypt", mode = "narrates", refs = "Gen 12:10-20", confidence = "high", sources = ["Gen 12:10-20"] },
+]
+
+[[overrides]]
+chapters = 13
+refersTo = [
+  { event = "abram-and-lot-separate", mode = "narrates", refs = "Gen 13:5-18", confidence = "high", sources = ["Gen 13:5-18"], notes = "Gen 13:1-4 returns from Egypt, closing the stay of abram-in-egypt." },
+]
+
+[[overrides]]
+chapters = 14
+refersTo = [
+  { event = "war-of-the-kings-melchizedek", mode = "narrates", confidence = "high", sources = ["Gen 14:1-24"] },
+]
+
+[[overrides]]
+chapters = 15
+refersTo = [
+  { event = "abrahamic-covenant-vision", mode = "narrates", confidence = "high", sources = ["Gen 15:1-21"] },
+]
+
+[[overrides]]
+chapters = 16
+refersTo = [
+  { event = "hagar-and-ishmael-birth", mode = "narrates", confidence = "high", sources = ["Gen 16:1-16"] },
+]
+
+[[overrides]]
+chapters = 17
+refersTo = [
+  { event = "circumcision-covenant", mode = "narrates", confidence = "high", sources = ["Gen 17:1-27"] },
+]
+
+[[overrides]]
+chapters = 18
+refersTo = [
+  { event = "three-angels-visit-abraham", mode = "narrates", confidence = "high", sources = ["Gen 18:1-33"] },
+]
+
+[[overrides]]
+chapters = 19
+refersTo = [
+  { event = "destruction-of-sodom", mode = "narrates", confidence = "high", sources = ["Gen 19:1-38"] },
+]
+
+[[overrides]]
+chapters = 20
+refersTo = [
+  { when = "c. 1919 BCE - 1918 BCE", region = "canaan", label = { en = "Abraham and Abimelech at Gerar", it = "Abraamo e Abimelec a Gherar" }, mode = "narrates", confidence = "low", sources = ["Gen 20:1-18", "Gen 21:1-2"], notes = "Bounded only: after Sodom (c. 1919 BCE, Gen 19) and before Isaac’s birth (1918 BCE), which Sarah’s pregnancy at Gen 20:17-18 and 21:1-2 puts right after." },
+]
+
+[[overrides]]
+chapters = 21
+refersTo = [
+  { event = "birth-of-isaac", mode = "narrates", refs = "Gen 21:1-7", confidence = "high", sources = ["Gen 21:1-7"] },
+  { event = "hagar-sent-away", mode = "narrates", refs = "Gen 21:8-21", confidence = "high", sources = ["Gen 21:8-21"] },
+]
+
+[[overrides]]
+chapters = 22
+refersTo = [
+  { when = "1913 BCE - 1881 BCE", region = "canaan", label = { en = "Abraham tested with Isaac", it = "Abraamo messo alla prova con Isacco" }, mode = "narrates", confidence = "low", sources = ["Gen 22:1-19"], notes = "Bounded only: Isaac is a boy (Gen 22:5-12), so after he was weaned (1913 BCE, hagar-sent-away) and before Sarah’s death (1881 BCE) which Gen 23 follows." },
+]
+
+[[overrides]]
+chapters = 23
+refersTo = [
+  { event = "death-of-sarah", mode = "narrates", confidence = "high", sources = ["Gen 23:1-20"] },
+]
+
+[[overrides]]
+chapters = 24
+refersTo = [
+  { event = "isaac-marries-rebekah", mode = "narrates", confidence = "high", sources = ["Gen 24:1-67"] },
+]
+
+[[overrides]]
+chapters = 25
+refersTo = [
+  { event = "death-of-abraham", mode = "narrates", refs = "Gen 25:7-11", confidence = "high", sources = ["Gen 25:7-11"] },
+  { event = "birth-of-esau-and-jacob", mode = "narrates", refs = "Gen 25:19-26", confidence = "high", sources = ["Gen 25:19-26"], notes = "Gen 25:27-34 (the boys grown up, the sale of the birthright) is not dated and is not covered by this link." },
+]
+
+[[overrides]]
+chapters = 26
+refersTo = [
+  { when = "1858 BCE - 1818 BCE", region = "canaan", label = { en = "Isaac in Gerar and Beer-sheba", it = "Isacco a Gherar e a Beer-Seba" }, mode = "narrates", confidence = "low", sources = ["Gen 26:1-35"], notes = "Bounded only: Isaac has the twins (born 1858 BCE) and the chapter closes with Esau marrying at 40 (Gen 26:34), 1858 - 40 = 1818 BCE; the famine itself is undated." },
+]
+
+[[overrides]]
+chapters = 27
+refersTo = [
+  { when = "c. 1781 BCE", region = "canaan", label = { en = "Isaac blesses Jacob; Jacob flees", it = "Isacco benedice Giacobbe; Giacobbe fugge" }, mode = "narrates", confidence = "medium", sources = ["Gen 27:41-45", "Gen 28:1-5"], notes = "Derived: the blessing is followed at once by the flight to Haran (Gen 27:41-45; 28:1-5), dated 1781 BCE by jacob-dream-at-bethel." },
+]
+
+[[overrides]]
+chapters = 28
+refersTo = [
+  { event = "jacob-dream-at-bethel", mode = "narrates", refs = "Gen 28:10-22", confidence = "high", sources = ["Gen 28:10-22"] },
+]
+
+[[overrides]]
+chapters = "29-30"
+refersTo = [
+  { event = "jacob-in-haran", mode = "narrates", refs = "Gen 29:1-30:43", confidence = "high", sources = ["Gen 29:1-30:43"] },
+  { event = "birth-of-jacobs-sons", mode = "narrates", refs = "Gen 29:31-30:24", confidence = "high", sources = ["Gen 29:31-30:24"] },
+]
+
+[[overrides]]
+chapters = 31
+refersTo = [
+  { event = "jacob-leaves-laban", mode = "narrates", confidence = "high", sources = ["Gen 31:1-55"] },
+]
+
+[[overrides]]
+chapters = 32
+refersTo = [
+  { event = "jacob-wrestles-at-jabbok", mode = "narrates", refs = "Gen 32:22-32", confidence = "high", sources = ["Gen 32:22-32"] },
+  { event = "jacob-meets-esau", mode = "narrates", refs = "Gen 32:3-21", confidence = "medium", sources = ["Gen 32:3-21"], notes = "Preparations for the meeting; the meeting itself is Gen 33:1-17." },
+]
+
+[[overrides]]
+chapters = 33
+refersTo = [
+  { event = "jacob-meets-esau", mode = "narrates", refs = "Gen 33:1-17", confidence = "high", sources = ["Gen 33:1-17"] },
+]
+
+[[overrides]]
+chapters = 34
+refersTo = [
+  { event = "dinah-and-shechem", mode = "narrates", confidence = "high", sources = ["Gen 34:1-31"] },
+]
+
+[[overrides]]
+chapters = 35
+refersTo = [
+  { event = "death-of-rachel-birth-of-benjamin", mode = "narrates", refs = "Gen 35:16-20", confidence = "high", sources = ["Gen 35:16-20"] },
+  { event = "death-of-isaac", mode = "narrates", refs = "Gen 35:27-29", confidence = "high", sources = ["Gen 35:27-29"] },
+]
+
+[[overrides]]
+chapters = 36
+refersTo = [
+  { person = "esau", mode = "narrates", confidence = "low", sources = ["Gen 36:1-43"], notes = "Esau’s family and the lords of Edom; the chapter gives no dates and also lists kings of Edom (Gen 36:31-43). Only the person is linked." },
+]
+
+[[overrides]]
+chapters = 37
+refersTo = [
+  { event = "joseph-dreams-and-is-sold", mode = "narrates", confidence = "high", sources = ["Gen 37:1-36"] },
+]
+
+[[overrides]]
+chapters = 38
+refersTo = [
+  { when = "1750 BCE - 1728 BCE", region = "canaan", label = { en = "Judah and Tamar", it = "Giuda e Tamar" }, mode = "narrates", confidence = "low", sources = ["Gen 38:1-30", "Gen 46:12"], notes = "Bounded only: the account follows the sale of Joseph (1750 BCE) and Perez is already born when Jacob enters Egypt (1728 BCE, Gen 46:12)." },
+]
+
+[[overrides]]
+chapters = 39
+refersTo = [
+  { event = "joseph-in-potiphars-house", mode = "narrates", confidence = "high", sources = ["Gen 39:1-23"] },
+]
+
+[[overrides]]
+chapters = 40
+refersTo = [
+  { event = "joseph-in-potiphars-house", mode = "narrates", confidence = "medium", sources = ["Gen 40:1-23"], notes = "Joseph is in prison; the event covers the years from the sale to his promotion (1750-1737 BCE)." },
+]
+
+[[overrides]]
+chapters = 41
+refersTo = [
+  { event = "joseph-made-ruler-of-egypt", mode = "narrates", refs = "Gen 41:1-45", confidence = "high", sources = ["Gen 41:1-45"] },
+  { event = "famine-in-josephs-time", mode = "narrates", refs = "Gen 41:46-57", confidence = "high", sources = ["Gen 41:46-57"] },
+]
+
+[[overrides]]
+chapters = "42-44"
+refersTo = [
+  { event = "famine-in-josephs-time", mode = "narrates", refs = "Gen 42:1-44:34", confidence = "high", sources = ["Gen 42:1-44:34"] },
+]
+
+[[overrides]]
+chapters = 45
+refersTo = [
+  { event = "joseph-reveals-himself", mode = "narrates", refs = "Gen 45:1-15", confidence = "high", sources = ["Gen 45:1-15"] },
+  { event = "famine-in-josephs-time", mode = "narrates", refs = "Gen 45:6-28", confidence = "medium", sources = ["Gen 45:6-28"] },
+]
+
+[[overrides]]
+chapters = 46
+refersTo = [
+  { event = "jacob-enters-egypt", mode = "narrates", confidence = "high", sources = ["Gen 46:1-34"] },
+]
+
+[[overrides]]
+chapters = 47
+refersTo = [
+  { event = "jacob-enters-egypt", mode = "narrates", refs = "Gen 47:1-12", confidence = "high", sources = ["Gen 47:1-12"] },
+  { event = "famine-in-josephs-time", mode = "narrates", refs = "Gen 47:13-26", confidence = "high", sources = ["Gen 47:13-26"] },
+  { when = "1728 BCE - 1711 BCE", region = "egypt", label = { en = "Jacob’s last years in Egypt", it = "Gli ultimi anni di Giacobbe in Egitto" }, mode = "narrates", refs = "Gen 47:27-31", confidence = "medium", sources = ["Gen 47:27-31"], notes = "Derived: Jacob lived 17 years in Egypt (Gen 47:28), from 1728 BCE to his death in 1711 BCE." },
+]
+
+[[overrides]]
+chapters = 48
+refersTo = [
+  { when = "c. 1711 BCE", region = "egypt", label = { en = "Jacob blesses Ephraim and Manasseh", it = "Giacobbe benedice Efraim e Manasse" }, mode = "narrates", confidence = "medium", sources = ["Gen 48:1-21"], notes = "Derived by sequence: Jacob is dying (Gen 47:29-31; 48:1-2, 21) and ch. 49 (his last words and death, c. 1711 BCE in jacob-blesses-twelve-sons) follows at once; no year is given in the chapter." },
+]
+
+[[overrides]]
+chapters = 49
+refersTo = [
+  { event = "jacob-blesses-twelve-sons", mode = "narrates", refs = "Gen 49:1-28", confidence = "high", sources = ["Gen 49:1-28"] },
+  { event = "death-of-jacob", mode = "narrates", refs = "Gen 49:29-33", confidence = "high", sources = ["Gen 49:29-33"] },
+]
+
+[[overrides]]
+chapters = 50
+refersTo = [
+  { event = "death-of-jacob", mode = "narrates", refs = "Gen 50:1-14", confidence = "high", sources = ["Gen 50:1-14"] },
+  { event = "death-of-joseph", mode = "narrates", refs = "Gen 50:22-26", confidence = "high", sources = ["Gen 50:22-26"] },
+]

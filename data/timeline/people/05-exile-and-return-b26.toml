@@ -1,0 +1,758 @@
+# Batch 26: heads and ministers who went up with Ezra (Ezra 8).
+
+[[people]]
+id = "daniel-sons-ithamar-returned"
+name = { en = "Daniel (head of the sons of Ithamar)", it = "Daniele (capo dei figli di Itamar)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:2"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:2"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:2): of the sons of Ithamar, Daniel. The verse gives no number of males with him and no father; \"sons of Ithamar\" is a house, not a parent."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:2"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "gershom-sons-phinehas-returned"
+name = { en = "Gershom (head of the sons of Phinehas)", it = "Ghersom (capo dei figli di Fineas)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:2"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:2"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:2): of the sons of Phinehas, Gershom. No number is given for his group; \"sons of Phinehas\" names a house and no father is stated. Not shown to be Gershom son of Moses."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:2"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "zechariah-son-of-shecaniah"
+name = { en = "Zechariah (head of the sons of Parosh)", it = "Zaccaria (capo dei figli di Paros)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:3"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:3"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:3): Zechariah, with 150 males. The verse reads \"of the sons of Shecaniah, of the sons of Parosh, Zechariah\"; Shecaniah is a house or ancestor name here, so no father is recorded and the id's \"son of Shecaniah\" is the checklist's guess, not a stated tie."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:3"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "elieho-enai-son-of-zerahiah"
+name = { en = "Elieho-enai (son of Zerahiah)", it = "Elieo-Enai (figlio di Zeraia)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:4"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:4"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:4): of the sons of Pahath-moab, Elieho-enai the son of Zerahiah, with 200 males. Pahath-moab is the house; Zerahiah is named only as his father and is left out as genealogy, so no parent link is written."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:4"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "shecaniah-son-of-jahaziel"
+name = { en = "Shecaniah (son of Jahaziel)", it = "Secania (figlio di Iahaziel)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:5"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:5"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:5): of the sons of Zattu, Shecaniah the son of Jahaziel, with 300 males. Jahaziel is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:5"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "ebed-son-of-jonathan"
+name = { en = "Ebed (son of Jonathan)", it = "Ebed (figlio di Gionatan)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:6"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:6"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:6): of the sons of Adin, Ebed the son of Jonathan, with 50 males. Jonathan is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:6"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "jeshaiah-son-of-athaliah"
+name = { en = "Jeshaiah (son of Athaliah)", it = "Isaia (figlio di Atalia)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:7"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:7"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:7): of the sons of Elam, Jeshaiah the son of Athaliah, with 70 males. Athaliah, a man here, is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:7"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "zebadiah-son-of-michael"
+name = { en = "Zebadiah (son of Michael)", it = "Zebadia (figlio di Michele)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:8"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:8"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:8): of the sons of Shephatiah, Zebadiah the son of Michael, with 80 males. Michael is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:8"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "obadiah-son-of-jehiel"
+name = { en = "Obadiah (son of Jehiel)", it = "Abdia (figlio di Iehiel)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:9"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:9"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:9): of the sons of Joab, Obadiah the son of Jehiel, with 218 males. Jehiel is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:9"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "shelomith-son-of-josiphiah"
+name = { en = "Shelomith (son of Josiphiah)", it = "Selomit (figlio di Iosifia)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:10"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:10"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:10): of the sons of Bani, Shelomith the son of Josiphiah, with 160 males. Josiphiah is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:10"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "zechariah-son-of-bebai"
+name = { en = "Zechariah (son of Bebai)", it = "Zaccaria (figlio di Bebai)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:11"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:11"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:11): of the sons of Bebai, Zechariah the son of Bebai, with 28 males. The verse calls him the son of Bebai; Bebai is the house name of the list (Ezra 2:11) and is not in this batch, so no parent link is written."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:11"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "johanan-son-of-hakkatan"
+name = { en = "Johanan (son of Hakkatan)", it = "Ioanan (figlio di Accatan)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:12"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:12"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:12): of the sons of Azgad, Johanan the son of Hakkatan, with 110 males. Hakkatan is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:12"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "eliphelet-returned-ezra"
+name = { en = "Eliphelet (of the last sons of Adonikam)", it = "Elifelet (degli ultimi figli di Adonicam)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:13"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:13): of the last of the sons of Adonikam, Eliphelet, Jeiel and Shemaiah, with 60 males. Named with Jeiel and Shemaiah; the verse gives no father."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "jeiel-returned-ezra"
+name = { en = "Jeiel (of the last sons of Adonikam)", it = "Ieiel (degli ultimi figli di Adonicam)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:13"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:13): of the last of the sons of Adonikam, Eliphelet, Jeiel and Shemaiah, with 60 males. Named with Eliphelet and Shemaiah; the verse gives no father."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "shemaiah-of-adonikam"
+name = { en = "Shemaiah (of the last sons of Adonikam)", it = "Semaia (degli ultimi figli di Adonicam)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:13"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:13): of the last of the sons of Adonikam, Eliphelet, Jeiel and Shemaiah, with 60 males. The id says \"son of Adonikam\"; the verse names the house (\"sons of Adonikam\"), not a father. Not shown to be the Shemaiah sent to Iddo (Ezra 8:16)."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "uthai-son-of-bigvai"
+name = { en = "Uthai (of the sons of Bigvai)", it = "Utai (dei figli di Bigvai)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:14"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:14"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:14): of the sons of Bigvai, Uthai and Zabbud, with 70 males. The id says \"son of Bigvai\"; the verse names the house, not a father."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:14"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "zabbud"
+name = { en = "Zabbud (of the sons of Bigvai)", it = "Zabbud (dei figli di Bigvai)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:14"]
+tags = ["head-of-house", "returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:14"]
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:14): of the sons of Bigvai, Uthai and Zabbud, with 70 males. Named with Uthai; the verse names the house, not a father."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "travelled"
+label = { en = "Goes up from Babylon with Ezra as a head of a house", it = "Sale da Babilonia con Esdra come capo di una casa" }
+confidence = "medium"
+sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:14"]
+notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
+
+[[people]]
+id = "eliezer-leader-sent-iddo"
+name = { en = "Eliezer (leader sent to Iddo)", it = "Eliezer (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17)."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "ariel-leader-sent-iddo"
+name = { en = "Ariel (leader sent to Iddo)", it = "Ariel (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17)."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "shemaiah-leader-sent-iddo"
+name = { en = "Shemaiah (leader sent to Iddo)", it = "Semaia (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17). Not shown to be the Shemaiah of Ezra 8:13."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "elnathan-leader-sent-iddo"
+name = { en = "Elnathan (leader, first named)", it = "Elnatan (capo, il primo nominato)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17). Elnathan is named twice among the leading men (Ezra 8:16); the verses do not tell the two apart."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "jarib-leader-sent-iddo"
+name = { en = "Jarib (leader sent to Iddo)", it = "Iarib (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17)."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "elnathan-another-leader-name"
+name = { en = "Elnathan (leader, second named)", it = "Elnatan (capo, il secondo nominato)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17). Elnathan is named twice among the leading men (Ezra 8:16); the verses do not tell the two apart."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "zechariah-leader-sent-iddo"
+name = { en = "Zechariah (leader sent to Iddo)", it = "Zaccaria (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17). Not shown to be the Zechariah of Ezra 8:3 or 8:11."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "meshullam-leader-sent-iddo"
+name = { en = "Meshullam (leader sent to Iddo)", it = "Mesullam (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17)."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "nathan-leader-sent-iddo"
+name = { en = "Nathan (leader sent to Iddo)", it = "Natan (capo mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the men to be sent to Iddo at Casiphia for ministers for the house of God (Ezra 8:16-17). New id: Nathan is the eighth of the nine leading men and is not in the checklist."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "joiarib-teacher-sent-iddo"
+name = { en = "Joiarib (instructor sent to Iddo)", it = "Ioiarib (insegnante mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the instructors to be sent to Iddo at Casiphia (Ezra 8:16-17). Named with Elnathan as the instructors, beside the nine leading men."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Instructor sent to Iddo", it = "Insegnante mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "elnathan-teacher-sent-iddo"
+name = { en = "Elnathan (instructor sent to Iddo)", it = "Elnatan (insegnante mandato da Iddo)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:16"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Sent for by Ezra at the river Ahava among the instructors to be sent to Iddo at Casiphia (Ezra 8:16-17). New id: the verse names Elnathan a third time, with Joiarib, as an instructor; he is not in the checklist and the verses do not say he is one of the two leading Elnathans."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Instructor sent to Iddo", it = "Insegnante mandato da Iddo" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:15-17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "iddo-leader-casiphia"
+name = { en = "Iddo (leader at Casiphia)", it = "Iddo (capo a Casifia)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:17"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:17"]
+notes = "Ezra told the men to go to Iddo, the leader at Casiphia, and his brothers the temple servants, to ask for ministers for the house of God (Ezra 8:17). Not shown to be any other Iddo of the data."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Leader at Casiphia", it = "Capo a Casifia" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:17"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "hashabiah-merarite-returned-ezra"
+name = { en = "Hashabiah (brought from Casiphia)", it = "Asabia (portato da Casifia)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:19"]
+tags = ["returned-with-ezra", "levite"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
+notes = "Brought with his brothers and their sons, 20 men, when Iddo's people sent ministers (Ezra 8:18-19). The verse reads \"Hashabiah, and with him Jeshaiah from the Merarites\": it does not say whether Hashabiah himself was a Merarite. Ezra 8:24 names a Hashabiah beside Sherebiah among the chiefs of the priests; the verses do not say it is the same man, so he is kept as a separate entry."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "jeshaiah-merarite-returned-ezra"
+name = { en = "Jeshaiah (Merarite)", it = "Isaia (merarita)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:19"]
+tags = ["returned-with-ezra", "levite"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
+notes = "Brought with Hashabiah, from the Merarites, with his brothers and their sons (Ezra 8:19). Not shown to be the Jeshaiah of Ezra 8:7."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people]]
+id = "sherebiah"
+name = { en = "Sherebiah (of the sons of Mahli)", it = "Serebia (dei figli di Mahli)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:18", "Ezra 8:24"]
+tags = ["returned-with-ezra", "levite"]
+confidence = "high"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:24", { cite = "it-2 “Sherebiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004020" }]
+notes = "A discreet man of the sons of Mahli, grandson of Levi, brought with his sons and brothers, 18 men (Ezra 8:18). Ezra 8:24 names a Sherebiah first among the 12 chiefs of the priests set apart to guard the gifts; Insight on Sherebiah (No. 2) says he is probably the same man, the verse itself does not say so. Other Sherebiahs: Neh 12:8 (went up with Zerubbabel, 537 BCE), Neh 8:7, 12:24; not linked here (see the b33 entries). Mahli is named only as an ancestor and is left out as genealogy."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "lived"
+label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
+confidence = "medium"
+sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:24", { cite = "it-2 “Sherebiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004020" }]
+notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "served"
+label = { en = "Set apart among the chiefs of the priests to guard the gifts", it = "Scelto tra i capi dei sacerdoti per custodire i doni" }
+confidence = "low"
+sources = ["Ezra 8:24-30", "Ezra 8:31"]
+notes = "Window: Ezra 8:24-30: the gifts were weighed out and entrusted at the river Ahava, before the start on the 12th of the 1st month (Ezra 8:31), so the 1st month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). Which man this is rests on the Insight identification (probably the same as the Levite of Ezra 8:18)."
+
+[[people]]
+id = "hashabiah-priest-set-apart"
+name = { en = "Hashabiah (set apart with the chiefs of the priests)", it = "Asabia (scelto tra i capi dei sacerdoti)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:24"]
+tags = ["returned-with-ezra"]
+confidence = "high"
+sources = ["Ezra 8:24-30", "Ezra 8:31"]
+notes = "Named with Sherebiah and ten of their brothers among 12 chiefs of the priests to whom Ezra weighed out the silver, gold and utensils (Ezra 8:24-30). The verses do not say whether he is the Hashabiah of Ezra 8:19."
+
+[[people.periods]]
+region = "babylonia"
+when = "468 BCE"
+role = "served"
+label = { en = "Set apart among the chiefs of the priests to guard the gifts", it = "Scelto tra i capi dei sacerdoti per custodire i doni" }
+confidence = "medium"
+sources = ["Ezra 8:24-30", "Ezra 8:31"]
+notes = "Window: Ezra 8:24-30: the gifts were weighed out and entrusted at the river Ahava, before the start on the 12th of the 1st month (Ezra 8:31), so the 1st month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468)."
+
+[[people]]
+id = "meremoth-son-of-urijah"
+name = { en = "Meremoth (priest, son of Urijah)", it = "Meremot (sacerdote, figlio di Uria)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Ezra 8:33", "Neh 3:4", "Neh 3:21"]
+confidence = "high"
+sources = ["Ezra 8:32-33", "Neh 3:4", "Neh 3:21", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
+notes = "The priest to whom the silver, gold and utensils were handed over in the house of God on the fourth day (Ezra 8:33). Insight on Meremoth calls him a prominent priest of the days of Ezra and Nehemiah and cites Ezra 8:31-34; Neh 3:4 and 3:21 name \"Meremoth the son of Uriah the son of Hakkoz\" among the wall builders: same name, same father, a priestly house; read as the same man, though the verses do not say so outright (second period). Urijah is named only as his father and is left out as genealogy."
+
+[[people.periods]]
+place = "jerusalem"
+when = "468 BCE"
+role = "served"
+label = { en = "Priest receiving the gifts in the temple", it = "Sacerdote che riceve i doni nel tempio" }
+confidence = "medium"
+sources = ["Ezra 8:32-33", { cite = "it-2 “Meremoth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002996" }]
+notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th month, Ezra 7:9), stayed three days and weighed the gifts on the fourth day, so the 5th month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). The exact day depends on whether the arrival day is counted; only the year is stored. Place: the house of God in Jerusalem (Ezra 8:33)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Repairs two sections of the wall (Neh 3:4; 3:21)", it = "Ripara due tratti delle mura (Neemia 3:4; 3:21)" }
+confidence = "low"
+sources = ["Neh 3:4", "Neh 3:21", "Neh 6:15"]
+notes = "Window: as every builder of Neh 3, the wall work of the 20th year of Artaxerxes ended on the 25th of Elul (Neh 6:15, event walls-rebuilt, 455 BCE). Same man as Ezra 8:33 by name and father (Uriah), not stated outright. The Meremoth priest of Neh 10:5 (meremoth-priest-sealed-agreement) and of Neh 12:3 stay possible, not stated."
+
+[[people]]
+id = "eleazar-son-of-phinehas"
+name = { en = "Eleazar (son of Phinehas)", it = "Eleazaro (figlio di Fineas)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:33"]
+confidence = "high"
+sources = ["Ezra 8:32-33"]
+notes = "Named as with Meremoth at the weighing of the gifts (Ezra 8:33). The verse does not call him a priest. Phinehas is named only as his father and is left out as genealogy; not shown to be the earlier Eleazar son of Aaron."
+
+[[people.periods]]
+place = "jerusalem"
+when = "468 BCE"
+role = "lived"
+label = { en = "Present at the weighing of the gifts", it = "Presente alla pesatura dei doni" }
+confidence = "medium"
+sources = ["Ezra 8:32-33"]
+notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th month, Ezra 7:9), stayed three days and weighed the gifts on the fourth day, so the 5th month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). The exact day depends on whether the arrival day is counted; only the year is stored. Place: the house of God in Jerusalem (Ezra 8:33)."
+
+[[people]]
+id = "jozabad-son-of-jeshua"
+name = { en = "Jozabad (Levite, son of Jeshua)", it = "Iozabad (levita, figlio di Iesua)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:33"]
+tags = ["levite"]
+confidence = "high"
+sources = ["Ezra 8:32-33"]
+notes = "One of the two Levites who were with Meremoth at the weighing of the gifts (Ezra 8:33). The verse names Jeshua only as his father; no entry is linked (several Jeshuas are in the data)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "468 BCE"
+role = "served"
+label = { en = "Levite present at the weighing of the gifts", it = "Levita presente alla pesatura dei doni" }
+confidence = "medium"
+sources = ["Ezra 8:32-33"]
+notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th month, Ezra 7:9), stayed three days and weighed the gifts on the fourth day, so the 5th month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). The exact day depends on whether the arrival day is counted; only the year is stored. Place: the house of God in Jerusalem (Ezra 8:33)."
+
+[[people]]
+id = "noadiah-son-of-binnui"
+name = { en = "Noadiah (Levite, son of Binnui)", it = "Noadia (levita, figlio di Binnui)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 8:33"]
+tags = ["levite"]
+confidence = "high"
+sources = ["Ezra 8:32-33"]
+notes = "One of the two Levites who were with Meremoth at the weighing of the gifts (Ezra 8:33). Binnui is named only as his father and is left out as genealogy. Not the prophetess Noadiah of Neh 6:14."
+
+[[people.periods]]
+place = "jerusalem"
+when = "468 BCE"
+role = "served"
+label = { en = "Levite present at the weighing of the gifts", it = "Levita presente alla pesatura dei doni" }
+confidence = "medium"
+sources = ["Ezra 8:32-33"]
+notes = "Window: Ezra 8:32-33: the party reached Jerusalem (the 1st of the 5th month, Ezra 7:9), stayed three days and weighed the gifts on the fourth day, so the 5th month of 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468). The exact day depends on whether the arrival day is counted; only the year is stored. Place: the house of God in Jerusalem (Ezra 8:33)."

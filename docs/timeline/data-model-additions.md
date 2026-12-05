@@ -91,6 +91,8 @@ appear in both.
 
 ## 3. Research articles
 
+**Status:** format decided in compiled-contract §7; implemented by plan 2026-12-04-timeline-compile.
+
 There is no research content in the repo yet, so this fixes only the contract with the
 timeline: **an article says what it is about; timeline entries never list articles.** One place
 to edit, and an article can be added without touching timeline files.

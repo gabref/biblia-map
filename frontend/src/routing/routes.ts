@@ -15,10 +15,12 @@
  * | `/chord` (legacy)                      | insights tab `chord` (`redirectTo` set)   |
  * | `/blocks` (legacy)                     | insights tab `clusters` (`redirectTo` set)|
  * | `/study`, `/study/<id>`, `/study/<id>/print` | `{ name: 'study', collectionId?, print? }` |
+ * | `/timeline`, `/timeline/<view>`         | `{ name: 'timeline', view }`               |
+ * | `/research`, `/research/<id>`           | `{ name: 'research', articleId? }`         |
  * | `/about`                               | `{ name: 'about' }`                       |
  * | anything else / invalid ref            | `{ name: 'notFound' }`                    |
  *
- * Query params shared by all routes: `?ds=nwtsty&kind=combined&dir=all&depth=1&lang=en`.
+ * Query params shared by all routes: `?ds=nwtsty&kind=combined&dir=all&depth=1&lang=en&set=checked`.
  * Invalid values are dropped (never throw), so callers fall back to their defaults.
  *
  * Navigation: call `navigate(href)` (or render `<VerseLink>`); every component that
@@ -27,6 +29,7 @@
  */
 import { useMemo, useSyncExternalStore } from 'react';
 
+import type { TimelinePageId } from '../timeline/views';
 import type { DirectionMode, EdgeKindFilter } from '../types/generated';
 import { bookByNumber, bookNumberFromSlug, bookSlug } from './bookSlugs';
 import { targetFromOpenParams } from './inboundLinks';
@@ -47,6 +50,8 @@ export type AppRoute =
    | { name: 'insights'; tab?: string }
    | { name: 'book'; book: number }
    | { name: 'study'; collectionId?: string; print?: boolean }
+   | { name: 'timeline'; view: TimelinePageId }
+   | { name: 'research'; articleId?: string }
    | { name: 'about' }
    | { name: 'notFound' };
 
@@ -61,6 +66,7 @@ export interface RouteParams {
    depth?: number;
    /** UI language override (owner E-F), two-letter code. */
    lang?: string;
+   set?: 'checked';
 }
 
 export interface ParsedLocation {
@@ -142,6 +148,8 @@ function parseParams(search: URLSearchParams): RouteParams {
    if (lang && /^[a-z]{2}$/.test(lang)) {
       params.lang = lang;
    }
+
+   if (search.get('set') === 'checked') params.set = 'checked';
 
    return params;
 }
@@ -226,6 +234,19 @@ function parsePath(segments: string[], search: URLSearchParams): Omit<ParsedLoca
 
          return { route, redirectTo: '' };
       }
+      case 'timeline': {
+         if (!rest.length) return { route: { name: 'timeline', view: 'main' } };
+         const [ view ] = rest;
+         if (rest.length === 1 && (view === 'regions' || view === 'map' || view === 'genealogy'
+            || view === 'spiral' || view === 'prophecies' || view === 'review')) {
+            return { route: { name: 'timeline', view } };
+         }
+         return { route: notFound };
+      }
+      case 'research':
+         if (!rest.length) return { route: { name: 'research' } };
+         return { route: rest.length === 1 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(rest[0])
+            ? { name: 'research', articleId: rest[0] } : notFound };
       case 'study': {
          if (rest.length === 0) {
             return { route: { name: 'study' } };
@@ -300,6 +321,7 @@ function withQuery(path: string, params: RouteParams | undefined, extra?: Array<
    if (params?.dir) search.set('dir', params.dir);
    if (params?.depth !== undefined) search.set('depth', String(params.depth));
    if (params?.lang) search.set('lang', params.lang);
+   if (params?.set === 'checked') search.set('set', params.set);
 
    const query = search.toString();
 
@@ -339,6 +361,14 @@ export function studyHref(collectionId?: string, opts?: { print?: boolean }, par
    return withQuery(opts?.print ? `${base}/print` : base, params);
 }
 
+export function timelineHref(view: TimelinePageId, params?: RouteParams, extra?: Array<[string, string]>): string {
+   return withQuery(view === 'main' ? '/timeline' : `/timeline/${view}`, params, extra);
+}
+
+export function researchHref(articleId?: string, params?: RouteParams): string {
+   return withQuery(articleId ? `/research/${encodeURIComponent(articleId)}` : '/research', params);
+}
+
 /** Canonical href for any route (inverse of `parseLocation`). `notFound` maps to `/`. */
 export function routeHref(route: AppRoute, params?: RouteParams): string {
    switch (route.name) {
@@ -353,6 +383,10 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
          return bookHref(route.book, params);
       case 'insights':
          return insightsHref(route.tab, params);
+      case 'timeline':
+         return timelineHref(route.view, params);
+      case 'research':
+         return researchHref(route.articleId, params);
       case 'study':
          return studyHref(route.collectionId, { print: route.print }, params);
       case 'about':

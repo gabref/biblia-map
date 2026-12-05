@@ -1,0 +1,978 @@
+# People of Neh 10:1-27, those who attested the covenant (batch 30 of the people triage).
+# Every period is one window: the covenant of the seventh month of the year of the wall, 455 BCE.
+# See docs/timeline/research-log/people-b30.md.
+
+[[people]]
+id = "zedekiah-sealed-agreement"
+name = { en = "Zedekiah (Neh 10:1)", it = "Sedechia (Neemia 10:1)" }
+importance = "minor"
+refs = ["Neh 10:1"]
+tags = ["covenant"]
+confidence = "high"
+sources = ["Neh 10:1", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Named in Neh 10:1 right after Nehemiah the governor, with no father, office or tribe (the checklist id zedekiah-leader-sealed-agreement said 'leader', which the verse does not). The verse does not say whether he is one of the priests of 10:2-8 or of the heads of the people (10:14), so no role is written. He has no tie to the kings and prophets of that name in the data, who lived more than a century earlier."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Seals the covenant with Nehemiah (Neh 10:1)", it = "Appone il sigillo al patto con Neemia (Neemia 10:1)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "seraiah-priest-sealed-agreement"
+name = { en = "Seraiah (priest, Neh 10:2)", it = "Seraia (sacerdote, Neemia 10:2)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:2"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:2", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8 closes the list of 10:2-8 with 'these are the priests'). Seraiah is also the name of a priestly house (Neh 12:1, with Zerubbabel; 12:12 'for Seraiah, Meraiah', in Joiakim's days): read as a name the signer shares with that house, not stated to be its head, and not merged with the chief priest Seraiah of 2 Ki 25:18, who lived before the fall of Jerusalem."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:2)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:2)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "azariah-priest-sealed-agreement"
+name = { en = "Azariah (priest, Neh 10:2)", it = "Azaria (sacerdote, Neemia 10:2)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:2"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:2", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). The name is not among the priestly houses of Neh 12:1-7 and 12:12-21. Other men called Azariah in Neh 3:23, 8:7 and 12:33 are not shown to be this one."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:2)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:2)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "jeremiah-priest-sealed-agreement"
+name = { en = "Jeremiah (priest, Neh 10:2)", it = "Geremia (sacerdote, Neemia 10:2)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:2"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:2", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Jeremiah is also the name of a priestly house in Neh 12:1 (with Zerubbabel) and 12:12 ('for Jeremiah, Hananiah', in Joiakim's days): the verse does not say whether this signer is that house's head or a man of that name, and no link is written. Not the prophet Jeremiah, who lived in the previous century."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:2)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:2)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "amariah-priest-sealed-agreement"
+name = { en = "Amariah (priest, Neh 10:3)", it = "Amaria (sacerdote, Neemia 10:3)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:3"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:3", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Amariah is also a priestly house (Neh 12:2; 12:13 'for Amariah, Jehohanan'); the verse does not say this signer is its head. Not the Amariah of Ezra 10:42, who is listed among the men with foreign wives (a different list, 13 years earlier by the stored dates)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:3)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:3)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "malchijah-priest-sealed-agreement"
+name = { en = "Malchijah (priest, Neh 10:3)", it = "Malchia (sacerdote, Neemia 10:3)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:3"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:3", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Several men called Malchijah appear in the wall and foreign-wives lists (Ezra 10:25, 31; Neh 3:11, 14, 31; 8:4; 12:42); none is stated to be this one, so none is merged."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:3)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:3)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "pashhur-priest-sealed-agreement"
+name = { en = "Pashhur (priest, Neh 10:3)", it = "Pasur (sacerdote, Neemia 10:3)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:3"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:3", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). 'Sons of Pashhur' is a priestly ancestral house of the first return (Ezra 2:38; Neh 7:41): read as a signer bearing the house's name, whom no verse names as its head; he is not a new man added to the house and no parent link is written. The Pashhurs of Jeremiah's day are earlier men."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:3)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:3)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hattush-priest-sealed-agreement"
+name = { en = "Hattush (priest, Neh 10:4)", it = "Attus (sacerdote, Neemia 10:4)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:4"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:4", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Hattush is a priestly head under Zerubbabel (Neh 12:2). Hattush son of Hashabneiah (Neh 3:10) and Hattush son of Shecaniah (Ezra 8:2) are other men; no verse says either is this signer."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:4)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:4)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "malluch-priest-sealed-agreement"
+name = { en = "Malluch (priest, Neh 10:4)", it = "Malluc (sacerdote, Neemia 10:4)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:4"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:4", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Malluch is a priestly head under Zerubbabel (Neh 12:2; 'Malluchi' in 12:14). A second Malluch is among the heads of the people (10:27); two Malluchs in Ezra 10:29, 32 are in another list. None is stated to be this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:4)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:4)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "shebaniah-priest-sealed-agreement"
+name = { en = "Shebaniah (priest, Neh 10:4)", it = "Sebania (sacerdote, Neemia 10:4)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:4"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:4", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Shebaniah is a priestly house in Neh 12:14 ('for Shebaniah, Joseph'; Shecaniah in 12:3). Not the Levites called Shebaniah in Neh 9:4-5 and 10:10, 12, who are listed as Levites."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:4)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:4)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "meremoth-priest-sealed-agreement"
+name = { en = "Meremoth (priest, Neh 10:5)", it = "Meremot (sacerdote, Neemia 10:5)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:5"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:5", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Meremoth son of Uriah, who repaired two sections of the wall (Neh 3:4, 21), may be the same man; no verse in this passage says so, so the two are not merged. Meremoth is also a priestly house head (Neh 12:3)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:5)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:5)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "obadiah-priest-sealed-agreement"
+name = { en = "Obadiah (priest, Neh 10:5)", it = "Abdia (sacerdote, Neemia 10:5)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:5"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:5", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Not the gatekeeper Obadiah of Neh 12:25, who is not called a priest there."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:5)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:5)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "baruch-priest-sealed-agreement"
+name = { en = "Baruch (priest, Neh 10:6)", it = "Baruc (sacerdote, Neemia 10:6)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:6"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:6", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Listed inside the priests of 10:2-8, so he is a priest in the list (the checklist id baruch-leader-sealed-agreement said 'leader', which contradicts the verse). Baruch son of Zabbai (Neh 3:20) and Baruch of Neh 11:5 are not shown to be this man. Not Jeremiah's scribe Baruch."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:6)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:6)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "ginnethon"
+name = { en = "Ginnethon (priest, Neh 10:6)", it = "Ghinneton (sacerdote, Neemia 10:6)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:6"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:6", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Ginnethon is also a priestly house ('Ginnethoi' in Neh 12:4; 'for Ginnethon, Meshullam' in 12:16, Joiakim's days): the verse does not say this signer is its head."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:6)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:6)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "meshullam-priest-sealed-agreement"
+name = { en = "Meshullam (priest, Neh 10:7)", it = "Mesullam (sacerdote, Neemia 10:7)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:7"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:7", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Meshullam is the head named for the houses of Ezra and of Ginnethon in Joiakim's days (Neh 12:13, 16); a Meshullam is also among the heads of the people (10:20). No verse says these are one man, so none is merged."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:7)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:7)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "bilgai"
+name = { en = "Bilgai (priest, Neh 10:8)", it = "Bilgai (sacerdote, Neemia 10:8)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:8"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:8", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). The name is spelled like the priestly house Bilgah (Neh 12:5, 18); the verses do not say it is the same name."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:8)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:8)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "shemaiah-priest-sealed-agreement"
+name = { en = "Shemaiah (priest, Neh 10:8)", it = "Semaia (sacerdote, Neemia 10:8)" }
+sex = "male"
+roles = ["priest"]
+importance = "minor"
+refs = ["Neh 10:8"]
+tags = ["covenant", "priest"]
+confidence = "high"
+sources = ["Neh 10:8", "Neh 10:8", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8). Shemaiah is also a priestly house (Neh 12:6; 'for Shemaiah, Jehonathan' in 12:18): not stated to be its head. Shemaiah son of Delaiah (Neh 6:10) and the Levite Shemaiah of Neh 11:15 are other men by the verses."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "served"
+label = { en = "Priest sealing the covenant (Neh 10:8)", it = "Sacerdote che appone il sigillo al patto (Neemia 10:8)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "jeshua-son-of-azaniah"
+name = { en = "Jeshua (Levite, son of Azaniah)", it = "Iesua (levita, figlio di Azania)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:9"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:9", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). A Levite whose father is named, Azaniah (Neh 10:9); Azaniah has no entry (he is named only here, as a father, and no period of his own is written, so no parent link). The Jeshua of Neh 8:7 and 9:4-5, the Jeshua of 12:8 and Jeshua son of Kadmiel (12:24) are not stated to be this man, and the last one has another father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:9)", it = "Levita che appone il sigillo al patto (Neemia 10:9)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hanan-levite-sealed-agreement"
+name = { en = "Hanan (Levite, Neh 10:10)", it = "Hanan (levita, Neemia 10:10)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:10"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:10", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites, 'their brothers' (10:10). The Levite Hanan of Neh 8:7 (entry hanan-levite-explained-law) and Hanan son of Zaccur (Neh 13:13) may be the same man or not: no verse says, so they stay separate entries. Two other Hanans are among the heads of the people (10:22, 26)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:10)", it = "Levita che appone il sigillo al patto (Neemia 10:10)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hashabiah-levite-sealed-agreement"
+name = { en = "Hashabiah (Levite, Neh 10:11)", it = "Asabia (levita, Neemia 10:11)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:11"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:11", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). A Levite chief Hashabiah is named in Neh 12:24; Hashabiah of Neh 3:17 (ruler of half the district of Keilah) is not called a Levite. None is stated to be this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:11)", it = "Levita che appone il sigillo al patto (Neemia 10:11)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "mica-levite-sealed-agreement"
+name = { en = "Mica (Levite, Neh 10:11)", it = "Mica (levita, Neemia 10:11)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:11"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:11", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). A Mica (Micah) is also named in the line of Mattaniah in Neh 11:17; no verse links the two. Not Mica son of Mephibosheth (2 Sam 9:12), who lived centuries earlier."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:11)", it = "Levita che appone il sigillo al patto (Neemia 10:11)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "zaccur-levite-sealed-agreement"
+name = { en = "Zaccur (Levite, Neh 10:12)", it = "Zaccur (levita, Neemia 10:12)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:12"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:12", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). Zaccur son of Imri (Neh 3:2) and Zaccur father of Hanan (Neh 13:13) are named in other scenes; the verses do not say either is this signer, and the Hanan of 10:10 is not stated to be his son."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:12)", it = "Levita che appone il sigillo al patto (Neemia 10:12)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "beninu"
+name = { en = "Beninu (Levite, Neh 10:13)", it = "Beninu (levita, Neemia 10:13)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:13"]
+tags = ["covenant", "levite"]
+confidence = "high"
+sources = ["Neh 10:13", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13), named last. The name occurs only here in the verse text on disk; the verse gives nothing more."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite sealing the covenant (Neh 10:13)", it = "Levita che appone il sigillo al patto (Neemia 10:13)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "bani-leader-sealed-agreement"
+name = { en = "Bani (head of the people, Neh 10:14)", it = "Bani (capo del popolo, Neemia 10:14)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:14"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:14", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Fifth of the heads of the people, in a run (Parosh, Pahath-moab, Elam, Zattu, Bani) that follows the order of the ancestral houses of Ezra 2:3-10 and Neh 7:8-15. 'Sons of Bani' is a house of the first return (Ezra 2:10; Neh 7:15 gives it as Binnui): read as the signer for that house, not a new man beside it, and the verse does not say he is its head. The Levite Bani of Neh 10:13 is another list entry."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:14)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:14)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "bunni-leader-sealed-agreement"
+name = { en = "Bunni (head of the people, Neh 10:15)", it = "Bunni (capo del popolo, Neemia 10:15)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:15"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:15", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Neh 7:15 has a house 'Binnui' where Ezra 2:10 has 'Bani', but the verses do not equate that spelling with Bunni. The Levite Bunni of Neh 9:4 (entry bunni-levite-prayed-fast) and the Bunni of Neh 11:15 are not stated to be this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:15)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:15)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "adonijah-leader-sealed-agreement"
+name = { en = "Adonijah (head of the people, Neh 10:16)", it = "Adonia (capo del popolo, Neemia 10:16)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:16"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:16", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people, in the place where the house list has Adonikam (Ezra 2:13; Neh 7:18) before Bigvai and Adin. The names differ and no verse says they are one; no link is written. Not the son of David or the Levite teacher of 2 Chr 17:8, who lived centuries before."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:16)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:16)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "azzur-leader-sealed-agreement"
+name = { en = "Azzur (head of the people, Neh 10:17)", it = "Azzur (capo del popolo, Neemia 10:17)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:17"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:17", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name is not among the houses of Ezra 2 / Neh 7. Men of that name in Jeremiah's and Ezekiel's day are earlier and not linked."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:17)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:17)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hezekiah-leader-sealed-agreement"
+name = { en = "Hezekiah (head of the people, Neh 10:17)", it = "Ezechia (capo del popolo, Neemia 10:17)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:17"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:17", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). Named just after Ater (10:17). Ezra 2:16 and Neh 7:21 give the house as 'sons of Ater, of Hezekiah': the verses do not say whether Hezekiah here is a second signer or the tag of the house of Ater, so he is written as named and no family link is made. Not King Hezekiah, who lived centuries earlier."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:17)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:17)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hodiah-leader-sealed-agreement"
+name = { en = "Hodiah (head of the people, Neh 10:18)", it = "Odia (capo del popolo, Neemia 10:18)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:18"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:18", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people, not of the Levites: two other Hodiahs are listed as Levites in 10:10 and 10:13, and the Levite Hodiah of Neh 8:7 and 9:5 is another entry. No verse says any is this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:18)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:18)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "nebai"
+name = { en = "Nebai (head of the people, Neh 10:19)", it = "Nebai (capo del popolo, Neemia 10:19)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:19"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:19", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name occurs only here; the house 'Nebo' of Ezra 2:29 and Ezra 10:43 is spelled differently and not equated."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:19)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:19)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hezir-leader-sealed-agreement"
+name = { en = "Hezir (head of the people, Neh 10:20)", it = "Ezir (capo del popolo, Neemia 10:20)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:20"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:20", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people, listed with the people, not the priests. Hezir is also the name of a priestly division in David's day (1 Chr 24:15); no verse says this signer belongs to it."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:20)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:20)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "magpiash"
+name = { en = "Magpiash (head of the people, Neh 10:20)", it = "Magpias (capo del popolo, Neemia 10:20)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:20"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:20", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name occurs only here; 'Magbish' of Ezra 2:30 is spelled differently and not equated."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:20)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:20)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "meshullam-leader-sealed-agreement"
+name = { en = "Meshullam (head of the people, Neh 10:20)", it = "Mesullam (capo del popolo, Neemia 10:20)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:20"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:20", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Many men called Meshullam appear in the wall and Ezra scenes (Neh 3:4, 30; 8:4; 12:13, 16), and a priest Meshullam is in 10:7; the verses do not tie this one to any of them."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:20)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:20)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "jaddua-leader-sealed-agreement"
+name = { en = "Jaddua (head of the people, Neh 10:21)", it = "Iaddua (capo del popolo, Neemia 10:21)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:21"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:21", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The Jaddua of Neh 12:11, 22 belongs to the line of high priests; no verse says this signer is he."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:21)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:21)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hanan-2"
+name = { en = "Hanan (head of the people, Neh 10:22)", it = "Hanan (capo del popolo, Neemia 10:22)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:22"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:22", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. There are three Hanans among the signers (10:10 a Levite, 10:22, 10:26); nothing in the verses says any two are one man. The checklist id hanan-2 is kept (it says nothing beyond the verse)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:22)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:22)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "pelatiah-leader-sealed-agreement"
+name = { en = "Pelatiah (head of the people, Neh 10:22)", it = "Pelatia (capo del popolo, Neemia 10:22)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:22"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:22", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Not the Pelatiah son of Benaiah of Ezekiel 11:1, a prince of the people in the exile before the temple fell, who lived over a century earlier."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:22)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:22)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hasshub-leader-sealed-agreement"
+name = { en = "Hasshub (head of the people, Neh 10:23)", it = "Assub (capo del popolo, Neemia 10:23)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:23"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:23", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Hasshub son of Pahath-moab (Neh 3:11) and the Hasshub of Neh 3:23 repaired the wall, and a Levite Hasshub is in Neh 11:15; the verses do not say this signer is any of them, so none is merged."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:23)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:23)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hoshea-leader-sealed-agreement"
+name = { en = "Hoshea (head of the people, Neh 10:23)", it = "Osea (capo del popolo, Neemia 10:23)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:23"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:23", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Not the king of Israel or the Ephraimite of 1 Chr 27:20, who lived centuries earlier."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:23)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:23)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "pilha"
+name = { en = "Pilha (head of the people, Neh 10:24)", it = "Pilha (capo del popolo, Neemia 10:24)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:24"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:24", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name occurs only here; the verse gives nothing more."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:24)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:24)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "shobek"
+name = { en = "Shobek (head of the people, Neh 10:24)", it = "Sobec (capo del popolo, Neemia 10:24)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:24"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:24", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name occurs only here; the verse gives nothing more."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:24)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:24)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hashabnah"
+name = { en = "Hashabnah (head of the people, Neh 10:25)", it = "Asabna (capo del popolo, Neemia 10:25)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:25"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:25", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. 'Hashabneiah' (Neh 3:10; 9:5) is spelled differently and is not equated."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:25)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:25)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "maaseiah-leader-sealed-agreement"
+name = { en = "Maaseiah (head of the people, Neh 10:25)", it = "Maaseia (capo del popolo, Neemia 10:25)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:25"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:25", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Several men called Maaseiah appear at the reading of the Law (Neh 8:4, 7) and the dedication (12:41-42); none is said to be this man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:25)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:25)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "rehum-leader-sealed-agreement"
+name = { en = "Rehum (head of the people, Neh 10:25)", it = "Reum (capo del popolo, Neemia 10:25)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:25"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:25", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Rehum who came with Zerubbabel in 537 (Ezra 2:2, entry rehum-returned-zerubbabel) is 82 years earlier by the stored dates, so not shown to be this man; nor is the Levite Rehum of Neh 3:17 or the priest Rehum of Neh 12:3."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:25)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:25)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "ahijah-leader-sealed-agreement"
+name = { en = "Ahijah (head of the people, Neh 10:26)", it = "Ahia (capo del popolo, Neemia 10:26)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:26"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:26", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The Ahijahs of the monarchy are centuries earlier and not linked."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:26)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:26)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "anan"
+name = { en = "Anan (head of the people, Neh 10:26)", it = "Anan (capo del popolo, Neemia 10:26)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:26"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:26", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. The name occurs only here; the verse gives nothing more."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:26)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:26)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "hanan-3"
+name = { en = "Hanan (head of the people, Neh 10:26)", it = "Hanan (capo del popolo, Neemia 10:26)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:26"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:26", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people, the third Hanan of the chapter (10:10 a Levite, 10:22, 10:26); not stated to be any other. The checklist id hanan-3 is kept (it says nothing beyond the verse)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:26)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:26)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "baanah-leader-sealed-agreement"
+name = { en = "Baanah (head of the people, Neh 10:27)", it = "Baana (capo del popolo, Neemia 10:27)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:27"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:27", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people. Baanah who came with Zerubbabel (Ezra 2:2; Neh 7:7, entry baanah-returned-zerubbabel) is 82 years earlier by the stored dates and is not shown to be him; Baana father of Zadok (Neh 3:4) is a third mention."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:27)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:27)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
+
+[[people]]
+id = "malluch-leader-sealed-agreement"
+name = { en = "Malluch (head of the people, Neh 10:27)", it = "Malluc (capo del popolo, Neemia 10:27)" }
+sex = "male"
+importance = "minor"
+refs = ["Neh 10:27"]
+tags = ["covenant", "head-of-the-people"]
+confidence = "high"
+sources = ["Neh 10:27", "Neh 9:38"]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the heads of the people, last in the list. The priest Malluch of 10:4 is a separate entry; no verse says the two are one."
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Head of the people sealing the covenant (Neh 10:27)", it = "Capo del popolo che appone il sigillo al patto (Neemia 10:27)" }
+confidence = "low"
+sources = ["Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."

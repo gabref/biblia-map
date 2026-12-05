@@ -40,10 +40,12 @@ pub(super) fn check_territory(
       (Some(_), Some(_)) => checker.error(at, format!("{what} has both `shape` and `points`")),
       _ => {}
    }
-   if let Some(shape) = &territory.shape {
-      check_shape_path(checker, at, id, shape);
-   }
+   let mut collapsed = territory
+      .shape
+      .as_ref()
+      .is_some_and(|shape| check_shape_path(checker, at, id, shape));
    if let Some(points) = &territory.points {
+      let prior_errors = checker.report.errors.len();
       if points.len() < 3 {
          checker.error(
             at,
@@ -53,6 +55,15 @@ pub(super) fn check_territory(
       for &[lon, lat] in points {
          checker.check_coordinates(Some(lat), Some(lon), at);
       }
+      if checker.report.errors.len() == prior_errors {
+         collapsed |= crate::compile::rounded_polygon(std::slice::from_ref(points)).is_none();
+      }
+   }
+   if collapsed {
+      checker.error(
+         at,
+         format!("{what}: outline too small to keep at 3 decimals"),
+      );
    }
 
    let mut pending = Vec::new();
@@ -127,18 +138,22 @@ pub(super) fn check_territory_overlaps(checker: &mut Checker, held: &[Held]) {
    }
 }
 
-fn check_shape_path(checker: &mut Checker, at: At, id: &str, shape: &str) {
+/// Validate the reference and report whether its rounded outline collapses.
+fn check_shape_path(checker: &mut Checker, at: At, id: &str, shape: &str) -> bool {
    let name = shape
       .strip_prefix("shapes/")
       .and_then(|file| file.strip_suffix(".geojson"));
    if !name.is_some_and(is_kebab_case) {
       checker.error(at, format!("territory `{id}`: `shape` must be a file under territories/shapes/; write it as `shapes/<name>.geojson`"));
-   } else if !checker.shapes.contains_key(&format!("territories/{shape}")) {
+   } else if let Some(&collapsed) = checker.shape_collapses.get(&format!("territories/{shape}")) {
+      return collapsed;
+   } else {
       checker.error(
          at,
          format!("territory `{id}`: shape file `{shape}` not found"),
       );
    }
+   false
 }
 
 #[cfg(test)]

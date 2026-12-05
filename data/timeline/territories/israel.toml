@@ -1,0 +1,74 @@
+# Rough outlines of the lands of Israel and Judah. Batch territories-01, corrected after the review of 2026-12-05.
+# See docs/timeline/research-log/territories-01.md for the basis of every border stretch.
+# Points are [lon, lat], WGS 84, worked out from verses and the coordinates of limit places; no map was copied.
+# Points written inside the notes use the same [lon, lat] order.
+
+[[territories]]
+id = "united-kingdom-dominion"
+group = "united-kingdom-of-israel"
+when = "1037-998 BCE"
+importance = "major"
+label = { en = "Dominion of Solomon", it = "Dominio di Salomone" }
+points = [[38.08, 35.89], [35.78, 35.52], [35.51, 33.90], [35.00, 32.82], [34.46, 31.51], [33.80, 31.13], [34.41, 30.64], [34.95, 29.56], [36.00, 29.75], [36.00, 30.74], [36.81, 31.83], [36.80, 33.20], [36.10, 33.15], [35.86, 33.42], [36.35, 33.75], [36.95, 33.60], [38.27, 34.55]]
+confidence = "low"
+sources = [
+   "1 Ki 4:21", "1 Ki 4:24", "1 Ki 4:25", "1 Ki 5:1", "1 Ki 9:10-14", "1 Ki 9:26", "1 Ki 11:23-25", "2 Chr 8:3-6", "Num 34:3-5", "2 Sam 8:6", "2 Sam 8:14",
+   { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" },
+   { cite = "it-2 “Tiphsah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004419" },
+   { cite = "Wikipedia, coordinates of the limit places (Latakia, Beirut, Haifa, Gaza City, Arish, Eilat, Busaira, Azraq, Palmyra, Aleppo)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Latakia|Beirut|Haifa|Gaza_City|Arish|Eilat|Busaira,_Jordan|Azraq,_Jordan|Palmyra|Aleppo" },
+]
+notes = "Approximate outline: the dominion of Solomon's reign, 1037-998 BCE (it-2 “Solomon”; the same span as his reign in the data, see the people entry solomon and its sources), not only the Israelite core (Dan to Beer-sheba, 1 Ki 4:25, lies inside). Damascus is cut out: 1 Ki 11:23-25 says Rezon reigned in Syria and resisted Israel all the days of Solomon, so the ring keeps the River and Tiphsah limit of 1 Ki 4:21, 24 (everything this side of the River) but leaves a notch for the Damascus oasis, the same pocket as the core ring of the territory aram-core-before-hazael. Whether 1 Ki 4:24 and 11:23-25 can both hold is the sources' own tension; the line follows the second for Damascus and the first for the rest. David's own extent with Damascus (2 Sam 8:6: garrisons in Syria of Damascus) is not drawn as a separate territory: no source opened dates that conquest within his reign, so no window can be written. Stretches. (1) North-east corner: Tiphsah at the limit on the River (1 Ki 4:24); it-2 “Tiphsah” suggests Dibseh on the Euphrates, about 90 km ESE of Aleppo; Aleppo [37.16, 36.20] plus 83 km east and 34 km south gives [38.08, 35.89] (my arithmetic). (2) North-west side to the sea: nothing opened gives the northern coast limit; I closed the line from Tiphsah to the coast at Latakia (Wikipedia [35.78, 35.52]) as my own estimate, then followed the coast through Beirut and Haifa to Gaza (Wikipedia [34.46, 31.51]) because 1 Ki 4:24 ends at Gaza. Tyre and Sidon lie on this coast but were Hiram's own kingdom (1 Ki 5:1, 9:10-14), and the Philistine plain lies inside although 1 Ki 4:21 puts the Philistines' land at the limit; both are simplifications of the line. (3) South-west: 1 Ki 4:21 ends at the boundary of Egypt; it-1 “Egypt, Egyptian” identifies the torrent valley of Egypt with Wadi el-Arish and Num 34:5 ends the ideal border there, so the point is the town of Arish (Wikipedia [33.80, 31.13]); Kadesh-barnea ([34.41, 30.64], places.toml) follows Num 34:4. (4) South: Eilat (Wikipedia [34.95, 29.56]), by Solomon's fleet at Ezion-geber (1 Ki 9:26). (5) East and desert side: 2 Sam 8:14 puts garrisons in all Edom, so the south-east corner is moved out to longitude 36.00, the same estimate as the east line of the Edom outline, and not left at Busaira ([35.61, 30.74]), which would cut Bozrah and Petra off; Azraq ([36.81, 31.83]) is my estimate of the desert edge east of Moab and Ammon. Palmyra ([38.27, 34.55]) stands for Tadmor in the wilderness (2 Chr 8:4; the identification is my assumption, not opened). (6) The Damascus notch: [36.80, 33.20], [36.10, 33.15], Hermon [35.86, 33.42], [36.35, 33.75], [36.95, 33.60] are the ring of Aram's core, my estimates. Not supported: the exact north coast, the eastern desert line, the extent of the Damascus pocket, and whether every tributary land was held in each year."
+
+[[territories]]
+id = "kingdom-of-judah-outline"
+group = "kingdom-of-judah"
+when = "997-607 BCE"
+importance = "major"
+points = [[35.23, 31.82], [35.44, 31.87], [35.39, 31.47], [35.22, 31.26], [34.84, 31.24], [34.85, 31.57]]
+confidence = "low"
+sources = [
+   "2 Ki 23:8", "2 Ki 18:8", "1 Ki 12:29",
+   { cite = "Wikipedia, coordinates of “Ein Gedi Nature Reserve” and “Arad, Israel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Ein_Gedi_Nature_Reserve|Arad,_Israel" },
+]
+notes = "Approximate outline: the core of Judah in the divided kingdom, drawn as a six-point ring from the limit places of the verses. No Insight article of Judah or Israel as a kingdom was found by the search, so only verses and coordinates are the basis. Stretches. (1) North: 2 Ki 23:8 gives the extent of Judah's cities as from Geba to Beer-sheba. Geba has no coordinates in the data and none were opened, so the north-west corner is Gibeah ([35.23, 31.82], places.toml, itself a low-confidence point), a nearby site; this is an approximation of Geba, not its position. Bethel (places.toml [35.24, 31.93]), where Jeroboam put a calf (1 Ki 12:29), was Israel's, so it is no longer the corner (correction after the review). Jericho ([35.44, 31.87]) is the north-east corner. (2) East: the Dead Sea shore at En-gedi (Wikipedia, Ein Gedi Nature Reserve [35.39, 31.47]); the sea itself is not followed. (3) South-east and south: Arad (Wikipedia [35.22, 31.26]) and Beer-sheba ([34.84, 31.24], places.toml); Judah reached further into the Negeb but no source opened sets that line. (4) West: Lachish ([34.85, 31.57], places.toml) stands for the edge of the hills; 2 Ki 18:8 says Hezekiah struck the Philistines as far as Gaza, which this ring does not show. Not supported: Judah's border in the Negeb and the Shephelah in each reign."
+
+[[territories]]
+id = "kingdom-of-israel-core"
+group = "kingdom-of-israel"
+when = { from = "997 BCE", to = "c. 844 BCE" }
+importance = "major"
+points = [[35.00, 32.82], [35.65, 33.25], [35.58, 32.83], [35.50, 32.50], [35.44, 31.87], [35.23, 31.82], [34.75, 32.05]]
+confidence = "low"
+sources = [
+   "2 Ki 10:32-33", "2 Ki 14:25", "1 Ki 12:29", "2 Ki 23:8",
+   { cite = "Wikipedia, coordinates of “Beit She'an” and “Haifa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Beit_She%27an|Haifa" },
+]
+notes = "Approximate outline: the ten-tribe kingdom without the extension of Jeroboam II, drawn from the start of the group (997) to the start of his reign, c. 844 BCE (people entry jeroboam-son-of-jehoash, 'c. 844 BCE - c. 803 BCE'; see its sources). Only the land west of the Jordan is drawn. The Israelite tribes held land east of the Jordan too, and 2 Ki 10:32-33 shows Hazael taking all Gilead and Bashan from the Jordan eastward, but no source in the data dates when that land was held or lost, so I draw the smaller extent for the long span and do not invent a window; the larger extent is drawn only for Jeroboam II (kingdom-of-israel-jeroboam-ii). Stretches. (1) North: Dan ([35.65, 33.25], places.toml), the end of the line of 1 Ki 12:29. (2) East: the Jordan, by the Sea of Galilee ([35.58, 32.83], places.toml), Beit She'an (Wikipedia [35.50, 32.50]) and Jericho ([35.44, 31.87], places.toml). (3) South: Jericho and Gibeah ([35.23, 31.82], places.toml, approximating Geba), the same corner as the north limit of the Judah outline (2 Ki 23:8; Bethel, which was Israel's, lies inside). (4) West: Joppa ([34.75, 32.05], places.toml) and Haifa (Wikipedia [35.00, 32.82]) on the coast; the line between them is straight and the Phoenician coast north of Haifa is left out. Not supported: any window for the Transjordan, the Jordan valley line and the coast."
+
+[[territories]]
+id = "kingdom-of-israel-jeroboam-ii"
+group = "kingdom-of-israel"
+when = { from = "c. 844 BCE", to = "c. 803 BCE" }
+importance = "major"
+label = { en = "Israel under Jeroboam II", it = "Israele sotto Geroboamo II" }
+points = [[35.00, 32.82], [35.65, 33.25], [36.40, 34.39], [36.48, 32.52], [36.40, 32.19], [35.80, 32.19], [35.80, 31.70], [35.57, 31.47], [35.44, 31.87], [35.23, 31.82], [34.75, 32.05]]
+confidence = "low"
+sources = [
+   "2 Ki 14:23-25", "2 Ki 14:28", "2 Ki 10:32-33", "Jer 48:2", "Jer 49:3", "1 Ki 12:29",
+   { cite = "it-1 “Damascus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001114" },
+   { cite = "Wikipedia, coordinates of “Hermel”, “Bosra” and “Wadi Mujib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Hermel|Bosra|Wadi_Mujib|Haifa" },
+]
+notes = "Approximate outline: the extent that 2 Ki 14:25 says Jeroboam II restored, drawn over his reign, c. 844 to c. 803 BCE (people entry jeroboam-son-of-jehoash, see its sources). Before and after it the smaller ring applies (kingdom-of-israel-core). Stretches. (1) North: from Lebo-hamath, for which I use Hermel (Wikipedia [36.40, 34.39]); that Lebo-hamath is Hermel is my assumption, not opened (the place usually proposed is Lebweh, about 40 km south of Hermel; the Wikipedia page for it gave no coordinates, so no point is drawn for it). Dan ([35.65, 33.25], places.toml) is the other end of the line of 1 Ki 12:29. (2) South-east: to the Sea of the Arabah (2 Ki 14:25), the Dead Sea; the Arnon is the southern limit of Gilead (2 Ki 10:33), so the mouth of the Wadi Mujib (Wikipedia [35.57, 31.47]) is the corner; Bosra (Wikipedia [36.48, 32.52]) marks the east side in Bashan and is my estimate. (3) Ammon is cut out: it-1 “Ammonites” puts it on the upper Jabbok with Rabbah (Amman) as capital, and nothing in 2 Ki 14:25 puts Rabbah under Israel, so the east line walks round the estimated box of the Ammon outline ([36.40, 32.19], [35.80, 32.19], [35.80, 31.70]). Heshbon ([35.81, 31.80], places.toml) falls on the Ammon side of this line: Jer 49:3 names it beside Rabbah, although Jer 48:2 names it in the oracle on Moab, so it is left out of Israel. (4) Damascus: 2 Ki 14:28 and it-1 “Damascus” say Jeroboam II brought Damascus back (tributary), so Damascus lies inside the line, which overlaps the Aram territory in the same years; the overlap is intended. (5) South: Jericho and Gibeah ([35.23, 31.82], places.toml, approximating Geba, see kingdom-of-judah-outline). (6) West: Joppa ([34.75, 32.05]) and Haifa on the coast; the Phoenician coast north of Haifa is left out. Not supported: the Jordan valley line, the coast between Joppa and Haifa, and the north-east line toward Damascus."
+
+[[territories]]
+id = "kingdom-of-israel-after-jeroboam-ii"
+group = "kingdom-of-israel"
+when = { from = "c. 803 BCE", to = "740 BCE" }
+importance = "major"
+points = [[35.00, 32.82], [35.65, 33.25], [35.58, 32.83], [35.50, 32.50], [35.44, 31.87], [35.23, 31.82], [34.75, 32.05]]
+confidence = "low"
+sources = [
+   "2 Ki 14:25",
+   { cite = "Wikipedia, coordinates of “Beit She'an” and “Haifa”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Beit_She%27an|Haifa" },
+]
+notes = "Approximate outline: the smaller ring again (the same points as kingdom-of-israel-core) from the end of the reign of Jeroboam II, c. 803 BCE (people entry jeroboam-son-of-jehoash), to the end of the group, 740 BCE. The restored extent of 2 Ki 14:25 is not shown as lasting beyond his reign: no source in the data says how long it was held. See kingdom-of-israel-core for the stretches and for what is not supported."

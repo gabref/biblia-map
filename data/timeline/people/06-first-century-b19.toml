@@ -1,0 +1,920 @@
+# People of the Gospels and early Acts (Matt 2:22 to Acts 6:5): batch 19 of the people triage.
+# Periods are windows from the anchors in the data unless a note says a publication gave the years.
+# See docs/timeline/research-log/people-b19.md.
+
+[[people]]
+id = "archelaus"
+name = { en = "Archelaus", it = "Archelao" }
+sex = "male"
+roles = ["ruler"]
+parents = ["herod-the-great"]
+refs = ["Matt 2:22"]
+confidence = "high"
+sources = ["Matt 2:22"]
+notes = "Insight “Archelaus”: Herod the Great left him Judea, Samaria and Idumea; Augustus confirmed him as ethnarch and later banished him after complaints."
+
+[[people.periods]]
+region = "judah"
+when = { from = { year = "1 BCE", alternatives = [{ year = "4 BCE", chronology = "secular", sources = [{ cite = "Livius.org, “Herod Archelaus”", url = "https://www.livius.org/articles/person/herod-archelaus/" }], notes = "Livius.org (page opened) gives his rule as 4 BCE to 6 CE. The 4 BCE start follows the secular date of Herod the Great’s death (see herod-the-great, where the reasons the publications hold 1 BCE are given)." }] }, to = { year = "c. 9 CE", alternatives = [{ year = "6 CE", chronology = "secular", sources = [{ cite = "Livius.org, “Herod Archelaus”", url = "https://www.livius.org/articles/person/herod-archelaus/" }], notes = "Livius.org (page opened): he was banished to Vienna in Gaul in 6 CE after appeals to Rome. The publications’ ninth or tenth year from 1 BCE gives c. 9 CE, a derivation of this file, not a stated year." }] } }
+role = "governed"
+label = { en = "Ruler of Judea (ethnarch)", it = "Etnarca della Giudea" }
+confidence = "low"
+sources = ["Matt 2:22", { cite = "it-1 “Archelaus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000346" }]
+notes = "Derived reign: Matt 2:22 has Archelaus ruling Judea in place of his father Herod, so from the death of Herod the Great (entry herod-the-great, 1 BCE). Insight “Archelaus” says he was banished in his ninth or tenth year and gives no years of its own; 1 BCE plus about nine years gives c. 9 CE."
+
+[[people]]
+id = "zebedee"
+name = { en = "Zebedee", it = "Zebedeo" }
+sex = "male"
+importance = "minor"
+refs = ["Matt 4:21"]
+confidence = "high"
+sources = ["Matt 4:21"]
+notes = "Father of James and John (Matt 4:21). The family link is to be added on the entries james-son-of-zebedee and apostle-john."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "With his sons in the boat", it = "Sulla barca con i figli" }
+confidence = "low"
+sources = ["Matt 4:21"]
+notes = "Window: Matt 4:21 is the call of his sons James and John, in Jesus’ ministry (jesus-ministry (29-33 CE)). The verse gives no year."
+
+[[people]]
+id = "joseph-brother-of-jesus"
+name = { en = "Joseph", it = "Giuseppe" }
+sex = "male"
+relations = [{ person = "jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+importance = "minor"
+refs = ["Matt 13:55", "Mark 6:3"]
+confidence = "high"
+sources = ["Matt 13:55", "Mark 6:3"]
+notes = "Called Joseph (the Greek name of Mark 6:3 and Matt 13:55 is the same as that of Joses; whether the two lists name one person is not stated); not the husband of Mary. The verses name “his mother called Mary” and “his brothers” side by side but do not say in so many words that Mary is their mother, so only the sibling tie to Jesus is recorded; no page was opened that states it."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Named among Jesus’ brothers", it = "Nominato fra i fratelli di Gesù" }
+confidence = "low"
+sources = ["Matt 13:55", "Mark 6:3"]
+notes = "Window: the townspeople name him while Jesus teaches in his home territory (Matt 13:54-55), so during jesus-ministry (29-33 CE)."
+
+[[people]]
+id = "simon-brother-of-jesus"
+name = { en = "Simon", it = "Simone" }
+sex = "male"
+relations = [{ person = "jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+importance = "minor"
+refs = ["Matt 13:55", "Mark 6:3"]
+confidence = "high"
+sources = ["Matt 13:55", "Mark 6:3"]
+notes = "Called Simon, one of the four brothers of Matt 13:55 and Mark 6:3 (not Simon Peter). The verses name “his mother called Mary” and “his brothers” side by side but do not say in so many words that Mary is their mother, so only the sibling tie to Jesus is recorded; no page was opened that states it."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Named among Jesus’ brothers", it = "Nominato fra i fratelli di Gesù" }
+confidence = "low"
+sources = ["Matt 13:55", "Mark 6:3"]
+notes = "Window: the townspeople name him while Jesus teaches in his home territory (Matt 13:54-55), so during jesus-ministry (29-33 CE)."
+
+[[people]]
+id = "herodias"
+name = { en = "Herodias", it = "Erodiade" }
+sex = "female"
+spouses = ["herod-antipas", "philip-brother-of-herod"]
+refs = ["Matt 14:3"]
+confidence = "high"
+sources = ["Matt 14:3"]
+notes = "Insight “Herodias”: granddaughter of Herod the Great; first wife of Herod Philip, then of Herod Antipas. After 38 CE she went with Antipas into banishment in Gaul (the page gives no year for the banishment). Matt 14:3 calls Philip “his brother”; the first husband is left out of this file (no time anchor of his own)."
+
+[[people.periods]]
+region = "galilee"
+when = "32 CE"
+role = "lived"
+label = { en = "John the Baptist is put to death", it = "Giovanni Battista viene messo a morte" }
+confidence = "high"
+sources = ["Matt 14:3", { cite = "it-1 “Herodias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002002" }]
+notes = "Insight “Herodias” gives 32 CE for the death of John, requested through her daughter Salome."
+
+[[people]]
+id = "caiaphas"
+name = { en = "Caiaphas", it = "Caiafa" }
+sex = "male"
+roles = ["priest"]
+relations = [{ person = "annas", kind = "relative", label = { en = "son-in-law", it = "genero" } }]
+refs = ["Matt 26:3", "Luke 3:2", "John 18:13"]
+confidence = "high"
+sources = ["Matt 26:3", "Luke 3:2", "John 18:13"]
+notes = "John 18:13: son-in-law of Annas. Insight: a Sadducee who led the plot against Jesus."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 18 CE - c. 36 CE"
+role = "served"
+label = { en = "High priest", it = "Sommo sacerdote" }
+confidence = "medium"
+sources = ["Luke 3:2", "John 18:13", { cite = "it-1 “Caiaphas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000856" }]
+notes = "Insight “Caiaphas”: appointed about 18 CE by Valerius Gratus and removed by Vitellius not long after, about 36 CE; the page notes that some place the appointment as late as 26 CE. John 18:13 has him high priest in the year of Jesus’ death (33 CE)."
+
+[[people]]
+id = "simon-the-leper"
+name = { en = "Simon the leper", it = "Simone il lebbroso" }
+sex = "male"
+importance = "minor"
+refs = ["Matt 26:6", "Mark 14:3"]
+confidence = "high"
+sources = ["Matt 26:6", "Mark 14:3"]
+
+[[people.periods]]
+place = "bethany"
+when = "33 CE"
+role = "lived"
+label = { en = "Hosts Jesus at Bethany", it = "Ospita Gesù a Betania" }
+confidence = "low"
+sources = ["Matt 26:2", "Matt 26:6"]
+notes = "Window: Matt 26:2, 6 put the meal in his house at Bethany days before the Passover of Nisan 14, 33 CE (event last-passover-and-lords-evening-meal)."
+
+[[people]]
+id = "barabbas"
+name = { en = "Barabbas", it = "Barabba" }
+sex = "male"
+refs = ["Matt 27:16"]
+confidence = "high"
+sources = ["Matt 27:16"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Prisoner released at the Passover", it = "Prigioniero rilasciato alla Pasqua" }
+confidence = "low"
+sources = ["Matt 27:16"]
+notes = "Window: held at the time of Jesus’ trial, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "simon-of-cyrene"
+name = { en = "Simon of Cyrene", it = "Simone di Cirene" }
+sex = "male"
+importance = "minor"
+refs = ["Matt 27:32", "Mark 15:21"]
+confidence = "high"
+sources = ["Matt 27:32", "Mark 15:21"]
+notes = "Mark 15:21 names his sons Alexander and Rufus; Alexander is left out of this file (named only as his son, no time anchor); Rufus is entered (id rufus) because Rom 16:13 greets a Rufus in a dated letter, without saying he is the same man."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Made to carry Jesus’ stake", it = "Costretto a portare il palo di Gesù" }
+confidence = "low"
+sources = ["Matt 27:32", "Mark 15:21"]
+notes = "Window: on the way to the execution, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "mary-magdalene"
+name = { en = "Mary Magdalene", it = "Maria Maddalena" }
+sex = "female"
+refs = ["Matt 27:56", "Mark 15:40", "Luke 8:2", "John 19:25"]
+confidence = "high"
+sources = ["Matt 27:56", "Mark 15:40", "Luke 8:2", "John 19:25"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "ministered"
+label = { en = "Cares for Jesus and the Twelve", it = "Serve Gesù e i Dodici" }
+confidence = "low"
+sources = ["Luke 8:1-3", "Mark 15:40-41"]
+notes = "Window: Luke 8:1-3 puts her among the women who served from their belongings while Jesus toured Galilee (jesus-ministry (29-33 CE))."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "At the torture stake", it = "Presso il palo di tortura" }
+confidence = "low"
+sources = ["Matt 27:56", "Mark 15:40", "John 19:25"]
+notes = "Window: present at the execution, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "mary-mother-of-james-and-joses"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+importance = "minor"
+refs = ["Matt 27:56", "Mark 15:40"]
+confidence = "high"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Her sons are named only to identify her (James the Less, Joses); they are left out of this file. Whether she is the Mary of John 19:25 (wife of Clopas) is not stated by the verses and is not linked. Named in the NWT as Mary; the verses distinguish her as the mother of James and Joses."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "ministered"
+label = { en = "Follows and serves Jesus in Galilee", it = "Segue e serve Gesù in Galilea" }
+confidence = "low"
+sources = ["Mark 15:40-41"]
+notes = "Window: Mark 15:41 says the women named in 15:40 used to accompany and serve him in Galilee (jesus-ministry (29-33 CE))."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Watches from a distance", it = "Guarda da lontano" }
+confidence = "low"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Window: present at the execution, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "joseph-of-arimathea"
+name = { en = "Joseph of Arimathea", it = "Giuseppe di Arimatea" }
+sex = "male"
+roles = ["disciple"]
+refs = ["Matt 27:57", "Luke 23:50-51", "John 19:38"]
+confidence = "high"
+sources = ["Matt 27:57", "Luke 23:50-51", "John 19:38"]
+notes = "Luke 23:50-51: a member of the Council who had not voted for the scheme. John 19:38: a secret disciple."
+
+[[people.periods]]
+region = "judah"
+when = "33 CE"
+role = "lived"
+label = { en = "Takes Jesus’ body for burial", it = "Prende il corpo di Gesù per la sepoltura" }
+confidence = "low"
+sources = ["Matt 27:57", "John 19:38"]
+notes = "Window: asked Pilate for the body in the late afternoon of Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "jairus"
+name = { en = "Jairus", it = "Iairo" }
+sex = "male"
+importance = "minor"
+refs = ["Mark 5:22", "Luke 8:41"]
+confidence = "high"
+sources = ["Mark 5:22", "Luke 8:41"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Synagogue official who pleads for his daughter", it = "Capo della sinagoga che implora per la figlia" }
+confidence = "low"
+sources = ["Mark 5:22", "Luke 8:41"]
+notes = "Window: he comes to Jesus during jesus-ministry (29-33 CE). The place is not named in the verses; Galilee is assumed from the setting of the account."
+
+[[people]]
+id = "bartimaeus"
+name = { en = "Bartimaeus", it = "Bartimeo" }
+sex = "male"
+parents = ["timaeus"]
+importance = "minor"
+refs = ["Mark 10:46-47"]
+confidence = "high"
+sources = ["Mark 10:46-47"]
+
+[[people.periods]]
+place = "jericho"
+when = "33 CE"
+role = "lived"
+label = { en = "Blind beggar at Jericho", it = "Mendicante cieco a Gerico" }
+confidence = "low"
+sources = ["Mark 10:32", "Mark 10:46-47"]
+notes = "Window: Jesus passes Jericho on the road up to Jerusalem (Mark 10:32, 46) before his last Passover, 33 CE (event last-passover-and-lords-evening-meal). Mark names his father Timaeus; Timaeus is left out (named only as father)."
+
+[[people]]
+id = "salome"
+name = { en = "Salome", it = "Salome" }
+sex = "female"
+importance = "minor"
+refs = ["Mark 15:40"]
+confidence = "high"
+sources = ["Mark 15:40"]
+notes = "Not the daughter of Herodias of the same name (Insight “Herodias”). Whether she is “the mother of the sons of Zebedee” of Matt 27:56 is not stated by the verses and is not linked."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "ministered"
+label = { en = "Follows and serves Jesus in Galilee", it = "Segue e serve Gesù in Galilea" }
+confidence = "low"
+sources = ["Mark 15:40-41"]
+notes = "Window: Mark 15:41 says the women of 15:40 used to accompany and serve him in Galilee (jesus-ministry (29-33 CE))."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Watches from a distance", it = "Guarda da lontano" }
+confidence = "low"
+sources = ["Mark 15:40"]
+notes = "Window: present at the execution, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "theophilus"
+name = { en = "Theophilus", it = "Teofilo" }
+refs = ["Luke 1:3", "Acts 1:1"]
+confidence = "high"
+sources = ["Luke 1:3", "Acts 1:1"]
+notes = "Luke 1:3 calls him “most excellent”. The verses give no more about him."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { between = ["56 CE", "61 CE"] }
+role = "lived"
+label = { en = "Addressee of Luke and Acts", it = "Destinatario di Luca e Atti" }
+confidence = "low"
+sources = ["Luke 1:3", "Acts 1:1"]
+notes = "Window: Luke is addressed to him (written between 56 and 58 CE, entry luke) and Acts too (c. 61 CE, entry acts). Where he lived is not stated; the region is the widest one in the data."
+
+[[people]]
+id = "simeon-in-the-temple"
+name = { en = "Simeon", it = "Simeone" }
+sex = "male"
+importance = "minor"
+refs = ["Luke 2:25-27"]
+confidence = "high"
+sources = ["Luke 2:25-27"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "2 BCE"
+role = "lived"
+label = { en = "Meets the child Jesus at the temple", it = "Incontra il piccolo Gesù nel tempio" }
+confidence = "low"
+sources = ["Luke 2:22-27"]
+notes = "Window: Jesus is brought to the temple when the time for purification comes (Luke 2:22), shortly after his birth in autumn 2 BCE (event jesus-born). Distinguished by the scene of Luke 2:25-35; other men named Simeon are separate entries."
+
+[[people]]
+id = "anna"
+name = { en = "Anna", it = "Anna" }
+sex = "female"
+parents = ["phanuel"]
+roles = ["prophet"]
+importance = "minor"
+refs = ["Luke 2:36-38"]
+confidence = "high"
+sources = ["Luke 2:36-38"]
+notes = "Luke 2:36-37: of the tribe of Asher, widow aged 84. Her father Phanuel is named only to identify her and is left out of this file. Distinguished as the prophetess of Luke 2:36."
+
+[[people.periods]]
+place = "jerusalem"
+when = "2 BCE"
+role = "prophesied"
+label = { en = "Speaks about the child Jesus at the temple", it = "Parla del piccolo Gesù nel tempio" }
+confidence = "low"
+sources = ["Luke 2:36-38"]
+notes = "Window: she comes up in the very hour of Simeon’s meeting with the child Jesus (Luke 2:38), shortly after his birth in autumn 2 BCE (event jesus-born)."
+
+[[people]]
+id = "lysanias"
+name = { en = "Lysanias", it = "Lisania" }
+sex = "male"
+roles = ["ruler"]
+importance = "minor"
+refs = ["Luke 3:1"]
+confidence = "high"
+sources = ["Luke 3:1"]
+notes = "Insight “Lysanias”: not the Lysanias of Chalcis put to death about 34 BCE."
+
+[[people.periods]]
+region = "aram"
+when = "29 CE"
+role = "governed"
+label = { en = "District ruler of Abilene", it = "Governatore di distretto dell’Abilene" }
+confidence = "high"
+sources = ["Luke 3:1", { cite = "it-2 “Lysanias”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002800" }]
+notes = "Luke 3:1 dates his rule to the 15th year of Tiberius, which Insight “Lysanias” puts at 29 CE. Insight places Abilene near Damascus; the region aram is the nearest one in the data. The page gives no start or end of his rule."
+
+[[people]]
+id = "annas"
+name = { en = "Annas", it = "Anna" }
+sex = "male"
+roles = ["priest"]
+refs = ["Luke 3:2", "John 18:13", "Acts 4:6"]
+confidence = "high"
+sources = ["Luke 3:2", "John 18:13", "Acts 4:6"]
+notes = "John 18:13: father-in-law of Caiaphas. Insight: five of his sons held the high priesthood."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 6 CE - c. 15 CE"
+role = "served"
+label = { en = "High priest", it = "Sommo sacerdote" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Annas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000284" }]
+notes = "Insight “Annas”: appointed about 6 or 7 CE by Quirinius and removed by Valerius Gratus about 15 CE; afterwards he kept great influence."
+
+[[people.periods]]
+place = "jerusalem"
+when = "29 CE"
+role = "served"
+label = { en = "Named as chief priest with Caiaphas", it = "Nominato capo sacerdote insieme a Caiafa" }
+confidence = "medium"
+sources = ["Luke 3:2"]
+notes = "Luke 3:2 dates by the 15th year of Tiberius = 29 CE (event john-the-baptist-preaches)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Jesus is led to him first", it = "Gesù viene condotto prima da lui" }
+confidence = "low"
+sources = ["John 18:13"]
+notes = "Window: the night of the arrest, Nisan 14, 33 CE (event jesus-death)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Among the rulers who question Peter and John", it = "Fra i capi che interrogano Pietro e Giovanni" }
+confidence = "low"
+sources = ["Acts 4:5-6"]
+notes = "Window: after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE)."
+
+[[people]]
+id = "simon-pharisee-hosted-jesus"
+name = { en = "Simon", it = "Simone" }
+sex = "male"
+importance = "minor"
+refs = ["Luke 7:36-40"]
+confidence = "high"
+sources = ["Luke 7:36-40"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Hosts Jesus at a meal", it = "Ospita Gesù a pranzo" }
+confidence = "low"
+sources = ["Luke 7:36-40"]
+notes = "Window: the meal follows Jesus’ visits to Capernaum and Nain (Luke 7:1, 11), so during jesus-ministry (29-33 CE). The city is not named; Galilee is assumed from the context. Distinguished as the Pharisee who hosted Jesus (Luke 7:36-40)."
+
+[[people]]
+id = "chuza"
+name = { en = "Chuza", it = "Cuza" }
+sex = "male"
+spouses = ["joanna"]
+importance = "minor"
+refs = ["Luke 8:3"]
+confidence = "high"
+sources = ["Luke 8:3"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "served"
+label = { en = "Herod’s man in charge", it = "Amministratore di Erode" }
+confidence = "low"
+sources = ["Luke 8:3"]
+notes = "Window: his wife serves Jesus and the Twelve on the tour of Luke 8:1-3 (jesus-ministry (29-33 CE))."
+
+[[people]]
+id = "joanna"
+name = { en = "Joanna", it = "Giovanna" }
+sex = "female"
+spouses = ["chuza"]
+importance = "minor"
+refs = ["Luke 8:3"]
+confidence = "high"
+sources = ["Luke 8:3"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "ministered"
+label = { en = "Serves Jesus and the Twelve from her belongings", it = "Serve Gesù e i Dodici con i suoi beni" }
+confidence = "low"
+sources = ["Luke 8:1-3"]
+notes = "Window: Luke 8:1-3, during jesus-ministry (29-33 CE)."
+
+[[people]]
+id = "susanna"
+name = { en = "Susanna", it = "Susanna" }
+sex = "female"
+importance = "minor"
+refs = ["Luke 8:3"]
+confidence = "high"
+sources = ["Luke 8:3"]
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["29 CE", "33 CE"] }
+role = "ministered"
+label = { en = "Serves Jesus and the Twelve from her belongings", it = "Serve Gesù e i Dodici con i suoi beni" }
+confidence = "low"
+sources = ["Luke 8:1-3"]
+notes = "Window: Luke 8:1-3, during jesus-ministry (29-33 CE)."
+
+[[people]]
+id = "martha"
+name = { en = "Martha", it = "Marta" }
+sex = "female"
+relations = [{ person = "mary-of-bethany", kind = "sibling", label = { en = "sister", it = "sorella" } }, { person = "lazarus-of-bethany", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["Luke 10:38-39", "John 11:1", "John 12:2"]
+confidence = "high"
+sources = ["Luke 10:38-39", "John 11:1", "John 12:2"]
+
+[[people.periods]]
+place = "bethany"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Receives Jesus in her home", it = "Ospita Gesù a casa sua" }
+confidence = "low"
+sources = ["Luke 10:38-39", "John 11:1"]
+notes = "Window: Luke 10:38 (village not named there; John 11:1 gives Bethany as the village of Mary and Martha), during jesus-ministry (29-33 CE)."
+
+[[people.periods]]
+place = "bethany"
+when = "33 CE"
+role = "lived"
+label = { en = "The supper at Bethany", it = "La cena a Betania" }
+confidence = "medium"
+sources = ["John 12:1-3"]
+notes = "Derived: John 12:1 puts the supper six days before the Passover, Nisan 14, 33 CE (event last-passover-and-lords-evening-meal), so Nisan 8. She serves."
+
+[[people]]
+id = "mary-of-bethany"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+relations = [{ person = "martha", kind = "sibling", label = { en = "sister", it = "sorella" } }, { person = "lazarus-of-bethany", kind = "sibling", label = { en = "brother", it = "fratello" } }]
+refs = ["Luke 10:39", "John 11:1-2", "John 12:3"]
+confidence = "high"
+sources = ["Luke 10:39", "John 11:1-2", "John 12:3"]
+
+[[people.periods]]
+place = "bethany"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Listens at Jesus’ feet", it = "Ascolta ai piedi di Gesù" }
+confidence = "low"
+sources = ["Luke 10:39", "John 11:1-2"]
+notes = "Window: Luke 10:38-39 and John 11:1, during jesus-ministry (29-33 CE). Distinguished as the sister of Martha and Lazarus (John 11:1)."
+
+[[people.periods]]
+place = "bethany"
+when = "33 CE"
+role = "lived"
+label = { en = "The supper at Bethany", it = "La cena a Betania" }
+confidence = "medium"
+sources = ["John 12:1-3"]
+notes = "Derived: John 12:1 puts the supper six days before the Passover, Nisan 14, 33 CE (event last-passover-and-lords-evening-meal), so Nisan 8. She pours perfumed oil on Jesus’ feet."
+
+[[people]]
+id = "lazarus-of-bethany"
+name = { en = "Lazarus", it = "Lazzaro" }
+sex = "male"
+relations = [{ person = "martha", kind = "sibling", label = { en = "sister", it = "sorella" } }, { person = "mary-of-bethany", kind = "sibling", label = { en = "sister", it = "sorella" } }]
+refs = ["John 11:1-2", "John 12:1-2"]
+confidence = "high"
+sources = ["John 11:1-2", "John 12:1-2"]
+
+[[people.periods]]
+place = "bethany"
+when = { between = ["29 CE", "33 CE"] }
+role = "lived"
+label = { en = "Falls sick; Jesus raises him", it = "Si ammala; Gesù lo risuscita" }
+confidence = "low"
+sources = ["John 11:1-2", "John 12:1"]
+notes = "Window: John 12:1 says Jesus had raised him before the supper six days before the last Passover, so within jesus-ministry (29-33 CE). Distinguished as the brother of Martha and Mary of Bethany (John 11:1-2)."
+
+[[people.periods]]
+place = "bethany"
+when = "33 CE"
+role = "lived"
+label = { en = "The supper at Bethany", it = "La cena a Betania" }
+confidence = "medium"
+sources = ["John 12:1-3"]
+notes = "Derived: John 12:1 puts the supper six days before the Passover, Nisan 14, 33 CE (event last-passover-and-lords-evening-meal), so Nisan 8. He is one of those dining with Jesus."
+
+[[people]]
+id = "zacchaeus"
+name = { en = "Zacchaeus", it = "Zaccheo" }
+sex = "male"
+refs = ["Luke 19:2"]
+confidence = "high"
+sources = ["Luke 19:2"]
+
+[[people.periods]]
+place = "jericho"
+when = "33 CE"
+role = "lived"
+label = { en = "Chief tax collector at Jericho", it = "Capo degli esattori di tasse a Gerico" }
+confidence = "low"
+sources = ["Luke 19:1-2", "Luke 19:28"]
+notes = "Window: Jesus passes through Jericho and then goes up to Jerusalem (Luke 19:1, 28), before his last Passover, 33 CE (event last-passover-and-lords-evening-meal)."
+
+[[people]]
+id = "cleopas"
+name = { en = "Cleopas", it = "Cleopa" }
+sex = "male"
+importance = "minor"
+refs = ["Luke 24:13-18"]
+confidence = "high"
+sources = ["Luke 24:13-18"]
+
+[[people.periods]]
+region = "judah"
+when = "33 CE"
+role = "lived"
+label = { en = "Walks to Emmaus on the day of the resurrection", it = "Va a Emmaus il giorno della risurrezione" }
+confidence = "low"
+sources = ["Luke 24:13", "Luke 24:18"]
+notes = "Window: “that very day” of Luke 24:13 is the day of the resurrection, Nisan 16, 33 CE (event jesus-death). Emmaus is about seven miles from Jerusalem."
+
+[[people]]
+id = "nicodemus"
+name = { en = "Nicodemus", it = "Nicodemo" }
+sex = "male"
+refs = ["John 3:1-2", "John 19:39"]
+confidence = "high"
+sources = ["John 3:1-2", "John 19:39"]
+notes = "John 3:1: a Pharisee and a ruler of the Jews."
+
+[[people.periods]]
+place = "jerusalem"
+when = "30 CE"
+role = "lived"
+label = { en = "Visits Jesus by night", it = "Visita Gesù di notte" }
+confidence = "low"
+sources = ["John 2:13", "John 2:23", "John 3:1-2"]
+notes = "Window: the visit follows Jesus’ stay at Jerusalem for the Passover (John 2:23), the one of 30 CE (event first-temple-cleansing)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Brings myrrh and aloes for the burial", it = "Porta mirra e aloe per la sepoltura" }
+confidence = "low"
+sources = ["John 19:39"]
+notes = "Window: the burial of Jesus, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "malchus"
+name = { en = "Malchus", it = "Malco" }
+sex = "male"
+importance = "minor"
+refs = ["John 18:10"]
+confidence = "high"
+sources = ["John 18:10"]
+notes = "John 18:10 says he was the slave of “the high priest”. Inference, low: John 18:13 names Caiaphas as high priest that year, so he may have been Caiaphas’ slave; Annas is also called chief priest (Luke 3:2), so no link is recorded."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "served"
+label = { en = "His ear is cut off at Jesus’ arrest", it = "Gli viene staccato l’orecchio all’arresto di Gesù" }
+confidence = "low"
+sources = ["John 18:10", "John 18:13"]
+notes = "Window: the arrest on the night of Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "mary-wife-of-clopas"
+name = { en = "Mary", it = "Maria" }
+sex = "female"
+spouses = ["clopas"]
+importance = "minor"
+refs = ["John 19:25"]
+confidence = "high"
+sources = ["John 19:25"]
+notes = "Clopas is named only as her husband and is left out of this file. Distinguished as the wife of Clopas (John 19:25)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Stands by the torture stake", it = "Presso il palo di tortura" }
+confidence = "low"
+sources = ["John 19:25"]
+notes = "Window: present at the execution, Nisan 14, 33 CE (event jesus-death)."
+
+[[people]]
+id = "joseph-barsabbas"
+name = { en = "Joseph Barsabbas", it = "Giuseppe Barsabba" }
+aliases = ["Justus", "Giusto"]
+sex = "male"
+roles = ["disciple"]
+importance = "minor"
+refs = ["Acts 1:23"]
+confidence = "high"
+sources = ["Acts 1:23"]
+
+[[people.periods]]
+place = "jerusalem"
+when = "33 CE"
+role = "lived"
+label = { en = "Proposed to replace Judas", it = "Proposto al posto di Giuda" }
+confidence = "low"
+sources = ["Acts 1:21-23"]
+notes = "Window: the choice of Matthias (event matthias-chosen, 33 CE). Acts 1:21-22 says the two men proposed had accompanied the apostles from Jesus’ baptism."
+
+[[people]]
+id = "alexander-high-priestly-family"
+name = { en = "Alexander", it = "Alessandro" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 4:6"]
+confidence = "high"
+sources = ["Acts 4:6"]
+notes = "Named between the high priest’s own and “all who were relatives of the chief priest”; the verse does not say outright that he is one. Plainly Alexander, named in Acts 4:6; the id keeps the placement from the first batch, but the verse does not say he is of the high priest’s family."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Among those gathered against Peter and John", it = "Fra i radunati contro Pietro e Giovanni" }
+confidence = "low"
+sources = ["Acts 4:5-6"]
+notes = "Window: after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE). He is named after Caiaphas and John, before “all who were relatives of the chief priest”."
+
+[[people]]
+id = "john-high-priestly-family"
+name = { en = "John", it = "Giovanni" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 4:6"]
+confidence = "high"
+sources = ["Acts 4:6"]
+notes = "Not the apostle John, who stands trial in the same scene. The verse does not say outright that he is a relative of the chief priest. Plainly John, named in Acts 4:6; the id keeps the placement from the first batch, but the verse does not say he is of the high priest’s family."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Among those gathered against Peter and John", it = "Fra i radunati contro Pietro e Giovanni" }
+confidence = "low"
+sources = ["Acts 4:5-6"]
+notes = "Window: after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE). He is named after Caiaphas, before Alexander."
+
+[[people]]
+id = "ananias-husband-of-sapphira"
+name = { en = "Ananias", it = "Anania" }
+sex = "male"
+spouses = ["sapphira"]
+importance = "minor"
+refs = ["Acts 5:1-2"]
+confidence = "high"
+sources = ["Acts 5:1-2"]
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Holds back part of the price of a field", it = "Trattiene parte del ricavato di una proprietà" }
+confidence = "low"
+sources = ["Acts 5:1-2"]
+notes = "Window: Acts 5 falls after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE). He sells the property with his wife and brings part to the apostles. Distinguished as the husband of Sapphira (Acts 5:1); not Ananias of Damascus or the high priest Ananias."
+
+[[people]]
+id = "sapphira"
+name = { en = "Sapphira", it = "Saffira" }
+sex = "female"
+spouses = ["ananias-husband-of-sapphira"]
+importance = "minor"
+refs = ["Acts 5:1-2"]
+confidence = "high"
+sources = ["Acts 5:1-2"]
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Holds back part of the price of a field", it = "Trattiene parte del ricavato di una proprietà" }
+confidence = "low"
+sources = ["Acts 5:1-2"]
+notes = "Window: Acts 5 falls after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE). She acts with her husband’s knowledge."
+
+[[people]]
+id = "gamaliel-pharisee-teacher-law"
+name = { en = "Gamaliel", it = "Gamaliele" }
+aliases = ["Gamaliel the Elder"]
+sex = "male"
+refs = ["Acts 5:34-40"]
+confidence = "high"
+sources = ["Acts 5:34-40"]
+notes = "Insight “Gamaliel”: generally regarded as Gamaliel the Elder, the teacher at whose feet Paul was instructed (Acts 22:3). Not the Gamaliel son of Pedahzur of the tribe of Manasseh. Distinguished as the Pharisee and teacher of the Law of Acts 5:34."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "lived"
+label = { en = "Advises the Sanhedrin about the apostles", it = "Consiglia il Sinedrio riguardo agli apostoli" }
+confidence = "low"
+sources = ["Acts 5:34-39", { cite = "it-1 “Gamaliel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001604" }]
+notes = "Window: Acts 5 falls after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE). Insight “Gamaliel” gives no CE dates for him or for the hearing."
+
+[[people]]
+id = "theudas"
+name = { en = "Theudas", it = "Teuda" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 5:36"]
+confidence = "high"
+sources = ["Acts 5:36"]
+
+[[people.periods]]
+region = "judah"
+when = "before 6 CE"
+role = "led"
+label = { en = "Rises up with about 400 men", it = "Si solleva con circa 400 uomini" }
+confidence = "medium"
+sources = ["Acts 5:36", { cite = "it-2 “Theudas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004380" }]
+notes = "Insight “Theudas”: his rising was sometime before 6 CE. Acts 5:36 says it came before Gamaliel’s speech, and that he was done away with and his followers dispersed. The page gives no exact year."
+
+[[people]]
+id = "judas-the-galilean"
+name = { en = "Judas the Galilean", it = "Giuda il galileo" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 5:37"]
+confidence = "high"
+sources = ["Acts 5:37"]
+
+[[people.periods]]
+region = "judah"
+when = "6 CE"
+role = "led"
+label = { en = "Rises up at the registration", it = "Insorge ai tempi del censimento" }
+confidence = "medium"
+sources = ["Acts 5:37", { cite = "it-2 “Judas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002541" }]
+notes = "Insight “Judas”: he rose up at the registration linked to Quirinius, in 6 CE; the page gives no month. Acts 5:37 says he drew followers, perished and they were scattered."
+
+[[people]]
+id = "nicanor"
+name = { en = "Nicanor", it = "Nicanore" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 6:5"]
+tags = ["the-seven"]
+confidence = "high"
+sources = ["Acts 6:5"]
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "served"
+label = { en = "Chosen to oversee the daily food distribution", it = "Scelto per occuparsi della distribuzione quotidiana del cibo" }
+confidence = "low"
+sources = ["Acts 6:1-5"]
+notes = "Window: Acts 6:1-5 comes after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE)."
+
+[[people]]
+id = "nicolaus"
+name = { en = "Nicolaus", it = "Nicolao" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 6:5"]
+tags = ["the-seven"]
+confidence = "high"
+sources = ["Acts 6:5"]
+notes = "Acts 6:5: a proselyte of Antioch."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "served"
+label = { en = "Chosen to oversee the daily food distribution", it = "Scelto per occuparsi della distribuzione quotidiana del cibo" }
+confidence = "low"
+sources = ["Acts 6:1-5"]
+notes = "Window: Acts 6:1-5 comes after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE)."
+
+[[people]]
+id = "parmenas"
+name = { en = "Parmenas", it = "Parmena" }
+sex = "male"
+importance = "minor"
+refs = ["Acts 6:5"]
+tags = ["the-seven"]
+confidence = "high"
+sources = ["Acts 6:5"]
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["33 CE", "34 CE"] }
+role = "served"
+label = { en = "Chosen to oversee the daily food distribution", it = "Scelto per occuparsi della distribuzione quotidiana del cibo" }
+confidence = "low"
+sources = ["Acts 6:1-5"]
+notes = "Window: Acts 6:1-5 comes after Pentecost 33 CE and before the stoning of Stephen (event stephen-stoned, 33-34 CE)."
+
+[[people]]
+id = "rufus"
+name = { en = "Rufus", it = "Rufo" }
+sex = "male"
+parents = ["simon-of-cyrene"]
+importance = "minor"
+refs = ["Rom 16:13"]
+confidence = "high"
+sources = ["Rom 16:13"]
+notes = "Greeted by Paul as “the chosen one in the Lord”, with his mother (Rom 16:13). Mark 15:21 names a Rufus as a son of Simon of Cyrene; no verse says the two are the same man, so no family link is recorded."
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted by Paul, the chosen one in the Lord", it = "Salutato da Paolo, l’eletto nel Signore" }
+confidence = "low"
+sources = ["Rom 16:13"]
+notes = "Window: the letter to the Romans, written c. 56 CE at Corinth (writing romans, high); Rom 16:13 greets him in it. The verse gives no year and does not say how long he had been there. Rome is assumed from the address of the letter."

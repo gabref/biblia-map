@@ -1,7 +1,7 @@
 # Timeline data model
 
-Status: schema, validator and seed shipped; the frontend compile step and the page are not built
-yet. Data lives in [`data/timeline/`](../../data/timeline), the schema and validator in
+Status: the schema, validator, seed and compile step have shipped. The Timeline pages are still to be built.
+Data lives in [`data/timeline/`](../../data/timeline), the schema and validator in
 [`crates/bibliamap-timeline`](../../crates/bibliamap-timeline). The page itself is described in
 [`design-brief.md`](design-brief.md). Agents that turn research notes into entries follow
 [`.claude/skills/timeline-ingest/SKILL.md`](../../.claude/skills/timeline-ingest/SKILL.md).
@@ -224,6 +224,8 @@ and prophecies. A territory shows its group's name by default and can supply its
 (`zechariah` the prophet; a later `zechariah-son-of-jehoiada`). An id that is also a place name
 gets a suffix on the rarer one (`samaria` the region, `samaria-city` the place).
 
+Chapter ids such as `jeremiah-25` share the namespace of URL pins, so no entry may take one as its current or former id.
+
 **Renames.** When an id really must change, keep the old one in `formerIds`:
 
 ```toml
@@ -235,11 +237,13 @@ formerIds = ["zechariah"]
 Former ids stay reserved (nothing else may take them), a reference that still uses one is an
 error that names the new id, and the compile step exports them so pinned URLs keep working.
 
-### Bilingual text
+### Text in three languages
 
-`name`, `title`, `label` and `writersLabel` take `{ en = "…", it = "…" }`. A plain string is
-accepted and read as English, but the validator warns until the Italian is added. Use the NWT (EN)
-and TNM (IT) spellings: `{ en = "Jehoiakim", it = "Ioiachim" }`.
+English (`en`) is the base for every text field, including `name`, `title`, `label`,
+`writersLabel` and `summary`. Missing or blank English is an error. A plain string supplies
+the English text. With English present, missing or blank Italian (`it`) gives a warning.
+Portuguese (`pt`) is optional and gives a warning if supplied blank. Follow the New World
+Translation spelling for names, e.g. `{ en = "Egypt", it = "Egitto", pt = "Egito" }`.
 
 ### Assertion metadata: `confidence`, `sources`, `notes`
 
@@ -251,15 +255,28 @@ refersTo items, writer and writing-place tables, and dates written in table form
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `confidence` | `"high"` \| `"medium"` \| `"low"` \| `"unverified"` | How sure the claim is (below). |
-| `sources` | string or list of strings | Free-text citations: `"nwtsty Table of the Books of the Bible"`, `"it-1 p. 460"`, `"Jer 25:1"`. |
+| `sources` | string, source table, or list mixing both | A citation such as `"Jer 25:1"`, or `{ cite = "it-1 p. 460", url = "https://wol.jw.org/…" }`. Use the address of the page you opened. |
 | `notes` | string | Your own words: reasoning, alternatives, to-dos. Not shown as prose to readers. |
 
 | Level | Use it when |
 | --- | --- |
-| `high` | Stated in Scripture or a JW reference work, and you checked it there. |
+| `high` | You opened a permitted source this session and saw it state the fact directly. The source may be Scripture, a publication of Jehovah's Witnesses, or a historical source such as a gazetteer record. Requires `sources`. |
 | `medium` | Derived from stated data (counting regnal years, "died at 110") or the usual JW reading. |
 | `low` | An estimate, one of several views, or a placeholder window. |
 | `unverified` | Typed from memory, not yet checked. |
+
+A source table requires a nonblank `cite`. Its optional `url` must start with `https://` and
+contain no whitespace. A citation in string form also has to be nonblank.
+
+**Entry review.** `review` records whether the owner or a designated reviewer has checked an
+entry. The values are `"pending"` (default) and `"checked"`. Use `reviewedBy` for the
+reviewer's name. These fields belong on regions, places, groups, territories, people, lineages,
+events, journeys, prophecies, fulfilments, and both the book and its overrides in a writing file.
+Each field falls back to the file's `[defaults]`. A fulfilment consults its prophecy first.
+A writing override consults only `[defaults]`. Nested assertions such as a period or date have
+no review fields.
+The summary counts each entry once, including each fulfilment and writing override.
+See [research rules §4](research-rules.md#4-review-who-has-checked-it).
 
 **Fallback rule.** A value without `confidence`/`sources` takes them from the record that contains
 it (a date inside an event → the event; a fulfilment → its prophecy), then from the file's
@@ -270,7 +287,7 @@ assertions: they do **not** inherit the book-level `confidence`/`sources`, only 
 ```toml
 [defaults]                            # top of any file (in a writing file: after the book's keys)
 confidence = "medium"
-sources = "Insight “Chronology”"      # one string, or a list of strings
+sources = "Insight “Chronology”"      # one citation shared by the entries
 ```
 
 **`high` needs a source.** A record that is `high` (by itself or through `[defaults]`) with no
@@ -303,6 +320,10 @@ for danger. Without a key the page will assign a colour in a stable order.
 A territory takes its group's colour. Events take the colour of the land where they happened,
 through the top-level region of their `region`. A world event with `groups` takes the colour of
 its first group.
+
+Today the validator only parses and checks a person's roles. The planned compile step will
+assign the colour of the first role, or `neutral` for an empty or omitted list, as defined in
+the [compiled colour rules](compiled-contract.md#colours).
 
 ### Where: `region` and `place`
 
@@ -506,8 +527,8 @@ drawn in; its coordinates feed the map.
 | `region` | yes | region id | One region, the most specific that fits. |
 | `lat`, `lon` | | number | Both or neither. |
 | `when` | | when | When the site was inhabited. Open ends are fine. Omit if no limit is known. |
-| `ended` | | event id or bilingual text table | How habitation ended. A string names an event. For wording use `{ en = "Abandoned", it = "Abbandonata" }`. |
-| `today` | | table | Give a bilingual `name`, a `state`, or both. States are `inhabited`, `ruins` and `unknown`. |
+| `ended` | | event id or translated text table | How habitation ended. A string names an event. For wording use `{ en = "Abandoned", it = "Abbandonata" }`. |
+| `today` | | table | Give a translated `name`, a `state`, or both. States are `inhabited`, `ruins` and `unknown`. |
 | `importance` | | `major` \| `normal` (default) \| `minor` | Map zoom level. Major places show at every zoom, minor ones only close in. An explicit level needs coordinates to draw the place. |
 | `refs` | | refs | |
 | `confidence`, `sources`, `notes` | | | An uncertain identification is `confidence = "low"` plus a note. |
@@ -630,11 +651,13 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `id` | yes | id | |
 | `name` | yes | text | |
 | `aliases` | | list | Other names in either language: `["Abram", "Abramo"]`. |
+| `sex` | | `male` \| `female` | Record when the text gives it. |
+| `roles` | | ordered list of roles | Use the vocabulary below. Put the main role first, e.g. `["king", "prophet"]`. A single string is shorthand for a one-item list. |
 | `born`, `died` | | instant | Each independently uncertain: `born = "c. 1560 BCE"`, `died = "before 1078 BCE"`. |
 | `region` | | region id(s) | Home lane when the people lane is collapsed. Default: region of the longest period. |
 | `periods` | | list | Where the person was and what offices they held, see below. |
-| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `confidence`, `sources`, `notes`. Children are derived. |
-| `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind` and metadata as a parent, plus `refs`. |
+| `parents` | | person id or table, singly or in a list | A plain id is a blood parent. A table needs `person` and can give `kind` (`blood` by default, or `legal` for adoption, levirate or a legal heir), `label` (short text), `confidence`, `sources`, `notes`. Children are derived. |
+| `ancestors` | | list of tables | Descent across skipped generations. Each needs a `person` and can give the same `kind`, `label` and metadata as a parent, plus `refs`. |
 | `spouses` | | person ids | |
 | `relations` | | list | Other ties: `[{ person = "jeremiah", kind = "servant" }]`. Read "*this person* is the `kind` of `person`". `kind`: `sibling` \| `relative` \| `companion` \| `disciple` \| `successor` \| `servant` \| `opponent`; optional `label` (text) says which relative or companion. |
 | `groups` | | group ids | Belonging: tribe, nation, sect. Offices go in a period's `of`. |
@@ -643,6 +666,22 @@ else's work. Trace a rough outline using more than one map and name the sources.
 | `tags` | | list | Free, kebab-case: `patriarch`, `prophet`, `apostle`, `writer`… |
 | `scope`, `importance` | | | `scope = "world"` for rulers known only from secular history. |
 | `confidence`, `sources`, `notes` | | | |
+
+Parent and ancestor labels are currently parsed and validated only. The planned compile step
+will include each label on the descent link in both directions for display, as specified in
+the [compiled contract](compiled-contract.md#14-schema-additions-implemented).
+
+| Person role | Meaning |
+| --- | --- |
+| `patriarch` | A founding father of a family or tribe. |
+| `judge` | A leader who judged Israel in the time of the judges. |
+| `king` | A king of Israel or Judah. |
+| `queen` | A queen of Israel or Judah. |
+| `prophet` | Someone who spoke on God's behalf. |
+| `priest` | Someone who held a priestly office. |
+| `apostle` | A commissioned messenger identified in the text as an apostle. |
+| `disciple` | A follower or student of a teacher. |
+| `ruler` | A ruler outside Israel and Judah, such as a pharaoh, emperor or governor. |
 
 **Descent.** These excerpts show the family fields of two people. Jesus has a blood parent
 and a legal parent. Zerubbabel's entry records descent from David across a gap in the recorded
@@ -694,7 +733,9 @@ when = "1943-1843 BCE"
 [[people]]
 id = "josiah"
 name = { en = "Josiah", it = "Giosia" }
-parents = ["amon"]
+sex = "male"
+roles = ["king"]
+parents = [{ person = "amon", label = { en = "son of Amon", it = "figlio di Amon" } }]
 
 [[people.periods]]
 place = "jerusalem"
@@ -708,7 +749,10 @@ a journey will supply those periods without a second entry on the person.
 
 A single short period also fits inline: `periods = [{ region = "judah", when = "647-580 BCE" }]`.
 
-A person with no `born`, `died`, `periods` *and* no writings gets a warning ("cannot be placed").
+A person with no `born`, `died`, `periods` *and* no writings is listed as **unplaced** ("cannot be placed"):
+not an error or a warning (`--strict` passes), because many genealogy people are known only through
+family links; `check` prints each as `unplaced: …` and counts them in its summary. The genealogy
+estimator (`scripts/timeline/estimate_genealogy.py`, see [estimates.md](estimates.md)) places those it can.
 Writers with no other data (Joel, Agur) are placed through their writings. An office held
 outside the dates of its group (`of`) is a warning.
 
@@ -722,7 +766,7 @@ spoke fit in the same entry.
 | --- | --- | --- |
 | `refs` | yes | One Bible reference or a list. Give at least one. |
 | `mode` | | `narrates` (default) \| `recalls` \| `foretells` \| `speaks`. Only a person can have `speaks`. |
-| `label` | | Short bilingual text shown next to the reference. |
+| `label` | | Short translated text shown next to the reference. |
 | `confidence`, `sources`, `notes` | | Apply to this passage. |
 
 ```toml
@@ -748,7 +792,7 @@ view can highlight. `through` lists people from the ancestor down, only where th
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | Names this line across files. |
-| `title` | yes | text | Bilingual name of the line. |
+| `title` | yes | text | Translated name of the line. |
 | `from`, `to` | yes | person ids | The ancestor and the descendant, respectively. |
 | `through` | | person id(s) | Each consecutive pair in `from` → `through` → `to` must connect by one or more `parents` or `ancestors` links. |
 | `refs` | | refs | Where the line is recorded. |
@@ -775,7 +819,7 @@ refs = ["Matt 1:1-17"]
 | `id` | yes | id | |
 | `title` | yes | text | Short factual title, not prose. |
 | `kind` | | `"event"` (default) \| `"era"` | `era` = a named band of the axis ("Divided kingdom"); needs a period as `when`. Eras are navigation aids, kept in `events/00-eras.toml`. |
-| `short` | | text | Only on an era. A bilingual name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
+| `short` | | text | Only on an era. A translated name for narrow views, e.g. `{ en = "Patriarchs", it = "Patriarchi" }`. |
 | `when` | yes | when | Instant or span. |
 | `region`, `place` | | | Warned when both are missing; `region = []` says "location not known". |
 | `people` | | person ids | |
@@ -818,7 +862,7 @@ Entries that JW publications do not date at all take `chronology = "secular"` on
 | Field | Req. | Type | Notes |
 | --- | --- | --- | --- |
 | `id` | yes | id | |
-| `title` | yes | text | Bilingual name of the journey. |
+| `title` | yes | text | Translated name of the journey. |
 | `people` | yes | person id(s) | At least one traveller. The journey is listed under the first. |
 | `when` | yes | when | Date or period of the whole journey. |
 | `legs` | yes | list | At least one `[[journeys.legs]]` block. |
@@ -836,7 +880,7 @@ Entries that JW publications do not date at all take `chronology = "secular"` on
 | `people` | | Person ids when the company changes on the way. |
 | `via` | | Place ids the text names as passed without stopping. |
 | `route` | | A table with at least one intermediate WGS 84 `[lon, lat]` point in travel order. Leave the endpoints in `from` and `to`. The table takes its own `confidence`, `sources`, `notes`. |
-| `refs`, `label` | | Verses for this stretch and an optional bilingual label. |
+| `refs`, `label` | | Verses for this stretch and an optional translated label. |
 | `confidence`, `sources`, `notes` | | Apply to this leg. |
 
 The second leg illustrates how to record a duration and a reconstructed route. The two days
@@ -997,6 +1041,8 @@ chapter.
 | `composed` | ✓ | | span or window | The period over which the book's parts originated. |
 | `refersTo` | ✓ | ✓ | list | What the text is about. See below. |
 | `confidence`, `sources`, `notes` | ✓ | ✓ | | |
+| `review` | ✓ | ✓ | `"pending"` \| `"checked"` | Falls back to the file's `[defaults]`. |
+| `reviewedBy` | ✓ | ✓ | text | Name of the reviewer who checked the entry. Falls back to the file's `[defaults]`. |
 | `[defaults]` | ✓ | | | File-wide fallback for overrides. |
 
 ### Semantics
@@ -1106,16 +1152,73 @@ verses refer to* differs, `refs` on a `refersTo` item is lighter.
 
 ---
 
+## Research articles
+
+Each article lives in `data/research/<id>/`. Give the folder a kebab-case id and put
+`meta.toml` and at least one of `it.md`, `en.md`, or `pt.md` inside. An Italian body can
+stand alone. The accepted Markdown is defined in [compiled-contract §7](compiled-contract.md#7-research-articles).
+
+| Metadata field | Required | Value |
+| --- | --- | --- |
+| `id` | Yes | The folder name, unique among articles. |
+| `title` | Yes | Display title with nonblank English text. |
+| `summary` | Yes | Short description with nonblank English text. |
+| `about` | Yes | List of distinct entry or chapter ids. A former id resolves to the current id and raises a warning. An empty list also raises a warning. |
+| `updated` | Yes | Quoted Gregorian date in `YYYY-MM-DD` form. |
+| `refs` | | Bible references. |
+| `sources` | | Citations, optionally with an HTTPS link. |
+| `review` | | `pending` (default) or `checked`. |
+| `reviewedBy` | | Nonblank reviewer name for a checked article. |
+| `notes` | | Private editorial notes. |
+
+English shorthand is accepted for the title and summary. Italian and Portuguese translations
+are optional. The usual review warnings apply to the article's own fields.
+
+## Checklists
+
+Each UTF-8 CSV file in `data/checklists/` is one research list. Its filename supplies the list
+name, for example `people.csv` for `people`. Use a kebab-case name and this header in this order.
+
+```csv
+id,name_en,name_it,name_pt,kind,first_ref,other_refs,what,needs_check,entry
+```
+
+| Column | What to write |
+| --- | --- |
+| `id` | An English kebab-case id, unique within this list. |
+| `name_en` | The required English name. |
+| `name_it`, `name_pt` | Optional Italian and Portuguese names. |
+| `kind` | An optional free-text category, such as `city`. |
+| `first_ref` | One Bible reference, or an empty cell. |
+| `other_refs` | Additional Bible references separated by semicolons. Spaces around each reference and empty pieces are ignored. |
+| `what` | An optional free-text description. |
+| `needs_check` | Write `yes` to flag the item, or leave the cell empty. |
+| `entry` | An entry id, a chapter id such as `jeremiah-25`, or `article:<id>` for a research article. Leave it empty to look up the item's own id. |
+
+Use ten comma-separated cells per row. Enclose a cell containing a comma, a line break or a
+double quote in double quotes, and write a literal double quote as `""` inside it. Blank
+records are skipped. The validator checks filenames, headers, quoting, cell counts, ids,
+English names, Bible references, flags and explicit entry links. A former entry id resolves
+to the current id and raises a warning when used in the `entry` cell.
+
+The compiler derives status from the full (`all`) dataset. An item without a matching entry
+is `todo`. A linked item takes the effective `pending` or `checked` review of its entry,
+chapter or article. A checked item includes the reviewer when recorded. The review page reads
+`checklists.json`, which preserves CSV order within each list and gives status totals per
+list and across all lists.
+
 ## 5. Validation
 
 ```sh
-cargo timeline-check                  # = cargo run -q -p bibliamap-timeline -- check data/timeline
-cargo timeline-check --strict         # warnings fail too
-cargo test -p bibliamap-timeline      # unit tests + "committed seed is valid" (no errors, no warnings)
+cargo --offline timeline-check            # check the source data
+cargo --offline timeline-check --strict   # warnings fail too
+cargo run -q -p bibliamap-timeline --offline -- compile
+cargo test -p bibliamap-timeline --offline
 ```
 
-CI already runs `cargo test --workspace`, which includes the seed test, so a broken edit fails the
-build — **and so does a warning**: the committed data must be clean. Diagnostics show `file:line`
+`check` reports the data problems that stop `compile`. Run it with `--strict` to catch warnings
+such as a missing writing date. CI checks that the committed data validates without errors or
+warnings and that every generated timeline file matches a fresh compile. Diagnostics show `file:line`
 when a line is available, otherwise just the path. For an entry check, the line identifies the
 entry's `id`, a writing's `book`, or an override's `chapters`. The field that needs fixing may
 be elsewhere in that record. TOML parse errors use the location from the parser. A malformed
@@ -1133,9 +1236,15 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 
 | Errors | Warnings |
 | --- | --- |
-| TOML syntax; unknown or missing fields; wrong types or enum values; text field supplied empty | Text without Italian (or English) |
+| TOML syntax, unknown or missing fields, wrong types or enum values, text with missing or blank English | Text with English but missing or blank Italian |
+| `` `reviewedBy` must not be blank `` | `` `checked` needs `reviewedBy`: say who checked it `` |
+| `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
+| ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |
-| Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | Person that cannot be placed in time |
+| Id or tag not kebab-case; duplicate id (across all kinds, former ids included) | (Person that cannot be placed in time: listed as unplaced, not a warning) |
+| Research folder with an invalid name, a missing metadata file or body, or unexpected contents | Empty article `about` list |
+| Article id differs from folder name or repeats, invalid `updated`, unknown or repeated `about` id, missing English title or summary | Former id in `about` (the warning gives its replacement) |
+| An entry id or former id matches a chapter id | |
 | Unknown, wrong-kind or renamed id (including descent and lineage people, journey or leg travellers, leg endpoints and `via` places, the event in `ended`, the territory's `group` or its `within` territories) | Period before birth / after death |
 | Cycle in `parent` (regions, groups), `partOf` (events) or `extends` (fulfilments) | `confidence = "high"` without any source |
 | Book outside 1-66; book described twice; chapter out of range | Place outside the regions given next to it |
@@ -1147,6 +1256,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | `[defaults].scope` in region, place, lineage, journey, territory, writing or prophecy files. The error reads `` `scope` under `[defaults]` only applies to people, events and groups ``. | Writing filename missing the `NN-` prefix for its `book`; book without `written`; override that changes nothing; books with no file |
 | Prophecy without `refs`; fulfilment without exactly one of `event` / `when` / `future = true`; `order` without `future`; antitype without `extends`; fulfilment before the prophecy (unless a `type`) or before the one it extends | |
 | A person listed as their own parent or ancestor, or a cycle over any mix of `parents` and `ancestors` (reported on each person in the cycle) | An ancestor already reached through a chain of `parents` |
+| | `` role `{role}` is listed twice `` |
 | Lineage with no way over `parents` and `ancestors` between consecutive people in `from` → `through` → `to` | |
 | A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
 | `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |
@@ -1192,8 +1302,9 @@ and reports what it added, changed and could not place. By hand the steps are th
    raise its confidence — `high` requires a source.
 4. **Never overwrite a date you disagree with.** Add the new one under `alternatives`, with its
    source; decide later which one is preferred.
-5. **Check.** `cargo timeline-check --strict`, fix what it reports, commit. One topic per commit
-   keeps the history readable ("timeline: date Ezekiel 1-24 from the regnal years").
+5. **Check and compile.** Run `cargo --offline timeline-check --strict`, fix what it reports,
+   then run `cargo run -q -p bibliamap-timeline --offline -- compile`. Commit the data together
+   with `frontend/public/generated/timeline/`. Keep each commit to one topic.
 6. **New region/place/group/person/event first, links second.** A dangling id is an error, so add
    the target before the link (or in the same commit).
 
@@ -1205,87 +1316,18 @@ Daniel 7-12 and Matthew 24 with their fulfilments.
 
 ## 7. Compiled form for the frontend
 
-Not implemented yet; the parsing and normalization it needs are (`convert_when`, `parse_ref`).
-Plan: a `bibliamap-timeline compile` subcommand writing
-`frontend/public/generated/timeline/timeline.json`, run by `scripts/generate_all_datasets.sh`
-(the timeline is dataset-independent and needs no `.jwpub`, so CI can always build it).
+The compiled output is specified in [`compiled-contract.md`](compiled-contract.md): files under
+`frontend/public/generated/timeline/` with a manifest, every JSON shape, date and id rules, what
+is derived, and what each view loads. The TypeScript types are in
+[`frontend/src/timeline/contract.ts`](../../frontend/src/timeline/contract.ts). The frontend never
+re-implements date parsing, the cascade or the fallback rules. [`demo-data.json`](demo-data.json)
+is still in the earlier version-2 shape (one file); the contract lists the differences.
 
-The frontend never re-implements date parsing, the cascade or the fallback rules: everything is
-resolved. [`demo-data.json`](demo-data.json) is a fake dataset in exactly this shape
-([field guide](demo-data.md)), used for design mock-ups.
-
-```jsonc
-{
-  "version": 2,
-  "axis": { "start": -4025, "end": 100,            // astronomical years: the main axis
-            "zones": [ /* main, gap, modern, future: see below */ ] },
-  "redirects": { "<former id>": "<current id>" }, // from formerIds, for old pinned URLs
-  "regions":  [{ "id", "name": { "en", "it" }, "parent", "lat", "lon" }],   // file order = lane order
-  "places":   [{ "id", "name", "kind", "region", "lat", "lon" }],
-  "groups":   [{ "id", "name", "kind", "scope", "importance", "parent", "when", "regions", "places", "confidence" }],
-  "people":   [{ "id", "name", "aliases", "scope", "importance", "born", "died", "region",
-                 "periods": [{ "regions", "places", "when", "role", "of", "label", "confidence" }],
-                 "parents", "spouses", "children", "relations": [{ "person", "kind" }],
-                 "groups", "tags", "refs", "writings", "confidence", "sources" }],
-  "events":   [{ "id", "title", "kind", "scope", "importance", "when", "regions", "places",
-                 "people", "groups", "partOf", "refs", "tags", "confidence", "sources" }],
-  "prophecies": [{ "id", "title", "refs", "chapters", "spoken", "spokenFrom", "by", "regions", "places",
-                 "importance", "tags", "confidence", "sources",
-                 "fulfilments": [{ "id", "kind", "event", "when", "future", "order", "zone", "zoneEnd",
-                                   "beforeWriting", "extends", "extendedBy", "label", "people", "groups",
-                                   "regions", "places", "refs", "confidence", "sources" }] }],
-  "books":    [{ "book", "slug", "name", "chapters", "written", "composed", "writers", "writersLabel",
-                 "regions", "places", "placeName", "refersTo", "confidence", "sources" }],
-  "chapters": [{ "id", "book", "chapter", "written", "writtenFrom", "writers", "writersLabel",
-                 "regions", "places", "placeName", "refersTo", "prophecies", "sections", "confidence", "sources" }]
-}
-```
-
-- **Dates.** An instant is `{ lo, hi, q, p }`: astronomical years (`null` = open side), qualifier
-  `exact | circa | before | after | between`, precision `year | decade | century`. A span is
-  `{ from, to }`, each an instant or `null` (unknown/open). Either may carry `label`
-  (`{ en, it }`), `chronology: "secular"` and `alt` (the alternatives, same shape, each with its
-  own `chronology`). `-606` is 607 BCE; durations are plain subtraction.
-- **Where.** Always resolved to two lists: `regions` (given ones plus the regions of the places)
-  and `places`. A person's `region` is the single home lane.
-- **Inheritance resolved.** `confidence` is the effective level after the fallback rule; `scope`
-  and `importance` are never missing; all 1,189 chapters are present with the cascade applied.
-- **`writtenFrom`**: `chapter` (dated itself) | `composed` (window over the book's composition)
-  | `book` (completion year of the book).
-- **`refersTo`**: `null` = not researched; `[]` = the writing is the event; otherwise items
-  `{ event }`, `{ person, when? }`, `{ when, regions, places }` or `{ future: true }`, each with
-  `mode` (`narrates | recalls | foretells | null`), `forward` (derived: the target starts after
-  the chapter was written; `null` when it cannot be told), `confidence`, and optional `label`,
-  `refs`, and `prophecy` (the id of a prophecy that already draws this curve: skip the item when
-  the prophecy lane is on).
-- **`sections`**: `[{ "verses": [from, to], …only the fields that differ from the chapter }]`.
-- **Prophecies.** `chapters` are the chapter ids of `refs` (the first is where curves start);
-  each chapter lists its `prophecies` back. `spoken` is always filled: the prophecy's own date
-  (`spokenFrom: "prophecy"`), else the chapter's (`"chapter" | "composed" | "book"`, as
-  `writtenFrom`). A fulfilment has exactly one of `event` (id; `when` is then copied from the
-  event so the row can be drawn alone), `when`, or `future: true` (with `order`, `null` =
-  unordered). `zone` / `zoneEnd`: see the extended axis. `beforeWriting: true` for a `type` that
-  predates the prophecy (the curve runs backward). `extends` is the id it builds on,
-  `extendedBy` the derived reverse list, so a chain can be walked both ways.
-- **Derived**: `children` and `writings` (book numbers) on people; `forward` on refersTo; refs as
-  `[start, end]` verse-id pairs (BBCCCVVV, verse `000` = whole chapter); `redirects` from
-  `formerIds`.
-- **Ids**: a chapter is `<book slug>-<chapter>` (`jeremiah-25`, `1-samuel-3`), the form used in
-  URLs (`/timeline?pin=jeremiah-25`).
-
-Row objects with string ids are deliberate: ~1,189 chapter rows gzip to a few tens of KB, and the
-file stays inspectable. If it ever needs to shrink, switch `chapters` to a column layout behind
-the loader, without touching the components.
-
-**Also to compile**
-
-- Passages per person and event.
-- Articles per entry, once the research contract is implemented.
-- Territories with simplified rings and their divisions.
-- Places with their existence span and zoom level.
-- Journeys with distances and supposed routes.
-- Periods derived from journey legs.
-- Parents with kind, ancestors, and lineages as id lists.
+The compiler writes a manifest, two sets of timeline files, and a shared `checklists.json`.
+`all/` includes every entry. `checked/` includes reviewed entries and keeps every region, book
+and chapter so readers can navigate the same structure. The owner applies a downloaded marks
+file with `cargo run -q -p bibliamap-timeline --offline -- mark-checked <review-marks.json>`,
+then checks and compiles the updated sources.
 
 ### The extended axis: modern era and future
 

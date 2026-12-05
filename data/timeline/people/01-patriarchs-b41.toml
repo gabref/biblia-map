@@ -1,0 +1,1307 @@
+# Batch 41: the families of Nahor, of Abraham (Keturah, Ishmael) and of Esau, and the Horites of Seir
+# (Gen 11, 14, 22, 23, 25, 26, 36:1-26). People named only in these lists. Family links are exactly
+# those the verses state; no born/died: the time is estimated from dated relatives by
+# scripts/timeline/estimate_genealogy.py. The kings of Edom (Gen 36:31 on) are Batch 42.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "iscah"
+name = { en = "Iscah", it = "Isca" }
+sex = "female"
+parents = ["haran-son-of-terah"]
+refs = ["Gen 11:29"]
+importance = "minor"
+notes = "Gen 11:29 names Haran as the father of Milcah and Iscah. Nothing else is said of her."
+
+[[people]]
+id = "uz-son-of-nahor"
+name = { en = "Uz", it = "Uz" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:21"]
+importance = "minor"
+notes = "Gen 22:21: Uz, Nahor's firstborn, one of the eight sons Milcah bore to Nahor (Gen 22:20-23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:21"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "buz-son-of-nahor"
+name = { en = "Buz", it = "Buz" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:21"]
+importance = "minor"
+notes = "Gen 22:21: brother of Uz, son of Nahor and Milcah (Gen 22:20, 23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:21"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "kemuel-son-of-nahor"
+name = { en = "Kemuel", it = "Chemuel" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:21"]
+importance = "minor"
+notes = "Gen 22:21: son of Nahor and Milcah, father of Aram."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:21"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "aram-son-of-kemuel"
+name = { en = "Aram", it = "Aram" }
+sex = "male"
+parents = ["kemuel-son-of-nahor"]
+refs = ["Gen 22:21"]
+importance = "minor"
+notes = "Gen 22:21: Kemuel the father of Aram."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["1990 BCE", "1870 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:21"]
+notes = "Estimated: 3 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 1988 BCE: haran-son-of-terah, 3 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "chesed"
+name = { en = "Chesed", it = "Chesed" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:22"]
+importance = "minor"
+notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:22"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "hazo"
+name = { en = "Hazo", it = "Azo" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:22"]
+importance = "minor"
+notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:22"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "pildash"
+name = { en = "Pildash", it = "Pildas" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:22"]
+importance = "minor"
+notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:22"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "jidlaph"
+name = { en = "Jidlaph", it = "Gidlaf" }
+sex = "male"
+parents = ["nahor-son-of-terah", "milcah-wife-of-nahor"]
+refs = ["Gen 22:22"]
+importance = "minor"
+notes = "Gen 22:22: son of Nahor and Milcah (Gen 22:20, 23)."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2020 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:22"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE); not before 2018 BCE: haran-son-of-terah, 2 generations up, has a stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "reumah"
+name = { en = "Reumah", it = "Reuma" }
+sex = "female"
+refs = ["Gen 22:24"]
+importance = "minor"
+notes = "Gen 22:24: Nahor's concubine; she bore him Tebah, Gaham, Tahash and Maacah. A concubine, so no `spouses` link: the verse does not state a marriage."
+
+[[people]]
+id = "tebah"
+name = { en = "Tebah", it = "Teba" }
+sex = "male"
+parents = ["nahor-son-of-terah", "reumah"]
+refs = ["Gen 22:24"]
+importance = "minor"
+notes = "Gen 22:24: son of Nahor by his concubine Reumah."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2050 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:24"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "gaham"
+name = { en = "Gaham", it = "Gaam" }
+sex = "male"
+parents = ["nahor-son-of-terah", "reumah"]
+refs = ["Gen 22:24"]
+importance = "minor"
+notes = "Gen 22:24: son of Nahor by his concubine Reumah."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2050 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:24"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "tahash"
+name = { en = "Tahash", it = "Taas" }
+sex = "male"
+parents = ["nahor-son-of-terah", "reumah"]
+refs = ["Gen 22:24"]
+importance = "minor"
+notes = "Gen 22:24: son of Nahor by his concubine Reumah."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2050 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:24"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "maacah-son-of-nahor"
+name = { en = "Maacah", it = "Maaca" }
+sex = "male"
+parents = ["nahor-son-of-terah", "reumah"]
+refs = ["Gen 22:24"]
+importance = "minor"
+notes = "Gen 22:24: the last of the sons Reumah bore to Nahor (the verse says she bore sons). Checklist id maacah-concubine-of-nahor was wrong: Maacah is not the concubine, Reumah is."
+
+[[people.periods]]
+region = "aram"
+when = { between = ["2050 BCE", "1960 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 22:24"]
+notes = "Estimated: 2 generations below terah (reference year 2148 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at nahor-son-of-terah: narrowed to its stated birth (after 2078 BCE). Not a date stated by any source."
+
+[[people]]
+id = "zohar"
+name = { en = "Zohar", it = "Zohar" }
+sex = "male"
+refs = ["Gen 23:8", "Gen 25:9"]
+importance = "minor"
+notes = "Gen 23:8; 25:9: father of Ephron the Hittite. The link is the `parents` of the entry `ephron` (another file): not added here, reported."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1980 BCE", "1910 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 23:8", "Gen 25:9"]
+notes = "Estimated: 1 generation above ephron (reference year 1881 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zimran"
+name = { en = "Zimran", it = "Zimran" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jokshan"
+name = { en = "Jokshan", it = "Iocsan" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Gen 25:3: father of Sheba and Dedan."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "medan"
+name = { en = "Medan", it = "Medan" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "midian-son-of-abraham"
+name = { en = "Midian", it = "Madian" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham. Id qualified because `midian` is the region. Gen 25:4 gives his five sons."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ishbak"
+name = { en = "Ishbak", it = "Isbac" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shuah"
+name = { en = "Shuah", it = "Suah" }
+sex = "male"
+parents = ["abraham", "keturah"]
+born = { year = "before 1843 BCE", confidence = "medium", sources = ["Gen 25:1-2", "Gen 25:7-8"], notes = "Fathered by Abraham, who died in 1843 BCE." }
+refs = ["Gen 25:2"]
+importance = "minor"
+notes = "Gen 25:2: one of the six sons Keturah bore Abraham."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1843 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:2"]
+notes = "Estimated: from the stated dates alone, with no generation length counted: not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); not after 1843 BCE: its own stated birth (before 1843 BCE); the generation lengths measured in the data cannot fit them when counting from abraham (1 generation up) (not before 1881 BCE: keturah, a parent, is dated by its first period (from after 1881 BCE); this leaves no room for the window counted from relatives (1988 BCE–1926 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "sheba-son-of-jokshan"
+name = { en = "Sheba", it = "Saba" }
+sex = "male"
+parents = ["jokshan"]
+refs = ["Gen 25:3"]
+importance = "minor"
+notes = "Gen 25:3: Jokshan became father to Sheba and Dedan."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:3"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "dedan-son-of-jokshan"
+name = { en = "Dedan", it = "Dedan" }
+sex = "male"
+parents = ["jokshan"]
+refs = ["Gen 25:3"]
+importance = "minor"
+notes = "Gen 25:3: son of Jokshan. His sons Asshurim, Letushim and Leummim (Gen 25:3) are not in this batch's checklist."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:3"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "ephah-son-of-midian"
+name = { en = "Ephah", it = "Efa" }
+sex = "male"
+parents = ["midian-son-of-abraham"]
+refs = ["Gen 25:4"]
+importance = "minor"
+notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:4"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "epher-son-of-midian"
+name = { en = "Epher", it = "Efer" }
+sex = "male"
+parents = ["midian-son-of-abraham"]
+refs = ["Gen 25:4"]
+importance = "minor"
+notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:4"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "hanoch-son-of-midian"
+name = { en = "Hanoch", it = "Anoc" }
+sex = "male"
+parents = ["midian-son-of-abraham"]
+refs = ["Gen 25:4"]
+importance = "minor"
+notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:4"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "abida"
+name = { en = "Abida", it = "Abida" }
+sex = "male"
+parents = ["midian-son-of-abraham"]
+refs = ["Gen 25:4"]
+importance = "minor"
+notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:4"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "eldaah"
+name = { en = "Eldaah", it = "Eldaa" }
+sex = "male"
+parents = ["midian-son-of-abraham"]
+refs = ["Gen 25:4"]
+importance = "minor"
+notes = "Gen 25:4: son of Midian (all of them sons of Keturah's line)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1881 BCE", "1830 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:4"]
+notes = "Estimated: 2 generations below abraham (reference year 2018 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1881 BCE: keturah, an ancestor, 2 generations up, is dated by its first period (from after 1881 BCE). Not a date stated by any source."
+
+[[people]]
+id = "nebaioth"
+name = { en = "Nebaioth", it = "Nebaiot" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16). Firstborn of Ishmael; his sister Mahalath (Gen 28:9) and the Basemath of Gen 36:3 are named his sister."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "kedar"
+name = { en = "Kedar", it = "Chedar" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "adbeel"
+name = { en = "Adbeel", it = "Adbeel" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mibsam-son-of-ishmael"
+name = { en = "Mibsam", it = "Mibsam" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mishma-son-of-ishmael"
+name = { en = "Mishma", it = "Misma" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "dumah"
+name = { en = "Dumah", it = "Duma" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "massa"
+name = { en = "Massa", it = "Massa" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hadad-son-of-ishmael"
+name = { en = "Hadad", it = "Adad" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "tema"
+name = { en = "Tema", it = "Tema" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jetur"
+name = { en = "Jetur", it = "Ietur" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "naphish"
+name = { en = "Naphish", it = "Nafis" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "kedemah"
+name = { en = "Kedemah", it = "Chedema" }
+sex = "male"
+parents = ["ishmael-son-of-abraham"]
+refs = ["Gen 25:13-15"]
+importance = "minor"
+notes = "Gen 25:13-15: one of the twelve sons of Ishmael (Gen 25:16)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 25:13-15"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "beeri-father-of-judith"
+name = { en = "Beeri", it = "Beeri" }
+sex = "male"
+refs = ["Gen 26:34"]
+importance = "minor"
+notes = "Gen 26:34: the Hittite whose daughter Judith Esau took as wife at 40. The link is the `parents` of the entry `judith` (another file): not added here, reported."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1915 BCE", "1850 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 26:34"]
+notes = "Estimated: 1 generation above judith (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "elon-the-hittite"
+name = { en = "Elon", it = "Elon" }
+sex = "male"
+refs = ["Gen 26:34", "Gen 36:2"]
+importance = "minor"
+notes = "Hittite, father of Basemath (Gen 26:34) and of Adah (Gen 36:2). The link to the entry `basemath-daughter-of-elon` is in another file: reported."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1915 BCE", "1850 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 26:34", "Gen 36:2"]
+notes = "Estimated: 1 generation above basemath-daughter-of-elon (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "adah-wife-of-esau"
+name = { en = "Adah", it = "Ada" }
+sex = "female"
+parents = ["elon-the-hittite"]
+spouses = ["esau"]
+refs = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
+importance = "minor"
+notes = "Gen 36:2: daughter of Elon the Hittite; Esau took her as wife; she bore Eliphaz (Gen 36:4). Gen 26:34 gives Elon a daughter Basemath (entry basemath-daughter-of-elon): the verses do not say whether Adah and that Basemath are one woman."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1885 BCE", "1750 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
+notes = "Estimated: 1 generation up to elon-the-hittite and 1 generation down to basemath-daughter-of-elon (a sibling) (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "anah-parent-of-oholibamah"
+name = { en = "Anah", it = "Ana" }
+sex = "male"
+parents = ["zibeon-the-hivite"]
+refs = ["Gen 36:2", "Gen 36:14", "Gen 36:18", "Gen 36:24", "Gen 36:25"]
+importance = "minor"
+notes = "Gen 36:2: Oholibamah, wife of Esau, is the daughter of Anah and the granddaughter of Zibeon the Hivite. Gen 36:24-25: Anah, son of Zibeon, who found the hot springs while tending his father's donkeys, father of Dishon and of Oholibamah the daughter of Anah (1 Chr 1:40-41 have the same). The same man in both places: same name, same father Zibeon, same daughter Oholibamah; Gen 36:2 calls Zibeon a Hivite, Gen 36:20 counts him among the sons of Seir the Horite. The entry anah-son-of-zibeon was merged into this one (checklist id anah-father-of-oholibamah)."
+
+[[people]]
+id = "zibeon-the-hivite"
+name = { en = "Zibeon", it = "Zibeon" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:2", "Gen 36:20", "Gen 36:21", "Gen 36:24", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:2: Zibeon the Hivite, grandfather of Oholibamah through Anah; Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:24: father of Aiah and Anah; Gen 36:29-30: a Horite sheikh. One man: Anah is his son in Gen 36:2 and in Gen 36:24-25 (same daughter Oholibamah); the text calls him a Hivite in Gen 36:2 and counts him with the Horites in Gen 36:20 and 36:29. The entry zibeon-son-of-seir was merged into this one."
+
+[[people]]
+id = "oholibamah-wife-of-esau"
+name = { en = "Oholibamah", it = "Oolibama" }
+sex = "female"
+parents = ["anah-parent-of-oholibamah"]
+spouses = ["esau"]
+refs = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18", "Gen 36:25"]
+importance = "minor"
+notes = "Gen 36:2: wife of Esau, daughter of Anah, granddaughter of Zibeon the Hivite; she bore Jeush, Jalam and Korah (Gen 36:5, 14). Gen 36:25 names her among the children of Anah son of Zibeon, the same Anah (see anah-parent-of-oholibamah)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1880 BCE", "1835 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18", "Gen 36:25"]
+notes = "Estimated: spouse of esau (reference year 1858 BCE, from its born), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+
+[[people]]
+id = "basemath-daughter-of-ishmael"
+name = { en = "Basemath", it = "Basemat" }
+sex = "female"
+parents = ["ishmael-son-of-abraham"]
+spouses = ["esau"]
+refs = ["Gen 36:3", "Gen 36:4", "Gen 36:10"]
+importance = "minor"
+notes = "Gen 36:3: Ishmael's daughter, sister of Nebaioth, a wife of Esau; she bore Reuel (Gen 36:4). Gen 28:9 gives Esau a wife Mahalath, Ishmael's daughter and Nebaioth's sister (entry mahalath-daughter-of-ishmael): the verses do not say the two are one woman."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1905 BCE", "1840 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:3", "Gen 36:4", "Gen 36:10"]
+notes = "Estimated: 1 generation below ishmael-son-of-abraham (reference year 1932 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eliphaz-son-of-esau"
+name = { en = "Eliphaz", it = "Elifaz" }
+sex = "male"
+parents = ["esau", "adah-wife-of-esau"]
+refs = ["Gen 36:4", "Gen 36:10", "Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:4, 10: son of Esau and Adah, Esau's firstborn (Gen 36:15). Father of five sons (Gen 36:11) and of Amalek by Timna (Gen 36:12). A sheikh in Edom (Gen 36:15-16 names his sons as sheikhs)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1830 BCE", "1765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:4", "Gen 36:10", "Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 1 generation below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "reuel-son-of-esau"
+name = { en = "Reuel", it = "Reuel" }
+sex = "male"
+parents = ["esau", "basemath-daughter-of-ishmael"]
+refs = ["Gen 36:4", "Gen 36:10", "Gen 36:13"]
+importance = "minor"
+notes = "Gen 36:4, 10: son of Esau and Basemath. Father of four sons (Gen 36:13)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1830 BCE", "1765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:4", "Gen 36:10", "Gen 36:13"]
+notes = "Estimated: 1 generation below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jeush-son-of-esau"
+name = { en = "Jeush", it = "Ieus" }
+sex = "male"
+parents = ["esau", "oholibamah-wife-of-esau"]
+refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+importance = "minor"
+notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1830 BCE", "1765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+notes = "Estimated: 1 generation below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jalam"
+name = { en = "Jalam", it = "Ialam" }
+sex = "male"
+parents = ["esau", "oholibamah-wife-of-esau"]
+refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+importance = "minor"
+notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1830 BCE", "1765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+notes = "Estimated: 1 generation below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "korah-son-of-esau"
+name = { en = "Korah", it = "Cora" }
+sex = "male"
+parents = ["esau", "oholibamah-wife-of-esau"]
+refs = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+importance = "minor"
+notes = "Gen 36:5, 14: son of Esau and Oholibamah; a sheikh (Gen 36:18). Gen 36:16 also lists a Sheikh Korah among the sheikhs of Eliphaz, which the verses do not explain; it is not used for any link."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1830 BCE", "1765 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:5", "Gen 36:14", "Gen 36:18"]
+notes = "Estimated: 1 generation below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "teman"
+name = { en = "Teman", it = "Teman" }
+sex = "male"
+parents = ["eliphaz-son-of-esau"]
+refs = ["Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "omar"
+name = { en = "Omar", it = "Omar" }
+sex = "male"
+parents = ["eliphaz-son-of-esau"]
+refs = ["Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zepho"
+name = { en = "Zepho", it = "Zefo" }
+sex = "male"
+parents = ["eliphaz-son-of-esau"]
+refs = ["Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "gatam"
+name = { en = "Gatam", it = "Gatam" }
+sex = "male"
+parents = ["eliphaz-son-of-esau"]
+refs = ["Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "kenaz-son-of-eliphaz"
+name = { en = "Kenaz", it = "Chenaz" }
+sex = "male"
+parents = ["eliphaz-son-of-esau"]
+refs = ["Gen 36:11", "Gen 36:15"]
+importance = "minor"
+notes = "Gen 36:11: son of Eliphaz; Gen 36:15 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:11", "Gen 36:15"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "timna-concubine-of-eliphaz"
+name = { en = "Timna", it = "Timna" }
+sex = "female"
+relations = [{ person = "eliphaz-son-of-esau", kind = "relative", label = { en = "concubine of Eliphaz", it = "concubina di Elifaz" } }]
+refs = ["Gen 36:12"]
+importance = "minor"
+notes = "Gen 36:12: concubine of Eliphaz, she bore him Amalek. A concubine, so no `spouses` link. Gen 36:22 names a Timna, sister of Lotan (entry timna-sister-of-lotan); the verses do not say that she is this Timna, so two entries. Checklist id timna-sister-of-lotan covered both; kept for the Gen 36:22 woman only."
+
+[[people]]
+id = "amalek"
+name = { en = "Amalek", it = "Amalec" }
+sex = "male"
+parents = ["eliphaz-son-of-esau", "timna-concubine-of-eliphaz"]
+refs = ["Gen 36:12", "Gen 36:16"]
+importance = "minor"
+notes = "Gen 36:12: son of Eliphaz by his concubine Timna; Gen 36:16 lists a Sheikh Amalek among Eliphaz's sons."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:12", "Gen 36:16"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "nahath-son-of-reuel"
+name = { en = "Nahath", it = "Naat" }
+sex = "male"
+parents = ["reuel-son-of-esau"]
+refs = ["Gen 36:13", "Gen 36:17"]
+importance = "minor"
+notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:13", "Gen 36:17"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zerah-son-of-reuel"
+name = { en = "Zerah", it = "Zera" }
+sex = "male"
+parents = ["reuel-son-of-esau"]
+refs = ["Gen 36:13", "Gen 36:17"]
+importance = "minor"
+notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh. Gen 36:33 names Jobab, son of Zerah of Bozrah, as a king of Edom: that link belongs to Batch 42 (Jobab)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:13", "Gen 36:17"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shammah-son-of-reuel"
+name = { en = "Shammah", it = "Samma" }
+sex = "male"
+parents = ["reuel-son-of-esau"]
+refs = ["Gen 36:13", "Gen 36:17"]
+importance = "minor"
+notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:13", "Gen 36:17"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mizzah"
+name = { en = "Mizzah", it = "Mizza" }
+sex = "male"
+parents = ["reuel-son-of-esau"]
+refs = ["Gen 36:13", "Gen 36:17"]
+importance = "minor"
+notes = "Gen 36:13: son of Reuel by Basemath; Gen 36:17 lists him as a sheikh."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1800 BCE", "1670 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:13", "Gen 36:17"]
+notes = "Estimated: 2 generations below esau (reference year 1858 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "seir"
+name = { en = "Seir", it = "Seir" }
+sex = "male"
+refs = ["Gen 36:20", "Gen 36:21"]
+importance = "minor"
+notes = "Gen 36:20: Seir the Horite, whose sons were the inhabitants of the land (the mountainous region of Seir, Gen 36:8). His time is not stated: Esau settled in a land already held by his sons' line."
+
+[[people]]
+id = "lotan"
+name = { en = "Lotan", it = "Lotan" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
+
+[[people]]
+id = "shobal-son-of-seir"
+name = { en = "Shobal", it = "Sobal" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
+
+[[people]]
+id = "anah-son-of-seir"
+name = { en = "Anah", it = "Ana" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:24 has an Anah who is a son of Zibeon, which makes him Seir's grandson: that is another entry (anah-parent-of-oholibamah); the checklist had one entry for both, but one man cannot be son of Seir and of Zibeon, so they are kept apart."
+
+[[people]]
+id = "dishon-son-of-seir"
+name = { en = "Dishon", it = "Dison" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh. Gen 36:25 has a Dishon, son of Anah (dishon-son-of-anah): the verses do not say they are one."
+
+[[people]]
+id = "ezer-son-of-seir"
+name = { en = "Ezer", it = "Ezer" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
+
+[[people]]
+id = "dishan"
+name = { en = "Dishan", it = "Disan" }
+sex = "male"
+parents = ["seir"]
+refs = ["Gen 36:20", "Gen 36:21", "Gen 36:29", "Gen 36:30"]
+importance = "minor"
+notes = "Gen 36:20-21: one of the seven sons of Seir the Horite; Gen 36:29-30 lists him as a Horite sheikh."
+
+[[people]]
+id = "hori-son-of-lotan"
+name = { en = "Hori", it = "Ori" }
+sex = "male"
+parents = ["lotan"]
+refs = ["Gen 36:22"]
+importance = "minor"
+notes = "Gen 36:22: son of Lotan (1 Chr 1:39 has the same list)."
+
+[[people]]
+id = "hemam"
+name = { en = "Hemam", it = "Emam" }
+sex = "male"
+parents = ["lotan"]
+refs = ["Gen 36:22"]
+importance = "minor"
+notes = "Gen 36:22: son of Lotan; the form in 1 Chr 1:39 is Homam."
+
+[[people]]
+id = "timna-sister-of-lotan"
+name = { en = "Timna", it = "Timna" }
+sex = "female"
+relations = [{ person = "lotan", kind = "sibling" }]
+refs = ["Gen 36:22"]
+importance = "minor"
+notes = "Gen 36:22 (1 Chr 1:39): Lotan's sister. Her parents are not stated. A Timna is also the concubine of Eliphaz (Gen 36:12; entry timna-concubine-of-eliphaz); the verses do not say she is this Timna."
+
+[[people]]
+id = "alvan"
+name = { en = "Alvan", it = "Alvan" }
+sex = "male"
+parents = ["shobal-son-of-seir"]
+refs = ["Gen 36:23"]
+importance = "minor"
+notes = "Gen 36:23: son of Shobal."
+
+[[people]]
+id = "manahath"
+name = { en = "Manahath", it = "Manaat" }
+sex = "male"
+parents = ["shobal-son-of-seir"]
+refs = ["Gen 36:23"]
+importance = "minor"
+notes = "Gen 36:23: son of Shobal."
+
+[[people]]
+id = "ebal"
+name = { en = "Ebal", it = "Ebal" }
+sex = "male"
+parents = ["shobal-son-of-seir"]
+refs = ["Gen 36:23"]
+importance = "minor"
+notes = "Gen 36:23: son of Shobal."
+
+[[people]]
+id = "shepho"
+name = { en = "Shepho", it = "Sefo" }
+sex = "male"
+parents = ["shobal-son-of-seir"]
+refs = ["Gen 36:23"]
+importance = "minor"
+notes = "Gen 36:23: son of Shobal."
+
+[[people]]
+id = "onam-son-of-shobal"
+name = { en = "Onam", it = "Onam" }
+sex = "male"
+parents = ["shobal-son-of-seir"]
+refs = ["Gen 36:23"]
+importance = "minor"
+notes = "Gen 36:23: son of Shobal."
+
+[[people]]
+id = "aiah-son-of-zibeon"
+name = { en = "Aiah", it = "Aia" }
+sex = "male"
+parents = ["zibeon-the-hivite"]
+refs = ["Gen 36:24"]
+importance = "minor"
+notes = "Gen 36:24: son of Zibeon (Seir's son, Gen 36:20)."
+
+[[people]]
+id = "dishon-son-of-anah"
+name = { en = "Dishon", it = "Dison" }
+sex = "male"
+parents = ["anah-parent-of-oholibamah"]
+refs = ["Gen 36:25", "Gen 36:26"]
+importance = "minor"
+notes = "Gen 36:25 and 1 Chr 1:41: son of Anah. Not said to be the Dishon son of Seir (Gen 36:21)."
+
+[[people]]
+id = "hemdan"
+name = { en = "Hemdan", it = "Emdan" }
+sex = "male"
+parents = ["dishon-son-of-anah"]
+refs = ["Gen 36:26"]
+importance = "minor"
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+
+[[people]]
+id = "eshban"
+name = { en = "Eshban", it = "Esban" }
+sex = "male"
+parents = ["dishon-son-of-anah"]
+refs = ["Gen 36:26"]
+importance = "minor"
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+
+[[people]]
+id = "ithran-son-of-dishon"
+name = { en = "Ithran", it = "Itran" }
+sex = "male"
+parents = ["dishon-son-of-anah"]
+refs = ["Gen 36:26"]
+importance = "minor"
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+
+[[people]]
+id = "cheran"
+name = { en = "Cheran", it = "Cheran" }
+sex = "male"
+parents = ["dishon-son-of-anah"]
+refs = ["Gen 36:26"]
+importance = "minor"
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+
+[[people]]
+id = "bela-king-of-zoar"
+name = { en = "Bela", it = "Bela" }
+sex = "male"
+refs = ["Gen 14:2", "Gen 14:8"]
+importance = "minor"
+notes = "King of Bela, that is Zoar, one of the five kings in the war of Gen 14 (Gen 14:2, 8). No other mention."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Zoar, in the war of Gen 14", it = "Re di Zoar, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", "Gen 14:8"]
+notes = "Window: same as the other kings of the war (entry bera, Gen 14:2). Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE)."

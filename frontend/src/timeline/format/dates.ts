@@ -1,0 +1,51 @@
+import { translate, type Locale } from '../../i18n';
+import type { AltDate, Instant, Span, When } from '../contract';
+
+export function isSpan(when: When | AltDate): when is Span { return 'from' in when; }
+export function whenBounds(when: When | null): { lo: number | null; hi: number | null } {
+   if (!when) return { lo: null, hi: null };
+   return isSpan(when) ? { lo: when.from?.lo ?? null, hi: when.to?.hi ?? null } : { lo: when.lo, hi: when.hi };
+}
+export function whenMid(when: When | null): number | null {
+   const { lo, hi } = whenBounds(when);
+   return lo !== null && hi !== null ? (lo + hi) / 2 : lo ?? hi;
+}
+export function formatYear(year: number, locale: Locale): string {
+   year = Math.round(year);
+   return translate(locale, year <= 0 ? 'timeline.year.bce' : 'timeline.year.ce', { year: year <= 0 ? 1 - year : year });
+}
+export function formatRange(lo: number | null, hi: number | null, locale: Locale): string {
+   const unknown = translate(locale, 'timeline.year.unknown');
+   if (lo === hi) return lo === null ? unknown : formatYear(lo, locale);
+   const end = hi === null ? unknown : formatYear(hi, locale);
+   if (lo === null) return `${unknown}–${end}`;
+   const sameEra = hi !== null && (lo <= 0) === (hi <= 0);
+   return `${sameEra ? (lo <= 0 ? 1 - lo : lo) : formatYear(lo, locale)}–${end}`;
+}
+export function formatWhen(when: When | null, locale: Locale): string {
+   if (!when) return translate(locale, 'timeline.year.unknown');
+   if (isSpan(when)) {
+      if ((when.from && when.from.q !== 'exact') || (when.to && when.to.q !== 'exact')) {
+         return `${formatWhen(when.from, locale)}–${formatWhen(when.to, locale)}`;
+      }
+      return formatRange(when.from?.lo ?? null, when.to?.hi ?? null, locale);
+   }
+   if (when.q === 'between' || when.q === 'exact') return formatRange(when.lo, when.hi, locale);
+   const year = when.lo ?? when.hi;
+   return translate(locale, `timeline.year.${when.q}`, { date: year === null ? translate(locale, 'timeline.year.unknown') : formatYear(year, locale) });
+}
+export function formatDated(when: When | AltDate | null, locale: Locale): string {
+   if (when?.chronology === 'secular') return `${formatWhen(when, locale)} · ${translate(locale, 'timeline.entry.secular')}`;
+   if (when && isSpan(when) && (when.from?.chronology || when.to?.chronology)) {
+      return `${formatDated(when.from, locale)}–${formatDated(when.to, locale)}`;
+   }
+   return formatWhen(when, locale);
+}
+export function whenAlternatives(when: When | null): AltDate[] {
+   const alternatives = [ ...(when?.alt ?? []) ];
+   if (when && isSpan(when)) alternatives.push(...(when.from?.alt ?? []), ...(when.to?.alt ?? []));
+   return alternatives;
+}
+export function edgeKnown(instant: Instant | null): boolean {
+   return instant !== null && instant.lo !== null && (instant.q === 'exact' || instant.q === 'circa');
+}

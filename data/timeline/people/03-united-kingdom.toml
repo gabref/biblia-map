@@ -1,6 +1,7 @@
 # Saul, David, Solomon and the people around them.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight. See the header of 01-patriarchs.toml.
+# The three kings were re-based on the verses and on Insight in batch kings-01 (research log:
+# docs/timeline/research-log/kings-01.md); the other entries are as before: seed entries typed
+# from general knowledge, not yet checked against Insight. See the header of 01-patriarchs.toml.
 
 [defaults]
 confidence = "medium"
@@ -8,9 +9,12 @@ confidence = "medium"
 [[people]]
 id = "saul"
 name = { en = "Saul (king)", it = "Saul (re)" }
-died = "1078 BCE"
+sex = "male"
+roles = ["king"]
+died = { year = "1078 BCE", confidence = "medium", notes = "Stored value kept. 1117 + 40 years of reign (Acts 13:21), counted inclusively: 1117 - 40 + 1 = 1078 BCE." }
+parents = ["kish-father-of-saul"]
 region = "canaan"
-refs = ["1 Sam 9-31"]
+refs = ["1 Sam 9-31", "1 Chr 8:33", "1 Chr 9:39"]
 tags = ["king", "king-of-israel"]
 
 [[people.periods]]
@@ -18,12 +22,19 @@ region = "canaan"
 when = "1117-1078 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
+label = { en = "King over all Israel for 40 years", it = "Re di tutto Israele per 40 anni" }
+confidence = "medium"
+sources = ["Acts 13:21", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Saul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003847" }]
+notes = "Start 1117 BCE and 40 years: it-1 chronology chart (Saul row). The it-2 article on Saul gives no year. End derived: 1117 - 40 + 1 = 1078 BCE (the year before David is dated at Hebron, 1077)."
 
 [[people]]
 id = "david"
 name = { en = "David", it = "Davide" }
-born = "1107 BCE"
-died = "1037 BCE"  # 70 years (2 Sam 5:4)
+sex = "male"
+roles = ["king"]
+born = { year = "1107 BCE", confidence = "medium", notes = "Derived: 2 Sam 5:4 says he was 30 when he became king at Hebron, dated 1077 BCE; 1077 + 30 = 1107 BCE." }
+died = { year = "1037 BCE", confidence = "medium", notes = "Stored value kept. Age 70 at death (30 + 40 years of reign, 2 Sam 5:4); his reign ends where Solomon is dated, 1037 BCE." }
+parents = ["jesse"]
 region = "judah"
 refs = ["1 Sam 16-31", "2 Sam 1-24", "1 Ki 1:1-2:11"]
 tags = ["king", "writer"]
@@ -32,6 +43,8 @@ tags = ["king", "writer"]
 region = "judah"
 when = "1107-1077 BCE"
 label = { en = "Bethlehem; flight from Saul", it = "Betlemme; fuga da Saul" }
+confidence = "medium"
+notes = "Span from the derived birth year (1107) to the start of his reign (1077); the label is the stored one. 1 Sam 16:4 and 16:11 place his youth at Bethlehem."
 
 [[people.periods]]
 region = "judah"
@@ -39,6 +52,9 @@ place = "hebron"
 when = "1077-1070 BCE"
 role = "reigned"
 label = { en = "King of Judah at Hebron", it = "Re di Giuda a Ebron" }
+confidence = "high"
+sources = ["2 Sam 2:4", "2 Sam 5:5", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The chronology chart dates the start at Hebron to 1077 BCE and the move to Jerusalem to 1070. The Hebron reign was 7 years and 6 months (2 Sam 5:5); 1 Ki 2:11 rounds it to 7 years."
 
 [[people.periods]]
 region = "judah"
@@ -47,21 +63,30 @@ when = "1070-1037 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
 label = { en = "King of all Israel in Jerusalem", it = "Re di tutto Israele a Gerusalemme" }
+confidence = "medium"
+sources = ["2 Sam 5:5", "1 Ki 2:11", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "33 years in Jerusalem (2 Sam 5:5). Start 1070 BCE: the chronology chart row on David becoming king over all Israel and making Jerusalem his capital (opened). End 1037 BCE is derived, not stated: the it-1 article on David gives only 1077 (age 30) and a 40-year reign, with no end year; 1077 - 40 = 1037, which is also the chart's year for the start of Solomon's reign."
 
 [[people]]
 id = "solomon"
 name = { en = "Solomon", it = "Salomone" }
-died = "998 BCE"
-parents = ["david"]
+sex = "male"
+roles = ["king"]
+died = { year = "998 BCE", confidence = "medium", sources = ["1 Ki 11:42", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }], notes = "Stored value kept. The it-2 article on Solomon ends his reign in 998 BCE (40 years, 1 Ki 11:42); the death is assumed at the end of the reign, which the article does not state." }
+parents = ["david", "bath-sheba"]
 region = "judah"
 refs = ["1 Ki 1-11", "2 Chr 1-9"]
 tags = ["king", "writer"]
 
 [[people.periods]]
-region = "judah"
+place = "jerusalem"
 when = "1037-998 BCE"
 role = "reigned"
 of = "united-kingdom-of-israel"
+label = { en = "King of all Israel for 40 years", it = "Re di tutto Israele per 40 anni" }
+confidence = "high"
+sources = ["1 Ki 11:42", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Reign dated 1037 to 998 BCE in the article on Solomon; 40 years (1 Ki 11:42). The prose of it-1 “Chronology” gives the boundary as Nisan: his 40 years ran evidently from Nisan 1037 to Nisan 997 BCE, so the end falls at the turn into 997, drawn here as 998 as in the article on Solomon. Mother Bath-sheba: 1 Chr 3:5. Age at accession not stated in the verses or the article."
 
 [[people]]
 id = "gad"
@@ -121,8 +146,9 @@ confidence = "low"
 [[people]]
 id = "ethan"
 name = { en = "Ethan", it = "Etan" }
+parents = ["kishi"]
 region = "judah"
-refs = ["1 Ki 4:31", "1 Chr 15:17-19"]
+refs = ["1 Ki 4:31", "1 Chr 15:17-19", "1 Chr 6:44"]
 tags = ["levite", "writer"]
 
 [[people.periods]]
@@ -134,6 +160,7 @@ confidence = "low"
 [[people]]
 id = "agur"
 name = { en = "Agur", it = "Agur" }
+parents = ["jakeh"]
 confidence = "low"
 refs = ["Prov 30:1"]
 tags = ["writer"]
@@ -146,3 +173,373 @@ confidence = "low"
 refs = ["Prov 31:1"]
 tags = ["king", "writer"]
 notes = "Placed on the timeline only through Proverbs 31 (see writings/20-proverbs.toml)."
+
+[[people]]
+id = "jesse"
+name = { en = "Jesse", it = "Iesse" }
+sex = "male"
+parents = ["obed-son-of-boaz"]
+born = { year = "before 1107 BCE", confidence = "low", notes = "David was born c. 1107 BCE (derived); a father is born before that. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["1 Sam 16:1-13"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Sam 16:1", "Ruth 4:17", "Ruth 4:22"]
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1200 BCE", "1125 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Sam 16:1-13"]
+notes = "Estimated: 4 generations below nahshon (reference year 1513 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above david (reference year 1107 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); the birth window (1199 BCE–1137 BCE) and the first-period window (1199 BCE–1125 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
+
+[[people]]
+id = "kish-father-of-saul"
+name = { en = "Kish", it = "Chis" }
+sex = "male"
+born = { year = "before 1117 BCE", confidence = "low", notes = "Saul’s reign starts 1117 BCE; no age is given, so the bound is that date. Only an upper bound: no source dates this person’s birth." }
+parents = ["ner"]
+region = "canaan"
+refs = ["1 Sam 9:1-3", "1 Chr 8:33", "1 Chr 9:39"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["Acts 13:21"]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1185 BCE", "1145 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Sam 9:1-3", "1 Chr 8:33", "1 Chr 9:39"]
+notes = "Estimated: 1 generation up to ner and 1 generation down to abner (a sibling) (reference year 1096 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1075 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "bath-sheba"
+name = { en = "Bath-sheba", it = "Betsabea" }
+sex = "female"
+parents = ["eliam-father-of-bath-sheba"]
+born = { year = "before 1037 BCE", confidence = "low", notes = "Mother of Solomon (1 Chr 3:5); Solomon’s reign starts 1037 BCE. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
+tags = ["king-family"]
+confidence = "high"
+sources = ["1 Chr 3:5"]
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1135 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
+notes = "Estimated: 1 generation above solomon (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+# ---- Added in batch gaps-kingdom-01 (research log: docs/timeline/research-log/gaps-kingdom-01.md) ----
+# Everyone below has a window, not a year, unless a source states one; each note says why.
+
+[[people]]
+id = "jonathan-son-of-saul"
+name = { en = "Jonathan (son of Saul)", it = "Gionatan (figlio di Saul)" }
+sex = "male"
+region = "canaan"
+parents = ["saul"]
+died = { year = "1078 BCE", confidence = "high", sources = ["1 Sam 31:2", { cite = "it-2 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }], notes = "Stated: the article says he died in about 1078 BCE, and 1 Sam 31:2 has him struck down by the Philistines with Saul, whose death is stored at 1078 BCE (entry saul)." }
+refs = ["1 Sam 13:2-3", "1 Sam 14:1-46", "1 Sam 18:1-4", "1 Sam 20:1-42", "1 Sam 31:2", "2 Sam 1:25-26", "1 Chr 8:33", "1 Chr 9:39"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["1 Sam 14:49", "1 Sam 31:2", { cite = "it-2 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1117 BCE", "1078 BCE"] }
+label = { en = "Saul’s son and army leader; David’s friend", it = "Figlio di Saul e capo militare; amico di Davide" }
+confidence = "low"
+sources = ["1 Sam 13:2", "1 Sam 18:1-3"]
+notes = "Window: Saul’s reign (1117-1078 BCE, entry saul). No source opened dates his birth; the verses show him already commanding men in Saul’s reign."
+
+[[people]]
+id = "michal"
+name = { en = "Michal", it = "Mical" }
+sex = "female"
+region = "canaan"
+parents = ["saul"]
+spouses = ["david"]
+refs = ["1 Sam 18:20-29", "1 Sam 19:11-17", "2 Sam 3:13-16", "2 Sam 6:16-23"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["1 Sam 14:49", "1 Sam 18:27", { cite = "it-2 “Michal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003036" }]
+notes = "Younger daughter of Saul (1 Sam 14:49), given to David as wife (1 Sam 18:27) and returned to him at Hebron (2 Sam 3:13-16). Between the two, Saul gave her to Palti (Paltiel) son of Laish of Gallim (1 Sam 25:44; 2 Sam 3:15), who is not in the data. Insight (it-2 “Michal”) says she died childless after despising David’s dancing before the Ark (2 Sam 6:16-23). No source opened dates her."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1117 BCE", "1037 BCE"] }
+label = { en = "Daughter of Saul; wife of David", it = "Figlia di Saul; moglie di Davide" }
+confidence = "low"
+sources = ["1 Sam 18:27", "2 Sam 6:16"]
+notes = "Window from Saul’s accession to the end of David’s reign (1037 BCE): the verses show her from David’s marriage in Saul’s time to the Ark’s entry into Jerusalem. Neither birth nor death is dated."
+
+[[people]]
+id = "abner"
+name = { en = "Abner", it = "Abner" }
+sex = "male"
+parents = ["ner"]
+region = "canaan"
+died = { between = ["1077 BCE", "1075 BCE"], confidence = "medium", sources = ["2 Sam 3:27", "2 Sam 2:10-11", { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }], notes = "Derived: Joab killed him at Hebron (2 Sam 3:27) while Ish-bosheth, whom he served, was still king (2 Sam 3:6-12). David was anointed at Hebron in 1077 BCE, and Insight says Ish-bosheth was assassinated about two years later (2 Sam 2:10: he reigned two years), so Abner died between 1077 and about 1075 BCE (1077 - 2)." }
+refs = ["1 Sam 14:50", "1 Sam 26:14-16", "2 Sam 2:8-32", "2 Sam 3:6-27"]
+tags = ["army-chief"]
+confidence = "medium"
+sources = ["1 Sam 14:50", { cite = "it-1 “Abner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000057" }]
+notes = "Insight: son of Ner, of Benjamin, probably Saul’s uncle; chief of Saul’s army, then of Ish-bosheth’s; killed by Joab after he went over to David. The article gives no years. Ner is in the data and linked as his father."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1117 BCE", "1075 BCE"] }
+role = "served"
+label = { en = "Chief of Saul’s army, then of Ish-bosheth’s", it = "Capo dell’esercito di Saul, poi di Is-Boset" }
+confidence = "low"
+sources = ["1 Sam 14:50", "2 Sam 2:8-9"]
+notes = "Window from Saul’s accession to Abner’s death (between 1077 and about 1075 BCE, see died). No source opened dates when he took office."
+
+[[people]]
+id = "joab-son-of-zeruiah"
+name = { en = "Joab (son of Zeruiah)", it = "Gioab (figlio di Zeruia)" }
+sex = "male"
+parents = ["zeruiah"]
+region = "judah"
+died = { between = ["1037 BCE", "998 BCE"], confidence = "medium", sources = ["1 Ki 2:28-34"], notes = "Derived: he was executed on Solomon’s order after Solomon had become king (1 Ki 2:28-34); Solomon’s reign is 1037-998 BCE." }
+refs = ["2 Sam 2:13-32", "2 Sam 3:22-30", "2 Sam 18:1-17", "2 Sam 20:8-13", "1 Ki 2:28-34"]
+tags = ["army-chief"]
+confidence = "medium"
+sources = [{ cite = "it-2 “Joab” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002469" }, "1 Ki 2:34"]
+notes = "Insight: son of Zeruiah, David’s sister or half sister, brother of Abishai and Asahel; chief of David’s army; killed Abner, Absalom and Amasa; executed by Benaiah at Solomon’s order. No years given. Zeruiah is in the data and linked as his mother; Abishai and Asahel are not in the data."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of David’s army", it = "Capo dell’esercito di Davide" }
+confidence = "low"
+sources = ["2 Sam 2:13", "2 Sam 8:16", "1 Ki 2:5"]
+notes = "Window: David’s reign (1077-1037 BCE, entry david). The verses show him at David’s side from Hebron to the end of David’s life; no year of appointment is given."
+
+[[people]]
+id = "absalom"
+name = { en = "Absalom", it = "Absalom" }
+sex = "male"
+region = "judah"
+parents = ["david", "maacah-wife-of-david"]
+born = { between = ["1077 BCE", "1070 BCE"], confidence = "high", sources = [{ cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }, "2 Sam 3:2-5"], notes = "Born at Hebron, third of the sons born there (2 Sam 3:2-5); Insight places the birth between 1077 and 1070 BCE, the years of David’s reign at Hebron." }
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 18:14-15"], notes = "Window only: he was killed in the forest of Ephraim in the revolt against David (2 Sam 18), while David reigned at Jerusalem (1070-1037 BCE). Insight gives no year, and the verses’ “four years” (2 Sam 15:7) is read differently in manuscripts." }
+refs = ["2 Sam 3:3", "2 Sam 13:1-39", "2 Sam 14:1-33", "2 Sam 15:1-18:33"]
+tags = ["king-family"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }, "2 Sam 3:3"]
+notes = "Insight: son of David by Maacah, daughter of Talmai king of Geshur; brother of Tamar and half brother of Amnon. Maacah is in the data and linked as his mother; Tamar is not in the data."
+
+[[people.periods]]
+region = "judah"
+place = "hebron"
+when = { between = ["1077 BCE", "1070 BCE"] }
+label = { en = "Born at Hebron", it = "Nato a Ebron" }
+confidence = "high"
+sources = ["2 Sam 3:2-3", { cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }]
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+label = { en = "Prince; revolt against David", it = "Principe; rivolta contro Davide" }
+confidence = "low"
+sources = ["2 Sam 15:1-12", "2 Sam 18:9-15"]
+notes = "Window: David’s reign at Jerusalem. Neither the revolt nor the exile in Geshur (2 Sam 13:37-38) is dated by any source opened."
+
+[[people]]
+id = "abigail-wife-of-nabal"
+name = { en = "Abigail (wife of Nabal)", it = "Abigail (moglie di Nabal)" }
+sex = "female"
+region = "judah"
+spouses = ["david"]
+refs = ["1 Sam 25:2-42", "1 Sam 27:3", "2 Sam 2:2", "2 Sam 3:3"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["1 Sam 25:42", "2 Sam 3:3"]
+notes = "Widow of Nabal the Carmelite, wife of David, mother of Chileab (2 Sam 3:3). Chileab is not in the data. No source opened dates her."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1107 BCE", "1077 BCE"] }
+label = { en = "Meets David and becomes his wife", it = "Incontra Davide e ne diventa moglie" }
+confidence = "low"
+sources = ["1 Sam 25:42-43", "2 Sam 2:2"]
+notes = "Window: David’s years as a fugitive before he became king at Hebron (from his derived birth, 1107 BCE, to 1077 BCE; see david). She was with him at Hebron when he became king (2 Sam 2:2), so the marriage falls before 1077."
+
+[[people]]
+id = "uriah-husband-of-bath-sheba"
+name = { en = "Uriah (the Hittite)", it = "Uria (l’ittita)" }
+aliases = ["Uriah the Hittite"]
+sex = "male"
+region = "judah"
+spouses = ["bath-sheba"]
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 11:14-17"], notes = "Window only: he died at the siege of Rabbah while David reigned at Jerusalem (1070-1037 BCE); no source opened gives the year." }
+refs = ["2 Sam 11:3-27", "2 Sam 23:39"]
+confidence = "medium"
+sources = ["2 Sam 11:3", "2 Sam 11:17"]
+notes = "A Hittite in David’s army and husband of Bath-sheba, sent to his death at David’s order."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+label = { en = "Soldier of David", it = "Soldato di Davide" }
+confidence = "low"
+sources = ["2 Sam 11:3", "2 Sam 11:14-17"]
+notes = "Window: David’s reign at Jerusalem."
+
+[[people]]
+id = "naboth"
+name = { en = "Naboth", it = "Nabot" }
+sex = "male"
+region = "samaria"
+died = { between = ["923 BCE", "922 BCE"], confidence = "low", sources = ["1 Ki 21:1-16", { cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }], notes = "Derived: put to death on Jezebel’s plot in the reign of Ahab (1 Ki 21:1, 21:13). Insight says Ahab died in battle about three years after the Naboth incident (1 Ki 22:1: three years without war with Syria). Ahab’s death is stored as c. 920, with c. 919 as the alternative (entry ahab), so 920 - 3 = 923 and 919 - 3 = 922; both ends are approximate (about three years)." }
+refs = ["1 Ki 21:1-19", "2 Ki 9:21-26"]
+confidence = "medium"
+sources = ["1 Ki 21:1"]
+notes = "A Jezreelite with a vineyard next to Ahab’s palace in Jezreel. Insight (it-1 “Elijah”) puts Ahab’s death about three years after the incident."
+
+[[people.periods]]
+place = "jezreel"
+when = { between = ["940 BCE", "922 BCE"] }
+label = { en = "Owner of the vineyard at Jezreel", it = "Proprietario della vigna di Izreel" }
+confidence = "low"
+sources = ["1 Ki 21:1"]
+notes = "Window: from the start of Ahab’s reign (c. 940 BCE), in which the verses place him, to his death, about three years before Ahab’s (see died)."
+
+[[people]]
+id = "jehoiada-the-priest"
+name = { en = "Jehoiada (the priest)", it = "Ieoiada (il sacerdote)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Ki 11:1-12:16", "2 Chr 22:10-24:16"]
+confidence = "medium"
+sources = ["2 Ki 11:4", "2 Chr 24:15-16", { cite = "it-1 “Jehoiada” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+notes = "The priest who protected the infant Jehoash and brought down Athaliah (2 Ki 11); not the Jehoiada father of Benaiah, and not the father of the prophet Zechariah in entry zechariah-son-of-jehoiada, though the latter is his son (2 Chr 24:20). His wife was Jehoshabeath (2 Chr 22:11), also called Jehosheba, who is not in the data; Insight says she was a daughter of King Jehoram of Judah."
+
+[[people.periods]]
+place = "jerusalem"
+when = { from = "913 BCE", to = { between = ["898 BCE", "859 BCE"] } }
+role = "served"
+label = { en = "High priest; guardian of Jehoash; ends Athaliah’s rule", it = "Sommo sacerdote; custode di Ioas; pone fine al regno di Atalia" }
+confidence = "low"
+sources = ["2 Ki 11:3-4", "2 Ki 12:2", "2 Chr 24:15", { cite = "it-1 “Jehoiada” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+notes = "Insight: high priest in the time of Jehoram, Ahaziah, Athaliah and Jehoash of Judah. The period therefore opens with the reign of Jehoram of Judah (913 BCE, entry jehoram-king-of-judah), the earliest of the four, as a bound: the article does not say in which year he took office. He hid Jehoash during Athaliah’s six years, acted in the 7th year (2 Ki 11:4) and taught him during his own life (2 Ki 12:2). He died at 130 (2 Chr 24:15) in the reign of Jehoash (898-859 BCE); that death is not dated, so the end is a window of that reign."
+
+# ---- Added in batch gaps-02 (research log: docs/timeline/research-log/gaps-02.md) ----
+# None of these people is dated by a source opened, so each is placed by a window bounded by the
+# reigns the verses name (confidence low), with the arithmetic in the note.
+
+[[people]]
+id = "ahithophel"
+name = { en = "Ahithophel", it = "Ahitofel" }
+sex = "male"
+region = "judah"
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 17:23"], notes = "Window only: he hanged himself when Absalom did not follow his advice (2 Sam 17:23), during the revolt, while David reigned at Jerusalem (1070-1037 BCE, as in the entry absalom). No source opened dates it." }
+refs = ["2 Sam 15:12", "2 Sam 16:15-17:23", "1 Chr 27:33"]
+tags = ["adviser"]
+confidence = "medium"
+sources = ["2 Sam 15:12", "1 Chr 27:33", { cite = "it-1 “Ahithophel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000169" }]
+notes = "2 Sam 15:12: the Gilonite, David’s adviser, from the city of Giloh. it-1 “Ahithophel”: from Giloh in the hills of Judah, father of Eliam (one of David’s mighty men), possibly grandfather of Bath-sheba; joined Absalom’s conspiracy and killed himself. Eliam is not in the data."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Adviser to David, then to Absalom", it = "Consigliere di Davide, poi di Absalom" }
+confidence = "low"
+sources = ["2 Sam 15:12", "2 Sam 16:23", "1 Chr 27:33"]
+notes = "Window: David’s reign at Jerusalem, in which the verses show him as adviser and then in the revolt. No year of appointment is given."
+
+[[people]]
+id = "hushai"
+name = { en = "Hushai", it = "Husai" }
+sex = "male"
+region = "judah"
+refs = ["2 Sam 15:32-37", "2 Sam 16:16-19", "2 Sam 17:5-16", "1 Chr 27:33"]
+tags = ["adviser"]
+confidence = "medium"
+sources = ["2 Sam 15:32", "1 Chr 27:33", { cite = "it-1 “Hushai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002114" }]
+notes = "2 Sam 15:32: Hushai the Archite met David at the summit; 1 Chr 27:33 calls him the king’s friend. it-1 “Hushai”: loyal friend who feigned loyalty to Absalom and defeated Ahithophel’s counsel. Neither birth nor death is dated."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Friend of the king; thwarts Ahithophel", it = "Amico del re; sventa Ahitofel" }
+confidence = "low"
+sources = ["2 Sam 15:32-37", "2 Sam 17:14", "1 Chr 27:33"]
+notes = "Window: David’s reign at Jerusalem, in which the verses show him. No source opened gives a year."
+
+[[people]]
+id = "zeruiah"
+name = { en = "Zeruiah", it = "Zeruia" }
+sex = "female"
+born = { year = "before 1077 BCE", confidence = "low", notes = "Her son Joab already acts as commander at Gibeon in David’s years at Hebron (2 Sam 2:13), which begin 1077 BCE; it-2 “Zeruiah” says she was apparently considerably older than David. Only an upper bound: no source dates this person’s birth." }
+region = "judah"
+refs = ["2 Sam 2:18", "2 Sam 17:25", "1 Chr 2:16"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["2 Sam 2:18", "2 Sam 17:25", { cite = "it-2 “Zeruiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004717" }]
+notes = "2 Sam 2:18: the three sons of Zeruiah were Joab, Abishai and Asahel. it-2 “Zeruiah”: David’s sister or half sister (1 Chr 2:16); her sister was Abigail, daughter of Nahash (2 Sam 17:25). Her husband is not named (the article says only that he was buried at Bethlehem, 2 Sam 2:32). Abishai and Asahel are not in the data, so only Joab is linked to her; Abigail (daughter of Nahash) and Nahash are not in the data either."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1085 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Sam 2:18", "2 Sam 17:25", "1 Chr 2:16"]
+notes = "Estimated: 1 generation above asahel-son-of-zeruiah (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ner"
+name = { en = "Ner", it = "Ner" }
+sex = "male"
+parents = ["abiel"]
+born = { year = "before 1117 BCE", confidence = "low", notes = "His son Kish is the father of Saul (1 Chr 8:33), who began to reign in 1117 BCE; no age is given, so the bound is that date (a loose one, since Ner was older than Saul). Only an upper bound: no source dates this person’s birth." }
+region = "canaan"
+refs = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["1 Sam 14:50", "1 Chr 8:33", { cite = "it-2 “Ner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003226" }]
+notes = "1 Sam 14:50: Abner was the son of Ner, Saul’s uncle. 1 Chr 8:33: Ner became father to Kish, who became father to Saul. it-2 “Ner”: a Benjamite, son of Abiel (Jeiel), grandfather of Saul. Abiel is not in the data."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1315 BCE", "1180 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39"]
+notes = "Estimated: 2 generations above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "maacah-wife-of-david"
+name = { en = "Maacah (wife of David)", it = "Maaca (moglie di Davide)" }
+sex = "female"
+spouses = ["david"]
+region = "judah"
+refs = ["2 Sam 3:3", "1 Chr 3:2"]
+tags = ["king-family"]
+confidence = "medium"
+sources = ["2 Sam 3:3", { cite = "it-2 “Maacah” (No. 5)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002803" }]
+notes = "2 Sam 3:3: Absalom was the son of Maacah, the daughter of Talmai the king of Geshur. it-2 “Maacah” (No. 5): one of David’s wives, Absalom’s mother. Talmai is not in the data, so no parent is linked. Not the Maacah who was Absalom’s granddaughter (entry maacah-mother-of-abijam)."
+
+[[people.periods]]
+region = "judah"
+place = "hebron"
+when = { between = ["1077 BCE", "1070 BCE"] }
+label = { en = "Wife of David at Hebron; bears Absalom", it = "Moglie di Davide a Ebron; madre di Absalom" }
+confidence = "medium"
+sources = ["2 Sam 3:2-3", { cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }]
+notes = "Derived: the verses list Absalom among the sons born to David at Hebron, and it-1 “Absalom” places his birth between 1077 and 1070 BCE; she was therefore David’s wife in those years."

@@ -1,0 +1,999 @@
+# People of Rom 16:11 to 3 John 1:12 (batch 21 of the people triage).
+# Every period is a window from the writing entry (letter date and place) or from the entry named in its notes.
+# See docs/timeline/research-log/people-b21.md.
+
+[[people]]
+id = "narcissus"
+name = { en = "Narcissus", it = "Narcisso" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:11"]
+confidence = "high"
+sources = ["Rom 16:11", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Household greeted at Rome", it = "Casa salutata a Roma" }
+confidence = "low"
+sources = ["Rom 16:11", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time. The verse greets those of his household, not Narcissus himself; whether he lived at Rome or was a believer is not stated."
+
+[[people]]
+id = "persis"
+name = { en = "Persis", it = "Perside" }
+sex = "female"
+importance = "minor"
+refs = ["Rom 16:12"]
+confidence = "high"
+sources = ["Rom 16:12", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutata a Roma" }
+confidence = "low"
+sources = ["Rom 16:12", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "tryphaena"
+name = { en = "Tryphaena", it = "Trifena" }
+sex = "female"
+importance = "minor"
+refs = ["Rom 16:12"]
+confidence = "high"
+sources = ["Rom 16:12", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutata a Roma" }
+confidence = "low"
+sources = ["Rom 16:12", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "tryphosa"
+name = { en = "Tryphosa", it = "Trifosa" }
+sex = "female"
+importance = "minor"
+refs = ["Rom 16:12"]
+confidence = "high"
+sources = ["Rom 16:12", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutata a Roma" }
+confidence = "low"
+sources = ["Rom 16:12", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "asyncritus"
+name = { en = "Asyncritus", it = "Asincrito" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:14"]
+confidence = "high"
+sources = ["Rom 16:14", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:14", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "phlegon"
+name = { en = "Phlegon", it = "Flegonte" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:14"]
+confidence = "high"
+sources = ["Rom 16:14", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:14", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "hermes"
+name = { en = "Hermes", it = "Erme" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:14"]
+confidence = "high"
+sources = ["Rom 16:14", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:14", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "patrobas"
+name = { en = "Patrobas", it = "Patroba" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:14"]
+confidence = "high"
+sources = ["Rom 16:14", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:14", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "hermas"
+name = { en = "Hermas", it = "Erma" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:14"]
+confidence = "high"
+sources = ["Rom 16:14", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:14", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "julia"
+name = { en = "Julia", it = "Giulia" }
+sex = "female"
+importance = "minor"
+refs = ["Rom 16:15"]
+confidence = "high"
+sources = ["Rom 16:15", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutata a Roma" }
+confidence = "low"
+sources = ["Rom 16:15", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "nereus"
+name = { en = "Nereus", it = "Nereo" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:15"]
+confidence = "high"
+sources = ["Rom 16:15", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome, with his sister", it = "Salutato a Roma, con sua sorella" }
+confidence = "low"
+sources = ["Rom 16:15", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "olympas"
+name = { en = "Olympas", it = "Olimpa" }
+importance = "minor"
+refs = ["Rom 16:15"]
+confidence = "high"
+sources = ["Rom 16:15", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:15", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time. The verse does not show whether Olympas is a man or a woman, so no sex is written."
+
+[[people]]
+id = "philologus"
+name = { en = "Philologus", it = "Filologo" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:15"]
+confidence = "high"
+sources = ["Rom 16:15", "Rom 1:7"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Greeted at Rome", it = "Salutato a Roma" }
+confidence = "low"
+sources = ["Rom 16:15", "Rom 1:7"]
+notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time."
+
+[[people]]
+id = "sosipater"
+name = { en = "Sosipater", it = "Sosipatro" }
+sex = "male"
+relations = [{ person = "paul", kind = "relative", label = { en = "relative", it = "parente" } }]
+importance = "minor"
+refs = ["Rom 16:21"]
+confidence = "high"
+sources = ["Rom 16:21"]
+notes = "Rom 16:21 lists him with Lucius and Jason as Paul’s relatives. Whether he is the Sopater of Beroea of Acts 20:4 is not stated by either verse, so the two are not merged."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "With Paul when Romans is written", it = "Con Paolo quando scrive ai Romani" }
+confidence = "low"
+sources = ["Rom 16:21", "Rom 16:23"]
+notes = "Window: Romans was written at Corinth c. 56 CE (writing entry romans: place corinth, written c. 56 CE); Rom 16:21 has him sending greetings with Paul’s companions. The verse gives no other time."
+
+[[people]]
+id = "gaius-of-corinth"
+name = { en = "Gaius (host of the congregation)", it = "Gaio (ospita la congregazione)" }
+sex = "male"
+importance = "minor"
+refs = ["Rom 16:23"]
+confidence = "high"
+sources = ["Rom 16:23"]
+notes = "Rom 16:23: host to Paul and to all the congregation. The “Corinth” in the id comes from the checklist row and from the place where Romans was written, not from the verse. The Gaius baptized by Paul (1 Cor 1:14) is not said to be the same man, and neither are the Gaius of Acts 19:29, Acts 20:4 or 3 John 1; no merger is made."
+
+[[people.periods]]
+place = "corinth"
+when = "c. 56 CE"
+role = "lived"
+label = { en = "Hosts Paul and the congregation", it = "Ospita Paolo e la congregazione" }
+confidence = "low"
+sources = ["Rom 16:23"]
+notes = "Window: Romans was written at Corinth c. 56 CE (writing entry romans: place corinth, written c. 56 CE) and the greeting comes from Gaius with Paul. The verse itself does not name the city."
+
+[[people]]
+id = "chloe"
+name = { en = "Chloe", it = "Cloe" }
+sex = "female"
+importance = "minor"
+refs = ["1 Cor 1:11"]
+confidence = "high"
+sources = ["1 Cor 1:11"]
+notes = "1 Cor 1:11 names the house (household) of Chloe, from whom some informed Paul about dissensions at Corinth. Where she lived is not stated."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { to = "c. 55 CE" }
+role = "lived"
+label = { en = "Her household informs Paul about Corinth", it = "Gente della sua casa informa Paolo su Corinto" }
+confidence = "low"
+sources = ["1 Cor 1:11"]
+notes = "Window: 1 Corinthians was written c. 55 CE (writing entry 1-corinthians); the report reached Paul before he wrote (“have informed me”), so the window is open at the start and ends at the letter. The verse gives no other time or place."
+
+[[people]]
+id = "stephanas"
+name = { en = "Stephanas", it = "Stefana" }
+sex = "male"
+importance = "minor"
+refs = ["1 Cor 1:16", "1 Cor 16:15", "1 Cor 16:17"]
+confidence = "high"
+sources = ["1 Cor 16:15-17"]
+notes = "His household is the firstfruits of Achaia and devoted to ministering to the holy ones (1 Cor 16:15); Paul baptized it (1 Cor 1:16)."
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 55 CE"
+role = "lived"
+label = { en = "With Paul when 1 Corinthians is written", it = "Con Paolo quando scrive ai Corinti" }
+confidence = "low"
+sources = ["1 Cor 16:17"]
+notes = "Window: 1 Corinthians was written at Ephesus c. 55 CE (writing entry 1-corinthians); 1 Cor 16:17 speaks of the presence of Stephanas, Fortunatus and Achaicus with Paul. The place is the writing place, not stated in the verse."
+
+[[people]]
+id = "achaicus"
+name = { en = "Achaicus", it = "Acaico" }
+sex = "male"
+importance = "minor"
+refs = ["1 Cor 16:17"]
+confidence = "high"
+sources = ["1 Cor 16:17"]
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 55 CE"
+role = "lived"
+label = { en = "With Paul when 1 Corinthians is written", it = "Con Paolo quando scrive ai Corinti" }
+confidence = "low"
+sources = ["1 Cor 16:17"]
+notes = "Window: 1 Corinthians was written at Ephesus c. 55 CE (writing entry 1-corinthians); 1 Cor 16:17 speaks of his presence with Paul. The place is the writing place, not stated in the verse."
+
+[[people]]
+id = "fortunatus"
+name = { en = "Fortunatus", it = "Fortunato" }
+sex = "male"
+importance = "minor"
+refs = ["1 Cor 16:17"]
+confidence = "high"
+sources = ["1 Cor 16:17"]
+
+[[people.periods]]
+place = "ephesus"
+when = "c. 55 CE"
+role = "lived"
+label = { en = "With Paul when 1 Corinthians is written", it = "Con Paolo quando scrive ai Corinti" }
+confidence = "low"
+sources = ["1 Cor 16:17"]
+notes = "Window: 1 Corinthians was written at Ephesus c. 55 CE (writing entry 1-corinthians); 1 Cor 16:17 speaks of his presence with Paul. The place is the writing place, not stated in the verse."
+
+[[people]]
+id = "aretas"
+name = { en = "Aretas", it = "Areta" }
+sex = "male"
+roles = ["ruler"]
+refs = ["2 Cor 11:32"]
+confidence = "medium"
+sources = ["2 Cor 11:32", { cite = "it-1 “Aretas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000356" }]
+notes = "Insight “Aretas”: the last of several Arabian kings of the name; gives no number or reign years. His Damascus rule falls after 37 CE, when Tiberius died and the campaign against him was called off; no year is given for Paul’s escape."
+
+[[people.periods]]
+place = "damascus"
+when = { from = "37 CE" }
+role = "reigned"
+label = { en = "King whose governor guards Damascus", it = "Re il cui governatore sorveglia Damasco" }
+confidence = "low"
+sources = ["2 Cor 11:32", { cite = "it-1 “Aretas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000356" }]
+notes = "Window: open start at 37 CE, the year Insight “Aretas” gives for Tiberius’ death after which Caligula let Aretas rule Damascus. The end is not stated by any page opened; the scene of 2 Cor 11:32 is not dated by the verse."
+
+[[people]]
+id = "epaphroditus"
+name = { en = "Epaphroditus", it = "Epafrodito" }
+sex = "male"
+importance = "minor"
+refs = ["Phil 2:25", "Phil 4:18"]
+confidence = "high"
+sources = ["Phil 2:25", { cite = "it-1 “Epaphroditus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001380" }]
+notes = "Insight “Epaphroditus”: from the congregation at Philippi; brought a gift to Paul, a prisoner in Rome, fell gravely ill and was sent back to Philippi with the letter. Not to be confused with Epaphras of Colossae."
+
+[[people.periods]]
+place = "rome"
+when = "c. 59-c. 61 CE"
+role = "lived"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "medium"
+sources = ["Phil 2:25", "Phil 4:18", { cite = "it-1 “Epaphroditus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001380" }]
+notes = "The article gives Rome, c. 59-61 CE (Php 2:25; 4:18) as place and time; the span is written as c. 59-c. 61 like Paul’s first imprisonment in Rome. Philippians itself is dated between 60 and 61 CE in the writing entry."
+
+[[people]]
+id = "euodia"
+name = { en = "Euodia", it = "Evodia" }
+sex = "female"
+importance = "minor"
+refs = ["Phil 4:2"]
+confidence = "high"
+sources = ["Phil 4:2"]
+
+[[people.periods]]
+place = "philippi"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Named in Paul’s letter to the Philippians", it = "Nominata nella lettera di Paolo ai Filippesi" }
+confidence = "low"
+sources = ["Phil 4:2"]
+notes = "Window: Philippians was written between 60 and 61 CE (writing entry philippians) and Phil 4:2-3 addresses the Philippian congregation. The verse gives no other time."
+
+[[people]]
+id = "syntyche"
+name = { en = "Syntyche", it = "Sintiche" }
+sex = "female"
+importance = "minor"
+refs = ["Phil 4:2"]
+confidence = "high"
+sources = ["Phil 4:2"]
+
+[[people.periods]]
+place = "philippi"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Named in Paul’s letter to the Philippians", it = "Nominata nella lettera di Paolo ai Filippesi" }
+confidence = "low"
+sources = ["Phil 4:2"]
+notes = "Window: Philippians was written between 60 and 61 CE (writing entry philippians) and Phil 4:2-3 addresses the Philippian congregation. The verse gives no other time."
+
+[[people]]
+id = "clement"
+name = { en = "Clement", it = "Clemente" }
+sex = "male"
+importance = "minor"
+refs = ["Phil 4:3"]
+confidence = "medium"
+sources = ["Phil 4:3", { cite = "it-1 “Clement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000991" }]
+notes = "Insight “Clement”: a fellow fighter with Paul for the good news, presumably at Philippi; the name was common and is no ground to identify him with Clement of Rome."
+
+[[people.periods]]
+place = "philippi"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Named in Paul’s letter to the Philippians", it = "Nominato nella lettera di Paolo ai Filippesi" }
+confidence = "low"
+sources = ["Phil 4:3", { cite = "it-1 “Clement”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000991" }]
+notes = "Window: Philippians was written between 60 and 61 CE (writing entry philippians) and Phil 4:2-3 addresses the Philippian congregation. The verse gives no other time. Insight “Clement” puts him presumably at Philippi and says the common name gives no basis for linking him with Clement of Rome."
+
+[[people]]
+id = "epaphras"
+name = { en = "Epaphras", it = "Epafra" }
+sex = "male"
+importance = "minor"
+refs = ["Col 1:7", "Col 4:12", "Phlm 23"]
+confidence = "medium"
+sources = ["Col 1:7", { cite = "it-1 “Epaphras”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001379" }]
+notes = "Insight “Epaphras”: a faithful minister who very likely helped found the Colossian congregation, visited Paul in Rome, worked for Laodicea and Hierapolis; no years given. Not to be confused with Epaphroditus of Philippi."
+
+[[people.periods]]
+place = "rome"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "low"
+sources = ["Col 4:12", "Phlm 23", { cite = "it-1 “Epaphras”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001379" }]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:12 has Epaphras greeting the Colossians and Phlm 23 calls him Paul’s fellow captive."
+
+[[people]]
+id = "onesimus"
+name = { en = "Onesimus", it = "Onesimo" }
+sex = "male"
+importance = "minor"
+refs = ["Col 4:9", "Phlm 10"]
+confidence = "medium"
+sources = ["Col 4:9", { cite = "it-2 “Onesimus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003328" }]
+notes = "Insight “Onesimus”: a runaway slave of Philemon who met Paul in Rome and returned to Colossae carrying the letters to Philemon and the Colossians; the article gives no years."
+
+[[people.periods]]
+place = "rome"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "low"
+sources = ["Col 4:9", "Phlm 10", { cite = "it-2 “Onesimus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003328" }]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:9 has him coming to Colossae with Tychicus; Phlm 10 (“whose father I became while in prison”) places him with Paul."
+
+[[people]]
+id = "jesus-called-justus"
+name = { en = "Jesus (called Justus)", it = "Gesù (chiamato Giusto)" }
+sex = "male"
+importance = "minor"
+refs = ["Col 4:11"]
+confidence = "high"
+sources = ["Col 4:11"]
+
+[[people.periods]]
+place = "rome"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "low"
+sources = ["Col 4:11"]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:10-11 lists him among those greeting the Colossians from Paul’s side."
+
+[[people]]
+id = "demas"
+name = { en = "Demas", it = "Dema" }
+sex = "male"
+importance = "minor"
+refs = ["Col 4:14", "Phlm 24", "2 Tim 4:10"]
+confidence = "medium"
+sources = ["Col 4:14", "2 Tim 4:10", { cite = "it-1 “Demas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001151" }]
+notes = "Insight “Demas”: a fellow worker of Paul in his first imprisonment who later forsook him for love of the present system of things and went to Thessalonica; the article gives no year."
+
+[[people.periods]]
+place = "rome"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "With Paul in Rome", it = "Con Paolo a Roma" }
+confidence = "low"
+sources = ["Col 4:14", { cite = "it-1 “Demas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001151" }]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:14 has Demas greeting."
+
+[[people.periods]]
+place = "thessalonica"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Has left Paul for Thessalonica", it = "Ha lasciato Paolo per Tessalonica" }
+confidence = "low"
+sources = ["2 Tim 4:10", { cite = "it-1 “Demas”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001151" }]
+notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy); 2 Tim 4:10 says he has gone to Thessalonica already. He may have gone earlier; no year is stated."
+
+[[people]]
+id = "nympha"
+name = { en = "Nympha", it = "Ninfa" }
+sex = "female"
+importance = "minor"
+refs = ["Col 4:15"]
+confidence = "high"
+sources = ["Col 4:15"]
+notes = "Col 4:15 greets the congregation at her house."
+
+[[people.periods]]
+place = "laodicea"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Congregation meets at her house", it = "La congregazione si riunisce a casa sua" }
+confidence = "low"
+sources = ["Col 4:15"]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:15 greets the brothers in Laodicea, Nympha and the congregation at her house; her house is placed at Laodicea as the greeting groups them."
+
+[[people]]
+id = "archippus"
+name = { en = "Archippus", it = "Archippo" }
+sex = "male"
+importance = "minor"
+refs = ["Col 4:17", "Phlm 2"]
+confidence = "high"
+sources = ["Col 4:17", "Phlm 2"]
+
+[[people.periods]]
+region = "asia-minor"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Told to fulfil his ministry", it = "Invitato a compiere il suo ministero" }
+confidence = "low"
+sources = ["Col 4:17", "Phlm 2"]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Col 4:17 gives a message to Archippus; Phlm 2 calls him fellow soldier."
+
+[[people]]
+id = "philemon"
+name = { en = "Philemon", it = "Filemone" }
+sex = "male"
+importance = "minor"
+refs = ["Phlm 1"]
+confidence = "medium"
+sources = ["Phlm 1", { cite = "it-2 “Philemon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003463" }]
+notes = "Insight “Philemon”: a Christian slave owner of Colossae at whose house the congregation met; Onesimus was his runaway slave; no years given."
+
+[[people.periods]]
+region = "asia-minor"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Receives Paul’s letter", it = "Riceve la lettera di Paolo" }
+confidence = "low"
+sources = ["Phlm 1", { cite = "it-2 “Philemon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003463" }]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Phlm 1-2 addresses him as beloved fellow worker, with the congregation in his house."
+
+[[people]]
+id = "apphia"
+name = { en = "Apphia", it = "Affia" }
+sex = "female"
+importance = "minor"
+refs = ["Phlm 2"]
+confidence = "high"
+sources = ["Phlm 2"]
+notes = "Insight “Philemon” calls her probably Philemon’s wife; the verse only calls her our sister, so no spouse link is written."
+
+[[people.periods]]
+region = "asia-minor"
+when = { between = ["60 CE", "61 CE"] }
+role = "lived"
+label = { en = "Addressed in Paul’s letter to Philemon", it = "Menzionata nella lettera di Paolo a Filemone" }
+confidence = "low"
+sources = ["Phlm 2"]
+notes = "Window: Colossians and Philemon were written between 60 and 61 CE at Rome (writing entries colossians and philemon). Phlm 2 addresses her as our sister."
+
+[[people]]
+id = "hymenaeus"
+name = { en = "Hymenaeus", it = "Imeneo" }
+sex = "male"
+importance = "minor"
+refs = ["1 Tim 1:20", "2 Tim 2:17"]
+confidence = "high"
+sources = ["1 Tim 1:20", "2 Tim 2:17"]
+notes = "Handed over to Satan with Alexander (1 Tim 1:20) and named again among those whose word spreads like gangrene (2 Tim 2:17). Whether the Alexander of 1 Tim 1:20 is the coppersmith of 2 Tim 4:14 is not stated."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { between = ["61 CE", "64 CE"] }
+role = "lived"
+label = { en = "Handed over to Satan", it = "Consegnato a Satana" }
+confidence = "low"
+sources = ["1 Tim 1:20"]
+notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy). The verse states no place."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Named among those whose word spreads like gangrene", it = "Tra quelli la cui parola si diffonde come cancrena" }
+confidence = "low"
+sources = ["2 Tim 2:17"]
+notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy). The verse states no place."
+
+[[people]]
+id = "alexander-handed-over-to-satan"
+name = { en = "Alexander (handed over to Satan)", it = "Alessandro (consegnato a Satana)" }
+sex = "male"
+importance = "minor"
+refs = ["1 Tim 1:20"]
+confidence = "high"
+sources = ["1 Tim 1:20"]
+notes = "Named with Hymenaeus in 1 Tim 1:20. The verse does not say he is the Alexander the coppersmith of 2 Tim 4:14."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { between = ["61 CE", "64 CE"] }
+role = "lived"
+label = { en = "Handed over to Satan", it = "Consegnato a Satana" }
+confidence = "low"
+sources = ["1 Tim 1:20"]
+notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy). The verse states no place."
+
+[[people]]
+id = "eunice"
+name = { en = "Eunice", it = "Eunice" }
+sex = "female"
+importance = "minor"
+refs = ["2 Tim 1:5"]
+confidence = "high"
+sources = ["2 Tim 1:5"]
+notes = "2 Tim 1:5: Timothy’s mother, with a faith that dwelled first in her and in his grandmother Lois. The family link belongs on the entry timothy (parents); the link is not written here."
+
+[[people.periods]]
+place = "lystra"
+when = "c. 49-c. 50 CE"
+role = "lived"
+label = { en = "Mother of Timothy at Lystra", it = "Madre di Timoteo a Listra" }
+confidence = "low"
+sources = ["2 Tim 1:5", "Acts 16:1-3"]
+notes = "Window: entry timothy has Timothy joining Paul at Lystra c. 49-c. 50 CE (Acts 16:1-3, from that entry’s Insight “Timothy” citation); Acts 16:1 has his believing mother there. Acts 16:1 does not name her; 2 Tim 1:5 names the mother as Eunice."
+
+[[people]]
+id = "lois"
+name = { en = "Lois", it = "Loide" }
+sex = "female"
+importance = "minor"
+refs = ["2 Tim 1:5"]
+confidence = "high"
+sources = ["2 Tim 1:5"]
+notes = "2 Tim 1:5: Timothy’s grandmother, in whom faith dwelled first. The verse does not say whether she is the mother of Eunice or of Timothy’s father."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "Grandmother of Timothy, first to hold the faith", it = "Nonna di Timoteo, la prima ad avere la fede" }
+confidence = "low"
+sources = ["2 Tim 1:5"]
+notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy) and speaks of her faith as earlier than Eunice’s. Open start: the verse gives no date for her life."
+
+[[people]]
+id = "hermogenes"
+name = { en = "Hermogenes", it = "Ermogene" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 1:15"]
+confidence = "high"
+sources = ["2 Tim 1:15"]
+
+[[people.periods]]
+region = "asia-minor"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "Turned away from Paul", it = "Si è allontanato da Paolo" }
+confidence = "low"
+sources = ["2 Tim 1:15"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away: the event precedes the letter and its date is not given, so the window is open at the start and ends at the letter."
+
+[[people]]
+id = "phygelus"
+name = { en = "Phygelus", it = "Figello" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 1:15"]
+confidence = "high"
+sources = ["2 Tim 1:15"]
+
+[[people.periods]]
+region = "asia-minor"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "Turned away from Paul", it = "Si è allontanato da Paolo" }
+confidence = "low"
+sources = ["2 Tim 1:15"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:15 says the men of Asia, including him, had turned away: the event precedes the letter and its date is not given, so the window is open at the start and ends at the letter."
+
+[[people]]
+id = "onesiphorus"
+name = { en = "Onesiphorus", it = "Onesiforo" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 1:16"]
+confidence = "high"
+sources = ["2 Tim 1:16"]
+notes = "2 Tim 1:16 names the household of Onesiphorus; whether he was alive when the letter was written is not stated."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "His household refreshed Paul", it = "La sua casa ha confortato Paolo" }
+confidence = "low"
+sources = ["2 Tim 1:16"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:16 asks mercy for his household for having often refreshed Paul; the help is earlier than the letter, so the end only is given."
+
+[[people]]
+id = "philetus"
+name = { en = "Philetus", it = "Fileto" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 2:17"]
+confidence = "high"
+sources = ["2 Tim 2:17"]
+
+[[people.periods]]
+region = "greco-roman-world"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Named among those whose word spreads like gangrene", it = "Tra quelli la cui parola si diffonde come cancrena" }
+confidence = "low"
+sources = ["2 Tim 2:17"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). The verse states no place."
+
+[[people]]
+id = "jannes"
+name = { en = "Jannes", it = "Ianne" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 3:8"]
+confidence = "medium"
+sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
+notes = "Insight “Jannes”: a resister of Moses named only in 2 Tim 3:8; the Hebrew Scriptures do not name him; generally thought a man of Pharaoh’s court, perhaps a magic-practising priest, linked to the magicians of Ex 7-9. The article gives no date."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1514 BCE", "1513 BCE"] }
+role = "lived"
+label = { en = "Opposes Moses (traditionally one of Pharaoh’s magicians)", it = "Si oppone a Mosè (tradizionalmente uno dei maghi del faraone)" }
+confidence = "low"
+sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
+notes = "Window: entry ten-plagues (1514-1513 BCE), the time of Moses’ confrontation with Pharaoh’s magicians (Ex 7-9, which name no one); 2 Tim 3:8 and the article give no date."
+
+[[people]]
+id = "jambres"
+name = { en = "Jambres", it = "Iambre" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 3:8"]
+confidence = "medium"
+sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
+notes = "Named only in 2 Tim 3:8 beside Jannes as a resister of Moses; the article “Jannes” (opened) treats the two together and gives no date; the “Jambres” article itself was not opened."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1514 BCE", "1513 BCE"] }
+role = "lived"
+label = { en = "Opposes Moses (traditionally one of Pharaoh’s magicians)", it = "Si oppone a Mosè (tradizionalmente uno dei maghi del faraone)" }
+confidence = "low"
+sources = ["2 Tim 3:8", { cite = "it-1 “Jannes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002321" }]
+notes = "Window: entry ten-plagues (1514-1513 BCE), the time of Moses’ confrontation with Pharaoh’s magicians (Ex 7-9, which name no one); 2 Tim 3:8 and the article “Jannes” give no date."
+
+[[people]]
+id = "crescens"
+name = { en = "Crescens", it = "Crescente" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:10"]
+confidence = "high"
+sources = ["2 Tim 4:10"]
+
+[[people.periods]]
+region = "asia-minor"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Has gone to Galatia", it = "È andato in Galazia" }
+confidence = "low"
+sources = ["2 Tim 4:10"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 4:10 says he has gone to Galatia."
+
+[[people]]
+id = "carpus"
+name = { en = "Carpus", it = "Carpo" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:13"]
+confidence = "high"
+sources = ["2 Tim 4:13"]
+
+[[people.periods]]
+place = "troas"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "Kept Paul’s cloak at Troas", it = "Custodiva il mantello di Paolo a Troas" }
+confidence = "low"
+sources = ["2 Tim 4:13"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). Paul left the cloak with him at Troas before writing, so only the end is given."
+
+[[people]]
+id = "alexander-coppersmith"
+name = { en = "Alexander (the coppersmith)", it = "Alessandro (il ramaio)" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:14"]
+confidence = "high"
+sources = ["2 Tim 4:14"]
+notes = "Whether he is the Alexander of 1 Tim 1:20 or Acts 19:33 is not stated by 2 Tim 4:14."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { to = "c. 65 CE" }
+role = "lived"
+label = { en = "Did Paul great harm", it = "Ha arrecato molti danni a Paolo" }
+confidence = "low"
+sources = ["2 Tim 4:14"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). The harm is earlier than the letter, so only the end is given; the verse states no place."
+
+[[people]]
+id = "claudia"
+name = { en = "Claudia", it = "Claudia" }
+sex = "female"
+importance = "minor"
+refs = ["2 Tim 4:21"]
+confidence = "high"
+sources = ["2 Tim 4:21"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Sends greetings from Rome", it = "Manda saluti da Roma" }
+confidence = "low"
+sources = ["2 Tim 4:21"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 4:21 has the greeting sent with Paul’s letter."
+
+[[people]]
+id = "eubulus"
+name = { en = "Eubulus", it = "Eubulo" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:21"]
+confidence = "high"
+sources = ["2 Tim 4:21"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Sends greetings from Rome", it = "Manda saluti da Roma" }
+confidence = "low"
+sources = ["2 Tim 4:21"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 4:21 has the greeting sent with Paul’s letter."
+
+[[people]]
+id = "pudens"
+name = { en = "Pudens", it = "Pudente" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:21"]
+confidence = "high"
+sources = ["2 Tim 4:21"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Sends greetings from Rome", it = "Manda saluti da Roma" }
+confidence = "low"
+sources = ["2 Tim 4:21"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 4:21 has the greeting sent with Paul’s letter."
+
+[[people]]
+id = "linus"
+name = { en = "Linus", it = "Lino" }
+sex = "male"
+importance = "minor"
+refs = ["2 Tim 4:21"]
+confidence = "high"
+sources = ["2 Tim 4:21"]
+
+[[people.periods]]
+place = "rome"
+when = "c. 65 CE"
+role = "lived"
+label = { en = "Sends greetings from Rome", it = "Manda saluti da Roma" }
+confidence = "low"
+sources = ["2 Tim 4:21"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 4:21 has the greeting sent with Paul’s letter."
+
+[[people]]
+id = "artemas"
+name = { en = "Artemas", it = "Artema" }
+sex = "male"
+importance = "minor"
+refs = ["Titus 3:12"]
+confidence = "high"
+sources = ["Titus 3:12"]
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { between = ["61 CE", "64 CE"] }
+role = "lived"
+label = { en = "Paul plans to send him to Titus", it = "Paolo pensa di mandarlo da Tito" }
+confidence = "low"
+sources = ["Titus 3:12"]
+notes = "Window: Titus was written between 61 and 64 CE (writing entry titus). The verse states no place for Artemas."
+
+[[people]]
+id = "zenas"
+name = { en = "Zenas", it = "Zena" }
+sex = "male"
+importance = "minor"
+refs = ["Titus 3:13"]
+confidence = "high"
+sources = ["Titus 3:13"]
+notes = "Titus 3:13: versed in the Law, to be supplied for his trip with Apollos (entry apollos)."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = { between = ["61 CE", "64 CE"] }
+role = "lived"
+label = { en = "To be supplied for his trip", it = "Da provvedere per il suo viaggio" }
+confidence = "low"
+sources = ["Titus 3:13"]
+notes = "Window: Titus was written between 61 and 64 CE (writing entry titus). The verse states no place."
+
+[[people]]
+id = "diotrephes"
+name = { en = "Diotrephes", it = "Diotrefe" }
+sex = "male"
+importance = "minor"
+refs = ["3 John 9"]
+confidence = "medium"
+sources = ["3 John 9-10", { cite = "it-1 “Diotrephes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001185" }]
+notes = "Insight “Diotrephes”: ambitious, disrespectful of apostolic authority, hindered those who would show hospitality to the brothers (3 John 9, 10); place and years not stated."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = "c. 98 CE"
+role = "lived"
+label = { en = "Likes to have the first place", it = "Ama primeggiare" }
+confidence = "low"
+sources = ["3 John 9", { cite = "it-1 “Diotrephes”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001185" }]
+notes = "Window: 3 John was written c. 98 CE (writing entry 3-john). Neither the verse nor the article gives a place or other date."
+
+[[people]]
+id = "demetrius-3-john"
+name = { en = "Demetrius (3 John)", it = "Demetrio (3 Giovanni)" }
+sex = "male"
+importance = "minor"
+refs = ["3 John 12"]
+confidence = "high"
+sources = ["3 John 12"]
+notes = "Well reported on by all; not said to be the Demetrius of Acts 19:24, nor a Demetrius elsewhere."
+
+[[people.periods]]
+region = "greco-roman-world"
+when = "c. 98 CE"
+role = "lived"
+label = { en = "Well spoken of by all", it = "Lodato da tutti" }
+confidence = "low"
+sources = ["3 John 12"]
+notes = "Window: 3 John was written c. 98 CE (writing entry 3-john). The verse gives no place or other date."

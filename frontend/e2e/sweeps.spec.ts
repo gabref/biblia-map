@@ -9,6 +9,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { gotoReady, isMobileProject, ROUTES, trackIssues } from './support';
 
+import { serveTimelineFixture } from './timelineFixture';
+
+test.beforeEach(async ({ page }) => serveTimelineFixture(page));
+
 /**
  * Known open violations, owned by another stream. Each entry is excluded from axe only for
  * its own selector; remove it once fixed so the sweep guards it again.

@@ -1,0 +1,654 @@
+# Batch 14 of the people program (2 Chr 20:14 to 2 Chr 29:13): research log docs/timeline/research-log/people-b14.md
+# Every person has a verse basis (verse text read on disk); periods are windows taken from entries already in the timeline (confidence low),
+# except the Levites of Hezekiah's first year (745 BCE, derived, medium). Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+
+[[people]]
+id = "azariah-son-jehoshaphat"
+name = { en = "Azariah (son of Jehoshaphat)", it = "Azaria (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4). He is the first of the two sons named Azariah in the verse; which is which is not stated, so the order of the list is the only distinction."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "azariah-another-son-jehoshaphat"
+name = { en = "Azariah (son of Jehoshaphat, second of that name)", it = "Azaria (figlio di Giosafat, secondo con questo nome)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4). He is the second of the two sons named Azariah in the verse; which is which is not stated, so the order of the list is the only distinction."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "jehiel-son-of-jehoshaphat"
+name = { en = "Jehiel (son of Jehoshaphat)", it = "Iehiel (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "zechariah-son-of-jehoshaphat"
+name = { en = "Zechariah (son of Jehoshaphat)", it = "Zaccaria (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "michael-son-of-jehoshaphat"
+name = { en = "Michael (son of Jehoshaphat)", it = "Michele (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "shephatiah-son-of-jehoshaphat"
+name = { en = "Shephatiah (son of Jehoshaphat)", it = "Sefatia (figlio di Giosafat)" }
+sex = "male"
+parents = ["jehoshaphat-king-of-judah"]
+region = "judah"
+refs = ["2 Chr 21:2"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 21:2-4"]
+notes = "Named among the sons of Jehoshaphat (2 Chr 21:2; the verse calls him king of Israel, the Judean king meant here, entry jehoshaphat-king-of-judah). Their father gave them gifts and fortified cities in Judah, but the kingdom went to the firstborn Jehoram (2 Chr 21:3), who killed all his brothers once he had taken control of the kingdom (2 Chr 21:4)."
+
+[[people.periods]]
+region = "judah"
+when = "before 906 BCE"
+role = "lived"
+label = { en = "Son of King Jehoshaphat, killed by his brother Jehoram", it = "Figlio del re Giosafat, ucciso dal fratello Ieoram" }
+confidence = "low"
+sources = ["2 Chr 21:2-4"]
+notes = "Window: open start, because no verse gives the son’s birth. The end is bounded by Jehoram’s reign, which ends 906 BCE (entry jehoram-king-of-judah, period “King of Judah for 8 years”): he killed his brothers after taking control of the kingdom (2 Chr 21:4), so the death falls inside that reign, but the verse gives no year. The likely time is early in Jehoram’s reign (913-906 BCE), since 2 Chr 21:4 puts the killing when he had taken control of the kingdom; that is a reading of the verse, not a stated year."
+
+[[people]]
+id = "azariah-son-of-jeroham"
+name = { en = "Azariah (son of Jeroham)", it = "Azaria (figlio di Ieroam)" }
+sex = "male"
+parents = ["jeroham-father-of-azariah"]
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse names his father Jeroham, not King Jehoram, and the id says the same. His father is not an entry here (see the report, genealogy)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "azariah-son-of-obed"
+name = { en = "Azariah (son of Obed)", it = "Azaria (figlio di Obed)" }
+sex = "male"
+parents = ["obed-father-of-azariah"]
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "maaseiah-son-of-adaiah"
+name = { en = "Maaseiah (son of Adaiah)", it = "Maaseia (figlio di Adaia)" }
+sex = "male"
+parents = ["adaiah-father-of-maaseiah"]
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "elishaphat"
+name = { en = "Elishaphat", it = "Elisafat" }
+sex = "male"
+parents = ["zichri-father-of-elishaphat"]
+region = "judah"
+refs = ["2 Chr 23:1"]
+importance = "minor"
+tags = ["military", "temple"]
+confidence = "high"
+sources = ["2 Chr 23:1"]
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). Called the son of Zichri in the verse."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "served"
+label = { en = "Chief of hundreds in Jehoiada’s pact", it = "Capo di centinaia nel patto di Ieoiada" }
+confidence = "low"
+sources = ["2 Chr 23:1", "2 Ki 11:4"]
+notes = "Window: the seventh year of the hidden Jehoash (2 Chr 23:1; 2 Ki 11:4). Athaliah’s rule is dated c. 905-899 BCE (entry athaliah-queen-of-judah) and Jehoash’s reign starts 898 BCE (entry jehoash-king-of-judah); the pact and the coup fall between the two. Derived from the entries, not stated by a source as a date."
+
+[[people]]
+id = "zechariah-who-taught-uzziah"
+name = { en = "Zechariah (who taught Uzziah)", it = "Zaccaria (che istruì Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:5"]
+importance = "minor"
+tags = ["advisor"]
+confidence = "high"
+sources = ["2 Chr 26:5"]
+notes = "Uzziah kept searching for God in the days of Zechariah, who taught him to fear God (2 Chr 26:5). The verse says no more about him; the data has no father or office for him, and he is not identified with any other Zechariah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "lived"
+label = { en = "Teaches King Uzziah to fear God", it = "Insegna al re Uzzia a temere Dio" }
+confidence = "low"
+sources = ["2 Chr 26:5"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "hananiah-officer-uzziah"
+name = { en = "Hananiah (prince under Uzziah)", it = "Hanania (principe sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "One of the king’s princes, under whose command the army was numbered and registered (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "One of the king’s princes commanding the army’s registration", it = "Uno dei principi del re al comando del censimento dell’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "jeiel-scribe-uzziah"
+name = { en = "Jeiel (secretary under Uzziah)", it = "Ieiel (segretario sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["scribe"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "The secretary who, with the officer Maaseiah, numbered and registered Uzziah’s army (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Secretary who registered the army", it = "Segretario che registrava l’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "maaseiah-officer-uzziah"
+name = { en = "Maaseiah (officer under Uzziah)", it = "Maaseia (ufficiale sotto Uzzia)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 26:11"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 26:11"]
+notes = "The officer who, with the secretary Jeiel, numbered and registered Uzziah’s army (2 Chr 26:11)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Officer who registered the army", it = "Ufficiale che registrava l’esercito" }
+confidence = "low"
+sources = ["2 Chr 26:11"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date."
+
+[[people]]
+id = "azariah-priest-opposed-uzziah"
+name = { en = "Azariah (priest who opposed Uzziah)", it = "Azaria (sacerdote che si oppose a Uzzia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Chr 26:17"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Chr 26:16-17"]
+notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). The verse calls him “the priest”, not chief priest, and the id says the same. He is not Uzziah’s other name Azariah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["829 BCE", "778 BCE"] }
+role = "served"
+label = { en = "Priest who confronted Uzziah in the temple", it = "Sacerdote che affrontò Uzzia nel tempio" }
+confidence = "low"
+sources = ["2 Chr 26:16-17"]
+notes = "Window: Uzziah’s reign, 829-778 BCE (entry uzziah-king-of-judah, period “King of Judah for 52 years”). The verse gives no year inside the reign, so the window is the whole reign, not a date. The scene comes after Uzziah had grown strong (2 Chr 26:15-16); no year is given, and the date of his leprosy is not stated in the verses read."
+
+[[people]]
+id = "azrikam-over-the-palace"
+name = { en = "Azrikam (in charge of the palace)", it = "Azricam (responsabile del palazzo)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["court"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "Killed by the Ephraimite warrior Zichri; he was in charge of the palace (2 Chr 28:7) in the time of Pekah’s attack on Judah (2 Chr 28:6)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "served"
+label = { en = "In charge of the palace; killed by Zichri", it = "Responsabile del palazzo; ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
+
+[[people]]
+id = "elkanah-second-to-the-king"
+name = { en = "Elkanah (second to the king)", it = "Elcana (secondo dopo il re)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["court"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "Killed by the Ephraimite warrior Zichri; he was second to the king (2 Chr 28:7). The verse does not name the king; the war is Pekah’s (2 Chr 28:6), so the window follows Pekah’s reign and Ahaz’s start."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "served"
+label = { en = "Second to the king; killed by Zichri", it = "Secondo dopo il re; ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
+
+[[people]]
+id = "maaseiah-kings-son-killed"
+name = { en = "Maaseiah (the king’s son)", it = "Maaseia (figlio del re)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "The king’s son, killed by the Ephraimite warrior Zichri (2 Chr 28:7). The verse says only “the king’s son”; the chapter is about Ahaz (2 Chr 28:1), but no parent link is written because the verse does not name the king."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "The king’s son, killed by Zichri", it = "Figlio del re, ucciso da Zicri" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
+
+[[people]]
+id = "zichri-ephraimite-warrior"
+name = { en = "Zichri (Ephraimite warrior)", it = "Zicri (guerriero efraimita)" }
+sex = "male"
+region = "samaria"
+refs = ["2 Chr 28:7"]
+importance = "minor"
+tags = ["military"]
+confidence = "high"
+sources = ["2 Chr 28:6-7"]
+notes = "An Ephraimite warrior who killed the king’s son Maaseiah, Azrikam and Elkanah (2 Chr 28:7), during the attack on Judah that 2 Chr 28:5-8 sets in Ahaz’s time. Not the Zichri of other entries."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "Ephraimite warrior who killed three men of Judah", it = "Guerriero efraimita che uccise tre uomini di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:6-7"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year."
+
+[[people]]
+id = "azariah-chief-of-ephraim"
+name = { en = "Azariah (son of Jehohanan)", it = "Azaria (figlio di Ieoanan)" }
+sex = "male"
+parents = ["jehohanan-father-of-azariah"]
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Jehohanan is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
+
+[[people]]
+id = "berechiah-son-of-meshillemoth"
+name = { en = "Berechiah (son of Meshillemoth)", it = "Berechia (figlio di Mesillemot)" }
+sex = "male"
+parents = ["meshillemoth-father-of-berechiah"]
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Meshillemoth is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
+
+[[people]]
+id = "jehizkiah"
+name = { en = "Jehizkiah (son of Shallum)", it = "Ezechia (figlio di Sallum)" }
+sex = "male"
+parents = ["shallum-father-of-jehizkiah"]
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Shallum is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
+
+[[people]]
+id = "amasa-son-of-hadlai"
+name = { en = "Amasa (son of Hadlai)", it = "Amasa (figlio di Hadlai)" }
+sex = "male"
+parents = ["hadlai"]
+region = "samaria"
+refs = ["2 Chr 28:12"]
+importance = "minor"
+tags = ["ephraim"]
+confidence = "high"
+sources = ["2 Chr 28:8-15"]
+notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Hadlai is named only as a relation (see the report, genealogy), so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "759 BCE"] }
+role = "lived"
+label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
+confidence = "low"
+sources = ["2 Chr 28:8-15"]
+notes = "Window: 2 Chr 28:6 names Pekah son of Remaliah as the attacker; Pekah’s reign ends c. 759 BCE (entry pekah, low, derived; the entry notes an open tension with other dates) and Ahaz’s begins 761 BCE (entry ahaz-king-of-judah, period “King of Judah for 16 years”), so the two overlap only in 761-759 BCE. Pekah’s derived end is the only bound that narrows the reign; 2 Chr 28:5-8 gives no year. The scene follows the capture of the 200,000 of Judah (2 Chr 28:8) in the same war."
+
+[[people]]
+id = "azariah-son-of-jehallelel"
+name = { en = "Azariah (son of Jehallelel)", it = "Azaria (figlio di Ieallelel)" }
+sex = "male"
+parents = ["jehallelel-father-of-azariah"]
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Merarites named among those who rose to work when Hezekiah called the Levites together (2 Chr 29:12). His father Jehallelel is named only as a relation, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "joel-son-azariah-kohathite"
+name = { en = "Joel (son of Azariah, Kohathite)", it = "Gioele (figlio di Azaria, cheatita)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Kohathites named among those who rose to work (2 Chr 29:12). His father Azariah is named without a further description in a verse that has two other Azariahs; no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "kish-son-of-abdi"
+name = { en = "Kish (son of Abdi)", it = "Chis (figlio di Abdi)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Merarites named among those who rose to work (2 Chr 29:12). His father Abdi is not an entry here, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "eden"
+name = { en = "Eden (son of Joah)", it = "Eden (figlio di Ioa)" }
+sex = "male"
+parents = ["joah-son-of-zimmah-hezekiah"]
+region = "judah"
+refs = ["2 Chr 29:12"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father is not an entry here, so no parent link is written."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "jeuel-son-of-elizaphan"
+name = { en = "Jeuel (of the sons of Elizaphan)", it = "Ieuel (dei figli di Elizafan)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "shimri-son-of-elizaphan"
+name = { en = "Shimri (of the sons of Elizaphan)", it = "Simri (dei figli di Elizafan)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."
+
+[[people]]
+id = "mattaniah-son-of-asaph"
+name = { en = "Mattaniah (of the sons of Asaph)", it = "Mattania (dei figli di Asaf)" }
+sex = "male"
+region = "judah"
+refs = ["2 Chr 29:13"]
+importance = "minor"
+tags = ["levite"]
+confidence = "high"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Entry hezekiah gives his reign as 745-717 BCE, counted officially from Nisan 745 BCE (it-1 “Hezekiah”, as recorded there), so the year is 745 BCE. Derived from that entry, hence medium; the verses give no day for the scene (the cleansing began on the 1st of the month, 29:17)."

@@ -1,6 +1,7 @@
 # The kings: from Saul to the fall of Jerusalem.
 # Seed entries typed from general knowledge of the chronology in JW publications; not yet
 # checked against Insight. See the header of 01-genesis-to-judges.toml.
+# Entries re-based on Insight (batch kings-01) carry their own `confidence` and `sources`.
 
 [defaults]
 confidence = "medium"
@@ -12,6 +13,20 @@ when = "1117 BCE"
 region = "canaan"
 people = ["saul", "samuel"]
 refs = ["1 Sam 10:1", "1 Sam 10:17-24"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Saul”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003847" }]
+notes = "The chronology chart dates the start of Saul’s 40-year reign to 1117 BCE; the anointing (1 Sam 10:1) is placed in the same year as an assumption, since the it-2 article on Saul gives no year, only relative times (a month later, a year or two later)."
+
+[[events]]
+id = "david-anointed-by-samuel"
+title = { en = "David anointed by Samuel", it = "Davide unto da Samuele" }
+when = { between = ["1107 BCE", "1077 BCE"] }
+place = "bethlehem"
+people = ["david", "samuel", "jesse"]
+refs = ["1 Sam 16:1-13"]
+confidence = "low"
+sources = ["1 Sam 16:4", "1 Sam 16:13", { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The it-1 article on David describes the anointing but gives no year. The window runs from his derived birth (1107 BCE) to the start of his reign at Hebron (1077 BCE); he was still a shepherd boy (1 Sam 16:11)."
 
 [[events]]
 id = "david-king-of-judah"
@@ -20,6 +35,9 @@ when = "1077 BCE"
 region = "judah"
 people = ["david"]
 refs = ["2 Sam 2:1-4"]
+confidence = "high"
+sources = ["2 Sam 2:4", "2 Sam 5:4", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }]
+notes = "The chart dates the start of his reign at Hebron to 1077 BCE; the article says he was 30 in 1077."
 
 [[events]]
 id = "jerusalem-becomes-capital"
@@ -28,6 +46,20 @@ when = "1070 BCE"
 place = "jerusalem"
 people = ["david"]
 refs = ["2 Sam 5:1-10"]
+confidence = "medium"
+sources = ["2 Sam 5:3", "2 Sam 5:7", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The chronology article puts his kingship over all Israel and the choice of Jerusalem as capital in 1070 BCE. The it-1 article on David gives no separate year for the capture of Zion (2 Sam 5:7), so the capture is placed in the same year on the strength of 2 Sam 5."
+
+[[events]]
+id = "adonijah-bid-solomon-anointed"
+title = { en = "Solomon anointed king at Gihon", it = "Salomone unto re a Ghihon" }
+when = "1037 BCE"
+place = "gihon"
+people = ["solomon", "david"]
+refs = ["1 Ki 1:5-53"]
+confidence = "medium"
+sources = ["1 Ki 1:33", "1 Ki 1:39", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "David told his servants to lead Solomon down to Gihon (1 Ki 1:33), and the it-2 article, which I opened, says David's instructions were followed there and dates the start of his reign to 1037 BCE; the anointing is placed at the start of the reign."
 
 [[events]]
 id = "temple-built"
@@ -36,6 +68,20 @@ when = "1034-1027 BCE"
 place = "jerusalem"
 people = ["solomon"]
 refs = ["1 Ki 6:1", "1 Ki 6:37-38"]
+confidence = "high"
+sources = ["1 Ki 6:1", "1 Ki 6:37", "1 Ki 6:38", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "Started in the 2nd month (Ziv) of Solomon’s 4th year, 1034 BCE; finished in the 8th month (Bul) of his 11th year, 1027 BCE: seven years and a half (1 Ki 6:37-38)."
+
+[[events]]
+id = "temple-dedication"
+title = { en = "Dedication of Solomon’s temple", it = "Inaugurazione del tempio di Salomone" }
+when = { year = "1026 BCE", label = { en = "7th month (Ethanim)", it = "7° mese (Etanim)" } }
+place = "jerusalem"
+people = ["solomon"]
+refs = ["1 Ki 8:1-66", "2 Chr 5:1-7:10"]
+confidence = "high"
+sources = ["1 Ki 8:2", { cite = "it-2 “Solomon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004178" }]
+notes = "The it-2 article places the dedication in Ethanim, the 7th month, 1026 BCE, about 11 months after the completion in Bul 1027, and rejects a later dating (his 24th year, 1014 BCE)."
 
 [[events]]
 id = "kingdom-divided"
@@ -45,6 +91,20 @@ region = ["judah", "samaria"]
 people = ["rehoboam", "jeroboam"]
 refs = ["1 Ki 12:16-20"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["1 Ki 12:20", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Rehoboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003680" }]
+notes = "997 BCE is the year the chronology article gives for the division and the accession year of Rehoboam; the article on Rehoboam gives no separate date for the split."
+
+[[events]]
+id = "jehu-anointed-and-kills-joram"
+title = { en = "Jehu anointed king of Israel; Jehoram of Israel killed", it = "Ieu unto re d’Israele; Ieoram d’Israele ucciso" }
+when = "c. 904 BCE"
+place = ["ramoth-gilead", "jezreel"]
+people = ["jehu-son-of-nimshi", "jehoram-king-of-israel"]
+refs = ["2 Ki 9:1-37"]
+confidence = "medium"
+sources = ["2 Ki 9:1-6", "2 Ki 9:15-24", { cite = "it-2 “Jehu”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002401" }]
+notes = "Jehu was anointed at Ramoth-gilead (2 Ki 9:1-6, in Gilead, east of the Jordan) by a young prophet whom Elisha sent; Jehoram of Israel, recovering from wounds, was shot dead by Jehu at Jezreel (2 Ki 9:15-24). The it-2 article dates his reign from about 904 BCE; the anointing and the killing are placed at the start of the reign, the two events a few days apart in the account. The two places are Ramoth-gilead (the anointing) and Jezreel (the killing)."
 
 [[events]]
 id = "fall-of-samaria"
@@ -53,31 +113,106 @@ when = "740 BCE"
 region = ["samaria", "assyria"]
 refs = ["2 Ki 17:5-6"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["2 Ki 17:6", "2 Ki 18:10", { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "Captured in the 6th year of Hezekiah, the 9th of Hoshea (2 Ki 18:10), after three years of siege; 740 BCE in the chronology article and in the article on Hezekiah (6th year = 740). No secular dating added: no historical source that states one was opened."
+
+[[events]]
+id = "hezekiah-reforms"
+title = { en = "Hezekiah cleanses the temple and restores worship", it = "Ezechia purifica il tempio e ripristina il culto" }
+when = { year = "745 BCE", label = { en = "1st year of Hezekiah, 1st month", it = "1° anno di Ezechia, 1° mese" } }
+place = "jerusalem"
+people = ["hezekiah"]
+refs = ["2 Ki 18:1-8", "2 Chr 29:1-31:21"]
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:17", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "2 Chr 29:3 opens the temple in his first year, first month; the it-1 article dates his reign from Nisan 745 BCE and says the temple was cleansed by 16 Nisan; 2 Chr 29:17 has the sanctification begin on the 1st of the first month and finish on the 16th. Later steps (idols, the copper serpent, priestly divisions) have no year in the article."
+
+[[events]]
+id = "hezekiah-great-passover"
+title = { en = "Hezekiah’s Passover, kept in the second month", it = "La Pasqua di Ezechia, celebrata nel secondo mese" }
+when = { year = "745 BCE", label = { en = "2nd month", it = "2° mese" } }
+place = "jerusalem"
+people = ["hezekiah"]
+refs = ["2 Chr 30:1-27"]
+confidence = "medium"
+sources = ["2 Chr 30:2", "2 Chr 30:13", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "The second month is in 2 Chr 30:2 and 30:13; 2 Chr 30:2-3 gives the reason (not enough priests had sanctified themselves, the people had not gathered), and the it-1 article, which I opened, says it was held a month later. It follows the cleansing of the temple in the first month of his first year (745 BCE by the article’s count). The year is inferred from that sequence."
 
 [[events]]
 id = "sennacherib-invades-judah"
 title = { en = "Sennacherib invades Judah", it = "Sennacherib invade Giuda" }
-when = "732 BCE"
+when = { year = "732 BCE", alternatives = [{ year = "701 BCE", chronology = "secular", confidence = "medium", sources = [{ cite = "Livius, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }, { cite = "Livius, Assyria", url = "https://www.livius.org/articles/place/assyria/" }], notes = "Secular date: Livius places the war between Sennacherib and the Egyptian-Nubian army in Palestine in 701 BCE, and gives his reign as 704-681 and the capture of Lachish with tribute from Jerusalem (the pages do not name Hezekiah or give the year of the Judah campaign in the same sentence). Why the publications hold 732: it-2 “Sennacherib” gives 732 and relates it to Hezekiah’s 14th year (2 Ki 18:13) but states no further reason for the year. It follows from the dates of the kings of Judah in it-1 “Chronology”: Hezekiah’s reign counted from 745 BCE, so his 14th year is 745 - 13 = 732 (derived), and those reigns are counted from the division of the kingdom in 997 BCE to the fall of Jerusalem in 607 BCE, 390 years, with the seventy years counted back from 537 BCE. The gap with 701 is 31 years; the article adds that Sennacherib’s death came some 20 years after the campaign, a figure that rests on Assyrian and Babylonian records whose reliability it calls open to question." }] }
 region = ["judah", "assyria"]
-people = ["hezekiah", "isaiah"]
+people = ["hezekiah", "isaiah", "sennacherib", "tirhakah"]
 refs = ["2 Ki 18:13-19:37", "Isa 36-37"]
+confidence = "high"
+sources = ["2 Ki 18:13", { cite = "it-1 “Hezekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002011" }]
+notes = "14th year of Hezekiah (2 Ki 18:13) = 732 BCE in the it-1 article."
+
+[[events]]
+id = "josiah-finds-the-law-book"
+title = { en = "Josiah repairs the temple; the Law book found", it = "Giosia ripara il tempio; trovato il libro della Legge" }
+when = { year = "642 BCE", label = { en = "18th year of Josiah", it = "18° anno di Giosia" } }
+place = "jerusalem"
+people = ["josiah"]
+refs = ["2 Ki 22:1-20", "2 Chr 34:8-33"]
+confidence = "medium"
+sources = ["2 Chr 34:8", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Derived: the repair began in his 18th year (2 Chr 34:8); the article dates the reign from 659 BCE but gives no year for the find. Counting 659 as year 1, year 18 is 659 - 17 = 642 BCE (the same counting puts Jeremiah’s call, in his 13th year, at 647 BCE as stored)."
+
+[[events]]
+id = "josiah-reforms-and-passover"
+title = { en = "Josiah’s campaign against idolatry and his Passover", it = "La campagna di Giosia contro l’idolatria e la sua Pasqua" }
+when = { from = "648 BCE", to = "642 BCE", label = { en = "12th to 18th year of Josiah", it = "dal 12° al 18° anno di Giosia" } }
+place = "jerusalem"
+people = ["josiah"]
+refs = ["2 Ki 23:1-27", "2 Chr 34:3-7", "2 Chr 35:1-19"]
+confidence = "medium"
+sources = ["2 Chr 34:3", "2 Chr 35:1", "2 Chr 35:19", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "Derived: the cleansing began in his 12th year (2 Chr 34:3), the Passover was slaughtered on the 14th day of the first month, in his 18th year (2 Chr 35:1, 19). Counting 659 as year 1: 12th = 659 - 11 = 648, 18th = 642 BCE. The article gives no BCE years for these steps; a second, more intensive campaign followed the find of the Law book."
+
+[[events]]
+id = "josiah-killed-at-megiddo"
+title = { en = "Josiah killed at Megiddo", it = "Giosia muore a Meghiddo" }
+when = "629 BCE"
+place = "megiddo"
+people = ["josiah", "necho"]
+refs = ["2 Ki 23:28-30", "2 Chr 35:20-27"]
+confidence = "medium"
+sources = ["2 Ki 23:29", { cite = "it-2 “Josiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002525" }]
+notes = "The article dates his reign 659-629 BCE and gives no separate year for his death; the death is placed at the end of the reign."
 
 [[events]]
 id = "battle-of-carchemish"
 title = { en = "Nebuchadnezzar defeats Egypt at Carchemish", it = "Nabucodonosor sconfigge l’Egitto a Carchemis" }
 when = "625 BCE"
-region = "aram"
-people = ["nebuchadnezzar"]
+place = "carchemish"
+people = ["nebuchadnezzar", "necho"]
 refs = ["Jer 46:2"]
 notes = "4th year of Jehoiakim (Jer 46:2), 1st year of Nebuchadnezzar (Jer 25:1)."
 
 [[events]]
 id = "jehoiachin-exiled"
 title = { en = "Jehoiachin and the first exiles taken to Babylon", it = "Ioiachin e i primi esiliati portati a Babilonia" }
-when = "617 BCE"
+when = { year = "617 BCE", alternatives = [{ year = "597 BCE", chronology = "secular", confidence = "medium", sources = [{ cite = "Livius, ABC 5 (Jerusalem Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/" }], notes = "Secular date: the Livius page on the Babylonian chronicle ABC 5 dates the capture of Jerusalem and the deportation of its king to Addaru (February/March) of Nebuchadnezzar’s 7th year, which it gives as 597 BCE, and notes that this differs from the 8th year of 2 Ki 24:12. Why the publications hold 617: it-1 “Chronology” dates the destruction of Jerusalem to 607 BCE because the seventy years of desolation of Jer 25:11 and 2 Chr 36:21 are counted back from the return in 537 BCE; Jehoiachin’s surrender comes ten years before the fall (Zedekiah’s 11 years, from 617 to 607), and the same article counts Nebuchadnezzar’s actual rule from the accession year 625 BCE, his 8th year being 617. The historians’ date for the fall, 587 BCE, gives 597 for the exile by the same interval; the 20-year difference between the two schemes is the whole difference here (it-1 “Jehoiachin” cites the Babylonian chronicle only for the month, Adar)." }] }
 region = ["judah", "babylonia"]
-people = ["nebuchadnezzar", "ezekiel", "daniel"]
+people = ["nebuchadnezzar", "ezekiel", "daniel", "jehoiachin"]
 refs = ["2 Ki 24:10-16"]
+confidence = "high"
+sources = ["2 Ki 24:12", { cite = "it-1 “Jehoiachin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002375" }]
+notes = "He surrendered in the 8th year of Nebuchadnezzar (2 Ki 24:12), 617 BCE in the it-1 article; he was released about 580 BCE after roughly 32 years."
+
+[[events]]
+id = "jerusalem-siege-begins"
+title = { en = "Nebuchadnezzar besieges Jerusalem", it = "Nabucodonosor assedia Gerusalemme" }
+when = { year = "609 BCE", label = { en = "9th year of Zedekiah, 10th month, 10th day", it = "9° anno di Sedechia, 10° mese, 10° giorno" } }
+place = "jerusalem"
+people = ["zedekiah", "nebuchadnezzar"]
+refs = ["2 Ki 25:1-2", "Jer 52:4"]
+confidence = "high"
+sources = ["2 Ki 25:1", { cite = "it-1 “Chronology”, text on the kings’ period", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The it-1 chronology article dates the start of the siege to 609 BCE, the 9th year of Zedekiah. The it-2 article on Zedekiah gives the day but no BCE year for the siege."
 
 [[events]]
 id = "fall-of-jerusalem"
@@ -87,6 +222,8 @@ people = ["zedekiah", "nebuchadnezzar", "jeremiah"]
 groups = ["kingdom-of-judah", "babylonian-empire"]
 refs = ["2 Ki 25:1-21", "Jer 39:1-10", "Jer 52:1-30"]
 tags = ["anchor"]
+confidence = "high"
+sources = ["2 Ki 25:8", { cite = "it-2 “Zedekiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004685" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
 
 [events.when]
 year = "607 BCE"
@@ -95,3 +232,199 @@ year = "607 BCE"
 year = "587 BCE"
 chronology = "secular"
 notes = "Most secular historians date the destruction to 587 (or 586) BCE; JW publications count the seventy years back from 537 BCE."
+
+# ---- Added in batch gaps-kingdom-01 (research log: docs/timeline/research-log/gaps-kingdom-01.md) ----
+# No Insight article opened gives a year for these events, so each carries a window bounded by the
+# reigns the verses name (confidence low), or a year counted from a reign (medium), with the arithmetic.
+
+[[events]]
+id = "ark-brought-to-jerusalem"
+title = { en = "The Ark brought to Jerusalem", it = "L’Arca portata a Gerusalemme" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "jerusalem"
+people = ["david", "michal"]
+refs = ["2 Sam 6:1-23", "1 Chr 13:1-14", "1 Chr 15:1-16:43"]
+confidence = "low"
+sources = ["2 Sam 6:1-17"]
+notes = "Window derived: 2 Sam 6 follows David’s capture of Jerusalem and his house-building (2 Sam 5), dated 1070 BCE in the entry jerusalem-becomes-capital; the end is the end of David’s reign (1037 BCE). No source opened dates it."
+
+[[events]]
+id = "nathan-rebukes-david-solomon-born"
+title = { en = "Nathan rebukes David; Solomon born", it = "Natan rimprovera Davide; nasce Salomone" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "jerusalem"
+people = ["nathan", "david", "bath-sheba", "uriah-husband-of-bath-sheba", "solomon"]
+refs = ["2 Sam 12:1-25"]
+confidence = "low"
+sources = ["2 Sam 11:1-5", "2 Sam 12:24-25"]
+notes = "Window: David’s reign at Jerusalem (1070-1037 BCE). Solomon’s birth follows the death of the first child (2 Sam 12:15-24); no source opened gives Solomon’s age at accession, so the birth is not placed more closely."
+
+[[events]]
+id = "absalom-returns"
+title = { en = "Absalom returns to Jerusalem", it = "Absalom ritorna a Gerusalemme" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "jerusalem"
+people = ["absalom", "david", "joab-son-of-zeruiah"]
+refs = ["2 Sam 14:1-33"]
+confidence = "low"
+sources = ["2 Sam 14:21-24", "2 Sam 14:33"]
+notes = "Window: David’s reign at Jerusalem. Insight (it-1 “Absalom”) gives no year for the revolt or what led to it."
+
+[[events]]
+id = "absalom-conspiracy"
+title = { en = "Absalom’s conspiracy; David flees", it = "La cospirazione di Absalom; Davide fugge" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "hebron"
+people = ["absalom", "david", "ahithophel", "hushai"]
+refs = ["2 Sam 15:1-16:14"]
+confidence = "low"
+sources = ["2 Sam 15:7-10", "2 Sam 15:13-14"]
+notes = "Window: David’s reign at Jerusalem. 2 Sam 15:7 gives “four years” (some manuscripts “forty”), but not counted from a dated event, so no year is derived. Absalom is proclaimed at Hebron (2 Sam 15:10); David leaves Jerusalem."
+
+[[events]]
+id = "absalom-in-jerusalem-ahithophel"
+title = { en = "Absalom in Jerusalem; Ahithophel’s counsel", it = "Absalom a Gerusalemme; il consiglio di Ahitofel" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "jerusalem"
+people = ["absalom", "david", "ahithophel", "hushai"]
+refs = ["2 Sam 16:15-17:29"]
+confidence = "low"
+sources = ["2 Sam 16:15", "2 Sam 17:23"]
+notes = "Window: David’s reign at Jerusalem. Ahithophel is linked (entry ahithophel)."
+
+[[events]]
+id = "absalom-killed-in-forest-of-ephraim"
+title = { en = "Absalom killed in the forest of Ephraim", it = "Absalom ucciso nella foresta di Efraim" }
+when = { between = ["1070 BCE", "1037 BCE"] }
+place = "forest-of-ephraim"
+people = ["absalom", "david", "joab-son-of-zeruiah"]
+refs = ["2 Sam 18:1-33"]
+confidence = "low"
+sources = ["2 Sam 18:6-15", { cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }]
+notes = "Window: David’s reign at Jerusalem; Insight gives no year. The battle is east of the Jordan, in the region of Mahanaim (2 Sam 17:24, 18:6); the event is placed at the forest of Ephraim (entry forest-of-ephraim)."
+
+[[events]]
+id = "solomon-wisdom-at-gibeon"
+title = { en = "Solomon asks for wisdom at Gibeon", it = "Salomone chiede saggezza a Gabaon" }
+when = { between = ["1037 BCE", "1027 BCE"] }
+place = "gibeon"
+people = ["solomon"]
+refs = ["1 Ki 3:1-28", "2 Chr 1:1-13"]
+confidence = "low"
+sources = ["1 Ki 3:2-5", "1 Ki 3:7"]
+notes = "Window derived: 1 Ki 3:2 says the house for Jehovah’s name was not yet built and 3:7 calls Solomon a young boy, so the dream falls in his early reign, between his accession (1037 BCE) and the temple’s completion (1027 BCE, event temple-built). 1 Ki 3:4 has him go to Gibeon to sacrifice."
+
+[[events]]
+id = "ahab-becomes-king"
+title = { en = "Ahab becomes king of Israel", it = "Acab diventa re d’Israele" }
+when = "c. 940 BCE"
+place = "samaria-city"
+people = ["ahab", "jezebel-wife-of-ahab"]
+groups = ["kingdom-of-israel"]
+refs = ["1 Ki 16:28-34"]
+confidence = "medium"
+sources = ["1 Ki 16:29", { cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }]
+notes = "The date is the start of Ahab’s reign as already stored on the entry ahab (c. 940 BCE); the it-1 article on Ahab was opened for the 940-920 reign. His marriage to Jezebel (1 Ki 16:31) is told with his accession, not dated separately."
+
+[[events]]
+id = "elijah-drought-and-widow-of-zarephath"
+title = { en = "Elijah announces a drought; the widow of Zarephath", it = "Elia annuncia la siccità; la vedova di Sarepta" }
+when = { between = ["940 BCE", "922 BCE"] }
+place = "zarephath"
+people = ["elijah", "ahab"]
+refs = ["1 Ki 17:1-24"]
+confidence = "low"
+sources = ["1 Ki 17:1", "Jas 5:17"]
+notes = "Window: from the start of Ahab’s reign (stored c. 940 BCE) to about 922 BCE, when the Naboth incident that came about three years before Ahab’s death (it-1 “Elijah”; see event naboths-vineyard) had not yet happened; Elisha’s call (1 Ki 19:19) precedes it. The drought lasted three and a half years (Jas 5:17), ended at Carmel (event elijah-at-mount-carmel). The widow lived at Zarephath, in the territory of Sidon (1 Ki 17:9); the event is placed at Zarephath (entry zarephath)."
+
+[[events]]
+id = "elijah-at-mount-carmel"
+title = { en = "Elijah at Mount Carmel", it = "Elia sul monte Carmelo" }
+when = { between = ["940 BCE", "922 BCE"] }
+place = "mount-carmel"
+people = ["elijah", "ahab", "jezebel-wife-of-ahab", "obadiah-steward-of-ahab"]
+refs = ["1 Ki 18:1-46"]
+confidence = "low"
+sources = ["1 Ki 18:19-40"]
+notes = "Window: from the start of Ahab’s reign to about 922 BCE, before the Naboth incident (see event elijah-drought-and-widow-of-zarephath). It comes at the end of the drought announced in 1 Ki 17:1."
+
+[[events]]
+id = "elijah-at-horeb"
+title = { en = "Elijah flees to Horeb", it = "Elia fugge all’Horeb" }
+when = { between = ["940 BCE", "922 BCE"] }
+region = "sinai"
+people = ["elijah", "elisha", "hazael"]
+refs = ["1 Ki 19:1-21"]
+confidence = "low"
+sources = ["1 Ki 19:1-3", "1 Ki 19:8", "1 Ki 19:15-16"]
+notes = "Window: from the start of Ahab’s reign to about 922 BCE (Elisha is called on the way back, 1 Ki 19:19, and is with Elijah at the Naboth incident); it follows Jezebel’s threat after Carmel. Horeb has no place entry here; Sinai is the region used for it."
+
+[[events]]
+id = "naboths-vineyard"
+title = { en = "Naboth’s vineyard", it = "La vigna di Nabot" }
+when = { between = ["923 BCE", "922 BCE"] }
+place = "jezreel"
+people = ["naboth", "ahab", "jezebel-wife-of-ahab", "elijah"]
+refs = ["1 Ki 21:1-29"]
+confidence = "low"
+sources = ["1 Ki 21:1", "1 Ki 21:13", "1 Ki 21:17-19", "1 Ki 22:1", { cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }]
+notes = "Window derived: Insight (it-1 “Elijah”) says Ahab died in battle about three years after this incident, and the three years of peace in 1 Ki 22:1 agree. Ahab’s death is stored as c. 920, alternative c. 919 (event ahab-killed-at-ramoth-gilead), so 920 - 3 = 923 and 919 - 3 = 922; “about three years” makes both ends approximate. The verses place it in Jezreel after the war with Syria of chapter 20."
+
+[[events]]
+id = "ahab-killed-at-ramoth-gilead"
+title = { en = "Ahab killed at Ramoth-gilead", it = "Acab muore a Ramot-Galaad" }
+when = { year = "c. 920 BCE", alternatives = [{ year = "c. 919 BCE", sources = ["1 Ki 16:29", { cite = "it-1 “Ahaziah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000145" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }], notes = "By count: it-1 “Ahab” gives 22 years from about 940 BCE (1 Ki 16:29), which reaches 919 BCE counting the accession year as the first (918 otherwise), and it-1 “Ahaziah” dates Ahaziah of Israel’s reign from about 919; the chart counts his years from c. 919. This is the same figure as the stored end of the reign on the entry ahab." }] }
+place = "ramoth-gilead"
+people = ["ahab", "jehoshaphat-king-of-judah", "ben-hadad-contemporary-of-ahab"]
+groups = ["kingdom-of-israel", "kingdom-of-judah", "kingdom-of-aram-damascus"]
+refs = ["1 Ki 22:1-40", "2 Chr 18:1-34"]
+confidence = "medium"
+sources = ["1 Ki 22:34-37", { cite = "it-1 “Ahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000138" }, { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, { cite = "it-1 “Chronology”, chart pp. 464-466", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "The verses make this battle the end of Ahab’s life (1 Ki 22:34-37). The year is the end of his reign as the publications write it: it-1 “Ben-hadad” gives his reign as c. 940-920 BCE, and the chart in it-1 “Chronology” shows Ahaziah of Israel becoming king c. 920 while his father was still living, with his years counted from c. 919. it-1 “Ahab” itself states only the start (about 940 BCE) and no year for his death. The 22 years of 1 Ki 16:29 counted from 940 give 919 (918 if the accession year is not counted), not 920, so that count supports the alternative c. 919, not the preferred c. 920; both are kept. The verses name Ramoth-gilead as the place (1 Ki 22:3-4)."
+
+[[events]]
+id = "elijah-taken-up"
+title = { en = "Elijah taken up in a windstorm", it = "Elia portato in alto da un turbine" }
+when = { between = ["917 BCE", "912 BCE"] }
+region = "canaan"
+people = ["elijah", "elisha"]
+refs = ["2 Ki 2:1-18"]
+confidence = "low"
+sources = ["2 Ki 1:17", "2 Ki 2:1", "2 Ki 3:11", { cite = "it-1 “Elisha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001316" }]
+notes = "Window derived: it-1 “Elisha” says his work as Elijah’s successor begins about 917 BCE or shortly after, at the time of the ascension in the windstorm (2 Ki 2:1-12), so 917 is the start. Elisha is already the prophet in Jehoram’s war with Moab (2 Ki 3:11), which Jehoshaphat of Judah joined (2 Ki 3:7); Jehoshaphat’s reign is stored as ending 912 BCE, so the ascension comes before 912 at the latest."
+
+[[events]]
+id = "moab-war-under-jehoram"
+title = { en = "War against Moab under Jehoram", it = "Guerra contro Moab sotto Ieoram" }
+when = { between = ["917 BCE", "912 BCE"] }
+region = "transjordan"
+people = ["mesha-king-of-moab", "jehoram-king-of-israel", "jehoshaphat-king-of-judah", "elisha"]
+groups = ["kingdom-of-moab", "kingdom-of-edom", "kingdom-of-israel", "kingdom-of-judah"]
+refs = ["2 Ki 3:1-27"]
+confidence = "low"
+sources = ["2 Ki 3:1", "2 Ki 3:4-5", "2 Ki 3:7-12", { cite = "it-2 “Mesha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003006" }, { cite = "it-1 “Elisha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001316" }]
+notes = "Window derived from the reigns, not from a stated date: it starts with the accession of Jehoram of Israel (c. 917 BCE, 2 Ki 3:1) and ends with the reign of Jehoshaphat of Judah, who takes part (2 Ki 3:7-12) and is stored as ending 912 BCE. The articles on Mesha and Elisha give no year for the campaign (it-1 “Elisha” dates the start of Elisha’s work as successor to about 917 BCE or shortly after)."
+
+[[events]]
+id = "naaman-healed"
+title = { en = "Naaman healed of leprosy", it = "Naaman guarito dalla lebbra" }
+when = { between = ["917 BCE", "905 BCE"] }
+region = ["samaria", "aram"]
+people = ["naaman-syrian-army-chief", "elisha", "jehoram-king-of-israel", "ben-hadad-contemporary-of-ahab"]
+groups = ["kingdom-of-aram-damascus"]
+refs = ["2 Ki 5:1-27", "Luke 4:27"]
+confidence = "low"
+sources = ["2 Ki 5:5-8", { cite = "it-2 “Naaman”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003149" }]
+notes = "Window: the reign of Jehoram of Israel, the king Insight names for the story (c. 917-c. 905 BCE). The page places Naaman only in the 10th century and gives no year."
+
+[[events]]
+id = "siege-of-samaria-by-ben-hadad"
+title = { en = "Syrian siege of Samaria lifted", it = "Tolto l’assedio siriano di Samaria" }
+when = { between = ["917 BCE", "905 BCE"] }
+place = "samaria-city"
+people = ["ben-hadad-contemporary-of-ahab", "elisha", "jehoram-king-of-israel"]
+groups = ["kingdom-of-aram-damascus", "kingdom-of-israel"]
+refs = ["2 Ki 6:24-7:20"]
+confidence = "low"
+sources = ["2 Ki 6:24", "2 Ki 7:6-7", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }]
+notes = "Window: the reign of Jehoram of Israel. Insight places the siege under Ben-hadad II, who was killed by Hazael, who began to rule within Jehoram’s reign (c. 917-c. 905 BCE)."

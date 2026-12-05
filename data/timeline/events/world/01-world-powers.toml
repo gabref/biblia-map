@@ -18,3 +18,226 @@ groups = ["medo-persian-empire"]
 refs = ["Dan 8:5-7", "Dan 8:20-21"]
 importance = "major"
 notes = "To verify against Insight “Alexander”; would close medo-persian-empire and open a Greek empire group."
+
+# ---------------------------------------------------------------------------------------------------------
+# Added by research batch world-01 (see docs/timeline/research-log/world-01.md). Each entry sets its own
+# confidence and sources. Entries marked chronology = "secular" are not dated by JW publications.
+
+[[events]]
+id = "shishak-invades-judah"
+title = { en = "Shishak of Egypt invades Judah", it = "Sisac, re d’Egitto, invade Giuda" }
+when = "993 BCE"
+place = "jerusalem"
+people = ["shishak", "rehoboam"]
+groups = ["kingdom-of-judah", "kingdom-of-egypt"]
+refs = ["1 Ki 14:25-26", "2 Chr 12:2-9"]
+confidence = "high"
+sources = ["2 Chr 12:2", { cite = "it-2 “Shishak”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004069" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "5th year of Rehoboam (2 Chr 12:2), 993 BCE in it-2 “Shishak” and in it-1 “Chronology”, which dates the attack by the Bible's own count and not by an Egyptian king list. Why the dates differ: it-1 “Chronology” (section Egyptian Chronology) holds to the Bible-based dates and says the gap with the historians' dates narrows to about 20 years by Necho's time; on the Egyptian sources it says that Manetho's work survives only through later writers, so it is hard to know what is authentic; that perhaps several kings ruled at the same time, which could explain his long totals; that no known Egyptian record mentions the Exodus; and that a ruler's record could be erased, as Thutmose III had Hatshepsut's name chiseled out of the reliefs. Insight also says archaeology backs the invasion (a stele fragment at Megiddo, a list of cities at Karnak). Livius dates Sheshonq I's reign 945-924 BCE, about 50 years later, and gives no date for the campaign, so no alternative date is written; see the note on the person shishak."
+
+[[events]]
+id = "tiglath-pileser-becomes-king"
+title = { en = "Tiglath-pileser III becomes king of Assyria", it = "Tiglat-Pileser III diventa re d’Assiria" }
+when = { year = "744 BCE", chronology = "secular" }
+region = "assyria"
+people = ["tiglath-pileser"]
+groups = ["assyrian-empire"]
+refs = ["2 Ki 15:19"]
+confidence = "medium"
+sources = [{ cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }, { cite = "it-2 “Tiglath-pileser (III)”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004402" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Why the dates differ: the publications give no reign years for the Assyrian kings. it-1 “Chronology” (section Assyrian Chronology) says the dates historians use come from the eponym (limmu) lists, bare lists of officials turned into years by counting one name per year and anchoring the count to the solar eclipse of 763 BCE; it notes that the lists give no dates of their own, quotes Assyriologists who call the royal annals far from reliable, observes that historians usually blame a conflict on the annals rather than on the eponym lists, and presents only the more definite synchronisms between Assyria and Israel and Judah. Livius lists him as r. 744-727; the accession year is the start of that reign (one source). Insight: his reign marked a new height of Assyrian power and mass deportations; it does not give the year. The JW dates of the kings he dealt with (Menahem c. 790-781, Pekah) are older than this secular date."
+
+[[events]]
+id = "sennacherib-killed"
+title = { en = "Sennacherib is killed by his sons; Esar-haddon becomes king", it = "Sennacherib è ucciso dai suoi figli; Esar-Addon diventa re" }
+when = { year = "681 BCE", chronology = "secular" }
+region = "assyria"
+people = ["sennacherib", "esar-haddon"]
+groups = ["assyrian-empire"]
+refs = ["2 Ki 19:36-37", "Isa 37:37-38"]
+confidence = "medium"
+sources = ["2 Ki 19:37", { cite = "it-1 “Esar-haddon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001416" }, { cite = "Livius, Assyria (list of kings)", url = "https://www.livius.org/articles/place/assyria/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Why the dates differ: the publications give no reign years for the Assyrian kings. it-1 “Chronology” (section Assyrian Chronology) says the dates historians use come from the eponym (limmu) lists, bare lists of officials turned into years by counting one name per year and anchoring the count to the solar eclipse of 763 BCE; it notes that the lists give no dates of their own, quotes Assyriologists who call the royal annals far from reliable, observes that historians usually blame a conflict on the annals rather than on the eponym lists, and presents only the more definite synchronisms between Assyria and Israel and Judah. The killing is in 2 Ki 19:37 and in an inscription of Esar-haddon (it-1). The year is the end of Sennacherib's reign in Livius (r. 704-681), a derivation: the page does not date the murder itself. Insight says his death came some 20 years after the campaign of 732 BCE (JW), i.e. about 712 BCE in its chronology: a gap of about 30 years to the secular date."
+
+[[events]]
+id = "esar-haddon-conquers-egypt"
+title = { en = "Esar-haddon takes Memphis and conquers Egypt", it = "Esar-Addon conquista Menfi e l’Egitto" }
+when = { year = "671 BCE", chronology = "secular" }
+place = "memphis"
+people = ["esar-haddon", "tirhakah"]
+groups = ["assyrian-empire", "kingdom-of-egypt"]
+confidence = "medium"
+sources = [{ cite = "Livius, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }, { cite = "it-1 “Esar-haddon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001416" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Why the dates differ: the publications give no reign years for the Assyrian kings. it-1 “Chronology” (section Assyrian Chronology) says the dates historians use come from the eponym (limmu) lists, bare lists of officials turned into years by counting one name per year and anchoring the count to the solar eclipse of 763 BCE; it notes that the lists give no dates of their own, quotes Assyriologists who call the royal annals far from reliable, observes that historians usually blame a conflict on the annals rather than on the eponym lists, and presents only the more definite synchronisms between Assyria and Israel and Judah. For the Egyptian side see the same article: it-1 “Chronology” (section Egyptian Chronology) holds to the Bible-based dates and says the gap with the historians' dates narrows to about 20 years by Necho's time; on the Egyptian sources it says that Manetho's work survives only through later writers, so it is hard to know what is authentic; that perhaps several kings ruled at the same time, which could explain his long totals; that no known Egyptian record mentions the Exodus; and that a ruler's record could be erased, as Thutmose III had Hatshepsut's name chiseled out of the reliefs. Livius: Esarhaddon's forces captured Memphis on 11 July 671; Taharqo had left the city. Insight describes the conquest (Memphis taken, Egyptian army under Tirhakah beaten) without a year. Medium because the date comes from a single page and is outside the JW chronology."
+
+[[events]]
+id = "ashurbanipal-sacks-thebes"
+title = { en = "Ashurbanipal sacks Thebes (No-amon)", it = "Assurbanipal saccheggia Tebe (No-Amon)" }
+when = { between = ["667 BCE", "666 BCE"], chronology = "secular", confidence = "medium" }
+place = "thebes"
+people = ["asenappar"]
+groups = ["assyrian-empire", "kingdom-of-egypt"]
+refs = ["Nah 3:8-10"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Asenappar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000404" }, { cite = "Livius, 25th Dynasty (Nubians)", url = "https://www.livius.org/articles/dynasty/25-dynasty-nubians/" }, { cite = "Livius, Aššurbanipal", url = "https://www.livius.org/articles/person/assurbanipal/" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Why the dates differ: the publications give no reign years for the Assyrian kings. it-1 “Chronology” (section Assyrian Chronology) says the dates historians use come from the eponym (limmu) lists, bare lists of officials turned into years by counting one name per year and anchoring the count to the solar eclipse of 763 BCE; it notes that the lists give no dates of their own, quotes Assyriologists who call the royal annals far from reliable, observes that historians usually blame a conflict on the annals rather than on the eponym lists, and presents only the more definite synchronisms between Assyria and Israel and Judah. Insight (it-1 “Asenappar”) says Ashurbanipal conquered and ravaged Thebes and compares Nah 3:8-10; the page gives no year. Livius, 25th Dynasty page: his fourth campaign, in 667/666, took Memphis and sacked Thebes; the page gives no year for the sack itself, only that campaign range, which is the window drawn. Livius, Aššurbanipal page: 667-664 he reconquers Egypt up to Thebes, and its entry for 664 (death of Taharqo, attack of Tanwetamani) says Psammetichus sacks Thebes; that page does not date a sack by Ashurbanipal to 664, so 664 is no longer the end of the window (an earlier version used it: an inference). Italian title: Assurbanipal is the spelling of the Italian wol articles."
+
+[[events]]
+id = "fall-of-nineveh"
+title = { en = "Nineveh falls to Babylon and the Medes", it = "Ninive cade per mano di Babilonia e dei medi" }
+when = { year = "632 BCE", alternatives = [{ year = "612 BCE", chronology = "secular", sources = [{ cite = "Livius, ABC 3 (Fall of Nineveh Chronicle)", url = "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-3-fall-of-nineveh-chronicle/" }, { cite = "Livius, Nabopolassar", url = "https://www.livius.org/articles/person/nabopolassar" }], notes = "Livius: the Medes and Babylonians besieged the city from May 612, it fell in July (the chronicle's wording for the fall is damaged); the siege lasted three months. Why the publications hold 632: it-1 “Assyria” names the Babylonian Chronicle that records the fall in Nabopolassar's 14th year and gives 632 for that year without arguing it. The argument is in it-2 “Nineveh”: it says the year is effaced on the tablet but follows from the context, and it ties the 14th year to the Bible by way of Carchemish (Nabopolassar's 21st year, which it equates with Jehoiakim's 4th year, 625 BCE, Jer 46:2), putting the fall about seven years earlier. The 625 itself rests on it-1 “Chronology”: the seventy years of Jer 25:11 and 2 Chr 36:21 are counted back from 537 to Jerusalem's fall in 607, and the article advises against insisting that the traditional figures for the Neo-Babylonian reigns be treated as definite: Berossus survives only in fragments quoted by later writers, so his data cannot be taken as conclusive, and Ptolemy wrote over 600 years after the period and drew on sources from the Seleucid period (his figures agree with Berossus's)." }] }
+place = "nineveh"
+groups = ["assyrian-empire", "babylonian-empire"]
+refs = ["Nah 3:7", "Zeph 2:13"]
+confidence = "high"
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }, "Nah 3:7", "Zeph 2:13", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Nineveh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003261" }]
+notes = "it-1 “Assyria”: the city fell to the combined forces of Nabopolassar of Babylon and Cyaxares the Mede in the 14th year of Nabopolassar, which it gives as 632 BCE without arguing the year (Nineveh place entry says about 632). it-2 “Nineveh” gives the reasoning: Nabopolassar's 21st year (Carchemish) is Jehoiakim's 4th year, 625, and the fall came about seven years before. Secular date 612 BCE. The 20-year difference is the one found throughout the Neo-Babylonian dating (Nebuchadnezzar's reign: 624-582 in JW, 605-562 secular)."
+
+[[events]]
+id = "nabopolassar-becomes-king"
+title = { en = "Nabopolassar becomes king of Babylon", it = "Nabopolassar diventa re di Babilonia" }
+when = { year = "c. 645 BCE", confidence = "low", alternatives = [{ year = "626 BCE", chronology = "secular", confidence = "high", sources = [{ cite = "Livius, Nabopolassar", url = "https://www.livius.org/articles/person/nabopolassar" }], notes = "Livius: recognized as king on 23 November 626; also in the Fall of Nineveh Chronicle page. Why the publications hold a different date: no reasoning found in it-1 “Assyria” or it-1 “Chronology” for Nabopolassar's accession, and no JW page opened here dates it; the JW value below is only a derivation from the 632 of the fall of Nineveh. The general reason is the one given for that event: it-1 “Chronology” advises against insisting that the traditional Neo-Babylonian figures be treated as definite." }] }
+place = "babylon"
+groups = ["babylonian-empire"]
+confidence = "low"
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Derived: the JW value c. 645 BCE is this project's derivation, not a date that any publication states. it-1 “Assyria” puts the fall of Nineveh in Nabopolassar's 14th year = 632 BCE, which gives his first year about 645 (632 + 13); the same result comes from shifting the secular 626 by the 20-year gap between the two dates of the fall (632 against 612). Whether the Insight counts an accession year is not shown, hence circa and low. The owner may prefer to leave the JW value out until a JW page dating his accession is found; the secular date (626) is stated by Livius."
+
+[[events]]
+id = "merodach-baladan-envoys-to-hezekiah"
+title = { en = "Merodach-baladan of Babylon sends envoys to Hezekiah", it = "Merodac-Baladan di Babilonia manda messaggeri a Ezechia" }
+when = "c. 732 BCE"
+place = "jerusalem"
+people = ["berodach-baladan", "hezekiah", "isaiah"]
+refs = ["2 Ki 20:12-19", "Isa 39:1-8"]
+confidence = "medium"
+sources = ["Isa 39:1", { cite = "it-2 “Merodach-baladan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003002" }]
+notes = "it-2 “Merodach-baladan”: the embassy came in the 14th year of Hezekiah (732 BCE) or shortly after. Circa because the article leaves the year open."
+
+[[events]]
+id = "persians-conquer-egypt"
+title = { en = "Cambyses II conquers Egypt for Persia", it = "Cambise II conquista l’Egitto per la Persia" }
+when = "525 BCE"
+region = "egypt"
+people = ["cambyses-ii"]
+groups = ["medo-persian-empire", "kingdom-of-egypt"]
+confidence = "high"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "it-1 “Ahasuerus” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000142" }]
+notes = "it-1 “Egypt”: by 525 BCE the land was subjugated by Cambyses II, son of Cyrus; Egypt then was under Persian rule until Alexander. The Livius page I opened for Cambyses has no conquest date; a Livius search summary gave 525 too but that page was not opened."
+
+[[events]]
+id = "darius-i-becomes-king"
+title = { en = "Darius I becomes king of Persia", it = "Dario I diventa re di Persia" }
+when = "522 BCE"
+region = "persia"
+people = ["darius-king-of-persia"]
+groups = ["medo-persian-empire"]
+refs = ["Ezra 4:24"]
+confidence = "high"
+sources = [{ cite = "it-1 “Darius” (No. 2): Cambyses' death in 522, Darius takes the throne after the short rule that followed", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001124" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, { cite = "Livius, Achaemenid kings: Darius' row starts 29 September 522", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }]
+notes = "it-1 “Darius” ties 522 to the end of Cambyses (his death) and does not itself state Darius' accession year; the Livius list states Darius' start as 29 September 522 (the table is unlabelled and does not call it an accession). After Cambyses' end and the seven-month rule that followed, both in 522 BCE (it-2 “Persia”); Livius: Darius king from 29 September 522. The ban on the temple work ended in his second year, 520 BCE (it-1 “Darius”; Ezra 4:24)."
+
+[[events]]
+id = "xerxes-invades-greece"
+title = { en = "Xerxes I invades Greece", it = "Serse I invade la Grecia" }
+when = "480 BCE"
+region = ["persia", "greece"]
+people = ["ahasuerus-king-of-persia"]
+groups = ["medo-persian-empire"]
+refs = ["Dan 11:2"]
+confidence = "high"
+sources = [{ cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }, "Dan 11:2"]
+notes = "it-2 “Persia”: to retaliate for the Persian defeat at Marathon Xerxes launched massive forces against the Greek mainland in 480 BCE, fitting the 'fourth king' of Dan 11:2. Serse in the Italian title is the spelling of the Italian wol pages on Esther and Assuero."
+
+[[events]]
+id = "artaxerxes-i-becomes-king"
+title = { en = "Artaxerxes I becomes king of Persia", it = "Artaserse I diventa re di Persia" }
+when = { year = "475 BCE", alternatives = [{ year = "465 BCE", chronology = "secular", sources = [{ cite = "Livius, Achaemenid kings", url = "https://www.livius.org/articles/dynasty/achaemenids/achaemenid-kings" }], notes = "Livius: between 4 and 8 August 465. it-1 “Artaxerxes” says most reference works give 465. Why the publications hold 475: it-2 “Persia, Persians” gives Greek evidence (Thucydides: Themistocles wrote to Artaxerxes, who had lately come to the throne; Diodorus puts Themistocles' death in 471/470, so he arrived about 473), Persian evidence (the Persepolis reliefs and inscriptions that show Xerxes as coregent, so his 21 years end in 475) and Babylonian evidence (a tablet of the 51st year of Artaxerxes that is also the accession year of Darius II, whose first year, 423, is agreed; so year 51 is 424 and year 1 is 474; and tablets of Xerxes' accession year dated before the seventh month, while Darius was alive)." }] }
+region = "persia"
+people = ["artaxerxes-king-persia-sent", "ahasuerus-king-of-persia"]
+groups = ["medo-persian-empire"]
+refs = ["Ezra 7:1", "Neh 2:1"]
+confidence = "high"
+sources = [{ cite = "it-1 “Artaxerxes” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000389" }, { cite = "it-2 “Persia, Persians”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003447" }]
+notes = "JW chronology: accession 475 BCE (so his 20th year, Neh 2:1, is 455 BCE, the start of the 70 weeks of Dan 9:24-25 per the Insight article). Secular: 465. The Persia article argues from Thucydides, the Alexandrian Chronicle, the coregency of Xerxes and a Babylonian tablet dating Artaxerxes' 51st year to 424."
+
+[[events]]
+id = "alexander-becomes-king"
+title = { en = "Alexander becomes king of Macedonia", it = "Alessandro diventa re di Macedonia" }
+when = { year = "336 BCE", chronology = "secular" }
+region = "greece"
+people = ["alexander-the-great"]
+groups = ["greek-empire"]
+refs = ["Dan 8:5", "Dan 11:3"]
+confidence = "high"
+sources = [{ cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }, { cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }]
+notes = "Livius: succeeded Philip after Philip's murder in 336 BCE. Insight does not give the year (it says he set out to conquer two years after ascending the throne), so there is no JW date for this event and nothing to explain; it-2 “Persia, Persians” agrees that Philip was murdered in 336 and succeeded by Alexander."
+
+[[events]]
+id = "alexander-destroys-tyre"
+title = { en = "Alexander takes and destroys island Tyre", it = "Alessandro prende e distrugge Tiro insulare" }
+when = { year = "332 BCE", label = { en = "July", it = "luglio" } }
+place = "tyre"
+people = ["alexander-the-great"]
+groups = ["greek-empire"]
+refs = ["Eze 26:4", "Eze 26:12"]
+confidence = "high"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }]
+notes = "Insight: Alexander built a causeway of the rubble of the mainland city and destroyed island Tyre in July 332 BCE, in fulfilment of Eze 26:4, 12 as the article reads it. Livius says only that he took Tyre after Issus, with no date."
+
+[[events]]
+id = "alexander-takes-egypt"
+title = { en = "Alexander takes Egypt from Persia", it = "Alessandro toglie l’Egitto alla Persia" }
+when = { year = "332 BCE", alternatives = [{ year = "331 BCE", chronology = "secular", sources = [{ cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }], notes = "Livius places Alexander in Egypt in early 331 BCE. No reasoning found in it-1 “Egypt, Egyptian” for 332, which states the year without argument, nor in it-1 “Alexander” (No. 1), which gives no year for the entry into Egypt; so the page does not say why the publications hold 332." }] }
+region = "egypt"
+people = ["alexander-the-great"]
+groups = ["greek-empire", "kingdom-of-egypt"]
+confidence = "high"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }, { cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }]
+notes = "it-1 “Egypt”: Persian rule lasted until the conquest by Alexander in 332 BCE, ending native pharaohs. Insight “Alexander”: he was greeted as a deliverer and founded Alexandria (the founding year is not given)."
+
+[[events]]
+id = "death-of-alexander"
+title = { en = "Alexander dies at the height of his power", it = "Alessandro muore al culmine del suo potere" }
+when = "323 BCE"
+region = []
+people = ["alexander-the-great"]
+groups = ["greek-empire"]
+refs = ["Dan 8:8", "Dan 11:4"]
+confidence = "high"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
+notes = "Insight: died in 323 BCE aged 32, 'as soon as the great horn became mighty' (Dan 8:8). Livius: 11 June 323. The place of death is not stated in the text read, so none is given."
+
+[[events]]
+id = "alexanders-empire-divided"
+title = { en = "Alexander's empire is divided among four generals", it = "L’impero di Alessandro è diviso fra quattro generali" }
+when = "323-301 BCE"
+region = ["greece", "egypt", "mesopotamia", "asia-minor"]
+people = ["alexander-the-great"]
+groups = ["greek-empire"]
+refs = ["Dan 8:8", "Dan 8:22", "Dan 11:4"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, The battle of Ipsus", url = "https://www.livius.org/articles/battle/ipsus/" }]
+notes = "Insight: by 301 BCE four generals had taken separate sections: Seleucus Mesopotamia and Syria, Cassander Macedonia and Greece, Ptolemy Egypt and Palestine, Lysimachus Thrace and Asia Minor. Livius: the battle of Ipsus (301 BCE) was won by Lysimachus, Cassander and Seleucus over Antigonus; afterwards Ptolemaic Egypt, the Seleucid Empire and Macedonia stand as kingdoms. The span runs from his death (323) to Ipsus (301): a process, not a day, hence medium."
+
+[[events]]
+id = "pompey-takes-jerusalem"
+title = { en = "Pompey takes Jerusalem; Judea comes under Rome", it = "Pompeo prende Gerusalemme; la Giudea passa sotto Roma" }
+when = "63 BCE"
+place = "jerusalem"
+groups = ["roman-empire"]
+confidence = "high"
+sources = [{ cite = "w01 6/15 pp. 27-30 “The Hasmonaeans and Their Legacy”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/2001446" }, { cite = "Livius, Hasmonaeans", url = "https://www.livius.org/articles/dynasty/hasmonaeans/" }]
+notes = "w01 6/15: in 63 BCE Hyrcanus II and Aristobulus II asked Pompey to mediate; he marched into Jerusalem, 'the beginning of the end for the Hasmonaean kingdom'. Livius: Pompey took Jerusalem in 63, the beginning of the Roman period in Jewish history. Neither page says what terms Rome imposed, so the title says 'comes under Rome' only. Rome is not yet an empire in 63 BCE (the group roman-empire starts in 27 BCE); the group is attached as the power concerned. Pompey is not a person entry in this batch."
+
+[[events]]
+id = "augustus-becomes-emperor"
+title = { en = "Octavian is proclaimed Augustus; the Roman Empire begins", it = "Ottaviano è proclamato Augusto; inizia l’impero romano" }
+when = "27 BCE"
+place = "rome"
+people = ["augustus"]
+groups = ["roman-empire"]
+refs = ["Luke 2:1"]
+confidence = "high"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "it-2 “Rome”: Octavian became sole ruler in 31 BCE and in 27 BCE was proclaimed Augustus and became emperor; Jesus was born in his reign (2 BCE)."

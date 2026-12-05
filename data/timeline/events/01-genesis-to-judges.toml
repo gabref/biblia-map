@@ -1,6 +1,10 @@
 # Key events from the creation of Adam to the period of the Judges.
-# Seed entries typed from general knowledge of the chronology in JW publications; not yet
-# checked against Insight ("Chronology", "Exodus" …). Raise to `high` with `sources` once checked.
+# Genesis entries: dated from the chronology of the publications of Jehovah's Witnesses. Anchors
+# opened and read: Insight "Chronology" (it-1) and the Insight articles on Abraham, Isaac, Jacob,
+# Esau, Ishmael, Noah, Shem, Peleg, Melchizedek and Babel. A year an article states is `high`
+# with its source; a year counted from ages in Genesis is `medium` with the sum in `notes`; a
+# window or a placement taken from the order of the text is `low`. Everything is review = pending.
+# Exodus-to-Judges entries below are the older seed entries, not yet checked.
 # Schema: docs/timeline/data-model.md#events
 
 [defaults]
@@ -10,88 +14,1041 @@ confidence = "medium"
 id = "creation-of-adam"
 title = { en = "Adam created", it = "Creazione di Adamo" }
 when = "4026 BCE"
+people = ["adam", "eve"]
 region = "mesopotamia"
-people = ["adam"]
 refs = ["Gen 2:7-25"]
 tags = ["anchor"]
-notes = "Eden's location is uncertain; region is a placeholder from the rivers of Gen 2:14."
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "it-1 “Chronology” gives 4026 BCE for the creation of Adam. Eden’s location is uncertain; region is a placeholder from the rivers of Gen 2:14."
+
+[[events]]
+id = "birth-of-seth"
+title = { en = "Birth of Seth", it = "Nascita di Set" }
+when = "3896 BCE"
+people = ["adam", "eve", "seth"]
+region = []
+refs = ["Gen 4:25-26", "Gen 5:3"]
+confidence = "medium"
+sources = ["Gen 5:3", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Gen 5:3: Adam was 130; 4026 − 130 = 3896 BCE. Place not known."
+
+[[events]]
+id = "death-of-adam"
+title = { en = "Death of Adam", it = "Morte di Adamo" }
+when = "3096 BCE"
+people = ["adam"]
+region = []
+refs = ["Gen 5:5"]
+confidence = "medium"
+sources = "Gen 5:5"
+notes = "Gen 5:5: 930 years; 4026 − 930 = 3096 BCE. Place not known."
+
+[[events]]
+id = "enoch-walks-with-god"
+title = { en = "Enoch is taken", it = "Enoc non esiste più" }
+when = "3039 BCE"
+people = ["enoch-son-of-jared"]
+region = []
+refs = ["Gen 5:21-24"]
+confidence = "medium"
+sources = "Gen 5:21-24"
+notes = "Gen 5:18-24: Enoch was born in 3404 BCE and his life on earth totalled 365 years; 3404 − 365 = 3039 BCE."
+
+[[events]]
+id = "lamech-and-noah-birth"
+title = { en = "Birth of Noah", it = "Nascita di Noè" }
+when = "2970 BCE"
+people = ["lamech-father-of-noah", "noah"]
+region = []
+refs = ["Gen 5:28-32"]
+confidence = "high"
+sources = [{ cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }, "Gen 5:28"]
+notes = "it-2 “Noah” states 2970 BCE; Gen 5:28: Lamech was 182 (3152 − 182 = 2970). Place not known."
+
+[[events]]
+id = "noah-builds-ark"
+title = { en = "Noah builds the ark", it = "Noè costruisce l’arca" }
+when = "c. 2420 BCE - 2370 BCE"
+people = ["noah"]
+region = []
+refs = ["Gen 6:3", "Gen 6:5-8"]
+confidence = "low"
+sources = ["Gen 6:3", { cite = "it-2 “Noah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003266" }]
+notes = "it-2 “Noah” says the three sons were already grown and married when the ark instructions came, and that likely only 40 or 50 years then remained before the Flood: 2370 + 50 = 2420 BCE, so the building window is c. 2420-2370 BCE. Separately, the 120 years of Gen 6:3 counted back from the Flood give c. 2490 BCE; that is the announcement, not the building. The text does not say how long the work took."
 
 [[events]]
 id = "flood"
 title = { en = "The Flood", it = "Il Diluvio" }
 when = "2370-2369 BCE"
+people = ["noah", "shem", "ham", "japheth"]
 region = "mesopotamia"
-people = ["noah"]
 refs = ["Gen 7:11-8:19"]
 tags = ["anchor"]
-notes = "The ark came to rest on the mountains of Ararat (Gen 8:4); region is approximate."
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, "Gen 7:11"]
+notes = "it-1 “Chronology”: the Flood began in 2370 BCE (Gen 7:6, 7:11: Noah was 600) and the earth was dry in 2369 BCE (Gen 8:14, the second month of the following year). The ark came to rest on the mountains of Ararat (Gen 8:4); region is approximate."
+
+[[events]]
+id = "noah-sacrifice-and-rainbow"
+title = { en = "Noah’s sacrifice and the rainbow covenant", it = "Il patto dell’arcobaleno" }
+when = "2369 BCE"
+people = ["noah"]
+region = "mesopotamia"
+refs = ["Gen 8:14-16"]
+confidence = "medium"
+sources = ["Gen 8:14-16", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Noah left the ark after the earth dried, on the 27th day of the second month (Gen 8:14-16), a year after the Flood began; the year 2369 BCE follows from 2370 + 1 and it-1 “Chronology”. The sacrifice and covenant (Gen 8:20-9:17) came after that; region is approximate."
+
+[[events]]
+id = "tower-of-babel"
+title = { en = "The tower of Babel", it = "La torre di Babele" }
+when = { between = ["2269 BCE", "2030 BCE"], confidence = "low", sources = [{ cite = "it-1 “Babel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000529" }, { cite = "it-2 “Peleg”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003421" }] }
+region = "babylonia"
+refs = ["Gen 11:1-9"]
+confidence = "low"
+sources = [{ cite = "it-1 “Babel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000529" }, { cite = "it-2 “Peleg”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003421" }]
+notes = "The text and the articles give no year. Gen 10:25 says the earth was divided in the lifetime of Peleg, and it-1 “Babel” points to his lifespan (2269 to 2030 BCE, it-2 “Peleg”) for the time of the building, so the window is Peleg’s life. The land of Shinar (Gen 11:2) is drawn as Babylonia."
 
 [[events]]
 id = "abraham-leaves-ur"
 title = { en = "Abraham leaves Ur", it = "Abraamo lascia Ur" }
 when = "before 1943 BCE"
+people = ["abraham", "sarah", "terah", "lot"]
 region = "babylonia"
-people = ["abraham", "sarah"]
 refs = ["Gen 11:31", "Acts 7:2-4"]
 confidence = "low"
+sources = ["Gen 11:31", "Acts 7:2-4"]
+notes = "Terah took Abram, Sarai and Lot out of Ur to go to Canaan and they settled at Haran (Gen 11:31). Abram left Haran in 1943 BCE, after Terah’s death (Gen 12:4, 11:32); the date of leaving Ur is not given."
 
 [[events]]
 id = "abraham-enters-canaan"
 title = { en = "Abraham crosses the Euphrates into Canaan", it = "Abraamo attraversa l’Eufrate ed entra in Canaan" }
 when = "1943 BCE"
+people = ["abraham", "sarah", "lot"]
 region = "canaan"
-people = ["abraham", "sarah"]
 refs = ["Gen 12:1-7"]
 tags = ["anchor"]
-notes = "Start of the 430 years of Ex 12:40-41 (Gal 3:17)."
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Start of the 430 years of Ex 12:40-41 (Gal 3:17). it-1 “Chronology” and it-1 “Abraham”: Abram left Haran at 75 in 1943 BCE and the covenant took effect then (2018 − 75 = 1943)."
+
+[[events]]
+id = "abram-in-egypt"
+title = { en = "Abram and Sarai in Egypt", it = "Abramo in Egitto" }
+when = { between = ["1943 BCE", "1933 BCE"], confidence = "low" }
+people = ["abraham", "sarah"]
+region = "egypt"
+refs = ["Gen 12:10-20", "Gen 13:1"]
+confidence = "low"
+sources = ["Gen 12:10", "Gen 12:20", "Gen 13:1", "Gen 16:3"]
+notes = "Follows the arrival in Canaan (Gen 12:4-10, 1943 BCE) and comes before Abram had lived ten years there (Gen 16:3, 1933 BCE); it-1 “Abraham” gives no date."
+
+[[events]]
+id = "abram-and-lot-separate"
+title = { en = "Abram and Lot separate", it = "Abramo e Lot si separano" }
+when = { between = ["1943 BCE", "1933 BCE"], confidence = "low" }
+people = ["abraham", "lot"]
+region = "canaan"
+refs = ["Gen 13:1-12"]
+confidence = "low"
+sources = ["Gen 13:1", "Gen 13:11-12", "Gen 14:12"]
+notes = "After the return from Egypt (Gen 13:1) and before the war of the kings (Gen 14:12, Lot at Sodom), which it-2 “Melchizedek” places before 1933 BCE (see the entry for the war of the kings). No year is given."
+
+[[events]]
+id = "war-of-the-kings-melchizedek"
+title = { en = "Battle of the kings; Melchizedek", it = "Melchisedec" }
+when = { between = ["1943 BCE", "1933 BCE"], confidence = "low", sources = [{ cite = "it-2 “Melchizedek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002970" }] }
+people = ["abraham", "lot", "melchizedek"]
+place = "jerusalem"
+refs = ["Gen 14:12", "Gen 14:18-20", "Heb 7:1-3"]
+confidence = "low"
+sources = [{ cite = "it-2 “Melchizedek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002970" }, "Gen 14:18-20"]
+notes = "it-2 “Melchizedek” only places his priesthood before 1933 BCE and gives no year for the meeting; the upper bound rests on Gen 16:3 (ten years in Canaan after the 1943 BCE arrival, so 1933 BCE), and the lower bound is Abram’s arrival in Canaan (1943 BCE). Place is Melchizedek’s Salem, understood in that article as the nucleus of Jerusalem; the battle itself was elsewhere."
+
+[[events]]
+id = "abrahamic-covenant-vision"
+title = { en = "Covenant with Abram", it = "Il patto con Abramo" }
+when = { between = ["1943 BCE", "1932 BCE"], confidence = "low" }
+people = ["abraham"]
+region = "canaan"
+refs = ["Gen 15:13-14"]
+confidence = "low"
+sources = ["Gen 15:1", "Gen 15:13", "Gen 15:18", "Gen 16:3"]
+notes = "Gen 15 stands in the text before Gen 16:3, which is Abram’s tenth year in Canaan, so the upper bound is 1933 BCE (order of the text); the lower bound is the arrival in Canaan. The window stays wide because no year is given. The covenant itself took effect in 1943 BCE (see the entry for the arrival in Canaan)."
+
+[[events]]
+id = "hagar-and-ishmael-birth"
+title = { en = "Hagar and the birth of Ishmael", it = "Agar e la nascita di Ismaele" }
+when = "1932 BCE"
+people = ["abraham", "hagar", "ishmael-son-of-abraham", "sarah"]
+region = "canaan"
+refs = ["Gen 16:3", "Gen 16:15-16"]
+confidence = "high"
+sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, { cite = "it-1 “Ishmael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002215" }, "Gen 16:16"]
+notes = "Abram was 86 (Gen 16:16): 2018 − 86 = 1932 BCE, the year given in it-1 “Abraham” and it-1 “Ishmael”."
+
+[[events]]
+id = "circumcision-covenant"
+title = { en = "Covenant of circumcision", it = "Il patto della circoncisione" }
+when = "1919 BCE"
+people = ["abraham", "ishmael-son-of-abraham"]
+region = "canaan"
+refs = ["Gen 17:17", "Gen 17:24-25"]
+confidence = "high"
+sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 17:24"]
+notes = "Abraham was 99 (Gen 17:24): 2018 − 99 = 1919 BCE, as it-1 “Abraham” states."
+
+[[events]]
+id = "three-angels-visit-abraham"
+title = { en = "Three angels visit Abraham", it = "Tre visitatori da Abraamo" }
+when = "c. 1919 BCE"
+people = ["abraham", "sarah"]
+region = "canaan"
+refs = ["Gen 18:10", "Gen 18:14"]
+confidence = "medium"
+sources = ["Gen 18:10", "Gen 18:14", "Gen 21:5", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "They promised a son “next year at this time” (Gen 18:10, 14); Gen 21:5: Abraham was 100 when Isaac was born (2018 − 100 = 1918 BCE), so the visit a year before is c. 1919 BCE. it-1 “Abraham” is cited only for the 1918 BCE birth year, not for the visit."
+
+[[events]]
+id = "destruction-of-sodom"
+title = { en = "Destruction of Sodom and Gomorrah", it = "Distruzione di Sodoma e Gomorra" }
+when = "c. 1919 BCE"
+people = ["lot", "abraham"]
+region = "canaan"
+refs = ["Gen 19:1-29"]
+confidence = "medium"
+sources = ["Gen 18:10", "Gen 18:14", "Gen 19:24-25", "Gen 21:5", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Derived: the visit promised a son “next year” (Gen 18:10, 14) and Isaac was born when Abraham was 100 (Gen 21:5; 2018 − 100 = 1918 BCE); the destruction followed the visit at once (Gen 18-19), so both fall a year before, c. 1919 BCE. it-1 “Abraham” is cited for the 1918 BCE birth year only; it-2 “Sodom” gives no year and is not cited. The site is not located here; region is only the land."
+
+[[events]]
+id = "birth-of-isaac"
+title = { en = "Birth of Isaac", it = "Nascita di Isacco" }
+when = "1918 BCE"
+people = ["abraham", "sarah", "isaac"]
+region = "canaan"
+refs = ["Gen 21:1-5"]
+confidence = "high"
+sources = [{ cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }, { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 21:5"]
+notes = "Abraham was 100 (Gen 21:5): 2018 − 100 = 1918 BCE, as it-1 “Isaac” states."
+
+[[events]]
+id = "hagar-sent-away"
+title = { en = "Hagar and Ishmael sent away", it = "Agar e Ismaele allontanati" }
+when = "1913 BCE"
+people = ["hagar", "ishmael-son-of-abraham", "abraham"]
+place = "beer-sheba"
+refs = ["Gen 21:14"]
+confidence = "high"
+sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, { cite = "it-1 “Ishmael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002215" }]
+notes = "it-1 “Abraham” and it-1 “Ishmael” give 1913 BCE (Ishmael 19; the weaning of Isaac). Hagar wandered in the wilderness of Beer-sheba (Gen 21:14)."
+
+[[events]]
+id = "binding-of-isaac"
+title = { en = "Abraham offers Isaac on Moriah", it = "Abraamo offre Isacco" }
+when = { between = ["1913 BCE", "1881 BCE"], confidence = "low", sources = ["Gen 21:8", "Gen 22:19", "Gen 23:1", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }] }
+region = "canaan"
+people = ["abraham", "isaac"]
+refs = ["Gen 22:1-19"]
+confidence = "low"
+sources = ["Gen 22:1-19", "Heb 11:17-19", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }]
+notes = "No year is stated: it-1 “Isaac” gives none (it mentions Isaac as 25 from Jewish tradition via Josephus, which is not used). The window runs from Isaac’s weaning (1913 BCE, Gen 21:8, dated in it-1 “Isaac”) to Sarah’s death (1881 BCE: see the event death-of-sarah, counted from it-1 “Abraham”; Gen 23:1 gives only her age, 127), as the account stands between them in Genesis. Place: the “land of Moriah” (Gen 22:2); no place entry for it, so a region is used. Abraham went back to Beer-sheba (Gen 22:19)."
+
+[[events]]
+id = "death-of-sarah"
+title = { en = "Death of Sarah; Machpelah", it = "Morte di Sara" }
+when = "1881 BCE"
+people = ["sarah", "abraham", "ephron"]
+place = "hebron"
+refs = ["Gen 23:1-3", "Gen 23:16-19"]
+confidence = "high"
+sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 23:1"]
+notes = "Sarah lived 127 years (Gen 23:1), died in 1881 BCE (it-1 “Abraham”); Abraham bought the field of Machpelah from Ephron at Hebron (Gen 23:16-19)."
+
+[[events]]
+id = "isaac-marries-rebekah"
+title = { en = "Isaac marries Rebekah", it = "Isacco sposa Rebecca" }
+when = "1878 BCE"
+people = ["isaac", "rebekah", "bethuel", "laban"]
+region = "canaan"
+refs = ["Gen 24:15", "Gen 24:50", "Gen 24:67", "Gen 25:20"]
+confidence = "high"
+sources = [{ cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }, "Gen 25:20"]
+notes = "Isaac was 40 (Gen 25:20): 1918 − 40 = 1878 BCE, as it-1 “Isaac” states."
+
+[[events]]
+id = "birth-of-esau-and-jacob"
+title = { en = "Birth of Esau and Jacob", it = "Nascita di Esaù e Giacobbe" }
+when = "1858 BCE"
+people = ["esau", "jacob", "isaac", "rebekah"]
+region = "canaan"
+refs = ["Gen 25:25-26"]
+confidence = "high"
+sources = [{ cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }, { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 25:26"]
+notes = "Isaac was 60 (Gen 25:26): 1918 − 60 = 1858 BCE, as it-1 “Esau” and it-1 “Jacob” state."
+
+[[events]]
+id = "death-of-abraham"
+title = { en = "Death of Abraham", it = "Morte di Abraamo" }
+when = "1843 BCE"
+people = ["abraham", "isaac", "ishmael-son-of-abraham"]
+place = "hebron"
+refs = ["Gen 25:7-10"]
+confidence = "high"
+sources = [{ cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }, "Gen 25:7"]
+notes = "Abraham lived 175 years (Gen 25:7), died in 1843 BCE (it-1 “Abraham”); Isaac and Ishmael buried him at Machpelah (Gen 25:9-10)."
+
+[[events]]
+id = "jacob-dream-at-bethel"
+title = { en = "Jacob’s dream at Bethel", it = "Il sogno di Giacobbe a Betel" }
+when = "1781 BCE"
+people = ["jacob"]
+place = "bethel"
+refs = ["Gen 28:10-22"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 28:5"]
+notes = "On the way to Paddan-aram (Gen 28:5) after leaving Beer-sheba at 77 (it-1 “Jacob”): 1858 − 77 = 1781 BCE. The dream took place on that journey; the article gives the age, not the year."
+
+[[events]]
+id = "jacob-in-haran"
+title = { en = "Jacob serves Laban; marries Leah and Rachel", it = "Giacobbe a Haran" }
+when = "1781-1761 BCE"
+people = ["jacob", "laban", "leah", "rachel", "zilpah", "bilhah"]
+place = "haran"
+refs = ["Gen 29:18-30", "Gen 31:38-41"]
+confidence = "medium"
+sources = ["Gen 31:41", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "The years rest on Gen 31:41 and it-1 “Jacob”; it-2 “Laban” gives no years and is not cited. Gen 31:41: 20 years in Laban’s house, 14 for his daughters and 6 for his flock; 1781 − 20 = 1761 BCE. The marriages came after the first seven years: 1781 − 7 = 1774 BCE (Gen 29:20-28)."
+
+[[events]]
+id = "birth-of-jacobs-sons"
+title = { en = "Birth of Jacob’s sons", it = "Nascita dei figli di Giacobbe" }
+when = "1774-1767 BCE"
+people = ["jacob", "reuben", "simeon-son-of-jacob", "levi-son-of-jacob", "judah-son-of-jacob", "dan-son-of-jacob", "naphtali", "gad-son-of-jacob", "asher", "issachar", "zebulun", "dinah", "joseph"]
+place = "haran"
+partOf = "jacob-in-haran"
+refs = ["Gen 29:31-30:24", "Gen 35:23-26"]
+confidence = "low"
+sources = ["Gen 30:25", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "Eleven of the twelve sons and Dinah were born in Paddan-aram, after the marriages (1774 BCE) and before Joseph (1767 BCE, born when the 14 years were complete, Gen 30:25). Individual years are not given anywhere; Benjamin was born later (Gen 35:16-18)."
+
+[[events]]
+id = "jacob-leaves-laban"
+title = { en = "Jacob flees Laban; covenant at Gilead", it = "Giacobbe fugge da Labano" }
+when = "1761 BCE"
+people = ["jacob", "laban", "leah", "rachel"]
+region = "aram"
+refs = ["Gen 31:38-41", "Gen 33:18"]
+confidence = "medium"
+sources = ["Gen 31:41", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "After the 20 years (Gen 31:41), 1781 − 20 = 1761 BCE. Jacob was about 97 when he met Esau (it-1 “Jacob”), the same year."
+
+[[events]]
+id = "jacob-wrestles-at-jabbok"
+title = { en = "Jacob wrestles at Jabbok", it = "Giacobbe lotta con l’angelo" }
+when = "c. 1761 BCE"
+people = ["jacob"]
+region = "transjordan"
+refs = ["Gen 32:22-28"]
+confidence = "medium"
+sources = ["Gen 32:22-28", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "Just before the meeting with Esau (Gen 32:22-33:4), so c. 1761 BCE; the Jabbok ford is drawn in the land beyond the Jordan."
+
+[[events]]
+id = "jacob-meets-esau"
+title = { en = "Jacob meets Esau", it = "Giacobbe incontra Esaù" }
+when = "1761 BCE"
+people = ["jacob", "esau"]
+region = "transjordan"
+refs = ["Gen 33:4", "Gen 33:18"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, { cite = "it-1 “Esau”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001417" }]
+notes = "it-1 “Jacob”: about 97 at the meeting (1858 − 97 = 1761 BCE). it-1 “Isaac” puts Isaac’s death about 23 years later, which fits 1738 BCE. After the meeting Jacob came to Shechem (Gen 33:18)."
+
+[[events]]
+id = "dinah-and-shechem"
+title = { en = "Dinah assaulted; Shechem massacred", it = "Dina e Sichem" }
+when = { between = ["1761 BCE", "1750 BCE"], confidence = "low" }
+people = ["dinah", "shechem-son-of-hamor", "hamor", "simeon-son-of-jacob", "levi-son-of-jacob", "jacob"]
+place = "shechem"
+refs = ["Gen 34:1-2"]
+confidence = "low"
+sources = ["Gen 33:18", "Gen 34:1-2", "Gen 34:25"]
+notes = "After Jacob reached Shechem (Gen 33:18, 1761 BCE) and before Joseph was sold (Gen 37, 1750 BCE); it-1 “Jacob” gives no year. The window is wide because the text gives no interval. Its early years are unlikely: Dinah was born 1774-1767 BCE, so in 1761 she was a child of at most 13 and at least 6."
+
+[[events]]
+id = "death-of-rachel-birth-of-benjamin"
+title = { en = "Death of Rachel; Benjamin born", it = "Morte di Rachele" }
+when = { between = ["1761 BCE", "1751 BCE"], confidence = "low" }
+people = ["rachel", "benjamin", "jacob"]
+place = "bethlehem"
+refs = ["Gen 35:16-20"]
+confidence = "low"
+sources = ["Gen 32:22", "Gen 35:16-20"]
+notes = "Not born at the Jabbok, where Jacob had 11 sons (Gen 32:22; 1761 BCE); it-1 “Jacob” says Benjamin was at least 22 at the trip to Egypt (about 1730-1729 BCE), so born by about 1751 BCE. No article gives the year."
+
+[[events]]
+id = "death-of-isaac"
+title = { en = "Death of Isaac", it = "Morte di Isacco" }
+when = "1738 BCE"
+people = ["isaac", "esau", "jacob"]
+region = "canaan"
+refs = ["Gen 35:28-29"]
+confidence = "high"
+sources = [{ cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }, "Gen 35:28"]
+notes = "Isaac lived 180 years (Gen 35:28): 1918 − 180 = 1738 BCE, as it-1 “Isaac” states."
+
+[[events]]
+id = "joseph-dreams-and-is-sold"
+title = { en = "Joseph’s dreams; sold into Egypt", it = "Giuseppe venduto" }
+when = "1750 BCE"
+people = ["joseph", "jacob"]
+region = ["canaan", "egypt"]
+refs = ["Gen 37:2", "Gen 37:28", "Gen 37:36"]
+confidence = "high"
+sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 37:2"]
+notes = "Joseph was 17 (Gen 37:2); it-1 “Jacob” gives 1750 BCE for the sale."
+
+[[events]]
+id = "judah-and-tamar"
+title = { en = "Judah and Tamar", it = "Giuda e Tamar" }
+when = { between = ["1750 BCE", "1728 BCE"], confidence = "low", sources = ["Gen 38:1", "Gen 46:12"] }
+region = "canaan"
+people = ["judah-son-of-jacob", "tamar-wife-of-er", "perez"]
+refs = ["Gen 38:1-30"]
+confidence = "low"
+sources = ["Gen 38:1", "Gen 38:27-30", "Gen 46:12", { cite = "it-1 “Judah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002538" }]
+notes = "No year is stated; it-1 “Judah” (opened) gives none and only a six-month gap from the encounter to the birth of the twins. The window is a bound from the text: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE), and Gen 46:12 has Perez with two sons when Jacob’s house went to Egypt (1728 BCE). That leaves only 22 years for Perez to be born and have sons, a tension in the text as read here; it is recorded, not resolved."
+
+[[events]]
+id = "joseph-in-potiphars-house"
+title = { en = "Joseph in Potiphar’s house and prison", it = "Giuseppe in casa di Potifar" }
+when = "1750-1737 BCE"
+people = ["joseph", "potiphar"]
+region = "egypt"
+refs = ["Gen 37:36", "Gen 39:1", "Gen 41:46"]
+confidence = "medium"
+sources = ["Gen 41:46", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "From the sale at 17 (1750 BCE) to the day he stood before Pharaoh at 30 (Gen 41:46; 1767 − 30 = 1737 BCE). The split between Potiphar’s house and the prison is not dated."
+
+[[events]]
+id = "joseph-made-ruler-of-egypt"
+title = { en = "Joseph interprets Pharaoh’s dreams; made ruler", it = "Giuseppe governatore d’Egitto" }
+when = "1737 BCE"
+people = ["joseph", "asenath", "potiphera"]
+region = "egypt"
+refs = ["Gen 41:45-46"]
+confidence = "medium"
+sources = ["Gen 41:46", { cite = "it-1 “Isaac”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002203" }]
+notes = "Joseph was 30 (Gen 41:46): 1767 − 30 = 1737 BCE. it-1 “Isaac” puts Isaac’s death (1738) in the year before Joseph became prime minister."
+
+[[events]]
+id = "famine-in-josephs-time"
+title = { en = "Seven years of famine in Egypt and Canaan", it = "Sette anni di carestia" }
+when = "c. 1730-1724 BCE"
+people = ["joseph", "jacob"]
+region = ["egypt", "canaan"]
+refs = ["Gen 41:47-57", "Gen 45:6"]
+confidence = "low"
+sources = ["Gen 41:46-50", "Gen 45:6"]
+notes = "The seven years of abundance began when Joseph was 30 (1737 BCE, Gen 41:46-47); the famine followed (Gen 41:53-54): 1737 − 7 = 1730 BCE, then seven years to 1724. Gen 45:6 puts the revelation in the second year, which fits 1729 BCE, one year before the move of 1728; the count is inclusive and not exact. it-2 “Joseph” gives no year for the famine. Disagreement: it-1 “Jacob” places the famine about ten years after Isaac’s death (1738 → about 1728), while the count from Joseph at 30 in 1737 (seven years of plenty) gives 1730; the two differ by about two years, so the entry stays low."
+
+[[events]]
+id = "joseph-reveals-himself"
+title = { en = "Joseph reveals himself to his brothers", it = "Giuseppe si rivela" }
+when = { between = ["1729 BCE", "1728 BCE"], confidence = "low" }
+people = ["joseph", "jacob"]
+region = "egypt"
+partOf = "famine-in-josephs-time"
+refs = ["Gen 45:6"]
+confidence = "low"
+sources = ["Gen 45:1", "Gen 45:3", "Gen 45:6"]
+notes = "Second year of the famine (Gen 45:6), before Jacob moved in 1728 BCE; no article gives the year."
 
 [[events]]
 id = "jacob-enters-egypt"
 title = { en = "Jacob’s family moves to Egypt", it = "La famiglia di Giacobbe si trasferisce in Egitto" }
 when = "1728 BCE"
-region = "egypt"
 people = ["jacob", "joseph"]
+region = "egypt"
 refs = ["Gen 46:1-7", "Gen 47:9"]
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "it-1 “Chronology”: 215 years before the Exodus (1513 BCE), 25 + 60 + 130 years after 1943; Jacob was 130 (Gen 47:9; 1858 − 130 = 1728)."
+
+[[events]]
+id = "jacob-blesses-twelve-sons"
+title = { en = "Jacob’s last words to his sons", it = "Giacobbe benedice i dodici figli" }
+when = "c. 1711 BCE"
+people = ["jacob", "reuben", "simeon-son-of-jacob", "levi-son-of-jacob", "judah-son-of-jacob", "dan-son-of-jacob", "naphtali", "gad-son-of-jacob", "asher", "issachar", "zebulun", "joseph", "benjamin"]
+region = "egypt"
+refs = ["Gen 49:1-28"]
+confidence = "medium"
+sources = ["Gen 49:1-33", { cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }]
+notes = "Spoken just before Jacob’s death (Gen 49:33), which it-1 “Jacob” dates to 1711 BCE."
+
+[[events]]
+id = "death-of-jacob"
+title = { en = "Death and burial of Jacob", it = "Morte di Giacobbe" }
+when = "1711 BCE"
+people = ["jacob", "joseph"]
+region = "egypt"
+refs = ["Gen 47:28", "Gen 49:33", "Gen 50:1-3"]
+confidence = "high"
+sources = [{ cite = "it-1 “Jacob”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002279" }, "Gen 47:28"]
+notes = "Jacob lived 17 years in Egypt and died at 147 (Gen 47:28); it-1 “Jacob” gives 1711 BCE. He was embalmed in Egypt (Gen 50:2-3) and buried at Machpelah (Gen 49:31)."
+
+[[events]]
+id = "death-of-joseph"
+title = { en = "Death of Joseph", it = "Morte di Giuseppe" }
+when = "1657 BCE"
+people = ["joseph"]
+region = "egypt"
+refs = ["Gen 50:22-26"]
+confidence = "medium"
+sources = "Gen 50:26"
+notes = "Joseph died at 110 (Gen 50:26): 1767 − 110 = 1657 BCE; it-2 “Joseph” gives no year."
+
+# Exodus to Judges. The five seed entries below (exodus, law-covenant, wilderness-wandering,
+# entry-into-canaan, period-of-judges) keep their ids and dates; the rest were added in batch
+# exodus-judges-01. A year an opened Insight article states is high with its source; a year
+# counted from the verses is medium with the sum in notes; a window is low. Judges: only
+# Jephthah (it-2) has a stated year; the others are windows. Everything is review = pending.
+
+[[events]]
+id = "birth-of-moses"
+title = { en = "Birth of Moses", it = "Nascita di Mosè" }
+when = "1593 BCE"
+region = "egypt"
+people = ["moses", "amram-son-of-kohath", "jochebed", "aaron", "miriam-sister-of-moses"]
+refs = ["Ex 2:1-10", "Ex 6:20"]
+confidence = "high"
+sources = [{ cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }, "Ex 2:1-10"]
+notes = "it-2 “Moses” states he was born in 1593 BCE in Egypt (1513 − 80 = 1593 agrees with Ex 7:7). Pharaoh’s name is not given in the text."
+
+[[events]]
+id = "moses-flees-to-midian"
+title = { en = "Moses kills an Egyptian, flees to Midian", it = "Mosè fugge a Madian" }
+when = "1553 BCE"
+region = "midian"
+people = ["moses", "jethro", "zipporah"]
+refs = ["Ex 2:11-25", "Acts 7:23-29"]
+confidence = "high"
+sources = [{ cite = "it-2 “Jethro”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002454" }, { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }, "Ex 2:15"]
+notes = "it-2 “Jethro” gives 1553 BCE as the year Moses fled Egypt; it-2 “Moses” says he was about 40 (1593 − 40 = 1553) and spent 40 years in Midian."
+
+[[events]]
+id = "burning-bush"
+title = { en = "The burning bush", it = "Il roveto ardente" }
+when = "c. 1513 BCE"
+place = "mount-sinai"
+people = ["moses"]
+refs = ["Ex 3:1-4:17", "Acts 7:30"]
+confidence = "medium"
+sources = ["Ex 3:1", "Acts 7:30", { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }]
+notes = "Acts 7:30: after 40 years in Midian (1553 − 40 = 1513); Ex 7:7 puts Moses at 80 when he spoke to Pharaoh in the spring of 1513. The month is not given. Horeb is taken as Mount Sinai (it-2 “Jethro” has Moses tending flocks near Horeb, Sinai)."
+
+[[events]]
+id = "ten-plagues"
+title = { en = "The ten plagues of Egypt", it = "Le dieci piaghe" }
+when = { between = ["1514 BCE", "1513 BCE"] }
+region = "egypt"
+people = ["moses", "aaron"]
+refs = ["Ex 7:14-11:10"]
+confidence = "low"
+sources = ["Ex 7:7", "Ex 12:29-31"]
+notes = "They ended with the Passover night of the Exodus (spring 1513 BCE, Ex 12:29-31); the verses do not say how long the plagues lasted, so only a window ending at the Exodus is given."
+
+[[events]]
+id = "passover-instituted"
+title = { en = "The first Passover", it = "La prima Pasqua" }
+when = "1513 BCE"
+region = "egypt"
+people = ["moses", "aaron"]
+refs = ["Ex 12:1-28", "Ex 12:40-42"]
+confidence = "medium"
+sources = ["Ex 12:1-28", { cite = "it-1 “Exodus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001458" }]
+notes = "Instituted in the month of the Exodus and kept on the 14th; it-1 “Exodus” mentions the 14th of Nisan. Its year is that of the Exodus (1513 BCE)."
 
 [[events]]
 id = "exodus"
 title = { en = "Exodus from Egypt", it = "Esodo dall’Egitto" }
 when = "1513 BCE"
 region = ["egypt", "sinai"]
-people = ["moses"]
+people = ["moses", "aaron", "miriam-sister-of-moses"]
 refs = ["Ex 12:40-42", "Ex 12-14"]
 tags = ["anchor"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Exodus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001458" }, "Ex 12:40-41"]
+notes = "Seed entry. it-1 “Chronology” lists 1513 BCE for the Exodus, and it-1 “Exodus” gives 1728-1513 BCE as the stay in Egypt; it-1 “Exodus” says the route cannot be traced with certainty and that Pharaoh cannot be named with confidence."
+
+[[events]]
+id = "crossing-of-red-sea"
+title = { en = "Crossing of the Red Sea", it = "Il passaggio del Mar Rosso" }
+when = "1513 BCE"
+region = ["egypt", "sinai"]
+people = ["moses", "miriam-sister-of-moses"]
+partOf = "exodus"
+refs = ["Ex 13:17-14:31", "Ex 15:20-21"]
+confidence = "medium"
+sources = ["Ex 14:21-22", { cite = "it-1 “Exodus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001458" }]
+notes = "Days after the Passover night (Ex 14), so the Exodus year. it-1 “Exodus” does not fix the crossing site; no coordinates are written."
+
+[[events]]
+id = "amalek-defeated-at-rephidim"
+title = { en = "Battle with Amalek at Rephidim", it = "Battaglia contro Amalec" }
+when = "1513 BCE"
+region = "sinai"
+people = ["moses", "joshua"]
+refs = ["Ex 17:8-16"]
+confidence = "high"
+sources = [{ cite = "it-2 “Joshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002523" }, "Ex 17:13-14"]
+notes = "it-2 “Joshua” gives 1513 BCE for the battle at Rephidim, shortly after the Red Sea deliverance, where Joshua first leads the fighting."
+
+[[events]]
+id = "jethro-visits-moses"
+title = { en = "Jethro visits Moses", it = "Ietro visita Mosè" }
+when = "1513 BCE"
+region = "sinai"
+people = ["moses", "jethro", "zipporah"]
+refs = ["Ex 18:1-27"]
+confidence = "medium"
+sources = ["Ex 18:1-5", "Ex 19:1", { cite = "it-2 “Jethro”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002454" }]
+notes = "Ex 18 comes before Israel reached Sinai in the third month (Ex 19:1), so within 1513 BCE. it-2 “Jethro” does not date the visit."
 
 [[events]]
 id = "law-covenant"
 title = { en = "Law covenant at Mount Sinai", it = "Patto della Legge al monte Sinai" }
 when = "1513 BCE"
 region = "sinai"
-people = ["moses"]
+people = ["moses", "aaron"]
 refs = ["Ex 19-24"]
+confidence = "medium"
+sources = ["Ex 19:1", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Seed entry. Ex 19:1: they reached the wilderness of Sinai in the third month after leaving Egypt (spring 1513 BCE); the covenant was made soon after (Ex 24). The month of the covenant itself is not stated in the verses read."
+
+[[events]]
+id = "golden-calf"
+title = { en = "The golden calf", it = "Il vitello d’oro" }
+when = { between = ["1513 BCE", "1512 BCE"] }
+place = "mount-sinai"
+people = ["moses", "aaron"]
+refs = ["Ex 32:1-35"]
+confidence = "medium"
+sources = ["Ex 19:1", "Ex 32:1-4", "Ex 40:17"]
+notes = "After the covenant (reached Sinai in the third month, Ex 19:1) and before the tabernacle was set up in the first month of the second year (Ex 40:17), so between 1513 and 1512 BCE; no day is given."
+
+[[events]]
+id = "tabernacle-set-up"
+title = { en = "The tabernacle set up", it = "Il tabernacolo eretto" }
+when = "1512 BCE"
+region = "sinai"
+people = ["moses", "aaron"]
+refs = ["Ex 40:1-38"]
+confidence = "medium"
+sources = ["Ex 40:17"]
+notes = "Ex 40:17: first month, second year, first day; the Exodus was in the first month of 1513 BCE, so one year later (1513 − 1 = 1512)."
+
+[[events]]
+id = "aaron-and-sons-installed"
+title = { en = "Aaron and sons installed as priests", it = "Aronne e i figli consacrati sacerdoti" }
+when = "1512 BCE"
+region = "sinai"
+people = ["aaron", "moses", "eleazar-son-of-aaron"]
+refs = ["Lev 8:1-9:24"]
+confidence = "medium"
+sources = ["Lev 9:1", { cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }, "Num 1:1"]
+notes = "Lev 8-9 follow the setting up of the tabernacle (1512 BCE, Ex 40:17) and precede the census of the second month of the second year (Num 1:1); the exact month is not stated in the verses read."
+
+[[events]]
+id = "census-at-sinai"
+title = { en = "First census at Sinai", it = "Primo censimento al Sinai" }
+when = "1512 BCE"
+region = "sinai"
+people = ["moses", "aaron"]
+refs = ["Num 1:1-54"]
+confidence = "medium"
+sources = ["Num 1:1"]
+notes = "Num 1:1: first day of the second month in the second year after leaving Egypt (1513 − 1 = 1512 BCE)."
+
+[[events]]
+id = "departure-from-sinai"
+title = { en = "Israel leaves Sinai", it = "Israele parte dal Sinai" }
+when = "1512 BCE"
+region = "sinai"
+people = ["moses"]
+refs = ["Num 10:11-36"]
+confidence = "medium"
+sources = ["Num 10:11-12"]
+notes = "Num 10:11: second year, second month, 20th day (1512 BCE by the same count)."
 
 [[events]]
 id = "wilderness-wandering"
 title = { en = "Forty years in the wilderness", it = "Quarant’anni nel deserto" }
 when = "1513-1473 BCE"
 region = ["sinai", "transjordan"]
-people = ["moses", "joshua"]
+people = ["moses", "joshua", "aaron", "caleb-son-of-jephunneh"]
 refs = ["Num 14:33-34", "Deut 8:2"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, "Num 14:33-34", "Deut 2:14"]
+notes = "Seed entry. it-1 “Chronology” counts the wilderness period as almost exactly 40 years, from 1513 (Exodus) to 1473 (entry into Canaan); Num 14:33-34 sets 40 years and Deut 2:14 says 38 years passed from Kadesh-barnea to the Zered."
+
+[[events]]
+id = "twelve-spies-sent-into-canaan"
+title = { en = "Twelve spies; the rebellion", it = "Le dodici spie" }
+when = "c. 1512 BCE"
+place = "kadesh-barnea"
+people = ["moses", "joshua", "caleb-son-of-jephunneh"]
+refs = ["Num 13:1-14:45"]
+confidence = "medium"
+sources = ["Num 13:3", "Num 13:26", "Num 14:33-34", "Num 10:11", "Josh 14:7-10", "Deut 2:14", { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Sent from the wilderness of Paran, returning to Kadesh (Num 13:3,26). The year 1512 is derived from 1467: it-1 “Caleb” has Caleb making his declaration at 85, six years after the entry in 1473, and it-1 “Chronology” has the initial conquest ending about 1467; he was 40 at the spying and 85 forty-five years later (Josh 14:7,10), so 1467 + 45 = 1512. This agrees with Num 10:11 (the cloud lifted in the second year after 1513, before the spies went out). Consistent with the 38 years of Deut 2:14 between Kadesh and the Zered, and with the 40 years of Num 14:33-34. The year is derived, not stated."
+
+[[events]]
+id = "korah-rebellion"
+title = { en = "Korah's rebellion", it = "La ribellione di Cora" }
+when = { between = ["1512 BCE", "1474 BCE"] }
+region = "sinai"
+people = ["moses", "aaron"]
+refs = ["Num 16:1-50"]
+confidence = "low"
+sources = ["Num 16:1"]
+notes = "Falls in the 38 years of wandering after the spies (Num 14:33-34); the verses give no year, so the window runs from the spying year to Aaron’s death."
+
+[[events]]
+id = "meribah-moses-aaron-sin"
+title = { en = "Water at Meribah; Moses and Aaron fail", it = "Le acque di Meriba" }
+when = "c. 1474 BCE"
+place = "kadesh-barnea"
+people = ["moses", "aaron", "miriam-sister-of-moses"]
+refs = ["Num 20:1-13"]
+confidence = "low"
+sources = ["Num 20:1", "Num 20:22-24", { cite = "it-2 “Miriam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003074" }]
+notes = "Num 20:1 opens in the first month of an unnamed year; Miriam died then and Aaron died in the fifth month of the 40th year (Num 33:38). The order points to the 40th year (1474 BCE) but the year of Num 20:1 is not stated."
+
+[[events]]
+id = "death-of-aaron"
+title = { en = "Death of Aaron on Mount Hor", it = "Morte di Aronne" }
+when = "1474 BCE"
+place = "mount-hor"
+people = ["aaron", "eleazar-son-of-aaron", "moses"]
+refs = ["Num 20:22-29", "Num 33:38-39"]
+confidence = "high"
+sources = [{ cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000005" }, "Num 33:38-39"]
+notes = "it-1 “Aaron”: died 1474 BCE aged 123 on Mount Hor; Num 33:38: 40th year, fifth month, first day. Eleazar was clothed with the high priest’s garments (Num 20:28)."
+
+[[events]]
+id = "sihon-and-og-defeated"
+title = { en = "Sihon and Og defeated", it = "Sihon e Og sconfitti" }
+when = { between = ["1474 BCE", "1473 BCE"] }
+place = "heshbon"
+people = ["moses", "sihon", "og"]
+refs = ["Num 21:21-35", "Deut 2:24-3:11"]
+confidence = "medium"
+sources = ["Num 21:21-26", "Deut 1:3-4", { cite = "it-2 “Sihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004117" }]
+notes = "Deut 1:3-4: Moses spoke in the 11th month of the 40th year after the defeat of Sihon and Og, so the defeat lies in the 40th year (1474-1473 BCE). it-2 “Sihon” gives no year and has no entry on Og; Og is from Deut 3:1-3."
+
+[[events]]
+id = "balaam-and-balak"
+title = { en = "Balaam and Balak", it = "Balaam e Balac" }
+when = { between = ["1474 BCE", "1473 BCE"] }
+place = "plains-of-moab"
+region = "transjordan"
+people = ["balak", "balaam"]
+refs = ["Num 22:1-24:25"]
+confidence = "low"
+sources = ["Num 22:1-6", { cite = "it-1 “Balaam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000543" }]
+notes = "Follows the defeat of Sihon and Og (Num 21) and precedes the plains of Moab camp events; the 40th year is inferred from the order of Numbers and Deut 1:3-4. it-1 “Balaam” gives only the 15th century BCE."
+
+[[events]]
+id = "war-against-midian"
+title = { en = "War against Midian", it = "Guerra contro Madian" }
+when = { between = ["1474 BCE", "1473 BCE"] }
+region = "transjordan"
+people = ["moses", "eleazar-son-of-aaron", "phinehas-son-of-eleazar", "balaam"]
+refs = ["Num 31:1-54"]
+confidence = "low"
+sources = ["Num 31:1-2", "Num 31:7-8"]
+notes = "Num 31:2 sends it before Moses dies, so within the 40th year; the verses give no further date. Balaam is among the slain (Num 31:8)."
+
+[[events]]
+id = "moses-farewell-addresses"
+title = { en = "Moses' addresses in Moab", it = "I discorsi di Mosè in Moab" }
+when = "1473 BCE"
+place = "plains-of-moab"
+people = ["moses"]
+refs = ["Deut 1:1-30:20"]
+confidence = "medium"
+sources = ["Deut 1:3", { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }]
+notes = "Deut 1:3: the 11th month of the 40th year; the 40th year runs from the spring of 1474 to the spring of 1473 BCE, so that month falls early in 1473. it-2 “Moses” gives 1473 for the last month of the 40th year (Moses announces Joshua as successor)."
+
+[[events]]
+id = "death-of-moses"
+title = { en = "Death of Moses", it = "Morte di Mosè" }
+when = "1473 BCE"
+place = "mount-nebo"
+people = ["moses", "joshua"]
+refs = ["Deut 34:1-12"]
+confidence = "medium"
+sources = ["Deut 34:5-8", { cite = "it-2 “Moses”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003118" }]
+notes = "1593 − 120 = 1473 (Deut 34:7). It follows the 11th month of the 40th year (Deut 1:3) and the 30 days of mourning (Deut 34:8) before the crossing in the first month (Josh 4:19). it-2 “Moses” gives no year for his death and names no burial place; Deut 34:6 says nobody knows his grave."
 
 [[events]]
 id = "entry-into-canaan"
 title = { en = "Israel crosses the Jordan into Canaan", it = "Israele attraversa il Giordano ed entra in Canaan" }
 when = "1473 BCE"
+place = "gilgal"
 region = "canaan"
+people = ["joshua", "eleazar-son-of-aaron"]
+refs = ["Josh 3-4", "Josh 4:19"]
+confidence = "high"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }, "Josh 4:19"]
+notes = "Seed entry (place added). it-1 “Chronology” states 1473 BCE for the entry into Canaan, after almost exactly 40 years; Josh 4:19: crossed on the 10th of the first month and camped at Gilgal."
+
+[[events]]
+id = "fall-of-jericho"
+title = { en = "Fall of Jericho", it = "La caduta di Gerico" }
+when = { year = "1473 BCE", alternatives = [{ year = "c. 1400 BCE", chronology = "secular", sources = [{ cite = "it-2 “Jericho”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002426" }], notes = "it-2 “Jericho” reports this as the date the archaeologist Garstang gave to a destruction he linked to Joshua; it says other scholars read the evidence differently, so it is a disputed excavation view, not a settled secular date. Why the publications hold 1473 BCE (it-2 “Jericho”, opened): the article rests it on the Bible’s own chronology and calls the archaeologists’ differing views no cause for concern, noting that excavators disagree among themselves (it quotes scholars who say the evidence at the site cannot fix the date). It gives no further reason for 1473 itself; the count from the Exodus (1513 BCE) is not on that page." }] }
+place = "jericho"
 people = ["joshua"]
-refs = ["Josh 3-4"]
+refs = ["Josh 5:13-6:27"]
+importance = "major"
+confidence = "high"
+sources = [{ cite = "it-1 “Exodus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001458" }, { cite = "it-2 “Jericho”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002426" }, "Josh 6:20"]
+notes = "it-1 “Exodus” and it-2 “Jericho” give 1473 BCE; Josh 5:10 and 6 place it after the Passover at Gilgal in the first month of the crossing year."
+
+[[events]]
+id = "conquest-of-canaan"
+title = { en = "Conquest of Canaan under Joshua", it = "Conquista di Canaan con Giosuè" }
+when = "1473-1467 BCE"
+region = "canaan"
+people = ["joshua", "caleb-son-of-jephunneh"]
+refs = ["Josh 6-12"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Joshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002523" }, "Josh 11:18"]
+notes = "it-2 “Joshua” says the campaigns took about six years; it-1 “Chronology” says the initial conquest ended about 1467 BCE (the page reads the 450 years of Acts 13:20 as running from 1918 BCE, which it says the period “would seem” to start with the birth of Isaac, to about 1467). 1473 − 6 = 1467 agrees. New id (not in the checklists)."
+
+[[events]]
+id = "land-divided-caleb-hebron"
+title = { en = "Land allotted; Caleb receives Hebron", it = "La divisione del paese; Caleb" }
+when = "c. 1467 BCE"
+place = "hebron"
+region = "canaan"
+people = ["joshua", "caleb-son-of-jephunneh", "eleazar-son-of-aaron"]
+refs = ["Josh 13:1-19:51", "Josh 14:6-15"]
+confidence = "medium"
+sources = ["Josh 14:6-11", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Caleb”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000863" }]
+notes = "Josh 14:10: Caleb was 85 when he asked for Hebron. The year rests on two pages: it-1 “Caleb” puts his declaration at 85, six years after the entry in 1473 (1473 − 6 = 1467), and it-1 “Chronology” has the initial conquest ending about 1467 BCE. Neither page states the year of the land division itself, hence c. The spying year (1512) is derived from this year, not the other way round."
+
+[[events]]
+id = "death-of-joshua"
+title = { en = "Death of Joshua", it = "Morte di Giosuè" }
+when = "after 1467 BCE"
+region = "canaan"
+people = ["joshua", "eleazar-son-of-aaron"]
+refs = ["Josh 24:29-33", "Judg 2:8-9"]
+confidence = "low"
+sources = ["Josh 24:29", "Josh 14:10", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "Josh 24:29: died aged 110, buried at Timnath-serah in Ephraim; Eleazar’s death is recorded next (Josh 24:33). No article opened gives the year; the only lower bound is the land division of c. 1467 BCE, in which he took part. The person entry for Joshua now agrees (died after 1467 BCE, low); the earlier value c. 1450 BCE had no source."
 
 [[events]]
 id = "period-of-judges"
 title = { en = "Period of the Judges", it = "Periodo dei Giudici" }
-when = "c. 1450 BCE - 1117 BCE"
+when = { from = "1473 BCE", to = "1117 BCE" }
 region = "canaan"
 people = ["deborah", "gideon", "samuel"]
-refs = ["Judg 2:16-19"]
+refs = ["Judg 2:16-19", "Acts 13:20"]
 confidence = "low"
-notes = "Start follows Joshua's death (c. 1450); end is Saul's anointing."
+sources = [{ cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-2 “Judge”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002545" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, "Judg 2:16-19", "Acts 13:20"]
+notes = "it-1 “Chronology” counts 356 years from 1473 to 1117 BCE for the time of the Judges as one block, including Joshua’s leadership; it says the length is not stated directly and is reached only by deduction (479 years from the Exodus to the temple foundation in 1034, less the known periods), so the value stays low. It also says the stated lengths of the Judges would total 410 years if successive, so some overlapped. it-2 “Judge” says the period ran about 300 years from Othniel to Samuel and “Judges, Book of” says the book covers some 330 years. The start c. 1450 BCE drawn earlier was an unsourced seed value, kept here only as that earlier value; the start is now 1473 BCE, the one the page states. The end is Saul’s rule, 1117 BCE."
+
+[[events]]
+id = "othniel-delivers-israel"
+title = { en = "Othniel delivers Israel from Cushan", it = "Otniel libera Israele" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+region = "canaan"
+people = ["othniel", "caleb-son-of-jephunneh"]
+refs = ["Judg 3:7-11"]
+confidence = "low"
+sources = ["Judg 3:8-11", { cite = "it-2 “Othniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003349" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:8: 8 years of servitude to Cushan-rishathaim of Mesopotamia; Judg 3:11: 40 years of rest. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "ehud-kills-eglon"
+title = { en = "Ehud kills Eglon of Moab", it = "Eud uccide Eglon" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+region = ["canaan", "transjordan"]
+people = ["ehud-son-of-gera", "eglon-king-of-moab"]
+refs = ["Judg 3:12-30"]
+confidence = "low"
+sources = ["Judg 3:14", "Judg 3:30", { cite = "it-1 “Ehud”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001268" }, { cite = "it-1 “Eglon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001264" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:14: 18 years under Eglon; Judg 3:30: 80 years of rest. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "shamgar-strikes-philistines"
+title = { en = "Shamgar strikes Philistines", it = "Samgar" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+region = "canaan"
+people = ["shamgar"]
+refs = ["Judg 3:31"]
+confidence = "low"
+sources = ["Judg 3:31", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 3:31 gives no length. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "deborah-and-barak"
+title = { en = "Deborah and Barak defeat Sisera", it = "Debora e Barac" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+place = "mount-tabor"
+people = ["deborah", "barak", "jael", "sisera-canaanite-army-chief", "jabin-king-of-canaan"]
+refs = ["Judg 4:1-5:31"]
+confidence = "low"
+sources = ["Judg 4:3", "Judg 5:31", { cite = "it-1 “Deborah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001138" }, { cite = "it-1 “Jabin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002272" }, { cite = "it-2 “Sisera”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004147" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 4:3: 20 years of Jabin’s oppression; Judg 5:31: 40 years of rest. Barak was to gather at Mount Tabor (Judg 4:6); the battle was at the Kishon (it-2 “Sisera”). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "gideon-defeats-midian"
+title = { en = "Gideon's 300 defeat Midian", it = "Gedeone sconfigge Madian" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+region = "canaan"
+people = ["gideon"]
+refs = ["Judg 6:1-8:35"]
+confidence = "low"
+sources = ["Judg 6:1", "Judg 8:28", { cite = "it-1 “Gideon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001685" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 6:1: 7 years under Midian; Judg 8:28: 40 years of rest in Gideon’s days. Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "abimelech-king-at-shechem"
+title = { en = "Abimelech's kingship and death", it = "Abimelec re di Sichem" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+place = "shechem"
+people = ["abimelech-son-of-gideon", "jotham-son-of-gideon"]
+refs = ["Judg 9:1-57"]
+confidence = "low"
+sources = ["Judg 9:22", "Judg 9:53-54", { cite = "it-1 “Abimelech”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000045" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 9:22: ruled three years; he followed Gideon (Judg 8:31) and Tola came after him (Judg 10:1). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "tola-and-jair"
+title = { en = "Judges Tola and Jair", it = "Tola e Iair" }
+when = { between = ["1467 BCE", "1173 BCE"] }
+region = ["canaan", "transjordan"]
+people = ["tola-son-of-puah", "jair-the-gileadite"]
+refs = ["Judg 10:1-5"]
+confidence = "low"
+sources = ["Judg 10:2", "Judg 10:3", { cite = "it-2 “Tola”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004444" }, { cite = "it-1 “Jair”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002305" }, { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }, { cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }]
+notes = "Judg 10:2: Tola judged 23 years; Judg 10:3: Jair judged 22 years (45 together, if one after the other, which the text does not require). Window is a bound, not a length: from the land division (c. 1467 BCE, Josh 14:10) to the start of Jephthah (c. 1173 BCE, it-2 “Jephthah”), since it-2 “Judges, Book of” says the main account (Judg 3:7-16) is basically in chronological order; no source opened gives this event a year, and it-1 “Chronology” says the periods of the Judges overlapped in part."
+
+[[events]]
+id = "jephthah-defeats-ammon"
+title = { en = "Jephthah defeats Ammon", it = "Iefte sconfigge Ammon" }
+when = { from = "c. 1173 BCE", to = "c. 1167 BCE" }
+region = "transjordan"
+people = ["jephthah"]
+refs = ["Judg 10:6-12:7"]
+confidence = "medium"
+sources = [{ cite = "it-2 “Jephthah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002413" }, "Judg 10:8", "Judg 12:7"]
+notes = "it-2 “Jephthah” reads the 300 years of Judg 11:26 as placing the start of his six-year judgeship about 1173 BCE; the end adds the six years of Judg 12:7. The article does not give the arithmetic. 18 years of Ammonite oppression came before him (Judg 10:8)."
+
+[[events]]
+id = "ibzan-elon-abdon"
+title = { en = "Judges Ibzan, Elon, Abdon", it = "Ibzan, Elon e Abdon" }
+when = { between = ["1167 BCE", "1117 BCE"] }
+region = "canaan"
+people = ["ibzan", "elon-the-zebulunite", "abdon-son-of-hillel"]
+refs = ["Judg 12:8-15"]
+confidence = "low"
+sources = ["Judg 12:9", "Judg 12:11", "Judg 12:14", { cite = "it-2 “Judges, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002546" }]
+notes = "Judg 12:9,11,14: 7, 10 and 8 years (25 together; it-2 “Judges, Book of” says about 25). The window runs from the end of Jephthah’s six years (c. 1167 BCE) to 1117 BCE: they follow Jephthah in the text (it-2 “Judges, Book of” says the main account, Judg 3:7-16, is basically in chronological order), but that they followed with no overlap is the batch’s own inference: it-1 “Chronology” says only that the stated lengths would total 410 years in succession against 356."
+
+[[events]]
+id = "birth-of-samson"
+title = { en = "Birth of Samson", it = "Nascita di Sansone" }
+when = { between = ["1167 BCE", "1117 BCE"] }
+place = "zorah"
+people = ["samson", "manoah"]
+refs = ["Judg 13:1-25"]
+confidence = "low"
+sources = ["Judg 13:1", "Judg 13:24"]
+notes = "Judg 13:1: 40 years under the Philistines began before his birth; Judg 13:24: Samson is born. It follows Abdon in the text. No year is stated."
+
+[[events]]
+id = "death-of-samson"
+title = { en = "Death of Samson", it = "Morte di Sansone" }
+when = { between = ["1167 BCE", "1117 BCE"] }
+region = "canaan"
+people = ["samson"]
+refs = ["Judg 16:23-31"]
+confidence = "low"
+sources = ["Judg 15:20", "Judg 16:21", "Judg 16:31", { cite = "it-2 “Samson”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003823" }]
+notes = "Judg 16:31: he judged Israel 20 years; buried between Zorah and Eshtaol. The verses place him in Gaza in prison (Judg 16:21) but do not name the town of the house he pulled down. No year is stated."
+
+[[events]]
+id = "elimelech-family-to-moab"
+title = { en = "Elimelech's family goes to Moab", it = "Elimelec va a Moab" }
+when = { between = ["1400 BCE", "1301 BCE"] }
+region = "transjordan"
+people = ["elimelech", "naomi"]
+refs = ["Ruth 1:1-5"]
+confidence = "low"
+sources = ["Ruth 1:1-4", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }]
+notes = "Ruth 1:1: in the days of the judges, during a famine. it-1 “Boaz” says “about the 14th century BCE” for Boaz; neither it-2 “Ruth” nor “Ruth, Book of” dates the account (about 11 years, per the latter). The window is that vague century and does not fit David’s birth in 1107 BCE by two generations (Obed, Jesse, David would span about 200 years); the century is the loose figure of it-1 “Boaz”, said of Boaz only."
+
+[[events]]
+id = "boaz-marries-ruth"
+title = { en = "Boaz marries Ruth; Obed born", it = "Boaz sposa Rut" }
+when = { between = ["1400 BCE", "1301 BCE"] }
+place = "bethlehem"
+people = ["boaz", "ruth", "naomi", "obed-son-of-boaz"]
+refs = ["Ruth 4:1-22"]
+confidence = "low"
+sources = ["Ruth 4:9-17", { cite = "it-1 “Boaz, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000779" }, { cite = "it-2 “Ruth, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003777" }]
+notes = "Ruth 4:13-17: Boaz took Ruth and Obed was born. Same vague century window as above (it-1 “Boaz”); it does not fit David’s birth in 1107 BCE by two generations (Obed → Jesse → David would span about 200 years), and the century is the page’s loose figure, said of Boaz only."
+
+[[events]]
+id = "hannah-prays-samuel-born"
+title = { en = "Hannah's prayer; birth of Samuel", it = "Anna e la nascita di Samuele" }
+when = "before 1137 BCE"
+place = "shiloh"
+people = ["hannah", "elkanah-father-of-samuel", "samuel", "eli"]
+refs = ["1 Sam 1:1-28"]
+confidence = "low"
+sources = ["1 Sam 1:20", { cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }, { cite = "it-1 “Hannah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001861" }]
+notes = "No article gives the year (it-2 “Samuel” and it-1 “Hannah” state none). Samuel was a young servant at Shiloh when Eli died (1 Sam 3, 4); Eli’s death is bounded below as before 1137 BCE, so the birth is earlier still. The earlier unsourced birth year c. 1180 BCE was removed from Samuel’s person entry in the review."
+
+[[events]]
+id = "ark-captured-eli-dies"
+title = { en = "Ark captured; Eli dies", it = "L’Arca catturata; morte di Eli" }
+when = "before 1137 BCE"
+place = "shiloh"
+people = ["eli", "hophni", "phinehas-son-of-eli", "samuel"]
+refs = ["1 Sam 4:1-22"]
+confidence = "low"
+sources = ["1 Sam 4:10-18", "1 Sam 7:2", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }, { cite = "it-1 “Eli, I”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001290" }]
+notes = "1 Sam 4:18: Eli died aged 98 after judging 40 years. 1 Sam 6:1: the Ark stayed seven months in Philistine territory, then 20 years passed from its coming to Kiriath-jearim (1 Sam 7:2) before the assembly at Mizpah, which comes before the request for a king (1 Sam 8). Saul’s rule begins 1117 BCE (it-1 “Chronology”), so the capture lies more than 20 years before: before 1137 BCE. An inference from the order of the text, not stated."
+
+[[events]]
+id = "ark-at-kiriath-jearim-mizpah-victory"
+title = { en = "Samuel at Mizpah; Philistines routed", it = "Samuele a Mizpa" }
+when = "before 1117 BCE"
+place = "mizpah-in-benjamin"
+people = ["samuel"]
+refs = ["1 Sam 7:1-17"]
+confidence = "low"
+sources = ["1 Sam 7:2", "1 Sam 7:5-16", { cite = "it-2 “Samuel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003824" }, { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "1 Sam 7:2: 20 years from the Ark’s coming to Kiriath-jearim; 1 Sam 7:5-14 the assembly at Mizpah and the victory over the Philistines; 1 Sam 7:15: Samuel judged all his life. It precedes the request for a king (1 Sam 8:4-5) and so Saul (1117 BCE). No year is stated."
+
+[[events]]
+id = "ark-among-philistines"
+title = { en = "The Ark among the Philistines", it = "L’Arca fra i filistei" }
+when = "before 1137 BCE"
+place = "ashdod"
+refs = ["1 Sam 5:1-6:21"]
+confidence = "low"
+sources = ["1 Sam 5:1", "1 Sam 6:1", "1 Sam 7:2", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
+notes = "1 Sam 6:1: seven months in Philistine territory, from Ashdod to the return to Beth-shemesh (1 Sam 5:1, 6:13) and then Kiriath-jearim. It follows the capture (event ark-captured-eli-dies) and so carries the same bound: before 1137 BCE (20 years from the Ark’s coming to Kiriath-jearim until Mizpah, 1 Sam 7:2, before Saul in 1117 BCE). No year is stated. The event is placed at Ashdod, where it begins (1 Sam 5:1); it goes on to Beth-shemesh (6:13) and Kiriath-jearim (7:1)."

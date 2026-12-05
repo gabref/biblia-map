@@ -10,3 +10,133 @@ written = "580 BCE"
 refersTo = [{ when = "c. 920 BCE - 580 BCE", region = "canaan" }]
 confidence = "high"
 sources = ["nwtsty Table of the Books of the Bible"]
+
+[[overrides]]
+chapters = 1
+refersTo = [
+  { person = "ahaziah-king-of-israel", when = "c. 919 BCE - c. 917 BCE", region = "samaria", mode = "narrates", confidence = "medium", sources = ["2 Ki 1:1-18"], notes = "Derived: Ahaziah’s short reign as stored (c. 919-c. 917 BCE); his illness and Elijah’s message fill the chapter." },
+]
+
+[[overrides]]
+chapters = "2-7"
+refersTo = [
+  { when = "c. 917 BCE - c. 905 BCE", region = ["samaria", "aram"], label = { en = "Elijah taken up; Elisha’s early ministry; the wars with Moab and Syria", it = "Elia portato via; i primi anni di Eliseo; le guerre con Moab e Siria" }, mode = "narrates", refs = "2 Ki 2:1-7:20", confidence = "low", sources = ["2 Ki 2:1-7:20"], notes = "Bounded only: ch. 2 follows the death of Ahaziah of Israel (2 Ki 1:17), so the span runs from the start of Jehoram of Israel (c. 917 BCE) to the end of his reign (c. 905 BCE), both stored in the people file; the chapters name no year and the order of Elisha’s miracles within it is not dated." },
+]
+
+[[overrides]]
+chapters = 8
+refersTo = [
+  { when = "913 BCE - c. 905 BCE", region = ["judah", "aram"], label = { en = "Elisha and Hazael; Jehoram and Ahaziah of Judah", it = "Eliseo e Azael; Ieoram e Acazia di Giuda" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 8:1-29"], notes = "Derived: from the start of Jehoram of Judah (913 BCE) to the end of Jehoram of Israel (c. 905 BCE), stored in the people file. 8:1-6 (the Shunammite’s land) is not dated within it." },
+]
+
+[[overrides]]
+chapters = 9
+refersTo = [
+  { event = "jehu-anointed-and-kills-joram", mode = "narrates", confidence = "high", sources = ["2 Ki 9:1-37"], notes = "The event is c. 904 BCE (Jehu’s start in the data) and Jehoram of Israel’s reign ends c. 905 BCE: one year apart, both circa, and the Jehoram entry says its last year touches Jehu’s first. Ch. 8 therefore ends where this chapter begins, within a year." },
+]
+
+[[overrides]]
+chapters = 10
+refersTo = [
+  { event = "jehu-anointed-and-kills-joram", mode = "narrates", refs = "2 Ki 10:1-28", confidence = "medium", sources = ["2 Ki 10:1-28"], notes = "The destruction of Ahab’s house and Baal worship continues the coup of ch. 9." },
+  { when = "c. 904 BCE - c. 877 BCE", region = "samaria", label = { en = "Jehu’s reign over Israel", it = "Il regno di Ieu su Israele" }, mode = "narrates", refs = "2 Ki 10:29-36", confidence = "medium", sources = ["2 Ki 10:29-36"], notes = "Derived: 28 years (2 Ki 10:36) from c. 904 BCE (stored on jehu-son-of-nimshi), to c. 877 BCE as stored." },
+]
+
+[[overrides]]
+chapters = 11
+refersTo = [
+  { when = "c. 905 BCE - 898 BCE", place = "jerusalem", label = { en = "Athaliah’s rule; Jehoash made king", it = "Atalia regna; Ioas fatto re" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 11:1-21"], notes = "Derived: Athaliah’s reign (c. 905-c. 899 BCE) and the start of Jehoash’s (898 BCE), both stored in the people file; 2 Ki 11:21 has him 7 years old." },
+]
+
+[[overrides]]
+chapters = 12
+refersTo = [
+  { when = "898 BCE - 859 BCE", place = "jerusalem", label = { en = "Jehoash of Judah and the temple repairs", it = "Ioas di Giuda e le riparazioni del tempio" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 12:1-21"], notes = "Derived: his 40 years (2 Ki 12:1) as stored: 898-859 BCE." },
+]
+
+[[overrides]]
+chapters = 13
+refersTo = [
+  { when = "876 BCE - c. 844 BCE", region = "samaria", label = { en = "Jehoahaz and Jehoash of Israel; Elisha’s death", it = "Ioacaz e Ioas di Israele; morte di Eliseo" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 13:1-25"], notes = "Derived: from the start of Jehoahaz (876 BCE) to the end of Jehoash of Israel (c. 844 BCE), stored in the people file; Elisha dies in Jehoash’s reign (13:14-20)." },
+]
+
+[[overrides]]
+chapters = 14
+refersTo = [
+  { when = "858 BCE - c. 803 BCE", region = ["judah", "samaria"], label = { en = "Amaziah of Judah and Jeroboam II of Israel", it = "Amazia di Giuda e Geroboamo II di Israele" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 14:1-29"], notes = "Derived: from the start of Amaziah (858 BCE) to the end of Jeroboam II (c. 803 BCE), stored in the people file." },
+]
+
+[[overrides]]
+chapters = 15
+refersTo = [
+  { when = "829 BCE - c. 758 BCE", region = ["judah", "samaria"], label = { en = "Azariah (Uzziah) and Jotham of Judah; the kings of Israel to Pekah and Hoshea", it = "Azaria (Uzzia) e Iotam di Giuda; i re di Israele fino a Peca e Osea" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 15:1-38"], notes = "Derived: from the start of Uzziah (829 BCE) to Hoshea’s conspiracy against Pekah (c. 758 BCE, start of Hoshea’s reign in the data), 2 Ki 15:30. Where the chapter counts years it does not match the stored reigns exactly; the stored values are used. Open point, 2 Ki 15:30 (“20th year of Jotham”) against Jotham’s 16 years (15:33; 777-762 BCE in the data): the Hoshea entry now draws his reign from c. 758 BCE, which agrees with counting the 20 years from the start of Jotham’s kingship (777 - 19 = 758); it keeps c. 748 BCE as the year his rule was fully established, from which the nine years of 2 Ki 17:1 run to 740 BCE. The Pekah entry ends c. 759 BCE and carries the same tension. The chapter is read here with the stored values, not reconciled." },
+]
+
+[[overrides]]
+chapters = 16
+refersTo = [
+  { person = "ahaz-king-of-judah", when = "761 BCE - 746 BCE", place = "jerusalem", mode = "narrates", confidence = "medium", sources = ["2 Ki 16:1-20"], notes = "Derived: Ahaz’s 16 years (2 Ki 16:2) as stored: 761-746 BCE." },
+]
+
+[[overrides]]
+chapters = 17
+refersTo = [
+  { event = "fall-of-samaria", mode = "narrates", refs = "2 Ki 17:1-6", confidence = "high", sources = ["2 Ki 17:1-6"], notes = "17:7-41 reflects on the exile and the resettlement of the land; not dated by the chapter." },
+]
+
+[[overrides]]
+chapters = 18
+refersTo = [
+  { event = "hezekiah-reforms", mode = "narrates", refs = "2 Ki 18:1-8", confidence = "high", sources = ["2 Ki 18:1-8"] },
+  { event = "fall-of-samaria", mode = "narrates", refs = "2 Ki 18:9-12", confidence = "medium", sources = ["2 Ki 18:9-12"], notes = "An aside in the account of Hezekiah: Samaria falls in his 6th year (18:10)." },
+  { event = "sennacherib-invades-judah", mode = "narrates", refs = "2 Ki 18:13-37", confidence = "high", sources = ["2 Ki 18:13-37"] },
+]
+
+[[overrides]]
+chapters = 19
+refersTo = [
+  { event = "sennacherib-invades-judah", mode = "narrates", confidence = "high", sources = ["2 Ki 19:1-37"] },
+]
+
+[[overrides]]
+chapters = 20
+refersTo = [
+  { when = "732 BCE", place = "jerusalem", label = { en = "Hezekiah’s illness and the envoys of Babylon", it = "Malattia di Ezechia e gli inviati di Babilonia" }, mode = "narrates", refs = "2 Ki 20:1-19", confidence = "medium", sources = ["2 Ki 20:1-19"], notes = "Derived: 15 years were added (2 Ki 20:6) to a reign that ends 717 BCE (stored on hezekiah): 717 + 15 = 732 BCE." },
+]
+
+[[overrides]]
+chapters = 21
+refersTo = [
+  { when = "716 BCE - 660 BCE", place = "jerusalem", label = { en = "Manasseh and Amon of Judah", it = "Manasse e Amon di Giuda" }, mode = "narrates", confidence = "medium", sources = ["2 Ki 21:1-26"], notes = "Derived: Manasseh 55 years (2 Ki 21:1) from 716 BCE and Amon’s 2 years, to 660 BCE, as stored in the people file." },
+]
+
+[[overrides]]
+chapters = 22
+refersTo = [
+  { event = "josiah-finds-the-law-book", mode = "narrates", refs = "2 Ki 22:3-20", confidence = "high", sources = ["2 Ki 22:3-20"], notes = "22:1-2 introduces Josiah (8 years old at his accession, 659 BCE)." },
+]
+
+[[overrides]]
+chapters = 23
+refersTo = [
+  { event = "josiah-reforms-and-passover", mode = "narrates", refs = "2 Ki 23:1-25", confidence = "high", sources = ["2 Ki 23:1-25"] },
+  { event = "josiah-killed-at-megiddo", mode = "narrates", refs = "2 Ki 23:29-30", confidence = "high", sources = ["2 Ki 23:29-30"] },
+  { when = "628 BCE - 618 BCE", place = "jerusalem", label = { en = "Jehoahaz and Jehoiakim of Judah", it = "Ioacaz e Ioiachim di Giuda" }, mode = "narrates", refs = "2 Ki 23:31-37", confidence = "medium", sources = ["2 Ki 23:31-37"], notes = "Derived: Jehoahaz (628 BCE, 3 months) then Jehoiakim’s 11 years (2 Ki 23:36) to 618 BCE, as stored." },
+]
+
+[[overrides]]
+chapters = 24
+refersTo = [
+  { when = "628 BCE - 618 BCE", region = "judah", label = { en = "Jehoiakim and Nebuchadnezzar’s first attacks", it = "Ioiachim e i primi attacchi di Nabucodonosor" }, mode = "narrates", refs = "2 Ki 24:1-7", confidence = "medium", sources = ["2 Ki 24:1-7"], notes = "Derived: Jehoiakim’s reign as stored (628-618 BCE); the verses say only “in his days”." },
+  { event = "jehoiachin-exiled", mode = "narrates", refs = "2 Ki 24:8-17", confidence = "high", sources = ["2 Ki 24:8-17"] },
+  { when = "617 BCE", place = "jerusalem", label = { en = "Zedekiah made king and his rebellion", it = "Sedechia fatto re e la sua ribellione" }, mode = "narrates", refs = "2 Ki 24:18-20", confidence = "medium", sources = ["2 Ki 24:18-20"], notes = "Derived: the start of Zedekiah’s reign as stored (617 BCE)." },
+]
+
+[[overrides]]
+chapters = 25
+refersTo = [
+  { event = "jerusalem-siege-begins", mode = "narrates", refs = "2 Ki 25:1-2", confidence = "high", sources = ["2 Ki 25:1-2"] },
+  { event = "fall-of-jerusalem", mode = "narrates", refs = "2 Ki 25:3-21", confidence = "high", sources = ["2 Ki 25:3-21"] },
+  { when = "after 607 BCE", region = ["judah", "egypt"], label = { en = "Gedaliah and the flight to Egypt", it = "Ghedalia e la fuga in Egitto" }, mode = "narrates", refs = "2 Ki 25:22-26", confidence = "low", sources = ["2 Ki 25:22-26"], notes = "Bounded only: after the fall of Jerusalem (607 BCE); the text gives no year." },
+  { when = "580 BCE", region = "babylonia", label = { en = "Jehoiachin freed in Babylon", it = "Ioiachin liberato a Babilonia" }, mode = "narrates", refs = "2 Ki 25:27-30", confidence = "medium", sources = ["2 Ki 25:27-30"], notes = "Derived: 37th year of the exile (2 Ki 25:27) counted from 617 BCE (jehoiachin-exiled): 617 - 37 = 580 BCE, the value the Jeremiah 52 override already uses." },
+]

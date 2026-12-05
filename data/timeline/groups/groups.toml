@@ -44,7 +44,7 @@ when = { to = "539 BCE" }
 region = "babylonia"
 place = "babylon"
 refs = ["Dan 2:37-38", "Dan 5:30-31"]
-notes = "Start left open until checked; Nebuchadnezzar's reign begins in 625 BCE."
+notes = "Start left open until checked; Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
 
 [[groups]]
 id = "medo-persian-empire"
@@ -52,7 +52,128 @@ name = { en = "Medo-Persian Empire", it = "Impero medo-persiano" }
 kind = "empire"
 scope = "world"
 importance = "major"
-when = { from = "539 BCE" }
+when = { from = "539 BCE", to = "331 BCE" }
 region = "persia"
 refs = ["Dan 5:28", "Dan 8:20"]
-notes = "End left open until checked (fall to Greece under Alexander)."
+confidence = "medium"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }]
+notes = "End 331 BCE is the year of the event alexander-defeats-persia (Gaugamela), which is itself not sourced in the data. Neither page opened states that year: it-1 “Alexander” names the battle near Gaugamela and the later murder of Darius III without years; Livius has the crossing of the Euphrates in summer 331 and the winter in Persepolis in 330, so 331 is derived and the end is not a single dated event."
+
+# Added by research batch world-01 (world powers). See docs/timeline/research-log/world-01.md.
+
+[[groups]]
+id = "kingdom-of-egypt"
+name = { en = "Egypt (pharaohs)", it = "Egitto (faraoni)" }
+kind = "kingdom"
+scope = "world"
+importance = "major"
+region = "egypt"
+refs = ["1 Ki 14:25", "2 Ki 23:29", "Jer 44:30"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Egypt, Egyptian”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001265" }]
+notes = "No dates: Egypt is older than the timeline's start and the Insight article places its loss of independence in 525 BCE (Persian conquest) and 332 BCE (Alexander), after which the Ptolemies ruled. The end is left open on purpose; the pharaohs of the batch are its rulers (periods `of` this id)."
+
+[[groups]]
+id = "assyrian-empire"
+name = { en = "Assyrian Empire", it = "Impero assiro" }
+kind = "empire"
+scope = "world"
+importance = "major"
+region = "assyria"
+place = "nineveh"
+refs = ["2 Ki 15:19", "2 Ki 17:6", "Isa 36:1", "Nah 3:18-19"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Assyria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000447" }]
+notes = "Start and end left open. It ends with the fall of Nineveh, which the JW chronology puts in 632 BCE and secular history in 612 BCE (event fall-of-nineveh); the secular reign dates of its late kings (Ashurbanipal to 631) would fall outside a 632 end, so no end is written until the owner chooses. Nineveh was the main capital in the Bible's time, but Sargon II built Dur-Sharrukin and earlier capitals existed, so `place` names the seat of the late empire only."
+
+[[groups]]
+id = "greek-empire"
+name = { en = "Greek (Macedonian) Empire", it = "Impero greco (macedone)" }
+kind = "empire"
+scope = "world"
+importance = "major"
+when = "336-301 BCE"
+region = "greece"
+refs = ["Dan 8:5-8", "Dan 8:20-22", "Dan 11:3-4"]
+confidence = "medium"
+sources = [{ cite = "it-1 “Alexander” (No. 1)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000192" }, { cite = "Livius, Alexander the Great", url = "https://www.livius.org/articles/person/alexander-the-great/" }, { cite = "Livius, The battle of Ipsus", url = "https://www.livius.org/articles/battle/ipsus/" }]
+notes = "From Alexander's accession (336 BCE, Livius) to the settlement after Ipsus (301 BCE: Livius; the Insight article says four generals had separate sections by 301). 'Fifth world power' in the Insight article. The two end dates are my choice of bounds for the single-ruler empire; the kingdoms that followed (Ptolemaic Egypt, Seleucid empire, Macedonia, Thrace/Asia Minor) are not written as groups in this batch."
+
+[[groups]]
+id = "roman-empire"
+name = { en = "Roman Empire", it = "Impero romano" }
+kind = "empire"
+scope = "world"
+importance = "major"
+when = { from = "27 BCE" }
+region = "italy"
+place = "rome"
+refs = ["Luke 2:1", "Luke 3:1", "Acts 25:11"]
+confidence = "medium"
+sources = [{ cite = "it-2 “Rome”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003763" }]
+notes = "Start = 27 BCE, when Octavian was proclaimed Augustus and became emperor (it-2 “Rome”). Octavian was sole ruler from 31 BCE; Rome had taken Judea in 63 BCE (event pompey-takes-jerusalem), long before it had emperors. The existing people augustus, tiberius and claudius (06-first-century.toml) carry no `of`; the project manager can add `of = \"roman-empire\"`. End left open (Rome fell in 476 CE per the same article; far beyond the Bible's time)."
+
+# ---- Neighbouring nations of the time of the kings (batch gaps-kingdom-01) ----
+# No dates: no source opened dates the beginning or end of these kingdoms, so they have none. They are
+# attached to people and events so that the page can group them.
+
+[[groups]]
+id = "kingdom-of-tyre"
+name = { en = "Kingdom of Tyre", it = "Regno di Tiro" }
+aliases = ["Phoenicia"]
+kind = "kingdom"
+region = "phoenicia"
+place = "tyre"
+refs = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14"]
+confidence = "medium"
+sources = ["1 Ki 5:1"]
+notes = "The verses show a king of Tyre allied with David and Solomon. Sidon, from where Jezebel came (1 Ki 16:31), is not part of this group."
+
+[[groups]]
+id = "kingdom-of-aram-damascus"
+name = { en = "Syria of Damascus (Aram)", it = "Siria di Damasco (Aram)" }
+kind = "kingdom"
+region = "aram"
+place = "damascus"
+refs = ["1 Ki 15:18", "1 Ki 20:1", "2 Ki 13:3", "2 Ki 16:9"]
+confidence = "medium"
+sources = ["1 Ki 15:18", "2 Ki 16:9"]
+notes = "The kingdom whose kings Ben-hadad, Hazael and Rezin the verses name, with Damascus as capital; it ends when Tiglath-pileser took Damascus (2 Ki 16:9), but no year is stored."
+
+[[groups]]
+id = "kingdom-of-moab"
+name = { en = "Kingdom of Moab", it = "Regno di Moab" }
+kind = "kingdom"
+region = "transjordan"
+refs = ["2 Sam 8:2", "2 Ki 3:4-27"]
+confidence = "medium"
+sources = ["2 Sam 8:2", "2 Ki 3:4"]
+notes = "Moab paid tribute to David and later to Ahab, and rebelled under Mesha."
+
+[[groups]]
+id = "kingdom-of-edom"
+name = { en = "Kingdom of Edom", it = "Regno di Edom" }
+kind = "kingdom"
+refs = ["2 Sam 8:13-14", "2 Ki 8:20-22", "2 Ki 16:6"]
+confidence = "medium"
+sources = ["2 Sam 8:14", "2 Ki 8:20"]
+notes = "Garrisoned by David, it revolted against Judah in Jehoram’s day and set up its own king (2 Ki 8:20). No region is set: no region of the data covers Edom."
+
+[[groups]]
+id = "kingdom-of-ammon"
+name = { en = "Kingdom of Ammon", it = "Regno di Ammon" }
+kind = "kingdom"
+region = "transjordan"
+refs = ["2 Sam 10:1-2", "2 Sam 12:26-31"]
+confidence = "medium"
+sources = ["2 Sam 10:1"]
+notes = "A kingdom with its own king (Hanun) in David’s time."
+
+[[groups]]
+id = "philistines"
+name = { en = "Philistines", it = "Filistei" }
+kind = "nation"
+refs = ["1 Sam 31:1-2", "2 Sam 5:17-25", "2 Sam 8:1"]
+confidence = "medium"
+sources = ["2 Sam 8:1"]
+notes = "The enemy of Saul and David on the coastal plain. No region is set because no region of the data covers Philistia."

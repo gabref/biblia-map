@@ -1,0 +1,85 @@
+.map-well, .map-panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.map-well { padding: 8px; }
+.map-well-head, .map-lens-head, .map-tools, .map-route-legend, .map-route-legend span { display: flex; align-items: center; gap: 6px; }
+.map-well-head { justify-content: space-between; padding: 0 0 6px 4px; }
+.map-stage { position: relative; }
+.map-interaction, .map-lens { background: var(--sea); border-radius: 8px; }
+.map-interaction { touch-action: none; user-select: none; cursor: grab; }
+.map-interaction:active { cursor: grabbing; }
+.map-interaction svg, .map-lens svg { display: block; width: 100%; }
+.map-interaction > svg { border-radius: inherit; }
+.map-label { font-size: 11px; paint-order: stroke; stroke: var(--land); stroke-width: 2.5px; stroke-linejoin: round; }
+.map-moving-person { transition: transform 300ms ease; }
+@media (prefers-reduced-motion: reduce) { .map-moving-person { transition: none; } }
+.map-tools, .map-lens, .map-lens-show, .map-route-legend { position: absolute; }
+.map-tools { left: 8px; top: 8px; flex-wrap: wrap; max-width: 65%; align-items: flex-start; }
+.map-tools .tl-seg, .map-crumb, .map-route-legend { border-radius: 6px; background: var(--surface); }
+.map-lens, .map-lens-show { top: 1.8%; right: 1.1%; }
+.map-lens { overflow: hidden; border: 1.2px solid var(--ink-2); }
+.map-lens-head { position: absolute; inset: 0 0 auto; padding: 3px; background: var(--surface); color: var(--ink); font-size: 11px; }
+.map-lens-head span { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-lens-head button { padding: 2px; }
+.map-route-legend { right: 8px; bottom: 8px; padding: 3px 6px; font-size: 11px; }
+.map-route-legend i { width: 16px; border-top: 2px solid; }
+.map-route-legend .map-key-sea { border-top-style: dashed; }
+.map-route-legend .map-key-supposed { opacity: .6; border-top-style: dotted; }
+
+.map-page { min-width: 0; color: var(--ink); }
+.map-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.map-main, .map-side, .map-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.map-main { flex: 3 1 540px; }
+.map-side { flex: 1 1 290px; max-width: 360px; }
+.map-scene-panels { display: flex; flex-wrap: wrap; gap: 12px; }
+.map-scene-panels > section { flex: 1 1 240px; }
+.map-panel { align-items: flex-start; padding: 16px 18px; overflow-wrap: anywhere; }
+.map-panel h2, .map-panel h3, .map-panel p, .map-panel dl { margin: 0; }
+.map-panel h2 { font-family: var(--font-serif); font-size: 1.25rem; }
+.map-panel h3 { font-size: .94rem; }
+.map-panel header, .map-controls, .map-chips, .map-journey-head, .map-picker-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.map-panel header { width: 100%; justify-content: space-between; }
+.map-page button, .map-picker button { background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; cursor: pointer; font: inherit; font-size: .82rem; }
+.map-page button:disabled { cursor: default; }
+.map-page button[aria-pressed=true], .map-page button[aria-current=true], .map-picker button[aria-pressed=true] { border-color: var(--select); background: var(--select-soft); }
+.map-page .map-primary, .map-picker .map-primary { color: var(--on-select); background: var(--select); border-color: var(--select); }
+.map-page .map-time { padding: 12px 14px 8px; }
+.map-controls button { display: inline-flex; height: 34px; align-items: center; gap: 6px; }
+.map-year { font-family: var(--font-serif); font-size: 26px; }
+.map-slider { display: block; width: 100%; touch-action: none; user-select: none; cursor: ew-resize; }
+.map-slider text { font-size: 10px; }
+.map-panel small { color: var(--ink-2); }
+.map-dot, .map-swatch { display: inline-block; flex: none; margin-inline-end: 5px; }
+.map-dot { width: 8px; height: 8px; border-radius: 50%; }
+.map-swatch { width: 14px; height: 14px; border-width: 2px; border-radius: 2px; }
+.map-page .map-row { display: block; width: 100%; background: var(--surface-raised); padding: 8px 10px; border-radius: 8px; text-align: start; font-size: .85rem; }
+.map-row small, .map-journey { display: block; }
+.map-chips button small { margin-inline-start: .4em; }
+.map-chips button { border-radius: 999px; }
+.map-page .map-region-name { margin-bottom: 4px; background: transparent; border: 0; font-weight: 600; }
+.map-status, .map-leg-details { width: 100%; padding: 8px 10px; background: var(--select-soft); border-radius: 8px; font-size: .88rem; }
+.map-panel dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; font-size: .85rem; }
+.map-panel dd { margin: 0; }
+.map-panel dl dt { color: var(--ink-2); }
+.map-journey, .map-panel > .tl-disclosure { width: 100%; min-width: 0; }
+.map-journey-head { align-items: stretch; flex-wrap: nowrap; }
+.map-journey-head > .map-row { flex: 1; }
+.map-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 4px; }
+.map-picker.ui-sheet { --sheet-w: 900px; }
+.map-picker .ui-sheet__body { display: grid; gap: 12px; }
+.map-picker input[type=search] { width: 100%; background: var(--surface-raised); color: var(--ink); padding: 8px; border: 1px solid var(--line-strong); border-radius: 6px; }
+.map-picker-group { position: sticky; top: 0; padding-block: 6px; background: var(--surface); z-index: 1; }
+.map-picker-group h3 { margin: 0; }
+.map-picker-group .caption { margin-right: auto; }
+.map-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 2px 12px; }
+.map-picker-grid label { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 5px; }
+.map-picker-grid small { margin-left: auto; color: var(--ink-2); }
+.map-picker input[type=checkbox] { accent-color: var(--select); }
+.map-page .map-lens-head button { padding: 1px 3px; }
+@media (max-width: 600px) {
+   .map-side { max-width: 100%; }
+   .map-tools { top: 3px; left: 3px; gap: 2px; }
+   .map-tools button { padding: 2px 4px; font-size: .72rem; }
+   .map-lens-head { flex-wrap: wrap; gap: 2px; }
+   .map-lens-head span { flex-basis: 100%; }
+   .map-picker .ui-sheet__footer { flex-wrap: wrap; }
+}
+.map-picker.ui-sheet--center .ui-sheet__surface { width: min(900px, 100%); }

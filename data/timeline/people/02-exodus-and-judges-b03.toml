@@ -1,0 +1,949 @@
+# Batch 03: people of Num 31:8 to 1 Sam 7:1 who had no entry yet.
+# Every period is a window taken from an entry or event already in the data; no year here is stated by a source except Rahab’s 1473 BCE (it-2 “Rahab”).
+# Opened: Insight Rahab, Achan, Adoni-bezek, Cushan-rishathaim, Adoni-zedek, Jonathan, Gilead. Everything is review = pending.
+
+[[people]]
+id = "reba"
+name = { en = "Reba", it = "Reba" }
+sex = "male"
+roles = ["ruler"]
+region = "midian"
+refs = ["Num 31:8"]
+sources = ["Num 31:8"]
+notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). No other detail is read."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "King of Midian, killed in the war of Num 31", it = "Re di Madian, ucciso nella guerra di Num 31" }
+confidence = "low"
+sources = ["Num 31:8"]
+notes = "Window: event war-against-midian (between 1474 and 1473 BCE; Num 31:1-2, 7-8: before Moses dies in the 40th year). The verse gives no year."
+
+
+[[people]]
+id = "rekem-king-of-midian"
+name = { en = "Rekem", it = "Rechem" }
+sex = "male"
+roles = ["ruler"]
+region = "midian"
+refs = ["Num 31:8"]
+sources = ["Num 31:8"]
+notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). No other detail is read."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "King of Midian, killed in the war of Num 31", it = "Re di Madian, ucciso nella guerra di Num 31" }
+confidence = "low"
+sources = ["Num 31:8"]
+notes = "Window: event war-against-midian (between 1474 and 1473 BCE; Num 31:1-2, 7-8: before Moses dies in the 40th year). The verse gives no year."
+
+
+[[people]]
+id = "jair-son-of-manasseh"
+name = { en = "Jair (son of Manasseh)", it = "Iair (figlio di Manasse)" }
+sex = "male"
+region = "transjordan"
+refs = ["Num 32:41", "Deut 3:14"]
+sources = ["Num 32:41", "Deut 3:14"]
+notes = "Num 32:41: captured the tent villages in Gilead and named them Havvoth-jair. Not the judge Jair of Judg 10:3 (entry jair-the-gileadite)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Took the tent villages, named Havvoth-jair", it = "Conquista gli accampamenti, chiamati Avvot-Iair" }
+confidence = "low"
+sources = ["Num 32:41"]
+notes = "Window: events sihon-and-og-defeated and death-of-moses (Num 32:33-42 follows the defeat of Sihon and Og; Moses died in 1473 BCE). The verse gives no year."
+
+
+[[people]]
+id = "nobah"
+name = { en = "Nobah", it = "Noba" }
+sex = "male"
+region = "transjordan"
+refs = ["Num 32:42"]
+sources = ["Num 32:42"]
+notes = "Num 32:42: captured Kenath and its towns and named it Nobah. No other mention read."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1474 BCE", "1473 BCE"] }
+role = "lived"
+label = { en = "Took Kenath, named it Nobah", it = "Conquista Chenat, chiamata Noba" }
+confidence = "low"
+sources = ["Num 32:42"]
+notes = "Window: events sihon-and-og-defeated and death-of-moses (Num 32:33-42 follows the defeat of Sihon and Og; Moses died in 1473 BCE). The verse gives no year."
+
+
+[[people]]
+id = "rahab"
+name = { en = "Rahab", it = "Raab" }
+sex = "female"
+spouses = ["salmon"]
+region = "canaan"
+refs = ["Josh 2:1", "Josh 6:25", "Matt 1:5"]
+tags = ["conquest"]
+sources = ["Josh 2:1", "Josh 6:25", "Matt 1:5", { cite = "it-2 “Rahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003623" }]
+notes = "A prostitute of Jericho who hid the two spies (Josh 2:1; 6:25) and was spared with her father’s household; “she lives in Israel to this day” (Josh 6:25). Matt 1:5: Salmon became father to Boaz by Rahab. it-2 “Rahab” (opened) says she became Salmon’s wife and Boaz’s mother, and dates the spies’ entry to the spring of 1473 BCE; it gives no birth or death date."
+
+[[people.periods]]
+place = "jericho"
+when = "1473 BCE"
+role = "lived"
+label = { en = "Hides the spies at Jericho", it = "Nasconde le spie a Gerico" }
+confidence = "high"
+sources = ["Josh 2:1", { cite = "it-2 “Rahab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003623" }]
+notes = "it-2 “Rahab” gives the spring of 1473 BCE for the spies’ entry into Jericho; it does not date her life."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1473 BCE" }
+role = "lived"
+label = { en = "Lives in Israel after Jericho", it = "Vive in Israele dopo Gerico" }
+confidence = "low"
+sources = ["Josh 6:25", "Matt 1:5"]
+notes = "Window: from the fall of Jericho (event fall-of-jericho, 1473 BCE). Josh 6:25 says she lives in Israel to this day; Matt 1:5 makes her the mother of Boaz. No end is stated."
+
+
+[[people]]
+id = "achan"
+name = { en = "Achan", it = "Acan" }
+aliases = ["Achar", "Acar"]
+sex = "male"
+parents = ["carmi-father-of-achar"]
+region = "canaan"
+refs = ["Josh 7:1", "Josh 7:18-26", "1 Chron 2:7"]
+sources = ["Josh 7:1", "1 Chron 2:7", { cite = "it-1 “Achan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000074" }]
+notes = "Josh 7:1: son of Carmi (entry carmi-father-of-achar), son of Zabdi, son of Zerah, of Judah; took what was devoted to destruction at Jericho. 1 Chron 2:7 calls him Achar. it-1 “Achan” (opened) says he and his household were stoned in the Valley of Achor and gives no date."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "Takes what was devoted at Jericho; put to death", it = "Prende ciò che era votato alla distruzione; messo a morte" }
+confidence = "low"
+sources = ["Josh 7:1", { cite = "it-1 “Achan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000074" }]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 7 follows the fall of Jericho (1473 BCE) and precedes the end of the conquest. it-1 “Achan” gives no date."
+
+
+[[people]]
+id = "carmi-father-of-achar"
+name = { en = "Carmi", it = "Carmi" }
+sex = "male"
+parents = ["zabdi-son-of-zerah"]
+region = "canaan"
+refs = ["Josh 7:1", "1 Chron 2:7"]
+importance = "minor"
+sources = ["Josh 7:1", "1 Chron 2:7"]
+notes = "Father of Achan (Josh 7:1), called Achar in 1 Chron 2:7. Zabdi, Zerah and the other names above him in Josh 7:1 are left out as lineage only."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1467 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Josh 7:1", "1 Chron 2:7"]
+notes = "Window: father of Achan (Josh 7:1), whose act falls in the conquest (event conquest-of-canaan, 1473-1467 BCE). Only an upper bound is drawn: no verse says when Carmi lived or when he died."
+
+
+[[people]]
+id = "adoni-zedek"
+name = { en = "Adoni-zedek", it = "Adoni-Zedec" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Josh 10:1", "Josh 10:3", "Josh 10:5"]
+importance = "minor"
+sources = ["Josh 10:1", "Josh 10:3"]
+notes = "King of Jerusalem; led the five Amorite kings against Gibeon and was defeated (Josh 10:1-5). it-1 “Adoni-zedek” (opened) gives no date."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Jerusalem, one of the five kings", it = "re di Gerusalemme, uno dei cinque re" }
+confidence = "low"
+sources = ["Josh 10:1", "Josh 10:3", "Josh 10:5", { cite = "it-1 “Adoni-zedek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000113" }]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "hoham"
+name = { en = "Hoham", it = "Oam" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Josh 10:3", "Josh 10:5"]
+importance = "minor"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "King of Hebron, one of the five kings (Josh 10:3, 5)."
+
+[[people.periods]]
+place = "hebron"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Hebron", it = "Re di Ebron" }
+confidence = "low"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "piram"
+name = { en = "Piram", it = "Piram" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Josh 10:3", "Josh 10:5"]
+importance = "minor"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "King of Jarmuth, one of the five kings (Josh 10:3, 5)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Jarmuth", it = "Re di Iarmut" }
+confidence = "low"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "japhia-king-of-lachish"
+name = { en = "Japhia", it = "Iafia" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Josh 10:3", "Josh 10:5"]
+importance = "minor"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "King of Lachish, one of the five kings (Josh 10:3, 5)."
+
+[[people.periods]]
+place = "lachish"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Lachish", it = "Re di Lachis" }
+confidence = "low"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "debir"
+name = { en = "Debir (king of Eglon)", it = "Debir (re di Eglon)" }
+sex = "male"
+roles = ["ruler"]
+region = "judah"
+refs = ["Josh 10:3", "Josh 10:5"]
+importance = "minor"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "King of Eglon, one of the five kings (Josh 10:3, 5). Not the town Debir."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Eglon", it = "Re di Eglon" }
+confidence = "low"
+sources = ["Josh 10:3", "Josh 10:5"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "horam"
+name = { en = "Horam", it = "Oram" }
+sex = "male"
+roles = ["ruler"]
+region = "canaan"
+refs = ["Josh 10:33"]
+importance = "minor"
+sources = ["Josh 10:33"]
+notes = "King of Gezer, killed with his people when he came to help Lachish (Josh 10:33)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Gezer", it = "Re di Ghezer" }
+confidence = "low"
+sources = ["Josh 10:33"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 10 comes after Ai and the treaty with Gibeon, inside the campaigns. The verses give no year."
+
+
+[[people]]
+id = "jabin-king-of-hazor"
+name = { en = "Jabin (king of Hazor)", it = "Iabin (re di Hazor)" }
+sex = "male"
+roles = ["ruler"]
+region = "galilee"
+refs = ["Josh 11:1"]
+importance = "minor"
+sources = ["Josh 11:1"]
+notes = "King of Hazor who called the northern kings against Israel (Josh 11:1). A different person from Jabin of Judg 4 (entry jabin-king-of-canaan), who ruled from Hazor in the time of Deborah: the data does not say they are one man, and neither does this entry."
+
+[[people.periods]]
+place = "hazor"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Hazor in the northern campaign", it = "Re di Hazor nella campagna del nord" }
+confidence = "low"
+sources = ["Josh 11:1"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 11 describes the northern campaign, after Josh 10. The verse gives no year."
+
+
+[[people]]
+id = "jobab-king-of-madon"
+name = { en = "Jobab", it = "Iobab" }
+sex = "male"
+roles = ["ruler"]
+region = "galilee"
+refs = ["Josh 11:1"]
+importance = "minor"
+sources = ["Josh 11:1"]
+notes = "King of Madon, summoned by Jabin of Hazor (Josh 11:1). No other mention read."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["1473 BCE", "1467 BCE"] }
+role = "lived"
+label = { en = "King of Madon", it = "Re di Madon" }
+confidence = "low"
+sources = ["Josh 11:1"]
+notes = "Window: event conquest-of-canaan (1473-1467 BCE, it-1 “Chronology” and it-2 “Joshua” as recorded there). Josh 11 describes the northern campaign. The verse gives no year."
+
+
+[[people]]
+id = "adoni-bezek"
+name = { en = "Adoni-bezek", it = "Adoni-Bezec" }
+sex = "male"
+roles = ["ruler"]
+region = "canaan"
+refs = ["Judg 1:4-7"]
+importance = "minor"
+sources = ["Judg 1:5", { cite = "it-1 “Adoni-bezek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000109" }]
+notes = "Defeated at Bezek by Judah and Simeon; it-1 “Adoni-bezek” (opened) says the fighting came soon after Joshua’s death, that he was captured and taken to Jerusalem where he died, and gives no date."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Ruler defeated at Bezek", it = "Governante sconfitto a Bezec" }
+confidence = "low"
+sources = ["Judg 1:1", "Judg 1:5", { cite = "it-1 “Adoni-bezek”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000109" }]
+notes = "Window: Judg 1:1 puts the war after Joshua’s death (event death-of-joshua, after 1467 BCE); the end is the start of Jephthah (c. 1173 BCE), as in the entries of the early judges. it-1 “Adoni-bezek” says “soon after Joshua’s death” and gives no year."
+
+
+[[people]]
+id = "cushan-rishathaim"
+name = { en = "Cushan-rishathaim", it = "Cusan-Risataim" }
+sex = "male"
+roles = ["ruler"]
+region = "mesopotamia"
+refs = ["Judg 3:8-10"]
+importance = "minor"
+sources = ["Judg 3:8", { cite = "it-1 “Cushan-rishathaim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001091" }]
+notes = "King of Mesopotamia; Israel served him eight years until Othniel (Judg 3:8-10). it-1 “Cushan-rishathaim” (opened) gives no BCE date and says nothing about when the eight years began."
+
+[[people.periods]]
+region = "mesopotamia"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "reigned"
+label = { en = "King of Mesopotamia; oppressed Israel 8 years", it = "Re di Mesopotamia; oppresse Israele 8 anni" }
+confidence = "low"
+sources = ["Judg 3:8", { cite = "it-1 “Cushan-rishathaim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001091" }]
+notes = "Window: the window the existing entries of the early judges use (from the land division, c. 1467 BCE, to the start of Jephthah, c. 1173 BCE); the oppression comes before Othniel (entry othniel, event othniel-delivers-israel). Eight years (Judg 3:8). No source gives a year. The window is a bound, not a length; no source gives a year."
+
+
+[[people]]
+id = "gera-father-of-ehud"
+name = { en = "Gera", it = "Ghera" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 3:15"]
+importance = "minor"
+sources = ["Judg 3:15"]
+notes = "Benjaminite, father of the judge Ehud (Judg 3:15). Only an upper bound is drawn."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 3:15"]
+notes = "Window: father of Ehud (entry ehud-son-of-gera), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
+
+
+[[people]]
+id = "anath"
+name = { en = "Anath", it = "Anat" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 3:31"]
+importance = "minor"
+sources = ["Judg 3:31"]
+notes = "Father of the judge Shamgar (Judg 3:31). Only an upper bound is drawn."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 3:31"]
+notes = "Window: father of Shamgar (entry shamgar), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
+
+
+[[people]]
+id = "abinoam"
+name = { en = "Abinoam", it = "Abinoam" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 4:6"]
+importance = "minor"
+sources = ["Judg 4:6"]
+notes = "Father of Barak, of Kedesh-naphtali (Judg 4:6). Only an upper bound is drawn."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 4:6"]
+notes = "Window: father of Barak (entry barak), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
+
+
+[[people]]
+id = "puah-father-of-tola"
+name = { en = "Puah", it = "Pua" }
+sex = "male"
+parents = ["dodo-grandfather-of-tola"]
+region = "canaan"
+refs = ["Judg 10:1"]
+importance = "minor"
+sources = ["Judg 10:1"]
+notes = "Father of the judge Tola; Tola is also called son of Dodo, listed there as Puah’s father (Judg 10:1). Dodo is left out as lineage only. Only an upper bound is drawn."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 10:1"]
+notes = "Window: father of Tola (entry tola-son-of-puah), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
+
+
+[[people]]
+id = "lappidoth"
+name = { en = "Lappidoth", it = "Lappidot" }
+sex = "male"
+spouses = ["deborah"]
+region = "canaan"
+refs = ["Judg 4:4"]
+importance = "minor"
+sources = ["Judg 4:4"]
+notes = "Husband of the prophetess Deborah (Judg 4:4). No other mention."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Husband of Deborah", it = "Marito di Debora" }
+confidence = "low"
+sources = ["Judg 4:4"]
+notes = "Window: contemporary of Deborah (entry deborah, window of the early judges); no year is given."
+
+
+[[people]]
+id = "heber-husband-of-jael"
+name = { en = "Heber (the Kenite)", it = "Heber (il chenita)" }
+sex = "male"
+spouses = ["jael"]
+region = "galilee"
+refs = ["Judg 4:11", "Judg 4:17"]
+importance = "minor"
+sources = ["Judg 4:11", "Judg 4:17"]
+notes = "A Kenite, descendant of Hobab, Moses’ father-in-law, who had separated from the other Kenites and pitched his tent near Kedesh; Jael was his wife (Judg 4:11, 17). There was peace between Jabin of Hazor and his house."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Kenite, husband of Jael", it = "Chenita, marito di Iael" }
+confidence = "low"
+sources = ["Judg 4:11", "Judg 4:17"]
+notes = "Window: contemporary of the war of Deborah and Barak (event deborah-and-barak, window of the early judges); no year is given."
+
+
+[[people]]
+id = "joash-father-of-gideon"
+name = { en = "Joash (father of Gideon)", it = "Ioas (padre di Gedeone)" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 6:11", "Judg 6:29-31"]
+importance = "minor"
+sources = ["Judg 6:11", "Judg 6:29-31"]
+notes = "An Abiezrite of Ophrah, owner of the tree where Jehovah’s angel sat; Gideon was his son (Judg 6:11)."
+
+[[people.periods]]
+place = "ophrah"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Abiezrite of Ophrah", it = "Abiezrita di Ofra" }
+confidence = "low"
+sources = ["Judg 6:11"]
+notes = "Window: alive at Gideon’s call (Judg 6:11; entry gideon, window of the early judges); no year is given."
+
+
+[[people]]
+id = "purah"
+name = { en = "Purah", it = "Pura" }
+sex = "male"
+relations = [{ person = "gideon", kind = "servant", label = { en = "Gideon’s attendant", it = "servitore di Gedeone" } }]
+region = "canaan"
+refs = ["Judg 7:10"]
+importance = "minor"
+sources = ["Judg 7:10"]
+notes = "Gideon’s attendant, who went with him to the Midianite camp (Judg 7:10)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Gideon’s attendant", it = "Servitore di Gedeone" }
+confidence = "low"
+sources = ["Judg 7:10"]
+notes = "Window: contemporary of Gideon (entry gideon, event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "oreb"
+name = { en = "Oreb", it = "Oreb" }
+sex = "male"
+region = "midian"
+refs = ["Judg 7:25", "Judg 8:3"]
+importance = "minor"
+sources = ["Judg 7:25", "Judg 8:3"]
+notes = "A prince of Midian captured and killed at the rock of Oreb (Judg 7:25)."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Prince of Midian, killed after Gideon’s attack", it = "Principe di Madian, ucciso dopo l’attacco di Gedeone" }
+confidence = "low"
+sources = ["Judg 7:25"]
+notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "zeeb"
+name = { en = "Zeeb", it = "Zeeb" }
+sex = "male"
+region = "midian"
+refs = ["Judg 7:25", "Judg 8:3"]
+importance = "minor"
+sources = ["Judg 7:25", "Judg 8:3"]
+notes = "A prince of Midian captured and killed at the winepress of Zeeb (Judg 7:25)."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Prince of Midian, killed after Gideon’s attack", it = "Principe di Madian, ucciso dopo l’attacco di Gedeone" }
+confidence = "low"
+sources = ["Judg 7:25"]
+notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "zebah"
+name = { en = "Zebah", it = "Zeba" }
+sex = "male"
+roles = ["ruler"]
+region = "midian"
+refs = ["Judg 8:5", "Judg 8:12", "Judg 8:18-21"]
+importance = "minor"
+sources = ["Judg 8:5", "Judg 8:12"]
+notes = "One of the two kings of Midian pursued, captured and killed by Gideon (Judg 8:5, 12, 18-21)."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "reigned"
+label = { en = "King of Midian, killed by Gideon", it = "Re di Madian, ucciso da Gedeone" }
+confidence = "low"
+sources = ["Judg 8:5", "Judg 8:12"]
+notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "zalmunna"
+name = { en = "Zalmunna", it = "Zalmunna" }
+sex = "male"
+roles = ["ruler"]
+region = "midian"
+refs = ["Judg 8:5", "Judg 8:12", "Judg 8:18-21"]
+importance = "minor"
+sources = ["Judg 8:5", "Judg 8:12"]
+notes = "One of the two kings of Midian pursued, captured and killed by Gideon (Judg 8:5, 12, 18-21)."
+
+[[people.periods]]
+region = "midian"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "reigned"
+label = { en = "King of Midian, killed by Gideon", it = "Re di Madian, ucciso da Gedeone" }
+confidence = "low"
+sources = ["Judg 8:5", "Judg 8:12"]
+notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "jether-son-of-gideon"
+name = { en = "Jether", it = "Ieter" }
+sex = "male"
+parents = ["gideon"]
+region = "canaan"
+refs = ["Judg 8:20"]
+importance = "minor"
+sources = ["Judg 8:20"]
+notes = "Gideon’s firstborn, still a young man, who did not draw his sword against the Midianite kings (Judg 8:20)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Gideon’s firstborn, a young man", it = "Primogenito di Gedeone, ancora giovane" }
+confidence = "low"
+sources = ["Judg 8:20"]
+notes = "Window: son of Gideon, young at the pursuit of the Midianite kings (event gideon-defeats-midian, window of the early judges); no year is given."
+
+
+[[people]]
+id = "ebed-father-of-gaal"
+name = { en = "Ebed", it = "Ebed" }
+sex = "male"
+region = "samaria"
+refs = ["Judg 9:26", "Judg 9:28"]
+importance = "minor"
+sources = ["Judg 9:26", "Judg 9:28"]
+notes = "Father of Gaal (Judg 9:26, 28). Nothing else is said of him."
+
+[[people.periods]]
+region = "samaria"
+when = { to = "1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 9:26"]
+notes = "Window: father of Gaal (entry gaal), who rose against Abimelech inside the window of the early judges (to c. 1173 BCE). Only the upper bound is drawn: no verse says when Ebed lived."
+
+
+[[people]]
+id = "gaal"
+name = { en = "Gaal", it = "Gaal" }
+sex = "male"
+parents = ["ebed-father-of-gaal"]
+relations = [{ person = "abimelech-son-of-gideon", kind = "opponent", label = { en = "rebelled against Abimelech", it = "si ribellò ad Abimelec" } }]
+region = "samaria"
+refs = ["Judg 9:26-41"]
+importance = "minor"
+sources = ["Judg 9:26-41"]
+notes = "Son of Ebed; the leaders of Shechem trusted him and he spoke against Abimelech (Judg 9:26-28)."
+
+[[people.periods]]
+place = "shechem"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Led Shechem’s revolt against Abimelech", it = "Guida la rivolta di Sichem contro Abimelec" }
+confidence = "low"
+sources = ["Judg 9:26", "Judg 9:28"]
+notes = "Window: during Abimelech’s three years at Shechem (event abimelech-king-at-shechem, window of the early judges); no year is given."
+
+
+[[people]]
+id = "zebul"
+name = { en = "Zebul", it = "Zebul" }
+sex = "male"
+relations = [{ person = "abimelech-son-of-gideon", kind = "servant", label = { en = "his commissioner at Shechem", it = "suo rappresentante a Sichem" } }]
+region = "samaria"
+refs = ["Judg 9:28", "Judg 9:30-41"]
+importance = "minor"
+sources = ["Judg 9:28", "Judg 9:30-41"]
+notes = "Abimelech’s commissioner at Shechem, who told Abimelech of Gaal’s revolt (Judg 9:28, 30)."
+
+[[people.periods]]
+place = "shechem"
+when = { between = ["1467 BCE", "1173 BCE"] }
+role = "lived"
+label = { en = "Abimelech’s commissioner at Shechem", it = "Rappresentante di Abimelec a Sichem" }
+confidence = "low"
+sources = ["Judg 9:28"]
+notes = "Window: during Abimelech’s three years at Shechem (event abimelech-king-at-shechem, window of the early judges); no year is given."
+
+
+[[people]]
+id = "gilead-father-of-jephthah"
+name = { en = "Gilead (father of Jephthah)", it = "Galaad (padre di Iefte)" }
+sex = "male"
+region = "transjordan"
+refs = ["Judg 11:1"]
+importance = "minor"
+sources = ["Judg 11:1", { cite = "it-1 “Gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001694" }]
+notes = "Judg 11:1: Gilead was Jephthah’s father. it-1 “Gilead” (opened) lists him as a person, separate from Gilead son of Machir, and does not link the two."
+
+[[people.periods]]
+region = "transjordan"
+when = { to = "c. 1173 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 11:1", { cite = "it-1 “Gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001694" }]
+notes = "Window: father of Jephthah, whose rule starts c. 1173 BCE (entry jephthah, it-2 “Jephthah” as recorded there). Only the upper bound is drawn: no verse says when Gilead lived."
+
+
+[[people]]
+id = "hillel"
+name = { en = "Hillel", it = "Hillel" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 12:13"]
+importance = "minor"
+sources = ["Judg 12:13"]
+notes = "A Pirathonite, father of the judge Abdon (Judg 12:13)."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "1117 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 12:13"]
+notes = "Window: father of Abdon (entry abdon-son-of-hillel), who judged before Saul (1117 BCE). Only the upper bound is drawn: no verse says when Hillel lived."
+
+
+[[people]]
+id = "micah-ephraimite-carved-image"
+name = { en = "Micah (of Ephraim)", it = "Mica (di Efraim)" }
+sex = "male"
+region = "canaan"
+refs = ["Judg 17:1-13", "Judg 18:1-31"]
+importance = "minor"
+sources = ["Judg 17:1-13", "Judg 18:1-31"]
+notes = "A man of the mountainous region of Ephraim who made a carved image and took a Levite as priest; the Danites took the image and the priest (Judg 17-18). Not the prophet Micah (entry micah). Judg 17:6 and 18:1 say there was no king in Israel."
+
+[[people.periods]]
+region = "canaan"
+when = { from = "1467 BCE", to = "1117 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["Judg 17:1", "Judg 17:6"]
+notes = "Window: the period of the judges after the division of the land (event period-of-judges, 1467-1117 BCE, the start used for the other early-judges entries): Judg 17:6 and 18:1 say there was no king in Israel, and Judg 18:1 says Dan “had not received an inheritance” yet, which fits the time after the land was divided among the tribes (no year is given). The account is an appendix with no year; the book does not place it inside the sequence of the judges."
+
+
+[[people]]
+id = "jonathan-son-of-gershom"
+name = { en = "Jonathan (son of Gershom)", it = "Gionatan (figlio di Ghersom)" }
+sex = "male"
+roles = ["priest"]
+region = "canaan"
+refs = ["Judg 17:7-13", "Judg 18:30"]
+importance = "minor"
+sources = ["Judg 18:30", { cite = "it-2 “Jonathan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+notes = "A young Levite, priest to Micah and then to the tribe of Dan. Judg 18:30 (NWT) calls him son of Gershom, son of Moses. it-2 “Jonathan” (opened) reads “until the day the inhabitants of the land went into exile” as running to the capture of the Ark (1 Sam 4) and rejects a link with the northern exile; it gives no date and says nothing of the reading Moses/Manasseh. The father Gershom is not in the data."
+
+[[people.periods]]
+place = "dan"
+when = { from = "1467 BCE", to = "before 1137 BCE" }
+role = "served"
+label = { en = "Priest of Micah’s image, then of the Danites", it = "Sacerdote dell’immagine di Mica, poi dei daniti" }
+confidence = "low"
+sources = ["Judg 18:30", { cite = "it-2 “Jonathan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }, "1 Sam 4:11"]
+notes = "Window: the period of the judges after the division of the land (event period-of-judges, from 1467 BCE, as for the other early-judges entries; Judg 18:1) to the capture of the Ark (event ark-captured-eli-dies, before 1137 BCE), the end that it-2 “Jonathan” prefers for Judg 18:30. The exact years of his service are not given anywhere read."
+
+
+[[people]]
+id = "mahlon"
+name = { en = "Mahlon", it = "Malon" }
+sex = "male"
+parents = ["elimelech", "naomi"]
+spouses = ["ruth"]
+region = "transjordan"
+refs = ["Ruth 1:2", "Ruth 4:10"]
+importance = "minor"
+sources = ["Ruth 1:2", "Ruth 4:10"]
+notes = "Son of Elimelech and Naomi; he died in Moab, and Ruth was his wife (Ruth 1:2-5; 4:10)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1400 BCE", "1301 BCE"] }
+role = "lived"
+confidence = "low"
+sources = ["Ruth 1:2", "Ruth 4:10"]
+notes = "Window: the window of Naomi and Elimelech (entries naomi, elimelech: “about the 14th century BCE”, it-1 “Boaz” as recorded there). The family was in Moab about ten years (Ruth 1:4); no year is given."
+
+
+[[people]]
+id = "chilion"
+name = { en = "Chilion", it = "Chilion" }
+sex = "male"
+parents = ["elimelech", "naomi"]
+region = "transjordan"
+refs = ["Ruth 1:2", "Ruth 1:5"]
+importance = "minor"
+sources = ["Ruth 1:2", "Ruth 1:5"]
+notes = "Son of Elimelech and Naomi; he died in Moab (Ruth 1:2, 5)."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1400 BCE", "1301 BCE"] }
+role = "lived"
+confidence = "low"
+sources = ["Ruth 1:2"]
+notes = "Window: the window of Naomi and Elimelech (entries naomi, elimelech: “about the 14th century BCE”, it-1 “Boaz” as recorded there). The family was in Moab about ten years (Ruth 1:4); no year is given."
+
+
+[[people]]
+id = "orpah"
+name = { en = "Orpah", it = "Orpa" }
+sex = "female"
+relations = [{ person = "naomi", kind = "relative", label = { en = "daughter-in-law of Naomi", it = "nuora di Naomi" } }]
+region = "transjordan"
+refs = ["Ruth 1:4", "Ruth 1:14"]
+importance = "minor"
+sources = ["Ruth 1:4", "Ruth 1:14"]
+notes = "A Moabite woman married to one of Naomi’s sons (Ruth 1:4); she turned back to her people (Ruth 1:14). The verses do not say which son."
+
+[[people.periods]]
+region = "transjordan"
+when = { between = ["1400 BCE", "1301 BCE"] }
+role = "lived"
+confidence = "low"
+sources = ["Ruth 1:4"]
+notes = "Window: the window of Naomi and Elimelech (entries naomi, elimelech: “about the 14th century BCE”, it-1 “Boaz” as recorded there). The family was in Moab about ten years (Ruth 1:4); no year is given."
+
+
+[[people]]
+id = "jeroham-father-of-elkanah"
+name = { en = "Jeroham", it = "Ieroam" }
+sex = "male"
+parents = ["elihu-ancestor-of-samuel"]
+region = "canaan"
+refs = ["1 Sam 1:1"]
+importance = "minor"
+sources = ["1 Sam 1:1"]
+notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu, Tohu and Zuph above him in the verse are left out as lineage only."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "before 1137 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["1 Sam 1:1"]
+notes = "Window: father of Elkanah (entry elkanah-father-of-samuel, alive in Eli’s time, before 1137 BCE). Only the upper bound is drawn: no verse says when Jeroham lived."
+
+
+[[people]]
+id = "peninnah"
+name = { en = "Peninnah", it = "Peninna" }
+sex = "female"
+spouses = ["elkanah-father-of-samuel"]
+region = "canaan"
+refs = ["1 Sam 1:2", "1 Sam 1:4-6"]
+importance = "minor"
+sources = ["1 Sam 1:2", "1 Sam 1:4-6"]
+notes = "The second wife of Elkanah, who had children while Hannah had none (1 Sam 1:2)."
+
+[[people.periods]]
+region = "canaan"
+when = { to = "before 1137 BCE" }
+role = "lived"
+confidence = "low"
+sources = ["1 Sam 1:2"]
+notes = "Window: contemporary of Hannah and Elkanah in Eli’s time (event hannah-prays-samuel-born, before 1137 BCE). Only the upper bound is drawn; no year is given."
+
+
+[[people]]
+id = "ichabod"
+name = { en = "Ichabod", it = "Icabod" }
+sex = "male"
+born = { year = "before 1137 BCE", confidence = "low", notes = "Born on the day Phinehas and Eli died and the Ark was captured (1 Sam 4:19-21); same bound as the event ark-captured-eli-dies." }
+parents = ["phinehas-son-of-eli"]
+region = "canaan"
+refs = ["1 Sam 4:19-22", "1 Sam 14:3"]
+importance = "minor"
+sources = ["1 Sam 4:19-22", "1 Sam 14:3"]
+notes = "Son of Phinehas; his mother named him when the Ark was captured (1 Sam 4:21); 1 Sam 14:3 calls Ahijah son of Ahitub “brother of Ichabod”, son of Phinehas, son of Eli."
+
+[[people.periods]]
+place = "shiloh"
+when = "before 1137 BCE"
+role = "lived"
+label = { en = "Born when the Ark is captured", it = "Nasce quando l’Arca è catturata" }
+confidence = "low"
+sources = ["1 Sam 4:21", "1 Sam 14:3"]
+notes = "Window: birth at the capture of the Ark (event ark-captured-eli-dies, before 1137 BCE). He is the later bearer of a name only; no verse tells his life."
+
+
+[[people]]
+id = "joshua-of-beth-shemesh"
+name = { en = "Joshua (of Beth-shemesh)", it = "Giosuè (di Bet-Semes)" }
+sex = "male"
+region = "judah"
+refs = ["1 Sam 6:14"]
+importance = "minor"
+sources = ["1 Sam 6:14"]
+notes = "Owner of the field at Beth-shemesh where the wagon with the Ark stopped (1 Sam 6:14)."
+
+[[people.periods]]
+place = "beth-shemesh"
+when = "before 1137 BCE"
+role = "lived"
+label = { en = "Field where the Ark’s wagon stops", it = "Campo dove si ferma il carro dell’Arca" }
+confidence = "low"
+sources = ["1 Sam 6:14"]
+notes = "Window: the return of the Ark within the seven months among the Philistines (event ark-among-philistines, before 1137 BCE). No year is given."
+
+
+[[people]]
+id = "abinadab-of-kiriath-jearim"
+name = { en = "Abinadab (of Kiriath-jearim)", it = "Abinadab (di Chiriat-Iearim)" }
+sex = "male"
+region = "judah"
+refs = ["1 Sam 7:1", "2 Sam 6:3"]
+importance = "minor"
+sources = ["1 Sam 7:1", "2 Sam 6:3"]
+notes = "The Ark was taken to his house on the hill at Kiriath-jearim, and his son Eleazar was sanctified to guard it (1 Sam 7:1)."
+
+[[people.periods]]
+place = "kiriath-jearim"
+when = "before 1137 BCE"
+role = "lived"
+label = { en = "The Ark is taken to his house", it = "L’Arca è portata in casa sua" }
+confidence = "low"
+sources = ["1 Sam 7:1", "1 Sam 7:2"]
+notes = "Window: the arrival of the Ark at Kiriath-jearim, which 1 Sam 7:2 puts 20 years before the assembly at Mizpah and so before 1137 BCE (events ark-among-philistines and ark-at-kiriath-jearim-mizpah-victory). The verses give no year."
+
+
+[[people]]
+id = "eleazar-son-of-abinadab"
+name = { en = "Eleazar (son of Abinadab)", it = "Eleazaro (figlio di Abinadab)" }
+sex = "male"
+parents = ["abinadab-of-kiriath-jearim"]
+region = "judah"
+refs = ["1 Sam 7:1"]
+importance = "minor"
+sources = ["1 Sam 7:1"]
+notes = "Sanctified to guard the Ark of Jehovah in his father’s house (1 Sam 7:1). Not the priest Eleazar son of Aaron."
+
+[[people.periods]]
+place = "kiriath-jearim"
+when = "before 1137 BCE"
+role = "served"
+label = { en = "Guards the Ark", it = "Custodisce l’Arca" }
+confidence = "low"
+sources = ["1 Sam 7:1"]
+notes = "Window: the arrival of the Ark at Kiriath-jearim (same bound as his father Abinadab: 1 Sam 7:2, before 1137 BCE). The verses give no year."
+

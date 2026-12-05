@@ -1,0 +1,557 @@
+# Batch 12 of the people program (1 Ki 14:1 to 2 Ki 22:14): research log docs/timeline/research-log/people-b12.md
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low or medium), narrowed where a verse gives a regnal year.
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "abijah-son-of-jeroboam"
+name = { en = "Abijah (son of Jeroboam)", it = "Abia (figlio di Geroboamo)" }
+sex = "male"
+parents = ["jeroboam"]
+region = "samaria"
+refs = ["1 Ki 14:1"]
+importance = "minor"
+tags = ["son-of-king"]
+confidence = "high"
+sources = ["1 Ki 14:1-6"]
+notes = "Son of Jeroboam, who fell sick; his mother went to the prophet Ahijah at Shiloh about him (1 Ki 14:1-6). Not Abijam, king of Judah (1 Ki 15:1), who is the son of Rehoboam."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["997 BCE", "976 BCE"] }
+role = "lived"
+label = { en = "Sick son of Jeroboam, consulted about at Shiloh", it = "Figlio malato di Geroboamo, di cui si chiede notizia a Silo" }
+confidence = "low"
+sources = ["1 Ki 14:1-6"]
+notes = "Window: reign of Jeroboam, 997-976 BCE (entry jeroboam, period “King of Israel for 22 years”). 1 Ki 14:1 says only “at that time”; Jeroboam is still king and no year is given, so the window is the whole reign, not a date."
+
+[[people]]
+id = "arza"
+name = { en = "Arza", it = "Arza" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 16:9"]
+importance = "minor"
+tags = ["steward"]
+confidence = "high"
+sources = ["1 Ki 16:9"]
+notes = "Named as the man over the household in Tirzah, at whose house King Elah was drinking when Zimri killed him (1 Ki 16:9-10)."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 951 BCE"
+role = "served"
+label = { en = "Steward of the household in Tirzah", it = "Responsabile del palazzo di Tirza" }
+confidence = "medium"
+sources = ["1 Ki 16:9-10", "1 Ki 16:8"]
+notes = "Derived: Elah was struck down in the 27th year of Asa (1 Ki 16:10); Asa reigned from 977 (entry asa-king-of-judah), so the 27th year is 977 - 26 = 951 BCE, the figure the data already holds for Zimri (entry zimri-king-of-israel, c. 951). The verse gives the office at the time of the killing only."
+
+[[people]]
+id = "tibni"
+name = { en = "Tibni", it = "Tibni" }
+sex = "male"
+parents = ["ginath"]
+region = "samaria"
+refs = ["1 Ki 16:21-22"]
+importance = "minor"
+tags = ["rival-king"]
+confidence = "high"
+sources = ["1 Ki 16:21-22"]
+notes = "Son of Ginath; part of the people wanted to make him king against Omri, and Omri’s followers prevailed, so Tibni died (1 Ki 16:21-22)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["951 BCE", "947 BCE"] }
+role = "lived"
+label = { en = "Rival claimant to the throne against Omri", it = "Pretendente al trono in rivalità con Omri" }
+confidence = "medium"
+sources = ["1 Ki 16:15", "1 Ki 16:21-23"]
+notes = "Derived: the division of the people follows Zimri’s seven days in the 27th year of Asa (1 Ki 16:15, c. 951 BCE) and Omri becomes king in the 31st year (1 Ki 16:23): 977 - 30 = 947 BCE. The entry omri-king-of-israel (note on its reign) records the same span, rivalry from about 951 and sole rule from about 947. The verses do not say when in the span Tibni died; the window is the whole span."
+
+[[people]]
+id = "shemer-owner-hill-samaria"
+name = { en = "Shemer", it = "Semer" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 16:24"]
+importance = "minor"
+tags = ["landowner"]
+confidence = "high"
+sources = ["1 Ki 16:24"]
+notes = "Owner of the hill that Omri bought for two silver talents and on which he built Samaria, named after him (1 Ki 16:24)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["945 BCE", "940 BCE"] }
+role = "lived"
+label = { en = "Sold the hill of Samaria to Omri", it = "Vendette a Omri il monte di Samaria" }
+confidence = "low"
+sources = ["1 Ki 16:23-24"]
+notes = "Window: entry omri-king-of-israel (c. 951 - c. 940 BCE). 1 Ki 16:23-24 says Omri reigned six years in Tirzah and bought the hill, so the sale is taken after those six years: c. 951 - 6 = c. 945 BCE (derived; the verse does not date the purchase), and not after the end of the reign, c. 940."
+
+[[people]]
+id = "hiel"
+name = { en = "Hiel", it = "Hiel" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 16:34"]
+importance = "minor"
+tags = ["builder"]
+confidence = "high"
+sources = ["1 Ki 16:34"]
+notes = "Hiel of Bethel rebuilt Jericho in Ahab’s days; his firstborn Abiram and youngest Segub died as he laid its foundation and set up its doors (1 Ki 16:34)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["940 BCE", "920 BCE"] }
+role = "lived"
+label = { en = "Rebuilt Jericho in the days of Ahab", it = "Ricostruì Gerico ai giorni di Acab" }
+confidence = "low"
+sources = ["1 Ki 16:34", "1 Ki 16:29-33"]
+notes = "Window: reign of Ahab, c. 940 - c. 920 BCE (entry ahab). 1 Ki 16:34 says “in his days” and gives no year for the building, so the window is the whole reign."
+
+[[people]]
+id = "abiram-firstborn-hiel"
+name = { en = "Abiram (firstborn of Hiel)", it = "Abiram (primogenito di Hiel)" }
+sex = "male"
+parents = ["hiel"]
+region = "samaria"
+refs = ["1 Ki 16:34"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 16:34"]
+notes = "Hiel’s firstborn, at whose cost (his life) the foundation of Jericho was laid (1 Ki 16:34). Not the Abiram of Num 16 (entry abiram-son-of-eliab)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["940 BCE", "920 BCE"] }
+role = "lived"
+label = { en = "Died when Hiel laid the foundation of Jericho", it = "Morto quando Hiel gettò le fondamenta di Gerico" }
+confidence = "low"
+sources = ["1 Ki 16:34"]
+notes = "Window: reign of Ahab, c. 940 - c. 920 BCE (entry ahab); the foundation was laid “in his days” (1 Ki 16:34), no year given. The verse says the cost was the son’s life; it does not say how he died."
+
+[[people]]
+id = "segub-son-of-hiel"
+name = { en = "Segub (son of Hiel)", it = "Segub (figlio di Hiel)" }
+sex = "male"
+parents = ["hiel"]
+region = "samaria"
+refs = ["1 Ki 16:34"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 16:34"]
+notes = "Hiel’s youngest son, at whose cost (his life) the doors of Jericho were put up (1 Ki 16:34)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["940 BCE", "920 BCE"] }
+role = "lived"
+label = { en = "Died when Hiel set up the doors of Jericho", it = "Morto quando Hiel eresse le porte di Gerico" }
+confidence = "low"
+sources = ["1 Ki 16:34"]
+notes = "Window: reign of Ahab, c. 940 - c. 920 BCE (entry ahab); the doors were put up in his days (1 Ki 16:34), after the foundation, no year given."
+
+[[people]]
+id = "zedekiah-son-of-chenaanah"
+name = { en = "Zedekiah (son of Chenaanah)", it = "Sedechia (figlio di Chenaana)" }
+sex = "male"
+parents = ["chenaanah-father-of-zedekiah"]
+roles = ["prophet"]
+region = "samaria"
+refs = ["1 Ki 22:11", "1 Ki 22:24"]
+importance = "minor"
+tags = ["false-prophet"]
+confidence = "high"
+sources = ["1 Ki 22:11", "1 Ki 22:24"]
+notes = "One of the prophets who told Ahab to go up to Ramoth-gilead; made iron horns and struck Micaiah on the cheek (1 Ki 22:11, 22:24). Not King Zedekiah of Judah (entry zedekiah)."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 920 BCE"
+role = "prophesied"
+label = { en = "Prophet who urged Ahab to attack Ramoth-gilead", it = "Profeta che spinse Acab ad attaccare Ramot-Galaad" }
+confidence = "medium"
+sources = ["1 Ki 22:11", "1 Ki 22:24", "1 Ki 22:29-35"]
+notes = "Derived: the scene ends with Ahab killed at Ramoth-gilead, c. 920 BCE in the event ahab-killed-at-ramoth-gilead (the entry ahab carries the alternative c. 919). The prophets spoke before the battle, in the same campaign; the verses give no earlier interval."
+
+[[people]]
+id = "joash-son-of-the-king"
+name = { en = "Joash (the king’s son)", it = "Ioas (figlio del re)" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 22:26"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Ki 22:26"]
+notes = "Named as “the king’s son” to whom the king of Israel had Micaiah handed over for prison, with Amon, chief of the city (1 Ki 22:26). The verse does not name the king as his father, so no parent link is written."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 920 BCE"
+role = "lived"
+label = { en = "Held Micaiah in prison on the king’s order", it = "Ebbe in custodia Micaia per ordine del re" }
+confidence = "medium"
+sources = ["1 Ki 22:26-27", "1 Ki 22:29-35"]
+notes = "Derived: same scene as Zedekiah’s, shortly before Ahab’s death at Ramoth-gilead, c. 920 BCE (event ahab-killed-at-ramoth-gilead)."
+
+[[people]]
+id = "bidkar"
+name = { en = "Bidkar", it = "Bidcar" }
+sex = "male"
+region = "samaria"
+refs = ["2 Ki 9:25"]
+importance = "minor"
+tags = ["officer"]
+confidence = "high"
+sources = ["2 Ki 9:25-26"]
+notes = "Jehu’s adjutant, told to throw Joram’s body into Naboth’s field; Jehu reminds him that they rode together behind Ahab when Jehovah made the pronouncement against him (2 Ki 9:25-26)."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 904 BCE"
+role = "served"
+label = { en = "Jehu’s adjutant when Joram was killed", it = "Aiutante di Ieu quando Ioram fu ucciso" }
+confidence = "medium"
+sources = ["2 Ki 9:24-26"]
+notes = "Date of the event jehu-anointed-and-kills-joram, c. 904 BCE (2 Ki 9:24-26 is that scene)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["923 BCE", "922 BCE"] }
+role = "lived"
+label = { en = "Rode behind Ahab with Jehu at the pronouncement about Naboth", it = "Sul carro dietro Acab con Ieu alla dichiarazione su Nabot" }
+confidence = "low"
+sources = ["2 Ki 9:25-26", "1 Ki 21:17-19"]
+notes = "Window: event naboths-vineyard, 923-922 BCE. 2 Ki 9:25-26 has Jehu recall the pronouncement made while he and Bidkar rode behind Ahab, and the blood of Naboth seen “yesterday”; the verse does not name the place or year of the pronouncement, and I take it to be the one of 1 Ki 21:17-19 (an identification the text implies but does not state)."
+
+[[people]]
+id = "jehonadab-son-of-rechab"
+name = { en = "Jehonadab (son of Rechab)", it = "Gionadab (figlio di Recab)" }
+sex = "male"
+parents = ["rechab-father-of-jehonadab"]
+region = "samaria"
+refs = ["2 Ki 10:15", "2 Ki 10:23"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Ki 10:15-16", "2 Ki 10:23"]
+notes = "Met Jehu on his way to Samaria and rode with him in the chariot; went with him into the house of Baal (2 Ki 10:15-16, 10:23). Not Jehonadab the nephew of David (entry jehonadab-nephew-of-david)."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["904 BCE", "877 BCE"] }
+role = "lived"
+label = { en = "Rode with Jehu to Samaria and the house of Baal", it = "Con Ieu a Samaria e nel tempio di Baal" }
+confidence = "low"
+sources = ["2 Ki 10:15-23"]
+notes = "Window: reign of Jehu, c. 904 - c. 877 BCE (entry jehu-son-of-nimshi). The scene follows Jehu’s killing of Joram and the house of Ahab (2 Ki 9-10), but no interval is stated, so the window is the whole reign."
+
+[[people]]
+id = "jehosheba"
+name = { en = "Jehosheba", it = "Ieoseba" }
+aliases = ["Jehoshabeath"]
+sex = "female"
+parents = ["jehoram-king-of-judah"]
+spouses = ["jehoiada-the-priest"]
+relations = [{ person = "ahaziah-king-of-judah", kind = "sibling", label = { en = "sister of Ahaziah (2 Ki 11:2)", it = "sorella di Acazia (2 Re 11:2)" } }]
+region = "judah"
+refs = ["2 Ki 11:2-3", "2 Chr 22:11"]
+importance = "minor"
+tags = ["royal-family", "king-family"]
+confidence = "high"
+sources = ["2 Ki 11:2-3", "2 Chr 22:11-12"]
+notes = "Daughter of King Jehoram and sister of Ahaziah; she took the infant Jehoash from among the king’s sons Athaliah was killing and hid him six years in the house of Jehovah (2 Ki 11:2-3). 2 Chr 22:11 tells the same act of Jehoshabeath, daughter of King Jehoram and sister of Ahaziah, and adds that she was the wife of the priest Jehoiada; the two spellings are kept as one entry (Kings spelling as the name, the Chronicles spelling in aliases), as entry jehoiada-the-priest also notes that she is called Jehosheba. The spouse link rests on 2 Chr 22:11."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["906 BCE", "899 BCE"] }
+role = "lived"
+label = { en = "Hid Jehoash from Athaliah in the house of Jehovah", it = "Nascose Ioas ad Atalia nella casa di Geova" }
+confidence = "low"
+sources = ["2 Ki 11:1-4", "2 Chr 22:10-12"]
+notes = "Window: from the death of Ahaziah, c. 906 BCE (entry ahaziah-king-of-judah) to the seventh year (2 Ki 11:3-4), when Jehoash was shown to the guards; Athaliah’s rule is c. 905-899 (entry athaliah-queen-of-judah). Derived from stored reigns; the verses give six years of hiding (2 Ki 11:3; 2 Chr 22:12)."
+
+[[people]]
+id = "mattan-priest-of-baal"
+name = { en = "Mattan (priest of Baal)", it = "Mattan (sacerdote di Baal)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 11:18"]
+importance = "minor"
+tags = ["priest-of-baal"]
+confidence = "high"
+sources = ["2 Ki 11:18"]
+notes = "Priest of Baal, killed before the altars when the people tore down the house of Baal after Jehoiada’s covenant (2 Ki 11:17-18)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["899 BCE", "898 BCE"] }
+role = "lived"
+label = { en = "Killed at the altars of Baal in Jerusalem", it = "Ucciso davanti agli altari di Baal a Gerusalemme" }
+confidence = "low"
+sources = ["2 Ki 11:4", "2 Ki 11:17-18"]
+notes = "Derived: the overthrow of Athaliah took place in the seventh year (2 Ki 11:4), after her six years of rule (c. 905-899, entry athaliah-queen-of-judah) and at the accession of Jehoash, 898 BCE (entry jehoash-king-of-judah); the destruction of the house of Baal follows the covenant of v. 17, with no interval stated."
+
+[[people]]
+id = "jozacar"
+name = { en = "Jozacar", it = "Iozacar" }
+sex = "male"
+parents = ["shimeath"]
+region = "judah"
+refs = ["2 Ki 12:21"]
+importance = "minor"
+tags = ["servant-of-king"]
+confidence = "high"
+sources = ["2 Ki 12:20-21"]
+notes = "Servant of Jehoash, son of Shimeath; one of the two who struck the king down at the house of the Mound (2 Ki 12:20-21). 2 Chr 24:26 gives Zabad, son of Shimeath the Ammonitess, which is probably the same man in another spelling (not stated). No parent link: Shimeath is left out (relation only)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["859 BCE", "858 BCE"] }
+role = "lived"
+label = { en = "Killed King Jehoash in a conspiracy", it = "Uccise il re Ioas in una congiura" }
+confidence = "low"
+sources = ["2 Ki 12:20-21"]
+notes = "Window: the end of the reign of Jehoash, 898-859 BCE, and the accession of Amaziah, 858 (entries jehoash-king-of-judah, amaziah-king-of-judah): the servants killed him, and his son became king in his place (2 Ki 12:21). The verse gives no year for the killing."
+
+[[people]]
+id = "jehozabad-son-of-shomer"
+name = { en = "Jehozabad (son of Shomer)", it = "Iozabad (figlio di Somer)" }
+sex = "male"
+parents = ["shomer-father-of-jehozabad"]
+region = "judah"
+refs = ["2 Ki 12:21"]
+importance = "minor"
+tags = ["servant-of-king"]
+confidence = "high"
+sources = ["2 Ki 12:20-21"]
+notes = "Servant of Jehoash, son of Shomer; one of the two who struck the king down (2 Ki 12:20-21). 2 Chr 24:26 gives Jehozabad son of Shimrith the Moabitess; the parent’s name differs between the two books. No parent link: Shomer is left out (relation only)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["859 BCE", "858 BCE"] }
+role = "lived"
+label = { en = "Killed King Jehoash in a conspiracy", it = "Uccise il re Ioas in una congiura" }
+confidence = "low"
+sources = ["2 Ki 12:20-21"]
+notes = "Window: the end of the reign of Jehoash, 898-859 BCE, and the accession of Amaziah, 858 (entries jehoash-king-of-judah, amaziah-king-of-judah); no year is given for the killing (2 Ki 12:21)."
+
+[[people]]
+id = "arieh"
+name = { en = "Arieh", it = "Arie" }
+sex = "male"
+region = "samaria"
+refs = ["2 Ki 15:25"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Ki 15:25"]
+notes = "Killed with Argob in the fortified tower of the king’s house at Samaria, when Pekah conspired against Pekahiah (2 Ki 15:25). The verse does not say whose side he was on."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["779 BCE", "778 BCE"] }
+role = "lived"
+label = { en = "Killed at Samaria with King Pekahiah", it = "Ucciso a Samaria con il re Pecachia" }
+confidence = "low"
+sources = ["2 Ki 15:25"]
+notes = "Window: the end of the reign of Pekahiah, c. 780 - c. 779 BCE, and the start of Pekah’s, c. 778 (entries pekahiah, pekah): Pekah killed him and became king in his place (2 Ki 15:25). No year is given in the verse."
+
+[[people]]
+id = "urijah-priest-built-altar"
+name = { en = "Urijah (priest under Ahaz)", it = "Uria (sacerdote sotto Acaz)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["2 Ki 16:10-16"]
+importance = "minor"
+tags = ["priest"]
+confidence = "high"
+sources = ["2 Ki 16:10-16"]
+notes = "Priest who built in Jerusalem, from a plan Ahaz sent from Damascus, an altar like the one at Damascus, and made offerings on it at the king’s command (2 Ki 16:10-16). Isa 8:2 names an Uriah the priest as a witness; the text does not say they are the same, so the two are not joined here. Not Urijah son of Shemaiah (entry urijah-son-of-shemaiah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["761 BCE", "746 BCE"] }
+role = "served"
+label = { en = "Priest who built the altar copied from Damascus", it = "Sacerdote che costruì l’altare copiato da Damasco" }
+confidence = "low"
+sources = ["2 Ki 16:10-16"]
+notes = "Window: reign of Ahaz, 761-746 BCE (entry ahaz-king-of-judah). The altar was built after Tiglath-pileser took Damascus and Ahaz went to meet him there (2 Ki 16:9-10); no entry in the data dates that, so the window is the whole reign."
+
+[[people]]
+id = "eliakim-son-of-hilkiah"
+name = { en = "Eliakim (son of Hilkiah)", it = "Eliachim (figlio di Ilchia)" }
+sex = "male"
+parents = ["hilkiah-father-of-eliakim"]
+region = "judah"
+refs = ["2 Ki 18:18", "2 Ki 19:2"]
+importance = "minor"
+tags = ["officer"]
+confidence = "high"
+sources = ["2 Ki 18:18", "2 Ki 19:2"]
+notes = "In charge of the household under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). No parent link: Hilkiah is left out (relation only)."
+
+[[people.periods]]
+region = "judah"
+when = "732 BCE"
+role = "served"
+label = { en = "In charge of King Hezekiah’s household", it = "Responsabile del palazzo del re Ezechia" }
+confidence = "medium"
+sources = ["2 Ki 18:13", "2 Ki 18:17-18", "2 Ki 19:2"]
+notes = "Derived: 2 Ki 18:13 dates Sennacherib’s campaign to Hezekiah’s 14th year; the event sennacherib-invades-judah stores 732 BCE (745 - 13). The envoys of 18:17 come in the same campaign, with no further interval stated; the office is the one he holds in that scene."
+
+[[people]]
+id = "shebnah"
+name = { en = "Shebnah", it = "Sebna" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 18:18", "2 Ki 19:2"]
+importance = "minor"
+tags = ["scribe"]
+confidence = "high"
+sources = ["2 Ki 18:18", "2 Ki 19:2"]
+notes = "Secretary under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). Isa 22:15 speaks of a Shebna as steward; this entry rests on 2 Ki only."
+
+[[people.periods]]
+region = "judah"
+when = "732 BCE"
+role = "served"
+label = { en = "Secretary of King Hezekiah", it = "Segretario del re Ezechia" }
+confidence = "medium"
+sources = ["2 Ki 18:13", "2 Ki 18:17-18", "2 Ki 19:2"]
+notes = "Derived: Hezekiah’s 14th year, Sennacherib’s campaign, 732 BCE (event sennacherib-invades-judah; 2 Ki 18:13). Same scene as Eliakim’s; no further interval stated."
+
+[[people]]
+id = "joah-son-of-asaph"
+name = { en = "Joah (son of Asaph)", it = "Ioa (figlio di Asaf)" }
+sex = "male"
+parents = ["asaph-father-of-joah"]
+region = "judah"
+refs = ["2 Ki 18:18"]
+importance = "minor"
+tags = ["officer"]
+confidence = "high"
+sources = ["2 Ki 18:18"]
+notes = "Recorder under Hezekiah; went out to the Assyrian envoys (2 Ki 18:18). No parent link: Asaph, his father, is left out (relation only)."
+
+[[people.periods]]
+region = "judah"
+when = "732 BCE"
+role = "served"
+label = { en = "Recorder of King Hezekiah", it = "Cancelliere del re Ezechia" }
+confidence = "medium"
+sources = ["2 Ki 18:13", "2 Ki 18:17-18"]
+notes = "Derived: Hezekiah’s 14th year, 732 BCE (event sennacherib-invades-judah; 2 Ki 18:13). No interval stated for the scene."
+
+[[people]]
+id = "adrammelech"
+name = { en = "Adrammelech", it = "Adrammelec" }
+sex = "male"
+parents = ["sennacherib"]
+region = "assyria"
+refs = ["2 Ki 19:37"]
+importance = "minor"
+tags = ["son-of-king"]
+confidence = "high"
+sources = ["2 Ki 19:37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
+notes = "Son of Sennacherib; with Sharezer he struck his father down in the house of Nisroch and fled to Ararat (2 Ki 19:37). Not the god Adrammelech of 2 Ki 17:31."
+
+[[people.periods]]
+region = "assyria"
+when = "c. 712 BCE"
+role = "lived"
+label = { en = "Killed his father Sennacherib", it = "Uccise suo padre Sennacherib" }
+confidence = "low"
+sources = ["2 Ki 19:36-37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
+notes = "Derived: it-2 “Sennacherib” (opened) says his death is considered to have come some 20 years after the campaign against Judah, which it puts in Hezekiah’s 14th year; 732 - 20 = c. 712 BCE. The article states no exact year and says the figure rests on Assyrian and Babylonian records of doubtful reliability. This is the JW date; the secular death, 681 BCE, is in the entry sennacherib. The c. 712 date cannot be placed inside the drawn reign of sennacherib (secular, 704-681 BCE): the lane shows the sons killing him eight years before that reign begins, because the two dates come from different chronologies."
+
+[[people]]
+id = "sharezer"
+name = { en = "Sharezer", it = "Sarezer" }
+sex = "male"
+parents = ["sennacherib"]
+region = "assyria"
+refs = ["2 Ki 19:37"]
+importance = "minor"
+tags = ["son-of-king"]
+confidence = "high"
+sources = ["2 Ki 19:37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
+notes = "Son of Sennacherib; with Adrammelech he struck his father down in the house of Nisroch and fled to Ararat (2 Ki 19:37)."
+
+[[people.periods]]
+region = "assyria"
+when = "c. 712 BCE"
+role = "lived"
+label = { en = "Killed his father Sennacherib", it = "Uccise suo padre Sennacherib" }
+confidence = "low"
+sources = ["2 Ki 19:36-37", { cite = "it-2 “Sennacherib”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003897" }]
+notes = "Derived: it-2 “Sennacherib” (opened) puts his death some 20 years after the campaign of Hezekiah’s 14th year (732): c. 712 BCE; no exact year is given and the figure rests on records of doubtful reliability. JW date; the secular death, 681 BCE, is in the entry sennacherib. The c. 712 date cannot be placed inside the drawn reign of sennacherib (secular, 704-681 BCE): the lane shows the sons killing him eight years before that reign begins, because the two dates come from different chronologies."
+
+[[people]]
+id = "achbor-son-of-micaiah"
+name = { en = "Achbor (son of Micaiah)", it = "Acbor (figlio di Micaia)" }
+sex = "male"
+parents = ["micah-father-of-abdon"]
+aliases = ["Abdon son of Micah"]
+region = "judah"
+refs = ["2 Ki 22:12", "2 Ki 22:14", "2 Chr 34:20"]
+importance = "minor"
+tags = ["officer"]
+confidence = "high"
+sources = ["2 Ki 22:12-14"]
+notes = "Sent by Josiah, with Hilkiah, Ahikam, Shaphan and Asaiah, to inquire of Jehovah through Huldah (2 Ki 22:12-14). Not Achbor father of Baal-hanan (Gen 36:38)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Sent by Josiah to inquire through Huldah", it = "Inviato da Giosia a consultare Ulda" }
+confidence = "medium"
+sources = ["2 Ki 22:3", "2 Ki 22:12-14"]
+notes = "Derived: the book of the Law was found in the 18th year of Josiah (2 Ki 22:3), 642 BCE in the event josiah-finds-the-law-book; the scene of 22:12-14 follows in the same account, with no interval stated (the same date as the entry huldah)."
+
+[[people]]
+id = "asaiah-servant-king-josiah"
+name = { en = "Asaiah (the king’s servant)", it = "Asaia (servitore del re)" }
+sex = "male"
+region = "judah"
+refs = ["2 Ki 22:12", "2 Ki 22:14"]
+importance = "minor"
+tags = ["servant-of-king"]
+confidence = "high"
+sources = ["2 Ki 22:12-14"]
+notes = "The king’s servant, sent by Josiah with the others to inquire of Jehovah through Huldah (2 Ki 22:12-14)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Servant of Josiah, sent to inquire through Huldah", it = "Servitore di Giosia, inviato a consultare Ulda" }
+confidence = "medium"
+sources = ["2 Ki 22:3", "2 Ki 22:12-14"]
+notes = "Derived: the book of the Law was found in the 18th year of Josiah (2 Ki 22:3), 642 BCE in the event josiah-finds-the-law-book; the scene of 22:12-14 follows in the same account, with no interval stated (the same date as the entry huldah)."
+
+[[people]]
+id = "shallum-husband-of-huldah"
+name = { en = "Shallum (husband of Huldah)", it = "Sallum (marito di Ulda)" }
+sex = "male"
+parents = ["tikvah-father-of-shallum"]
+spouses = ["huldah"]
+region = "judah"
+refs = ["2 Ki 22:14"]
+importance = "minor"
+tags = ["officer"]
+confidence = "high"
+sources = ["2 Ki 22:14"]
+notes = "Son of Tikvah, son of Harhas, caretaker of the wardrobe; his wife was the prophetess Huldah (2 Ki 22:14). Not Shallum king of Israel (entry shallum-son-of-jabesh). Tikvah and Harhas are left out (relation only)."
+
+[[people.periods]]
+region = "judah"
+when = "642 BCE"
+role = "served"
+label = { en = "Caretaker of the wardrobe", it = "Responsabile del guardaroba" }
+confidence = "medium"
+sources = ["2 Ki 22:3", "2 Ki 22:14"]
+notes = "Derived: the book of the Law was found in the 18th year of Josiah (2 Ki 22:3), 642 BCE in the event josiah-finds-the-law-book; the scene of 22:12-14 follows in the same account, with no interval stated (the same date as the entry huldah). His office is named in the verse that tells of the visit to Huldah."

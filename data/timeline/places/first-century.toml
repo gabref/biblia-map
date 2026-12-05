@@ -1,0 +1,286 @@
+# Places of the first century that are not in places.toml: the stops and passed-by points of Paul's
+# journeys (Acts). Identification rests on the verse where the place is named; coordinates are
+# provisional Wikipedia points, rounded to two decimals. See docs/timeline/research-log/first-century-01.md.
+
+[defaults]
+confidence = "medium"
+
+[[places]]
+id = "seleucia"
+name = { en = "Seleucia", it = "Seleucia" }
+region = "aram"
+lat = 36.12
+lon = 35.92
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 13:4", { cite = "Wikipedia, coordinates of “Seleucia Pieria”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port of Antioch on the Syrian coast, where Paul and Barnabas sailed for Cyprus (Acts 13:4). Wikipedia: Seleucia Pieria 36.1239, 35.9219 (provisional)."
+
+[[places]]
+id = "salamis"
+name = { en = "Salamis", it = "Salamina" }
+region = "greco-roman-world"
+lat = 35.18
+lon = 33.9
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 13:5", { cite = "Wikipedia, coordinates of “Salamis, Cyprus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City on the east coast of Cyprus, first stop of the first journey on the island (Acts 13:5). Wikipedia: Salamis, Cyprus 35.1833, 33.9 (provisional). No region exists for Cyprus; the top-level region of the Greco-Roman world is used."
+
+[[places]]
+id = "paphos"
+name = { en = "Paphos", it = "Pafo" }
+region = "greco-roman-world"
+lat = 34.77
+lon = 32.42
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 13:6", { cite = "Wikipedia, coordinates of “Paphos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City at the west end of Cyprus where Paul and Barnabas met Bar-Jesus (Acts 13:6). Wikipedia: Paphos 34.7667, 32.4167 (provisional). Region as for Salamis."
+
+[[places]]
+id = "perga"
+name = { en = "Perga", it = "Perga" }
+region = "asia-minor"
+lat = 36.96
+lon = 30.85
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 13:13", { cite = "Wikipedia, coordinates of “Perga”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City of Pamphylia where John Mark left Paul and Barnabas (Acts 13:13). Wikipedia: Perga 36.9614, 30.8539 (provisional)."
+
+[[places]]
+id = "attalia"
+name = { en = "Attalia", it = "Attalia" }
+region = "asia-minor"
+lat = 36.89
+lon = 30.7
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 14:25", { cite = "Wikipedia, coordinates of “Antalya”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port of Pamphylia from which they sailed back to Antioch (Acts 14:25-26). Identified with modern Antalya (my pairing; Wikipedia 36.8869, 30.7033, provisional)."
+
+[[places]]
+id = "neapolis"
+name = { en = "Neapolis", it = "Neapoli" }
+region = "greece"
+lat = 40.93
+lon = 24.4
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 16:11", { cite = "Wikipedia, coordinates of “Kavala”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port where Paul landed in Macedonia on the way to Philippi (Acts 16:11). Identified with modern Kavala (my pairing; Wikipedia 40.9333, 24.4, provisional)."
+
+[[places]]
+id = "samothrace"
+name = { en = "Samothrace", it = "Samotracia" }
+kind = "island"
+region = "greece"
+lat = 40.45
+lon = 25.59
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 16:11", { cite = "Wikipedia, coordinates of “Samothrace”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Island where the ship from Troas ran a straight course before Neapolis (Acts 16:11). Wikipedia: Samothrace 40.45, 25.5875 (provisional)."
+
+[[places]]
+id = "amphipolis"
+name = { en = "Amphipolis", it = "Anfipoli" }
+region = "greece"
+lat = 40.82
+lon = 23.84
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 17:1", { cite = "Wikipedia, coordinates of “Amphipolis”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City Paul and Silas passed through between Philippi and Thessalonica (Acts 17:1). Wikipedia: Amphipolis 40.8183, 23.84 (provisional)."
+
+[[places]]
+id = "apollonia"
+name = { en = "Apollonia", it = "Apollonia" }
+region = "greece"
+lat = 40.62
+lon = 23.47
+importance = "minor"
+confidence = "low"
+sources = ["Acts 17:1", { cite = "Wikipedia, coordinates of “Apollonia (Mygdonia)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City passed through on the same road (Acts 17:1). The site of this Apollonia is not certain; Wikipedia gives Apollonia (Mygdonia) 40.6237, 23.4697 as a provisional point, my pairing."
+
+[[places]]
+id = "cenchreae"
+name = { en = "Cenchreae", it = "Cencrea" }
+region = "greece"
+lat = 37.89
+lon = 22.99
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 18:18", { cite = "Wikipedia, coordinates of “Kenchreai”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Eastern port of Corinth where Paul had his hair cut because of a vow (Acts 18:18). Wikipedia: Kenchreai 37.885, 22.9875 (provisional)."
+
+[[places]]
+id = "assos"
+name = { en = "Assos", it = "Asso" }
+region = "asia-minor"
+lat = 39.49
+lon = 26.34
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 20:13", { cite = "Wikipedia, coordinates of “Assos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port south of Troas where Paul, who had gone on foot, boarded the ship (Acts 20:13-14). Wikipedia: Assos 39.4878, 26.3369 (provisional)."
+
+[[places]]
+id = "mitylene"
+name = { en = "Mitylene", it = "Mitilene" }
+region = "asia-minor"
+lat = 39.1
+lon = 26.55
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 20:14", { cite = "Wikipedia, coordinates of “Mytilene”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "City on the island of Lesbos, a stop of the voyage in Acts 20:14. Wikipedia: Mytilene 39.1036, 26.5547 (provisional). Region: the east Aegean islands are filed under Asia Minor, my choice."
+
+[[places]]
+id = "chios"
+name = { en = "Chios", it = "Chio" }
+kind = "island"
+region = "asia-minor"
+lat = 38.38
+lon = 26.07
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 20:15", { cite = "Wikipedia, coordinates of “Chios”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Island the ship came off the next day after Mitylene (Acts 20:15); the text says they arrived off Chios, not that they landed. Wikipedia: Chios 38.3775, 26.065 (provisional). The point is the island (the article “Chios” is the island’s), not the harbour town of Chios; the API was re-read in this review. Region as for Mitylene."
+
+[[places]]
+id = "samos"
+name = { en = "Samos", it = "Samo" }
+kind = "island"
+region = "asia-minor"
+lat = 37.75
+lon = 26.83
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 20:15", { cite = "Wikipedia, coordinates of “Samos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Island where the ship touched the day after Chios (Acts 20:15). The point is the island (the article “Samos” is the island’s), not the ancient harbour town; Wikipedia: Samos 37.75, 26.8333 (provisional; re-read in this review). Region as for Mitylene."
+
+[[places]]
+id = "miletus"
+name = { en = "Miletus", it = "Mileto" }
+region = "asia-minor"
+lat = 37.53
+lon = 27.28
+importance = "normal"
+confidence = "medium"
+sources = ["Acts 20:15", { cite = "Wikipedia, coordinates of “Miletus”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port where Paul called the Ephesus elders (Acts 20:15-17). Wikipedia: Miletus 37.5303, 27.2783 (provisional)."
+
+[[places]]
+id = "cos"
+name = { en = "Cos", it = "Cos" }
+kind = "island"
+region = "asia-minor"
+lat = 36.85
+lon = 27.23
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Kos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Island of the straight run after Miletus (Acts 21:1). Wikipedia: Kos 36.85, 27.2333 (provisional; re-read in this review). The point is the island (the article “Kos” is the island’s), not the ancient harbour town. Region as for Mitylene."
+
+[[places]]
+id = "rhodes"
+name = { en = "Rhodes", it = "Rodi" }
+region = "asia-minor"
+lat = 36.43
+lon = 28.22
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Rhodes (city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Island and city reached the day after Cos (Acts 21:1). Wikipedia: Rhodes (city) 36.4333, 28.2167 (provisional). Region as for Mitylene."
+
+[[places]]
+id = "patara"
+name = { en = "Patara", it = "Patara" }
+region = "asia-minor"
+lat = 36.27
+lon = 29.32
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 21:1", { cite = "Wikipedia, coordinates of “Patara (Lycia)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Patara_(Lycia)" }]
+notes = "Port of Lycia where Paul changed to a ship for Phoenicia (Acts 21:1-2). Wikipedia: Patara (Lycia) 36.2662, 29.3172 (provisional). The cited URL names exactly this title; the shared API URL of the other places is not used here because it listed other titles for Patara that return no page."
+
+[[places]]
+id = "ptolemais"
+name = { en = "Ptolemais", it = "Tolemaide" }
+region = "phoenicia"
+lat = 32.93
+lon = 35.08
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 21:7", { cite = "Wikipedia, coordinates of “Acre, Israel”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Coastal city where Paul stayed a day on the way to Caesarea (Acts 21:7). Identified with modern Acre (my pairing; Wikipedia 32.9278, 35.0817, provisional). Region: phoenicia, since the city lies on that coastal strip in the text's setting (Acts 21:2-3 sails to Phoenicia) -- my choice."
+
+[[places]]
+id = "myra"
+name = { en = "Myra", it = "Mira" }
+region = "asia-minor"
+lat = 36.25
+lon = 29.98
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 27:5", { cite = "Wikipedia, coordinates of “Demre”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port of Lycia where the officer found the ship from Alexandria (Acts 27:5-6). Identified with Demre (my pairing; Wikipedia 36.2472, 29.9828, provisional)."
+
+[[places]]
+id = "cnidus"
+name = { en = "Cnidus", it = "Cnido" }
+region = "asia-minor"
+lat = 36.69
+lon = 27.38
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 27:7", { cite = "Wikipedia, coordinates of “Knidos”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Point reached with difficulty before the ship sheltered under Crete (Acts 27:7). Wikipedia: Knidos 36.6858, 27.375 (provisional)."
+
+[[places]]
+id = "fair-havens"
+name = { en = "Fair Havens", it = "Buoni Porti" }
+kind = "site"
+region = "greco-roman-world"
+lat = 34.93
+lon = 24.8
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 27:8", { cite = "Wikipedia, coordinates of “Kaloi Limenes”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Anchorage on Crete near Lasea where the ship stayed until the voyage became risky (Acts 27:8-9). Identified with Kaloi Limenes (my pairing; Wikipedia 34.9297, 24.8003, provisional). Region: Crete has none; top-level region used."
+
+[[places]]
+id = "syracuse"
+name = { en = "Syracuse", it = "Siracusa" }
+region = "greco-roman-world"
+lat = 37.07
+lon = 15.29
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 28:12", { cite = "Wikipedia, coordinates of “Syracuse, Sicily”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Sicilian port where the ship from Malta stayed three days (Acts 28:12). Wikipedia: Syracuse, Sicily 37.0692, 15.2875 (provisional). Region: Sicily has none; top-level region used."
+
+[[places]]
+id = "rhegium"
+name = { en = "Rhegium", it = "Reggio" }
+region = "italy"
+lat = 38.11
+lon = 15.66
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 28:13", { cite = "Wikipedia, coordinates of “Reggio Calabria”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port at the toe of Italy (Acts 28:13). Identified with Reggio Calabria (my pairing; Wikipedia 38.1114, 15.6619, provisional)."
+
+[[places]]
+id = "puteoli"
+name = { en = "Puteoli", it = "Pozzuoli" }
+region = "italy"
+lat = 40.84
+lon = 14.09
+importance = "minor"
+confidence = "medium"
+sources = ["Acts 28:13", { cite = "Wikipedia, coordinates of “Pozzuoli”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&titles=Seleucia_Pieria|Salamis,_Cyprus|Paphos|Perga|Antalya|Kavala|Samothrace|Amphipolis|Apollonia_(Mygdonia)|Kenchreai|Assos|Mytilene|Chios|Samos|Miletus|Kos|Rhodes_(city)|Patara,_Turkey|Acre,_Israel|Demre|Knidos|Kaloi_Limenes|Syracuse,_Sicily|Reggio_Calabria|Pozzuoli|Forum_Appii|Tres_Tabernae|Gaza_City" }]
+notes = "Port where Paul stayed seven days before going on to Rome (Acts 28:13-14). Identified with Pozzuoli (my pairing; Wikipedia 40.8444, 14.0933, provisional)."

@@ -171,10 +171,10 @@
       --chip-line: color-mix(in srgb, var(--gilt) 30%, transparent);
    }
 
-   .ui-chip--rubric {
-      --chip-fg: var(--rubric);
-      --chip-bg: var(--rubric-soft);
-      --chip-line: color-mix(in srgb, var(--rubric) 26%, transparent);
+   .ui-chip--select {
+      --chip-fg: var(--select);
+      --chip-bg: var(--select-soft);
+      --chip-line: color-mix(in srgb, var(--select) 26%, transparent);
    }
 
    .ui-chip--incoming {
@@ -431,7 +431,7 @@
       top: auto;
       bottom: 0;
       height: 2px;
-      background: var(--rubric);
+      background: var(--select);
       border-radius: 2px 2px 0 0;
       translate: var(--ind-x, 0) 0;
    }
@@ -979,7 +979,7 @@
    }
 
    .ui-verse--selected {
-      --verse-rule: var(--rubric);
+      --verse-rule: var(--select);
       background: var(--gilt-soft);
    }
 
@@ -1020,9 +1020,9 @@
       font-size: var(--text-sm);
    }
 
-   /* On the gilt wash the raw rubric / ink-3 were 4.4:1 / 4.1:1 in dark; nudge toward ink. */
+   /* On the gilt wash the raw select / ink-3 were 4.4:1 / 4.1:1 in dark; nudge toward ink. */
    .ui-verse--selected .ui-verse__ref {
-      color: color-mix(in srgb, var(--rubric) 85%, var(--ink));
+      color: color-mix(in srgb, var(--select) 85%, var(--ink));
    }
 
    .ui-verse--selected .ui-verse__meta {

@@ -1,0 +1,599 @@
+# Batch 11: people of 1 Chr 27:2 to 2 Chr 2:13 (research log: docs/timeline/research-log/people-b11.md)
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "dodai"
+name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
+sex = "male"
+refs = ["1 Chr 27:4"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:4"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the division of the second month under David", it = "Capo della divisione del 2º mese sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:4"]
+notes = "Window: Named as over the division of the second month (1 Chr 27:4). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "mikloth-chief-second-months"
+name = { en = "Mikloth", it = "Miclot" }
+sex = "male"
+refs = ["1 Chr 27:4"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:4"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader in the division of the second month under David", it = "Soprintendente nella divisione del 2º mese sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:4"]
+notes = "Window: Named as the leader in the division of Dodai the Ahohite, second month (1 Chr 27:4). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "ammizabad"
+name = { en = "Ammizabad", it = "Ammizabad" }
+sex = "male"
+parents = ["benaiah-son-of-jehoiada"]
+refs = ["1 Chr 27:6"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:6"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the division of the third month, under his father Benaiah", it = "A capo della divisione del 3º mese, con il padre Benaia" }
+confidence = "low"
+sources = ["1 Chr 27:6"]
+notes = "Window: 1 Chr 27:5-6: over the division of the third month, whose chief was his father Benaiah son of Jehoiada. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "zebadiah-son-of-asahel"
+name = { en = "Zebadiah (son of Asahel)", it = "Zebadia (figlio di Asael)" }
+sex = "male"
+parents = ["asahel-son-of-zeruiah"]
+refs = ["1 Chr 27:7"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:7"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1077 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the division of the fourth month after his father Asahel", it = "Capo della divisione del 4º mese dopo il padre Asael" }
+confidence = "low"
+sources = ["1 Chr 27:7"]
+notes = "Window: 1 Chr 27:7: Asahel, Joab’s brother, was fourth chief for the fourth month, and his son Zebadiah after him. Asahel was killed in the early war with the house of Saul (entry asahel-son-of-zeruiah, died 1077-1075 BCE, 2 Sam 2:23), so Zebadiah’s service came after it. Window: from 1077 BCE (earliest date of Asahel’s death) to the end of David’s reign, 1037 BCE (the list is of David’s service, 1 Chr 27:1). No verse gives the year Zebadiah took over."
+
+[[people]]
+id = "shamhuth"
+name = { en = "Shamhuth the Izrahite", it = "Samut l’izraita" }
+sex = "male"
+refs = ["1 Chr 27:8"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:8"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the division of the fifth month under David", it = "Capo della divisione del 5º mese sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:8"]
+notes = "Window: Named as fifth chief, for the fifth month (1 Chr 27:8). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "heldai-commander-twelfth-month"
+name = { en = "Heldai the Netophathite", it = "Eldai il netofatita" }
+sex = "male"
+refs = ["1 Chr 27:15"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:15"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the division of the twelfth month under David", it = "Capo della divisione del 12º mese sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:15"]
+notes = "Window: Named as the 12th chief, for the 12th month, a Netophathite of Othniel (1 Chr 27:15). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "eliezer-son-of-zichri"
+name = { en = "Eliezer (son of Zichri)", it = "Eliezer (figlio di Zicri)" }
+sex = "male"
+parents = ["zichri-father-of-eliezer"]
+refs = ["1 Chr 27:16"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:16"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the Reubenites under David", it = "Capo dei rubeniti sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:16"]
+notes = "Window: Leader of the Reubenites (1 Chr 27:16); his father Zichri is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "shephatiah-son-of-maacah"
+name = { en = "Shephatiah (son of Maacah)", it = "Sefatia (figlio di Maaca)" }
+sex = "male"
+refs = ["1 Chr 27:16"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:16"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the Simeonites under David", it = "Capo dei simeoniti sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:16"]
+notes = "Window: Leader of the Simeonites (1 Chr 27:16). Not the son of David named Shephatiah in entry shephatiah-son-of-david. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "hashabiah-son-of-kemuel"
+name = { en = "Hashabiah (son of Kemuel)", it = "Asabia (figlio di Chemuel)" }
+sex = "male"
+parents = ["kemuel-father-of-hashabiah"]
+refs = ["1 Chr 27:17"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:17"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Levi under David", it = "Capo di Levi sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:17"]
+notes = "Window: Leader of Levi (1 Chr 27:17); his father Kemuel is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "omri-son-of-michael"
+name = { en = "Omri (son of Michael)", it = "Omri (figlio di Michele)" }
+sex = "male"
+parents = ["michael-father-of-omri"]
+refs = ["1 Chr 27:18"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:18"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Issachar under David", it = "Capo di Issacar sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:18"]
+notes = "Window: Leader of Issachar (1 Chr 27:18); not the later king Omri of Israel (entry omri-king-of-israel). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "ishmaiah-son-of-obadiah"
+name = { en = "Ishmaiah (son of Obadiah)", it = "Ismaia (figlio di Abdia)" }
+sex = "male"
+parents = ["obadiah-father-of-ishmaiah"]
+refs = ["1 Chr 27:19"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:19"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Zebulun under David", it = "Capo di Zabulon sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:19"]
+notes = "Window: Leader of Zebulun (1 Chr 27:19). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jerimoth-son-of-azriel"
+name = { en = "Jerimoth (son of Azriel)", it = "Ierimot (figlio di Azriel)" }
+sex = "male"
+parents = ["azriel-father-of-jerimoth"]
+refs = ["1 Chr 27:19"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:19"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Naphtali under David", it = "Capo di Neftali sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:19"]
+notes = "Window: Leader of Naphtali (1 Chr 27:19). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "hoshea-son-of-azaziah"
+name = { en = "Hoshea (son of Azaziah)", it = "Osea (figlio di Azazia)" }
+sex = "male"
+parents = ["azaziah-father-of-hoshea"]
+refs = ["1 Chr 27:20"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:20"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the Ephraimites under David", it = "Capo degli efraimiti sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:20"]
+notes = "Window: Leader of the Ephraimites (1 Chr 27:20); not the later king Hoshea of Israel. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "joel-son-of-pedaiah"
+name = { en = "Joel (son of Pedaiah)", it = "Gioele (figlio di Pedaia)" }
+sex = "male"
+parents = ["pedaiah-father-of-joel"]
+refs = ["1 Chr 27:20"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:20"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the half tribe of Manasseh under David", it = "Capo della mezza tribù di Manasse sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:20"]
+notes = "Window: Leader of the half tribe of Manasseh (1 Chr 27:20). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "iddo-son-of-zechariah"
+name = { en = "Iddo (son of Zechariah)", it = "Iddo (figlio di Zaccaria)" }
+sex = "male"
+parents = ["zechariah-father-of-iddo"]
+refs = ["1 Chr 27:21"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:21"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of the half tribe of Manasseh in Gilead under David", it = "Capo della mezza tribù di Manasse in Galaad sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:21"]
+notes = "Window: Leader of the half tribe of Manasseh in Gilead (1 Chr 27:21). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jaasiel-son-of-abner"
+name = { en = "Jaasiel (son of Abner)", it = "Iaasiel (figlio di Abner)" }
+sex = "male"
+refs = ["1 Chr 27:21"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:21"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Benjamin under David", it = "Capo di Beniamino sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:21"]
+notes = "Window: Leader of Benjamin (1 Chr 27:21); the verse does not say this Abner is Saul’s commander. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "azarel-son-of-jeroham"
+name = { en = "Azarel (son of Jeroham)", it = "Azarel (figlio di Ieroam)" }
+sex = "male"
+parents = ["jeroham-father-of-azarel"]
+refs = ["1 Chr 27:22"]
+tags = ["tribal-leader"]
+importance = "minor"
+sources = ["1 Chr 27:22"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Leader of Dan under David", it = "Capo di Dan sotto Davide" }
+confidence = "low"
+sources = ["1 Chr 27:22"]
+notes = "Window: Leader of Dan (1 Chr 27:22). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "azmaveth-son-of-adiel"
+name = { en = "Azmaveth (son of Adiel)", it = "Azmavet (figlio di Adiel)" }
+sex = "male"
+parents = ["adiel-father-of-azmaveth"]
+refs = ["1 Chr 27:25"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:25"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the king’s treasuries", it = "Responsabile dei tesori del re" }
+confidence = "low"
+sources = ["1 Chr 27:25"]
+notes = "Window: Over the treasuries of the king (1 Chr 27:25). The verses do not say he is Azmaveth the Baharumite of David’s thirty (entry azmaveth-bar-humite-davids-thirty). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jonathan-son-of-uzziah"
+name = { en = "Jonathan (son of Uzziah)", it = "Gionatan (figlio di Uzzia)" }
+sex = "male"
+parents = ["uzziah-father-of-jonathan"]
+refs = ["1 Chr 27:25"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:25", { cite = "it-2 “Jonathan” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the storehouses in the fields, cities, villages and towers", it = "Responsabile dei depositi nei campi, nelle città, nei villaggi e nelle torri" }
+confidence = "low"
+sources = ["1 Chr 27:25", { cite = "it-2 “Jonathan” (No. 6)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
+notes = "Window: Over the storehouses in the fields, the cities, the villages and the towers (1 Chr 27:25). it-2 “Jonathan” (No. 6) does not link him to the other Jonathans. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "ezri"
+name = { en = "Ezri (son of Chelub)", it = "Ezri (figlio di Chelub)" }
+sex = "male"
+parents = ["chelub-father-of-ezri"]
+refs = ["1 Chr 27:26"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:26"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the field workers who cultivated the soil", it = "Responsabile dei lavoratori dei campi" }
+confidence = "low"
+sources = ["1 Chr 27:26"]
+notes = "Window: Over the field workers (1 Chr 27:26); his father Chelub is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "shimei-ramathite-charge-vineyards"
+name = { en = "Shimei the Ramathite", it = "Simei il ramatita" }
+sex = "male"
+refs = ["1 Chr 27:27"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:27"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s vineyards", it = "Responsabile delle vigne di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:27"]
+notes = "Window: Over the vineyards (1 Chr 27:27); not Shimei son of Gera nor Shimei the supporter of Solomon. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "zabdi-shiphmite-charge-wine"
+name = { en = "Zabdi the Shiphmite", it = "Zabdi il sifmita" }
+sex = "male"
+refs = ["1 Chr 27:27"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:27"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the wine supplies from the vineyards", it = "Responsabile delle cantine con il prodotto delle vigne" }
+confidence = "low"
+sources = ["1 Chr 27:27"]
+notes = "Window: Over the produce of the vineyards for the wine supplies (1 Chr 27:27). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "baal-hanan-gederite-charge-olive"
+name = { en = "Baal-hanan the Gederite", it = "Baal-Hanan il ghederita" }
+sex = "male"
+refs = ["1 Chr 27:28"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:28"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the olive groves and sycamores in the Shephelah", it = "Responsabile degli oliveti e dei sicomori della Sefela" }
+confidence = "low"
+sources = ["1 Chr 27:28"]
+notes = "Window: Over the olive groves and the sycamore trees in the Shephelah (1 Chr 27:28). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "joash-charge-oil-supplies"
+name = { en = "Joash (over the oil supplies)", it = "Ioas (responsabile dei depositi dell’olio)" }
+sex = "male"
+refs = ["1 Chr 27:28"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:28"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the oil supplies", it = "Responsabile dei depositi dell’olio" }
+confidence = "low"
+sources = ["1 Chr 27:28"]
+notes = "Window: Over the oil supplies (1 Chr 27:28); the verse gives no father or origin. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "shaphat-son-of-adlai"
+name = { en = "Shaphat (son of Adlai)", it = "Safat (figlio di Adlai)" }
+sex = "male"
+parents = ["adlai"]
+refs = ["1 Chr 27:29"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:29"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the herds in the valley plains", it = "Responsabile delle mandrie nelle valli" }
+confidence = "low"
+sources = ["1 Chr 27:29"]
+notes = "Window: Over the herds in the valley plains (1 Chr 27:29); his father Adlai is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "shitrai"
+name = { en = "Shitrai the Sharonite", it = "Sitrai il saronita" }
+sex = "male"
+refs = ["1 Chr 27:29"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:29"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the herds grazing in Sharon", it = "Responsabile delle mandrie al pascolo in Saron" }
+confidence = "low"
+sources = ["1 Chr 27:29"]
+notes = "Window: Over the herds that grazed in Sharon (1 Chr 27:29). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "obil"
+name = { en = "Obil the Ishmaelite", it = "Obil l’ismaelita" }
+sex = "male"
+refs = ["1 Chr 27:30"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:30"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s camels", it = "Responsabile dei cammelli di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:30"]
+notes = "Window: Over the camels (1 Chr 27:30). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jehdeiah-meronothite-over-donkeys"
+name = { en = "Jehdeiah the Meronothite", it = "Iedeia il meronotita" }
+sex = "male"
+refs = ["1 Chr 27:30"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:30"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s donkeys", it = "Responsabile delle asine di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:30"]
+notes = "Window: Over the donkeys (1 Chr 27:30). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jaziz"
+name = { en = "Jaziz the Hagrite", it = "Iaziz l’agareno" }
+sex = "male"
+refs = ["1 Chr 27:31"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:31"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s flocks", it = "Responsabile delle greggi di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:31"]
+notes = "Window: Over the flocks (1 Chr 27:31); 1 Chr 27:31 calls all of these the chiefs of David’s property. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jehiel-son-of-hachmoni"
+name = { en = "Jehiel (son of Hachmoni)", it = "Iehiel (figlio di Acmoni)" }
+sex = "male"
+parents = ["hachmoni"]
+refs = ["1 Chr 27:32"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:32"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Looked after the king’s sons", it = "Si occupava dei figli del re" }
+confidence = "low"
+sources = ["1 Chr 27:32"]
+notes = "Window: Looked after the king’s sons (1 Chr 27:32); his father Hachmoni is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated. The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "jehoiada-son-of-benaiah"
+name = { en = "Jehoiada (son of Benaiah)", it = "Ieoiada (figlio di Benaia)" }
+sex = "male"
+parents = ["benaiah-father-of-jehoiada"]
+refs = ["1 Chr 27:34"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:34", { cite = "it-1 “Jehoiada” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Counselor to David after Ahithophel", it = "Consigliere di Davide dopo Ahitofel" }
+confidence = "low"
+sources = ["1 Chr 27:34", { cite = "it-1 “Jehoiada” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+notes = "Window: 1 Chr 27:34: after Ahithophel there were Jehoiada son of Benaiah and Abiathar. Ahithophel died during Absalom’s revolt (2 Sam 17:23; entry ahithophel, a window within 1070-1037 BCE), so the service follows that; no year is given. it-1 “Jehoiada” (No. 2) calls him a counselor of David, apparently a grandson of Jehoiada No. 1; it does not say which Benaiah is his father, so no parent link is written (the verse does not say he is Benaiah son of Jehoiada). Window: 1070 BCE to the end of David’s reign, 1037 BCE; the upper bound is the list’s own setting, David’s time (1 Chr 27:1). The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
+
+[[people]]
+id = "hiram-abi"
+name = { en = "Hiram-abi", it = "Hiram-Abi" }
+sex = "male"
+refs = ["2 Chr 2:13-14", "2 Chr 4:11-16", "1 Ki 7:13-14"]
+tags = ["craftsman"]
+importance = "minor"
+sources = ["2 Chr 2:13-14", "2 Chr 4:11", "2 Chr 4:16", "1 Ki 7:13-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }]
+notes = "A skilled craftsman sent by Hiram king of Tyre to Solomon, son of a Danite woman and a Tyrian father (2 Chr 2:13-14). 1 Ki 7:13-14 names a Hiram, son of a widow of Naphtali with a Tyrian father, brought from Tyre for the copper work; it-1 “Hiram” treats the two accounts as one man and resolves the difference in the mother’s tribe, without stating the identity outright, so the identification is the publication’s reading. The same article says the title Hiram-abi does not mean literal father. He made the pillars, the Sea, the carriages and the vessels of the temple (2 Chr 4:11-16). The article gives him no dates."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1037 BCE", "1026 BCE"] }
+role = "served"
+label = { en = "Craftsman for Solomon’s temple, sent by Hiram of Tyre", it = "Artigiano per il tempio di Salomone, inviato da Hiram di Tiro" }
+confidence = "low"
+sources = ["2 Chr 2:13-14", "2 Chr 4:11", "2 Chr 4:16", "1 Ki 7:13-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }]
+notes = "Window: Solomon asks for a craftsman before the building (2 Chr 2:7-14), so not before the start of his reign, 1037 BCE (entry solomon); the temple was begun in 1034 and finished in 1027 BCE (event temple-built) and dedicated in 1026 BCE (event temple-dedication), with the vessels done before the dedication (1 Ki 7:51; 8:1). The verses give no year for his arrival."
+

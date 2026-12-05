@@ -99,8 +99,8 @@
    }
 
    .about-editions li.is-current {
-      border-color: color-mix(in srgb, var(--rubric) 45%, var(--line));
-      box-shadow: inset 3px 0 0 var(--rubric);
+      border-color: color-mix(in srgb, var(--select) 45%, var(--line));
+      box-shadow: inset 3px 0 0 var(--select);
    }
 
    .about-edition-head {
@@ -113,7 +113,7 @@
    .about-current-tag {
       padding: 0 var(--space-2);
       color: var(--ink);
-      background: var(--rubric-soft);
+      background: var(--select-soft);
       border-radius: var(--radius-full);
       font-size: var(--text-xs);
       font-weight: 600;

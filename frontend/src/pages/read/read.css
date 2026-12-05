@@ -189,11 +189,11 @@
    .read-text--heat .read-verse.is-selected,
    .read-text--heat .read-verse.is-selected:hover {
       background-color: var(--gilt-soft, rgb(226 180 76 / 0.16));
-      box-shadow: inset 3px 0 0 var(--rubric, #f0705a);
+      box-shadow: inset 3px 0 0 var(--select, #ffffff);
    }
 
    .read-verse.is-selected:focus-visible {
-      box-shadow: inset 3px 0 0 var(--rubric, #f0705a), var(--focus-ring, 0 0 0 2px #8faef5);
+      box-shadow: inset 3px 0 0 var(--select, #ffffff), var(--focus-ring, 0 0 0 2px #8faef5);
    }
 
    /* Heat rule in the gutter: always visible, so heat is not encoded by the wash alone. */
@@ -217,8 +217,8 @@
    .read-verse__num {
       justify-self: end;
       padding-right: var(--space-2, 0.5rem);
-      /* Rubric pulled toward ink so it keeps 4.5:1 on the hottest wash in both themes. */
-      color: color-mix(in oklch, var(--rubric, #f0705a) 68%, var(--ink, #e9ebef));
+      /* Select colour pulled toward ink so it keeps 4.5:1 on the hottest wash in both themes. */
+      color: color-mix(in oklch, var(--select, #ffffff) 68%, var(--ink, #e9ebef));
       font-family: var(--font-sans, system-ui, sans-serif);
       font-size: var(--text-xs, 0.75rem);
       font-weight: 650;

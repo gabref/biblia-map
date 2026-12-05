@@ -1,0 +1,309 @@
+import { bookName, type Locale } from '../../../i18n';
+import { txt } from '../../../timeline/format/text';
+import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
+import type { TimelineStore } from '../../../timeline/data/store';
+import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { regionDate } from './regionDates';
+
+export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
+export type LaneType = typeof LANE_TYPES[number];
+export type BarShape = 'solid' | 'hollow' | 'line';
+
+export function chapterDotSize(span: number) {
+   if (span > 900) return { r: 1.8, cell: 4, cap: 2, numbered: false };
+   if (span > 300) return { r: 2.5, cell: 5.6, cap: 2, numbered: false };
+   if (span > 100) return { r: 3.4, cell: 7.4, cap: 3, numbered: false };
+   if (span > 45) return { r: 4.6, cell: 10, cap: 3, numbered: false };
+   return { r: 7.5, cell: 16, cap: 3, numbered: true };
+}
+
+export function barShape(role: Role): BarShape {
+   switch (role) {
+      case 'reigned': case 'governed': case 'judged': case 'led': return 'solid';
+      case 'prophesied': case 'served': case 'ministered': return 'hollow';
+      default: return 'line';
+   }
+}
+
+export function stripIntensity(people: number, events: number, chapters: number): number | null {
+   const value = people + 1.5 * events + 0.25 * chapters;
+   return value <= 0 ? null : 0.1 + 0.82 * Math.min(1, (value / 9) ** 0.75);
+}
+
+export interface LanePeriod { person: Person; period: Period; index: number; first: boolean; last: boolean }
+export interface LaneContent {
+   region: Region; children: Region[]; periods: LanePeriod[]; kings: LanePeriod[];
+   events: TimelineEvent[]; chapters: Chapter[]; groups: Group[];
+}
+
+export function laneContents(store: TimelineStore, scale: TimeScale, options: {
+   lanes: ReadonlySet<LaneType>; regions: ReadonlySet<string> | null;
+}): LaneContent[] {
+   const { regions, groups } = store.core();
+   const byId = new Map<string, LaneContent>();
+   for (const region of regions) {
+      if (!options.regions || options.regions.has(region.top)) {
+         byId.set(region.id, { region, children: [], periods: [], kings: [], events: [], chapters: [], groups: [] });
+      }
+   }
+   for (const { region } of byId.values()) {
+      if (region.parent) byId.get(region.parent)?.children.push(region);
+   }
+   function visible(when: When | null) {
+      const { lo, hi } = whenBounds(when);
+      return scale.visible(lo, hi);
+   }
+   const minor = scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)! <= 300;
+   const world = options.lanes.has('world');
+   for (const person of store.people()) {
+      if ((person.scope === 'world' ? !world : !options.lanes.has('people')) || (!minor && person.importance === 'minor')) continue;
+      person.periods.forEach((period, index) => {
+         const lane = byId.get(period.regions[0] ?? person.region ?? '');
+         if (!lane || !visible(period.when)) return;
+         const of = period.of && store.get(period.of);
+         const king = period.role === 'reigned' && of && of.kind === 'group' && of.row.kind === 'kingdom' && of.row.scope === 'bible';
+         (king ? lane.kings : lane.periods).push({ person, period, index, first: index === 0, last: index === person.periods.length - 1 });
+      });
+   }
+   if (options.lanes.has('events')) {
+      for (const event of store.events()) {
+         if (event.kind === 'event' && (world || event.scope === 'bible') && (minor || event.importance !== 'minor') && visible(event.when)) {
+            byId.get(event.regions[0])?.events.push(event);
+         }
+      }
+   }
+   if (options.lanes.has('writing')) {
+      for (const chapter of store.chapters()) {
+         if (visible(chapter.written)) byId.get(chapter.regions[0])?.chapters.push(chapter);
+      }
+   }
+   for (const group of groups) {
+      if ((group.kind === 'kingdom' || group.kind === 'empire') && (world || group.scope === 'bible') && visible(group.when)) {
+         const seat = group.places.length ? store.get(group.places[0]) : null;
+         byId.get(seat?.kind === 'place' ? seat.row.region : group.regions[0])?.groups.push(group);
+      }
+   }
+   function ordered(lane: LaneContent): LaneContent[] {
+      return [ lane, ...lane.children.flatMap(child => ordered(byId.get(child.id)!)) ];
+   }
+   return Array.from(byId.values()).filter(l => !l.region.parent).flatMap(ordered);
+}
+
+export function hasContent(lane: LaneContent): boolean {
+   return !!(lane.periods.length || lane.kings.length || lane.chapters.length || lane.groups.length || lane.events.length);
+}
+
+export function emptyLanes(contents: readonly LaneContent[]): string[] {
+   const occupied = new Set(contents.filter(hasContent).map(lane => lane.region.top));
+   return contents.filter(l => !l.region.parent && !occupied.has(l.region.id)).map(l => l.region.id);
+}
+
+export function contemporaries(store: TimelineStore, year: number, includeMinor = true) {
+   const groups = new Map<string, Map<string, { person: Person; role: Role }>>();
+   for (const person of store.people()) {
+      if (!includeMinor && person.importance === 'minor') continue;
+      for (const period of person.periods) {
+         const { lo, hi } = whenBounds(period.when);
+         if ((lo === null && hi === null) || year < (lo ?? -Infinity) || year > (hi ?? Infinity)) continue;
+         const region = store.get(period.regions[0] ?? person.region ?? '');
+         if (region?.kind !== 'region') continue;
+         const top = region.row.top;
+         const group = groups.get(top) ?? new Map();
+         if (!group.has(person.id)) group.set(person.id, { person, role: period.role });
+         groups.set(top, group);
+      }
+   }
+   return store.core().regions.filter(r => groups.has(r.id)).map(region => ({ region, people: Array.from(groups.get(region.id)!.values()) }));
+}
+
+export const VIEW_WIDTH = 1110;
+export const GUTTER = 150;
+export const AXIS_WIDTH = 946;
+
+export function pixelRange(scale: TimeScale, when: When | null) {
+   const { lo, hi } = whenBounds(when);
+   return {
+      x1: Math.max(scale.mainStart, scale.x(lo ?? -Infinity)!),
+      x2: Math.min(scale.mainEnd, scale.x(hi ?? Infinity)!),
+   };
+}
+
+function markX(scale: TimeScale, year: number) {
+   return Math.min(scale.mainEnd, Math.max(scale.mainStart, scale.x(year)!));
+}
+
+function summary(members: LaneContent[]) {
+   const periods = members.flatMap(m => [ ...m.periods, ...m.kings ]);
+   return { people: new Set(periods.map(p => p.person.id)).size, events: members.reduce((n, m) => n + m.events.length, 0) };
+}
+
+function compressed(members: LaneContent[], scale: TimeScale, selected: string | null) {
+   const cells = Array.from({ length: Math.ceil((scale.mainEnd - scale.mainStart) / 8) }, (_, index) => ({
+      x: scale.mainStart + index * 8, people: [] as Person[], events: [] as TimelineEvent[], chapters: 0,
+   }));
+   const bin = (x: number) => Math.min(cells.length - 1, Math.max(0, Math.floor((x - scale.mainStart) / 8)));
+   const underlines: Array<{ x1: number; x2: number }> = [];
+   for (const lane of members) {
+      for (const { person, period } of [ ...lane.kings, ...lane.periods ]) {
+         const range = pixelRange(scale, period.when);
+         if (person.id === selected) underlines.push(range);
+         for (let i = bin(range.x1); i <= bin(range.x2); i++) {
+            if (!cells[i].people.includes(person)) cells[i].people.push(person);
+         }
+      }
+      for (const event of lane.events) cells[bin(pixelRange(scale, event.when).x1)].events.push(event);
+      for (const ch of lane.chapters) cells[bin(markX(scale, whenMid(ch.written)!))].chapters++;
+   }
+   return { cells, underlines, ...summary(members) };
+}
+
+interface PeriodMark extends LanePeriod {
+   x1: number; x2: number; y: number; label: string; labelX: number; labelY: number; inside?: boolean;
+}
+interface Row {
+   lane: LaneContent; y: number; height: number; strip?: ReturnType<typeof compressed>;
+   groups: Array<{ group: Group; x1: number; x2: number; y: number; label: string }>;
+   chapters: Array<{ chapter: Chapter; x: number; y: number }>;
+   books: Array<{ book: number; x: number; y: number; name: string }>;
+   periods: PeriodMark[]; kings: PeriodMark[]; events: Array<{ event: TimelineEvent; x: number; y: number; label: string }>;
+}
+interface Connection { person: Person; fromX: number; fromY: number; toX: number; toY: number }
+export interface FamilyLayout {
+   region: Region; rows: Row[]; top: number; height: number; connections: Connection[];
+   people: number; events: number; eventRowHeight: number;
+}
+
+const priority = { major: 0, normal: 1, minor: 2 };
+function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number) {
+   let y = row.y + 8;
+   const lane = row.lane;
+   const groupRows = createRowPacker();
+   let used = 0;
+   for (const group of lane.groups) {
+      const { x1, x2 } = pixelRange(scale, group.when);
+      const slot = groupRows.place(x1, x2, lane.groups.length);
+      const name = txt(group.name, locale), full = name + ' · ' + regionDate(group.when, locale);
+      row.groups.push({ group, x1, x2, y: y + slot * 18,
+         label: [ full, name ].find(label => textWidth(label) + 8 <= x2 - x1) ?? '' });
+      used = Math.max(used, slot + 1);
+   }
+   y += used * 18;
+   if (lane.chapters.length) {
+      const swarm = beeswarm(lane.chapters.map(ch => markX(scale, whenMid(ch.written)!)), dots.cell, dots.cap);
+      const bookXs = new Map<number, number[]>();
+      const boxes = createLabelBoxes();
+      lane.chapters.forEach((chapter, i) => {
+         const point = swarm[i], x = Math.max(scale.mainStart + dots.r, Math.min(scale.mainEnd - dots.r, point.x));
+         row.chapters.push({ chapter, x, y: y + 13 + dots.r + point.row * dots.cell });
+         const xs = bookXs.get(chapter.book) ?? [];
+         xs.push(x);
+         bookXs.set(chapter.book, xs);
+      });
+      for (const [ book, xs ] of bookXs) {
+         const name = bookName(book, locale) ?? String(book), width = textWidth(name);
+         const x = Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (Math.min(...xs) + Math.max(...xs)) / 2));
+         if (boxes.fits(x - width / 2, y, width, 11)) row.books.push({ book, x, y: y + 10, name });
+      }
+      y += 19 + 2 * dots.r + Math.max(...swarm.map(p => p.row)) * dots.cell;
+   }
+
+   const labels = createRowPacker();
+   used = 0;
+   for (const king of [...lane.kings].sort((a, b) => pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1)) {
+      const { x1, x2 } = pixelRange(scale, king.period.when);
+      const name = txt(king.person.name, locale), width = textWidth(name);
+      const inside = width + 6 < x2 - x1;
+      const labelX = inside ? x1 + 3 : Math.max(scale.mainStart, Math.min(scale.mainEnd - width, (x1 + x2 - width) / 2));
+      const slot = inside ? 0 : labels.place(labelX, labelX + width, 3, 4);
+      row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * 12), inside });
+      if (!inside) used = Math.max(used, slot + 1);
+   }
+   if (lane.kings.length) y += 22 + used * 12;
+
+   const peopleRows = createRowPacker();
+   used = 0;
+   const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
+   for (const item of [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1)) {
+      const { x1, x2 } = pixelRange(scale, item.period.when);
+      const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
+      const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
+      const labelX = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
+      for (const label of [ suffix ? name + ' · ' + suffix : name, name, '' ]) {
+         const right = labelX + textWidth(label);
+         if (label && right > VIEW_WIDTH) continue;
+         const slot = peopleRows.place(left, right, 10, 2);
+         if (slot < 0) continue;
+         row.periods.push({ ...item, x1, x2, y: y + 5 + slot * 13, label, labelX, labelY: y + 9 + slot * 13 });
+         used = Math.max(used, slot + 1);
+         break;
+      }
+   }
+   if (used) y += 8 + used * 13;
+
+   const eventRows = createRowPacker();
+   used = 0;
+   for (const event of [...lane.events].sort((a, b) => priority[a.importance] - priority[b.importance])) {
+      const x = pixelRange(scale, event.when).x1, name = txt(event.title, locale);
+      const right = x + 7 + textWidth(name);
+      let slot = right < VIEW_WIDTH ? eventRows.place(x - 4, right, 3, 2) : -1;
+      const label = slot >= 0 ? name : '';
+      if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
+      if (slot < 0) continue;
+      row.events.push({ event, x, y: y + (slot + 0.5) * eventRowHeight, label });
+      used = Math.max(used, slot + 1);
+   }
+   row.height = Math.max(28, y - row.y + used * eventRowHeight + 10);
+}
+
+export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null, locale: Locale, chartWidth = VIEW_WIDTH): FamilyLayout[] {
+   const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
+   const families: FamilyLayout[] = [];
+   const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
+   // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts.
+   const eventRowHeight = 13 * Math.max(1, VIEW_WIDTH / chartWidth);
+   const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
+   let top = 0;
+   function descendants(lane: LaneContent): LaneContent[] {
+      return [ lane, ...lane.children.flatMap(r => descendants(byId.get(r.id)!)) ];
+   }
+   for (const root of contents.filter(l => !l.region.parent)) {
+      const members = descendants(root);
+      if (!members.some(hasContent)) continue;
+      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, eventRowHeight, ...summary(members) };
+      function add(lane: LaneContent, subtree: LaneContent[]) {
+         if (!subtree.some(hasContent)) return;
+         const row: Row = { lane, y: family.height, height: 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
+         family.rows.push(row);
+         if (collapsed.has(lane.region.id)) row.strip = compressed(subtree, scale, selected);
+         else openRow(row, scale, selected, locale, dots, eventRowHeight);
+         family.height += row.height;
+         for (const mark of [ ...row.periods, ...row.kings ]) {
+            const periods = marks.get(mark.person) ?? new Map();
+            periods.set(mark.index, { mark, family, region: lane.region });
+            marks.set(mark.person, periods);
+         }
+         if (!row.strip) for (const child of lane.children) {
+            const childLane = byId.get(child.id)!;
+            add(childLane, descendants(childLane));
+         }
+      }
+      add(root, members);
+      families.push(family);
+      top += family.height;
+   }
+   // Each SVG clips the same curve in its own coordinates, including intervening lanes.
+   for (const [ person, periods ] of marks) {
+      for (const [ index, end ] of periods) {
+         const start = periods.get(index - 1);
+         if (!start || start.region.id === end.region.id) continue;
+         const fromY = start.family.top + start.mark.y, toY = end.family.top + end.mark.y;
+         for (const family of families) {
+            if (family.top > Math.max(fromY, toY) || family.top + family.height < Math.min(fromY, toY)) continue;
+            family.connections.push({ person, fromX: start.mark.x2, toX: end.mark.x1, fromY: fromY - family.top, toY: toY - family.top });
+         }
+      }
+   }
+   return families;
+}

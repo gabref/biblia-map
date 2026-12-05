@@ -1,6 +1,10 @@
 # Exile in Babylon (607 BCE) to the end of the Hebrew Scriptures (after 443 BCE).
 # Seed entries typed from general knowledge of the chronology in JW publications; not yet
 # checked against Insight. See the header of 01-patriarchs.toml.
+# The research batch exile-01 added sex, roles, sources, family ties and further periods to the
+# seed entries (their ids and original values are unchanged) and the people below them.
+# The Persian and Babylonian kings named in these accounts are world rulers (people/world/).
+# See docs/timeline/research-log/exile-01.md.
 
 [defaults]
 confidence = "medium"
@@ -8,9 +12,14 @@ confidence = "medium"
 [[people]]
 id = "ezekiel"
 name = { en = "Ezekiel", it = "Ezechiele" }
+sex = "male"
+parents = ["buzi"]
+roles = ["prophet", "priest"]
 region = "babylonia"
 refs = ["Ezek 1:1-3", "2 Ki 24:10-16"]
 tags = ["prophet", "priest", "writer"]
+sources = ["Ezek 1:1-3", { cite = "it-1 “Ezekiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001469" }]
+notes = "Son of Buzi the priest (Ezek 1:3), among the exiles by the river Chebar at Tel-abib (Ezek 1:1; 3:15). Insight: taken to Babylon in 617 with Jehoiachin, began in 613, last dated message in the 27th year of the exile (Ezek 29:17). Buzi has no entry."
 
 [[people.periods]]
 region = "judah"
@@ -22,14 +31,28 @@ when = "617 BCE - c. 591 BCE"
 role = "exiled"
 label = { en = "Exiled with Jehoiachin; prophesies from 613", it = "Esiliato con Ioiachin; profetizza dal 613" }
 
+[[people.periods]]
+place = "tel-abib"
+when = "613 BCE - c. 591 BCE"
+role = "prophesied"
+label = { en = "Prophet among the exiles by the Chebar", it = "Profeta tra gli esiliati presso il Chebar" }
+confidence = "high"
+sources = ["Ezek 1:1-3", "Ezek 3:15", "Ezek 29:17", { cite = "it-1 “Ezekiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001469" }]
+notes = "Insight: the call came in the fifth year of Jehoiachin's exile, 613 BCE (Ezek 1:2); he prophesied at least 22 years, to about 591 (stated in the article, opened again 2026-12-05). Check: 613 - 22 = 591, the 27th year of the exile of Ezek 29:17 if 617 is year 1 (the 25th year, Ezek 40:1, is then 593, the 14th after the fall in 607)."
+
 [[people]]
 id = "daniel"
 name = { en = "Daniel", it = "Daniele" }
+sex = "male"
+roles = ["prophet"]
 died = "after 536 BCE"
 confidence = "low"
 region = "babylonia"
 refs = ["Dan 1-12"]
 tags = ["prophet", "writer"]
+sources = ["Dan 1:6-7", "Dan 1:21", "Dan 10:1", { cite = "it-1 “Daniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001117" }]
+relations = [{ person = "shadrach", kind = "companion" }, { person = "meshach", kind = "companion" }, { person = "abednego", kind = "companion" }]
+notes = "Of the tribe of Judah (Dan 1:6), given the name Belteshazzar (Dan 1:7). The stored `died` is a floor: his last dated vision is in the third year of Cyrus (Dan 10:1), 536 BCE per Insight, which does not say how long he lived."
 
 [[people.periods]]
 region = "judah"
@@ -40,14 +63,91 @@ region = "babylonia"
 when = "617 BCE - c. 536 BCE"
 role = "exiled"
 
+[[people.periods]]
+region = "babylonia"
+when = "536 BCE"
+role = "prophesied"
+label = { en = "Vision by the Tigris, third year of Cyrus", it = "Visione presso il Tigri, terzo anno di Ciro" }
+confidence = "high"
+sources = ["Dan 10:1-4", { cite = "it-1 “Daniel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001117" }]
+
+[[people]]
+id = "shadrach"
+name = { en = "Shadrach", it = "Sadrac" }
+aliases = ["Hananiah", "Hanania"]
+sex = "male"
+region = "babylonia"
+refs = ["Dan 1:6-7", "Dan 2:49", "Dan 3"]
+tags = ["companion-of-daniel"]
+confidence = "high"
+sources = ["Dan 1:6-7", "Dan 2:49"]
+relations = [{ person = "daniel", kind = "companion" }]
+notes = "Hebrew name Hananiah, of the tribe of Judah; the chief court official gave him the name Shadrach (Dan 1:6-7). Id has no checklist row: the row hananiah-companion-daniel-named carries the Hebrew name."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "617 BCE" }
+role = "exiled"
+label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+confidence = "medium"
+sources = ["Dan 1:3-7", "Dan 2:49"]
+notes = "Derived: taken in the same group as Daniel (Dan 1:3-6), whom Insight places in early 617 BCE. The end is not stated."
+
+[[people]]
+id = "meshach"
+name = { en = "Meshach", it = "Mesac" }
+aliases = ["Mishael", "Misael"]
+sex = "male"
+region = "babylonia"
+refs = ["Dan 1:6-7", "Dan 2:49", "Dan 3"]
+tags = ["companion-of-daniel"]
+confidence = "high"
+sources = ["Dan 1:6-7", "Dan 2:49"]
+relations = [{ person = "daniel", kind = "companion" }]
+notes = "Hebrew name Mishael, of the tribe of Judah; given the name Meshach (Dan 1:6-7). Id has no checklist row; the row mishael-companion-daniel-named carries the Hebrew name."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "617 BCE" }
+role = "exiled"
+label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+confidence = "medium"
+sources = ["Dan 1:3-7", "Dan 2:49"]
+notes = "Derived as for Shadrach."
+
+[[people]]
+id = "abednego"
+name = { en = "Abednego", it = "Abednego" }
+aliases = ["Azariah", "Azaria"]
+sex = "male"
+region = "babylonia"
+refs = ["Dan 1:6-7", "Dan 2:49", "Dan 3"]
+tags = ["companion-of-daniel"]
+confidence = "high"
+sources = ["Dan 1:6-7", "Dan 2:49"]
+relations = [{ person = "daniel", kind = "companion" }]
+notes = "Hebrew name Azariah, of the tribe of Judah; given the name Abednego (Dan 1:6-7). Id has no checklist row; the row azariah-companion-daniel-named carries the Hebrew name."
+
+[[people.periods]]
+region = "babylonia"
+when = { from = "617 BCE" }
+role = "exiled"
+label = { en = "Taken to Babylon with Daniel; later over the province’s administration", it = "Portato a Babilonia con Daniele; poi preposto all’amministrazione della provincia" }
+confidence = "medium"
+sources = ["Dan 1:3-7", "Dan 2:49"]
+notes = "Derived as for Shadrach."
+
 [[people]]
 id = "cyrus"
 name = { en = "Cyrus the Great", it = "Ciro il Grande" }
+sex = "male"
 died = "530 BCE"
 confidence = "low"
 region = "persia"
 refs = ["Isa 44:28-45:1", "Ezra 1:1-4", "Dan 6:28"]
 tags = ["king", "foreign-ruler"]
+sources = ["Ezra 1:1-2", "Dan 10:1"]
+notes = "Seed entry from the first batch, kept as it was; only sex and the verses were added. The research batch world-01 writes the other world rulers in people/world/: it should link to this id and not create a second Cyrus."
 
 [[people.periods]]
 region = ["persia", "babylonia"]
@@ -57,61 +157,212 @@ of = "medo-persian-empire"
 label = { en = "Ruler of Babylon after its fall", it = "Sovrano di Babilonia dopo la sua caduta" }
 
 [[people]]
+id = "zerubbabel"
+name = { en = "Zerubbabel", it = "Zorobabele" }
+sex = "male"
+ancestors = [{ person = "david", kind = "blood", refs = "Matt 1:6-12" }, { person = "jehoiachin", kind = "blood", refs = "Matt 1:12" }]
+region = "judah"
+refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23", "Matt 1:12-13", "Luke 3:27"]
+tags = ["governor"]
+confidence = "high"
+sources = ["Ezra 3:2", "Hag 1:1", "1 Chr 3:16-19", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
+notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. Neither has an entry. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate and says the identity is likely but not asserted. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
+
+[[people.periods]]
+region = "judah"
+when = { from = "537 BCE" }
+role = "governed"
+label = { en = "First governor of the returned Jews", it = "Primo governatore dei giudei tornati" }
+confidence = "high"
+sources = ["Hag 1:1", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
+notes = "Insight: led the remnant back in 537 and was the first governor; it gives no date for the end of his term, so the end is open."
+
+[[people]]
+id = "jeshua-son-of-jozadak"
+name = { en = "Jeshua (high priest)", it = "Iesua (sommo sacerdote)" }
+aliases = ["Joshua", "Giosuè"]
+sex = "male"
+parents = ["jehozadak-father-high-priest"]
+roles = ["priest"]
+ancestors = [{ person = "seraiah-chief-priest", kind = "blood", label = { en = "grandson of Seraiah", it = "nipote di Seraia" }, sources = [{ cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }, "1 Chr 6:14-15"] }]
+region = "judah"
+refs = ["Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Zech 3:1-8"]
+tags = ["priest", "high-priest"]
+confidence = "high"
+sources = ["Ezra 3:2", "Hag 1:1", "Zech 3:1", { cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }]
+notes = "Son of Jehozadak (Ezra 3:2); Jehozadak was a son of Seraiah (1 Chr 6:14-15) and went into exile when Nebuchadnezzar took Judah away (1 Chr 6:15). Called Joshua in Haggai and Zechariah. Jehozadak has no entry."
+
+[[people.periods]]
+place = "jerusalem"
+when = { from = "537 BCE" }
+role = "served"
+label = { en = "High priest of the returned Jews", it = "Sommo sacerdote dei giudei tornati" }
+confidence = "high"
+sources = ["Hag 1:1", { cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }]
+notes = "Insight: returned in 537 with Zerubbabel and served as high priest; no date for the end of his service."
+
+[[people]]
+id = "seraiah-chief-priest"
+name = { en = "Seraiah (chief priest)", it = "Seraia (capo sacerdote)" }
+sex = "male"
+roles = ["priest"]
+died = "607 BCE"
+region = "judah"
+refs = ["2 Ki 25:18-21", "1 Chr 6:14"]
+tags = ["priest", "high-priest"]
+confidence = "high"
+sources = ["2 Ki 25:18", "2 Ki 25:21", "1 Chr 6:14", { cite = "it-1 “Ezra” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001475" }]
+notes = "Taken by the chief of the guard and killed at Riblah (2 Ki 25:18-21); Insight on Ezra dates his death to 607 BCE, by Nebuchadnezzar. Father of Jehozadak (1 Chr 6:14) and so grandfather of Jeshua; named as an ancestor of Ezra (Ezra 7:1). Not Seraiah the brother of Baruch."
+
+[[people.periods]]
+place = "jerusalem"
+when = { to = "607 BCE" }
+role = "served"
+label = { en = "Chief priest at the fall of Jerusalem", it = "Capo sacerdote alla caduta di Gerusalemme" }
+confidence = "high"
+sources = ["2 Ki 25:18"]
+
+[[people]]
 id = "haggai"
 name = { en = "Haggai", it = "Aggeo" }
+sex = "male"
+roles = ["prophet"]
 region = "judah"
 refs = ["Hag 1:1", "Ezra 5:1"]
 tags = ["prophet", "writer"]
+sources = ["Hag 1:1", "Ezra 5:1", { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
+notes = "Insight: four messages in the second year of Darius (520 BCE) over about four months; his parentage and tribe are not given."
 
 [[people.periods]]
 region = "judah"
 when = "520 BCE"
 role = "prophesied"
+confidence = "high"
+sources = ["Hag 1:1", "Hag 2:10", { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
 
 [[people]]
 id = "zechariah"
 name = { en = "Zechariah (prophet)", it = "Zaccaria (profeta)" }
+sex = "male"
+parents = ["berechiah-father-prophet-zechariah"]
+roles = ["prophet"]
 region = "judah"
 refs = ["Zech 1:1", "Ezra 5:1"]
 tags = ["prophet", "writer"]
+sources = ["Zech 1:1", "Ezra 5:1", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "Son of Berechiah, son of Iddo (Zech 1:1); Ezra 5:1 and 6:14 call him the grandson of Iddo. Neither Berechiah nor Iddo has an entry here. Dated messages: eighth month of the second year of Darius (Zech 1:1) and ninth month of the fourth year (Zech 7:1)."
 
 [[people.periods]]
 region = "judah"
 when = "520-518 BCE"
 role = "prophesied"
+confidence = "high"
+sources = ["Zech 1:1", "Zech 7:1", { cite = "it-2 “Malachi, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002861" }, { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
+notes = "it-2 Malachi, Book of (opened) states Zechariah 520-518 BCE and Haggai 520 BCE. It agrees with the verses: second year of Darius = 520 (Insight on Haggai) and the fourth year = 520 + 2 = 518."
 
 [[people]]
 id = "mordecai"
 name = { en = "Mordecai", it = "Mardocheo" }
+sex = "male"
+parents = ["jair-father-of-mordecai"]
 region = "persia"
 refs = ["Esth 2:5-7", "Esth 10:3"]
 tags = ["writer"]
+sources = ["Esth 2:5-7", "Esth 10:3", { cite = "it-2 “Mordecai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003111" }]
+relations = [{ person = "esther", kind = "relative", label = { en = "cousin and guardian", it = "cugino e tutore" } }]
+notes = "A Benjaminite of Shushan, son of Jair son of Shimei son of Kish (Esth 2:5), taken into exile with the people deported with Jeconiah (Esth 2:6); guardian of Esther, his father's brother's daughter (Esth 2:7). Second only to the king at the end (Esth 10:3). The stored period starts at the first year of the book; Insight dates the events to 493-475 BCE."
 
 [[people.periods]]
 region = "persia"
 place = "shushan"
 when = "493 BCE - c. 475 BCE"
 label = { en = "Shushan", it = "Susa" }
+sources = [{ cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "The span 493 to about 475 BCE is the one it-1 Esther, Book of gives for the events of the book (opened), not a date from it-2 Mordecai; Mordecai is in Shushan throughout the account."
 
 [[people]]
 id = "esther"
 name = { en = "Esther", it = "Ester" }
 aliases = ["Hadassah", "Adassa"]
+sex = "female"
+parents = ["abihail-father-of-esther"]
 region = "persia"
 refs = ["Esth 2-9"]
 tags = ["queen"]
+sources = ["Esth 2:7", "Esth 2:15", "Esth 2:16-17", { cite = "it-1 “Esther” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001430" }]
+relations = [{ person = "mordecai", kind = "relative", label = { en = "cousin and ward", it = "cugina e pupilla" } }]
+notes = "Hadassah, daughter of Abihail, who was Mordecai's uncle (Esth 2:7, 15); an orphan raised by Mordecai; taken to the king in the tenth month of his seventh year and made queen in place of Vashti (Esth 2:16-17). The first period is her life in Shushan from the book's first year; she became queen in the seventh year (derived 489 BCE, event esther-made-queen), where the second period starts. Abihail has no entry. Role `queen` is left out: the vocabulary is for queens of Israel and Judah."
 
 [[people.periods]]
 region = "persia"
-when = "493 BCE - c. 475 BCE"
+place = "shushan"
+when = "493 BCE - 489 BCE"
+label = { en = "Her life in Shushan, before the king takes her", it = "La sua vita a Susa, prima che il re la prenda" }
+sources = [{ cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "The book's span starts in 493 BCE (it-1 Esther, Book of); she is not queen until the seventh year, derived 489."
+
+[[people.periods]]
+region = "persia"
+place = "shushan"
+when = "489 BCE - c. 475 BCE"
 label = { en = "Queen of Persia", it = "Regina di Persia" }
+sources = ["Esth 2:16-17", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "Starts with her being made queen, 489 BCE (event esther-made-queen, Esth 2:16 derived); the end is the end of the book's span in it-1 Esther, Book of."
+
+[[people]]
+id = "vashti"
+name = { en = "Vashti", it = "Vasti" }
+sex = "female"
+spouses = ["ahasuerus-king-of-persia"]
+region = "persia"
+refs = ["Esth 1:9-19"]
+tags = ["queen"]
+confidence = "high"
+sources = ["Esth 1:9", "Esth 1:19"]
+notes = "Queen of Ahasuerus (Esth 1:9), replaced by Esther (Esth 2:17). Role `queen` is left out for the same reason as in Esther."
+
+[[people.periods]]
+place = "shushan"
+when = "493 BCE"
+role = "lived"
+label = { en = "Holds a banquet for the women", it = "Offre un banchetto alle donne" }
+confidence = "medium"
+sources = ["Esth 1:3", "Esth 1:9", { cite = "it-1 “Esther, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001431" }]
+notes = "Derived: the king's banquet was in the third year of his reign (Esth 1:3) and Vashti's banquet is told in the same account (Esth 1:9). it-1 Esther, Book of gives 493 to about 475 BCE for the span of the book, which begins at that banquet, so 493 is taken for the third year; the page does not state the year of the third year itself."
+
+[[people]]
+id = "haman"
+name = { en = "Haman", it = "Aman" }
+sex = "male"
+parents = ["hammedatha"]
+region = "persia"
+refs = ["Esth 3:1-15", "Esth 7:1-10"]
+tags = ["opponent"]
+confidence = "high"
+sources = ["Esth 3:1", "Esth 7:10"]
+relations = [{ person = "mordecai", kind = "opponent" }]
+notes = "Son of Hammedatha the Agagite, promoted above all the princes (Esth 3:1); hanged on the stake he had prepared for Mordecai (Esth 7:10)."
+
+[[people.periods]]
+place = "shushan"
+when = "489-484 BCE"
+role = "served"
+label = { en = "Highest of the princes under Ahasuerus", it = "Il più alto tra i principi sotto Assuero" }
+confidence = "low"
+sources = ["Esth 2:16", "Esth 3:1", "Esth 3:7", "Esth 7:10"]
+notes = "Bounds only: promoted after the events of Esth 2, which include Esther's seventh-year selection (derived 489), and dead by the 12th year (derived 484, Esth 3:7) since the decree he drew was answered in that year (Esth 8:9-12)."
 
 [[people]]
 id = "ezra"
 name = { en = "Ezra", it = "Esdra" }
+sex = "male"
+roles = ["priest"]
+ancestors = [{ person = "seraiah-chief-priest", kind = "blood", refs = "Ezra 7:1-5", confidence = "medium", notes = "Ezra 7:1 calls him the son of Seraiah; Seraiah was killed in 607 and Ezra came up in 468, so the verse skips generations. Insight on Ezra names Seraiah as the last of his ancestors to hold the high priesthood." }]
 region = "judah"
 refs = ["Ezra 7-10", "Neh 8"]
 tags = ["priest", "copyist", "writer"]
+sources = ["Ezra 7:1-10", { cite = "it-1 “Ezra” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001475" }]
+notes = "Priest of the line of Eleazar and Phinehas (Ezra 7:1-5), a copyist well-versed in the Law (Ezra 7:6). Insight: not of the branch that held the high priesthood after 537."
 
 [[people.periods]]
 region = "babylonia"
@@ -122,13 +373,19 @@ region = "judah"
 when = { from = "468 BCE" }
 role = "served"
 label = { en = "Arrives in Jerusalem in the 7th year of Artaxerxes", it = "Arriva a Gerusalemme nel 7° anno di Artaserse" }
+sources = ["Ezra 7:7-9", { cite = "it-1 “Ezra” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001475" }]
+notes = "Left Babylon on the first day of the first month and reached Jerusalem on the first day of the fifth month of the seventh year (Ezra 7:9); Insight dates the journey to 468 BCE."
 
 [[people]]
 id = "nehemiah"
 name = { en = "Nehemiah", it = "Neemia" }
+sex = "male"
 region = "judah"
 refs = ["Neh 1-13"]
 tags = ["governor", "writer"]
+sources = ["Neh 1:1", "Neh 2:1", "Neh 13:6", { cite = "it-2 “Nehemiah” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003212" }]
+relations = [{ person = "hanani-brother-of-nehemiah", kind = "sibling" }]
+notes = "Son of Hacaliah (Neh 1:1); Hacaliah has no entry. Insight: cupbearer to Artaxerxes, later governor of the Jews. Its years come from the article on the book: the Nisan of the 20th year (Neh 2:1) is 455 BCE and the 32nd year (Neh 13:6) falls partly in 443."
 
 [[people.periods]]
 region = "persia"
@@ -136,22 +393,152 @@ place = "shushan"
 when = { to = "455 BCE" }
 role = "served"
 label = { en = "Cupbearer at Shushan", it = "Coppiere a Susa" }
+sources = ["Neh 1:1", "Neh 2:1", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
 
 [[people.periods]]
 region = "judah"
 when = "455-443 BCE"
 role = "served"
 label = { en = "Governor in Jerusalem", it = "Governatore a Gerusalemme" }
+sources = ["Neh 2:1", "Neh 5:14", "Neh 13:6", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
+notes = "Neh 5:14 gives the governorship as the 20th to the 32nd year of Artaxerxes, 12 years. The article on the book puts the Nisan of the 20th year in 455 and part of the 32nd in 443 (opened again 2026-12-05) and gives no span of its own: 455 - 12 = 443."
 
 [[people.periods]]
 region = "judah"
 when = "after 443 BCE"
 role = "served"
 label = { en = "Second stay in Jerusalem", it = "Secondo soggiorno a Gerusalemme" }
+sources = ["Neh 13:6-7"]
+
+[[people]]
+id = "hanani-brother-of-nehemiah"
+name = { en = "Hanani (brother of Nehemiah)", it = "Hanani (fratello di Neemia)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 1:2", "Neh 7:2"]
+tags = ["official"]
+confidence = "high"
+sources = ["Neh 1:2", "Neh 7:2", { cite = "it-2 “Nehemiah” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003212" }]
+notes = "One of Nehemiah's brothers; brought him word of Jerusalem (Neh 1:2) and was later put in charge of Jerusalem with Hananiah (Neh 7:2)."
+
+[[people.periods]]
+place = "shushan"
+when = "456 BCE"
+role = "travelled"
+label = { en = "Brings news of Jerusalem to Nehemiah", it = "Porta a Neemia notizie su Gerusalemme" }
+confidence = "medium"
+sources = ["Neh 1:1-2", { cite = "it-2 “Nehemiah, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003213" }]
+notes = "Derived: Neh 1:1 is the month of Chislev of the 20th year; Insight on the book puts that Chislev in 456 BCE, before the Nisan of 455."
+
+[[people.periods]]
+place = "jerusalem"
+when = "after 455 BCE"
+role = "served"
+label = { en = "Put in charge of Jerusalem", it = "Preposto a Gerusalemme" }
+confidence = "medium"
+sources = ["Neh 7:2", "Neh 6:15"]
+notes = "Derived: appointed once the wall was finished (Neh 6:15; 7:1-2), 455 BCE; the end is not stated."
+
+[[people]]
+id = "sanballat"
+name = { en = "Sanballat", it = "Sanballat" }
+sex = "male"
+region = "judah"
+refs = ["Neh 2:10", "Neh 2:19", "Neh 4:1-9", "Neh 6:1-14", "Neh 13:28"]
+tags = ["opponent"]
+confidence = "high"
+sources = ["Neh 2:10", "Neh 6:2", "Neh 13:28", { cite = "it-2 “Sanballat”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003826" }]
+relations = [{ person = "nehemiah", kind = "opponent" }]
+notes = "The Horonite who opposed Nehemiah with Tobiah and Geshem (Neh 2:10, 19); a grandson of the high priest Eliashib became his son-in-law (Neh 13:28). Insight thinks he is the Sanballat of an Elephantine papyrus, governor of Samaria, as a likely but not certain identification; no region of Samaria is given here on that basis."
+
+[[people.periods]]
+region = "judah"
+when = "455 BCE"
+role = "lived"
+label = { en = "Opposes the rebuilding of the wall", it = "Si oppone alla ricostruzione delle mura" }
+confidence = "medium"
+sources = ["Neh 2:1", "Neh 2:10", "Neh 2:19"]
+notes = "Derived: he reacts as soon as Nehemiah arrives after the 20th year Nisan of Neh 2:1 (455 BCE); Insight gives no years for him."
+
+[[people]]
+id = "tobiah-ammonite-official-opposed"
+name = { en = "Tobiah", it = "Tobia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 2:10", "Neh 2:19", "Neh 4:3", "Neh 6:1", "Neh 13:4-8"]
+tags = ["opponent"]
+confidence = "high"
+sources = ["Neh 2:10", "Neh 13:7"]
+relations = [{ person = "nehemiah", kind = "opponent" }]
+notes = "The Ammonite official who opposed the work (Neh 2:10, 19); during Nehemiah's absence Eliashib gave him a storeroom in the temple courtyard (Neh 13:7). Insight has no article on him."
+
+[[people.periods]]
+region = "judah"
+when = "455 BCE"
+role = "lived"
+label = { en = "Opposes the rebuilding of the wall", it = "Si oppone alla ricostruzione delle mura" }
+confidence = "medium"
+sources = ["Neh 2:1", "Neh 2:10"]
+notes = "Derived as for Sanballat."
+
+[[people.periods]]
+place = "jerusalem"
+when = "after 443 BCE"
+role = "lived"
+label = { en = "Given a storeroom in the temple courtyard", it = "Gli viene concesso un magazzino nel cortile del tempio" }
+confidence = "medium"
+sources = ["Neh 13:6-7"]
+notes = "Derived: Nehemiah found this on his return after the 32nd year of Artaxerxes (Neh 13:6-7), 443 BCE."
+
+[[people]]
+id = "geshem"
+name = { en = "Geshem", it = "Ghesem" }
+sex = "male"
+region = "judah"
+refs = ["Neh 2:19", "Neh 6:1-6"]
+tags = ["opponent"]
+confidence = "high"
+sources = ["Neh 2:19", "Neh 6:2"]
+relations = [{ person = "nehemiah", kind = "opponent" }]
+notes = "The Arabian who joined Sanballat and Tobiah in mocking the Jews (Neh 2:19) and in scheming to harm Nehemiah (Neh 6:2)."
+
+[[people.periods]]
+region = "judah"
+when = "455 BCE"
+role = "lived"
+label = { en = "Opposes the rebuilding of the wall", it = "Si oppone alla ricostruzione delle mura" }
+confidence = "medium"
+sources = ["Neh 2:1", "Neh 2:19"]
+notes = "Derived as for Sanballat."
+
+[[people]]
+id = "tattenai"
+name = { en = "Tattenai", it = "Tattenai" }
+sex = "male"
+roles = ["ruler"]
+region = "persia"
+refs = ["Ezra 5:3-17", "Ezra 6:6-13"]
+tags = ["governor", "foreign-ruler"]
+confidence = "high"
+sources = ["Ezra 5:3", "Ezra 6:6"]
+notes = "Governor of the region Beyond the River, who with Shethar-bozenai questioned the Jews about the temple work (Ezra 5:3) and wrote to Darius (Ezra 5:6-17). He governed a Persian province west of the Euphrates, not Judah itself. No region of the data is that province (Beyond the River), so the Persian lane, the empire's, is used as the nearest."
+
+[[people.periods]]
+region = "persia"
+when = "c. 520 BCE"
+role = "governed"
+label = { en = "Governor Beyond the River; questions the builders", it = "Governatore dell’Oltrefiume; interroga i costruttori" }
+confidence = "medium"
+sources = ["Ezra 5:1-3", { cite = "it-1 “Ezra, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001476" }]
+notes = "Derived: Ezra 5:1-3 puts his visit just after the work was taken up again in the second year of Darius (520 BCE per Insight on Ezra, Book of); no year is given for him."
 
 [[people]]
 id = "malachi"
 name = { en = "Malachi", it = "Malachia" }
+sex = "male"
+roles = ["prophet"]
 region = "judah"
 refs = ["Mal 1:1"]
 tags = ["prophet", "writer"]
+sources = ["Mal 1:1", { cite = "it-2 “Malachi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002860" }]
+notes = "Insight gives no ancestry and no year for his prophesying; the article on the book says it may have been written after 443 BCE, which the writings file records. No period is stated here."

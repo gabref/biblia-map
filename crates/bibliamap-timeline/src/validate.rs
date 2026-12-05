@@ -1,9 +1,12 @@
 //! Loads `data/timeline` and checks it: schema (via `raw`), unique ids, dangling references,
 //! Bible book/chapter bounds, date sanity and a few cross-entity consistency rules.
 
+mod checklists;
 mod descent;
 mod journeys;
 mod passages;
+mod research;
+mod research_body;
 mod territories;
 
 use std::{
@@ -22,7 +25,8 @@ use crate::{
       self, DisplayYear, Instant, Precision, Qualifier, When, check_order, parse_instant,
       parse_when,
    },
-   raw::{self, Confidence, ScalarList, StrOr},
+   index::{Index, Lang},
+   raw::{self, Confidence, Review, ScalarList, Sources, StrOr},
 };
 
 /// Map colour keys shared by regions, groups and journeys.
@@ -44,6 +48,9 @@ pub enum FileKind {
    Journeys,
    Prophecies,
    Writing,
+   ArticleMeta,
+   ArticleBody(Lang),
+   Checklist,
    /// A file that does not belong in the data directory (wrong folder, wrong extension).
    Stray,
 }
@@ -91,6 +98,8 @@ impl fmt::Display for Diagnostic {
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Stats {
+   pub checked: usize,
+   pub pending: usize,
    pub regions: usize,
    pub places: usize,
    pub groups: usize,
@@ -103,6 +112,8 @@ pub struct Stats {
    pub legs: usize,
    pub prophecies: usize,
    pub fulfilments: usize,
+   pub articles: usize,
+   pub checklist_items: usize,
    pub books: usize,
    pub overrides: usize,
    /// Overrides with `verses`: sections of a chapter.
@@ -115,6 +126,9 @@ pub struct Stats {
 pub struct Report {
    pub errors: Vec<Diagnostic>,
    pub warnings: Vec<Diagnostic>,
+   /// People with no date of their own: known only through family links (shown in the trees,
+   /// placed later by the genealogy estimator or by research). Not a warning: `--strict` ignores them.
+   pub unplaced: Vec<Diagnostic>,
    pub stats: Stats,
 }
 
@@ -154,7 +168,7 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
 
       let mut files = Vec::new();
       collect_files(&directory, &shapes_dir, &mut files, &mut strays)?;
-      files.sort();
+      files.sort_by_cached_key(|file| relative(root, file));
 
       for file in files {
          let text = fs::read_to_string(&file)
@@ -196,6 +210,44 @@ pub fn load_dir(root: &Path) -> Result<Vec<Source>> {
    }));
 
    Ok(sources)
+}
+
+pub fn load_all(timeline: &Path, research: &Path, checklists: &Path) -> Result<Vec<Source>> {
+   let mut sources = load_dir(timeline)?;
+   sources.extend(crate::research::load_research(research)?);
+   sources.extend(crate::checklist::load_checklists(checklists)?);
+   Ok(sources)
+}
+
+/// Visit siblings in a stable order. Research and checklist roots are optional.
+pub(crate) fn directory_entries(dir: &Path) -> Result<Vec<PathBuf>> {
+   let entries = match fs::read_dir(dir) {
+      Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+      result => result.with_context(|| format!("failed to list {}", dir.display()))?,
+   };
+   let mut paths = entries
+      .map(|entry| entry.map(|e| e.path()))
+      .collect::<std::io::Result<Vec<_>>>()?;
+   paths.sort();
+   Ok(paths)
+}
+
+pub(crate) fn read_source(
+   root: &Path,
+   path: &Path,
+   prefix: &str,
+   kind: FileKind,
+) -> Result<Source> {
+   let text = if kind == FileKind::Stray {
+      String::new()
+   } else {
+      fs::read_to_string(path).with_context(|| format!("failed to read {}", path.display()))?
+   };
+   Ok(Source {
+      path: format!("{prefix}/{}", relative(root, path)),
+      text,
+      kind,
+   })
 }
 
 fn relative(root: &Path, path: &Path) -> String {
@@ -282,12 +334,19 @@ impl Meta {
       }
    }
 
-   fn child(self, confidence: Option<Confidence>, sources: &ScalarList) -> Self {
+   fn child(self, confidence: Option<Confidence>, sources: &Sources) -> Self {
       Self {
          confidence: confidence.or(self.confidence),
          sourced: self.sourced || !sources.is_empty(),
       }
    }
+}
+
+/// Review fields inherited by an entry. Only the presence of the reviewer affects validation.
+#[derive(Clone, Copy)]
+struct EntryReview {
+   status: Review,
+   has_reviewer: bool,
 }
 
 /// Earliest and latest year something can have happened; `None` = unknown or open.
@@ -360,7 +419,8 @@ struct Checker {
    groups: HashMap<String, Option<String>>,
    /// Territory → enclosing territories.
    within: HashMap<String, Vec<String>>,
-   shapes: HashMap<String, bool>,
+   /// Shape file paths, including malformed files. True if an outer ring collapses.
+   shape_collapses: HashMap<String, bool>,
    people: BTreeSet<String>,
    parents_of: HashMap<String, Vec<String>>,
    ancestors_of: HashMap<String, Vec<String>>,
@@ -385,9 +445,9 @@ struct Checker {
 
 /// File + line context for messages.
 #[derive(Clone, Copy)]
-struct At<'a> {
-   path: &'a str,
-   line: u64,
+pub(crate) struct At<'a> {
+   pub(crate) path: &'a str,
+   pub(crate) line: u64,
 }
 
 impl Checker {
@@ -415,11 +475,27 @@ impl Checker {
       });
    }
 
+   fn unplaced(&mut self, at: At, message: impl Into<String>) {
+      self.report.unplaced.push(Diagnostic {
+         path: at.path.to_string(),
+         line: at.line,
+         message: message.into(),
+      });
+   }
+
    fn declare(&mut self, id: &str, kind: &'static str, renamed_to: Option<&str>, at: At) {
       if !is_kebab_case(id) {
          self.error(
             at,
             format!("id `{id}` must be kebab-case (lowercase letters, digits and single dashes)"),
+         );
+      }
+
+      if let Some((book, chapter)) = crate::books::parse_chapter_id(id) {
+         let (name, _) = crate::books::chapter_name(book, chapter);
+         self.error(
+            at,
+            format!("`{id}` is a chapter id ({name}); choose another id"),
          );
       }
 
@@ -494,10 +570,17 @@ impl Checker {
             let en = object.en.as_deref().map(str::trim).unwrap_or_default();
             let it = object.it.as_deref().map(str::trim).unwrap_or_default();
 
+            if object.pt.as_deref().is_some_and(|pt| pt.trim().is_empty()) {
+               self.warn(at, format!("{what} has no Portuguese text"));
+            }
+
             match (en.is_empty(), it.is_empty()) {
-               (true, true) => self.error(at, format!("{what} needs `en` and/or `it`")),
+               (true, true) => self.error(at, format!("{what} has no English text (`en` is required)")),
                (false, true) => self.warn(at, format!("{what} `{en}` has no Italian text")),
-               (true, false) => self.warn(at, format!("{what} `{it}` has no English text")),
+               (true, false) => self.error(
+                  at,
+                  format!("{what} `{it}` has no English text; `en` is the base, write {{ en = ..., it = ... }}"),
+               ),
                (false, false) => {}
             }
          }
@@ -510,6 +593,67 @@ impl Checker {
       }
    }
 
+   fn check_sources(&mut self, sources: &Sources, at: At) {
+      for source in &sources.0 {
+         if source.cite.trim().is_empty() {
+            self.error(at, "a source needs `cite`");
+         }
+         if let Some(url) = &source.url
+            && (!url.starts_with("https://") || url.contains(char::is_whitespace))
+         {
+            self.error(at, "source link must be an `https://` address");
+         }
+      }
+   }
+
+   fn check_reviewer(&mut self, reviewer: Option<&str>, at: At) {
+      if reviewer.is_some_and(|name| name.trim().is_empty()) {
+         self.error(at, "`reviewedBy` must not be blank");
+      }
+   }
+
+   fn check_defaults(&mut self, defaults: &raw::Defaults, src: Src) -> EntryReview {
+      let at = At {
+         path: src.path,
+         line: 0,
+      };
+      self.check_sources(&defaults.sources, at);
+      self.check_reviewer(defaults.reviewed_by.as_deref(), at);
+      EntryReview {
+         status: defaults.review.unwrap_or_default(),
+         has_reviewer: defaults.reviewed_by.is_some(),
+      }
+   }
+
+   fn check_review(
+      &mut self,
+      parent: EntryReview,
+      review: Option<Review>,
+      reviewed_by: Option<&str>,
+      at: At,
+   ) -> EntryReview {
+      self.check_reviewer(reviewed_by, at);
+      let effective = EntryReview {
+         status: review.unwrap_or(parent.status),
+         has_reviewer: reviewed_by.is_some() || parent.has_reviewer,
+      };
+      match effective.status {
+         Review::Checked => {
+            self.report.stats.checked += 1;
+            if !effective.has_reviewer {
+               self.warn(at, "`checked` needs `reviewedBy`: say who checked it");
+            }
+         }
+         Review::Pending => {
+            self.report.stats.pending += 1;
+            if effective.has_reviewer {
+               self.warn(at, "`reviewedBy` without `review = \"checked\"`");
+            }
+         }
+      }
+      effective
+   }
+
    /// Applies the fallback rule and enforces "`high` means checked against a source".
    ///
    /// `top` is true for entries (a person, an event, an override…), which are checked even when
@@ -519,11 +663,12 @@ impl Checker {
       &mut self,
       parent: Meta,
       confidence: Option<Confidence>,
-      sources: &ScalarList,
+      sources: &Sources,
       top: bool,
       what: &str,
       at: At,
    ) -> Meta {
+      self.check_sources(sources, at);
       let meta = parent.child(confidence, sources);
 
       if (top || confidence.is_some()) && meta.confidence == Some(Confidence::High) && !meta.sourced
@@ -623,7 +768,9 @@ impl Checker {
       };
 
       self.check_optional_text(&object.label, &format!("{what} label"), at);
-      let meta = self.check_meta(parent, object.confidence, &object.sources, false, what, at);
+      let empty = Sources::default();
+      let sources = object.sources.as_ref().unwrap_or(&empty);
+      let meta = self.check_meta(parent, object.confidence, sources, false, what, at);
 
       if alternative {
          if !object.alternatives.is_empty() {
@@ -633,7 +780,7 @@ impl Checker {
             );
          }
 
-         if object.sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
+         if sources.is_empty() && object.notes.is_none() && object.chronology.is_none() {
             self.error(
                at,
                format!("{what} needs its own `sources`, `notes` or `chronology`"),
@@ -1024,15 +1171,15 @@ fn raw_bounds(when: Option<&raw::When>) -> Bounds {
 }
 
 /// One parsed file, with what is needed to turn byte offsets into line numbers.
-struct Loaded<T> {
-   path: String,
+pub(crate) struct Loaded<T> {
+   pub(crate) path: String,
    /// Byte offset at which each line starts.
-   line_starts: Vec<usize>,
-   data: T,
+   pub(crate) line_starts: Vec<usize>,
+   pub(crate) data: T,
 }
 
 impl<T> Loaded<T> {
-   fn parts(&self) -> (Src<'_>, &T) {
+   pub(crate) fn parts(&self) -> (Src<'_>, &T) {
       (
          Src {
             path: &self.path,
@@ -1045,14 +1192,14 @@ impl<T> Loaded<T> {
 
 /// The file an entry comes from: its path for messages, and its line table.
 #[derive(Clone, Copy)]
-struct Src<'a> {
-   path: &'a str,
-   line_starts: &'a [usize],
+pub(crate) struct Src<'a> {
+   pub(crate) path: &'a str,
+   pub(crate) line_starts: &'a [usize],
 }
 
 impl<'a> Src<'a> {
    /// Where a spanned value was written.
-   fn at<T>(self, value: &Spanned<T>) -> At<'a> {
+   pub(crate) fn at<T>(self, value: &Spanned<T>) -> At<'a> {
       At {
          path: self.path,
          line: line_of(self.line_starts, value.span().start),
@@ -1060,31 +1207,47 @@ impl<'a> Src<'a> {
    }
 }
 
-fn line_starts(text: &str) -> Vec<usize> {
+pub(crate) fn line_starts(text: &str) -> Vec<usize> {
    std::iter::once(0)
       .chain(text.match_indices('\n').map(|(index, _)| index + 1))
       .collect()
 }
 
 /// 1-based line of a byte offset.
-fn line_of(line_starts: &[usize], offset: usize) -> u64 {
+pub(crate) fn line_of(line_starts: &[usize], offset: usize) -> u64 {
    line_starts.partition_point(|start| *start <= offset) as u64
 }
 
-struct Parsed {
-   regions: Vec<Loaded<raw::RegionsFile>>,
-   places: Vec<Loaded<raw::PlacesFile>>,
-   groups: Vec<Loaded<raw::GroupsFile>>,
-   territories: Vec<Loaded<raw::TerritoriesFile>>,
-   people: Vec<Loaded<raw::PeopleFile>>,
-   lineages: Vec<Loaded<raw::LineagesFile>>,
-   events: Vec<Loaded<raw::EventsFile>>,
-   journeys: Vec<Loaded<raw::JourneysFile>>,
-   prophecies: Vec<Loaded<raw::PropheciesFile>>,
-   writings: Vec<Loaded<raw::WritingFile>>,
+#[allow(dead_code)] // Read by the body validator and exporter in Track R.
+pub(crate) struct Body {
+   pub path: String,
+   pub article: String,
+   pub lang: Lang,
+   pub text: String,
 }
 
-fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
+#[derive(Default)]
+pub(crate) struct Parsed {
+   pub(crate) regions: Vec<Loaded<raw::RegionsFile>>,
+   pub(crate) places: Vec<Loaded<raw::PlacesFile>>,
+   pub(crate) groups: Vec<Loaded<raw::GroupsFile>>,
+   pub(crate) territories: Vec<Loaded<raw::TerritoriesFile>>,
+   pub(crate) people: Vec<Loaded<raw::PeopleFile>>,
+   pub(crate) lineages: Vec<Loaded<raw::LineagesFile>>,
+   pub(crate) events: Vec<Loaded<raw::EventsFile>>,
+   pub(crate) journeys: Vec<Loaded<raw::JourneysFile>>,
+   pub(crate) prophecies: Vec<Loaded<raw::PropheciesFile>>,
+   pub(crate) writings: Vec<Loaded<raw::WritingFile>>,
+   pub(crate) shapes: BTreeMap<String, String>,
+   pub(crate) articles: Vec<Loaded<raw::ArticleMeta>>,
+   pub(crate) bodies: Vec<Body>,
+   pub(crate) checklists: Vec<(String, String)>,
+   // A malformed meta.toml still exists for the folder-level checks.
+   article_folders: BTreeMap<String, (bool, bool)>,
+   article_field_lines: BTreeMap<String, BTreeMap<String, u64>>,
+}
+
+pub(crate) fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
    fn parse<T: serde::de::DeserializeOwned>(
       source: &Source,
       report: &mut Report,
@@ -1110,32 +1273,70 @@ fn parse_sources(sources: &[Source], report: &mut Report) -> Parsed {
       }
    }
 
-   let mut parsed = Parsed {
-      regions: Vec::new(),
-      places: Vec::new(),
-      groups: Vec::new(),
-      territories: Vec::new(),
-      people: Vec::new(),
-      lineages: Vec::new(),
-      events: Vec::new(),
-      journeys: Vec::new(),
-      prophecies: Vec::new(),
-      writings: Vec::new(),
-   };
-
+   let mut parsed = Parsed::default();
    for source in sources {
+      let article = source
+         .path
+         .strip_prefix("research/")
+         .and_then(|path| path.split_once('/'))
+         .map(|(folder, _)| folder);
+      if let Some(folder) = article {
+         let (meta, body) = parsed.article_folders.entry(folder.to_owned()).or_default();
+         *meta |= source.kind == FileKind::ArticleMeta;
+         *body |= matches!(source.kind, FileKind::ArticleBody(_));
+      }
       match source.kind {
          FileKind::Regions => parsed.regions.extend(parse(source, report)),
          FileKind::Places => parsed.places.extend(parse(source, report)),
          FileKind::Groups => parsed.groups.extend(parse(source, report)),
          FileKind::Territories => parsed.territories.extend(parse(source, report)),
-         FileKind::Shape => {}
+         FileKind::Shape => {
+            parsed
+               .shapes
+               .insert(source.path.clone(), source.text.clone());
+         }
          FileKind::People => parsed.people.extend(parse(source, report)),
          FileKind::Lineages => parsed.lineages.extend(parse(source, report)),
          FileKind::Events => parsed.events.extend(parse(source, report)),
          FileKind::Journeys => parsed.journeys.extend(parse(source, report)),
          FileKind::Prophecies => parsed.prophecies.extend(parse(source, report)),
          FileKind::Writing => parsed.writings.extend(parse(source, report)),
+         FileKind::ArticleMeta => {
+            if let Some(file) = parse(source, report) {
+               // Optional fields have unspanned raw types. Keep their TOML locations
+               // separately so their diagnostics point to the submitted field.
+               let fields: BTreeMap<String, Spanned<serde::de::IgnoredAny>> =
+                  toml::from_str(&source.text).expect("already parsed as article metadata");
+               let lines = fields
+                  .into_iter()
+                  .map(|(name, value)| (name, line_of(&file.line_starts, value.span().start)))
+                  .collect();
+               parsed
+                  .article_field_lines
+                  .insert(source.path.clone(), lines);
+               parsed.articles.push(file);
+            }
+         }
+         FileKind::ArticleBody(lang) => parsed.bodies.push(Body {
+            path: source.path.clone(),
+            article: article.unwrap_or_default().into(),
+            lang,
+            text: source.text.clone(),
+         }),
+         FileKind::Checklist => parsed
+            .checklists
+            .push((source.path.clone(), source.text.clone())),
+         // An empty article directory is diagnosed by check_articles at its folder path.
+         FileKind::Stray if article.is_some() && source.path.ends_with('/') => {}
+         FileKind::Stray
+            if source.path.starts_with("research/") || source.path.starts_with("checklists/") =>
+         {
+            report.errors.push(Diagnostic {
+               path: source.path.clone(),
+               line: 0,
+               message: "does not belong here".into(),
+            })
+         }
          FileKind::Stray => report.errors.push(Diagnostic {
             path: source.path.clone(),
             line: 0,
@@ -1166,7 +1367,7 @@ pub fn validate(sources: &[Source]) -> Report {
       located: HashSet::new(),
       groups: HashMap::new(),
       within: HashMap::new(),
-      shapes: HashMap::new(),
+      shape_collapses: HashMap::new(),
       people: BTreeSet::new(),
       parents_of: HashMap::new(),
       ancestors_of: HashMap::new(),
@@ -1183,10 +1384,12 @@ pub fn validate(sources: &[Source]) -> Report {
       writers: BTreeSet::new(),
    };
 
-   // Pass 1: declare every id, so references may point forward and across files.
+   // Pass 1: check entry reviews and declare ids before resolving cross-file references.
    for (src, file) in parsed.regions.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for region in &file.regions {
          let at = src.at(&region.id);
+         checker.check_review(defaults, region.review, region.reviewed_by.as_deref(), at);
          checker.declare_entry(region.id.get_ref(), &region.former_ids, "region", at);
          checker
             .regions
@@ -1195,8 +1398,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.places.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for place in &file.places {
          let at = src.at(&place.id);
+         checker.check_review(defaults, place.review, place.reviewed_by.as_deref(), at);
          checker.declare_entry(place.id.get_ref(), &place.former_ids, "place", at);
          if place.lat.is_some() && place.lon.is_some() {
             checker.located.insert(place.id.get_ref().clone());
@@ -1208,8 +1413,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.groups.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for group in &file.groups {
          let at = src.at(&group.id);
+         checker.check_review(defaults, group.review, group.reviewed_by.as_deref(), at);
          checker.declare_entry(group.id.get_ref(), &group.former_ids, "group", at);
          checker
             .groups
@@ -1221,8 +1428,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.people.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for person in &file.people {
          let at = src.at(&person.id);
+         checker.check_review(defaults, person.review, person.reviewed_by.as_deref(), at);
          checker.declare_entry(person.id.get_ref(), &person.former_ids, "person", at);
          checker.people.insert(person.id.get_ref().clone());
          checker.parents_of.insert(
@@ -1248,8 +1457,10 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.events.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for event in &file.events {
          let at = src.at(&event.id);
+         checker.check_review(defaults, event.review, event.reviewed_by.as_deref(), at);
          checker.declare_entry(event.id.get_ref(), &event.former_ids, "event", at);
          checker
             .events
@@ -1261,12 +1472,25 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.prophecies.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for prophecy in &file.prophecies {
          let at = src.at(&prophecy.id);
+         let review = checker.check_review(
+            defaults,
+            prophecy.review,
+            prophecy.reviewed_by.as_deref(),
+            at,
+         );
          checker.declare_entry(prophecy.id.get_ref(), &prophecy.former_ids, "prophecy", at);
 
          for fulfilment in &prophecy.fulfilments {
             let at = src.at(&fulfilment.id);
+            checker.check_review(
+               review,
+               fulfilment.review,
+               fulfilment.reviewed_by.as_deref(),
+               at,
+            );
             let id = fulfilment.id.get_ref();
             checker.declare_entry(id, &fulfilment.former_ids, "fulfilment", at);
             checker
@@ -1289,43 +1513,58 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (src, file) in parsed.lineages.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for lineage in &file.lineages {
-         checker.declare_entry(
-            lineage.id.get_ref(),
-            &lineage.former_ids,
-            "lineage",
-            src.at(&lineage.id),
-         );
+         let at = src.at(&lineage.id);
+         checker.check_review(defaults, lineage.review, lineage.reviewed_by.as_deref(), at);
+         checker.declare_entry(lineage.id.get_ref(), &lineage.former_ids, "lineage", at);
       }
    }
 
    for (src, file) in parsed.journeys.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for journey in &file.journeys {
-         checker.declare_entry(
-            journey.id.get_ref(),
-            &journey.former_ids,
-            "journey",
-            src.at(&journey.id),
-         );
+         let at = src.at(&journey.id);
+         checker.check_review(defaults, journey.review, journey.reviewed_by.as_deref(), at);
+         checker.declare_entry(journey.id.get_ref(), &journey.former_ids, "journey", at);
       }
    }
 
    for (src, file) in parsed.territories.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
       for territory in &file.territories {
-         let id = territory.id.get_ref();
-         checker.declare_entry(
-            id,
-            &territory.former_ids,
-            "territory",
-            src.at(&territory.id),
+         let at = src.at(&territory.id);
+         checker.check_review(
+            defaults,
+            territory.review,
+            territory.reviewed_by.as_deref(),
+            at,
          );
+         let id = territory.id.get_ref();
+         checker.declare_entry(id, &territory.former_ids, "territory", at);
          checker
             .within
             .insert(id.clone(), territory.within.0.clone());
       }
    }
 
-   for (_, file) in parsed.writings.iter().map(Loaded::parts) {
+   for (src, file) in parsed.writings.iter().map(Loaded::parts) {
+      let defaults = checker.check_defaults(&file.defaults, src);
+      checker.check_review(
+         defaults,
+         file.review,
+         file.reviewed_by.as_deref(),
+         src.at(&file.book),
+      );
+      for item in &file.overrides {
+         checker.check_review(
+            defaults,
+            item.review,
+            item.reviewed_by.as_deref(),
+            src.at(&item.chapters),
+         );
+      }
+
       let overrides = file
          .overrides
          .iter()
@@ -1340,22 +1579,21 @@ pub fn validate(sources: &[Source]) -> Report {
       }
    }
 
-   for source in sources
-      .iter()
-      .filter(|source| source.kind == FileKind::Shape)
-   {
-      let parsed = crate::geo::parse_shape(&source.text);
-      checker.shapes.insert(source.path.clone(), parsed.is_ok());
-      if let Err(message) = parsed {
-         checker.error(
-            At {
-               path: &source.path,
-               line: 0,
-            },
-            message,
-         );
-      }
+   for (path, text) in &parsed.shapes {
+      let collapsed = match crate::geo::parse_shape(text) {
+         Ok(shape) => shape
+            .polygons
+            .iter()
+            .any(|rings| crate::compile::rounded_polygon(rings).is_none()),
+         Err(message) => {
+            checker.error(At { path, line: 0 }, message);
+            false
+         }
+      };
+      checker.shape_collapses.insert(path.clone(), collapsed);
    }
+
+   let index = Index::build(&parsed);
 
    // Pass 2: check every entity.
    for (src, file) in parsed.regions.iter().map(Loaded::parts) {
@@ -1502,8 +1740,11 @@ pub fn validate(sources: &[Source]) -> Report {
       overrides: overrides().count(),
       sections: overrides().filter(|item| item.verses.is_some()).count(),
       overridden_chapters: overridden.len(),
+      ..checker.report.stats
    };
 
+   research::check_articles(&mut checker, &parsed, &index);
+   checklists::check_checklists(&mut checker, &parsed, &index);
    passages::check_passage_overlaps(&mut checker);
    checker.report
 }
@@ -1622,6 +1863,12 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
    let what = format!("person `{id}`");
 
    checker.check_text(&person.name, &format!("{what} name"), at);
+   let mut seen_roles = HashSet::new();
+   for role in &person.roles {
+      if !seen_roles.insert(role) {
+         checker.warn(at, format!("role `{role}` is listed twice"));
+      }
+   }
    let meta = checker.check_meta(
       defaults,
       person.confidence,
@@ -1693,7 +1940,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
          );
       }
 
-      if let (Some(start), Some(birth)) = (when.earliest(), born.and_then(|born| born.earliest()))
+      if let (Some(start), Some(birth)) = (when.earliest(), born.and_then(|born| born.lo))
          && start < birth
       {
          checker.warn(
@@ -1706,7 +1953,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
          );
       }
 
-      if let (Some(end), Some(death)) = (when.latest(), died.and_then(|died| died.latest()))
+      if let (Some(end), Some(death)) = (when.latest(), died.and_then(|died| died.hi))
          && end > death
       {
          checker.warn(
@@ -1753,7 +2000,7 @@ fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults:
 
    if born.is_none() && died.is_none() && person.periods.is_empty() && !checker.writers.contains(id)
    {
-      checker.warn(
+      checker.unplaced(
          at,
          format!(
             "`{id}` has no born, died, periods or writings, so it cannot be placed on the time axis"
@@ -2204,6 +2451,8 @@ fn check_writing(
          || item.place.is_some()
          || item.written.is_some()
          || item.refers_to.is_some()
+         || item.review.is_some()
+         || item.reviewed_by.is_some()
          || item.confidence.is_some()
          || !item.sources.is_empty()
          || item.notes.is_some();
@@ -2359,6 +2608,31 @@ mod tests {
          .join("shapes")
          .join("judah.geojson");
       assert_eq!(relative(root, &file), "territories/shapes/judah.geojson");
+   }
+
+   #[test]
+   fn an_entry_id_may_not_be_a_chapter_id() {
+      let (errors, _) = check(&[(
+         "events/e.toml",
+         FileKind::Events,
+         r#"
+[[events]]
+id = "jeremiah-25"
+formerIds = ["genesis-1"]
+title = { en = "X", it = "X" }
+when = "607 BCE"
+region = []
+"#,
+      )]);
+      for (id, name) in [("jeremiah-25", "Jeremiah 25"), ("genesis-1", "Genesis 1")] {
+         assert!(
+            has(
+               &errors,
+               &format!("`{id}` is a chapter id ({name}); choose another id")
+            ),
+            "{errors:?}"
+         );
+      }
    }
 
    fn source(path: &str, kind: FileKind, text: &str) -> Source {
@@ -2891,6 +3165,76 @@ born = {{ year = "650 BCE"{extra} }}
             r#", confidence = "high", sources = ["Jer 1:2"]"#
          )
          .is_empty()
+      );
+   }
+
+   #[test]
+   fn open_birth_and_death_bounds_do_not_clash_with_periods() {
+      let (_, warnings) = check(&[(
+         "people/more.toml",
+         FileKind::People,
+         r#"
+[[people]]
+id = "elder"
+name = { en = "Elder", it = "Anziano" }
+born = "before 778 BCE"
+died = "after 900 BCE"
+periods = [{ region = "judah", when = "830-785 BCE", role = "lived" }]
+
+[[people]]
+id = "early"
+name = { en = "Early", it = "Presto" }
+born = "778 BCE"
+died = "800 BCE"
+periods = [{ region = "judah", when = "830-785 BCE", role = "lived" }]
+"#,
+      )]);
+
+      assert!(!has(&warnings, "`elder` period starts"), "{warnings:?}");
+      assert!(!has(&warnings, "`elder` period ends"), "{warnings:?}");
+      assert!(
+         has(
+            &warnings,
+            "`early` period starts (830 BCE) before birth (778 BCE)"
+         ),
+         "{warnings:?}"
+      );
+      assert!(
+         has(
+            &warnings,
+            "`early` period ends (785 BCE) after death (800 BCE)"
+         ),
+         "{warnings:?}"
+      );
+   }
+
+   #[test]
+   fn a_person_with_no_dates_is_listed_as_unplaced_not_warned() {
+      let sources = [
+         source("regions/regions.toml", FileKind::Regions, REGIONS),
+         source(
+            "people/family.toml",
+            FileKind::People,
+            r#"
+[[people]]
+id = "linked-only"
+name = { en = "Linked only", it = "Solo legato" }
+"#,
+         ),
+      ];
+
+      let report = validate(&sources);
+
+      assert!(report.errors.is_empty(), "{:?}", report.errors);
+      assert!(report.warnings.is_empty(), "{:?}", report.warnings);
+      assert!(report.is_ok(true));
+      assert_eq!(report.unplaced.len(), 1, "{:?}", report.unplaced);
+      assert!(
+         report.unplaced[0]
+            .to_string()
+            .contains("`linked-only` has no born, died, periods or writings"),
+         "{:?}",
+         report.unplaced
       );
    }
 

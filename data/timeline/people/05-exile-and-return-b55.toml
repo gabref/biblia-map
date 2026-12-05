@@ -1,0 +1,1263 @@
+# Batch 55: people named only as relations, Jer 26:20 to Luke 3:29 (fathers and grandfathers of Jeremiah's officials and
+# of the prophets Ezekiel, Daniel's time, Hosea, Joel, Zephaniah, Haggai and Zechariah; the two genealogies of Jesus,
+# Matt 1:12-16 and Luke 3:23-29; fathers named in the Gospels). Names and family links are exactly those of the verses
+# (NWT, English and Italian, read from the files on disk). The kings, Zerubbabel, Shealtiel and the prophets already exist:
+# they are only used as parents here. Nobody here acts in a dated scene, so nobody gets a born, died or period of their own
+# (one exception: philip-district-ruler-ituraea, Luke 3:1): the time is estimated from dated relatives by
+# scripts/timeline/estimate_genealogy.py. The links that run from an existing entry to a person here are listed in the
+# report (docs/timeline/research-log/people-b55.md), section "To add outside this file".
+# Angels (Gabriel, Michael), Beelzebub and Gog of Magog are left out: see the report.
+# Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "shemaiah-father-prophet-urijah"
+name = { en = "Shemaiah (father of Urijah)", it = "Semaia" }
+sex = "male"
+refs = ["Jer 26:20"]
+importance = "minor"
+sources = ["Jer 26:20"]
+notes = "Jer 26:20: the father of the prophet Urijah of Kiriath-jearim (entry urijah-son-of-shemaiah). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "630 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 26:20"]
+notes = "Estimated: 1 generation above urijah-son-of-shemaiah (reference year 623 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "azzur-father-prophet-hananiah"
+name = { en = "Azzur (father of Hananiah)", it = "Azzur" }
+sex = "male"
+refs = ["Jer 28:1"]
+importance = "minor"
+sources = ["Jer 28:1"]
+notes = "Jer 28:1: the father of the prophet Hananiah of Gibeon (entry hananiah-son-of-azzur). Not linked to the Azzur of Ezek 11:1 (azzur-father-prince-jaazaniah): no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["665 BCE", "625 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 28:1"]
+notes = "Estimated: 1 generation above hananiah-son-of-azzur (reference year 614 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "kolaiah-father-false-prophet"
+name = { en = "Kolaiah (father of Ahab)", it = "Colaia" }
+sex = "male"
+refs = ["Jer 29:21"]
+importance = "minor"
+sources = ["Jer 29:21"]
+notes = "Jer 29:21: the father of Ahab, who prophesies lies to the exiles (entry ahab-son-of-kolaiah). The verse calls Ahab a prophet of lies, not Kolaiah."
+
+[[people.periods]]
+region = "babylonia"
+when = { between = ["665 BCE", "620 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 29:21"]
+notes = "Estimated: 1 generation above ahab-son-of-kolaiah (reference year 612 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "mahseiah"
+name = { en = "Mahseiah", it = "Maseia" }
+sex = "male"
+refs = ["Jer 32:12", "Jer 51:59"]
+importance = "minor"
+sources = ["Jer 32:12", "Jer 51:59"]
+notes = "Jer 32:12 and 51:59: father of Neriah, so grandfather of Baruch (Jer 32:12) and of Seraiah the quartermaster (Jer 51:59). The verses give no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["725 BCE", "645 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 32:12", "Jer 51:59"]
+notes = "Estimated: 2 generations above baruch-son-of-neriah (reference year 625 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "neriah"
+name = { en = "Neriah", it = "Neria" }
+sex = "male"
+parents = ["mahseiah"]
+refs = ["Jer 32:12", "Jer 36:4", "Jer 51:59"]
+importance = "minor"
+sources = ["Jer 32:12", "Jer 36:4", "Jer 51:59"]
+notes = "Jer 32:12, 36:4 and 51:59: the father of Baruch (entry baruch-son-of-neriah) and of Seraiah (entry seraiah-son-of-neriah). Jer 32:12 and 51:59 name him as the son of Mahseiah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "635 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 32:12", "Jer 36:4", "Jer 51:59"]
+notes = "Estimated: 1 generation above baruch-son-of-neriah (reference year 625 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "habazziniah"
+name = { en = "Habazziniah", it = "Abazzinia" }
+sex = "male"
+refs = ["Jer 35:3"]
+importance = "minor"
+sources = ["Jer 35:3"]
+notes = "Jer 35:3: father of Jeremiah, himself the father of Jaazaniah, whom Jeremiah the prophet brought with the house of the Rechabites. The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["725 BCE", "640 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 35:3"]
+notes = "Estimated: 2 generations above jaazaniah-son-of-jeremiah (reference year 621 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jeremiah-father-of-jaazaniah"
+name = { en = "Jeremiah (father of Jaazaniah)", it = "Geremia" }
+sex = "male"
+parents = ["habazziniah"]
+refs = ["Jer 35:3"]
+importance = "minor"
+sources = ["Jer 35:3"]
+notes = "Jer 35:3: “Jaazaniah the son of Jeremiah the son of Habazziniah”. Jaazaniah is the entry jaazaniah-son-of-jeremiah. The verse does not call him a prophet and he is not linked to the prophet Jeremiah (entry jeremiah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "630 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 35:3"]
+notes = "Estimated: 1 generation above jaazaniah-son-of-jeremiah (reference year 621 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "igdaliah"
+name = { en = "Igdaliah", it = "Igdalia" }
+sex = "male"
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: father of Hanan, “a man of the true God”. The verse gives no father for him."
+
+[[people]]
+id = "hanan-son-of-igdaliah"
+name = { en = "Hanan (son of Igdaliah)", it = "Hanan" }
+sex = "male"
+parents = ["igdaliah"]
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: “the sons of Hanan the son of Igdaliah, a man of the true God”; the dining room of his sons was in the house of Jehovah. The verse says nothing of Hanan's time. The “man of the true God” is Hanan or Igdaliah; the verse does not settle which."
+
+[[people]]
+id = "shallum-father-doorkeeper-maaseiah"
+name = { en = "Shallum (father of Maaseiah the doorkeeper)", it = "Sallum" }
+sex = "male"
+refs = ["Jer 35:4"]
+importance = "minor"
+sources = ["Jer 35:4"]
+notes = "Jer 35:4: father of Maaseiah the doorkeeper (entry maaseiah-son-of-shallum). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "630 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 35:4"]
+notes = "Estimated: 1 generation above maaseiah-son-of-shallum (reference year 621 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shemaiah-father-prince-delaiah"
+name = { en = "Shemaiah (father of Delaiah the prince)", it = "Semaia" }
+sex = "male"
+refs = ["Jer 36:12"]
+importance = "minor"
+sources = ["Jer 36:12"]
+notes = "Jer 36:12: the father of Delaiah, one of the princes in the secretary's chamber (entry delaiah-son-of-shemaiah). Not linked to the Shemaiah of Jer 26:20: no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "635 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:12"]
+notes = "Estimated: 1 generation above delaiah-son-of-shemaiah (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "cushi-ancestor-jehudi"
+name = { en = "Cushi (father of Shelemiah)", it = "Cusi" }
+sex = "male"
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: “Jehudi the son of Nethaniah the son of Shelemiah the son of Cushi”. Cushi is the father of Shelemiah and the great-grandfather of Jehudi. The verse gives no father for him. Not the Cushi of Zeph 1:1 (cushi-father-prophet-zephaniah): no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["775 BCE", "655 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Estimated: 3 generations above jehudi (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shelemiah-son-of-cushi"
+name = { en = "Shelemiah (son of Cushi)", it = "Selemia" }
+sex = "male"
+parents = ["cushi-ancestor-jehudi"]
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: the son of Cushi and the father of Nethaniah, the father of Jehudi."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["725 BCE", "645 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Estimated: 2 generations above jehudi (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "nethaniah-father-of-jehudi"
+name = { en = "Nethaniah (father of Jehudi)", it = "Netania" }
+sex = "male"
+parents = ["shelemiah-son-of-cushi"]
+refs = ["Jer 36:14"]
+importance = "minor"
+sources = ["Jer 36:14"]
+notes = "Jer 36:14: the son of Shelemiah and the father of Jehudi (entry jehudi). Not the Nethaniah of Jer 40:8; 41:1 (nethaniah-father-of-ishmael): no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "635 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:14"]
+notes = "Estimated: 1 generation above jehudi (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "abdeel"
+name = { en = "Abdeel", it = "Abdeel" }
+sex = "male"
+refs = ["Jer 36:26"]
+importance = "minor"
+sources = ["Jer 36:26"]
+notes = "Jer 36:26: father of Shelemiah, whom the king sent to seize Baruch and Jeremiah (entry shelemiah-son-of-abdeel). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "635 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:26"]
+notes = "Estimated: 1 generation above shelemiah-son-of-abdeel (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "azriel-father-of-seraiah"
+name = { en = "Azriel (father of Seraiah)", it = "Azriel" }
+sex = "male"
+refs = ["Jer 36:26"]
+importance = "minor"
+sources = ["Jer 36:26"]
+notes = "Jer 36:26: father of Seraiah, whom the king sent to seize Baruch and Jeremiah (entry seraiah-son-of-azriel). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["675 BCE", "635 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 36:26"]
+notes = "Estimated: 1 generation above seraiah-son-of-azriel (reference year 624 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "shelemiah-father-of-jehucal"
+name = { en = "Shelemiah (father of Jehucal)", it = "Selemia" }
+sex = "male"
+refs = ["Jer 37:3", "Jer 38:1"]
+importance = "minor"
+sources = ["Jer 37:3", "Jer 38:1"]
+notes = "Jer 37:3: father of Jehucal, whom Zedekiah sent to Jeremiah (Jer 38:1 spells the son Jucal). Jehucal is the entry jehucal. Not linked to the other Shelemiahs of Jer 36:14, 36:26 and 37:13: no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["660 BCE", "615 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 37:3", "Jer 38:1"]
+notes = "Estimated: 1 generation above jehucal (reference year 608 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hananiah-grandfather-irijah"
+name = { en = "Hananiah (grandfather of Irijah)", it = "Hanania" }
+sex = "male"
+refs = ["Jer 37:13"]
+importance = "minor"
+sources = ["Jer 37:13"]
+notes = "Jer 37:13: “Irijah the son of Shelemiah the son of Hananiah”, the officer in charge of the guard at the Gate of Benjamin (entry irijah). The verse also names Shelemiah, the father of Irijah and son of Hananiah; he has no entry in the data. Not linked to the other Hananiahs of Jer 28:1 and 36:12."
+
+[[people]]
+id = "mattan-father-of-shephatiah"
+name = { en = "Mattan (father of Shephatiah)", it = "Mattan" }
+sex = "male"
+refs = ["Jer 38:1"]
+importance = "minor"
+sources = ["Jer 38:1"]
+notes = "Jer 38:1: father of Shephatiah, who heard Jeremiah's words (entry shephatiah-son-of-mattan). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["660 BCE", "615 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 38:1"]
+notes = "Estimated: 1 generation above shephatiah-son-of-mattan (reference year 608 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "pashhur-father-prince-gedaliah"
+name = { en = "Pashhur (father of Gedaliah)", it = "Pasur" }
+sex = "male"
+refs = ["Jer 38:1"]
+importance = "minor"
+sources = ["Jer 38:1"]
+notes = "Jer 38:1: father of Gedaliah, who heard Jeremiah's words (entry gedaliah-son-of-pashhur). Not linked to the other Pashhurs of Jer 20:1 and 38:1: no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["660 BCE", "615 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 38:1"]
+notes = "Estimated: 1 generation above gedaliah-son-of-pashhur (reference year 608 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ephai"
+name = { en = "Ephai", it = "Efai" }
+sex = "male"
+refs = ["Jer 40:8"]
+importance = "minor"
+sources = ["Jer 40:8"]
+notes = "Jer 40:8: “the sons of Ephai the Netophathite” came to Gedaliah at Mizpah with their men. The verse does not name the sons. 2 Ki 25:23 does not list them. The verse gives no father for him."
+
+[[people]]
+id = "elishama-grandfather-ishmael-royal"
+name = { en = "Elishama (father of Nethaniah)", it = "Elisama" }
+sex = "male"
+refs = ["Jer 41:1"]
+importance = "minor"
+sources = ["Jer 41:1"]
+notes = "Jer 41:1: “Ishmael son of Nethaniah son of Elishama, who was of the royal line”. Elishama is the father of Nethaniah (entry nethaniah-father-of-ishmael) and grandfather of Ishmael (entry ishmael-son-of-nethaniah); the phrase “of the royal line” is said of Ishmael. Not linked to the secretary Elishama of Jer 36:12: no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["660 BCE", "615 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 41:1"]
+notes = "Estimated: 1 generation above nethaniah-father-of-ishmael (reference year 607 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "hoshaiah-father-of-jezaniah"
+name = { en = "Hoshaiah (father of Jezaniah)", it = "Osaia" }
+sex = "male"
+refs = ["Jer 42:1", "Jer 43:2"]
+importance = "minor"
+sources = ["Jer 42:1", "Jer 43:2"]
+notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (entry azariah-son-of-hoshaiah) in the same scene. The verses do not say whether Jezaniah and Azariah are one man (the two names stand in the same place in the two verses); there is no entry for Jezaniah son of Hoshaiah. The verse gives no father for Hoshaiah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["660 BCE", "615 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Jer 42:1", "Jer 43:2"]
+notes = "Estimated: 1 generation above azariah-son-of-hoshaiah (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "buzi"
+name = { en = "Buzi", it = "Buzi" }
+sex = "male"
+refs = ["Ezek 1:3"]
+importance = "minor"
+sources = ["Ezek 1:3"]
+notes = "Ezek 1:3: “Ezekiel son of Buzi the priest”. The English and Italian verses do not make clear whether “the priest” is said of Ezekiel or of Buzi, so no role is given. The entry ezekiel exists."
+
+[[people.periods]]
+region = "babylonia"
+when = { between = ["670 BCE", "625 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ezek 1:3"]
+notes = "Estimated: 1 generation above ezekiel (reference year 617 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "azzur-father-prince-jaazaniah"
+name = { en = "Azzur (father of Jaazaniah the prince)", it = "Azzur" }
+sex = "male"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "Ezek 11:1: the father of Jaazaniah, a prince of the people (entry jaazaniah-son-of-azzur). Not linked to the Azzur of Jer 28:1: no verse says they are one man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["665 BCE", "620 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ezek 11:1"]
+notes = "Estimated: 1 generation above jaazaniah-son-of-azzur (reference year 612 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "benaiah-father-of-pelatiah"
+name = { en = "Benaiah (father of Pelatiah)", it = "Benaia" }
+sex = "male"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "Ezek 11:1: the father of Pelatiah, a prince of the people (entry pelatiah-son-of-benaiah). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["665 BCE", "620 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ezek 11:1"]
+notes = "Estimated: 1 generation above pelatiah-son-of-benaiah (reference year 612 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "ahasuerus-father-of-darius"
+name = { en = "Ahasuerus (father of Darius the Mede)", it = "Assuero" }
+sex = "male"
+refs = ["Dan 9:1"]
+importance = "minor"
+sources = ["Dan 9:1"]
+notes = "Dan 9:1: “Darius the son of Ahasuerus—a descendant of the Medes who had been made king over the kingdom of the Chaldeans”. Darius is the entry darius-mede-king-over. This Ahasuerus is not the Ahasuerus of Esther (ahasuerus-king-of-persia, Xerxes I), a Persian: Dan 9:1 says the son was of the Medes; no verse equates the two."
+
+[[people.periods]]
+region = "babylonia"
+when = { between = ["655 BCE", "610 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Dan 9:1"]
+notes = "Estimated: 1 generation above darius-mede-king-over (reference year 601 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+
+[[people]]
+id = "beeri-father-prophet-hosea"
+name = { en = "Beeri (father of Hosea)", it = "Beeri" }
+sex = "male"
+refs = ["Hos 1:1"]
+importance = "minor"
+sources = ["Hos 1:1"]
+notes = "Hos 1:1: the father of the prophet Hosea (entry hosea). The verse gives no father for him."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["855 BCE", "815 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Hos 1:1"]
+notes = "Estimated: 1 generation above hosea (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "diblaim"
+name = { en = "Diblaim", it = "Diblaim" }
+sex = "male"
+refs = ["Hos 1:3"]
+importance = "minor"
+sources = ["Hos 1:3"]
+notes = "Hos 1:3: Hosea married Gomer, the daughter of Diblaim (entry gomer-daughter-of-diblaim). The verse gives no father for him."
+
+[[people.periods]]
+region = "samaria"
+when = { between = ["795 BCE", "755 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Hos 1:3"]
+notes = "Estimated: 1 generation above gomer-daughter-of-diblaim (reference year 745 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "pethuel"
+name = { en = "Pethuel", it = "Petuel" }
+sex = "male"
+refs = ["Joel 1:1"]
+importance = "minor"
+sources = ["Joel 1:1"]
+notes = "Joel 1:1: the father of the prophet Joel (entry joel). The verse gives no father for him."
+
+[[people]]
+id = "hezekiah-ancestor-zephaniah-perhaps"
+name = { en = "Hezekiah (father of Amariah)", it = "Ezechia" }
+sex = "male"
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: “Zephaniah son of Cushi son of Gedaliah son of Amariah son of Hezekiah”. The verse does not say Hezekiah was king, and gives no father for him; he is not linked to the king Hezekiah (entry hezekiah): no verse says they are one man."
+
+[[people]]
+id = "amariah-ancestor-prophet-zephaniah"
+name = { en = "Amariah (father of Gedaliah)", it = "Amaria" }
+sex = "male"
+parents = ["hezekiah-ancestor-zephaniah-perhaps"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Hezekiah and the father of Gedaliah, in the line of the prophet Zephaniah (entry zephaniah)."
+
+[[people]]
+id = "gedaliah-ancestor-prophet-zephaniah"
+name = { en = "Gedaliah (father of Cushi)", it = "Ghedalia" }
+sex = "male"
+parents = ["amariah-ancestor-prophet-zephaniah"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Amariah and the father of Cushi, in the line of the prophet Zephaniah (entry zephaniah)."
+
+[[people]]
+id = "cushi-father-prophet-zephaniah"
+name = { en = "Cushi (father of Zephaniah)", it = "Cusi" }
+sex = "male"
+parents = ["gedaliah-ancestor-prophet-zephaniah"]
+refs = ["Zeph 1:1"]
+importance = "minor"
+sources = ["Zeph 1:1"]
+notes = "Zeph 1:1: the son of Gedaliah and the father of the prophet Zephaniah (entry zephaniah). Not linked to the Cushi of Jer 36:14: no verse says they are one man."
+
+[[people]]
+id = "jehozadak-father-high-priest"
+name = { en = "Jehozadak (father of Joshua the high priest)", it = "Iozadac" }
+sex = "male"
+refs = ["Hag 1:1"]
+importance = "minor"
+sources = ["Hag 1:1"]
+notes = "Hag 1:1: “Joshua son of Jehozadak, the high priest” (entry jeshua-son-of-jozadak). Probably the Jehozadak son of Seraiah of 1 Chr 6:14-15 (entry jehozadak-son-of-seraiah), but Hag 1:1 does not name his father, so the two are kept apart; the project manager may merge them."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["590 BCE", "545 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Hag 1:1"]
+notes = "Estimated: 1 generation above jeshua-son-of-jozadak (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "berechiah-father-prophet-zechariah"
+name = { en = "Berechiah (father of Zechariah)", it = "Berechia" }
+sex = "male"
+refs = ["Zech 1:1", "Zech 1:7"]
+importance = "minor"
+sources = ["Zech 1:1", "Zech 1:7"]
+notes = "Zech 1:1 and 1:7: “Zechariah son of Berechiah son of Iddo”. Berechiah is the father of the prophet Zechariah (entry zechariah). His father Iddo is not in this file (no row in this batch; see the report). Not linked to other Berechiahs."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["570 BCE", "530 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Zech 1:1", "Zech 1:7"]
+notes = "Estimated: 1 generation above zechariah (reference year 520 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zephaniah-father-of-josiah"
+name = { en = "Zephaniah (father of Josiah and Hen)", it = "Sofonia" }
+sex = "male"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "Zech 6:10 names Josiah the son of Zephaniah (entry josiah-son-of-zephaniah) and Zech 6:14 names Hen the son of Zephaniah (entry hen). The two verses do not say Josiah and Hen are brothers or one man. Not the priest Zephaniah of 2 Ki 25:18 or the prophet Zephaniah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["570 BCE", "525 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "Estimated: 1 generation above hen (reference year 518 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "abiud"
+name = { en = "Abiud", it = "Abiud" }
+sex = "male"
+parents = ["zerubbabel"]
+refs = ["Matt 1:13"]
+importance = "minor"
+sources = ["Matt 1:13"]
+notes = "Matt 1:13: “Zerubbabel became father to Abiud”. Luke 3:27 names Rhesa, not Abiud, as the next after Zerubbabel (see rhesa); the two verses are not reconciled here."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["530 BCE", "485 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13"]
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eliakim-son-of-abiud"
+name = { en = "Eliakim (son of Abiud)", it = "Eliachim" }
+sex = "male"
+parents = ["abiud"]
+refs = ["Matt 1:13"]
+importance = "minor"
+sources = ["Matt 1:13"]
+notes = "Matt 1:13: “Abiud became father to Eliakim”. Not the Eliakim of Luke 3:30 (batch 56) or of the kings' time."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["515 BCE", "435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13"]
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "azor"
+name = { en = "Azor", it = "Azor" }
+sex = "male"
+parents = ["eliakim-son-of-abiud"]
+refs = ["Matt 1:13", "Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:13", "Matt 1:14"]
+notes = "Matt 1:13: “Eliakim became father to Azor”; Matt 1:14: “Azor became father to Zadok”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["505 BCE", "385 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:13", "Matt 1:14"]
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "zadok-son-of-azor"
+name = { en = "Zadok (son of Azor)", it = "Zadoc" }
+sex = "male"
+parents = ["azor"]
+refs = ["Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:14"]
+notes = "Matt 1:14: “Azor became father to Zadok; Zadok became father to Achim”. Not the priest Zadok of David's time."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["495 BCE", "335 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14"]
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "achim"
+name = { en = "Achim", it = "Achim" }
+sex = "male"
+parents = ["zadok-son-of-azor"]
+refs = ["Matt 1:14"]
+importance = "minor"
+sources = ["Matt 1:14"]
+notes = "Matt 1:14: “Zadok became father to Achim; Achim became father to Eliud”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["485 BCE", "285 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14"]
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eliud"
+name = { en = "Eliud", it = "Eliud" }
+sex = "male"
+parents = ["achim"]
+refs = ["Matt 1:14", "Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:14", "Matt 1:15"]
+notes = "Matt 1:14: “Achim became father to Eliud”; Matt 1:15: “Eliud became father to Eleazar”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["475 BCE", "235 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:14", "Matt 1:15"]
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 37 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "eleazar-son-of-eliud"
+name = { en = "Eleazar (son of Eliud)", it = "Eleazaro" }
+sex = "male"
+parents = ["eliud"]
+refs = ["Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:15"]
+notes = "Matt 1:15: “Eliud became father to Eleazar; Eleazar became father to Matthan”. Not the Eleazar son of Aaron."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["155 BCE", "35 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:15"]
+notes = "Estimated: 3 generations above joseph-husband-of-mary (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "matthan"
+name = { en = "Matthan", it = "Mattan" }
+sex = "male"
+parents = ["eleazar-son-of-eliud"]
+refs = ["Matt 1:15"]
+importance = "minor"
+sources = ["Matt 1:15"]
+notes = "Matt 1:15: “Eleazar became father to Matthan; Matthan became father to Jacob”. Not the Matthat of Luke 3:24, 3:29 (the spelling differs); not linked to him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["105 BCE", "20 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:15"]
+notes = "Estimated: 2 generations above joseph-husband-of-mary (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "jacob-father-of-joseph"
+name = { en = "Jacob (father of Joseph, Mary's husband)", it = "Giacobbe" }
+sex = "male"
+parents = ["matthan"]
+refs = ["Matt 1:15", "Matt 1:16"]
+importance = "minor"
+sources = ["Matt 1:15", "Matt 1:16"]
+notes = "Matt 1:15-16: “Matthan became father to Jacob; Jacob became father to Joseph the husband of Mary”. Luke 3:23 names Heli (entry heli) as the father of Joseph; the verses are not reconciled here and the two fathers are not merged. Not the patriarch Jacob."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["55 BCE", "10 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 1:15", "Matt 1:16"]
+notes = "Estimated: 1 generation above joseph-husband-of-mary (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "philip-brother-of-herod"
+name = { en = "Philip (husband of Herodias)", it = "Filippo" }
+sex = "male"
+spouses = ["herodias"]
+refs = ["Matt 14:3"]
+importance = "minor"
+sources = ["Matt 14:3"]
+notes = "Matt 14:3: “Herodias, the wife of Philip his brother” (the brother of Herod, who had John arrested). The verse states the marriage. Whether this Philip is the district ruler of Luke 3:1 (philip-district-ruler-ituraea) the verse does not say, so they are two entries. Herodias already exists; her entry names Herod Antipas as spouse, and the first husband is added here."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["10 CE", "55 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 14:3"]
+notes = "Estimated: spouse of herodias (reference year 32 CE, from its first period), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+
+[[people]]
+id = "philip-district-ruler-ituraea"
+name = { en = "Philip (district ruler of Ituraea and Trachonitis)", it = "Filippo" }
+sex = "male"
+relations = [{ person = "herod-antipas", kind = "sibling", label = { en = "brother (Luke 3:1)", it = "fratello (Lc 3:1)" } }]
+refs = ["Luke 3:1"]
+importance = "minor"
+sources = ["Luke 3:1"]
+notes = "Luke 3:1: “Philip his brother was district ruler of the country of Ituraea and Trachonitis” in the 15th year of Tiberius Caesar, while Herod ruled Galilee. The ‘his brother’ is Herod, i.e. Herod Antipas (entry herod-antipas). New id (the checklist row philip-brother-of-herod carries both Matt 14:3 and Luke 3:1); the verses do not say whether this is the husband of Herodias."
+
+[[people.periods]]
+region = "aram"
+when = "29 CE"
+role = "governed"
+label = { en = "District ruler of Ituraea and Trachonitis", it = "Governatore di distretto dell’Iturèa e della Traconìtide" }
+confidence = "medium"
+sources = ["Luke 3:1"]
+notes = "Window: Luke 3:1 dates his rule to the 15th year of Tiberius; the entries herod-antipas and lysanias store that year as 29 CE for the same verse. The verse gives no start or end of his rule. Region: no region of the data covers Ituraea and Trachonitis; aram is the nearest one, as the entry lysanias uses for Abilene."
+
+[[people]]
+id = "jonah-father-of-peter"
+name = { en = "Jonah (father of Simon Peter)", it = "Giona" }
+sex = "male"
+refs = ["Matt 16:17"]
+importance = "minor"
+sources = ["Matt 16:17"]
+notes = "Matt 16:17: “Simon son of Jonah”, said by Jesus to Simon (entry peter). John 1:42 reads “Simon, the son of John” in the NWT, a different name; the verses are not reconciled here and no link is made to any John."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["25 BCE", "20 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 16:17"]
+notes = "Estimated: 1 generation above peter (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "barachiah"
+name = { en = "Barachiah (father of Zechariah)", it = "Barachia" }
+sex = "male"
+refs = ["Matt 23:35"]
+importance = "minor"
+sources = ["Matt 23:35"]
+notes = "Matt 23:35: “the blood of Zechariah son of Barachiah, whom you murdered between the sanctuary and the altar”. The verse names no other fact about Barachiah. Whether this Zechariah is the son of Jehoiada (2 Chr 24:20-22, entry zechariah-son-of-jehoiada) or the son of Jeberechiah (Isa 8:2) the verse does not say; no link is made."
+
+[[people]]
+id = "joses"
+name = { en = "Joses (son of Mary)", it = "Iose" }
+sex = "male"
+parents = ["mary-mother-of-james-and-joses"]
+born = { year = "before 33 CE", confidence = "medium", sources = ["Matt 27:56", "Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
+refs = ["Matt 27:56", "Mark 15:40"]
+importance = "minor"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Matt 27:56 and Mark 15:40: “Mary the mother of James and Joses”. Mary is the entry mary-mother-of-james-and-joses. Mark 6:3 names a Joseph (entry joseph-brother-of-jesus) among the brothers of Jesus; whether Joses is the same man the verses do not say."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["30 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Matt 27:56", "Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
+
+
+[[people]]
+id = "james-the-less"
+name = { en = "James the Less (son of Mary)", it = "Giacomo il minore" }
+sex = "male"
+parents = ["mary-mother-of-james-and-joses"]
+born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
+refs = ["Mark 15:40"]
+importance = "minor"
+sources = ["Mark 15:40"]
+notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
+
+[[people.periods]]
+region = "galilee"
+when = { between = ["30 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 15:40"]
+notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
+
+
+[[people]]
+id = "timaeus"
+name = { en = "Timaeus (father of Bartimaeus)", it = "Timeo" }
+sex = "male"
+refs = ["Mark 10:46"]
+importance = "minor"
+sources = ["Mark 10:46"]
+notes = "Mark 10:46: “Bartimaeus (the son of Timaeus), a blind beggar” (entry bartimaeus). The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["20 BCE", "25 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 10:46"]
+notes = "Estimated: 1 generation above bartimaeus (reference year 33 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "alexander-son-of-simon"
+name = { en = "Alexander (son of Simon of Cyrene)", it = "Alessandro" }
+sex = "male"
+parents = ["simon-of-cyrene"]
+refs = ["Mark 15:21"]
+importance = "minor"
+sources = ["Mark 15:21"]
+notes = "Mark 15:21: “a certain Simon of Cyrene … the father of Alexander and Rufus”. Simon is the entry simon-of-cyrene and Rufus the entry rufus. Not the Alexander of Acts or the letters: no verse says so."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["40 CE", "85 CE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Mark 15:21"]
+notes = "Estimated: 1 generation below simon-of-cyrene (reference year 33 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "phanuel"
+name = { en = "Phanuel (father of Anna)", it = "Fanuel" }
+sex = "male"
+refs = ["Luke 2:36"]
+importance = "minor"
+sources = ["Luke 2:36"]
+notes = "Luke 2:36: “Anna the daughter of Phanuel, of Asher's tribe” (entry anna). The verse names the tribe with Anna; no tribe is given to him. The verse gives no father for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["55 BCE", "10 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 2:36"]
+notes = "Estimated: 1 generation above anna (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "heli"
+name = { en = "Heli", it = "Eli" }
+sex = "male"
+parents = ["matthat-father-of-heli"]
+refs = ["Luke 3:23"]
+importance = "minor"
+sources = ["Luke 3:23"]
+notes = "Luke 3:23: “Jesus … being the son, as the opinion was, of Joseph, son of Heli”. Heli is the father of Joseph, the husband of Mary (entry joseph-husband-of-mary). Matt 1:16 names Jacob (entry jacob-father-of-joseph) as the father of Joseph; the verses are not reconciled here and the two are not merged. Luke 3:24: the son of Matthat."
+
+[[people]]
+id = "matthat-father-of-heli"
+name = { en = "Matthat (father of Heli)", it = "Mattat" }
+sex = "male"
+parents = ["levi-son-of-melchi"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Matthat, son of Levi”. Matthat is the son of Levi (levi-son-of-melchi). A second Matthat is named in Luke 3:29 (entry matthat-son-of-levi, batch 56, the father of Jorim); not merged."
+
+[[people]]
+id = "levi-son-of-melchi"
+name = { en = "Levi (son of Melchi)", it = "Levi" }
+sex = "male"
+parents = ["melchi-son-of-jannai"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Levi, son of Melchi”. A second Levi is named in Luke 3:29-30 (entry levi-son-of-symeon, batch 56); not merged. Not the son of Jacob."
+
+[[people]]
+id = "melchi-son-of-jannai"
+name = { en = "Melchi (son of Jannai)", it = "Melchi" }
+sex = "male"
+parents = ["jannai"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Melchi, son of Jannai”. A second Melchi is named in Luke 3:28 (melchi-son-of-addi); not merged."
+
+[[people]]
+id = "jannai"
+name = { en = "Jannai", it = "Iannai" }
+sex = "male"
+parents = ["joseph-son-of-mattathias"]
+refs = ["Luke 3:24"]
+importance = "minor"
+sources = ["Luke 3:24"]
+notes = "Luke 3:24: “son of Jannai, son of Joseph”."
+
+[[people]]
+id = "joseph-son-of-mattathias"
+name = { en = "Joseph (son of Mattathias)", it = "Giuseppe" }
+sex = "male"
+parents = ["mattathias-son-of-amos"]
+refs = ["Luke 3:24", "Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:24", "Luke 3:25"]
+notes = "Luke 3:24-25: “son of Joseph, son of Mattathias”. Other Josephs of Luke 3:23 (Mary's husband) and 3:30 (batch 56) are different men in the chain; not merged."
+
+[[people]]
+id = "mattathias-son-of-amos"
+name = { en = "Mattathias (son of Amos)", it = "Mattatia" }
+sex = "male"
+parents = ["amos-son-of-nahum"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Mattathias, son of Amos”. A second Mattathias is named in Luke 3:26 (mattathias-son-of-semein); not merged."
+
+[[people]]
+id = "amos-son-of-nahum"
+name = { en = "Amos (son of Nahum)", it = "Amos" }
+sex = "male"
+parents = ["nahum-son-of-esli"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Amos, son of Nahum”. Not the prophet Amos."
+
+[[people]]
+id = "nahum-son-of-esli"
+name = { en = "Nahum (son of Esli)", it = "Naum" }
+sex = "male"
+parents = ["esli"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Nahum, son of Esli”."
+
+[[people]]
+id = "esli"
+name = { en = "Esli", it = "Esli" }
+sex = "male"
+parents = ["naggai"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25: “son of Esli, son of Naggai”."
+
+[[people]]
+id = "naggai"
+name = { en = "Naggai", it = "Naggai" }
+sex = "male"
+parents = ["maath"]
+refs = ["Luke 3:25"]
+importance = "minor"
+sources = ["Luke 3:25"]
+notes = "Luke 3:25-26: “son of Naggai, son of Maath”."
+
+[[people]]
+id = "maath"
+name = { en = "Maath", it = "Maat" }
+sex = "male"
+parents = ["mattathias-son-of-semein"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Maath, son of Mattathias”."
+
+[[people]]
+id = "mattathias-son-of-semein"
+name = { en = "Mattathias (son of Semein)", it = "Mattatia" }
+sex = "male"
+parents = ["semein"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Mattathias, son of Semein”. A second Mattathias is named in Luke 3:25 (mattathias-son-of-amos); not merged."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["475 BCE", "235 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "semein"
+name = { en = "Semein", it = "Semein" }
+sex = "male"
+parents = ["josech"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Semein, son of Josech”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["485 BCE", "285 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "josech"
+name = { en = "Josech", it = "Iosec" }
+sex = "male"
+parents = ["joda"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26: “son of Josech, son of Joda”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["495 BCE", "335 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "joda"
+name = { en = "Joda", it = "Ioda" }
+sex = "male"
+parents = ["joanan"]
+refs = ["Luke 3:26"]
+importance = "minor"
+sources = ["Luke 3:26"]
+notes = "Luke 3:26-27: “son of Joda, son of Joanan”."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["505 BCE", "385 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:26"]
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "joanan"
+name = { en = "Joanan", it = "Ioanan" }
+sex = "male"
+parents = ["rhesa"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Joanan, son of Rhesa”. Not the Johanan of Jer 40-43."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["515 BCE", "435 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:27"]
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "rhesa"
+name = { en = "Rhesa", it = "Resa" }
+sex = "male"
+parents = ["zerubbabel"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Rhesa, son of Zerubbabel”. Matt 1:13 names Abiud (entry abiud) as the son of Zerubbabel; the verses are not reconciled here."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["530 BCE", "485 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:27"]
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
+[[people]]
+id = "neri"
+name = { en = "Neri", it = "Neri" }
+sex = "male"
+parents = ["melchi-son-of-addi"]
+refs = ["Luke 3:27"]
+importance = "minor"
+sources = ["Luke 3:27"]
+notes = "Luke 3:27: “son of Shealtiel, son of Neri”: the father of Shealtiel. Matt 1:12 and 1 Chr 3:17 (entry shealtiel) have Jeconiah as the father of Shealtiel; the verses are not reconciled here and Neri is not merged with Jeconiah."
+
+[[people]]
+id = "melchi-son-of-addi"
+name = { en = "Melchi (son of Addi)", it = "Melchi" }
+sex = "male"
+parents = ["addi"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Melchi, son of Addi”: the father of Neri in the verse order. A second Melchi is named in Luke 3:24 (melchi-son-of-jannai); not merged."
+
+[[people]]
+id = "addi"
+name = { en = "Addi", it = "Addi" }
+sex = "male"
+parents = ["cosam"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Addi, son of Cosam”."
+
+[[people]]
+id = "cosam"
+name = { en = "Cosam", it = "Cosam" }
+sex = "male"
+parents = ["elmadam"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Cosam, son of Elmadam”."
+
+[[people]]
+id = "elmadam"
+name = { en = "Elmadam", it = "Elmadam" }
+sex = "male"
+parents = ["er-son-of-jesus"]
+refs = ["Luke 3:28"]
+importance = "minor"
+sources = ["Luke 3:28"]
+notes = "Luke 3:28: “son of Elmadam, son of Er”."
+
+[[people]]
+id = "er-son-of-jesus"
+name = { en = "Er (son of Jesus)", it = "Er" }
+sex = "male"
+parents = ["jesus-son-of-eliezer"]
+refs = ["Luke 3:28", "Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:28", "Luke 3:29"]
+notes = "Luke 3:28-29: “son of Er, son of Jesus”. Not Er the son of Judah (Gen 38)."
+
+[[people]]
+id = "jesus-son-of-eliezer"
+name = { en = "Jesus (son of Eliezer)", it = "Gesù" }
+sex = "male"
+parents = ["eliezer-son-of-jorim"]
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Jesus, son of Eliezer”. An ancestor named Jesus, not Jesus Christ (entry jesus) and not Joshua."
+
+[[people]]
+id = "eliezer-son-of-jorim"
+name = { en = "Eliezer (son of Jorim)", it = "Eliezer" }
+sex = "male"
+parents = ["jorim"]
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Eliezer, son of Jorim”. Not Eliezer the servant of Abraham or the son of Moses."
+
+[[people]]
+id = "jorim"
+name = { en = "Jorim", it = "Iorim" }
+sex = "male"
+parents = ["matthat-son-of-levi"]
+refs = ["Luke 3:29"]
+importance = "minor"
+sources = ["Luke 3:29"]
+notes = "Luke 3:29: “son of Jorim, son of Matthat, son of Levi”: the father of Eliezer and the son of the second Matthat of Luke 3:29 (entry matthat-son-of-levi, batch 56)."

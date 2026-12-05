@@ -1,0 +1,313 @@
+# People of the first return (Batch 25): the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7), Kadmiel
+# the Levite (Ezra 2:40; 3:9) and Hananiah, commander of the Fortress (Neh 7:2). Windows come from events already
+# in the data (return-from-exile, temple-foundation-laid, walls-rebuilt). Ancestral houses ("the sons of Parosh",
+# and so on) are clan founders, not men alive at the return: they are left out and listed in
+# docs/timeline/research-log/people-b25.md.
+
+[defaults]
+confidence = "high"
+
+[[people]]
+id = "baanah-returned-zerubbabel"
+name = { en = "Baanah (came with Zerubbabel)", it = "Baana (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2", "Neh 7:7"]
+importance = "minor"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Another Baanah, son of Rimmon, is in baanah-son-of-rimmon (2 Sam 4); the verses do not connect them."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "bigvai"
+name = { en = "Bigvai", it = "Bigvai" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2", "Neh 7:7"]
+importance = "minor"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. The 'sons of Bigvai' of Ezra 2:14 (2,056) are a family named after an ancestor of that name; the verses do not say this leader is that ancestor, so the family is left to the report's clan list."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "bilshan"
+name = { en = "Bilshan", it = "Bilsan" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2", "Neh 7:7"]
+importance = "minor"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "mispar"
+name = { en = "Mispar", it = "Mispar" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2"]
+importance = "minor"
+sources = ["Ezra 2:2"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Mispereth in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (mispereth)."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "mordecai-returned-zerubbabel"
+name = { en = "Mordecai (came with Zerubbabel)", it = "Mardocheo (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2", "Neh 7:7"]
+importance = "minor"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Not identified here with Mordecai of the book of Esther (entry mordecai): the verses give no tie, and the Esther story is set in the reign of Ahasuerus."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "nehemiah-returned-zerubbabel"
+name = { en = "Nehemiah (came with Zerubbabel)", it = "Neemia (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2", "Neh 7:7"]
+importance = "minor"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2; Neh 7:7). The verses give only the name in a list. Not the governor Nehemiah son of Hacaliah (entry nehemiah), who came to Jerusalem in 455 BCE, about 80 years later; the verses do not call this man a son of Hacaliah."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2", "Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "reelaiah"
+name = { en = "Reelaiah", it = "Reelaia" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2"]
+importance = "minor"
+sources = ["Ezra 2:2"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Raamiah in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (raamiah)."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "rehum-returned-zerubbabel"
+name = { en = "Rehum (came with Zerubbabel)", it = "Reum (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2"]
+importance = "minor"
+sources = ["Ezra 2:2"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Nehum in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (nehum). Not the official Rehum of Ezra 4 (rehum-chief-government-official): no verse ties them. Neh 12:3 also lists a priest Rehum among those who went up with Zerubbabel (rehum-priest-returned-zerubbabel); the verses do not say whether he is this man, so the two are kept separate."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "seraiah-returned-zerubbabel"
+name = { en = "Seraiah (came with Zerubbabel)", it = "Seraia (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:2"]
+importance = "minor"
+sources = ["Ezra 2:2"]
+notes = "Named among the leaders who came with Zerubbabel (Ezra 2:2). The verses give only the name in a list. Neh 7:7 has Azariah in the same place of the list; the verses do not say whether it is the same man, so the two are kept separate (azariah-returned-zerubbabel)."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Ezra 2:2"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "azariah-returned-zerubbabel"
+name = { en = "Azariah (came with Zerubbabel)", it = "Azaria (tornato con Zorobabele)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:7"]
+importance = "minor"
+sources = ["Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has Seraiah in the same place of the list; the verses do not say whether it is the same man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "raamiah"
+name = { en = "Raamiah", it = "Raamia" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:7"]
+importance = "minor"
+sources = ["Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has Reelaiah in the same place of the list; the verses do not say whether it is the same man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "nahamani"
+name = { en = "Nahamani", it = "Naamani" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:7"]
+importance = "minor"
+sources = ["Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has no name in this place; it lists eleven leaders and Neh 7:7 twelve."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "mispereth"
+name = { en = "Mispereth", it = "Misperet" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:7"]
+importance = "minor"
+sources = ["Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has Mispar in the same place of the list; the verses do not say whether it is the same man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "nehum"
+name = { en = "Nehum", it = "Neum" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:7"]
+importance = "minor"
+sources = ["Neh 7:7"]
+notes = "Named among the leaders who came with Zerubbabel (Neh 7:7). The verses give only the name in a list. Ezra 2:2 has Rehum in the same place of the list; the verses do not say whether it is the same man."
+
+[[people.periods]]
+region = "judah"
+when = "537 BCE"
+role = "travelled"
+label = { en = "Returned from exile with Zerubbabel", it = "Tornato dall'esilio con Zorobabele" }
+confidence = "low"
+sources = ["Neh 7:7"]
+notes = "Window: from event return-from-exile (537 BCE, entry in 03-exile-and-return.toml), because the verse lists him among those who came with Zerubbabel. The text gives no birth or death and no date other than the return."
+
+[[people]]
+id = "kadmiel"
+name = { en = "Kadmiel", it = "Cadmiel" }
+sex = "male"
+region = "judah"
+refs = ["Ezra 2:40", "Ezra 3:9", "Neh 7:43"]
+importance = "minor"
+sources = ["Ezra 2:40", "Ezra 3:9"]
+notes = "A Levite whose name is paired with Jeshua in the house of Hodaviah (Ezra 2:40; Neh 7:43). In Ezra 3:9 he and his sons, with Jeshua and his sons and the sons of Henadad, supervised the work on the house of God. A Kadmiel is also named among the Levites who went up with Zerubbabel in Neh 12:8 (537 BCE), and in Neh 9:4-5 (455 BCE) and as father of Jeshua in Neh 12:24, in Nehemiah's day, about 80 years later; the verses do not say these are one man, so those passages are not used (Neh 12:8 and 9:4-5 are separate entries, see kadmiel-levite-returned-zerubbabel and kadmiel-levite-prayed-fast)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "536 BCE"
+role = "served"
+label = { en = "Levite supervising the work on the temple", it = "Levita che soprintende ai lavori del tempio" }
+confidence = "medium"
+sources = ["Ezra 3:8-9"]
+notes = "Dated from event temple-foundation-laid (536 BCE): Ezra 3:8 puts the start of the work in the second month of the second year after coming to the house of God, and Ezra 3:9 names Kadmiel among the supervisors. Medium because the year is the event's, not stated in the verse."
+
+[[people]]
+id = "hananiah-commander-fortress"
+name = { en = "Hananiah (commander of the Fortress)", it = "Hanania (capo della Fortezza)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 7:2"]
+tags = ["official"]
+importance = "minor"
+sources = ["Neh 7:2"]
+notes = "Nehemiah put him in charge of Jerusalem along with his brother Hanani (hanani-brother-of-nehemiah); the verse calls him the chief of the Fortress and a most trustworthy man who feared God more than many. The verse does not say he was Nehemiah's relative."
+
+[[people.periods]]
+place = "jerusalem"
+when = "after 455 BCE"
+role = "served"
+label = { en = "Chief of the Fortress, put in charge of Jerusalem", it = "Capo della Fortezza, preposto a Gerusalemme" }
+confidence = "low"
+sources = ["Neh 7:1-2", "Neh 6:15"]
+notes = "Window: Neh 7:1-2 follows the finishing of the wall (Neh 6:15), event walls-rebuilt (455 BCE, 20th year of Artaxerxes per that entry); the end is not stated. If the event's alternative 445 BCE is used, the window moves with it."

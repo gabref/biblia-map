@@ -14,6 +14,13 @@ never "fix" data from your own memory, and never overwrite what is already there
 of a session (it is short). This skill is the procedure; that page is the reference. If they
 disagree, the validator and that page win.
 
+Follow the [research rules](../../../docs/timeline/research-rules.md) for evidence, confidence
+and human review. Keep new entries pending. An agent never writes `review = "checked"` or
+signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry checked.
+Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
+the parent prophecy, whose review fields take precedence over the file defaults. If the new
+entry would inherit `checked`, leave it unwritten and report the conflict to the owner.
+
 ## Procedure
 
 1. **Read the notes twice and split them into assertions.** One assertion = one fact with its
@@ -27,9 +34,14 @@ disagree, the validator and that page win.
 4. **Write the TOML**: add targets first (place, group, person, event), links second (periods,
    `refersTo`, `people`, fulfilments). Keep the file's order and style; do not reformat or
    reorder entries you are not changing; keep existing comments.
+   When adding a person, write `sex` when the text shows it and `roles` when a role in the
+   [People vocabulary](../../../docs/timeline/data-model.md#people) applies. Put the main role
+   first. Use only roles from that list.
 5. **Handle conflicts** by the rules below — never by replacing.
-6. **Validate** until clean: `cargo timeline-check --strict` (errors *and* warnings must be zero;
-   CI enforces it).
+6. **Validate and compile.** Run `cargo --offline timeline-check --strict` until errors and warnings
+   are both zero. Run `cargo run -q -p bibliamap-timeline --offline -- compile` and include
+   `frontend/public/generated/timeline/` with the source changes. The owner handles review marks.
+   An agent never runs `mark-checked` and never writes `review = "checked"`.
 7. **Report** in the format at the end. Commit only if the owner asks.
 
 ## Which file
@@ -94,11 +106,14 @@ entry and keep to these rules (the full list is in `data-model.md` §1):
 
 ## Names and labels
 
-Every `name`, `title` and `label` is `{ en = "…", it = "…" }` — NWT spelling in English, TNM
-spelling in Italian (`{ en = "Jehoiakim", it = "Ioiachim" }`). Take the spellings from the notes
+Use `{ en = "…", it = "…" }` for text fields, including `name`, `title`, `label`, `writersLabel`
+and `summary`. Missing or blank English is an error. With English present, missing or blank
+Italian gives a warning. A plain string supplies the English text. Use NWT spelling in English
+and TNM spelling in Italian (`{ en = "Jehoiakim", it = "Ioiachim" }`). Take the spellings from the notes
 or from entries already in the data; if you have to supply one yourself, do it and list it under
 "to check" in the report. Titles and labels are short facts in your own words ("10th year of
-Zedekiah"), **never sentences copied from a publication**.
+Zedekiah"), **never sentences copied from a publication**. Add optional `pt` when you have
+checked the wording on a Portuguese page.
 
 ## Dates
 
@@ -201,15 +216,21 @@ Set `color` on a group, region or journey only when the owner names a palette ke
 
 ## Confidence and sources
 
-Normalize citations but keep them recognisable; one string per citation:
+For an online source, open the page and find the fact before citing it. Store the citation
+and the address you opened together in `sources = { cite = "it-1 p. 460", url = "https://…" }`.
+In the examples, `https://…` stands for the actual address to paste. Never guess a link.
+A verse read on disk can use a citation string. Mix strings and tables in a list for several
+sources. If you cannot verify a citation, follow the research rules and report the gap.
 
-| In the notes | Write in `sources` |
+Normalize the citation text as follows.
+
+| In the notes | Citation text (`cite` for a linked source) |
 | --- | --- |
 | `it-1 p. 460`, `Perspicacia vol. 1 p. 460`, `Insight 1:460` | `"it-1 p. 460"` |
 | `w15 1/1 12`, `Torre di Guardia 1/1/2015 p. 12` | `"w15 1/1 p. 12"` |
 | `si p. 124 §3`, `nwtsty app. A7`, `jv 60` | `"si p. 124 par. 3"`, `"nwtsty App. A7"`, `"jv p. 60"` |
 | `Ger 25:1`, `Ger. 25:1`, `2 Re 25:8`, `Atti 2` | `"Jer 25:1"`, `"2 Ki 25:8"`, `"Acts 2"` — English abbreviations, also in `refs` (Italian abbreviations happen to parse there, full Italian book names do not) |
-| a URL, a book, "mio calcolo" | the URL or title as given; a calculation goes in `notes`, not in `sources` |
+| a URL, a book, "mio calcolo" | Work or page title and locator for a source. Put the opened URL in `url` and your own calculation in `notes`. |
 
 Page numbers differ between language editions. If the notes are in Italian, or say the page is
 from the Italian edition, append ` (it)`: `"it-1 p. 460 (it)"`.
@@ -218,14 +239,14 @@ Choose `confidence` from what the notes show, not from how sure the statement so
 
 | Level | When |
 | --- | --- |
-| `high` | The notes cite a verse or publication **with a locator** that states this very fact. Requires `sources` (the validator insists). |
+| `high` | You opened a permitted source this session and saw it state the fact directly at the cited locator. This includes historical sources such as gazetteer records. Requires `sources`. |
 | `medium` | Derived from cited data by counting (regnal years, ages), or the notes call it the usual understanding. |
 | `low` | The notes hedge ("forse", "probabilmente", "secondo alcuni", "?"), give an estimate, or one view among several. |
 | `unverified` | No citation at all, or the owner says it is from memory. |
 
 Put `confidence`/`sources` on the smallest thing they apply to. If the citation supports only the
 date, use the date's table form
-(`{ year = "659 BCE", confidence = "high", sources = ["it-2 p. 118"] }`) and leave the entry's own
+(`{ year = "659 BCE", confidence = "high", sources = { cite = "it-2 p. 118", url = "https://…" } }`) and leave the entry's own
 level alone. Do not raise the confidence of facts the notes do not mention. When notes confirm
 something already stored, add the citation and raise the level according to the table — that is a
 change to report.
@@ -341,6 +362,8 @@ suffix. Add to `data/timeline/people/04-divided-kingdom.toml`, after Hezekiah's 
 [[people]]
 id = "manasseh-king-of-judah"
 name = { en = "Manasseh", it = "Manasse" }
+sex = "male"
+roles = ["king"]
 parents = ["hezekiah"]
 region = "judah"
 refs = ["2 Ki 21:1-18", "2 Chr 33:1-20"]
@@ -353,7 +376,7 @@ role = "reigned"
 of = "kingdom-of-judah"
 label = { en = "King of Judah for 55 years", it = "Re di Giuda per 55 anni" }
 confidence = "high"
-sources = ["2 Ki 21:1", "it-2 p. 199 (it)"]
+sources = ["2 Ki 21:1", { cite = "it-2 p. 199 (it)", url = "https://…" }]
 
 [[people.periods]]
 place = "babylon"
@@ -440,7 +463,7 @@ when = "323 BCE"
 place = "babylon"
 refs = ["Dan 8:8", "Dan 8:21-22"]
 confidence = "high"
-sources = ["it-1 pp. 70-71 (it)"]
+sources = { cite = "it-1 pp. 70-71 (it)", url = "https://…" }
 ```
 
 No `scope` line (it comes from the file's defaults). Alexander himself is not in `people/`: do
@@ -466,7 +489,7 @@ refs = ["Dan 9:24-27"]
 spoken = { between = ["539 BCE", "538 BCE"], label = { en = "1st year of Darius", it = "1° anno di Dario" }, sources = ["Dan 9:1"] }
 by = ["daniel"]
 confidence = "high"
-sources = ["it-2 pp. 899-901 (it)"]
+sources = { cite = "it-2 pp. 899-901 (it)", url = "https://…" }
 
 [[prophecies.fulfilments]]
 id = "seventy-weeks-messiah-appears"
@@ -524,8 +547,9 @@ on that stretch. Without a stated duration or a proposed route, leave `days` and
 ## Validate
 
 ```sh
-cargo timeline-check --strict        # must end with "0 errors, 0 warnings"
-cargo test -p bibliamap-timeline     # the same check as CI
+cargo --offline timeline-check --strict    # must end with "0 errors, 0 warnings"
+cargo run -q -p bibliamap-timeline --offline -- compile
+cargo test -p bibliamap-timeline --offline # includes the generated-file freshness check
 ```
 
 Messages show `file:line` when a line is available, otherwise just the path. For an entry
@@ -544,6 +568,7 @@ comes from the parser.
 | `… has no era` | Add `BCE`/`CE`. |
 | `… is confidence = "high" but cites no source` | Add `sources`, or lower to `medium`. |
 | `… has no Italian text` | Give `{ en = "…", it = "…" }`. |
+| `… has no English text` | Supply the English base text in `en`. |
 | `` `x` died in …, before this was written `` | Writer or date is wrong for that chapter; re-read the notes, do not just silence it. |
 | `place … is in …, not in …` | Drop the `region` next to `place`, or pick the right place. |
 | `fulfilment … needs exactly one of event, when or future = true` | Keep one. With an `event`, the date comes from the event. |
@@ -572,7 +597,8 @@ Not filed (2)
 - "la profezia riguarda il 1914": which prophecy, and is it a major fulfilment or an antitype?
 To check
 - Italian spelling "Manasse"; refs chosen by me for manasseh-king-of-judah; no coordinates for place X
-Validator: cargo timeline-check --strict → 0 errors, 0 warnings
+Validator: cargo --offline timeline-check --strict → 0 errors, 0 warnings
+Compile: done
 ```
 
 Every assertion from the notes appears in exactly one of these lists.

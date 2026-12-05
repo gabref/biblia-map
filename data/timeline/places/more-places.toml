@@ -1,0 +1,161 @@
+# Well-known places that no other places file had, added by research batch positions-01.
+# Identification: the Insight article of each place (opened, link in each entry) and the verse.
+# Coordinates: Wikipedia (MediaWiki API, opened) or Wikidata (Forum Appii), coordinates only and
+# provisional. Where a site is debated, the entry is low and the note says what the article
+# prefers and what else it names; where no site is known the position is approximate
+# (research-rules.md §6). Everything is review = pending.
+# Schema: docs/timeline/data-model.md#places
+
+[defaults]
+confidence = "medium"
+
+[[places]]
+id = "sodom"
+name = { en = "Sodom", it = "Sodoma" }
+region = "canaan"
+lat = 31.25
+lon = 35.53
+refs = ["Gen 10:19", "Gen 13:12", "Gen 19:1", "Gen 19:24"]
+confidence = "low"
+sources = ["Gen 10:19", "Gen 19:24", { cite = "it-2 “Sodom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004176" }, { cite = "Wikipedia, coordinates of “Bab edh-Dhra”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Bab_edh-Dhra" }]
+notes = "Approximate position: Gen 10:19 puts the Canaanite boundary at Sodom, Gomorrah, Admah and Zeboiim; it-2 “Sodom” says Sodom lay on the SE boundary of Canaan, in the Low Plain of Siddim, and that many scholars think the cities now lie under the Dead Sea; some claims look to sites along the wadis east and south-east of the Dead Sea. The article names no site. The point is Wikipedia’s for Bab edh-Dhra, on the east shore in the southern half of the Dead Sea: it only marks that general area and is not an identification (the article does not mention Bab edh-Dhra). Region canaan: the border of the land."
+
+[[places]]
+id = "gerar"
+name = { en = "Gerar", it = "Gherar" }
+region = "philistia"
+lat = 31.3821
+lon = 34.6065
+refs = ["Gen 10:19", "Gen 20:1", "Gen 26:1"]
+confidence = "low"
+sources = ["Gen 20:1", "Gen 26:1", { cite = "it-1 “Gerar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001658" }, { cite = "Wikipedia, coordinates of “Tel Haror”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Haror|Tell_Jemmeh" }]
+notes = "Gen 10:19: Gerar is near Gaza; Gen 26:1 has Abimelech king of the Philistines at Gerar. it-1 “Gerar” says Tell Abu Hureirah (Tel Haror), about 19 km SE of Gaza, is now identified with it by numerous geographers (pottery thought to be of the patriarchal period was found); the older identification was Tell Jemmeh, about 12 km S of Gaza (Wikipedia 31.3875, 34.4447). Coordinates are Wikipedia’s for Tel Haror. Region philistia, as Gen 26:1 names the Philistines there."
+
+[[places]]
+id = "goshen"
+name = { en = "Goshen", it = "Gosen" }
+kind = "area"
+region = "egypt"
+lat = 30.87
+lon = 31.48
+refs = ["Gen 47:6"]
+confidence = "low"
+sources = ["Gen 47:6", { cite = "it-1 “Goshen”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001745" }, { cite = "Wikipedia, coordinates of “Land of Goshen”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Goshen_(Bible)|Wadi_Tumilat" }]
+notes = "Approximate position: Gen 47:6: Joseph settled his father and brothers in the land of Goshen, the best of Egypt. it-1 “Goshen” puts it in the eastern part of the Nile Delta, at the entrance to Egypt, says the exact location is uncertain, mentions the Septuagint’s link with the Wadi Tumilat, and says it may have been the land of Rameses. The point is Wikipedia’s for the Land of Goshen (30.872, 31.478); the Wadi Tumilat is at about 30.55, 31.96 (Wikipedia). The Goshen of Judah (Josh 15:51) is another place."
+
+[[places]]
+id = "cave-of-machpelah"
+name = { en = "Cave of Machpelah", it = "Caverna di Macpela" }
+kind = "site"
+region = "judah"
+lat = 31.5247
+lon = 35.1107
+today = { name = { en = "Haram el-Khalil (Ibrahimi Mosque), Hebron", it = "Haram el-Khalil (moschea di Abramo), Ebron" } }
+refs = ["Gen 23:19"]
+confidence = "medium"
+sources = ["Gen 23:19", { cite = "it-2 “Machpelah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002822" }, { cite = "Wikipedia, coordinates of “Cave of the Patriarchs”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Cave_of_the_Patriarchs" }]
+notes = "Gen 23:19: Abraham buried Sarah in the cave of the field of Machpelah, in front of Mamre, that is Hebron. it-2 “Machpelah” says the cave is generally identified with Meara HaMakhpela under the mosque of the Haram el-Khalil enclosure in Hebron; the text calls it general, not certain, and says the place of Mamre is uncertain. Coordinates are Wikipedia’s for the Cave of the Patriarchs. Same town as hebron (places.toml), a point about 1.5 km from it."
+
+[[places]]
+id = "tirzah"
+name = { en = "Tirzah", it = "Tirza" }
+region = "samaria"
+lat = 32.2874
+lon = 35.3378
+refs = ["1 Ki 16:23"]
+confidence = "low"
+sources = ["1 Ki 16:23", { cite = "it-2 “Tirzah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004426" }, { cite = "Wikipedia, coordinates of “Tirzah (Tell el-Farah North)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tirzah_(ancient_city)" }]
+notes = "1 Ki 16:23: Omri reigned six years at Tirzah, then moved to Samaria. it-2 “Tirzah” says the archaeological evidence seems to favour Tell el-Farah, about 10 km NNE of Shechem; the article names no other candidate and does not say north. Coordinates are Wikipedia’s for Tirzah (Tell el-Farah North)."
+
+[[places]]
+id = "gihon"
+name = { en = "Gihon (spring)", it = "Ghihon" }
+kind = "water"
+region = "judah"
+lat = 31.7731
+lon = 35.2364
+refs = ["1 Ki 1:33"]
+confidence = "medium"
+sources = ["1 Ki 1:33", { cite = "it-1 “Gihon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001691" }, { cite = "Wikipedia, coordinates of “Gihon Spring”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Gihon_Spring" }]
+notes = "1 Ki 1:33: David had Solomon taken down to Gihon to be anointed. it-1 “Gihon” has the spring in the Kidron Valley, just east of the upper City of David, rising in a natural cave. Coordinates are Wikipedia’s for the Gihon Spring. Distinct from the river Gihon of Eden (Gen 2:13), which the same article also covers."
+
+[[places]]
+id = "ramoth-gilead"
+name = { en = "Ramoth-gilead", it = "Ramot-Galaad" }
+region = "transjordan"
+lat = 32.42
+lon = 35.92
+refs = ["1 Ki 22:3"]
+confidence = "low"
+sources = ["1 Ki 22:3", { cite = "it-2 “Ramoth-gilead”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003638" }, { cite = "Wikipedia, coordinates of “Ramoth-Gilead”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Ramoth-gilead" }, { cite = "Wikipedia, coordinates of “Degania Alef”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Degania_Alef" }]
+notes = "Approximate position: 1 Ki 22:3: Ramoth-gilead belonged to Israel but was held by Syria. it-2 “Ramoth-gilead” (opened) puts it in the land of Gad east of the Jordan, calls the exact site uncertain among many suggestions, and names Tell Ramith, about 45 km SE of the south end of the Sea of Galilee. No coordinates for Tell Ramith were found, so the point is worked out: the south end of the sea taken as Degania Alef (Wikipedia 32.708, 35.575), then 45 km at SE (45 degrees): about 0.29 degrees south and 0.34 east, giving about 32.42, 35.92. The direction is read as exactly south-east, my own simplification. The generic Wikipedia point for Ramoth-Gilead (32.5, 36.0167), which does not say which site it stands for, is kept as a cross-check: it lies about 13 km away."
+
+[[places]]
+id = "mount-moriah"
+name = { en = "Mount Moriah", it = "Monte Moria" }
+kind = "mountain"
+region = "judah"
+lat = 31.7781
+lon = 35.2358
+today = { name = { en = "Temple Mount (Dome of the Rock)", it = "Monte del Tempio (Cupola della Roccia)" } }
+refs = ["2 Chron 3:1"]
+confidence = "medium"
+sources = ["2 Chron 3:1", { cite = "it-2 “Moriah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003114" }, { cite = "Wikipedia, coordinates of “Temple Mount”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Temple_Mount" }]
+notes = "2 Chron 3:1: Solomon began to build the house of Jehovah in Jerusalem on Mount Moriah, on David’s threshing floor. it-2 “Moriah” puts it on the Temple Mount. That the “land of Moriah” of Gen 22:2 is the same region is argued there from tradition and called a reasonable identification, not proved; this entry stands for the temple mountain. Coordinates are Wikipedia’s for the Temple Mount."
+
+[[places]]
+id = "gibeon"
+name = { en = "Gibeon", it = "Gabaon" }
+region = "judah"
+lat = 31.8514
+lon = 35.1844
+refs = ["Josh 9:3"]
+confidence = "medium"
+sources = ["Josh 9:3", { cite = "it-1 “Gibeon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001682" }, { cite = "Wikipedia, coordinates of “Al Jib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Al-Jib" }]
+notes = "Josh 9:3: the people of Gibeon heard what Joshua had done at Jericho and Ai. it-1 “Gibeon” says it is today linked with el-Jib, about 9.5 km NNW of the Temple Mount, with jar handles bearing the name Gibeon found there. Coordinates are Wikipedia’s for Al Jib. Whether the pool found there is the pool of Gibeon is uncertain, per the article."
+
+[[places]]
+id = "ziklag"
+name = { en = "Ziklag", it = "Ziclag" }
+region = "judah"
+lat = 31.38
+lon = 34.68
+refs = ["1 Sam 27:6"]
+confidence = "low"
+sources = ["1 Sam 27:6", { cite = "it-2 “Ziklag”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004731" }, { cite = "Wikipedia, coordinates of “Tel Haror”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Haror" }]
+notes = "Approximate position: 1 Sam 27:6: Achish gave Ziklag to David, and it belongs to the kings of Judah. it-2 “Ziklag” says various sites have been suggested; it names Tell esh-Shariah (Tel Sera), favoured by Aharoni and others, and says Ziklag lay about 7 km east of Gerar and about 22 km NW of Beer-sheba. No coordinates for Tel Sera were found, so the point is worked out from the first distance: 7 km due east of Tel Haror (Gerar, 31.382, 34.607) gives about 31.38, 34.68. Check with the second distance: 22 km NW of Beer-sheba (31.24, 34.84 in places.toml) is about 15.6 km north and 15.6 km west, i.e. 0.14 degrees north and 0.16 west, giving about 31.38, 34.68, the same point."
+
+[[places]]
+id = "carchemish"
+name = { en = "Carchemish", it = "Carchemis" }
+region = "aram"
+lat = 36.8294
+lon = 38.0164
+refs = ["Jer 46:2"]
+confidence = "medium"
+sources = ["Jer 46:2", { cite = "it-1 “Carchemish”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000889" }, { cite = "Wikipedia, coordinates of “Carchemish”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Carchemish" }]
+notes = "Jer 46:2: Pharaoh Necho’s army, by the Euphrates, was defeated at Carchemish by Nebuchadnezzar in Jehoiakim’s fourth year. it-1 “Carchemish” puts it on the west bank of the upper Euphrates at a main ford; the mound lies SE of Karkamis (Turkey), beside Jerablus (Syria), and dates the battle 625 BCE. Coordinates are Wikipedia’s for Carchemish. Dates of the battle belong to events, not to this entry."
+
+[[places]]
+id = "appii-forum"
+name = { en = "Marketplace of Appius", it = "Foro Appio" }
+aliases = ["Appii Forum", "Appian Forum"]
+region = "italy"
+lat = 41.4664
+lon = 12.9975
+today = { name = { en = "Foro Appio, on the Appian Way", it = "Foro Appio, sulla via Appia" } }
+refs = ["Acts 28:15"]
+confidence = "medium"
+sources = ["Acts 28:15", { cite = "it-1 “Appius, Marketplace of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000314" }, { cite = "Wikidata, coordinates of “Forum Appii” (Q3748871)", url = "https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=Q3748871&property=P625&format=json" }]
+notes = "Acts 28:15: brothers from Rome came as far as the Marketplace of Appius and Three Taverns to meet Paul. it-1 “Appius, Marketplace of” puts it on the Appian Way about 64 km SE of Rome, at the north end of a canal over the Pontine Marshes, at the modern Foro Appio; its only stated basis is a signpost. Coordinates are Wikidata’s for the Forum Appii archaeological site (41.4664, 12.9975), which fits that distance."
+
+[[places]]
+id = "three-taverns"
+name = { en = "Three Taverns", it = "Tre Taverne" }
+region = "italy"
+lat = 41.5619
+lon = 12.8739
+refs = ["Acts 28:15"]
+confidence = "low"
+sources = ["Acts 28:15", { cite = "it-2 “Three Taverns”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004388" }, { cite = "Wikipedia, coordinates of “Tre Taverne”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tres_Tabernae" }]
+notes = "Acts 28:15: see appii-forum. it-2 “Three Taverns” puts it on the Appian Way about 49 km SE of Rome and about 15 km before the Marketplace of Appius; only a few Roman ruins remain. Coordinates are Wikipedia’s for Tres Tabernae (Tre Taverne); the article names no modern town, so the match rests on the distance."

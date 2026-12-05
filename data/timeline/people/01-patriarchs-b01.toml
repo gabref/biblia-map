@@ -1,0 +1,417 @@
+# Batch 01: people of Genesis 9-50 who are named in the text but had no entry yet.
+# Periods are windows taken from entries already in 01-patriarchs.toml; no year here is stated by a source.
+# Anchors: Abraham left Haran in 1943 BCE (Gen 12:4) and Hagar was given after ten years in Canaan (Gen 16:3); Isaac 1918-1738; Jacob; Joseph died 1657.
+# Opened: Insight "Abraham" (it-1), which gives no date for the war of Genesis 14. Everything is review = pending.
+
+
+
+
+[[people]]
+id = "amraphel"
+name = { en = "Amraphel", it = "Amrafel" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:1"]
+importance = "minor"
+notes = "One of the four kings who fought the five in Gen 14:1, 9. No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Shinar, in the war of Gen 14", it = "Re di Sinar, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:1", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "arioch-king-of-ellasar"
+name = { en = "Arioch", it = "Arioc" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:1"]
+importance = "minor"
+notes = "One of the four kings of Gen 14:1, 9. No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Ellasar, in the war of Gen 14", it = "Re di Ellasar, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:1", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "chedorlaomer"
+name = { en = "Chedorlaomer", it = "Chedorlaomer" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:1"]
+importance = "minor"
+notes = "King of Elam and leader of the four kings. The five kings served him 12 years and rebelled in the 13th; he came in the 14th (Gen 14:4-5). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Elam, led the four kings", it = "Re di Elam, a capo dei quattro re" }
+confidence = "low"
+sources = ["Gen 14:1", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "tidal"
+name = { en = "Tidal", it = "Tidal" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:1"]
+importance = "minor"
+notes = "One of the four kings of Gen 14:1, 9. No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Goiim, in the war of Gen 14", it = "Re di Goim, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:1", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "shemeber"
+name = { en = "Shemeber", it = "Semeber" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Zeboiim, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Zeboiim, in the war of Gen 14", it = "Re di Zeboim, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "shinab"
+name = { en = "Shinab", it = "Sinab" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Admah, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Admah, in the war of Gen 14", it = "Re di Adma, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "bera"
+name = { en = "Bera", it = "Bera" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Sodom, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Sodom, in the war of Gen 14", it = "Re di Sodoma, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "birsha"
+name = { en = "Birsha", it = "Birsa" }
+sex = "male"
+roles = ["ruler"]
+refs = ["Gen 14:2"]
+importance = "minor"
+notes = "King of Gomorrah, one of the five (Gen 14:2). No other mention; no date is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "King of Gomorrah, in the war of Gen 14", it = "Re di Gomorra, nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:2", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "aner"
+name = { en = "Aner", it = "Aner" }
+sex = "male"
+relations = [{ person = "mamre", kind = "sibling" }]
+refs = ["Gen 14:13", "Gen 14:24"]
+importance = "minor"
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "Ally of Abram in the war of Gen 14", it = "Alleato di Abramo nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:13", "Gen 14:24", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "eshcol"
+name = { en = "Eshcol", it = "Escol" }
+sex = "male"
+relations = [{ person = "mamre", kind = "sibling" }]
+refs = ["Gen 14:13", "Gen 14:24"]
+importance = "minor"
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "Ally of Abram in the war of Gen 14", it = "Alleato di Abramo nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:13", "Gen 14:24", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "mamre"
+name = { en = "Mamre", it = "Mamre" }
+sex = "male"
+relations = [{ person = "eshcol", kind = "sibling" }, { person = "aner", kind = "sibling" }]
+refs = ["Gen 14:13", "Gen 14:24"]
+importance = "minor"
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "lived"
+label = { en = "Ally of Abram in the war of Gen 14", it = "Alleato di Abramo nella guerra di Gen 14" }
+confidence = "low"
+sources = ["Gen 14:13", "Gen 14:24", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 14 follows Abram’s arrival in Canaan (Gen 12:4: he was 75 on leaving Haran, 1943 BCE, entry abraham) and comes before Hagar was given to him after ten years in Canaan (Gen 16:3; 1943 − 10 = 1933 BCE). it-1 “Abraham” gives no date for the war."
+
+
+[[people]]
+id = "eliezer-of-damascus"
+name = { en = "Eliezer", it = "Eliezer" }
+sex = "male"
+relations = [{ person = "abraham", kind = "servant", label = { en = "household member and presumed heir", it = "membro della casa e presunto erede" } }]
+refs = ["Gen 15:2-3"]
+importance = "minor"
+notes = "A man of Damascus in Abram’s household, whom Abram named as his heir while childless (Gen 15:2-3). it-1 “Abraham” calls him a house steward and says the oldest servant sent to find a wife for Isaac was likely Eliezer (about 1878 BCE); the verses do not name that servant, so only Gen 15 is used here."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1943 BCE", "1933 BCE"] }
+role = "served"
+label = { en = "Abram’s household heir presumptive", it = "Erede presunto nella casa di Abramo" }
+confidence = "low"
+sources = ["Gen 15:2-3", { cite = "it-1 “Abraham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000060" }]
+notes = "Window: Gen 15:2-3 comes before Hagar was given to Abram after ten years in Canaan (Gen 16:3), and after he arrived in 1943 BCE (Gen 12:4)."
+
+
+[[people]]
+id = "phicol"
+name = { en = "Phicol", it = "Ficol" }
+sex = "male"
+refs = ["Gen 21:22", "Gen 21:32", "Gen 26:26"]
+importance = "minor"
+notes = "Chief of the army of the Philistine king Abimelech (Gen 21:22, 32); a Phicol with the same title comes to Isaac at Gerar (Gen 26:26). The text does not say whether it is the same man or the same Abimelech, so two separate windows are given."
+
+[[people.periods]]
+place = "gerar"
+when = { between = ["1918 BCE", "1881 BCE"] }
+role = "served"
+label = { en = "Army chief at the covenant with Abraham", it = "Capo dell’esercito, patto con Abraamo" }
+confidence = "low"
+sources = ["Gen 21:22-32"]
+notes = "Window: the covenant at Beer-sheba comes after Isaac’s birth (Gen 21:5: Abraham 100; 1918 BCE, entry isaac) and before Sarah’s death in 1881 BCE (Gen 23, entry ephron), by the order of the text."
+
+[[people.periods]]
+place = "gerar"
+when = { between = ["1843 BCE", "1738 BCE"] }
+role = "served"
+label = { en = "Army chief visiting Isaac", it = "Capo dell’esercito, da Isacco" }
+confidence = "low"
+sources = ["Gen 26:26"]
+notes = "Window: Gen 26:18 speaks of Abraham’s death (1843 BCE) as past, and Isaac died in 1738 BCE (Gen 35:28-29). The text order puts it before Esau at 40 (Gen 26:34, 1818 BCE), not relied on here."
+
+
+[[people]]
+id = "ahuzzath"
+name = { en = "Ahuzzath", it = "Auzat" }
+sex = "male"
+refs = ["Gen 26:26"]
+importance = "minor"
+notes = "Personal adviser of Abimelech of Gerar, who came with Phicol to make a covenant with Isaac (Gen 26:26-31)."
+
+[[people.periods]]
+place = "gerar"
+when = { between = ["1843 BCE", "1738 BCE"] }
+role = "served"
+label = { en = "Adviser of Abimelech, covenant with Isaac", it = "Consigliere di Abimelec, patto con Isacco" }
+confidence = "low"
+sources = ["Gen 26:26-31"]
+notes = "Window: Gen 26:18 speaks of Abraham’s death (1843 BCE) as past, and Isaac died in 1738 BCE (Gen 35:28-29)."
+
+
+[[people]]
+id = "deborah-nurse-of-rebekah"
+name = { en = "Deborah", it = "Debora" }
+sex = "female"
+died = { between = ["1761 BCE", "1738 BCE"], confidence = "low", sources = "Gen 35:8" }
+relations = [{ person = "rebekah", kind = "servant", label = { en = "nurse", it = "balia" } }]
+refs = ["Gen 35:8"]
+importance = "minor"
+notes = "Rebekah’s nurse; she died and was buried below Bethel under an oak (Gen 35:8). Different from the judge Deborah (entry deborah). Gen 35:8 comes after Jacob’s return to Canaan and before Isaac’s death (Gen 35:28-29)."
+
+[[people.periods]]
+place = "bethel"
+when = { between = ["1761 BCE", "1738 BCE"] }
+role = "served"
+label = { en = "Rebekah’s nurse, dies at Bethel", it = "Balia di Rebecca, muore a Betel" }
+confidence = "low"
+sources = ["Gen 35:8"]
+notes = "Window: Jacob’s return to Canaan in 1761 BCE (entry jacob, it-1 “Jacob”) to Isaac’s death in 1738 BCE (Gen 35:28-29). Her death is the only event dated."
+
+
+[[people]]
+id = "hirah"
+name = { en = "Hirah", it = "Hira" }
+sex = "male"
+relations = [{ person = "judah-son-of-jacob", kind = "companion", label = { en = "friend", it = "amico" } }]
+refs = ["Gen 38:1", "Gen 38:12", "Gen 38:20"]
+importance = "minor"
+notes = "Adullamite, Judah’s companion and friend; Judah stayed near him and later sent him with the kid to find Tamar (Gen 38:1, 12, 20)."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1750 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Judah’s Adullamite friend", it = "Amico adullamita di Giuda" }
+confidence = "low"
+sources = ["Gen 38:1", "Gen 38:12", "Gen 38:20"]
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
+
+
+[[people]]
+id = "er-son-of-judah"
+name = { en = "Er", it = "Er" }
+sex = "male"
+parents = ["judah-son-of-jacob"]
+spouses = ["tamar-wife-of-er"]
+died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
+refs = ["Gen 38:3", "Gen 46:12"]
+importance = "minor"
+notes = "Judah’s firstborn; his wife was Tamar; Jehovah put him to death for being bad (Gen 38:3, 6-7). He died in Canaan (Gen 46:12). No year is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1750 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Son of Judah", it = "Figlio di Giuda" }
+confidence = "low"
+sources = ["Gen 38:3", "Gen 46:12"]
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
+
+
+[[people]]
+id = "onan"
+name = { en = "Onan", it = "Onan" }
+sex = "male"
+parents = ["judah-son-of-jacob"]
+died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
+refs = ["Gen 38:4", "Gen 46:12"]
+importance = "minor"
+notes = "Judah’s second son; refused to raise offspring for his brother Er and was put to death by Jehovah (Gen 38:8-10). He died in Canaan (Gen 46:12). No year is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1750 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Son of Judah", it = "Figlio di Giuda" }
+confidence = "low"
+sources = ["Gen 38:4", "Gen 46:12"]
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
+
+
+[[people]]
+id = "shelah-son-of-judah"
+name = { en = "Shelah", it = "Sela" }
+sex = "male"
+parents = ["judah-son-of-jacob"]
+refs = ["Gen 38:5", "Gen 46:12"]
+importance = "minor"
+notes = "Judah’s third son, born at Achzib; Tamar was not given to him (Gen 38:5, 11, 14). Listed among Judah’s sons in Gen 46:12. No year is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1750 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Son of Judah", it = "Figlio di Giuda" }
+confidence = "low"
+sources = ["Gen 38:5", "Gen 46:12"]
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
+
+
+[[people]]
+id = "zerah-son-of-judah"
+name = { en = "Zerah", it = "Zera" }
+sex = "male"
+parents = ["judah-son-of-jacob", "tamar-wife-of-er"]
+refs = ["Gen 38:30", "Gen 46:12"]
+importance = "minor"
+notes = "Twin of Perez, born to Judah and Tamar, with the scarlet thread on his hand (Gen 38:27-30). Counted among Judah’s sons in Gen 46:12, so born before 1728 BCE. No year is stated."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1750 BCE", "1728 BCE"] }
+role = "lived"
+label = { en = "Son of Judah", it = "Figlio di Giuda" }
+confidence = "low"
+sources = ["Gen 38:30", "Gen 46:12"]
+notes = "Window: Gen 38:1 (“about that time”) follows Joseph’s sale (1750 BCE, entry joseph), by text order, so Judah’s marriage and these births come after 1750 BCE; Gen 46:12 shows his sons’ families in Canaan before the move to Egypt in 1728 BCE. The real time may be narrower. Basis for the start: text order, low."
+
+
+[[people]]
+id = "machir-son-of-manasseh"
+name = { en = "Machir", it = "Machir" }
+sex = "male"
+parents = ["manasseh-son-of-joseph"]
+refs = ["Gen 50:23"]
+importance = "minor"
+notes = "Manasseh’s son; Joseph saw Machir’s sons born on his knees (Gen 50:23). Joseph died in 1657 BCE (Gen 50:26), so Machir’s sons were born by then; Machir was born after Manasseh (born 1737-1730 BCE, entry manasseh-son-of-joseph) and before 1657 BCE."
+
+[[people.periods]]
+region = "egypt"
+when = { to = "1657 BCE" }
+role = "lived"
+label = { en = "Manasseh’s son; his sons born in Joseph’s lifetime", it = "Figlio di Manasse; i suoi figli nascono ai tempi di Giuseppe" }
+confidence = "low"
+sources = ["Gen 50:23", "Gen 50:26"]
+notes = "Window: open start, ending at Joseph’s death in 1657 BCE (Gen 50:26, entry joseph), by which time Machir’s sons were born (Gen 50:23). He was born after Manasseh (1737-1730 BCE, entry manasseh-son-of-joseph) but no source gives the interval, so no start is drawn. Joseph lived in Egypt (entry joseph)."
+

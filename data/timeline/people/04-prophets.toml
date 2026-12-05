@@ -1,0 +1,591 @@
+# Prophets of the kingdom period who are not kings, and the main people of their accounts.
+# The prophets with a book (Isaiah, Jeremiah, Hosea, Amos, Micah, Jonah, Joel, Nahum, Zephaniah,
+# Habakkuk, Obadiah) and the kings are in 04-divided-kingdom.toml; Gad and Nathan are in
+# 03-united-kingdom.toml; Ezekiel, Daniel and the later prophets are in 05-exile-and-return.toml.
+# Dates are the ones of the kings' reigns in 04-divided-kingdom.toml; where a year is derived from
+# a regnal year in the verse, the arithmetic is in the notes. See docs/timeline/research-log/exile-01.md.
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "elijah"
+name = { en = "Elijah", it = "Elia" }
+sex = "male"
+roles = ["prophet"]
+region = "samaria"
+refs = ["1 Ki 17-19", "1 Ki 21", "2 Ki 1", "2 Ki 2:1-12"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["1 Ki 17:1", "2 Ki 2:11", { cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }]
+relations = [{ person = "ahab", kind = "opponent" }]
+notes = "Called the Tishbite, an inhabitant of Gilead (1 Ki 17:1; Insight says Tishbeh may be a village in Gilead, uncertain). Id chosen without the checklist suffix: the checklist row elijah-prophet-be-sent is this man (first ref 1 Ki 17:1)."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 940 BCE - c. 906 BCE"
+role = "prophesied"
+label = { en = "Prophet from Ahab’s reign to Jehoram of Judah’s", it = "Profeta dal regno di Acab a quello di Ioram di Giuda" }
+confidence = "low"
+sources = [{ cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }, "2 Chr 21:12"]
+notes = "Outer window only. Insight: he began in Ahab's reign (Ahab from c. 940 in 04-divided-kingdom.toml) and continued under Ahaziah of Israel (c. 919 to c. 917; 2 Ki 1). 2 Ki 2 follows right after Jehoram of Israel's accession (2 Ki 1:17), but the taking up is not dated. The window runs to c. 906 only because 2 Chr 21:12 attaches a written message from Elijah to Jehoram of Judah (913-906), 'eventually' in that reign; the verses do not say whether it was written before or after the ascension. The article gives no year for the drought, Ahab's death or the ascension."
+
+[[people]]
+id = "elisha"
+name = { en = "Elisha", it = "Eliseo" }
+sex = "male"
+parents = ["shaphat-father-of-elisha"]
+roles = ["prophet"]
+region = "samaria"
+refs = ["1 Ki 19:16-21", "2 Ki 2-9", "2 Ki 13:14-21"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["1 Ki 19:16", "1 Ki 19:19", "2 Ki 3:11", { cite = "it-1 “Elisha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001316" }]
+relations = [{ person = "elijah", kind = "successor" }]
+notes = "Son of Shaphat of Abel-meholah (1 Ki 19:16, 19), found plowing when Elijah threw his garment over him. Shaphat has no entry of his own: no verse or article opened dates him."
+
+[[people.periods]]
+region = "samaria"
+when = "c. 917 BCE - c. 851 BCE"
+role = "prophesied"
+label = { en = "Prophet, successor of Elijah", it = "Profeta, successore di Elia" }
+confidence = "medium"
+sources = [{ cite = "it-1 “Elisha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001316" }]
+notes = "it-1 Elisha (opened): his work as Elijah's successor began about 917 BCE or shortly after; perhaps six years as Elijah's attendant, then about 60 years of ministry after Elijah; he died in the reign of Jehoash of Israel; the article gives no death year and does not say how the 60 was reckoned. Derived end: 917 - 6 = 911 (Elijah's departure), 911 - 60 = c. 851 BCE. That falls inside Jehoash's reign (c. 859 to c. 844 in 04-divided-kingdom.toml), as the article says. The earlier c. 844 was only the close of that reign, an upper bound, and is replaced."
+
+[[people]]
+id = "obadiah-steward-of-ahab"
+name = { en = "Obadiah (Ahab’s steward)", it = "Abdia (responsabile del palazzo di Acab)" }
+sex = "male"
+region = "samaria"
+refs = ["1 Ki 18:3-16"]
+tags = ["servant-of-jehovah"]
+confidence = "high"
+sources = ["1 Ki 18:3"]
+notes = "Over Ahab's household and a man who greatly feared Jehovah (1 Ki 18:3); not the prophet Obadiah."
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 940 BCE - c. 920 BCE"
+role = "served"
+label = { en = "Over Ahab’s household", it = "Responsabile della casa di Acab" }
+confidence = "low"
+sources = ["1 Ki 18:3"]
+notes = "Derived: the verse places him in Ahab's reign, c. 940 to c. 920 in 04-divided-kingdom.toml. The window is the whole reign, hence low."
+
+[[people]]
+id = "ahijah-the-shilonite"
+name = { en = "Ahijah (prophet of Shiloh)", it = "Ahia (profeta di Silo)" }
+sex = "male"
+roles = ["prophet"]
+region = "samaria"
+refs = ["1 Ki 11:29-39", "1 Ki 14:1-18"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["1 Ki 11:29", "1 Ki 14:2", "2 Chr 9:29"]
+notes = "Tore a new garment into twelve pieces to show Jeroboam he would get ten tribes (1 Ki 11:29-31); later, old and blind at Shiloh, foretold the end of Jeroboam's house (1 Ki 14:4-16)."
+
+[[people.periods]]
+region = "judah"
+when = "before 997 BCE"
+role = "prophesied"
+label = { en = "Announces Jeroboam’s kingship", it = "Annuncia il regno di Geroboamo" }
+confidence = "medium"
+sources = ["1 Ki 11:29-31", "1 Ki 11:42-43"]
+notes = "Derived: the message came in Solomon's time, before the kingdom was divided in 997 (event kingdom-divided)."
+
+[[people.periods]]
+place = "shiloh"
+when = "997-976 BCE"
+role = "prophesied"
+label = { en = "Foretells the end of Jeroboam’s house", it = "Predice la fine della casa di Geroboamo" }
+confidence = "low"
+sources = ["1 Ki 14:1-6"]
+notes = "Derived: the visit of Jeroboam's wife is in his reign as king of Israel, 997 to 976 in 04-divided-kingdom.toml; the year is not given. The window is the whole reign, hence low."
+
+[[people]]
+id = "shemaiah-prophet-rehoboams-day"
+name = { en = "Shemaiah (prophet)", it = "Semaia (profeta)" }
+sex = "male"
+roles = ["prophet"]
+region = "judah"
+refs = ["1 Ki 12:22-24", "2 Chr 12:5-8", "2 Chr 12:15"]
+tags = ["prophet", "writer"]
+confidence = "high"
+sources = ["1 Ki 12:22", "2 Chr 12:15"]
+notes = "The man of the true God who told Rehoboam not to fight Israel (1 Ki 12:22-24); 2 Chr 12:15 names a record of Rehoboam's history among the words of Shemaiah the prophet and Iddo the visionary."
+
+[[people.periods]]
+place = "jerusalem"
+when = "997 BCE"
+role = "prophesied"
+label = { en = "Stops Rehoboam from fighting Israel", it = "Impedisce a Roboamo di combattere Israele" }
+confidence = "medium"
+sources = ["1 Ki 12:22-24"]
+notes = "Derived: the word came when the kingdom was divided (997 BCE, event kingdom-divided)."
+
+[[people]]
+id = "iddo-visionary-wrote-about"
+name = { en = "Iddo (visionary)", it = "Iddo (visionario)" }
+sex = "male"
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 9:29", "2 Chr 12:15", "2 Chr 13:22"]
+tags = ["prophet", "writer"]
+confidence = "high"
+sources = ["2 Chr 9:29", "2 Chr 12:15", "2 Chr 13:22"]
+notes = "Wrote of Solomon, Rehoboam and Abijah (2 Chr 9:29; 12:15; 13:22). Not shown to be the Iddo who was the grandfather of Zechariah (Zech 1:1)."
+
+[[people.periods]]
+region = "judah"
+when = "997-978 BCE"
+role = "prophesied"
+confidence = "low"
+sources = ["2 Chr 12:15", "2 Chr 13:22"]
+notes = "Window from the kings whose histories he wrote: Rehoboam (from 997) and Abijah (to 978) in 04-divided-kingdom.toml. The verses do not say when he prophesied."
+
+[[people]]
+id = "azariah-son-of-oded"
+name = { en = "Azariah (son of Oded)", it = "Azaria (figlio di Oded)" }
+sex = "male"
+parents = ["oded-father-prophet-azariah"]
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 15:1-8"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Chr 15:1"]
+notes = "Met King Asa with God's spirit upon him (2 Chr 15:1-2). His father Oded has no entry."
+
+[[people.periods]]
+region = "judah"
+when = "c. 963 BCE"
+role = "prophesied"
+label = { en = "Spurs Asa to reform", it = "Spinge Asa alla riforma" }
+confidence = "medium"
+sources = ["2 Chr 15:10"]
+notes = "Derived: 2 Chr 15:10 puts the gathering that followed in the third month of the 15th year of Asa; Asa began in 977, so 977 - 14 = 963 (Asa 977-937 in 04-divided-kingdom.toml)."
+
+[[people]]
+id = "hanani-father-of-jehu"
+name = { en = "Hanani (seer)", it = "Hanani (veggente)" }
+sex = "male"
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 16:7-10", "1 Ki 16:1"]
+tags = ["prophet"]
+confidence = "medium"
+sources = ["2 Chr 16:7", "2 Chr 19:2", "1 Ki 16:1"]
+notes = "Hanani the seer rebuked Asa and was imprisoned (2 Chr 16:7-10). He is the father of Jehu by the wording 'Jehu the son of Hanani the visionary' (2 Chr 19:2), medium because the verses give the link by name only."
+
+[[people.periods]]
+place = "jerusalem"
+when = "c. 962 BCE"
+role = "prophesied"
+label = { en = "Rebukes Asa for relying on Syria", it = "Rimprovera Asa per aver fatto affidamento sulla Siria" }
+confidence = "low"
+sources = ["2 Chr 16:1", "2 Chr 16:7", { cite = "it-1 “Asa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000397" }]
+notes = "Derived, and uncertain. 2 Chr 16:1 gives the 36th year of Asa as the year Baasha built up Ramah, and 'at that time' Hanani came (16:7). Counted on Asa's own years that is 977 - 35 = 942, which is impossible: Baasha reigned c. 975 to c. 953 in 04-divided-kingdom.toml. it-1 Asa (opened) says the 36th year is hard to reconcile with Baasha's reign (his rule ended about ten years before it) and offers two explanations without choosing: a copyist's slip (16th or 26th year proposed), or a count of the 36 years from the division of the kingdom (997 BCE), which Jewish commentators and Ussher hold. Drawn here on the second reading: 997 - 35 = 962, which is Asa's 16th year (977 - 15 = 962). The year the verse names cannot be placed on Asa's own count."
+
+[[people]]
+id = "jehu-son-of-hanani"
+name = { en = "Jehu (son of Hanani)", it = "Ieu (figlio di Hanani)" }
+sex = "male"
+roles = ["prophet"]
+parents = ["hanani-father-of-jehu"]
+region = "samaria"
+refs = ["1 Ki 16:1-4", "1 Ki 16:7", "2 Chr 19:2-3"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["1 Ki 16:1", "2 Chr 19:2"]
+notes = "Not the king Jehu son of Nimshi (jehu-son-of-nimshi)."
+
+[[people.periods]]
+region = "samaria"
+when = "between 975 and 953 BCE"
+role = "prophesied"
+label = { en = "Message against Baasha", it = "Messaggio contro Baasa" }
+confidence = "low"
+sources = ["1 Ki 16:1-4"]
+notes = "Window = the reign of Baasha, c. 975 to c. 953 in 04-divided-kingdom.toml; the verse does not date the message further. Whole-reign window, hence low."
+
+[[people.periods]]
+place = "jerusalem"
+when = "between 936 and 912 BCE"
+role = "prophesied"
+label = { en = "Rebukes Jehoshaphat", it = "Rimprovera Giosafat" }
+confidence = "low"
+sources = ["2 Chr 19:2"]
+notes = "Window = the whole reign of Jehoshaphat of Judah, 936 to 912 in 04-divided-kingdom.toml; hence low."
+
+[[people]]
+id = "micaiah-son-of-imlah"
+name = { en = "Micaiah (son of Imlah)", it = "Micaia (figlio di Imla)" }
+sex = "male"
+parents = ["imlah"]
+roles = ["prophet"]
+region = "samaria"
+refs = ["1 Ki 22:8-28"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["1 Ki 22:8"]
+relations = [{ person = "ahab", kind = "opponent" }]
+notes = "The prophet Ahab hated because he never foretold good for him (1 Ki 22:8)."
+
+[[people.periods]]
+place = "samaria-city"
+when = "c. 920 BCE"
+role = "prophesied"
+label = { en = "Warns Ahab before Ramoth-gilead", it = "Avverte Acab prima di Ramot-Galaad" }
+confidence = "low"
+sources = ["1 Ki 22:34-37"]
+notes = "Derived: the message came before the battle in which Ahab died (1 Ki 22:35-37); Ahab's end is c. 920 in 04-divided-kingdom.toml, which is an upper bound for the message, not its year, hence low."
+
+[[people]]
+id = "jahaziel-son-of-zechariah"
+name = { en = "Jahaziel (Levite prophet)", it = "Iahaziel (levita)" }
+sex = "male"
+ancestors = [{ person = "asaph", refs = "2 Chr 20:14" }]
+parents = ["zechariah-ancestor-jahaziel-levite"]
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 20:14-17"]
+tags = ["prophet", "levite"]
+confidence = "high"
+sources = ["2 Chr 20:14"]
+notes = "A Levite of the sons of Asaph on whom Jehovah's spirit came before King Jehoshaphat (2 Chr 20:14)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "between 936 and 912 BCE"
+role = "prophesied"
+label = { en = "Promises victory over the invaders", it = "Promette la vittoria sugli invasori" }
+confidence = "low"
+sources = ["2 Chr 20:14-15"]
+notes = "Window = the whole reign of Jehoshaphat, 936 to 912 in 04-divided-kingdom.toml; the year is not given, hence low."
+
+[[people]]
+id = "eliezer-son-of-dodavahu"
+name = { en = "Eliezer (son of Dodavahu)", it = "Eliezer (figlio di Dodavau)" }
+sex = "male"
+parents = ["dodavahu"]
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Chr 20:35-37"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Chr 20:37"]
+notes = "Of Mareshah; foretold the wreck of the ships Jehoshaphat built with Ahaziah of Israel (2 Chr 20:37)."
+
+[[people.periods]]
+region = "judah"
+when = "between 919 and 917 BCE"
+role = "prophesied"
+confidence = "low"
+sources = ["2 Chr 20:35-37"]
+notes = "Derived: the alliance was with Ahaziah of Israel, whose reign is c. 919 to c. 917 in 04-divided-kingdom.toml. The window is the whole of that reign, hence low."
+
+[[people]]
+id = "zechariah-son-of-jehoiada"
+name = { en = "Zechariah (son of Jehoiada)", it = "Zaccaria (figlio di Ieoiada)" }
+sex = "male"
+roles = ["prophet", "priest"]
+region = "judah"
+refs = ["2 Chr 24:20-22"]
+tags = ["prophet", "martyr"]
+confidence = "high"
+sources = ["2 Chr 24:20", "2 Chr 24:21", "2 Chr 24:22", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
+notes = "Son of the priest Jehoiada (2 Chr 24:20 names only the father as priest; the role `priest` rests on it-2 Zechariah, which calls him a prophet-priest, opened); stoned at King Jehoash's order in the courtyard of Jehovah's house (2 Chr 24:20-22). Not the prophet Zechariah of 520 BCE (zechariah). Jehoiada has no entry here."
+
+[[people.periods]]
+place = "jerusalem"
+when = "between 898 and 859 BCE"
+role = "prophesied"
+confidence = "low"
+sources = ["2 Chr 24:20-22"]
+notes = "Window = the reign of Jehoash of Judah, 898 to 859 in 04-divided-kingdom.toml; the verses place the message after Jehoiada's death, which they do not date. Whole-reign window, hence low."
+
+[[people]]
+id = "oded-prophet-jehovah-samaria"
+name = { en = "Oded (prophet in Samaria)", it = "Oded (profeta a Samaria)" }
+sex = "male"
+roles = ["prophet"]
+region = "samaria"
+refs = ["2 Chr 28:9-15"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Chr 28:9"]
+notes = "Met the army returning to Samaria with Judean captives (2 Chr 28:9). Not the Oded who was the father of Azariah (2 Chr 15:1)."
+
+[[people.periods]]
+place = "samaria-city"
+when = "between 761 and 746 BCE"
+role = "prophesied"
+confidence = "low"
+sources = ["2 Chr 28:5-9"]
+notes = "Window = the whole reign of Ahaz of Judah, 761 to 746 in 04-divided-kingdom.toml; the verses give no year."
+
+[[people]]
+id = "urijah-son-of-shemaiah"
+name = { en = "Urijah (son of Shemaiah)", it = "Uria (figlio di Semaia)" }
+sex = "male"
+parents = ["shemaiah-father-prophet-urijah"]
+roles = ["prophet"]
+region = "judah"
+refs = ["Jer 26:20-23"]
+tags = ["prophet", "martyr"]
+confidence = "high"
+sources = ["Jer 26:20", "Jer 26:21", "Jer 26:23"]
+notes = "From Kiriath-jearim; prophesied like Jeremiah, fled to Egypt, was brought back and killed by Jehoiakim (Jer 26:20-23)."
+
+[[people.periods]]
+region = "judah"
+when = "between 628 and 618 BCE"
+role = "prophesied"
+confidence = "low"
+sources = ["Jer 26:20-21"]
+notes = "Window = the reign of Jehoiakim, 628 to 618 in 04-divided-kingdom.toml (Jer 26:21); the whole reign, hence low."
+
+[[people]]
+id = "huldah"
+name = { en = "Huldah", it = "Ulda" }
+sex = "female"
+roles = ["prophet"]
+region = "judah"
+refs = ["2 Ki 22:14-20", "2 Chr 34:22-28"]
+tags = ["prophet"]
+confidence = "high"
+sources = ["2 Ki 22:14", { cite = "it-1 “Huldah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002101" }]
+notes = "Prophetess, wife of Shallum son of Tikvah son of Harhas, caretaker of the wardrobe; she lived in the Second Quarter of Jerusalem (2 Ki 22:14). Shallum has no entry."
+
+[[people.periods]]
+place = "jerusalem"
+when = "642 BCE"
+role = "prophesied"
+label = { en = "Consulted about the book of the Law", it = "Consultata riguardo al libro della Legge" }
+confidence = "medium"
+sources = ["2 Ki 22:3", "2 Ki 22:14"]
+notes = "Derived: the book was found in the 18th year of Josiah (2 Ki 22:3), 642 in the event josiah-finds-the-law-book; Insight dates Josiah's death before 607 but gives no year for her message."
+
+[[people]]
+id = "hilkiah-high-priest"
+name = { en = "Hilkiah (high priest)", it = "Ilchia (sommo sacerdote)" }
+sex = "male"
+parents = ["shallum-son-of-zadok"]
+roles = ["priest"]
+region = "judah"
+refs = ["2 Ki 22:4-14"]
+tags = ["priest", "high-priest"]
+confidence = "high"
+sources = ["2 Ki 22:4"]
+notes = "The high priest in Josiah's 18th year; he was among those sent to Huldah (2 Ki 22:12-14). Not Jeremiah's father (Jer 1:1) unless a source says so."
+
+[[people.periods]]
+place = "jerusalem"
+when = "642 BCE"
+role = "served"
+label = { en = "High priest; the book of the Law found", it = "Sommo sacerdote; trovato il libro della Legge" }
+confidence = "medium"
+sources = ["2 Ki 22:3-4"]
+notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law-book)."
+
+[[people]]
+id = "shaphan"
+name = { en = "Shaphan", it = "Safan" }
+sex = "male"
+parents = ["azaliah"]
+region = "judah"
+refs = ["2 Ki 22:3-14"]
+tags = ["scribe"]
+confidence = "high"
+sources = ["2 Ki 22:3", "2 Ki 22:12"]
+notes = "Secretary of King Josiah, son of Azaliah son of Meshullam (2 Ki 22:3); father of Ahikam (2 Ki 22:12) and grandfather of Gedaliah (Jer 40:5)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "642 BCE"
+role = "served"
+label = { en = "Secretary of Josiah", it = "Segretario di Giosia" }
+confidence = "medium"
+sources = ["2 Ki 22:3"]
+notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law-book)."
+
+[[people]]
+id = "ahikam"
+name = { en = "Ahikam", it = "Aicam" }
+sex = "male"
+parents = ["shaphan"]
+region = "judah"
+refs = ["2 Ki 22:12-14", "Jer 26:24"]
+tags = ["official"]
+confidence = "high"
+sources = ["2 Ki 22:12", "Jer 40:5"]
+notes = "Son of Shaphan, sent with Hilkiah to inquire of Jehovah (2 Ki 22:12-14); father of Gedaliah (Jer 40:5)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "642 BCE"
+role = "served"
+label = { en = "Sent to inquire at Huldah’s", it = "Mandato a consultare Ulda" }
+confidence = "medium"
+sources = ["2 Ki 22:3", "2 Ki 22:12-14"]
+notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law-book)."
+
+[[people]]
+id = "baruch-son-of-neriah"
+name = { en = "Baruch", it = "Baruc" }
+sex = "male"
+parents = ["neriah"]
+region = "judah"
+refs = ["Jer 36", "Jer 32:12-16", "Jer 43:1-7"]
+tags = ["scribe", "writer"]
+confidence = "high"
+sources = ["Jer 36:4", "Jer 32:12", "Jer 43:3", "Jer 43:6", { cite = "it-1 “Baruch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000571" }]
+relations = [{ person = "jeremiah", kind = "servant", label = { en = "Scribe and secretary", it = "Scriba e segretario" } }]
+notes = "Son of Neriah son of Mahseiah (Jer 32:12); wrote down Jeremiah's words on the scroll (Jer 36:4) and kept the deed of purchase (Jer 32:12). Brother of Seraiah (Insight), see seraiah-son-of-neriah."
+
+[[people.periods]]
+place = "jerusalem"
+when = "625 BCE"
+role = "served"
+label = { en = "Writes Jeremiah’s words in a scroll", it = "Scrive le parole di Geremia in un rotolo" }
+confidence = "high"
+sources = ["Jer 36:1-4", { cite = "it-1 “Baruch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000571" }]
+notes = "Insight dates the writing to the 4th year of Jehoiakim, 625 BCE, and the public reading to 624 (Jer 36:9-10, the fifth year)."
+
+[[people.periods]]
+place = "tahpanhes"
+when = { from = "607 BCE" }
+role = "lived"
+label = { en = "Taken to Egypt with Jeremiah", it = "Portato in Egitto con Geremia" }
+confidence = "medium"
+sources = ["Jer 43:5-7"]
+notes = "Derived: Johanan took Baruch and Jeremiah to Egypt as far as Tahpanhes after Gedaliah's murder (Jer 41:1-2; 43:6-7), which falls in 607 (event gedaliah-governor-and-murder). Insight does not date it."
+
+[[people]]
+id = "seraiah-son-of-neriah"
+name = { en = "Seraiah (Baruch’s brother)", it = "Seraia (fratello di Baruc)" }
+sex = "male"
+parents = ["neriah"]
+region = "judah"
+refs = ["Jer 51:59-64"]
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 51:59", "Jer 32:12", { cite = "it-1 “Baruch”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000571" }]
+relations = [{ person = "baruch-son-of-neriah", kind = "sibling" }]
+notes = "Quartermaster of King Zedekiah, son of Neriah son of Mahseiah, as Baruch is (Jer 32:12; 51:59); Insight on Baruch calls him Baruch's brother. Not the high priest Seraiah (seraiah-chief-priest)."
+
+[[people.periods]]
+place = "babylon"
+when = "614 BCE"
+role = "travelled"
+label = { en = "Goes to Babylon with Zedekiah", it = "Va a Babilonia con Sedechia" }
+confidence = "medium"
+sources = ["Jer 51:59"]
+notes = "Derived: the 4th year of Zedekiah, who began in 617 (617 - 3 = 614; Zedekiah 617-607 in 04-divided-kingdom.toml)."
+
+[[people]]
+id = "hananiah-son-of-azzur"
+name = { en = "Hananiah (son of Azzur)", it = "Hanania (figlio di Azzur)" }
+sex = "male"
+parents = ["azzur-father-prophet-hananiah"]
+region = "judah"
+refs = ["Jer 28"]
+tags = ["false-prophet"]
+confidence = "high"
+sources = ["Jer 28:1"]
+relations = [{ person = "jeremiah", kind = "opponent" }]
+notes = "Of Gibeon; called a prophet in Jer 28:1 but contradicted by Jeremiah's message from Jehovah. No role is given because the account shows him speaking falsely."
+
+[[people.periods]]
+place = "jerusalem"
+when = "614 BCE"
+role = "prophesied"
+label = { en = "Opposes Jeremiah in the temple", it = "Si oppone a Geremia nel tempio" }
+confidence = "medium"
+sources = ["Jer 28:1"]
+notes = "Derived: Jer 28:1 gives the 4th year of Zedekiah, 5th month; 617 - 3 = 614."
+
+[[people]]
+id = "ebed-melech"
+name = { en = "Ebed-melech", it = "Ebed-Melec" }
+sex = "male"
+region = "judah"
+refs = ["Jer 38:7-13", "Jer 39:15-18"]
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 38:7", "Jer 39:16-18"]
+notes = "An Ethiopian eunuch in the king's house who had Jeremiah lifted out of the cistern (Jer 38:7-13); promised he would escape (Jer 39:15-18)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "609-607 BCE"
+role = "served"
+label = { en = "Rescues Jeremiah from the cistern", it = "Salva Geremia dalla cisterna" }
+confidence = "low"
+sources = ["Jer 38:1-13", "Jer 39:15-18"]
+notes = "Derived: Jeremiah was in the Courtyard of the Guard during the siege (Jer 38:28; 39:15), which began in 609 and ended in 607 (events jerusalem-siege-begins and fall-of-jerusalem). The window is the whole siege, hence low."
+
+[[people]]
+id = "gedaliah-son-of-ahikam"
+name = { en = "Gedaliah", it = "Ghedalia" }
+sex = "male"
+parents = ["ahikam"]
+region = "judah"
+refs = ["Jer 40:5-41:3", "2 Ki 25:22-25"]
+tags = ["governor"]
+confidence = "high"
+sources = ["Jer 40:5", "Jer 41:2", { cite = "it-1 “Gedaliah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001632" }]
+notes = "Son of Ahikam son of Shaphan; appointed over the cities of Judah by the king of Babylon, killed at Mizpah by Ishmael (Jer 40:5; 41:2). Insight gives no year."
+
+[[people.periods]]
+place = "mizpah-in-benjamin"
+when = "607 BCE"
+role = "governed"
+label = { en = "Governor of the people left in Judah", it = "Governatore del popolo rimasto in Giuda" }
+confidence = "medium"
+sources = ["Jer 40:5-6", "Jer 41:1-2"]
+notes = "Derived: appointed after Jerusalem fell (607) and killed in the seventh month (Jer 41:1), the same year; see event gedaliah-governor-and-murder."
+
+[[people]]
+id = "ishmael-son-of-nethaniah"
+name = { en = "Ishmael (son of Nethaniah)", it = "Ismaele (figlio di Netania)" }
+sex = "male"
+parents = ["nethaniah-father-of-ishmael"]
+region = "judah"
+refs = ["Jer 40:13-16", "Jer 41:1-18"]
+tags = ["assassin"]
+confidence = "high"
+sources = ["Jer 41:1", "Jer 41:2"]
+relations = [{ person = "gedaliah-son-of-ahikam", kind = "opponent" }]
+notes = "Of the royal line (Jer 41:1); with ten men he killed Gedaliah at Mizpah (Jer 41:2). Not Ishmael son of Abraham."
+
+[[people.periods]]
+place = "mizpah-in-benjamin"
+when = "607 BCE"
+role = "lived"
+label = { en = "Kills Gedaliah", it = "Uccide Ghedalia" }
+confidence = "medium"
+sources = ["Jer 41:1-3"]
+notes = "Derived as for Gedaliah: the seventh month after the fall of Jerusalem."
+
+[[people]]
+id = "johanan-son-of-kareah"
+name = { en = "Johanan (son of Kareah)", it = "Ioanan (figlio di Carea)" }
+sex = "male"
+parents = ["kareah"]
+region = "judah"
+refs = ["Jer 40:13-16", "Jer 42-43"]
+tags = ["army-chief"]
+confidence = "high"
+sources = ["Jer 40:13", "Jer 43:5-7"]
+notes = "Army chief who warned Gedaliah of Ishmael (Jer 40:13-16) and led the remnant to Egypt, taking Jeremiah and Baruch (Jer 43:4-7)."
+
+[[people.periods]]
+place = "tahpanhes"
+when = "607 BCE"
+role = "travelled"
+label = { en = "Leads the remnant to Egypt", it = "Guida i superstiti in Egitto" }
+confidence = "medium"
+sources = ["Jer 43:5-7"]
+notes = "Derived: the flight followed Gedaliah's murder in the seventh month of 607 (event flight-to-egypt)."

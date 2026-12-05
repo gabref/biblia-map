@@ -1,9 +1,11 @@
 //! The committed seed in `data/timeline` must always validate cleanly, so `cargo test` in CI
 //! doubles as the data check.
 
+mod common;
+
 use std::{fs, path::Path};
 
-use bibliamap_timeline::{FileKind, load_dir, validate};
+use bibliamap_timeline::{FileKind, compile::compile, load_all, load_dir, validate};
 
 #[test]
 fn committed_timeline_data_is_valid() {
@@ -98,4 +100,21 @@ fn stray_files_in_the_data_directory_are_errors() {
    let report = validate(&sources);
    assert_eq!(report.errors.len(), 4, "{:?}", report.errors);
    assert_eq!(report.stats.regions, 1);
+}
+
+/// The published files must be exactly what the committed source data compiles to.
+#[test]
+fn committed_compiled_output_is_up_to_date() {
+   let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+   let sources = load_all(
+      &root.join("data/timeline"),
+      &root.join("data/research"),
+      &root.join("data/checklists"),
+   )
+   .expect("read committed timeline, research and checklist sources");
+   let output = compile(&sources).expect("committed data compiles");
+   common::contract::assert_output_matches(
+      &root.join("frontend/public/generated/timeline"),
+      &output,
+   );
 }

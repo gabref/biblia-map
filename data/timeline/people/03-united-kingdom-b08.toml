@@ -806,3 +806,122 @@ label = { en = "Gadite warrior who went over to David in the stronghold", it = "
 confidence = "low"
 sources = ["1 Chr 12:8-15"]
 notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "jeremiah-another-gadite-warrior"
+name = { en = "Jeremiah", it = "Geremia" }
+sex = "male"
+refs = ["1 Chr 12:13"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:13"]
+notes = "Tenth in rank among the Gadites (1 Chr 12:13); the fifth is another Jeremiah (12:10). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "machbannai"
+name = { en = "Machbannai", it = "Macbannai" }
+sex = "male"
+refs = ["1 Chr 12:13"]
+tags = ["gadite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:13"]
+notes = "Eleventh and last in rank among the Gadites (1 Chr 12:13). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Gadite warrior who went over to David in the stronghold", it = "Guerriero gadita passato dalla parte di Davide nel rifugio" }
+confidence = "low"
+sources = ["1 Chr 12:8-15"]
+notes = "Window: 1 Chr 12:8 says some Gadites went over to David at his stronghold in the wilderness, so while he was a fugitive from Saul (1 Chr 12:1). The verse gives no year and does not say which stronghold; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real stay."
+
+[[people]]
+id = "amasai-chief-thirty-joined"
+name = { en = "Amasai", it = "Amasai" }
+sex = "male"
+refs = ["1 Chr 12:18"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:18"]
+notes = "Head of the thirty; the spirit came upon him and he pledged to David the support of the men of Benjamin and Judah, and David appointed them among the heads of the troops (1 Chr 12:16-18). The verses say nothing more about him."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "served"
+label = { en = "Head of the thirty; pledged support to David", it = "Capo dei trenta; assicurò a Davide il suo sostegno" }
+confidence = "low"
+sources = ["1 Chr 12:16-18"]
+notes = "Window: 1 Chr 12:16 has men of Benjamin and Judah come to David at his stronghold, so while he was a fugitive from Saul. No year is given and the stronghold is not named; the window runs from David’s derived birth (1107 BCE, entry david) to Saul’s death (1078 BCE, entry saul), and it is wider than the real time."
+
+[[people]]
+id = "adnah-manassite-chief-joined"
+name = { en = "Adnah", it = "Adna" }
+sex = "male"
+refs = ["1 Chr 12:20"]
+tags = ["manassite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:20"]
+notes = "Head of a thousand of Manasseh (1 Chr 12:20); not the Adnah of 2 Chr 17:14. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
+confidence = "low"
+sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."
+
+[[people]]
+id = "elihu-manassite-chief-joined"
+name = { en = "Elihu", it = "Eliu" }
+sex = "male"
+refs = ["1 Chr 12:20"]
+tags = ["manassite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:20"]
+notes = "Head of a thousand of Manasseh (1 Chr 12:20). The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
+confidence = "low"
+sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."
+
+[[people]]
+id = "jediael-manassite-chief-joined"
+name = { en = "Jediael", it = "Iediael" }
+sex = "male"
+refs = ["1 Chr 12:20"]
+tags = ["manassite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:20"]
+notes = "Head of a thousand of Manasseh (1 Chr 12:20); another Jediael, son of Shimri, is named in 1 Chr 11:45. The verses say nothing more about him."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1080 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Head of a thousand of Manasseh who deserted to David", it = "Capo di mille di Manasse passato dalla parte di Davide" }
+confidence = "low"
+sources = ["1 Chr 12:19-21", "1 Sam 29:1-11", "1 Sam 27:7", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 puts the desertion when David marched with the Philistines against Saul and went back to Ziklag (1 Sam 29:1-11; 30:1), days before Saul died (1 Sam 31). That is the end of David’s year and four months among the Philistines (1 Sam 27:7), which ends with Saul’s death in 1078 BCE (entry saul). The verses give no year of their own."

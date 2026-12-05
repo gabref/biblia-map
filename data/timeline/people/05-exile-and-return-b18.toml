@@ -605,3 +605,136 @@ label = { en = "Prince of the people at the east gate; dies as Ezekiel prophesie
 confidence = "medium"
 sources = ["Ezek 1:2", "Ezek 8:1", "Ezek 11:1", "Ezek 11:13", "Ezek 11:24"]
 notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "ashpenaz"
+name = { en = "Ashpenaz", it = "Aspenaz" }
+sex = "male"
+region = "babylonia"
+refs = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
+importance = "minor"
+sources = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
+notes = "Nebuchadnezzar's chief court official, told to bring some Israelites of royal and noble descent to be trained (Dan 1:3-5); the principal court official gave Daniel and his companions their Babylonian names (Dan 1:7) and brought them before the king at the end of the three years (Dan 1:18). Dan 1:3 and 1:7 name him in the two roles ('chief' and 'principal court official'); the verses suggest one man, but 1:7 does not repeat the name."
+
+[[people.periods]]
+place = "babylon"
+when = "617 BCE - c. 614 BCE"
+role = "served"
+label = { en = "Chief court official over the youths taken from Judah", it = "Capo dei funzionari di corte, incaricato dei giovani portati da Giuda" }
+confidence = "medium"
+sources = ["Dan 1:3-7", "Dan 1:18"]
+notes = "Start: event daniel-taken-to-babylon, early 617 BCE (Dan 1:1-3; Insight via that entry). End: the training lasted three years (Dan 1:5) and ended with Ashpenaz bringing them in (Dan 1:18): 617 - 3 = 614, 'about' because the verse gives a period, not a year. The end of his service as chief official is not stated."
+
+[[people]]
+id = "arioch-chief-kings-guard"
+name = { en = "Arioch (chief of the king's bodyguard)", it = "Arioc (capo della guardia del corpo del re)" }
+sex = "male"
+region = "babylonia"
+refs = ["Dan 2:14-25"]
+importance = "minor"
+sources = ["Dan 2:14", "Dan 2:24"]
+notes = "Chief of Nebuchadnezzar's bodyguard, sent to destroy the wise men of Babylon; Daniel spoke to him and he took Daniel in before the king (Dan 2:14-25). Not Arioch king of Ellasar (arioch-king-of-ellasar, Gen 14:1)."
+
+[[people.periods]]
+place = "babylon"
+when = "c. 606 BCE"
+role = "served"
+label = { en = "Chief of the king's bodyguard, sent against the wise men", it = "Capo della guardia del corpo del re, mandato contro i saggi" }
+confidence = "low"
+sources = ["Dan 2:1", "Dan 2:14-25"]
+notes = "Window: from event nebuchadnezzars-dream-of-the-image, c. 606 BCE (Dan 2:1, second year of Nebuchadnezzar, probably counted from 607 according to Insight as quoted in that entry; the entry calls its date 'a guess from that remark')."
+
+[[people]]
+id = "heldai-exile-brought-gifts"
+name = { en = "Heldai (came from Babylon)", it = "Eldai (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). Zech 6:14 names Helem (Italian Elem) in the same list, possibly the same man under another form of the name; the verses do not say, so no link is written. Not the Heldai the Netophathite of David's time (heldai-commander-twelfth-month)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "tobijah-exile-babylon-given"
+name = { en = "Tobijah (came from Babylon)", it = "Tobia (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14. Not Tobijah the Levite teacher of Jehoshaphat (tobijah-levite-teacher-jehoshaphat)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "jedaiah-exile-babylon-given"
+name = { en = "Jedaiah (came from Babylon)", it = "Iedaia (venuto da Babilonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10", "Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:10", "Zech 6:14"]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). The same name appears in Zech 6:14."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Brings gifts from the exiles for the crown of the high priest", it = "Porta doni degli esiliati per la corona del sommo sacerdote" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "josiah-son-of-zephaniah"
+name = { en = "Josiah (son of Zephaniah)", it = "Giosia (figlio di Sofonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:10"]
+importance = "minor"
+sources = ["Zech 6:10"]
+notes = "Zechariah was told to go to his house on the appointed day, where those from Babylon were (Zech 6:10). Zephaniah his father is named only as a patronymic and has no entry. Possibly the same man as Hen son of Zephaniah (Zech 6:14); the verses do not say."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Host of those from Babylon; the crown is made for Joshua", it = "Ospita quelli venuti da Babilonia; si fa la corona per Giosuè" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."
+
+[[people]]
+id = "hen"
+name = { en = "Hen (son of Zephaniah)", it = "Hen (figlio di Sofonia)" }
+sex = "male"
+region = "judah"
+refs = ["Zech 6:14"]
+importance = "minor"
+sources = ["Zech 6:14"]
+notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would be a memorial in the temple (Zech 6:14). Possibly the same man as Josiah son of Zephaniah of Zech 6:10, the name differing; the verses do not say, so the two stay separate. Zephaniah is a patronymic and has no entry."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["520 BCE", "518 BCE"] }
+role = "lived"
+label = { en = "Named in the memorial of the crown", it = "Nominato nel memoriale della corona" }
+confidence = "low"
+sources = ["Zech 1:7", "Zech 6:9-15", "Zech 7:1"]
+notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to the 24th of the 11th month, second year of Darius, and the next date in the book is the 4th of Chislev, fourth year (Zech 7:1). The existing entry zechariah dates the second year to 520 BCE and the fourth to 518 (520 - 2); the 11th month of the second year falls after the 8th month of 520 (Zech 1:1) in the winter of 520/519. So the scene lies between 520 and 518 BCE. It is placed after Zech 1:7 only because of the order of the text; Zech 6:9 does not give its own date."

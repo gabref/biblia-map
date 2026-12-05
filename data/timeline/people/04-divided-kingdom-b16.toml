@@ -648,3 +648,214 @@ label = { en = "Ordered by the king to seize Baruch and Jeremiah", it = "Incaric
 confidence = "medium"
 sources = ["Jer 36:9", "Jer 36:26"]
 notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the king, who began in 628 BCE (entry jehoiakim), has his 5th year in 624 (628 - 4), the year entry baruch-son-of-neriah gives for the public reading. The burning of the scroll (Jer 36:22, 'in the ninth month') follows the reading in the same account."
+
+[[people]]
+id = "jehucal"
+name = { en = "Jehucal", it = "Ieucal" }
+sex = "male"
+parents = ["shelemiah-father-of-jehucal"]
+region = "judah"
+refs = ["Jer 37:3", "Jer 38:1"]
+importance = "minor"
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 37:3", "Jer 38:1"]
+notes = "Son of Shelemiah; King Zedekiah sent him with the priest Zephaniah to ask Jeremiah to pray (Jer 37:3). The Jucal son of Shelemiah of Jer 38:1 is evidently the same man, though the verses do not say so; no separate entry exists for him."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "served"
+label = { en = "Sent by Zedekiah to ask Jeremiah to pray", it = "Mandato da Sedechia a chiedere a Geremia di pregare" }
+confidence = "low"
+sources = ["Jer 37:3-5", "Jer 38:1"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
+
+[[people]]
+id = "shelemiah-father-of-jehucal"
+name = { en = "Shelemiah (father of Jehucal)", it = "Selemia (padre di Ieucal)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 37:3"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 37:3"]
+notes = "Named only as the father of Jehucal (Jer 37:3; 38:1)."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of Jehucal", it = "Padre di Ieucal" }
+confidence = "low"
+sources = ["Jer 37:3"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scenes fall in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
+
+[[people]]
+id = "hananiah-grandfather-irijah"
+name = { en = "Hananiah (grandfather of Irijah)", it = "Hanania (nonno di Ireia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 37:13"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 37:13"]
+notes = "Named only as the father of Shelemiah and grandfather of Irijah (Jer 37:13). Shelemiah has no entry here, so no parent link is written. Not Hananiah son of Azzur."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Grandfather of the guard officer Irijah", it = "Nonno dell'ufficiale di guardia Ireia" }
+confidence = "low"
+sources = ["Jer 37:13"]
+notes = "Window: named only as a relation, so the only bound is the one his grandson gives; no verse says how long he lived or when. Window: Irijah's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
+
+[[people]]
+id = "irijah"
+name = { en = "Irijah", it = "Ireia" }
+sex = "male"
+region = "judah"
+refs = ["Jer 37:13-14"]
+importance = "minor"
+tags = ["official"]
+confidence = "high"
+sources = ["Jer 37:13-14"]
+notes = "Son of Shelemiah son of Hananiah; the officer in charge of the guard who seized Jeremiah at the Gate of Benjamin, accusing him of deserting, and brought him to the princes (Jer 37:13-14)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "served"
+label = { en = "Officer of the guard; arrests Jeremiah at the Gate of Benjamin", it = "Ufficiale di guardia; arresta Geremia alla Porta di Beniamino" }
+confidence = "low"
+sources = ["Jer 37:5", "Jer 37:11-14"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year. Jer 37:11-13 puts it after the Chaldeans withdrew because of Pharaoh's army and before they returned (37:8)."
+
+[[people]]
+id = "jehonathan-scribe-whose-house"
+name = { en = "Jehonathan (the secretary)", it = "Ieonatan (il segretario)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 37:15", "Jer 37:20"]
+importance = "minor"
+tags = ["scribe"]
+confidence = "high"
+sources = ["Jer 37:15", "Jer 37:20"]
+notes = "The princes beat Jeremiah and imprisoned him in the house of Jehonathan the secretary, which had been made into a prison (Jer 37:15); Jeremiah asked not to be sent back there (Jer 37:20)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "served"
+label = { en = "Secretary; his house is made a prison", it = "Segretario; la sua casa è trasformata in prigione" }
+confidence = "low"
+sources = ["Jer 37:5", "Jer 37:11-16"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
+
+[[people]]
+id = "gedaliah-son-of-pashhur"
+name = { en = "Gedaliah (son of Pashhur)", it = "Ghedalia (figlio di Pasur)" }
+sex = "male"
+parents = ["pashhur-father-prince-gedaliah"]
+region = "judah"
+refs = ["Jer 38:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Jer 38:1"]
+notes = "One of four men who heard Jeremiah telling the people to surrender to the Chaldeans (Jer 38:1-3); the princes then asked the king to put Jeremiah to death (Jer 38:4). The verse does not call him a prince. Not Gedaliah son of Ahikam."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "lived"
+label = { en = "Hears Jeremiah's words during the siege", it = "Sente le parole di Geremia durante l'assedio" }
+confidence = "low"
+sources = ["Jer 38:1-4"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
+
+[[people]]
+id = "mattan-father-of-shephatiah"
+name = { en = "Mattan", it = "Mattan" }
+sex = "male"
+region = "judah"
+refs = ["Jer 38:1"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 38:1"]
+notes = "Named only as the father of Shephatiah (Jer 38:1). Not Mattan the priest of Baal."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of Shephatiah", it = "Padre di Sefatia" }
+confidence = "low"
+sources = ["Jer 38:1"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
+
+[[people]]
+id = "pashhur-father-prince-gedaliah"
+name = { en = "Pashhur (father of Gedaliah)", it = "Pasur (padre di Ghedalia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 38:1"]
+importance = "minor"
+tags = ["father"]
+confidence = "high"
+sources = ["Jer 38:1"]
+notes = "Named only as the father of Gedaliah (Jer 38:1). Not Pashhur son of Malchijah in the same verse, nor Pashhur son of Immer."
+
+[[people.periods]]
+region = "judah"
+when = "before 607 BCE"
+role = "lived"
+label = { en = "Father of Gedaliah", it = "Padre di Ghedalia" }
+confidence = "low"
+sources = ["Jer 38:1"]
+notes = "Window: named only as a relation, so the only bound is the one his son gives; no verse says how long he lived or when. Window: his son's scene falls in the siege, which ends 607 BCE (entry fall-of-jerusalem)."
+
+[[people]]
+id = "shephatiah-son-of-mattan"
+name = { en = "Shephatiah (son of Mattan)", it = "Sefatia (figlio di Mattan)" }
+sex = "male"
+parents = ["mattan-father-of-shephatiah"]
+region = "judah"
+refs = ["Jer 38:1"]
+importance = "minor"
+confidence = "high"
+sources = ["Jer 38:1"]
+notes = "One of four men who heard Jeremiah telling the people to surrender (Jer 38:1-3). The verse does not call him a prince."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "lived"
+label = { en = "Hears Jeremiah's words during the siege", it = "Sente le parole di Geremia durante l'assedio" }
+confidence = "low"
+sources = ["Jer 38:1-4"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."
+
+[[people]]
+id = "malchijah-son-king-owner"
+name = { en = "Malchijah (son of the king)", it = "Malchia (figlio del re)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 38:6"]
+importance = "minor"
+tags = ["king-family"]
+confidence = "high"
+sources = ["Jer 38:6"]
+notes = "Owner of the cistern in the Courtyard of the Guard into which Jeremiah was thrown (Jer 38:6). The verse names no king, so no parent link is written; not Malchijah the father of Pashhur."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["609 BCE", "607 BCE"] }
+role = "lived"
+label = { en = "Owner of the cistern where Jeremiah is thrown", it = "Proprietario della cisterna in cui è gettato Geremia" }
+confidence = "low"
+sources = ["Jer 38:1-6"]
+notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 9th year of Zedekiah) to 607 BCE (event fall-of-jerusalem). Jer 37:5 and 38:2-4 place the scene while the Chaldeans were besieging the city (and Jer 38:28 has Jeremiah in the Courtyard of the Guard until the capture). The verses give no narrower year."

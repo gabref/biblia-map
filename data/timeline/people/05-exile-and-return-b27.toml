@@ -1002,3 +1002,83 @@ label = { en = "Found to have married a foreign wife", it = "Trovato ad aver spo
 confidence = "low"
 sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
+
+[[people]]
+id = "zabbai-son-of-bebai"
+name = { en = "Zabbai (of the sons of Bebai)", it = "Zabbai (dei figli di Bebai)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:28"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:28"]
+notes = "Named among the men found to have married foreign women (Ezra 10:28). The house name is a clan, not a man of this list, and is not linked as a parent."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["468 BCE", "467 BCE"] }
+role = "lived"
+label = { en = "Found to have married a foreign wife", it = "Trovato ad aver sposato una donna straniera" }
+confidence = "low"
+sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
+
+[[people]]
+id = "athlai"
+name = { en = "Athlai (of the sons of Bebai)", it = "Atlai (dei figli di Bebai)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:28"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:28"]
+notes = "Named among the men found to have married foreign women (Ezra 10:28). The house name is a clan, not a man of this list, and is not linked as a parent."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["468 BCE", "467 BCE"] }
+role = "lived"
+label = { en = "Found to have married a foreign wife", it = "Trovato ad aver sposato una donna straniera" }
+confidence = "low"
+sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
+
+[[people]]
+id = "adaiah-son-of-bani"
+name = { en = "Adaiah (of the sons of Bani)", it = "Adaia (dei figli di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:29"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:29"]
+notes = "Named among the men found to have married foreign women (Ezra 10:29). The house name is a clan, not a man of this list, and is not linked as a parent."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["468 BCE", "467 BCE"] }
+role = "lived"
+label = { en = "Found to have married a foreign wife", it = "Trovato ad aver sposato una donna straniera" }
+confidence = "low"
+sources = ["Ezra 10:29", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:29; the verse gives no day for each man."
+
+[[people]]
+id = "jashub-son-of-bani"
+name = { en = "Jashub (of the sons of Bani)", it = "Iasub (dei figli di Bani)" }
+sex = "male"
+importance = "minor"
+refs = ["Ezra 10:29"]
+tags = ["foreign-wives"]
+confidence = "high"
+sources = ["Ezra 10:29"]
+notes = "Named among the men found to have married foreign women (Ezra 10:29). The house name is a clan, not a man of this list, and is not linked as a parent."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["468 BCE", "467 BCE"] }
+role = "lived"
+label = { en = "Found to have married a foreign wife", it = "Trovato ad aver sposato una donna straniera" }
+confidence = "low"
+sources = ["Ezra 10:29", "Ezra 10:16-17", "Ezra 7:8-9"]
+notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:29; the verse gives no day for each man."

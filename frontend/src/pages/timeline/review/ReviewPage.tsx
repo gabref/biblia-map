@@ -81,6 +81,8 @@ export function ReviewPage({ params }: TimelineViewProps): React.ReactElement {
    const [ attempt, setAttempt ] = useState(0);
    const { data, error } = useAsyncData(loadReview, [ attempt ]);
    const [ saved, setSaved ] = useState(loadMarks);
+   const [ pending, setPending ] = useState<((current: Marks) => Marks)[]>([]);
+   const marks = pending.reduce((current, edit) => edit(current), saved.marks);
    const [ opened, setOpened ] = useState<ChecklistItem | null>(null);
    const allParams = { ...params, set: undefined };
 
@@ -102,14 +104,16 @@ export function ReviewPage({ params }: TimelineViewProps): React.ReactElement {
    }, []);
 
    function update(edit: (current: Marks) => Marks) {
+      setPending(edits => [...edits, edit]);
       applyMarksEdit(() => {
          const current = loadMarks();
          const marks = edit(current.marks);
          setSaved(marks === current.marks ? current : { marks, persistent: saveMarks(marks) });
+         setPending(edits => edits.filter(queued => queued !== edit));
       });
    }
    function toggle(item: ChecklistItem) {
-      const shown = effectiveStatus(item, saved.marks);
+      const shown = effectiveStatus(item, marks);
       update(current => effectiveStatus(item, current) === shown ? toggleMark(current, item) : current);
    }
    const incompatible = error instanceof TimelineOutOfDateError;
@@ -117,10 +121,10 @@ export function ReviewPage({ params }: TimelineViewProps): React.ReactElement {
    return <TimelineLayout view="review" title={t('timeline.review.title')} description={t('timeline.review.description')} showSetSwitch={false}>
       {error ? <ErrorState title={t(incompatible ? 'timeline.error.outOfDate' : 'timeline.error.title')}
          error={error} onRetry={reload ? undefined : () => setAttempt(n => n + 1)} />
-         : data ? <ReviewTable file={data.file} marks={saved.marks} params={allParams} onOpen={setOpened}
+         : data ? <ReviewTable file={data.file} marks={marks} params={allParams} onOpen={setOpened}
             onToggle={toggle} />
          : <LoadingShimmer rows={6} label={t('timeline.loading')} />}
-      <MarksBar marks={saved.marks} persistent={saved.persistent} onClear={() => update(() => ({ checked: [], unchecked: [] }))} />
+      <MarksBar marks={marks} persistent={saved.persistent} onClear={() => update(() => ({ checked: [], unchecked: [] }))} />
       {opened && data && <EntrySheet item={opened} store={data.store} params={allParams} onClose={() => setOpened(null)} />}
    </TimelineLayout>;
 }

@@ -35,6 +35,17 @@ test('marks survive reload and export with the reviewer and local date', async (
    await expect(page.getByText('2 marks not exported')).toBeVisible();
 });
 
+test('the name stays in view with its checkbox on mobile', async ({ page, isMobile }) => {
+   test.skip(!isMobile);
+   await page.setViewportSize({ width: 375, height: 844 });
+   const checkbox = page.getByRole('checkbox', { name: 'Verified: Abraham' });
+   const nameCell = page.getByRole('cell').filter({ has: page.getByText('Abraham', { exact: true }) });
+   await checkbox.scrollIntoViewIfNeeded();
+   await expect(checkbox).toBeInViewport({ ratio: 1 });
+   await expect(nameCell).toBeInViewport({ ratio: 1 });
+   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
 test('the To do filter shows only checklist items without entries', async ({ page }) => {
    await page.getByRole('button', { name: 'To do', exact: true }).click();
    await expect(page).toHaveURL(url => url.searchParams.get('status') === 'todo');

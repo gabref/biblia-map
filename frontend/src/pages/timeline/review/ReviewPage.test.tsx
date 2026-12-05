@@ -246,6 +246,27 @@ it('merges edits from two open instances and reflects edits and Clear on storage
    expect(second.getByRole('button', { name: 'Export' })).toBeDisabled();
 });
 
+it('ticks immediately and keeps the mark when the queued save fails', async () => {
+   mockTimelineFetch();
+   let release!: () => void;
+   const held = new Promise<void>(resolve => { release = resolve; });
+   const request = (_key: string, edit: () => void) => held.then(edit);
+   vi.stubGlobal('navigator', Object.create(navigator, { locks: { value: { request } } }));
+   const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('full'); });
+   renderPage('?list=people');
+   const checkbox = await screen.findByRole('checkbox', { name: 'Verified: Abraham' });
+   try {
+      fireEvent.click(checkbox);
+      expect(checkbox).toBeChecked();
+      expect(screen.getByText('Checked (not exported)')).toBeVisible();
+      expect(write).not.toHaveBeenCalled();
+   } finally {
+      release();
+   }
+   expect(await screen.findByText(/export before you close/i)).toBeVisible();
+   expect(checkbox).toBeChecked();
+});
+
 it('waits for an in-flight marks write in another tab before applying an edit', async () => {
    mockTimelineFetch();
    let release!: () => void;

@@ -773,7 +773,7 @@ shishak,Shishak,Sisac,,man,1 Ki 11:40,1 Ki 14:25; 2 Chr 12:2; 2 Chr 12:5,king of
 rehoboam,Rehoboam,Roboamo,,man,1 Ki 11:43,1 Ki 12:1; 1 Chr 3:10; Matt 1:7,"son of Solomon, king of Judah",,rehoboam
 shemaiah-prophet-rehoboams-day,Shemaiah,Semaia,,man,1 Ki 12:22,2 Chr 11:2; 2 Chr 12:5; 2 Chr 12:15,prophet in Rehoboam's day,,shemaiah-prophet-rehoboams-day
 josiah,Josiah,Giosia,,man,1 Ki 13:2,1 Chr 3:14; Jer 1:2; Matt 1:10,"king of Judah, foretold by name",,josiah
-abijah-son-of-jeroboam,Abijah,Abia,,man,1 Ki 14:1,,son of Jeroboam who fell ill,,
+abijah-son-of-jeroboam,Abijah,Abia,,man,1 Ki 14:1,,son of Jeroboam who fell ill,,abijah-son-of-jeroboam
 nadab-son-of-jeroboam,Nadab,Nadab,,man,1 Ki 14:20,1 Ki 15:25; 1 Ki 15:31,"son of Jeroboam, king of Israel",,nadab-son-of-jeroboam
 abijah-son-of-rehoboam,Abijah,Abia,,man,1 Ki 14:31,1 Ki 15:1; 1 Chr 3:10; Matt 1:7,"son of Rehoboam, king of Judah, also called Abijam",,abijah-son-of-rehoboam
 abishalom,Abishalom,Abisalom,,man,1 Ki 15:2,,grandfather of Maacah,yes,
@@ -788,18 +788,18 @@ ahijah-father-of-baasha,Ahijah,Ahia,,man,1 Ki 15:27,,"father of Baasha, of the h
 hanani-father-of-jehu,Hanani,Hanani,,man,1 Ki 16:1,1 Ki 16:7; 2 Chr 16:7; 2 Chr 19:2,father of the prophet Jehu,,hanani-father-of-jehu
 jehu-son-of-hanani,Jehu,Ieu,,man,1 Ki 16:1,1 Ki 16:7; 1 Ki 16:12; 2 Chr 19:2,"son of Hanani, prophet who denounced Baasha",,jehu-son-of-hanani
 elah-king-of-israel,Elah,Ela,,man,1 Ki 16:8,,"king of Israel, son of Baasha",,elah-king-of-israel
-arza,Arza,Arza,,man,1 Ki 16:9,,steward of Elah,,
+arza,Arza,Arza,,man,1 Ki 16:9,,steward of Elah,,arza
 zimri-king-of-israel,Zimri,Zimri,,man,1 Ki 16:9,2 Ki 9:31,king of Israel for seven days,,zimri-king-of-israel
 omri-king-of-israel,Omri,Omri,,man,1 Ki 16:16,2 Ki 8:26; 2 Chr 22:2; Mic 6:16,"army chief, then king of Israel",,omri-king-of-israel
 ginath,Ginath,Ghinat,,man,1 Ki 16:21,,father of Tibni,,
-tibni,Tibni,Tibni,,man,1 Ki 16:21,1 Ki 16:22,"rival of Omri, son of Ginath",,
-shemer-owner-hill-samaria,Shemer,Semer,,man,1 Ki 16:24,,owner of the hill of Samaria,,
+tibni,Tibni,Tibni,,man,1 Ki 16:21,1 Ki 16:22,"rival of Omri, son of Ginath",,tibni
+shemer-owner-hill-samaria,Shemer,Semer,,man,1 Ki 16:24,,owner of the hill of Samaria,,shemer-owner-hill-samaria
 ahab,Ahab,Acab,,man,1 Ki 16:28,1 Ki 17:1; 2 Ki 21:13; 2 Chr 18:1,"king of Israel, son of Omri",,ahab
 ethbaal,Ethbaal,Etbaal,,man,1 Ki 16:31,,"king of Sidon, father of Jezebel",,ethbaal
 jezebel-wife-of-ahab,Jezebel,Izebel,,woman,1 Ki 16:31,1 Ki 18:4; 2 Ki 9:37,"wife of Ahab, daughter of Ethbaal",,jezebel-wife-of-ahab
-abiram-firstborn-hiel,Abiram,Abiram,,man,1 Ki 16:34,,firstborn of Hiel,,
-hiel,Hiel,Hiel,,man,1 Ki 16:34,,Bethelite who rebuilt Jericho,,
-segub-son-of-hiel,Segub,Segub,,man,1 Ki 16:34,,youngest son of Hiel,,
+abiram-firstborn-hiel,Abiram,Abiram,,man,1 Ki 16:34,,firstborn of Hiel,,abiram-firstborn-hiel
+hiel,Hiel,Hiel,,man,1 Ki 16:34,,Bethelite who rebuilt Jericho,,hiel
+segub-son-of-hiel,Segub,Segub,,man,1 Ki 16:34,,youngest son of Hiel,,segub-son-of-hiel
 elijah-prophet-be-sent,Elijah,Elia,,man,1 Ki 17:1,2 Chr 21:12; Mal 4:5; Matt 11:14,prophet to be sent before Jehovah's day,,elijah
 obadiah-steward-of-ahab,Obadiah,Abdia,,man,1 Ki 18:3,1 Ki 18:7; 1 Ki 18:16,Ahab's palace manager who feared Jehovah,,obadiah-steward-of-ahab
 hazael,Hazael,Azael,,man,1 Ki 19:15,2 Ki 8:8; 2 Chr 22:5; Amos 1:4,king of Syria,,hazael
@@ -812,9 +812,9 @@ naboth,Naboth,Nabot,,man,1 Ki 21:1,2 Ki 9:21; 2 Ki 9:26,Jezreelite with a vineya
 imlah,Imlah,Imla,,man,1 Ki 22:8,1 Ki 22:9; 2 Chr 18:7; 2 Chr 18:8,father of the prophet Micaiah,,
 micaiah-son-of-imlah,Micaiah,Micaia,,man,1 Ki 22:8,2 Ki 22:12; 2 Chr 18:7; 2 Chr 18:8,"son of Imlah, prophet of Jehovah",,micaiah-son-of-imlah
 chenaanah-father-of-zedekiah,Chenaanah,Chenaana,,man,1 Ki 22:11,1 Ki 22:24; 2 Chr 18:10; 2 Chr 18:23,father of Zedekiah the false prophet,,
-zedekiah-son-of-chenaanah,Zedekiah,Sedechia,,man,1 Ki 22:11,1 Ki 22:24; 2 Chr 18:10; 2 Chr 18:23,"son of Chenaanah, false prophet in Ahab's day",,
+zedekiah-son-of-chenaanah,Zedekiah,Sedechia,,man,1 Ki 22:11,1 Ki 22:24; 2 Chr 18:10; 2 Chr 18:23,"son of Chenaanah, false prophet in Ahab's day",,zedekiah-son-of-chenaanah
 amon-governor-of-samaria,Amon,Amon,,man,1 Ki 22:26,,governor of the city under Ahab,,
-joash-son-of-the-king,Joash,Ioas,,man,1 Ki 22:26,2 Chr 18:25,"son of the king, king's son in Ahab's time",yes,
+joash-son-of-the-king,Joash,Ioas,,man,1 Ki 22:26,2 Chr 18:25,"son of the king, king's son in Ahab's time",yes,joash-son-of-the-king
 ahaziah-king-of-israel,Ahaziah,Acazia,,man,1 Ki 22:40,1 Ki 22:49; 2 Ki 1:2; 2 Chr 20:35,"son of Ahab, king of Israel",,ahaziah-king-of-israel
 azubah-daughter-of-shilhi,Azubah,Azuba,,woman,1 Ki 22:42,2 Chr 20:31,"daughter of Shilhi, mother of Jehoshaphat",,azubah-daughter-of-shilhi
 shilhi,Shilhi,Sili,,man,1 Ki 22:42,2 Chr 20:31,"father of Azubah, mother of Jehoshaphat",,
@@ -826,18 +826,18 @@ naaman-syrian-army-chief,Naaman,Naaman,,man,2 Ki 5:1,2 Ki 5:27; Luke 4:27,Syrian
 ahaziah-king-of-judah,Ahaziah,Acazia,,man,2 Ki 8:25,2 Ki 8:29; 2 Ki 9:16; 1 Chr 3:11,"son of Jehoram, king of Judah, also called Jehoahaz",yes,ahaziah-king-of-judah
 athaliah-queen-of-judah,Athaliah,Atalia,,woman,2 Ki 8:26,2 Ki 11:1; 2 Ki 11:20; 2 Chr 22:2,"queen of Judah, daughter of Ahab",,athaliah-queen-of-judah
 jehoshaphat-father-of-jehu,Jehoshaphat,Giosafat,,man,2 Ki 9:2,,"father of Jehu, son of Nimshi, father of King Jehu",yes,jehoshaphat-father-of-jehu
-bidkar,Bidkar,Bidcar,,man,2 Ki 9:25,,Jehu's adjutant,,
-jehonadab-son-of-rechab,Jehonadab,Gionadab,,man,2 Ki 10:15,2 Ki 10:23; Jer 35:6; Jer 35:8,"son of Rechab, Rechabite who allied with Jehu",,
+bidkar,Bidkar,Bidcar,,man,2 Ki 9:25,,Jehu's adjutant,,bidkar
+jehonadab-son-of-rechab,Jehonadab,Gionadab,,man,2 Ki 10:15,2 Ki 10:23; Jer 35:6; Jer 35:8,"son of Rechab, Rechabite who allied with Jehu",,jehonadab-son-of-rechab
 rechab-father-of-jehonadab,Rechab,Recab,,man,2 Ki 10:15,Jer 35:6; Jer 35:8,father of Jehonadab,,
 jehoahaz-son-of-jehu,Jehoahaz,Ioacaz,,man,2 Ki 10:35,2 Ki 13:1; 2 Ki 13:4; 2 Chr 25:17,"king of Israel, son of Jehu",,jehoahaz-son-of-jehu
 jehoash-king-of-judah,Jehoash,Ioas,,man,2 Ki 11:2,2 Ki 11:21; 2 Ki 12:18; 1 Chr 3:11,"king of Judah, son of Ahaziah",,jehoash-king-of-judah
-jehosheba,Jehosheba,Ieoseba,,woman,2 Ki 11:2,,"daughter of Jehoram, saved the child Jehoash",,
+jehosheba,Jehosheba,Ieoseba,,woman,2 Ki 11:2,,"daughter of Jehoram, saved the child Jehoash",,jehosheba
 jehoiada-the-priest,Jehoiada,Ieoiada,,man,2 Ki 11:4,2 Ki 11:9; 2 Ki 12:2; 2 Chr 22:11,priest who protected young Jehoash,yes,jehoiada-the-priest
-mattan-priest-of-baal,Mattan,Mattan,,man,2 Ki 11:18,2 Chr 23:17,priest of Baal killed in Athaliah's fall,,
+mattan-priest-of-baal,Mattan,Mattan,,man,2 Ki 11:18,2 Chr 23:17,priest of Baal killed in Athaliah's fall,,mattan-priest-of-baal
 zibiah,Zibiah,Sibia,,woman,2 Ki 12:1,2 Chr 24:1,"mother of King Joash, of Beer-sheba",,zibiah
 amaziah-king-of-judah,Amaziah,Amazia,,man,2 Ki 12:21,2 Ki 13:12; 2 Ki 15:3; 1 Chr 3:12,"king of Judah, son of Jehoash",,amaziah-king-of-judah
-jehozabad-son-of-shomer,Jehozabad,Iozabad,,man,2 Ki 12:21,2 Chr 24:26,"son of Shomer, killed Jehoash",,
-jozacar,Jozacar,Iozacar,,man,2 Ki 12:21,2 Chr 24:26,"son of Shimeath, killed Jehoash, also called Zabad",yes,
+jehozabad-son-of-shomer,Jehozabad,Iozabad,,man,2 Ki 12:21,2 Chr 24:26,"son of Shomer, killed Jehoash",,jehozabad-son-of-shomer
+jozacar,Jozacar,Iozacar,,man,2 Ki 12:21,2 Chr 24:26,"son of Shimeath, killed Jehoash, also called Zabad",yes,jozacar
 shimeath,Shimeath,Simeat,,woman,2 Ki 12:21,2 Chr 24:26,"Ammonite woman, mother of Zabad",,
 shomer-father-of-jehozabad,Shomer,Somer,,man,2 Ki 12:21,,father of Jehozabad,yes,
 ben-hadad-son-of-hazael,Ben-hadad,Ben-Adad,,man,2 Ki 13:3,2 Ki 13:24,"king of Syria, son of Hazael",,ben-hadad-son-of-hazael
@@ -856,7 +856,7 @@ gadi,Gadi,Gadi,,man,2 Ki 15:14,,father of Menahem,,gadi
 menahem,Menahem,Menaem,,man,2 Ki 15:14,2 Ki 15:23,"king of Israel, son of Gadi",,menahem
 tiglath-pileser,Tiglath-pileser,Tiglat-Pileser,,man,2 Ki 15:19,2 Ki 15:29; 2 Ki 16:7; 1 Chr 5:6,"king of Assyria, also called Pul and Tilgath-pilneser",yes,tiglath-pileser
 pekahiah,Pekahiah,Pecachia,,man,2 Ki 15:22,2 Ki 15:26,"king of Israel, son of Menahem",,pekahiah
-arieh,Arieh,Arie,,man,2 Ki 15:25,,killed with Pekahiah,,
+arieh,Arieh,Arie,,man,2 Ki 15:25,,killed with Pekahiah,,arieh
 pekah,Pekah,Peca,,man,2 Ki 15:25,2 Ki 16:1; 2 Chr 28:6; Isa 7:1,"king of Israel, son of Remaliah",,pekah
 remaliah,Remaliah,Remalia,,man,2 Ki 15:25,2 Ki 16:1; 2 Chr 28:6; Isa 7:1,father of Pekah,,remaliah
 elah-father-of-hoshea,Elah,Ela,,man,2 Ki 15:30,,"father of Hoshea, father of King Hoshea",yes,elah-father-of-hoshea
@@ -865,23 +865,23 @@ jerusha,Jerusha,Ierusa,,woman,2 Ki 15:33,2 Chr 27:1,"mother of King Jotham, also
 zadok-father-of-jerusha,Zadok,Zadoc,,man,2 Ki 15:33,2 Chr 27:1,"father of Jerushah, mother of Jotham",yes,
 rezin-king-of-syria,Rezin,Rezin,,man,2 Ki 15:37,2 Ki 16:5; 2 Ki 16:9; Isa 7:1,king of Syria,,rezin-king-of-syria
 ahaz-king-of-judah,Ahaz,Acaz,,man,2 Ki 15:38,1 Chr 3:13; Isa 1:1; Matt 1:9,"king of Judah, son of Jotham",,ahaz-king-of-judah
-urijah-priest-built-altar,Urijah,Uria,,man,2 Ki 16:10,2 Ki 16:16; Isa 8:2,"priest who built an altar for Ahaz, also called Uriah",yes,
+urijah-priest-built-altar,Urijah,Uria,,man,2 Ki 16:10,2 Ki 16:16; Isa 8:2,"priest who built an altar for Ahaz, also called Uriah",yes,urijah-priest-built-altar
 hezekiah,Hezekiah,Ezechia,,man,2 Ki 16:20,1 Chr 3:13; Prov 25:1; Matt 1:9,"king of Judah, son of Ahaz",,hezekiah
 shalmaneser,Shalmaneser,Salmaneser,,man,2 Ki 17:3,2 Ki 18:9,king of Assyria who besieged Samaria,,shalmaneser
 abi,Abi,Abi,,woman,2 Ki 18:2,2 Chr 29:1,"mother of Hezekiah, also called Abijah",yes,abi
 zechariah-father-of-abi,Zechariah,Zaccaria,,man,2 Ki 18:2,2 Chr 29:1,"father of Abijah, mother of Hezekiah",yes,
 sennacherib,Sennacherib,Sennacherib,,man,2 Ki 18:13,2 Ki 19:16; 2 Chr 32:1; Isa 36:1,king of Assyria who invaded Judah,,sennacherib
 asaph-father-of-joah,Asaph,Asaf,,man,2 Ki 18:18,2 Ki 18:37; Isa 36:3; Isa 36:22,"father of Joah, father of the recorder Joah",yes,
-eliakim-son-of-hilkiah,Eliakim,Eliachim,,man,2 Ki 18:18,2 Ki 18:26; 2 Ki 19:2; Isa 22:20,"son of Hilkiah, steward of Hezekiah's household",,
+eliakim-son-of-hilkiah,Eliakim,Eliachim,,man,2 Ki 18:18,2 Ki 18:26; 2 Ki 19:2; Isa 22:20,"son of Hilkiah, steward of Hezekiah's household",,eliakim-son-of-hilkiah
 hilkiah-father-of-eliakim,Hilkiah,Ilchia,,man,2 Ki 18:18,2 Ki 18:26; 2 Ki 18:37; Isa 22:20,"father of Eliakim, in Hezekiah's time",yes,
-joah-son-of-asaph,Joah,Ioa,,man,2 Ki 18:18,2 Ki 18:37; Isa 36:3; Isa 36:11,"son of Asaph, recorder under Hezekiah",,
-shebnah,Shebnah,Sebna,,man,2 Ki 18:18,2 Ki 19:2,secretary under Hezekiah,,
+joah-son-of-asaph,Joah,Ioa,,man,2 Ki 18:18,2 Ki 18:37; Isa 36:3; Isa 36:11,"son of Asaph, recorder under Hezekiah",,joah-son-of-asaph
+shebnah,Shebnah,Sebna,,man,2 Ki 18:18,2 Ki 19:2,secretary under Hezekiah,,shebnah
 amoz,Amoz,Amoz,,man,2 Ki 19:2,2 Ki 19:20; 2 Chr 26:22; Isa 1:1,father of the prophet Isaiah,,
 isaiah,Isaiah,Isaia,,man,2 Ki 19:2,2 Chr 26:22; Isa 1:1; Matt 3:3,"prophet, son of Amoz",,isaiah
 tirhakah,Tirhakah,Tiraca,,man,2 Ki 19:9,Isa 37:9,king of Ethiopia,,tirhakah
-adrammelech,Adrammelech,Adrammelec,,man,2 Ki 19:37,Isa 37:38,"son of Sennacherib, killed him",yes,
+adrammelech,Adrammelech,Adrammelec,,man,2 Ki 19:37,Isa 37:38,"son of Sennacherib, killed him",yes,adrammelech
 esar-haddon,Esar-haddon,Esar-Addon,,man,2 Ki 19:37,Ezra 4:2; Isa 37:38,"son of Sennacherib, king of Assyria",,esar-haddon
-sharezer,Sharezer,Sarezer,,man,2 Ki 19:37,Isa 37:38; Zech 7:2,"son of Sennacherib, killed him",,
+sharezer,Sharezer,Sarezer,,man,2 Ki 19:37,Isa 37:38; Zech 7:2,"son of Sennacherib, killed him",,sharezer
 baladan,Baladan,Baladan,,man,2 Ki 20:12,Isa 39:1,father of Berodach-baladan,,
 berodach-baladan,Berodach-baladan,Berodac-Baladan,,man,2 Ki 20:12,Isa 39:1,"king of Babylon, also called Merodach-baladan",,berodach-baladan
 manasseh-king-of-judah,Manasseh,Manasse,,man,2 Ki 20:21,1 Chr 3:13; Jer 15:4; Matt 1:10,"king of Judah, son of Hezekiah",,manasseh-king-of-judah
@@ -896,12 +896,12 @@ azaliah,Azaliah,Azalia,,man,2 Ki 22:3,2 Chr 34:8,father of Shaphan,,
 meshullam-grandfather-shaphan,Meshullam,Mesullam,,man,2 Ki 22:3,,grandfather of Shaphan,,
 shaphan,Shaphan,Safan,,man,2 Ki 22:3,2 Ki 25:22; 2 Chr 34:8; Jer 26:24,"son of Azaliah, secretary of Josiah",,shaphan
 hilkiah-high-priest,Hilkiah,Ilchia,,man,2 Ki 22:4,2 Ki 22:8; 2 Ki 23:4; 1 Chr 6:13,high priest who found the Law book,,hilkiah-high-priest
-achbor-son-of-micaiah,Achbor,Acbor,,man,2 Ki 22:12,2 Ki 22:14; Jer 26:22; Jer 36:12,"son of Micaiah, sent to Huldah",yes,
+achbor-son-of-micaiah,Achbor,Acbor,,man,2 Ki 22:12,2 Ki 22:14; Jer 26:22; Jer 36:12,"son of Micaiah, sent to Huldah",yes,achbor-son-of-micaiah
 ahikam,Ahikam,Aicam,,man,2 Ki 22:12,2 Ki 22:14; 2 Chr 34:20; Jer 26:24,"son of Shaphan, father of Gedaliah",,ahikam
-asaiah-servant-king-josiah,Asaiah,Asaia,,man,2 Ki 22:12,2 Ki 22:14; 2 Chr 34:20,servant of the king under Josiah,,
+asaiah-servant-king-josiah,Asaiah,Asaia,,man,2 Ki 22:12,2 Ki 22:14; 2 Chr 34:20,servant of the king under Josiah,,asaiah-servant-king-josiah
 harhas,Harhas,Aras,,man,2 Ki 22:14,2 Chr 34:22,"grandfather of Shallum, husband of Huldah",,
 huldah,Huldah,Ulda,,woman,2 Ki 22:14,2 Chr 34:22,prophetess consulted under Josiah,,huldah
-shallum-husband-of-huldah,Shallum,Sallum,,man,2 Ki 22:14,2 Chr 34:22,"husband of Huldah, son of Tikvah, keeper of the wardrobe",,
+shallum-husband-of-huldah,Shallum,Sallum,,man,2 Ki 22:14,2 Chr 34:22,"husband of Huldah, son of Tikvah, keeper of the wardrobe",,shallum-husband-of-huldah
 tikvah-father-of-shallum,Tikvah,Ticva,,man,2 Ki 22:14,2 Chr 34:22,"father of Shallum, husband of Huldah",,
 joshua-governor,Joshua,Giosuè,,man,2 Ki 23:8,,"governor of the city, under Josiah",yes,
 nathan-melech,Nathan-melech,Natan-Melec,,man,2 Ki 23:11,,court official under Josiah,,

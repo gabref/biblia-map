@@ -712,6 +712,7 @@ notes = "Window: the rebellion fell in the 38 years of wandering after the spies
 id = "eliab-son-of-pallu"
 name = { en = "Eliab", it = "Eliab" }
 sex = "male"
+parents = ["pallu"]
 born = { year = "before 1474 BCE", confidence = "low", notes = "Father of Dathan and Abiram, who rebelled between 1512 and 1474 BCE (entry korah-rebellion). Only an upper bound: no source dates this person’s birth." }
 region = "sinai"
 refs = ["Num 26:8-9"]

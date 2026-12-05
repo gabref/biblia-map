@@ -894,6 +894,15 @@ confidence = "high"
 sources = ["Num 26:9"]
 notes = "Num 26:9: son of Eliab of Reuben, brother of Dathan and Abiram. A different man from Nemuel of Simeon (Num 26:12, the Jemuel of Gen 46:10 in batch 42)."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1680 BCE", "1490 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Num 26:9"]
+notes = "Estimated: 3 generations below reuben (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "gilead-son-of-machir"
 name = { en = "Gilead", it = "Galaad" }

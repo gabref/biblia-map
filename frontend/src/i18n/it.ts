@@ -1291,6 +1291,7 @@ export const it: Partial<Messages> = {
    'timeline.prophecies.showZones': 'Mostra',
    'timeline.prophecies.zoneModern': 'Epoca moderna',
    'timeline.prophecies.zoneFuture': 'Futuro',
+   'timeline.prophecies.foldedHits': '{zone} · {count, plural, one {# adempimento nascosto} other {# adempimenti nascosti}}',
    'timeline.prophecies.convergesOn': 'Converge su',
    'timeline.prophecies.convNote': 'Ogni curva parte dalla sua profezia e arriva nell’anno scelto.',
    'timeline.prophecies.zoomHint': 'Usa la barra dei periodi o Ctrl/⌘ + rotella per ingrandire.',

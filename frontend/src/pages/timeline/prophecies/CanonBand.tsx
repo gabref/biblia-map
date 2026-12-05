@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useAsyncData } from '../../../hooks/useAsyncData';
 import { bookName, useLocale, useT } from '../../../i18n';
 import type { Chapter, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
@@ -14,8 +15,17 @@ import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { useDragPan, useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
-import { BAND, bandLayout, type ChartWindow } from './fanLayout';
+import { BAND, bandDateWindow, bandLayout, type ChartWindow } from './fanLayout';
 import { axisYear, dateText } from './prophecyText';
+
+function WriterNames({ chapter, store }: { chapter: Chapter; store: TimelineStore }) {
+   const locale = useLocale();
+   const peopleLoaded = store.has('people.json');
+   const { data } = useAsyncData(() => Promise.all(chapter.writers.map(id => store.resolve(id))),
+      [chapter.writers, store, peopleLoaded]);
+   const names = data?.flatMap(person => person?.kind === 'person' ? [txt(person.row.name, locale)] : []);
+   return <span>{names?.join(', ') || txt(chapter.writersLabel, locale)}</span>;
+}
 
 export function CanonBand({ store, selected, onSelect }: {
    store: TimelineStore; selected: string | null; onSelect(p: Prophecy): void;
@@ -44,9 +54,15 @@ export function CanonBand({ store, selected, onSelect }: {
       return lo !== null && hi !== null ? [{ lo, hi }] : [];
    });
    const axis = store.core().axis;
-   const mainScale = createTimeScale({ axis, eras, x0: 0, width: BAND.FHT, window: null, widths: { gap: 0, future: 0, modern: 0 } });
+   const visible = chapters.slice(start, end);
+   const domain = full ? null : bandDateWindow(visible, eras, axis);
+   const mainScale = createTimeScale({ axis: domain ? { ...axis, start: domain[0], end: domain[1] } : axis,
+      eras, x0: 0, width: BAND.FHT, window: null, widths: { gap: 0, future: 0, modern: 0 } });
    const main = (y: number) => Math.min(1, Math.max(0, (mainScale.x(y) ?? BAND.FHT) / BAND.FHT));
-   const { visible, columns, marks } = bandLayout(chapters, window, main);
+   const { columns, marks } = bandLayout(visible, window, main);
+   const ticks = mainScale.ticks(40, locale);
+   const dateLabels = domain ? [{ year: domain[0], x: 0 }, ...ticks.filter(tick => tick.x >= 40 && tick.x <= BAND.FHT - 40),
+      { year: domain[1], x: BAND.FHT }] : ticks;
    const summary = t('timeline.prophecies.bandAlt', { count: visible.length });
    const bookLabel = (ch: Chapter) => bookName(ch.book, locale) ?? '';
    const firstChapter = visible[0], last = visible.at(-1);
@@ -64,10 +80,6 @@ export function CanonBand({ store, selected, onSelect }: {
       }
    }
    const hovered = hover.card?.item;
-   const writers = hovered?.writers.flatMap(id => {
-      const person = store.get(id);
-      return person?.kind === 'person' ? [txt(person.row.name, locale)] : [];
-   }).join(', ');
    return <section className="pf-well" aria-label={t('timeline.prophecies.bandTitle')}>
       <h2>{t('timeline.prophecies.bandTitle')}</h2><p>{t('timeline.prophecies.bandDescription')}</p>
       <ZoomBar label={label} onZoomOut={() => zoom(1 / 1.6)} onZoomIn={() => zoom(1.6)}
@@ -76,7 +88,7 @@ export function CanonBand({ store, selected, onSelect }: {
       <small>{t('timeline.prophecies.bandNote')}</small>
       <div className="pf-drawing pf-band" ref={drawing} onPointerLeave={hover.leave}>
          <svg viewBox={`0 0 ${BAND.W} ${BAND.H}`} role="img" aria-label={summary}>
-            {mainScale.ticks(40, locale).map(tick => <g key={tick.year}>
+            {dateLabels.map(tick => <g key={tick.year}>
                <text x={BAND.GUTTER - 10} y={BAND.FY + tick.x + 4} textAnchor="end">{axisYear(tick.year, locale)}</text>
                <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke="var(--line)" /></g>)}
             {columns.map(({ ch, x, width }, i) => <g key={ch.book}>
@@ -107,7 +119,7 @@ export function CanonBand({ store, selected, onSelect }: {
          </svg>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             <strong>{chapterName(hovered.id, store, locale)}</strong><span>{dateText(hovered.written, locale)}</span>
-            <span>{writers || txt(hovered.writersLabel, locale)}</span>
+            <WriterNames chapter={hovered} store={store} />
             {hovered.prophecies.map(id => {
                const p = store.get(id);
                return p?.kind === 'prophecy' && <span key={id}>{txt(p.row.title, locale)}</span>;

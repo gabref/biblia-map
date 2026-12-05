@@ -28,14 +28,14 @@ it('shows the empty state in the checked set', async () => {
    expect(screen.getByText('Nothing verified here yet')).toBeInTheDocument();
 });
 
-it('opens the checked Prophecies stub and restores the complete view with its pin', async () => {
+it('restores the selected prophecy when returning to the complete view', async () => {
    window.history.replaceState(null, '', '/timeline/prophecies?sel=statue-dream&set=checked');
    mockTimelineFetch();
    render(<PropheciesView datasetId="nwt" params={{ set: 'checked' }} />);
    expect(await screen.findByText('Nothing verified here yet')).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Show the complete data' }));
    expect(window.location.search).toBe('?sel=statue-dream');
-   expect(await screen.findByText('This view is being built.')).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'The statue dream' })).toBeVisible();
    expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
 });
 

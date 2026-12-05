@@ -123,7 +123,7 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
    }
    function toggle(id: string) { setIsolated(active === id ? null : id); }
    return <div className="pf-page">
-      {id && !prophecy && <p role="status">{t('timeline.notShown')}</p>}
+      {id && !prophecy && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: id })}</p>}
       <FanChart store={store} prophecy={prophecy} mode={mode} year={year} years={years} hits={hits} isolated={active}
          onSelect={select} onHit={h => mode === 'conv' ? select(h.prophecy) : toggle(h.fulfilment.id)} />
       <div className="pf-panels">

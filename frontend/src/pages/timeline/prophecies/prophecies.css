@@ -15,7 +15,7 @@
 }
 .pf-page button svg { display: inline-block; vertical-align: middle; }
 .pf-page button[aria-pressed=true] { border-color: var(--select); color: var(--select); background: var(--select-soft); }
-.pf-drawing { position: relative; min-width: 0; }
+.pf-drawing { position: relative; min-width: 0; touch-action: pan-y; }
 .pf-drawing > svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .pf-drawing text { fill: var(--ink); font-size: 11px; }
 .pf-drawing .tl-pop { display: grid; gap: 4px; }
@@ -35,4 +35,3 @@
 .pf-detail dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 12px; }
 .pf-hit { width: 100%; text-align: start; padding: 8px; }
 .pf-hit small { margin-inline-start: auto; }
-.pf-band { touch-action: pan-y; }

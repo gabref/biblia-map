@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { useLocale, useT } from '../../../i18n';
 import type { Prophecy } from '../../../timeline/contract';
+import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
@@ -10,13 +11,13 @@ import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { clampWindow, panWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
-import { useTimeChartWheel } from '../../../timeline/ui/wheel';
+import { useDragPan, useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
@@ -57,16 +58,28 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
    const origins = new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy));
    const drawing = useRef<HTMLDivElement>(null);
    const hover = useHoverCard<HoverItem>();
+   const resizing = useRef(false);
+   const drag = useRef<{ origin: ChartWindow; fraction: number } | null>(null);
+   const pan = useDragPan(drawing, { enabled: !!win, onPan(fraction, firstMove) {
+      if (!win || resizing.current) return;
+      if (firstMove || !drag.current) {
+         hover.leave();
+         drag.current = { origin: win, fraction: 0 };
+      }
+      drag.current.fraction -= fraction * FAN.W / (scale.mainEnd - scale.mainStart);
+      const next = panWindow(drag.current.origin, drag.current.fraction, bounds);
+      if (next[0] !== win[0]) changeWindow(next);
+   } });
    useTimeChartWheel(drawing, (factor, fraction) => {
       hover.leave();
       const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * FAN.W));
       changeWindow(zoomWindow(win, factor, scale.invert(pixel) ?? undefined, bounds));
    });
    function enter(e: React.PointerEvent<SVGElement>, hit: HoverItem) {
+      if (e.buttons) return;
       const bounds = drawing.current!.getBoundingClientRect();
       hover.enter(hit, e.clientX - bounds.left, e.clientY - bounds.top);
    }
-   function choose(hit: Hit) { hover.click(); onHit(hit); }
    const arrow = useId();
    const counts = { main: 0, modern: 0, future: 0, gap: 0 };
    hits.forEach(({ fulfilment: f }) => counts[f.zoneEnd ?? f.zone]++);
@@ -76,7 +89,7 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
    const windowLabel = win ? dateText({ lo: win[0], hi: win[1], q: 'between', p: 'year' }, locale) : t('timeline.period.all');
    const hovered = hover.card?.item;
    const hoveredFulfilment = hovered?.fulfilment;
-   const event = hoveredFulfilment?.event && store.get(hoveredFulfilment.event);
+   const event = useResolvedEntry(store, hoveredFulfilment?.event ?? null).entry;
    const originLabels = createLabelBoxes();
    const targetX = mode === 'conv' ? marks.find(m => m.x !== null)?.x : null;
    const today = scale.x(new Date().getFullYear());
@@ -105,7 +118,9 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
          onZoomOut={() => changeWindow(zoomWindow(win, 1 / 1.5, undefined, bounds))} hint={t('timeline.prophecies.zoomHint')} />
       <small>{t('timeline.prophecies.hovNote')}</small>
       <PeriodStrip segments={segments} window={win} onWindow={changeWindow} />
-      <div className="pf-drawing" ref={drawing} onPointerLeave={hover.leave}>
+      <div className="pf-drawing" ref={drawing} onPointerLeave={hover.leave}
+         onPointerDownCapture={e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); }}
+         onClickCapture={e => { if (pan.dragged()) e.stopPropagation(); }}>
          <svg viewBox={`0 0 ${FAN.W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
@@ -147,7 +162,9 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
                const parent = f.extends ? byId.get(f.extends) : null;
                return <g key={f.id} color={color} opacity={isolated && isolated !== f.id ? 0.15 : 1}>
                   {m.path && <path d={m.path} fill="none" stroke="currentColor" strokeWidth={style.width} strokeDasharray={style.dash} />}
-                  {m.glyphX !== null && <g data-landing={f.id} onPointerEnter={e => enter(e, m)} onPointerLeave={hover.leave} onClick={() => choose(m)}>
+                  {m.folded && mode === 'fan' && m.x !== null && <Glyph kind={f.kind} x={m.x} y={m.y} />}
+                  {m.glyphX !== null && <g data-landing={f.id} onPointerEnter={e => enter(e, m)} onPointerLeave={hover.leave}
+                     onClick={() => { hover.click(); onHit(m); }}>
                      <circle cx={m.glyphX} cy={m.y} r="9" fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
                      {f.beforeWriting && mode === 'fan' && <text x={m.glyphX} y={m.y - 12} textAnchor={m.glyphX < 140 ? 'start' : 'end'}>{t('timeline.prophecies.beforeWriting')}</text>}
                      {mode === 'fan' && (f.zoneEnd ?? f.zone) === 'gap' && <text x={m.glyphX} y={m.y - 10} textAnchor="middle">{fulfilmentDate(f, locale)}</text>}
@@ -168,8 +185,14 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
             })}
             {targetX != null && <g>
                <circle cx={targetX} cy={FAN.Y_LAND} r="6" fill="var(--bg-sunken)" stroke="var(--select)" strokeWidth="2" />
-               <text x={targetX} y={FAN.Y_LAND - 12} textAnchor="middle">{yearLabel}</text>
+               <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > FAN.W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
             </g>}
+            {(['modern', 'future'] as const).map((zone, i) => {
+               if ((zone === 'modern' ? modern : future) || !counts[zone]) return null;
+               return <text key={zone} x={(zone === 'modern' ? scale.gapEnd : scale.modernEnd) - 5}
+                  y={FAN.Y_LAND - 44 - i * 16} textAnchor="end">
+                  {t('timeline.prophecies.foldedHits', { zone: t(`timeline.prophecies.zone.${zone}`), count: counts[zone] })} →</text>;
+            })}
             <ZoneHandles viewWidth={FAN.W} height={height} top={32} bottom={FAN.Y_LAND - 16}
                handles={[{ zone: 'modern', x: scale.gapEnd, width: modern, min: 0, max: 340, def: FAN.MODERN, snap: 26 },
                   { zone: 'future', x: scale.modernEnd, width: future, min: 0, max: 260, def: FAN.FUTURE, snap: 26 }]}

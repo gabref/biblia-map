@@ -1297,6 +1297,7 @@ export const en = {
    'timeline.prophecies.showZones': 'Show',
    'timeline.prophecies.zoneModern': 'Modern era',
    'timeline.prophecies.zoneFuture': 'Future',
+   'timeline.prophecies.foldedHits': '{zone} · {count, plural, one {# hidden fulfilment} other {# hidden fulfilments}}',
    'timeline.prophecies.convergesOn': 'Converges on',
    'timeline.prophecies.convNote': 'Each curve starts at its prophecy and lands in the selected year.',
    'timeline.prophecies.zoomHint': 'Use the period strip or Ctrl/⌘ + wheel to zoom.',

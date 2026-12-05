@@ -1,7 +1,7 @@
 import { linkVertical } from 'd3-shape';
-import type { Chapter, Fulfilment, FulfilmentKind, Prophecy, When } from '../../../timeline/contract';
+import type { Axis, Chapter, Fulfilment, FulfilmentKind, Prophecy, When } from '../../../timeline/contract';
 import { whenBounds, whenMid } from '../../../timeline/format/dates';
-import type { TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
+import type { EraSpan, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
    FOLDED: 9, FOLDED_ONE: 14, Y_ORIGIN: 74, Y_LAND: 284, CHAIN_TOP: 46, CHAIN_ROW: 18 } as const;
@@ -65,20 +65,22 @@ export function fanMarks(hits: readonly Hit[], mode: Mode, scale: TimeScale, wid
    const spacing = Math.min(12, (scale.end - scale.mainStart - 12) / columns);
    return hits.map(({ prophecy, fulfilment }, index) => {
       const zone = fulfilment.zoneEnd ?? fulfilment.zone;
+      const folded = (zone === 'modern' || zone === 'future') && widths[zone] === 0;
       const rawX = landingX(fulfilment, scale);
       const visible = zone === 'main' ? rawX !== null && scale.inMain(rawX) : widths[zone] > 0;
-      const x = visible ? rawX : null;
+      const strip = zone === 'modern' ? (scale.gapEnd + scale.modernEnd) / 2 : (scale.modernEnd + scale.end) / 2;
+      const x = folded ? strip : visible ? rawX : null;
       const spokenYear = whenMid(prophecy.spoken);
       const origin = spokenYear === null ? null : scale.x(spokenYear);
       // The curves meet at the chosen year. Each hit has its own mark directly below the axis.
       const gridWidth = (columns - 1) * spacing;
       const gridLeft = Math.max(scale.mainStart + 6, Math.min(scale.end - gridWidth - 6, (x ?? 0) - gridWidth / 2));
-      const glyphX = x !== null && mode === 'conv' ? gridLeft + (index % columns) * spacing : x;
+      const glyphX = folded ? null : x !== null && mode === 'conv' ? gridLeft + (index % columns) * spacing : x;
       const y = mode === 'conv' ? FAN.Y_LAND + 34 + Math.floor(index / columns) * 12 : FAN.Y_LAND;
       const path = x !== null && origin !== null ? curve({
          source: [Math.min(scale.mainEnd, Math.max(scale.mainStart, origin)), FAN.Y_ORIGIN + 6], target: [x, mode === 'conv' ? FAN.Y_LAND : y - 5],
       }) : null;
-      return { prophecy, fulfilment, x, glyphX, y, path, rowY: FAN.Y_LAND + FAN.CHAIN_TOP + index * FAN.CHAIN_ROW };
+      return { prophecy, fulfilment, x, folded, glyphX, y, path, rowY: FAN.Y_LAND + FAN.CHAIN_TOP + index * FAN.CHAIN_ROW };
    });
 }
 
@@ -104,10 +106,23 @@ export function spanPieces(f: Fulfilment, scale: TimeScale, widths: ZoneWidths) 
    ].filter(piece => piece.b > piece.a);
 }
 
-export function bandLayout(chapters: readonly Chapter[], window: ChartWindow, main: (year: number) => number) {
+export function bandDateWindow(visible: readonly Chapter[], eras: readonly EraSpan[], axis: Axis): ChartWindow | null {
+   const years = visible.map(ch => whenMid(ch.written)).filter(year => year !== null);
+   if (!years.length) return null;
+   const first = Math.min(...years), last = Math.max(...years);
+   let start = first - 15, end = last + 15;
+   for (const era of eras) {
+      if (era.lo <= first && first <= era.hi) start = era.lo;
+      if (era.lo <= last && last <= era.hi) end = era.hi;
+   }
+   start = Math.max(axis.start, start);
+   end = Math.min(axis.end, end);
+   return start < end ? [start, end] : null;
+}
+
+export function bandLayout(visible: readonly Chapter[], window: ChartWindow, main: (year: number) => number) {
    const [start, end] = window;
    const span = end - start;
-   const visible = chapters.slice(start, end);
    const step = BAND.BW / Math.max(1, span);
    const columns: { ch: Chapter; x: number; width: number }[] = [];
    const marks = visible.map((ch, i) => {
@@ -118,5 +133,5 @@ export function bandLayout(chapters: readonly Chapter[], window: ChartWindow, ma
       else columns.push({ ch, x, width });
       return { ch, x, width, point: bandPoint(start + i, ch.written, window, main) };
    });
-   return { visible, columns, marks };
+   return { columns, marks };
 }

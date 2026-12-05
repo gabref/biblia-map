@@ -159,3 +159,87 @@ it('restores the selected prophecy when switching from verified only to the comp
    expect(await screen.findByRole('heading', { name: 'The statue dream' })).toBeVisible();
    expect(screen.getByRole('button', { name: /Complete/ })).toHaveAttribute('aria-pressed', 'true');
 });
+
+it('resolves a minor event on hover and reuses its file on later hovers', async () => {
+   const p = prophecies.prophecies[0];
+   const requests = renderView('', { 'all/prophecies.json': { prophecies: [
+      { ...p, fulfilments: [{ ...p.fulfilments[0], event: 'jehoiachin-released' }] },
+   ] } });
+   const chart = await screen.findByRole('img', { name: /Seventy years/ });
+   const mark = chart.querySelector('[data-landing="seventy-years-desolation"]')!;
+   expect(requests).not.toContain('all/events-minor.json');
+   for (let i = 0; i < 2; i++) {
+      fireEvent.pointerEnter(mark);
+      expect(await within(screen.getByRole('tooltip')).findByText('Jehoiachin released')).toBeVisible();
+      fireEvent.pointerLeave(mark);
+   }
+   expect(requests.filter(path => path === 'all/events-minor.json')).toHaveLength(1);
+});
+
+it('resolves all minor writers on hover and reuses their file on later hovers', async () => {
+   const requests = renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map(ch =>
+      ch.id === 'jeremiah-25' ? { ...ch, writers: ['terah', 'boaz'] } : ch) } });
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   const mark = band.querySelector('[data-chapter="jeremiah-25"]')!;
+   expect(requests).not.toContain('all/people-minor.json');
+   for (let i = 0; i < 2; i++) {
+      fireEvent.pointerEnter(mark);
+      expect(await within(screen.getByRole('tooltip')).findByText('Terah, Boaz')).toBeVisible();
+      fireEvent.pointerLeave(mark);
+   }
+   expect(requests.filter(path => path === 'all/people-minor.json')).toHaveLength(1);
+});
+
+it('explains an excluded selection when another prophecy remains verified', async () => {
+   renderView('?sel=statue-dream', { 'checked/prophecies.json': { prophecies: [prophecies.prophecies[0]] } });
+   await screen.findByRole('heading', { name: 'The statue dream' });
+   fireEvent.click(screen.getByRole('button', { name: /Verified only/ }));
+   expect(await screen.findByRole('list', { name: /Prophecies/ })).toHaveTextContent('Seventy years');
+   expect(screen.getByRole('status')).toHaveTextContent('statue-dream is not verified yet.');
+});
+
+it.each([
+   ['?sel=statue-dream', 'Future', 'statue-kingdom'],
+   ['?mode=conv&year=1914', 'Modern era', 'statue-1914'],
+])('keeps the curve at the folded strip and counts its hits for %s', async (query, zone, id) => {
+   renderView(query);
+   const toggles = await screen.findByRole('group', { name: 'Show' });
+   const chart = screen.getByRole('region', { name: 'Fan of one prophecy' }).querySelector('svg[role="img"]')!;
+   const group = chart.querySelector(`[data-landing="${id}"]`)!.parentElement!;
+   fireEvent.click(within(toggles).getByRole('button', { name: zone }));
+   const handle = screen.getByRole('separator', { name: new RegExp(zone + ' closed', 'i') });
+   const stripStart = Number(handle.querySelector('rect')!.getAttribute('x')) + 7;
+   const curve = group.querySelector(':scope > path');
+   expect(curve?.getAttribute('d')).toMatch(new RegExp(`,${stripStart + 7},[\\d.]+$`));
+   expect(chart).toHaveTextContent(`${zone} · 1 hidden fulfilment`);
+   expect(chart.querySelector(`[data-landing="${id}"]`)).toBeNull();
+   fireEvent.click(within(toggles).getByRole('button', { name: zone }));
+   expect(chart.querySelector(`[data-landing="${id}"]`)).toBeInTheDocument();
+   expect(chart).not.toHaveTextContent('hidden fulfilment');
+});
+
+it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
+   renderView('?sel=statue-dream&win=-650..-550');
+   const chart = await screen.findByRole('img', { name: /The statue dream/ });
+   vi.spyOn(chart.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1100, 400));
+   const mark = chart.querySelector('[data-landing="statue-1914"]')!;
+   fireEvent.pointerDown(mark, { button: 0, pointerId: 1, clientX: 450 });
+   fireEvent.pointerMove(mark, { pointerId: 1, clientX: 519 });
+   fireEvent.pointerUp(mark, { pointerId: 1, clientX: 519 });
+   fireEvent.click(mark);
+   expect(new URLSearchParams(location.search).get('win')).toBe('-660..-560');
+   expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'false');
+});
+
+it('fits the writing-date axis to the eras of the visible chapters on zoom', async () => {
+   renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map((ch, index) =>
+      index >= 2 && index < 6 ? { ...ch, written: year(-606 + (index - 2) * 20) } : ch) } });
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   const y = (id: string) => Number(band.querySelector(`[data-chapter="${id}"] g[transform]`)!
+      .getAttribute('transform')!.split(' ')[1].replace(')', ''));
+   const original = y('matthew-24');
+   fireEvent.click(within(band).getByRole('button', { name: 'Zoom in' }));
+   expect(y('matthew-24')).toBeCloseTo(86 + 226 * 60 / 70);
+   fireEvent.click(within(band).getByRole('button', { name: 'All' }));
+   expect(y('matthew-24')).toBeCloseTo(original);
+});

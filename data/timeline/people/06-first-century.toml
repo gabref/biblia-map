@@ -80,6 +80,7 @@ notes = "Between Jesus’ ascension and Pentecost 33; the last mention of her in
 id = "joseph-husband-of-mary"
 name = { en = "Joseph (Mary’s husband)", it = "Giuseppe (marito di Maria)" }
 sex = "male"
+parents = ["jacob-father-of-joseph"]
 spouses = ["mary-mother-of-jesus"]
 region = "galilee"
 refs = ["Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7"]
@@ -149,6 +150,7 @@ id = "peter"
 name = { en = "Peter", it = "Pietro" }
 aliases = ["Simon", "Simone", "Cephas", "Cefa"]
 sex = "male"
+parents = ["jonah-father-of-peter"]
 roles = ["apostle"]
 relations = [{ person = "andrew", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"

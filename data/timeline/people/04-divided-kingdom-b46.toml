@@ -592,7 +592,7 @@ id = "shealtiel"
 name = { en = "Shealtiel", it = "Sealtiel" }
 sex = "male"
 parents = ["jehoiachin"]
-refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12"]
+refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
 importance = "minor"
 notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Not resolved here: no link from Shealtiel to Zerubbabel is written. FLAG for the project manager."
 

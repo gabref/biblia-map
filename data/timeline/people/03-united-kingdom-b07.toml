@@ -365,6 +365,7 @@ notes = "Derived reign: he fled and gathered his band when David defeated Hadade
 id = "elhanan-son-of-dodo"
 name = { en = "Elhanan (son of Dodo)", it = "Elanan (figlio di Dodo)" }
 sex = "male"
+parents = ["dodo-father-of-elhanan"]
 region = "judah"
 refs = ["1 Chr 11:26", "2 Sam 23:24"]
 tags = ["warrior"]
@@ -449,6 +450,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "mibhar"
 name = { en = "Mibhar", it = "Mibar" }
 sex = "male"
+parents = ["hagri"]
 region = "judah"
 refs = ["1 Chr 11:38"]
 tags = ["warrior"]
@@ -491,6 +493,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "adina"
 name = { en = "Adina", it = "Adina" }
 sex = "male"
+parents = ["shiza"]
 region = "judah"
 refs = ["1 Chr 11:42"]
 tags = ["warrior"]
@@ -512,6 +515,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "hanan-son-of-maacah"
 name = { en = "Hanan (son of Maacah)", it = "Hanan (figlio di Maaca)" }
 sex = "male"
+parents = ["maacah-father-of-hanan"]
 region = "judah"
 refs = ["1 Chr 11:43"]
 tags = ["warrior"]
@@ -575,6 +579,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "shama"
 name = { en = "Shama (son of Hotham)", it = "Sama (figlio di Otam)" }
 sex = "male"
+parents = ["hotham-father-of-shama"]
 relations = [{ person = "jeiel-son-of-hotham", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "judah"
 refs = ["1 Chr 11:44"]
@@ -597,6 +602,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "jeiel-son-of-hotham"
 name = { en = "Jeiel (son of Hotham)", it = "Ieiel (figlio di Otam)" }
 sex = "male"
+parents = ["hotham-father-of-shama"]
 region = "judah"
 refs = ["1 Chr 11:44"]
 tags = ["warrior"]
@@ -618,6 +624,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 id = "jediael-son-of-shimri"
 name = { en = "Jediael (son of Shimri)", it = "Iediael (figlio di Simri)" }
 sex = "male"
+parents = ["shimri-father-of-jediael"]
 region = "judah"
 refs = ["1 Chr 11:45"]
 tags = ["warrior"]

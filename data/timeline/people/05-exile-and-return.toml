@@ -13,6 +13,7 @@ confidence = "medium"
 id = "ezekiel"
 name = { en = "Ezekiel", it = "Ezechiele" }
 sex = "male"
+parents = ["buzi"]
 roles = ["prophet", "priest"]
 region = "babylonia"
 refs = ["Ezek 1:1-3", "2 Ki 24:10-16"]
@@ -161,7 +162,7 @@ name = { en = "Zerubbabel", it = "Zorobabele" }
 sex = "male"
 ancestors = [{ person = "david", kind = "blood", refs = "Matt 1:6-12" }, { person = "jehoiachin", kind = "blood", refs = "Matt 1:12" }]
 region = "judah"
-refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23"]
+refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23", "Matt 1:12-13", "Luke 3:27"]
 tags = ["governor"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "1 Chr 3:16-19", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
@@ -181,6 +182,7 @@ id = "jeshua-son-of-jozadak"
 name = { en = "Jeshua (high priest)", it = "Iesua (sommo sacerdote)" }
 aliases = ["Joshua", "Giosuè"]
 sex = "male"
+parents = ["jehozadak-father-high-priest"]
 roles = ["priest"]
 ancestors = [{ person = "seraiah-chief-priest", kind = "blood", label = { en = "grandson of Seraiah", it = "nipote di Seraia" }, sources = [{ cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }, "1 Chr 6:14-15"] }]
 region = "judah"
@@ -242,6 +244,7 @@ sources = ["Hag 1:1", "Hag 2:10", { cite = "it-1 “Haggai”", url = "https://w
 id = "zechariah"
 name = { en = "Zechariah (prophet)", it = "Zaccaria (profeta)" }
 sex = "male"
+parents = ["berechiah-father-prophet-zechariah"]
 roles = ["prophet"]
 region = "judah"
 refs = ["Zech 1:1", "Ezra 5:1"]

@@ -134,6 +134,7 @@ notes = "Window: the reign of Zedekiah, 617-607 BCE (entry zedekiah; Jer 21:1). 
 id = "gomer-daughter-of-diblaim"
 name = { en = "Gomer (daughter of Diblaim)", it = "Gomer (figlia di Diblaim)" }
 sex = "female"
+parents = ["diblaim"]
 spouses = ["hosea"]
 region = "samaria"
 refs = ["Hos 1:2-9"]

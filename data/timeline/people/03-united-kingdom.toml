@@ -146,6 +146,7 @@ confidence = "low"
 [[people]]
 id = "ethan"
 name = { en = "Ethan", it = "Etan" }
+parents = ["kushaiah"]
 region = "judah"
 refs = ["1 Ki 4:31", "1 Chr 15:17-19"]
 tags = ["levite", "writer"]

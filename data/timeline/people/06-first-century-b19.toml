@@ -85,7 +85,7 @@ notes = "Window: the townspeople name him while Jesus teaches in his home territ
 id = "herodias"
 name = { en = "Herodias", it = "Erodiade" }
 sex = "female"
-spouses = ["herod-antipas"]
+spouses = ["herod-antipas", "philip-brother-of-herod"]
 refs = ["Matt 14:3"]
 confidence = "high"
 sources = ["Matt 14:3"]
@@ -269,6 +269,7 @@ notes = "Window: he comes to Jesus during jesus-ministry (29-33 CE). The place i
 id = "bartimaeus"
 name = { en = "Bartimaeus", it = "Bartimeo" }
 sex = "male"
+parents = ["timaeus"]
 importance = "minor"
 refs = ["Mark 10:46-47"]
 confidence = "high"
@@ -350,6 +351,7 @@ notes = "Window: Jesus is brought to the temple when the time for purification c
 id = "anna"
 name = { en = "Anna", it = "Anna" }
 sex = "female"
+parents = ["phanuel"]
 roles = ["prophet"]
 importance = "minor"
 refs = ["Luke 2:36-38"]
@@ -901,6 +903,7 @@ notes = "Window: Acts 6:1-5 comes after Pentecost 33 CE and before the stoning o
 id = "rufus"
 name = { en = "Rufus", it = "Rufo" }
 sex = "male"
+parents = ["simon-of-cyrene"]
 importance = "minor"
 refs = ["Rom 16:13"]
 confidence = "high"

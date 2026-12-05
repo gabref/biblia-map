@@ -329,6 +329,7 @@ notes = "End from Dan 5:30 and Insight; start unknown."
 id = "darius-mede-king-over"
 name = { en = "Darius the Mede", it = "Dario il medo" }
 sex = "male"
+parents = ["ahasuerus-father-of-darius"]
 roles = ["ruler"]
 region = "babylonia"
 born = { year = "c. 601 BCE", confidence = "medium", sources = ["Dan 5:31"], notes = "Derived: about 62 years old (Dan 5:31) when Babylon fell in 539 BCE; 539 + 62 = 601." }

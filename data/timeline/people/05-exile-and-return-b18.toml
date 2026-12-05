@@ -524,6 +524,7 @@ notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there
 id = "azariah-son-of-hoshaiah"
 name = { en = "Azariah (son of Hoshaiah)", it = "Azaria (figlio di Osaia)" }
 sex = "male"
+parents = ["hoshaiah-father-of-jezaniah"]
 region = "judah"
 refs = ["Jer 43:2"]
 importance = "minor"
@@ -562,6 +563,7 @@ notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the si
 id = "jaazaniah-son-of-azzur"
 name = { en = "Jaazaniah (son of Azzur)", it = "Iaazania (figlio di Azzur)" }
 sex = "male"
+parents = ["azzur-father-prince-jaazaniah"]
 region = "judah"
 refs = ["Ezek 11:1"]
 importance = "minor"
@@ -581,6 +583,7 @@ notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the si
 id = "pelatiah-son-of-benaiah"
 name = { en = "Pelatiah (son of Benaiah)", it = "Pelatia (figlio di Benaia)" }
 sex = "male"
+parents = ["benaiah-father-of-pelatiah"]
 region = "judah"
 refs = ["Ezek 11:1", "Ezek 11:13"]
 importance = "minor"
@@ -695,6 +698,7 @@ notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to th
 id = "josiah-son-of-zephaniah"
 name = { en = "Josiah (son of Zephaniah)", it = "Giosia (figlio di Sofonia)" }
 sex = "male"
+parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:10"]
 importance = "minor"
@@ -714,6 +718,7 @@ notes = "Window: Zech 6:9-15 follows the night visions that Zech 1:7 dates to th
 id = "hen"
 name = { en = "Hen (son of Zephaniah)", it = "Hen (figlio di Sofonia)" }
 sex = "male"
+parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:14"]
 importance = "minor"

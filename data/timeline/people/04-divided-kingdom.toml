@@ -96,6 +96,7 @@ id = "joel"
 name = { en = "Joel", it = "Gioele" }
 region = "judah"
 sex = "male"
+parents = ["pethuel"]
 roles = ["prophet"]
 refs = ["Joel 1:1"]
 tags = ["prophet", "writer"]
@@ -126,6 +127,7 @@ id = "hosea"
 name = { en = "Hosea", it = "Osea" }
 region = "samaria"
 sex = "male"
+parents = ["beeri-father-prophet-hosea"]
 roles = ["prophet"]
 refs = ["Hos 1:1"]
 tags = ["prophet", "writer"]
@@ -235,6 +237,7 @@ id = "zephaniah"
 name = { en = "Zephaniah", it = "Sofonia" }
 region = "judah"
 sex = "male"
+parents = ["cushi-father-prophet-zephaniah"]
 roles = ["prophet"]
 refs = ["Zeph 1:1"]
 tags = ["prophet", "writer"]

@@ -36,6 +36,15 @@ tags = ["levite", "korahite", "gatekeeper"]
 sources = ["1 Chr 9:19", "1 Chr 9:31"]
 notes = "1 Chr 9:19: Shallum son of Kore, with his brothers the Korahites, over the duties of the service, doorkeepers of the tent. A Shallum is also named as the head of the gatekeepers, at the king’s gate to the east (9:17-18); the text does not say it is the same man. He may be the Meshelemiah (also a son of Kore) of 1 Chr 26:1, whose lot was the east gate (26:14, Shelemiah); no verse says so, so they stay separate entries."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1105 BCE", "995 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:19", "1 Chr 9:31"]
+notes = "Estimated: 1 generation up to kore-father-of-shallum and 1 generation down to meshelemiah (a sibling) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "meshelemiah"
 name = { en = "Meshelemiah", it = "Meselemia" }
@@ -89,10 +98,20 @@ tags = ["levite", "korahite"]
 sources = ["1 Chr 9:31"]
 notes = "1 Chr 9:31: Mattithiah of the Levites, firstborn of Shallum the Korahite, in the office of trust over the things baked in pans. The Shallum is taken as the Shallum son of Kore named in 9:19 in the same list of Korahites; the verse does not say so. Not the musician Mattithiah of 1 Chr 15:18 (entry mattithiah-levite-musician). Old id mattithiah-firstborn-shallum-korahite."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1090 BCE", "945 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 9:31"]
+notes = "Estimated: 2 generations up to kore-father-of-shallum and 1 generation down to meshelemiah (an uncle or aunt) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "zechariah-son-of-jeiel"
 name = { en = "Zechariah (son of Jeiel)", it = "Zaccaria (figlio di Ieiel)" }
 sex = "male"
+parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 9:37"]
 importance = "minor"
 tags = ["benjamite"]
@@ -117,6 +136,15 @@ refs = ["1 Chr 11:26"]
 importance = "minor"
 sources = ["1 Chr 11:26"]
 notes = "1 Chr 11:26: Elhanan the son of Dodo of Bethlehem; “of Bethlehem” may qualify Dodo or Elhanan, the verse does not decide. Not Dodo the Ahohite, father of Eleazar (entry dodo-the-ahohite, 1 Chr 11:12). Link to add: elhanan-son-of-dodo parents = [dodo-father-of-elhanan]."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:26"]
+notes = "Estimated: 1 generation above elhanan-son-of-dodo (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shagee"
@@ -154,6 +182,15 @@ importance = "minor"
 sources = ["1 Chr 11:38"]
 notes = "1 Chr 11:38: Mibhar the son of Hagri. Link to add: mibhar parents = [hagri]. 2 Sam 23:36 has Bani the Gadite in the same place of the list; not merged. Not Jaziz the Hagrite (1 Chr 27:31)."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:38"]
+notes = "Estimated: 1 generation above mibhar (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "nathan-brother-of-joel"
 name = { en = "Nathan (brother of Joel)", it = "Natan (fratello di Gioele)" }
@@ -172,6 +209,15 @@ importance = "minor"
 sources = ["1 Chr 11:42"]
 notes = "A Reubenite, father of Adina, a head of the Reubenites (1 Chr 11:42). Link to add: adina parents = [shiza]."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:42"]
+notes = "Estimated: 1 generation above adina (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "maacah-father-of-hanan"
 name = { en = "Maacah (father of Hanan)", it = "Maaca (padre di Canan)" }
@@ -180,6 +226,15 @@ refs = ["1 Chr 11:43"]
 importance = "minor"
 sources = ["1 Chr 11:43"]
 notes = "1 Chr 11:43: Hanan the son of Maacah (entry hanan-son-of-maacah). 1 Chr 27:16 names Shephatiah son of Maacah, a Simeonite chief (entry shephatiah-son-of-maacah); the checklist row joins them, but no verse says the two Maacahs are one man, so only Hanan is linked (outside). Not Maacah the father of Achish (1 Ki 2:39)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:43"]
+notes = "Estimated: 1 generation above hanan-son-of-maacah (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hotham-father-of-shama"
@@ -190,6 +245,15 @@ importance = "minor"
 sources = ["1 Chr 11:44"]
 notes = "1 Chr 11:44: Shama and Jeiel, the sons of Hotham the Aroerite (entries shama and jeiel-son-of-hotham). Not Hotham son of Heber (1 Chr 7:32). Links to add: shama and jeiel-son-of-hotham parents = [hotham-father-of-shama]."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:44"]
+notes = "Estimated: 1 generation above jeiel-son-of-hotham (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "shimri-father-of-jediael"
 name = { en = "Shimri (father of Jediael)", it = "Simri (padre di Iediael)" }
@@ -199,6 +263,15 @@ importance = "minor"
 sources = ["1 Chr 11:45"]
 notes = "1 Chr 11:45: Jediael the son of Shimri, and Joha his brother (entries jediael-son-of-shimri and joha-son-of-shimri). Not Shimri son of Hosah (1 Chr 26:10). Links to add: both sons parents = [shimri-father-of-jediael]."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:45"]
+notes = "Estimated: 1 generation above jediael-son-of-shimri (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "elnaam"
 name = { en = "Elnaam", it = "Elnaam" }
@@ -207,6 +280,15 @@ refs = ["1 Chr 11:46"]
 importance = "minor"
 sources = ["1 Chr 11:46"]
 notes = "1 Chr 11:46: Jeribai and Joshaviah the sons of Elnaam (entries jeribai and joshaviah). Links to add: both parents = [elnaam]."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:46"]
+notes = "Estimated: 1 generation above jeribai (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azmaveth-father-of-jeziel"
@@ -218,6 +300,15 @@ tags = ["benjamite"]
 sources = ["1 Chr 12:3"]
 notes = "1 Chr 12:2-3: Jeziel and Pelet the sons of Azmaveth, among the Benjamite archers who came to David at Ziklag (entries jeziel and pelet-son-of-azmaveth). Not Azmaveth the Baharumite (2 Sam 23:31) nor Azmaveth son of Adiel (1 Chr 27:25). Links to add: both sons parents = [azmaveth-father-of-jeziel]."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1180 BCE", "1090 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 12:3"]
+notes = "Estimated: 1 generation above jeziel (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "shemaah"
 name = { en = "Shemaah (the Gibeathite)", it = "Semaa (il Ghibeatita)" }
@@ -228,6 +319,15 @@ tags = ["benjamite"]
 sources = ["1 Chr 12:3"]
 notes = "1 Chr 12:3: Ahiezer, the head, and Joash, both sons of Shemaah the Gibeathite, among the men who came to David at Ziklag (entries ahiezer-benjamite-warrior-joined and joash-benjamite-warrior-joined). Links to add: both parents = [shemaah]."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1180 BCE", "1090 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 12:3"]
+notes = "Estimated: 1 generation above ahiezer-benjamite-warrior-joined (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "jeroham-of-gedor"
 name = { en = "Jeroham (of Gedor)", it = "Ieroam (di Ghedor)" }
@@ -236,6 +336,15 @@ refs = ["1 Chr 12:7"]
 importance = "minor"
 sources = ["1 Chr 12:7"]
 notes = "1 Chr 12:7: Joelah and Zebadiah the sons of Jeroham of Gedor (entries joelah and zebadiah-son-of-jeroham). Links to add: both parents = [jeroham-of-gedor]. Old id jeroham-gedor-father-two."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1180 BCE", "1090 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 12:7"]
+notes = "Estimated: 1 generation above joelah (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "kushaiah"
@@ -246,6 +355,15 @@ importance = "minor"
 tags = ["levite", "merarite"]
 sources = ["1 Chr 15:17"]
 notes = "1 Chr 15:17: Ethan the son of Kushaiah, of the Merarites, appointed a singer for the bringing up of the Ark. 1 Chr 6:44 names Ethan son of Kishi of Merari (entry kishi); the two names may be one man, but no verse says so, so they are separate. Link to add: ethan parents = [kushaiah]."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1170 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 15:17"]
+notes = "Estimated: 1 generation above ethan (reference year 1053 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jair-father-of-elhanan"

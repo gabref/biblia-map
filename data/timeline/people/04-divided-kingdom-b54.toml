@@ -12,10 +12,20 @@ confidence = "medium"
 id = "jerahmeel-son-of-kish"
 name = { en = "Jerahmeel", it = "Ierameel" }
 sex = "male"
+parents = ["kish-son-of-mahli"]
 refs = ["1 Chr 24:29"]
 importance = "minor"
 sources = ["1 Chr 24:29"]
 notes = "1 Chr 24:29: of Kish, the sons of Kish: Jerahmeel; 24:30 closes the Levite houses (these were the sons of Levi). Kish is not linked here: 23:21 says the Kish of this house is a son of Mahli, and that Kish has no entry yet."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1030 BCE", "985 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 24:29"]
+notes = "Estimated: 1 generation below kish-son-of-mahli (reference year 1037 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zabdiel-father-of-jashobeam"

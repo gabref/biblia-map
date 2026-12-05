@@ -328,6 +328,7 @@ notes = "Window = the whole reign of Ahaz of Judah, 761 to 746 in 04-divided-kin
 id = "urijah-son-of-shemaiah"
 name = { en = "Urijah (son of Shemaiah)", it = "Uria (figlio di Semaia)" }
 sex = "male"
+parents = ["shemaiah-father-prophet-urijah"]
 roles = ["prophet"]
 region = "judah"
 refs = ["Jer 26:20-23"]
@@ -433,6 +434,7 @@ notes = "Derived from the 18th year of Josiah (642 in event josiah-finds-the-law
 id = "baruch-son-of-neriah"
 name = { en = "Baruch", it = "Baruc" }
 sex = "male"
+parents = ["neriah"]
 region = "judah"
 refs = ["Jer 36", "Jer 32:12-16", "Jer 43:1-7"]
 tags = ["scribe", "writer"]
@@ -463,6 +465,7 @@ notes = "Derived: Johanan took Baruch and Jeremiah to Egypt as far as Tahpanhes 
 id = "seraiah-son-of-neriah"
 name = { en = "Seraiah (Baruch’s brother)", it = "Seraia (fratello di Baruc)" }
 sex = "male"
+parents = ["neriah"]
 region = "judah"
 refs = ["Jer 51:59-64"]
 tags = ["official"]
@@ -484,6 +487,7 @@ notes = "Derived: the 4th year of Zedekiah, who began in 617 (617 - 3 = 614; Zed
 id = "hananiah-son-of-azzur"
 name = { en = "Hananiah (son of Azzur)", it = "Hanania (figlio di Azzur)" }
 sex = "male"
+parents = ["azzur-father-prophet-hananiah"]
 region = "judah"
 refs = ["Jer 28"]
 tags = ["false-prophet"]

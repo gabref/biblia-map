@@ -422,6 +422,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jathniel"
 name = { en = "Jathniel", it = "Iatniel" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:2"]
 importance = "minor"
@@ -443,6 +444,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jediael-son-of-meshelemiah"
 name = { en = "Jediael", it = "Iediael" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:2"]
 importance = "minor"
@@ -464,6 +466,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "zebadiah-son-of-meshelemiah"
 name = { en = "Zebadiah", it = "Zebadia" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:2"]
 importance = "minor"
@@ -485,6 +488,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "elam-son-of-meshelemiah"
 name = { en = "Elam", it = "Elam" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:3"]
 importance = "minor"
@@ -506,6 +510,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "elieho-enai-son-of-meshelemiah"
 name = { en = "Elieho-enai", it = "Elieo-Enai" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:3"]
 importance = "minor"
@@ -527,6 +532,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jehohanan-son-of-meshelemiah"
 name = { en = "Jehohanan", it = "Ieoanan" }
 sex = "male"
+parents = ["meshelemiah"]
 region = "judah"
 refs = ["1 Chr 26:3"]
 importance = "minor"
@@ -976,6 +982,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "jeshaiah-of-eliezers-line"
 name = { en = "Jeshaiah", it = "Isaia" }
 sex = "male"
+parents = ["rehabiah"]
 region = "judah"
 refs = ["1 Chr 26:25"]
 importance = "minor"
@@ -997,6 +1004,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "joram-of-eliezers-line"
 name = { en = "Joram", it = "Ioram" }
 sex = "male"
+parents = ["jeshaiah-of-eliezers-line"]
 region = "judah"
 refs = ["1 Chr 26:25"]
 importance = "minor"
@@ -1018,6 +1026,7 @@ notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was
 id = "zichri-of-eliezers-line"
 name = { en = "Zichri", it = "Zicri" }
 sex = "male"
+parents = ["joram-of-eliezers-line"]
 region = "judah"
 refs = ["1 Chr 26:25"]
 importance = "minor"

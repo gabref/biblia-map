@@ -219,6 +219,7 @@ notes = "Window: named only as a relation, so the only bound is the one the rela
 id = "nethaniah-father-of-ishmael"
 name = { en = "Nethaniah", it = "Netania" }
 sex = "male"
+parents = ["elishama-grandfather-ishmael-royal"]
 region = "judah"
 refs = ["2 Ki 25:23", "2 Ki 25:25", "Jer 41:1"]
 importance = "minor"

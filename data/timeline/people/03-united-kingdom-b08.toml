@@ -9,6 +9,7 @@ confidence = "medium"
 id = "joha-son-of-shimri"
 name = { en = "Joha", it = "Ioha" }
 sex = "male"
+parents = ["shimri-father-of-jediael"]
 relations = [{ person = "jediael-son-of-shimri", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 11:45"]
 tags = ["tizite"]
@@ -70,6 +71,7 @@ notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45
 id = "jeribai"
 name = { en = "Jeribai", it = "Ieribai" }
 sex = "male"
+parents = ["elnaam"]
 relations = [{ person = "joshaviah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 11:46"]
 importance = "minor"
@@ -90,6 +92,7 @@ notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45
 id = "joshaviah"
 name = { en = "Joshaviah", it = "Iosavia" }
 sex = "male"
+parents = ["elnaam"]
 relations = [{ person = "jeribai", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 11:46"]
 importance = "minor"
@@ -168,6 +171,7 @@ notes = "Window: the list names David’s mighty warriors (1 Chr 11:10-11, 11:45
 id = "ahiezer-benjamite-warrior-joined"
 name = { en = "Ahiezer", it = "Ahiezer" }
 sex = "male"
+parents = ["shemaah"]
 relations = [{ person = "joash-benjamite-warrior-joined", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:3"]
 tags = ["benjamite", "archer"]
@@ -189,6 +193,7 @@ notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul st
 id = "joash-benjamite-warrior-joined"
 name = { en = "Joash", it = "Ioas" }
 sex = "male"
+parents = ["shemaah"]
 relations = [{ person = "ahiezer-benjamite-warrior-joined", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:3"]
 tags = ["benjamite", "archer"]
@@ -210,6 +215,7 @@ notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul st
 id = "jeziel"
 name = { en = "Jeziel", it = "Ieziel" }
 sex = "male"
+parents = ["azmaveth-father-of-jeziel"]
 relations = [{ person = "pelet-son-of-azmaveth", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:3"]
 tags = ["benjamite", "archer"]
@@ -231,6 +237,7 @@ notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul st
 id = "pelet-son-of-azmaveth"
 name = { en = "Pelet", it = "Pelet" }
 sex = "male"
+parents = ["azmaveth-father-of-jeziel"]
 relations = [{ person = "jeziel", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:3"]
 tags = ["benjamite", "archer"]
@@ -592,6 +599,7 @@ notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul st
 id = "joelah"
 name = { en = "Joelah", it = "Ioela" }
 sex = "male"
+parents = ["jeroham-of-gedor"]
 relations = [{ person = "zebadiah-son-of-jeroham", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:7"]
 importance = "minor"
@@ -612,6 +620,7 @@ notes = "Window: 1 Chr 12:1 says these men came to David at Ziklag while Saul st
 id = "zebadiah-son-of-jeroham"
 name = { en = "Zebadiah", it = "Zebadia" }
 sex = "male"
+parents = ["jeroham-of-gedor"]
 relations = [{ person = "joelah", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 refs = ["1 Chr 12:7"]
 importance = "minor"

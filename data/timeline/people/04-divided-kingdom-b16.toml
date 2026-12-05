@@ -10,6 +10,7 @@ confidence = "medium"
 id = "ahab-son-of-kolaiah"
 name = { en = "Ahab (son of Kolaiah)", it = "Acab (figlio di Colaia)" }
 sex = "male"
+parents = ["kolaiah-father-false-prophet"]
 region = "babylonia"
 refs = ["Jer 29:21"]
 importance = "minor"
@@ -117,6 +118,7 @@ notes = "Derived: Jer 32:1 gives the 10th year of Zedekiah (and the 18th of Nebu
 id = "jaazaniah-son-of-jeremiah"
 name = { en = "Jaazaniah (son of Jeremiah)", it = "Iaazania (figlio di Geremia)" }
 sex = "male"
+parents = ["jeremiah-father-of-jaazaniah"]
 region = "judah"
 refs = ["Jer 35:3"]
 importance = "minor"
@@ -138,6 +140,7 @@ notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE
 id = "maaseiah-son-of-shallum"
 name = { en = "Maaseiah (son of Shallum)", it = "Maaseia (figlio di Sallum)" }
 sex = "male"
+parents = ["shallum-father-doorkeeper-maaseiah"]
 region = "judah"
 refs = ["Jer 35:4"]
 importance = "minor"
@@ -201,6 +204,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "delaiah-son-of-shemaiah"
 name = { en = "Delaiah (son of Shemaiah)", it = "Delaia (figlio di Semaia)" }
 sex = "male"
+parents = ["shemaiah-father-prince-delaiah"]
 region = "judah"
 refs = ["Jer 36:12", "Jer 36:25"]
 importance = "minor"
@@ -264,6 +268,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "jehudi"
 name = { en = "Jehudi", it = "Ieudi" }
 sex = "male"
+parents = ["nethaniah-father-of-jehudi"]
 region = "judah"
 refs = ["Jer 36:14", "Jer 36:21-23"]
 importance = "minor"
@@ -306,6 +311,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "seraiah-son-of-azriel"
 name = { en = "Seraiah (son of Azriel)", it = "Seraia (figlio di Azriel)" }
 sex = "male"
+parents = ["azriel-father-of-seraiah"]
 region = "judah"
 refs = ["Jer 36:26"]
 importance = "minor"
@@ -326,6 +332,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "shelemiah-son-of-abdeel"
 name = { en = "Shelemiah (son of Abdeel)", it = "Selemia (figlio di Abdeel)" }
 sex = "male"
+parents = ["abdeel"]
 region = "judah"
 refs = ["Jer 36:26"]
 importance = "minor"
@@ -346,6 +353,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "jehucal"
 name = { en = "Jehucal", it = "Ieucal" }
 sex = "male"
+parents = ["shelemiah-father-of-jehucal"]
 region = "judah"
 refs = ["Jer 37:3", "Jer 38:1"]
 importance = "minor"
@@ -367,6 +375,7 @@ notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 
 id = "irijah"
 name = { en = "Irijah", it = "Ireia" }
 sex = "male"
+ancestors = [{ person = "hananiah-grandfather-irijah", refs = "Jer 37:13" }]
 region = "judah"
 refs = ["Jer 37:13-14"]
 importance = "minor"
@@ -409,6 +418,7 @@ notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 
 id = "gedaliah-son-of-pashhur"
 name = { en = "Gedaliah (son of Pashhur)", it = "Ghedalia (figlio di Pasur)" }
 sex = "male"
+parents = ["pashhur-father-prince-gedaliah"]
 region = "judah"
 refs = ["Jer 38:1"]
 importance = "minor"
@@ -429,6 +439,7 @@ notes = "Window: the siege of Jerusalem, 609 BCE (event jerusalem-siege-begins, 
 id = "shephatiah-son-of-mattan"
 name = { en = "Shephatiah (son of Mattan)", it = "Sefatia (figlio di Mattan)" }
 sex = "male"
+parents = ["mattan-father-of-shephatiah"]
 region = "judah"
 refs = ["Jer 38:1"]
 importance = "minor"

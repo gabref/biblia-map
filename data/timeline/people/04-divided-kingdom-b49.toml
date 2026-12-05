@@ -457,12 +457,12 @@ notes = "1 Chr 6:23: Assir his son, Elkanah his son, Ebiasaph his son, Assir his
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1512 BCE", "1310 BCE"] }
+when = { between = ["1620 BCE", "1310 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 6:23"]
-notes = "Estimated: 5 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1512 BCE: korah-son-of-izhar, an ancestor, 2 generations up, is dated by its first period (from 1512 BCE–1474 BCE). Not a date stated by any source."
+notes = "Estimated: 5 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ebiasaph"
@@ -477,12 +477,12 @@ notes = "1 Chr 6:23: Elkanah his son, Ebiasaph his son. 6:37 gives Ebiasaph as s
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1512 BCE", "1215 BCE"] }
+when = { between = ["1590 BCE", "1215 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 6:23", "1 Chr 6:37"]
-notes = "Estimated: 6 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and not before 1512 BCE: korah-son-of-izhar, an ancestor, 3 generations up, is dated by its first period (from 1512 BCE–1474 BCE). Not a date stated by any source."
+notes = "Estimated: 6 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "assir-son-of-ebiasaph"

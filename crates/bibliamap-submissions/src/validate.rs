@@ -1,0 +1,622 @@
+//! Input validation for the submission form (spec §5.4): every field is cleaned and every
+//! error is reported at once, so the form can mark all of them in one round trip.
+
+use serde::{Deserialize, Serialize};
+use unicode_normalization::UnicodeNormalization;
+use unicode_normalization::char::is_combining_mark;
+
+use crate::model::{Basis, Kind, Lang};
+use crate::store::SourceRow;
+
+pub const NOTICE_VERSION: &str = "2026-12-05";
+pub const LICENCE_VERSION: &str = "2026-12-05";
+
+const TITLE_MAX: usize = 120;
+const CLAIM_MAX: usize = 600;
+const CITATION_MAX: usize = 200;
+const LINK_MAX: usize = 500;
+const EXISTING_MAX: usize = 300;
+const REASONING_MAX: usize = 10_000;
+const ANSWER_MAX: usize = 10_000;
+const NAME_MAX: usize = 80;
+const EMAIL_MAX: usize = 254;
+const SOURCES_MAX: usize = 8;
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SubmissionForm {
+   pub kind: String,
+   pub title: String,
+   pub existing_entry: Option<String>,
+   pub claim: String,
+   pub sources: Vec<SourceForm>,
+   pub reasoning: Option<String>,
+   pub credit: bool,
+   pub name: Option<String>,
+   pub email: Option<String>,
+   pub age16: bool,
+   pub licence: bool,
+   pub privacy: bool,
+   pub notice_version: String,
+   pub licence_version: String,
+   pub lang: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SourceForm {
+   pub basis: String,
+   pub citation: String,
+   pub link: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct FieldError {
+   pub field: String,
+   pub code: &'static str,
+   #[serde(skip_serializing_if = "Option::is_none")]
+   pub max: Option<usize>,
+}
+
+#[derive(Debug, Clone)]
+pub struct CleanSubmission {
+   pub kind: Kind,
+   pub title: String,
+   pub existing_entry: Option<String>,
+   pub claim: String,
+   pub sources: Vec<SourceRow>,
+   pub reasoning: Option<String>,
+   pub credit_name: Option<String>,
+   pub email: Option<String>,
+   pub lang: Lang,
+}
+
+/// NFC, `\r\n` to `\n`, trim; then reject control characters and over-long text.
+/// Length counts Unicode scalar values after normalisation.
+pub fn clean_text(raw: &str, max: usize, multiline: bool) -> Result<String, &'static str> {
+   let normal: String = raw.nfc().collect();
+   let text = normal.replace("\r\n", "\n");
+   let text = text.trim();
+   for c in text.chars() {
+      let allowed = c == '\t' || (c == '\n' && multiline);
+      if c.is_control() && !allowed {
+         return Err("control_chars");
+      }
+   }
+   if text.chars().count() > max {
+      return Err("too_long");
+   }
+   Ok(text.to_owned())
+}
+
+/// A name shown publicly as credit (spec §5.4): plain letters, no contact data or links.
+pub fn check_name(raw: &str) -> Result<String, &'static str> {
+   let name = clean_text(raw, NAME_MAX, false)?;
+   if name.is_empty() {
+      return Err("name");
+   }
+   let plain = name
+      .chars()
+      .all(|c| c.is_alphabetic() || is_combining_mark(c) || c.is_numeric() || " .'’-".contains(c));
+   if !plain || name.contains('@') {
+      return Err("name");
+   }
+   let mut run = 0;
+   for c in name.chars() {
+      run = if c.is_numeric() { run + 1 } else { 0 };
+      if run > 4 {
+         return Err("name");
+      }
+   }
+   let lower = name.to_lowercase();
+   if lower.contains("http") || lower.contains("www.") || has_domain_like_dot(&name) {
+      return Err("name");
+   }
+   Ok(name)
+}
+
+/// A `.` followed by two or more letters and then a space or the end: `spam.com`.
+fn has_domain_like_dot(text: &str) -> bool {
+   let chars: Vec<char> = text.chars().collect();
+   chars.iter().enumerate().any(|(i, &c)| {
+      if c != '.' {
+         return false;
+      }
+      let letters = chars[i + 1..]
+         .iter()
+         .take_while(|c| c.is_alphabetic())
+         .count();
+      letters >= 2 && chars.get(i + 1 + letters).is_none_or(|c| *c == ' ')
+   })
+}
+
+pub fn check_email(raw: &str) -> Result<String, &'static str> {
+   let email = clean_text(raw, EMAIL_MAX, false).map_err(|e| match e {
+      "too_long" => "too_long",
+      _ => "email",
+   })?;
+   let mut parts = email.split('@');
+   let (Some(local), Some(domain), None) = (parts.next(), parts.next(), parts.next()) else {
+      return Err("email");
+   };
+   let local_len = local.chars().count();
+   let ok = (1..=64).contains(&local_len)
+      && !local.contains(char::is_whitespace)
+      && domain.contains('.')
+      && !domain.contains(char::is_whitespace)
+      && !domain.starts_with('.')
+      && !domain.ends_with('.');
+   if ok { Ok(email) } else { Err("email") }
+}
+
+/// Markup that a browser could take for a tag: `<` plus a letter, `/` and a letter, or `!`.
+/// Inline code spans and fenced code blocks are ignored.
+pub fn has_html(text: &str) -> bool {
+   let outside = strip_code(text);
+   let chars: Vec<char> = outside.chars().collect();
+   chars.iter().enumerate().any(|(i, &c)| {
+      if c != '<' {
+         return false;
+      }
+      match (chars.get(i + 1), chars.get(i + 2)) {
+         (Some(a), _) if a.is_ascii_alphabetic() || *a == '!' => true,
+         (Some('/'), Some(b)) => b.is_ascii_alphabetic(),
+         _ => false,
+      }
+   })
+}
+
+/// The text without fenced blocks (a fence never closed does not hide anything) and
+/// without inline code spans.
+fn strip_code(text: &str) -> String {
+   let mut kept = String::new();
+   let mut fenced = String::new();
+   let mut in_fence = false;
+   for line in text.split('\n') {
+      if line.trim_start().starts_with("```") {
+         fenced.clear();
+         in_fence = !in_fence;
+         continue;
+      }
+      let target = if in_fence { &mut fenced } else { &mut kept };
+      target.push_str(line);
+      target.push('\n');
+   }
+   if in_fence {
+      kept.push_str(&fenced);
+   }
+   let mut out = String::new();
+   let mut rest = kept.as_str();
+   while let Some(open) = rest.find('`') {
+      out.push_str(&rest[..open]);
+      let after = &rest[open + 1..];
+      match after.find('`') {
+         Some(close) => rest = &after[close + 1..],
+         None => {
+            out.push('`');
+            rest = after;
+         }
+      }
+   }
+   out.push_str(rest);
+   out
+}
+
+/// The `http://` and `https://` addresses in a text, without trailing punctuation.
+pub fn links(text: &str) -> Vec<String> {
+   let mut found = Vec::new();
+   let mut rest = text;
+   while let Some(start) = ["https://", "http://"]
+      .iter()
+      .filter_map(|p| rest.find(p))
+      .min()
+   {
+      let tail = &rest[start..];
+      let end = tail.find(char::is_whitespace).unwrap_or(tail.len());
+      let url = tail[..end].trim_end_matches(['.', ',', ';', ':', '!', '?', ')', ']', '"', '\'']);
+      found.push(url.to_owned());
+      rest = &tail[end..];
+   }
+   found
+}
+
+/// The contributor's answer to an owner question.
+pub fn check_answer(raw: &str) -> Result<String, &'static str> {
+   let answer = clean_text(raw, ANSWER_MAX, true)?;
+   if has_html(&answer) {
+      return Err("html");
+   }
+   Ok(answer)
+}
+
+struct Collector {
+   errors: Vec<FieldError>,
+}
+
+impl Collector {
+   fn push(&mut self, field: impl Into<String>, code: &'static str, max: Option<usize>) {
+      let max = if code == "too_long" { max } else { None };
+      self.errors.push(FieldError {
+         field: field.into(),
+         code,
+         max,
+      });
+   }
+
+   /// A cleaned free-text field; `html` is refused when `no_html`. `None` when it failed.
+   fn text(
+      &mut self,
+      field: &str,
+      raw: &str,
+      max: usize,
+      multiline: bool,
+      no_html: bool,
+   ) -> Option<String> {
+      match clean_text(raw, max, multiline) {
+         Ok(text) if no_html && has_html(&text) => {
+            self.push(field, "html", None);
+            None
+         }
+         Ok(text) => Some(text),
+         Err(code) => {
+            self.push(field, code, Some(max));
+            None
+         }
+      }
+   }
+
+   fn required(&mut self, field: &str, raw: &str, max: usize, multiline: bool) -> Option<String> {
+      let text = self.text(field, raw, max, multiline, true)?;
+      if text.is_empty() {
+         self.push(field, "required", None);
+         return None;
+      }
+      Some(text)
+   }
+
+   /// An optional https link: blank is `None`.
+   fn link(&mut self, field: &str, raw: Option<&str>, max: usize) -> Option<String> {
+      let text = self.text(field, raw?, max, false, false)?;
+      if text.is_empty() {
+         return None;
+      }
+      if !text.starts_with("https://") {
+         self.push(field, "https_only", None);
+         return None;
+      }
+      if text.contains(char::is_whitespace) {
+         self.push(field, "invalid", None);
+         return None;
+      }
+      Some(text)
+   }
+}
+
+fn parse_basis(s: &str) -> Option<Basis> {
+   match s {
+      "scripture" => Some(Basis::Scripture),
+      "publication" => Some(Basis::Publication),
+      "historical" => Some(Basis::Historical),
+      _ => None,
+   }
+}
+
+pub fn validate_form(form: SubmissionForm) -> Result<CleanSubmission, Vec<FieldError>> {
+   let mut c = Collector { errors: Vec::new() };
+
+   let kind = form.kind.parse::<Kind>().ok();
+   if kind.is_none() {
+      c.push("kind", "invalid", None);
+   }
+   let lang = form.lang.parse::<Lang>().ok();
+   if lang.is_none() {
+      c.push("lang", "invalid", None);
+   }
+   let title = c.required("title", &form.title, TITLE_MAX, false);
+   let claim = c.required("claim", &form.claim, CLAIM_MAX, true);
+   let existing_entry = c.link(
+      "existingEntry",
+      form.existing_entry.as_deref(),
+      EXISTING_MAX,
+   );
+   let reasoning = form
+      .reasoning
+      .as_deref()
+      .and_then(|r| c.text("reasoning", r, REASONING_MAX, true, true))
+      .filter(|r| !r.is_empty());
+
+   let mut sources = Vec::new();
+   if form.sources.is_empty() || form.sources.len() > SOURCES_MAX {
+      c.push("sources", "sources_count", Some(SOURCES_MAX));
+   } else {
+      for (i, source) in form.sources.iter().enumerate() {
+         let basis = parse_basis(&source.basis);
+         if basis.is_none() {
+            c.push(format!("sources[{i}].basis"), "invalid", None);
+         }
+         let citation = c.required(
+            &format!("sources[{i}].citation"),
+            &source.citation,
+            CITATION_MAX,
+            false,
+         );
+         let link_field = format!("sources[{i}].link");
+         let before = c.errors.len();
+         let link = c.link(&link_field, source.link.as_deref(), LINK_MAX);
+         if basis == Some(Basis::Publication) && link.is_none() && c.errors.len() == before {
+            c.push(link_field, "link_required", None);
+         }
+         if let (Some(basis), Some(citation)) = (basis, citation) {
+            sources.push(SourceRow {
+               basis,
+               citation,
+               link,
+            });
+         }
+      }
+   }
+
+   let mut credit_name = None;
+   if form.credit {
+      match form.name.as_deref().map(str::trim) {
+         None | Some("") => c.push("name", "required", None),
+         Some(raw) => match check_name(raw) {
+            Ok(name) => credit_name = Some(name),
+            Err(code) => c.push("name", code, Some(NAME_MAX)),
+         },
+      }
+   }
+   let mut email = None;
+   if let Some(raw) = form.email.as_deref().filter(|e| !e.trim().is_empty()) {
+      match check_email(raw) {
+         Ok(clean) => email = Some(clean),
+         Err(code) => c.push("email", code, Some(EMAIL_MAX)),
+      }
+   }
+
+   if !form.age16 {
+      c.push("age16", "must_accept", None);
+   }
+   if !form.licence {
+      c.push("licence", "must_accept", None);
+   }
+   if form.notice_version != NOTICE_VERSION || form.licence_version != LICENCE_VERSION {
+      c.push("privacy", "notice_changed", None);
+   } else if !form.privacy {
+      c.push("privacy", "must_accept", None);
+   }
+
+   match (c.errors.is_empty(), kind, lang, title, claim) {
+      (true, Some(kind), Some(lang), Some(title), Some(claim)) => Ok(CleanSubmission {
+         kind,
+         title,
+         existing_entry,
+         claim,
+         sources,
+         reasoning,
+         credit_name,
+         email,
+         lang,
+      }),
+      _ => Err(c.errors),
+   }
+}
+
+#[cfg(test)]
+mod tests {
+   use super::*;
+
+   fn good_form() -> SubmissionForm {
+      SubmissionForm {
+         kind: "person".into(),
+         title: "Abraham".into(),
+         existing_entry: None,
+         claim: "He was born in 2018 BCE.".into(),
+         sources: vec![SourceForm {
+            basis: "scripture".into(),
+            citation: "Gen 11:26".into(),
+            link: None,
+         }],
+         reasoning: Some("  ".into()),
+         credit: false,
+         name: Some("ignored <b>".into()),
+         email: None,
+         age16: true,
+         licence: true,
+         privacy: true,
+         notice_version: NOTICE_VERSION.into(),
+         licence_version: LICENCE_VERSION.into(),
+         lang: "it".into(),
+      }
+   }
+
+   fn bad_form() -> SubmissionForm {
+      SubmissionForm {
+         title: "t".repeat(121),
+         sources: vec![],
+         credit: true,
+         name: None,
+         privacy: false,
+         ..good_form()
+      }
+   }
+
+   fn errors_of(form: SubmissionForm) -> Vec<FieldError> {
+      validate_form(form).unwrap_err()
+   }
+
+   fn has(errors: &[FieldError], field: &str, code: &str) -> bool {
+      errors.iter().any(|e| e.field == field && e.code == code)
+   }
+
+   #[test]
+   fn a_good_form_is_cleaned() {
+      let clean = validate_form(good_form()).unwrap();
+      assert_eq!(clean.kind, Kind::Person);
+      assert_eq!(clean.reasoning, None);
+      assert_eq!(clean.credit_name, None);
+      assert_eq!(clean.lang, Lang::It);
+      assert_eq!(clean.sources.len(), 1);
+      assert_eq!(clean.sources[0].basis, Basis::Scripture);
+   }
+
+   #[test]
+   fn limits_count_characters_not_bytes() {
+      assert!(clean_text(&"א".repeat(120), 120, false).is_ok());
+      assert_eq!(clean_text(&"א".repeat(121), 120, false), Err("too_long"));
+      assert_eq!(clean_text("e\u{301}", 1, false).unwrap(), "é");
+      assert_eq!(clean_text("a\r\nb", 10, true).unwrap(), "a\nb");
+      assert_eq!(clean_text("a\nb", 10, false), Err("control_chars"));
+      assert_eq!(clean_text("a\u{7}b", 10, true), Err("control_chars"));
+   }
+
+   #[test]
+   fn every_field_error_is_reported_at_once() {
+      let errors = errors_of(bad_form());
+      assert!(
+         errors
+            .iter()
+            .any(|e| e.field == "title" && e.code == "too_long" && e.max == Some(120))
+      );
+      assert!(has(&errors, "name", "required"));
+      assert!(has(&errors, "privacy", "must_accept"));
+      assert!(has(&errors, "sources", "sources_count"));
+   }
+
+   #[test]
+   fn nine_sources_are_too_many() {
+      let form = SubmissionForm {
+         sources: (0..9)
+            .map(|_| SourceForm {
+               basis: "scripture".into(),
+               citation: "Gen 1:1".into(),
+               link: None,
+            })
+            .collect(),
+         ..good_form()
+      };
+      assert!(has(&errors_of(form), "sources", "sources_count"));
+   }
+
+   #[test]
+   fn a_publication_needs_an_https_link() {
+      let with = |link: Option<&str>| SubmissionForm {
+         sources: vec![SourceForm {
+            basis: "publication".into(),
+            citation: "it-1 p. 460".into(),
+            link: link.map(str::to_owned),
+         }],
+         ..good_form()
+      };
+      assert!(has(
+         &errors_of(with(None)),
+         "sources[0].link",
+         "link_required"
+      ));
+      assert!(has(
+         &errors_of(with(Some("http://wol.jw.org/x"))),
+         "sources[0].link",
+         "https_only"
+      ));
+      assert!(
+         errors_of(with(Some("https://wol.jw.org/a b")))
+            .iter()
+            .any(|e| e.field == "sources[0].link")
+      );
+      assert!(validate_form(with(Some("https://wol.jw.org/x"))).is_ok());
+   }
+
+   #[test]
+   fn the_name_is_kept_only_with_credit() {
+      let form = SubmissionForm {
+         credit: true,
+         name: Some(" Anna Maria ".into()),
+         ..good_form()
+      };
+      assert_eq!(
+         validate_form(form).unwrap().credit_name.as_deref(),
+         Some("Anna Maria")
+      );
+   }
+
+   #[test]
+   fn html_in_free_text_is_refused() {
+      let form = SubmissionForm {
+         claim: "see <script>x</script>".into(),
+         ..good_form()
+      };
+      assert!(has(&errors_of(form), "claim", "html"));
+   }
+
+   #[test]
+   fn names_follow_the_rule() {
+      for ok in [
+         "Anna Maria",
+         "J.R.R. Tolkien",
+         "O'Brien",
+         "Jean-Luc",
+         "Luca 2024",
+         "Zoë",
+      ] {
+         assert!(check_name(ok).is_ok(), "{ok}");
+      }
+      for bad in [
+         "visit spam.com",
+         "a@b",
+         "John 12345",
+         "http x",
+         "www.x",
+         "Anna <3",
+      ] {
+         assert_eq!(check_name(bad), Err("name"), "{bad}");
+      }
+      assert_eq!(check_name(&"a".repeat(81)), Err("too_long"));
+   }
+
+   #[test]
+   fn emails_follow_the_rule() {
+      assert_eq!(check_email(" a@b.it ").unwrap(), "a@b.it");
+      for bad in ["a", "a@b", "@b.it", "a@@b.it", "a b@c.it", "a@b .it"] {
+         assert_eq!(check_email(bad), Err("email"), "{bad}");
+      }
+      assert_eq!(
+         check_email(&format!("{}@b.it", "a".repeat(65))),
+         Err("email")
+      );
+   }
+
+   #[test]
+   fn html_is_found_outside_code_only() {
+      assert!(has_html("a <b>bold</b>"));
+      assert!(has_html("</script>"));
+      assert!(has_html("<!-- x -->"));
+      assert!(!has_html("use `<div>` here"));
+      assert!(!has_html("x < 5 and y>3"));
+      assert!(!has_html("```\n<div>\n```"));
+      assert!(has_html("```\n<div>\n"));
+   }
+
+   #[test]
+   fn links_are_extracted() {
+      assert_eq!(
+         links("see https://a.it/x, and http://b.it."),
+         vec!["https://a.it/x", "http://b.it"]
+      );
+   }
+
+   #[test]
+   fn answers_are_long_multiline_and_html_free() {
+      assert_eq!(check_answer("a\nb").unwrap(), "a\nb");
+      assert_eq!(check_answer("<b>"), Err("html"));
+      assert_eq!(check_answer(&"a".repeat(10_001)), Err("too_long"));
+   }
+
+   #[test]
+   fn an_old_notice_version_asks_for_a_reload() {
+      let form = SubmissionForm {
+         notice_version: "2026-01-01".into(),
+         ..good_form()
+      };
+      assert!(has(&errors_of(form), "privacy", "notice_changed"));
+   }
+}

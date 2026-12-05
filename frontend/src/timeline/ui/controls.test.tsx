@@ -28,6 +28,35 @@ it('moves the window edges with the keyboard', async () => {
    fireEvent.keyDown(start, { key: 'ArrowRight' });
    expect(onWindow).toHaveBeenLastCalledWith([ -975, -500 ]);
 });
+it.each([ 'keyboard', 'pointer' ])('keeps a full-axis %s resize explicit until All is pressed', (input) => {
+   const onWindow = vi.fn();
+   const segments = [ { lo: -4025, hi: 2050, title: 'Era', label: 'Era', gap: false } ];
+   render(<PeriodStrip segments={segments} window={[ -4000, 2050 ]} onWindow={onWindow} />);
+   const start = screen.getByRole('slider', { name: 'Start of the window' });
+   if (input === 'keyboard') fireEvent.keyDown(start, { key: 'ArrowLeft' });
+   else {
+      Object.defineProperty(start, 'setPointerCapture', { value: vi.fn() });
+      fireEvent.pointerDown(start, { clientX: 40, pointerId: 1, button: 0 });
+      fireEvent.pointerMove(start, { clientX: 0, pointerId: 1 });
+   }
+   expect(onWindow).toHaveBeenLastCalledWith([ -4025, 2050 ]);
+   fireEvent.click(screen.getByRole('button', { name: 'All' }));
+   expect(onWindow).toHaveBeenLastCalledWith(null);
+});
+it('keeps full-axis segment selection and panning explicit', () => {
+   const onWindow = vi.fn();
+   const segments = [ { lo: -4025, hi: 104, title: 'Era', label: 'Era', gap: false } ];
+   render(<PeriodStrip segments={segments} window={[ -4025, 104 ]} onWindow={onWindow} />);
+   const body = screen.getByRole('button', { name: /Window: drag/ });
+   fireEvent.click(screen.getByRole('button', { name: /Era/ }));
+   fireEvent.click(body);
+   fireEvent.keyDown(body, { key: 'Home' });
+   fireEvent.keyDown(body, { key: 'End' });
+   Object.defineProperty(body, 'setPointerCapture', { value: vi.fn() });
+   fireEvent.pointerDown(body, { clientX: 40, pointerId: 1, button: 0 });
+   fireEvent.pointerMove(body, { clientX: 30, pointerId: 1 });
+   expect(onWindow.mock.calls).toEqual(Array(5).fill([ [ -4025, 104 ] ]));
+});
 it('closes a zone below its snap width and reopens it with Enter', () => {
    const onChange = vi.fn();
    const spec = { zone: 'modern' as const, x: 764, width: 160, min: 44, max: 340, def: 160, snap: 26 };

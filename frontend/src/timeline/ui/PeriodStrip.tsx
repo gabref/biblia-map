@@ -64,10 +64,13 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
       else if (right > el.scrollLeft + boxWidth) el.scrollLeft = right - boxWidth;
    }, [ a, b, track, boxWidth, !!selected ]);
 
+   function selectRange(next: WindowRange | null) {
+      onWindow(next ?? bounds);
+   }
    function edge(part: 'start' | 'end', value: number, [ lo, hi ]: WindowRange) {
       movedEdge.current = part;
       const year = Math.round(value);
-      onWindow(part === 'start'
+      selectRange(part === 'start'
          ? clampWindow(Math.max(bounds[0], Math.min(hi - MIN_WINDOW, year)), hi, bounds)
          : clampWindow(lo, Math.min(bounds[1], Math.max(lo + MIN_WINDOW, year)), bounds));
    }
@@ -90,15 +93,15 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
       if (start.part === 'window') {
          if (!selected) return;
          const delta = yearAt(fraction(centre) + dx / track) - centre;
-         onWindow(clampWindow(lo + delta, hi + delta, bounds));
+         selectRange(clampWindow(lo + delta, hi + delta, bounds));
       } else {
          edge(start.part, yearAt(fraction(start.part === 'start' ? lo : hi) + dx / track), start.range);
       }
    }
    function key(e: KeyboardEvent, part: Part) {
       if (part === 'window') {
-         if (e.key === 'Home') onWindow(clampWindow(bounds[0], bounds[0] + span, bounds));
-         else if (e.key === 'End') onWindow(clampWindow(bounds[1] - span, bounds[1], bounds));
+         if (e.key === 'Home') selectRange(clampWindow(bounds[0], bounds[0] + span, bounds));
+         else if (e.key === 'End') selectRange(clampWindow(bounds[1] - span, bounds[1], bounds));
          else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') onWindow(panWindow(range, e.key === 'ArrowLeft' ? -0.1 : 0.1, bounds));
          else return;
       } else {
@@ -123,13 +126,13 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
             {segments.map((s, i) => <button type="button" key={s.lo + ':' + i} className="tl-period-segment"
                data-visible={s.hi > range[0] && s.lo < range[1]} style={{ width: (spans[i].b - spans[i].a) * track }}
                title={t('timeline.period.snap', { name: s.title, range: formatRange(s.lo, s.hi, locale) })}
-               onClick={() => onWindow(segmentWindow(s, bounds))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
+               onClick={() => selectRange(segmentWindow(s, bounds))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
             {segments.length > 0 && <>
                <button type="button" className="tl-period-window" style={{ left: a * track, width: (b - a) * track }}
                   aria-label={t('timeline.period.window')} {...handlers('window')} onClick={e => {
                      if (skipClick.current && e.detail) return;
                      const f = e.detail ? (e.clientX - trackRef.current!.getBoundingClientRect().left) / track : (a + b) / 2;
-                     onWindow(segmentWindow(segments[indexAt(f)], bounds));
+                     selectRange(segmentWindow(segments[indexAt(f)], bounds));
                   }} />
                {([ 'start', 'end' ] as const).map(part => {
                   const left = part === 'start';

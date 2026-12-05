@@ -34,6 +34,7 @@ use crate::{
 pub type Output = BTreeMap<String, Vec<u8>>;
 
 pub(crate) use context::{Context, MetaLayer, Set};
+pub(crate) use territories::rounded_polygon;
 
 /// Inspect the review membership independently of the output writers.
 #[doc(hidden)]
@@ -144,7 +145,7 @@ pub(crate) fn compile_set(ctx: &Context) -> Result<SetFiles, Vec<Diagnostic>> {
    let events = events::events(ctx);
    let people = people::people(ctx);
    let prophecies = prophecies::prophecies(ctx);
-   let territories = territories::territories(ctx)?;
+   let territories = territories::territories(ctx);
    let journeys = journeys::journeys(ctx);
    let (mut articles, article_bodies) = research::research(ctx);
 

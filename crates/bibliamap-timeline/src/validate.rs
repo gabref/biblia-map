@@ -416,7 +416,8 @@ struct Checker {
    groups: HashMap<String, Option<String>>,
    /// Territory → enclosing territories.
    within: HashMap<String, Vec<String>>,
-   shapes: HashMap<String, bool>,
+   /// Shape file paths, including malformed files. True if an outer ring collapses.
+   shape_collapses: HashMap<String, bool>,
    people: BTreeSet<String>,
    parents_of: HashMap<String, Vec<String>>,
    ancestors_of: HashMap<String, Vec<String>>,
@@ -1355,7 +1356,7 @@ pub fn validate(sources: &[Source]) -> Report {
       located: HashSet::new(),
       groups: HashMap::new(),
       within: HashMap::new(),
-      shapes: HashMap::new(),
+      shape_collapses: HashMap::new(),
       people: BTreeSet::new(),
       parents_of: HashMap::new(),
       ancestors_of: HashMap::new(),
@@ -1568,11 +1569,17 @@ pub fn validate(sources: &[Source]) -> Report {
    }
 
    for (path, text) in &parsed.shapes {
-      let shape = crate::geo::parse_shape(text);
-      checker.shapes.insert(path.clone(), shape.is_ok());
-      if let Err(message) = shape {
-         checker.error(At { path, line: 0 }, message);
-      }
+      let collapsed = match crate::geo::parse_shape(text) {
+         Ok(shape) => shape
+            .polygons
+            .iter()
+            .any(|rings| crate::compile::rounded_polygon(rings).is_none()),
+         Err(message) => {
+            checker.error(At { path, line: 0 }, message);
+            false
+         }
+      };
+      checker.shape_collapses.insert(path.clone(), collapsed);
    }
 
    let index = Index::build(&parsed);

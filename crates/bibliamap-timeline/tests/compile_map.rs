@@ -95,24 +95,69 @@ fn territories_ordered_by_group_then_start() {
    assert_eq!(ids, ["early-border", "judah-border", "valley-allotment"]);
 }
 
+const THIN_RING: &str = "[[0,0],[1,-0.0004],[3,0],[2,0.0004]]";
+
 #[test]
-fn reports_a_collapsed_outer_ring_at_the_territory() {
-   let root = common::dataset(&[(
-      "territories/tiny.toml",
-      "[[territories]]\nid='tiny'\ngroup='kingdom-of-judah'\nwhen='900 BCE'\npoints=[[0,0],[0.0001,0],[0,0.0001]]",
-   )]);
-   let sources = bibliamap_timeline::load_all(
-      &root.path().join("timeline"),
-      &root.path().join("research"),
-      &root.path().join("checklists"),
-   )
-   .unwrap();
-   let Err(errors) = bibliamap_timeline::compile::compile(&sources) else {
-      panic!("tiny outline should fail to compile");
-   };
+fn collapsed_outer_rings_have_the_same_diagnostic_in_both_commands() {
+   let root = common::dataset(&[
+      (
+         "territories/tiny.toml",
+         "[[territories]]\nid='tiny'\ngroup='kingdom-of-judah'\nwhen='900 BCE'\npoints=[[0,0],[0.0001,0],[0,0.0001]]",
+      ),
+      (
+         "territories/thin.toml",
+         "[[territories]]\nid='thin'\ngroup='kingdom-of-judah'\nwhen='890 BCE'\nshape='shapes/thin.geojson'",
+      ),
+      (
+         "territories/shapes/thin.geojson",
+         &format!(
+            r#"{{"type":"MultiPolygon","coordinates":[[[[0,0],[0,1],[1,1]]],[{THIN_RING}]]}}"#
+         ),
+      ),
+   ]);
+   for args in [
+      &["check", "--strict", "timeline"][..],
+      &["compile", "--data", "timeline", "--out", "out"],
+   ] {
+      let output = std::process::Command::new(env!("CARGO_BIN_EXE_bibliamap-timeline"))
+         .current_dir(root.path())
+         .args(args)
+         .output()
+         .unwrap();
+      let stderr = String::from_utf8(output.stderr).unwrap();
+      let mut errors: Vec<_> = stderr
+         .lines()
+         .filter(|line| line.starts_with("error:"))
+         .collect();
+      errors.sort_unstable();
+      assert_eq!(
+         errors,
+         [
+            "error: territories/thin.toml:2: territory `thin`: outline too small to keep at 3 decimals",
+            "error: territories/tiny.toml:2: territory `tiny`: outline too small to keep at 3 decimals",
+         ],
+         "{args:?}: {stderr}"
+      );
+      assert_eq!(output.status.code(), Some(1));
+   }
+}
+
+#[test]
+fn rounded_zero_area_holes_are_dropped() {
+   let outer = "[[-1,-1],[40,-1],[40,40],[-1,40]]";
+   let diagonal = "[[34.3,31.2],[34.301,31.2026],[34.303,31.209],[34.302,31.2064]]";
+   let shape = format!(r#"{{"type":"Polygon","coordinates":[{outer},{THIN_RING},{diagonal}]}}"#);
+   let out = compile_fixture(&[
+      (
+         "territories/border.toml",
+         "[[territories]]\nid='border'\ngroup='kingdom-of-judah'\nwhen='900 BCE'\nshape='shapes/border.geojson'",
+      ),
+      ("territories/shapes/border.geojson", &shape),
+   ]);
+   let territories = json(&out, "all/territories.json");
    assert_eq!(
-      common::strings(&errors),
-      ["territories/tiny.toml:2: territory `tiny`: outline too small to keep at 3 decimals"]
+      territories["territories"][0]["polygons"],
+      json!([[[[-1., -1.], [40., -1.], [40., 40.], [-1., 40.]]]])
    );
 }
 

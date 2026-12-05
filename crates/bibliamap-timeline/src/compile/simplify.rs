@@ -97,13 +97,16 @@ pub(super) fn ring(points: &[Position]) -> Ring {
    result
 }
 
-pub(super) fn signed_area(ring: &[Position]) -> f64 {
+// The rounded coordinates are on a thousandth-degree grid. Use that grid for
+// the shoelace sum so floating-point cancellation cannot change its sign.
+pub(super) fn rounded_area_twice(ring: &[Position]) -> i128 {
+   let grid = |point: &Position| point.map(|x| (x * 1000.).round() as i128);
    ring
       .iter()
-      .zip(ring.iter().cycle().skip(1))
+      .map(grid)
+      .zip(ring.iter().cycle().skip(1).map(grid))
       .map(|(a, b)| a[0] * b[1] - a[1] * b[0])
-      .sum::<f64>()
-      / 2.0
+      .sum()
 }
 
 #[cfg(test)]

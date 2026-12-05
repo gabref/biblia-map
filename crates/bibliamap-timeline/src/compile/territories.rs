@@ -1,24 +1,24 @@
 use super::{Context, context::Links, simplify};
 use crate::{
-   Diagnostic,
    compiled::Territory,
    geo::{self, Ring},
    raw,
 };
 use std::collections::BTreeMap;
 
-fn polygon(rings: &[Ring]) -> Option<Vec<Ring>> {
+pub(crate) fn rounded_polygon(rings: &[Ring]) -> Option<Vec<Ring>> {
    let mut result = Vec::new();
    for (index, points) in rings.iter().enumerate() {
       let mut ring = simplify::ring(points);
-      if !simplify::has_distinct(&ring, 3) {
+      let area = simplify::rounded_area_twice(&ring);
+      // Rings with fewer than three distinct points also have zero area.
+      if area == 0 {
          if index == 0 {
             return None;
          }
          continue;
       }
-      let area = simplify::signed_area(&ring);
-      if (index == 0 && area < 0.0) || (index > 0 && area > 0.0) {
+      if (index == 0 && area < 0) || (index > 0 && area > 0) {
          ring[1..].reverse();
       }
       result.push(ring);
@@ -28,14 +28,18 @@ fn polygon(rings: &[Ring]) -> Option<Vec<Ring>> {
 
 fn outline(ctx: &Context, t: &raw::Territory) -> Option<Vec<Vec<Ring>>> {
    if let Some(points) = &t.points {
-      return Some(vec![polygon(std::slice::from_ref(points))?]);
+      return Some(vec![rounded_polygon(std::slice::from_ref(points))?]);
    }
    let path = format!(
       "territories/{}",
       t.shape.as_ref().expect("validated shape path")
    );
    let shape = geo::parse_shape(&ctx.parsed.shapes[&path]).expect("validated GeoJSON");
-   shape.polygons.iter().map(|rings| polygon(rings)).collect()
+   shape
+      .polygons
+      .iter()
+      .map(|rings| rounded_polygon(rings))
+      .collect()
 }
 
 fn bbox(polygons: &[Vec<Ring>]) -> [f64; 4] {
@@ -52,9 +56,8 @@ fn bbox(polygons: &[Vec<Ring>]) -> [f64; 4] {
    bounds
 }
 
-pub(super) fn territories(ctx: &Context) -> Result<Vec<Territory>, Vec<Diagnostic>> {
+pub(super) fn territories(ctx: &Context) -> Vec<Territory> {
    let mut by_id = BTreeMap::new();
-   let mut errors = Vec::new();
    for file in &ctx.parsed.territories {
       for t in &file.data.territories {
          let id = t.id.get_ref();
@@ -62,14 +65,7 @@ pub(super) fn territories(ctx: &Context) -> Result<Vec<Territory>, Vec<Diagnosti
             continue;
          }
          let info = ctx.index.entry(id).expect("indexed territory");
-         let Some(polygons) = outline(ctx, t) else {
-            errors.push(Diagnostic {
-               path: info.path.clone(),
-               line: info.line,
-               message: format!("territory `{id}`: outline too small to keep at 3 decimals"),
-            });
-            continue;
-         };
+         let polygons = outline(ctx, t).expect("validated territory outline");
          let mut links = Links::default();
          by_id.insert(
             id,
@@ -88,9 +84,6 @@ pub(super) fn territories(ctx: &Context) -> Result<Vec<Territory>, Vec<Diagnosti
             },
          );
       }
-   }
-   if !errors.is_empty() {
-      return Err(errors);
    }
    let mut ordered: Vec<_> = ctx
       .parsed
@@ -116,7 +109,7 @@ pub(super) fn territories(ctx: &Context) -> Result<Vec<Territory>, Vec<Diagnosti
    for t in &mut ordered {
       t.divisions = divisions.remove(&t.id).unwrap_or_default();
    }
-   Ok(ordered)
+   ordered
 }
 
 #[cfg(test)]
@@ -127,7 +120,7 @@ mod tests {
    fn rings_are_wound_by_rfc_7946() {
       let outer = vec![[0., 0.], [0., 2.], [2., 2.], [2., 0.]];
       let hole = vec![[0.5, 0.5], [1.5, 0.5], [1., 1.5]];
-      let result = polygon(&[outer, hole]).unwrap();
+      let result = rounded_polygon(&[outer, hole]).unwrap();
       assert_eq!(result.len(), 2);
       assert_eq!(result[0], [[0., 0.], [2., 0.], [2., 2.], [0., 2.]]);
       assert_eq!(result[1], [[0.5, 0.5], [1., 1.5], [1.5, 0.5]]);
@@ -137,6 +130,9 @@ mod tests {
    fn a_collapsed_hole_is_dropped() {
       let outer = vec![[0., 0.], [2., 0.], [2., 2.], [0., 2.]];
       let collapsed = vec![[1., 1.], [1.0001, 1.], [1., 1.0001]];
-      assert_eq!(polygon(&[outer.clone(), collapsed]).unwrap(), [outer]);
+      assert_eq!(
+         rounded_polygon(&[outer.clone(), collapsed]).unwrap(),
+         [outer]
+      );
    }
 }

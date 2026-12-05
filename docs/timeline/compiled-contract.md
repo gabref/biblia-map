@@ -1,6 +1,6 @@
 # Compiled contract: timeline data for the front-end
 
-Status: **contract, version 3.** Nothing here is implemented yet. This document is the one
+Status: **contract, version 3**, implemented by plan [2026-12-04-timeline-compile](../superpowers/plans/2026-12-04-timeline-compile.md). This document is the one
 agreement between the compile step (Rust, crate
 [`bibliamap-timeline`](../../crates/bibliamap-timeline)) and the Timeline pages (React,
 [`frontend/`](../../frontend)). The TypeScript types are in

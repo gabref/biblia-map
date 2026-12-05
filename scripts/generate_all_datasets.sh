@@ -8,6 +8,7 @@
 #   the entries of the other datasets (the extractor upserts its own entry).
 #   Afterwards the cross-edition diffs in frontend/public/generated/compare/ are rebuilt for
 #   every pair in COMPARE_PAIRS whose datasets both exist.
+#   The timeline is always compiled from the source data, even when no .jwpub is present.
 #
 # Environment:
 #   BIBLIAMAP_ASSETS_DIR  directory holding the .jwpub files (default: assets). Asset names
@@ -99,3 +100,5 @@ if [[ ${#compare_args[@]} -gt 0 ]]; then
       --generated frontend/public/generated \
       "${compare_args[@]}"
 fi
+
+cargo run -q -p bibliamap-timeline --offline -- compile --out frontend/public/generated/timeline

@@ -1,7 +1,7 @@
 # Timeline data model
 
-Status: schema, validator and seed shipped; the frontend compile step and the page are not built
-yet. Data lives in [`data/timeline/`](../../data/timeline), the schema and validator in
+Status: the schema, validator, seed and compile step have shipped. The Timeline pages are still to be built.
+Data lives in [`data/timeline/`](../../data/timeline), the schema and validator in
 [`crates/bibliamap-timeline`](../../crates/bibliamap-timeline). The page itself is described in
 [`design-brief.md`](design-brief.md). Agents that turn research notes into entries follow
 [`.claude/skills/timeline-ingest/SKILL.md`](../../.claude/skills/timeline-ingest/SKILL.md).
@@ -1207,13 +1207,15 @@ list and across all lists.
 ## 5. Validation
 
 ```sh
-cargo timeline-check                  # = cargo run -q -p bibliamap-timeline -- check data/timeline
-cargo timeline-check --strict         # warnings fail too
-cargo test -p bibliamap-timeline      # unit tests + "committed seed is valid" (no errors, no warnings)
+cargo --offline timeline-check            # check the source data
+cargo --offline timeline-check --strict   # warnings fail too
+cargo run -q -p bibliamap-timeline --offline -- compile
+cargo test -p bibliamap-timeline --offline
 ```
 
-CI already runs `cargo test --workspace`, which includes the seed test, so a broken edit fails the
-build — **and so does a warning**: the committed data must be clean. Diagnostics show `file:line`
+`check` reports the data problems that stop `compile`. Run it with `--strict` to catch warnings
+such as a missing writing date. CI checks that the committed data validates without errors or
+warnings and that every generated timeline file matches a fresh compile. Diagnostics show `file:line`
 when a line is available, otherwise just the path. For an entry check, the line identifies the
 entry's `id`, a writing's `book`, or an override's `chapters`. The field that needs fixing may
 be elsewhere in that record. TOML parse errors use the location from the parser. A malformed
@@ -1297,8 +1299,9 @@ and reports what it added, changed and could not place. By hand the steps are th
    raise its confidence — `high` requires a source.
 4. **Never overwrite a date you disagree with.** Add the new one under `alternatives`, with its
    source; decide later which one is preferred.
-5. **Check.** `cargo timeline-check --strict`, fix what it reports, commit. One topic per commit
-   keeps the history readable ("timeline: date Ezekiel 1-24 from the regnal years").
+5. **Check and compile.** Run `cargo --offline timeline-check --strict`, fix what it reports,
+   then run `cargo run -q -p bibliamap-timeline --offline -- compile`. Commit the data together
+   with `frontend/public/generated/timeline/`. Keep each commit to one topic.
 6. **New region/place/group/person/event first, links second.** A dangling id is an error, so add
    the target before the link (or in the same commit).
 
@@ -1317,7 +1320,11 @@ is derived, and what each view loads. The TypeScript types are in
 re-implements date parsing, the cascade or the fallback rules. [`demo-data.json`](demo-data.json)
 is still in the earlier version-2 shape (one file); the contract lists the differences.
 
-The zones of the extended axis below are part of that contract and stay here.
+The compiler writes a manifest, two sets of timeline files, and a shared `checklists.json`.
+`all/` includes every entry. `checked/` includes reviewed entries and keeps every region, book
+and chapter so readers can navigate the same structure. The owner applies a downloaded marks
+file with `cargo run -q -p bibliamap-timeline --offline -- mark-checked <review-marks.json>`,
+then checks and compiles the updated sources.
 
 ### The extended axis: modern era and future
 

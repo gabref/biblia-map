@@ -22,7 +22,7 @@ Batch of known gaps left by gaps-kingdom-01 (kingdom period). Strict check: 0 er
 | beth-shemesh | name it, region | Bet-Semes; judah | 1 Sam 6:13; it-1 "Beth-shemesh" No. 1 (1200000710), Judah's northern boundary | medium |
 | beth-shemesh | coordinates | 31.7506, 34.975 | Wikipedia "Tel Beit Shemesh"; Insight: Tell er-Rumeileh, about 26 km W of Jerusalem | medium |
 | kiriath-jearim | name it, region | Chiriat-Iearim; judah | 1 Sam 7:1; Josh 15:60; it-2 "Kiriath-jearim" (1200002627) | medium |
-| kiriath-jearim | coordinates | 31.8047, 35.1108 | Wikipedia "Abu Ghosh" (the article says the biblical place was identified with it). Insight prefers Deir el-Azar (Tel Qiryat Yearim), which has no coordinates in the API: the point only marks the neighbourhood, note begins "Approximate position:" | low |
+| kiriath-jearim | coordinates | 31.8047, 35.1108 | Wikipedia "Abu Ghosh" (the article says the biblical place was identified with it). Insight gives Deir el-Azar (Tel Qiryat Yearim) as the site commonly suggested, which has no coordinates in the API: the point only marks the neighbourhood, note begins "Approximate position:" | low |
 | zarephath | name it, region | Sarepta; phoenicia | 1 Ki 17:9 (IT "Sarepta"); it-2 "Zarephath" (1200004663) | medium |
 | zarephath | coordinates | 33.4575, 35.2958 | Wikipedia "Sarepta"; Insight: Sarafand about 13 km SSW of Sidon, ancient site perhaps a little away | medium |
 | mahanaim | name it, region | Maanaim; transjordan | 2 Sam 17:24; it-2 "Mahanaim" (1200002842): east of the Jordan, north of the Jabbok | medium |
@@ -50,7 +50,7 @@ Horeb: not added; it is already an alias of `mount-sinai`.
 | absalom | parents | david, maacah-wife-of-david | 2 Sam 3:3 | high |
 | tabrimmon | name, sex, born | Tabrimmon; male; before 962 BCE | 1 Ki 15:18; it-2 "Tabrimmon" (1200004299); bound from Ben-hadad I first attested c. 962 | low |
 | ben-hadad-son-of-tabrimmon | parents | tabrimmon | 1 Ki 15:18 | high |
-| ethbaal | name, sex, roles | Etbaal; male; ruler | 1 Ki 16:31; it-1 "Ethbaal" (1200001436) | medium |
+| ethbaal | name, sex, roles | Etbaal; male; ruler | 1 Ki 16:31; it-1 "Ethbaal" (1200001436) | medium (the entry as a whole is `low`, because of the derived reign below) |
 | ethbaal | reign | from c. 940 BCE, open end, place sidon | Derived reign: first attestation at Jezebel's marriage, told with Ahab's start (1 Ki 16:29-31; Ahab c. 940 BCE). No end: the 32 years of Menander quoted in the article are not tied to a year | low |
 | jezebel-wife-of-ahab | parents | ethbaal | 1 Ki 16:31 | high |
 | sergius-paulus | name, sex, roles, scope | Sergio Paolo; male; ruler; world | Acts 13:7; it-2 "Paulus" (1200003407) | medium |

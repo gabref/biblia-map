@@ -74,7 +74,7 @@ groups = ["kingdom-of-aram-damascus"]
 tags = ["king-of-syria"]
 confidence = "low"
 sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "1 Ki 15:18"]
-notes = "Insight: son of Tabrimmon (grandson of Hezion), king of Syria in the days of Asa of Judah and Baasha of Israel. It dates his attack on Israel (at Asa’s request) to about 962 BCE and gives no reign years. On whether the Ben-hadad of Ahab’s day (Ben-hadad II, entry ben-hadad-contemporary-of-ahab) is the same man, the article says opinions differ: he may be the same king, which would need a reign of some 45 years or more (it calls that not impossible), or a son or grandson. Here they are kept as two entries. Tabrimmon is not in the data yet."
+notes = "Insight: son of Tabrimmon (grandson of Hezion), king of Syria in the days of Asa of Judah and Baasha of Israel. It dates his attack on Israel (at Asa’s request) to about 962 BCE and gives no reign years. On whether the Ben-hadad of Ahab’s day (Ben-hadad II, entry ben-hadad-contemporary-of-ahab) is the same man, the article says opinions differ: he may be the same king, which would need a reign of some 45 years or more (it calls that not impossible), or a son or grandson. Here they are kept as two entries. Tabrimmon is in the data and linked as his father."
 
 [[people.periods]]
 region = "aram"

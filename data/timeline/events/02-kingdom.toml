@@ -290,7 +290,7 @@ people = ["absalom", "david", "ahithophel", "hushai"]
 refs = ["2 Sam 16:15-17:29"]
 confidence = "low"
 sources = ["2 Sam 16:15", "2 Sam 17:23"]
-notes = "Window: David’s reign at Jerusalem. Ahithophel is in the checklist of people but not yet in the data, so he is not linked."
+notes = "Window: David’s reign at Jerusalem. Ahithophel is linked (entry ahithophel)."
 
 [[events]]
 id = "absalom-killed-in-forest-of-ephraim"
@@ -301,7 +301,7 @@ people = ["absalom", "david", "joab-son-of-zeruiah"]
 refs = ["2 Sam 18:1-33"]
 confidence = "low"
 sources = ["2 Sam 18:6-15", { cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }]
-notes = "Window: David’s reign at Jerusalem; Insight gives no year. The battle is east of the Jordan, in the region of Mahanaim (2 Sam 17:24, 18:6); the forest has no place entry here, so the region stands."
+notes = "Window: David’s reign at Jerusalem; Insight gives no year. The battle is east of the Jordan, in the region of Mahanaim (2 Sam 17:24, 18:6); the event is placed at the forest of Ephraim (entry forest-of-ephraim)."
 
 [[events]]
 id = "solomon-wisdom-at-gibeon"
@@ -335,7 +335,7 @@ people = ["elijah", "ahab"]
 refs = ["1 Ki 17:1-24"]
 confidence = "low"
 sources = ["1 Ki 17:1", "Jas 5:17"]
-notes = "Window: from the start of Ahab’s reign (stored c. 940 BCE) to about 922 BCE, when the Naboth incident that came about three years before Ahab’s death (it-1 “Elijah”; see event naboths-vineyard) had not yet happened; Elisha’s call (1 Ki 19:19) precedes it. The drought lasted three and a half years (Jas 5:17), ended at Carmel (event elijah-at-mount-carmel). The widow lived at Zarephath, in the territory of Sidon (1 Ki 17:9); Zarephath has no place entry here."
+notes = "Window: from the start of Ahab’s reign (stored c. 940 BCE) to about 922 BCE, when the Naboth incident that came about three years before Ahab’s death (it-1 “Elijah”; see event naboths-vineyard) had not yet happened; Elisha’s call (1 Ki 19:19) precedes it. The drought lasted three and a half years (Jas 5:17), ended at Carmel (event elijah-at-mount-carmel). The widow lived at Zarephath, in the territory of Sidon (1 Ki 17:9); the event is placed at Zarephath (entry zarephath)."
 
 [[events]]
 id = "elijah-at-mount-carmel"

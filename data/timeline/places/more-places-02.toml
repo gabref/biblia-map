@@ -18,7 +18,7 @@ lat = 31.7536
 lon = 34.6617
 refs = ["Josh 11:22", "1 Sam 5:1"]
 sources = ["1 Sam 5:1", { cite = "it-1 “Ashdod”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000412" }, { cite = "Wikipedia, coordinates of “Ashdod (ancient city)”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Ashdod" }]
-notes = "1 Sam 5:1: the Philistines brought the captured Ark from Ebenezer to Ashdod. it-1 “Ashdod”: one of the five principal Philistine cities, seat of the worship of Dagon; identified with Esdud (Tel Ashdod), about 6 km SSE of and inland from the modern port city. The coordinates are Wikipedia’s for the ancient city and agree with that description."
+notes = "1 Sam 5:1: the Philistines brought the captured Ark from Ebenezer to Ashdod. it-1 “Ashdod”: one of the five principal Philistine cities, seat of the worship of Dagon; the article places it at Esdud (Tel Ashdod), a few kilometres (about 6 km) south-south-east of the present-day port city and away from the coast. The coordinates are provisional: they are Wikipedia’s for the ancient city and agree with that description."
 
 [[places]]
 id = "beth-shemesh"
@@ -28,7 +28,7 @@ lat = 31.7506
 lon = 34.975
 refs = ["Josh 15:10", "1 Sam 6:13"]
 sources = ["1 Sam 6:13", { cite = "it-1 “Beth-shemesh”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000710" }, { cite = "Wikipedia, coordinates of “Tel Beit Shemesh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Tel_Beit_Shemesh" }]
-notes = "This is the Beth-shemesh of Judah, No. 1 in it-1 “Beth-shemesh” (the article lists four places of that name): on Judah’s northern boundary (Josh 15:10), a priestly city, to which the cows brought the Ark (1 Sam 6:9-20). The article identifies it with Tell er-Rumeileh (Tel Bet Shemesh), about 26 km W of Jerusalem, on the road to Ashdod and Ashkelon. The coordinates are Wikipedia’s for Tel Beit Shemesh."
+notes = "This is the Beth-shemesh of Judah, No. 1 in it-1 “Beth-shemesh” (the article lists four places of that name): on Judah’s northern boundary (Josh 15:10), a priestly city, to which the cows brought the Ark (1 Sam 6:9-20). The article identifies it with Tell er-Rumeileh (Tel Bet Shemesh), about 26 km W of Jerusalem, on the road to Ashdod and Ashkelon. The coordinates are provisional: they are Wikipedia’s for Tel Beit Shemesh."
 
 [[places]]
 id = "kiriath-jearim"
@@ -39,7 +39,7 @@ lon = 35.1108
 refs = ["Josh 9:17", "Josh 15:60", "1 Sam 7:1"]
 confidence = "low"
 sources = ["1 Sam 7:1", { cite = "it-2 “Kiriath-jearim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002627" }, { cite = "Wikipedia, coordinates of “Abu Ghosh”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Abu_Ghosh|Kiriath-Jearim" }]
-notes = "Approximate position: 1 Sam 7:1: the men of Kiriath-jearim took the Ark into Abinadab’s house on the hill. it-2 “Kiriath-jearim” says Deir el-Azar (Tel Qiryat Yearim) is the place commonly suggested, a hill about 14 km ENE of Beth-shemesh and 13 km WNW of Jerusalem, in the hill country on the Judah-Benjamin border (Josh 15:60). The Wikipedia article “Kiriath-Jearim” says the biblical place was identified with Abu Ghosh but gives no coordinates, and Deir el-Azar has none in the API. The point is Wikipedia’s for Abu Ghosh, a village in the same area, so it only marks the neighbourhood and is not the identification of the article."
+notes = "Approximate position: 1 Sam 7:1: the men of Kiriath-jearim took the Ark into Abinadab’s house on the hill. it-2 “Kiriath-jearim” gives Deir el-Azar (Tel Qiryat Yearim) as the site commonly suggested, a hill about 14 km ENE of Beth-shemesh and 13 km WNW of Jerusalem, in the hill country on the Judah-Benjamin border (Josh 15:60). The Wikipedia article “Kiriath-Jearim” says the biblical place was identified with Abu Ghosh but gives no coordinates, and Deir el-Azar has none in the API. The point is Wikipedia’s for Abu Ghosh, a village in the same area, so it only marks the neighbourhood and is not the identification of the article."
 
 [[places]]
 id = "zarephath"
@@ -49,7 +49,7 @@ lat = 33.4575
 lon = 35.2958
 refs = ["1 Ki 17:9", "Luke 4:26"]
 sources = ["1 Ki 17:9", { cite = "it-2 “Zarephath”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004663" }, { cite = "Wikipedia, coordinates of “Sarepta”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Sarepta|Sarafand" }]
-notes = "1 Ki 17:9: Zarephath belongs to Sidon; Elijah stayed there with a widow (17:10-24). it-2 “Zarephath”: the name is kept in Sarafand, about 13 km SSW of Sidon, though the ancient site may have been a short distance away on the coast. The coordinates are Wikipedia’s for Sarepta and lie about that distance SSW of Sidon. Region phoenicia."
+notes = "1 Ki 17:9: Zarephath belongs to Sidon; Elijah stayed there with a widow (17:10-24). it-2 “Zarephath”: the modern village of Sarafand, c. 13 km SSW of Sidon, keeps the name, while the ancient town may lie slightly nearer the shore. The coordinates are provisional: they are Wikipedia’s for Sarepta and lie about that distance SSW of Sidon. Region phoenicia."
 
 [[places]]
 id = "mahanaim"

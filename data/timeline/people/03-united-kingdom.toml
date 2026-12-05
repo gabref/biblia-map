@@ -262,7 +262,7 @@ refs = ["1 Sam 14:50", "1 Sam 26:14-16", "2 Sam 2:8-32", "2 Sam 3:6-27"]
 tags = ["army-chief"]
 confidence = "medium"
 sources = ["1 Sam 14:50", { cite = "it-1 “Abner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000057" }]
-notes = "Insight: son of Ner, of Benjamin, probably Saul’s uncle; chief of Saul’s army, then of Ish-bosheth’s; killed by Joab after he went over to David. The article gives no years. Ner is not in the data, so no parent is linked."
+notes = "Insight: son of Ner, of Benjamin, probably Saul’s uncle; chief of Saul’s army, then of Ish-bosheth’s; killed by Joab after he went over to David. The article gives no years. Ner is in the data and linked as his father."
 
 [[people.periods]]
 region = "canaan"
@@ -284,7 +284,7 @@ refs = ["2 Sam 2:13-32", "2 Sam 3:22-30", "2 Sam 18:1-17", "2 Sam 20:8-13", "1 K
 tags = ["army-chief"]
 confidence = "medium"
 sources = [{ cite = "it-2 “Joab” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002469" }, "1 Ki 2:34"]
-notes = "Insight: son of Zeruiah, David’s sister or half sister, brother of Abishai and Asahel; chief of David’s army; killed Abner, Absalom and Amasa; executed by Benaiah at Solomon’s order. No years given. Zeruiah, Abishai and Asahel are not in the data, so no parent is linked."
+notes = "Insight: son of Zeruiah, David’s sister or half sister, brother of Abishai and Asahel; chief of David’s army; killed Abner, Absalom and Amasa; executed by Benaiah at Solomon’s order. No years given. Zeruiah is in the data and linked as his mother; Abishai and Asahel are not in the data."
 
 [[people.periods]]
 region = "judah"
@@ -307,7 +307,7 @@ refs = ["2 Sam 3:3", "2 Sam 13:1-39", "2 Sam 14:1-33", "2 Sam 15:1-18:33"]
 tags = ["king-family"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }, "2 Sam 3:3"]
-notes = "Insight: son of David by Maacah, daughter of Talmai king of Geshur; brother of Tamar and half brother of Amnon. Maacah and Tamar are not in the data."
+notes = "Insight: son of David by Maacah, daughter of Talmai king of Geshur; brother of Tamar and half brother of Amnon. Maacah is in the data and linked as his mother; Tamar is not in the data."
 
 [[people.periods]]
 region = "judah"

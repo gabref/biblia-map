@@ -1047,8 +1047,8 @@ notes = "1 Sam 7:2: 20 years from the Ark’s coming to Kiriath-jearim; 1 Sam 7:
 id = "ark-among-philistines"
 title = { en = "The Ark among the Philistines", it = "L’Arca fra i filistei" }
 when = "before 1137 BCE"
-region = "canaan"
+place = "ashdod"
 refs = ["1 Sam 5:1-6:21"]
 confidence = "low"
 sources = ["1 Sam 5:1", "1 Sam 6:1", "1 Sam 7:2", { cite = "it-1 “Chronology”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000970" }]
-notes = "1 Sam 6:1: seven months in Philistine territory, from Ashdod to the return to Beth-shemesh (1 Sam 5:1, 6:13) and then Kiriath-jearim. It follows the capture (event ark-captured-eli-dies) and so carries the same bound: before 1137 BCE (20 years from the Ark’s coming to Kiriath-jearim until Mizpah, 1 Sam 7:2, before Saul in 1117 BCE). No year is stated. Ashdod, Beth-shemesh and Kiriath-jearim have no place entries, so a region is used."
+notes = "1 Sam 6:1: seven months in Philistine territory, from Ashdod to the return to Beth-shemesh (1 Sam 5:1, 6:13) and then Kiriath-jearim. It follows the capture (event ark-captured-eli-dies) and so carries the same bound: before 1137 BCE (20 years from the Ark’s coming to Kiriath-jearim until Mizpah, 1 Sam 7:2, before Saul in 1117 BCE). No year is stated. The event is placed at Ashdod, where it begins (1 Sam 5:1); it goes on to Beth-shemesh (6:13) and Kiriath-jearim (7:1)."

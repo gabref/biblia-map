@@ -342,27 +342,30 @@ name = { en = "Nimrod", it = "Nimrod" }
 sex = "male"
 parents = ["cush"]
 roles = ["ruler"]
+region = ["babylonia", "assyria"]
 refs = ["Gen 10:8-12"]
 importance = "minor"
-notes = "Gen 10:8: Cush became father to Nimrod. Gen 10:10: the beginning of his kingdom was Babel, Erech, Accad and Calneh. The text gives no time for him except that he is of Cush's generation line; his date comes only from the estimator."
+notes = "Gen 10:8: Cush became father to Nimrod. Gen 10:10: the beginning of his kingdom was Babel, Erech, Accad and Calneh, in the land of Shinar (region `babylonia`); Gen 10:11: from that land he went into Assyria and built Nineveh, Rehoboth-Ir and Calah (region `assyria`). The text gives no time for him except that he is of Cush's generation line; his date comes only from the estimator."
 
 [[people]]
 id = "heth"
 name = { en = "Heth", it = "Het" }
 sex = "male"
 parents = ["canaan-son-of-ham"]
+region = "canaan"
 refs = ["Gen 10:15"]
 importance = "minor"
-notes = "Gen 10:15: Canaan became father to Sidon, his firstborn, and Heth."
+notes = "Gen 10:15: Canaan became father to Sidon, his firstborn, and Heth. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`)."
 
 [[people]]
 id = "sidon-son-of-canaan"
 name = { en = "Sidon", it = "Sidone" }
 sex = "male"
 parents = ["canaan-son-of-ham"]
+region = "canaan"
 refs = ["Gen 10:15"]
 importance = "minor"
-notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is the city."
+notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is the city. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`)."
 
 [[people]]
 id = "elam-son-of-shem"

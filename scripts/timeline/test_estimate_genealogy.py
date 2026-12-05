@@ -752,6 +752,132 @@ class Bounds(unittest.TestCase):
         self.assertEqual((lo, hi, eras), (-2554, -2433, {"pre-flood"}))
 
 
+NO_REGION = MEASURE + """
+[[people]]
+id = "root"
+name = "Root"
+born = "1000 BCE"
+
+[[people]]
+id = "son"
+name = "Son"
+parents = ["root"]
+refs = ["Gen 4:17"]
+
+[[people]]
+id = "grandson"
+name = "Grandson"
+parents = ["son"]
+
+[[people]]
+id = "far"
+name = "Great-great-grandson with a region"
+parents = ["grandson"]
+region = "egypt"
+
+[[people]]
+id = "lone"
+name = "Lone"
+parents = ["root"]
+
+[[people]]
+id = "bounded"
+name = "Bounded"
+born = "after 990 BCE"
+parents = ["root"]
+"""
+
+
+class Regions(unittest.TestCase):
+    """Fix 2: a region from the nearest relative; otherwise the estimate goes in `born`."""
+
+    def setUp(self):
+        self.fx = Fixture({"a.toml": NO_REGION})
+
+    def tearDown(self):
+        self.fx.close()
+
+    def test_region_from_the_nearest_relative_with_one(self):
+        data = self.fx.data()
+        e = est_for(data, "son")
+        self.assertEqual((e.status, e.target, e.region), ("estimated", "period", "egypt"))
+        self.assertEqual(e.region_from, ("far", 2))  # two generations down
+        self.assertEqual(est_for(data, "grandson").region_from, ("far", 1))
+
+    def test_no_region_writes_the_birth(self):
+        data = self.fx.data()
+        e = est_for(data, "lone")
+        self.assertEqual((e.status, e.target, e.region), ("estimated", "born", None))
+        self.assertIn("Written as the birth", e.notes)
+        self.assertTrue(e.notes.endswith("Not a date stated by any source."))
+
+    def test_stated_bound_and_no_region_is_not_written(self):
+        e = est_for(self.fx.data(), "bounded")
+        self.assertEqual(e.status, "no-region")
+        self.assertIn("stated", e.reason)
+
+    def test_floruit_window_is_not_a_birth(self):
+        fx = Fixture({"a.toml": """
+            [[people]]
+            id = "king"
+            name = "King"
+            periods = [{ region = "judah", when = "900 BCE" }]
+
+            [[people]]
+            id = "prince"
+            name = "Prince"
+            parents = ["king"]
+
+            [[people]]
+            id = "other"
+            name = "Other with no region"
+
+            [[people.periods]]
+            place = "nowhere-known"
+            when = "c. 880 BCE - 860 BCE"
+
+            [[people]]
+            id = "other-son"
+            name = "Son"
+            parents = ["other"]
+            """})
+        try:
+            data = fx.data()
+            self.assertEqual(est_for(data, "prince").region, "judah")
+            e = est_for(data, "other-son")
+            self.assertEqual(e.status, "no-region")
+            self.assertIn("not a birth", e.reason)
+        finally:
+            fx.close()
+
+    def test_born_written_read_back_and_refreshed(self):
+        path = str(self.fx.root / "people" / "a.toml")
+        out = self.fx.run("--write", "--only", path)
+        self.assertNotIn("NOT written", out)
+        doc = tomllib.loads(self.fx.text("a.toml"))
+        lone = next(p for p in doc["people"] if p["id"] == "lone")
+        self.assertEqual(lone["born"]["between"], ["980 BCE", "960 BCE"])
+        self.assertEqual(lone["born"]["confidence"], "low")
+        self.assertTrue(lone["born"]["notes"].startswith("Estimated:"))
+        self.assertNotIn("periods", lone)
+        self.assertIn('id = "lone"\nname = "Lone"\nborn = { between = ["980 BCE", "960 BCE"]', self.fx.text("a.toml"))
+        # an estimated birth is neither a birth nor an anchor
+        data = self.fx.data()
+        self.assertFalse(data.people["lone"].placed)
+        self.assertTrue(data.people["lone"].estimated)
+        self.assertIn("skipped", self.fx.run())
+        first = self.fx.text("a.toml")
+        self.fx.run("--write", "--only", path, "--refresh")
+        self.assertEqual(self.fx.text("a.toml"), first)
+        # a region turns up: refresh moves the estimate from the birth to a period
+        moved = first.replace('id = "lone"\nname = "Lone"\n', 'id = "lone"\nname = "Lone"\nregion = "judah"\n')
+        (self.fx.root / "people" / "a.toml").write_text(moved, encoding="utf-8")
+        self.fx.run("--write", "--only", path, "--refresh")
+        lone = next(p for p in tomllib.loads(self.fx.text("a.toml"))["people"] if p["id"] == "lone")
+        self.assertNotIn("born", lone)
+        self.assertEqual(len([x for x in lone["periods"] if eg.is_estimate(x)]), 1)
+
+
 class Writing(unittest.TestCase):
     FILE = MEASURE + """
 # family

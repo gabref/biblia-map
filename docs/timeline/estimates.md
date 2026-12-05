@@ -82,12 +82,22 @@ out, and every one ends with "Not a date stated by any source."
 7. **What is written.** One period is added at the end of the person's entry: the window (rounded
    outward to multiples of five years), `role = "lived"`, the label "Estimated lifetime from the
    genealogy", `confidence = "low"`, the person's own verses as `sources`, and the arithmetic in
-   `notes`. The region is the person's own, or else the region of the dated relative's longest
-   period. Nothing else in the file is changed. When the two sides leave only one year, the
-   window is kept as that single year; the run counts such "collapsed" windows.
+   `notes`. The region is the person's own; else that of the dated relative counted from (its
+   longest period, else its own region); else that of the nearest relative straight up or down,
+   within six generations, that has one (Cush takes his son Nimrod's, whose kingdom Gen 10:10-11
+   places in Shinar and Assyria). A region is never made up. When there is still none (Cain's
+   line, Joktan's sons), a period cannot be written, because a period needs a region, so the
+   window goes in the person's `born` instead, as `born = { between = [...] }` with the same
+   `confidence = "low"`, `sources` and `Estimated:` notes. This is done only when the window
+   is a birth window (counted from births) and the person has no stated birth of its own;
+   otherwise nothing is written and the run lists the person. `--refresh` replaces such a birth
+   too, and moves it to a period once a region turns up. Nothing else in the file is changed.
+   When the two sides leave only one year, the window is kept as that single year; the run
+   counts such "collapsed" windows.
 
 A writer of a Bible book (Joel, Agur) is already placed through the writing, so he gets no
-estimate. An estimate is never used to estimate someone else: only stated or derived dates are.
+estimate. An estimate (a period or a birth marked `Estimated:`) is never used to estimate someone
+else: only stated or derived dates are.
 
 ## Running it
 

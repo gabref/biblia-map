@@ -408,7 +408,9 @@ def load(data_dir: Path) -> Data:
 
 def fill_dates(p: Person) -> None:
     raw = p.raw
-    if "born" in raw:
+    if isinstance(raw.get("born"), dict) and is_estimate(raw["born"]):
+        p.estimated = True  # an estimate written as the birth (no region known): not a date
+    elif "born" in raw:
         try:
             p.born = parse_when(raw["born"]).start
         except DateError as e:
@@ -791,6 +793,8 @@ class Estimate:
     region: object = None
     notes: str = ""
     reason: str = ""
+    target: str = "period"  # period | born (no region known: the window is written as the birth)
+    region_from: tuple[str, int] | None = None  # (person, generations away) the region came from
 
 
 def gens_text(n: int) -> str:
@@ -835,18 +839,48 @@ def longest_period_region(person: Person, place_region: dict) -> object:
     return best
 
 
-def pick_region(data: Data, p: Person, anchors: list[Hit]) -> object:
+def own_region(person: Person, place_region: dict) -> object:
+    """A person's region: the longest real period's, else the entry's own `region`."""
+    return longest_period_region(person, place_region) or person.raw.get("region") or None
+
+
+def relatives(people: dict[str, Person], start: str, max_gen: int) -> list[tuple[int, int, str]]:
+    """Every relative straight up or straight down within max_gen, dated or not, nearest first:
+    (generations, 0 up / 1 down, id)."""
+    out = {}
+    for side, up in ((0, True), (1, False)):
+        heap = [(0, start)]
+        seen = set()
+        while heap:
+            dist, pid = heapq.heappop(heap)
+            if pid in seen:
+                continue
+            seen.add(pid)
+            if pid != start:
+                out.setdefault(pid, (dist, side, pid))
+            p = people[pid]
+            steps = [(x, 1) for x in (p.parents if up else p.children)]
+            steps += [(x, 2) for x in (p.ancestors if up else p.descendants)]
+            for nid, w in steps:
+                if nid in people and nid not in seen and dist + w <= max_gen:
+                    heapq.heappush(heap, (dist + w, nid))
+    return sorted(out.values())
+
+
+def pick_region(data: Data, p: Person, anchors: list[Hit], max_gen: int = 6) -> tuple[object, tuple[str, int] | None]:
+    """The person's own region; else the anchors' (nearest first); else the nearest relative
+    straight up or down (within max_gen) that has one. Returns the region and where it came from."""
     if p.raw.get("region"):
-        return p.raw["region"]
+        return p.raw["region"], (p.id, 0)
     for hit in anchors:
-        r = longest_period_region(data.people[hit.anchor], data.place_region)
+        r = own_region(data.people[hit.anchor], data.place_region)
         if r:
-            return r
-    for hit in anchors:
-        r = data.people[hit.anchor].raw.get("region")
+            return r, (hit.anchor, hit.gens)
+    for dist, _, rid in relatives(data.people, p.id, max_gen):
+        r = own_region(data.people[rid], data.place_region)
         if r:
-            return r
-    return None
+            return r, (rid, dist)
+    return None, None
 
 
 def gl_for(gl: dict[tuple[str, str], GenLength], anchor: Person) -> GenLength:
@@ -972,14 +1006,23 @@ def combine(data: Data, gl, p: Person, above: Hit | None, below: Hit | None, up_
 
     parts += extra
     anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
-    region = pick_region(data, p, anchors)
-    est = Estimate(p, "estimated", above, below, (wlo, whi), (lo, hi), region)
-    est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
-                 + "".join(f"; {x}" for x in parts[2:])
-                 + ". Not a date stated by any source.")
+    region, region_from = pick_region(data, p, anchors, max_gen)
+    est = Estimate(p, "estimated", above, below, (wlo, whi), (lo, hi), region, region_from=region_from)
+    tail = ". Not a date stated by any source."
     if region is None:
-        est.status = "no-region"
-        est.reason = "no region on the person or on its anchors' periods"
+        # No region anywhere: a period cannot be written (it needs a region or a place, and an
+        # invented one is never acceptable), so the window goes in `born`, if it is a birth window.
+        est.target = "born"
+        nowhere = f"no region on the person, its anchors or its relatives within {gens_text(max_gen)}"
+        if p.born is not None:
+            est.status, est.reason = "no-region", f"{nowhere}, and its birth is already stated ({fmt_point(p.born)})"
+        elif any(anchor_measure(people[h.anchor]) != "birth" for h in anchors):
+            est.status, est.reason = "no-region", (f"{nowhere}, and the window is counted from a first period, "
+                                                   "not a birth, so it cannot be written as the birth")
+        tail = (". Written as the birth: no region is known for this person or its relatives, and a period "
+                "needs one" + tail)
+    est.notes = (f"{ESTIMATE_PREFIX} " + "; and ".join(parts[:2])
+                 + "".join(f"; {x}" for x in parts[2:]) + tail)
     return est
 
 
@@ -1046,12 +1089,32 @@ def period_block(est: Estimate) -> list[str]:
     return [x + "\n" for x in lines]
 
 
+def born_line(est: Estimate) -> list[str]:
+    """The estimate as the person's `born` (one line), when no region is known."""
+    wlo, whi = est.window
+    refs = [str(r) for r in as_list(est.person.raw.get("refs"))]
+    items = [f"between = [{toml_str(fmt_year(wlo))}, {toml_str(fmt_year(whi))}]", 'confidence = "low"']
+    if refs:
+        items.append(f"sources = {toml_value(refs)}")
+    items.append(f"notes = {toml_str(est.notes)}")
+    return ["born = { " + ", ".join(items) + " }\n"]
+
+
+def estimate_lines(est: Estimate) -> list[str]:
+    return born_line(est) if est.target == "born" else period_block(est)
+
+
 PEOPLE_HEADER = re.compile(r"^\s*\[\[\s*people\s*\]\]\s*(#.*)?$")
 ANY_HEADER = re.compile(r"^\s*\[")
 SUBTABLE_HEADER = re.compile(r"^\s*\[\[?\s*people\s*\.")
 PERIOD_HEADER = re.compile(r"^\s*\[\[\s*people\s*\.\s*periods\s*\]\]\s*(#.*)?$")
 ESTIMATE_NOTES = re.compile(r'^\s*notes\s*=\s*"' + re.escape(ESTIMATE_PREFIX))
+ESTIMATE_BORN = re.compile(r'^\s*born\s*=\s*\{.*\bnotes\s*=\s*"' + re.escape(ESTIMATE_PREFIX))
+ANY_BORN = re.compile(r"^\s*born\s*=")
 INLINE_PERIODS = re.compile(r"^\s*periods\s*=")
+# a written birth goes before the first of these keys (after id, name, aliases, sex, roles)
+AFTER_BORN = re.compile(r"^\s*(died|region|periods|parents|ancestors|spouses|relations|passages|groups|refs|tags|"
+                        r"scope|importance|confidence|review|reviewedBy|sources|notes)\s*=")
 
 
 class WriteError(Exception):
@@ -1072,8 +1135,32 @@ def sections(lines: list[str]) -> list[tuple[int, int]]:
     return out
 
 
+def estimate_period_range(lines: list[str], start: int, end: int) -> tuple[int, int] | None:
+    """Lines [i, k) of the section's Estimated: period block, if it has one."""
+    for i in range(start, end):
+        if PERIOD_HEADER.match(lines[i]):
+            j = i + 1
+            while j < end and not ANY_HEADER.match(lines[j]):
+                j += 1
+            k = j
+            while k > i + 1 and (not lines[k - 1].strip() or lines[k - 1].lstrip().startswith("#")):
+                k -= 1
+            if any(ESTIMATE_NOTES.match(x) for x in lines[i:k]):
+                return i, k
+    return None
+
+
+def plain_end(lines: list[str], start: int, end: int) -> int:
+    """First line after the section's own keys (its first sub-table header, or its end)."""
+    return next((n for n in range(start + 1, end) if ANY_HEADER.match(lines[n])), end)
+
+
 def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
-    """Apply (person index in file, period block lines) edits; returns the new text."""
+    """Apply (person index in file, estimate lines) edits; returns the new text.
+
+    The lines are a period block or a one-line `born`. An older estimate of the other kind in the
+    same entry is removed; one of the same kind is replaced in place.
+    """
     lines = text.splitlines(keepends=True)
     if lines and not lines[-1].endswith("\n"):
         lines[-1] += "\n"
@@ -1083,25 +1170,39 @@ def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
         raise WriteError("could not match [[people]] headers to entries; edit by hand")
     for index, block in sorted(edits, key=lambda e: -secs[e[0]][0]):
         start, end = secs[index]
-        # an Estimated: period already there? replace it in place
-        replaced = False
-        for i in range(start, end):
-            if PERIOD_HEADER.match(lines[i]):
-                j = i + 1
-                while j < end and not ANY_HEADER.match(lines[j]):
-                    j += 1
-                k = j
-                while k > i + 1 and (not lines[k - 1].strip() or lines[k - 1].lstrip().startswith("#")):
-                    k -= 1
-                if any(ESTIMATE_NOTES.match(x) for x in lines[i:k]):
-                    lines[i:k] = block
-                    replaced = True
-                    break
-        if replaced:
+        as_born = ESTIMATE_BORN.match(block[0]) is not None
+        old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
+        old_period = estimate_period_range(lines, start, end)
+        if as_born:
+            if old_period:  # remove the older period block (and the blank line written before it)
+                i, k = old_period
+                if i > start and not lines[i - 1].strip():
+                    i -= 1
+                del lines[i:k]
+                end -= k - i
+            if old_born is not None:
+                lines[old_born] = block[0]
+                continue
+            pend = plain_end(lines, start, end)
+            if any(ANY_BORN.match(ln) for ln in lines[start:pend]):
+                raise WriteError(f"entry {index} already has a `born`; edit by hand")
+            at = next((n for n in range(start + 1, pend) if AFTER_BORN.match(lines[n])), None)
+            if at is None:
+                at = pend
+                while at > start + 1 and (not lines[at - 1].strip() or lines[at - 1].lstrip().startswith("#")):
+                    at -= 1
+            lines[at:at] = block
             continue
-        own_keys = lines[start:end]
-        first_sub = next((n for n, ln in enumerate(own_keys) if n and ANY_HEADER.match(ln)), len(own_keys))
-        if any(INLINE_PERIODS.match(ln) for ln in own_keys[:first_sub]):
+        if old_born is not None:
+            del lines[old_born]
+            end -= 1
+            old_period = estimate_period_range(lines, start, end)
+        if old_period:
+            i, k = old_period
+            lines[i:k] = block
+            continue
+        pend = plain_end(lines, start, end)
+        if any(INLINE_PERIODS.match(ln) for ln in lines[start:pend]):
             raise WriteError(f"entry {index} has an inline `periods = [...]`; edit by hand")
         p = end
         while p > start + 1 and (not lines[p - 1].strip() or lines[p - 1].lstrip().startswith("#")):
@@ -1122,14 +1223,16 @@ def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None) ->
             continue
         text = data.files[path]
         try:
-            new = edit_text(text, [(e.person.index, period_block(e)) for e in items])
+            new = edit_text(text, [(e.person.index, estimate_lines(e)) for e in items])
             doc = tomllib.loads(new)
             check_written(doc, items)
         except (WriteError, tomllib.TOMLDecodeError) as err:
             messages.append(f"NOT written {path}: {err}")
             continue
         path.write_text(new, encoding="utf-8")
-        messages.append(f"wrote {len(items)} estimate(s) to {path}")
+        births = sum(1 for e in items if e.target == "born")
+        messages.append(f"wrote {len(items)} estimate(s) to {path}"
+                        + (f" ({births} as the birth, no region known)" if births else ""))
     return messages
 
 
@@ -1140,7 +1243,12 @@ def check_written(doc: dict, items: list[Estimate]) -> None:
         if entry.get("id") != e.person.id:
             raise WriteError(f"entry {e.person.index} is not {e.person.id} after editing")
         est = [x for x in as_list(entry.get("periods")) if isinstance(x, dict) and is_estimate(x)]
-        if len(est) != 1 or est[0]["notes"] != e.notes:
+        born = entry.get("born")
+        born_est = isinstance(born, dict) and is_estimate(born)
+        if e.target == "born":
+            if est or not born_est or born["notes"] != e.notes:
+                raise WriteError(f"{e.person.id}: expected an Estimated: birth and no Estimated: period after editing")
+        elif len(est) != 1 or est[0]["notes"] != e.notes or born_est:
             raise WriteError(f"{e.person.id}: expected exactly one Estimated: period after editing")
 
 
@@ -1188,7 +1296,8 @@ def report(data: Data, ests: list[Estimate], out) -> None:
                                 f"{fmt_year(data.people[h.anchor].ref)}{'' if h.precise else ', imprecise'})"
                                 for d, h in (("up:", e.above), ("down:", e.below)) if h)
             gens = " / ".join(f"{n} {h.gens}" for n, h in (("up", e.above), ("down", e.below)) if h)
-            print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}", file=out)
+            where = "as birth" if e.target == "born" else f"region {e.region}"
+            print(f"{e.person.id:32} {window_text(e.window):26} {anchors:48} {gens}; {where}", file=out)
         print(file=out)
     for status, title in (("conflict", "Conflicts (nothing written)"), ("too-far", "Beyond --max-gen"),
                           ("too-few-pairs", "Too few pairs to measure (listed, not written)"),

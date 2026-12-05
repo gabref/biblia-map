@@ -365,3 +365,183 @@ confidence = "low"
 sources = ["1 Chr 27:26"]
 notes = "Window: Over the field workers (1 Chr 27:26); his father Chelub is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
 
+[[people]]
+id = "shimei-ramathite-charge-vineyards"
+name = { en = "Shimei the Ramathite", it = "Simei il ramatita" }
+sex = "male"
+refs = ["1 Chr 27:27"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:27"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s vineyards", it = "Responsabile delle vigne di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:27"]
+notes = "Window: Over the vineyards (1 Chr 27:27); not Shimei son of Gera nor Shimei the supporter of Solomon. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "zabdi-shiphmite-charge-wine"
+name = { en = "Zabdi the Shiphmite", it = "Zabdi il sifmita" }
+sex = "male"
+refs = ["1 Chr 27:27"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:27"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the wine supplies from the vineyards", it = "Responsabile delle cantine con il prodotto delle vigne" }
+confidence = "low"
+sources = ["1 Chr 27:27"]
+notes = "Window: Over the produce of the vineyards for the wine supplies (1 Chr 27:27). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "baal-hanan-gederite-charge-olive"
+name = { en = "Baal-hanan the Gederite", it = "Baal-Hanan il ghederita" }
+sex = "male"
+refs = ["1 Chr 27:28"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:28"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the olive groves and sycamores in the Shephelah", it = "Responsabile degli oliveti e dei sicomori della Sefela" }
+confidence = "low"
+sources = ["1 Chr 27:28"]
+notes = "Window: Over the olive groves and the sycamore trees in the Shephelah (1 Chr 27:28). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "joash-charge-oil-supplies"
+name = { en = "Joash (over the oil supplies)", it = "Ioas (responsabile dei depositi dell’olio)" }
+sex = "male"
+refs = ["1 Chr 27:28"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:28"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the oil supplies", it = "Responsabile dei depositi dell’olio" }
+confidence = "low"
+sources = ["1 Chr 27:28"]
+notes = "Window: Over the oil supplies (1 Chr 27:28); the verse gives no father or origin. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "shaphat-son-of-adlai"
+name = { en = "Shaphat (son of Adlai)", it = "Safat (figlio di Adlai)" }
+sex = "male"
+refs = ["1 Chr 27:29"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:29"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the herds in the valley plains", it = "Responsabile delle mandrie nelle valli" }
+confidence = "low"
+sources = ["1 Chr 27:29"]
+notes = "Window: Over the herds in the valley plains (1 Chr 27:29); his father Adlai is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "shitrai"
+name = { en = "Shitrai the Sharonite", it = "Sitrài il saronita" }
+sex = "male"
+refs = ["1 Chr 27:29"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:29"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over the herds grazing in Sharon", it = "Responsabile delle mandrie al pascolo in Saron" }
+confidence = "low"
+sources = ["1 Chr 27:29"]
+notes = "Window: Over the herds that grazed in Sharon (1 Chr 27:29). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "obil"
+name = { en = "Obil the Ishmaelite", it = "Obil l’ismaelita" }
+sex = "male"
+refs = ["1 Chr 27:30"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:30"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s camels", it = "Responsabile dei cammelli di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:30"]
+notes = "Window: Over the camels (1 Chr 27:30). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jehdeiah-meronothite-over-donkeys"
+name = { en = "Jehdeiah the Meronothite", it = "Iedeia il meronotita" }
+sex = "male"
+refs = ["1 Chr 27:30"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:30"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s donkeys", it = "Responsabile delle asine di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:30"]
+notes = "Window: Over the donkeys (1 Chr 27:30). 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jaziz"
+name = { en = "Jaziz the Hagrite", it = "Iaziz l’agareno" }
+sex = "male"
+refs = ["1 Chr 27:31"]
+tags = ["king-property"]
+importance = "minor"
+sources = ["1 Chr 27:31"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Over David’s flocks", it = "Responsabile delle greggi di Davide" }
+confidence = "low"
+sources = ["1 Chr 27:31"]
+notes = "Window: Over the flocks (1 Chr 27:31); 1 Chr 27:31 calls all of these the chiefs of David’s property. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+
+[[people]]
+id = "jehiel-son-of-hachmoni"
+name = { en = "Jehiel (son of Hachmoni)", it = "Iehiel (figlio di Acmoni)" }
+sex = "male"
+refs = ["1 Chr 27:32"]
+tags = ["officer"]
+importance = "minor"
+sources = ["1 Chr 27:32"]
+
+[[people.periods]]
+region = "judah"
+when ={ between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Looked after the king’s sons", it = "Si occupava dei figli del re" }
+confidence = "low"
+sources = ["1 Chr 27:32"]
+notes = "Window: Looked after the king’s sons (1 Chr 27:32); his father Hachmoni is named only as a relation. 1 Chr 23:1 says David was old and near the end of his life when he made Solomon king, and 1 Chr 28:1 shows the same officers gathered at Jerusalem; no verse gives a number of years, so the window is David’s reign at Jerusalem, 1070 to 1037 BCE (entry david), with the late part implied but not dated."
+

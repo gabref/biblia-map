@@ -101,9 +101,9 @@ The two sets have the same files with the same shapes. Each set folder holds:
   research/<id>.<lang>.json     one article body per language, as a block tree
 ```
 
-**Why this split.** The first screen of every time chart (Main, Regions, Spiral, Prophecies)
-draws chapters, events, people and prophecies on one axis. Those four files plus `core` are
-therefore what a view waits for. Each one is a plain list of rows, and they load in parallel.
+**Why this split.** Every time chart loads `core`, `chapters` and `events` in parallel before
+first paint. Main also loads `people` and `prophecies` then. Regions and Spiral add `people`.
+Prophecies adds `prophecies` before first paint and loads `people` when idle.
 **Minor** people and events (most of the 3,000 people are genealogy names) are drawn only when a
 view is zoomed in, so they live in `people-minor.json` and `events-minor.json`. These files have
 the same row shapes as the main files and are fetched only when needed ([§2.1](#21-minor-entries-and-resolving-an-id)).
@@ -161,6 +161,9 @@ The compile step empties `timeline/` before writing, so no stale bucket or body 
 behind.
 
 ## 3. Manifest and cache busting
+
+The `sets` layout is the first released version 3 shape. No published reader used the earlier
+layout, so the manifest keeps version 3.
 
 `manifest.json` is the only file with a fixed URL and no hash. The page fetches it with
 `fetch(url, { cache: 'no-cache' })`, so it is revalidated on every visit (nginx serves
@@ -495,7 +498,7 @@ error.
 | `writers` | `string[]` | |
 | `writersLabel`, `placeName` | `LangText \| null` | |
 | `regions`, `places` | `string[]` | |
-| `refersTo` | `RefersTo[] \| null` | `null` means not researched. `[]` means the writing itself is the event. A list means one curve per item. |
+| `refersTo` | `RefersTo[] \| null` | `null` means unresearched, or every target was removed in `checked`. An explicit `[]` means the writing itself is the event. A nonempty list means one curve per item. |
 | `prophecies` | `string[]` | Prophecies whose `chapters` include this one, in file order. |
 | `sections` | `Section[]` | In verse order. |
 | metadata | | |
@@ -520,7 +523,9 @@ error.
 **Section.** `{ verses: [from, to], …only the keys that differ from the resolved chapter }`. The
 keys a section may carry are `written`, `writtenFrom`, `writers`, `writersLabel`, `regions`,
 `places`, `placeName`, `refersTo`, `confidence`, `sources`, `review` and `reviewedBy`. `from` and
-`to` are verse numbers. A key that is omitted is inherited from the chapter. A key that is
+`to` are verse numbers. A reader inherits omitted keys from the chapter, then ignores any
+inherited `reviewedBy` if the section's effective `review` is `pending`. The compiler omits
+`reviewedBy` on every pending chapter, section or entry. A key that is
 present has the same type as on the chapter, so `writersLabel`, `placeName` and `refersTo` may be
 `null` when the section clears the chapter's value. This is the one exception to the presence
 rule.
@@ -892,7 +897,7 @@ view, a minor file is also fetched whenever an id resolves to it ([§2.1](#21-mi
 | **Regions** | `core`, `people`, `events`, `chapters` | `people-minor` and `events-minor` (on zooming in); `research/index` (idle); passage bucket (on selection) |
 | **Map** | `core`, `territories`, `journeys`, `people`, `events` | `people-minor` (people picker set to "all"); `events-minor` (on zooming in); `research/index` (idle); passage bucket (on selection) |
 | **Spiral** | `core`, `events`, `chapters`, `people` | none (the Spiral draws no minor entries) |
-| **Prophecies** | `core`, `prophecies`, `chapters`, `events` | `research/index` (idle) |
+| **Prophecies** | `core`, `prophecies`, `chapters`, `events` | `people` and `research/index` (idle) |
 | **Research** | `core`, `research/index` | the body of the selected article in the chosen language (on selection) |
 | **Review** (internal page) | `checklists.json` only | nothing until an item is opened. Then the `all` set's files that the item's entry resolves to ([§2.1](#21-minor-entries-and-resolving-an-id)), or the article body. |
 | **Genealogy** | `core`, `people`, `people-minor` | `research/index` (idle); passage bucket (on selection) |
@@ -911,7 +916,8 @@ What each view reads, so that no view needs anything outside its files:
   a year), regions `lat`/`lon`.
 - **Spiral**: events and eras, chapters (by book), people life spans.
 - **Prophecies**: prophecies, fulfilments (`zone`, `order`, `extends`, `beforeWriting`),
-  chapters, events (dates of the fulfilment events are already copied), books (names).
+  chapters, events (dates of the fulfilment events are already copied), books (names), people
+  (writers and the people named in `by`).
 - **Research**: `research/index` (list, kinds via `entries[*].kind`, related entries) and
   bodies.
 - **Genealogy**: people from both files (`sex` for the node shape, `parents`, `ancestors`,

@@ -6,7 +6,8 @@
  *
  * Presence rule: a key typed `T | null` is always present; a key marked `?` is omitted when
  * absent (never `null`). Lists are always present (`[]` when empty), except `refersTo`, where
- * `null` means "not researched".
+ * `null` means unresearched or all targets were removed in `checked`. An explicit empty list
+ * means the writing itself is the event.
  */
 
 // ---------------------------------------------------------------------------------------------
@@ -149,6 +150,7 @@ export interface SetManifest {
 
 export interface TimelineManifest {
    format: 'bibliamap-timeline';
+   /** The sets layout is the first released version 3 shape. */
    version: 3;
    languages: Lang[];
    passageBuckets: number;
@@ -442,7 +444,11 @@ export type RefersTo = RefersToEvent | RefersToPerson | RefersToPeriod | RefersT
 
 export type WrittenFrom = 'chapter' | 'composed' | 'book';
 
-/** Part of a chapter: `verses` plus only the keys that differ from the resolved chapter. */
+/**
+ * A section carries `verses` and only the keys that differ from its resolved chapter.
+ * The compiler omits `reviewedBy` on pending chapters, sections and entries. Readers ignore
+ * the inherited `reviewedBy` when a section's effective `review` is `pending`.
+ */
 export interface Section {
    verses: [ from: number, to: number ];
    written?: When;
@@ -522,6 +528,7 @@ export interface Prophecy extends EntryMeta {
    fulfilments: Fulfilment[];
 }
 
+/** The Prophecies view loads people.json at idle for writers and the people named in `by`. */
 export interface TimelinePropheciesFile {
    prophecies: Prophecy[];
 }

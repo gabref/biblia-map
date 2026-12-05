@@ -133,6 +133,15 @@ confidence = "high"
 sources = ["1 Chr 4:5", "1 Chr 4:7"]
 notes = "1 Chr 4:5: wife of Ashhur, mother of Zereth, Izhar and Ethnan (4:7). Spouse link to Ashhur missing until ashhur exists (batch 45)."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1715 BCE", "1605 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:5", "1 Chr 4:7"]
+notes = "Estimated: through the spouse ashhur, 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+
 [[people]]
 id = "naarah"
 name = { en = "Naarah", it = "Naara" }
@@ -142,6 +151,15 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:5", "1 Chr 4:6"]
 notes = "1 Chr 4:5-6: wife of Ashhur, mother of Ahuzzam, Hepher, Temeni and Haahashtari. Spouse link to Ashhur missing until ashhur exists (batch 45)."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1715 BCE", "1605 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:5", "1 Chr 4:6"]
+notes = "Estimated: through the spouse ashhur, 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "ahuzzam"
@@ -154,6 +172,15 @@ confidence = "high"
 sources = ["1 Chr 4:6"]
 notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:6"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "hepher-son-of-ashhur"
 name = { en = "Hepher", it = "Hefer" }
@@ -164,6 +191,15 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
 notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Not the Hepher of Num 26:32 (Manasseh), a separate entry. Parent Ashhur to be added once it exists."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:6"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "temeni"
@@ -176,6 +212,15 @@ confidence = "high"
 sources = ["1 Chr 4:6"]
 notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:6"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "haahashtari"
 name = { en = "Haahashtari", it = "Aastari" }
@@ -186,6 +231,15 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:6"]
 notes = "1 Chr 4:6: Naarah bore to Ashhur this son (1 Chr 4:6). Parent Ashhur to be added once it exists."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:6"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "zereth"
@@ -198,6 +252,15 @@ confidence = "high"
 sources = ["1 Chr 4:7"]
 notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:7"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "izhar-son-of-helah"
 name = { en = "Izhar", it = "Izar" }
@@ -209,6 +272,15 @@ confidence = "high"
 sources = ["1 Chr 4:7"]
 notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists. Not Izhar son of Kohath (Ex 6:18)."
 
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:7"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "ethnan"
 name = { en = "Ethnan", it = "Etnan" }
@@ -219,6 +291,15 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:7"]
 notes = "1 Chr 4:7: son of Helah (wife of Ashhur, 4:5). Parent Ashhur to be added once it exists."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1685 BCE", "1575 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:7"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), each generation counted with the range of its parent's era: 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
 
 [[people]]
 id = "koz"
@@ -1042,3 +1123,12 @@ importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:34"]
 notes = "1 Chr 4:34: father of Joshah (batch 48). Joshah is one of the names of the Simeonite leaders of 4:34-38; no other tie in 4:34."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["795 BCE", "725 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 4:34"]
+notes = "Estimated: 1 generation above joshah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."

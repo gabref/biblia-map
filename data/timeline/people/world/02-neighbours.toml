@@ -258,6 +258,15 @@ confidence = "medium"
 sources = ["1 Ki 15:18", { cite = "it-2 “Tabrimmon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004299" }]
 notes = "1 Ki 15:18: Ben-hadad was the son of Tabrimmon, the son of Hezion, king of Syria at Damascus. it-2 “Tabrimmon”: father of the Syrian king Ben-hadad I, son of Hezion. Neither the verse nor the article calls Tabrimmon himself a king, so no reign is drawn. Hezion is not in the data."
 
+[[people.periods]]
+region = "aram"
+when = { between = ["1015 BCE", "970 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Ki 15:18"]
+notes = "Estimated: 1 generation above ben-hadad-son-of-tabrimmon (reference year 962 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE). Not a date stated by any source."
+
 [[people]]
 id = "ethbaal"
 name = { en = "Ethbaal", it = "Etbaal" }

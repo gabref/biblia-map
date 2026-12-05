@@ -53,6 +53,15 @@ confidence = "high"
 sources = ["Ex 6:18", "Num 3:19"]
 notes = "Ex 6:18 and Num 3:19: son of Kohath; father of Korah, Nepheg and Zichri (Ex 6:21). Num 3:27: the Izharite family."
 
+[[people.periods]]
+region = "sinai"
+when = { between = ["1710 BCE", "1485 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:18", "Num 3:19"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), each generation counted with the range of its parent's era: 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair); and 1 generation above korah-son-of-izhar (reference year 1493 BCE, from its first period; imprecise anchor: known only between 1512 BCE and 1474 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE); the birth window (1710 BCE–1608 BCE) and the first-period window (1562 BCE–1485 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
+
 [[people]]
 id = "uzziel-son-of-kohath"
 name = { en = "Uzziel", it = "Uzziel" }
@@ -63,6 +72,15 @@ importance = "minor"
 confidence = "high"
 sources = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
 notes = "Ex 6:18 and Num 3:19: son of Kohath; Lev 10:4 calls him Aaron's uncle; father of Mishael, Elzaphan and Sithri (Ex 6:22)."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["1710 BCE", "1520 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Ex 6:18", "Num 3:19", "Lev 10:4"]
+notes = "Estimated: 2 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), each generation counted with the range of its parent's era: 30-92 years a generation (from birth to birth, measured on 13 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE, used because birth gaps after 1700 BCE have only 1 pair); and 1 generation above elizaphan-son-of-uzziel (reference year 1512 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, after 1700 BCE); the birth window (1710 BCE–1608 BCE) and the first-period window (1562 BCE–1523 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "mahli-son-of-merari"

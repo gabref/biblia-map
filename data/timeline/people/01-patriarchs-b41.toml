@@ -248,6 +248,15 @@ refs = ["Gen 23:8", "Gen 25:9"]
 importance = "minor"
 notes = "Gen 23:8; 25:9: father of Ephron the Hittite. The link is the `parents` of the entry `ephron` (another file): not added here, reported."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["1980 BCE", "1915 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 23:8", "Gen 25:9"]
+notes = "Estimated: 1 generation above ephron (reference year 1881 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "zimran"
 name = { en = "Zimran", it = "Zimran" }
@@ -706,6 +715,15 @@ refs = ["Gen 26:34"]
 importance = "minor"
 notes = "Gen 26:34: the Hittite whose daughter Judith Esau took as wife at 40. The link is the `parents` of the entry `judith` (another file): not added here, reported."
 
+[[people.periods]]
+region = "canaan"
+when = { between = ["1920 BCE", "1850 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 26:34"]
+notes = "Estimated: 1 generation above judith (reference year 1818 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "elon-the-hittite"
 name = { en = "Elon", it = "Elon" }
@@ -713,6 +731,15 @@ sex = "male"
 refs = ["Gen 26:34", "Gen 36:2"]
 importance = "minor"
 notes = "Hittite, father of Basemath (Gen 26:34) and of Adah (Gen 36:2). The link to the entry `basemath-daughter-of-elon` is in another file: reported."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1920 BCE", "1850 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 26:34", "Gen 36:2"]
+notes = "Estimated: 1 generation above basemath-daughter-of-elon (reference year 1818 BCE, from its first period), 36-99 years a generation (from first period to first period, measured on 5 parent-child pairs in the data, one per parent, Flood to Joseph (parents 2370-1700 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "adah-wife-of-esau"
@@ -723,6 +750,15 @@ spouses = ["esau"]
 refs = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
 importance = "minor"
 notes = "Gen 36:2: daughter of Elon the Hittite; Esau took her as wife; she bore Eliphaz (Gen 36:4). Gen 26:34 gives Elon a daughter Basemath (entry basemath-daughter-of-elon): the verses do not say whether Adah and that Basemath are one woman."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1880 BCE", "1835 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
+notes = "Estimated: spouse of esau (reference year 1858 BCE, from its born), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "anah-parent-of-oholibamah"
@@ -749,6 +785,15 @@ spouses = ["esau"]
 refs = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18"]
 importance = "minor"
 notes = "Gen 36:2: wife of Esau, daughter of Anah, granddaughter of Zibeon the Hivite; she bore Jeush, Jalam and Korah (Gen 36:5, 14). A daughter of Anah with the same name is in Gen 36:25 (among the Horites); the verses do not say it is the same woman."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1880 BCE", "1835 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Gen 36:2", "Gen 36:5", "Gen 36:14", "Gen 36:18"]
+notes = "Estimated: spouse of esau (reference year 1858 BCE, from its born), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "basemath-daughter-of-ishmael"

@@ -1,0 +1,52 @@
+.gen-page, .gen-main, .gen-side, .gen-card { display: flex; flex-direction: column; min-width: 0; gap: 12px; }
+.gen-page { gap: 18px; }
+.gen-filters { padding: 12px 18px 14px; }
+.gen-filter-row, .gen-cases, .gen-columns, .gen-strip, .gen-legend, .gen-run-controls {
+   display: flex; flex-wrap: wrap; gap: 10px 22px;
+}
+.gen-filter-row { align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.gen-count { margin-inline-start: auto; align-self: center; color: var(--ink-2); }
+.gen-cases { margin-block: 4px; }
+.gen-page h3 { font-size: 1rem; margin-block: 2px 6px; }
+.gen-columns { align-items: flex-start; gap: 16px; }
+.gen-main { flex: 3 1 540px; }
+.gen-side { flex: 1 1 300px; max-width: 360px; }
+.gen-strip { align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--select-soft); }
+.gen-strip::before { content: ''; width: 4px; height: 24px; border-radius: 2px; background: var(--select); }
+.gen-strip select { max-width: 100%; color: var(--select); background: var(--surface); font: 20px var(--font-serif); }
+.gen-strip span, .gen-viewbar .caption, .gen-main > .caption { color: var(--ink-2); font-size: .83rem; }
+.gen-viewbar .caption { flex: 1 1 220px; }
+.gen-zoom { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
+.gen-well { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-sunken); }
+.gen-viewport { height: clamp(380px, calc(100dvh - 28px), 960px); overflow: hidden; touch-action: none; user-select: none; cursor: grab; }
+.gen-viewport:active { cursor: grabbing; }
+.gen-viewport svg { display: block; overflow: hidden; }
+.gen-link { fill: none; stroke: var(--ink-3); stroke-width: 1.15; opacity: .6; }
+.gen-link.gen-lit { stroke: var(--select); stroke-width: 2; opacity: 1; }
+.gen-spouse { stroke: var(--gilt); stroke-width: 1.2; fill: none; }
+.gen-halo { stroke: var(--select); fill: var(--select-soft); }
+.gen-person, .gen-clickable { cursor: pointer; }
+.gen-person text { fill: var(--ink-2); }
+.gen-person.gen-lit text { fill: var(--select); font-weight: 650; }
+.gen-pill rect { fill: var(--surface-raised); stroke: var(--ink-2); }
+.gen-viewport .gen-pill text { stroke: none; fill: var(--ink); }
+.gen-legend { gap: 8px 18px; }
+.gen-legend > span { display: inline-flex; align-items: center; gap: 8px; font-size: .83rem; }
+.gen-sample { position: relative; display: inline-grid; place-items: center; flex: 0 0 24px; width: 24px; height: 16px; }
+.gen-sample::before { content: ''; width: 100%; border-block-start: 2px solid currentColor; }
+.gen-sample.gen-legal::before { border-block-start-style: dashed; }
+.gen-sample b { position: absolute; background: var(--surface); line-height: .8; font-style: normal; }
+.gen-card { padding: 16px 18px; overflow-wrap: anywhere; }
+.gen-card :is(h2, p), .gen-main > .caption { margin: 0; }
+.gen-card h2 { font-family: var(--font-serif); }
+.gen-card .tl-research-card ~ .tl-research-card > :is(h4 + p, time) { display: none; }
+.gen-dot { display: inline-block; border-radius: 50%; width: .55em; height: .55em; margin-inline-end: 8px; }
+.gen-date, .gen-date small, .gen-kin-row small { display: block; }
+.gen-kin { border-top: 1px solid var(--line); padding-top: 10px; }
+.gen-kin-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: start; color: var(--ink);
+   cursor: pointer; border: 0; padding: 6px 0; background: transparent; }
+.gen-kin-row:hover strong { text-decoration: underline; }
+.gen-tie { background: var(--gilt-soft); padding: 8px 10px; border-radius: 8px; }
+.gen-card .tl-passages { margin-top: 0; }
+.gen-card .tl-vrow { grid-template-columns: minmax(0, 1fr); }
+.gen-run-controls { margin-top: 8px; }

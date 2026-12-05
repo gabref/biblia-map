@@ -78,7 +78,7 @@
 | 15 | Frontend: credit display | 1, 12 |
 | 16 | Deploy: Dockerfile, compose, workflow, nginx, README | all |
 
-Tasks 1 and 2 can run in parallel; 4→5 and 6 can run in parallel; 9 and 11 can run in parallel; 13, 14, 15 can run in parallel.
+Run the tasks one at a time, in number order (1 → 2 → … → 16), never in parallel: most tasks share files (`lib.rs`, `main.rs`, root `Cargo.toml`/`Cargo.lock`, `tests/common/mod.rs`; Tasks 13–15 share `i18n/en.ts`, `it.ts`, and 13 and 15 both edit `ResearchPage.tsx`), so parallel worktrees would conflict at merge.
 
 ## File map (service)
 
@@ -111,7 +111,7 @@ Tasks 1 and 2 can run in parallel; 4→5 and 6 can run in parallel; 9 and 11 can
 - Modify: `src/validate.rs` (next to each `check_review` call), `src/validate/research.rs`
 - Modify: `src/compile/context.rs` (`MetaLayer`, `meta`), `src/compiled.rs` (`EntryMeta`, `Section`, `ArticleMeta`), `src/compile/chapters.rs`, `src/compile/research.rs`
 - Modify: `frontend/src/timeline/contract.ts`, `docs/timeline/compiled-contract.md` (§4 "Record metadata", §14), `docs/timeline/data-model.md` (common fields table, error table), `.claude/skills/timeline-ingest/SKILL.md`
-- Test: `src/validate.rs` `mod tests`, `tests/compile_core.rs`, `tests/research.rs`
+- Test: `src/validate.rs` `mod tests`, `tests/compile_core.rs`, `tests/compile_chapters.rs`, `tests/research.rs`
 
 **Interfaces:**
 - Produces: raw field `pub contributed_by: Option<Vec<String>>` (TOML key `contributedBy`); `compiled::EntryMeta.contributed_by: Vec<String>` serialised as `contributedBy`, omitted when empty, placed right after `reviewedBy?` (order: `confidence`, `review`, `reviewedBy?`, `contributedBy?`, `sources`, `unverifiedLinks`); the same key on `compiled::ArticleMeta` (after `reviewedBy?`) and on `compiled::Section` (present only when it differs from its chapter's, like `reviewedBy`); TS `contributedBy?: string[]` on `EntryMeta`, `Section` and the article metadata type.
@@ -148,15 +148,19 @@ fn contributed_by_reaches_both_sets_after_reviewed_by() {
    // one event with contributedBy = ["c_a1b2c3d4e5"], review = "checked", reviewedBy = "Owner"; one event without
    // for set in ["all", "checked"]: in `<set>/events.json`
    assert_eq!(credited["contributedBy"], json!(["c_a1b2c3d4e5"]));
-   assert_eq!(tail_keys(&credited), ["confidence", "review", "reviewedBy", "contributedBy", "sources", "unverifiedLinks"]);
+   // key order from the raw file text, never from a serde_json::Value (built without `preserve_order`, its keys are sorted)
+   assert_eq!(tail_keys(&raw_text, "credited-event-id"), ["confidence", "review", "reviewedBy", "contributedBy", "sources", "unverifiedLinks"]);
    assert!(plain.get("contributedBy").is_none());
 }
 
+// tests/compile_chapters.rs (uses the existing helper `chapter(set, id)`)
 #[test]
 fn chapters_take_contributed_by_from_override_then_book() {
    // writing 24 with book-level contributedBy = ["c_book000001"] and an override chapters = 25 with ["c_over000001"]
-   assert_eq!(chapter("jeremiah-25")["contributedBy"], json!(["c_over000001"]));
-   assert_eq!(chapter("jeremiah-1")["contributedBy"], json!(["c_book000001"]));
+   for set in ["all", "checked"] {
+      assert_eq!(chapter(set, "jeremiah-25")["contributedBy"], json!(["c_over000001"]));
+      assert_eq!(chapter(set, "jeremiah-1")["contributedBy"], json!(["c_book000001"]));
+   }
 }
 
 // tests/research.rs
@@ -166,6 +170,8 @@ fn reserved_article_ids_are_refused() {
    assert!(has(&errors, &format!("article id `{id}` is reserved for the research pages; choose another")));
 }
 ```
+
+`tail_keys(raw: &str, id: &str) -> Vec<String>` (a test helper in `tests/compile_core.rs`) reads the key order of the entry with that id from the raw `events.json` bytes: an ordered serde visitor (`Deserializer::deserialize_map` collecting keys into a `Vec`), or the positions of each `"key":` inside that entry's text. Do not enable `serde_json`'s `preserve_order` (it would change other crates' JSON key order).
 
 The existing `assert_shape` tests and `tests/golden.rs` must keep passing **without** regenerating `tests/golden/expected` (no fixture uses the key, and it is omitted when empty).
 
@@ -201,16 +207,17 @@ git commit -m "feat(timeline): contributedBy ids on entries; reserve research pa
 
 **Interfaces:**
 - Produces:
-  - `pub struct Secret(String)` with `pub fn expose(&self) -> &str`; `Debug` prints `Secret([redacted])`.
+  - `pub struct Secret(String)` (private field) with `pub fn new(value: impl Into<String>) -> Secret` (used by Task 6's `ResendMailer` test) and `pub fn expose(&self) -> &str`; `Debug` prints `Secret([redacted])`.
   - `pub struct Config { resend_api_key: Secret, mail_from: String, mail_to: String, admin_email: String, challenge_secret: Secret, session_secret: Secret, database_path: PathBuf, public_base_url: String /* no trailing slash */, global_daily_limit: u32, controller_name: String, privacy_contact: String, listen_addr: SocketAddr, pow_max_number: u32 }` (all `pub`); `Config::from_env() -> Result<Config, ConfigError>`, `Config::from_lookup(get: impl Fn(&str) -> Option<String>) -> Result<Config, ConfigError>`, `Config::for_tests() -> Config`. `pow_max_number` is 100_000 in production, not an env var.
+  - `Config::for_tests()` values, fixed here so later tasks need not guess: `pow_max_number = 50`, `mail_to = "owner@example.test"`, `mail_from = "BibliaMap <bibliamap@example.test>"`, `admin_email = "admin@example.test"`, `controller_name = "Test Controller"`, `privacy_contact = "privacy@example.test"`, `public_base_url = "https://bibliamap.example.test"` (the origin the admin `Origin` tests send), `global_daily_limit = 50`, `listen_addr = 127.0.0.1:0`, `database_path = ":memory:"` (unused; tests open `Db::open_in_memory`), secrets fixed test strings of ≥ 32 chars.
   - `#[derive(Debug, thiserror::Error)] pub enum ConfigError { #[error("{0} is not set")] Missing(&'static str), #[error("{0} is invalid: {1}")] Invalid(&'static str, &'static str) }`.
   - `pub trait Clock: Send + Sync { fn now(&self) -> i64; }`, `SystemClock`, `FakeClock::new(t: i64)`, `.set(t)`, `.advance(secs)`.
-  - `#[derive(Clone)] pub struct Db`; `Db::open(path: &Path) -> rusqlite::Result<Db>` (WAL, `foreign_keys = ON`, migrate), `Db::open_in_memory() -> rusqlite::Result<Db>`, `async fn call<T: Send + 'static>(&self, f: impl FnOnce(&mut rusqlite::Connection) -> rusqlite::Result<T> + Send + 'static) -> rusqlite::Result<T>`, `fn with<T>(&self, f: impl FnOnce(&mut Connection) -> T) -> T` (synchronous, for tests and the CLI). `pub const SCHEMA_VERSION: i32 = 1`.
+  - `#[derive(Clone)] pub struct Db`; `Db::open(path: &Path) -> rusqlite::Result<Db>` (WAL, `foreign_keys = ON`, migrate), `Db::open_in_memory() -> rusqlite::Result<Db>`, `async fn call<T, E, F>(&self, f: F) -> Result<T, E> where F: FnOnce(&mut rusqlite::Connection) -> Result<T, E> + Send + 'static, T: Send + 'static, E: From<rusqlite::Error> + Send + 'static` (generic over the error, so store functions returning Task 3's `StoreError` go straight through it; a `spawn_blocking` join failure must also come out as `E`, e.g. via a `rusqlite::Error` built for it), `fn with<T>(&self, f: impl FnOnce(&mut Connection) -> T) -> T` (synchronous, for tests and the CLI). `pub const SCHEMA_VERSION: i32 = 1`.
   - `pub type BoxFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>`; `pub struct Email { pub to: String, pub subject: String, pub text: String, pub idempotency_key: String }`; `pub enum MailError { Retry(String), Permanent(String) }`; `pub trait Mailer: Send + Sync { fn send<'a>(&'a self, email: &'a Email) -> BoxFuture<'a, Result<(), MailError>>; }`; `FakeMailer::default()`, `.sent() -> Vec<Email>`, `.fail_next(err: MailError)`; `NoopMailer` (drops mail, logs `mail suppressed`).
   - `#[derive(Clone)] pub struct AppState { pub cfg: Arc<Config>, pub db: Db, pub clock: Arc<dyn Clock>, pub mailer: Arc<dyn Mailer>, … }` built only by `AppState::new(cfg: Config, db: Db, clock: Arc<dyn Clock>, mailer: Arc<dyn Mailer>) -> AppState`; later tasks add private fields (limiter, used challenges, outbox wake) inside `new` without changing its signature.
   - `pub async fn security_headers(req: Request, next: Next) -> Response` and `pub async fn request_log(req: Request, next: Next) -> Response` in `http.rs` (used with `axum::middleware::from_fn`).
-  - `pub fn app(state: AppState) -> axum::Router` with `GET /api/health`, `RequestBodyLimitLayer` 32 KiB, `TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, 10 s)`, `http::security_headers`, `http::request_log`.
-  - `tests/common`: `TestApp::new() -> TestApp { router, state, mailer: Arc<FakeMailer>, clock: Arc<FakeClock> }` with the clock at `1_796_472_000` (2026-12-05T12:00:00Z); `get(uri)`, `get_with(uri, headers)`, `post_json(uri, &Value)`, `post_json_from(uri, &Value, ip)`, `post_form(uri, &[(&str, &str)], cookie: Option<&str>)` → `TestResponse { status, headers, body }` with `.json() -> Value`, `.text() -> String`.
+  - `pub fn app(state: AppState) -> axum::Router` with `GET /api/health`, `RequestBodyLimitLayer` 32 KiB, `TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, 10 s)`, `http::security_headers`, `http::request_log`. Health runs `SELECT 1` through `db.call`: 200 `ok`, or 503 when it fails (study §8.2: "returns 200 when the database opens"; Docker's restart logic relies on it).
+  - `tests/common`: `TestApp::new() -> TestApp { router, state, mailer: Arc<FakeMailer>, clock: Arc<FakeClock> }` (= `TestApp::with_config(Config::for_tests())`) and `TestApp::with_config(cfg: Config) -> TestApp` (Task 6 needs `global_daily_limit = 2`), with the clock at `1_796_472_000` (2026-12-05T12:00:00Z); `get(uri)`, `get_with(uri, headers)`, `post_json(uri, &Value)`, `post_json_from(uri, &Value, ip)`, `post_form(uri, &[(&str, &str)], cookie: Option<&str>)` → `TestResponse { status, headers, body }` with `.json() -> Value`, `.text() -> String`.
 
 Migration `001_init.sql` (later tasks use these names):
 
@@ -240,7 +247,7 @@ CREATE TABLE email_outbox (id INTEGER PRIMARY KEY, idempotency_key TEXT NOT NULL
 CREATE TABLE ip_key (day TEXT PRIMARY KEY, key BLOB NOT NULL);
 ```
 
-`event.action` values: `move`, `question`, `answer`, `credit`, `email`, `erase`, `reminder`, `publish`. No event column holds personal data.
+`event.action` values: `move`, `question`, `answer`, `credit`, `email`, `erase`, `reminder`, `publish`, `receipt` (owner issued a new receipt link, Task 10). No event column holds personal data.
 
 - [ ] **Step 1: Write the failing tests** (`tests/skeleton.rs`, `config.rs` and `http.rs` unit tests)
 
@@ -278,6 +285,8 @@ async fn health_answers_with_security_headers() {
    assert_eq!(res.headers["x-robots-tag"], "noindex");
 }
 
+// optional, only if a broken `Db` is cheap to build: health_is_503_when_the_database_fails
+
 #[tokio::test]
 async fn request_log_uses_the_route_template() {
    // a test router with GET /api/receipt/{token} wrapped in http::request_log; capture with a tracing_subscriber::fmt
@@ -293,7 +302,7 @@ async fn request_log_uses_the_route_template() {
 Run: `cargo test -p bibliamap-submissions --offline`
 Expected: FAIL to compile (crate empty).
 
-- [ ] **Step 3: Implement** the files above. `main.rs` (clap): no subcommand or `serve` → load `Config::from_env()`; on error print `config: <error>` to stderr and exit 2; open the db, build `AppState` (`NoopMailer` when `RESEND_API_KEY` is `disabled`; Task 6 adds Resend), serve on `listen_addr` with `with_graceful_shutdown` on SIGTERM/ctrl-c. `--health` reads only `LISTEN_ADDR`, calls `http://127.0.0.1:<port>/api/health` with blocking reqwest (2 s timeout), exits 0 or 1. `security_headers` sets `X-Content-Type-Options: nosniff` and `X-Robots-Tag: noindex` on every response, and `Cache-Control: no-store` + `Referrer-Policy: no-referrer` on paths under `/api/admin` and `/api/receipt` and on every POST. `request_log` emits one `info` event: `<method> <matched path or "unmatched"> <status> <ms>ms`.
+- [ ] **Step 3: Implement** the files above. `main.rs` (clap): `fn main()` stays synchronous (no `#[tokio::main]`) and parses the CLI first; only `serve` builds a `tokio::runtime::Runtime` (multi-thread) and `block_on`s the server; `--health` (and Task 9's `admin create`) run with no runtime, because a `reqwest::blocking::Client` created or dropped inside a tokio runtime panics, and the container HEALTHCHECK depends on `--health`. No subcommand or `serve` → load `Config::from_env()`; on error print `config: <error>` to stderr and exit 2; open the db, build `AppState` (`NoopMailer` when `RESEND_API_KEY` is `disabled`; Task 6 adds Resend), serve on `listen_addr` with `with_graceful_shutdown` on SIGTERM/ctrl-c. `--health` reads only `LISTEN_ADDR`, calls `http://127.0.0.1:<port>/api/health` with blocking reqwest (2 s timeout), exits 0 or 1. `security_headers` sets `X-Content-Type-Options: nosniff` and `X-Robots-Tag: noindex` on every response, and `Cache-Control: no-store` + `Referrer-Policy: no-referrer` on paths under `/api/admin` and `/api/receipt` and on every POST. `request_log` emits one `info` event: `<method> <matched path or "unmatched"> <status> <ms>ms`.
 
 - [ ] **Step 4: Run the checks**
 
@@ -302,9 +311,12 @@ Expected: PASS, exit 0.
 
 - [ ] **Step 5: Commit**
 
+The first `--offline` resolution with the new crates also rewrites 10 unrelated `Cargo.lock` entries whose `.crate` is not cached (`combine` 4.6.9→4.6.8, `js-sys` 0.3.107→0.3.106, `schannel` 0.1.30→0.1.29, `wasm-bindgen` and its 4 sibling crates 0.2.130→older, `web-sys` 0.3.107→older, `webpki-root-certs` 1.0.12→1.0.11; none is built on Linux). Accept this churn: do not run `cargo update` and do not go online. Name it in the commit body.
+
 ```bash
 git add Cargo.toml Cargo.lock crates/bibliamap-submissions
-git commit -m "feat(submissions): service skeleton with config, sqlite, health and safe logs"
+git commit -m "feat(submissions): service skeleton with config, sqlite, health and safe logs" \
+  -m "Cargo.lock: the offline resolution downgrades combine, js-sys, schannel, wasm-bindgen (+4 siblings), web-sys and webpki-root-certs to their cached patch versions; none is built on Linux."
 ```
 
 ---
@@ -321,10 +333,10 @@ git commit -m "feat(submissions): service skeleton with config, sqlite, health a
 - Produces:
   - `model`: `enum State { Received, InReview, NeedsInfo, Accepted, Published, Rejected, Withdrawn, Spam }` with `as_str()` (snake_case as in the spec), `FromStr`, `public(self) -> State` (`Spam` → `Received`), `is_decision(self) -> bool` (`Published | Rejected | Spam | Withdrawn`); `enum Actor { Owner, Contributor, System }`; `enum Kind { Person, Event, Place, Prophecy, Writing, Other }`; `enum Basis { Scripture, Publication, Historical }`; `enum Lang { En, It }`; all serde lowercase/snake_case. `pub fn can_move(from: State, to: State, actor: Actor) -> bool`.
   - `crypto`: `random_token() -> String` (43 chars), `sha256_hex(bytes: &[u8]) -> String`, `hmac_hex(key: &[u8], msg: &[u8]) -> String`, `new_credit_id() -> String`, `is_credit_id(s: &str) -> bool`, `ct_eq(a: &[u8], b: &[u8]) -> bool`.
-  - `store`: `pub struct SourceRow { pub basis: Basis, pub citation: String, pub link: Option<String> }` (serde, stored as JSON in `submission.sources`); `pub struct NewSubmission { kind: Kind, title: String, existing_entry: Option<String>, claim: String, sources: Vec<SourceRow>, body: Option<String>, credit_name: Option<String>, email: Option<String>, lang: Lang, ip_hash: Option<String>, body_hash: Option<String>, spam_score: u32, spam_reasons: Vec<String>, state: State, notice_version: String, licence_version: String }`; `pub struct Created { pub id: i64, pub reference: String, pub token: String, pub event_id: i64 }`; `pub struct Submission { /* every column, sources parsed, state parsed */ }`; `pub struct Credit { id, submission_id, name, proposed_name, credited: bool }`; `#[derive(thiserror::Error)] pub enum StoreError { NotFound, BadMove { from: State, to: State }, Db(rusqlite::Error) }`.
-  - Functions (all take `&Connection` or `&mut Connection` and `now: i64`): `insert_submission(conn, &NewSubmission, now) -> Result<Created, StoreError>`; `load(conn, id) -> Result<Option<Submission>, StoreError>`; `find_by_receipt(conn, token: &str) -> Result<Option<i64>, StoreError>`; `move_state(conn, id, to: State, actor: Actor, now) -> Result<i64 /* event id */, StoreError>` (sets `updated_at`; `decided_at` on a decision state; clears `reminded_at`); `log_event(conn, id, actor, action: &str, now) -> Result<i64, StoreError>`; `add_question(conn, id, author: Actor, text: &str, now) -> Result<i64, StoreError>`; `questions(conn, id) -> Result<Vec<Question>, StoreError>`; `credit_for(conn, submission_id) -> Result<Option<Credit>, StoreError>`; `purge_content(conn, id, now) -> Result<(), StoreError>` (sets `title, existing_entry, claim, sources, body, body_hash, email, ip_hash` to NULL, deletes the questions, sets `content_purged_at`; keeps state, `receipt_hash` and the credit row); `withdraw(conn, id, actor: Actor, now) -> Result<(), StoreError>`; `pub fn reference(year: i32, seq: u32) -> String`.
+  - `store`: `pub struct SourceRow { pub basis: Basis, pub citation: String, pub link: Option<String> }` (serde, stored as JSON in `submission.sources`); `pub struct NewSubmission { pub kind: Kind, pub title: String, pub existing_entry: Option<String>, pub claim: String, pub sources: Vec<SourceRow>, pub body: Option<String>, pub credit_name: Option<String>, pub email: Option<String>, pub lang: Lang, pub ip_hash: Option<String>, pub body_hash: Option<String>, pub spam_score: u32, pub spam_reasons: Vec<String>, pub state: State, pub notice_version: String, pub licence_version: String }` (every field `pub`: built in `tests/store.rs` and in Task 7's `api/submit.rs`); `pub struct Created { pub id: i64, pub reference: String, pub token: String, pub event_id: i64 }`; `pub struct Submission { /* every column as a pub field, sources parsed, state parsed */ }`; `pub struct Credit { pub id, pub submission_id, pub name, pub proposed_name, pub credited: bool }`; `#[derive(Debug, thiserror::Error)] pub enum StoreError { NotFound, BadMove { from: State, to: State }, Db(#[from] rusqlite::Error) }` (the `From` impl lets store functions run inside Task 2's generic `Db::call` and use `?` on rusqlite calls).
+  - Functions (all take `&Connection` or `&mut Connection` and `now: i64`): `insert_submission(conn, &NewSubmission, now) -> Result<Created, StoreError>` (sets `decided_at = now` when `state.is_decision()`, so a row inserted directly as `spam` is purged after 7 days by Task 11); `load(conn, id) -> Result<Option<Submission>, StoreError>`; `find_by_receipt(conn, token: &str) -> Result<Option<i64>, StoreError>`; `move_state(conn, id, to: State, actor: Actor, now) -> Result<i64 /* event id */, StoreError>` (sets `updated_at`; `decided_at` on a decision state; clears `reminded_at`); `log_event(conn, id, actor, action: &str, now) -> Result<i64, StoreError>`; `add_question(conn, id, author: Actor, text: &str, now) -> Result<i64, StoreError>` (with `Actor::Owner` it always sets `submission.updated_at = now`, even when the row is already `needs_info` and does not move, so a second owner question restarts Task 11's 60-day "no answer" clock); `questions(conn, id) -> Result<Vec<Question>, StoreError>`; `credit_for(conn, submission_id) -> Result<Option<Credit>, StoreError>`; `purge_content(conn, id, now) -> Result<(), StoreError>` (sets `title, existing_entry, claim, sources, body, body_hash, email, ip_hash, spam_reasons` to NULL — `spam_reasons` can hold `unknown host <host>` taken from a personal site — deletes the questions, sets `content_purged_at`; keeps state, `spam_score`, `receipt_hash` and the credit row); `withdraw(conn, id, actor: Actor, now) -> Result<(), StoreError>`; `pub fn reference(year: i32, seq: u32) -> String`.
 - `can_move` table (spec §5.2, plus §5.8's automatic moves for `System`): Owner: received→in_review, in_review→needs_info|accepted|rejected|spam, needs_info→in_review|rejected, accepted→published|in_review. Contributor: needs_info→in_review; any state except `spam` and `withdrawn` → withdrawn. System: needs_info→rejected, received|in_review|accepted→rejected. Everything else is false.
-- `withdraw` = the contributor's withdrawal and the owner's "Delete personal data" (study §6.7): `purge_content`, then `receipt_hash` NULL, deletes the credit row and the submission's unsent `contributor` outbox rows, logs an `erase` event; then moves to `withdrawn` (`decided_at = now`) unless the state is `spam`, which stays `spam` (the spammer is never told; the tombstone keeps `spam`).
+- `withdraw` = the contributor's withdrawal and the owner's "Delete personal data" (study §6.7): `purge_content`, then `receipt_hash` NULL, deletes the credit row and the submission's unsent `contributor` outbox rows, logs an `erase` event with the given actor; then, unless the state is `spam` (which stays `spam`: the spammer is never told; the tombstone keeps `spam`), writes `state = withdrawn`, `decided_at = now`, `updated_at = now` itself and logs a `move` event (from the old state, to `withdrawn`) with the given actor. It does **not** go through `can_move`/`move_state`: `can_move` describes the stage buttons and allows `→ withdrawn` only for Contributor, but the owner must be able to erase any submission (spec §5.5, study §6.7), so `withdraw(…, Actor::Owner, …)` succeeds from every state.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -364,8 +376,12 @@ fn tokens_and_credit_ids_have_their_formats() {
 fn insert_stores_only_the_receipt_hash_and_one_credit() {
    // insert with credit_name Some("Anna"): the row's receipt_hash == sha256_hex(created.token); no column equals the token;
    // credit row: is_credit_id(id), name == Some("Anna"), proposed_name None, credited; submission.contributor_id == credit id;
-   // find_by_receipt(token) == Some(id); one event (actor "system", action "move", from NULL, to "received")
+   // find_by_receipt(token) == Some(id); one event (actor "system", action "move", from NULL, to "received"); decided_at NULL
+   // a second insert with state Spam: decided_at == Some(now)
 }
+
+#[test]
+fn an_owner_question_restarts_the_clock() // row in needs_info, updated_at t; add_question(Owner) at t + 100 -> updated_at == t + 100, state still needs_info
 
 #[test]
 fn a_bad_move_is_refused_and_logs_nothing() // move received -> published by Owner -> Err(BadMove); event count unchanged
@@ -374,10 +390,14 @@ fn a_bad_move_is_refused_and_logs_nothing() // move received -> published by Own
 fn withdraw_wipes_personal_data_and_keeps_a_tombstone() {
    // after withdraw(Contributor): title, claim, sources, body, email, ip_hash, receipt_hash all NULL; no question rows;
    // no credit row; state "withdrawn"; decided_at == now; reference, created_at, kind kept; find_by_receipt(token) == None
+   // spam_reasons NULL, spam_score kept; events "erase" and "move" (to "withdrawn"), both actor "contributor"
 }
 
 #[test]
-fn withdrawing_spam_wipes_it_but_keeps_spam() // state stays "spam"; content and receipt_hash NULL
+fn the_owner_can_erase_from_any_state() // withdraw(Owner) on a received row and on an accepted row -> Ok, state "withdrawn", events "erase" and "move" with actor "owner" (no BadMove)
+
+#[test]
+fn withdrawing_spam_wipes_it_but_keeps_spam() // state stays "spam"; content and receipt_hash NULL; no "move" event
 ```
 
 - [ ] **Step 2: Run them and see them fail** — `cargo test -p bibliamap-submissions --offline store` → FAIL (missing modules).
@@ -474,9 +494,9 @@ fn an_old_notice_version_asks_for_a_reload() // notice_version "2026-01-01" -> F
 - Consumes: `crypto::{hmac_hex, sha256_hex, ct_eq}`, `validate::{CleanSubmission, links}`.
 - Produces:
   - `pub struct Rule { pub name: &'static str, pub limit: u32, pub window: i64 }`; constants `SUBMIT_HOUR (3, 3600)`, `SUBMIT_DAY (10, 86400)`, `CHALLENGE (30, 3600)`, `RECEIPT (30, 3600)`, `CONTRIBUTORS (120, 3600)`, `LOGIN_FAILURES (5, 900)`, `FORGOT (3, 3600)`.
-  - `RateLimiter::default()`; `hit(&self, rule: &Rule, key: &str, now: i64) -> Result<(), u64>` (counts; `Err(seconds until the window ends)` when over); `peek(&self, rule, key, now) -> Result<(), u64>` (does not count); `prune(&self, now)`.
+  - `RateLimiter::default()`; `hit(&self, rule: &Rule, key: &str, now: i64) -> Result<(), u64>` (counts; `Err(seconds until the window ends)` when over); `peek(&self, rule, key, now) -> Result<(), u64>` (does not count; `Err` once the key's count in the current window is `>= limit`, so after 5 `LOGIN_FAILURES` hits the 6th login attempt is refused — Task 9 relies on this threshold); `prune(&self, now)`.
   - `pub fn client_key(headers: &HeaderMap, peer: Option<IpAddr>) -> String`: the rightmost `X-Forwarded-For` value if it parses as an IP, else `peer`, else `"unknown"`; IPv4 as is; IPv6 as its `/64` prefix (`"2001:db8:1:2::/64"`). Handlers read `peer` from the `ConnectInfo<SocketAddr>` request extension when present (`main.rs` serves with `into_make_service_with_connect_info`).
-  - `#[derive(Serialize)] #[serde(rename_all = "camelCase")] pub struct Challenge { pub algorithm: &'static str /* "SHA-256" */, pub challenge: String, pub max_number: u32, pub salt: String, pub signature: String }`; `#[derive(Deserialize)] pub struct PowSolution { pub algorithm: String, pub challenge: String, pub number: u64, pub salt: String, pub signature: String }`.
+  - `#[derive(Serialize)] #[serde(rename_all = "camelCase")] pub struct Challenge { pub algorithm: &'static str /* "SHA-256" */, pub challenge: String, pub max_number: u32, pub salt: String, pub signature: String }`; `#[derive(Clone, Debug, Deserialize)] pub struct PowSolution { pub algorithm: String, pub challenge: String, pub number: u64, pub salt: String, pub signature: String }`.
   - `pub fn issue(secret: &[u8], max_number: u32, now: i64) -> Challenge`: `salt = "<now>.<24 hex random>"`, secret number uniform in `0..=max_number`, `challenge = sha256_hex(salt + decimal(number))`, `signature = hmac_hex(secret, challenge)` (ALTCHA v1 shape, solved in the browser by Task 12).
   - `pub enum PowCheck { Ok { issued_at: i64 }, Invalid, Expired }`; `pub fn verify(secret: &[u8], sol: &PowSolution, now: i64) -> PowCheck` — signature, hash, `issued_at` from the salt; `Expired` when `now - issued_at > 7200`.
   - `UsedChallenges::default()`; `first_use(&self, challenge: &str, now: i64) -> bool` (remembers for 7,200 s, prunes on insert).
@@ -502,7 +522,18 @@ fn windows_count_and_reopen() {
    assert_eq!(rl.hit(&SUBMIT_HOUR, "k", 1000), Err(3600)); // window opened at 1000
    assert!(rl.hit(&SUBMIT_HOUR, "other", 1000).is_ok());
    assert!(rl.hit(&SUBMIT_HOUR, "k", 4600).is_ok());
-   assert!(rl.peek(&LOGIN_FAILURES, "k", 0).is_ok()); // peek never counts
+}
+
+#[test]
+fn peek_never_counts_and_fails_at_the_limit() {
+   let rl = RateLimiter::default();
+   for _ in 0..10 { assert!(rl.peek(&SUBMIT_HOUR, "fresh", 1000).is_ok()); }
+   for _ in 0..3 { assert!(rl.hit(&SUBMIT_HOUR, "fresh", 1000).is_ok()); } // the 10 peeks counted nothing
+   assert!(rl.hit(&SUBMIT_HOUR, "fresh", 1000).is_err());
+   for _ in 0..4 { rl.hit(&LOGIN_FAILURES, "acct", 1000).ok(); }
+   assert!(rl.peek(&LOGIN_FAILURES, "acct", 1000).is_ok()); // 4 failures: still open
+   rl.hit(&LOGIN_FAILURES, "acct", 1000).ok();
+   assert!(rl.peek(&LOGIN_FAILURES, "acct", 1000).is_err()); // 5 failures: count >= limit
 }
 
 #[test]
@@ -539,17 +570,18 @@ fn scores_add_up_to_spam() {
 
 **Files:**
 - Create: `src/mail/resend.rs`, `src/mail/templates.rs`, `src/mail/outbox.rs`
-- Modify: `src/mail/mod.rs`, `src/lib.rs` (outbox wake `Arc<Notify>` in `AppState`), `src/main.rs` (`ResendMailer` unless `disabled`; spawn the worker)
+- Modify: `src/mail/mod.rs`, `src/lib.rs` (outbox wake `Arc<Notify>` in `AppState`), `src/main.rs` (`ResendMailer` unless `disabled`; spawn the worker inside the `serve` runtime — `main` stays synchronous and `--health`/`admin create` build no runtime)
 - Test: unit tests in `templates.rs`, `tests/mail.rs`
 
 **Interfaces:**
-- Consumes: `Mailer`, `Email`, `MailError`, `AppState`, `Db`, tables (Task 2); `Lang` (Task 3).
+- Consumes: `Mailer`, `Email`, `MailError`, `AppState`, `Db`, tables, `Secret::new`, `Config::for_tests()` (`mail_to = "owner@example.test"`, `mail_from = "BibliaMap <bibliamap@example.test>"`), `TestApp::with_config` (Task 2); `Lang` (Task 3).
 - Produces:
   - `ResendMailer::new(api_key: Secret, from: String, base_url: String) -> ResendMailer` (`base_url` is `https://api.resend.com` in `main.rs`; tests pass a local listener). `POST {base_url}/emails`, headers `Authorization: Bearer <key>`, `Idempotency-Key: <email.idempotency_key>`, `Content-Type: application/json`, body `{"from","to":[to],"subject","text"}`, 10 s timeout. 2xx → Ok; 429, 5xx, network → `Retry`; other 4xx → `Permanent`. Error strings carry the status code only (no address, no body).
   - `templates` (each returns `(subject, text)`; `link` values are built by callers from `PUBLIC_BASE_URL`): `new_submission(reference: &str, kind: Kind, title: &str, admin_url: &str)`; `contributor_answered(reference, admin_url)`; `reminder(reference, admin_url)`; `password_reset(reset_url)`; `question_for_you(reference, lang: Lang)`; `published(reference, lang: Lang)`.
   - `pub enum Recipient { Owner, Contributor, Admin }`; `outbox::enqueue(conn: &Connection, key: &str, submission_id: Option<i64>, recipient: Recipient, subject: &str, text: &str, now: i64) -> rusqlite::Result<()>` (ignores a duplicate `key`); `pub async fn deliver_due(state: &AppState) -> Delivery { sent: u32, retried: u32, failed: u32, skipped: u32, capped: u32 }`; `pub fn spawn_worker(state: AppState)` (every 60 s or on `state.wake_outbox()`); `pub async fn send_now(state: &AppState, recipient: Recipient, key: &str, subject: &str, text: &str) -> Result<(), MailError>` (used by password reset: not queued, counted against the cap, recorded as a sent row with no token in it — the row stores the subject and the text `"[reset link]"`).
   - Keys: `event-<event id>` for anything tied to an event; `reset-<reset_token hash prefix 16>` for resets.
 - Delivery rules: the address is resolved at send time (`Owner` → `MAIL_TO`, `Admin` → the `admin` row's email, `Contributor` → `submission.email`; NULL → row marked `failed_at` with `last_error = "no address"`, counted `skipped`); before each send, rows with `sent_at` in the current UTC day ≥ `global_daily_limit` → stop (`capped`); `Retry` → `attempts += 1`, `next_attempt_at = now + min(60 × 2^(attempts−1), 21600)`, `failed_at` after 12 attempts; `Permanent` → `failed_at`.
+- One send path for the cap: `send_now` and `deliver_due` share private helpers in `outbox.rs` — `fn cap_reached(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<bool>` (rows with `sent_at` in the current UTC day ≥ `global_daily_limit`, both kinds of mail counted alike) and `fn record_sent(…)` (marks the queued row sent, or inserts the reset's sent row) — so the cap cannot drift between the two paths. No duplicated count, send or record logic.
 
 Exact texts (`{r}` reference, `{k}` kind, `{t}` title, `{u}` link):
 
@@ -564,7 +596,7 @@ Exact texts (`{r}` reference, `{k}` kind, `{t}` title, `{u}` link):
 | published EN | `Your research {r} is on the timeline` | `Your research {r} is on the timeline. Thank you!\nOpen the private link you kept to see the entries it became.\n\n{F}` |
 | published IT | `La tua ricerca {r} è nella linea del tempo` | `La tua ricerca {r} è nella linea del tempo. Grazie!\nApri il link privato che hai conservato per vedere le voci in cui è stata inserita.\n\n{F}` |
 
-`{F}` EN: `You receive this because you gave this address on the BibliaMap research form. It is deleted 90 days after our decision.\n`; IT: `Ricevi questo messaggio perché hai indicato questo indirizzo nel modulo di ricerca di BibliaMap. Viene cancellato 90 giorni dopo la nostra decisione.\n`. The title in `new_submission` is cut to 120 chars. Contributor emails contain no link (only the token's hash is stored, so the receipt URL cannot be rebuilt).
+`{F}` EN: `You receive this because you gave this address on the BibliaMap research form. It is deleted 90 days after our decision.\n`; IT: `Ricevi questo messaggio perché hai indicato questo indirizzo nel modulo di ricerca di BibliaMap. Viene cancellato 90 giorni dopo la nostra decisione.\n`. The title in `new_submission` is cut to 120 chars. Contributor emails contain no link (only the token's hash is stored, so the receipt URL cannot be rebuilt). **Spec deviation, accepted by the PM:** spec §5.6 asks for the "Published" email to carry a link to the receipt page, but spec §5.4 stores only the token's SHA-256, so the URL cannot be rebuilt; the "Published" email has no link and says "Open the private link you kept". Do not store tokens (or encrypted tokens) to work around this.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -587,6 +619,7 @@ fn the_owner_notice_has_reference_kind_title_and_link_only() {
 
 #[tokio::test]
 async fn resend_gets_bearer_idempotency_key_and_text_only() {
+   // ResendMailer::new(Secret::new("re_test"), "BibliaMap <bibliamap@example.test>".into(), <listener url>)
    // local axum listener on 127.0.0.1:0 records method, path, headers, JSON body; returns 200 {"id":"x"}
    assert_eq!(path, "/emails");
    assert_eq!(headers["authorization"], "Bearer re_test");
@@ -603,8 +636,11 @@ async fn failed_sends_are_retried_with_backoff() {
 
 #[tokio::test]
 async fn the_daily_cap_holds_mail_until_the_next_utc_day() {
-   // cfg.global_daily_limit = 2; enqueue 3; deliver_due -> sent 2, capped 1; clock.set(1_796_515_200 /* 2026-12-06T00:00Z */); deliver_due -> sent 1
+   // TestApp::with_config(Config { global_daily_limit: 2, ..Config::for_tests() }); enqueue 3; deliver_due -> sent 2, capped 1; clock.set(1_796_515_200 /* 2026-12-06T00:00Z */); deliver_due -> sent 1
 }
+
+#[tokio::test]
+async fn a_reset_mail_counts_against_the_same_cap() // global_daily_limit 2; send_now(Recipient::Owner, …) once -> Ok; enqueue 2; deliver_due -> sent 1, capped 1
 
 #[tokio::test]
 async fn a_removed_contributor_address_skips_the_mail() // contributor row with email NULL -> skipped 1, FakeMailer.sent() empty
@@ -621,13 +657,14 @@ async fn a_removed_contributor_address_skips_the_mail() // contributor row with 
 
 **Files:**
 - Create: `src/api/mod.rs`, `src/api/submit.rs`
-- Modify: `src/http.rs` (`ApiError`), `src/lib.rs` (routes), `tests/common/mod.rs` (helpers `valid_form() -> Value` with credit name "Anna" and email "anna@example.test", `solve(&Value) -> Value`, `submit(form)`, `submit_with(&solution, form)`, `count(table) -> i64`)
+- Modify: `src/http.rs` (`ApiError`), `src/lib.rs` (routes), `tests/common/mod.rs` (helpers `valid_form() -> Value` with credit name "Anna" and email "anna@example.test", `solve(&Value) -> Value`, `submit(form)`, `submit_from(form, ip: &str)`, `submit_with(&solution, form)`, `count(table) -> i64`, `post_raw(uri, bytes: Vec<u8>)` — see the helper rules below)
 - Test: `tests/submit.rs`, plus a cross-check in `tests/submit.rs` against `frontend/src/submissions/versions.ts` (written in Task 12; until then the test is `#[ignore = "versions.ts arrives in Task 12"]` and Task 12 removes the attribute)
 
 **Interfaces:**
-- Consumes: Tasks 2–6.
+- Consumes: Tasks 2–6: `Db::call` (generic over the error, so store calls return `StoreError` straight through; `StoreError` → `ApiError::Internal`), `Config::for_tests()` (`pow_max_number = 50`, `mail_to = "owner@example.test"`), `NewSubmission` with `pub` fields, `PowSolution: Clone`.
 - Produces:
-  - `pub enum ApiError { Fields(Vec<FieldError>), RateLimited(u64), NotFound, Internal }` → 422 `{"errors":[…]}`; 429 with `Retry-After: <secs>` and `{"errors":[{"field":"","code":"rate_limited"}]}`; 404 `{"errors":[{"field":"","code":"not_found"}]}`; 500 `{"errors":[{"field":"","code":"server"}]}` (logs the cause without request data). A JSON body that does not parse → 422 `{"errors":[{"field":"","code":"invalid"}]}`.
+  - `pub enum ApiError { Fields(Vec<FieldError>), RateLimited(u64), NotFound, Internal }` → 422 `{"errors":[…]}`; 429 with `Retry-After: <secs>` and `{"errors":[{"field":"","code":"rate_limited"}]}`; 404 `{"errors":[{"field":"","code":"not_found"}]}`; 500 `{"errors":[{"field":"","code":"server"}]}` (logs the cause without request data). A JSON body that does not parse → 422 `{"errors":[{"field":"","code":"invalid"}]}`, **except** a `JsonRejection` whose status is 413: when a request has no `Content-Length` (chunked bodies, `Body::from` in tests), `RequestBodyLimitLayer` cannot answer 413 up front and the overrun surfaces as that rejection; it must answer 413 like the layer does (Review Focus 2: the form shows "too long", not a blank failure). Map on the rejection's status, not with a blanket 422.
+  - Test helpers (in `tests/common/mod.rs`, used again by Tasks 8, 10 and 11, which need several normal rows per test): `valid_form()` makes the claim unique per call (a process-wide counter in the text), so repeated fixture rows never score `duplicate body` and turn into `spam`; `submit(form)` uses a fresh client IP per call (`X-Forwarded-For` from a counter, e.g. `198.51.100.<n>`), so fixture rows never hit the 3/hour limit; `submit_from(form, ip)` is for tests that pass the IP. `post_raw` does not set `Content-Length`, so the 413-from-the-extractor path is exercised.
   - `GET /api/submissions/challenge` → 200 `Challenge` (rate `CHALLENGE`).
   - `POST /api/submissions` with `SubmitRequest { #[serde(flatten)] form: SubmissionForm, website: Option<String>, pow: PowSolution }` → 202 `{"reference":"RS-2026-0001","token":"<43 chars>"}`.
 - Order of checks: rate `SUBMIT_HOUR` then `SUBMIT_DAY` (429); parse (422 `invalid`); `validate_form` (422 fields); `verify` → `Invalid` 422 `{field:"pow",code:"pow"}`, `Expired` 422 `{field:"pow",code:"reload"}`; `first_use` false → 422 `reload`; honeypot `website` non-empty → state `spam` (reason `honeypot`); `now - issued_at < 5` → `spam` (`too fast`); `spam::score` with `duplicate_body` = a non-withdrawn row with the same `body_hash` and `created_at` within 30 days; `ip_hash = hmac_hex(<today's ip_key>, client_key)` (the `ip_key` row for today is created on first use with 32 random bytes); insert; `reasoning` is stored in `body`; for non-spam, enqueue `new_submission` to `Owner` keyed `event-<event id>` and wake the outbox. Spam answers 202 exactly like a success. The contributor's email gets nothing at this point.
@@ -669,8 +706,11 @@ async fn a_challenge_is_used_once() {
 
 #[tokio::test]
 async fn the_fourth_submission_in_an_hour_waits() {
-   // 3 x 202 from ip 203.0.113.7; 4th -> 429, retry-after == 3600 minus the seconds since the first; from 203.0.113.8 -> 202
+   // submit_from(…, "203.0.113.7") 3 x 202; 4th -> 429, retry-after == 3600 minus the seconds since the first; from 203.0.113.8 -> 202
 }
+
+#[tokio::test]
+async fn fixture_rows_stay_normal() // submit(valid_form()) 4 times in one TestApp -> 4 x 202, every row state "received" (unique claims, fresh IPs)
 
 #[tokio::test]
 async fn field_errors_come_back_together() // title 121 chars + privacy false -> 422 with both errors, max 120
@@ -683,10 +723,10 @@ async fn a_full_form_in_hebrew_fits_the_body_limit() {
 }
 
 #[tokio::test]
-async fn bodies_over_32_kib_are_refused() // POST /api/submissions with 32 * 1024 + 1 bytes -> 413
+async fn bodies_over_32_kib_are_refused() // POST /api/submissions with 32 * 1024 + 1 bytes of JSON: via post_raw (no Content-Length) -> 413, never 422; with a Content-Length header -> 413
 
 #[tokio::test]
-async fn ip_is_stored_only_as_a_daily_keyed_hash() // row.ip_hash is 64 hex chars and != sha256_hex("203.0.113.7"); no column contains "203.0.113.7"
+async fn ip_is_stored_only_as_a_daily_keyed_hash() // submit_from(…, "203.0.113.7"); row.ip_hash is 64 hex chars and != sha256_hex("203.0.113.7"); no column contains "203.0.113.7"
 
 #[test]
 #[ignore = "versions.ts arrives in Task 12"]
@@ -708,12 +748,12 @@ fn frontend_versions_match_the_service() // reads ../../frontend/src/submissions
 - Test: `tests/receipt.rs`, `tests/public.rs`
 
 **Interfaces:**
-- Consumes: `store::*`, `validate::{check_name, check_email, check_answer}`, `outbox::enqueue`, templates, `RECEIPT`, `CONTRIBUTORS`.
-- Produces (all receipt routes rate `RECEIPT`; an unknown, withdrawn or purged token → 404 `not_found`, same body for all):
+- Consumes: `store::*`, `validate::{check_name, check_email, check_answer}`, `outbox::enqueue`, templates, `RECEIPT`, `CONTRIBUTORS`; test helpers `valid_form()` (unique claim per call) and `submit`/`submit_from` (fresh client IP per call unless given) from Task 7, so several rows per test stay normal (not `spam`, no 429).
+- Produces (all receipt routes rate `RECEIPT`; 404 `not_found`, same body for all, **only when no row has that `receipt_hash`**: an unknown token, a withdrawn or erased one, or one whose hash retention removed. A row whose content was purged (`content_purged_at` set) but whose `receipt_hash` remains still answers 200, with the purged content null (`title: null`, `questions: []`; `reference`, `kind`, `state`, `credit` kept) — spec §5.8: the contributor keeps control of the credited name after the content purge; Task 11's `a_credited_name_outlives_the_content` relies on this):
   - `GET /api/receipt/{token}` → `{"reference","createdAt":"2026-12-05","title":string|null,"kind","state":<public state>,"questions":[{"at":"2026-12-05","author":"owner"|"contributor","text"}],"publishedEntries":[ids],"credit":{"credited":bool,"name":string|null,"proposedName":string|null},"hasEmail":bool}`. `name` is the approved name (shown to its owner even before publication); `publishedEntries` is `[]` unless `published`.
   - `POST /api/receipt/{token}/answer {"text"}` → 200 receipt JSON. Only in `needs_info` (else 422 `{field:"text",code:"not_allowed"}`); adds a contributor question, moves to `in_review` (actor Contributor), enqueues `contributor_answered` to Owner.
-  - `POST /api/receipt/{token}/credit {"credited":false}` → name, proposed name cleared and `credited = 0` at once. `{"credited":true,"name":"…"}` → `check_name`; creates the credit row if missing (`name` NULL, `proposed_name` = name, new id written to `submission.contributor_id`) or sets `proposed_name`. Logs a `credit` event. Returns the receipt JSON.
-  - `POST /api/receipt/{token}/email {"email":string|null}` → set (`check_email`) or clear; logs an `email` event.
+  - `POST /api/receipt/{token}/credit {"credited":false}` → name, proposed name cleared and `credited = 0` at once. `{"credited":true,"name":"…"}` → `check_name`; creates the credit row if missing (`name` NULL, `proposed_name` = name, `credited = 1`, new id written to `submission.contributor_id`) or, on an existing row, sets `proposed_name` = name **and `credited = 1`** (so a name removed earlier and added again can be shown). The name stays hidden until the owner approves it, because `/api/contributors` requires `name` not NULL (spec §5.4: "add or change it as a proposed name that the owner approves"). Logs a `credit` event. Returns the receipt JSON.
+  - `POST /api/receipt/{token}/email {"email":string|null}` → set (`check_email`) or clear; logs an `email` event; 200 with the receipt JSON (same shape as `answer` and `credit`; Task 12's `changeEmail` expects a `Receipt`).
   - `POST /api/receipt/{token}/withdraw {}` → `store::withdraw(…, Actor::Contributor, …)`; 200 `{"withdrawn":true}` (also for spam).
   - `GET /api/contributors?ids=c_a,c_b` (rate `CONTRIBUTORS`; at most 100 ids; malformed ids ignored) → 200 `{"c_a":"Name"}` for credits with `credited = 1`, `name` not NULL, submission state `published`; `Cache-Control: public, max-age=600`.
   - `GET /api/privacy-contact` → `{"controller": CONTROLLER_NAME, "contact": PRIVACY_CONTACT}`, `Cache-Control: public, max-age=3600`.
@@ -748,8 +788,16 @@ async fn a_name_is_public_only_when_published_and_approved() {
    // move to published -> {"<cid>":"Anna"}
    // POST credit {"credited":true,"name":"Anna B."} -> still {"<cid>":"Anna"}, receipt credit.proposedName == "Anna B."
    // POST credit {"credited":false} -> {} at once
+   // POST credit {"credited":true,"name":"Anna C."} -> receipt credit.credited == true, proposedName "Anna C."; contributors still {} (name NULL until approved)
+   // owner approval (store: name <- proposed) -> {"<cid>":"Anna C."}
    assert_eq!(res.headers["cache-control"], "public, max-age=600");
 }
+
+#[tokio::test]
+async fn changing_the_email_returns_the_receipt() // POST email {"email":"new@example.test"} -> 200, json()["hasEmail"] == true, json()["reference"] present; {"email":null} -> 200, hasEmail false
+
+#[tokio::test]
+async fn a_purged_receipt_still_answers() // published row, store::purge_content -> GET receipt 200, title null, questions [], state "published", credit kept
 
 #[tokio::test]
 async fn contributors_ignores_bad_and_unknown_ids() // ids=c_zzzzzzzzzz,DROP,c_ -> 200 {}
@@ -777,16 +825,17 @@ async fn privacy_contact_comes_from_the_environment() // {"controller":"Test Con
 - Test: `tests/admin_auth.rs`, unit tests in `html.rs`
 
 **Interfaces:**
-- Consumes: `crypto`, `RateLimiter` (`LOGIN_FAILURES`, `FORGOT`), `outbox::send_now`, `templates::password_reset`.
+- Consumes: `crypto`, `RateLimiter` (`LOGIN_FAILURES`, `FORGOT`; `peek` is `Err` once a key has `>= limit` hits), `outbox::send_now`, `templates::password_reset`; `Config::for_tests()` (`public_base_url = "https://bibliamap.example.test"`, `admin_email = "admin@example.test"`).
 - Produces:
-  - `pub fn create_admin(conn: &Connection, email: &str, password: &str) -> Result<(), AdminError>` (argon2id default params; password ≥ 12 chars; replaces the single row); CLI `bibliamap-submissions admin create [--email <addr>]` (email defaults to `ADMIN_EMAIL`; password = one line of stdin, trailing newline stripped; the deploy docs show `read -rs PW && printf '%s\n' "$PW" | bibliamap-submissions admin create` so it is never echoed or put in shell history); needs only `DATABASE_PATH` (and `ADMIN_EMAIL` when `--email` is absent).
+  - `pub fn create_admin(conn: &Connection, email: &str, password: &str) -> Result<(), AdminError>` (argon2id default params; password ≥ 12 chars; replaces the single row); CLI `bibliamap-submissions admin create [--email <addr>]` (email defaults to `ADMIN_EMAIL`; password = one line of stdin, trailing newline stripped; the deploy docs show `read -rs PW && printf '%s\n' "$PW" | bibliamap-submissions admin create` so it is never echoed or put in shell history); needs only `DATABASE_PATH` (and `ADMIN_EMAIL` when `--email` is absent); runs synchronously with no tokio runtime (`main` stays synchronous; only `serve` builds a runtime, Task 2).
   - `pub struct AdminSession { pub id_hash: String, pub csrf: String }` extractor: reads cookie `__Host-bm_admin`, looks up `hmac_hex(SESSION_SECRET, id)`, rejects when `now - last_seen_at > 43_200` or `now - created_at > 604_800`, updates `last_seen_at`; `csrf = hmac_hex(SESSION_SECRET, "csrf:" + id)`. Without a valid session a GET gets the login redirect (or the hop below), a POST gets 403.
   - `pub fn check_post(headers: &HeaderMap, cfg: &Config, form_csrf: Option<&str>, session: Option<&AdminSession>) -> Result<(), StatusCode>`: `Origin` must equal the origin of `PUBLIC_BASE_URL` (missing → 403); with a session, `ct_eq(csrf, form_csrf)`.
   - `html::escape(s: &str) -> String` (`& < > " '`); `html::page(title: &str, body: &str) -> Response` (doctype, `lang="en"`, `<link rel="stylesheet" href="/api/admin/admin.css">`, header `Content-Security-Policy: default-src 'none'; form-action 'self'; style-src 'self'; frame-ancestors 'none'; base-uri 'none'`); `GET /api/admin/admin.css` (`include_str!`).
   - Routes: `GET/POST /api/admin/login` (form `email`, `password`, `next`), `POST /api/admin/logout`, `GET/POST /api/admin/forgot` (form `email`), `GET/POST /api/admin/reset/{token}` (form `password`, `password2`).
-- Login: rate `LOGIN_FAILURES` checked with `peek` for both `ip:<client key>` and `account` before verifying; a failure `hit`s both; locked → 429 page "Too many attempts. Wait 15 minutes."; an unknown email is verified against a fixed dummy hash (same time). Success: new session (32 random bytes), `Set-Cookie: __Host-bm_admin=<id>; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=604800`, 303 to `next` if it starts with `/api/admin/` (else `/api/admin/`).
+- Login: rate `LOGIN_FAILURES` checked with `peek` for both `ip:<client key>` and `account` before verifying (`peek` fails once 5 failures are counted, so the 6th attempt is refused); a failure `hit`s both; locked → 429 page "Too many attempts. Wait 15 minutes."; an unknown email is verified against a fixed dummy hash (same time). Success: new session (32 random bytes), `Set-Cookie: __Host-bm_admin=<id>; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=604800`, 303 to `next` if it starts with `/api/admin/` (else `/api/admin/`).
 - Forgot: rate `FORGOT` per IP; always the same page ("If this is the admin address, a link is on its way."); on match, a reset token (30 min) and `send_now(Recipient::Admin, …)` with `{PUBLIC_BASE_URL}/api/admin/reset/<token>`. Reset: token must be unexpired and unused; sets the password, marks it used, deletes every session.
 - **Cross-site hop:** a GET under `/api/admin/` (not login, forgot, reset, css) without a session cookie, with `Sec-Fetch-Site: cross-site` and without `hop=1` in the query → 200 page with `<meta http-equiv="refresh" content="0;url=<same path>?hop=1">` and a link to it; with `hop=1` or any other `Sec-Fetch-Site` → 303 to `/api/admin/login?next=<path>`.
+- **Where the gate lives:** the session check and the hop run as middleware over the whole `/api/admin` nest **including its fallback** (everything except login, forgot, reset and `admin.css`), not per handler, so a GET to a path that has no route yet (`/api/admin/submissions/1` before Task 10) still gets the hop or the login redirect, and a POST without a session gets 403. This task also adds a minimal `GET /api/admin/` (a page "Submissions" with a logout form) that Task 10 replaces. The tests `a_cross_site_open_gets_one_same_site_hop` and `sessions_end_after_12_idle_hours_or_7_days` must reach green in this task with no Task 10 route (Review Focus 1 is pinned here).
 - `admin.css`: plain, accessible, light/dark; custom properties copied verbatim from `frontend/src/styles/tokens.css` (`--bg`, `--surface`, `--ink`, `--line`, `--accent`, `--on-accent`, `--danger`, `--danger-soft`, `--focus-ring`, `--font-sans`, `--font-mono`, `--radius-sm`, `--text-sm`, `--text-md`) with `color-scheme: light dark`; `--danger` only on `.danger` buttons; fonts fall back to system stacks (no font files).
 
 - [ ] **Step 1: Write the failing tests**
@@ -821,7 +870,7 @@ async fn posts_need_origin_and_csrf() {
 }
 
 #[tokio::test]
-async fn sessions_end_after_12_idle_hours_or_7_days() // advance 43_201 -> GET /api/admin/ is 303 to login; active every 11 h for 7 days + 1 s -> 303
+async fn sessions_end_after_12_idle_hours_or_7_days() // logged in: GET /api/admin/ -> 200 (the minimal page); advance 43_201 -> GET /api/admin/ is 303 to login; active every 11 h for 7 days + 1 s -> 303
 
 #[tokio::test]
 async fn forgot_answers_the_same_and_the_link_works_once() {
@@ -858,16 +907,17 @@ fn admin_create_reads_the_password_from_stdin() // run the binary: `admin create
 
 **Files:**
 - Create: `src/admin/pages.rs`
-- Modify: `src/admin/mod.rs` (routes)
+- Modify: `src/admin/mod.rs` (routes; replaces Task 9's minimal `GET /api/admin/`), `src/store.rs` (`reissue_receipt`)
 - Test: `tests/admin_pages.rs`
 
 **Interfaces:**
-- Consumes: `AdminSession`, `check_post`, `html::{escape, page}` (Task 9); `store::*`, `can_move` (Task 3); `validate::{check_name, clean_text}`; outbox and templates (Task 6).
-- Produces (every POST checks `check_post` and answers 303 back to the page; every page lists only escaped text):
+- Consumes: `AdminSession`, `check_post`, `html::{escape, page}`, and the session gate and cross-site hop that Task 9 already runs as middleware over the whole `/api/admin` nest (new routes sit behind it; do not re-implement it) (Task 9); `store::*` (`withdraw` skips `can_move` and works for `Actor::Owner` from any state; `add_question(Owner)` always sets `updated_at = now`), `can_move`, `crypto::{random_token, sha256_hex}` (Task 3); `validate::{check_name, clean_text}`; outbox and templates (Task 6); test helpers `valid_form()`/`submit` (unique claim and fresh IP per call, Task 7) so several rows per test stay normal.
+- Produces (every POST checks `check_post` and answers 303 back to the page, except `…/receipt-link`, which answers 200; every page lists only escaped text):
   - `GET /api/admin/?state=<state>` — default shows `received`, `in_review`, `needs_info`, `accepted`; a link per state with its count; rows: reference, created date, kind, title (or "content erased"), state, "mail failed" when an outbox row of it has `failed_at` and `last_error` is not `no address`.
-  - `GET /api/admin/submissions/{id}` — every field as escaped text; sources as a table with `https` links (`rel="noreferrer noopener"`, `target` absent); reasoning and questions in `<pre>`; spam score and reasons; the credit (id, name, proposed name) with a link to the credits page; the events list; buttons for each `to` with `can_move(state, to, Owner)` (the `spam` button has class `danger`); "Ask a question" (text box, in `in_review` or `needs_info`); "Mark published" (field `entries`, only in `accepted`); "Delete personal data" (class `danger`, any state); the ingest notes in a `<textarea readonly rows="16">`.
-  - `POST /api/admin/submissions/{id}/move` (`to`, optional `reason` ≤ 600 stored as `reject_reason` for `rejected`); `POST …/question` (`text` ≤ 10,000): adds an owner question, moves `in_review`→`needs_info` (stays if already `needs_info`), enqueues `question_for_you` to Contributor keyed `event-<id>` when an email exists; `POST …/publish` (`entries`: ids split on commas and whitespace, each `^[a-z0-9]+(-[a-z0-9]+)*$`, 1–50) stores `published_entries` JSON, moves to `published`, enqueues `published` to Contributor; `POST …/erase` → `store::withdraw(…, Actor::Owner, …)`.
-  - `GET /api/admin/credits` — every credit: id, name, proposed name, credited, submission reference and state; `POST /api/admin/credits/{cid}/approve` (name ← proposed, proposed ← NULL), `…/refuse` (proposed ← NULL), `…/edit` (`name`, checked with `check_name`), `…/clear` (credited 0, name and proposed NULL). Each logs a `credit` event on its submission.
+  - `GET /api/admin/submissions/{id}` — every field as escaped text; sources as a table with `https` links (`rel="noreferrer noopener"`, `target` absent); reasoning and questions in `<pre>`; spam score and reasons; the credit (id, name, proposed name) with a link to the credits page; the events list; move buttons for each `to` with `can_move(state, to, Owner)` **except `needs_info` and `published`** (the `spam` button has class `danger`); "Ask a question" (text box, in `in_review` or `needs_info`); "Mark published" (field `entries`, only in `accepted`); "Delete personal data" (class `danger`, any state); "New receipt link" (only while `receipt_hash` is not NULL); the ingest notes in a `<textarea readonly rows="16">`.
+  - `POST /api/admin/submissions/{id}/move` (`to`, optional `reason` ≤ 600 stored as `reject_reason` for `rejected`): refuses (flash "not allowed", state unchanged) any `to` that `can_move` forbids **and** `to = needs_info` or `to = published` — spec §5.2 and §5.5 tie `needs_info` to asking a question and `published` to "Mark published with the entry ids", so those moves happen only through `…/question` and `…/publish`. `POST …/question` (`text` ≤ 10,000): `store::add_question(…, Actor::Owner, …)` (which sets `updated_at = now`, so a second question while already `needs_info` restarts the 60-day clock of Task 11), moves `in_review`→`needs_info` (stays if already `needs_info`), enqueues `question_for_you` to Contributor keyed `event-<id>` when an email exists; `POST …/publish` (`entries`: ids split on commas and whitespace, each `^[a-z0-9]+(-[a-z0-9]+)*$`, 1–50) stores `published_entries` JSON, moves to `published`, enqueues `published` to Contributor; `POST …/erase` → `store::withdraw(…, Actor::Owner, …)` (no `can_move` check inside `withdraw`, so it works from every state).
+  - `POST /api/admin/submissions/{id}/receipt-link` (spec §5.4: a lost link is recovered only by the owner): `check_post` with Origin and CSRF like every POST; `store::reissue_receipt(conn, id, now) -> Result<Option<String>, StoreError>` (new in `store.rs`) makes a new 32-byte token (`random_token()`), replaces `receipt_hash` with its `sha256_hex` (the old link stops working), logs a `receipt` event (actor Owner), and returns the token; `None` (flash "not allowed", 303) when `receipt_hash` is NULL (withdrawn, erased or removed by retention: a link never comes back once the data is gone). On success the answer is a 200 admin page (not a redirect; `Cache-Control: no-store` from Task 2's headers) that shows `{PUBLIC_BASE_URL}/research/status/<token>` once in a read-only field for the owner to pass on through the privacy contact, with a link back to the submission. The token is never stored, logged or shown again.
+  - `GET /api/admin/credits` — every credit: id, name, proposed name, credited, submission reference and state; `POST /api/admin/credits/{cid}/approve` (name ← proposed, proposed ← NULL; `credited` is already 1, set by Task 8 when the name was proposed), `…/refuse` (proposed ← NULL), `…/edit` (`name`, checked with `check_name`), `…/clear` (credited 0, name and proposed NULL). Each logs a `credit` event on its submission.
   - `pub fn ingest_notes(s: &Submission, credit: Option<&Credit>) -> String`, exactly:
 
 ```text
@@ -901,12 +951,15 @@ async fn submitted_markup_is_shown_as_text() {
 #[tokio::test]
 async fn only_allowed_moves_have_buttons_and_succeed() {
    // received: exactly one move button, to in_review; POST move to=published -> 303 and state still received (flash "not allowed")
+   // in_review: move buttons exactly accepted, rejected, spam (no needs_info); POST move to=needs_info -> "not allowed", state in_review
+   // accepted: move button exactly in_review (no published); POST move to=published -> "not allowed", state accepted
 }
 
 #[tokio::test]
 async fn a_question_reaches_the_receipt_and_mails_no_text() {
    // in_review, contributor gave email: POST question "Which edition?" -> receipt state "needs_info", questions[0].text "Which edition?"
    // deliver_due -> 1 contributor mail, subject "A question about your submission RS-2026-0001", text without "Which edition?"
+   // clock +100; POST question "And the page?" while needs_info -> state still needs_info, updated_at == the new now
 }
 
 #[tokio::test]
@@ -927,11 +980,20 @@ async fn ingest_notes_carry_the_credit_id_and_never_the_name() {
 async fn credits_page_approves_a_proposed_name() // proposed "Anna B." -> approve -> contributors?ids shows "Anna B." (published row)
 
 #[tokio::test]
-async fn delete_personal_data_leaves_a_tombstone() // erase -> list shows "content erased", state "withdrawn"; contributors -> {}
+async fn delete_personal_data_leaves_a_tombstone() // erase on an in_review row -> list shows "content erased", state "withdrawn"; contributors -> {}
+
+#[tokio::test]
+async fn a_new_receipt_link_replaces_the_old_one() {
+   // submit -> old token; POST /api/admin/submissions/{id}/receipt-link with Origin and csrf -> 200, page contains
+   //   "https://bibliamap.example.test/research/status/<43 chars>" exactly once; that new token GET /api/receipt -> 200, old token -> 404
+   // one event action "receipt", actor "owner"; no column contains the new token (receipt_hash == sha256_hex(new token))
+   // same POST without csrf -> 403, receipt_hash unchanged
+   // after erase: no "New receipt link" button; POST receipt-link -> 303 "not allowed", receipt_hash still NULL
+}
 ```
 
 - [ ] **Step 2: Run them and see them fail** — `cargo test -p bibliamap-submissions --offline --test admin_pages` → FAIL.
-- [ ] **Step 3: Implement** `admin/pages.rs`.
+- [ ] **Step 3: Implement** `admin/pages.rs` and `store::reissue_receipt`.
 - [ ] **Step 4: Run the checks** — PASS; fmt, clippy exit 0.
 - [ ] **Step 5: Commit** — `git commit -m "feat(submissions): admin list, submission page, stages, questions, credits"`.
 
@@ -941,13 +1003,13 @@ async fn delete_personal_data_leaves_a_tombstone() // erase -> list shows "conte
 
 **Files:**
 - Create: `src/tasks.rs`
-- Modify: `src/main.rs` (spawn the hourly loop)
+- Modify: `src/main.rs` (spawn the hourly loop inside the `serve` runtime; `main` stays synchronous)
 - Test: `tests/maintenance.rs`
 
 **Interfaces:**
-- Consumes: `store::{move_state, purge_content, log_event}`, `outbox::enqueue`, `templates::reminder`, `RateLimiter::prune`, `UsedChallenges`.
+- Consumes: `store::{move_state, purge_content, log_event, StoreError}` (`StoreError::Db(#[from] rusqlite::Error)`; `purge_content` also clears `spam_reasons` and keeps `spam_score`; `insert_submission` sets `decided_at` on rows inserted as `spam`; an owner question sets `updated_at`), `Db::call` (generic over the error), `outbox::enqueue`, `templates::reminder`, `RateLimiter::prune` (`UsedChallenges` prunes itself on insert; nothing to call here); test helpers `valid_form()`/`submit` (unique claim and fresh IP per call, Task 7) so several normal rows per test never turn into `spam` or 429; Task 8's receipt rule: 404 only when no row has the `receipt_hash`, a content-purged row with its hash still answers 200.
 - Produces:
-  - `pub fn run_maintenance(conn: &mut Connection, cfg: &Config, now: i64) -> rusqlite::Result<Maintenance>`; `pub struct Maintenance { pub content_purged: u32, pub emails_cleared: u32, pub ip_hashes_cleared: u32, pub no_answer: u32, pub reminded: u32, pub expired: u32, pub sessions_deleted: u32 }`.
+  - `pub fn run_maintenance(conn: &mut Connection, cfg: &Config, now: i64) -> Result<Maintenance, StoreError>`; `pub struct Maintenance { pub content_purged: u32, pub emails_cleared: u32, pub ip_hashes_cleared: u32, pub no_answer: u32, pub reminded: u32, pub expired: u32, pub sessions_deleted: u32 }`.
   - `pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Result<Option<PathBuf>>`: `VACUUM INTO '<dir>/submissions-YYYY-MM-DD.sqlite3'` when today's file is missing; deletes `submissions-*.sqlite3` files older than 7 days. `dir` = `<DATABASE_PATH parent>/backups`.
   - `pub fn spawn(state: AppState)`: every 3,600 s runs both, then `limits().prune(now)`.
 - Rules, in this order, one transaction:
@@ -964,7 +1026,7 @@ async fn delete_personal_data_leaves_a_tombstone() // erase -> list shows "conte
 ```rust
 #[tokio::test]
 async fn spam_and_rejected_content_goes_after_7_and_30_days() {
-   // spam at t; run at t + 7*D - 1 -> title kept; at t + 7*D + 1 -> title, claim, sources, body NULL, receipt_hash NULL, state "spam", reference kept
+   // spam at t (honeypot submit: inserted as spam, decided_at == t); run at t + 7*D - 1 -> title kept; at t + 7*D + 1 -> title, claim, sources, body, spam_reasons NULL, receipt_hash NULL, state "spam", reference and spam_score kept
    // rejected: same at 30*D
 }
 
@@ -978,7 +1040,7 @@ async fn a_credited_name_outlives_the_content() {
 async fn the_email_is_deleted_90_days_after_the_decision() // rejected at t with email; t + 90*D + 1 -> email NULL; an in_review row with email untouched
 
 #[tokio::test]
-async fn an_unanswered_question_closes_after_60_days() // needs_info since t; t + 60*D + 1 -> state "rejected", reject_reason "no answer", event actor "system"
+async fn an_unanswered_question_closes_after_60_days() // needs_info since t; t + 60*D + 1 -> state "rejected", reject_reason "no answer", event actor "system"; a row asked again (owner question) at t + 30*D -> still needs_info at t + 60*D + 1
 
 #[tokio::test]
 async fn untouched_items_get_one_reminder_then_expire() {
@@ -1006,17 +1068,18 @@ fn backups_are_daily_and_kept_7_days() // tempdir: first call writes submissions
 **Files:**
 - Create: `frontend/src/submissions/types.ts`, `api.ts`, `pow.ts`, `versions.ts`, `contributors.ts` (+ `api.test.ts`, `pow.test.ts`, `contributors.test.ts`)
 - Create (placeholders filled by Tasks 13–14): `frontend/src/pages/submissions/SubmitPage.tsx`, `ReceiptPage.tsx`, `PrivacyPage.tsx` (each renders one `<h1>` from i18n)
-- Modify: `frontend/src/routing/routes.ts` (+ `routes.test.ts`), `routing/pageRegistry.tsx`, `src/App.tsx` (titles, render cases), `src/i18n/en.ts`, `it.ts` (page titles), `frontend/vite.config.ts` (`server.proxy['/api'] = 'http://127.0.0.1:8787'`)
+- Modify: `frontend/src/routing/routes.ts` (+ `routes.test.ts`), `routing/pageRegistry.tsx` (also `export` the today-private `BasePageProps` type, declared at line 27, for Task 13), `src/App.tsx` (titles, render cases), `src/i18n/en.ts`, `it.ts` (page titles), `frontend/vite.config.ts` (`server.proxy['/api'] = 'http://127.0.0.1:8787'`)
 - Modify: `crates/bibliamap-submissions/tests/submit.rs` (remove the `#[ignore]` of `frontend_versions_match_the_service`)
 
 **Interfaces:**
 - Produces:
   - `types.ts`: `SubmissionKind = 'person' | 'event' | 'place' | 'prophecy' | 'writing' | 'other'`; `Basis = 'scripture' | 'publication' | 'historical'`; `PublicState = 'received' | 'in_review' | 'needs_info' | 'accepted' | 'published' | 'rejected' | 'withdrawn'`; `Challenge { algorithm: 'SHA-256'; challenge: string; maxNumber: number; salt: string; signature: string }`; `PowSolution = Omit<Challenge, 'maxNumber'> & { number: number }`; `SubmissionBody` (the `SubmitRequest` JSON of Task 7, camelCase); `SubmitResult { reference: string; token: string }`; `FieldError { field: string; code: string; max?: number }`; `Receipt` (Task 8's JSON).
-  - `api.ts`: `class ApiError extends Error { status: number; errors: FieldError[]; retryAfter: number | null }` (status 0 for a network failure); `fetchChallenge(): Promise<Challenge>`; `submitResearch(body: SubmissionBody): Promise<SubmitResult>`; `fetchReceipt(token): Promise<Receipt>`; `answerQuestion(token, text): Promise<Receipt>`; `changeCredit(token, change: { credited: false } | { credited: true; name: string }): Promise<Receipt>`; `changeEmail(token, email: string | null): Promise<Receipt>`; `withdrawSubmission(token): Promise<void>`; `fetchPrivacyContact(): Promise<{ controller: string; contact: string }>`. Same-origin `fetch`, `credentials: 'omit'`, `cache: 'no-store'` on receipt calls.
+  - `api.ts`: `class ApiError extends Error { status: number; errors: FieldError[]; retryAfter: number | null }` (status 0 for a network failure); `fetchChallenge(): Promise<Challenge>`; `submitResearch(body: SubmissionBody): Promise<SubmitResult>`; `fetchReceipt(token): Promise<Receipt>`; `answerQuestion(token, text): Promise<Receipt>`; `changeCredit(token, change: { credited: false } | { credited: true; name: string }): Promise<Receipt>`; `changeEmail(token, email: string | null): Promise<Receipt>` (the service answers 200 with the receipt JSON, like `answer` and `credit`); `withdrawSubmission(token): Promise<void>`; `fetchPrivacyContact(): Promise<{ controller: string; contact: string }>`. Same-origin `fetch`, `credentials: 'omit'`, `cache: 'no-store'` on receipt calls.
   - `pow.ts`: `solveChallenge(c: Challenge, signal?: AbortSignal): Promise<PowSolution>` — tries `0..=maxNumber` with `crypto.subtle.digest('SHA-256', salt + n)` until the hex equals `challenge`; rejects with `AbortError` on abort and with `Error('pow: no solution')` past `maxNumber`.
   - `versions.ts`: `export const NOTICE_VERSION = '2026-12-05'; export const LICENCE_VERSION = '2026-12-05';`
   - `contributors.ts`: `loadContributorNames(ids: readonly string[]): Promise<Record<string, string>>` — calls made in the same macrotask are merged into one `GET /api/contributors?ids=` (sorted, deduplicated, valid `^c_[a-z0-9]{10}$` only, chunks of 100); results cached in memory for 600 s per id (including absent ids); any failure resolves `{}`. `resetContributorCache()` for tests.
   - Routes: `{ name: 'researchSubmit' }` ↔ `/research/submit`; `{ name: 'researchStatus'; token: string }` ↔ `/research/status/<token>` with `^[A-Za-z0-9_-]{43}$`; `{ name: 'researchPrivacy' }` ↔ `/research/privacy`; parsed before the article id. `researchSubmitHref()`, `researchStatusHref(token)`, `researchPrivacyHref()` and `routeHref` cases. These pages need no dataset prefetch (`dataPrefetchers` → `[]`).
+  - `pageRegistry.tsx`: `export type BasePageProps` (or `export type …PageProps = BasePageProps` aliases like `AboutPageProps`), so Task 13's pages can type their props; `npm run typecheck` covers it.
 
 - [ ] **Step 1: Write the failing tests**
 
@@ -1072,8 +1135,8 @@ it('resolves {} when the service fails', ...);
 - Create: `frontend/e2e/research-submit.spec.ts`
 
 **Interfaces:**
-- Consumes: `fetchChallenge`, `solveChallenge`, `submitResearch`, `fetchPrivacyContact`, `ApiError`, `NOTICE_VERSION`, `LICENCE_VERSION`, route hrefs (Task 12); `Field`, `Select`, `Button` from `components/ui`.
-- Produces: `SubmitPage` and `PrivacyPage` (route props `BasePageProps`); i18n keys `submit.*` (labels, hints, instructions, consents, `submit.error.<code>` for every code of Tasks 4, 5, 7 plus `submit.error.status413`, `status429`, `network`, `server`) and `privacy.*`.
+- Consumes: `fetchChallenge`, `solveChallenge`, `submitResearch`, `fetchPrivacyContact`, `ApiError`, `NOTICE_VERSION`, `LICENCE_VERSION`, route hrefs, and the `BasePageProps` type that Task 12 exports from `routing/pageRegistry.tsx` (Task 12); `Field`, `Select`, `Button` from `components/ui`. The service answers an oversize body with 413 whether or not the request had `Content-Length` (Task 7), so key the "too long" message on `ApiError.status === 413`.
+- Produces: `SubmitPage` and `PrivacyPage` (route props `BasePageProps`, imported from `routing/pageRegistry`); i18n keys `submit.*` (labels, hints, instructions, consents, `submit.error.<code>` for every code of Tasks 4, 5, 7 plus `submit.error.status413`, `status429`, `network`, `server`) and `privacy.*`.
 - Behaviour: on mount the page fetches a challenge and solves it in the background; Send waits for the solution if needed, then posts once; the button is disabled while solving-and-sending. Fields and instructions as study §5.4 (Kind select, Title, Existing entry, Claim, Sources 1–8 with Add/Remove, Reasoning with "plain Markdown, no HTML" hint and a character counter, Credit radio defaulting to "Do not credit me" with Name shown only for "Credit me", Email, the three required checkboxes unticked). Honeypot `website`: a labelled input in a wrapper positioned off-screen (not `display:none`), `tabIndex={-1}`, `autoComplete="off"`, `aria-hidden="true"`. Errors: each `FieldError` under its field (`sources[i].link` under row i) plus a summary with links to the fields; 413 → `submit.error.status413`; 429 → wait message with minutes from `retryAfter`; a 422 `reload` fetches a fresh challenge. Success replaces the form with the reference, the receipt link `${location.origin}/research/status/<token>` shown once in a read-only field, a Copy button, and "Keep this link: it is the only way to follow or withdraw your submission."
 - Copy (EN; IT is the reference language for the legal texts: write the Italian versions from these and the study, and mark both as drafts in a comment until the legal check):
   - Email hint, exactly: "Only if you want to be told when it is published or receive questions. Never shown; deleted 90 days after our decision."
@@ -1120,10 +1183,10 @@ e2e (`research-submit.spec.ts`, every `/api/**` request answered by `page.route`
 
 **Files:**
 - Modify: `frontend/src/pages/submissions/ReceiptPage.tsx`; create `ReceiptPage.test.tsx`
-- Modify: `src/i18n/en.ts`, `it.ts` (`receipt.*`, including the 7 state labels of the Global Constraints)
+- Modify: `src/i18n/en.ts`, `it.ts` (`receipt.*`, including the 7 state labels of the Global Constraints; this task runs after Task 13, whose `submit.*`/`privacy.*` keys are already there: add yours, do not reorder theirs)
 
 **Interfaces:**
-- Consumes: `fetchReceipt`, `answerQuestion`, `changeCredit`, `changeEmail`, `withdrawSubmission`, `ApiError` (Task 12); `useTimeline`/`useResolvedEntry` and `entryHref` for published entry links (existing).
+- Consumes: `fetchReceipt`, `answerQuestion`, `changeCredit`, `changeEmail` (returns the updated `Receipt`), `withdrawSubmission`, `ApiError` (Task 12); a receipt whose content was purged comes back 200 with `title: null` (a 404 means the link itself is gone) (Task 8); `useTimeline`/`useResolvedEntry` and `entryHref` for published entry links (existing).
 - Produces: `ReceiptPage({ token, params })`. Shows reference, date, title (or "The content has been deleted; your credit choice is kept." when `null`), the state label, questions and answers in order (text nodes, whitespace preserved), the answer box only in `needs_info` (≤ 10,000 chars), published entries as links (`entryHref` of the resolved entry in the `all` set; an id that does not resolve is plain text), the credit block (current name, "waiting for approval: <proposed>" when present, Remove name, Change/Add name with the name rule hints), the email block ("An email address is saved" / "No email address", Add/Change/Remove), and Withdraw (class danger, with a confirm step explaining what is deleted and that published facts stay without the name). After a successful withdraw: "Your submission was withdrawn and your data deleted." A 404 shows "This link does not work. It may have been withdrawn or deleted." with no retry loop.
 
 - [ ] **Step 1: Write the failing tests**
@@ -1151,7 +1214,7 @@ it('shows a plain message for a dead link', ...); // 404 -> message, fetch calle
 
 **Files:**
 - Create: `frontend/src/timeline/ui/ContributedBy.tsx`, `ContributedBy.test.tsx`
-- Modify: `frontend/src/timeline/ui/EntryCard.tsx` (after the `reviewedBy` line), `frontend/src/pages/research/ResearchPage.tsx` (article metadata), `src/i18n/en.ts`, `it.ts` (`contrib.researchBy`: EN "Research by {names}", IT "Ricerca di {names}")
+- Modify: `frontend/src/timeline/ui/EntryCard.tsx` (after the `reviewedBy` line), `frontend/src/pages/research/ResearchPage.tsx` (article metadata; Task 13 already added a "Send your research" link there), `src/i18n/en.ts`, `it.ts` (`contrib.researchBy`: EN "Research by {names}", IT "Ricerca di {names}"; this task runs after Tasks 13 and 14: add the key next to theirs, do not reorder)
 
 **Interfaces:**
 - Consumes: `loadContributorNames` (Task 12); `contributedBy?: string[]` on entries and articles (Task 1).
@@ -1183,14 +1246,14 @@ it('appears on an entry card', ...); // EntryCard with a fixture entry spread wi
 - Modify: `deploy/docker-compose.yml`, `.github/workflows/deploy.yml`, `frontend/nginx.conf`, `README.md` (section "Research submissions service")
 
 **Interfaces:**
-- Consumes: the binary's `serve`, `--health`, `admin create` (Tasks 2, 9).
+- Consumes: the binary's `serve`, `--health`, `admin create` (Tasks 2, 9). `main` is synchronous: `--health` and `admin create` run with no tokio runtime (blocking reqwest is safe there); `/api/health` answers 200 `ok` only when `SELECT 1` succeeds on the database, else 503, so the HEALTHCHECK also catches a broken volume. `admin create` reads the password as one line of stdin.
 - Produces:
-  - Dockerfile (context = repo root): builder `rust:1.100-bookworm`, `cargo build --release --locked -p bibliamap-submissions`, `mkdir /data`; runtime `gcr.io/distroless/cc-debian12:nonroot` (same glibc line as the builder), binary at `/usr/local/bin/bibliamap-submissions`, `COPY --from=build --chown=65532:65532 /data /data`, `USER nonroot`, `EXPOSE 8080`, `HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=10s --start-interval=1s CMD ["/usr/local/bin/bibliamap-submissions", "--health"]`, `ENTRYPOINT ["/usr/local/bin/bibliamap-submissions"]`, `CMD ["serve"]`. No BuildKit cache mounts.
+  - Dockerfile (context = repo root): builder `rust:1.100-bookworm`, `RUN rustup show` early (after copying `rust-toolchain.toml`, before the sources) so the pinned toolchain install is an explicit, cached step, `cargo build --release --locked -p bibliamap-submissions`, `mkdir /data`; runtime `gcr.io/distroless/cc-debian12:nonroot` (same glibc line as the builder), binary at `/usr/local/bin/bibliamap-submissions`, `COPY --from=build --chown=65532:65532 /data /data`, `USER nonroot`, `EXPOSE 8080`, `HEALTHCHECK --interval=30s --timeout=5s --retries=3 --start-period=10s --start-interval=1s CMD ["/usr/local/bin/bibliamap-submissions", "--health"]`, `ENTRYPOINT ["/usr/local/bin/bibliamap-submissions"]`, `CMD ["serve"]`. No BuildKit cache mounts.
   - `.dockerignore`: `*` then re-include `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `rustfmt.toml`, `crates/` (every workspace member must be present); exclude `crates/*/tests/golden` and `target`. (The frontend image keeps its own context `./frontend`.)
   - Compose service `bibliamap-submissions`: `image: ghcr.io/gabref/bibliamap-submissions:latest`, `restart: unless-stopped`, `env_file: .env`, `environment` with the non-secret defaults `DATABASE_PATH: /data/submissions.sqlite3`, `PUBLIC_BASE_URL: https://bibliamap.gabudev.cloud`, `GLOBAL_DAILY_LIMIT: "50"`, `RUST_LOG: info`; volume `bibliamap-submissions-data:/data` (declared top-level); network `vps-reverse`; no `ports`; `logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }`; labels exactly as study §8.1 (`bibliamap-api` router, ``Host(`bibliamap.gabudev.cloud`) && PathPrefix(`/api`)``, `priority=100`, `websecure`, `myresolver`, port 8080), without the basic-auth line. The secrets and `MAIL_FROM`, `MAIL_TO`, `ADMIN_EMAIL`, `CONTROLLER_NAME`, `PRIVACY_CONTACT` are only in the VPS `.env`.
   - Workflow: env `SUBMISSIONS_IMAGE: ghcr.io/gabref/bibliamap-submissions:latest`; in `build-and-push` a step "Build and push submissions service": `docker build -t "$SUBMISSIONS_IMAGE" -f crates/bibliamap-submissions/Dockerfile .` and `docker push`; "Prepare VPS folder" becomes `mkdir -p "$WORK_DIR" && touch "$WORK_DIR/.env" && chmod 600 "$WORK_DIR/.env"` (never writes content). The test job is unchanged (`cargo test --workspace` already covers the crate).
   - nginx: `location ^~ /research/status/ { add_header Cache-Control "no-store" always; add_header Referrer-Policy "no-referrer" always; add_header X-Content-Type-Options "nosniff" always; add_header X-Robots-Tag "noindex, nofollow" always; try_files /index.html =404; }` (a non-final `try_files` argument is served inside this location, so these headers stay).
-  - README: what the service is; local run (`RESEND_API_KEY=disabled`, `LISTEN_ADDR=127.0.0.1:8787`, dummy secrets exported in the shell, `npm run dev` proxies `/api`); owner launch checklist: create a Resend key with sending access restricted to `gabudev.cloud`; fill the VPS `.env` (list of names, no values); `docker compose exec bibliamap-submissions bibliamap-submissions admin create`; the privacy mailbox; the open items of design §9.
+  - README: what the service is; local run (`RESEND_API_KEY=disabled`, `LISTEN_ADDR=127.0.0.1:8787`, dummy secrets exported in the shell, `npm run dev` proxies `/api`); owner launch checklist: create a Resend key with sending access restricted to `gabudev.cloud`; fill the VPS `.env` (list of names, no values); create the admin account with exactly `read -rs PW && printf '%s\n' "$PW" | docker compose exec -T bibliamap-submissions bibliamap-submissions admin create; unset PW` (distroless has no shell; `-T` turns off the TTY so the piped line reaches the binary and the password is never echoed or kept in history; a bare `docker compose exec … admin create` would echo it or drop the pipe); the privacy mailbox; the open items of design §9.
 
 - [ ] **Step 1: Write the failing check**
 
@@ -1200,11 +1263,10 @@ Run: `docker compose -f deploy/docker-compose.yml config --quiet` with a scratch
 - [ ] **Step 3: Verify**
 
 Run, from the repo root:
+Do **not** run `docker build` (or `docker run` of a locally built image) in this task: it downloads base images and every crate inside the builder. CI's `build-and-push` job builds and pushes both images; the Dockerfile, the HEALTHCHECK and the nginx headers are proven there and on the first deploy.
+
 - `docker compose -f <scratch copy> config --services` → `bibliamap-frontend` and `bibliamap-submissions`.
-- `docker build -t bm-sub-test -f crates/bibliamap-submissions/Dockerfile .` → succeeds (needs network for the base images; if the machine has none, report and skip, CI builds it).
-- `docker run --rm bm-sub-test` (no env) → exits non-zero, stderr `config: RESEND_API_KEY is not set` or the first missing name, nothing else.
-- `docker run --rm -e RESEND_API_KEY=disabled -e MAIL_FROM=a@b.c -e MAIL_TO=a@b.c -e ADMIN_EMAIL=a@b.c -e CHALLENGE_SECRET=<32 x> -e SESSION_SECRET=<32 y> -e DATABASE_PATH=/data/s.sqlite3 -e PUBLIC_BASE_URL=http://localhost -e CONTROLLER_NAME=x -e PRIVACY_CONTACT=x -p 18080:8080 bm-sub-test` and `curl -s localhost:18080/api/health` → `ok`; `docker inspect` health becomes `healthy`.
-- `docker build ./frontend` then `curl -sI localhost:<port>/research/status/AAAA` on a container from it → `cache-control: no-store`, `referrer-policy: no-referrer`.
+- The same behaviour the image relies on, through host cargo (offline): `cargo run -q --offline -p bibliamap-submissions` with no service env vars → exits 2, stderr `config: RESEND_API_KEY is not set` (or the first missing name), no values; with `RESEND_API_KEY=disabled`, dummy values for the other required vars, `DATABASE_PATH` in a scratch tempdir and `LISTEN_ADDR=127.0.0.1:18080`, run in the background → `curl -s 127.0.0.1:18080/api/health` prints `ok` and `LISTEN_ADDR=127.0.0.1:18080 cargo run -q --offline -p bibliamap-submissions -- --health` exits 0; stop the server afterwards.
 - `cargo test --workspace --offline`, `cd frontend && npm test && npm run build && npm run e2e` → PASS (the whole branch, as CI runs it).
 
 - [ ] **Step 4: Commit**

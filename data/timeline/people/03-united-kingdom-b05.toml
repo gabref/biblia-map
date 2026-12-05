@@ -607,3 +607,219 @@ label = { en = "Supplies David at Mahanaim; escorts him to the Jordan", it = "Ri
 confidence = "low"
 sources = ["2 Sam 17:27-29", "2 Sam 19:31-39"]
 notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). Absalom’s revolt is not dated by any source opened."
+
+[[people]]
+id = "shobi"
+name = { en = "Shobi", it = "Sobi" }
+sex = "male"
+refs = ["2 Sam 17:27"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 17:27"]
+notes = "Son of Nahash of Rabbah of the Ammonites; brought supplies to David at Mahanaim (2 Sam 17:27). His father Nahash appears only as a name and is not entered here."
+
+[[people.periods]]
+place = "mahanaim"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Supplies David at Mahanaim", it = "Rifornisce Davide a Maanaim" }
+confidence = "low"
+sources = ["2 Sam 17:27-29"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). The revolt is not dated by any source opened."
+
+[[people]]
+id = "chimham"
+name = { en = "Chimham", it = "Chimam" }
+sex = "male"
+refs = ["2 Sam 19:37-40", "1 Ki 2:7"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 19:37-40", { cite = "it-1 “Chimham”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000957" }]
+notes = "Crossed the Jordan with David in place of Barzillai (2 Sam 19:37-40). The verses do not say he was Barzillai’s son (Insight: presumably); no parent link written. Jer 41:17 mentions Chimham’s lodging place; not tied here."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Goes with David across the Jordan", it = "Passa il Giordano con Davide" }
+confidence = "low"
+sources = ["2 Sam 19:37-40"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). David’s return after Absalom’s revolt is not dated by any source opened."
+
+[[people]]
+id = "sheba-son-of-bichri"
+name = { en = "Sheba (son of Bichri)", it = "Seba (figlio di Bicri)" }
+sex = "male"
+died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 20:22"], notes = "Window: killed during his own revolt in David’s reign at Jerusalem (2 Sam 20:1-22), 1070-1037 BCE. No source gives the year." }
+refs = ["2 Sam 20:1-22"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 20:1-22", { cite = "it-2 “Sheba”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003970" }]
+notes = "A Benjamite who raised Israel against David after Absalom’s revolt and was killed at Abel of Beth-maacah (2 Sam 20:1, 22). His father Bichri appears only as a name and is not entered. Insight gives no dates."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Leads Israel’s revolt against David", it = "Guida la rivolta d’Israele contro Davide" }
+confidence = "low"
+sources = ["2 Sam 20:1-22"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). No source opened dates the revolt."
+
+[[people]]
+id = "adoniram"
+name = { en = "Adoram", it = "Adoram" }
+aliases = ["Adoniram", "Hadoram"]
+sex = "male"
+died = { year = "997 BCE", confidence = "medium", sources = ["1 Ki 12:18", { cite = "it-1 “Adoniram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000112" }], notes = "Insight places the stoning at the revolt at Shechem in 997 BCE, the start of Rehoboam’s reign (entry rehoboam, 997-980 BCE)." }
+refs = ["2 Sam 20:24", "1 Ki 4:6", "1 Ki 5:14", "1 Ki 12:18"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 20:24", "1 Ki 4:6", "1 Ki 12:18", { cite = "it-1 “Adoniram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000112" }]
+notes = "Over those conscripted for forced labor under David (2 Sam 20:24, Adoram), under Solomon (1 Ki 4:6, Adoniram son of Abda), and stoned by Israel when Rehoboam sent him (1 Ki 12:18; 2 Chr 10:18 spells Hadoram). Insight treats these as one man. His father Abda is not entered."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "997 BCE"] }
+role = "served"
+label = { en = "Over the forced labor under David and Solomon", it = "A capo dei lavori obbligatori sotto Davide e Salomone" }
+confidence = "low"
+sources = ["2 Sam 20:24", "1 Ki 4:6", "1 Ki 12:18"]
+notes = "Window: from David’s reign over all Israel (1070 BCE, entry david; 2 Sam 20:24) to his death at Rehoboam’s accession (997 BCE). Dates of service under each king are not given."
+
+[[people]]
+id = "ira-the-jairite"
+name = { en = "Ira the Jairite", it = "Ira lo iairita" }
+sex = "male"
+refs = ["2 Sam 20:26"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 20:26", { cite = "it-1 “Ira”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002193" }]
+notes = "Became a chief minister to David (2 Sam 20:26); Insight notes the word may also be read “priest”. No dates, no parents."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief minister of David", it = "Alto funzionario di Davide" }
+confidence = "low"
+sources = ["2 Sam 20:26"]
+notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (entry david, period King of all Israel in Jerusalem; 2 Sam 5:5). 2 Sam 20:23-26 lists the officials after Sheba’s revolt; no year is given."
+
+[[people]]
+id = "armoni"
+name = { en = "Armoni", it = "Armoni" }
+sex = "male"
+parents = ["saul"]
+died = { between = ["1077 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 21:8-9"], notes = "Window: killed in David’s reign, at the start of the barley harvest after a three-year famine (2 Sam 21:1, 9); no year is given." }
+refs = ["2 Sam 21:8-9"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 21:8-9"]
+notes = "Son of Saul by Rizpah; handed to the Gibeonites with Mephibosheth and killed (2 Sam 21:8-9)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Handed to the Gibeonites and put to death", it = "Consegnato ai gabaoniti e messo a morte" }
+confidence = "low"
+sources = ["2 Sam 21:1-9"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). "
+
+[[people]]
+id = "mephibosheth-son-of-rizpah"
+name = { en = "Mephibosheth (son of Rizpah)", it = "Mefiboset (figlio di Rizpa)" }
+sex = "male"
+parents = ["saul"]
+died = { between = ["1077 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 21:8-9"], notes = "Window: killed in David’s reign, at the start of the barley harvest after a three-year famine (2 Sam 21:1, 9); no year is given." }
+refs = ["2 Sam 21:8-9"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 21:8-9", { cite = "it-2 “Mephibosheth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002986" }]
+notes = "Son of Saul by Rizpah, daughter of Aiah (2 Sam 21:8); handed to the Gibeonites and killed (21:9). Not Mephibosheth son of Jonathan, whom David spared (21:7)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Handed to the Gibeonites and put to death", it = "Consegnato ai gabaoniti e messo a morte" }
+confidence = "low"
+sources = ["2 Sam 21:1-9"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). "
+
+[[people]]
+id = "ishbi-benob"
+name = { en = "Ishbi-benob", it = "Isbi-Benob" }
+sex = "male"
+refs = ["2 Sam 21:16-17"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 21:16-17"]
+notes = "A descendant of the Rephaim who tried to strike David down and was killed by Abishai (2 Sam 21:16-17)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Tries to kill David in a Philistine war", it = "Tenta di uccidere Davide in una guerra con i filistei" }
+confidence = "low"
+sources = ["2 Sam 21:15-17"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). The war is not dated by any source opened."
+
+[[people]]
+id = "saph"
+name = { en = "Saph", it = "Saf" }
+sex = "male"
+refs = ["2 Sam 21:18"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 21:18"]
+notes = "A descendant of the Rephaim struck down by Sibbecai the Hushathite at Gob (2 Sam 21:18)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Struck down at Gob", it = "Abbattuto a Gob" }
+confidence = "low"
+sources = ["2 Sam 21:18"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). The war is not dated by any source opened."
+
+[[people]]
+id = "sibbecai"
+name = { en = "Sibbecai the Hushathite", it = "Sibbecai l’husatita" }
+sex = "male"
+refs = ["2 Sam 21:18"]
+importance = "minor"
+confidence = "high"
+sources = ["2 Sam 21:18"]
+notes = "Struck down Saph at Gob (2 Sam 21:18)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Strikes down Saph at Gob", it = "Uccide Saf a Gob" }
+confidence = "low"
+sources = ["2 Sam 21:18"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). The war is not dated by any source opened."
+
+[[people]]
+id = "elhanan-son-of-jaare-oregim"
+name = { en = "Elhanan (son of Jaare-oregim)", it = "Elanan (figlio di Iaare-Oreghim)" }
+sex = "male"
+refs = ["2 Sam 21:19"]
+importance = "minor"
+confidence = "medium"
+sources = ["2 Sam 21:19", { cite = "it-1 “Elhanan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001289" }]
+notes = "A Bethlehemite who struck down Goliath the Gittite at Gob, in the wording of 2 Sam 21:19; 1 Chr 20:5 has Elhanan son of Jair striking Lahmi, Goliath’s brother. The Insight article reports that many scholars see a scribal error in one of the two; no choice is made here. Father not entered."
+
+[[people.periods]]
+place = "bethlehem"
+when = { between = ["1077 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Strikes down a Philistine giant at Gob", it = "Uccide un gigante filisteo a Gob" }
+confidence = "low"
+sources = ["2 Sam 21:19", "1 Chr 20:5"]
+notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5). The war is not dated by any source opened."

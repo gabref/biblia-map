@@ -142,7 +142,7 @@ it.each([true, false])('lands fulfilment periods on their designated end of the 
    check(/Babylon · literal/i, scale.x(-603)!, false);
 });
 
-it('draws the clipped fulfilment row without landing glyphs inside a span', async () => {
+it('draws the clipped fulfilment row without a curve or landing glyphs when both endpoints are offscreen', async () => {
    const { props } = await renderChart({ focus: 'daniel-2', window: [-590, -570] }, store => {
       const prophecy = store.prophecies().find(p => p.id === 'statue-dream')!;
       vi.spyOn(store, 'prophecies').mockReturnValue([{ ...prophecy, fulfilments: [
@@ -155,6 +155,20 @@ it('draws the clipped fulfilment row without landing glyphs inside a span', asyn
    const y = Number(label.getAttribute('y')) - 4;
    expect(row.querySelector('path')).toHaveAttribute('d', `M${scale.mainStart} ${y}H${scale.mainEnd}`);
    expect(row.parentElement!.querySelectorAll('circle')).toHaveLength(0);
+   expect(row.parentElement!.querySelector(':scope > path')).toBeNull();
+});
+
+it('draws the curve to the clipped edge when only the chapter is visible', async () => {
+   const { props } = await renderChart({ focus: 'daniel-2', window: [-610, -590] }, store => {
+      const prophecy = store.prophecies().find(p => p.id === 'statue-dream')!;
+      vi.spyOn(store, 'prophecies').mockReturnValue([{ ...prophecy, fulfilments: [
+         { ...prophecy.fulfilments[0], when: span(-620, -536) },
+      ] }]);
+   });
+   const scale = mainScale(props.store, props.window, props.widths);
+   const group = screen.getByText(/Babylon · literal/i).parentElement!.parentElement!;
+   const curve = group.querySelector(':scope > path');
+   expect(curve?.getAttribute('d')).toMatch(new RegExp(`,${scale.mainStart},[-\\d.]+$`));
 });
 
 it('accumulates small pointer movements across a slow drag at minimum zoom', async () => {

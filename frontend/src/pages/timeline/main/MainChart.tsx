@@ -118,28 +118,31 @@ function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailSta
    detailStart: number | null; target: Target | null; allCurves: boolean; hideLow: boolean; marker: string;
 }): React.ReactElement | null {
    const t = useT(), locale = useLocale(), color = chapterColor(chapter.book);
+   const written = whenMid(chapter.written);
+   const chapterInView = scale.visible(written, written);
    const landings = prop.fulfilments.flatMap((f, index) => {
       if (hideLow && (f.confidence === 'low' || f.confidence === 'unverified')) return [];
       const year = fulfilmentYear(f);
       const hidden = !scale.zoneOpen(f.zoneEnd ?? f.zone);
       const landingInView = !hidden && (f.future || scale.visible(year, year));
+      const showCurve = chapterInView || landingInView;
       const span = pixels(f.when, scale);
       if (hidden && !hot) return [];
-      if (!visible(chapter.written, scale) && !landingInView && !span) return [];
+      if (!showCurve && !span) return [];
       const x2 = hidden ? scale.end - 5 : f.future ? scale.future(f.order) : year === null ? null : clippedX(year, scale);
       if (x2 === null) return [];
-      return [{ f, x2, hidden, showLanding: hidden || landingInView, span, y: detailStart === null ? null : detailStart + index * 15 }];
+      return [{ f, x2, hidden, showCurve, showLanding: hidden || landingInView, span, y: detailStart === null ? null : detailStart + index * 15 }];
    });
    if (!landings.length) return null;
-   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, showLanding, span, y }) => {
+   return <g pointerEvents="none">{landings.map(({ f, x2, hidden, showCurve, showLanding, span, y }) => {
       const active = fulfilmentMatches(f, target);
       const opacity = hot ? 0.95 : active ? 0.7 : allCurves ? 0.1 : 0.022;
       const parent = f.extends && landings.find(p => p.f.id === f.extends);
       const event = f.event && store.get(f.event);
       const label = txt(f.label, locale) || (event ? entryName(event, store, locale) : f.event ?? '—');
       return <g key={f.id}>
-         <path d={curve(x, offsets.writingAxis + 3, x2, offsets.referredAxis - 7)} fill="none" stroke={color}
-            strokeWidth={kindWidth[f.kind]} strokeDasharray={f.kind === 'type' ? '4 3' : undefined} opacity={opacity} />
+         {showCurve && <path d={curve(x, offsets.writingAxis + 3, x2, offsets.referredAxis - 7)} fill="none" stroke={color}
+            strokeWidth={kindWidth[f.kind]} strokeDasharray={f.kind === 'type' ? '4 3' : undefined} opacity={opacity} />}
          {showLanding && <g opacity={hot || active ? 1 : 0.28}><Glyph x={x2} y={offsets.referredAxis} kind={f.kind} color={color} /></g>}
          {(showLanding || span) && y !== null && <g>
             {span && span.x2 > span.x1 && <g stroke={color} strokeWidth={4}>

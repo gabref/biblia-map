@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { year } from '../../../timeline/__fixtures__/all/core';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { mockTimelineFetch, readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { PropheciesView } from './PropheciesView';
 
@@ -188,6 +188,22 @@ it('resolves all minor writers on hover and reuses their file on later hovers', 
       fireEvent.pointerLeave(mark);
    }
    expect(requests.filter(path => path === 'all/people-minor.json')).toHaveLength(1);
+});
+
+it('keeps the cached writer visible while a minor co-writer loads and after the request fails', async () => {
+   await readyStore('all', ['people.json']);
+   renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map(ch =>
+      ch.id === 'jeremiah-25' ? { ...ch, writers: ['jeremiah', 'terah'] } : ch) } });
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   let rejectMinor!: (error: Error) => void;
+   vi.mocked(fetch).mockImplementationOnce(() => new Promise((_resolve, reject) => { rejectMinor = reject; }));
+
+   fireEvent.pointerEnter(band.querySelector('[data-chapter="jeremiah-25"]')!);
+   const card = within(screen.getByRole('tooltip'));
+   expect.soft(card.queryByText('Jeremiah, terah')).toBeVisible();
+   await waitFor(() => expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/all/people-minor.json'), undefined));
+   await act(async () => rejectMinor(new Error('Minor writers unavailable')));
+   expect(card.getByText('Jeremiah, terah')).toBeVisible();
 });
 
 it('explains an excluded selection when another prophecy remains verified', async () => {

@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
-import { useAsyncData } from '../../../hooks/useAsyncData';
+import { Fragment, useRef, useState } from 'react';
 import { bookName, useLocale, useT } from '../../../i18n';
 import type { Chapter, Prophecy } from '../../../timeline/contract';
+import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
 import { whenBounds } from '../../../timeline/format/dates';
@@ -18,13 +18,10 @@ import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { BAND, bandDateWindow, bandLayout, type ChartWindow } from './fanLayout';
 import { axisYear, dateText } from './prophecyText';
 
-function WriterNames({ chapter, store }: { chapter: Chapter; store: TimelineStore }) {
+function WriterName({ id, store }: { id: string; store: TimelineStore }) {
    const locale = useLocale();
-   const peopleLoaded = store.has('people.json');
-   const { data } = useAsyncData(() => Promise.all(chapter.writers.map(id => store.resolve(id))),
-      [chapter.writers, store, peopleLoaded]);
-   const names = data?.flatMap(person => person?.kind === 'person' ? [txt(person.row.name, locale)] : []);
-   return <span>{names?.join(', ') || txt(chapter.writersLabel, locale)}</span>;
+   const { entry } = useResolvedEntry(store, id);
+   return entry?.kind === 'person' ? txt(entry.row.name, locale) || id : id;
 }
 
 export function CanonBand({ store, selected, onSelect }: {
@@ -119,7 +116,9 @@ export function CanonBand({ store, selected, onSelect }: {
          </svg>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             <strong>{chapterName(hovered.id, store, locale)}</strong><span>{dateText(hovered.written, locale)}</span>
-            <WriterNames chapter={hovered} store={store} />
+            <span>{hovered.writers.length ? hovered.writers.map((id, i) => <Fragment key={id}>
+               {i > 0 && ', '}<WriterName id={id} store={store} />
+            </Fragment>) : txt(hovered.writersLabel, locale)}</span>
             {hovered.prophecies.map(id => {
                const p = store.get(id);
                return p?.kind === 'prophecy' && <span key={id}>{txt(p.row.title, locale)}</span>;

@@ -404,3 +404,204 @@ label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figl
 confidence = "low"
 sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
 notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "parmashta"
+name = { en = "Parmashta", it = "Parmasta" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "arisai"
+name = { en = "Arisai", it = "Arisai" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "aridai"
+name = { en = "Aridai", it = "Aridai" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "vaizatha"
+name = { en = "Vaizatha", it = "Vaizata" }
+sex = "male"
+parents = ["haman"]
+region = "persia"
+refs = ["Esth 9:9", "Esth 9:10"]
+importance = "minor"
+died = { year = "483 BCE", confidence = "low", sources = ["Esth 9:1-10"], notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived." }
+sources = ["Esth 9:9", "Esth 9:10"]
+notes = "One of the ten sons of Haman named in Esth 9:7-10; the Jews killed them at Shushan on the 13th of Adar and, at Esther's request, their bodies were hanged the next day (Esth 9:13-14). The ten are listed in the order of the verses (Esth 9:7-9)."
+
+[[people.periods]]
+place = "shushan"
+when = "483 BCE"
+role = "lived"
+label = { en = "Son of Haman, killed at Shushan on the 13th of Adar", it = "Figlio di Aman, ucciso a Susa il 13 di adar" }
+confidence = "low"
+sources = ["Esth 9:1", "Esth 9:6-10", "Esth 9:14"]
+notes = "Window: Esth 9:1-10, 14: killed on the 13th of Adar, the 12th month. Window: event purim-established gives 483 BCE for that Adar (Adar is the last month of the regnal year that begins in Nisan 484; its note says 483 is the calendar year of Adar, not a stated year). Only the verse names the day; the year is derived."
+
+[[people]]
+id = "jonathan-son-of-kareah"
+name = { en = "Jonathan (son of Kareah)", it = "Gionatan (figlio di Carea)" }
+sex = "male"
+parents = ["kareah"]
+relations = [{ person = "johanan-son-of-kareah", kind = "sibling" }]
+region = "judah"
+refs = ["Jer 40:8"]
+importance = "minor"
+sources = ["Jer 40:8"]
+notes = "One of the army chiefs who came to Gedaliah at Mizpah, named with his brother Johanan as sons of Kareah (Jer 40:7-8)."
+
+[[people.periods]]
+place = "mizpah-in-benjamin"
+when = "607 BCE"
+role = "lived"
+label = { en = "Army chief who comes to Gedaliah at Mizpah", it = "Capo militare che va da Ghedalia a Mizpa" }
+confidence = "low"
+sources = ["Jer 40:7-8", "Jer 41:1"]
+notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there from the fifth-month fall of Jerusalem, with Gedaliah killed in the seventh month, Jer 41:1; no source gives the year of the scene itself)."
+
+[[people]]
+id = "baalis"
+name = { en = "Baalis", it = "Baalis" }
+sex = "male"
+roles = ["ruler"]
+region = "ammon"
+refs = ["Jer 40:14"]
+importance = "minor"
+sources = ["Jer 40:14"]
+notes = "King of the Ammonites, who according to Johanan sent Ishmael to kill Gedaliah (Jer 40:14); Ishmael fled to the Ammonites after the murder (Jer 41:15). The verse names no other fact about him and gives no reign dates."
+
+[[people.periods]]
+region = "ammon"
+when = "607 BCE"
+role = "lived"
+label = { en = "King of the Ammonites at the time of Gedaliah's governorship", it = "Re degli ammoniti al tempo del governatorato di Ghedalia" }
+confidence = "low"
+sources = ["Jer 40:14", "Jer 41:1", "Jer 41:15"]
+notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there from the fifth-month fall of Jerusalem, with Gedaliah killed in the seventh month, Jer 41:1; no source gives the year of the scene itself). Window for one scene; his reign is longer and not dated here."
+
+[[people]]
+id = "azariah-son-of-hoshaiah"
+name = { en = "Azariah (son of Hoshaiah)", it = "Azaria (figlio di Osaia)" }
+sex = "male"
+region = "judah"
+refs = ["Jer 43:2"]
+importance = "minor"
+sources = ["Jer 43:2"]
+notes = "One of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3); the remnant then went to Egypt (Jer 43:4-7). Hoshaiah his father is named only as a patronymic and has no entry. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Opposes Jeremiah's word and leaves for Egypt", it = "Si oppone alla parola di Geremia e parte per l'Egitto" }
+confidence = "low"
+sources = ["Jer 42:7", "Jer 43:2-7"]
+notes = "Window: from event flight-to-egypt, 607 BCE (that entry derives it as the same autumn as the murder of Gedaliah and says no verse or article opened gives the year). Jer 42:7 puts Jehovah's answer ten days after the request. The place is not stated in Jer 43:2; Mizpah is not named there, so only the region may be drawn: place left out."
+
+[[people]]
+id = "jaazaniah-son-of-shaphan"
+name = { en = "Jaazaniah (son of Shaphan)", it = "Iaazania (figlio di Safan)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 8:11"]
+importance = "minor"
+sources = ["Ezek 8:11"]
+notes = "Seen in Ezekiel's vision standing among 70 elders of the house of Israel, each with a censer before images drawn on the wall (Ezek 8:10-12). The verse does not say which Shaphan; no link to Shaphan the scribe is written. Not Jaazaniah the son of the Maacathite (Jer 40:8, entry jaazaniah-son-of-maacathite)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Among the 70 elders worshipping before images, in Ezekiel's vision", it = "Tra i 70 anziani che adorano davanti alle immagini, nella visione di Ezechiele" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1-12", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "jaazaniah-son-of-azzur"
+name = { en = "Jaazaniah (son of Azzur)", it = "Iaazania (figlio di Azzur)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 11:1"]
+importance = "minor"
+sources = ["Ezek 11:1"]
+notes = "One of the 25 men at the east gate of the temple whom Ezekiel saw in vision, called princes of the people, who schemed evil and gave wicked advice (Ezek 11:1-2). Azzur has no entry for this father (hananiah-son-of-azzur is the prophet Hananiah's father, not shown to be the same man)."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Prince of the people at the east gate, in Ezekiel's vision", it = "Principe del popolo alla porta orientale, nella visione di Ezechiele" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1", "Ezek 11:1-2", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."
+
+[[people]]
+id = "pelatiah-son-of-benaiah"
+name = { en = "Pelatiah (son of Benaiah)", it = "Pelatia (figlio di Benaia)" }
+sex = "male"
+region = "judah"
+refs = ["Ezek 11:1", "Ezek 11:13"]
+importance = "minor"
+sources = ["Ezek 11:1", "Ezek 11:13"]
+notes = "One of the princes of the people at the east gate; as Ezekiel prophesied, Pelatiah died (Ezek 11:13). This is reported inside the vision (Ezek 11:24), so no separate date of death is written. Benaiah has no entry for this father."
+
+[[people.periods]]
+place = "jerusalem"
+when = "612 BCE"
+role = "lived"
+label = { en = "Prince of the people at the east gate; dies as Ezekiel prophesies, in the vision", it = "Principe del popolo alla porta orientale; muore mentre Ezechiele profetizza, nella visione" }
+confidence = "medium"
+sources = ["Ezek 1:2", "Ezek 8:1", "Ezek 11:1", "Ezek 11:13", "Ezek 11:24"]
+notes = "Ezek 8:1 dates the vision to the fifth day of the sixth month of the sixth year, and Ezek 11:24-25 closes the same vision. The book counts from Jehoiachin's exile (Ezek 1:2): the fifth year is 613 BCE in event ezekiel-called-by-the-chebar, so the sixth year is 613 - 1 = 612 BCE. Ezek 8:1 does not name the reckoning itself; this one is taken from Ezek 1:2. Ezekiel saw the men in a vision, 'by means of the visions from God' (Ezek 8:3), as they were in Jerusalem at that time."

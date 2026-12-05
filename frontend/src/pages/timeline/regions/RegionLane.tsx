@@ -1,0 +1,191 @@
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { ChevronRight } from 'lucide-react';
+import { cx } from '../../../lib/cx';
+import { useLocale, useT } from '../../../i18n';
+import type { Chapter } from '../../../timeline/contract';
+import type { TimelineStore } from '../../../timeline/data/store';
+import { chapterColor, paletteVar } from '../../../timeline/format/colors';
+import { edgeKnown, formatWhen, formatYear } from '../../../timeline/format/dates';
+import { chapterName } from '../../../timeline/format/entries';
+import { txt } from '../../../timeline/format/text';
+import { textWidth } from '../../../timeline/scale/packing';
+import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
+import { LifeBar } from '../../../timeline/ui/LifeBar';
+import { YearFlag } from '../../../timeline/ui/YearFlag';
+import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
+import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
+
+interface Props {
+   family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
+   year: number; pinned: boolean; selected: string | null; onSelect(id: string): void; onToggle(id: string): void;
+}
+
+// The shared entrance-animation hook stops observing at the first intersection.
+// Lanes must also unmount when they leave the margin and retain their measured height.
+function useLaneVisibility() {
+   const ref = useRef<HTMLDivElement>(null);
+   const lastHeight = useRef(0);
+   const [ visible, setVisible ] = useState(typeof IntersectionObserver === 'undefined');
+   useEffect(() => {
+      if (!ref.current || typeof IntersectionObserver === 'undefined') return;
+      const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '600px 0px' });
+      observer.observe(ref.current);
+      return () => observer.disconnect();
+   }, []);
+   useLayoutEffect(() => {
+      const el = ref.current;
+      if (!visible || !el) return;
+      const measure = () => { lastHeight.current = el.getBoundingClientRect().height; };
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      return () => observer.disconnect();
+   }, [visible]);
+   return { ref, visible, lastHeight };
+}
+
+function ChapterHint({ chapter, store }: { chapter: Chapter; store: TimelineStore }): React.ReactElement {
+   const locale = useLocale();
+   const writers = chapter.writers.flatMap(id => {
+      const entry = store.get(id);
+      return entry?.kind === 'person' ? [ txt(entry.row.name, locale) ] : [];
+   });
+   return <><strong>{chapterName(chapter.id, store, locale)}</strong>
+      <div>{formatWhen(chapter.written, locale)}</div>
+      <div>{txt(chapter.writersLabel, locale) || writers.join(', ')}</div>
+      <ReviewMark review={chapter.review} /><UnverifiedLinksNote count={chapter.unverifiedLinks} />
+   </>;
+}
+
+export function RegionLane(props: Props): React.ReactElement {
+   const { family } = props;
+   const { ref, visible, lastHeight } = useLaneVisibility();
+   return <div ref={ref} className="regions-lane" style={visible ? undefined : { height: lastHeight.current || (family.rows[0].strip ? 36 : 120) }}>
+      {visible && <LaneDrawing {...props} />}
+   </div>;
+}
+
+function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSelect, onToggle }: Props): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const ref = useRef<HTMLDivElement>(null);
+   const hover = useHoverCard<React.ReactNode>();
+   const { card } = hover;
+   const { height, rows } = family;
+   const region = txt(family.region.name, locale);
+   const dots = chapterDotSize(span);
+   const cursor = scale.x(year)!;
+   const cursorVisible = scale.inMain(cursor);
+   const flagWidth = textWidth(formatYear(year, locale), 12) + (pinned ? 27 : 14);
+   const flagLeft = Math.max(0, Math.min(VIEW_WIDTH - flagWidth, cursor - flagWidth / 2));
+   const captionWidth = textWidth(t(pinned ? 'timeline.yearLine.pinned' : 'timeline.yearLine.follow'));
+   const captionRight = flagLeft + flagWidth + 5 + captionWidth < VIEW_WIDTH;
+   const avoidStart = flagLeft - (captionRight ? 0 : captionWidth + 5);
+   const avoidEnd = flagLeft + flagWidth + (captionRight ? captionWidth + 5 : 0);
+   function show(e: PointerEvent<SVGElement>, body: React.ReactNode) {
+      const rect = ref.current!.getBoundingClientRect();
+      hover.enter(body, e.clientX - rect.left, e.clientY - rect.top);
+   }
+   function kingsLabel(row: FamilyLayout['rows'][number]) {
+      const offices = [...new Set(row.kings.map(king => king.period.of!))];
+      return offices.map(id => {
+         if (id === 'kingdom-of-judah') return t('timeline.regions.kingsOfJudah');
+         if (id === 'kingdom-of-israel') return t('timeline.regions.kingsOfIsrael');
+         const group = store.get(id);
+         return group?.kind === 'group' ? t('timeline.regions.kingsOf', { name: txt(group.row.name, locale) }) : '';
+      }).join(' · ');
+   }
+   function pick(e: MouseEvent, id?: string) {
+      e.stopPropagation();
+      hover.click();
+      if (id) onSelect(id);
+   }
+   return <div ref={ref} onPointerLeave={hover.leave} onClickCapture={hover.click}>
+      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
+         aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
+         {rows.map(row => <rect key={row.lane.region.id} x={0} y={row.y} width={VIEW_WIDTH} height={row.height - 1} fill="var(--surface-hover)" />)}
+         {scale.ticks(36, locale).map(tick => <g key={tick.year} pointerEvents="none">
+            <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : 28} y2={height} stroke="var(--viz-grid)" />
+            {!family.top && (!cursorVisible || tick.x + textWidth(tick.label) / 2 < avoidStart || tick.x - textWidth(tick.label) / 2 > avoidEnd) &&
+               <text x={tick.x} y={22} textAnchor="middle">{tick.label}</text>}
+         </g>)}
+         {rows.map(row => {
+            const { lane, strip } = row, child = !!lane.region.parent, name = txt(lane.region.name, locale);
+            const left = child ? 34 : 22;
+            return <g key={lane.region.id}>
+               <text x={left} y={row.y + 16} fontWeight={child ? 500 : 700}>{name}</text>
+               {strip && <g onClick={e => { e.stopPropagation(); hover.click(); onToggle(lane.region.id); }} className="regions-hit">
+                  <text x={left} y={row.y + 30}>{t('timeline.regions.stripSummary', { people: strip.people, events: strip.events })}</text>
+                  <rect x={GUTTER} y={row.y + 6} width={scale.mainEnd - GUTTER} height={22} fill="transparent" />
+                  {strip.cells.map(cell => {
+                     const intensity = stripIntensity(cell.people.length, cell.events.length, cell.chapters);
+                     return intensity !== null && <rect key={cell.x} x={cell.x} y={row.y + 6} height={22}
+                        width={Math.min(8, scale.mainEnd - cell.x) - 0.5} fill="var(--accent)" fillOpacity={intensity}
+                        onPointerEnter={e => show(e, <><strong>{name}</strong><div>{t('timeline.regions.stripSummary', { people: cell.people.length, events: cell.events.length })}</div>
+                           {cell.chapters > 0 && <div>{t('timeline.regions.chaptersWritten')} · {cell.chapters}</div>}
+                           {cell.people.map(p => txt(p.name, locale)).concat(cell.events.map(ev => txt(ev.title, locale))).join(', ')}</>)}
+                        onPointerLeave={hover.leave} />;
+                  })}
+                  {strip.underlines.map(({ x1, x2 }, i) => <rect key={i} x={x1} y={row.y + 25} width={Math.max(2, x2 - x1)} height={3} fill="var(--select)" pointerEvents="none" />)}
+               </g>}
+               {row.groups.map(({ group, x1, x2, y, label }) => {
+                  const color = group.scope === 'world' ? 'var(--canon-revelation)' : 'var(--canon-history)';
+                  return <g key={group.id}><title>{txt(group.name, locale)} · {formatWhen(group.when, locale)}</title>
+                     <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
+                     {label && <text x={x1 + 4} y={y + 11}>{label}</text>}</g>;
+               })}
+               {row.books.map(b => <text key={b.book} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
+               {row.chapters.map(({ chapter, x, y }) => <g key={chapter.id} className="regions-hit"
+                  onClick={e => pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0])}
+                  onPointerEnter={e => show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={hover.leave}>
+                  <circle cx={x} cy={y} r={Math.max(4, dots.r + 2)} fill="transparent" />
+                  <circle cx={x} cy={y} r={dots.r} fill={chapterColor(chapter.book)}
+                     stroke={chapter.writers.includes(selected ?? '') ? 'var(--select)' : undefined} strokeWidth={2} />
+                  {dots.numbered && <text className="regions-number" x={x} y={y + 3} textAnchor="middle">{chapter.chapter}</text>}
+               </g>)}
+               {!!row.kings.length && <text x={GUTTER - 8} y={row.kings[0].y + 4} textAnchor="end">
+                  {kingsLabel(row)}
+               </text>}
+               {row.kings.map((king, i) => <g key={king.person.id + ':' + king.index} className="regions-hit" onClick={e => pick(e, king.person.id)}>
+                  <title>{txt(king.person.name, locale)} · {formatWhen(king.period.when, locale)}</title>
+                  <rect x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
+                     fill={selected === king.person.id ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'} />
+                  {king.label && <text x={king.labelX} y={king.labelY} className={cx(king.inside && 'regions-in-bar', selected === king.person.id && 'regions-selected-king')}>{king.label}</text>}
+               </g>)}
+               {row.periods.map(p => {
+                  const active = selected === p.person.id, shape = barShape(p.period.role);
+                  const color = active ? 'var(--select)' : paletteVar(p.person.color);
+                  return <g key={p.person.id + ':' + p.index} onClick={e => pick(e, p.person.id)} className="regions-hit">
+                     <title>{txt(p.person.name, locale)} · {formatWhen(p.period.when, locale)}</title>
+                     <LifeBar x1={p.x1} x2={Math.max(p.x1 + 3, p.x2)} y={p.y} height={shape === 'solid' ? (active ? 7 : 6) : shape === 'hollow' ? 4.8 : 1.8}
+                        color={color} hollow={shape === 'hollow'} bornKnown={!p.first || edgeKnown(p.person.born)} diedKnown={!p.last || edgeKnown(p.person.died)} />
+                     <rect x={p.x1 - 2} y={p.y - 6} width={Math.max(6, p.x2 - p.x1 + 4)} height={12} fill="transparent" />
+                     {p.label && <text x={p.labelX} y={p.labelY} fontWeight={active ? 700 : 500}>{p.label}</text>}
+                  </g>;
+               })}
+               {row.events.map(({ event, x, y, label }) => <g key={event.id}><title>{txt(event.title, locale)} · {formatWhen(event.when, locale)}</title>
+                  <path d={`M${x} ${y - 3.4}l3.4 3.4 -3.4 3.4 -3.4 -3.4z`} fill={paletteVar(event.color)} />
+                  {label && <text x={x + 7} y={y + 4}>{label}</text>}
+               </g>)}
+            </g>;
+         })}
+         {family.connections.map((c, i) => {
+            const mid = (c.fromX + c.toX) / 2;
+            return <path key={i} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
+               fill="none" pointerEvents="none" stroke={c.person.id === selected ? 'var(--select)' : paletteVar(c.person.color)} strokeDasharray="2 2" />;
+         })}
+         {cursorVisible && (family.top === 0 ? <YearFlag x={cursor} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={height} /> :
+            <line pointerEvents="none" x1={cursor} x2={cursor} y1={0} y2={height} stroke="var(--accent)" strokeWidth={pinned ? 1.8 : 1.2} strokeDasharray={pinned ? undefined : '4 3'} />)}
+      </svg>
+      {rows.map(({ lane, strip, y }) => {
+         const name = txt(lane.region.name, locale);
+         return <button type="button" className="regions-chevron" key={lane.region.id} aria-expanded={!strip}
+            aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
+            style={{ left: (lane.region.parent ? 14 : 2) / VIEW_WIDTH * 100 + '%', top: (y + 11) / height * 100 + '%' }}
+            onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}><ChevronRight aria-hidden="true" size={14} /></button>;
+      })}
+      {card && <HoverCard x={card.x} y={card.y} viewWidth={ref.current!.clientWidth} viewHeight={ref.current!.clientHeight}>{card.item}</HoverCard>}
+   </div>;
+}

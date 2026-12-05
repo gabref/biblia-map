@@ -94,3 +94,55 @@ Naboth, Jehoiada (their entries rest on verses only).
 - Region for Edom and Philistia (groups have none).
 - People not in the data: Ahithophel, Hushai, Zeruiah, Ner, Maacah, Tabrimmon, Chileab, Jehoshabeath, Ethbaal.
 - Secular reigns (Livius or another opened page) for Hazael, Ben-hadad and Hiram; the 732 BCE fall of Damascus.
+
+## Review 2026-12-05
+
+Corrections after the independent review. Pages were opened again in this session (raw text of the Insight pages, not a summary):
+Ben-hadad, Hazael, Hiram, Rezin, Mesha, Ahab, Ahaziah, Chronology, Elijah, Elisha, David, Jonathan, Jehoiada, Michal, Sennacherib,
+Jehoiachin; Livius pages 25th Dynasty, Assyria and ABC 5. Strict check: 0 errors, 0 warnings.
+
+1. Moab war, Elijah taken up, Mesha. `moab-war-under-jehoram` is now 917-912 BCE: the start is Jehoram's accession (2 Ki 3:1), the end
+   is the stored end of Jehoshaphat (912), who takes part (2 Ki 3:7-12). `elijah-taken-up`: it-1 "Elisha" does say Elisha's work as
+   successor begins "about 917 B.C.E. or shortly thereafter", so the window is 917-912 (Elisha is already prophet in 2 Ki 3:11).
+   `mesha-king-of-moab`: period is now the attested span (start inside Ahab's reign, end 917-912, the campaign), labelled attested.
+   DIFFERENCE: the Elisha and Mesha pages do not say "between 917 and 913" for the campaign; there is no 913 there. The window comes
+   from the reigns alone (917 to 912).
+2. `ahab-killed-at-ramoth-gilead`: it-1 "Ahab" gives only the start (about 940). The end c. 920 rests on it-1 "Ben-hadad" (Ahab "c.
+   940-920") and on the chart in it-1 "Chronology" (Ahaziah of Israel "became king" c. 920 while his father was still living, years
+   counted from c. 919). Neither page states the year of his death as such. 22 years from 940 give 919 (918 if the accession year is not
+   counted): that count supports the alternative c. 919, not 920, and the note says so. Both kept, place `ramoth-gilead` added.
+3. Ben-hadad I and II. I: start c. 962 kept (stated by the article, an attestation); end is now "before 925", a bound, not 941. II: start
+   is a window 940-925 (first attestation: the article puts the siege of 1 Ki 20 about the fifth year before Ahab's death, c. 920 + 5),
+   end 917-905 kept. Both notes give what the article says: opinion is divided whether the Ben-hadad of Ahab's day is the same man or a
+   son or grandson; one man would need a reign of some 45 years or more, "not impossible".
+4. Ben-hadad III: a first period "named beside his father" 876-860 (2 Ki 13:3, Jehoahaz, `low`), then the reign from a window 859-844 to
+   "before 844" (last attestation, 2 Ki 13:25). Windows use the stored end of Jehoash of Israel, 844, not the article's 845.
+5. Rezin: start is a window 777-762 (2 Ki 15:37, Jotham), end a window 761-746 (2 Ki 16:9, Ahaz), notes say 746 is only the latest bound.
+   Pekah (stored end c. 759) puts the joint siege no later than 759, but the death is not placed more closely.
+6. Hiram: the article says "friendly contemporary of David and Solomon in the 11th century B.C.E."; added. The Livius figure (10th
+   century) is labelled secular and kept apart in the notes. End is now open ("after 1014"), because 1 Ki 9:26-27 and 10:22 follow the
+   twenty building years (label "attested").
+7. Jehoiada: it-1 "Jehoiada" (No. 3) says high priest under Jehoram, Ahaziah, Athaliah and Jehoash, as the reviewer read it. The period
+   opens with Jehoram of Judah (913, `low`) and ends in a window of Jehoash's reign (898-859). Article cited.
+8. `ark-brought-to-jerusalem`: group `philistines` removed.
+9. Italian: Joab is "Gioab" in the Italian text (was "Ioab"), fixed. "Sarepta" (1 Re 17:9) replaces "Zarefat". Also corrected "Oreb" to
+   "Horeb" (1 Re 19:8 prints Horeb) and "Ramot di Galaad" became "Ramot-Galaad" (1 Re 22:3). Checked Mesa, Ben-Adad, Azael,
+   Mical, Gionatan, Ieoiada, Nabot, Uria, Gabaon, Ghihon, Carchemis, Ziclag, Tirza, Palti/Paltiel against the Italian text.
+10. Naboth: it-1 "Elijah" says Ahab died "about three years later" after the vineyard (the Ahab page speaks of a three-year interval of
+    peace). With Ahab's death c. 920 / 919 the event, `naboth` death and the period are 923-922 (`low`, arithmetic in notes). The Elijah
+    events before it (drought, Carmel, Horeb) now end at 922.
+11. `jonathan-son-of-saul` death: it-1 "Jonathan" (No. 2) states "about 1078 B.C.E.": cited, `high`, noted as stated.
+12. `abner` death: 1077 to about 1075 (David anointed 1077, Ish-bosheth killed about two years later per it-1 "David"; 2 Sam 2:10).
+    The page text says "about two years later"; Abner's death before Ish-bosheth's is my inference from 2 Sam 3-4.
+13. `michal`: `spouses = ["david"]`; notes mention Paltiel (1 Sam 25:44; 2 Sam 3:15) and it-2 "Michal".
+14. `hazael`: windows kept, end 859-844 (was 859-845), note says why.
+15. Additions. `sennacherib-invades-judah`: secular alternative 701 BCE (Livius 25th Dynasty: war with Sennacherib in 701; Livius Assyria:
+    reign 704-681, Lachish). The address `articles/person/sennacherib/` returned 404; the two pages above do not name Hezekiah. Why-note:
+    it-2 "Sennacherib" gives 732 for Hezekiah's 14th year and states no reasoning for the year; the note says it follows from the
+    reigns of the chart (745 - 13 = 732, derived) and the 997-607 count. `jehoiachin-exiled`: secular alternative 597 BCE (Livius ABC 5:
+    Addaru of year 7, February/March 597, which the page says differs from the 8th year of 2 Ki 24:12), with the why-note from it-1
+    "Chronology" (seventy years from 537, fall 607, Nebuchadnezzar's accession year 625). Places added: `ramoth-gilead` (ahab-killed; also
+    jehu-anointed, with `jezreel`), `gibeon` (1 Ki 3:4), `carchemish` (Jer 46:2), `gihon` (1 Ki 1:33). No event in this file happens at
+    Ziklag, Tirzah or Mount Moriah, so those were not used. Group note on Nebuchadnezzar now says accession 625, first official year 624.
+
+Not done / open: Livius page for Hazael or the Damascus kings still not found; Hiram, Rezin and the Damascus kings have no secular reign.

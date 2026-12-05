@@ -215,11 +215,11 @@ name = { en = "Jonathan (son of Saul)", it = "Gionatan (figlio di Saul)" }
 sex = "male"
 region = "canaan"
 parents = ["saul"]
-died = { year = "1078 BCE", confidence = "medium", sources = ["1 Sam 31:2"], notes = "Derived: he was struck down by the Philistines together with Saul (1 Sam 31:2), and Saul’s death is stored at 1078 BCE (entry saul)." }
+died = { year = "1078 BCE", confidence = "high", sources = ["1 Sam 31:2", { cite = "it-1 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }], notes = "Stated: the article says he died in about 1078 BCE, and 1 Sam 31:2 has him struck down by the Philistines with Saul, whose death is stored at 1078 BCE (entry saul)." }
 refs = ["1 Sam 13:2-3", "1 Sam 14:1-46", "1 Sam 18:1-4", "1 Sam 20:1-42", "1 Sam 31:2", "2 Sam 1:25-26"]
 tags = ["king-family"]
 confidence = "medium"
-sources = ["1 Sam 14:49", "1 Sam 31:2"]
+sources = ["1 Sam 14:49", "1 Sam 31:2", { cite = "it-1 “Jonathan” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
 
 [[people.periods]]
 region = "canaan"
@@ -235,11 +235,12 @@ name = { en = "Michal", it = "Mical" }
 sex = "female"
 region = "canaan"
 parents = ["saul"]
+spouses = ["david"]
 refs = ["1 Sam 18:20-29", "1 Sam 19:11-17", "2 Sam 3:13-16", "2 Sam 6:16-23"]
 tags = ["king-family"]
 confidence = "medium"
-sources = ["1 Sam 14:49", "1 Sam 18:27"]
-notes = "Younger daughter of Saul (1 Sam 14:49), given to David as wife (1 Sam 18:27) and returned to him at Hebron (2 Sam 3:13-16); David’s spouse is not written on his entry. No source opened dates her."
+sources = ["1 Sam 14:49", "1 Sam 18:27", { cite = "it-2 “Michal”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003036" }]
+notes = "Younger daughter of Saul (1 Sam 14:49), given to David as wife (1 Sam 18:27) and returned to him at Hebron (2 Sam 3:13-16). Between the two, Saul gave her to Palti (Paltiel) son of Laish of Gallim (1 Sam 25:44; 2 Sam 3:15), who is not in the data. Insight (it-2 “Michal”) says she died childless after despising David’s dancing before the Ark (2 Sam 6:16-23). No source opened dates her."
 
 [[people.periods]]
 region = "canaan"
@@ -254,7 +255,7 @@ id = "abner"
 name = { en = "Abner", it = "Abner" }
 sex = "male"
 region = "canaan"
-died = { between = ["1077 BCE", "1070 BCE"], confidence = "medium", sources = ["2 Sam 3:27", "2 Sam 5:5"], notes = "Derived: Joab killed him at Hebron (2 Sam 3:27), where David was king over Judah alone, 1077-1070 BCE (entry david)." }
+died = { between = ["1077 BCE", "1075 BCE"], confidence = "medium", sources = ["2 Sam 3:27", "2 Sam 2:10-11", { cite = "it-1 “David”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001130" }], notes = "Derived: Joab killed him at Hebron (2 Sam 3:27) while Ish-bosheth, whom he served, was still king (2 Sam 3:6-12). David was anointed at Hebron in 1077 BCE, and Insight says Ish-bosheth was assassinated about two years later (2 Sam 2:10: he reigned two years), so Abner died between 1077 and about 1075 BCE (1077 - 2)." }
 refs = ["1 Sam 14:50", "1 Sam 26:14-16", "2 Sam 2:8-32", "2 Sam 3:6-27"]
 tags = ["army-chief"]
 confidence = "medium"
@@ -263,16 +264,16 @@ notes = "Insight: son of Ner, of Benjamin, probably Saul’s uncle; chief of Sau
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1117 BCE", "1070 BCE"] }
+when = { between = ["1117 BCE", "1075 BCE"] }
 role = "served"
 label = { en = "Chief of Saul’s army, then of Ish-bosheth’s", it = "Capo dell’esercito di Saul, poi di Is-Boset" }
 confidence = "low"
 sources = ["1 Sam 14:50", "2 Sam 2:8-9"]
-notes = "Window from Saul’s accession to the end of David’s time at Hebron (1070 BCE). No source opened dates when he took office."
+notes = "Window from Saul’s accession to Abner’s death (between 1077 and about 1075 BCE, see died). No source opened dates when he took office."
 
 [[people]]
 id = "joab-son-of-zeruiah"
-name = { en = "Joab (son of Zeruiah)", it = "Ioab (figlio di Zeruia)" }
+name = { en = "Joab (son of Zeruiah)", it = "Gioab (figlio di Zeruia)" }
 sex = "male"
 region = "judah"
 died = { between = ["1037 BCE", "998 BCE"], confidence = "medium", sources = ["1 Ki 2:28-34"], notes = "Derived: he was executed on Solomon’s order after Solomon had become king (1 Ki 2:28-34); Solomon’s reign is 1037-998 BCE." }
@@ -367,19 +368,19 @@ id = "naboth"
 name = { en = "Naboth", it = "Nabot" }
 sex = "male"
 region = "samaria"
-died = { between = ["940 BCE", "920 BCE"], confidence = "medium", sources = ["1 Ki 21:1-16"], notes = "Derived: put to death on Jezebel’s plot in the reign of Ahab (1 Ki 21:1, 21:13), whose reign is stored as c. 940-c. 920 BCE (entry ahab)." }
+died = { between = ["923 BCE", "922 BCE"], confidence = "low", sources = ["1 Ki 21:1-16", { cite = "it-1 “Elijah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001307" }], notes = "Derived: put to death on Jezebel’s plot in the reign of Ahab (1 Ki 21:1, 21:13). Insight says Ahab died in battle about three years after the Naboth incident (1 Ki 22:1: three years without war with Syria). Ahab’s death is stored as c. 920, with c. 919 as the alternative (entry ahab), so 920 - 3 = 923 and 919 - 3 = 922; both ends are approximate (about three years)." }
 refs = ["1 Ki 21:1-19", "2 Ki 9:21-26"]
 confidence = "medium"
 sources = ["1 Ki 21:1"]
-notes = "A Jezreelite with a vineyard next to Ahab’s palace in Jezreel."
+notes = "A Jezreelite with a vineyard next to Ahab’s palace in Jezreel. Insight (it-1 “Elijah”) puts Ahab’s death about three years after the incident."
 
 [[people.periods]]
 place = "jezreel"
-when = { between = ["940 BCE", "920 BCE"] }
+when = { between = ["940 BCE", "922 BCE"] }
 label = { en = "Owner of the vineyard at Jezreel", it = "Proprietario della vigna di Izreel" }
-confidence = "medium"
+confidence = "low"
 sources = ["1 Ki 21:1"]
-notes = "Window: the reign of Ahab, in which the verses place him."
+notes = "Window: from the start of Ahab’s reign (c. 940 BCE), in which the verses place him, to his death, about three years before Ahab’s (see died)."
 
 [[people]]
 id = "jehoiada-the-priest"
@@ -389,14 +390,14 @@ roles = ["priest"]
 region = "judah"
 refs = ["2 Ki 11:1-12:16", "2 Chr 22:10-24:16"]
 confidence = "medium"
-sources = ["2 Ki 11:4", "2 Chr 24:15-16"]
-notes = "The priest who protected the infant Jehoash and brought down Athaliah (2 Ki 11); not the Jehoiada father of Benaiah, and not the father of the prophet Zechariah in entry zechariah-son-of-jehoiada, though the latter is his son (2 Chr 24:20). His wife was Jehoshabeath (2 Chr 22:11), who is not in the data."
+sources = ["2 Ki 11:4", "2 Chr 24:15-16", { cite = "it-1 “Jehoiada” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+notes = "The priest who protected the infant Jehoash and brought down Athaliah (2 Ki 11); not the Jehoiada father of Benaiah, and not the father of the prophet Zechariah in entry zechariah-son-of-jehoiada, though the latter is his son (2 Chr 24:20). His wife was Jehoshabeath (2 Chr 22:11), also called Jehosheba, who is not in the data; Insight says she was a daughter of King Jehoram of Judah."
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["905 BCE", "859 BCE"] }
+when = { from = "913 BCE", to = { between = ["898 BCE", "859 BCE"] } }
 role = "served"
-label = { en = "Priest; guardian of Jehoash; ends Athaliah’s rule", it = "Sacerdote; custode di Ioas; pone fine al regno di Atalia" }
+label = { en = "High priest; guardian of Jehoash; ends Athaliah’s rule", it = "Sommo sacerdote; custode di Ioas; pone fine al regno di Atalia" }
 confidence = "low"
-sources = ["2 Ki 11:3-4", "2 Ki 12:2", "2 Chr 24:15"]
-notes = "Window from the start of Athaliah’s reign (c. 905 BCE, entry athaliah-queen-of-judah) to the end of Jehoash’s (859 BCE): he hid Jehoash during Athaliah’s six years, acted in the 7th year (2 Ki 11:4), and taught him during his own life (2 Ki 12:2); his death at 130 (2 Chr 24:15) is not dated."
+sources = ["2 Ki 11:3-4", "2 Ki 12:2", "2 Chr 24:15", { cite = "it-1 “Jehoiada” (No. 3)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
+notes = "Insight: high priest in the time of Jehoram, Ahaziah, Athaliah and Jehoash of Judah. The period therefore opens with the reign of Jehoram of Judah (913 BCE, entry jehoram-king-of-judah), the earliest of the four, as a bound: the article does not say in which year he took office. He hid Jehoash during Athaliah’s six years, acted in the 7th year (2 Ki 11:4) and taught him during his own life (2 Ki 12:2). He died at 130 (2 Chr 24:15) in the reign of Jehoash (898-859 BCE); that death is not dated, so the end is a window of that reign."

@@ -44,7 +44,7 @@ when = { to = "539 BCE" }
 region = "babylonia"
 place = "babylon"
 refs = ["Dan 2:37-38", "Dan 5:30-31"]
-notes = "Start left open until checked; Nebuchadnezzar's reign begins in 625 BCE."
+notes = "Start left open until checked; Nebuchadnezzar's accession is in 625 BCE and his first official year is 624 BCE (entry nebuchadnezzar)."
 
 [[groups]]
 id = "medo-persian-empire"

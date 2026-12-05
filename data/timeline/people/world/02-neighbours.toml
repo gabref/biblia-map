@@ -5,8 +5,9 @@
 # the Insight articles opened, and none of them is dated by a historical page that was opened, so every
 # reign below is a "Derived reign:" (confidence low): it is drawn from the dated kings of Israel and Judah
 # named in the verses. A derived span is the stretch in which the verses show the ruler on the throne,
-# not a claimed accession or death; each note gives the arithmetic. Hazael is the exception: Insight
-# gives him a start inside the reign of Jehoram of Israel and an end inside that of Jehoash of Israel.
+# not a claimed accession or death: its start is the first attestation and its end the last one (or a
+# bound), and each note gives the arithmetic. Hazael is the exception: Insight gives him a start inside
+# the reign of Jehoram of Israel and an end inside that of Jehoash of Israel (review 2026-12-05).
 
 [defaults]
 scope = "world"
@@ -25,17 +26,17 @@ groups = ["kingdom-of-tyre"]
 tags = ["king-of-tyre"]
 confidence = "low"
 sources = [{ cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }, "1 Ki 5:1"]
-notes = "Insight places him in the time of David and Solomon and gives no reign years, and the Livius page on Tyre (opened) gives none either, so the reign is derived (see the period)."
+notes = "Insight: a friendly contemporary of David and Solomon, in the 11th century BCE (the century of David 1077-1037 and Solomon 1037-998 BCE in this chronology); it gives no reign years. The Livius page on Tyre (opened) is a secular source and says only that he probably lived in the 10th century BCE: that century differs from Insight’s and is kept apart here, not drawn. No page gives reign years, so the reign is derived (see the period)."
 
 [[people.periods]]
 place = "tyre"
-when = "c. 1070 BCE - c. 1014 BCE"
+when = { from = "c. 1070 BCE", to = "after 1014 BCE" }
 role = "reigned"
 of = "kingdom-of-tyre"
-label = { en = "King of Tyre, friend of David and Solomon", it = "Re di Tiro, amico di Davide e Salomone" }
+label = { en = "King of Tyre, friend of David and Solomon (attested)", it = "Re di Tiro, amico di Davide e Salomone (attestato)" }
 confidence = "low"
 sources = ["2 Sam 5:11", "1 Ki 5:1", "1 Ki 9:10-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }, { cite = "Livius, Tyre", url = "https://www.livius.org/articles/place/tyre/" }]
-notes = "Derived reign: first attested when David had taken Jerusalem and built his house (2 Sam 5:11; David in Jerusalem from 1070 BCE in this chronology), last attested in the 20th year of Solomon’s building works (1 Ki 9:10: 1034 + 20 = 1014 BCE). The real reign began earlier or ended later than these attestations; no source opened gives years. The Livius page says only that Hiram probably lived in the 10th century BCE."
+notes = "Derived reign: first attested when David had taken Jerusalem and built his house (2 Sam 5:11; David in Jerusalem from 1070 BCE in this chronology). He is still king at the end of Solomon’s twenty building years (1 Ki 9:10-14: 1034 + 20 = 1014 BCE), and the fleet passages (1 Ki 9:26-27; 10:11, 22) come after that point in the text without a year, so the end is only “at least until 1014 BCE” and is drawn open. The real reign began earlier or ended later; no page gives years. Insight puts him in the 11th century BCE; the secular source (Livius, 10th century) is kept apart and not drawn."
 
 # ---------------------------------------------------------------- Sheba
 
@@ -72,18 +73,18 @@ groups = ["kingdom-of-aram-damascus"]
 tags = ["king-of-syria"]
 confidence = "low"
 sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "1 Ki 15:18"]
-notes = "Insight: son of Tabrimmon, king of Syria in the days of Asa of Judah and Baasha of Israel. It dates his attack on Israel (at Asa’s request) to about 962 BCE and gives no reign years. Tabrimmon is not in the data yet."
+notes = "Insight: son of Tabrimmon (grandson of Hezion), king of Syria in the days of Asa of Judah and Baasha of Israel. It dates his attack on Israel (at Asa’s request) to about 962 BCE and gives no reign years. On whether the Ben-hadad of Ahab’s day (Ben-hadad II, entry ben-hadad-contemporary-of-ahab) is the same man, the article says opinions differ: he may be the same king, which would need a reign of some 45 years or more (it calls that not impossible), or a son or grandson. Here they are kept as two entries. Tabrimmon is not in the data yet."
 
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = "c. 962 BCE - c. 941 BCE"
+when = { from = "c. 962 BCE", to = "before 925 BCE" }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
 confidence = "low"
 sources = ["1 Ki 15:18-20", "2 Chr 16:1", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }]
-notes = "Derived reign: first attested about 962 BCE, when he attacked Israel (Insight: the 36th year counted from the division of the kingdom in 997 BCE, 997 - 35 = 962). It ends where Ben-hadad II is first the king (Ahab, from c. 940 BCE), taken as c. 941. His accession was earlier than 962 and the end is not stated: no source opened gives reign years."
+notes = "Derived reign: first attested about 962 BCE, when he attacked Israel (Insight: the 36th year counted from the division of the kingdom in 997 BCE, 997 - 35 = 962). That is an attestation, not his accession, which was earlier. The end is not stated by any source: it is drawn only as a bound, no later than c. 925 BCE, the year Ben-hadad II is first shown besieging Samaria (about the fifth year before Ahab’s death, c. 920 + 5), on the reading that the two are different kings. If they are the same man (see the entry notes) the reign runs on. No source opened gives reign years."
 
 [[people]]
 id = "ben-hadad-contemporary-of-ahab"
@@ -97,18 +98,18 @@ groups = ["kingdom-of-aram-damascus"]
 tags = ["king-of-syria"]
 confidence = "low"
 sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "1 Ki 20:1", "2 Ki 8:15"]
-notes = "Insight: the Syrian king who fought Ahab and later besieged Samaria, killed by Hazael, who took the throne (2 Ki 8:7-15); Insight identifies him with Hadadezer of Assyrian records and links him with the healing of Naaman. Whether he was the son of Ben-hadad I is not stated in the article. No reign years given."
+notes = "Insight: the Syrian king who fought Ahab and later besieged Samaria, killed by Hazael, who took the throne (2 Ki 8:7-15); Insight identifies him with Hadadezer of Assyrian records and links him with the healing of Naaman. On whether he is the same man as Ben-hadad I (962 BCE) or a son or grandson, the article says opinions differ and that one man would need a reign of some 45 years or more, which it calls not impossible; it does not decide. It first shows him in about the fifth year before Ahab’s death and gives no reign years."
 
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = { from = "c. 941 BCE", to = { between = ["917 BCE", "905 BCE"] } }
+when = { from = { between = ["940 BCE", "925 BCE"] }, to = { between = ["917 BCE", "905 BCE"] } }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
 confidence = "low"
 sources = ["1 Ki 20:1", "2 Ki 8:7-15", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, { cite = "it-1 “Hazael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001923" }]
-notes = "Derived reign: start c. 941 BCE follows the end drawn for Ben-hadad I and falls before Ahab’s reign (c. 940-920 BCE), in which the verses show him; end: he was killed by Hazael, who Insight says began to rule during the reign of Jehoram of Israel (c. 917-905 BCE). Neither end is stated."
+notes = "Derived reign: the start is a window inside Ahab’s reign (c. 940-920 BCE), the time of his first attestation, not an accession: 1 Ki 20:1 shows him besieging Samaria, which Insight places about the fifth year before Ahab’s death (about 925 BCE, 920 + 5), so he was king by then; his accession may be earlier, and if he is Ben-hadad I it is much earlier (see the entry notes). End: he was killed by Hazael, who Insight says began to rule during the reign of Jehoram of Israel (c. 917-905 BCE). Neither end is stated."
 
 [[people]]
 id = "hazael"
@@ -126,13 +127,13 @@ notes = "Insight: not of royal descent; killed Ben-hadad II and took the throne;
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = { from = { between = ["917 BCE", "905 BCE"] }, to = { between = ["859 BCE", "845 BCE"] } }
+when = { from = { between = ["917 BCE", "905 BCE"] }, to = { between = ["859 BCE", "844 BCE"] } }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
 confidence = "medium"
 sources = ["2 Ki 8:15", "2 Ki 13:24", { cite = "it-1 “Hazael”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001923" }]
-notes = "Insight: he apparently began to rule during the reign of Jehoram of Israel (c. 917-905 BCE) and died during that of Jehoash of Israel (c. 859-845 BCE in the article). Each end is therefore a window, not a year."
+notes = "Insight: he apparently began to rule during the reign of Jehoram of Israel (c. 917-905 BCE) and died during that of Jehoash of Israel. The article writes Jehoash’s reign as c. 859-845 BCE; the window here ends at 844, the end stored on the entry jehoash-king-of-israel, so that the entries agree (the article’s 845 is a year earlier). Each end is therefore a window, not a year."
 
 [[people]]
 id = "ben-hadad-son-of-hazael"
@@ -147,18 +148,28 @@ groups = ["kingdom-of-aram-damascus"]
 tags = ["king-of-syria"]
 confidence = "low"
 sources = [{ cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }, "2 Ki 13:24-25"]
-notes = "Insight: son of Hazael, who followed him as king of Syria; Jehoash of Israel beat him three times and recovered Israelite cities. The article gives no reign years."
+notes = "Insight: son of Hazael, who followed him as king of Syria; Jehoash of Israel beat him three times and recovered Israelite cities (the “Barhadad” of an inscription found near Aleppo is read as him in that article). The article gives no reign years. 2 Ki 13:3 already names him next to his father under Jehoahaz, so he is attested before he is king alone (first period)."
 
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = { from = { between = ["859 BCE", "845 BCE"] }, to = "c. 844 BCE" }
+when = { between = ["876 BCE", "860 BCE"] }
+role = "lived"
+label = { en = "Named beside his father Hazael, under Jehoahaz of Israel", it = "Nominato accanto al padre Azael, sotto Ioacaz d’Israele" }
+confidence = "low"
+sources = ["2 Ki 13:3"]
+notes = "Window, not a year: 2 Ki 13:3 says Israel was given into the hand of Hazael and of Ben-hadad his son all the days of Jehoahaz, whose reign is stored as 876-c. 860 BCE (entry jehoahaz-son-of-jehu). It shows him in the circle of his father then; whether he ruled with him is not said, so no reign is drawn for this span."
+
+[[people.periods]]
+region = "aram"
+place = "damascus"
+when = { from = { between = ["859 BCE", "844 BCE"] }, to = "before 844 BCE" }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
 confidence = "low"
 sources = ["2 Ki 13:24-25", { cite = "it-1 “Ben-hadad”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000636" }]
-notes = "Derived reign: he follows Hazael, who died in the reign of Jehoash of Israel (c. 859-845 BCE, it-1 Hazael); the last time the verses show him is Jehoash’s third victory (2 Ki 13:25), at the latest the end of Jehoash’s reign, c. 844 BCE. 2 Ki 13:3 also names him next to Hazael under Jehoahaz (876-c. 860 BCE), so he may have shared rule earlier. Neither end is stated."
+notes = "Derived reign: he follows Hazael, who died in the reign of Jehoash of Israel (stored c. 859-c. 844 BCE; it-1 Hazael writes 859-845), so the start is a window of that reign; the last time the verses show him is Jehoash’s third victory (2 Ki 13:25), at the latest the end of Jehoash’s reign, c. 844 BCE, drawn as a bound. The earlier mention beside his father under Jehoahaz (2 Ki 13:3) is the first period. Neither end is stated."
 
 [[people]]
 id = "rezin-king-of-syria"
@@ -176,13 +187,13 @@ notes = "Insight: king of Syria who allied with Pekah against Judah near the end
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = "c. 762 BCE - c. 746 BCE"
+when = { from = { between = ["777 BCE", "762 BCE"] }, to = { between = ["761 BCE", "746 BCE"] } }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King of Syria at Damascus", it = "Re di Siria a Damasco" }
 confidence = "low"
 sources = ["2 Ki 15:37", "2 Ki 16:5-9", { cite = "it-2 “Rezin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003721" }]
-notes = "Derived reign: first shown against Judah near the end of Jotham’s reign (Jotham 777-762 BCE in the chronology of Insight), last at his death under Tiglath-pileser during the reign of Ahaz (761-746 BCE), so no later than 746. Start and end are the bounds of the verses, not a stated accession or death. A secular chronology dates the fall of Damascus to 732 BCE; that was not opened here."
+notes = "Derived reign: first shown against Judah in the days of Jotham (2 Ki 15:37; Jotham 777-762 BCE in the chronology of Insight, which says evidently near the end of his reign), so the start is a window of that reign and an attestation, not an accession. He was put to death by Tiglath-pileser during the reign of Ahaz (2 Ki 16:9; Ahaz 761-746 BCE); the end is therefore a window of Ahaz’s reign, with 746 only the latest bound, not a death date. Pekah, his ally in 2 Ki 16:5, is stored as ending c. 759 BCE, so the joint siege of Jerusalem falls no later than that, early in Ahaz’s reign; the death itself is not placed more closely. A secular chronology dates the fall of Damascus to 732 BCE; that was not opened here."
 
 # ---------------------------------------------------------------- Moab
 
@@ -201,13 +212,13 @@ notes = "Insight: a sheep breeder who paid Ahab tribute, rebelled after Ahab’s
 
 [[people.periods]]
 region = "transjordan"
-when = "c. 920 BCE - c. 905 BCE"
+when = { from = { between = ["940 BCE", "920 BCE"] }, to = { between = ["917 BCE", "912 BCE"] } }
 role = "reigned"
 of = "kingdom-of-moab"
-label = { en = "King of Moab", it = "Re di Moab" }
+label = { en = "King of Moab (attested)", it = "Re di Moab (attestato)" }
 confidence = "low"
 sources = ["2 Ki 1:1", "2 Ki 3:4-5", { cite = "it-2 “Mesha”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003006" }]
-notes = "Derived reign: already king and paying tribute under Ahab (2 Ki 3:4; Ahab c. 940-920 BCE) and rebelling after his death (2 Ki 1:1), so on the throne by c. 920; last shown in the campaign of Jehoram of Israel, whose reign ends c. 905 BCE. The real reign began earlier and may have ended later; no source opened gives years."
+notes = "Derived reign, drawn only as the span in which he is attested: king and paying tribute under Ahab (2 Ki 3:4; Insight: to Ahab; Ahab c. 940-920 BCE) and rebelling after his death (2 Ki 1:1), so the start is a window of Ahab’s reign; last shown in the campaign of Jehoram of Israel, which takes place with Jehoshaphat of Judah (2 Ki 3:7-12; stored 936-912 BCE) and after Jehoram’s accession (c. 917), so the end is no later than 912. The end is not carried to Jehoram’s last year (905): nothing attests him later. The real reign began earlier and may have ended later; no source opened gives years."
 
 # ---------------------------------------------------------------- Syria
 

@@ -158,7 +158,7 @@ naphish,Naphish,Nafis,,man,Gen 25:15,1 Chr 1:31,son of Ishmael,,
 tema,Tema,Tema,,man,Gen 25:15,1 Chr 1:30,son of Ishmael,,
 esau,Esau,Esaù,,man,Gen 25:25,Josh 24:4; 1 Chr 1:34; Jer 49:10,"elder twin son of Isaac, also called Edom",yes,esau
 jacob,Jacob,Giacobbe,,man,Gen 25:26,Josh 1:2; 1 Chr 1:34; Ps 14:7,"younger twin son of Isaac, renamed Israel",yes,jacob
-abimelech-in-isaacs-time,Abimelech,Abimelec,,man,Gen 26:1,Gen 26:8; Gen 26:26,king of Gerar in Isaac's day,yes,
+abimelech-in-isaacs-time,Abimelech,Abimelec,,man,Gen 26:1,Gen 26:8; Gen 26:26,king of Gerar in Isaac's day,yes,abimelech-in-isaacs-time
 ahuzzath,Ahuzzath,Auzat,,man,Gen 26:26,,adviser of Abimelech of Gerar,,ahuzzath
 basemath-daughter-of-elon,Basemath,Basemat,,woman,Gen 26:34,,"daughter of Elon, Hittite wife of Esau",yes,basemath-daughter-of-elon
 beeri-father-of-judith,Beeri,Beeri,,man,Gen 26:34,,"Hittite, father of Judith",,
@@ -493,7 +493,7 @@ kenaz-father-of-othniel,Kenaz,Chenaz,,man,Josh 15:17,Judg 1:13; 1 Chr 4:13,"fath
 othniel,Othniel,Otniel,,man,Josh 15:17,Judg 1:13; Judg 3:11; 1 Chr 4:13,"son of Kenaz, first judge of Israel",,othniel
 adoni-bezek,Adoni-bezek,Adoni-Bezec,,man,Judg 1:5,Judg 1:7,Canaanite king captured by Judah,,adoni-bezek
 cushan-rishathaim,Cushan-rishathaim,Cusan-Risataim,,man,Judg 3:8,Judg 3:10,king of Mesopotamia who oppressed Israel,,cushan-rishathaim
-eglon,Eglon,Eglon,,man,Judg 3:12,Judg 3:14,"king of Moab, killed by Ehud",,
+eglon,Eglon,Eglon,,man,Judg 3:12,Judg 3:14,"king of Moab, killed by Ehud",,eglon-king-of-moab
 ehud-son-of-gera,Ehud,Eud,,man,Judg 3:15,Judg 4:1,"Benjaminite judge, son of Gera",,ehud-son-of-gera
 gera-father-of-ehud,Gera,Ghera,,man,Judg 3:15,,"Benjaminite, father of Ehud",yes,gera-father-of-ehud
 anath,Anath,Anat,,man,Judg 3:31,Judg 5:6,father of Shamgar,,anath
@@ -569,7 +569,7 @@ becorath,Becorath,Becorat,,man,1 Sam 9:1,,ancestor of Saul,,
 kish-father-of-saul,Kish,Chis,,man,1 Sam 9:1,1 Sam 10:11; 1 Chr 8:33; Acts 13:21,"Benjaminite, father of Saul",,kish-father-of-saul
 zeror,Zeror,Zeror,,man,1 Sam 9:1,,ancestor of Saul,,
 saul,Saul,Saul,,man,1 Sam 9:2,1 Sam 31:2; 1 Chr 5:10; Isa 10:29,first king of Israel,yes,saul
-nahash-king-of-ammon,Nahash,Naas,,man,1 Sam 11:1,1 Sam 12:12; 2 Sam 10:2; 1 Chr 19:1,"king of Ammon, Ammonite king, father of Hanun",,
+nahash-king-of-ammon,Nahash,Naas,,man,1 Sam 11:1,1 Sam 12:12; 2 Sam 10:2; 1 Chr 19:1,"king of Ammon, Ammonite king, father of Hanun",,nahash-king-of-ammon
 bedan-judge-israel,Bedan,Bedan,,man,1 Sam 12:11,,judge of Israel,yes,
 jonathan-son-of-saul,Jonathan,Gionatan,,man,1 Sam 13:2,1 Sam 14:1; 2 Sam 1:26; 1 Chr 8:33,"son of Saul, friend of David",,jonathan-son-of-saul
 ahijah-priest,Ahijah,Ahia,,man,1 Sam 14:3,1 Sam 14:18,"priest, son of Ahitub, with Saul",,ahijah-priest
@@ -638,7 +638,7 @@ uzzah-son-of-abinadab,Uzzah,Uzza,,man,2 Sam 6:3,2 Sam 6:8; 1 Chr 13:7; 1 Chr 13:
 obed-edom,Obed-edom,Obed-Edom,,man,2 Sam 6:10,2 Sam 6:12; 1 Chr 13:13; 1 Chr 15:18,Gittite who housed the Ark,yes,obed-edom
 nathan,Nathan,Natan,,man,2 Sam 7:2,2 Sam 12:1; 1 Ki 1:8; 1 Chr 17:1,prophet in David's time,yes,nathan
 hadadezer,Hadadezer,Adadezer,,man,2 Sam 8:3,2 Sam 10:16; 1 Ki 11:23; 1 Chr 18:3,king of Zobah,,hadadezer
-toi,Toi,Toi,,man,2 Sam 8:9,2 Sam 8:10,king of Hamath,,
+toi,Toi,Toi,,man,2 Sam 8:9,2 Sam 8:10,king of Hamath,,toi
 joram-son-of-toi,Joram,Ioram,,man,2 Sam 8:10,1 Chr 18:10,"son of Toi, sent to David, also called Hadoram",yes,joram-son-of-toi
 ahilud,Ahilud,Ailud,,man,2 Sam 8:16,2 Sam 20:24; 1 Ki 4:12; 1 Chr 18:15,father of Jehoshaphat the recorder,,
 jehoshaphat-son-of-ahilud,Jehoshaphat,Giosafat,,man,2 Sam 8:16,2 Sam 20:24; 1 Ki 4:3; 1 Chr 18:15,"son of Ahilud, recorder under David and Solomon",,jehoshaphat-son-of-ahilud
@@ -652,7 +652,7 @@ ziba,Ziba,Ziba,,man,2 Sam 9:2,2 Sam 16:1; 2 Sam 19:29,servant of Saul's house,,z
 ammiel-father-of-machir,Ammiel,Ammiel,,man,2 Sam 9:4,,father of Machir of Lo-debar,,
 machir-son-of-ammiel,Machir,Machir,,man,2 Sam 9:4,2 Sam 9:5; 2 Sam 17:27,"son of Ammiel, man of Lo-debar who sheltered Mephibosheth",,machir-son-of-ammiel
 mica-son-of-merib-baal,Mica,Mica,,man,2 Sam 9:12,1 Chr 8:34; 1 Chr 9:40,"son of Merib-baal, descendant of Saul, also called Micah",,mica-son-of-merib-baal
-hanun,Hanun,Anun,,man,2 Sam 10:1,2 Sam 10:4; 1 Chr 19:2; 1 Chr 19:3,"king of Ammon, son of Nahash",,
+hanun,Hanun,Anun,,man,2 Sam 10:1,2 Sam 10:4; 1 Chr 19:2; 1 Chr 19:3,"king of Ammon, son of Nahash",,hanun
 shobach,Shobach,Sobac,,man,2 Sam 10:16,2 Sam 10:18,army chief of Hadadezer,,shobach
 bath-sheba,Bath-sheba,Betsabea,,woman,2 Sam 11:3,2 Sam 12:24; 1 Ki 2:19; 1 Chr 3:5,"wife of Uriah, then David; Solomon's mother",,bath-sheba
 eliam-father-of-bath-sheba,Eliam,Eliam,,man,2 Sam 11:3,1 Chr 3:5,"father of Bath-sheba, also called Ammiel",yes,
@@ -813,7 +813,7 @@ imlah,Imlah,Imla,,man,1 Ki 22:8,1 Ki 22:9; 2 Chr 18:7; 2 Chr 18:8,father of the 
 micaiah-son-of-imlah,Micaiah,Micaia,,man,1 Ki 22:8,2 Ki 22:12; 2 Chr 18:7; 2 Chr 18:8,"son of Imlah, prophet of Jehovah",,micaiah-son-of-imlah
 chenaanah-father-of-zedekiah,Chenaanah,Chenaana,,man,1 Ki 22:11,1 Ki 22:24; 2 Chr 18:10; 2 Chr 18:23,father of Zedekiah the false prophet,,
 zedekiah-son-of-chenaanah,Zedekiah,Sedechia,,man,1 Ki 22:11,1 Ki 22:24; 2 Chr 18:10; 2 Chr 18:23,"son of Chenaanah, false prophet in Ahab's day",,zedekiah-son-of-chenaanah
-amon-governor-of-samaria,Amon,Amon,,man,1 Ki 22:26,,governor of the city under Ahab,,
+amon-governor-of-samaria,Amon,Amon,,man,1 Ki 22:26,,governor of the city under Ahab,,amon-governor-of-samaria
 joash-son-of-the-king,Joash,Ioas,,man,1 Ki 22:26,2 Chr 18:25,"son of the king, king's son in Ahab's time",yes,joash-son-of-the-king
 ahaziah-king-of-israel,Ahaziah,Acazia,,man,1 Ki 22:40,1 Ki 22:49; 2 Ki 1:2; 2 Chr 20:35,"son of Ahab, king of Israel",,ahaziah-king-of-israel
 azubah-daughter-of-shilhi,Azubah,Azuba,,woman,1 Ki 22:42,2 Chr 20:31,"daughter of Shilhi, mother of Jehoshaphat",,azubah-daughter-of-shilhi
@@ -903,9 +903,9 @@ harhas,Harhas,Aras,,man,2 Ki 22:14,2 Chr 34:22,"grandfather of Shallum, husband 
 huldah,Huldah,Ulda,,woman,2 Ki 22:14,2 Chr 34:22,prophetess consulted under Josiah,,huldah
 shallum-husband-of-huldah,Shallum,Sallum,,man,2 Ki 22:14,2 Chr 34:22,"husband of Huldah, son of Tikvah, keeper of the wardrobe",,shallum-husband-of-huldah
 tikvah-father-of-shallum,Tikvah,Ticva,,man,2 Ki 22:14,2 Chr 34:22,"father of Shallum, husband of Huldah",,tikvah-father-of-shallum
-joshua-governor,Joshua,Giosuè,,man,2 Ki 23:8,,"governor of the city, under Josiah",yes,
+joshua-governor,Joshua,Giosuè,,man,2 Ki 23:8,,"governor of the city, under Josiah",yes,joshua-governor
 nathan-melech,Nathan-melech,Natan-Melec,,man,2 Ki 23:11,,court official under Josiah,,nathan-melech
-neco,Neco,Neco,,man,2 Ki 23:29,2 Ki 23:35,Pharaoh who killed Josiah,,
+neco,Neco,Neco,,man,2 Ki 23:29,2 Ki 23:35,Pharaoh who killed Josiah,,necho
 jehoahaz-son-of-josiah,Jehoahaz,Ioacaz,,man,2 Ki 23:30,2 Ki 23:34; 1 Chr 3:15; Jer 22:11,"son of Josiah, king of Judah, also called Shallum",yes,jehoahaz-son-of-josiah
 hamutal,Hamutal,Amutal,,woman,2 Ki 23:31,2 Ki 24:18; Jer 52:1,mother of Jehoahaz and Zedekiah,,hamutal
 jeremiah-of-libnah,Jeremiah,Geremia,,man,2 Ki 23:31,2 Ki 24:18; Jer 52:1,"of Libnah, father of Hamutal",yes,jeremiah-of-libnah
@@ -1670,7 +1670,7 @@ shebaniah-priest-blew-trumpets,Shebaniah,Sebania,,man,1 Chr 15:24,,priest who bl
 zechariah-priest-blew-trumpets,Zechariah,Zaccaria,,man,1 Chr 15:24,,priest who blew trumpets before the ark,yes,zechariah-priest-blew-trumpets
 jahaziel-priest-blew-trumpets,Jahaziel,Iahaziel,,man,1 Chr 16:6,,priest who blew trumpets before the ark,,jahaziel-priest-blew-trumpets
 hosah,Hosah,Osa,,man,1 Chr 16:38,1 Chr 26:10; 1 Chr 26:16,Merarite gatekeeper,,hosah
-tou,Tou,Tou,,man,1 Chr 18:9,1 Chr 18:10,king of Hamath,,
+tou,Tou,Tou,,man,1 Chr 18:9,1 Chr 18:10,king of Hamath,,toi
 shophach,Shophach,Sofac,,man,1 Chr 19:16,1 Chr 19:18,army chief of Hadadezer,,shophach
 sippai,Sippai,Sippai,,man,1 Chr 20:4,,Philistine giant killed by Sibbecai,,saph
 jair-father-of-elhanan,Jair,Iair,,man,1 Chr 20:5,,father of Elhanan,,
@@ -1882,7 +1882,7 @@ amasiah,Amasiah,Amasia,,man,2 Chr 17:16,,"son of Zichri, commander under Jehosha
 zichri-father-of-amasiah,Zichri,Zicri,,man,2 Chr 17:16,,"father of Amasiah, volunteer for Jehoshaphat",,zichri-father-of-amasiah
 eliada-benjamite-commander-jehoshaphat,Eliada,Eliada,,man,2 Chr 17:17,,Benjamite commander under Jehoshaphat,,eliada-benjamite-commander-jehoshaphat
 jehozabad-benjamite-commander-jehoshaphat,Jehozabad,Iozabad,,man,2 Chr 17:18,,Benjamite commander under Jehoshaphat,,jehozabad-benjamite-commander-jehoshaphat
-zebadiah-son-of-ishmael,Zebadiah,Zebadia,,man,2 Chr 19:11,,"son of Ishmael, governor of Judah",,
+zebadiah-son-of-ishmael,Zebadiah,Zebadia,,man,2 Chr 19:11,,"son of Ishmael, governor of Judah",,zebadiah-son-of-ishmael
 benaiah-ancestor-jahaziel-levite,Benaiah,Benaia,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
 jahaziel-son-of-zechariah,Jahaziel,Iahaziel,,man,2 Chr 20:14,,"son of Zechariah, Levite who spoke to Jehoshaphat",,jahaziel-son-of-zechariah
 jeiel-ancestor-jahaziel-levite,Jeiel,Ieiel,,man,2 Chr 20:14,,"ancestor of Jahaziel, Levite",,
@@ -2072,7 +2072,7 @@ habaiah,Habaiah,Abaia,,man,Ezra 2:61,Neh 7:63,ancestor of a priestly family,yes,
 henadad,Henadad,Enadad,,man,Ezra 3:9,Neh 3:18; Neh 10:9,ancestor of a Levite family,,
 darius-king-of-persia,Darius,Dario,,man,Ezra 4:5,Ezra 5:5; Ezra 6:1; Hag 1:1,king of Persia who confirmed Cyrus' decree,,darius-king-of-persia
 ahasuerus-king-of-persia,Ahasuerus,Assuero,,man,Ezra 4:6,Esth 1:1; Esth 2:16,"king of Persia, husband of Esther",,ahasuerus-king-of-persia
-artaxerxes-king-persia-halted,Artaxerxes,Artaserse,,man,Ezra 4:7,Ezra 4:8; Ezra 4:23,king of Persia who halted the temple building,yes,
+artaxerxes-king-persia-halted,Artaxerxes,Artaserse,,man,Ezra 4:7,Ezra 4:8; Ezra 4:23,king of Persia who halted the temple building,yes,artaxerxes-king-persia-halted
 bishlam,Bishlam,Bislam,,man,Ezra 4:7,,official who wrote against the Jews,,bishlam
 mithredath-persian-official-wrote,Mithredath,Mitredat,,man,Ezra 4:7,,Persian official who wrote to Artaxerxes,yes,mithredath-persian-official-wrote
 tabeel-official-wrote-against,Tabeel,Tabeel,,man,Ezra 4:7,,official who wrote against the Jews,,tabeel-official-wrote-against
@@ -2754,7 +2754,7 @@ theophilus,Theophilus,Teofilo,,man,Luke 1:3,Acts 1:1,addressee of Luke and Acts,
 elizabeth,Elizabeth,Elisabetta,,woman,Luke 1:5,Luke 1:24; Luke 1:57,"wife of Zechariah, mother of John",,elizabeth
 zechariah-father-of-john,Zechariah,Zaccaria,,man,Luke 1:5,Luke 1:13; Luke 1:67,"priest, father of John the Baptist",,zechariah-father-of-john
 augustus,Augustus,Augusto,,man,Luke 2:1,,"Roman emperor, Caesar Augustus",,augustus
-quirinius,Quirinius,Quirinio,,man,Luke 2:2,,governor of Syria,,
+quirinius,Quirinius,Quirinio,,man,Luke 2:2,,governor of Syria,,quirinius
 simeon-in-the-temple,Simeon,Simeone,,man,Luke 2:25,Luke 2:34,righteous man who saw the baby Jesus,,simeon-in-the-temple
 anna,Anna,Anna,,woman,Luke 2:36,,"prophetess, daughter of Phanuel",,anna
 phanuel,Phanuel,Fanuel,,man,Luke 2:36,,father of Anna,,
@@ -2914,9 +2914,9 @@ nereus,Nereus,Nereo,,man,Rom 16:15,,greeted by Paul,,nereus
 olympas,Olympas,Olimpa,,man,Rom 16:15,,greeted by Paul,,olympas
 philologus,Philologus,Filologo,,man,Rom 16:15,,greeted by Paul,,philologus
 sosipater,Sosipater,Sosipatro,,man,Rom 16:21,,relative of Paul,yes,sosipater
-tertius,Tertius,Terzo,,man,Rom 16:22,,wrote down the letter to Romans,,
+tertius,Tertius,Terzo,,man,Rom 16:22,,wrote down the letter to Romans,,tertius
 gaius-of-corinth,Gaius,Gaio,,man,Rom 16:23,1 Cor 1:14,host of Paul and the congregation,yes,gaius-of-corinth
-quartus,Quartus,Quarto,,man,Rom 16:23,,brother greeting the Romans,,
+quartus,Quartus,Quarto,,man,Rom 16:23,,brother greeting the Romans,,quartus
 chloe,Chloe,Cloe,,woman,1 Cor 1:11,,woman whose household reported to Paul,,chloe
 stephanas,Stephanas,Stefana,,man,1 Cor 1:16,1 Cor 16:15,baptized by Paul in Corinth,,stephanas
 achaicus,Achaicus,Acaico,,man,1 Cor 16:17,,visited Paul from Corinth,,achaicus

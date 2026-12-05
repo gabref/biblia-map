@@ -12,10 +12,12 @@ use axum::routing::get;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
 
+use crate::challenge::UsedChallenges;
 use crate::clock::Clock;
 use crate::config::Config;
 use crate::db::Db;
 use crate::mail::Mailer;
+use crate::ratelimit::RateLimiter;
 
 #[derive(Clone)]
 pub struct AppState {
@@ -23,6 +25,8 @@ pub struct AppState {
    pub db: Db,
    pub clock: Arc<dyn Clock>,
    pub mailer: Arc<dyn Mailer>,
+   limits: Arc<RateLimiter>,
+   challenges: Arc<UsedChallenges>,
 }
 
 impl AppState {
@@ -32,7 +36,17 @@ impl AppState {
          db,
          clock,
          mailer,
+         limits: Arc::default(),
+         challenges: Arc::default(),
       }
+   }
+
+   pub fn limits(&self) -> &RateLimiter {
+      &self.limits
+   }
+
+   pub fn challenges(&self) -> &UsedChallenges {
+      &self.challenges
    }
 }
 

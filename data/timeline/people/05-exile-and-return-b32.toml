@@ -427,3 +427,212 @@ confidence = "low"
 sources = ["Neh 12:17", "Neh 12:10", "Neh 12:26"]
 notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
 
+
+[[people]]
+id = "shammua-priestly-house-head"
+name = { en = "Shammua (head of Bilgah's house)", it = "Sammua (capo della casa di Bilga)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:18"]
+notes = "Named as the head of the priestly house of Bilgah in the days of Joiakim (Neh 12:12-21: 'for Bilgah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Shemaiah in this verse is a house (see jehonathan-priestly-house-head), not the head of Bilgah."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Bilgah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Bilga ai giorni di Ioiachim (Neemia 12:18)" }
+confidence = "low"
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "jehonathan-priestly-house-head"
+name = { en = "Jehonathan (head of Shemaiah's house)", it = "Ieonatan (capo della casa di Semaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:18"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:18"]
+notes = "Named as the head of the priestly house of Shemaiah in the days of Joiakim (Neh 12:12-21: 'for Shemaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Shemaiah in the days of Joiakim (Neh 12:18)", it = "Capo della casa sacerdotale di Semaia ai giorni di Ioiachim (Neemia 12:18)" }
+confidence = "low"
+sources = ["Neh 12:18", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "mattenai-priestly-house-head"
+name = { en = "Mattenai (head of Joiarib's house)", it = "Mattenai (capo della casa di Ioiarib)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:19"]
+notes = "Named as the head of the priestly house of Joiarib in the days of Joiakim (Neh 12:12-21: 'for Joiarib, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Joiarib in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Ioiarib ai giorni di Ioiachim (Neemia 12:19)" }
+confidence = "low"
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "uzzi-head-of-jedaiah"
+name = { en = "Uzzi (head of Jedaiah's house)", it = "Uzzi (capo della casa di Iedaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:19"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:19"]
+notes = "Named as the head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:12-21: 'for Jedaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. A second house of Jedaiah has Nethanel as head (Neh 12:21). The Uzzi of Neh 12:42 is not written as this man."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:19)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:19)" }
+confidence = "low"
+sources = ["Neh 12:19", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "kallai"
+name = { en = "Kallai (head of Sallai's house)", it = "Callai (capo della casa di Sallai)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:20"]
+notes = "Named as the head of the priestly house of Sallai in the days of Joiakim (Neh 12:12-21: 'for Sallai, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Sallai is the house, not its head: the checklist id sallai-priestly-house-head has no man behind it."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Sallai in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Sallai ai giorni di Ioiachim (Neemia 12:20)" }
+confidence = "low"
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "eber-head-priestly-house"
+name = { en = "Eber (head of Amok's house)", it = "Eber (capo della casa di Amoc)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:20"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:20"]
+notes = "Named as the head of the priestly house of Amok in the days of Joiakim (Neh 12:12-21: 'for Amok, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Amok in the days of Joiakim (Neh 12:20)", it = "Capo della casa sacerdotale di Amoc ai giorni di Ioiachim (Neemia 12:20)" }
+confidence = "low"
+sources = ["Neh 12:20", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hashabiah-head-of-hilkiah"
+name = { en = "Hashabiah (head of Hilkiah's house)", it = "Asabia (capo della casa di Ilchia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:21"]
+notes = "Named as the head of the priestly house of Hilkiah in the days of Joiakim (Neh 12:12-21: 'for Hilkiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Not written as the Levite Hashabiah of Neh 12:24."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Hilkiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Ilchia ai giorni di Ioiachim (Neemia 12:21)" }
+confidence = "low"
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "nethanel-head-of-jedaiah"
+name = { en = "Nethanel (head of Jedaiah's house)", it = "Netanel (capo della casa di Iedaia)" }
+sex = "male"
+roles = ["priest"]
+region = "judah"
+refs = ["Neh 12:21"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:21"]
+notes = "Named as the head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:12-21: 'for Jedaiah, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. The second house of Jedaiah in the list (the first is under Uzzi, Neh 12:19)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "455 BCE"] }
+role = "served"
+label = { en = "Head of the priestly house of Jedaiah in the days of Joiakim (Neh 12:21)", it = "Capo della casa sacerdotale di Iedaia ai giorni di Ioiachim (Neemia 12:21)" }
+confidence = "low"
+sources = ["Neh 12:21", "Neh 12:10", "Neh 12:26"]
+notes = "Window: the same as entry joiakim (537-455 BCE): Neh 12:12 dates the list to the days of Joiakim, and no verse gives that span a narrower year. Low because the window is wide and is drawn from the entries of Jeshua and the wall event."
+
+[[people]]
+id = "hashabiah-levite-chief"
+name = { en = "Hashabiah (head of the Levites)", it = "Asabia (capo dei leviti)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:24"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:24"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only. The checklist id said 'wall'; Neh 12:24 does not tie this list to the dedication of the wall, so the id is plain. Not written as the Hashabiah of Neh 3:17 (entry hashabiah-ruler-half-keilah) or the priest of Neh 12:21."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Head of the Levites who praised and gave thanks", it = "Capo dei leviti che lodavano e ringraziavano" }
+confidence = "low"
+sources = ["Neh 12:24", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+
+[[people]]
+id = "meshullam-gatekeeper"
+name = { en = "Meshullam (gatekeeper)", it = "Mesullam (portinaio)" }
+sex = "male"
+region = "judah"
+refs = ["Neh 12:25"]
+importance = "minor"
+confidence = "high"
+sources = ["Neh 12:25"]
+notes = "Named among the Levites who served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra the priest (Neh 12:24-26). The verses give the name and the duty only. Not written as any other Meshullam of Nehemiah (Neh 3:4, 12:13, 12:16, 12:33)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["537 BCE", "443 BCE"] }
+role = "served"
+label = { en = "Gatekeeper guarding the storerooms by the gates", it = "Portinaio a guardia dei depositi presso le porte" }
+confidence = "low"
+sources = ["Neh 12:25", "Neh 12:26"]
+notes = "Window: Neh 12:26 says these served in the days of Joiakim son of Jeshua and in the days of Nehemiah the governor and Ezra. From the start of Joiakim's days (after Jeshua's return in 537 BCE, entry jeshua-son-of-jozadak) to the end of Nehemiah's first governorship (443 BCE, entry nehemiah). A man named may have served in only part of that span; the verses do not say."
+

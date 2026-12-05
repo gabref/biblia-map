@@ -1,0 +1,76 @@
+# Rough outlines of the lands of Israel's neighbours. Batch territories-01.
+# See docs/timeline/research-log/territories-01.md for the basis of every border stretch.
+# Points are [lon, lat], WGS 84; no published map was used or copied.
+# Kingdom of Tyre: no territory written, because no source opened gives its extent (see the report).
+
+[[territories]]
+id = "aram-damascus-at-its-widest"
+group = "kingdom-of-aram-damascus"
+when = { from = "1037 BCE", to = "746 BCE" }
+importance = "normal"
+points = [[35.86, 33.42], [36.35, 33.75], [36.95, 33.60], [36.71, 32.49], [35.57, 31.47], [35.44, 31.87], [35.50, 32.50], [35.58, 32.83]]
+confidence = "low"
+sources = [
+   "2 Sam 8:5-6", "1 Ki 11:23-25", "2 Ki 10:32-33", "2 Ki 12:17", "2 Ki 16:9",
+   { cite = "it-1 “Damascus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001114" },
+   { cite = "it-2 “Syria”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004285" },
+   { cite = "it-2 “Rezin”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003721" },
+   { cite = "Wikipedia, coordinates of “Salkhad”, “Wadi Mujib”, “Beit She'an” and “Mount Hermon”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Salkhad|Wadi_Mujib|Beit_She%27an|Mount_Hermon" },
+]
+notes = "Approximate outline: the lands of Damascus at the widest the verses show, which was brief; most of the time the kingdom was smaller. Span: Rezon was reigning in Damascus in Solomon's days (1 Ki 11:23-25), so the start 1037 BCE (the start of Solomon's reign) is a bound, not a stated year; the end 746 BCE is the end of Ahaz (it-1 “Damascus”: 761-746 BCE), within whose reign Tiglath-pileser took Damascus and killed Rezin (2 Ki 16:9; neither it-1 “Damascus” nor it-2 “Rezin” gives a year, and secular history has c. 732 BCE, which is inside the span). Stretches. (1) Core: Damascus lies at the foot of the Anti-Lebanon with the desert to the east; the Barada oasis is about 16 km by 48 km (it-1 “Damascus”); the north corner (36.35, 33.75) and the east corner (36.95, 33.60) are my estimates from Damascus (places.toml 33.51, 36.31) and those figures. (2) South-west: Mount Hermon, the southern end of the Anti-Lebanon (it-1 “Damascus”; point 33.42, 35.86 is Wikipedia's for Mount Hermon). (3) Hazael's conquests: 2 Ki 10:32-33 says he took, from the Jordan eastward, all Gilead and Bashan, from Aroer by the Arnon; the Jordan side is drawn through the Sea of Galilee (32.83, 35.58, places.toml), Beit She'an (Wikipedia 32.50, 35.50) and Jericho (31.87, 35.44, places.toml), the south corner is the mouth of the Wadi Mujib (Wikipedia 31.47, 35.57), the Arnon, and Salkhad (Wikipedia 32.49, 36.71) stands for the east of Bashan. (4) 2 Ki 12:17 shows Hazael taking Gath, on the Philistine side, which is not drawn. It-2 “Syria” says the borders of Syria were fluid and only general (Lebanon mountains west, Taurus north); it does not bound the Damascus kingdom, so the north line is unsupported. The outline overlaps the outline of the kingdom of Israel because the two lands were held in different reigns, not together. Not supported: the north line, the extent in any particular reign, and the end year."
+
+[[territories]]
+id = "moab-between-zered-and-arnon"
+group = "kingdom-of-moab"
+when = "1473-607 BCE"
+importance = "normal"
+points = [[35.57, 31.47], [36.00, 31.47], [36.00, 31.03], [35.45, 31.03]]
+confidence = "low"
+sources = [
+   "Num 21:13", "2 Sam 8:2", "2 Ki 3:4-5", "Jer 27:3",
+   { cite = "it-2 “Moab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003097" },
+   { cite = "Wikipedia, coordinates of “Wadi Mujib”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Wadi_Mujib" },
+]
+notes = "Approximate outline: the tableland between the two torrent valleys, as it-2 “Moab” describes Moab late in the wilderness period: the Zered on the south, the Arnon on the north (Num 21:13: the Arnon is Moab's boundary), the Dead Sea on the west, the desert on the east, about 40 km across at the widest and 50 km from Zered to Arnon. Span: 1473 BCE is the end of the 40th year of the wilderness (Num 21:13 falls in it; the data's chronology); 607 BCE is the end of Judah, the last year the verses show Moab with a king (Jer 27:3 under Zedekiah); both are my bounds, not stated years. Stretches. (1) North: the Arnon, from its mouth at the Wadi Mujib (Wikipedia 31.47, 35.57) eastward. (2) West: the Dead Sea shore, drawn as a straight line at about longitude 35.5. (3) South: the Zered, which I put 50 km south of the Arnon: 31.47 minus about 0.45 degrees gives 31.03 (my arithmetic from it-2 'Moab'; the Zered's own coordinates were not found). (4) East: 40 km from the sea, about 0.45 degrees, so longitude 36.00; the article calls the east boundary undefined. The land north of the Arnon that Moab held before Sihon, and the cities Mesha claimed there (Dibon, Medeba, Nebo and others), are not included. Not supported: the east line, the Zered's course and the north extent in Mesha's reign."
+
+[[territories]]
+id = "edom-from-zered-to-elath"
+group = "kingdom-of-edom"
+when = "1473-607 BCE"
+importance = "normal"
+points = [[35.45, 31.03], [36.00, 31.03], [36.00, 29.75], [34.95, 29.56], [34.41, 30.64]]
+confidence = "low"
+sources = [
+   "Gen 36:8", "Num 20:14", "2 Sam 8:13-14", "1 Ki 9:26", "Jer 27:3",
+   { cite = "it-1 “Edom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001258" },
+   { cite = "Wikipedia, coordinates of “Eilat”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&redirects=1&format=json&titles=Eilat" },
+]
+notes = "Approximate outline: the land of Edom as it-1 “Edom” gives its extent: about 160 km from the Zered in the north to Elath in the south, east to the edge of the Arabian desert, west across the Arabah to the Wilderness of Zin and the Negeb highlands as far as Kadesh-barnea. The article adds that Edomites later moved north to Hebron and southern Judah became Idumea; that later extent is not drawn. Span: Num 20:14 shows a king of Edom in the wilderness year (1473 BCE in the data), Jer 27:3 a king of Edom under Zedekiah; both bounds are mine. Stretches. (1) North: the Zered, at latitude 31.03 as in the Moab outline. (2) South: Elath, now Eilat (Wikipedia 29.56, 34.95); checked against the 160 km, since 31.03 minus 29.56 is 1.47 degrees, about 163 km. (3) West: Kadesh-barnea (30.64, 34.41, places.toml), the article's limit across the Arabah, and the south-west corner of the Dead Sea. (4) East: longitude 36.00, my own estimate of the desert edge; the article gives no line. Edom revolted from Judah in Jehoram's day (2 Ki 8:20), and David garrisoned it (2 Sam 8:14); the outline does not change with those events. Not supported: the east edge and the Negeb side in particular reigns."
+
+[[territories]]
+id = "ammon-upper-jabbok"
+group = "kingdom-of-ammon"
+when = "1473-607 BCE"
+importance = "normal"
+points = [[35.80, 32.19], [36.40, 32.19], [36.40, 31.70], [35.80, 31.70]]
+confidence = "low"
+sources = [
+   "Deut 2:19", "2 Sam 10:1-2", "2 Sam 12:26", "Jer 27:3",
+   { cite = "it-1 “Ammonites”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000240" },
+   { cite = "Wikipedia, coordinates of “Amman” and “Zarqa River”", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Amman|Zarqa_River" },
+]
+notes = "Approximate outline: it-1 “Ammonites” says the land lay east of the southern Jordan, from the upper Jabbok valley eastward toward the desert, with the capital Rabbah at the Jabbok's headwaters (modern Amman); it gives no distances or boundary lines. Span: Deut 2:19 names the Ammonites in the wilderness (1473 BCE in the data) and Jer 27:3 a king of the Ammonites under Zedekiah; both bounds are mine. The ring is a box around Rabbah: Amman (Wikipedia 31.95, 35.93) is its centre; the north side follows the latitude of the Jabbok, the Zarqa River (Wikipedia point 32.19, 35.80); the south and east sides, about 55 km east of 35.80 and 55 km south, are my estimate, since no figure is given. Amorite land lay between Ammon and Moab (it-1 “Ammonites”), which is why the south side stops short of the Arnon. Not supported: all four sides except the Jabbok headwaters and Rabbah."
+
+[[territories]]
+id = "philistia-five-cities"
+group = "philistines"
+when = "1473-607 BCE"
+importance = "normal"
+points = [[34.75, 32.05], [34.65, 31.80], [34.57, 31.67], [34.46, 31.51], [34.71, 31.51], [34.85, 31.70], [34.98, 32.05]]
+confidence = "low"
+sources = [
+   "Josh 13:3", "1 Sam 31:1-2", "2 Sam 8:1", "Jer 47:1",
+   { cite = "it-2 “Philistia”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003469" },
+   { cite = "Wikipedia, coordinates of the five cities (Gaza City, Ashkelon, Ashdod, Tell es-Safi)", url = "https://en.wikipedia.org/w/api.php?action=query&prop=coordinates&colimit=50&redirects=1&format=json&colprimary=1&titles=Gaza_City|Ashkelon|Ashdod|Tell_es-Safi" },
+]
+notes = "Approximate outline: it-2 “Philistia” gives the Philistine coastal plain as about 80 km of Mediterranean coast from near Joppa to Gaza and about 24 km inland, with the five cities Gaza, Ashkelon, Ashdod, Ekron and Gath. Span: from the entry into Canaan (1473 BCE in the data) to 607 BCE, my bounds; the article gives no single span, and Philistine control changed (David subdued them, 2 Sam 8:1; Hezekiah struck them as far as Gaza). Stretches. (1) Coast: Joppa (32.05, 34.75, places.toml), Ashdod (31.80, 34.65), Ashkelon (31.67, 34.57) and Gaza (31.51, 34.46), the last three Wikipedia's city points, a few km from the shore; they give about 66 km of coast, less than the article's 80 km, because the article counts from near Joppa and from Gaza's southern end, which I did not extend. (2) Inland: about 24 km, 0.25 degrees of longitude, at the latitude of Gaza (34.71, 31.51) and above Joppa (34.98, 32.05), with Gath, Tell es-Safi (Wikipedia 31.70, 34.85), as the inland corner; Ekron (no coordinates found) lies between. (3) South: the line at Gaza; Gerar and the south are not included. Not supported: the exact inland line and the southern end."

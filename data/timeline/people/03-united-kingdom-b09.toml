@@ -1,0 +1,428 @@
+# Batch 09 of the people program (1 Chr 12:20 to 1 Chr 25:3): research log docs/timeline/research-log/people-b09.md
+# Every person has a verse basis; periods are windows taken from entries already in the timeline (confidence low).
+# Everything is review = pending. Schema: docs/timeline/data-model.md#people
+
+[defaults]
+confidence = "medium"
+
+[[people]]
+id = "jozabad-manassite-chief-joined"
+name = { en = "Jozabad (head of a thousand of Manasseh)", it = "Iozabad (capo di mille di Manasse)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 12:19-20"]
+tags = ["manasseh", "warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:19-20"]
+notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20). Jozabad is listed twice in the verse (it may be two men); one entry covers the name."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
+notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+
+[[people]]
+id = "michael-manassite-chief-joined"
+name = { en = "Michael (head of a thousand of Manasseh)", it = "Michele (capo di mille di Manasse)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 12:19-20"]
+tags = ["manasseh", "warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:19-20"]
+notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20). Not the Michael of the entry michael-father-of-sethur."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
+notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+
+[[people]]
+id = "zillethai-manassite-chief-joined"
+name = { en = "Zillethai (head of a thousand of Manasseh)", it = "Zilletài (capo di mille di Manasse)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 12:19-20"]
+tags = ["manasseh", "warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:19-20"]
+notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20)."
+
+[[people.periods]]
+place = "ziklag"
+when = { between = ["1107 BCE", "1078 BCE"] }
+role = "lived"
+label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6"]
+notes = "Window: 1 Chr 12:1 and 12:19-20 place the desertion at Ziklag while David was kept from moving freely because of Saul, so during Saul’s reign and before Saul’s death (1078 BCE, entry saul); the start is David’s derived birth (1107 BCE, entry david), as the verses give no earlier bound. The verses give no year for the desertion itself."
+
+[[people]]
+id = "beeliada"
+name = { en = "Beeliada", it = "Beeliada" }
+sex = "male"
+parents = ["david"]
+region = "judah"
+refs = ["1 Chr 14:3-7"]
+tags = ["son-of-david"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 14:3-7"]
+notes = "A son of David born in Jerusalem (1 Chr 14:3-7)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "lived"
+label = { en = "Son of David, born at Jerusalem", it = "Figlio di Davide, nato a Gerusalemme" }
+confidence = "low"
+sources = ["1 Chr 14:1-7"]
+notes = "Window: born in Jerusalem (1 Chr 14:3-7), so after David’s move there (1070 BCE, entry jerusalem-becomes-capital) and within his reign (ends 1037 BCE, entry david). The verses give no year of birth."
+
+[[people]]
+id = "uriel-chief-of-kohathites"
+name = { en = "Uriel (chief of the Kohathites)", it = "Uriel (capo dei kehatiti)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:5", "1 Chr 15:11"]
+tags = ["levite", "kohathite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:5", "1 Chr 15:11"]
+notes = "Levite chief of the Kohathites; David called him with 120 of his brothers to bring up the Ark (1 Chr 15:5, 11)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the Kohathites at the bringing of the Ark", it = "Capo dei kehatiti al trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:5", "1 Chr 15:11"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "joel-gershonite-levite-chief"
+name = { en = "Joel (chief of the Gershonites)", it = "Gioele (capo dei ghersoniti)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:7", "1 Chr 15:11"]
+tags = ["levite", "gershonite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:7", "1 Chr 15:11"]
+notes = "Levite chief of the Gershonites with 130 of his brothers (1 Chr 15:7, 11). Not the Joel who is the father of Heman (1 Chr 15:17)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of the Gershonites at the bringing of the Ark", it = "Capo dei ghersoniti al trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:7", "1 Chr 15:11"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "shemaiah-chief-sons-elizaphan"
+name = { en = "Shemaiah (chief of the descendants of Elizaphan)", it = "Semaia (capo dei discendenti di Elizafan)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:8", "1 Chr 15:11"]
+tags = ["levite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:8", "1 Chr 15:11"]
+notes = "Levite chief of the descendants of Elizaphan with 200 of his brothers (1 Chr 15:8, 11)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of Elizaphan’s descendants at the bringing of the Ark", it = "Capo dei discendenti di Elizafan al trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:8", "1 Chr 15:11"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "eliel-hebronite-levite-chief"
+name = { en = "Eliel (chief of the descendants of Hebron)", it = "Eliel (capo dei discendenti di Ebron)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:9", "1 Chr 15:11"]
+tags = ["levite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:9", "1 Chr 15:11"]
+notes = "Levite chief of the descendants of Hebron with 80 of his brothers (1 Chr 15:9, 11)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of Hebron’s descendants at the bringing of the Ark", it = "Capo dei discendenti di Ebron al trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:9", "1 Chr 15:11"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "amminadab-chief-sons-uzziel"
+name = { en = "Amminadab (chief of the descendants of Uzziel)", it = "Amminadab (capo dei discendenti di Uzziel)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:10", "1 Chr 15:11"]
+tags = ["levite"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:10", "1 Chr 15:11"]
+notes = "Levite chief of the descendants of Uzziel with 112 of his brothers (1 Chr 15:10, 11). Not the Amminadab of the entry amminadab-father-of-elisheba."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Chief of Uzziel’s descendants at the bringing of the Ark", it = "Capo dei discendenti di Uzziel al trasporto dell’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:10", "1 Chr 15:11"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "jaaziel"
+name = { en = "Jaaziel", it = "Iaaziel" }
+aliases = ["Aziel"]
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5", { cite = "it-1 “Jaaziel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002266" }]
+notes = "A Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20). The name is Jaaziel in 15:18 and Aziel in 15:20; it-1 “Jaaziel” treats them as one man, the same as the first Jeiel of 1 Chr 16:5. The checklist row aziel is therefore not added separately. He is a different man from the gatekeeper Jeiel (entry jeiel-levite-musician)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician with the Ark", it = "Musicista levita con l’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:16-20", "1 Chr 16:4-5", { cite = "it-1 “Jaaziel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002266" }]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "ben"
+name = { en = "Ben (Levite of the second division)", it = "Ben (levita della seconda divisione)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18"]
+notes = "Named among the brothers of the second division appointed with the singers when the Ark was brought up (1 Chr 15:18). He is not named again in the verses on the instruments (15:20-21)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite of the second division with the singers", it = "Levita della seconda divisione con i cantori" }
+confidence = "low"
+sources = ["1 Chr 15:18"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "benaiah-levite-musician"
+name = { en = "Benaiah (Levite musician)", it = "Benaia (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20). Named again among those who played before the Ark (16:5). Not the priest Benaiah (entry benaiah-priest-blew-trumpets)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "eliab-levite-musician"
+name = { en = "Eliab (Levite musician)", it = "Eliab (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20). Named again at 16:5."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "eliphelehu"
+name = { en = "Eliphelehu", it = "Elifeleu" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:21"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:21"]
+notes = "Levite of the second division who played harps and was a director when the Ark was brought up (1 Chr 15:18, 21)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician and director: harps before the Ark", it = "Musicista levita e direttore: cetre davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:21"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "jehiel-levite-musician"
+name = { en = "Jehiel (Levite musician)", it = "Iehiel (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20); named again at 16:5."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "jeiel-levite-musician"
+name = { en = "Jeiel (Levite gatekeeper and musician)", it = "Ieiel (levita portinaio e musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5"]
+tags = ["levite", "musician", "gatekeeper"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5", { cite = "it-2 “Jeiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002406" }]
+notes = "A Levite named among the gatekeepers (1 Chr 15:18) and among those who played harps as directors (15:21); named again among the players at 16:5. it-2 “Jeiel” lists him as a gatekeeper and musician and separately from the Levite who is called Jaaziel/Aziel (entry jaaziel)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite gatekeeper and harpist at the Ark", it = "Levita portinaio e suonatore di cetra presso l’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5", { cite = "it-2 “Jeiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002406" }]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "maaseiah-levite-musician"
+name = { en = "Maaseiah (Levite musician)", it = "Maaseia (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "mattithiah-levite-musician"
+name = { en = "Mattithiah (Levite musician)", it = "Mattitia (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5"]
+notes = "Levite of the second division who played harps and was a director when the Ark was brought up (1 Chr 15:18, 21). Named again at 16:5."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician and director: harps before the Ark", it = "Musicista levita e direttore: cetre davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:21", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "mikneiah"
+name = { en = "Mikneiah", it = "Micneia" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:21"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:21"]
+notes = "Levite of the second division who played harps and was a director when the Ark was brought up (1 Chr 15:18, 21)."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician and director: harps before the Ark", it = "Musicista levita e direttore: cetre davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:21"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."
+
+[[people]]
+id = "shemiramoth-levite-musician"
+name = { en = "Shemiramoth (Levite musician)", it = "Semiramot (levita musicista)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+tags = ["levite", "musician"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Levite of the second division who played stringed instruments when the Ark was brought up (1 Chr 15:18, 20). Named again at 16:5."
+
+[[people.periods]]
+place = "jerusalem"
+when = { between = ["1070 BCE", "1037 BCE"] }
+role = "served"
+label = { en = "Levite musician: stringed instruments before the Ark", it = "Musicista levita: strumenti a corda davanti all’Arca" }
+confidence = "low"
+sources = ["1 Chr 15:18", "1 Chr 15:20", "1 Chr 16:5"]
+notes = "Window: 1 Chr 15:1-28 and 16:1 set this at the bringing of the Ark to Jerusalem, dated as the window 1070-1037 BCE in the entry ark-brought-to-jerusalem (Jerusalem taken in 1070, entry jerusalem-becomes-capital; David’s reign ends 1037, entry david). No source opened gives a year for the transfer."

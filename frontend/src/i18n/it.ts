@@ -1303,6 +1303,7 @@ export const it: Partial<Messages> = {
    'research.step3.title': '3 · Sito',
    'research.step3.text': 'La linea del tempo, con il link alla ricerca',
    'research.list': 'Elenco delle ricerche',
+   'research.results': 'Risultati della ricerca',
    'research.search': 'Cerca una ricerca',
    'research.kind.all': 'Tutte',
    'research.kind.chapter': 'Capitoli',

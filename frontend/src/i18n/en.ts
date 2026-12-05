@@ -1309,6 +1309,7 @@ export const en = {
    'research.step3.title': '3 · Site',
    'research.step3.text': 'The timeline, with a link to the research',
    'research.list': 'Research articles',
+   'research.results': 'Research results',
    'research.search': 'Search research articles',
    'research.kind.all': 'All',
    'research.kind.chapter': 'Chapters',

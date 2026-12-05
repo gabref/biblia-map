@@ -67,7 +67,7 @@ function ArticleList({ index, article, params }: ArticleProps & { index: Researc
             {t(`research.kind.${k}`)} <span>{counts[k]}</span>
          </button>)}
       </div>
-      {shown.length > 200 ? <VirtualList items={shown} rowHeight={80} maxHeight={820} renderRow={renderRow} label={t('research.list')} />
+      {shown.length > 200 ? <VirtualList items={shown} rowHeight={80} maxHeight={820} renderRow={renderRow} label={t('research.results')} />
          : <div className="research-rows">{shown.map(renderRow)}</div>}
       {!shown.length && <p>{t('research.empty')}</p>}
       <p className="caption" aria-live="polite">{t('research.listNote', { shown: shown.length, total: counts.all })}</p>
@@ -136,7 +136,7 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
    const t = useT();
    const state = useTimeline(FIRST_FILES.research);
    return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}>
-      <TimelineGate state={state} isEmpty={store => store.researchIndex()?.articles.length === 0}>
+      <TimelineGate state={state} isEmpty={store => !articleId && store.researchIndex()?.articles.length === 0}>
          {store => {
             const index = store.researchIndex()!;
             const article = articleId ? index.articles.find(a => a.id === articleId) : index.articles[0];

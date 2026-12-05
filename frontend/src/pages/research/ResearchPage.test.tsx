@@ -37,6 +37,17 @@ it.each(['/research', '/research/seventy-years'])('opens %s and fetches only the
    expect(within(details).getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/timeline?pin=jeremiah-25');
 });
 
+it('uses the secondary ink for the selected article’s kind and update date', async () => {
+   const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
+   const timelineCss = readFileSync('src/timeline/ui/timeline.css', 'utf8');
+   const researchCss = readFileSync('src/pages/research/research.css', 'utf8');
+   render(<style>{`:root { --ink-2: #456; --ink-3: #789; }${timelineCss}${researchCss}`}</style>);
+   renderPage('/research');
+   const row = await screen.findByRole('button', { name: /^Seventy years/, pressed: true });
+   expect(within(row).getByText(/Chapter ·/)).toHaveStyle({ color: '#456' });
+   expect(within(row).getByText('2026-03-02')).toHaveStyle({ color: '#456' });
+});
+
 it('navigates to a filtered article and shows its fallback language and pending review', async () => {
    renderPage('/research');
    const search = await screen.findByRole('searchbox');
@@ -85,10 +96,23 @@ it('offers the complete set when no articles have been verified', async () => {
    expect(await screen.findByText('<b>not html</b>')).toBeVisible();
 });
 
+it('returns from an unknown article to the empty checked list', async () => {
+   renderPage('/research/unknown?set=checked', { override: { 'checked/research/index.json': { articles: [], byEntry: {}, entries: {} } } });
+   expect(await screen.findByRole('heading', { name: 'Research article not found' })).toBeVisible();
+   const back = screen.getByRole('link', { name: 'Back to list' });
+   expect(back).toHaveAttribute('href', '/research?set=checked');
+   fireEvent.click(back);
+   expect(await screen.findByRole('button', { name: 'Show the complete data' })).toBeVisible();
+});
+
 it('virtualizes a large result set and switches to the filtered rows', async () => {
    const extra = Array.from({ length: 205 }, (_, i) => ({ ...seventyYears, id: 'note-' + i, title: { en: 'Note ' + i } }));
    renderPage('/research', { override: { 'all/research/index.json': { ...research, articles: [...research.articles, ...extra] } } });
    expect(await screen.findByRole('button', { name: /^Chapters 206$/ })).toBeVisible();
+   const articles = screen.getByRole('region', { name: 'Research articles' });
+   expect(within(articles).getByRole('searchbox')).toBeVisible();
+   const results = within(articles).getByRole('region', { name: 'Research results' });
+   expect(within(results).getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    expect(screen.queryByRole('button', { name: /^Note 204/ })).toBeNull();
    fireEvent.click(screen.getByRole('button', { name: /^People 1$/ }));
    expect(screen.getByRole('button', { name: /^Dating Abraham/ })).toBeVisible();

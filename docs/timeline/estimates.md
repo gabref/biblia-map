@@ -101,14 +101,17 @@ out, and every one ends with "Not a date stated by any source."
    between, nor later than a descendant's "born before" bound minus the same. The person's own
    bound is applied last, and the rounding to five years never moves the window outside it.
 
-   **Parents first.** A child's window never starts before the reference of any parent or
-   forefather on its own line, also one the count passed over because it is loosely dated:
-   Keturah's period as Abraham's wife starts after Sarah's death (1881 BCE), so her sons are not
-   placed before it, although Abraham, the precise anchor, would allow earlier. For a parent dated
-   by a period this means the child is placed no earlier than that period's start (Korah's sons
-   not before his rebellion). Nor does a child's window start before the estimated window of a
-   parent: the parent's estimate of the same run, or the one already written when the parent is
-   skipped; a raised parent raises its children in turn.
+   **Parents first.** A child's window never starts before the birth of any parent or forefather
+   on its own line, nor before a period of theirs whose start is open ("after X"): such a period
+   is a relationship that begins then. Keturah's period as Abraham's wife starts after Sarah's
+   death (1881 BCE), so her sons are not placed before it, although Abraham, the precise anchor,
+   would allow earlier. A period with a known start (a scene, such as Korah's rebellion,
+   1512–1474 BCE) does not limit the children: it shows the parent alive, not that the children
+   came after it (Ex 6:24 already lists Korah's sons before the Exodus). Nor does a child's window
+   start before an estimated parent's window when that window starts with a birth (counted from
+   a birth, or taken from the stated dates): the parent's estimate of the same run, or the one
+   already written when the parent is skipped; a raised parent raises its children in turn. A
+   parent's window counted only from first periods does not limit the children.
 
    **A stated "born before" wins.** A person with a stated "born before X" (Joses and James the
    less, alive at the execution in 33 CE, Mark 15:40) whose window is counted from a first period
@@ -119,8 +122,8 @@ out, and every one ends with "Not a date stated by any source."
    son, entered Egypt in 1728 BCE, Gen 46:12, but Judah, born 1774–1767 BCE, plus two generations
    of at least 30 years comes after it; Keturah's sons, before Abraham's death in 1843 BCE, after
    her period began), the window is taken from the stated dates alone, with no generation length
-   counted: not before the latest reference of a parent or forefather (or the person's own "born
-   after"), not after the earliest reference of a child or descendant (or the person's own "born
+   counted: not before the latest reference of a parent or forefather, any kind (or the person's
+   own "born after"), not after the earliest reference of a child or descendant (or the person's own "born
    before"). So Keturah's sons get 1881–1843 BCE and Hamul 1774–1728 BCE. The note starts "from
    the stated dates alone" and the run lists these people under "Stated dates used instead of the
    count", to be checked by hand. When the stated dates alone leave the window open on one side,

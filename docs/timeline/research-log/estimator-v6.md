@@ -2,7 +2,7 @@
 
 Branch `worktree-agent-a39b600e7dfa36234`, based on `feat/timeline-build` at f49bf4b. Script
 `scripts/timeline/estimate_genealogy.py`, tests `scripts/timeline/test_estimate_genealogy.py`
-(69 tests, all pass: `python3 -I -m unittest discover -s scripts/timeline`; v5 had 57), method
+(71 tests, all pass: `python3 -I -m unittest discover -s scripts/timeline`; v5 had 57), method
 for readers in `docs/timeline/estimates.md`. Every change was written tests first. Everything
 else of v5 is kept: the three eras, `--max-gen 6`, two counts that disagree write nothing, notes
 start with "Estimated:", `confidence = "low"`, `review` stays pending.
@@ -16,6 +16,8 @@ start with "Estimated:", `confidence = "low"`, `review` stays pending.
 | 5d89fa6 | `--write`: 21 new estimates |
 | af37442 | `--write --refresh`: every estimate recomputed |
 | 6154c1a | the 6 Assyria estimates of the Reubenite Joel's line removed by hand (see (c)) |
+| 8c77064 | PM ruling on (a): only a parent's birth or open-start period limits the child (2 new tests) |
+| 224a0c0 | `--write --refresh` after the ruling: 13 windows back to v5 |
 
 ## (a) Parents first
 
@@ -28,15 +30,25 @@ and at `ancestors` links. Nothing ever looked at an imprecise parent's period, a
 compared the child with a second parent at all: with two precise parents, the second was ignored
 too.
 
-**Fix (general).** Every relative up the person's own line (not through a spouse) that has a
-reference gives a limit: the child's window does not start before the start of that reference
-(the lower end of a stated birth, or of the first period's start), and the rounding to five
-years does not move it there either. A parent with an estimated window limits the child the same
-way: after all estimates of a run are made, a child whose window starts before its parent's
-(this run's estimate, or the one in the file when the parent is skipped) is raised to it,
-repeated until nothing moves; if that leaves no room it is a conflict. Tests:
+**Fix (general), as ruled by the PM.** A relative up the person's own line (not through a spouse)
+limits the child's window start by its birth (the lower end of a stated `born`) or by a period
+whose start is open ("after X": a relationship that begins then, as Keturah's marriage). The
+rounding to five years does not move the window before it either. A period with a known start is
+a scene that shows the parent alive, not that the children came after it, so it does not limit
+(Korah's rebellion, 1512-1474 BCE; Ex 6:24 lists his sons before the Exodus). A parent's
+estimated window limits the child the same way when it starts with a birth (counted from a
+birth, joined with a first period, or taken from the stated dates; a window counted only from
+first periods does not): after all estimates of a run are made, a child whose window starts
+before such a parent's (this run's estimate, or the one in the file when the parent is skipped)
+is raised to it, repeated until nothing moves; if that leaves no room it is a conflict. Tests:
 `ParentsFirst.test_mother_dated_by_a_period_bounds_the_child`,
-`ParentsFirst.test_estimated_parent_window_floors_the_child`.
+`ParentsFirst.test_estimated_parent_window_floors_the_child`,
+`ParentsFirst.test_parent_scene_with_a_closed_start_does_not_limit`,
+`ParentsFirst.test_estimated_first_period_window_of_a_parent_does_not_floor`.
+
+The first version (af37442) let any reference limit, scenes included; it moved Korah's sons and
+their line to 1512 BCE and Nahor's sons by Milcah to 1975 BCE. The ruling (8c77064) and refresh
+(224a0c0) put those 13 windows back exactly on their v5 values.
 
 For Keturah's sons this limit (after 1881 BCE) leaves the count from Abraham (1988-1926 BCE) no
 room: they are handled by (e).
@@ -114,25 +126,26 @@ Dry run after v6 (`--refresh`): 2871 people; 714 estimated (19 of them from stat
 | `--write` (5d89fa6) | 21 | 0 | 0 |
 | `--write --refresh` (af37442) | 0 | 23 | 0 |
 | hand removal (6154c1a) | 0 | 0 | 6 |
-| **total** | **21** | **23** | **6** |
+| `--write --refresh` after the ruling (224a0c0) | 0 | 13 (back to v5) | 0 |
+| **net, against the file before v6** | **21** | **10** | **6** |
 
-Note-only changes are not counted (233 in the refresh, all a measured pair count going from 37
-to 38 after the Jeduthun links of f49bf4b). The 21 added: the 19 above and Joses and James the
-less (30-85 CE).
+Note-only changes are not counted (233, all a measured pair count going from 37 to 38 after the
+Jeduthun links of f49bf4b). The 21 added: the 19 above and Joses and James the less (30-85 CE).
 
-**Windows that moved more than 100 years** (start of the window):
+The 10 windows changed against the file before v6:
 
 | person | before | after | reason |
 |---|---|---|---|
-| abiasaph, assir-son-of-korah, elkanah-son-of-korah | 1650-1400 BCE | 1512-1400 BCE (138) | (a): not before the start of their father Korah's period, 1512-1474 BCE (the rebellion, Num 16) |
-| elkanah-son-of-assir | 1620-1310 BCE | 1512-1310 BCE (108) | (a): Korah, two generations up |
+| abida, eldaah, ephah-, epher-, hanoch-son-of-midian, dedan-, sheba-son-of-jokshan | 1960-1830 BCE | 1881-1830 BCE (79) | (a): Keturah's period, open start after 1881 BCE, two generations up |
+| hilkiah-father-of-amaziah | 1655-1120 BCE | 1590-1120 BCE (65) | (a): his parent Amzi's estimated window, which starts with a birth |
+| kore-father-of-shallum, nethanel-father-of-shemaiah | 1090-1045 BCE | 1135-1045 BCE (45) | not v6: their notes were from an older estimator (era split at 1700 BCE); v5's dry run gives the same |
 
-Not in the file before, so counted as added, but 109 years later than v5's dry run: Keturah's six
-sons (v5 1990-1925 BCE, now 1881-1843 BCE). The other moves are under 80 years: Keturah's
-grandsons through Midian and Jokshan (1960 → 1881 BCE, 79), Ebiasaph (78), Hilkiah father of
-Amaziah (65, his parent's estimate), Nahor's sons by Milcah (2020 → 1975 BCE, 45, Milcah's
-estimate), Kore and Nethanel (1090 → 1135 BCE, 45: their file notes were still from an older
-estimator; the dry run of v5 gives the same), Aram son of Kemuel (15).
+**Windows that moved more than 100 years versus v5** (v5's dry run with `--refresh`, before any
+v6 change, against the data now): only Keturah's six sons, zimran, jokshan, medan,
+midian-son-of-abraham, ishbak and shuah, 1990-1925 BCE in v5 and 1881-1843 BCE now (109 years):
+(a) and (e), after their mother's period starts and before Abraham's death. They had no estimate
+in the file before v6, so in the table above they count as added. The Korah windows that moved
+138 and 108 years in af37442 are back on their v5 values.
 
 Strict check after every data commit:
 `cargo run -q -p bibliamap-timeline --offline -- check --strict 2>&1 | grep -v 'cannot be placed'`
@@ -140,17 +153,15 @@ Strict check after every data commit:
 
 ## Concerns for the owner
 
-- **A parent dated by a later scene.** Rule (a) places Korah's sons no earlier than his rebellion
-  (1512-1474 BCE), though Ex 6:24 already lists them around the Exodus, so they were probably born
-  before it. The window still covers years they were alive (they survived, Num 26:11), but as a
-  birth window it is late. If the rule should apply only to parents dated by birth, or to a
-  period such as Keturah's marriage but not to a single scene, that needs a decision; it affects
-  the 4 Korah windows above.
-- **Mixed kinds.** An estimated parent's window floors a child's even when one is a first-period
-  window and the other a birth window (Milcah's window is counted from her son Bethuel's period;
-  it moves Nahor's sons from 2020 to 1975 BCE).
+- **The stated-date windows of (e) still take any forefather reference as their lower end**,
+  scenes included (unchanged, as ruled). None of the 19 uses a scene today (Keturah's open-start
+  period, Judah's and Asher's births), but a future one could.
+- **Telling a written estimate's kind.** When a parent is skipped (no `--refresh`), whether its
+  written window starts with a birth is read from its note ("from its born", or "from the stated
+  dates alone"). Notes written by hand in another form are not used as limits.
 - **Stated-date windows are loose by design**: Perez and Hamul, father and son, get the same
   1774-1728 BCE; nothing excludes a father and son born in the same year.
+- **Joel's line** (1 Chr 5:4-6) is now unplaced: 6 more "cannot be placed" warnings.
 - **Unchanged from v5**: zadok-son-of-azor, achim and eliud (Matt 1:13-15) are conflicts between
   Zerubbabel and Joseph; their older estimates stay in the file. Jezebel (Ethbaal vs Ahaziah) is
   a conflict with no estimate.

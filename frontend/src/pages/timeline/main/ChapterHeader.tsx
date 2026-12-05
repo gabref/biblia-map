@@ -1,0 +1,75 @@
+import { useState } from 'react';
+import { useLocale, useT } from '../../../i18n';
+import { AppLink } from '../../../routing/AppLink';
+import { timelineHref, type RouteParams } from '../../../routing/routes';
+import type { Chapter, Prophecy } from '../../../timeline/contract';
+import type { TimelineStore } from '../../../timeline/data/store';
+import { formatRange, formatWhen } from '../../../timeline/format/dates';
+import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
+import { txt } from '../../../timeline/format/text';
+import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { pinColors, visible } from './mainLayout';
+import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
+
+export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
+export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpin }: ChapterProps & {
+   pins: readonly string[]; onUnpin(id: string): void;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const state = refersState(chapter, store.set, chapter.unverifiedLinks);
+   return <header className="main-chapter-header">
+      <div className="main-chapter-heading"><span className="eyebrow">{t('timeline.main.selectedChapter')}</span>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} /></div>
+      <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatWhen(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>
+      {chapter.refersTo?.map((r, i) => {
+         const ref = referenceText(r, store, locale);
+         return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.name} <small>{ref.date}</small></span>;
+      })}
+      {state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
+         : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
+      {prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
+         ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
+      {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
+         const name = chapterName(id, store, locale);
+         return <span key={id} className="main-reference"><i style={{ background: pinColors[i] }} />{name}
+            <button type="button" className="main-mini" aria-label={t('timeline.main.unpin', { name })} onClick={() => onUnpin(id)}>×</button></span>;
+      })}</div>}
+   </header>;
+}
+export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, onChapter }: {
+   store: TimelineStore; target: Target; scale: TimeScale; windowed: boolean; book: number | null;
+   onClear(): void; onChapter(id: string): void;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const [open, setOpen] = useState(false);
+   const matches = whoSpeaks(store, target);
+   function shown(id: string) {
+      const entry = store.get(id);
+      return entry?.kind === 'chapter' && (!book || entry.row.book === book) && visible(entry.row.written, scale);
+   }
+   const chapters = matches.chapters.filter(shown);
+   const prophecies = store.prophecies().filter(p => matches.prophecies.includes(p.id) && shown(p.chapters[0]));
+   const entry = 'id' in target && store.get(target.id);
+   const yearsBadge = target.kind === 'years' || (entry && entry.kind === 'event' && entry.row.scope === 'world' && !matches.chapters.length);
+   const label = entry ? entryName(entry, store, locale) : target.kind === 'years'
+      ? t('timeline.main.aroundYear', { year: formatRange(target.lo, target.hi, locale) }) : t('timeline.main.stillFuture');
+   return <div className="main-who">
+      <div className="main-row">
+         {(chapters.length + prophecies.length > 0) && <button className="main-mini" type="button" aria-expanded={open}
+            aria-label={t(open ? 'timeline.main.listHide' : 'timeline.main.listShow')} onClick={() => setOpen(!open)}>
+            {open ? '▾' : '▸'} {t('timeline.main.list')}</button>}
+         <strong className="main-gold">{t(target.kind === 'group' ? 'timeline.main.worldPower' : yearsBadge
+            ? 'timeline.main.writtenOrReferred' : 'timeline.main.whoSpeaks')}</strong>
+         <span>{label}</span><small>{t('timeline.main.targetCount', { chapters: chapters.length, prophecies: prophecies.length })}</small>
+         {windowed && <small>{t('timeline.main.inWindow')}</small>}
+         <button type="button" className="main-mini" onClick={onClear}>{t('timeline.main.clearTarget')}</button>
+      </div>
+      {open && <div className="main-row">
+         {prophecies.slice(0, 6).map(p => <button type="button" className="main-chip main-gold" key={p.id}
+            onClick={() => onChapter(p.chapters[0])}>◇ {txt(p.title, locale)}</button>)}
+         {chapters.slice(0, 16).map(id => <button type="button" className="main-chip" key={id}
+            onClick={() => onChapter(id)}>{chapterName(id, store, locale)}</button>)}
+      </div>}
+   </div>;
+}

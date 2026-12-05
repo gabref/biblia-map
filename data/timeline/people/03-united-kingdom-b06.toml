@@ -47,6 +47,7 @@ id = "eleazar-son-of-dodo"
 name = { en = "Eleazar (son of Dodo)", it = "Eleazaro (figlio di Dodo)" }
 aliases = ["Eleazar son of Dodo"]
 sex = "male"
+parents = ["dodo-the-ahohite"]
 refs = ["2 Sam 23:9-10"]
 importance = "minor"
 sources = ["2 Sam 23:9-10"]
@@ -66,6 +67,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "shammah-son-of-agee"
 name = { en = "Shammah (son of Agee)", it = "Samma (figlio di Aghee)" }
 sex = "male"
+parents = ["agee"]
 refs = ["2 Sam 23:11-12"]
 importance = "minor"
 sources = ["2 Sam 23:11-12"]
@@ -142,6 +144,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "ira-son-of-ikkesh"
 name = { en = "Ira (son of Ikkesh)", it = "Ira (figlio di Icches)" }
 sex = "male"
+parents = ["ikkesh"]
 refs = ["2 Sam 23:26"]
 importance = "minor"
 sources = ["2 Sam 23:26"]
@@ -218,6 +221,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "heleb"
 name = { en = "Heleb", it = "Eleb" }
 sex = "male"
+parents = ["baanah-the-netophathite"]
 refs = ["2 Sam 23:29"]
 importance = "minor"
 sources = ["2 Sam 23:29"]
@@ -237,6 +241,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "ittai-son-of-ribai"
 name = { en = "Ittai (son of Ribai)", it = "Ittai (figlio di Ribai)" }
 sex = "male"
+parents = ["ribai"]
 refs = ["2 Sam 23:29"]
 importance = "minor"
 sources = ["2 Sam 23:29"]
@@ -351,6 +356,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "jonathan-one-of-the-thirty"
 name = { en = "Jonathan (one of David’s thirty)", it = "Gionatan (uno dei trenta di Davide)" }
 sex = "male"
+parents = ["jashen"]
 refs = ["2 Sam 23:32"]
 importance = "minor"
 sources = ["2 Sam 23:32"]
@@ -370,6 +376,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "ahiam"
 name = { en = "Ahiam", it = "Aiam" }
 sex = "male"
+parents = ["sharar"]
 refs = ["2 Sam 23:33"]
 importance = "minor"
 sources = ["2 Sam 23:33"]
@@ -408,6 +415,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "eliphelet-son-of-ahasbai"
 name = { en = "Eliphelet (son of Ahasbai)", it = "Elifelet (figlio di Aasbai)" }
 sex = "male"
+parents = ["ahasbai"]
 refs = ["2 Sam 23:34"]
 importance = "minor"
 sources = ["2 Sam 23:34"]
@@ -504,6 +512,7 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "igal-son-of-nathan"
 name = { en = "Igal (son of Nathan)", it = "Igal (figlio di Natan)" }
 sex = "male"
+parents = ["nathan-of-zobah"]
 refs = ["2 Sam 23:36"]
 importance = "minor"
 sources = ["2 Sam 23:36"]
@@ -685,6 +694,7 @@ notes = "Window: the scene of 1 Ki 1:5-10 falls in David’s last days (1 Ki 1:1
 id = "achish-son-of-maacah"
 name = { en = "Achish (son of Maacah)", it = "Achis (figlio di Maaca)" }
 sex = "male"
+parents = ["maacah-father-of-achish"]
 roles = ["ruler"]
 refs = ["1 Ki 2:39-40"]
 importance = "minor"
@@ -725,6 +735,7 @@ notes = "Window: the list of 1 Ki 4:2-6 describes Solomon’s officials while he
 id = "ahijah-son-of-shisha"
 name = { en = "Ahijah (son of Shisha)", it = "Ahia (figlio di Sisa)" }
 sex = "male"
+parents = ["shisha"]
 relations = [{ person = "elihoreph", kind = "sibling" }]
 refs = ["1 Ki 4:3"]
 importance = "minor"
@@ -745,6 +756,7 @@ notes = "Window: the list of 1 Ki 4:2-6 describes Solomon’s officials while he
 id = "elihoreph"
 name = { en = "Elihoreph", it = "Elioref" }
 sex = "male"
+parents = ["shisha"]
 relations = [{ person = "ahijah-son-of-shisha", kind = "sibling" }]
 refs = ["1 Ki 4:3"]
 importance = "minor"

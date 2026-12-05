@@ -251,6 +251,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "jehoshaphat-son-of-ahilud"
 name = { en = "Jehoshaphat (son of Ahilud)", it = "Giosafat (figlio di Ailud)" }
 sex = "male"
+parents = ["ahilud"]
 refs = ["2 Sam 8:16", "2 Sam 20:24", "1 Ki 4:3"]
 importance = "minor"
 confidence = "high"
@@ -310,6 +311,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "zadok-son-ahitub-priest"
 name = { en = "Zadok (son of Ahitub)", it = "Zadoc (figlio di Ahitub)" }
 sex = "male"
+parents = ["ahitub-father-of-zadok"]
 roles = ["priest"]
 refs = ["2 Sam 8:17", "2 Sam 15:24-29", "1 Ki 1:32-45", "1 Ki 2:35"]
 tags = ["priest"]
@@ -331,6 +333,7 @@ notes = "Window: from David’s reign over all Israel (1070 BCE, entry david; 2 
 id = "benaiah-son-of-jehoiada"
 name = { en = "Benaiah (son of Jehoiada)", it = "Benaia (figlio di Ieoiada)" }
 sex = "male"
+parents = ["jehoiada-father-of-benaiah"]
 refs = ["2 Sam 8:18", "2 Sam 23:20-23", "1 Ki 2:29-46"]
 tags = ["army-chief"]
 importance = "minor"
@@ -370,6 +373,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "machir-son-of-ammiel"
 name = { en = "Machir (son of Ammiel)", it = "Machir (figlio di Ammiel)" }
 sex = "male"
+parents = ["ammiel-father-of-machir"]
 refs = ["2 Sam 9:4-5", "2 Sam 17:27"]
 importance = "minor"
 confidence = "high"
@@ -577,6 +581,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the three year
 id = "amasa-son-of-abigail"
 name = { en = "Amasa", it = "Amasa" }
 sex = "male"
+parents = ["abigail-sister-of-zeruiah", "ithra"]
 died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 20:10"], notes = "Window: killed by Joab during Sheba’s revolt, in David’s reign at Jerusalem (2 Sam 20:3-10), 1070-1037 BCE. No source gives the year." }
 refs = ["2 Sam 17:25", "2 Sam 19:13", "2 Sam 20:4-12", "1 Ki 2:5", "1 Ki 2:32"]
 tags = ["army-chief"]
@@ -655,6 +660,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "sheba-son-of-bichri"
 name = { en = "Sheba (son of Bichri)", it = "Seba (figlio di Bicri)" }
 sex = "male"
+parents = ["bichri"]
 died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 20:22"], notes = "Window: killed during his own revolt in David’s reign at Jerusalem (2 Sam 20:1-22), 1070-1037 BCE. No source gives the year." }
 refs = ["2 Sam 20:1-22"]
 importance = "minor"
@@ -676,6 +682,7 @@ id = "adoniram"
 name = { en = "Adoram", it = "Adoram" }
 aliases = ["Adoniram", "Hadoram"]
 sex = "male"
+parents = ["abda-father-of-adoniram"]
 died = { year = "997 BCE", confidence = "medium", sources = ["1 Ki 12:18", { cite = "it-1 “Adoniram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000112" }], notes = "Insight places the stoning at the revolt at Shechem in 997 BCE, the start of Rehoboam’s reign (entry rehoboam, 997-980 BCE)." }
 refs = ["2 Sam 20:24", "1 Ki 4:6", "1 Ki 5:14", "1 Ki 12:18"]
 importance = "minor"
@@ -815,6 +822,7 @@ notes = "Window: David’s whole reign, 1077-1037 BCE (entry david; 2 Sam 5:4-5)
 id = "elhanan-son-of-jaare-oregim"
 name = { en = "Elhanan (son of Jaare-oregim)", it = "Elanan (figlio di Iaare-Oreghim)" }
 sex = "male"
+parents = ["jaare-oregim"]
 refs = ["2 Sam 21:19"]
 importance = "minor"
 confidence = "medium"

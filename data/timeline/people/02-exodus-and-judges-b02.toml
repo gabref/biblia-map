@@ -659,6 +659,7 @@ notes = "Window: seen at Hebron by the spies c. 1512 BCE (entry twelve-spies-sen
 id = "anak"
 name = { en = "Anak", it = "Anac" }
 sex = "male"
+parents = ["arba"]
 born = { year = "before 1512 BCE", confidence = "low", notes = "Ancestor of Anakim seen at Hebron c. 1512 BCE (Num 13:22,33). Only an upper bound: no source dates this person’s birth, and the number of generations is not given." }
 region = "judah"
 refs = ["Num 13:33", "Josh 15:13"]

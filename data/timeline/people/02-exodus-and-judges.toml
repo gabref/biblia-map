@@ -330,6 +330,8 @@ periods = [{ region = "transjordan", when = { to = "1473 BCE" }, role = "reigned
 id = "othniel"
 name = { en = "Othniel", it = "Otniel" }
 sex = "male"
+spouses = ["achsah"]
+parents = ["kenaz-father-of-othniel"]
 roles = ["judge"]
 relations = [{ person = "caleb-son-of-jephunneh", kind = "relative", label = { en = "nephew of Caleb", it = "nipote di Caleb" }, confidence = "medium", notes = "Judg 3:9 calls Kenaz Caleb’s younger brother; it-2 “Othniel” reads the Hebrew so that Othniel is Caleb’s nephew." }]
 region = "canaan"
@@ -594,6 +596,7 @@ periods = [{ place = "shiloh", when = { to = "before 1137 BCE" }, role = "served
 id = "elkanah-father-of-samuel"
 name = { en = "Elkanah", it = "Elcana" }
 sex = "male"
+parents = ["jeroham-father-of-elkanah"]
 spouses = ["hannah"]
 region = "canaan"
 refs = ["1 Sam 1:1-2:11"]

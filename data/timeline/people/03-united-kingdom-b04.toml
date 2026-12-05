@@ -55,6 +55,7 @@ notes = "Window: only an upper bound. The request for a king (1 Sam 8:4-5) comes
 id = "ahijah-priest"
 name = { en = "Ahijah (son of Ahitub)", it = "Ahia (figlio di Ahitub)" }
 sex = "male"
+parents = ["ahitub-father-of-ahimelech"]
 roles = ["priest"]
 region = "canaan"
 refs = ["1 Sam 14:3", "1 Sam 14:18"]
@@ -145,6 +146,7 @@ notes = "Window: David’s years before he became king, from his derived birth (
 id = "ahinoam-wife-of-saul"
 name = { en = "Ahinoam (wife of Saul)", it = "Ahinoam (moglie di Saul)" }
 sex = "female"
+parents = ["ahimaaz-father-of-ahinoam"]
 spouses = ["saul"]
 region = "canaan"
 refs = ["1 Sam 14:50"]
@@ -294,6 +296,7 @@ notes = "Window: David’s years before he became king, from his derived birth (
 id = "ahimelech-priest-of-nob"
 name = { en = "Ahimelech (priest of Nob)", it = "Ahimelec (sacerdote di Nob)" }
 sex = "male"
+parents = ["ahitub-father-of-ahimelech"]
 roles = ["priest"]
 region = "canaan"
 refs = ["1 Sam 21:1-9", "1 Sam 22:9-19"]
@@ -336,6 +339,7 @@ notes = "Window: David’s years before he became king, up to the end of Saul’
 id = "achish-son-of-maoch"
 name = { en = "Achish (king of Gath)", it = "Achis (re di Gat)" }
 sex = "male"
+parents = ["maoch"]
 roles = ["ruler"]
 region = "philistia"
 refs = ["1 Sam 21:10", "1 Sam 27:2"]
@@ -439,6 +443,7 @@ notes = "Window: from David’s flight (derived birth 1107 BCE) to the end of hi
 id = "palti-son-of-laish"
 name = { en = "Palti (son of Laish)", it = "Palti (figlio di Lais)" }
 sex = "male"
+parents = ["laish"]
 spouses = ["michal"]
 region = "canaan"
 refs = ["1 Sam 25:44", "2 Sam 3:15-16"]
@@ -639,6 +644,7 @@ notes = "Window: from his birth at Hebron (1077-1070 BCE) to the end of David’
 id = "talmai-king-of-geshur"
 name = { en = "Talmai (king of Geshur)", it = "Talmai (re di Ghesur)" }
 sex = "male"
+parents = ["ammihud-father-of-talmai"]
 roles = ["ruler"]
 region = "canaan"
 refs = ["2 Sam 3:3", "2 Sam 13:37"]
@@ -756,6 +762,7 @@ notes = "Date of the event adonijah-bid-solomon-anointed (1037 BCE); the date is
 id = "rizpah"
 name = { en = "Rizpah", it = "Rizpa" }
 sex = "female"
+parents = ["aiah-father-of-rizpah"]
 region = "canaan"
 refs = ["2 Sam 3:7", "2 Sam 21:8-11"]
 importance = "minor"
@@ -777,6 +784,7 @@ notes = "Window: from Saul’s accession (1117 BCE, entry saul) to the end of Da
 id = "baanah-son-of-rimmon"
 name = { en = "Baanah (son of Rimmon)", it = "Baana (figlio di Rimmon)" }
 sex = "male"
+parents = ["rimmon"]
 died = { between = ["1077 BCE", "1075 BCE"], confidence = "low", sources = ["2 Sam 4:12"], notes = "Derived: David had them killed right after the murder of Ish-bosheth (2 Sam 4:12), dated by the window of entry ish-bosheth. No year stated." }
 region = "canaan"
 refs = ["2 Sam 4:2-12"]
@@ -798,6 +806,7 @@ notes = "Window: Ish-bosheth’s reign, 1078-1075 BCE (entry ish-bosheth, a deri
 id = "rechab-son-of-rimmon"
 name = { en = "Rechab (son of Rimmon)", it = "Recab (figlio di Rimmon)" }
 sex = "male"
+parents = ["rimmon"]
 died = { between = ["1077 BCE", "1075 BCE"], confidence = "low", sources = ["2 Sam 4:12"], notes = "Derived: David had them killed right after the murder of Ish-bosheth (2 Sam 4:12), dated by the window of entry ish-bosheth. No year stated." }
 region = "canaan"
 refs = ["2 Sam 4:2-12"]

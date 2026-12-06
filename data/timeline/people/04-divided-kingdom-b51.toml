@@ -212,13 +212,23 @@ sources = ["1 Chr 8:4"]
 notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
+id = "gera-son-of-bela"
+name = { en = "Gera", it = "Ghera" }
+sex = "male"
+ancestors = [{ person = "bela-son-of-benjamin", refs = "1 Chr 8:5" }]
+refs = ["1 Chr 8:5"]
+importance = "minor"
+sources = ["1 Chr 8:5", { cite = "it-1 “Ghera”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001656" }]
+notes = "1 Chr 8:5 names a Gera among the sons of Bela (Gera, Shephuphan, Huram), after the Gera of 8:3 (entry gera-son-of-benjamin). it-1 “Ghera”, no. 2 calls him evidently another descendant of Bela, a Benjaminite, and says he may be the Gera of 1 Chr 8:7 (entry gera-son-of-ehud), so a match is possible, not certain, and the entries are kept apart. Bela is linked as an ancestor, not a parent, because Insight says “descendant”."
+
+[[people]]
 id = "gera-son-of-ehud"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
 refs = ["1 Chr 8:7"]
 importance = "minor"
 sources = ["1 Chr 8:6", "1 Chr 8:7"]
-notes = "1 Chr 8:6-7: among the sons of Ehud, heads of the paternal houses of Geba, Naaman, Ahijah and Gera; \"he was the one who took them into exile and he became father to Uzza and Ahihud\". The Ehud of 8:6 is not shown to be any Ehud in the data (ehud-son-of-bilhan, 1 Chr 7:10, is not said to be him), so no parent link is made. Not shown to be the Gera son of Bela of 8:3 and 8:5 (entry gera-son-of-benjamin): it-1 “Ghera”, no. 2 says tentatively that a Gera, another descendant of Bela, may be this one; kept apart. Split from gera-son-of-benjamin-exiler."
+notes = "1 Chr 8:6-7: among the sons of Ehud, heads of the paternal houses of Geba, Naaman, Ahijah and Gera; \"he was the one who took them into exile and he became father to Uzza and Ahihud\". The Ehud of 8:6 is not shown to be any Ehud in the data (ehud-son-of-bilhan, 1 Chr 7:10, is not said to be him), so no parent link is made. Possibly the same Gera as the one of 8:5 (entry gera-son-of-bela): it-1 “Ghera”, no. 2 says tentatively that he may be; kept apart. Not the Gera of 8:3 (entry gera-son-of-benjamin). Split from gera-son-of-benjamin-exiler."
 
 [[people]]
 id = "huram"

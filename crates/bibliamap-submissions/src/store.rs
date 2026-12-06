@@ -208,6 +208,17 @@ pub fn insert_submission(
    now: i64,
 ) -> Result<Created, StoreError> {
    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+   let created = insert_submission_in(&tx, new, now)?;
+   tx.commit()?;
+   Ok(created)
+}
+
+/// Inserts inside the caller's transaction, which should be `Immediate` and which the caller commits.
+pub fn insert_submission_in(
+   tx: &rusqlite::Transaction,
+   new: &NewSubmission,
+   now: i64,
+) -> Result<Created, StoreError> {
    let year = utc_year(now);
    let seq: u32 = tx.query_row(
       "SELECT COALESCE(MAX(ref_seq), 0) + 1 FROM submission WHERE ref_year = ?1",
@@ -254,8 +265,7 @@ pub fn insert_submission(
       "INSERT INTO credit (id, submission_id, name, proposed_name, credited) VALUES (?1, ?2, ?3, NULL, ?4)",
       params![credit_id, id, new.credit_name, new.credit_name.is_some()],
    )?;
-   let event_id = log_move(&tx, id, Actor::System, None, new.state, now)?;
-   tx.commit()?;
+   let event_id = log_move(tx, id, Actor::System, None, new.state, now)?;
    Ok(Created {
       id,
       reference,

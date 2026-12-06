@@ -281,6 +281,66 @@ async fn the_challenge_is_rate_limited() {
    assert_eq!(res.status, 429);
 }
 
+#[tokio::test]
+async fn the_owner_notice_links_to_the_admin_api() {
+   let app = TestApp::new();
+   let res = app.submit(valid_form()).await;
+   assert_eq!(res.status, 202);
+   let id: i64 = app.state.db.with(|c| {
+      c.query_row("SELECT id FROM submission", [], |r| r.get(0))
+         .unwrap()
+   });
+   deliver_due(&app.state).await;
+   let sent = app.mailer.sent();
+   assert!(
+      sent[0].text.contains(&format!(
+         "https://bibliamap.example.test/api/admin/submissions/{id}"
+      )),
+      "{}",
+      sent[0].text
+   );
+}
+
+#[tokio::test]
+async fn a_failed_enqueue_leaves_no_submission() {
+   let app = TestApp::new();
+   app.state.db.with(|c| {
+      c.execute_batch(
+         "CREATE TRIGGER no_outbox BEFORE INSERT ON email_outbox BEGIN SELECT RAISE(ABORT, 'full'); END;",
+      )
+      .unwrap()
+   });
+   let res = app.submit(valid_form()).await;
+   assert_eq!(res.status, 500);
+   assert_eq!(res.json()["errors"][0]["code"], "server");
+   assert_eq!(app.count("submission"), 0);
+   assert_eq!(app.count("event"), 0);
+   assert_eq!(app.count("credit"), 0);
+}
+
+#[tokio::test]
+async fn exactly_5_seconds_is_not_too_fast() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(5);
+   let res = app
+      .submit_with_from(&solve(&challenge), valid_form(), "203.0.113.9")
+      .await;
+   assert_eq!(res.status, 202);
+   assert_eq!(column_of(&app, "state", &reference_of(&res)), "received");
+}
+
+#[tokio::test]
+async fn a_challenge_exactly_7200_seconds_old_is_accepted() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(7_200);
+   let res = app
+      .submit_with_from(&solve(&challenge), valid_form(), "203.0.113.9")
+      .await;
+   assert_eq!(res.status, 202);
+}
+
 #[test]
 #[ignore = "versions.ts arrives in Task 12"]
 fn frontend_versions_match_the_service() {

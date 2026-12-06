@@ -9,7 +9,7 @@ use axum::extract::rejection::BytesRejection;
 use axum::extract::{ConnectInfo, State};
 use axum::http::{HeaderMap, StatusCode};
 use chrono::DateTime;
-use rusqlite::{Connection, OptionalExtension, params};
+use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
 use crate::challenge::{self, Challenge, PowCheck, PowSolution};
@@ -185,13 +185,17 @@ fn record(
       notice_version: NOTICE_VERSION.to_owned(),
       licence_version: LICENCE_VERSION.to_owned(),
    };
-   let created = store::insert_submission(conn, &new, now)?;
+   let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+   let created = store::insert_submission_in(&tx, &new, now)?;
    if state != Phase::Spam {
-      let admin_url = format!("{}/admin/submissions/{}", cfg.public_base_url, created.id);
+      let admin_url = format!(
+         "{}/api/admin/submissions/{}",
+         cfg.public_base_url, created.id
+      );
       let (subject, text) =
          templates::new_submission(&created.reference, new.kind, &clean.title, &admin_url);
       outbox::enqueue(
-         conn,
+         &tx,
          &format!("event-{}", created.event_id),
          Some(created.id),
          Recipient::Owner,
@@ -200,6 +204,7 @@ fn record(
          now,
       )?;
    }
+   tx.commit()?;
    Ok((created, state))
 }
 

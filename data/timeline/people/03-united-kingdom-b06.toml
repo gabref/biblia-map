@@ -30,7 +30,7 @@ name = { en = "Josheb-basshebeth", it = "Ioseb-Bassebet" }
 sex = "male"
 refs = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2"]
 importance = "minor"
-sources = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2"]
+sources = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2", { cite = "it-1 “Iasobeam”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002336" }]
 aliases = ["Jashobeam", "Iasobeam"]
 parents = ["zabdiel-father-of-jashobeam"]
 notes = "A Tahchemonite, head of the three, the first group of David’s mighty warriors (2 Sam 23:8). 1 Chr 11:11 calls the head of the three Jashobeam, a Hachmonite, who wielded his spear; 1 Chr 27:2 names Jashobeam the son of Zabdiel over the first division (it-1 “Jashobeam” no. 2). The Korahite Jashobeam of 1 Chr 12:6 is a different man unless confirmed."

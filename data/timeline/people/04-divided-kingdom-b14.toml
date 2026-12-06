@@ -149,7 +149,7 @@ importance = "minor"
 tags = ["military", "temple"]
 confidence = "high"
 sources = ["2 Chr 23:1"]
-notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse names his father Jeroham, not King Jehoram, and the id says the same. His father is not an entry here (see the report, genealogy)."
+notes = "Named among the chiefs of hundreds with whom Jehoiada made a pact in the seventh year (2 Chr 23:1). The verse names his father Jeroham, not King Jehoram, and the id says the same. His father Jeroham is linked as his parent (2 Chr 23:1)."
 
 [[people.periods]]
 region = "judah"
@@ -316,12 +316,12 @@ name = { en = "Azariah (priest who opposed Uzziah)", it = "Azaria (sacerdote che
 sex = "male"
 roles = ["priest"]
 region = "judah"
-refs = ["2 Chr 26:17"]
+refs = ["2 Chr 26:17", "2 Chr 26:20"]
 importance = "minor"
 tags = ["priest"]
 confidence = "high"
-sources = ["2 Chr 26:16-17"]
-notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). The verse calls him “the priest”, not chief priest, and the id says the same. He is not Uzziah’s other name Azariah."
+sources = ["2 Chr 26:16-17", "2 Chr 26:20"]
+notes = "The priest who, with 80 other priests, went in after Uzziah when he entered the temple to burn incense (2 Chr 26:16-17). 2 Chr 26:17 calls him “the priest”; 2 Chr 26:20 calls him “Azariah the chief priest”, so he held the chief priest’s rank (the id keeps the plainer description). He is not Uzziah’s other name Azariah."
 
 [[people.periods]]
 region = "judah"
@@ -427,10 +427,10 @@ importance = "minor"
 tags = ["ephraim"]
 confidence = "high"
 sources = ["2 Chr 28:8-15"]
-notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Jehohanan is named only as a relation (see the report, genealogy), so no parent link is written."
+notes = "Named as one of the chiefs of the Ephraimites who confronted at Samaria the army returning with the captives from Judah (2 Chr 28:8-9, 12) and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Jehohanan is linked as his parent (2 Chr 28:12)."
 
 [[people.periods]]
-region = "judah"
+region = "samaria"
 when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
@@ -449,10 +449,10 @@ importance = "minor"
 tags = ["ephraim"]
 confidence = "high"
 sources = ["2 Chr 28:8-15"]
-notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Meshillemoth is named only as a relation (see the report, genealogy), so no parent link is written."
+notes = "Named as one of the chiefs of the Ephraimites who confronted at Samaria the army returning with the captives from Judah (2 Chr 28:8-9, 12) and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Meshillemoth is linked as his parent (2 Chr 28:12)."
 
 [[people.periods]]
-region = "judah"
+region = "samaria"
 when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
@@ -471,10 +471,10 @@ importance = "minor"
 tags = ["ephraim"]
 confidence = "high"
 sources = ["2 Chr 28:8-15"]
-notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Shallum is named only as a relation (see the report, genealogy), so no parent link is written."
+notes = "Named as one of the chiefs of the Ephraimites who confronted at Samaria the army returning with the captives from Judah (2 Chr 28:8-9, 12) and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Shallum is linked as his parent (2 Chr 28:12)."
 
 [[people.periods]]
-region = "judah"
+region = "samaria"
 when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
@@ -493,10 +493,10 @@ importance = "minor"
 tags = ["ephraim"]
 confidence = "high"
 sources = ["2 Chr 28:8-15"]
-notes = "Named as one of the chiefs of the Ephraimites who confronted the army returning with the captives from Judah and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Hadlai is named only as a relation (see the report, genealogy), so no parent link is written."
+notes = "Named as one of the chiefs of the Ephraimites who confronted at Samaria the army returning with the captives from Judah (2 Chr 28:8-9, 12) and had them clothed, fed and taken back to Jericho (2 Chr 28:12-15). His father Hadlai is linked as his parent (2 Chr 28:12)."
 
 [[people.periods]]
-region = "judah"
+region = "samaria"
 when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "Ephraimite chief who opposed keeping the captives of Judah", it = "Capo efraimita che si oppose a trattenere i prigionieri di Giuda" }
@@ -515,7 +515,7 @@ importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "A Levite of the Merarites named among those who rose to work when Hezekiah called the Levites together (2 Chr 29:12). His father Jehallelel is named only as a relation, so no parent link is written."
+notes = "A Levite of the Merarites named among those who rose to work when Hezekiah called the Levites together (2 Chr 29:12). His father Jehallelel is linked as his parent (2 Chr 29:12)."
 
 [[people.periods]]
 region = "judah"
@@ -536,7 +536,7 @@ importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "A Levite of the Kohathites named among those who rose to work (2 Chr 29:12). His father Azariah is named without a further description in a verse that has two other Azariahs; no parent link is written."
+notes = "A Levite of the Kohathites named among those who rose to work (2 Chr 29:12). His father Azariah is named without a further description; the verse has one other Azariah, a Merarite, the son of Jehallelel (entry azariah-son-of-jehallelel), who is a different man, so the father is not linked."
 
 [[people.periods]]
 region = "judah"
@@ -574,12 +574,12 @@ name = { en = "Eden (son of Joah)", it = "Eden (figlio di Ioa)" }
 sex = "male"
 parents = ["joah-son-of-zimmah-hezekiah"]
 region = "judah"
-refs = ["2 Chr 29:12"]
+refs = ["2 Chr 29:12", "2 Chr 31:15"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
-sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father is not an entry here, so no parent link is written."
+sources = ["2 Chr 29:3", "2 Chr 29:12-17", "2 Chr 31:15", { cite = "it-1 “Eden”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001256" }]
+notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father Joah is linked as his parent (2 Chr 29:12). 2 Chr 31:15 names Eden among those who served under Kore at the contributions, so he later helped distribute them; Insight (it-1 “Eden”) says the same."
 
 [[people.periods]]
 region = "judah"
@@ -594,13 +594,14 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "jeuel-son-of-elizaphan"
 name = { en = "Jeuel (of the sons of Elizaphan)", it = "Ieuel (dei figli di Elizafan)" }
 sex = "male"
+ancestors = [{ person = "elizaphan-son-of-uzziel", refs = "2 Chr 29:13" }]
 region = "judah"
 refs = ["2 Chr 29:13"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link; he is linked as a descendant of Elizaphan the son of Uzziel (Num 3:30; ancestors)."
 
 [[people.periods]]
 region = "judah"
@@ -615,13 +616,14 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "shimri-son-of-elizaphan"
 name = { en = "Shimri (of the sons of Elizaphan)", it = "Simri (dei figli di Elizafan)" }
 sex = "male"
+ancestors = [{ person = "elizaphan-son-of-uzziel", refs = "2 Chr 29:13" }]
 region = "judah"
 refs = ["2 Chr 29:13"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link."
+notes = "Named among the Levites of the sons of Elizaphan who rose to work (2 Chr 29:13). “Sons of” is read as the clan, not as a parent link; he is linked as a descendant of Elizaphan the son of Uzziel (Num 3:30; ancestors)."
 
 [[people.periods]]
 region = "judah"
@@ -636,13 +638,14 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "mattaniah-son-of-asaph"
 name = { en = "Mattaniah (of the sons of Asaph)", it = "Mattania (dei figli di Asaf)" }
 sex = "male"
+ancestors = [{ person = "asaph", refs = "2 Chr 29:13" }]
 region = "judah"
 refs = ["2 Chr 29:13"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link."
+notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link; he is linked as a descendant of the singer Asaph (ancestors)."
 
 [[people.periods]]
 region = "judah"

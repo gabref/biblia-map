@@ -997,9 +997,9 @@ name = { en = "Gera", it = "Ghera" }
 sex = "male"
 refs = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5"]
 importance = "minor"
-sources = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5"]
+sources = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5", { cite = "it-1 “Ghera”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001656" }]
 parents = ["bela-son-of-benjamin"]
-notes = "Gen 46:21 lists him among the sons of Benjamin; 1 Chr 8:3 lists a Gera among the sons of Bela, Benjamin’s son, so the two lists are read as one man (“son of” reaching the descendant) and Bela is linked as his father. 1 Chr 8:3 and 8:5 each name a Gera and the verses do not say whether that is one son or two, so one entry holds both mentions. Not the Gera of 1 Chr 8:7, a son of Ehud (entry gera-son-of-ehud). Merged from gera-son-of-bela (1 Chr 8:3, 8:5)."
+notes = "Gen 46:21 lists him among the sons of Benjamin; 1 Chr 8:3 lists a Gera among the sons of Bela, Benjamin’s son, so the two lists are read as one man (“son of” reaching the descendant) and Bela is linked as his father. 1 Chr 8:3 and 8:5 each name a Gera and the verses do not say whether that is one son or two, so one entry holds both mentions. Not the Gera of 1 Chr 8:7, a son of Ehud (entry gera-son-of-ehud). it-1 “Ghera”, no. 1 says “sons” in Gen 46:21 apparently includes grandchildren, which fits reading the two lists as one man. Merged from gera-son-of-bela (1 Chr 8:3, 8:5)."
 
 [[people.periods]]
 region = "canaan"
@@ -1070,21 +1070,20 @@ notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from i
 id = "muppim"
 name = { en = "Muppim", it = "Muppim" }
 sex = "male"
-parents = ["benjamin"]
-refs = ["Gen 46:21", "Num 26:39"]
+parents = ["bela-son-of-benjamin"]
+aliases = ["Shephuphan", "Shephupham", "Sefufam", "Shuppim", "Sefufan", "Sufam", "Suppim"]
+refs = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", "1 Chr 7:12"]
 importance = "minor"
-sources = ["Gen 46:21", "Num 26:39"]
-aliases = ["Shephupham", "Sefufam"]
-notes = "Gen 46:21 lists Muppim among the sons of Benjamin; Num 26:38-39 lists Shephupham among the sons of Benjamin in the same place, so he is probably the same man. 1 Chr 8:5 lists a Shephuphan among the sons of Bela (entry shephuphan) and 1 Chr 7:12 a Shuppim among the sons of Ir; whether these are the same man is not stated, so no entries are merged."
-
+sources = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", { cite = "it-2 “Suppim”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004100" }]
+notes = "Gen 46:21 Muppim, Num 26:39 Shephupham and 1 Chr 8:5 Shephuphan are one man: it-2 “Suppim”, no. 1 says Suppim is called Muppim in Gen 46:21 and Sefufan in 1 Chr 8:5; the entry shephuphan is merged here. 1 Chr 8:5 gives him as a son of Bela, so Bela is the parent and Benjamin an ancestor; it-2 says he descends “through Bela and Ir”, and 1 Chr 7:12 has the Shuppim as sons of Ir, which is not made a third father. 1 Chr 7:12 has “the Shuppim” as the sons of Ir, a plural family name that Insight ties to the same Suppim."
 [[people.periods]]
 region = "canaan"
-when = { between = ["1730 BCE", "1660 BCE"] }
+when = { between = ["1700 BCE", "1570 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", "1 Chr 7:12"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "huppim"

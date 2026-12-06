@@ -116,7 +116,7 @@ tags = ["king-family"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
-notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given. This is the last of the sons born in Jerusalem (2 Sam 5:16; 1 Chr 3:8; 14:7); the earlier Eliphelet (1 Chr 3:6; also Elpelet, 14:5) is the entry eliphelet-first-of-two-sons-of-david."
 
 [[people.periods]]
 place = "jerusalem"

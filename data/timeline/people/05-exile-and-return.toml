@@ -160,13 +160,13 @@ label = { en = "Ruler of Babylon after its fall", it = "Sovrano di Babilonia dop
 id = "zerubbabel"
 name = { en = "Zerubbabel", it = "Zorobabele" }
 sex = "male"
-ancestors = [{ person = "david", kind = "blood", refs = "Matt 1:6-12" }, { person = "jehoiachin", kind = "blood", refs = "Matt 1:12" }]
+parents = ["pedaiah-son-of-jeconiah"]
 region = "judah"
 refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23", "Matt 1:12-13", "Luke 3:27"]
 tags = ["governor"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "1 Chr 3:16-19", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
-notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. Neither has an entry. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate and says the identity is likely but not asserted. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
+notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah’s son and legally Shealtiel’s (entries pedaiah-son-of-jeconiah, shealtiel); the parent link is Pedaiah, as 1 Chr 3:19 states, and Shealtiel’s role is the legal one explained in it-2 “Sealtiel”, not asserted as a second father. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate and says the identity is likely but not asserted. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between. Matt 1:6-12 gives the line from David through Jehoiachin; with the parent link to Pedaiah (a son of Jehoiachin) David and Jehoiachin are reached through the parents."
 
 [[people.periods]]
 region = "judah"
@@ -182,15 +182,14 @@ id = "jeshua-son-of-jozadak"
 name = { en = "Jeshua (high priest)", it = "Iesua (sommo sacerdote)" }
 aliases = ["Joshua", "Giosuè"]
 sex = "male"
-parents = ["jehozadak-father-high-priest"]
+parents = ["jehozadak-son-of-seraiah"]
 roles = ["priest"]
-ancestors = [{ person = "seraiah-chief-priest", kind = "blood", label = { en = "grandson of Seraiah", it = "nipote di Seraia" }, sources = [{ cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }, "1 Chr 6:14-15"] }]
 region = "judah"
 refs = ["Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Zech 3:1-8"]
 tags = ["priest", "high-priest"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "Zech 3:1", { cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }]
-notes = "Son of Jehozadak (Ezra 3:2); Jehozadak was a son of Seraiah (1 Chr 6:14-15) and went into exile when Nebuchadnezzar took Judah away (1 Chr 6:15). Called Joshua in Haggai and Zechariah. Jehozadak has no entry."
+notes = "Son of Jehozadak (Ezra 3:2); Jehozadak was a son of Seraiah (1 Chr 6:14-15) and went into exile when Nebuchadnezzar took Judah away (1 Chr 6:15). Called Joshua in Haggai and Zechariah. Jehozadak is entry jehozadak-son-of-seraiah (so Seraiah is reached through him)."
 
 [[people.periods]]
 place = "jerusalem"

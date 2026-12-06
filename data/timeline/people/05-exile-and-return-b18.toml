@@ -528,8 +528,8 @@ parents = ["hoshaiah-father-of-jezaniah"]
 region = "judah"
 refs = ["Jer 43:2"]
 importance = "minor"
-sources = ["Jer 43:2"]
-notes = "One of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3); the remnant then went to Egypt (Jer 43:4-7). Hoshaiah his father is named only as a patronymic and has no entry. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
+sources = ["Jer 43:2", { cite = "it-1 “Iaazania”, no. 4", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002264" }]
+notes = "One of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3); the remnant then went to Egypt (Jer 43:4-7). More likely the same man as Jaazaniah (Jezaniah) the son of the Maacathite (entry jaazaniah-son-of-maacathite), though perhaps his brother, according to Insight (it-1 “Iaazania”, no. 4); the verses do not say so. Hoshaiah his father is named only as a patronymic and has no entry. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
 
 [[people.periods]]
 region = "judah"

@@ -119,10 +119,10 @@ confidence = "low"
 [[people]]
 id = "asaph"
 name = { en = "Asaph", it = "Asaf" }
+parents = ["berechiah-father-of-asaph"]
 region = "judah"
 refs = ["1 Chr 16:4-7", "1 Chr 6:39"]
 tags = ["levite", "writer"]
-parents = ["berechiah-father-of-asaph"]
 notes = "1 Chr 15:17 and 6:39: Asaph the son of Berechiah."
 
 [[people.periods]]
@@ -219,7 +219,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 9:1-3", "1 Chr 8:33", "1 Chr 9:39"]
-notes = "Estimated: 1 generation up to ner and 1 generation down to abner (a sibling) (reference year 1096 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1075 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation up to ner and 1 generation down to abner (a sibling) (reference year 1096 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1075 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bath-sheba"
@@ -241,7 +241,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
-notes = "Estimated: 1 generation above solomon (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above solomon (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 # ---- Added in batch gaps-kingdom-01 (research log: docs/timeline/research-log/gaps-kingdom-01.md) ----
 # Everyone below has a window, not a year, unless a source states one; each note says why.
@@ -335,15 +335,16 @@ notes = "Window: David’s reign (1077-1037 BCE, entry david). The verses show h
 id = "absalom"
 name = { en = "Absalom", it = "Absalom" }
 sex = "male"
+aliases = ["Abishalom", "Abisalom"]
 region = "judah"
 parents = ["david", "maacah-wife-of-david"]
 born = { between = ["1077 BCE", "1070 BCE"], confidence = "high", sources = [{ cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }, "2 Sam 3:2-5"], notes = "Born at Hebron, third of the sons born there (2 Sam 3:2-5); Insight places the birth between 1077 and 1070 BCE, the years of David’s reign at Hebron." }
 died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 18:14-15"], notes = "Window only: he was killed in the forest of Ephraim in the revolt against David (2 Sam 18), while David reigned at Jerusalem (1070-1037 BCE). Insight gives no year, and the verses’ “four years” (2 Sam 15:7) is read differently in manuscripts." }
-refs = ["2 Sam 3:3", "2 Sam 13:1-39", "2 Sam 14:1-33", "2 Sam 15:1-18:33"]
+refs = ["2 Sam 3:3", "2 Sam 13:1-39", "2 Sam 14:1-33", "2 Sam 15:1-18:33", "1 Ki 15:2", "2 Chr 11:20"]
 tags = ["king-family"]
 confidence = "medium"
 sources = [{ cite = "it-1 “Absalom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000063" }, "2 Sam 3:3"]
-notes = "Insight: son of David by Maacah, daughter of Talmai king of Geshur; brother of Tamar and half brother of Amnon. Maacah is in the data and linked as his mother; Tamar is not in the data."
+notes = "1 Ki 15:2 calls Maacah, mother of King Abijah, the granddaughter of Abishalom and 2 Chr 11:20 the granddaughter of Absalom; Insight (it-1 “Absalom”) says he is apparently called Abishalom in 1 Ki 15:2, 10, so the entry abishalom is merged here (not certain). Insight: son of David by Maacah, daughter of Talmai king of Geshur; brother of Tamar and half brother of Amnon. Maacah is in the data and linked as his mother; Tamar is not in the data."
 
 [[people.periods]]
 region = "judah"
@@ -506,7 +507,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Sam 2:18", "2 Sam 17:25", "1 Chr 2:16"]
-notes = "Estimated: 1 generation above asahel-son-of-zeruiah (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above asahel-son-of-zeruiah (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ner"
@@ -518,8 +519,8 @@ region = "canaan"
 refs = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39", "1 Chr 9:36"]
 tags = ["king-family"]
 confidence = "medium"
-sources = ["1 Sam 14:50", "1 Chr 8:33", { cite = "it-2 “Ner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003226" }, "1 Chr 9:36"]
-notes = "1 Sam 14:50: Abner, Saul’s uncle, was the son of Ner (so Ner was Saul’s grandfather, as 1 Chr 8:33 and it-2 “Ner” show). 1 Chr 8:33: Ner became father to Kish, who became father to Saul. it-2 “Ner”: a Benjamite, son of Abiel (Jeiel), grandfather of Saul. Abiel is not in the data. 1 Chr 9:36 lists a Ner among the sons of Jeiel; it-1 “Abiel” (opened) says Abiel is called Jeiel in Chronicles and that he was Ner’s father, so this Ner is the son of Abiel (Jeiel); entry abiel notes the probable link to jeiel-father-of-gibeon. Merged from ner-son-of-jeiel."
+sources = ["1 Sam 14:50", "1 Chr 8:33", { cite = "it-2 “Ner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003226" }, "1 Chr 9:36", { cite = "it-1 “Chis”, nos. 2-3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002631" }]
+notes = "1 Sam 14:50: Abner, Saul’s uncle, was the son of Ner (so Ner was Saul’s grandfather, as 1 Chr 8:33 and it-2 “Ner” show). 1 Chr 8:33: Ner became father to Kish, who became father to Saul. it-2 “Ner”: a Benjamite, son of Abiel (Jeiel), grandfather of Saul. Abiel is not in the data. 1 Chr 9:36 lists a Ner among the sons of Jeiel; it-1 “Abiel” (opened) says Abiel is called Jeiel in Chronicles and that he was Ner’s father, so this Ner is the son of Abiel (Jeiel); entry abiel notes the probable link to jeiel-father-of-gibeon. it-1 “Chis”, nos. 2-3 makes Ner the brother of Kish son of Jeiel and the grandfather of Saul; the Kish son of Jeiel (entry kish-son-of-jeiel) stays distinct from Kish the father of Saul. Merged from ner-son-of-jeiel."
 
 [[people.periods]]
 region = "canaan"
@@ -528,7 +529,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39", "1 Chr 9:36"]
-notes = "Estimated: 2 generations above saul (reference year 1117 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "maacah-wife-of-david"

@@ -9,13 +9,14 @@ confidence = "medium"
 id = "zechariah-son-of-asaph"
 name = { en = "Zechariah (of the sons of Asaph)", it = "Zaccaria (dei figli di Asaf)" }
 sex = "male"
+ancestors = [{ person = "asaph", refs = "2 Chr 29:13" }]
 region = "judah"
 refs = ["2 Chr 29:13"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link."
+notes = "Named among the Levites of the sons of Asaph who rose to work (2 Chr 29:13). “Sons of” is read as the clan of the singer Asaph, not as a parent link; he is linked as a descendant of the singer Asaph (ancestors)."
 
 [[people.periods]]
 region = "judah"
@@ -30,13 +31,14 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "jehiel-son-of-heman"
 name = { en = "Jehiel (of the sons of Heman)", it = "Iehiel (dei figli di Eman)" }
 sex = "male"
+ancestors = [{ person = "heman", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link; a different man from the Jehiel of 2 Chr 31:13 and 35:8."
+notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link (he is linked as a descendant of Heman, ancestors; 2 Chr 35:15 names Heman with David and the temple musicians); he is linked as a descendant of the singer Heman (ancestors); a different man from the Jehiel of 2 Chr 31:13 and 35:8."
 
 [[people.periods]]
 region = "judah"
@@ -51,13 +53,14 @@ notes = "Window: first month of Hezekiah’s first year (2 Chr 29:3, 29:17). Ent
 id = "shimei-son-of-heman"
 name = { en = "Shimei (of the sons of Heman)", it = "Simei (dei figli di Eman)" }
 sex = "male"
+ancestors = [{ person = "heman", refs = "2 Chr 29:14" }]
 region = "judah"
 refs = ["2 Chr 29:14"]
 importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link."
+notes = "Named among the Levites of the sons of Heman who rose to work (2 Chr 29:14). “Sons of” is read as the clan of the singer Heman, not as a parent link; he is linked as a descendant of the singer Heman (ancestors)."
 
 [[people.periods]]
 region = "judah"
@@ -123,7 +126,7 @@ importance = "minor"
 tags = ["priest"]
 confidence = "high"
 sources = ["2 Chr 31:10"]
-notes = "The chief priest “of the house of Zadok” who answered Hezekiah about the heaps of contributions (2 Chr 31:10). A man named Azariah is also called supervisor of the house of the true God in 31:13; the text does not say whether it is the same man, so nothing is merged. Not the priest Azariah who opposed Uzziah (entry azariah-chief-priest-opposed)."
+notes = "The chief priest “of the house of Zadok” who answered Hezekiah about the heaps of contributions (2 Chr 31:10). A man named Azariah is also called supervisor of the house of the true God in 31:13; the text does not say whether it is the same man, so nothing is merged. Another Azariah is called “the chief priest” under Uzziah (2 Chr 26:20; entry azariah-priest-opposed-uzziah); whether the two are one man is not settled by the verses (2 Chr 26:20 and 31:10 both say “Azariah the chief priest”), so the identification is uncertain and the entries are kept apart."
 
 [[people.periods]]
 region = "judah"
@@ -166,7 +169,7 @@ importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 31:12"]
-notes = "Second to his brother Conaniah in the care of the contributions (2 Chr 31:12), then one of those Conaniah and Shimei were assisted by (31:13)."
+notes = "Second to his brother Conaniah in the care of the contributions (2 Chr 31:12), while the commissioners listed in 31:13 were assisting Conaniah and his brother Shimei; Shimei was second in charge, not one of those commissioners."
 
 [[people.periods]]
 region = "judah"
@@ -388,7 +391,7 @@ importance = "minor"
 tags = ["levite", "gatekeeper"]
 confidence = "high"
 sources = ["2 Chr 31:14"]
-notes = "A Levite gatekeeper on the east side, in charge of the voluntary offerings and of distributing the contribution and the most holy things (2 Chr 31:14). His father Imnah is only a name in the verse and is not entered (see the report)."
+notes = "A Levite gatekeeper on the east side, in charge of the voluntary offerings and of distributing the contribution and the most holy things (2 Chr 31:14). His father Imnah is linked as his parent (2 Chr 31:14)."
 
 [[people.periods]]
 region = "judah"
@@ -510,7 +513,7 @@ importance = "minor"
 tags = ["recorder", "official"]
 confidence = "high"
 sources = ["2 Chr 34:8"]
-notes = "The recorder sent by Josiah, with Shaphan and Maaseiah, to repair the house of Jehovah (2 Chr 34:8). His father Joahaz is only a name in the verse and is not entered. Not Joah son of Asaph, recorder of Hezekiah (entry joah-son-of-asaph)."
+notes = "The recorder sent by Josiah, with Shaphan and Maaseiah, to repair the house of Jehovah (2 Chr 34:8). His father Joahaz is linked as his parent (2 Chr 34:8). Not Joah son of Asaph, recorder of Hezekiah (entry joah-son-of-asaph)."
 
 [[people.periods]]
 region = "judah"
@@ -806,8 +809,8 @@ refs = ["Jer 26:22", "Jer 36:12", "Jer 36:25"]
 importance = "minor"
 tags = ["official"]
 confidence = "high"
-sources = ["Jer 26:22", "Jer 36:12", "Jer 36:25"]
-notes = "Sent by King Jehoiakim to Egypt with other men to bring back the prophet Urijah, who had fled (Jer 26:21-23). Jer 26:22 says “son of Achbor”; the parent link goes to achbor-son-of-micaiah (2 Ki 22:12), the only Achbor of the period in the data, as it-1 “Achbor” names Elnathan as his son (page opened). Jer 36:12, 25 names him among the princes who sat in the secretary’s chamber and pleaded with the king not to burn the scroll. Not the Elnathan who is father of Nehushta (entry elnathan-father-of-nehushta; the verse does not say they are one man)."
+sources = ["Jer 26:22", "Jer 36:12", "Jer 36:25", { cite = "it-1 “Elnatan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001331" }]
+notes = "Sent by King Jehoiakim to Egypt with other men to bring back the prophet Urijah, who had fled (Jer 26:21-23). Jer 26:22 says “son of Achbor”; the parent link goes to achbor-son-of-micaiah (2 Ki 22:12), the only Achbor of the period in the data, as it-1 “Achbor” names Elnathan as his son (page opened). Jer 36:12, 25 names him among the princes who sat in the secretary’s chamber and pleaded with the king not to burn the scroll. Probably the Elnathan who is father of Nehushta (2 Ki 24:8; entry elnathan-father-of-nehushta): Insight (it-1 “Elnatan”) says “probably” he is the son of Achbor; the verses do not say so, so the two entries are kept apart."
 
 [[people.periods]]
 region = "judah"
@@ -831,13 +834,14 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "elasah"
 name = { en = "Elasah (son of Shaphan)", it = "Elasa (figlio di Safan)" }
 sex = "male"
+parents = ["shaphan"]
 region = "judah"
-refs = ["Jer 29:3"]
+refs = ["Jer 29:3", "2 Ki 22:3"]
 importance = "minor"
 tags = ["envoy"]
 confidence = "high"
-sources = ["Jer 29:3"]
-notes = "Carried, with Gemariah, Jeremiah’s letter to the exiles in Babylon, sent by King Zedekiah to Nebuchadnezzar (Jer 29:1-3). The verse says “son of Shaphan” without saying he is the secretary Shaphan of Josiah (entry shaphan), so no parent link is written."
+sources = ["Jer 29:3", "2 Ki 22:3", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
+notes = "Carried, with Gemariah, Jeremiah’s letter to the exiles in Babylon, sent by King Zedekiah to Nebuchadnezzar (Jer 29:1-3). The verse says “son of Shaphan” and Insight (it-2 “Safan”) names Elasah and Gemariah among the sons of Shaphan, the king’s secretary under Josiah (2 Ki 22:3; entry shaphan), so he is linked to him; the verse itself does not say it is the same Shaphan."
 
 [[people.periods]]
 region = "judah"

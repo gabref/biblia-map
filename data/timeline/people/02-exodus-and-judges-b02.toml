@@ -132,13 +132,13 @@ notes = "Window: from the covenant at Sinai (1513 BCE, entry law-covenant) to th
 id = "uri-son-of-hur"
 name = { en = "Uri", it = "Uri" }
 sex = "male"
+parents = ["hur-firstborn-of-ephrathah"]
 born = { year = "before 1512 BCE", confidence = "low", notes = "Father of Bezalel, who worked on the tabernacle in 1513-1512 BCE (Ex 31:2; 40:17). Only an upper bound: no source dates this person’s birth, and the verses do not say whether he was alive then." }
-refs = ["Ex 31:2", "1 Chr 2:20"]
+refs = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
 importance = "minor"
 confidence = "high"
-sources = ["Ex 31:2", "1 Chr 2:20"]
-parents = ["hur-firstborn-of-ephrathah"]
-notes = "Father of Bezalel, son of Hur of Judah (Ex 31:2; 1 Chr 2:20). 1 Chr 2:19-20: Hur became father to Uri (entry hur-firstborn-of-ephrathah; whether that Hur is Moses’ companion of Ex 17 is not decided). Sinai belongs to Bezalel’s work (Ex 31:2), not to Uri."
+sources = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
+notes = "Father of Bezalel, son of Hur of Judah (Ex 31:2; 1 Chr 2:20). 1 Chr 2:19-20: “she bore Hur” and “Hur became father to Uri”, so Uri links to Hur son of Caleb (entry hur-firstborn-of-ephrathah); whether that Hur is Moses’ companion (entry hur-friend-of-moses) is a probable identification (it-1 “Hur”), not a certainty. Sinai belongs to Bezalel’s work (Ex 31:2), not to Uri."
 
 [[people.periods]]
 region = "sinai"
@@ -146,8 +146,8 @@ when = { between = ["1610 BCE", "1540 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Ex 31:2", "1 Chr 2:20"]
-notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
+notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "oholiab"

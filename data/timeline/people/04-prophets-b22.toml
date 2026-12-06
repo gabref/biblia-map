@@ -20,12 +20,12 @@ notes = "Attendant of Elisha (2 Ki 4:12; 5:20); struck with Naaman's leprosy for
 
 [[people.periods]]
 region = "samaria"
-when = { between = ["917 BCE", "851 BCE"] }
+when = { between = ["923 BCE", "857 BCE"] }
 role = "served"
 label = { en = "Attendant of Elisha", it = "Servitore di Eliseo" }
 confidence = "low"
 sources = ["2 Ki 4:12", "2 Ki 5:20", "2 Ki 8:4"]
-notes = "Window: the whole stored period of Elisha's ministry (entry elisha, c. 917 to c. 851 BCE). The verses place Gehazi in Elisha's service but give no year for any scene; the scene of 2 Ki 8:4-5 is not tied to a reign by the verse."
+notes = "Window: the whole stored period of Elisha's ministry (entry elisha, c. 923 to c. 857 BCE). The verses place Gehazi in Elisha's service but give no year for any scene; the scene of 2 Ki 8:4-5 is not tied to a reign by the verse."
 
 [[people]]
 id = "shear-jashub"
@@ -40,12 +40,12 @@ notes = "Isaiah's son, taken with him to meet Ahaz (Isa 7:3, 'your son'). The ve
 
 [[people.periods]]
 region = "judah"
-when = { between = ["761 BCE", "746 BCE"] }
+when = { between = ["761 BCE", "759 BCE"] }
 role = "lived"
 label = { en = "With Isaiah when he meets King Ahaz", it = "Con Isaia all'incontro con il re Acaz" }
 confidence = "low"
 sources = ["Isa 7:1", "Isa 7:3"]
-notes = "Window: Isa 7:1 puts the scene 'in the days of Ahaz' (entry ahaz-king-of-judah, 761-746 BCE, with Rezin and Pekah's attack on Jerusalem). The verse gives no year inside the reign. He is already born at the scene, so the window says where he is attested, not when he was born."
+notes = "Window: Isa 7:1 puts the scene 'in the days of Ahaz' (entry ahaz-king-of-judah, 761-746 BCE, with Rezin and Pekah's attack on Jerusalem). Isa 7:1-4 has Rezin and Pekah marching against Jerusalem, so the scene falls while both were alive: Ahaz began in 761 BCE and Pekah’s reign ends c. 759 (entry pekah, low), so the window is that overlap, as for Oded (entry oded-prophet-jehovah-samaria). The verse gives no year inside it. He is already born at the scene, so the window says where he is attested, not when he was born."
 
 [[people]]
 id = "maher-shalal-hash-baz"
@@ -55,17 +55,17 @@ parents = ["isaiah"]
 region = "judah"
 refs = ["Isa 8:1-4"]
 importance = "minor"
-sources = ["Isa 8:1", "Isa 8:3"]
+sources = ["Isa 8:1", "Isa 8:3", "2 Ki 16:9", { cite = "it-2 “Maher-Shalal-Hash-Baz”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002848" }]
 notes = "Son born to Isaiah and 'the prophetess' (Isa 8:3, 'I had relations with the prophetess'; she is not named). The name was first written on a tablet (Isa 8:1) and given at his birth (Isa 8:3). Isa 8:4 says that before the boy can call 'My father', Damascus's resources and Samaria's spoil go before the king of Assyria."
 
 [[people.periods]]
 region = "judah"
-when = { to = "740 BCE" }
+when = { to = "746 BCE" }
 role = "lived"
 label = { en = "Born to Isaiah as a sign", it = "Nato a Isaia come segno" }
 confidence = "low"
 sources = ["Isa 8:3", "Isa 8:4"]
-notes = "Window: open start; birth in Isaiah's ministry, no year given. Upper bound: Isa 8:4 foretells Samaria's spoil going to Assyria's king while the boy is still very small, and Samaria fell in 740 BCE (event fall-of-samaria), so he was born before 740. Isaiah's stored period begins c. 778 (entry isaiah) but the verse does not say the prophetess was Isaiah's wife only from then, so no start is written."
+notes = "Window: open start; birth in Isaiah's ministry, no year given. Upper bound: Isa 8:4 foretells “the resources of Damascus and the spoil of Samaria” going to the king of Assyria before the boy can say “My father”. That is the campaign of Tiglath-pileser III in which Damascus fell and Rezin was killed (2 Ki 15:29; 16:9, in Ahaz’s reign, ending 746 BCE in entry ahaz-king-of-judah), not only Samaria’s final fall in 740 BCE (it-2 “Maher-Shalal-Hash-Baz” says Assyria later overthrew Samaria in 740 and gives no year for the birth). So he was born before the end of Ahaz’s reign at the latest, the year of the campaign itself being unstated. Isaiah's stored period begins c. 778 (entry isaiah) but the verse does not say the prophetess was Isaiah's wife only from then, so no start is written."
 
 [[people]]
 id = "zechariah-son-of-jeberechiah"
@@ -76,16 +76,16 @@ region = "judah"
 refs = ["Isa 8:2"]
 importance = "minor"
 sources = ["Isa 8:2"]
-notes = "Named with Uriah the priest as a faithful witness for the tablet of Isa 8:1. Nothing else is said of him; the verse does not identify him with any other Zechariah. His father Jeberechiah is only a name in the verse and has no entry."
+notes = "Named with Uriah the priest as a faithful witness for the tablet of Isa 8:1. Nothing else is said of him; the verse does not identify him with any other Zechariah. His father Jeberechiah is linked as his parent (Isa 8:2, “son of Jeberechiah”)."
 
 [[people.periods]]
 region = "judah"
-when = { to = "740 BCE" }
+when = { to = "746 BCE" }
 role = "lived"
 label = { en = "Witness to the tablet of Maher-shalal-hash-baz", it = "Testimone della tavoletta di Maher-Shalal-Hash-Baz" }
 confidence = "low"
 sources = ["Isa 8:1-2", "Isa 8:4"]
-notes = "Window: the writing on the tablet (Isa 8:1-2) comes before the birth of the boy (Isa 8:3) and so before 740 BCE (see maher-shalal-hash-baz); no start is given by the verses."
+notes = "Window: the writing on the tablet (Isa 8:1-2) comes before the birth of the boy (Isa 8:3) and so before the Assyrian campaign against Damascus and Samaria, within Ahaz’s reign, ending 746 BCE (see maher-shalal-hash-baz); no start is given by the verses."
 
 [[people]]
 id = "pashhur-son-of-immer"
@@ -119,7 +119,7 @@ refs = ["Jer 21:1-2", "Jer 38:1"]
 importance = "minor"
 relations = [{ person = "zedekiah", kind = "servant" }]
 sources = ["Jer 21:1", "Jer 38:1"]
-notes = "Sent by King Zedekiah, with the priest Zephaniah son of Maaseiah, to ask Jeremiah to inquire of Jehovah while Nebuchadnezzar was making war (Jer 21:1-2). A Pashhur son of Malchijah is also one of the four who heard Jeremiah in Jer 38:1; the same verse names the father of Gedaliah as another Pashhur. The verses do not call him a priest. His father Malchijah has no entry."
+notes = "Sent by King Zedekiah, with the priest Zephaniah son of Maaseiah, to ask Jeremiah to inquire of Jehovah while Nebuchadnezzar was making war (Jer 21:1-2). A Pashhur son of Malchijah is also one of the four who heard Jeremiah in Jer 38:1; the same verse names the father of Gedaliah as another Pashhur. The verses do not call him a priest. His father Malchijah is linked as his parent. Possibly the priestly Pashhur son of Malchijah of 1 Chr 9:12 and Neh 11:12 (entry pashhur-father-of-jeroham); it-2 “Pasur”, no. 2 leaves it open, so the entries are kept apart."
 
 [[people.periods]]
 region = "judah"
@@ -139,17 +139,17 @@ spouses = ["hosea"]
 region = "samaria"
 refs = ["Hos 1:2-9"]
 importance = "minor"
-sources = ["Hos 1:3"]
-notes = "Hosea married her at Jehovah's command (Hos 1:2-3) and she bore him a son, a daughter and a son (Hos 1:3, 6, 8). The verses give her father's name only, Diblaim, who has no entry. Not the Gomer of Gen 10:2."
+sources = ["Hos 1:3", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
+notes = "Hosea married her at Jehovah's command (Hos 1:2-3) and she bore him a son, Jezreel (Hos 1:3, “bore him a son”); the next two children, a daughter and a son, are said only to have been born to her (Hos 1:6, 8, “gave birth”), without “him”, and Insight (it-1 “Osea, Libro di”) says they evidently came from her adultery after the marriage, so their father is not named. The verses give her father's name only, Diblaim, who has no entry. Not the Gomer of Gen 10:2."
 
 [[people.periods]]
 region = "samaria"
-when = { to = "745 BCE" }
+when = { to = "804 BCE" }
 role = "lived"
-label = { en = "Wife of Hosea and mother of his three children", it = "Moglie di Osea e madre dei suoi tre figli" }
+label = { en = "Wife of Hosea; mother of Jezreel and two more children", it = "Moglie di Osea; madre di Izreel e di altri due figli" }
 confidence = "low"
 sources = ["Hos 1:1", "Hos 1:3-9"]
-notes = "Window: open start; Hos 1:2 puts the marriage when Jehovah began to speak through Hosea, so inside his stored period (entry hosea, before 804 to after 745 BCE). The end 745 is the stored end of that period, the beginning of Hezekiah's reign (Hos 1:1), the last king the verse names; no year is given for the marriage or the births."
+notes = "Window: open start; Hos 1:2 puts the marriage when Jehovah began to speak through Hosea, so at the beginning of his ministry, which began no later than 804 BCE (entry hosea; it-1 “Osea, Libro di”). The marriage is therefore bounded by that start, not by the end of his ministry (745 BCE or later); no year is given for the marriage or the births."
 
 [[people]]
 id = "jezreel-son-of-hosea"
@@ -160,56 +160,56 @@ region = "samaria"
 refs = ["Hos 1:3-5"]
 importance = "minor"
 sources = ["Hos 1:3", "Hos 1:4"]
-notes = "First child of Hosea and Gomer, named at Jehovah's command as a sign against the house of Jehu (Hos 1:4). The id carries 'son-of-hosea' because jezreel is already a place."
+notes = "First child of Hosea and Gomer (Hos 1:3, “bore him a son”), named at Jehovah's command as a sign against the house of Jehu (Hos 1:4). The id carries 'son-of-hosea' because jezreel is already a place."
 
 [[people.periods]]
 region = "samaria"
-when = { to = "745 BCE" }
+when = { to = "792 BCE" }
 role = "lived"
 label = { en = "Born to Hosea as a sign", it = "Nato a Osea come segno" }
 confidence = "low"
 sources = ["Hos 1:1", "Hos 1:3-4"]
-notes = "Window: open start; born after the marriage (Hos 1:3) and so inside Hosea's stored period (before 804 to after 745 BCE, entry hosea), no later than its end. The verse gives no year."
+notes = "Window: open start; born after the marriage (Hos 1:3) and Hos 1:4 says that “in a little while” Jehovah would call the house of Jehu to account; that dynasty ended when Zechariah was killed (2 Ki 15:10-12; c. 792 BCE, entry zechariah-king-of-israel), so the birth and naming fall before that. The verse gives no year."
 
 [[people]]
 id = "lo-ruhamah"
 name = { en = "Lo-ruhamah", it = "Lo-Ruama" }
 sex = "female"
-parents = ["hosea", "gomer-daughter-of-diblaim"]
+parents = ["gomer-daughter-of-diblaim"]
 region = "samaria"
 refs = ["Hos 1:6-7"]
 importance = "minor"
-sources = ["Hos 1:6"]
-notes = "Daughter of Hosea and Gomer, born after Jezreel (Hos 1:6, 'conceived again'); her name means no mercy would be shown to the house of Israel."
+sources = ["Hos 1:6", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
+notes = "Daughter of Gomer, born after Jezreel (Hos 1:6, “conceived again”); Hos 1:6 says she “gave birth to a daughter” without “him”, so Hosea is not named as her father (Insight, it-1 “Osea, Libro di”, says she evidently came from Gomer’s adultery). Her name means no mercy would be shown to the house of Israel."
 
 [[people.periods]]
 region = "samaria"
-when = { to = "745 BCE" }
+when = { between = ["795 BCE", "750 BCE"] }
 role = "lived"
-label = { en = "Born to Hosea as a sign", it = "Nata a Osea come segno" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Hos 1:1", "Hos 1:6"]
-notes = "Window: open start; born after Jezreel (Hos 1:6) and inside Hosea's stored period, no later than its end 745 BCE (entry hosea). No year is given."
+sources = ["Hos 1:6-7"]
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "lo-ammi"
 name = { en = "Lo-ammi", it = "Lo-Ammi" }
 sex = "male"
-parents = ["hosea", "gomer-daughter-of-diblaim"]
+parents = ["gomer-daughter-of-diblaim"]
 region = "samaria"
 refs = ["Hos 1:8-9"]
 importance = "minor"
-sources = ["Hos 1:8", "Hos 1:9"]
-notes = "Son of Hosea and Gomer, born after Lo-ruhamah was weaned (Hos 1:8); his name means 'not my people'."
+sources = ["Hos 1:8", "Hos 1:9", { cite = "it-1 “Osea, Libro di”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002087" }]
+notes = "Son of Gomer, born after Lo-ruhamah was weaned (Hos 1:8); the verse says only that she “gave birth to a son”, so Hosea is not named as his father (Insight, it-1 “Osea, Libro di”, says he evidently came from Gomer’s adultery). His name means “not my people”."
 
 [[people.periods]]
 region = "samaria"
-when = { to = "745 BCE" }
+when = { between = ["795 BCE", "750 BCE"] }
 role = "lived"
-label = { en = "Born to Hosea as a sign", it = "Nato a Osea come segno" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Hos 1:1", "Hos 1:8-9"]
-notes = "Window: open start; born after Lo-ruhamah was weaned (Hos 1:8) and inside Hosea's stored period, no later than its end 745 BCE (entry hosea). No year is given."
+sources = ["Hos 1:8-9"]
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amaziah-priest-of-bethel"

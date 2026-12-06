@@ -8,14 +8,6 @@
 confidence = "medium"
 
 [[people]]
-id = "abishalom"
-name = { en = "Abishalom", it = "Abisalom" }
-sex = "male"
-refs = ["1 Ki 15:2"]
-importance = "minor"
-notes = "1 Ki 15:2: Maacah, mother of King Abijah, is called the granddaughter of Abishalom. 2 Chr 11:20 gives the same description with the name Absalom; no verse says they are one man. The link from Maacah goes in her own entry (ancestors)."
-
-[[people]]
 id = "hezion"
 name = { en = "Hezion", it = "Ezion" }
 sex = "male"
@@ -30,7 +22,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 15:18"]
-notes = "Estimated: 2 generations above ben-hadad-son-of-tabrimmon (reference year 962 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above ben-hadad-son-of-tabrimmon (reference year 962 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ginath"
@@ -47,7 +39,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 16:21"]
-notes = "Estimated: 1 generation above tibni (reference year 949 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above tibni (reference year 949 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nimshi"
@@ -59,12 +51,12 @@ notes = "2 Ki 9:2: Jehoshaphat is the son of Nimshi; 1 Ki 19:16 and 2 Chr 22:7 c
 
 [[people.periods]]
 region = "samaria"
-when = { between = ["1005 BCE", "925 BCE"] }
+when = { between = ["1010 BCE", "925 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 19:16", "2 Ki 9:2", "2 Chr 22:7"]
-notes = "Estimated: 2 generations above jehu-son-of-nimshi (reference year 904 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above jehu-son-of-nimshi (reference year 904 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shaphat-father-of-elisha"
@@ -76,12 +68,12 @@ notes = "1 Ki 19:16: Elisha is the son of Shaphat from Abel-meholah."
 
 [[people.periods]]
 region = "samaria"
-when = { between = ["970 BCE", "925 BCE"] }
+when = { between = ["975 BCE", "930 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 19:16"]
-notes = "Estimated: 1 generation above elisha (reference year 917 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above elisha (reference year 923 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "imlah"
@@ -93,12 +85,12 @@ notes = "1 Ki 22:8: Micaiah is the son of Imlah."
 
 [[people.periods]]
 region = "samaria"
-when = { between = ["970 BCE", "930 BCE"] }
+when = { between = ["975 BCE", "930 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 22:8", "2 Chr 18:7"]
-notes = "Estimated: 1 generation above micaiah-son-of-imlah (reference year 920 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above micaiah-son-of-imlah (reference year 920 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "chenaanah-father-of-zedekiah"
@@ -110,12 +102,12 @@ notes = "1 Ki 22:11: Zedekiah is the son of Chenaanah. Read as a father (a plain
 
 [[people.periods]]
 region = "samaria"
-when = { between = ["970 BCE", "930 BCE"] }
+when = { between = ["975 BCE", "930 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 22:11", "2 Chr 18:10"]
-notes = "Estimated: 1 generation above zedekiah-son-of-chenaanah (reference year 920 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above zedekiah-son-of-chenaanah (reference year 920 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shilhi"
@@ -132,7 +124,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 22:42", "2 Chr 20:31"]
-notes = "Estimated: 2 generations above jehoshaphat-king-of-judah (reference year 936 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above jehoshaphat-king-of-judah (reference year 936 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "rechab-father-of-jehonadab"
@@ -149,7 +141,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 10:15", "Jer 35:6"]
-notes = "Estimated: 1 generation above jehonadab-son-of-rechab (reference year 890 BCE, from its first period; imprecise anchor: known only between 904 BCE and 877 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehonadab-son-of-rechab (reference year 890 BCE, from its first period; imprecise anchor: known only between 904 BCE and 877 BCE, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimeath"
@@ -166,7 +158,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 12:21", "2 Chr 24:26"]
-notes = "Estimated: 1 generation above jozacar (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jozacar (reference year 858 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shomer-father-of-jehozabad"
@@ -183,7 +175,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 12:21"]
-notes = "Estimated: 1 generation above jehozabad-son-of-shomer (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehozabad-son-of-shomer (reference year 858 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amittai"
@@ -200,7 +192,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 14:25", "Jonah 1:1"]
-notes = "Estimated: 1 generation above jonah (reference year 824 BCE, from its first period; imprecise anchor: known only between 844 BCE and 804 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jonah (reference year 824 BCE, from its first period; imprecise anchor: known only between 844 BCE and 804 BCE, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zadok-father-of-jerusha"
@@ -217,7 +209,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:33", "2 Chr 27:1"]
-notes = "Estimated: 2 generations above jotham-king-of-judah (reference year 777 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above jotham-king-of-judah (reference year 777 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zechariah-father-of-abi"
@@ -229,12 +221,12 @@ notes = "2 Ki 18:2: Abi, mother of Hezekiah, is the daughter of Zechariah."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["845 BCE", "765 BCE"] }
+when = { between = ["850 BCE", "765 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 18:2", "2 Chr 29:1"]
-notes = "Estimated: 2 generations above hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above hezekiah (reference year 745 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "asaph-father-of-joah"
@@ -251,7 +243,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 18:18", "2 Ki 18:37", "Isa 36:3"]
-notes = "Estimated: 1 generation above joah-son-of-asaph (reference year 732 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above joah-son-of-asaph (reference year 732 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hilkiah-father-of-eliakim"
@@ -268,7 +260,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 18:18", "2 Ki 18:26", "Isa 22:20"]
-notes = "Estimated: 1 generation above eliakim-son-of-hilkiah (reference year 732 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above eliakim-son-of-hilkiah (reference year 732 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amoz"
@@ -285,7 +277,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 19:2", "2 Ki 19:20", "Isa 1:1"]
-notes = "Estimated: 1 generation above isaiah (reference year 778 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above isaiah (reference year 778 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "baladan"
@@ -302,7 +294,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 20:12", "Isa 39:1"]
-notes = "Estimated: 1 generation above berodach-baladan (reference year 732 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above berodach-baladan (reference year 732 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "haruz"
@@ -319,7 +311,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 21:19"]
-notes = "Estimated: 2 generations above amon-king-of-judah (reference year 661 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above amon-king-of-judah (reference year 661 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "adaiah-father-of-jedidah"
@@ -331,12 +323,12 @@ notes = "2 Ki 22:1: Jedidah, mother of Josiah, is the daughter of Adaiah from Bo
 
 [[people.periods]]
 region = "judah"
-when = { between = ["760 BCE", "680 BCE"] }
+when = { between = ["765 BCE", "680 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 22:1"]
-notes = "Estimated: 2 generations above josiah (reference year 659 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above josiah (reference year 659 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azaliah"
@@ -354,7 +346,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 22:3", "2 Chr 34:8"]
-notes = "Estimated: 1 generation above shaphan (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above shaphan (reference year 642 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "meshullam-grandfather-shaphan"
@@ -371,7 +363,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 22:3"]
-notes = "Estimated: 2 generations above shaphan (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above shaphan (reference year 642 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "harhas"
@@ -383,12 +375,12 @@ notes = "2 Ki 22:14: Shallum, husband of Huldah, is the son of Tikvah son of Har
 
 [[people.periods]]
 region = "judah"
-when = { between = ["695 BCE", "650 BCE"] }
+when = { between = ["745 BCE", "660 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 22:14", "2 Chr 34:22"]
-notes = "Estimated: 1 generation above tikvah-father-of-shallum (reference year 642 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above shallum-husband-of-huldah (reference year 642 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zerah-father-of-jobab"
@@ -409,10 +401,11 @@ notes = "1 Chr 1:52 lists Sheikh Oholibamah among the sheikhs of Edom with no fa
 id = "ethan-son-of-zerah"
 name = { en = "Ethan", it = "Etan" }
 sex = "male"
+sources = ["1 Ki 4:31", { cite = "it-1 “Etan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001434" }]
 parents = ["zerah-son-of-judah"]
 refs = ["1 Chr 2:6", "1 Chr 2:8", "1 Ki 4:31"]
 importance = "minor"
-notes = "1 Chr 2:6: son of Zerah son of Judah (2:4). Not said to be Ethan the Ezrahite of 1 Ki 4:31. 1 Ki 4:31 names Ethan the Ezrahite among the wise men; the writer of Psalm 89 may be this man (it-1 “Ethan” no. 1); not the Levite singer ethan."
+notes = "1 Chr 2:6: son of Zerah son of Judah (2:4). 1 Ki 4:31 names “Ethan the Ezrahite” among the wise men Solomon surpassed; it-1 “Etan” says the sons of Zerah of 1 Chr 2:6 are “perhaps” the men named in 1 Ki 4:31, so this is a possible match, not certain. The writer of Psalm 89 may be this man (it-1 “Ethan” no. 1). Not the Merarite singer Ethan, son of Kishi (entry ethan)."
 
 [[people.periods]]
 region = "canaan"
@@ -420,17 +413,18 @@ when = { between = ["1710 BCE", "1585 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 2:6", "1 Chr 2:8"]
+sources = ["1 Chr 2:6", "1 Chr 2:8", "1 Ki 4:31"]
 notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "heman-son-of-zerah"
 name = { en = "Heman", it = "Eman" }
 sex = "male"
+sources = ["1 Ki 4:31", { cite = "it-1 “Eman”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001982" }]
 parents = ["zerah-son-of-judah"]
 refs = ["1 Chr 2:6", "1 Ki 4:31"]
 importance = "minor"
-notes = "1 Chr 2:6: son of Zerah son of Judah. Not said to be Heman of 1 Ki 4:31. 1 Ki 4:31 names Heman among the wise men of Solomon’s time, and the Heman the Ezrahite of the Psalm 88 superscription belongs here (Ezrahite as a spelling of Zerahite, it-1 “Eman” no. 1); not the Levite singer heman."
+notes = "1 Chr 2:6: son of Zerah son of Judah. 1 Ki 4:31 names Heman among the wise men Solomon surpassed; it-1 “Eman” (no. 1) identifies that wise man as the descendant of Judah through Zerah (1 Chr 2:3-6). The Heman the Ezrahite of the Psalm 88 superscription belongs here (Ezrahite as a spelling of Zerahite, it-1 “Eman” no. 1). Not the Kohathite singer, son of Joel (entry heman)."
 
 [[people.periods]]
 region = "canaan"
@@ -438,7 +432,7 @@ when = { between = ["1710 BCE", "1585 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 2:6"]
+sources = ["1 Chr 2:6", "1 Ki 4:31"]
 notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
@@ -463,10 +457,12 @@ notes = "Estimated: 3 generations below judah-son-of-jacob (reference year 1770 
 id = "caleb-son-of-hezron"
 name = { en = "Caleb", it = "Caleb" }
 sex = "male"
+sources = ["1 Chr 2:9", { cite = "it-1 “Efrata”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001406" }]
+aliases = ["Chelubai", "Chelubài"]
 parents = ["hezron-son-of-perez"]
 refs = ["1 Chr 2:9", "1 Chr 2:18", "1 Chr 2:19", "1 Chr 2:42"]
 importance = "minor"
-notes = "1 Chr 2:18: Caleb the son of Hezron. 1 Chr 2:9 lists Chelubai among Hezron's sons; the checklist reads Chelubai as Caleb, no verse read says so."
+notes = "1 Chr 2:18: Caleb the son of Hezron. 1 Chr 2:9 lists Chelubai among Hezron’s sons; it-1 “Efrata” calls him “Caleb (Chelubai) son of Hezron”, so Chelubai is an alias."
 
 [[people.periods]]
 region = "egypt"
@@ -475,7 +471,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 2:9", "1 Chr 2:18", "1 Chr 2:19", "1 Chr 2:42"]
-notes = "Estimated: 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 3 generations above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jerahmeel-son-of-hezron"
@@ -500,7 +496,7 @@ id = "nethanel-son-of-jesse"
 name = { en = "Nethanel", it = "Netanel" }
 sex = "male"
 parents = ["jesse"]
-born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE." }
+born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15", "2 Sam 5:4"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE (2 Sam 5:4: David was 30 when he began to reign at Hebron, 1077 BCE in this timeline; 1077 + 30 = 1107)." }
 refs = ["1 Chr 2:14"]
 importance = "minor"
 notes = "1 Chr 2:14: fourth son of Jesse."
@@ -519,7 +515,7 @@ id = "raddai"
 name = { en = "Raddai", it = "Raddai" }
 sex = "male"
 parents = ["jesse"]
-born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE." }
+born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15", "2 Sam 5:4"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE (2 Sam 5:4: David was 30 when he began to reign at Hebron, 1077 BCE in this timeline; 1077 + 30 = 1107)." }
 refs = ["1 Chr 2:14"]
 importance = "minor"
 notes = "1 Chr 2:14: fifth son of Jesse."
@@ -538,7 +534,7 @@ id = "ozem-son-of-jesse"
 name = { en = "Ozem", it = "Ozem" }
 sex = "male"
 parents = ["jesse"]
-born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE." }
+born = { year = "before 1107 BCE", confidence = "medium", sources = ["1 Sam 16:10-11", "1 Sam 17:14", "1 Chr 2:13-15", "2 Sam 5:4"], notes = "An older brother of David, who was the youngest son of Jesse and was born in 1107 BCE (2 Sam 5:4: David was 30 when he began to reign at Hebron, 1077 BCE in this timeline; 1077 + 30 = 1107)." }
 refs = ["1 Chr 2:15"]
 importance = "minor"
 notes = "1 Chr 2:15: sixth son of Jesse."
@@ -586,7 +582,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 2:18", "1 Chr 2:19"]
-notes = "Estimated: through the spouse caleb-son-of-hezron, 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+notes = "Estimated: through the spouse caleb-son-of-hezron, 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known); and through the spouse caleb-son-of-hezron, 3 generations above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "jerioth"
@@ -642,13 +638,13 @@ importance = "minor"
 notes = "1 Chr 2:19: Caleb married Ephrath and she bore Hur (entry hur-firstborn-of-ephrathah, linked to her as a parent); 1 Chr 2:50 and 4:4 call Hur the firstborn of Ephrathah."
 
 [[people.periods]]
-region = "egypt"
-when = { between = ["1720 BCE", "1610 BCE"] }
+region = "sinai"
+when = { between = ["1805 BCE", "1605 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 2:19", "1 Chr 2:50"]
-notes = "Estimated: through the spouse caleb-son-of-hezron, 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+notes = "Estimated: 3 generations above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "segub-son-of-hezron"
@@ -690,11 +686,12 @@ notes = "Estimated: spouse of hezron-son-of-perez (reference year 1728 BCE, from
 id = "ashhur"
 name = { en = "Ashhur", it = "Asur" }
 sex = "male"
+sources = [{ cite = "it-2 “Tecoa”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004344" }]
 spouses = ["helah", "naarah"]
 parents = ["hezron-son-of-perez", "abijah-wife-of-hezron"]
 refs = ["1 Chr 2:24", "1 Chr 4:5"]
 importance = "minor"
-notes = "1 Chr 2:24: Abijah bore Hezron Ashhur the father of Tekoa."
+notes = "1 Chr 2:24: Abijah bore Hezron Ashhur the father of Tekoa. “Father of Tekoa” (1 Chr 2:24; 4:5) is not a son: Tekoa is not among the sons of his two wives (4:5-7), and it-2 “Tecoa” says Ashhur was more likely the founder of the town (or the ancestor of its people) than the father of a son named Tekoa, so no person Tekoa is entered."
 
 [[people.periods]]
 region = "egypt"
@@ -704,24 +701,6 @@ label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dall
 confidence = "low"
 sources = ["1 Chr 2:24", "1 Chr 4:5"]
 notes = "Estimated: 1 generation below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
-[[people]]
-id = "tekoa-son-of-ashhur"
-name = { en = "Tekoa", it = "Tecoa" }
-sex = "male"
-parents = ["ashhur"]
-refs = ["1 Chr 2:24", "1 Chr 4:5"]
-importance = "minor"
-notes = "1 Chr 2:24: 'Ashhur the father of Tekoa'. Tekoa is also a town: the verse may name the town's founder-line rather than a son (checklist: needs check). Id changed because tekoa is a place in the places checklist."
-
-[[people.periods]]
-region = "egypt"
-when = { between = ["1665 BCE", "1530 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 2:24", "1 Chr 4:5"]
-notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ram-son-of-jerahmeel"

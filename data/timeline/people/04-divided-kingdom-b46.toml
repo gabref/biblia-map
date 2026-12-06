@@ -57,10 +57,11 @@ notes = "1 Chr 2:41: Jekamiah became father to Elishama. Not a son of David or t
 id = "mesha-son-of-caleb"
 name = { en = "Mesha", it = "Mesa" }
 sex = "male"
+sources = [{ cite = "it-2 “Mesa”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003006" }]
 parents = ["caleb-son-of-hezron"]
 refs = ["1 Chr 2:42"]
 importance = "minor"
-notes = "1 Chr 2:42: among the sons of Caleb, the brother of Jerahmeel, Mesha his firstborn, who was the father of Ziph. Id renamed from the checklist mesha-brother-of-jerahmeel: the verse calls Caleb, not Mesha, the brother of Jerahmeel. Caleb is read as caleb-son-of-hezron because Jerahmeel is Hezron's firstborn (1 Chr 2:25, entry jerahmeel-son-of-hezron)."
+notes = "1 Chr 2:42: among the sons of Caleb, the brother of Jerahmeel, Mesha his firstborn, who was the father of Ziph. Id renamed from the checklist mesha-brother-of-jerahmeel: the verse calls Caleb, not Mesha, the brother of Jerahmeel. Caleb is read as caleb-son-of-hezron because Jerahmeel is Hezron's firstborn (1 Chr 2:25, entry jerahmeel-son-of-hezron). “Father of Ziph” (1 Ch 2:42): it-2 “Mesa” calls him the father, or founder, of Ziph, a town, so no person Ziph is entered."
 
 [[people.periods]]
 region = "egypt"
@@ -70,24 +71,6 @@ label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dall
 confidence = "low"
 sources = ["1 Chr 2:42"]
 notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
-[[people]]
-id = "ziph-son-of-mesha"
-name = { en = "Ziph", it = "Zif" }
-sex = "male"
-parents = ["mesha-son-of-caleb"]
-refs = ["1 Chr 2:42"]
-importance = "minor"
-notes = "1 Chr 2:42: Mesha was the father of Ziph. Id renamed from the checklist ziph-son-of-mareshah: the verse gives Mesha, not Mareshah, as his father. Ziph may be a place name used as a family head; the verse says 'father of'."
-
-[[people.periods]]
-region = "egypt"
-when = { between = ["1635 BCE", "1435 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 2:42"]
-notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "mareshah"
@@ -215,13 +198,33 @@ sources = ["1 Chr 2:46"]
 notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
+id = "gazez-son-of-ephah"
+name = { en = "Gazez (son of Ephah)", it = "Gazez (figlio di Efa)" }
+sex = "male"
+parents = ["caleb-son-of-hezron", "ephah-concubine-caleb"]
+refs = ["1 Chr 2:46"]
+importance = "minor"
+sources = ["1 Chr 2:46", { cite = "it-1 “Gazez”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001624" }]
+notes = "1 Chr 2:46: Caleb’s concubine Ephah gave birth to Haran, Moza and Gazez. The same verse then says “Haran became father to Gazez” (entry gazez). it-1 “Gazez” says there may have been two men of the name (a son and a grandson of Caleb) or one man, if the second phrase only clarifies the first; the identification is not settled, so the two entries are kept apart."
+
+[[people.periods]]
+region = "egypt"
+when = { between = ["1665 BCE", "1530 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 2:46"]
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+
+[[people]]
 id = "gazez"
 name = { en = "Gazez", it = "Gazez" }
 sex = "male"
+sources = ["1 Chr 2:46", { cite = "it-1 “Gazez”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001624" }]
 parents = ["haran-son-of-caleb"]
 refs = ["1 Chr 2:46"]
 importance = "minor"
-notes = "1 Chr 2:46 names Gazez twice: Ephah gave birth to Haran, Moza and Gazez, and Haran became father to Gazez. The verse does not say whether these are one man or two (a son and a grandson of Ephah); one entry is written and linked to Haran, the explicit 'became father'. QUESTION for the project manager."
+notes = "1 Chr 2:46 names Gazez twice: Ephah gave birth to Haran, Moza and Gazez, and Haran became father to Gazez. The verse does not say whether these are one man or two (a son and a grandson of Ephah). This entry is the son of Haran (“Haran became father to Gazez”). it-1 “Gazez” offers two readings: two men, a son and a grandson of Caleb, or one man, the son of Haran; so Ephah’s own child Gazez is entered separately (entry gazez-son-of-ephah), and the two are not merged."
 
 [[people.periods]]
 region = "egypt"
@@ -342,10 +345,11 @@ notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728
 id = "shaaph-son-of-caleb"
 name = { en = "Shaaph", it = "Saaf" }
 sex = "male"
+sources = [{ cite = "it-2 “Madmannah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002824" }]
 parents = ["caleb-son-of-hezron", "maacah-concubine-caleb"]
 refs = ["1 Chr 2:49"]
 importance = "minor"
-notes = "1 Chr 2:49: 'in time she bore Shaaph the father of Madmannah' (she = Caleb's concubine Maacah, 2:48). Distinct from Shaaph son of Jahdai (2:47) unless a verse says otherwise."
+notes = "1 Chr 2:49: 'in time she bore Shaaph the father of Madmannah' (she = Caleb's concubine Maacah, 2:48). Distinct from Shaaph son of Jahdai (2:47) unless a verse says otherwise. “Father of Madmannah” (1 Chr 2:49): it-2 “Madmannah” takes Madmannah as a town and Shaaph as its founder or rebuilder, so no person Madmannah is entered."
 
 [[people.periods]]
 region = "egypt"
@@ -373,24 +377,6 @@ label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dall
 confidence = "low"
 sources = ["1 Chr 2:49"]
 notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
-[[people]]
-id = "madmannah"
-name = { en = "Madmannah", it = "Madmanna" }
-sex = "male"
-parents = ["shaaph-son-of-caleb"]
-refs = ["1 Chr 2:49"]
-importance = "minor"
-notes = "1 Chr 2:49: Shaaph the father of Madmannah. Madmannah is also a town name; the verse reads 'father of'."
-
-[[people.periods]]
-region = "egypt"
-when = { between = ["1635 BCE", "1435 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 2:49"]
-notes = "Estimated: 3 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "machbenah"
@@ -435,25 +421,26 @@ sex = "male"
 parents = ["caleb-son-of-hezron", "ephrath"]
 refs = ["1 Chr 2:19", "1 Chr 2:50", "1 Chr 4:4"]
 importance = "minor"
-notes = "1 Chr 2:19: Caleb married Ephrath, and she bore Hur to him. 1 Chr 2:50: 'These were the descendants of Caleb. The sons of Hur the firstborn of Ephrathah were Shobal, Salma and Hareph'; 4:4 also calls him the firstborn of Ephrathah and the father of Bethlehem. Ephrath (2:19) and Ephrathah (2:50, 4:4) are two spellings of the mother's name, so the Hur of 2:19 is this man and his parents are linked as 2:19 states. Whether he is hur-friend-of-moses (Ex 17) is left to the project manager."
+notes = "1 Chr 2:19: Caleb married Ephrath, and she bore Hur to him. 1 Chr 2:50: 'These were the descendants of Caleb. The sons of Hur the firstborn of Ephrathah were Shobal, Salma and Hareph'; 4:4 also calls him the firstborn of Ephrathah and the father of Bethlehem. Ephrath (2:19) and Ephrathah (2:50, 4:4) are two spellings of the mother's name, so the Hur of 2:19 is this man and his parents are linked as 2:19 states. Uri (entry uri-son-of-hur) links to him as his son (1 Chr 2:19-20, with Ex 31:2). Whether he is hur-friend-of-moses (Ex 17) is a probable identification (it-1 “Hur”), not a certainty, so the two entries are kept apart."
 
 [[people.periods]]
 region = "egypt"
-when = { between = ["1665 BCE", "1530 BCE"] }
+when = { between = ["1665 BCE", "1575 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 2:19", "1 Chr 2:50", "1 Chr 4:4"]
-notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 2 generations above bezalel-son-of-uri (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shobal-son-of-hur"
 name = { en = "Shobal", it = "Sobal" }
 sex = "male"
+sources = [{ cite = "it-2 “Menuot”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002982" }]
 parents = ["hur-firstborn-of-ephrathah"]
 refs = ["1 Chr 2:50", "1 Chr 2:52", "1 Chr 4:1"]
 importance = "minor"
-notes = "1 Chr 2:50: son of Hur, the father of Kiriath-jearim; 2:52 Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:1 lists Shobal among the sons of Judah (with Perez, Hezron, Carmi, Hur): a compressed list, not read here as a second father. Not Shobal son of Seir (shobal-son-of-seir)."
+notes = "1 Chr 2:50: son of Hur, the father of Kiriath-jearim; 2:52 Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:1 lists Shobal among the sons of Judah (with Perez, Hezron, Carmi, Hur): a compressed list, not read here as a second father. Not Shobal son of Seir (shobal-son-of-seir). “Half of the Menuhoth” (1 Chr 2:52) is a family descended from Judah through Shobal (it-2 “Menuot”), not one man, so it is not entered as a person."
 
 [[people.periods]]
 region = "egypt"
@@ -507,7 +494,7 @@ sex = "male"
 parents = ["shobal-son-of-hur"]
 refs = ["1 Chr 2:52"]
 importance = "minor"
-notes = "1 Chr 2:52: Shobal had sons Haroeh and half of the Menuhoth."
+notes = "1 Chr 2:52: Shobal had sons Haroeh and half of the Menuhoth. 1 Chr 4:2 names Reaiah as a son of Shobal (entry reaiah-son-of-shobal); Haroeh and Reaiah may be two names of one man, but no verse says so, so they are kept apart."
 
 [[people.periods]]
 region = "egypt"
@@ -519,55 +506,23 @@ sources = ["1 Chr 2:52"]
 notes = "Estimated: 4 generations below hezron-son-of-perez (reference year 1728 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "menuhoth"
-name = { en = "Menuhoth", it = "Menuot" }
-ancestors = [{ person = "shobal-son-of-hur", refs = "1 Chr 2:52" }]
-refs = ["1 Chr 2:52"]
-importance = "minor"
-notes = "1 Chr 2:52: 'half of the Menuhoth' are named among Shobal's sons. The name is a plural clan name ('the Menuhoth'), so it is linked by ancestors, not as one son; sex is not written."
-
-[[people]]
 id = "hammath"
 name = { en = "Hammath", it = "Ammat" }
 sex = "male"
 refs = ["1 Chr 2:55"]
 importance = "minor"
-notes = "1 Chr 2:55: the Kenites who came from Hammath, the father of the house of Rechab. No parent or child tie is stated to a person with an entry."
-
-[[people]]
-id = "rechab-ancestor-house-rechab"
-name = { en = "Rechab", it = "Recab" }
-sex = "male"
-refs = ["1 Chr 2:55"]
-importance = "minor"
-notes = "1 Chr 2:55 names 'the house of Rechab' and Hammath as its father; it does not name a man Rechab or say how he stands to Hammath, so no link is written. Possibly the Rechab of 2 Ki 10:15 (rechab-father-of-jehonadab): no verse read says so."
-
-[[people]]
-id = "daniel-son-of-david"
-name = { en = "Daniel", it = "Daniele" }
-sex = "male"
-parents = ["david"]
-refs = ["1 Chr 3:1"]
-importance = "minor"
-notes = "1 Chr 3:1: the second son born to David at Hebron, whose mother was Abigail the Carmelite. 2 Sam 3:3 gives the second son by Abigail the widow of Nabal as Chileab (chileab); that the two names are one man is not stated, so two entries. Abigail is not linked: 1 Chr 3:1 says only 'the Carmelite'. Not the prophet Daniel (daniel)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1080 BCE", "1015 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 3:1"]
-notes = "Estimated: 1 generation below david (reference year 1107 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 2:55: the Kenites who came from Hammath, the father of the house of Rechab. No parent or child tie is stated to a person with an entry. “Father of the house of Rechab”: the household named in 1 Chr 2:55 stands under Hammath; it is not a man Rechab, and it is not equated with Jehonadab’s father Rechab (2 Ki 10:15)."
 
 [[people]]
 id = "eliphelet-first-of-two-sons-of-david"
 name = { en = "Eliphelet", it = "Elifelet" }
 sex = "male"
+sources = [{ cite = "it-1 “Elifelet”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001315" }]
+aliases = ["Elpelet"]
 parents = ["david"]
 refs = ["1 Chr 3:6", "1 Chr 14:5"]
 importance = "minor"
-notes = "1 Chr 3:6: the first of two sons of David named Eliphelet in the list of the nine born after the four (3:8 gives the second). 1 Chr 14:5 has the name Elpelet in the same position of its list (Ibhar, Elishua, Elpelet, Nogah); no verse says Elpelet is this man, so no alias is written. The second Eliphelet (3:8; 14:7; 2 Sam 5:16) is already in eliphelet-son-of-david; which of the two that entry stands for is not stated. Id renamed from the checklist eliphelet-also-called-elpelet."
+notes = "1 Chr 3:6: the first of two sons of David named Eliphelet in the list of the nine born after the four (3:8 gives the second). 1 Chr 14:5 has the name Elpelet in the same position of its list (Ibhar, Elishua, Elpelet, Nogah); it-1 “Elifelet” says the Eliphelet of 1 Chr 3:5-6 is also called Elpelet in 14:5, so Elpelet is an alias here. The last of the sons, the second Eliphelet (3:8; 14:7; 2 Sam 5:16), is the entry eliphelet-son-of-david. Id renamed from the checklist eliphelet-also-called-elpelet."
 
 [[people.periods]]
 region = "judah"
@@ -612,34 +567,36 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:15"]
-notes = "Estimated: 1 generation below josiah (reference year 659 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below josiah (reference year 659 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "zedekiah-son-of-jehoiakim"
+id = "zedekiah-son-of-jeconiah"
 name = { en = "Zedekiah", it = "Sedechia" }
 sex = "male"
-parents = ["jehoiakim"]
+sources = ["1 Chr 3:16", { cite = "it-2 “Sedechia”, no. 5", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004685" }]
+parents = ["jehoiachin"]
 refs = ["1 Chr 3:16"]
 importance = "minor"
-notes = "1 Chr 3:16: 'The sons of Jehoiakim were Jeconiah his son and Zedekiah his son'. The verse does not say he is King Zedekiah, who is a son of Josiah (1 Chr 3:15) and Jehoiachin's uncle (2 Ki 24:17), so he is kept as a separate man. Id renamed from the checklist zedekiah-son-of-jeconiah, which the verse does not support."
+notes = "1 Chr 3:16: 'The sons of Jehoiakim were Jeconiah his son and Zedekiah his son'. The verse (“Jeconiah his son and Zedekiah his son”) can be read as two sons of Jehoiakim or as Jeconiah’s son Zedekiah; it-2 “Sedechia”, no. 5 reads the second “his son” as Jeconiah’s, so he is linked to Jehoiachin (Jeconiah), and apparently not one of the seven born in Babylon (1 Chr 3:17-18). He is not King Zedekiah, a son of Josiah (1 Chr 3:15) and Jehoiachin’s uncle (2 Ki 24:17)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["620 BCE", "575 BCE"] }
+when = { between = ["610 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:16"]
-notes = "Estimated: 1 generation below jehoiakim (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shealtiel"
 name = { en = "Shealtiel", it = "Sealtiel" }
 sex = "male"
+sources = [{ cite = "it-2 “Sealtiel”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003967" }]
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
 importance = "minor"
-notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Not resolved here: no link from Shealtiel to Zerubbabel is written. FLAG for the project manager."
+notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Luke 3:27 calls Shealtiel “son of Neri”: it-2 “Sealtiel” says he may have married a daughter of Neri, through whom Luke traces Jesus’ line, so Neri is not a second biological father and is not linked. Zerubbabel is linked to Pedaiah (1 Chr 3:19; entry pedaiah-son-of-jeconiah); it-2 “Sealtiel” offers two explanations of his being called Shealtiel’s son (Shealtiel raising him, or Pedaiah’s son being Shealtiel’s legal heir by levirate marriage), without asserting which."
 
 [[people.periods]]
 region = "judah"
@@ -648,7 +605,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "malchiram"
@@ -666,7 +623,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shenazzar"
@@ -684,7 +641,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jekamiah-son-of-jeconiah"
@@ -702,7 +659,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hoshama"
@@ -720,7 +677,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nedabiah"
@@ -738,7 +695,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "pedaiah-son-of-jeconiah"
@@ -747,16 +704,16 @@ sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18", "1 Chr 3:19"]
 importance = "minor"
-notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). Not resolved here: no link from Pedaiah to Zerubbabel is written in this file. FLAG for the project manager."
+notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). Zerubbabel (entry zerubbabel) is linked to him as his son (1 Chr 3:19). Why Ezra 3:2 and Hag 1:1 call Zerubbabel Shealtiel’s son is explained in it-2 “Sealtiel” as raising or as legal heirship, not asserted here (see shealtiel)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["610 BCE", "565 BCE"] }
+when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18", "1 Chr 3:19"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimei-son-of-pedaiah"
@@ -774,7 +731,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:19"]
-notes = "Estimated: 2 generations below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below jehoiachin (reference year 618 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "meshullam-son-of-zerubbabel"
@@ -792,7 +749,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:19"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hananiah-son-of-zerubbabel"
@@ -810,7 +767,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:19", "1 Chr 3:21"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shelomith-daughter-of-zerubbabel"
@@ -828,7 +785,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:19"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hashubah"
@@ -846,7 +803,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:20"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ohel"
@@ -864,7 +821,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:20"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "berechiah-son-of-zerubbabel"
@@ -882,7 +839,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:20"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hasadiah"
@@ -900,7 +857,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:20"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jushab-hesed"
@@ -918,7 +875,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:20"]
-notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "pelatiah-son-of-hananiah"
@@ -936,7 +893,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21"]
-notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jeshaiah-son-of-hananiah"
@@ -954,7 +911,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21"]
-notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "rephaiah-son-of-jeshaiah"
@@ -967,12 +924,12 @@ notes = "1 Chr 3:21: the son of Jeshaiah was Rephaiah; the son of Rephaiah was A
 
 [[people.periods]]
 region = "judah"
-when = { between = ["505 BCE", "385 BCE"] }
+when = { between = ["505 BCE", "380 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21"]
-notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 3 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "arnan"
@@ -985,12 +942,12 @@ notes = "1 Chr 3:21: the son of Rephaiah was Arnan; the son of Arnan was Obadiah
 
 [[people.periods]]
 region = "judah"
-when = { between = ["495 BCE", "335 BCE"] }
+when = { between = ["495 BCE", "330 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21"]
-notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 4 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "obadiah-son-of-arnan"
@@ -1003,12 +960,12 @@ notes = "1 Chr 3:21: the son of Arnan was Obadiah; the son of Obadiah was Shecan
 
 [[people.periods]]
 region = "judah"
-when = { between = ["485 BCE", "285 BCE"] }
+when = { between = ["485 BCE", "280 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21"]
-notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 5 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shecaniah-son-of-obadiah"
@@ -1021,12 +978,12 @@ notes = "1 Chr 3:21: the son of Obadiah was Shecaniah; 3:22: the sons of Shecani
 
 [[people.periods]]
 region = "judah"
-when = { between = ["475 BCE", "235 BCE"] }
+when = { between = ["475 BCE", "230 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:21", "1 Chr 3:22"]
-notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-son-of-shecaniah"

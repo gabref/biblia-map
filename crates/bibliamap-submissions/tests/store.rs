@@ -339,3 +339,39 @@ fn withdrawing_spam_wipes_it_but_keeps_spam() {
       assert_eq!(events(c, created.id).last().unwrap().1, "erase");
    });
 }
+
+#[test]
+fn free_text_reasons_go_with_the_content_but_fixed_ones_stay() {
+   let db = db();
+   db.with(|c| {
+      let a = insert_submission(c, &new(State::Received, Some("Anna")), 1_000).unwrap();
+      let b = insert_submission(c, &new(State::Received, Some("Bo")), 1_000).unwrap();
+      let d = insert_submission(c, &new(State::Received, Some("Cy")), 1_000).unwrap();
+      for (id, reason) in [
+         (a.id, "Anna Rossi wrote from anna@x.test"),
+         (b.id, "no answer"),
+         (d.id, "expired"),
+      ] {
+         c.execute(
+            "UPDATE submission SET reject_reason = ?2 WHERE id = ?1",
+            rusqlite::params![id, reason],
+         )
+         .unwrap();
+      }
+      purge_content(c, a.id, 2_000).unwrap();
+      purge_content(c, b.id, 2_000).unwrap();
+      assert_eq!(opt_text(c, "reject_reason", a.id), None);
+      assert_eq!(
+         opt_text(c, "reject_reason", b.id).as_deref(),
+         Some("no answer")
+      );
+      // Erasure takes the same path.
+      c.execute(
+         "UPDATE submission SET reject_reason = 'Mr Red, Rome' WHERE id = ?1",
+         [d.id],
+      )
+      .unwrap();
+      withdraw(c, d.id, Actor::Owner, 3_000).unwrap();
+      assert_eq!(opt_text(c, "reject_reason", d.id), None);
+   });
+}

@@ -260,7 +260,13 @@ async fn credits_page_approves_a_proposed_name() {
    }
    let html = page(&app, &s, "/api/admin/credits").await.text();
    assert!(html.contains(&cid) && html.contains("Anna B."));
-   let res = post(&app, &s, &format!("/api/admin/credits/{cid}/approve"), &[("seen", "Anna B.")]).await;
+   let res = post(
+      &app,
+      &s,
+      &format!("/api/admin/credits/{cid}/approve"),
+      &[("seen", "Anna B.")],
+   )
+   .await;
    assert_eq!(res.status, 303);
    let names = app
       .get(&format!("/api/contributors?ids={cid}"))

@@ -79,6 +79,8 @@ pub fn run_maintenance(
          store::purge_content_in(&tx, *id, now)?;
          if drop_credit {
             drop_credit_and_receipt(&tx, *id)?;
+         } else {
+            keep_only_a_displayed_credit(&tx, *id)?;
          }
       }
       out.content_purged += count(due.len());
@@ -169,6 +171,24 @@ pub fn run_maintenance(
 
    tx.commit()?;
    Ok(out)
+}
+
+/// A purged published row keeps its credit and receipt only for a name that is approved and
+/// credited. A proposed name nobody approved goes, and with nothing credited left, the rest goes.
+fn keep_only_a_displayed_credit(conn: &Connection, id: i64) -> rusqlite::Result<()> {
+   conn.execute(
+      "UPDATE credit SET proposed_name = NULL WHERE submission_id = ?1",
+      [id],
+   )?;
+   let shown: bool = conn.query_row(
+      "SELECT EXISTS (SELECT 1 FROM credit WHERE submission_id = ?1 AND credited = 1 AND name IS NOT NULL)",
+      [id],
+      |r| r.get(0),
+   )?;
+   if !shown {
+      drop_credit_and_receipt(conn, id)?;
+   }
+   Ok(())
 }
 
 fn drop_credit_and_receipt(conn: &Connection, id: i64) -> rusqlite::Result<()> {

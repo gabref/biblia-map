@@ -434,8 +434,9 @@ pub fn reissue_receipt(
    Ok(Some(token))
 }
 
-/// Blanks everything a person typed or that identifies them; keeps the tombstone, the receipt hash
-/// and the credit row.
+/// Blanks everything a person typed or that identifies them, the owner's free-text rejection reason
+/// included (only the system's fixed reasons stay); keeps the tombstone, the receipt hash and the
+/// credit row.
 pub fn purge_content(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
    let tx = conn.unchecked_transaction()?;
    purge_in(&tx, id, now)?;
@@ -451,7 +452,8 @@ pub fn purge_content_in(conn: &Connection, id: i64, now: i64) -> Result<(), Stor
 fn purge_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
    let changed = conn.execute(
       "UPDATE submission SET title = NULL, existing_entry = NULL, claim = NULL, sources = NULL, body = NULL,
-          body_hash = NULL, email = NULL, ip_hash = NULL, spam_reasons = NULL, content_purged_at = ?2
+          body_hash = NULL, email = NULL, ip_hash = NULL, spam_reasons = NULL, content_purged_at = ?2,
+          reject_reason = CASE WHEN reject_reason IN ('no answer', 'expired') THEN reject_reason END
        WHERE id = ?1",
       params![id, now],
    )?;

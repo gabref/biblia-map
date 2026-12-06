@@ -151,6 +151,55 @@ async fn a_credited_name_outlives_the_content() {
 }
 
 #[tokio::test]
+async fn a_purged_published_row_keeps_only_an_approved_name() {
+   let app = TestApp::new();
+   // Credited and approved: stays, with its receipt; a pending proposal beside it goes.
+   let shown = make(&app, valid_form()).await;
+   // Only a proposal, never approved: credit and receipt go.
+   let pending = make(&app, valid_form()).await;
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE credit SET proposed_name = 'Pending P.' WHERE submission_id = ?1",
+         [shown.id],
+      )
+      .unwrap();
+      c.execute(
+         "UPDATE credit SET name = NULL, proposed_name = 'Only P.' WHERE submission_id = ?1",
+         [pending.id],
+      )
+      .unwrap();
+   });
+   for row in [&shown, &pending] {
+      go(
+         &app,
+         row,
+         &[State::InReview, State::Accepted, State::Published],
+      );
+   }
+   run(&app, pending.at + 365 * D + 10);
+   let credit = |id: i64| {
+      app.state.db.with(|c| {
+         store::credit_for(c, id)
+            .unwrap()
+            .map(|k| (k.name, k.proposed_name))
+      })
+   };
+   assert_eq!(credit(shown.id), Some((Some("Anna".into()), None)));
+   assert!(col::<Option<String>>(&app, shown.id, "receipt_hash").is_some());
+   assert_eq!(credit(pending.id), None);
+   assert_eq!(
+      col::<Option<String>>(&app, pending.id, "receipt_hash"),
+      None
+   );
+   assert_eq!(
+      app.get(&format!("/api/receipt/{}", pending.token))
+         .await
+         .status,
+      404
+   );
+}
+
+#[tokio::test]
 async fn the_email_is_deleted_90_days_after_the_decision() {
    let app = TestApp::new();
    let rejected = make(&app, valid_form()).await;

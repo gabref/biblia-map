@@ -6,15 +6,19 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use axum::Router;
 use axum::body::Body;
 use axum::http::{HeaderMap, Request, header};
+use bibliamap_submissions::admin::create_admin;
 use bibliamap_submissions::clock::FakeClock;
 use bibliamap_submissions::config::Config;
-use bibliamap_submissions::crypto::sha256_hex;
+use bibliamap_submissions::crypto::{hmac_hex, sha256_hex};
 use bibliamap_submissions::db::Db;
 use bibliamap_submissions::http::{AppState, app};
 use bibliamap_submissions::mail::FakeMailer;
 use http_body_util::BodyExt;
 use serde_json::{Value, json};
 use tower::ServiceExt;
+
+/// The password `login()` uses.
+pub const ADMIN_PASSWORD: &str = "correct horse battery";
 
 /// 2026-12-05T12:00:00Z
 pub const T0: i64 = 1_796_472_000;
@@ -168,11 +172,45 @@ impl TestApp {
       })
    }
 
+   /// A form POST with `Origin` set to `PUBLIC_BASE_URL`, from 203.0.113.1.
    pub async fn post_form(
       &self,
       uri: &str,
       fields: &[(&str, &str)],
       cookie: Option<&str>,
+   ) -> TestResponse {
+      let origin = self.state.cfg.public_base_url.clone();
+      self
+         .post_form_as(uri, fields, cookie, Some(&origin), "203.0.113.1")
+         .await
+   }
+
+   /// A form POST with the right `Origin` and no cookie.
+   pub async fn post_form_with_origin(&self, uri: &str, fields: &[(&str, &str)]) -> TestResponse {
+      self.post_form(uri, fields, None).await
+   }
+
+   /// A form POST with the right `Origin` and no cookie, from `ip` (sent as `X-Forwarded-For`).
+   pub async fn post_form_from(
+      &self,
+      uri: &str,
+      fields: &[(&str, &str)],
+      ip: &str,
+   ) -> TestResponse {
+      let origin = self.state.cfg.public_base_url.clone();
+      self
+         .post_form_as(uri, fields, None, Some(&origin), ip)
+         .await
+   }
+
+   /// A form POST with every part chosen by the caller.
+   pub async fn post_form_as(
+      &self,
+      uri: &str,
+      fields: &[(&str, &str)],
+      cookie: Option<&str>,
+      origin: Option<&str>,
+      ip: &str,
    ) -> TestResponse {
       let encoded = fields
          .iter()
@@ -183,11 +221,65 @@ impl TestApp {
          .method("POST")
          .uri(uri)
          .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
-         .header(header::ORIGIN, self.state.cfg.public_base_url.as_str());
+         .header("x-forwarded-for", ip);
+      if let Some(o) = origin {
+         b = b.header(header::ORIGIN, o);
+      }
       if let Some(c) = cookie {
          b = b.header(header::COOKIE, c);
       }
       self.send(b.body(Body::from(encoded)).unwrap()).await
+   }
+
+   /// Creates the admin account with `ADMIN_PASSWORD` unless one exists.
+   pub fn ensure_admin(&self) {
+      let email = self.state.cfg.admin_email.clone();
+      self.state.db.with(|conn| {
+         let n: i64 = conn
+            .query_row("SELECT count(*) FROM admin", [], |r| r.get(0))
+            .unwrap();
+         if n == 0 {
+            create_admin(conn, &email, ADMIN_PASSWORD).unwrap();
+         }
+      });
+   }
+
+   /// Logs in as the admin (created if missing) from a fresh address; returns the `Cookie` header
+   /// value (`__Host-bm_admin=<id>`) and the session's CSRF token.
+   pub async fn login(&self) -> (String, String) {
+      self.ensure_admin();
+      let email = self.state.cfg.admin_email.clone();
+      let res = self
+         .post_form_from(
+            "/api/admin/login",
+            &[
+               ("email", email.as_str()),
+               ("password", ADMIN_PASSWORD),
+               ("next", "/api/admin/"),
+            ],
+            &fresh_ip(),
+         )
+         .await;
+      assert_eq!(res.status, 303, "login failed");
+      let cookie = res.headers[header::SET_COOKIE]
+         .to_str()
+         .unwrap()
+         .split(';')
+         .next()
+         .unwrap()
+         .to_owned();
+      let id = cookie.split_once('=').unwrap().1;
+      let csrf = hmac_hex(
+         self.state.cfg.session_secret.expose().as_bytes(),
+         format!("csrf:{id}").as_bytes(),
+      );
+      (cookie, csrf)
+   }
+
+   /// A GET with a fresh admin session.
+   pub async fn admin_get(&self, uri: &str) -> TestResponse {
+      let (cookie, _) = self.login().await;
+      self.get_with(uri, &[("cookie", cookie.as_str())]).await
    }
 }
 

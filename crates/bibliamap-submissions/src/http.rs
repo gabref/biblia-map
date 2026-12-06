@@ -10,10 +10,11 @@ use axum::http::{HeaderValue, Method, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
-use tokio::sync::Notify;
+use tokio::sync::{Mutex, Notify};
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
 
+use crate::admin;
 use crate::api::{public, receipt, submit};
 use crate::challenge::UsedChallenges;
 use crate::clock::Clock;
@@ -32,6 +33,7 @@ pub struct AppState {
    limits: Arc<RateLimiter>,
    challenges: Arc<UsedChallenges>,
    outbox_wake: Arc<Notify>,
+   login_lock: Arc<Mutex<()>>,
 }
 
 impl AppState {
@@ -44,6 +46,7 @@ impl AppState {
          limits: Arc::default(),
          challenges: Arc::default(),
          outbox_wake: Arc::default(),
+         login_lock: Arc::default(),
       }
    }
 
@@ -63,6 +66,11 @@ impl AppState {
    pub fn challenges(&self) -> &UsedChallenges {
       &self.challenges
    }
+
+   /// Held while one login attempt is checked and counted.
+   pub(crate) fn login_lock(&self) -> &Mutex<()> {
+      &self.login_lock
+   }
 }
 
 const BODY_LIMIT: usize = 32 * 1024;
@@ -80,6 +88,7 @@ pub fn app(state: AppState) -> Router {
       .route("/api/receipt/{token}/withdraw", post(receipt::withdraw))
       .route("/api/contributors", get(public::contributors))
       .route("/api/privacy-contact", get(public::privacy_contact))
+      .nest("/api/admin/", admin::router(state.clone()))
       .with_state(state)
       .layer(RequestBodyLimitLayer::new(BODY_LIMIT))
       .layer(TimeoutLayer::with_status_code(

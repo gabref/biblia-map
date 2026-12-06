@@ -2,6 +2,7 @@ use std::process::ExitCode;
 use std::sync::Arc;
 use std::time::Duration;
 
+use bibliamap_submissions::admin::create_admin;
 use bibliamap_submissions::clock::SystemClock;
 use bibliamap_submissions::config::Config;
 use bibliamap_submissions::db::Db;
@@ -26,6 +27,22 @@ struct Cli {
 enum Command {
    /// Run the HTTP server (default).
    Serve,
+   /// Manage the admin account.
+   Admin {
+      #[command(subcommand)]
+      action: AdminCommand,
+   },
+}
+
+#[derive(Subcommand)]
+enum AdminCommand {
+   /// Create the admin account, or replace it (every session ends). The password is read as one
+   /// line from stdin: `read -rs PW && printf '%s\n' "$PW" | bibliamap-submissions admin create`.
+   Create {
+      /// The admin address; defaults to ADMIN_EMAIL.
+      #[arg(long)]
+      email: Option<String>,
+   },
 }
 
 fn main() -> ExitCode {
@@ -36,6 +53,56 @@ fn main() -> ExitCode {
    }
    match cli.command {
       None | Some(Command::Serve) => serve(),
+      Some(Command::Admin {
+         action: AdminCommand::Create { email },
+      }) => admin_create(email),
+   }
+}
+
+/// Needs only `DATABASE_PATH` (and `ADMIN_EMAIL` without `--email`); runs without a runtime.
+fn admin_create(email: Option<String>) -> ExitCode {
+   let email = match email.or_else(|| std::env::var("ADMIN_EMAIL").ok()) {
+      Some(e) if !e.trim().is_empty() => e,
+      _ => {
+         eprintln!("admin: give --email or set ADMIN_EMAIL");
+         return ExitCode::from(2);
+      }
+   };
+   let mut line = String::new();
+   match std::io::stdin().read_line(&mut line) {
+      Ok(0) => {
+         eprintln!("admin: no password on stdin");
+         return ExitCode::from(1);
+      }
+      Ok(_) => {}
+      Err(_) => {
+         eprintln!("admin: could not read the password from stdin");
+         return ExitCode::from(1);
+      }
+   }
+   let password = line
+      .strip_suffix('\n')
+      .map_or(line.as_str(), |l| l.strip_suffix('\r').unwrap_or(l));
+   let path = std::env::var("DATABASE_PATH")
+      .ok()
+      .filter(|p| !p.trim().is_empty())
+      .unwrap_or_else(|| "/data/submissions.db".into());
+   let db = match Db::open(std::path::Path::new(&path)) {
+      Ok(db) => db,
+      Err(err) => {
+         eprintln!("database: {err}");
+         return ExitCode::from(1);
+      }
+   };
+   match db.with(|conn| create_admin(conn, &email, password)) {
+      Ok(()) => {
+         eprintln!("admin: account saved");
+         ExitCode::SUCCESS
+      }
+      Err(err) => {
+         eprintln!("admin: {err}");
+         ExitCode::from(1)
+      }
    }
 }
 

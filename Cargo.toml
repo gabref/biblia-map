@@ -17,6 +17,7 @@ license = "UNLICENSED"
 [workspace.dependencies]
 aes = "=0.9.4"
 anyhow = "=1.0.105"
+argon2 = "=0.5.3"
 axum = "=0.8.9"
 base64 = "=0.23.1"
 chrono = { version = "=0.4.45", default-features = false, features = [ "clock", "serde" ] }

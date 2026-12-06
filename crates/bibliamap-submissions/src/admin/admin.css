@@ -1,0 +1,185 @@
+/*
+ * BibliaMap admin: plain pages, light and dark.
+ * The custom properties are copied verbatim from frontend/src/styles/tokens.css
+ * (a unit test in html.rs keeps them identical). No font files: the stacks fall back to system fonts.
+ */
+
+:root {
+   color-scheme: light dark;
+
+   --bg: light-dark(#f3f4f1, #0d1015);
+   --surface: light-dark(#fcfcfb, #151920);
+   --ink: light-dark(#151922, #e9ebef);
+   --line: light-dark(rgb(21 25 34 / 0.12), rgb(233 235 239 / 0.1));
+   --accent: light-dark(#2b4c9b, #8faef5);
+   --on-accent: light-dark(#ffffff, #0d1015);
+   --danger: light-dark(#a8261a, #f28b7a);
+   --danger-soft: light-dark(#fbe9e6, rgb(242 139 122 / 0.13));
+   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+   --radius-sm: 6px;
+   --text-sm: 0.875rem;
+   --text-md: 1rem;
+}
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+html {
+   background: var(--bg);
+   color: var(--ink);
+   font-family: var(--font-sans);
+   font-size: 100%;
+   line-height: 1.55;
+}
+
+body {
+   margin: 0;
+   background: var(--bg);
+}
+
+.bar {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+   padding: 0.75rem 1rem;
+   border-bottom: 1px solid var(--line);
+   background: var(--surface);
+   font-size: var(--text-sm);
+}
+
+.bar form {
+   margin: 0;
+}
+
+main {
+   max-width: 64rem;
+   margin: 0 auto;
+   padding: 1.5rem 1rem 3rem;
+   font-size: var(--text-md);
+}
+
+main.narrow {
+   max-width: 26rem;
+}
+
+h1 {
+   font-size: 1.5rem;
+   line-height: 1.2;
+   margin: 0 0 1rem;
+}
+
+h2 {
+   font-size: 1.125rem;
+   margin: 1.5rem 0 0.5rem;
+}
+
+a {
+   color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+   outline: none;
+   box-shadow: var(--focus-ring);
+}
+
+label {
+   display: block;
+   margin: 0.75rem 0 0.25rem;
+   font-size: var(--text-sm);
+   font-weight: 600;
+}
+
+input,
+select,
+textarea {
+   width: 100%;
+   padding: 0.5rem 0.625rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius-sm);
+   background: var(--surface);
+   color: var(--ink);
+   font: inherit;
+}
+
+textarea,
+pre,
+code {
+   font-family: var(--font-mono);
+   font-size: var(--text-sm);
+}
+
+pre {
+   white-space: pre-wrap;
+   overflow-wrap: anywhere;
+   padding: 0.75rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius-sm);
+   background: var(--surface);
+}
+
+button {
+   margin-top: 1rem;
+   padding: 0.5rem 1rem;
+   border: 1px solid var(--accent);
+   border-radius: var(--radius-sm);
+   background: var(--accent);
+   color: var(--on-accent);
+   font: inherit;
+   font-size: var(--text-sm);
+   font-weight: 600;
+   cursor: pointer;
+}
+
+.bar button {
+   margin-top: 0;
+   background: transparent;
+   color: var(--accent);
+}
+
+button.danger {
+   border-color: var(--danger);
+   background: var(--danger-soft);
+   color: var(--danger);
+}
+
+table {
+   width: 100%;
+   border-collapse: collapse;
+   font-size: var(--text-sm);
+}
+
+th,
+td {
+   padding: 0.5rem;
+   border-bottom: 1px solid var(--line);
+   text-align: left;
+   vertical-align: top;
+}
+
+.notice {
+   padding: 0.75rem 1rem;
+   border: 1px solid var(--line);
+   border-radius: var(--radius-sm);
+   background: var(--surface);
+}
+
+.muted {
+   font-size: var(--text-sm);
+   opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   * {
+      transition: none !important;
+   }
+}

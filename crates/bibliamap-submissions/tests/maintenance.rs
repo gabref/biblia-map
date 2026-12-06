@@ -320,3 +320,54 @@ fn backups_are_daily_and_kept_7_days() {
       .unwrap();
    assert_eq!(tables.as_deref(), Some("submission"));
 }
+
+#[tokio::test]
+async fn spawn_runs_at_startup_and_a_reminder_wakes_the_outbox() {
+   let app = TestApp::new();
+   let spam = spam_row(&app).await;
+   let open = make(&app, valid_form()).await;
+   let at = open.at + 365 * D + 1;
+   deliver_due(&app.state).await;
+   let before = app.mailer.sent().len();
+   app.clock.set(at);
+   bibliamap_submissions::mail::outbox::spawn_worker(app.state.clone());
+   tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+   assert_eq!(app.mailer.sent().len(), before);
+   // the clock is a year ahead; no hour passes in this test
+   bibliamap_submissions::tasks::spawn(app.state.clone());
+   assert_eq!(app.wait_for_mail(before + 1).await, before + 1);
+   assert!(
+      app.mailer.sent()[before]
+         .subject
+         .contains("untouched for 12 months")
+   );
+   assert_content_gone(&app, spam.id);
+   assert_eq!(col::<Option<i64>>(&app, open.id, "reminded_at"), Some(at));
+}
+
+#[test]
+fn backups_replace_stale_partials_and_stay_private() {
+   use std::os::unix::fs::PermissionsExt;
+   let dir = tempfile::tempdir().unwrap();
+   let backups = dir.path().join("backups");
+   let db = bibliamap_submissions::db::Db::open_in_memory().unwrap();
+   db.with(|c| backup_if_due(c, &backups, T0).unwrap());
+   let mode = |p: &std::path::Path| std::fs::metadata(p).unwrap().permissions().mode() & 0o777;
+   assert_eq!(mode(&backups), 0o700);
+   assert_eq!(mode(&backups.join("submissions-2026-12-05.sqlite3")), 0o600);
+   let stale = backups.join("submissions-2026-12-04.sqlite3.partial");
+   std::fs::write(&stale, b"half").unwrap();
+   db.with(|c| backup_if_due(c, &backups, T0 + 60).unwrap());
+   assert!(!stale.exists());
+   // a leftover partial for today does not block the copy
+   std::fs::remove_file(backups.join("submissions-2026-12-05.sqlite3")).unwrap();
+   std::fs::write(
+      backups.join("submissions-2026-12-05.sqlite3.partial"),
+      b"half",
+   )
+   .unwrap();
+   assert!(
+      db.with(|c| backup_if_due(c, &backups, T0).unwrap())
+         .is_some()
+   );
+}

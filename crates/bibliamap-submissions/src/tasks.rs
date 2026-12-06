@@ -190,6 +190,32 @@ fn close(conn: &Connection, id: i64, reason: &str, now: i64) -> Result<(), Store
    Ok(())
 }
 
+fn create_private_dir(dir: &Path) -> std::io::Result<()> {
+   #[cfg(unix)]
+   {
+      use std::os::unix::fs::DirBuilderExt;
+      std::fs::DirBuilder::new()
+         .recursive(true)
+         .mode(0o700)
+         .create(dir)
+   }
+   #[cfg(not(unix))]
+   {
+      std::fs::create_dir_all(dir)
+   }
+}
+
+fn create_private_file(path: &Path) -> std::io::Result<()> {
+   let mut opts = std::fs::OpenOptions::new();
+   opts.write(true).create_new(true);
+   #[cfg(unix)]
+   {
+      use std::os::unix::fs::OpenOptionsExt;
+      opts.mode(0o600);
+   }
+   opts.open(path).map(drop)
+}
+
 fn date_of(now: i64) -> NaiveDate {
    DateTime::from_timestamp(now, 0)
       .unwrap_or_default()
@@ -200,19 +226,22 @@ fn date_of(now: i64) -> NaiveDate {
 /// Returns the new file's path.
 pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Result<Option<PathBuf>> {
    let io = |e: std::io::Error| rusqlite::Error::ToSqlConversionFailure(Box::new(e));
-   std::fs::create_dir_all(dir).map_err(io)?;
+   create_private_dir(dir).map_err(io)?;
+   // A crash can leave a half-written copy, which holds personal data.
+   for entry in std::fs::read_dir(dir).map_err(io)?.flatten() {
+      let name = entry.file_name().to_string_lossy().into_owned();
+      if name.starts_with("submissions-") && name.ends_with(".sqlite3.partial") {
+         let _ = std::fs::remove_file(entry.path());
+      }
+   }
    let today = date_of(now);
    let target = dir.join(format!("submissions-{today}.sqlite3"));
    let mut written = None;
    if !target.exists() {
       let partial = dir.join(format!("submissions-{today}.sqlite3.partial"));
-      let _ = std::fs::remove_file(&partial);
+      // SQLite accepts an existing empty file for VACUUM INTO; created 0600 so it never is wider.
+      create_private_file(&partial).map_err(io)?;
       conn.execute("VACUUM INTO ?1", [partial.to_string_lossy().as_ref()])?;
-      #[cfg(unix)]
-      {
-         use std::os::unix::fs::PermissionsExt;
-         std::fs::set_permissions(&partial, std::fs::Permissions::from_mode(0o600)).map_err(io)?;
-      }
       std::fs::rename(&partial, &target).map_err(io)?;
       written = Some(target);
    }
@@ -234,6 +263,7 @@ pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Resul
 pub fn spawn(state: AppState) {
    tokio::spawn(async move {
       let mut tick = tokio::time::interval(INTERVAL);
+      tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
       loop {
          tick.tick().await;
          run_once(&state).await;

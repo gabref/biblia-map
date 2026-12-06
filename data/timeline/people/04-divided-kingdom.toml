@@ -46,7 +46,7 @@ of = "kingdom-of-israel"
 label = { en = "King of Israel for 22 years", it = "Re d’Israele per 22 anni" }
 confidence = "medium"
 sources = ["1 Ki 14:20", "1 Ki 12:20", { cite = "it-2 “Jeroboam”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002431" }]
-notes = "22 years (1 Ki 14:20). Stored span 997-976 BCE kept (997 + 22 - 1 = 976); the article gives death about 977 BCE and no exact start. The start 997 is taken from Rehoboam's accession (the article on Jeroboam states none; the chart row on Jeroboam could not be read reliably for a year). Capitals Shechem and Tirzah; Rehoboam’s death falls in his 18th year (1 Ki 15:1)."
+notes = "22 years (1 Ki 14:20). Stored span 997-976 BCE kept (997 - 22 + 1 = 976, counting the first year as year 1); the article gives death about 977 BCE and no exact start. The start 997 is taken from Rehoboam's accession (the article on Jeroboam states none; the chart row on Jeroboam could not be read reliably for a year). Capitals Shechem and Tirzah; Rehoboam’s death falls in his 18th year (1 Ki 15:1)."
 
 [[people]]
 id = "ahab"
@@ -1016,20 +1016,22 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 14:21"]
-notes = "Estimated: 1 generation above rehoboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above rehoboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "maacah-mother-of-abijam"
 name = { en = "Maacah", it = "Maaca" }
 sex = "female"
-ancestors = [{ person = "abishalom", refs = "1 Ki 15:2" }]
+aliases = ["Micaiah", "Micaia", "Maachah"]
+parents = ["uriel-father-of-micaiah"]
+ancestors = [{ person = "absalom", refs = "1 Ki 15:2" }]
 born = { year = "before 980 BCE", confidence = "low", notes = "Mother of Abijah (1 Ki 15:2), who became king in 980 BCE; no age is known. Only an upper bound: no source dates this person’s birth." }
 region = "judah"
-refs = ["1 Ki 15:2"]
+refs = ["1 Ki 15:2", "2 Chr 11:20", "2 Chr 13:2"]
 tags = ["king-family"]
 confidence = "high"
-sources = ["1 Ki 15:2"]
-notes = "Mother of Abijah, also called Abijam (1 Ki 15:1-2). The id keeps the spelling Abijam because data/checklists/people.csv already lists her under this id."
+sources = ["1 Ki 15:2", "2 Chr 11:20", "2 Chr 13:2", { cite = "it-2 “Uriel”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004522" }]
+notes = "Mother of Abijah, also called Abijam (1 Ki 15:1-2); “granddaughter of Abishalom” (1 Ki 15:2) or Absalom (2 Chr 11:20). 2 Chr 13:2 names Abijah’s mother Micaiah, daughter of Uriel of Gibeah; Insight (it-2 “Uriel”, no. 3) identifies Micaiah with Maacah, so Uriel is her father. Absalom is her ancestor, not her father. The id keeps the spelling Abijam because data/checklists/people.csv already lists her under this id."
 
 [[people.periods]]
 region = "judah"
@@ -1037,8 +1039,8 @@ when = { between = ["1030 BCE", "990 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Ki 15:2"]
-notes = "Estimated: 1 generation above abijah-son-of-rehoboam (reference year 980 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Ki 15:2", "2 Chr 11:20", "2 Chr 13:2"]
+notes = "Estimated: 1 generation above abijah-son-of-rehoboam (reference year 980 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azubah-daughter-of-shilhi"
@@ -1059,7 +1061,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 22:42"]
-notes = "Estimated: 1 generation above jehoshaphat-king-of-judah (reference year 936 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehoshaphat-king-of-judah (reference year 936 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zibiah"
@@ -1079,7 +1081,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 12:1"]
-notes = "Estimated: 1 generation above jehoash-king-of-judah (reference year 898 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehoash-king-of-judah (reference year 898 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jehoaddin"
@@ -1099,7 +1101,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 14:2"]
-notes = "Estimated: 1 generation above amaziah-king-of-judah (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above amaziah-king-of-judah (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jecoliah"
@@ -1119,7 +1121,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:2"]
-notes = "Estimated: 1 generation above uzziah-king-of-judah (reference year 829 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above uzziah-king-of-judah (reference year 829 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jerusha"
@@ -1140,7 +1142,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:33"]
-notes = "Estimated: 1 generation above jotham-king-of-judah (reference year 777 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jotham-king-of-judah (reference year 777 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "abi"
@@ -1161,7 +1163,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 18:2"]
-notes = "Estimated: 1 generation above hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hephzibah"
@@ -1181,7 +1183,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 21:1"]
-notes = "Estimated: 1 generation above manasseh-king-of-judah (reference year 716 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above manasseh-king-of-judah (reference year 716 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "meshullemeth"
@@ -1202,7 +1204,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 21:19"]
-notes = "Estimated: 1 generation above amon-king-of-judah (reference year 661 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above amon-king-of-judah (reference year 661 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jedidah"
@@ -1223,7 +1225,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 22:1"]
-notes = "Estimated: 1 generation above josiah (reference year 659 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above josiah (reference year 659 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hamutal"
@@ -1244,7 +1246,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 23:31", "2 Ki 24:18"]
-notes = "Estimated: 1 generation above jehoahaz-son-of-josiah (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehoahaz-son-of-josiah (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zebidah"
@@ -1265,7 +1267,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 23:36"]
-notes = "Estimated: 1 generation above jehoiakim (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehoiakim (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nehushta"
@@ -1286,7 +1288,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 24:8"]
-notes = "Estimated: 1 generation above jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nebat"
@@ -1306,7 +1308,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 11:26"]
-notes = "Estimated: 1 generation above jeroboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeroboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zeruah"
@@ -1326,7 +1328,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 11:26"]
-notes = "Estimated: 1 generation above jeroboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeroboam (reference year 997 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahijah-father-of-baasha"
@@ -1346,7 +1348,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Ki 15:27", "1 Ki 15:33"]
-notes = "Estimated: 1 generation above baasha (reference year 975 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above baasha (reference year 975 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jezebel-wife-of-ahab"
@@ -1379,7 +1381,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 9:2"]
-notes = "Estimated: 1 generation above jehu-son-of-nimshi (reference year 904 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehu-son-of-nimshi (reference year 904 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gadi"
@@ -1399,7 +1401,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:14"]
-notes = "Estimated: 1 generation above menahem (reference year 790 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above menahem (reference year 790 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jabesh-father-of-shallum"
@@ -1419,7 +1421,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:10"]
-notes = "Estimated: 1 generation above shallum-son-of-jabesh (reference year 791 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above shallum-son-of-jabesh (reference year 791 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "remaliah"
@@ -1439,7 +1441,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:25"]
-notes = "Estimated: 1 generation above pekah (reference year 778 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above pekah (reference year 778 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elah-father-of-hoshea"
@@ -1459,4 +1461,4 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 15:30"]
-notes = "Estimated: 1 generation above hoshea-king-of-israel (reference year 758 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above hoshea-king-of-israel (reference year 758 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."

@@ -35,7 +35,7 @@ when = { between = ["1 BCE", "1 CE"] }
 label = { en = "Flight to Egypt", it = "Fuga in Egitto" }
 confidence = "low"
 sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002451" }]
-notes = "Insight puts the astrologers, the flight and the return in 1 BCE or 1 CE, between the birth and Herod’s death. Earlier value was c. 1 BCE."
+notes = "Insight puts the astrologers and the flight to Egypt (Matt 2:13-15, “until the death of Herod”) between the birth and Herod’s death, which it dates to 1 BCE (it-2 “Jesus Christ”). The return from Egypt came after Herod had died (Matt 2:19-21) and begins the Nazareth period below, not this one. The shared 1 BCE to 1 CE window does not change that order. Earlier value was c. 1 BCE."
 
 [[people.periods]]
 region = "galilee"
@@ -56,6 +56,8 @@ sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/
 id = "mary-mother-of-jesus"
 name = { en = "Mary", it = "Maria" }
 sex = "female"
+notes = "The NWT study note on Luke 3:23 says Heli was evidently her father (Joseph being his son-in-law); this is the note’s reading, not stated in the verse, so the link is marked low confidence."
+parents = [{ person = "heli", kind = "blood", confidence = "low", label = { en = "probable father", it = "probabile padre" }, sources = ["Luke 3:23", { cite = "NWT “Luca — Approfondimenti al capitolo 3”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1001070647" }] }]
 roles = ["disciple"]
 relations = [{ person = "elizabeth", kind = "relative", label = { en = "relative", it = "parente" } }]
 region = "judah"
@@ -83,7 +85,7 @@ sex = "male"
 parents = ["jacob-father-of-joseph"]
 spouses = ["mary-mother-of-jesus"]
 region = "galilee"
-refs = ["Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7"]
+refs = ["Matt 1:18-25", "Matt 2:13-23", "Luke 2:1-7", "Matt 1:16"]
 
 [[people.periods]]
 place = "bethlehem"
@@ -102,7 +104,7 @@ born = { year = "2 BCE", label = { en = "Spring", it = "Primavera" }, confidence
 parents = ["zechariah-father-of-john", "elizabeth"]
 relations = [{ person = "jesus", kind = "relative", label = { en = "relative; about six months older", it = "parente; più grande di circa sei mesi" } }]
 region = "judah"
-refs = ["Matt 3:1-17", "Luke 1:5-25", "Luke 1:57-80", "Luke 3:1-22"]
+refs = ["Matt 3:1-17", "Luke 1:5-25", "Luke 1:57-80", "Luke 3:1-22", "Mark 1:4"]
 
 [[people.periods]]
 region = "judah"
@@ -154,7 +156,7 @@ parents = ["jonah-father-of-peter"]
 roles = ["apostle"]
 relations = [{ person = "andrew", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "galilee"
-refs = ["Matt 4:18-20", "Acts 2", "Acts 10"]
+refs = ["Matt 4:18-20", "Acts 2", "Acts 10", "Matt 16:17"]
 tags = ["apostle", "writer"]
 
 [[people.periods]]
@@ -192,6 +194,7 @@ notes = "The span of Jesus’ ministry as an outer bound. Insight “Jesus Chris
 id = "james-son-of-zebedee"
 name = { en = "James (son of Zebedee)", it = "Giacomo (figlio di Zebedeo)" }
 sex = "male"
+parents = ["zebedee"]
 roles = ["apostle"]
 died = { year = "44 CE", confidence = "medium", sources = ["Acts 12:1-2", { cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Herod Agrippa I had him executed, evidently in 44 CE." }
 relations = [{ person = "apostle-john", kind = "sibling", label = { en = "brother", it = "fratello" } }]
@@ -211,6 +214,7 @@ notes = "The span of Jesus’ ministry as an outer bound. Insight “James” sa
 id = "apostle-john"
 name = { en = "John (apostle)", it = "Giovanni (apostolo)" }
 sex = "male"
+parents = ["zebedee"]
 roles = ["apostle"]
 died = "c. 100 CE"
 confidence = "low"
@@ -298,10 +302,15 @@ notes = "The span of Jesus’ ministry as an outer bound; no year for his call i
 id = "james-son-of-alphaeus"
 name = { en = "James (son of Alphaeus)", it = "Giacomo (figlio di Alfeo)" }
 sex = "male"
+aliases = ["James the Less", "Giacomo il minore"]
+parents = ["mary-mother-of-james-and-joses"]
+sources = ["Mark 15:40", { cite = "NWT “Marco — Approfondimenti al capitolo 3”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1001070631" }]
 roles = ["apostle"]
+born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
 region = "galilee"
-refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13"]
+refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13", "Mark 15:40"]
 tags = ["apostle"]
+notes = "Matt 10:3, Mark 3:18 and Acts 1:13 name James the son of Alphaeus among the Twelve; Mark 15:40 names “James the Less”, whose mother is Mary. The NWT note on Mark 3:18 says “evidently” the same disciple, so the two are merged here and the identity is probable, not stated by a verse. Merged from james-the-less; his mother is entry mary-mother-of-james-and-joses."
 
 [[people.periods]]
 region = "galilee"
@@ -353,7 +362,7 @@ parents = ["simon-father-of-judas-iscariot"]
 roles = ["apostle"]
 died = { year = "33 CE", confidence = "medium", sources = ["Matt 27:3-5", "Acts 1:16-20"], notes = "Derived: he took his life after Jesus was condemned (Matt 27:3-5), so in 33 CE; Peter speaks of his replacement before Pentecost 33 (Acts 1:15-26)." }
 region = "judah"
-refs = ["Matt 10:4", "Matt 26:14-16", "Matt 27:3-5", "Acts 1:16-20"]
+refs = ["Matt 10:4", "Matt 26:14-16", "Matt 27:3-5", "Acts 1:16-20", "John 6:71"]
 tags = ["apostle"]
 
 [[people.periods]]
@@ -387,12 +396,13 @@ id = "mark"
 name = { en = "Mark", it = "Marco" }
 aliases = ["John Mark", "Giovanni Marco"]
 sex = "male"
+parents = ["mary-mother-of-john-mark"]
 roles = ["disciple"]
 relations = [{ person = "barnabas", kind = "relative", label = { en = "cousin", it = "cugino" } }, { person = "paul", kind = "companion" }]
 region = "judah"
 refs = ["Acts 12:12", "Acts 12:25", "Acts 13:5", "Acts 13:13", "Acts 15:36-41", "Col 4:10"]
 tags = ["writer"]
-notes = "His mother Mary (Acts 12:12) is on the checklist as mary-mother-of-john-mark; not added here."
+notes = "His mother is Mary (Acts 12:12, “Mary the mother of John who was called Mark”), entry mary-mother-of-john-mark, linked as parent."
 
 [[people.periods]]
 place = "rome"
@@ -441,7 +451,7 @@ sources = [{ cite = "it-1 “Apostle”", url = "https://wol.jw.org/en/wol/d/r1/
 notes = "Insight “Apostle”: converted probably about 34 CE. Insight “Paul” gives no year for the conversion."
 
 [[people.periods]]
-region = ["asia-minor", "aram"]
+region = ["cyprus", "asia-minor", "aram"]
 when = "c. 47-c. 48 CE"
 role = "travelled"
 label = { en = "First missionary tour", it = "Primo viaggio missionario" }
@@ -512,7 +522,7 @@ sources = ["Acts 11:22-26", { cite = "it-1 “Barnabas”", url = "https://wol.j
 notes = "Insight “Barnabas”: he and Paul were back in Antioch from Jerusalem by about 47 CE, and then left on the assignment of the first tour. No year is stated for his arrival at Antioch, so the start is open."
 
 [[people.periods]]
-region = ["asia-minor", "aram"]
+region = ["cyprus", "asia-minor", "aram"]
 when = "c. 47-c. 48 CE"
 role = "travelled"
 label = { en = "First missionary tour", it = "Primo viaggio missionario" }
@@ -551,11 +561,13 @@ notes = "Derived from the dates of Paul’s second tour (Insight “Paul”), c.
 id = "timothy"
 name = { en = "Timothy", it = "Timoteo" }
 sex = "male"
+ancestors = [{ person = "lois", refs = "2 Tim 1:5" }]
+parents = ["eunice"]
 roles = ["disciple"]
 relations = [{ person = "paul", kind = "companion" }]
 region = "asia-minor"
 refs = ["Acts 16:1-3", "Acts 17:14-15", "1 Thess 3:1-6", "1 Tim 1:3", "2 Tim 1:3-6"]
-notes = "Insight “Timothy”: mother Eunice a Jewess, father a Greek; his home was apparently Lystra. His death is not given."
+notes = "Insight “Timothy”: mother Eunice a Jewess (entry eunice, parent link) and father a Greek; grandmother Lois (entry lois, linked as a forefather: 2 Tim 1:5 does not say whether she is on his mother’s or his father’s side); his home was apparently Lystra. His death is not given."
 
 [[people.periods]]
 place = "lystra"
@@ -608,13 +620,13 @@ confidence = "high"
 sources = ["2 Cor 8:6", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
 
 [[people.periods]]
-region = "greco-roman-world"
+region = "crete"
 when = "c. 61-c. 64 CE"
 role = "served"
 label = { en = "Left in Crete to set matters in order", it = "Lasciato a Creta per sistemare le cose" }
 confidence = "medium"
 sources = ["Titus 1:5", { cite = "it-2 “Titus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004431" }]
-notes = "Insight: evidently between 61 and 64 CE. Region is the top-level Greco-Roman world: no region exists for Crete."
+notes = "Insight: evidently between 61 and 64 CE. Region: Crete (Titus 1:5, “I left you in Crete”)."
 
 [[people]]
 id = "aquila"
@@ -713,14 +725,15 @@ notes = "Acts 19:1 has him in Corinth while Paul is at Ephesus; Insight gives on
 id = "james-brother-of-jesus"
 name = { en = "James (Jesus’ brother)", it = "Giacomo (fratello di Gesù)" }
 sex = "male"
+sources = [{ cite = "it-1 “Maria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002918" }]
 roles = ["disciple"]
 died = { year = "c. 62 CE", confidence = "low", sources = [{ cite = "it-2 “James”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002313" }], notes = "Insight: Josephus says the high priest Ananus had him stoned about 62 CE. Scripture records no death; an outside report." }
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }]
 region = "judah"
-refs = ["Gal 1:19", "Acts 15:13-21"]
+refs = ["Gal 1:19", "Acts 15:13-21", "Matt 13:55"]
 tags = ["writer"]
-notes = "Insight “James”: not an apostle; overseer in the Jerusalem congregation (Acts 12:17; Jas 1:1); did not believe during Jesus’ ministry (John 7:5)."
+notes = "Insight “James”: not one of the Twelve, but apparently an apostle in the wider sense, of the Jerusalem congregation (it-1 “Giacomo”, no. 4: Gal 1:19, “other apostles, only James”); overseer in the Jerusalem congregation (Acts 12:17; Jas 1:1); did not believe during Jesus’ ministry (John 7:5). Matt 13:55: “his mother called Mary, and his brothers James and Joseph and Simon and Judas”. The sibling tie is stated there; that Mary and Joseph are his parents is inferred, as it-1 “Maria”, no. 1, draws it (Mary had more children after Jesus: Matt 13:55, 56; Mark 6:3)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -735,13 +748,14 @@ notes = "Year from Insight “Paul” (circumcision question c. 49 CE)."
 id = "jude-brother-of-jesus"
 name = { en = "Jude (Jesus’ brother)", it = "Giuda (fratello di Gesù)" }
 sex = "male"
+sources = [{ cite = "it-1 “Maria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002918" }]
 roles = ["disciple"]
 parents = ["mary-mother-of-jesus", "joseph-husband-of-mary"]
 relations = [{ person = "jesus", kind = "sibling", label = { en = "half brother", it = "fratellastro" } }, { person = "james-brother-of-jesus", kind = "sibling", label = { en = "brother", it = "fratello" } }]
 region = "canaan"
-refs = ["Jude 1"]
+refs = ["Jude 1", "Matt 13:55"]
 tags = ["writer"]
-notes = "Insight “James” lists him among Mary’s sons (Matt 13:55) and gives no dates for him."
+notes = "Insight “James” lists him among Mary’s sons (Matt 13:55) and gives no dates for him. Jude 1 gives “brother of James”; Matt 13:55 names Judas among Jesus’ brothers. The sibling tie to Jesus is stated there; that Mary and Joseph are his parents is inferred (it-1 “Maria”, no. 1)."
 
 [[people]]
 id = "stephen"

@@ -15,7 +15,8 @@ importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
 sources = ["1 Chr 25:3", "1 Chr 25:17"]
-notes = "Named as a son of Jeduthun, who prophesied with the harp under the king’s direction (1 Chr 25:3, 25:6); his lot is the tenth (1 Chr 25:17). Jeduthun is not yet an entry in the data, so no parent link is written."
+parents = ["jeduthun"]
+notes = "Named as a son of Jeduthun, who prophesied with the harp under the king’s direction (1 Chr 25:3, 25:6); his lot is the tenth (1 Chr 25:17). Jeduthun is linked as his father (entry jeduthun)."
 
 [[people.periods]]
 region = "judah"
@@ -31,12 +32,14 @@ id = "zeri"
 name = { en = "Zeri", it = "Zeri" }
 sex = "male"
 region = "judah"
-refs = ["1 Chr 25:3"]
+refs = ["1 Chr 25:3", "1 Chr 25:11"]
 importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
-sources = ["1 Chr 25:3"]
-notes = "Named as a son of Jeduthun (1 Chr 25:3). The lot list has an Izri in the fourth place (1 Chr 25:11), probably the same man in another spelling; the text does not say so, so the two are separate entries (see izri). Jeduthun is not yet an entry in the data, so no parent link is written."
+sources = ["1 Chr 25:3", "1 Chr 25:11"]
+aliases = ["Izri"]
+parents = ["jeduthun"]
+notes = "Named as a son of Jeduthun (1 Chr 25:3). The lot list has an Izri in the fourth place (1 Chr 25:11), probably the same man in another spelling. 1 Chr 25:11 gives Izri as holder of the fourth lot; it-2 “Izri” (opened) says Zeri in 1 Chr 25:3 is the same name without the first Hebrew letter, a spelling variant. Merged from izri."
 
 [[people.periods]]
 region = "judah"
@@ -185,12 +188,13 @@ name = { en = "Jerimoth", it = "Ierimot" }
 sex = "male"
 parents = ["heman"]
 region = "judah"
-refs = ["1 Chr 25:4"]
+refs = ["1 Chr 25:4", "1 Chr 25:22"]
 importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
 sources = ["1 Chr 25:4-5"]
-notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Jeremoth in the fifteenth place (1 Chr 25:22), probably the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man."
+aliases = ["Jeremoth"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Jeremoth in the fifteenth place (1 Chr 25:22), taken as the same man in another spelling (it-1 “Ieremot” no. 4, not opened here)."
 
 [[people.periods]]
 region = "judah"
@@ -317,12 +321,13 @@ name = { en = "Shebuel", it = "Sebuel" }
 sex = "male"
 parents = ["heman"]
 region = "judah"
-refs = ["1 Chr 25:4"]
+refs = ["1 Chr 25:4", "1 Chr 25:20"]
 importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
 sources = ["1 Chr 25:4-5"]
-notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Shubael in the thirteenth place (1 Chr 25:20), probably the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man. Not the Shebuel of 1 Chr 26:24, who is a son of Gershom."
+aliases = ["Shubael"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has a Shubael in the thirteenth place (1 Chr 25:20), taken as the same man in another spelling. Not the Shebuel of 1 Chr 26:24, who is a son of Gershom."
 
 [[people.periods]]
 region = "judah"
@@ -339,12 +344,13 @@ name = { en = "Uzziel", it = "Uzziel" }
 sex = "male"
 parents = ["heman"]
 region = "judah"
-refs = ["1 Chr 25:4"]
+refs = ["1 Chr 25:4", "1 Chr 25:18"]
 importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
-sources = ["1 Chr 25:4-5"]
-notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has an Azarel in the eleventh place (1 Chr 25:18), perhaps the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man. Azarel is kept as a separate entry."
+sources = ["1 Chr 25:4-5", "1 Chr 25:18"]
+aliases = ["Azarel"]
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has an Azarel in the eleventh place (1 Chr 25:18), perhaps the same man in another spelling. it-1 “Azarel” no. 2 (opened) says the holder of the eleventh lot (1 Chr 25:18) is also called Uzziel, so the names are one man. Merged from azarel-lot-holder."
 
 [[people.periods]]
 region = "judah"
@@ -353,27 +359,6 @@ role = "served"
 label = { en = "Levite singer and musician under David", it = "Cantore e musicista levita sotto Davide" }
 confidence = "low"
 sources = ["1 Chr 25:1-8", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
-
-[[people]]
-id = "izri"
-name = { en = "Izri", it = "Izri" }
-sex = "male"
-region = "judah"
-refs = ["1 Chr 25:11"]
-importance = "minor"
-tags = ["levite", "singer"]
-confidence = "high"
-sources = ["1 Chr 25:11"]
-notes = "Holder of the fourth lot among the singers, with 12 sons and brothers (1 Chr 25:11). The text gives no father; the name probably is the Zeri of 1 Chr 25:3 (a son of Jeduthun) in another spelling, but the verses do not say so, so no parent link is written. Kept apart from zeri pending the owner: the lots of 1 Chr 25:9-31 fall to the names in order by count (4 + 6 + 14 = 24), which suggests the match, but no verse equates the names."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1038 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Levite musician under David, fourth lot", it = "Musicista levita sotto Davide, quarta sorte" }
-confidence = "low"
-sources = ["1 Chr 25:8-11", "1 Chr 23:1-6", "1 Chr 26:31"]
 notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
@@ -386,7 +371,7 @@ importance = "minor"
 tags = ["levite", "singer"]
 confidence = "high"
 sources = ["1 Chr 25:14"]
-notes = "Holder of the seventh lot among the singers, with 12 sons and brothers (1 Chr 25:14). The text gives no father; the name resembles Asharelah, a son of Asaph (1 Chr 25:2), but the verses do not say they are one man, so no parent link is written. Kept apart from asharelah pending the owner: the lots of 1 Chr 25:9-31 fall to the names in order by count (4 + 6 + 14 = 24), which suggests the match, but no verse equates the names."
+notes = "Holder of the seventh lot among the singers, with 12 sons and brothers (1 Chr 25:14). The text gives no father; the name resembles Asharelah, a son of Asaph (1 Chr 25:2), but the verses do not say they are one man, so no parent link is written. Kept apart from asharelah pending the owner: the lots of 1 Chr 25:9-31 fall to the names in order by count (4 + 6 + 14 = 24), which suggests the match, but no verse equates the names. Probably the Asharelah of 1 Chr 25:2 (it-1 “Asarela”, not opened here): the names are close and the lots follow the names in order; not stated, so not merged."
 
 [[people.periods]]
 region = "judah"
@@ -395,27 +380,6 @@ role = "served"
 label = { en = "Levite musician under David, seventh lot", it = "Musicista levita sotto Davide, settima sorte" }
 confidence = "low"
 sources = ["1 Chr 25:8-14", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
-
-[[people]]
-id = "azarel-lot-holder"
-name = { en = "Azarel", it = "Azarel" }
-sex = "male"
-region = "judah"
-refs = ["1 Chr 25:18"]
-importance = "minor"
-tags = ["levite", "singer"]
-confidence = "high"
-sources = ["1 Chr 25:18"]
-notes = "Holder of the eleventh lot among the singers, with 12 sons and brothers (1 Chr 25:18). The text gives no father. He may be the Uzziel son of Heman of 1 Chr 25:4 in another spelling, but the verses do not say so, so no parent link is written. Kept apart from uzziel-son-of-heman pending the owner: the lots of 1 Chr 25:9-31 fall to the names in order by count (4 + 6 + 14 = 24), which suggests the match, but no verse equates the names. The id says only that he holds a lot."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1038 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Levite musician under David, eleventh lot", it = "Musicista levita sotto Davide, undicesima sorte" }
-confidence = "low"
-sources = ["1 Chr 25:8-18", "1 Chr 23:1-6", "1 Chr 26:31"]
 notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
 
 [[people]]
@@ -925,7 +889,7 @@ importance = "minor"
 tags = ["levite", "gatekeeper"]
 confidence = "high"
 sources = ["1 Chr 26:14"]
-notes = "The lot for the east gate fell to him; his son Zechariah, a discreet adviser, drew the north (1 Chr 26:14). He is likely the Meshelemiah of 1 Chr 26:1-2 in a shorter spelling, whose firstborn is Zechariah, but the verses do not say so."
+notes = "The lot for the east gate fell to him; his son Zechariah, a discreet adviser, drew the north (1 Chr 26:14). He is likely the Meshelemiah of 1 Chr 26:1-2 in a shorter spelling, whose firstborn is Zechariah, but the verses do not say so. Probably the same man as meshelemiah (1 Chr 26:1-2, 26:14, a son Zechariah in both); not stated, so not merged."
 
 [[people.periods]]
 region = "judah"
@@ -991,16 +955,16 @@ importance = "minor"
 tags = ["levite", "treasurer"]
 confidence = "high"
 sources = ["1 Chr 26:25"]
-notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28). 1 Chr 26:25 names him in the line of descent, not in the work of the treasuries (given to Shelomoth and his brothers), so he has no service period; his time is estimated from the genealogy."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1038 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+when = { between = ["1505 BCE", "1070 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 26:24-28", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
+sources = ["1 Chr 26:25"]
+notes = "Estimated: 3 generations below moses (reference year 1593 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 3 generations above shelomoth-son-of-zichri (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1503 BCE–1317 BCE) and the first-period window (1331 BCE–1070 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "joram-of-eliezers-line"
@@ -1013,16 +977,16 @@ importance = "minor"
 tags = ["levite", "treasurer"]
 confidence = "high"
 sources = ["1 Chr 26:25"]
-notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28). 1 Chr 26:25 names him in the line of descent, not in the work of the treasuries (given to Shelomoth and his brothers), so he has no service period; his time is estimated from the genealogy."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1038 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+when = { between = ["1475 BCE", "1055 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 26:24-28", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
+sources = ["1 Chr 26:25"]
+notes = "Estimated: 4 generations below moses (reference year 1593 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 2 generations above shelomoth-son-of-zichri (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1473 BCE–1225 BCE) and the first-period window (1233 BCE–1059 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "zichri-of-eliezers-line"
@@ -1035,16 +999,16 @@ importance = "minor"
 tags = ["levite", "treasurer"]
 confidence = "high"
 sources = ["1 Chr 26:25"]
-notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28)."
+notes = "Listed among the brothers of Shebuel, “of Eliezer”, with the line Rehabiah, Jeshaiah, Joram, Zichri and Shelomoth, each “his son” (1 Chr 26:24-25). The verse does not make clear whether each is a son of Eliezer or of the one before him (1 Chr 23:17 says Eliezer’s only son was Rehabiah, who had many sons), so no parent link is written; the checklist id is kept. Shelomoth and his brothers had charge of the treasuries of the things made holy (1 Chr 26:26-28). 1 Chr 26:25 names him in the line of descent, not in the work of the treasuries (given to Shelomoth and his brothers), so he has no service period; his time is estimated from the genealogy."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1038 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Levite of Eliezer’s line over the treasuries", it = "Levita della linea di Eliezer incaricato dei tesori" }
+when = { between = ["1445 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 26:24-28", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 and 26 give no separate year for this appointment, so the window is 1038-1037 BCE."
+sources = ["1 Chr 26:25"]
+notes = "Estimated: 5 generations below moses (reference year 1593 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above shelomoth-son-of-zichri (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1443 BCE–1133 BCE) and the first-period window (1135 BCE–1048 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "chenaniah-izharite-officer-judge"
@@ -1094,16 +1058,16 @@ name = { en = "Jerijah", it = "Ieria" }
 sex = "male"
 aliases = ["Jeriah"]
 ancestors = [{ person = "hebron-son-of-kohath", refs = "1 Chr 23:19" }]
-region = "judah"
+region = "transjordan"
 refs = ["1 Chr 23:19", "1 Chr 24:23", "1 Chr 26:31"]
 importance = "minor"
 tags = ["levite", "kohathite", "administrator"]
 confidence = "high"
 sources = ["1 Chr 26:31", "1 Chr 26:32"]
-notes = "A Hebronite, head of the Hebronites by line of descent of his paternal house; in the 40th year of David's kingship they were sought out and capable men found among them at Jazer in Gilead (1 Chr 26:31); his brothers, 2,700 men, were set over the Reubenites, Gadites and half tribe of Manasseh (1 Chr 26:32). 1 Chr 23:19 and 24:23: Jeriah, the first of the four sons of Hebron, the head. 1 Chr 23:19 Jeriah, 1 Chr 26:31 Jerijah (Italian Ieria in both): the same man in the two lists (same office, head of the Hebronites); the entry jeriah was merged into this one. Linked to Hebron by ancestors (Moses' time against David's)."
+notes = "A Hebronite, head of the Hebronites by line of descent of his paternal house; in the 40th year of David's kingship they were sought out and capable men found among them at Jazer in Gilead (1 Chr 26:31); his brothers, 2,700 men, were set over the Reubenites, Gadites and half tribe of Manasseh (1 Chr 26:32). 1 Chr 23:19 and 24:23: Jeriah, the first of the four sons of Hebron, the head. 1 Chr 23:19 Jeriah, 1 Chr 26:31 Jerijah (Italian Ieria in both): the same man in the two lists (same office, head of the Hebronites); the entry jeriah was merged into this one. Linked to Hebron by ancestors (Moses' time against David's). The search at Jazer in Gilead and the appointments over the Reubenites, Gadites and half-tribe of Manasseh (1 Chr 26:31-32) are east of the Jordan."
 
 [[people.periods]]
-region = "judah"
+region = "transjordan"
 when = { between = ["1038 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Hebronite Levite, head of his house", it = "Ebronita levita, capo della sua casa" }

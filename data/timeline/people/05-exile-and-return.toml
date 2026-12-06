@@ -19,7 +19,7 @@ region = "babylonia"
 refs = ["Ezek 1:1-3", "2 Ki 24:10-16"]
 tags = ["prophet", "priest", "writer"]
 sources = ["Ezek 1:1-3", { cite = "it-1 “Ezekiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001469" }]
-notes = "Son of Buzi the priest (Ezek 1:3), among the exiles by the river Chebar at Tel-abib (Ezek 1:1; 3:15). Insight: taken to Babylon in 617 with Jehoiachin, began in 613, last dated message in the 27th year of the exile (Ezek 29:17). Buzi has no entry."
+notes = "Son of Buzi the priest (Ezek 1:3), among the exiles by the river Chebar at Tel-abib (Ezek 1:1; 3:15). Insight: taken to Babylon in 617 with Jehoiachin, began in 613, last dated message in the 27th year of the exile (Ezek 29:17). Buzi is the entry buzi (Ezek 1:3)."
 
 [[people.periods]]
 region = "judah"
@@ -139,15 +139,15 @@ notes = "Derived as for Shadrach."
 
 [[people]]
 id = "cyrus"
-name = { en = "Cyrus the Great", it = "Ciro il Grande" }
+name = { en = "Cyrus (the Great)", it = "Ciro (il Grande)" }
 sex = "male"
 died = "530 BCE"
 confidence = "low"
 region = "persia"
 refs = ["Isa 44:28-45:1", "Ezra 1:1-4", "Dan 6:28"]
 tags = ["king", "foreign-ruler"]
-sources = ["Ezra 1:1-2", "Dan 10:1"]
-notes = "Seed entry from the first batch, kept as it was; only sex and the verses were added. The research batch world-01 writes the other world rulers in people/world/: it should link to this id and not create a second Cyrus."
+sources = ["Ezra 1:1-2", "Dan 10:1", { cite = "it-1 “Ciro”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001102" }]
+notes = "Seed entry from the first batch, kept as it was; only sex and the verses were added. The research batch world-01 writes the other world rulers in people/world/: it should link to this id and not create a second Cyrus. The death year 530 BCE is from it-1 “Ciro” (opened), which says Cyrus is believed to have fallen in battle in 530 BCE, although the reports are rather confused; the verses (Ezra 1:1, Dan 10:1) only give his first and third years."
 
 [[people.periods]]
 region = ["persia", "babylonia"]
@@ -160,13 +160,13 @@ label = { en = "Ruler of Babylon after its fall", it = "Sovrano di Babilonia dop
 id = "zerubbabel"
 name = { en = "Zerubbabel", it = "Zorobabele" }
 sex = "male"
-ancestors = [{ person = "david", kind = "blood", refs = "Matt 1:6-12" }, { person = "jehoiachin", kind = "blood", refs = "Matt 1:12" }]
+parents = ["pedaiah-son-of-jeconiah", { person = "shealtiel", kind = "legal", label = { en = "legal father (probable)", it = "padre legale (probabile)" }, confidence = "low", sources = ["Ezra 3:2", "Matt 1:12", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }] }]
 region = "judah"
-refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23", "Matt 1:12-13", "Luke 3:27"]
+refs = ["Ezra 3:1-13", "Ezra 5:1-2", "Hag 1:1", "Hag 2:21-23", "Matt 1:12-13", "Luke 3:27", "1 Chr 3:19", "Ezra 3:2"]
 tags = ["governor"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "1 Chr 3:16-19", { cite = "it-2 “Zerubbabel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004716" }]
-notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. Neither has an entry. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate and says the identity is likely but not asserted. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
+notes = "Called the son of Shealtiel (Ezra 3:2; Hag 1:1), while 1 Chr 3:19 lists him among the sons of Pedaiah; Insight says he was likely Pedaiah's son and legally Shealtiel's. 1 Chr 3:19 makes him a son of Pedaiah (entry pedaiah-son-of-jeconiah, linked as parent); Ezra 3:2, 5:2, Hag 1:1 and Matt 1:12 name Shealtiel (entry shealtiel), linked as a probable legal parent. The legal explanation is Insight’s, not stated in the verses. Insight also says his official name seems to have been Sheshbazzar (Ezra 1:8), stated as 'appears'; the entry sheshbazzar is kept separate (the identity is likely, not asserted by a verse) and notes the same point. Descent: Matt 1:12 puts Jeconiah (Jehoiachin), Shealtiel, Zerubbabel in order, so Jehoiachin is an ancestor with Shealtiel in between."
 
 [[people.periods]]
 region = "judah"
@@ -182,15 +182,14 @@ id = "jeshua-son-of-jozadak"
 name = { en = "Jeshua (high priest)", it = "Iesua (sommo sacerdote)" }
 aliases = ["Joshua", "Giosuè"]
 sex = "male"
-parents = ["jehozadak-father-high-priest"]
+parents = ["jehozadak-son-of-seraiah"]
 roles = ["priest"]
-ancestors = [{ person = "seraiah-chief-priest", kind = "blood", label = { en = "grandson of Seraiah", it = "nipote di Seraia" }, sources = [{ cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }, "1 Chr 6:14-15"] }]
 region = "judah"
 refs = ["Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Zech 3:1-8"]
 tags = ["priest", "high-priest"]
 confidence = "high"
 sources = ["Ezra 3:2", "Hag 1:1", "Zech 3:1", { cite = "it-2 “Jeshua”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002446" }]
-notes = "Son of Jehozadak (Ezra 3:2); Jehozadak was a son of Seraiah (1 Chr 6:14-15) and went into exile when Nebuchadnezzar took Judah away (1 Chr 6:15). Called Joshua in Haggai and Zechariah. Jehozadak has no entry."
+notes = "Son of Jehozadak (Ezra 3:2); Jehozadak was a son of Seraiah (1 Chr 6:14-15) and went into exile when Nebuchadnezzar took Judah away (1 Chr 6:15). Called Joshua in Haggai and Zechariah. Jehozadak is the entry jehozadak-son-of-seraiah (1 Chr 6:14-15; it-2 “Iozadac”, which also names him as the high priest’s father)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -205,6 +204,7 @@ notes = "Insight: returned in 537 with Zerubbabel and served as high priest; no 
 id = "seraiah-chief-priest"
 name = { en = "Seraiah (chief priest)", it = "Seraia (capo sacerdote)" }
 sex = "male"
+parents = ["azariah-son-of-hilkiah"]
 roles = ["priest"]
 died = "607 BCE"
 region = "judah"
@@ -250,7 +250,7 @@ region = "judah"
 refs = ["Zech 1:1", "Ezra 5:1"]
 tags = ["prophet", "writer"]
 sources = ["Zech 1:1", "Ezra 5:1", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004681" }]
-notes = "Son of Berechiah, son of Iddo (Zech 1:1); Ezra 5:1 and 6:14 call him the grandson of Iddo. Neither Berechiah nor Iddo has an entry here. Dated messages: eighth month of the second year of Darius (Zech 1:1) and ninth month of the fourth year (Zech 7:1)."
+notes = "Son of Berechiah, son of Iddo (Zech 1:1); Ezra 5:1 and 6:14 call him the grandson of Iddo. Berechiah is the entry berechiah-father-prophet-zechariah (linked as parent); Iddo has no entry here. Dated messages: eighth month of the second year of Darius (Zech 1:1) and ninth month of the fourth year (Zech 7:1). Probably the head of Iddo’s priestly house in Neh 12:16 (entry zechariah-head-of-iddo); it-2 “Zaccaria” (opened) does not state it outright, so the entries stay separate."
 
 [[people.periods]]
 region = "judah"
@@ -258,7 +258,7 @@ when = "520-518 BCE"
 role = "prophesied"
 confidence = "high"
 sources = ["Zech 1:1", "Zech 7:1", { cite = "it-2 “Malachi, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002861" }, { cite = "it-1 “Haggai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001812" }]
-notes = "it-2 Malachi, Book of (opened) states Zechariah 520-518 BCE and Haggai 520 BCE. It agrees with the verses: second year of Darius = 520 (Insight on Haggai) and the fourth year = 520 + 2 = 518."
+notes = "it-2 Malachi, Book of (opened) states Zechariah 520-518 BCE and Haggai 520 BCE. It agrees with the verses: second year of Darius = 520 (Insight on Haggai) and the fourth year = 520 − 2 = 518 BCE (the count is backwards in BCE)."
 
 [[people]]
 id = "mordecai"
@@ -270,7 +270,7 @@ refs = ["Esth 2:5-7", "Esth 10:3"]
 tags = ["writer"]
 sources = ["Esth 2:5-7", "Esth 10:3", { cite = "it-2 “Mordecai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003111" }]
 relations = [{ person = "esther", kind = "relative", label = { en = "cousin and guardian", it = "cugino e tutore" } }]
-notes = "A Benjaminite of Shushan, son of Jair son of Shimei son of Kish (Esth 2:5), taken into exile with the people deported with Jeconiah (Esth 2:6); guardian of Esther, his father's brother's daughter (Esth 2:7). Second only to the king at the end (Esth 10:3). The stored period starts at the first year of the book; Insight dates the events to 493-475 BCE."
+notes = "A Benjaminite of Shushan, son of Jair son of Shimei son of Kish (Esth 2:5), of a family taken into exile with the people deported with Jeconiah (Esth 2:6); the verse can refer to Kish or to Mordecai himself, and Insight leaves it open, so his own deportation is not asserted; guardian of Esther, his father's brother's daughter (Esth 2:7). Second only to the king at the end (Esth 10:3). The stored period starts at the first year of the book; Insight dates the events to 493-475 BCE."
 
 [[people.periods]]
 region = "persia"
@@ -291,7 +291,7 @@ refs = ["Esth 2-9"]
 tags = ["queen"]
 sources = ["Esth 2:7", "Esth 2:15", "Esth 2:16-17", { cite = "it-1 “Esther” (person)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001430" }]
 relations = [{ person = "mordecai", kind = "relative", label = { en = "cousin and ward", it = "cugina e pupilla" } }]
-notes = "Hadassah, daughter of Abihail, who was Mordecai's uncle (Esth 2:7, 15); an orphan raised by Mordecai; taken to the king in the tenth month of his seventh year and made queen in place of Vashti (Esth 2:16-17). The first period is her life in Shushan from the book's first year; she became queen in the seventh year (derived 489 BCE, event esther-made-queen), where the second period starts. Abihail has no entry. Role `queen` is left out: the vocabulary is for queens of Israel and Judah."
+notes = "Hadassah, daughter of Abihail, who was Mordecai's uncle (Esth 2:7, 15); an orphan raised by Mordecai; taken to the king in the tenth month of his seventh year and made queen in place of Vashti (Esth 2:16-17). The first period is her life in Shushan from the book's first year; she became queen in the seventh year (derived 489 BCE, event esther-made-queen), where the second period starts. Abihail is the entry abihail-father-of-esther (Esth 2:15). Role `queen` is left out: the vocabulary is for queens of Israel and Judah."
 
 [[people.periods]]
 region = "persia"
@@ -468,9 +468,9 @@ region = "judah"
 refs = ["Neh 2:10", "Neh 2:19", "Neh 4:3", "Neh 6:1", "Neh 13:4-8"]
 tags = ["opponent"]
 confidence = "high"
-sources = ["Neh 2:10", "Neh 13:7"]
+sources = ["Neh 2:10", "Neh 13:7", { cite = "it-2 “Tobia”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004437" }]
 relations = [{ person = "nehemiah", kind = "opponent" }]
-notes = "The Ammonite official who opposed the work (Neh 2:10, 19); during Nehemiah's absence Eliashib gave him a storeroom in the temple courtyard (Neh 13:7). Insight has no article on him."
+notes = "The Ammonite official who opposed the work (Neh 2:10, 19); during Nehemiah's absence Eliashib gave him a storeroom in the temple courtyard (Neh 13:7). it-2 “Tobia” (opened) has a second entry on Tobiah the opponent of Nehemiah, an official under the Persian king, related to the high priest Eliashib; the article does not itself say he was an Ammonite (Neh 2:10, 19 does)."
 
 [[people.periods]]
 region = "judah"
@@ -524,13 +524,13 @@ sources = ["Ezra 5:3", "Ezra 6:6"]
 notes = "Governor of the region Beyond the River, who with Shethar-bozenai questioned the Jews about the temple work (Ezra 5:3) and wrote to Darius (Ezra 5:6-17). He governed a Persian province west of the Euphrates, not Judah itself. No region of the data is that province (Beyond the River), so the Persian lane, the empire's, is used as the nearest."
 
 [[people.periods]]
-region = "persia"
+place = "jerusalem"
 when = "c. 520 BCE"
 role = "governed"
-label = { en = "Governor Beyond the River; questions the builders", it = "Governatore dell’Oltrefiume; interroga i costruttori" }
+label = { en = "Governor of Beyond the River; questions the builders in Jerusalem", it = "Governatore dell’Oltrefiume; interroga i costruttori a Gerusalemme" }
 confidence = "medium"
 sources = ["Ezra 5:1-3", { cite = "it-1 “Ezra, Book of”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001476" }]
-notes = "Derived: Ezra 5:1-3 puts his visit just after the work was taken up again in the second year of Darius (520 BCE per Insight on Ezra, Book of); no year is given for him."
+notes = "Derived: Ezra 5:1-3 puts his visit just after the work was taken up again in the second year of Darius (520 BCE per Insight on Ezra, Book of); no year is given for him. Place: Ezra 5:1-3 places the visit in Judah and Jerusalem; Beyond the River is his jurisdiction, not where the scene happened."
 
 [[people]]
 id = "malachi"

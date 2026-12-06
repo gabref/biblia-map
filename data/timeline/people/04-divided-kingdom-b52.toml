@@ -15,15 +15,17 @@ confidence = "medium"
 id = "jeiel-father-of-gibeon"
 name = { en = "Jeiel (father of Gibeon)", it = "Ieiel" }
 sex = "male"
+spouses = ["maacah-wife-of-jeiel"]
 refs = ["1 Chr 8:29", "1 Chr 9:35"]
 importance = "minor"
-sources = ["1 Chr 8:29", "1 Chr 9:35"]
-notes = "1 Chr 8:29 and 9:35: the father of Gibeon, a Benjamite who lived in Gibeon; the verses give no father for him. His wife was Maacah."
+sources = ["1 Chr 8:29", "1 Chr 9:35", { cite = "it-1 “Abiel”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000034" }]
+notes = "1 Chr 8:29 and 9:35: the father of Gibeon, a Benjamite who lived in Gibeon; the verses give no father for him. His wife was Maacah. it-1 “Abiel”, no. 1 says there is “reason to believe” that Abiel (1 Sam 9:1; 14:51; entry abiel) is called Jeiel in Chronicles, so he is probably the father of Ner and Kish; the verses do not say so, so the entries are kept apart."
 
 [[people]]
 id = "maacah-wife-of-jeiel"
 name = { en = "Maacah (wife of Jeiel)", it = "Maaca" }
 sex = "female"
+spouses = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:29", "1 Chr 9:35"]
 importance = "minor"
 sources = ["1 Chr 8:29", "1 Chr 9:35"]
@@ -57,7 +59,7 @@ parents = ["jeiel-father-of-gibeon"]
 refs = ["1 Chr 8:30", "1 Chr 9:36"]
 importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
-notes = "1 Chr 8:30 and 9:36: a son of Jeiel. Not the same man as Kish the father of Saul (1 Chr 8:33), whose father the verses call Ner."
+notes = "1 Chr 8:30 and 9:36: a son of Jeiel. Not the same man as Kish the father of Saul (1 Chr 8:33), whose father the verses call Ner; this Kish is Ner’s brother (it-1 “Chis”, no. 2)."
 
 [[people]]
 id = "baal-son-of-jeiel"
@@ -68,16 +70,6 @@ refs = ["1 Chr 8:30", "1 Chr 9:36"]
 importance = "minor"
 sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
-
-[[people]]
-id = "ner-son-of-jeiel"
-name = { en = "Ner (son of Jeiel)", it = "Ner" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 9:36"]
-importance = "minor"
-sources = ["1 Chr 9:36"]
-notes = "1 Chr 9:36: a son of Jeiel. The list of 1 Chr 8:30 does not name him; whether he is the Ner who became father to Kish (1 Chr 9:39) the verses do not say, so he is kept apart from that Ner."
 
 [[people]]
 id = "nadab-son-of-jeiel"
@@ -146,19 +138,19 @@ id = "abinadab-son-of-saul"
 name = { en = "Abinadab (son of Saul)", it = "Abinadab" }
 sex = "male"
 parents = ["saul"]
-refs = ["1 Chr 8:33", "1 Chr 9:39"]
+refs = ["1 Chr 8:33", "1 Chr 9:39", "1 Sam 31:2-6", "1 Chr 10:2-6"]
 importance = "minor"
-sources = ["1 Chr 8:33", "1 Chr 9:39"]
+sources = ["1 Chr 8:33", "1 Chr 9:39", "1 Sam 31:2", "1 Chr 10:2"]
 notes = "1 Chr 8:33 and 9:39: one of the sons of Saul, with Jonathan, Malchi-shua and Eshbaal. 1 Sam 31:2 tells that the Philistines killed him with Jonathan and Malchi-shua at Gilboa."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1085 BCE", "1020 BCE"] }
+when = "1078 BCE"
 role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:33", "1 Chr 9:39"]
-notes = "Estimated: 1 generation below saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+label = { en = "Killed by the Philistines at Gilboa with Saul and Jonathan", it = "Ucciso dai filistei a Ghilboa con Saul e Gionatan" }
+confidence = "high"
+sources = ["1 Sam 31:2-6", "1 Chr 10:2-6"]
+notes = "1 Sam 31:2 and 1 Chr 10:2: the Philistines struck down Jonathan, Abinadab and Malchi-shua, Saul’s sons; this is the battle in which Saul died, 1078 BCE in this timeline (entries saul, jonathan-son-of-saul)."
 
 [[people]]
 id = "pithon"
@@ -171,13 +163,13 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
 
 [[people.periods]]
-region = "canaan"
+region = "judah"
 when = { between = ["1065 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "melech"
@@ -190,13 +182,13 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal."
 
 [[people.periods]]
-region = "canaan"
+region = "judah"
 when = { between = ["1065 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "tarea"
@@ -209,13 +201,13 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 spells the name Tarea and 1 Chr 9:41 Tahrea; a son of Micah, the son of Merib-baal."
 
 [[people.periods]]
-region = "canaan"
+region = "judah"
 when = { between = ["1065 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "ahaz-son-of-micah"
@@ -228,13 +220,13 @@ sources = ["1 Chr 8:35", "1 Chr 9:41"]
 notes = "1 Chr 8:35 and 9:41: a son of Micah, the son of Merib-baal, and father of Jehoaddah. Not the king Ahaz of Judah."
 
 [[people.periods]]
-region = "canaan"
+region = "judah"
 when = { between = ["1065 BCE", "980 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 8:35", "1 Chr 9:41"]
-notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+notes = "Estimated: 2 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "jehoaddah"
@@ -253,102 +245,62 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
-notes = "Estimated: 3 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
+notes = "Estimated: 3 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "alemeth-son-of-jehoaddah"
 name = { en = "Alemeth (son of Jehoaddah)", it = "Alemet" }
 sex = "male"
+born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36", "1 Chr 9:42"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "azmaveth-son-of-jehoaddah"
 name = { en = "Azmaveth (son of Jehoaddah)", it = "Azmavet" }
 sex = "male"
+born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah)."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36", "1 Chr 9:42"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
-
 [[people]]
 id = "zimri-son-of-jehoaddah"
 name = { en = "Zimri (son of Jehoaddah)", it = "Zimri" }
 sex = "male"
+born = { between = ["1040 BCE", "880 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 9:42"], notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 9:42"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 9:42"]
 notes = "1 Chr 8:36 and 9:42: a son of Jehoaddah (Jarah) and father of Moza. Not king Zimri of Israel."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1040 BCE", "880 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36", "1 Chr 9:42"]
-notes = "Estimated: 4 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
-
 [[people]]
 id = "moza-son-of-zimri"
 name = { en = "Moza (son of Zimri)", it = "Moza" }
 sex = "male"
+born = { between = ["1030 BCE", "830 BCE"], confidence = "low", sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"], notes = "Estimated: 5 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["zimri-son-of-jehoaddah"]
 refs = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
 notes = "1 Chr 8:36-37 and 9:42-43: Zimri became father to Moza, and Moza to Binea. Not the Moza of 1 Chr 2:46."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["1030 BCE", "830 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:36", "1 Chr 8:37", "1 Chr 9:42", "1 Chr 9:43"]
-notes = "Estimated: 5 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
-
 [[people]]
 id = "binea"
 name = { en = "Binea", it = "Binea" }
 sex = "male"
+born = { between = ["1020 BCE", "780 BCE"], confidence = "low", sources = ["1 Chr 8:37", "1 Chr 9:43"], notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["moza-son-of-zimri"]
 refs = ["1 Chr 8:37", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 and 9:43: a son of Moza."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1020 BCE", "780 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:37", "1 Chr 9:43"]
-notes = "Estimated: 6 generations below mephibosheth-son-of-jonathan (reference year 1083 BCE, from its born), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "raphah"
@@ -359,15 +311,6 @@ refs = ["1 Chr 8:37", "1 Chr 9:43"]
 importance = "minor"
 sources = ["1 Chr 8:37", "1 Chr 9:43"]
 notes = "1 Chr 8:37 calls him Raphah and 1 Chr 9:43 Rephaiah (Italian Refaia), in the same place of the line, so he is taken as one man with two spellings; he is Binea's son."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1005 BCE", "735 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 8:37", "1 Chr 9:43"]
-notes = "Estimated: 6 generations below mica-son-of-merib-baal (reference year 1053 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eleasah-son-of-raphah"
@@ -453,10 +396,11 @@ notes = "1 Chr 8:38 and 9:44: one of the six sons of Azel."
 id = "eshek"
 name = { en = "Eshek", it = "Esec" }
 sex = "male"
+ancestors = [{ person = "saul", refs = "1 Chr 8:33-39" }]
 refs = ["1 Chr 8:39"]
 importance = "minor"
 sources = ["1 Chr 8:39"]
-notes = "1 Chr 8:39: a brother of Azel; the verse gives no father for either."
+notes = "1 Chr 8:39: a brother of Azel; the verse gives no father for either. 1 Chr 8:33-39 traces Saul’s line down to “Azel his son” and then names “his brother Eshek”, so he is linked to Saul as a descendant (ancestors), with no direct father asserted."
 
 [[people]]
 id = "ulam-firstborn-eshek-benjamin"
@@ -573,17 +517,7 @@ refs = ["1 Chr 9:3", "1 Chr 9:4"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:4"]
-notes = "1 Chr 9:3-4: among the descendants of Judah who settled in Jerusalem. Uthai son of Ammihud son of Omri son of Imri son of Bani, of the descendants of Perez. The Neh 11 list names a different line (Athaiah, Neh 11:4); no verse says they are one man."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:3", "1 Chr 9:4", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:3-4: among the descendants of Judah who settled in Jerusalem. Uthai son of Ammihud son of Omri son of Imri son of Bani, of the descendants of Perez. The Neh 11 list names a different line (Athaiah, Neh 11:4); no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "asaiah-firstborn-shilonites"
@@ -594,17 +528,7 @@ refs = ["1 Chr 9:3", "1 Chr 9:5"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:5"]
-notes = "1 Chr 9:5: the firstborn of the Shilonites, who settled in Jerusalem with his sons. The Shilonites are Shelah's line (Num 26:20 names the clan); only the clan is stated here. Not the Levite Asaiah of 1 Chr 6:30 (no verse ties them)."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:3", "1 Chr 9:5", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:5: the firstborn of the Shilonites, who settled in Jerusalem with his sons. The Shilonites are Shelah's line (Num 26:20 names the clan); only the clan is stated here. Not the Levite Asaiah of 1 Chr 6:30 (no verse ties them). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "jeuel-sons-zerah-judah"
@@ -615,17 +539,7 @@ refs = ["1 Chr 9:3", "1 Chr 9:6"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:3", "1 Chr 9:6"]
-notes = "1 Chr 9:6: of the sons of Zerah, settled in Jerusalem with 690 of his brothers."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:3", "1 Chr 9:6", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:6: of the sons of Zerah, settled in Jerusalem with 690 of his brothers. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "hassenuah"
@@ -638,13 +552,13 @@ sources = ["1 Chr 9:7", "Neh 11:9"]
 notes = "1 Chr 9:7: the forefather of Sallu's line, of the descendants of Benjamin. Neh 11:9 names Judah son of Hassenuah."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["500 BCE", "460 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:7", "Neh 11:9"]
-notes = "Estimated: 1 generation above judah-son-of-hassenuah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above judah-son-of-hassenuah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hodaviah-son-of-hassenuah"
@@ -657,13 +571,13 @@ sources = ["1 Chr 9:7"]
 notes = "1 Chr 9:7: Hodaviah son of Hassenuah, father of Meshullam. Renamed from the checklist id hodaviah-father-of-hassenuah, which reverses the verse."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["490 BCE", "470 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:7"]
-notes = "Estimated: 1 generation up to hassenuah and 1 generation down to judah-son-of-hassenuah (a sibling) (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 2 generations above sallu-son-of-meshullam (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation up to hassenuah and 1 generation down to judah-son-of-hassenuah (a sibling) (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 2 generations above sallu-son-of-meshullam (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "meshullam-father-of-sallu"
@@ -673,16 +587,16 @@ parents = ["hodaviah-son-of-hassenuah"]
 refs = ["1 Chr 9:7"]
 importance = "minor"
 sources = ["1 Chr 9:7"]
-notes = "1 Chr 9:7: Meshullam son of Hodaviah, father of Sallu. Neh 11:7 calls Sallu's father Meshullam son of Joed: the two lines differ and no verse says they are one family."
+notes = "1 Chr 9:7: Meshullam son of Hodaviah, father of Sallu. Neh 11:7 calls Sallu's father Meshullam son of Joed: the two lines differ in the earlier names (Hodaviah in 9:7, Joed in Neh 11:7). Sallu is the same man in both lists and the entry sallu links to this Meshullam, so Meshullam is probably the same father, with the differing earlier names left unresolved (it-2 “Mesullam” was not opened)."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["480 BCE", "460 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:7"]
-notes = "Estimated: 2 generations up to hassenuah and 1 generation down to judah-son-of-hassenuah (an uncle or aunt) (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above sallu-son-of-meshullam (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations up to hassenuah and 1 generation down to judah-son-of-hassenuah (an uncle or aunt) (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above sallu-son-of-meshullam (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jeroham-father-of-ibneiah"
@@ -712,17 +626,7 @@ refs = ["1 Chr 9:7", "1 Chr 9:8"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
-notes = "1 Chr 9:8: Ibneiah son of Jeroham, of the Benjamites who settled in Jerusalem."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:7", "1 Chr 9:8", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:8: Ibneiah son of Jeroham, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "michri"
@@ -771,17 +675,7 @@ refs = ["1 Chr 9:7", "1 Chr 9:8"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
-notes = "1 Chr 9:8: Elah son of Uzzi son of Michri, of the Benjamites who settled in Jerusalem."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:7", "1 Chr 9:8", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:8: Elah son of Uzzi son of Michri, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "ibnijah"
@@ -849,17 +743,7 @@ refs = ["1 Chr 9:7", "1 Chr 9:8"]
 importance = "minor"
 tags = ["jerusalem-resident"]
 sources = ["1 Chr 9:7", "1 Chr 9:8"]
-notes = "1 Chr 9:8: Meshullam son of Shephatiah son of Reuel son of Ibnijah, of the Benjamites who settled in Jerusalem."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Settled in Jerusalem among the first to return", it = "Si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:7", "1 Chr 9:8", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:8: Meshullam son of Shephatiah son of Reuel son of Ibnijah, of the Benjamites who settled in Jerusalem. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "jehoiarib"
@@ -870,17 +754,7 @@ refs = ["1 Chr 9:10"]
 importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
-notes = "1 Chr 9:10: named among the priests, with Jedaiah and Jachin; no father is given. 1 Chr 24:7 names a Jehoiarib as head of the first priestly division; whether he is that man or a descendant the verses do not say."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Priest settled in Jerusalem among the first to return", it = "Sacerdote che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:10", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:10: named among the priests, with Jedaiah and Jachin; no father is given. 1 Chr 24:7 names a Jehoiarib as head of the first priestly division; whether he is that man or a descendant the verses do not say. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for the priestly house of 1 Chr 24:7 rather than one man; the verses do not say."
 
 [[people]]
 id = "jedaiah-priest"
@@ -891,17 +765,7 @@ refs = ["1 Chr 9:10"]
 importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
-notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 names a Jedaiah son of Joiarib (entry jedaiah-son-of-joiarib); the verses do not say whether they are one man. 1 Chr 9:10 also lists Jehoiarib (entry jehoiarib) beside him, while Neh 11:10 makes Jedaiah son of Joiarib."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Priest settled in Jerusalem among the first to return", it = "Sacerdote che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:10", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 names a Jedaiah son of Joiarib (entry jedaiah-son-of-joiarib); the verses do not say whether they are one man. 1 Chr 9:10 also lists Jehoiarib (entry jehoiarib) beside him, while Neh 11:10 makes Jedaiah son of Joiarib. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for the priestly house (1 Chr 24:7, 24:17-18 list divisions), so no individual resident is assumed."
 
 [[people]]
 id = "jachin-priest-of-1-chr-9"
@@ -912,28 +776,7 @@ refs = ["1 Chr 9:10"]
 importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:10"]
-notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 also names a Jachin (entry jachin-priest); no verse says they are one man. 1 Chr 24:17 has a Jachin heading the 21st division."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Priest settled in Jerusalem among the first to return", it = "Sacerdote che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:10", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
-
-[[people]]
-id = "meshullam-son-of-zadok"
-name = { en = "Meshullam (son of Zadok)", it = "Mesullam" }
-sex = "male"
-roles = ["priest"]
-refs = ["1 Chr 9:11"]
-importance = "minor"
-tags = ["priest"]
-sources = ["1 Chr 9:11"]
-notes = "1 Chr 9:11: Meshullam son of Zadok, forefather of the leader Azariah (Azariah son of Hilkiah son of Meshullam). Zadok is here the son of Meraioth son of Ahitub; that differs from 1 Chr 6:8-12, so no link to the Zadok of the data is made. Neh 11:11 has the leader as Seraiah."
+notes = "1 Chr 9:10: named among the priests; no father is given. Neh 11:10 also names a Jachin (entry jachin-priest); no verse says they are one man. 1 Chr 24:17 has a Jachin heading the 21st division. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse. The name may also stand for a priestly house (1 Chr 24:17, the 21st division), so no single dated individual is assumed; the Jachin of Neh 11:10 may be the same or not."
 
 [[people]]
 id = "malchijah-priest-father-pashhur"
@@ -943,17 +786,8 @@ roles = ["priest"]
 refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
-sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: the father of Pashhur, forefather of Adaiah. Not the Malchijah of 1 Chr 6:40."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["600 BCE", "480 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 3 generations above adaiah-son-of-jeroham (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 9:12", { cite = "it-2 “Malchia”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002866" }]
+notes = "1 Chr 9:12: the father of Pashhur, forefather of Adaiah. Not the Malchijah of 1 Chr 6:40. it-2 “Malchia”, no. 3 groups Pashhur son of Malchijah of 1 Chr 9:12 with the Malchijah of Jer 21:1 and 38:1 (entry malchijah-father-pashhur-sent) under one entry without stating the identity outright, so it is probable, not certain, and the entries are kept apart. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "pashhur-father-of-jeroham"
@@ -964,38 +798,20 @@ parents = ["malchijah-priest-father-pashhur"]
 refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
-sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Pashhur son of Malchijah, father of Jeroham. Renamed from the checklist id pashhur-father-of-malchijah, which reverses the verse (the plain id pashhur-son-of-malchijah is already the Pashhur of Jer 21:1; no verse says they are one man)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["550 BCE", "470 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 2 generations above adaiah-son-of-jeroham (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 9:12", { cite = "it-2 “Pasur”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003396" }]
+notes = "1 Chr 9:12: Pashhur son of Malchijah, father of Jeroham. Renamed from the checklist id pashhur-father-of-malchijah, which reverses the verse (the plain id pashhur-son-of-malchijah is already the Pashhur of Jer 21:1; no verse says they are one man). Possibly the Pashhur son of Malchijah of Jer 21:1 and 38:1 (entry pashhur-son-of-malchijah): it-2 “Pasur”, no. 2 only says that, if the prince Pashhur was a priest, the “sons of Pashhur” may have taken their name from him, so the identification is not made; the dated Jeremiah scene stays on that entry. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "jeroham-father-of-adaiah"
 name = { en = "Jeroham (priest, father of Adaiah)", it = "Ieroam" }
 sex = "male"
+ancestors = [{ person = "pashhur-father-of-jeroham", refs = "1 Chr 9:12" }]
 roles = ["priest"]
-parents = ["pashhur-father-of-jeroham"]
 refs = ["1 Chr 9:12", "Neh 11:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12", "Neh 11:12"]
-notes = "1 Chr 9:12: Jeroham son of Pashhur, father of Adaiah."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["500 BCE", "460 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12", "Neh 11:12"]
-notes = "Estimated: 1 generation above adaiah-son-of-jeroham (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: Jeroham son of Pashhur, father of Adaiah. Neh 11:12 gives the fuller line Jeroham son of Pelaliah son of Amzi son of Zechariah son of Pashhur, so Pashhur is an ancestor (ancestors link), not the direct father."
 
 [[people]]
 id = "immer-priest-of-1-chr-9"
@@ -1006,16 +822,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: the forefather of Meshillemith. 1 Chr 24:14 has an Immer heading the 16th division; the verses do not say how they are related."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["700 BCE", "500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 5 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: the forefather of Meshillemith. 1 Chr 24:14 has an Immer heading the 16th division; the verses do not say how they are related. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "meshillemith"
@@ -1027,16 +834,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Meshillemith son of Immer, father of Meshullam."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["650 BCE", "490 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 4 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: Meshillemith son of Immer, father of Meshullam. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "meshullam-son-of-meshillemith"
@@ -1048,16 +846,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Meshullam son of Meshillemith, father of Jahzerah."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["600 BCE", "480 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 3 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: Meshullam son of Meshillemith, father of Jahzerah. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "jahzerah"
@@ -1069,16 +858,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Jahzerah son of Meshullam, father of Adiel."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["550 BCE", "470 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 2 generations above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: Jahzerah son of Meshullam, father of Adiel. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "adiel-father-of-maasai"
@@ -1090,16 +870,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Adiel son of Jahzerah, father of Maasai."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["500 BCE", "460 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:12"]
-notes = "Estimated: 1 generation above maasai (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:12: Adiel son of Jahzerah, father of Maasai. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "maasai"
@@ -1111,17 +882,7 @@ refs = ["1 Chr 9:12"]
 importance = "minor"
 tags = ["jerusalem-resident", "priest"]
 sources = ["1 Chr 9:12"]
-notes = "1 Chr 9:12: Maasai son of Adiel, of the priests who settled in Jerusalem. Not the Maaseiah of Neh 11:13 by name; Neh 11:13 gives Amashsai son of Azarel, and no verse says they are one man."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Priest settled in Jerusalem among the first to return", it = "Sacerdote che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:12", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:12: Maasai son of Adiel, of the priests who settled in Jerusalem. Neh 11:13 gives Amashsai son of Azarel, and no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "azrikam-son-of-hashabiah"
@@ -1135,13 +896,13 @@ sources = ["1 Chr 9:14", "Neh 11:15"]
 notes = "1 Chr 9:14: Azrikam son of Hashabiah, father of Hasshub. Renamed from the checklist id azrikam-father-of-hashabiah, which reverses the verse. Not the Azrikam of 1 Chr 8:38."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["550 BCE", "470 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:14", "Neh 11:15"]
-notes = "Estimated: 2 generations above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hashabiah-father-of-azrikam"
@@ -1155,13 +916,13 @@ sources = ["1 Chr 9:14", "Neh 11:15"]
 notes = "1 Chr 9:14: the father of Azrikam, from the descendants of Merari. Renamed from the checklist id hashabiah-father-of-shemaiah: the verse makes him the father of Azrikam, not of Shemaiah."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["600 BCE", "480 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:14", "Neh 11:15"]
-notes = "Estimated: 3 generations above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 3 generations above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hasshub-father-of-shemaiah"
@@ -1175,13 +936,13 @@ sources = ["1 Chr 9:14"]
 notes = "1 Chr 9:14: Hasshub son of Azrikam, father of Shemaiah."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["500 BCE", "460 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:14"]
-notes = "Estimated: 1 generation above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above shemaiah-son-of-hasshub (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bakbakkar"
@@ -1191,17 +952,7 @@ refs = ["1 Chr 9:15"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given. Neh 11:17 has Bakbukiah; no verse says they are one man."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Levite settled in Jerusalem among the first to return", it = "Levita che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:15", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given. Neh 11:17 has Bakbukiah; no verse says they are one man. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "heresh"
@@ -1211,17 +962,7 @@ refs = ["1 Chr 9:15"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Levite settled in Jerusalem among the first to return", it = "Levita che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:15", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:15: named among the Levites who settled in Jerusalem; no father is given. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "jeduthun"
@@ -1236,12 +977,12 @@ notes = "Levite singer of David's time: with Heman he sounded the instruments (1
 
 [[people.periods]]
 place = "jerusalem"
-when = { between = ["1038 BCE", "1037 BCE"] }
+when = { between = ["1070 BCE", "1037 BCE"] }
 role = "served"
-label = { en = "Directs his sons in the singing at the house of Jehovah", it = "Dirige i figli nel canto alla casa di Geova" }
+label = { en = "Levite singer in David’s reign: at Gibeon, then directing his sons in the singing", it = "Cantore levita nel regno di Davide: a Gabaon, poi alla guida dei figli nel canto" }
 confidence = "low"
-sources = ["1 Chr 25:1", "1 Chr 25:6", "1 Chr 23:1-6", "1 Chr 26:31"]
-notes = "Window: 1 Chr 23:1-6 puts the arrangement of the Levites when David was old and had made Solomon king, and 1 Chr 26:31 dates one search within these arrangements to the 40th year of David’s kingship, 1038 BCE (entry jerijah); Solomon was made king in 1037 BCE (entry adonijah-bid-solomon-anointed). 1 Chr 25 gives no separate year, so the window is 1038-1037 BCE. He was active earlier too (1 Chr 16:41-42, when the Ark was brought to Jerusalem)."
+sources = ["1 Chr 16:39-42", "1 Chr 25:1", "1 Chr 25:6"]
+notes = "Window: David’s reign at Jerusalem, 1070-1037 BCE (entry david). 1 Chr 16:39-42 has Heman and Jeduthun with Zadok’s priests at Gibeon (a separate scene from the later arrangement), and 1 Chr 25:1, 3, 6 has him directing his sons in the singing. The 40th-year date of 1 Chr 26:31 (1038 BCE) belongs to a search for Hebronites, not to Jeduthun’s service, so it is not used. The verses give no year for either scene."
 
 [[people]]
 id = "galal"
@@ -1251,17 +992,7 @@ refs = ["1 Chr 9:15"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: Galal, among the Levites who settled in Jerusalem, with Bakbakkar, Heresh and Mattaniah; no father is given. Not shown to be the Galal of 9:16, son of Jeduthun and grandfather of Obadiah, who settled at the same time (entry galal-son-of-jeduthun): a man two generations above a resettled Levite is not counted here as one of the resettled, so the two are kept apart."
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Levite settled in Jerusalem among the first to return", it = "Levita che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:15", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
-
+notes = "1 Chr 9:15: Galal, among the Levites who settled in Jerusalem, with Bakbakkar, Heresh and Mattaniah; no father is given. Not shown to be the Galal of 9:16, son of Jeduthun and grandfather of Obadiah, who settled at the same time (entry galal-son-of-jeduthun): a man two generations above a resettled Levite is not counted here as one of the resettled, so the two are kept apart. No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 [[people]]
 id = "galal-son-of-jeduthun"
 name = { en = "Galal (son of Jeduthun)", it = "Galal (figlio di Iedutun)" }
@@ -1272,15 +1003,6 @@ importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun; the father of Shemaiah. Not shown to be the Galal of 9:15 who settled in Jerusalem (entry galal). Split from galal, which held both verses."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["550 BCE", "470 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:16"]
-notes = "Estimated: 2 generations above obadiah-son-of-shemaiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-father-of-obadiah"
@@ -1293,25 +1015,17 @@ tags = ["levite"]
 sources = ["1 Chr 9:16"]
 notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun. Not Shemaiah son of Hasshub (1 Chr 9:14). Linked to Galal son of Jeduthun as the verse states (entry galal-son-of-jeduthun); the Galal of 9:15, who settled in Jerusalem in Obadiah's generation, is a separate entry (galal)."
 
-[[people.periods]]
-region = "judah"
-when = { between = ["500 BCE", "460 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:16"]
-notes = "Estimated: 1 generation above obadiah-son-of-shemaiah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "obadiah-son-of-shemaiah"
 name = { en = "Obadiah (son of Shemaiah)", it = "Abdia" }
 sex = "male"
+aliases = ["Abda"]
 parents = ["shemaiah-father-of-obadiah"]
-refs = ["1 Chr 9:16"]
+refs = ["1 Chr 9:16", "Neh 11:17"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
-sources = ["1 Chr 9:16"]
-notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun, among the Levites who settled in Jerusalem. Neh 11:17 has Abda son of Shammua son of Galal son of Jeduthun in the same place of the list; no verse says Obadiah and Abda are one man."
+sources = ["1 Chr 9:16", "Neh 11:17", { cite = "it-1 “Abda”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000012" }]
+notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun, among the Levites who settled in Jerusalem. Neh 11:17 has Abda son of Shammua son of Galal son of Jeduthun in the same place of the parallel list (among the 284 Levites in the holy city, Neh 11:18). it-1 “Abda” (opened), entry 2, says the Levite Abda must be the Obadiah of 1 Chr 9:16, so the two are one man, merged here (the former entry abda-son-of-shammua). The two lists give his father’s name differently, Shemaiah (1 Chr 9:16) and Shammua (Neh 11:17); the article gives no father, so the parent link follows 1 Chr 9:16 and Shammua is recorded here as the other form of the name."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1327,41 +1041,25 @@ notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their 
 id = "zichri-ancestor-mica-levite"
 name = { en = "Zichri (son of Asaph)", it = "Zicri" }
 sex = "male"
+aliases = ["Zabdi", "Zaccur"]
 ancestors = [{ person = "asaph", refs = "1 Chr 9:15" }]
 refs = ["1 Chr 9:15"]
 importance = "minor"
 tags = ["levite"]
-sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: Zichri son of Asaph, father of Mica. Neh 11:17 has Zabdi in the same place of the line; no verse says they are one man. Asaph lived in David's time and Mattaniah after the exile, so “son of Asaph” is read as a descendant (ancestors), not a son."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["550 BCE", "470 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:15"]
-notes = "Estimated: 2 generations above mattaniah-son-of-micah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 9:15", { cite = "it-2 “Mica”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003031" }]
+notes = "1 Chr 9:15: Zichri son of Asaph, father of Mica. Neh 11:17 has Zabdi in the same place of the line; no verse says they are one man. Asaph lived in David's time and Mattaniah after the exile, so “son of Asaph” is read as a descendant (ancestors), not a son. it-2 “Mica”, no. 3 says Zicri is also called Zabdi (Neh 11:17) and Zaccur, a son of Asaph in 1 Chr 25:1-2 (entry zaccur-son-of-asaph); Zicri “son of Asaph” is a descendant, so Zaccur’s direct link to Asaph (1 Chr 25:2) and this entry’s ancestors link may skip generations. The two entries are kept apart because the Zaccur entry is a David-era record in another file; the identification is Insight’s."
 
 [[people]]
 id = "mica-son-of-zichri"
 name = { en = "Mica (son of Zichri)", it = "Mica" }
 sex = "male"
+aliases = ["Micaiah", "Micaia"]
 parents = ["zichri-ancestor-mica-levite"]
-refs = ["1 Chr 9:15"]
+refs = ["1 Chr 9:15", "Neh 11:17", "Neh 11:22", "Neh 12:35"]
 importance = "minor"
 tags = ["levite"]
-sources = ["1 Chr 9:15"]
-notes = "1 Chr 9:15: Mica son of Zichri, father of Mattaniah. Not the Mica son of Merib-baal (1 Chr 8:34)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["500 BCE", "460 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:15"]
-notes = "Estimated: 1 generation above mattaniah-son-of-micah (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 9:15", "Neh 11:17", { cite = "it-2 “Mica”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003031" }]
+notes = "1 Chr 9:15: Mica son of Zichri, father of Mattaniah. Neh 11:17 and 11:22 have Mattaniah son of Mica, and Neh 12:35 has Mattaniah son of Micaiah; Micaiah is the same name in another form. Not the Mica son of Merib-baal (1 Chr 8:34)."
 
 [[people]]
 id = "elkanah-ancestor-berechiah-levite"
@@ -1371,16 +1069,7 @@ refs = ["1 Chr 9:16"]
 importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
-notes = "1 Chr 9:16: the father of Asa, forefather of Berechiah, a Levite. The many other Elkanahs of 1 Chr 6 are not linked: no verse says which, if any, he is."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["550 BCE", "470 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:16"]
-notes = "Estimated: 2 generations above berechiah-son-of-asa (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:16: the father of Asa, forefather of Berechiah, a Levite. The many other Elkanahs of 1 Chr 6 are not linked: no verse says which, if any, he is. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "asa-father-of-berechiah"
@@ -1391,16 +1080,7 @@ refs = ["1 Chr 9:16"]
 importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 9:16"]
-notes = "1 Chr 9:16: Asa son of Elkanah, father of Berechiah. Not King Asa of Judah."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["500 BCE", "460 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:16"]
-notes = "Estimated: 1 generation above berechiah-son-of-asa (reference year 449 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 9:16: Asa son of Elkanah, father of Berechiah. Not King Asa of Judah. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "berechiah-son-of-asa"
@@ -1411,17 +1091,7 @@ refs = ["1 Chr 9:16"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
 sources = ["1 Chr 9:16"]
-notes = "1 Chr 9:16: Berechiah son of Asa son of Elkanah, who lived in the settlements of the Netophathites."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Levite settled in Jerusalem among the first to return", it = "Levita che si stabilisce a Gerusalemme tra i primi a tornare" }
-confidence = "low"
-sources = ["1 Chr 9:16", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:16: Berechiah son of Asa son of Elkanah, who lived in the settlements of the Netophathites (the verse’s only named residence; it does not say Jerusalem for him). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 
 [[people]]
 id = "ahiman-gatekeeper-levi"
@@ -1431,15 +1101,5 @@ refs = ["1 Chr 9:17"]
 importance = "minor"
 tags = ["levite", "gatekeeper"]
 sources = ["1 Chr 9:17"]
-notes = "1 Chr 9:17: one of the gatekeepers, with Shallum, Akkub and Talmon. Not Ahiman the Anakite (Num 13:22)."
-
-[[people.periods]]
-place = "jerusalem"
-region = "judah"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "served"
-label = { en = "Gatekeeper of the camps of the Levites", it = "Portinaio degli accampamenti dei leviti" }
-confidence = "low"
-sources = ["1 Chr 9:17", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: 1 Chr 9:2-3 speaks of the first inhabitants to return to their cities and settle in Jerusalem, and its parallel list Neh 11:1-19 belongs to Nehemiah's time. The same window as the Neh 11 entries is used: entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the resettlement, so the whole span is the window. 1 Chr 9:2 could also be read of the first returnees of 537 BCE; the Nehemiah window is a choice, not stated by the verse."
+notes = "1 Chr 9:17: one of the gatekeepers, with Shallum, Akkub and Talmon. Not Ahiman the Anakite (Num 13:22). No period is written: 1 Chr 9 gives no year, and the dates of Nehemiah’s governorship (Neh 5:14) are not tied to this man by any verse."
 

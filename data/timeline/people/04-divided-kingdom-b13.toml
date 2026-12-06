@@ -16,16 +16,16 @@ importance = "minor"
 tags = ["father"]
 confidence = "high"
 sources = ["2 Ki 22:14"]
-notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Harhas has no entry here, so no link to him is written; Shallum (entry shallum-husband-of-huldah, batch 12) can take Tikvah as parent, as 2 Ki 22:14 states (see the report)."
+notes = "Named as the father of Shallum, caretaker of the wardrobe and husband of the prophetess Huldah, and as son of Harhas (2 Ki 22:14). Harhas is his father (parent link, entry harhas); Tikvah is the father of Shallum (entry shallum-husband-of-huldah), as 2 Ki 22:14 states. Named only as a relation, so his time comes from the estimate."
 
 [[people.periods]]
 region = "judah"
-when = "before 642 BCE"
+when = { between = ["695 BCE", "650 BCE"] }
 role = "lived"
-label = { en = "Father of Huldah’s husband Shallum", it = "Padre di Sallum, marito di Ulda" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["2 Ki 22:14", "2 Ki 22:3"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: Huldah was consulted in Josiah’s 18th year, 642 BCE (entry huldah, event josiah-finds-the-law-book; 2 Ki 22:3, 22:14); her husband Shallum was already grown, so his father Tikvah lived before 642. Whether he was still alive then is not stated."
+sources = ["2 Ki 22:14"]
+notes = "Estimated: 1 generation above shallum-husband-of-huldah (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nathan-melech"
@@ -58,16 +58,16 @@ importance = "minor"
 tags = ["father", "king-family"]
 confidence = "high"
 sources = ["2 Ki 23:31"]
-notes = "Father of Hamutal, mother of King Jehoahaz (2 Ki 23:31); from Libnah. A different man from the prophet Jeremiah. Hamutal (entry hamutal) has no parent link yet; see the report."
+notes = "Father of Hamutal, mother of King Jehoahaz (2 Ki 23:31); from Libnah. A different man from the prophet Jeremiah. Hamutal (entry hamutal) links to him as her father."
 
 [[people.periods]]
 region = "judah"
-when = "before 651 BCE"
+when = { between = ["730 BCE", "650 BCE"] }
 role = "lived"
-label = { en = "Father of Hamutal, queen mother of Judah", it = "Padre di Amutal, madre del re Ioacaz" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 23:31"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry hamutal has her born before 651 BCE (Jehoahaz 23 in 628, 2 Ki 23:31); her father lived before that."
+notes = "Estimated: 2 generations above jehoahaz-son-of-josiah (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "pedaiah-father-of-zebidah"
@@ -79,16 +79,16 @@ importance = "minor"
 tags = ["father", "king-family"]
 confidence = "high"
 sources = ["2 Ki 23:36"]
-notes = "Father of Zebidah, mother of King Jehoiakim (2 Ki 23:36); from Rumah. Zebidah (entry zebidah) has no parent link yet; see the report."
+notes = "Father of Zebidah, mother of King Jehoiakim (2 Ki 23:36); from Rumah. Zebidah (entry zebidah) links to him as her father."
 
 [[people.periods]]
 region = "judah"
-when = "before 653 BCE"
+when = { between = ["730 BCE", "650 BCE"] }
 role = "lived"
-label = { en = "Father of Zebidah, queen mother of Judah", it = "Padre di Zebida, madre del re Ioiachim" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 23:36"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry zebidah has her born before 653 BCE (Jehoiakim 25 in 628, 2 Ki 23:36); her father lived before that."
+notes = "Estimated: 2 generations above jehoiakim (reference year 628 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elnathan-father-of-nehushta"
@@ -99,17 +99,17 @@ refs = ["2 Ki 24:8"]
 importance = "minor"
 tags = ["father", "king-family"]
 confidence = "high"
-sources = ["2 Ki 24:8"]
-notes = "Father of Nehushta, mother of King Jehoiachin (2 Ki 24:8); of Jerusalem. Not stated to be the Elnathan son of Achbor of Jer 26:22. Nehushta (entry nehushta) has no parent link yet; see the report."
+sources = ["2 Ki 24:8", "Jer 26:22", { cite = "it-1 “Elnatan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001331" }]
+notes = "Father of Nehushta, mother of King Jehoiachin (2 Ki 24:8); of Jerusalem. Insight (it-1 “Elnatan”) says he is probably the Elnathan son of Achbor of Jer 26:22 (entry elnathan-son-of-achbor); the verses do not say so, so the two entries are kept apart. Nehushta (entry nehushta) links to him as her father. Named only as a relation, so his time comes from the estimate."
 
 [[people.periods]]
 region = "judah"
-when = "before 636 BCE"
+when = { between = ["720 BCE", "640 BCE"] }
 role = "lived"
-label = { en = "Father of Nehushta, queen mother of Judah", it = "Padre di Neusta, madre del re Ioiachin" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 24:8"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: entry nehushta has her born before 636 BCE (Jehoiachin 18 in 618, 2 Ki 24:8); her father lived before that."
+notes = "Estimated: 2 generations above jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nebuzaradan"
@@ -121,10 +121,11 @@ importance = "minor"
 tags = ["babylonian-official", "chief-of-the-guard"]
 confidence = "high"
 sources = ["2 Ki 25:8", "Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
-notes = "Chief of the guard of the king of Babylon, who came to Jerusalem in the 19th year of Nebuchadnezzar and burned the temple and the city (2 Ki 25:8-9), took the leading men to Riblah (2 Ki 25:18-20) and carried out a further deportation in the 23rd year (Jer 52:30). The Insight article gives 607 and 602 BCE."
+notes = "Chief of the guard of the king of Babylon, who came to Jerusalem in the 19th year of Nebuchadnezzar and burned the temple and the city (2 Ki 25:8-9), took the leading men to Riblah (2 Ki 25:18-20) and carried out a further deportation in the 23rd year (Jer 52:30). The Insight article gives 607 BCE (the burning of Jerusalem) and 602 BCE (the later deportation). Affiliation: Babylonia; the burning period is placed in Jerusalem."
 
 [[people.periods]]
-region = "babylonia"
+region = "judah"
+place = "jerusalem"
 when = "607 BCE"
 role = "served"
 label = { en = "Chief of the guard: burns Jerusalem and exiles its people", it = "Capo della guardia: incendia Gerusalemme e ne deporta gli abitanti" }
@@ -139,7 +140,7 @@ role = "served"
 label = { en = "Takes 745 more Jews into exile", it = "Deporta altri 745 Giudei" }
 confidence = "medium"
 sources = ["Jer 52:30", { cite = "it-2 “Nebuzaradan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003202" }]
-notes = "23rd year of Nebuchadnezzar (Jer 52:30). The article dates it 602 BCE (about five years after the fall). Counting the 19th year as 607 would give 603 for the 23rd; the one-year difference is not explained by the article, and the data follows the article. See the report."
+notes = "23rd year of Nebuchadnezzar (Jer 52:30). The article dates it 602 BCE (about five years after the fall). The article’s 602 fits the numbered list of Jer 52:28-30, which counts the deportations from the 18th year (Jer 52:29, 832 people) as 607 BCE, so the 23rd year (Jer 52:30) is 602; 2 Ki 25:8 and Jer 52:12 count Jerusalem’s fall in the 19th year, so the two counts differ by one year. The date is the article’s."
 
 [[people]]
 id = "zephaniah-second-priest"
@@ -165,25 +166,27 @@ sources = ["Jer 21:1", "Jer 37:3", "Jer 52:24", { cite = "it-2 “Zephaniah”",
 notes = "Window: the reign of Zedekiah, 617-607 BCE (entry zedekiah), the “last decade” of the article; Jer 29:25 is a letter after Jehoiachin’s exile in 617. The verses give no year for his service. Depends on the identification noted above."
 
 [[people.periods]]
-region = "judah"
+region = "aram"
 when = "607 BCE"
 role = "lived"
 label = { en = "Put to death at Riblah", it = "Messo a morte a Ribla" }
 confidence = "medium"
 sources = ["2 Ki 25:18-21", "Jer 52:24-27"]
-notes = "Taken after the fall of Jerusalem (2 Ki 25:8, 25:18) and struck down at Riblah (2 Ki 25:21); the fall is 607 BCE in the data (event fall-of-jerusalem). The article says he was killed following the fall, with no year."
+notes = "Placed in the region of Riblah in the land of Hamath (2 Ki 25:21), north of Judah; his priestly service was in Judah. Taken after the fall of Jerusalem (2 Ki 25:8, 25:18) and struck down at Riblah (2 Ki 25:21); the fall is 607 BCE in the data (event fall-of-jerusalem). The article says he was killed following the fall, with no year."
 
 [[people]]
 id = "jaazaniah-son-of-maacathite"
 name = { en = "Jaazaniah (son of the Maacathite)", it = "Iaazania (figlio del maacatita)" }
 sex = "male"
+aliases = ["Jezaniah", "Iezania", "Azariah", "Azaria"]
+parents = ["hoshaiah-father-of-jezaniah"]
 region = "judah"
-refs = ["2 Ki 25:23"]
+refs = ["2 Ki 25:23", "Jer 43:2", "Jer 40:8", "Jer 42:1"]
 importance = "minor"
 tags = ["army-chief"]
 confidence = "high"
-sources = ["2 Ki 25:23"]
-notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23). The list at Jer 40:8 names Jezaniah the son of the Maacathite in the same group, evidently the same man; the verses do not say so and no alias is written."
+sources = ["2 Ki 25:23", "Jer 43:2", "Jer 40:8", "Jer 42:1", { cite = "it-1 “Iezania”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002462" }, { cite = "it-1 “Azaria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000486" }, { cite = "it-1 “Iaazania”, no. 4", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002264" }]
+notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8, “Jezaniah the son of the Maacathite”). Jer 42:1 names Jezaniah the son of Hoshaiah and Jer 43:2 Azariah the son of Hoshaiah, in the same scene: one of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3). it-1 “Iezania” (opened) says Iezania is also called Azaria (Jer 43:2) and Iaazania (2 Ki 25:23), and it-1 “Azaria” (opened, entry 20) says Azaria son of Osaia is also called Iezania (Jer 40:8; 42:1) and Iaazania, so the entries jaazaniah-son-of-maacathite and azariah-son-of-hoshaiah are one man, merged here (it-1 “Iaazania”, no. 4 calls it more likely that Azariah son of Hoshaiah is the same man, though perhaps a brother). The verses give both “son of the Maacathite” and “son of Hoshaiah”; neither article reconciles them, so both are kept and the Maacathite is not made a second father. Hoshaiah’s own father is not given. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
 
 [[people.periods]]
 region = "judah"
@@ -194,6 +197,15 @@ confidence = "medium"
 sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
 notes = "Derived: the chiefs came after Nebuchadnezzar appointed Gedaliah (2 Ki 25:23), who was killed in the seventh month (2 Ki 25:25), the same year as the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
 
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Opposes Jeremiah's word and leaves for Egypt", it = "Si oppone alla parola di Geremia e parte per l'Egitto" }
+confidence = "low"
+sources = ["Jer 42:7", "Jer 43:2-7"]
+notes = "Window: from event flight-to-egypt, 607 BCE (that entry derives it as the same autumn as the murder of Gedaliah and says no verse or article opened gives the year). Jer 42:7 puts Jehovah's answer ten days after the request. The place is not stated in Jer 43:2; Mizpah is not named there, so only the region may be drawn: place left out."
 [[people]]
 id = "kareah"
 name = { en = "Kareah", it = "Carea" }
@@ -204,16 +216,16 @@ importance = "minor"
 tags = ["father"]
 confidence = "high"
 sources = ["2 Ki 25:23", "Jer 40:8"]
-notes = "Father of Johanan (2 Ki 25:23) and of Jonathan (Jer 40:8). Johanan (entry johanan-son-of-kareah) has no parent link yet; see the report."
+notes = "Father of Johanan (2 Ki 25:23) and of Jonathan (Jer 40:8). Johanan (entry johanan-son-of-kareah) links to him as his father."
 
 [[people.periods]]
 region = "judah"
-when = "before 607 BCE"
+when = { between = ["660 BCE", "615 BCE"] }
 role = "lived"
-label = { en = "Father of the army chief Johanan", it = "Padre del comandante Ioanan" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 25:23", "Jer 40:8"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his sons were army chiefs at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+notes = "Estimated: 1 generation above johanan-son-of-kareah (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nethaniah-father-of-ishmael"
@@ -226,16 +238,16 @@ importance = "minor"
 tags = ["father", "royal-line"]
 confidence = "high"
 sources = ["2 Ki 25:23", "2 Ki 25:25"]
-notes = "Father of Ishmael, who killed Gedaliah; Ishmael was also a son of Elishama of the royal line (2 Ki 25:25; Jer 41:1), so Nethaniah is probably of that line, but the verses do not say how. Ishmael (entry ishmael-son-of-nethaniah) has no parent link yet; see the report."
+notes = "Father of Ishmael, who killed Gedaliah; Ishmael was also a son of Elishama of the royal line (2 Ki 25:25; Jer 41:1), so Nethaniah is probably of that line, but the verses do not say how. Ishmael (entry ishmael-son-of-nethaniah) links to him as his father (Jer 41:1: “Ishmael son of Nethaniah son of Elishama”)."
 
 [[people.periods]]
 region = "judah"
-when = "before 607 BCE"
+when = { between = ["660 BCE", "615 BCE"] }
 role = "lived"
-label = { en = "Father of Ishmael, who killed Gedaliah", it = "Padre di Ismaele, che uccise Ghedalia" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["2 Ki 25:23", "2 Ki 25:25"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Ishmael acted at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+sources = ["2 Ki 25:23", "2 Ki 25:25", "Jer 41:1"]
+notes = "Estimated: 1 generation above ishmael-son-of-nethaniah (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "seraiah-son-of-tanhumeth"
@@ -273,12 +285,12 @@ notes = "Father of the army chief Seraiah, called the Netophathite (2 Ki 25:23).
 
 [[people.periods]]
 region = "judah"
-when = "before 607 BCE"
+when = { between = ["660 BCE", "615 BCE"] }
 role = "lived"
-label = { en = "Father of the army chief Seraiah", it = "Padre del comandante Seraia" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["2 Ki 25:23"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Seraiah was at Mizpah in 607 BCE (event gedaliah-governor-and-murder)."
+sources = ["2 Ki 25:23", "Jer 40:8"]
+notes = "Estimated: 1 generation above seraiah-son-of-tanhumeth (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "abihail-daughter-of-eliab"
@@ -295,12 +307,12 @@ notes = "Named with Jerimoth as the parent of Mahalath, Rehoboam’s wife: Mahal
 
 [[people.periods]]
 region = "judah"
-when = "before 980 BCE"
+when = { between = ["1140 BCE", "995 BCE"] }
 role = "lived"
-label = { en = "Mother of Mahalath, Rehoboam’s wife", it = "Madre di Maalat, moglie di Roboamo" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Chr 11:18"]
-notes = "Window: named only as a relation (mother of Mahalath, 2 Chr 11:18); no source says when she lived. The only bound is the end of Rehoboam’s reign, 980 BCE (entry rehoboam), by which her daughter had married him."
+notes = "Estimated: 2 generations up to jesse and 1 generation down to david (an uncle or aunt) (reference year 1107 BCE, from its born), each generation counted with the range of its parent's era: 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs); and 1 generation above mahalath-wife-of-rehoboam (reference year 987 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1139 BCE–998 BCE) and the first-period window (1037 BCE–998 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "jerimoth-son-of-david"
@@ -317,12 +329,12 @@ notes = "David’s son, father of Mahalath (2 Chr 11:18). He is not in the lists
 
 [[people.periods]]
 region = "judah"
-when = "before 980 BCE"
+when = { between = ["1080 BCE", "995 BCE"] }
 role = "lived"
-label = { en = "Father of Mahalath, Rehoboam’s wife", it = "Padre di Maalat, moglie di Roboamo" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Chr 11:18"]
-notes = "Window: named only as a relation (father of Mahalath, 2 Chr 11:18); no source says when he lived. The only bound is the end of Rehoboam’s reign, 980 BCE (entry rehoboam), by which his daughter had married him."
+notes = "Estimated: 1 generation below david (reference year 1107 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above mahalath-wife-of-rehoboam (reference year 987 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1077 BCE–1015 BCE) and the first-period window (1037 BCE–998 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "mahalath-wife-of-rehoboam"
@@ -487,17 +499,17 @@ refs = ["2 Chr 13:2"]
 importance = "minor"
 tags = ["father", "king-family"]
 confidence = "high"
-sources = ["2 Chr 13:2"]
-notes = "Father of Micaiah, Abijah’s mother, from Gibeah (2 Chr 13:2). 1 Ki 15:2 and 2 Chr 11:20 name Abijah’s mother Maacah, the granddaughter of Absalom; the verses give both, and this entry does not decide how Micaiah and Maacah relate. No parent link is written for either."
+sources = ["2 Chr 13:2", { cite = "it-2 “Uriel”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004522" }]
+notes = "Father of Micaiah, Abijah’s mother, from Gibeah (2 Chr 13:2). 1 Ki 15:2 and 2 Chr 11:20 name Abijah’s mother Maacah, the granddaughter of Absalom; Insight (it-2 “Uriel”, no. 3) identifies Micaiah with Maacah (entry maacah-mother-of-abijam), which links here as his daughter."
 
 [[people.periods]]
 region = "judah"
-when = "before 980 BCE"
+when = { between = ["1130 BCE", "1000 BCE"] }
 role = "lived"
-label = { en = "Father of Micaiah, mother of King Abijah", it = "Padre di Micaia, madre del re Abia" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Chr 13:2"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his daughter was the mother of Abijah, who became king in 980 BCE (entry abijah-son-of-rehoboam); the father lived before that."
+notes = "Estimated: 2 generations above abijah-son-of-rehoboam (reference year 980 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zerah-ethiopian-attacked-asa"
@@ -1000,9 +1012,10 @@ notes = "Father of Amasiah, a commander under Jehoshaphat (2 Chr 17:16)."
 
 [[people.periods]]
 region = "judah"
-when = "before 912 BCE"
+when = { between = ["990 BCE", "920 BCE"] }
 role = "lived"
-label = { en = "Father of the commander Amasiah", it = "Padre del comandante Amasia" }
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Chr 17:16"]
-notes = "Window: named only as a relation, so the only bound is the one the relative gives; no source says how long he lived or when. Window: his son Amasiah served in Jehoshaphat’s reign, which ended in 912 BCE (entry jehoshaphat-king-of-judah)."
+notes = "Estimated: 1 generation above amasiah (reference year 924 BCE, from its first period; imprecise anchor: known only between 936 BCE and 912 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+

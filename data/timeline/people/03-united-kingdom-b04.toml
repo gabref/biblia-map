@@ -59,11 +59,10 @@ parents = ["ahitub-father-of-ahimelech"]
 roles = ["priest"]
 region = "canaan"
 refs = ["1 Sam 14:3", "1 Sam 14:18"]
-relations = [{ person = "ichabod", kind = "sibling" }]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Sam 14:3"]
-notes = "1 Sam 14:3: Ahijah, son of Ahitub (a descendant of Eli through Phinehas), was carrying the ephod when Saul fought the Philistines. Whether he is the same man as Ahimelech the priest (1 Sam 21:1; 22:9) is not settled by the verses, so no identification is made here. Ahitub is not in the data. 1 Sam 14:3 calls him the brother of Ichabod."
+notes = "1 Sam 14:3: Ahijah, son of Ahitub (a descendant of Eli through Phinehas), was carrying the ephod when Saul fought the Philistines. Whether he is the same man as Ahimelech the priest (1 Sam 21:1; 22:9) is not settled by the verses, so no identification is made here. Ahitub is linked as his father (entry ahitub-father-of-ahimelech). 1 Sam 14:3 calls Ahitub, not Ahijah, “the brother of Ichabod” (it-1 “Ichabod”)."
 
 [[people.periods]]
 region = "canaan"
@@ -154,7 +153,7 @@ importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
 sources = ["1 Sam 14:50"]
-notes = "Saul’s wife, daughter of Ahimaaz (1 Sam 14:50). Ahimaaz is not in the data. Not the Ahinoam of Jezreel who married David (entry ahinoam-wife-of-david)."
+notes = "Saul’s wife, daughter of Ahimaaz (1 Sam 14:50). Ahimaaz is linked as her father (entry ahimaaz-father-of-ahinoam). Not the Ahinoam of Jezreel who married David (entry ahinoam-wife-of-david)."
 
 [[people.periods]]
 region = "canaan"
@@ -304,7 +303,7 @@ importance = "minor"
 tags = ["high-priest"]
 confidence = "medium"
 sources = ["1 Sam 21:1", "1 Sam 22:20"]
-notes = "Priest at Nob who gave David bread and Goliath’s sword (1 Sam 21:1-9); Saul had him and the priests of Nob killed by Doeg (1 Sam 22:9-19). Father of Abiathar (1 Sam 22:20). It is not decided here whether he is the Ahijah of 1 Sam 14:3 (entry ahijah-priest). Ahitub, his father, is not in the data."
+notes = "Priest at Nob who gave David bread and Goliath’s sword (1 Sam 21:1-9); Saul had him and the priests of Nob killed by Doeg (1 Sam 22:9-19). Father of Abiathar (1 Sam 22:20). It is not decided here whether he is the Ahijah of 1 Sam 14:3 (entry ahijah-priest). Ahitub, his father, is linked (entry ahitub-father-of-ahimelech)."
 
 [[people.periods]]
 region = "canaan"
@@ -342,11 +341,12 @@ sex = "male"
 parents = ["maoch"]
 roles = ["ruler"]
 region = "philistia"
-refs = ["1 Sam 21:10", "1 Sam 27:2"]
+aliases = ["Achish (son of Maacah)", "Achis (figlio di Maaca)"]
+refs = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Sam 21:10", "1 Sam 27:2"]
-notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). The Achish of 1 Ki 2:39, son of Maacah, in Solomon’s time is not assumed to be the same man. Maoch is not in the data."
+sources = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40", { cite = "it-1 “Achis”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000078" }]
+notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). 1 Ki 2:39-40 gives a king of Gath, Achish son of Maacah, to whom two slaves of Shimei fled in Solomon’s reign; it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, who lived into Solomon’s reign, so he is one man with the Achish of David’s days, and the roughly 40 years between the verses are bridged by Insight. Merged from achish-son-of-maacah; his father Maoch (Maacah) is entry maoch."
 
 [[people.periods]]
 region = "philistia"
@@ -356,6 +356,15 @@ label = { en = "King of Gath; David takes refuge with him", it = "Re di Gat; Dav
 confidence = "low"
 sources = ["1 Sam 21:10", "1 Sam 27:2"]
 notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. David is with him while Saul still lives (1 Sam 27:1-4)."
+
+[[people.periods]]
+region = "philistia"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "reigned"
+label = { en = "King of Gath; Shimei’s slaves flee to him", it = "Re di Gat; gli schiavi di Simei fuggono da lui" }
+confidence = "low"
+sources = ["1 Ki 2:39-40"]
+notes = "Window: Shimei was confined to Jerusalem by Solomon, and the flight came three years later (1 Ki 2:36-39), so it falls inside Solomon’s reign, 1037 to 998 BCE (entry solomon). The verses give no year."
 
 [[people]]
 id = "abiathar"
@@ -367,7 +376,7 @@ refs = ["1 Sam 22:20", "2 Sam 20:25", "1 Ki 1:7", "1 Ki 2:26-27"]
 tags = ["high-priest"]
 confidence = "medium"
 sources = ["1 Sam 22:20", "1 Ki 2:26-27", { cite = "it-1 “Abiathar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000030" }]
-notes = "Son of Ahimelech of Nob; the only one to escape Saul’s killing of the priests and join David (1 Sam 22:20). Priest with David (2 Sam 15:24; 20:25), took Adonijah’s side (1 Ki 1:7) and was driven from the priesthood by Solomon (1 Ki 2:26-27). it-1 “Abiathar” gives no BCE years. Zadok is not in the data."
+notes = "Son of Ahimelech of Nob; the only one to escape Saul’s killing of the priests and join David (1 Sam 22:20). Priest with David (2 Sam 15:24; 20:25), took Adonijah’s side (1 Ki 1:7) and was driven from the priesthood by Solomon (1 Ki 2:26-27). it-1 “Abiathar” gives no BCE years. Zadok is entered as zadok-son-ahitub-priest."
 
 [[people.periods]]
 region = "canaan"
@@ -451,7 +460,7 @@ importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
 sources = ["1 Sam 25:44", "2 Sam 3:15"]
-notes = "Of Gallim; Saul gave him Michal after David fled (1 Sam 25:44), and Ish-bosheth took her from him (2 Sam 3:15, “Paltiel”). Laish is not in the data. Michal’s entry (michal) does not yet list him."
+notes = "Of Gallim; Saul gave him Michal after David fled (1 Sam 25:44), and Ish-bosheth took her from him (2 Sam 3:15, “Paltiel”). Laish is linked as his father (entry laish); Michal is his wife (entry michal)."
 
 [[people.periods]]
 region = "canaan"
@@ -524,7 +533,7 @@ of = "united-kingdom-of-israel"
 label = { en = "King over Israel at Mahanaim; reigned two years", it = "Re su Israele a Maanaim; regnò due anni" }
 confidence = "low"
 sources = ["2 Sam 2:8-10", "2 Sam 4:5-7", { cite = "it-1 “Ish-bosheth”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002211" }]
-notes = "Window: starts at Saul’s death (1078 BCE, entry saul) and ends about two years after David’s accession at Hebron (1077 BCE, entry david): 1077 - 2 = 1075 (same count as the death of Abner in entry abner). The two-year reign is stated (2 Sam 2:10), the years are derived."
+notes = "Only the length is stated: two years (2 Sam 2:10). The start at Saul’s death (1078 BCE, entry saul) is an outer bound, since the verses do not say how soon he was installed; the end is derived from David’s accession at Hebron (1077 BCE, entry david) plus the two years, 1077 − 2 = 1075 BCE, the same count as the death of Abner in entry abner, and is not stated."
 
 [[people]]
 id = "asahel-son-of-zeruiah"
@@ -537,7 +546,7 @@ refs = ["2 Sam 2:18-23"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 2:18", "2 Sam 2:23"]
-notes = "Third son of Zeruiah (2 Sam 2:18), a swift runner; he pursued Abner and was killed by him (2 Sam 2:19-23), which is why Joab later killed Abner."
+notes = "One of the three sons of Zeruiah (2 Sam 2:18), a swift runner; he pursued Abner and was killed by him (2 Sam 2:19-23), which is why Joab later killed Abner."
 
 [[people.periods]]
 region = "judah"
@@ -552,15 +561,16 @@ notes = "Window: the clash at Gibeon is at the start of the war between David (k
 id = "chileab"
 name = { en = "Chileab", it = "Chileab" }
 sex = "male"
+aliases = ["Daniel", "Daniele"]
 parents = ["david", "abigail-wife-of-nabal"]
 born = { between = ["1077 BCE", "1070 BCE"], confidence = "medium", sources = ["2 Sam 3:2-5"], notes = "Derived: 2 Sam 3:2-5 says he was born at Hebron; David reigned there from 1077 to 1070 BCE (entry david)." }
 region = "judah"
-refs = ["2 Sam 3:2-5"]
+refs = ["2 Sam 3:2-5", "1 Chr 3:1"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
-sources = ["2 Sam 3:2-5"]
-notes = "The second son born to David at Hebron, by Abigail, the widow of Nabal (2 Sam 3:2-5). 1 Chr 3:1 gives a different name for him; not used here."
+sources = ["2 Sam 3:2-5", "1 Chr 3:1", { cite = "Watch Tower Publications Index, “Daniele (figlio di Davide)”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200271548" }]
+notes = "The second son born to David at Hebron, by Abigail, the widow of Nabal (2 Sam 3:2-5). 1 Chr 3:1 gives Daniel as the second son born to David at Hebron, by Abigail the Carmelite; the Watch Tower Publications Index (“Daniele (figlio di Davide)”) says “also called Chileab”, so the entry daniel-son-of-david is merged here and Daniel is kept as an alias."
 
 [[people.periods]]
 place = "hebron"
@@ -623,7 +633,7 @@ name = { en = "Amnon", it = "Amnon" }
 sex = "male"
 parents = ["david", "ahinoam-wife-of-david"]
 born = { between = ["1077 BCE", "1070 BCE"], confidence = "medium", sources = ["2 Sam 3:2"], notes = "Derived: born at Hebron (2 Sam 3:2) while David reigned there, 1077-1070 BCE (entry david)." }
-died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 13:7", "2 Sam 13:28-29"], notes = "Window: 2 Sam 13:7 has David at home in Jerusalem, his capital from 1070 BCE; his reign ends 1037 BCE (entry david). No year is stated." }
+died = { between = ["1070 BCE", "1042 BCE"], confidence = "low", sources = ["2 Sam 13:7", "2 Sam 13:28-29"], notes = "Window: 2 Sam 13:7 has David at home in Jerusalem, his capital from 1070 BCE; his reign ends 1037 BCE (entry david). Absalom spent three years in Geshur (2 Sam 13:38) and two full years in Jerusalem (2 Sam 14:28) before his revolt, so Amnon died at least five years before David’s reign ended: 1037 + 5 = 1042 BCE at the latest. No year is stated." }
 region = "judah"
 refs = ["2 Sam 3:2", "2 Sam 13:1-29"]
 tags = ["king-family"]
@@ -633,12 +643,12 @@ notes = "David’s firstborn, by Ahinoam of Jezreel, born at Hebron (2 Sam 3:2).
 
 [[people.periods]]
 region = "judah"
-when = { between = ["1077 BCE", "1037 BCE"] }
+when = { between = ["1077 BCE", "1042 BCE"] }
 role = "lived"
 label = { en = "David’s firstborn; killed at Absalom’s order", it = "Primogenito di Davide; ucciso per ordine di Absalom" }
 confidence = "low"
 sources = ["2 Sam 3:2", "2 Sam 13:28-29"]
-notes = "Window: from his birth at Hebron (1077-1070 BCE) to the end of David’s reign (1037 BCE, entry david); the killing is placed by the text in David’s Jerusalem reign."
+notes = "Window: from his birth at Hebron (1077-1070 BCE) to at least five years before the end of David’s reign (1042 BCE; Absalom’s exile and years in Jerusalem, 2 Sam 13:38; 14:28); the killing is placed by the text in David’s Jerusalem reign."
 
 [[people]]
 id = "talmai-king-of-geshur"
@@ -859,15 +869,16 @@ notes = "Window: David’s reign from Jerusalem, 1070-1037 BCE (entry david): 2 
 id = "shammua-son-of-david"
 name = { en = "Shammua (son of David)", it = "Sammua (figlio di Davide)" }
 sex = "male"
-parents = ["david"]
+parents = ["david", "bath-sheba"]
 born = { between = ["1070 BCE", "1037 BCE"], confidence = "medium", sources = ["2 Sam 5:13-14"], notes = "Derived: born in Jerusalem (2 Sam 5:14) after David moved his capital there in 1070 BCE; his reign ends 1037 BCE (entry david)." }
 region = "judah"
-refs = ["2 Sam 5:14"]
+refs = ["2 Sam 5:14", "1 Chr 3:5"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
 sources = ["2 Sam 5:13-14"]
-notes = "Shammua is in the list of sons born to David in Jerusalem (2 Sam 5:13-14)."
+aliases = ["Shimea", "Simea"]
+notes = "Shammua is in the list of sons born to David in Jerusalem (2 Sam 5:13-14). 1 Chr 3:5 gives the same first name of the four as Shimea and says the mother of these four was Bath-sheba."
 
 [[people.periods]]
 place = "jerusalem"
@@ -882,15 +893,15 @@ notes = "Window: David’s reign from Jerusalem, 1070-1037 BCE (entry david): 2 
 id = "shobab-son-of-david"
 name = { en = "Shobab (son of David)", it = "Sobab (figlio di Davide)" }
 sex = "male"
-parents = ["david"]
+parents = ["david", "bath-sheba"]
 born = { between = ["1070 BCE", "1037 BCE"], confidence = "medium", sources = ["2 Sam 5:13-14"], notes = "Derived: born in Jerusalem (2 Sam 5:14) after David moved his capital there in 1070 BCE; his reign ends 1037 BCE (entry david)." }
 region = "judah"
-refs = ["2 Sam 5:14"]
+refs = ["2 Sam 5:14", "1 Chr 3:5"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
 sources = ["2 Sam 5:13-14"]
-notes = "Shobab is in the list of sons born to David in Jerusalem (2 Sam 5:13-14)."
+notes = "Shobab is in the list of sons born to David in Jerusalem (2 Sam 5:13-14). 1 Chr 3:5: the mother of these four was Bath-sheba."
 
 [[people.periods]]
 place = "jerusalem"
@@ -905,15 +916,15 @@ notes = "Window: David’s reign from Jerusalem, 1070-1037 BCE (entry david): 2 
 id = "nathan-son-of-david"
 name = { en = "Nathan (son of David)", it = "Natan (figlio di Davide)" }
 sex = "male"
-parents = ["david"]
+parents = ["david", "bath-sheba"]
 born = { between = ["1070 BCE", "1037 BCE"], confidence = "medium", sources = ["2 Sam 5:13-14"], notes = "Derived: born in Jerusalem (2 Sam 5:14) after David moved his capital there in 1070 BCE; his reign ends 1037 BCE (entry david)." }
 region = "judah"
-refs = ["2 Sam 5:14"]
+refs = ["2 Sam 5:14", "1 Chr 3:5"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
 sources = ["2 Sam 5:13-14"]
-notes = "Nathan is in the list of sons born to David in Jerusalem (2 Sam 5:13-14). Not the prophet Nathan (entry nathan)."
+notes = "Nathan is in the list of sons born to David in Jerusalem (2 Sam 5:13-14). Not the prophet Nathan (entry nathan). 1 Chr 3:5: the mother of these four was Bath-sheba."
 
 [[people.periods]]
 place = "jerusalem"

@@ -7,10 +7,13 @@ confidence = "high"
 id = "dodai"
 name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
 sex = "male"
-refs = ["1 Chr 27:4"]
+refs = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
 tags = ["officer"]
 importance = "minor"
-sources = ["1 Chr 27:4"]
+sources = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
+aliases = ["Dodo", "Dodo l’aoita", "Dodai"]
+ancestors = [{ person = "ahohi", refs = "2 Sam 23:9" }]
+notes = "2 Sam 23:9 and 1 Chr 11:12: Dodo the Ahohite, father of Eleazar, one of the three mighty warriors; 1 Chr 27:4 gives Dodai the Ahohite over the second division. it-1 “Dodo” (opened) treats Dodai as an alternate form of Dodo and says he served as chief of the division perhaps in a representative sense through his son Eleazar, so the command may have been Eleazar’s for his father. Not Dodo of Bethlehem, father of Elhanan (2 Sam 23:24). Merged from dodo-the-ahohite."
 
 [[people.periods]]
 region = "judah"
@@ -85,6 +88,7 @@ refs = ["1 Chr 27:8"]
 tags = ["officer"]
 importance = "minor"
 sources = ["1 Chr 27:8"]
+notes = "Probably the same man as shammah-the-harodite (2 Sam 23:25; 1 Chr 11:27 Shammoth the Harorite), listed by it-2 “Samma” no. 5 with the commander of the fifth month; not stated by the verses, so not merged."
 
 [[people.periods]]
 region = "judah"
@@ -103,6 +107,7 @@ refs = ["1 Chr 27:15"]
 tags = ["officer"]
 importance = "minor"
 sources = ["1 Chr 27:15"]
+notes = "Probably the Heled/Heleb son of Baanah the Netophathite of 1 Chr 11:30 and 2 Sam 23:29 (entry heleb): the same Netophathite, in the twelfth month; not stated, so not merged."
 
 [[people.periods]]
 region = "judah"
@@ -273,9 +278,10 @@ refs = ["1 Chr 27:21"]
 tags = ["tribal-leader"]
 importance = "minor"
 sources = ["1 Chr 27:21"]
+notes = "His office was over the half-tribe of Manasseh in Gilead (1 Chr 27:21), east of the Jordan."
 
 [[people.periods]]
-region = "judah"
+region = "transjordan"
 when ={ between = ["1070 BCE", "1037 BCE"] }
 role = "served"
 label = { en = "Leader of the half tribe of Manasseh in Gilead under David", it = "Capo della mezza tribù di Manasse in Galaad sotto Davide" }
@@ -291,6 +297,8 @@ refs = ["1 Chr 27:21"]
 tags = ["tribal-leader"]
 importance = "minor"
 sources = ["1 Chr 27:21"]
+parents = ["abner"]
+notes = "1 Chr 27:21: “of Benjamin, Jaasiel the son of Abner”; Abner is linked as his father (it-1 “Iaasiel” no. 2, not opened here, takes this Abner as Saul’s relative); the identification with Abner son of Ner follows the name alone."
 
 [[people.periods]]
 region = "judah"
@@ -577,23 +585,4 @@ label = { en = "Counselor to David after Ahithophel", it = "Consigliere di David
 confidence = "low"
 sources = ["1 Chr 27:34", { cite = "it-1 “Jehoiada” (No. 2)", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002376" }]
 notes = "Window: 1 Chr 27:34: after Ahithophel there were Jehoiada son of Benaiah and Abiathar. Ahithophel died during Absalom’s revolt (2 Sam 17:23; entry ahithophel, a window within 1070-1037 BCE), so the service follows that; no year is given. it-1 “Jehoiada” (No. 2) calls him a counselor of David, apparently a grandson of Jehoiada No. 1; it does not say which Benaiah is his father, so no parent link is written (the verse does not say he is Benaiah son of Jehoiada). Window: 1070 BCE to the end of David’s reign, 1037 BCE; the upper bound is the list’s own setting, David’s time (1 Chr 27:1). The start at 1070 (David at Jerusalem) is a choice, not stated: 1 Chr 27:7 has Asahel, who died 1077-1075 BCE (entry asahel-son-of-zeruiah), as chief of a division, so the system may date from Hebron (1077); no verse gives its start."
-
-[[people]]
-id = "hiram-abi"
-name = { en = "Hiram-abi", it = "Hiram-Abi" }
-sex = "male"
-refs = ["2 Chr 2:13-14", "2 Chr 4:11-16", "1 Ki 7:13-14"]
-tags = ["craftsman"]
-importance = "minor"
-sources = ["2 Chr 2:13-14", "2 Chr 4:11", "2 Chr 4:16", "1 Ki 7:13-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }]
-notes = "A skilled craftsman sent by Hiram king of Tyre to Solomon, son of a Danite woman and a Tyrian father (2 Chr 2:13-14). 1 Ki 7:13-14 names a Hiram, son of a widow of Naphtali with a Tyrian father, brought from Tyre for the copper work; it-1 “Hiram” treats the two accounts as one man and resolves the difference in the mother’s tribe, without stating the identity outright, so the identification is the publication’s reading. The same article says the title Hiram-abi does not mean literal father. He made the pillars, the Sea, the carriages and the vessels of the temple (2 Chr 4:11-16). The article gives him no dates."
-
-[[people.periods]]
-place = "jerusalem"
-when = { between = ["1037 BCE", "1026 BCE"] }
-role = "served"
-label = { en = "Craftsman for Solomon’s temple, sent by Hiram of Tyre", it = "Artigiano per il tempio di Salomone, inviato da Hiram di Tiro" }
-confidence = "low"
-sources = ["2 Chr 2:13-14", "2 Chr 4:11", "2 Chr 4:16", "1 Ki 7:13-14", { cite = "it-1 “Hiram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002035" }]
-notes = "Window: Solomon asks for a craftsman before the building (2 Chr 2:7-14), so not before the start of his reign, 1037 BCE (entry solomon); the temple was begun in 1034 and finished in 1027 BCE (event temple-built) and dedicated in 1026 BCE (event temple-dedication), with the vessels done before the dedication (1 Ki 7:51; 8:1). The verses give no year for his arrival."
 

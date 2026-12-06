@@ -241,7 +241,7 @@ sources = ["Ex 6:23", { cite = "it-1 “Aaron”", url = "https://wol.jw.org/en/
 notes = "Ex 6:23: daughter of Amminadab, sister of Nahshon, wife of Aaron and mother of Nadab, Abihu, Eleazar and Ithamar."
 
 [[people.periods]]
-region = "sinai"
+region = "egypt"
 when = { between = ["1580 BCE", "1540 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }

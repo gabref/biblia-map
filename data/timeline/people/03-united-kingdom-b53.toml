@@ -16,15 +16,6 @@ tags = ["levite", "korahite"]
 sources = ["1 Chr 9:19", "1 Chr 26:1"]
 notes = "1 Chr 9:19: Shallum son of Kore son of Ebiasaph son of Korah. 1 Chr 26:1: Meshelemiah the son of Kore, of the sons of Asaph (probably the short form of Ebiasaph; the verse does not say). So he is the father of Shallum and of Meshelemiah. Linked to ebiasaph by an ancestors link, not as a parent: Kore’s son Meshelemiah acts in David’s time (1 Chr 26), while Ebiasaph and Korah belong to Moses’ time, so the verse skips generations. Not Kore son of Imnah (2 Chr 31:14, entry kore-son-of-imnah)."
 
-[[people.periods]]
-region = "judah"
-when = { between = ["1135 BCE", "1045 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 9:19", "1 Chr 26:1"]
-notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shallum-son-of-kore"
 name = { en = "Shallum (son of Kore)", it = "Sallum (figlio di Core)" }
@@ -299,15 +290,6 @@ tags = ["benjamite"]
 sources = ["1 Chr 12:3"]
 notes = "1 Chr 12:2-3: Jeziel and Pelet the sons of Azmaveth, among the Benjamite archers who came to David at Ziklag (entries jeziel and pelet-son-of-azmaveth). Not Azmaveth the Baharumite (2 Sam 23:31) nor Azmaveth son of Adiel (1 Chr 27:25). Links to add: both sons parents = [azmaveth-father-of-jeziel]."
 
-[[people.periods]]
-region = "judah"
-when = { between = ["1180 BCE", "1090 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 12:3"]
-notes = "Estimated: 1 generation above jeziel (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shemaah"
 name = { en = "Shemaah (the Gibeathite)", it = "Semaa (il Ghibeatita)" }
@@ -318,15 +300,6 @@ tags = ["benjamite"]
 sources = ["1 Chr 12:3"]
 notes = "1 Chr 12:3: Ahiezer, the head, and Joash, both sons of Shemaah the Gibeathite, among the men who came to David at Ziklag (entries ahiezer-benjamite-warrior-joined and joash-benjamite-warrior-joined). Links to add: both parents = [shemaah]."
 
-[[people.periods]]
-region = "judah"
-when = { between = ["1180 BCE", "1090 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 12:3"]
-notes = "Estimated: 1 generation above ahiezer-benjamite-warrior-joined (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "jeroham-of-gedor"
 name = { en = "Jeroham (of Gedor)", it = "Ieroam (di Ghedor)" }
@@ -335,15 +308,6 @@ refs = ["1 Chr 12:7"]
 importance = "minor"
 sources = ["1 Chr 12:7"]
 notes = "1 Chr 12:7: Joelah and Zebadiah the sons of Jeroham of Gedor (entries joelah and zebadiah-son-of-jeroham). Links to add: both parents = [jeroham-of-gedor]. Old id jeroham-gedor-father-two."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1180 BCE", "1090 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 12:7"]
-notes = "Estimated: 1 generation above joelah (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ladan-son-of-gershon"
@@ -580,7 +544,7 @@ parents = ["eliezer-son-of-moses"]
 notes = "1 Chr 23:17: of the descendants of Eliezer, Rehabiah was the head; Eliezer had no other sons, but the sons of Rehabiah were very many. 26:25 gives the line Rehabiah, Jeshaiah, Joram, Zichri, Shelomoth, each “his son” (entries jeshaiah-of-eliezers-line, joram-of-eliezers-line, zichri-of-eliezers-line and shelomoth-son-of-zichri); 24:21 names Isshiah among the sons of Rehabiah. A head in David's time (24:21, 26:25), so he is linked to Eliezer, Moses' son, by ancestors, not as his son. 1 Chr 23:17: Eliezer had no other sons, so Rehabiah is his son (parent link)."
 
 [[people.periods]]
-region = "egypt"
+region = "midian"
 when = { between = ["1535 BCE", "1080 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
@@ -807,15 +771,6 @@ importance = "minor"
 tags = ["levite"]
 sources = ["1 Chr 24:6"]
 notes = "1 Chr 24:6: Shemaiah the son of Nethanel, the secretary of the Levites. Nethanel is only named as the father; no tribe line beyond Levi is given. Not any of the other Nethanels of the data (entries nethanel-son-of-obed-edom, nethanel-priest-blew-trumpets and others). Link: shemaiah-son-of-nethanel has him as parent."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1135 BCE", "1045 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 24:6"]
-notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-son-of-nethanel"

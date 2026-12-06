@@ -835,7 +835,7 @@ sources = ["1 Sam 1:1"]
 notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu (entry elihu-ancestor-of-samuel) is linked as his father. 1 Sam 1:1 gives Ramathaim-zophim as Elkanah’s home, not Jeroham’s."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["1530 BCE", "1090 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }

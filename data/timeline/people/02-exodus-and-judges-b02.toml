@@ -141,7 +141,7 @@ sources = ["Ex 31:2", "1 Chr 2:20", "1 Chr 2:19-20"]
 notes = "Father of Bezalel, son of Hur of Judah (Ex 31:2; 1 Chr 2:20). 1 Chr 2:19-20: “she bore Hur” and “Hur became father to Uri”, so Uri links to Hur son of Caleb (entry hur-firstborn-of-ephrathah); whether that Hur is Moses’ companion (entry hur-friend-of-moses) is a probable identification (it-1 “Hur”), not a certainty. Sinai belongs to Bezalel’s work (Ex 31:2), not to Uri."
 
 [[people.periods]]
-region = "sinai"
+region = "egypt"
 when = { between = ["1610 BCE", "1540 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
@@ -181,15 +181,6 @@ confidence = "high"
 sources = ["Ex 31:6"]
 notes = "Of Dan; father of Oholiab (Ex 31:6). Named only in that line."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Ex 31:6"]
-notes = "Estimated: 1 generation above oholiab (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "nun"
 name = { en = "Nun", it = "Nun" }
@@ -221,15 +212,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Lev 24:11"]
 notes = "Of the tribe of Dan; father of Shelomith (Lev 24:11). Named only there."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Lev 24:11"]
-notes = "Estimated: 1 generation above shelomith-daughter-of-dibri (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shelomith-daughter-of-dibri"
@@ -326,15 +308,6 @@ confidence = "high"
 sources = ["Num 13:4"]
 notes = "Named only as the father of the spy Shammua (Num 13:4)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:4"]
-notes = "Estimated: 1 generation above shammua-son-of-zaccur (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shaphat-son-of-hori"
 name = { en = "Shaphat", it = "Safat" }
@@ -367,15 +340,6 @@ confidence = "high"
 sources = ["Num 13:5"]
 notes = "Named only as the father of the spy Shaphat (Num 13:5)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:5"]
-notes = "Estimated: 1 generation above shaphat-son-of-hori (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "jephunneh-father-of-caleb"
 name = { en = "Jephunneh", it = "Iefunne" }
@@ -386,15 +350,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 13:6"]
 notes = "Named only as the father of the spy Caleb (caleb-son-of-jephunneh) (Num 13:6)."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1645 BCE", "1580 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:6"]
-notes = "Estimated: 1 generation above caleb-son-of-jephunneh (reference year 1552 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "igal-son-of-joseph"
@@ -448,15 +403,6 @@ confidence = "high"
 sources = ["Num 13:9"]
 notes = "Named only as the father of the spy Palti (Num 13:9)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:9"]
-notes = "Estimated: 1 generation above palti-son-of-raphu (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "gaddiel"
 name = { en = "Gaddiel", it = "Gaddiel" }
@@ -488,15 +434,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 13:10"]
 notes = "Named only as the father of the spy Gaddiel (Num 13:10)."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:10"]
-notes = "Estimated: 1 generation above gaddiel (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gaddi"
@@ -530,15 +467,6 @@ confidence = "high"
 sources = ["Num 13:11"]
 notes = "Named only as the father of the spy Gaddi (Num 13:11)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:11"]
-notes = "Estimated: 1 generation above gaddi (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "ammiel-son-of-gemalli"
 name = { en = "Ammiel", it = "Ammiel" }
@@ -570,15 +498,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 13:12"]
 notes = "Named only as the father of the spy Ammiel (Num 13:12)."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:12"]
-notes = "Estimated: 1 generation above ammiel-son-of-gemalli (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "sethur"
@@ -612,15 +531,6 @@ confidence = "high"
 sources = ["Num 13:13"]
 notes = "Named only as the father of the spy Sethur (Num 13:13)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:13"]
-notes = "Estimated: 1 generation above sethur (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "nahbi"
 name = { en = "Nahbi", it = "Nabi" }
@@ -653,15 +563,6 @@ confidence = "high"
 sources = ["Num 13:14"]
 notes = "Named only as the father of the spy Nahbi (Num 13:14)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:14"]
-notes = "Estimated: 1 generation above nahbi (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "geuel"
 name = { en = "Geuel", it = "Gheuel" }
@@ -693,15 +594,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 13:15"]
 notes = "Named only as the father of the spy Geuel (Num 13:15)."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1540 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 13:15"]
-notes = "Estimated: 1 generation above geuel (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahiman-son-of-anak"
@@ -836,7 +728,7 @@ sources = ["Num 26:8-9", "Num 16:1"]
 notes = "Of Reuben, son of Pallu; father of Dathan, Abiram and Nemuel (Num 26:8-9)."
 
 [[people.periods]]
-region = "sinai"
+region = "canaan"
 when = { between = ["1710 BCE", "1505 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
@@ -876,15 +768,6 @@ confidence = "high"
 sources = ["Num 16:1"]
 notes = "Of Reuben; father of On (Num 16:1)."
 
-[[people.periods]]
-region = "sinai"
-when = { between = ["1610 BCE", "1505 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 16:1"]
-notes = "Estimated: 1 generation above on (reference year 1493 BCE, from its first period; imprecise anchor: known only between 1512 BCE and 1474 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "zippor"
 name = { en = "Zippor", it = "Zippor" }
@@ -895,15 +778,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 22:2", "Num 22:4"]
 notes = "Father of Balak, king of Moab (Num 22:2,4). Named only as his father."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 22:2"]
-notes = "Estimated: 1 generation above balak (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "beor-father-of-balaam"
@@ -916,15 +790,6 @@ confidence = "high"
 sources = ["Num 22:5", "Deut 23:4", "Josh 13:22"]
 notes = "Father of Balaam of Pethor (Num 22:5; Deut 23:4)."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 22:5", "Deut 23:4"]
-notes = "Estimated: 1 generation above balaam (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "salu"
 name = { en = "Salu", it = "Salu" }
@@ -935,15 +800,6 @@ importance = "minor"
 confidence = "high"
 sources = ["Num 25:14"]
 notes = "Of Simeon; father of Zimri, the Israelite put to death with Cozbi (Num 25:14)."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 25:14"]
-notes = "Estimated: 1 generation above zimri-son-of-salu (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zimri-son-of-salu"

@@ -122,15 +122,6 @@ refs = ["1 Chr 4:35"]
 importance = "minor"
 notes = "1 Chr 4:35: Seraiah, son of Asiel and father of Joshibiah. Named only in the line of Jehu."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["845 BCE", "735 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:35"]
-notes = "Estimated: 2 generations above jehu-son-of-joshibiah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "asiel"
 name = { en = "Asiel", it = "Asiel" }
@@ -138,15 +129,6 @@ sex = "male"
 refs = ["1 Chr 4:35"]
 importance = "minor"
 notes = "1 Chr 4:35: Asiel, father of Seraiah, at the head of the line of Jehu. The checklist row called him son of Seraiah; the verse (Jehu son of Joshibiah son of Seraiah son of Asiel) makes him Seraiah's father."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["895 BCE", "750 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:35"]
-notes = "Estimated: 3 generations above jehu-son-of-joshibiah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "adiel-prince-of-simeon"
@@ -276,15 +258,6 @@ refs = ["1 Chr 4:37"]
 importance = "minor"
 notes = "1 Chr 4:37: Allon, son of Jedaiah and father of Shiphi, in the line of Ziza. Named only in that line."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["845 BCE", "735 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:37"]
-notes = "Estimated: 2 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "jedaiah-father-of-allon"
 name = { en = "Jedaiah", it = "Iedaia" }
@@ -294,15 +267,6 @@ refs = ["1 Chr 4:37"]
 importance = "minor"
 notes = "1 Chr 4:37: Jedaiah, son of Shimri and father of Allon, in the line of Ziza. Named only in that line."
 
-[[people.periods]]
-region = "canaan"
-when = { between = ["895 BCE", "750 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:37"]
-notes = "Estimated: 3 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shemaiah-father-of-shimri"
 name = { en = "Shemaiah", it = "Semaia" }
@@ -310,15 +274,6 @@ sex = "male"
 refs = ["1 Chr 4:37"]
 importance = "minor"
 notes = "1 Chr 4:37: Shemaiah, father of Shimri, at the head of the line of Ziza. The verse names no father for him."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["995 BCE", "770 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:37"]
-notes = "Estimated: 5 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimri-father-of-jedaiah"
@@ -328,15 +283,6 @@ parents = ["shemaiah-father-of-shimri"]
 refs = ["1 Chr 4:37"]
 importance = "minor"
 notes = "1 Chr 4:37: Shimri, son of Shemaiah and father of Jedaiah, in the line of Ziza. Named only in that line."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["945 BCE", "760 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:37"]
-notes = "Estimated: 4 generations above ziza-son-of-shiphi (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shiphi"
@@ -928,15 +874,6 @@ refs = ["1 Chr 5:14"]
 importance = "minor"
 notes = "1 Chr 5:14: Huri, son of Jaroah and father of Abihail."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["945 BCE", "825 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:14"]
-notes = "Estimated: 2 generations above eber-gadite-head-house (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "jaroah"
 name = { en = "Jaroah", it = "Iaroa" }
@@ -945,15 +882,6 @@ parents = ["gilead-father-of-jaroah"]
 refs = ["1 Chr 5:14"]
 importance = "minor"
 notes = "1 Chr 5:14: Jaroah, son of Gilead and father of Huri."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["995 BCE", "835 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:14"]
-notes = "Estimated: 3 generations above eber-gadite-head-house (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gilead-father-of-jaroah"
@@ -964,15 +892,6 @@ refs = ["1 Chr 5:14"]
 importance = "minor"
 notes = "1 Chr 5:14: Gilead, son of Michael and father of Jaroah, a Gadite. Not Gilead son of Machir, whom the verses give another line (gilead-son-of-machir); the two are not tied."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1045 BCE", "845 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:14"]
-notes = "Estimated: 4 generations above eber-gadite-head-house (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "michael-gadite-ancestor-abihail"
 name = { en = "Michael", it = "Michele" }
@@ -982,15 +901,6 @@ refs = ["1 Chr 5:14"]
 importance = "minor"
 notes = "1 Chr 5:14: Michael, son of Jeshishai and father of Gilead, in the line of Abihail. Not the Michael of 5:13."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1145 BCE", "855 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:14"]
-notes = "Estimated: 5 generations above eber-gadite-head-house (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "jeshishai"
 name = { en = "Jeshishai", it = "Iesisai" }
@@ -999,15 +909,6 @@ parents = ["jahdo"]
 refs = ["1 Chr 5:14"]
 importance = "minor"
 notes = "1 Chr 5:14: Jeshishai, son of Jahdo and father of Michael."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1240 BCE", "865 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:14"]
-notes = "Estimated: 6 generations above eber-gadite-head-house (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jahdo"
@@ -1033,15 +934,6 @@ sex = "male"
 refs = ["1 Chr 5:15"]
 importance = "minor"
 notes = "1 Chr 5:15: Guni, father of Abdiel, at the head of the line of Ahi. Not Guni son of Naphtali (Gen 46:24); the verses do not tie them."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["945 BCE", "825 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 5:15"]
-notes = "Estimated: 2 generations above ahi-son-of-abdiel (reference year 823 BCE, from its first period; imprecise anchor: known only between 844 BCE and 803 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "abdiel"

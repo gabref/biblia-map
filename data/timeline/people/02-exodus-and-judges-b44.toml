@@ -18,15 +18,6 @@ refs = ["Num 34:20"]
 importance = "minor"
 notes = "Num 34:20: father of Shemuel, the chieftain of the tribe of Simeon named to divide the land. Nothing else is said of him."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:20"]
-notes = "Estimated: 1 generation above shemuel-son-of-ammihud (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "shemuel-son-of-ammihud"
 name = { en = "Shemuel", it = "Semuel" }
@@ -52,15 +43,6 @@ sex = "male"
 refs = ["Num 34:21"]
 importance = "minor"
 notes = "Num 34:21: father of Elidad, the chieftain of the tribe of Benjamin named to divide the land. Nothing else is said of him."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:21"]
-notes = "Estimated: 1 generation above elidad (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elidad"
@@ -106,15 +88,6 @@ refs = ["Num 34:22"]
 importance = "minor"
 notes = "Num 34:22: father of Bukki, the chieftain of the tribe of Dan named to divide the land. Nothing else is said of him."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:22"]
-notes = "Estimated: 1 generation above bukki-son-of-jogli (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "ephod"
 name = { en = "Ephod", it = "Efod" }
@@ -122,15 +95,6 @@ sex = "male"
 refs = ["Num 34:23"]
 importance = "minor"
 notes = "Num 34:23: father of Hanniel, the chieftain of the tribe of Manasseh named to divide the land. Nothing else is said of him."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:23"]
-notes = "Estimated: 1 generation above hanniel-son-of-ephod (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hanniel-son-of-ephod"
@@ -176,15 +140,6 @@ refs = ["Num 34:24"]
 importance = "minor"
 notes = "Num 34:24: father of Kemuel, the chieftain of the tribe of Ephraim named to divide the land. Nothing else is said of him."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:24"]
-notes = "Estimated: 1 generation above kemuel-son-of-shiphtan (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "elizaphan-son-of-parnach"
 name = { en = "Elizaphan", it = "Elizafan" }
@@ -211,15 +166,6 @@ refs = ["Num 34:25"]
 importance = "minor"
 notes = "Num 34:25: father of Elizaphan, the chieftain of the tribe of Zebulun named to divide the land. Nothing else is said of him."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:25"]
-notes = "Estimated: 1 generation above elizaphan-son-of-parnach (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "azzan"
 name = { en = "Azzan", it = "Azzan" }
@@ -227,15 +173,6 @@ sex = "male"
 refs = ["Num 34:26"]
 importance = "minor"
 notes = "Num 34:26: father of Paltiel, the chieftain of the tribe of Issachar named to divide the land. Nothing else is said of him."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:26"]
-notes = "Estimated: 1 generation above paltiel-son-of-azzan (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "paltiel-son-of-azzan"
@@ -281,15 +218,6 @@ refs = ["Num 34:27"]
 importance = "minor"
 notes = "Num 34:27: father of Ahihud, the chieftain of the tribe of Asher named to divide the land. Nothing else is said of him."
 
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:27"]
-notes = "Estimated: 1 generation above ahihud-son-of-shelomi (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "ammihud-father-of-pedahel"
 name = { en = "Ammihud", it = "Ammiud" }
@@ -297,15 +225,6 @@ sex = "male"
 refs = ["Num 34:28"]
 importance = "minor"
 notes = "Num 34:28: father of Pedahel, the chieftain of the tribe of Naphtali named to divide the land. Nothing else is said of him. A different Ammihud from the father of Shemuel (Num 34:20): the same name, another tribe."
-
-[[people.periods]]
-region = "transjordan"
-when = { between = ["1575 BCE", "1500 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Num 34:28"]
-notes = "Estimated: 1 generation above pedahel (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "pedahel"
@@ -417,7 +336,7 @@ sources = ["1 Sam 1:1", { cite = "it-1 “Eliu”", url = "https://wol.jw.org/it
 notes = "1 Sam 1:1: Elkanah (father of Samuel), son of Jeroham, son of Elihu, son of Tohu. it-1 “Eliu” (opened, https://wol.jw.org/it/wol/d/r6/lp-i/1200001306) says he is also called Eliab and Eliel in 1 Chr 6:27 and 6:34, so the three names are one man. Jeroham (id jeroham-father-of-elkanah) is already in the data."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["1625 BCE", "1120 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
@@ -564,7 +483,7 @@ relations = [{ person = "ichabod", kind = "sibling" }]
 notes = "1 Sam 14:3: father of Ahijah the priest; 1 Sam 22:9, 11: father of Ahimelech the priest of Nob. 1 Sam 14:3 also names Ichabod, son of Phinehas, son of Eli; it-1 “Ichabod” takes Ahitub as Ichabod’s brother, so Phinehas, son of Eli, is linked as his father. A different Ahitub is the father of Zadok (2 Sam 8:17)."
 
 [[people.periods]]
-region = "samaria"
+region = "canaan"
 when = { between = ["1110 BCE", "1085 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
@@ -618,12 +537,12 @@ notes = "1 Sam 27:2: father of Achish, king of Gath; 1 Ki 2:39 gives the father 
 
 [[people.periods]]
 region = "philistia"
-when = { between = ["1135 BCE", "1005 BCE"] }
+when = { between = ["1180 BCE", "1085 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 27:2", "1 Ki 2:39"]
-notes = "Estimated: 1 generation above achish-son-of-maacah (reference year 1017 BCE, from its first period; imprecise anchor: known only between 1037 BCE and 998 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above achish-son-of-maoch (reference year 1078 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "aiah-father-of-rizpah"
@@ -649,15 +568,6 @@ sex = "male"
 refs = ["2 Sam 4:2", "2 Sam 4:5", "2 Sam 4:9"]
 importance = "minor"
 notes = "2 Sam 4:2, 5, 9: a Beerothite, of Benjamin, father of Baanah and Rechab, the two raiding-band leaders who killed Ish-bosheth."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1175 BCE", "1085 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Sam 4:2", "2 Sam 4:5", "2 Sam 4:9"]
-notes = "Estimated: 1 generation above baanah-son-of-rimmon (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahilud"
@@ -807,15 +717,6 @@ sex = "male"
 refs = ["2 Sam 17:25"]
 importance = "minor"
 notes = "2 Sam 17:25: father of Abigail, who is called the sister of Zeruiah; the verse names Nahash only as Abigail's father, so no parent is written for Zeruiah. 1 Chr 2:16 calls Zeruiah and Abigail the sisters of Jesse's sons, which fits neither a father Nahash nor a father Jesse without explanation; the two verses are not reconciled here. Not Nahash king of Ammon (entry nahash-king-of-ammon), and nothing says he is."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1270 BCE", "1055 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Sam 17:25"]
-notes = "Estimated: 2 generations above amasa-son-of-abigail (reference year 1053 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bichri"

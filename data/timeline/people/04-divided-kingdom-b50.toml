@@ -621,12 +621,12 @@ notes = "1 Chr 7:15-16: \"Maacah, Machir's wife\". 7:15 also says \"the name of 
 
 [[people.periods]]
 region = "egypt"
-when = { between = ["1725 BCE", "1580 BCE"] }
+when = { between = ["1725 BCE", "1575 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 7:15", "1 Chr 7:16"]
-notes = "Estimated: through the spouse machir-son-of-manasseh, 1 generation below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known); and through the spouse machir-son-of-manasseh, 4 generations above hoglah (reference year 1473 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known); the birth window (1723 BCE–1621 BCE) and the first-period window (1723 BCE–1581 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
+notes = "Estimated: through the spouse machir-son-of-manasseh, 1 generation below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known); and through the spouse machir-son-of-manasseh, 4 generations above hoglah (reference year 1473 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)), then the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known); the birth window (1723 BCE–1621 BCE) and the first-period window (1723 BCE–1577 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "peresh"

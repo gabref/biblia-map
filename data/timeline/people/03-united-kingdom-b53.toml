@@ -23,7 +23,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:19", "1 Chr 26:1"]
-notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above meshelemiah (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shallum-son-of-kore"
@@ -43,7 +43,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:19", "1 Chr 9:31"]
-notes = "Estimated: 1 generation up to kore-father-of-shallum and 1 generation down to meshelemiah (a sibling) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation up to kore-father-of-shallum and 1 generation down to meshelemiah (a sibling) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "meshelemiah"
@@ -105,7 +105,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 9:31"]
-notes = "Estimated: 2 generations up to kore-father-of-shallum and 1 generation down to meshelemiah (an uncle or aunt) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 2 generations up to kore-father-of-shallum and 1 generation down to meshelemiah (an uncle or aunt) (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ariel-of-moab"
@@ -133,7 +133,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:26"]
-notes = "Estimated: 1 generation above elhanan-son-of-dodo (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above elhanan-son-of-dodo (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shagee"
@@ -143,6 +143,15 @@ refs = ["1 Chr 11:34"]
 importance = "minor"
 sources = ["1 Chr 11:34"]
 notes = "1 Chr 11:34: father of Jonathan, in the list of David’s mighty warriors, after the sons of Hashem the Gizonite. 2 Sam 23:11 has Agee the Hararite as father of Shammah (entry agee) and 2 Sam 23:32 has Jonathan among the sons of Jashen (entry jashen, which the checklist calls Hashem); the names Shagee and Agee are close but no verse says they are one man, so they are not merged. Link to decide outside: jonathan-one-of-the-thirty has parents [jashen] from 2 Sam 23:32, while 1 Chr 11:34 makes him a son of Shagee."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["1175 BCE", "1045 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 11:34"]
+notes = "Estimated: 1 generation above jonathan-one-of-the-thirty (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ur-father-of-eliphal"
@@ -178,7 +187,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:38"]
-notes = "Estimated: 1 generation above mibhar (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above mibhar (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "nathan-brother-of-joel"
@@ -206,7 +215,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:42"]
-notes = "Estimated: 1 generation above adina (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above adina (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "maacah-father-of-hanan"
@@ -224,7 +233,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:43"]
-notes = "Estimated: 1 generation above hanan-son-of-maacah (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above hanan-son-of-maacah (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hotham-father-of-shama"
@@ -242,7 +251,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:44"]
-notes = "Estimated: 1 generation above jeiel-son-of-hotham (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeiel-son-of-hotham (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimri-father-of-jediael"
@@ -260,7 +269,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:45"]
-notes = "Estimated: 1 generation above jediael-son-of-shimri (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jediael-son-of-shimri (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elnaam"
@@ -278,7 +287,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 11:46"]
-notes = "Estimated: 1 generation above jeribai (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeribai (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "azmaveth-father-of-jeziel"
@@ -297,7 +306,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 12:3"]
-notes = "Estimated: 1 generation above jeziel (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jeziel (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaah"
@@ -316,7 +325,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 12:3"]
-notes = "Estimated: 1 generation above ahiezer-benjamite-warrior-joined (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above ahiezer-benjamite-warrior-joined (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jeroham-of-gedor"
@@ -334,7 +343,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 12:7"]
-notes = "Estimated: 1 generation above joelah (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above joelah (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ladan-son-of-gershon"
@@ -577,7 +586,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 23:17", "1 Chr 24:21", "1 Chr 26:25"]
-notes = "Estimated: 1 generation above jeshaiah-of-eliezers-line (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and not after 1059 BCE: isshiah-son-of-rehabiah is a descendant at least 2 generations down through an ancestors link (counted at the shortest gap of each generation). Not a date stated by any source."
+notes = "Estimated: 2 generations below moses (reference year 1593 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 4 generations above shelomoth-son-of-zichri (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); the birth window (1533 BCE–1409 BCE) and the first-period window (1429 BCE–1081 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "shelomith-son-of-izhar"
@@ -806,7 +815,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 24:6"]
-notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above shemaiah-son-of-nethanel (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shemaiah-son-of-nethanel"

@@ -189,7 +189,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Hos 1:6-7"]
-notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "lo-ammi"
@@ -209,7 +209,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Hos 1:8-9"]
-notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amaziah-priest-of-bethel"

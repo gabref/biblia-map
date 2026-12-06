@@ -1015,7 +1015,7 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "seraiah-son-of-hilkiah"
 name = { en = "Seraiah (son of Hilkiah, leader of the house of God)", it = "Seraia (figlio di Ilchia, preposto alla casa di Dio)" }
 sex = "male"
-ancestors = [{ person = "meshullam-son-of-zadok", refs = "Neh 11:11" }]
+ancestors = [{ person = "shallum-son-of-zadok", refs = "Neh 11:11" }]
 aliases = ["Azariah", "Azaria"]
 roles = ["priest"]
 importance = "minor"
@@ -1023,7 +1023,7 @@ refs = ["Neh 11:11", "1 Chr 9:11"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
 sources = ["Neh 11:11", "1 Chr 9:11", { cite = "it-1 “Azaria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000486" }]
-notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"), “a leader of the house of the true God” (Neh 11:11; 1 Chr 9:11). The parallel list 1 Chr 9:11 gives the same line (son of Hilkiah son of Meshullam son of Zadok son of Meraioth son of Ahitub) with the name Azariah; it-1 “Azaria” (entry 23, opened) says the Seraiah of Neh 11:11 is the Azariah of 1 Chr 9:11, so the two names are one man. Meshullam son of Zadok is linked as a forefather (entry meshullam-son-of-zadok); the rest of the line is left out as genealogy. Not merged with the earlier Azariah son of Hilkiah (azariah-son-of-hilkiah, 1 Chr 6:13-14), nor the chief priest Seraiah of 2 Ki 25:18, who lived before the fall of Jerusalem."
+notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"), “a leader of the house of the true God” (Neh 11:11; 1 Chr 9:11). The parallel list 1 Chr 9:11 gives the same line (son of Hilkiah son of Meshullam son of Zadok son of Meraioth son of Ahitub) with the name Azariah; it-1 “Azaria” (entry 23, opened) says the Seraiah of Neh 11:11 is the Azariah of 1 Chr 9:11, so the two names are one man. Meshullam son of Zadok is linked as a forefather (entry shallum-son-of-zadok, the same man under his other name, it-2 “Sallum”, no. 7); the rest of the line is left out as genealogy. Not merged with the earlier Azariah son of Hilkiah (azariah-son-of-hilkiah, 1 Chr 6:13-14), nor the chief priest Seraiah of 2 Ki 25:18, who lived before the fall of Jerusalem."
 
 [[people.periods]]
 place = "jerusalem"

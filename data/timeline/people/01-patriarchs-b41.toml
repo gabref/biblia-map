@@ -255,7 +255,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 23:8", "Gen 25:9"]
-notes = "Estimated: 1 generation above ephron (reference year 1881 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above ephron (reference year 1881 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "zimran"
@@ -723,12 +723,12 @@ notes = "Gen 26:34: the Hittite whose daughter Judith Esau took as wife at 40. T
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1915 BCE", "1850 BCE"] }
+when = { between = ["1920 BCE", "1845 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 26:34"]
-notes = "Estimated: 1 generation above judith (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above judith (reference year 1818 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "elon-the-hittite"
@@ -740,12 +740,12 @@ notes = "Hittite, father of Basemath (Gen 26:34) and of Adah (Gen 36:2). The lin
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1915 BCE", "1850 BCE"] }
+when = { between = ["1920 BCE", "1845 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 26:34", "Gen 36:2"]
-notes = "Estimated: 1 generation above basemath-daughter-of-elon (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above basemath-daughter-of-elon (reference year 1818 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "adah-wife-of-esau"
@@ -764,7 +764,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Gen 36:2", "Gen 36:4", "Gen 36:10"]
-notes = "Estimated: 1 generation up to elon-the-hittite and 1 generation down to basemath-daughter-of-elon (a sibling) (reference year 1818 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation up to elon-the-hittite and 1 generation down to basemath-daughter-of-elon (a sibling) (reference year 1818 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "anah-parent-of-oholibamah"

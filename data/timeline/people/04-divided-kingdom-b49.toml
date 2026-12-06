@@ -644,16 +644,7 @@ refs = ["1 Chr 6:36"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 6:36"]
-notes = "1 Chr 6:36: Elkanah son of Joel son of Azariah. Not Samuel's son Joel (1 Chr 6:33; existing joel-son-of-samuel) nor the Joel son of Azariah of 2 Chr 29:12 (existing joel-son-azariah-kohathite); the last may be the same man and no verse says so."
-
-[[people.periods]]
-region = "sinai"
-when = { between = ["1330 BCE", "950 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 6:36"]
-notes = "Estimated: 6 generations below korah-son-of-izhar (reference year 1493 BCE, from its first period; imprecise anchor: known only between 1512 BCE and 1474 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 6:36: Elkanah son of Joel son of Azariah. Not Samuel's son Joel (1 Chr 6:33; existing joel-son-of-samuel) nor the Joel son of Azariah of 2 Chr 29:12 (existing joel-son-azariah-kohathite); the last may be the same man and no verse says so. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "libni-son-of-mahli"

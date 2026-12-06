@@ -832,16 +832,7 @@ parents = ["semein"]
 refs = ["Luke 3:26"]
 importance = "minor"
 sources = ["Luke 3:26"]
-notes = "Luke 3:26: “son of Mattathias, son of Semein”. A second Mattathias is named in Luke 3:25 (mattathias-son-of-amos); not merged."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["475 BCE", "230 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Luke 3:26"]
-notes = "Estimated: 6 generations below zerubbabel (reference year 537 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Luke 3:26: “son of Mattathias, son of Semein”. A second Mattathias is named in Luke 3:25 (mattathias-son-of-amos); not merged. The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "semein"

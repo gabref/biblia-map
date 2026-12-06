@@ -683,16 +683,7 @@ parents = ["ulam-father-of-bedan"]
 refs = ["1 Chr 7:17"]
 importance = "minor"
 sources = ["1 Chr 7:17"]
-notes = "1 Chr 7:17: \"the son of Ulam was Bedan\"."
-
-[[people.periods]]
-region = "egypt"
-when = { between = ["1615 BCE", "1365 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:17"]
-notes = "Estimated: 4 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 7:17: \"the son of Ulam was Bedan\". The earlier estimated lifetime was removed: its region came from a relative’s later scene, not from where he lived, and the estimator cannot refresh it."
 
 [[people]]
 id = "hammolecheth"

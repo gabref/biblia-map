@@ -4,12 +4,13 @@
 id = "athaiah"
 name = { en = "Athaiah", it = "Ataia" }
 sex = "male"
+ancestors = [{ person = "perez", refs = "Neh 11:4" }]
 importance = "minor"
 refs = ["Neh 11:4"]
 tags = ["jerusalem-resident", "judah"]
 confidence = "high"
 sources = ["Neh 11:4"]
-notes = "Of the people of Judah, of the sons of Perez, among the heads who lived in Jerusalem (Neh 11:3-4). The verse gives his line (son of Uzziah, son of Zechariah, son of Amariah, son of Shephatiah, son of Mahalalel); those ancestors are not entered here and no parents link is written."
+notes = "Of the people of Judah, of the sons of Perez (entry perez, linked as a forefather), among the heads who lived in Jerusalem (Neh 11:3-4). The verse gives his line (son of Uzziah, son of Zechariah, son of Amariah, son of Shephatiah, son of Mahalalel); those ancestors are not entered here and no parents link is written."
 
 [[people.periods]]
 region = "judah"
@@ -25,12 +26,13 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "maaseiah-son-of-baruch"
 name = { en = "Maaseiah (son of Baruch)", it = "Maaseia (figlio di Baruc)" }
 sex = "male"
+ancestors = [{ person = "shelah-son-of-judah", refs = "Neh 11:5" }]
 importance = "minor"
 refs = ["Neh 11:5"]
 tags = ["jerusalem-resident", "judah"]
 confidence = "high"
 sources = ["Neh 11:5"]
-notes = "Of the people of Judah, among the heads who lived in Jerusalem (Neh 11:3-5). The verse gives his line back to Zechariah the Shelanite; those ancestors are not entered here and no parents link is written."
+notes = "Of the people of Judah, among the heads who lived in Jerusalem (Neh 11:3-5). The verse gives his line back to Zechariah the Shelanite (Neh 11:5; Num 26:20, “of Shelah, the family of the Shelanites”), so Shelah son of Judah is linked as a forefather; those ancestors are not entered here and no parents link is written."
 
 [[people.periods]]
 region = "judah"
@@ -72,7 +74,7 @@ refs = ["Neh 11:8"]
 tags = ["jerusalem-resident", "benjamin"]
 confidence = "high"
 sources = ["Neh 11:8"]
-notes = "Named with Gabbai after Sallu among the people of Benjamin who lived in Jerusalem (Neh 11:7-8). A Sallai who heads a priestly house is named at Neh 12:20 (checklist id sallai-priestly-house-head, batch 32); the verses do not say they are the same man, so no link is made."
+notes = "Named with Gabbai after Sallu among the people of Benjamin who lived in Jerusalem (Neh 11:7-8). Sallai is also the name of a priestly house whose head is Kallai (Neh 12:12, 12:20, “for Sallai, Kallai”; entry kallai); in that list Sallai is the house, not a man, so this Benjamite is not the head of that house and no link is made."
 
 [[people.periods]]
 region = "judah"
@@ -109,13 +111,14 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "amashsai"
 name = { en = "Amashsai", it = "Amassai" }
 sex = "male"
+ancestors = [{ person = "immer-priest-of-1-chr-9", refs = "Neh 11:13" }]
 roles = ["priest"]
 importance = "minor"
 refs = ["Neh 11:13"]
 tags = ["jerusalem-resident", "priestly-house"]
 confidence = "high"
-sources = ["Neh 11:13"]
-notes = "Among the priests who lived in Jerusalem, with 128 brothers who were mighty men (Neh 11:10-14). The verse gives his line (son of Azarel, son of Ahzai, son of Meshillemoth, son of Immer); those ancestors are not entered here and no parents link is written."
+sources = ["Neh 11:13", { cite = "it-2 “Immer”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002153" }]
+notes = "Among the priests who lived in Jerusalem, with 128 brothers who were mighty men (Neh 11:10-14). The verse gives his line (son of Azarel, son of Ahzai, son of Meshillemoth, son of Immer); Meshillemoth son of Immer (1 Chr 9:12 has Meshillemith) is not entered, but Immer is the entry immer-priest-of-1-chr-9, linked as a forefather, not a parent: it-2 “Immer” (opened) gives Immer as the father of Meshillemith (Meshillemoth) in both lists (1 Chr 9:12; Neh 11:13)."
 
 [[people.periods]]
 region = "judah"
@@ -170,27 +173,6 @@ sources = ["Neh 11:17", "Neh 11:1-3", "Neh 5:14"]
 notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were cast, and the book belongs to Nehemiah's time. Entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the lots, so the whole span is the window."
 
 [[people]]
-id = "abda-son-of-shammua"
-name = { en = "Abda (son of Shammua)", it = "Abda (figlio di Sammua)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 11:17"]
-tags = ["jerusalem-resident", "levite"]
-confidence = "high"
-sources = ["Neh 11:17"]
-notes = "Neh 11:17 says Abda is the son of Shammua, son of Galal, son of Jeduthun, so Abda is the man of the list and Shammua is his father. The checklist id was abda-father-of-shammua, the reverse of the verse; the id here follows the verse. Among the 284 Levites in the holy city (Neh 11:18). Shammua and the others of the line are not entered here and no parents link is written."
-
-[[people.periods]]
-region = "judah"
-place = "jerusalem"
-when = { between = ["455 BCE", "443 BCE"] }
-role = "lived"
-label = { en = "Levite living in Jerusalem", it = "Levita che vive a Gerusalemme" }
-confidence = "low"
-sources = ["Neh 11:17", "Neh 11:1-3", "Neh 5:14"]
-notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were cast, and the book belongs to Nehemiah's time. Entry nehemiah stores his governorship as 455-443 BCE (the 20th to the 32nd year of Artaxerxes, Neh 5:14; 455 - 12 = 443) and event walls-rebuilt puts the wall in 455 BCE. The verses give no year for the lots, so the whole span is the window."
-
-[[people]]
 id = "gishpa"
 name = { en = "Gishpa", it = "Ghispa" }
 sex = "male"
@@ -215,6 +197,7 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "uzzi-son-of-bani"
 name = { en = "Uzzi (son of Bani)", it = "Uzzi (figlio di Bani)" }
 sex = "male"
+ancestors = [{ person = "asaph", refs = "Neh 11:22" }]
 importance = "minor"
 refs = ["Neh 11:22"]
 tags = ["jerusalem-resident", "levite", "singer"]
@@ -236,6 +219,7 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "pethahiah-son-of-meshezabel"
 name = { en = "Pethahiah (son of Meshezabel)", it = "Petaia (figlio di Mesezabel)" }
 sex = "male"
+ancestors = [{ person = "zerah-son-of-judah", refs = "Neh 11:24" }]
 importance = "minor"
 refs = ["Neh 11:24"]
 tags = ["judah", "jerusalem-resident"]

@@ -4,6 +4,7 @@
 id = "daniel-sons-ithamar-returned"
 name = { en = "Daniel (head of the sons of Ithamar)", it = "Daniele (capo dei figli di Itamar)" }
 sex = "male"
+ancestors = [{ person = "ithamar", refs = "Ezra 8:2" }]
 importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["head-of-house", "returned-with-ezra"]
@@ -24,6 +25,7 @@ notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the
 id = "gershom-sons-phinehas-returned"
 name = { en = "Gershom (head of the sons of Phinehas)", it = "Ghersom (capo dei figli di Fineas)" }
 sex = "male"
+ancestors = [{ person = "phinehas-son-of-eleazar", refs = "Ezra 8:2" }]
 importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["head-of-house", "returned-with-ezra"]
@@ -41,7 +43,7 @@ sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:2"]
 notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
 
 [[people]]
-id = "zechariah-son-of-shecaniah"
+id = "zechariah-of-parosh"
 name = { en = "Zechariah (head of the sons of Parosh)", it = "Zaccaria (capo dei figli di Paros)" }
 sex = "male"
 importance = "minor"
@@ -289,7 +291,7 @@ refs = ["Ezra 8:13"]
 tags = ["head-of-house", "returned-with-ezra"]
 confidence = "high"
 sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
-notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:13): of the last of the sons of Adonikam, Eliphelet, Jeiel and Shemaiah, with 60 males. The id says \"son of Adonikam\"; the verse names the house (\"sons of Adonikam\"), not a father. Not shown to be the Shemaiah sent to Iddo (Ezra 8:16)."
+notes = "Named in the list of heads of houses who went up with Ezra (Ezra 8:13): of the last of the sons of Adonikam, Eliphelet, Jeiel and Shemaiah, with 60 males. The verse names the house (“sons of Adonikam”), not a father. Not shown to be the Shemaiah sent to Iddo (Ezra 8:16)."
 
 [[people.periods]]
 region = "babylonia"
@@ -301,7 +303,7 @@ sources = ["Ezra 7:7", "Ezra 7:9", "Ezra 8:13"]
 notes = "Window: Ezra 8:1 says these heads went up from Babylon with Ezra in the reign of Artaxerxes and Ezra 7:7 puts the going up in his 7th year. The event ezra-journey-to-jerusalem stores 468 BCE (Ezra 7:9: left on the 1st of the 1st month, arrived on the 1st of the 5th month); the same year follows from artaxerxes-i-becomes-king (accession 475 BCE; 475 - 7 = 468). The list gives no month for the man himself. Region: Babylonia, where the journey began; the site of the river Ahava is not known."
 
 [[people]]
-id = "uthai-son-of-bigvai"
+id = "uthai-of-bigvai"
 name = { en = "Uthai (of the sons of Bigvai)", it = "Utai (dei figli di Bigvai)" }
 sex = "male"
 importance = "minor"
@@ -358,7 +360,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "ariel-leader-sent-iddo"
@@ -378,7 +380,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "shemaiah-leader-sent-iddo"
@@ -398,7 +400,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "elnathan-leader-sent-iddo"
@@ -418,7 +420,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "jarib-leader-sent-iddo"
@@ -438,7 +440,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "elnathan-another-leader-name"
@@ -458,7 +460,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "zechariah-leader-sent-iddo"
@@ -478,7 +480,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "meshullam-leader-sent-iddo"
@@ -498,7 +500,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "nathan-leader-sent-iddo"
@@ -518,7 +520,7 @@ role = "lived"
 label = { en = "Leading man sent to Iddo", it = "Capo mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "joiarib-teacher-sent-iddo"
@@ -538,7 +540,7 @@ role = "lived"
 label = { en = "Instructor sent to Iddo", it = "Insegnante mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "elnathan-teacher-sent-iddo"
@@ -558,7 +560,7 @@ role = "lived"
 label = { en = "Instructor sent to Iddo", it = "Insegnante mandato da Iddo" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:15-17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "iddo-leader-casiphia"
@@ -578,7 +580,7 @@ role = "lived"
 label = { en = "Leader at Casiphia", it = "Capo a Casifia" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:17"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "hashabiah-merarite-returned-ezra"
@@ -598,7 +600,7 @@ role = "lived"
 label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "jeshaiah-merarite-returned-ezra"
@@ -618,18 +620,19 @@ role = "lived"
 label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:19"]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people]]
 id = "sherebiah"
 name = { en = "Sherebiah (of the sons of Mahli)", it = "Serebia (dei figli di Mahli)" }
 sex = "male"
+ancestors = [{ person = "mahli-son-of-merari", refs = "Ezra 8:18" }]
 importance = "minor"
 refs = ["Ezra 8:18", "Ezra 8:24"]
 tags = ["returned-with-ezra", "levite"]
 confidence = "high"
 sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:24", { cite = "it-2 “Sherebiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004020" }]
-notes = "A discreet man of the sons of Mahli, grandson of Levi, brought with his sons and brothers, 18 men (Ezra 8:18). Ezra 8:24 names a Sherebiah first among the 12 chiefs of the priests set apart to guard the gifts; Insight on Sherebiah (No. 2) says he is probably the same man, the verse itself does not say so. Other Sherebiahs: Neh 12:8 (went up with Zerubbabel, 537 BCE), Neh 8:7, 12:24; not linked here (see the b33 entries). Mahli is named only as an ancestor and is left out as genealogy."
+notes = "A discreet man of the sons of Mahli, grandson of Levi, brought with his sons and brothers, 18 men (Ezra 8:18). Ezra 8:24 names a Sherebiah first among the 12 chiefs of the priests set apart to guard the gifts; Insight on Sherebiah (No. 2) says he is probably the same man, the verse itself does not say so. Other Sherebiahs: Neh 12:8 (went up with Zerubbabel, 537 BCE), Neh 8:7, 12:24; not linked here (see the b33 entries). Mahli is the entry mahli-son-of-merari (Ex 6:19, “the sons of Merari were Mahli and Mushi”), linked as a forefather: Ezra 8:18 says “of the sons of Mahli the son of Levi”, skipping generations."
 
 [[people.periods]]
 region = "babylonia"
@@ -638,7 +641,7 @@ role = "lived"
 label = { en = "Comes from Casiphia to serve at the house of God", it = "Viene da Casifia per servire nella casa di Dio" }
 confidence = "medium"
 sources = ["Ezra 7:9", "Ezra 8:18", "Ezra 8:24", { cite = "it-2 “Sherebiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004020" }]
-notes = "Window: Ezra 8:15 has the camp at the river Ahava three days after the start from Babylon on the 1st of the 1st month (Ezra 7:9), and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
+notes = "Window: Ezra 8:15 says the party camped at the river Ahava for three days (the length of the camp, not the time from the start to arrival); Ezra 7:9 gives the start from Babylon on the 1st of the 1st month, and the party left Ahava on the 12th of the 1st month (Ezra 8:31). So the scene falls in the 1st month of the 7th year of Artaxerxes, 468 BCE (event ezra-journey-to-jerusalem; 475 - 7 = 468, see artaxerxes-i-becomes-king). Region: Babylonia, taken from the starting point; the sites of Ahava and Casiphia are not given."
 
 [[people.periods]]
 region = "babylonia"

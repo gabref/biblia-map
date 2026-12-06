@@ -179,6 +179,7 @@ notes = "Window: from event esther-made-queen, tenth month of the seventh year =
 [[people]]
 id = "shaashgaz"
 name = { en = "Shaashgaz", it = "Saasgaz" }
+sex = "male"
 region = "persia"
 refs = ["Esth 2:14"]
 importance = "minor"
@@ -197,11 +198,12 @@ notes = "Window: same as Hegai, whose care of the women the verse describes in t
 [[people]]
 id = "bigthan"
 name = { en = "Bigthan", it = "Bigtan" }
+aliases = ["Bigthana", "Bigtana"]
 region = "persia"
-refs = ["Esth 2:21-23"]
+refs = ["Esth 2:21-23", "Esth 6:2"]
 importance = "minor"
-sources = ["Esth 2:21", "Esth 2:23"]
-notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23)."
+sources = ["Esth 2:21", "Esth 2:23", "Esth 6:2"]
+notes = "One of two court officials, doorkeepers, who plotted against Ahasuerus; Mordecai reported it and both were hanged (Esth 2:21-23). The plot was recorded in the royal chronicle (Esth 2:23). Esth 6:2 names the same plot with “Bigthana and Teresh” (Italian “Bigtana e Teres”), a variant spelling of the name."
 
 [[people.periods]]
 region = "persia"
@@ -521,34 +523,15 @@ sources = ["Jer 40:14", "Jer 41:1", "Jer 41:15"]
 notes = "Window: from event gedaliah-governor-and-murder, 607 BCE (derived there from the fifth-month fall of Jerusalem, with Gedaliah killed in the seventh month, Jer 41:1; no source gives the year of the scene itself). Window for one scene; his reign is longer and not dated here."
 
 [[people]]
-id = "azariah-son-of-hoshaiah"
-name = { en = "Azariah (son of Hoshaiah)", it = "Azaria (figlio di Osaia)" }
-sex = "male"
-parents = ["hoshaiah-father-of-jezaniah"]
-region = "judah"
-refs = ["Jer 43:2"]
-importance = "minor"
-sources = ["Jer 43:2", { cite = "it-1 “Iaazania”, no. 4", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002264" }]
-notes = "One of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3); the remnant then went to Egypt (Jer 43:4-7). More likely the same man as Jaazaniah (Jezaniah) the son of the Maacathite (entry jaazaniah-son-of-maacathite), though perhaps his brother, according to Insight (it-1 “Iaazania”, no. 4); the verses do not say so. Hoshaiah his father is named only as a patronymic and has no entry. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
-
-[[people.periods]]
-region = "judah"
-when = "607 BCE"
-role = "lived"
-label = { en = "Opposes Jeremiah's word and leaves for Egypt", it = "Si oppone alla parola di Geremia e parte per l'Egitto" }
-confidence = "low"
-sources = ["Jer 42:7", "Jer 43:2-7"]
-notes = "Window: from event flight-to-egypt, 607 BCE (that entry derives it as the same autumn as the murder of Gedaliah and says no verse or article opened gives the year). Jer 42:7 puts Jehovah's answer ten days after the request. The place is not stated in Jer 43:2; Mizpah is not named there, so only the region may be drawn: place left out."
-
-[[people]]
 id = "jaazaniah-son-of-shaphan"
 name = { en = "Jaazaniah (son of Shaphan)", it = "Iaazania (figlio di Safan)" }
 sex = "male"
+parents = ["shaphan"]
 region = "judah"
-refs = ["Ezek 8:11"]
+refs = ["Ezek 8:11", "2 Ki 22:3"]
 importance = "minor"
-sources = ["Ezek 8:11"]
-notes = "Seen in Ezekiel's vision standing among 70 elders of the house of Israel, each with a censer before images drawn on the wall (Ezek 8:10-12). The verse does not say which Shaphan; no link to Shaphan the scribe is written. Not Jaazaniah the son of the Maacathite (Jer 40:8, entry jaazaniah-son-of-maacathite)."
+sources = ["Ezek 8:11", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
+notes = "Seen in Ezekiel's vision standing among 70 elders of the house of Israel, each with a censer before images drawn on the wall (Ezek 8:10-12). Ezek 8:11 does not say which Shaphan; the link is to Shaphan the royal secretary (2 Ki 22:3) because it-2 “Safan” (opened) lists a son Jaazaniah, whose unfaithfulness it cites at Ezek 8:10, 11 among the sons of Shaphan. The article does not state the identification outright, so it is probable, not certain. Not Jaazaniah the son of the Maacathite (Jer 40:8, entry jaazaniah-son-of-maacathite)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -568,7 +551,7 @@ region = "judah"
 refs = ["Ezek 11:1"]
 importance = "minor"
 sources = ["Ezek 11:1"]
-notes = "One of the 25 men at the east gate of the temple whom Ezekiel saw in vision, called princes of the people, who schemed evil and gave wicked advice (Ezek 11:1-2). Azzur has no entry for this father (hananiah-son-of-azzur is the prophet Hananiah's father, not shown to be the same man)."
+notes = "One of the 25 men at the east gate of the temple whom Ezekiel saw in vision, called princes of the people, who schemed evil and gave wicked advice (Ezek 11:1-2). His father is Azzur (entry azzur-father-prince-jaazaniah, Ezek 11:1). Hananiah son of Azzur (Jer 28:1) is a separate entry: no verse says the two Azzurs are one man."
 
 [[people.periods]]
 place = "jerusalem"
@@ -588,7 +571,7 @@ region = "judah"
 refs = ["Ezek 11:1", "Ezek 11:13"]
 importance = "minor"
 sources = ["Ezek 11:1", "Ezek 11:13"]
-notes = "One of the princes of the people at the east gate; as Ezekiel prophesied, Pelatiah died (Ezek 11:13). This is reported inside the vision (Ezek 11:24), so no separate date of death is written. Benaiah has no entry for this father."
+notes = "One of the princes of the people at the east gate; as Ezekiel prophesied, Pelatiah died (Ezek 11:13). This is reported inside the vision (Ezek 11:24), so no separate date of death is written. Benaiah his father is the entry benaiah-father-of-pelatiah (Ezek 11:1)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -607,7 +590,7 @@ region = "babylonia"
 refs = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
 importance = "minor"
 sources = ["Dan 1:3", "Dan 1:7", "Dan 1:18"]
-notes = "Nebuchadnezzar's chief court official, told to bring some Israelites of royal and noble descent to be trained (Dan 1:3-5); the principal court official gave Daniel and his companions their Babylonian names (Dan 1:7) and brought them before the king at the end of the three years (Dan 1:18). Dan 1:3 and 1:7 name him in the two roles ('chief' and 'principal court official'); the verses suggest one man, but 1:7 does not repeat the name."
+notes = "Nebuchadnezzar's chief court official, told to bring some Israelites of royal and noble descent to be trained (Dan 1:3-5); the principal court official gave Daniel and his companions their Babylonian names (Dan 1:7) and brought them before the king at the end of the three years (Dan 1:18). Only Dan 1:3 names Ashpenaz; Dan 1:7 and 1:18 speak of the 'principal court official' without a name, and the identification with Ashpenaz is inferred from the context (the same official who had charge of the youths)."
 
 [[people.periods]]
 place = "babylon"
@@ -641,11 +624,12 @@ notes = "Window: from event nebuchadnezzars-dream-of-the-image, c. 606 BCE (Dan 
 id = "heldai-exile-brought-gifts"
 name = { en = "Heldai (came from Babylon)", it = "Eldai (venuto da Babilonia)" }
 sex = "male"
+aliases = ["Helem", "Elem"]
 region = "judah"
 refs = ["Zech 6:10", "Zech 6:14"]
 importance = "minor"
-sources = ["Zech 6:10", "Zech 6:14"]
-notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). Zech 6:14 names Helem (Italian Elem) in the same list, possibly the same man under another form of the name; the verses do not say, so no link is written. Not the Heldai the Netophathite of David's time (heldai-commander-twelfth-month)."
+sources = ["Zech 6:10", "Zech 6:14", { cite = "it-1 “Elem”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001971" }]
+notes = "One of those who came from Babylon with silver and gold from the people in exile, from which a crown was made for the high priest Joshua (Zech 6:10-11); the crown was to be a memorial for him (Zech 6:14). Zech 6:14 names Helem (Italian Elem) in the same list; it-1 “Elem” (opened) says Chelem is also called Eldai (Zech 6:10, 11, 14), so Helem is an alternate name of the same man. Not the Heldai the Netophathite of David's time (heldai-commander-twelfth-month)."
 
 [[people.periods]]
 region = "judah"
@@ -702,8 +686,8 @@ parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:10"]
 importance = "minor"
-sources = ["Zech 6:10"]
-notes = "Zechariah was told to go to his house on the appointed day, where those from Babylon were (Zech 6:10). Zephaniah his father is named only as a patronymic and has no entry. Possibly the same man as Hen son of Zephaniah (Zech 6:14); the verses do not say."
+sources = ["Zech 6:10", { cite = "it-1 “Hen”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001984" }]
+notes = "Zechariah was told to go to his house on the appointed day, where those from Babylon were (Zech 6:10). Zephaniah his father is the entry zephaniah-father-of-josiah (Zech 6:10, 6:14). Probably the same man as Hen son of Zephaniah (Zech 6:14): it-1 “Hen” (opened) says Hen is probably the Josiah of Zech 6:10; the qualified wording and the verses leave it open, so the entries stay separate."
 
 [[people.periods]]
 region = "judah"
@@ -722,8 +706,8 @@ parents = ["zephaniah-father-of-josiah"]
 region = "judah"
 refs = ["Zech 6:14"]
 importance = "minor"
-sources = ["Zech 6:14"]
-notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would be a memorial in the temple (Zech 6:14). Possibly the same man as Josiah son of Zephaniah of Zech 6:10, the name differing; the verses do not say, so the two stay separate. Zephaniah is a patronymic and has no entry."
+sources = ["Zech 6:14", { cite = "it-1 “Hen”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001984" }]
+notes = "Named with Helem, Tobijah and Jedaiah as those for whom the crown would be a memorial in the temple (Zech 6:14). Possibly the same man as Josiah son of Zephaniah of Zech 6:10 (entry josiah-son-of-zephaniah), the name differing. Zephaniah is the entry zephaniah-father-of-josiah (Zech 6:14). it-1 “Hen” (opened) says Hen is probably the Josiah of Zech 6:10; “probably” leaves it open, so the entries stay separate."
 
 [[people.periods]]
 region = "judah"

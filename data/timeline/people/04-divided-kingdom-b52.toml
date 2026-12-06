@@ -1158,12 +1158,13 @@ notes = "Estimated: 1 generation above obadiah-son-of-shemaiah (reference year 4
 id = "obadiah-son-of-shemaiah"
 name = { en = "Obadiah (son of Shemaiah)", it = "Abdia" }
 sex = "male"
+aliases = ["Abda"]
 parents = ["shemaiah-father-of-obadiah"]
-refs = ["1 Chr 9:16"]
+refs = ["1 Chr 9:16", "Neh 11:17"]
 importance = "minor"
 tags = ["jerusalem-resident", "levite"]
-sources = ["1 Chr 9:16", { cite = "it-1 “Abda”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000012" }]
-notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun, among the Levites who settled in Jerusalem. Neh 11:17 has Abda son of Shammua son of Galal son of Jeduthun in the same place of the list; no verse says Obadiah and Abda are one man. it-1 “Abda”, no. 2 says the Levite Abda “must be” the Obadiah of 1 Chr 9:16, so he is very probably Abda of Neh 11:17 (entry abda-son-of-shammua, in another batch file); the verse gives the father as Shemaiah in 1 Chr 9:16 and Shammua in Neh 11:17, which Insight does not reconcile, so no merge is made here."
+sources = ["1 Chr 9:16", "Neh 11:17", { cite = "it-1 “Abda”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000012" }]
+notes = "1 Chr 9:16: Obadiah son of Shemaiah son of Galal son of Jeduthun, among the Levites who settled in Jerusalem. Neh 11:17 has Abda son of Shammua son of Galal son of Jeduthun in the same place of the parallel list (among the 284 Levites in the holy city, Neh 11:18). it-1 “Abda” (opened), entry 2, says the Levite Abda must be the Obadiah of 1 Chr 9:16, so the two are one man, merged here (the former entry abda-son-of-shammua). The two lists give his father’s name differently, Shemaiah (1 Chr 9:16) and Shammua (Neh 11:17); the article gives no father, so the parent link follows 1 Chr 9:16 and Shammua is recorded here as the other form of the name."
 
 [[people.periods]]
 place = "jerusalem"

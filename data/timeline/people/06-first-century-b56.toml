@@ -66,10 +66,10 @@ id = "eliakim-son-of-melea"
 name = { en = "Eliakim", it = "Eliachim" }
 sex = "male"
 parents = ["melea"]
-refs = ["Luke 3:30"]
+refs = ["Luke 3:30-31"]
 importance = "minor"
 confidence = "high"
-sources = ["Luke 3:30"]
+sources = ["Luke 3:30-31"]
 notes = "Son of Melea in Luke’s list (Luke 3:30-31)."
 
 [[people.periods]]
@@ -78,7 +78,7 @@ when = { between = ["1030 BCE", "835 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Luke 3:30"]
+sources = ["Luke 3:30-31"]
 notes = "Estimated: 5 generations below david (reference year 1107 BCE, from its born), each generation counted with the range of its parent's era: 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs); and at nathan-son-of-david: narrowed to its stated birth (1070 BCE–1037 BCE). Not a date stated by any source."
 
 [[people]]
@@ -200,7 +200,7 @@ notes = "Estimated: 1 generation above judas-iscariot (reference year 29 CE, fro
 id = "clopas"
 name = { en = "Clopas", it = "Clopa" }
 sex = "male"
-spouses = ["mary-wife-of-clopas"]
+spouses = ["mary-mother-of-james-and-joses"]
 importance = "minor"
 refs = ["John 19:25"]
 confidence = "high"
@@ -208,13 +208,13 @@ sources = ["John 19:25"]
 notes = "Named only as the husband of the Mary who stood by the torture stake (John 19:25); he is not said to be present."
 
 [[people.periods]]
-region = "judah"
+region = "galilee"
 when = { between = ["10 CE", "55 CE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["John 19:25"]
-notes = "Estimated: spouse of mary-wife-of-clopas (reference year 33 CE, from its first period), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
+notes = "Estimated: spouse of mary-mother-of-james-and-joses (reference year 31 CE, from its first period), the spouse's birth taken as within 20 years of this person's (a fixed allowance, not measured: only 2 couples in the data have both births known). Not a date stated by any source."
 
 [[people]]
 id = "sceva"
@@ -224,16 +224,7 @@ importance = "minor"
 refs = ["Acts 19:14"]
 confidence = "medium"
 sources = ["Acts 19:14"]
-notes = "A Jewish chief priest named Sceva, whose seven sons tried to cast out demons in the name of Jesus during Paul’s stay at Ephesus (Acts 19:13-16). Datable by that scene."
-
-[[people.periods]]
-place = "ephesus"
-when = { between = ["52 CE", "56 CE"] }
-role = "lived"
-label = { en = "Father of seven sons who try to expel demons", it = "Padre di sette figli che tentano di espellere demòni" }
-confidence = "low"
-sources = ["Acts 19:13-16"]
-notes = "Window: Paul’s third tour, c. 52-c. 56 CE, so 52 to 56 CE here (entry paul-third-journey), during which he stayed at Ephesus (Acts 19). The verses give no year and do not say where Sceva himself lived."
+notes = "A Jewish chief priest named Sceva, whose seven sons tried to cast out demons in the name of Jesus during Paul’s stay at Ephesus (Acts 19:13-16). The scene shows his seven sons acting at Ephesus (Acts 19:13-16), not Sceva himself, so no period of his own is written; the father and chief-priest facts stay."
 
 [[people]]
 id = "pyrrhus"
@@ -262,16 +253,7 @@ importance = "minor"
 refs = ["Rom 16:10"]
 confidence = "high"
 sources = ["Rom 16:10"]
-notes = "Paul greets “those from the household of Aristobulus” (Rom 16:10); the verse does not say whether Aristobulus himself was alive or a believer."
-
-[[people.periods]]
-place = "rome"
-when = "c. 56 CE"
-role = "lived"
-label = { en = "His household greeted by Paul", it = "La sua casa salutata da Paolo" }
-confidence = "low"
-sources = ["Rom 16:10"]
-notes = "Window: Romans was written c. 56 CE (writing entry romans). The verse speaks of his household, not of him, so only that the household existed then."
+notes = "Paul greets “those from the household of Aristobulus” (Rom 16:10); the verse does not say whether Aristobulus himself was alive or a believer. No period is written: the verse greets his household at Rome (c. 56 CE, when Romans was written), not him, so it does not show where or whether he lived then."
 
 [[people]]
 id = "antipas"
@@ -298,9 +280,9 @@ name = { en = "Jezebel", it = "Izebel" }
 sex = "female"
 importance = "minor"
 refs = ["Rev 2:20"]
-confidence = "medium"
+confidence = "low"
 sources = ["Rev 2:20"]
-notes = "“That woman Jezebel, who calls herself a prophetess”, tolerated in the congregation at Thyatira (Rev 2:20). Not the Jezebel wife of Ahab (entry jezebel-wife-of-ahab); the verse says nothing of her family."
+notes = "“That woman Jezebel, who calls herself a prophetess”, tolerated in the congregation at Thyatira (Rev 2:20). The identity is uncertain: the name is a designation in a message to the congregation and may stand for a person or a group, so no individual biography is asserted. Not the Jezebel wife of Ahab (entry jezebel-wife-of-ahab); the verse says nothing of her family."
 
 [[people.periods]]
 place = "thyatira"

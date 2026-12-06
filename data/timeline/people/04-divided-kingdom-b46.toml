@@ -596,11 +596,11 @@ sources = [{ cite = "it-2 “Sealtiel”", url = "https://wol.jw.org/it/wol/d/r6
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
 importance = "minor"
-notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Luke 3:27 calls Shealtiel “son of Neri”: it-2 “Sealtiel” says he may have married a daughter of Neri, through whom Luke traces Jesus’ line, so Neri is not a second biological father and is not linked. Zerubbabel is linked to Pedaiah (1 Chr 3:19; entry pedaiah-son-of-jeconiah); it-2 “Sealtiel” offers two explanations of his being called Shealtiel’s son (Shealtiel raising him, or Pedaiah’s son being Shealtiel’s legal heir by levirate marriage), without asserting which."
+notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Luke 3:27 calls Shealtiel “son of Neri”: it-2 “Sealtiel” says he may have married a daughter of Neri, through whom Luke traces Jesus’ line, so Neri is not a second biological father and is not linked. Zerubbabel (entry zerubbabel) is linked to Pedaiah (1 Chr 3:19; entry pedaiah-son-of-jeconiah) as his parent and to Shealtiel as a probable legal parent (Ezra 3:2, Matt 1:12); it-2 “Sealtiel” offers two explanations of his being called Shealtiel’s son (Shealtiel raising him, or Pedaiah’s son being Shealtiel’s legal heir by levirate marriage), without asserting which."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["610 BCE", "565 BCE"] }
+when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"

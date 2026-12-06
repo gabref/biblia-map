@@ -146,8 +146,8 @@ name = { en = "Igdaliah", it = "Igdalia" }
 sex = "male"
 refs = ["Jer 35:4"]
 importance = "minor"
-sources = ["Jer 35:4"]
-notes = "Jer 35:4: father of Hanan, “a man of the true God”. The verse gives no father for him."
+sources = ["Jer 35:4", { cite = "it-1 “Hanan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001850" }]
+notes = "Jer 35:4: father of Hanan. The title “a man of the true God” belongs to Hanan: it-1 “Hanan” (opened), entry 4, calls Hanan “son of Igdalia and man of the true God”. The verse gives no father for Igdaliah."
 
 [[people]]
 id = "hanan-son-of-igdaliah"
@@ -156,8 +156,8 @@ sex = "male"
 parents = ["igdaliah"]
 refs = ["Jer 35:4"]
 importance = "minor"
-sources = ["Jer 35:4"]
-notes = "Jer 35:4: “the sons of Hanan the son of Igdaliah, a man of the true God”; the dining room of his sons was in the house of Jehovah. The verse says nothing of Hanan's time. The “man of the true God” is Hanan or Igdaliah; the verse does not settle which."
+sources = ["Jer 35:4", { cite = "it-1 “Hanan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001850" }]
+notes = "Jer 35:4: “the sons of Hanan the son of Igdaliah, a man of the true God”; the dining room of his sons was in the house of Jehovah. The verse says nothing of Hanan's time. The title “a man of the true God” is Hanan’s: it-1 “Hanan” (opened), entry 4, describes him as son of Igdalia and “man of the true God”, citing Jer 35:3-6; the verse itself is ambiguous in grammar."
 
 [[people]]
 id = "shallum-father-doorkeeper-maaseiah"
@@ -383,8 +383,8 @@ name = { en = "Hoshaiah (father of Jezaniah)", it = "Osaia" }
 sex = "male"
 refs = ["Jer 42:1", "Jer 43:2"]
 importance = "minor"
-sources = ["Jer 42:1", "Jer 43:2"]
-notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (entry azariah-son-of-hoshaiah) in the same scene. The verses do not say whether Jezaniah and Azariah are one man (the two names stand in the same place in the two verses); there is no entry for Jezaniah son of Hoshaiah. The verse gives no father for Hoshaiah."
+sources = ["Jer 42:1", "Jer 43:2", { cite = "it-1 “Iezania”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002462" }]
+notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (Azariah son of Hoshaiah) in the same scene. it-1 “Iezania” and “Azaria” (opened) treat Jezaniah and Azariah as one man, also called Jaazaniah: entry jaazaniah-son-of-maacathite. The verse gives no father for Hoshaiah."
 
 [[people.periods]]
 region = "judah"
@@ -393,16 +393,17 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Jer 42:1", "Jer 43:2"]
-notes = "Estimated: 1 generation above azariah-son-of-hoshaiah (reference year 607 BCE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jaazaniah-son-of-maacathite (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "buzi"
 name = { en = "Buzi", it = "Buzi" }
 sex = "male"
+roles = ["priest"]
 refs = ["Ezek 1:3"]
 importance = "minor"
-sources = ["Ezek 1:3"]
-notes = "Ezek 1:3: “Ezekiel son of Buzi the priest”. The English and Italian verses do not make clear whether “the priest” is said of Ezekiel or of Buzi, so no role is given. The entry ezekiel exists."
+sources = ["Ezek 1:3", { cite = "it-1 “Ezechiele”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001469" }]
+notes = "Ezek 1:3: “Ezekiel son of Buzi the priest”. The English and Italian verses do not make clear whether “the priest” is said of Ezekiel or of Buzi; it-1 “Ezechiele” (opened) begins “son of the priest Buzi” (Italian “Figlio del sacerdote Buzi”), so Buzi is recorded as a priest. The entry ezekiel exists."
 
 [[people.periods]]
 region = "babylonia"
@@ -591,11 +592,11 @@ notes = "Estimated: 1 generation above hen (reference year 518 BCE, from its fir
 id = "abiud"
 name = { en = "Abiud", it = "Abiud" }
 sex = "male"
-parents = ["zerubbabel"]
+ancestors = [{ person = "zerubbabel", kind = "blood", label = { en = "descendant (possibly a son or son-in-law)", it = "discendente (forse figlio o genero)" }, refs = "Matt 1:13", confidence = "low" }]
 refs = ["Matt 1:13"]
 importance = "minor"
-sources = ["Matt 1:13"]
-notes = "Matt 1:13: “Zerubbabel became father to Abiud”. Luke 3:27 names Rhesa, not Abiud, as the next after Zerubbabel (see rhesa); the two verses are not reconciled here."
+sources = ["Matt 1:13", { cite = "it-1 “Genealogia di Gesù Cristo”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001647" }]
+notes = "Matt 1:13: “Zerubbabel became father to Abiud”. Luke 3:27 names Rhesa, not Abiud, as the next after Zerubbabel (see rhesa); the two verses are not reconciled here. it-1 “Genealogia di Gesù Cristo” (opened) says the lists give Zerubbabel two sons, Rhesa and Abiud, but they could be descendants rather than sons, or at least one could be a son-in-law; so the link is a qualified descent (ancestors), not a definite parent link."
 
 [[people.periods]]
 region = "judah"
@@ -765,8 +766,8 @@ sex = "male"
 spouses = ["herodias"]
 refs = ["Matt 14:3"]
 importance = "minor"
-sources = ["Matt 14:3"]
-notes = "Matt 14:3: “Herodias, the wife of Philip his brother” (the brother of Herod, who had John arrested). The verse states the marriage. Whether this Philip is the district ruler of Luke 3:1 (philip-district-ruler-ituraea) the verse does not say, so they are two entries. Herodias already exists; her entry names Herod Antipas as spouse, and the first husband is added here."
+sources = ["Matt 14:3", { cite = "it-1 “Erode”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002000" }]
+notes = "Matt 14:3: “Herodias, the wife of Philip his brother” (the brother of Herod, who had John arrested). The verse states the marriage. it-1 “Erode” (opened), entries 5 and 6, distinguishes Herod Philip, first husband of Herodias (Matt 14:3; Mark 6:17-18), son of Herod the Great and Mariamne, from Philip the tetrarch of Luke 3:1 (philip-district-ruler-ituraea), son of Herod the Great and Cleopatra of Jerusalem, who married Salome the daughter of Herodias; so they are two men and two entries. Herodias already exists; her entry names Herod Antipas as spouse, and the first husband is added here."
 
 [[people.periods]]
 region = "galilee"
@@ -784,8 +785,8 @@ sex = "male"
 relations = [{ person = "herod-antipas", kind = "sibling", label = { en = "brother (Luke 3:1)", it = "fratello (Lc 3:1)" } }]
 refs = ["Luke 3:1"]
 importance = "minor"
-sources = ["Luke 3:1"]
-notes = "Luke 3:1: “Philip his brother was district ruler of the country of Ituraea and Trachonitis” in the 15th year of Tiberius Caesar, while Herod ruled Galilee. The ‘his brother’ is Herod, i.e. Herod Antipas (entry herod-antipas). New id (the checklist row philip-brother-of-herod carries both Matt 14:3 and Luke 3:1); the verses do not say whether this is the husband of Herodias."
+sources = ["Luke 3:1", { cite = "it-1 “Erode”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002000" }]
+notes = "Luke 3:1: “Philip his brother was district ruler of the country of Ituraea and Trachonitis” in the 15th year of Tiberius Caesar, while Herod ruled Galilee. The ‘his brother’ is Herod, i.e. Herod Antipas (entry herod-antipas). New id (the checklist row philip-brother-of-herod carries both Matt 14:3 and Luke 3:1); the verses do not say whether this is the husband of Herodias. it-1 “Erode” (opened), entries 5 and 6, distinguishes this Philip the tetrarch (son of Herod the Great and Cleopatra of Jerusalem; Luke 3:1) from Herod Philip, the first husband of Herodias (entry philip-brother-of-herod, Matt 14:3): two men, two entries."
 
 [[people.periods]]
 region = "aram"
@@ -800,10 +801,11 @@ notes = "Window: Luke 3:1 dates his rule to the 15th year of Tiberius; the entri
 id = "jonah-father-of-peter"
 name = { en = "Jonah (father of Simon Peter)", it = "Giona" }
 sex = "male"
-refs = ["Matt 16:17"]
+aliases = ["John", "Giovanni"]
+refs = ["Matt 16:17", "John 1:42"]
 importance = "minor"
-sources = ["Matt 16:17"]
-notes = "Matt 16:17: “Simon son of Jonah”, said by Jesus to Simon (entry peter). John 1:42 reads “Simon, the son of John” in the NWT, a different name; the verses are not reconciled here and no link is made to any John."
+sources = ["Matt 16:17", "John 1:42", { cite = "it-2 “Pietro”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003451" }]
+notes = "Matt 16:17: “Simon son of Jonah”, said by Jesus to Simon (entry peter). John 1:42 reads “Simon, the son of John” in the NWT; it-2 “Pietro” (opened) says Peter’s father was “Giovanni, o Giona” (Matt 16:17; John 1:42), the two names for one father, so John is recorded as an alternate name."
 
 [[people.periods]]
 region = "galilee"
@@ -811,8 +813,8 @@ when = { between = ["25 BCE", "20 CE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Matt 16:17"]
-notes = "Estimated: 1 generation above peter (reference year 29 CE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["Matt 16:17", "John 1:42"]
+notes = "Estimated: 1 generation above peter (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "barachiah"
@@ -841,27 +843,6 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Matt 27:56", "Mark 15:40"]
-notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
-
-
-[[people]]
-id = "james-the-less"
-name = { en = "James the Less (son of Mary)", it = "Giacomo il minore" }
-sex = "male"
-parents = ["mary-mother-of-james-and-joses"]
-born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
-refs = ["Mark 15:40"]
-importance = "minor"
-sources = ["Mark 15:40"]
-notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
-
-[[people.periods]]
-region = "galilee"
-when = { between = ["30 CE", "85 CE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Mark 15:40"]
 notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
 
 
@@ -925,10 +906,19 @@ id = "heli"
 name = { en = "Heli", it = "Eli" }
 sex = "male"
 parents = ["matthat-father-of-heli"]
-refs = ["Luke 3:23"]
+refs = ["Luke 3:23", "Luke 3:24"]
 importance = "minor"
-sources = ["Luke 3:23"]
-notes = "Luke 3:23: “Jesus … being the son, as the opinion was, of Joseph, son of Heli”. Heli is the father of Joseph, the husband of Mary (entry joseph-husband-of-mary). Matt 1:16 names Jacob (entry jacob-father-of-joseph) as the father of Joseph; the verses are not reconciled here and the two are not merged. Luke 3:24: the son of Matthat."
+sources = ["Luke 3:23", "Luke 3:24", { cite = "NWT “Luca — Approfondimenti al capitolo 3”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1001070647" }]
+notes = "Luke 3:23: “Jesus … being the son, as the opinion was, of Joseph, son of Heli”. Luke 3:23 calls Joseph “son of Heli”; Matt 1:16 says Jacob (entry jacob-father-of-joseph) became father to Joseph. The NWT study note on Luke 3:23 (“Luca — Approfondimenti al capitolo 3”, opened) explains that Joseph is called son of Heli in the sense that he was Heli’s son-in-law, so Heli was evidently Mary’s father and Jesus’ maternal grandfather and Luke traces the line through Mary. So Heli is not Joseph’s father and Joseph is not given a second biological father; the entry mary-mother-of-jesus links Heli as her probable father. Luke 3:24 names Matthat as Heli’s own father. Luke 3:24: the son of Matthat."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["55 BCE", "10 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:23", "Luke 3:24"]
+notes = "Estimated: 1 generation above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "matthat-father-of-heli"
@@ -940,6 +930,15 @@ importance = "minor"
 sources = ["Luke 3:24"]
 notes = "Luke 3:24: “son of Matthat, son of Levi”. Matthat is the son of Levi (levi-son-of-melchi). A second Matthat is named in Luke 3:29 (entry matthat-son-of-levi, batch 56, the father of Jorim); not merged."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["105 BCE", "20 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:24"]
+notes = "Estimated: 2 generations above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "levi-son-of-melchi"
 name = { en = "Levi (son of Melchi)", it = "Levi" }
@@ -949,6 +948,15 @@ refs = ["Luke 3:24"]
 importance = "minor"
 sources = ["Luke 3:24"]
 notes = "Luke 3:24: “son of Levi, son of Melchi”. A second Levi is named in Luke 3:29-30 (entry levi-son-of-symeon, batch 56); not merged. Not the son of Jacob."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["155 BCE", "35 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:24"]
+notes = "Estimated: 3 generations above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "melchi-son-of-jannai"
@@ -960,6 +968,15 @@ importance = "minor"
 sources = ["Luke 3:24"]
 notes = "Luke 3:24: “son of Melchi, son of Jannai”. A second Melchi is named in Luke 3:28 (melchi-son-of-addi); not merged."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["205 BCE", "45 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:24"]
+notes = "Estimated: 4 generations above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "jannai"
 name = { en = "Jannai", it = "Iannai" }
@@ -970,6 +987,15 @@ importance = "minor"
 sources = ["Luke 3:24"]
 notes = "Luke 3:24: “son of Jannai, son of Joseph”."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["255 BCE", "55 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:24"]
+notes = "Estimated: 5 generations above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "joseph-son-of-mattathias"
 name = { en = "Joseph (son of Mattathias)", it = "Giuseppe" }
@@ -979,6 +1005,15 @@ refs = ["Luke 3:24", "Luke 3:25"]
 importance = "minor"
 sources = ["Luke 3:24", "Luke 3:25"]
 notes = "Luke 3:24-25: “son of Joseph, son of Mattathias”. Other Josephs of Luke 3:23 (Mary's husband) and 3:30 (batch 56) are different men in the chain; not merged."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["305 BCE", "65 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["Luke 3:24", "Luke 3:25"]
+notes = "Estimated: 6 generations above mary-mother-of-jesus (reference year 2 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "mattathias-son-of-amos"
@@ -1139,11 +1174,11 @@ notes = "Estimated: 2 generations below zerubbabel (reference year 537 BCE, from
 id = "rhesa"
 name = { en = "Rhesa", it = "Resa" }
 sex = "male"
-parents = ["zerubbabel"]
+ancestors = [{ person = "zerubbabel", kind = "blood", label = { en = "descendant (possibly a son or son-in-law)", it = "discendente (forse figlio o genero)" }, refs = "Luke 3:27", confidence = "low" }]
 refs = ["Luke 3:27"]
 importance = "minor"
-sources = ["Luke 3:27"]
-notes = "Luke 3:27: “son of Rhesa, son of Zerubbabel”. Matt 1:13 names Abiud (entry abiud) as the son of Zerubbabel; the verses are not reconciled here."
+sources = ["Luke 3:27", { cite = "it-1 “Genealogia di Gesù Cristo”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001647" }]
+notes = "Luke 3:27: “son of Rhesa, son of Zerubbabel”. Matt 1:13 names Abiud (entry abiud) as the son of Zerubbabel; the verses are not reconciled here. it-1 “Genealogia di Gesù Cristo” (opened) says Rhesa and Abiud could be descendants rather than sons, or at least one a son-in-law; so the link is a qualified descent (ancestors), not a definite parent link. 1 Chr 3:19 lists other sons of Zerubbabel."
 
 [[people.periods]]
 region = "judah"
@@ -1161,8 +1196,8 @@ sex = "male"
 parents = ["melchi-son-of-addi"]
 refs = ["Luke 3:27"]
 importance = "minor"
-sources = ["Luke 3:27"]
-notes = "Luke 3:27: “son of Shealtiel, son of Neri”: the father of Shealtiel. Matt 1:12 and 1 Chr 3:17 (entry shealtiel) have Jeconiah as the father of Shealtiel; the verses are not reconciled here and Neri is not merged with Jeconiah."
+sources = ["Luke 3:27", { cite = "NWT “Luca — Approfondimenti al capitolo 3”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1001070647" }]
+notes = "Luke 3:27: “son of Shealtiel, son of Neri”: the father of Shealtiel. Matt 1:12 and 1 Chr 3:17 (entry shealtiel) have Jeconiah as the father of Shealtiel; the NWT study note on Luke 3:27 (“Luca — Approfondimenti al capitolo 3”, opened) says Shealtiel was Jeconiah’s son and was called son of Neri perhaps because he married Neri’s daughter and so became his son-in-law; the reading is tentative. No biological link from Neri to Shealtiel is written, and Neri is not merged with Jeconiah."
 
 [[people]]
 id = "melchi-son-of-addi"

@@ -579,7 +579,7 @@ importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17", "2 Chr 31:15", { cite = "it-1 “Eden”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001256" }]
-notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father Joah is linked as his parent (2 Chr 29:12). 2 Chr 31:15 names Eden among those who served under Kore at the contributions, so he later helped distribute them; Insight (it-1 “Eden”) says the same."
+notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father Joah (entry joah-son-of-zimmah-hezekiah) is linked as his parent (2 Chr 29:12). 2 Chr 31:15 names Eden among those who served under Kore at the contributions, so he later helped distribute them; Insight (it-1 “Eden”) says the same."
 
 [[people.periods]]
 region = "judah"

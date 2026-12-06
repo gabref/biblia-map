@@ -34,11 +34,20 @@ name = { en = "Mahath (son of Amasai, Kohathite Levite)", it = "Maat (figlio di 
 sex = "male"
 parents = ["amasai-father-of-mahath-hezekiah"]
 region = "judah"
-refs = ["2 Chr 29:12"]
+refs = ["2 Chr 29:12", "2 Chr 31:13"]
 importance = "minor"
 tags = ["levite"]
-sources = ["2 Chr 29:12"]
-notes = "2 Chr 29:12: of the Kohathites, Mahath the son of Amasai, one of the Levites who rose to work when Hezekiah called them together. Not shown to be the Mahath son of Amasai of 1 Chr 6:35 (entry mahath-son-of-amasai), a name in a genealogy of the same family; the two are not merged. Not Mahath the commissioner of 2 Chr 31:13."
+sources = ["2 Chr 29:12", "2 Chr 31:13", { cite = "it-2 “Maat”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002845" }]
+notes = "2 Chr 29:12: of the Kohathites, Mahath the son of Amasai, one of the Levites who rose to work when Hezekiah called them together; 2 Chr 31:13 names a Mahath among the ten commissioners who assisted Conaniah and his brother Shimei by order of Hezekiah. it-2 “Maat” (opened), entry 2, says the Levite of the cleansing is “evidently the same” as the commissioner under Conaniah and Shimei, citing 2 Chr 31:12, 13; the wording is qualified, so the identity is probable, not certain, and the two Hezekiah-era appearances are one entry. Not shown to be the Mahath son of Amasai of 1 Chr 6:35 (entry mahath-son-of-amasai), a name in a genealogy of the same family; the two are not merged."
+
+[[people.periods]]
+region = "judah"
+when = "745 BCE"
+role = "served"
+label = { en = "Commissioner assisting Conaniah over the contributions", it = "Commissario che assiste Conania per le contribuzioni" }
+confidence = "low"
+sources = ["2 Chr 31:7", "2 Chr 31:13"]
+notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
 id = "amasai-father-of-mahath-hezekiah"
@@ -48,6 +57,15 @@ refs = ["2 Chr 29:12"]
 importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Mahath, a Kohathite Levite in the time of Hezekiah. Not shown to be the Amasai of 1 Chr 6:35 (entry amasai-son-of-elkanah)."
+
+[[people.periods]]
+region = "judah"
+when = { between = ["795 BCE", "755 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 29:12"]
+notes = "Estimated: 1 generation above mahath-son-of-amasai-hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "joah-son-of-zimmah-hezekiah"
@@ -63,12 +81,12 @@ notes = "2 Chr 29:12: of the Gershonites, Joah the son of Zimmah and Eden the so
 
 [[people.periods]]
 region = "judah"
-when = { between = ["795 BCE", "755 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Chr 29:12"]
-notes = "Estimated: 1 generation above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+when = "745 BCE"
+role = "served"
+label = { en = "Levite who rose to cleanse the house of Jehovah", it = "Levita che si mise all’opera per purificare la casa di Geova" }
+confidence = "medium"
+sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
+notes = "Window: Joah acts in the same scene as Eden (2 Chr 29:12, “Joah the son of Zimmah and Eden the son of Joah”), the cleansing of the house of Jehovah in the first month of Hezekiah’s first year (2 Chr 29:3, 29:17), 745 BCE (event hezekiah-reforms; entry hezekiah, it-1 “Hezekiah”). Derived from that event, hence medium; the verses give no day for the scene."
 
 [[people]]
 id = "zimmah-father-of-joah-hezekiah"
@@ -81,12 +99,12 @@ notes = "2 Chr 29:12: father of Joah, a Gershonite Levite in the time of Hezekia
 
 [[people.periods]]
 region = "judah"
-when = { between = ["845 BCE", "765 BCE"] }
+when = { between = ["795 BCE", "755 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Chr 29:12"]
-notes = "Estimated: 2 generations above eden (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above joah-son-of-zimmah-hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eliphal-son-of-ur"
@@ -97,8 +115,8 @@ region = "judah"
 refs = ["1 Chr 11:35"]
 importance = "minor"
 tags = ["military"]
-sources = ["1 Chr 11:35"]
-notes = "1 Chr 11:35: Eliphal the son of Ur, named among the mighty warriors of David’s military forces (11:26)."
+sources = ["1 Chr 11:35", { cite = "it-1 “Elifal”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001312" }]
+notes = "1 Chr 11:35: Eliphal the son of Ur, named among the mighty warriors of David’s military forces (11:26). Possibly Eliphelet son of Ahasbai (entry eliphelet-son-of-ahasbai, 2 Sam 23:34) in the parallel list: it-1 “Elifal” (opened) says Eliphal “could be” that Eliphelet. The father differs (Ur / Ahasbai), so the entries are not merged."
 
 [[people]]
 id = "naarai-son-of-ezbai"
@@ -109,5 +127,5 @@ region = "judah"
 refs = ["1 Chr 11:37"]
 importance = "minor"
 tags = ["military"]
-sources = ["1 Chr 11:37"]
-notes = "1 Chr 11:37: Naarai the son of Ezbai, named among the mighty warriors of David’s military forces (11:26)."
+sources = ["1 Chr 11:37", { cite = "it-2 “Naarai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003153" }]
+notes = "1 Chr 11:37: Naarai the son of Ezbai, named among the mighty warriors of David’s military forces (11:26). Possibly Paarai the Arbite (entry paarai, 2 Sam 23:35) in the parallel list: it-2 “Naarai” (opened) says he “may be identical” with Paarai in what seems to be a parallel list (1 Chr 11:37 “Hezro … Naarai”, 2 Sam 23:35 “Hezro … Paarai”). The wording is tentative, so the entries are not merged."

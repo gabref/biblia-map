@@ -341,26 +341,6 @@ sources = ["2 Chr 31:7", "2 Chr 31:13"]
 notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
 
 [[people]]
-id = "mahath-commissioner-hezekiah"
-name = { en = "Mahath (commissioner under Hezekiah)", it = "Maat (commissario sotto Ezechia)" }
-sex = "male"
-region = "judah"
-refs = ["2 Chr 31:13"]
-importance = "minor"
-confidence = "high"
-sources = ["2 Chr 31:13"]
-notes = "Named among the ten commissioners who assisted Conaniah and his brother Shimei by order of King Hezekiah (2 Chr 31:13). The verse does not call them Levites; the post is in the account of the Levites’ contributions (31:12-15), so no Levite tag is written."
-
-[[people.periods]]
-region = "judah"
-when = "745 BCE"
-role = "served"
-label = { en = "Commissioner assisting Conaniah over the contributions", it = "Commissario che assiste Conania per le contribuzioni" }
-confidence = "low"
-sources = ["2 Chr 31:7", "2 Chr 31:13"]
-notes = "Window: the contributions were laid in heaps from the third month to the seventh (2 Chr 31:7), after the Passover of the second month (2 Chr 30:2, 30:13) that the event hezekiah-great-passover dates to 745 BCE, Hezekiah’s first year, by the order of the account. The verse names no year for this scene; 745 BCE is inferred from that sequence only (a later year is not excluded by the text), hence low."
-
-[[people]]
 id = "benaiah-commissioner-hezekiah"
 name = { en = "Benaiah (commissioner under Hezekiah)", it = "Benaia (commissario sotto Ezechia)" }
 sex = "male"

@@ -118,14 +118,15 @@ notes = "Derived: Jer 32:1 gives the 10th year of Zedekiah (and the 18th of Nebu
 id = "jaazaniah-son-of-jeremiah"
 name = { en = "Jaazaniah (son of Jeremiah)", it = "Iaazania (figlio di Geremia)" }
 sex = "male"
+ancestors = [{ person = "jehonadab-son-of-rechab", refs = "Jer 35:3-6" }]
 parents = ["jeremiah-father-of-jaazaniah"]
 region = "judah"
 refs = ["Jer 35:3"]
 importance = "minor"
 tags = ["rechabite-house"]
 confidence = "high"
-sources = ["Jer 35:3"]
-notes = "Son of Jeremiah son of Habazziniah (Jer 35:3). Jeremiah took him, his brothers, all his sons and the whole house of the Rechabites into the temple; the verse does not say outright that he belongs to that house. Not the prophet Jeremiah, and not Jaazaniah son of the Maacathite or of Shaphan."
+sources = ["Jer 35:3", "Jer 35:6", { cite = "it-1 “Iaazania”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002264" }]
+notes = "Son of Jeremiah son of Habazziniah (Jer 35:3). Jeremiah took him, his brothers, all his sons and the whole house of the Rechabites into the temple; Jer 35:3-6 has “the entire house of the Rechabites” and calls Jehonadab son of Rechab “our forefather”; Insight (it-1 “Iaazania”, no. 1) calls him a representative of the Rechabites, so he is linked to Jehonadab as a descendant (ancestors). Not the prophet Jeremiah, and not Jaazaniah son of the Maacathite or of Shaphan."
 
 [[people.periods]]
 region = "judah"
@@ -162,13 +163,14 @@ notes = "Window: Jer 35:1 places the scene in the days of Jehoiakim (628-618 BCE
 id = "gemariah-son-of-shaphan"
 name = { en = "Gemariah (son of Shaphan)", it = "Ghemaria (figlio di Safan)" }
 sex = "male"
+parents = ["shaphan"]
 region = "judah"
-refs = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
+refs = ["Jer 36:10", "Jer 36:12", "Jer 36:25", "2 Ki 22:3"]
 importance = "minor"
 tags = ["prince"]
 confidence = "high"
-sources = ["Jer 36:10", "Jer 36:12", "Jer 36:25"]
-notes = "Baruch read the scroll in his chamber at the temple (Jer 36:10); he sat among the princes and pleaded with the king not to burn the scroll (Jer 36:12, 25). Jer 36:10 calls him the son of Shaphan the copyist; no verse or page opened here says that this is Josiah’s secretary (entry shaphan), so no parent link is written, as for entry elasah. Not Gemariah son of Hilkiah (Jer 29:3)."
+sources = ["Jer 36:10", "Jer 36:12", "Jer 36:25", "2 Ki 22:3", { cite = "it-2 “Safan”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003949" }]
+notes = "Baruch read the scroll in his chamber at the temple (Jer 36:10); he sat among the princes and pleaded with the king not to burn the scroll (Jer 36:12, 25). Jer 36:10 calls him the son of Shaphan the copyist; Insight (it-2 “Safan”) names Gemariah and Elasah among the sons of Shaphan, the king’s secretary under Josiah (2 Ki 22:3; entry shaphan), so he is linked to him; the verses do not say it is the same Shaphan. Not Gemariah son of Hilkiah (Jer 29:3)."
 
 [[people.periods]]
 region = "judah"
@@ -353,6 +355,7 @@ notes = "Derived: Jer 36:9-10 gives the 5th year of Jehoiakim, 9th month; the ki
 id = "jehucal"
 name = { en = "Jehucal", it = "Ieucal" }
 sex = "male"
+aliases = ["Jucal", "Iucal"]
 parents = ["shelemiah-father-of-jehucal"]
 region = "judah"
 refs = ["Jer 37:3", "Jer 38:1"]
@@ -360,7 +363,7 @@ importance = "minor"
 tags = ["official"]
 confidence = "high"
 sources = ["Jer 37:3", "Jer 38:1"]
-notes = "Son of Shelemiah; King Zedekiah sent him with the priest Zephaniah to ask Jeremiah to pray (Jer 37:3). The Jucal son of Shelemiah of Jer 38:1 is evidently the same man, though the verses do not say so; no separate entry exists for him."
+notes = "Son of Shelemiah; King Zedekiah sent him with the priest Zephaniah to ask Jeremiah to pray (Jer 37:3). The Jucal son of Shelemiah of Jer 38:1 is the same man under another spelling (same father Shelemiah); Jucal is kept as an alias."
 
 [[people.periods]]
 region = "judah"
@@ -420,11 +423,11 @@ name = { en = "Gedaliah (son of Pashhur)", it = "Ghedalia (figlio di Pasur)" }
 sex = "male"
 parents = ["pashhur-father-prince-gedaliah"]
 region = "judah"
-refs = ["Jer 38:1"]
+refs = ["Jer 38:1", "Jer 38:4"]
 importance = "minor"
 confidence = "high"
-sources = ["Jer 38:1"]
-notes = "One of four men who heard Jeremiah telling the people to surrender to the Chaldeans (Jer 38:1-3); the princes then asked the king to put Jeremiah to death (Jer 38:4). The verse does not call him a prince. Not Gedaliah son of Ahikam."
+sources = ["Jer 38:1", "Jer 38:4", { cite = "it-1 “Ghedalia”, no. 3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001632" }]
+notes = "One of four men who heard Jeremiah telling the people to surrender to the Chaldeans (Jer 38:1-3); the princes then asked the king to put Jeremiah to death (Jer 38:4). Insight (it-1 “Ghedalia”, no. 3) calls him one of the princes of Jerusalem; Jer 38:4 gives “the princes” as the ones who then spoke to the king. Not Gedaliah son of Ahikam."
 
 [[people.periods]]
 region = "judah"
@@ -441,11 +444,11 @@ name = { en = "Shephatiah (son of Mattan)", it = "Sefatia (figlio di Mattan)" }
 sex = "male"
 parents = ["mattan-father-of-shephatiah"]
 region = "judah"
-refs = ["Jer 38:1"]
+refs = ["Jer 38:1", "Jer 38:4"]
 importance = "minor"
 confidence = "high"
-sources = ["Jer 38:1"]
-notes = "One of four men who heard Jeremiah telling the people to surrender (Jer 38:1-3). The verse does not call him a prince."
+sources = ["Jer 38:1", "Jer 38:4"]
+notes = "One of four men who heard Jeremiah telling the people to surrender (Jer 38:1-3). Jer 38:4 then has “the princes” say to the king that Jeremiah should be put to death; read with Insight (it-1 “Ghedalia”, no. 3), which calls his fellow hearer Gedaliah a prince, the four men are taken as among the princes (the verses do not name them so)."
 
 [[people.periods]]
 region = "judah"
@@ -499,22 +502,43 @@ sources = ["Jer 39:2-3"]
 notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607)."
 
 [[people]]
+id = "nergal-sharezer-samgar"
+name = { en = "Nergal-sharezer (the Samgar)", it = "Nergàl-Sarèzer (il samgàr)" }
+sex = "male"
+region = "babylonia"
+refs = ["Jer 39:3"]
+importance = "minor"
+tags = ["babylonian-official"]
+confidence = "high"
+sources = ["Jer 39:3", { cite = "it-2 “Nergal-sharezer”, no. 1", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003229" }]
+notes = "Jer 39:3 lists “Nergal-sharezer the Samgar” and, separately, “Nergal-sharezer the Rabmag” among the princes of the king of Babylon who sat in the Middle Gate. Insight (it-2 “Nergal-sharezer”, nos. 1 and 2) lists them as two men: no. 1 a Babylonian prince of Nebuchadnezzar’s time (Jer 39:3), no. 2 the Rabmag, who helped to release Jeremiah. This entry is the Samgar; he is not named in the release (Jer 39:13-14). The Rabmag is entry nergal-sharezer."
+
+[[people.periods]]
+place = "jerusalem"
+when = "607 BCE"
+role = "served"
+label = { en = "Babylonian prince; sits in the Middle Gate", it = "Principe babilonese; siede alla Porta di Mezzo" }
+confidence = "medium"
+sources = ["Jer 39:2-3"]
+notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607). Jer 39:3 has the princes sit in the Middle Gate after the breach, with no narrower date."
+
+[[people]]
 id = "nergal-sharezer"
-name = { en = "Nergal-sharezer", it = "Nergal-Sarezer" }
+name = { en = "Nergal-sharezer (the Rabmag)", it = "Nergal-Sarezer (il rabmàg)" }
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:3", "Jer 39:13"]
 importance = "minor"
 tags = ["babylonian-official"]
 confidence = "high"
-sources = ["Jer 39:3", "Jer 39:13"]
-notes = "Named twice in Jer 39:3, with the titles Samgar and Rabmag, and again as Rabmag in Jer 39:13 when Jeremiah was taken from the Courtyard of the Guard (Jer 39:11-14). The verses do not say whether the two men of verse 3 are one person, so one entry carries both; his own Jer 39:13 scene follows the fall, with no month given."
+sources = ["Jer 39:3", "Jer 39:13", { cite = "it-2 “Nergal-sharezer”, no. 2", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003229" }]
+notes = "The Rabmag of Jer 39:3, named again as Rabmag in Jer 39:13 when Jeremiah was taken from the Courtyard of the Guard (Jer 39:11-14); his Jer 39:13 scene follows the fall, with no month given. Jer 39:3 also names a Nergal-sharezer the Samgar; Insight (it-2 “Nergal-sharezer”, nos. 1 and 2) lists two men, so the Samgar is a separate entry (nergal-sharezer-samgar) and the release is attached only to the Rabmag."
 
 [[people.periods]]
 place = "jerusalem"
 when = "607 BCE"
 role = "served"
-label = { en = "Babylonian prince; sits in the Middle Gate and has Jeremiah freed", it = "Principe babilonese; siede alla Porta di Mezzo e fa liberare Geremia" }
+label = { en = "Babylonian prince (the Rabmag); sits in the Middle Gate and has Jeremiah freed", it = "Principe babilonese (il rabmàg); siede alla Porta di Mezzo e fa liberare Geremia" }
 confidence = "medium"
 sources = ["Jer 39:2-3", "Jer 39:13-14"]
 notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day for the breach of the wall; Jerusalem fell in 607 BCE (event fall-of-jerusalem, entry zedekiah 617-607). Jer 39:13 follows the fall and the orders about Jeremiah, so it is placed in the same year by sequence, not by a stated date; the medium rests on the dated breach of 39:2-3."

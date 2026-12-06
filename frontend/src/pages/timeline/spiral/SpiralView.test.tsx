@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
@@ -211,7 +211,8 @@ it('leaves plain wheel scrolling to the page and zooms only with a modifier', as
    const initial = group.getAttribute('transform');
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100 })).toBe(true);
    expect(group.getAttribute('transform')).toBe(initial);
-   expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100, ctrlKey: true })).toBe(false);
+   // The non-passive wheel listener is attached in an effect; on a slow runner it may not be there yet.
+   await waitFor(() => expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100, ctrlKey: true })).toBe(false));
    expect(group.getAttribute('transform')).not.toBe(initial);
    expect(svg).toHaveAttribute('viewBox', '0 0 860 800');
 });

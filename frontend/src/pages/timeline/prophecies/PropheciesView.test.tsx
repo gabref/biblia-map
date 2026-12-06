@@ -140,7 +140,8 @@ it('preserves the full window on plain wheel and writes a new fan window on Ctrl
    const chart = await screen.findByRole('img', { name: /Seventy years/ });
    expect(fireEvent.wheel(chart, { deltaY: -120, cancelable: true })).toBe(true);
    expect(location.search).not.toContain('win');
-   expect(fireEvent.wheel(chart, { deltaY: -120, cancelable: true, ctrlKey: true })).toBe(false);
+   // The non-passive wheel listener is attached in an effect; on a slow runner it may not be there yet.
+   await waitFor(() => expect(fireEvent.wheel(chart, { deltaY: -120, cancelable: true, ctrlKey: true })).toBe(false));
    expect(location.search).toContain('win=');
 });
 

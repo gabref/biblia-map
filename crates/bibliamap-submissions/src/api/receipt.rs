@@ -220,6 +220,9 @@ pub async fn credit(
    Ok(Json(receipt))
 }
 
+/// Days after a decision that a stored address may stay (and be set).
+const EMAIL_DAYS: i64 = 90;
+
 pub async fn email(
    State(state): State<AppState>,
    Path(token): Path<String>,
@@ -246,6 +249,15 @@ pub async fn email(
          let sub = store::load(&tx, id)?.ok_or(StoreError::NotFound)?;
          // Once the content is purged the address was deleted on purpose; it is not taken again.
          if address.is_some() && sub.content_purged_at.is_some() {
+            return Err(ApiError::field("email", "not_allowed"));
+         }
+         // Nor after the 90 days maintenance clears addresses in: it would come back after the
+         // sweep and sit in the next backup.
+         let past_deadline = sub.state.is_decision()
+            && sub
+               .decided_at
+               .is_some_and(|at| at < now - EMAIL_DAYS * 86_400);
+         if address.is_some() && past_deadline {
             return Err(ApiError::field("email", "not_allowed"));
          }
          tx.execute(

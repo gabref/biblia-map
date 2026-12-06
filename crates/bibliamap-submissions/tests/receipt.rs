@@ -289,6 +289,38 @@ async fn a_purged_receipt_still_answers() {
 }
 
 #[tokio::test]
+async fn no_address_is_taken_after_the_90_days_but_clearing_still_works() {
+   let app = TestApp::new();
+   let row = make(&app, valid_form()).await;
+   publish(&app, &row);
+   let decided = app.clock.now();
+   app.clock.set(decided + 90 * 86_400 - 1);
+   let ok = app
+      .post_json(&url(&row, "/email"), &json!({"email": "a@example.test"}))
+      .await;
+   assert_eq!(ok.status, 200);
+   app.clock.set(decided + 90 * 86_400 + 1);
+   let res = app
+      .post_json(&url(&row, "/email"), &json!({"email": "b@example.test"}))
+      .await;
+   assert_eq!(res.status, 422);
+   assert_eq!(res.json()["errors"][0]["code"], "not_allowed");
+   let stored: Option<String> = app.state.db.with(|c| {
+      c.query_row(
+         "SELECT email FROM submission WHERE id = ?1",
+         [row.id],
+         |r| r.get(0),
+      )
+      .unwrap()
+   });
+   assert_eq!(stored.as_deref(), Some("a@example.test"));
+   let res = app
+      .post_json(&url(&row, "/email"), &json!({"email": null}))
+      .await;
+   assert_eq!(res.status, 200);
+}
+
+#[tokio::test]
 async fn withdraw_ends_the_link_and_the_credit() {
    let app = TestApp::new();
    let row = make(&app, valid_form()).await;

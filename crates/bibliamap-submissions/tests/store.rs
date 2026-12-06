@@ -266,8 +266,16 @@ fn withdraw_wipes_personal_data_and_keeps_a_tombstone() {
       );
       assert_eq!(
          count(c, "SELECT COUNT(*) FROM email_outbox"),
-         2,
-         "owner row and sent row stay"
+         1,
+         "only the sent row stays"
+      );
+      assert_eq!(
+         count(
+            c,
+            "SELECT COUNT(*) FROM email_outbox WHERE subject = '' AND text = '' AND sent_at = 9"
+         ),
+         1,
+         "and its text is blanked"
       );
       let ev = events(c, id);
       let tail = &ev[ev.len() - 2..];

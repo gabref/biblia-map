@@ -108,8 +108,8 @@ fn resolve_address(
 }
 
 enum Sent<'a> {
-   /// A queued row, by id.
-   Queued(i64),
+   /// A queued row, by idempotency key.
+   Queued(&'a str),
    /// A mail that was never queued (password reset): its sent row is created now, without the text.
    Immediate {
       key: &'a str,
@@ -120,9 +120,10 @@ enum Sent<'a> {
 
 fn record_sent(conn: &Connection, sent: Sent<'_>, now: i64) -> rusqlite::Result<()> {
    match sent {
-      Sent::Queued(id) => conn.execute(
-         "UPDATE email_outbox SET sent_at = ?2, attempts = attempts + 1, last_error = NULL WHERE id = ?1",
-         params![id, now],
+      Sent::Queued(key) => conn.execute(
+         "UPDATE email_outbox SET sent_at = ?2, attempts = attempts + 1, last_error = NULL \
+          WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         params![key, now],
       )?,
       Sent::Immediate {
          key,
@@ -139,19 +140,31 @@ fn record_sent(conn: &Connection, sent: Sent<'_>, now: i64) -> rusqlite::Result<
 }
 
 /// Returns whether the mail was given up on (permanent error or too many attempts).
-fn record_failure(conn: &Connection, id: i64, err: &MailError, now: i64) -> rusqlite::Result<bool> {
+fn record_failure(
+   conn: &Connection,
+   key: &str,
+   err: &MailError,
+   now: i64,
+) -> rusqlite::Result<bool> {
    let (MailError::Retry(msg) | MailError::Permanent(msg)) = err;
-   let attempts = conn.query_row(
-      "SELECT attempts FROM email_outbox WHERE id = ?1",
-      [id],
-      |r| r.get::<_, i64>(0),
-   )? + 1;
+   let Some(attempts) = conn
+      .query_row(
+         "SELECT attempts FROM email_outbox WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         [key],
+         |r| r.get::<_, i64>(0),
+      )
+      .optional()?
+   else {
+      return Ok(false); // the row is gone or already settled; nothing to mark
+   };
+   let attempts = attempts + 1;
    let give_up = matches!(err, MailError::Permanent(_)) || attempts >= MAX_ATTEMPTS;
    let wait = (60_i64 << (attempts - 1).clamp(0, 20)).min(MAX_BACKOFF);
    conn.execute(
       "UPDATE email_outbox SET attempts = ?2, next_attempt_at = ?3, last_error = ?4, \
-       failed_at = CASE WHEN ?5 THEN ?6 ELSE NULL END WHERE id = ?1",
-      params![id, attempts, now + wait, msg, give_up, now],
+       failed_at = CASE WHEN ?5 THEN ?6 ELSE NULL END \
+       WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+      params![key, attempts, now + wait, msg, give_up, now],
    )?;
    Ok(give_up)
 }
@@ -160,7 +173,7 @@ enum Step {
    Idle,
    Skipped,
    Capped(u32),
-   Send(i64, Email),
+   Send(Email),
 }
 
 fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step> {
@@ -202,15 +215,12 @@ fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step
       let waiting: i64 = conn.query_row(&format!("SELECT count(*) {due}"), [now], |r| r.get(0))?;
       return Ok(Step::Capped(u32::try_from(waiting).unwrap_or(u32::MAX)));
    }
-   Ok(Step::Send(
-      id,
-      Email {
-         to,
-         subject,
-         text,
-         idempotency_key: key,
-      },
-   ))
+   Ok(Step::Send(Email {
+      to,
+      subject,
+      text,
+      idempotency_key: key,
+   }))
 }
 
 /// One pass over the mail that is due: sends until the queue is empty or the daily cap is hit.
@@ -220,7 +230,7 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
       let now = state.clock.now();
       let cfg = state.cfg.clone();
       let step = state.db.call(move |conn| next_step(conn, &cfg, now)).await;
-      let (id, email) = match step {
+      let email = match step {
          Ok(Step::Idle) => break,
          Ok(Step::Skipped) => {
             d.skipped += 1;
@@ -230,7 +240,7 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
             d.capped = waiting;
             break;
          }
-         Ok(Step::Send(id, email)) => (id, email),
+         Ok(Step::Send(email)) => email,
          Err(err) => {
             tracing::error!("outbox: database error: {err}");
             break;
@@ -241,14 +251,15 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
       let recorded = match result {
          Ok(()) => {
             d.sent += 1;
+            let key = email.idempotency_key.clone();
             state
                .db
-               .call(move |conn| record_sent(conn, Sent::Queued(id), now))
+               .call(move |conn| record_sent(conn, Sent::Queued(&key), now))
                .await
          }
          Err(err) => state
             .db
-            .call(move |conn| record_failure(conn, id, &err, now))
+            .call(move |conn| record_failure(conn, &email.idempotency_key, &err, now))
             .await
             .map(|gave_up| {
                if gave_up {

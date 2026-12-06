@@ -130,6 +130,13 @@ fn has_domain_like_dot(text: &str) -> bool {
    })
 }
 
+/// Whether an `https://` link has a host: text up to the first `/`, `?` or `#`, no `@`, with a dot.
+fn has_real_host(link: &str) -> bool {
+   let rest = link.strip_prefix("https://").unwrap_or(link);
+   let host = rest.split(['/', '?', '#']).next().unwrap_or_default();
+   !host.is_empty() && !host.contains('@') && host.contains('.')
+}
+
 pub fn check_email(raw: &str) -> Result<String, &'static str> {
    let email = clean_text(raw, EMAIL_MAX, false).map_err(|e| match e {
       "too_long" => "too_long",
@@ -144,8 +151,9 @@ pub fn check_email(raw: &str) -> Result<String, &'static str> {
       && !local.contains(char::is_whitespace)
       && domain.contains('.')
       && !domain.contains(char::is_whitespace)
-      && !domain.starts_with('.')
-      && !domain.ends_with('.');
+      && domain
+         .split('.')
+         .all(|l| !l.is_empty() && !l.starts_with('-') && !l.ends_with('-'));
    if ok { Ok(email) } else { Err("email") }
 }
 
@@ -284,7 +292,7 @@ impl Collector {
          self.push(field, "https_only", None);
          return None;
       }
-      if text.contains(char::is_whitespace) {
+      if text.contains(char::is_whitespace) || !has_real_host(&text) {
          self.push(field, "invalid", None);
          return None;
       }
@@ -527,6 +535,36 @@ mod tests {
    }
 
    #[test]
+   fn a_link_needs_a_real_host() {
+      let with = |link: &str| SubmissionForm {
+         sources: vec![SourceForm {
+            basis: "publication".into(),
+            citation: "it-1 p. 460".into(),
+            link: Some(link.to_owned()),
+         }],
+         ..good_form()
+      };
+      for bad in [
+         "https://",
+         "https:///path",
+         "https://?q=1",
+         "https://#frag",
+         "https://user@wol.jw.org/x",
+         "https://localhost/x",
+         "https://nodot/x",
+      ] {
+         assert!(
+            has(&errors_of(with(bad)), "sources[0].link", "invalid"),
+            "{bad}"
+         );
+      }
+      assert!(validate_form(with("https://wol.jw.org?x=1")).is_ok());
+      let mut form = good_form();
+      form.existing_entry = Some("https://".into());
+      assert!(has(&errors_of(form), "existingEntry", "invalid"));
+   }
+
+   #[test]
    fn the_name_is_kept_only_with_credit() {
       let form = SubmissionForm {
          credit: true,
@@ -583,6 +621,18 @@ mod tests {
          check_email(&format!("{}@b.it", "a".repeat(65))),
          Err("email")
       );
+      for bad in [
+         "reader@example..org",
+         "a@-b.it",
+         "a@b-.it",
+         "a@b.-it",
+         "a@b.it-",
+         "a@.b.it",
+      ] {
+         assert_eq!(check_email(bad), Err("email"), "{bad}");
+      }
+      let long = format!("x@{}.it", "a".repeat(252));
+      assert_eq!(check_email(&long), Err("too_long"));
    }
 
    #[test]

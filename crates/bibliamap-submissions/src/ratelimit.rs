@@ -126,14 +126,34 @@ fn key_of(ip: IpAddr) -> String {
    }
 }
 
-/// The caller's address: the rightmost `X-Forwarded-For` entry (the one the trusted proxy
-/// appended) if it parses, else the socket peer. IPv6 is reduced to its `/64`.
+/// Loopback or private: the addresses a reverse proxy on the same host or network connects from.
+fn is_private(ip: IpAddr) -> bool {
+   match ip {
+      IpAddr::V4(v4) => v4.is_loopback() || v4.is_private(),
+      IpAddr::V6(v6) => v6.is_loopback() || (v6.segments()[0] & 0xfe00) == 0xfc00,
+   }
+}
+
+/// The caller's address. `X-Forwarded-For` counts only when the socket peer is loopback or a
+/// private address (the reverse proxy); then the rightmost entry across all its header fields (the
+/// one the proxy appended) is used if it parses. Anything else is the peer itself. A missing peer
+/// (requests built in tests, without a socket) is treated as trusted so tests can set the header.
+/// IPv6 is reduced to its `/64`; IPv4-mapped IPv6 addresses count as IPv4.
 pub fn client_key(headers: &HeaderMap, peer: Option<IpAddr>) -> String {
-   let forwarded = headers
-      .get("x-forwarded-for")
-      .and_then(|v| v.to_str().ok())
-      .and_then(|v| v.rsplit(',').next())
-      .and_then(|v| v.trim().parse::<IpAddr>().ok());
+   let peer = peer.map(|ip| ip.to_canonical());
+   let trusted = peer.is_none_or(is_private);
+   let forwarded = if trusted {
+      headers
+         .get_all("x-forwarded-for")
+         .iter()
+         .next_back()
+         .and_then(|v| v.to_str().ok())
+         .and_then(|v| v.rsplit(',').next())
+         .and_then(|v| v.trim().parse::<IpAddr>().ok())
+         .map(|ip| ip.to_canonical())
+   } else {
+      None
+   };
    forwarded
       .or(peer)
       .map_or_else(|| "unknown".to_owned(), key_of)
@@ -168,6 +188,48 @@ mod tests {
          "10.0.0.9"
       );
       assert_eq!(client_key(&xff("garbage"), None), "unknown");
+   }
+
+   #[test]
+   fn forwarding_is_trusted_only_from_a_private_peer() {
+      let public: Option<IpAddr> = Some("198.51.100.5".parse().unwrap());
+      assert_eq!(client_key(&xff("1.2.3.4"), public), "198.51.100.5");
+      for peer in [
+         "127.0.0.1",
+         "10.1.2.3",
+         "172.16.0.9",
+         "192.168.1.1",
+         "::1",
+         "fd00::5",
+      ] {
+         let peer = Some(peer.parse().unwrap());
+         assert_eq!(
+            client_key(&xff("203.0.113.7"), peer),
+            "203.0.113.7",
+            "{peer:?}"
+         );
+      }
+      let outside: Option<IpAddr> = Some("172.32.0.1".parse().unwrap());
+      assert_eq!(client_key(&xff("203.0.113.7"), outside), "172.32.0.1");
+   }
+
+   #[test]
+   fn the_last_value_of_the_last_forwarded_field_wins() {
+      let mut h = HeaderMap::new();
+      h.append("x-forwarded-for", "9.9.9.9, 8.8.8.8".parse().unwrap());
+      h.append("x-forwarded-for", "7.7.7.7, 203.0.113.7".parse().unwrap());
+      assert_eq!(
+         client_key(&h, Some("127.0.0.1".parse().unwrap())),
+         "203.0.113.7"
+      );
+   }
+
+   #[test]
+   fn a_mapped_peer_is_its_ipv4_address() {
+      let peer: Option<IpAddr> = Some("::ffff:203.0.113.7".parse().unwrap());
+      assert_eq!(client_key(&HeaderMap::new(), peer), "203.0.113.7");
+      let loopback: Option<IpAddr> = Some("::ffff:127.0.0.1".parse().unwrap());
+      assert_eq!(client_key(&xff("203.0.113.8"), loopback), "203.0.113.8");
    }
 
    #[test]

@@ -351,3 +351,16 @@ fn frontend_versions_match_the_service() {
    let text = std::fs::read_to_string(path).unwrap();
    assert_eq!(text.matches("'2026-12-05'").count(), 2, "{text}");
 }
+
+#[tokio::test]
+async fn the_challenge_is_never_cached() {
+   let app = TestApp::new();
+   let res = app.get("/api/submissions/challenge").await;
+   assert_eq!(res.status, 200);
+   assert_eq!(
+      res.headers
+         .get("cache-control")
+         .and_then(|v| v.to_str().ok()),
+      Some("no-store")
+   );
+}

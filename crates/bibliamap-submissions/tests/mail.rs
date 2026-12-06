@@ -54,6 +54,44 @@ async fn serve(status: u16) -> (String, Seen) {
    (url, seen)
 }
 
+async fn serve_error(status: u16, body: &'static str) -> String {
+   let router = Router::new().route(
+      "/emails",
+      post(move || async move { (StatusCode::from_u16(status).unwrap(), body) }),
+   );
+   let tcp = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+   let url = format!("http://{}", tcp.local_addr().unwrap());
+   tokio::spawn(async move { axum::serve(tcp, router).await.unwrap() });
+   url
+}
+
+#[tokio::test]
+async fn a_409_retries_only_for_concurrent_idempotent_requests() {
+   let url = serve_error(
+      409,
+      r#"{"name":"concurrent_idempotent_requests","message":"x"}"#,
+   )
+   .await;
+   let err = mailer(url).send(&email()).await.unwrap_err();
+   assert_eq!(
+      err,
+      MailError::Retry("HTTP 409 concurrent_idempotent_requests".into())
+   );
+   let url = serve_error(
+      409,
+      r#"{"name":"invalid_idempotent_request","message":"reader@example.org"}"#,
+   )
+   .await;
+   let err = mailer(url).send(&email()).await.unwrap_err();
+   assert_eq!(
+      err,
+      MailError::Permanent("HTTP 409 invalid_idempotent_request".into())
+   );
+   let url = serve_error(409, "not json").await;
+   let err = mailer(url).send(&email()).await.unwrap_err();
+   assert_eq!(err, MailError::Permanent("HTTP 409".into()));
+}
+
 fn email() -> Email {
    Email {
       to: "owner@example.test".into(),
@@ -287,4 +325,165 @@ async fn recipients_resolve_at_send_time() {
    assert_eq!(outbox::deliver_due(&app.state).await.sent, 2);
    let to: Vec<String> = app.mailer.sent().into_iter().map(|e| e.to).collect();
    assert_eq!(to, ["boss@example.test", "c@example.org"]);
+}
+
+fn insert_titled_submission(app: &TestApp) {
+   app.state.db.with(|c| {
+      c.execute(
+         "INSERT INTO submission (id, ref_year, ref_seq, reference, created_at, updated_at, state, kind, lang, title, email, notice_version, licence_version) \
+          VALUES (1, 2026, 1, 'RS-2026-0001', 0, 0, 'received', 'event', 'it', 'Secret title', 'c@example.org', 'n', 'l')",
+         [],
+      )
+      .unwrap();
+   });
+}
+
+#[tokio::test]
+async fn withdrawing_drops_queued_mail_and_blanks_sent_text() {
+   let app = TestApp::with_config(Config {
+      global_daily_limit: 1,
+      ..Config::for_tests()
+   });
+   insert_titled_submission(&app);
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue(
+         c,
+         "sent-1",
+         Some(1),
+         Recipient::Owner,
+         "New: Secret title",
+         "Secret title body",
+         now,
+      )
+      .unwrap();
+      outbox::enqueue(
+         c,
+         "held-1",
+         Some(1),
+         Recipient::Owner,
+         "Again: Secret title",
+         "Secret title again",
+         now,
+      )
+      .unwrap();
+   });
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.capped), (1, 1));
+   app.state.db.with(|c| {
+      bibliamap_submissions::store::withdraw(
+         c,
+         1,
+         bibliamap_submissions::model::Actor::Contributor,
+         now,
+      )
+      .unwrap();
+   });
+   app.clock.advance(86_400);
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.capped), (0, 0));
+   assert_eq!(app.mailer.sent().len(), 1);
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE idempotency_key = 'held-1'"
+      ),
+      0
+   );
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE subject LIKE '%Secret%' OR text LIKE '%Secret%'"
+      ),
+      0
+   );
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE idempotency_key = 'sent-1' AND sent_at IS NOT NULL"
+      ),
+      1
+   );
+}
+
+#[tokio::test]
+async fn erasing_content_scrubs_the_outbox_too() {
+   let app = TestApp::new();
+   insert_titled_submission(&app);
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue(
+         c,
+         "queued-1",
+         Some(1),
+         Recipient::Owner,
+         "Secret title",
+         "Secret title",
+         now,
+      )
+      .unwrap();
+      bibliamap_submissions::store::purge_content(c, 1, now).unwrap();
+   });
+   assert_eq!(rows(&app, "SELECT count(*) FROM email_outbox"), 0);
+}
+
+struct Racing {
+   db: bibliamap_submissions::db::Db,
+   outcome: Result<(), MailError>,
+}
+
+impl Mailer for Racing {
+   fn send<'a>(
+      &'a self,
+      _email: &'a Email,
+   ) -> bibliamap_submissions::mail::BoxFuture<'a, Result<(), MailError>> {
+      Box::pin(async move {
+         self.db.with(|c| {
+            c.execute(
+               "DELETE FROM email_outbox WHERE idempotency_key = 'event-1'",
+               [],
+            )
+            .unwrap();
+            outbox::enqueue(
+               c,
+               "event-2",
+               None,
+               Recipient::Owner,
+               "S",
+               "T",
+               9_999_999_999,
+            )
+            .unwrap(); // not due yet
+         });
+         self.outcome.clone()
+      })
+   }
+}
+
+#[tokio::test]
+async fn a_row_reusing_an_id_is_not_marked_by_an_in_flight_send() {
+   for outcome in [Ok(()), Err(MailError::Permanent("HTTP 422".into()))] {
+      let db = bibliamap_submissions::db::Db::open_in_memory().unwrap();
+      let clock = Arc::new(bibliamap_submissions::clock::FakeClock::new(common::T0));
+      let state = bibliamap_submissions::http::AppState::new(
+         Config::for_tests(),
+         db.clone(),
+         clock,
+         Arc::new(Racing {
+            db: db.clone(),
+            outcome,
+         }),
+      );
+      db.with(|c| outbox::enqueue(c, "event-1", None, Recipient::Owner, "S", "T", 0).unwrap());
+      outbox::deliver_due(&state).await;
+      let (sent, failed): (Option<i64>, Option<i64>) = db.with(|c| {
+         c.query_row(
+            "SELECT sent_at, failed_at FROM email_outbox WHERE idempotency_key = 'event-2'",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+         )
+         .unwrap()
+      });
+      assert_eq!((sent, failed), (None, None));
+   }
 }

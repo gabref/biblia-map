@@ -198,7 +198,8 @@ pub async fn security_headers(req: Request, next: Next) -> Response {
    let sensitive = req.method() == Method::POST
       || admin
       || path == "/api/receipt"
-      || path.starts_with("/api/receipt/");
+      || path.starts_with("/api/receipt/")
+      || path == "/api/submissions/challenge";
    let mut res = next.run(req).await;
    let headers = res.headers_mut();
    headers.insert(

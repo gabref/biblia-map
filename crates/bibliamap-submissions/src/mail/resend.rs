@@ -61,6 +61,31 @@ impl Mailer for ResendMailer {
          let status = res.status();
          if status.is_success() {
             Ok(())
+         } else if status.as_u16() == 409 {
+            let code = res
+               .text()
+               .await
+               .ok()
+               .and_then(|t| serde_json::from_str::<serde_json::Value>(&t).ok())
+               .and_then(|v| {
+                  v.get("name")
+                     .or_else(|| v.get("code"))
+                     .and_then(|c| c.as_str().map(str::to_owned))
+               })
+               .filter(|c| {
+                  !c.is_empty()
+                     && c.len() <= 64
+                     && c.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+               });
+            let msg = match &code {
+               Some(c) => format!("HTTP 409 {c}"),
+               None => "HTTP 409".to_owned(),
+            };
+            if code.as_deref() == Some("concurrent_idempotent_requests") {
+               Err(MailError::Retry(msg))
+            } else {
+               Err(MailError::Permanent(msg))
+            }
          } else if status.as_u16() == 429 || status.is_server_error() {
             Err(MailError::Retry(format!("HTTP {}", status.as_u16())))
          } else {

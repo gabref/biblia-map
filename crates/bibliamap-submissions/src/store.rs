@@ -431,6 +431,16 @@ fn purge_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
       return Err(StoreError::NotFound);
    }
    conn.execute("DELETE FROM question WHERE submission_id = ?1", [id])?;
+   // Mail about this submission quotes what was typed: unsent mail goes, sent or failed rows keep
+   // only their key, recipient and timestamps (the daily cap and the accounting still need them).
+   conn.execute(
+      "DELETE FROM email_outbox WHERE submission_id = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+      [id],
+   )?;
+   conn.execute(
+      "UPDATE email_outbox SET subject = '', text = '' WHERE submission_id = ?1",
+      [id],
+   )?;
    Ok(())
 }
 
@@ -445,10 +455,6 @@ pub fn withdraw(conn: &Connection, id: i64, actor: Actor, now: i64) -> Result<()
       [id],
    )?;
    tx.execute("DELETE FROM credit WHERE submission_id = ?1", [id])?;
-   tx.execute(
-      "DELETE FROM email_outbox WHERE submission_id = ?1 AND recipient = 'contributor' AND sent_at IS NULL",
-      [id],
-   )?;
    log_event(&tx, id, actor, "erase", now)?;
    if from != State::Spam {
       tx.execute(

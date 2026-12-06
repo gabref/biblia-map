@@ -2,8 +2,10 @@
 
 pub mod auth;
 pub mod html;
+pub mod session;
 
-pub use auth::{AdminError, AdminSession, check_post, create_admin};
+pub use auth::{AdminError, create_admin};
+pub use session::{AdminSession, check_post};
 
 use axum::Router;
 use axum::http::StatusCode;
@@ -26,7 +28,7 @@ pub fn router(state: AppState) -> Router<AppState> {
          get(auth::reset_page).post(auth::reset_submit),
       )
       .fallback(not_found)
-      .layer(middleware::from_fn_with_state(state, auth::gate))
+      .layer(middleware::from_fn_with_state(state, session::gate))
 }
 
 /// `GET /api/admin/`: a placeholder until the review queue exists.

@@ -60,6 +60,28 @@ pub fn message(status: StatusCode, title: &str, text: &str) -> Response {
    (status, page(title, &body)).into_response()
 }
 
+/// A 303 to a path of ours; one that is not a valid header value goes to the admin home.
+pub(crate) fn see_other(location: &str) -> Response {
+   let value = HeaderValue::from_str(location).unwrap_or(HeaderValue::from_static("/api/admin/"));
+   (StatusCode::SEE_OTHER, [(header::LOCATION, value)]).into_response()
+}
+
+pub(crate) fn forbidden() -> Response {
+   message(
+      StatusCode::FORBIDDEN,
+      "Forbidden",
+      "This request was refused. Go back, reload the page and try again.",
+   )
+}
+
+pub(crate) fn server_error() -> Response {
+   message(
+      StatusCode::INTERNAL_SERVER_ERROR,
+      "Something went wrong",
+      "Try again in a moment.",
+   )
+}
+
 /// The hidden CSRF field every admin form carries.
 pub fn csrf_field(csrf: &str) -> String {
    format!(

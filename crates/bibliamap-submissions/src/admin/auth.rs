@@ -219,7 +219,8 @@ pub async fn login_submit(
       _ => (false, DUMMY_HASH.to_owned()),
    };
    let password = form.password;
-   let verified = tokio::task::spawn_blocking(move || verify_password(&password, &phc))
+   let checked = phc.clone();
+   let verified = tokio::task::spawn_blocking(move || verify_password(&password, &checked))
       .await
       .unwrap_or(false);
    if !(email_ok && verified) {
@@ -230,8 +231,14 @@ pub async fn login_submit(
    }
    drop(turn);
 
-   let cookie = match AdminSession::start(&state, now).await {
-      Ok(cookie) => cookie,
+   let cookie = match AdminSession::start(&state, now, phc).await {
+      Ok(Some(cookie)) => cookie,
+      // The password was replaced while this one was being checked: a failed login like any other.
+      Ok(None) => {
+         limits.hit(&LOGIN_FAILURES, &ip, now).ok();
+         limits.hit(&LOGIN_FAILURES, ACCOUNT_KEY, now).ok();
+         return login_form(StatusCode::OK, &next, Some("Wrong email or password."));
+      }
       Err(err) => {
          tracing::error!("admin: could not create a session: {err}");
          return server_error();

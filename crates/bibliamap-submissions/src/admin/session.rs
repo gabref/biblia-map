@@ -85,6 +85,34 @@ fn touch_session(conn: &Connection, id_hash: &str, now: i64) -> rusqlite::Result
    }
 }
 
+/// Inserts a session in one transaction that re-checks the account still has `verified_hash`.
+pub(crate) fn insert_session(
+   conn: &mut Connection,
+   id_hash: &str,
+   now: i64,
+   verified_hash: &str,
+) -> rusqlite::Result<bool> {
+   let tx = conn.transaction()?;
+   let current: Option<String> = tx
+      .query_row("SELECT password_hash FROM admin WHERE id = 1", [], |r| {
+         r.get(0)
+      })
+      .optional()?;
+   if current.as_deref() != Some(verified_hash) {
+      return Ok(false);
+   }
+   tx.execute(
+      "DELETE FROM session WHERE last_seen_at < ?1 OR created_at < ?2",
+      params![now - IDLE, now - ABSOLUTE],
+   )?;
+   tx.execute(
+      "INSERT INTO session (id_hash, created_at, last_seen_at) VALUES (?1, ?2, ?2)",
+      params![id_hash, now],
+   )?;
+   tx.commit()?;
+   Ok(true)
+}
+
 impl AdminSession {
    /// The live session the request's cookie names, refreshed; `None` without one.
    pub async fn load(
@@ -106,25 +134,23 @@ impl AdminSession {
    }
 
    /// Starts a session (32 random bytes) and returns its `Set-Cookie` value. Expired rows go first.
-   pub(crate) async fn start(state: &AppState, now: i64) -> Result<String, rusqlite::Error> {
+   /// The row is only written while the account still has `verified_hash`, the hash the password was
+   /// checked against; if a reset or a replaced account got there first, nothing is written and the
+   /// answer is `None`.
+   pub(crate) async fn start(
+      state: &AppState,
+      now: i64,
+      verified_hash: String,
+   ) -> Result<Option<String>, rusqlite::Error> {
       let id = random_token();
       let id_hash = session_hash(&state.cfg, &id);
-      state
+      let started = state
          .db
-         .call(move |conn| {
-            conn.execute(
-               "DELETE FROM session WHERE last_seen_at < ?1 OR created_at < ?2",
-               params![now - IDLE, now - ABSOLUTE],
-            )?;
-            conn.execute(
-               "INSERT INTO session (id_hash, created_at, last_seen_at) VALUES (?1, ?2, ?2)",
-               params![id_hash, now],
-            )
-         })
+         .call(move |conn| insert_session(conn, &id_hash, now, &verified_hash))
          .await?;
-      Ok(format!(
-         "{COOKIE}={id}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={ABSOLUTE}"
-      ))
+      Ok(started.then(|| {
+         format!("{COOKIE}={id}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age={ABSOLUTE}")
+      }))
    }
 
    /// Deletes this session.
@@ -289,6 +315,30 @@ fn pct_encode(s: &str) -> String {
 #[cfg(test)]
 mod tests {
    use super::*;
+
+   #[test]
+   fn no_session_starts_for_a_password_that_was_replaced_meanwhile() {
+      let db = crate::db::Db::open_in_memory().unwrap();
+      db.with(|conn| {
+         conn
+            .execute(
+               "INSERT INTO admin (id, email, password_hash) VALUES (1, 'a@b.test', 'hash-new')",
+               [],
+            )
+            .unwrap();
+         // Verified against the old hash; a reset committed 'hash-new' before the insert step.
+         assert!(!insert_session(conn, "s1", 100, "hash-old").unwrap());
+         assert!(insert_session(conn, "s2", 100, "hash-new").unwrap());
+         let ids: Vec<String> = conn
+            .prepare("SELECT id_hash FROM session")
+            .unwrap()
+            .query_map([], |r| r.get(0))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap();
+         assert_eq!(ids, ["s2"]);
+      });
+   }
 
    #[test]
    fn the_origin_is_scheme_host_and_port() {

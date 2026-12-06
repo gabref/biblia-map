@@ -577,18 +577,12 @@ async fn the_gate_checks_the_origin_of_every_post() {
    let fields = [("csrf", csrf.as_str())];
    // A path with no handler yet: only the gate stands between the request and the fallback.
    let res = app
-      .post_form_as(
-         "/api/admin/submissions/1/move",
-         &fields,
-         Some(&cookie),
-         None,
-         ip,
-      )
+      .post_form_as("/api/admin/no-such-page", &fields, Some(&cookie), None, ip)
       .await;
    assert_eq!(res.status, 403);
    let res = app
       .post_form_as(
-         "/api/admin/submissions/1/move",
+         "/api/admin/no-such-page",
          &fields,
          Some(&cookie),
          Some("https://evil.example"),
@@ -598,7 +592,7 @@ async fn the_gate_checks_the_origin_of_every_post() {
    assert_eq!(res.status, 403);
    let res = app
       .post_form_as(
-         "/api/admin/submissions/1/move",
+         "/api/admin/no-such-page",
          &fields,
          Some(&cookie),
          Some(&base),

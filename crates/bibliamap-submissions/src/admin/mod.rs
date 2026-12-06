@@ -2,6 +2,7 @@
 
 pub mod auth;
 pub mod html;
+pub mod pages;
 pub mod session;
 
 pub use auth::{AdminError, create_admin};
@@ -20,7 +21,18 @@ use crate::http::AppState;
 /// headers wrap the gate, so its refusals and axum's own rejections carry them too.
 pub fn router(state: AppState) -> Router<AppState> {
    Router::new()
-      .route("/", get(home))
+      .route("/", get(pages::list))
+      .route("/submissions/{id}", get(pages::detail))
+      .route("/submissions/{id}/move", post(pages::move_to))
+      .route("/submissions/{id}/question", post(pages::question))
+      .route("/submissions/{id}/publish", post(pages::publish))
+      .route("/submissions/{id}/erase", post(pages::erase))
+      .route("/submissions/{id}/receipt-link", post(pages::receipt_link))
+      .route("/credits", get(pages::credits))
+      .route("/credits/{cid}/approve", post(pages::credit_approve))
+      .route("/credits/{cid}/refuse", post(pages::credit_refuse))
+      .route("/credits/{cid}/edit", post(pages::credit_edit))
+      .route("/credits/{cid}/clear", post(pages::credit_clear))
       .route("/admin.css", get(html::stylesheet))
       .route("/login", get(auth::login_page).post(auth::login_submit))
       .route("/logout", post(auth::logout))
@@ -64,15 +76,6 @@ pub async fn to_slash(uri: Uri) -> Response {
       Ok(value) => (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, value)]).into_response(),
       Err(_) => html::see_other("/api/admin/"),
    }
-}
-
-/// `GET /api/admin/`: a placeholder until the review queue exists.
-async fn home(session: AdminSession) -> Response {
-   let body = format!(
-      "{}\n<main>\n<h1>Submissions</h1>\n<p class=\"muted\">The review queue is not built yet.</p>\n</main>",
-      html::admin_bar(&session.csrf)
-   );
-   html::page("Submissions", &body)
 }
 
 /// Any other admin path, once the gate has let the request through.

@@ -411,6 +411,29 @@ pub fn credit_for(conn: &Connection, submission_id: i64) -> Result<Option<Credit
       .optional()?)
 }
 
+/// The owner's "New receipt link" (spec §5.4): a new token replaces the stored hash, so the old link
+/// stops working, and a `receipt` event is logged. The token is returned once and never stored.
+/// `None` when there is no receipt hash (withdrawn, erased or aged out): a link never comes back.
+pub fn reissue_receipt(
+   conn: &mut Connection,
+   id: i64,
+   now: i64,
+) -> Result<Option<String>, StoreError> {
+   let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+   let token = random_token();
+   let changed = tx.execute(
+      "UPDATE submission SET receipt_hash = ?2 WHERE id = ?1 AND receipt_hash IS NOT NULL",
+      params![id, sha256_hex(token.as_bytes())],
+   )?;
+   if changed == 0 {
+      state_of(&tx, id)?;
+      return Ok(None);
+   }
+   log_event(&tx, id, Actor::Owner, "receipt", now)?;
+   tx.commit()?;
+   Ok(Some(token))
+}
+
 /// Blanks everything a person typed or that identifies them; keeps the tombstone, the receipt hash
 /// and the credit row.
 pub fn purge_content(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {

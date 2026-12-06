@@ -97,9 +97,12 @@ fn serve() -> ExitCode {
       let listener = tokio::net::TcpListener::bind(addr).await?;
       outbox::spawn_worker(state.clone());
       tracing::info!("listening on {addr}");
-      axum::serve(listener, app(state))
-         .with_graceful_shutdown(shutdown_signal())
-         .await
+      axum::serve(
+         listener,
+         app(state).into_make_service_with_connect_info::<std::net::SocketAddr>(),
+      )
+      .with_graceful_shutdown(shutdown_signal())
+      .await
    });
    match result {
       Ok(()) => ExitCode::SUCCESS,

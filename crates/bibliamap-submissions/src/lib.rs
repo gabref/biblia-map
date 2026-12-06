@@ -1,3 +1,4 @@
+pub mod api;
 pub mod challenge;
 pub mod clock;
 pub mod config;

@@ -1,0 +1,293 @@
+mod common;
+
+use axum::body::Body;
+use axum::http::{Request, header};
+use bibliamap_submissions::clock::Clock;
+use bibliamap_submissions::crypto::sha256_hex;
+use bibliamap_submissions::mail::outbox::deliver_due;
+use common::{TestApp, solve, valid_form};
+use rusqlite::types::ValueRef;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+fn column_of(app: &TestApp, column: &str, reference: &str) -> String {
+   app.state.db.with(|c| {
+      c.query_row(
+         &format!("SELECT {column} FROM submission WHERE reference = ?1"),
+         [reference],
+         |r| r.get(0),
+      )
+      .unwrap()
+   })
+}
+
+fn reference_of(res: &common::TestResponse) -> String {
+   res.json()["reference"].as_str().unwrap().to_owned()
+}
+
+#[tokio::test]
+async fn a_valid_submission_is_stored_and_the_owner_notified() {
+   let app = TestApp::new();
+   let res = app.submit(valid_form()).await;
+   assert_eq!(res.status, 202);
+   assert_eq!(res.json()["reference"], "RS-2026-0001");
+   assert_eq!(res.json()["token"].as_str().unwrap().len(), 43);
+   deliver_due(&app.state).await;
+   let sent = app.mailer.sent();
+   assert_eq!(sent.len(), 1);
+   assert_eq!(sent[0].to, "owner@example.test");
+   assert!(!sent[0].text.contains("anna@example.test") && !sent[0].text.contains("Anna"));
+}
+
+#[tokio::test]
+async fn the_honeypot_answers_like_success_and_emails_nobody() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["website"] = json!("x");
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202);
+   let reference = reference_of(&res);
+   assert_eq!(column_of(&app, "state", &reference), "spam");
+   assert!(column_of(&app, "spam_reasons", &reference).contains("honeypot"));
+   assert_eq!(app.count("email_outbox"), 0);
+}
+
+#[tokio::test]
+async fn filling_under_5_seconds_is_spam() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(4);
+   let res = app
+      .submit_with_from(&solve(&challenge), valid_form(), "203.0.113.9")
+      .await;
+   assert_eq!(res.status, 202);
+   let reference = reference_of(&res);
+   assert_eq!(column_of(&app, "state", &reference), "spam");
+   assert!(column_of(&app, "spam_reasons", &reference).contains("too fast"));
+   assert_eq!(app.count("email_outbox"), 0);
+}
+
+#[tokio::test]
+async fn an_old_challenge_asks_for_a_reload() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(7_201);
+   let res = app
+      .submit_with_from(&solve(&challenge), valid_form(), "203.0.113.9")
+      .await;
+   assert_eq!(res.status, 422);
+   assert_eq!(
+      res.json()["errors"][0],
+      json!({"field": "pow", "code": "reload"})
+   );
+   assert_eq!(app.count("submission"), 0);
+}
+
+#[tokio::test]
+async fn a_challenge_is_used_once() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(10);
+   let solution = solve(&challenge);
+   let first = app.submit_with(&solution, valid_form()).await;
+   let second = app.submit_with(&solution, valid_form()).await;
+   assert_eq!(first.status, 202);
+   assert_eq!(second.status, 422);
+   assert_eq!(second.json()["errors"][0]["code"], "reload");
+   assert_eq!(app.count("submission"), 1);
+}
+
+#[tokio::test]
+async fn a_wrong_solution_is_a_pow_error() {
+   let app = TestApp::new();
+   let challenge = app.challenge_from("203.0.113.9").await;
+   app.clock.advance(10);
+   let mut solution = solve(&challenge);
+   solution["number"] = json!(solution["number"].as_u64().unwrap() + 1);
+   let res = app.submit_with(&solution, valid_form()).await;
+   assert_eq!(res.status, 422);
+   assert_eq!(
+      res.json()["errors"][0],
+      json!({"field": "pow", "code": "pow"})
+   );
+}
+
+#[tokio::test]
+async fn the_fourth_submission_in_an_hour_waits() {
+   let app = TestApp::new();
+   let ip = "203.0.113.7";
+   let first_at = app.clock.now() + 10; // the first hit lands after the 10 s fill time
+   for _ in 0..3 {
+      assert_eq!(app.submit_from(valid_form(), ip).await.status, 202);
+   }
+   let challenge = app.challenge_from(ip).await;
+   app.clock.advance(10);
+   let res = app
+      .submit_with_from(&solve(&challenge), valid_form(), ip)
+      .await;
+   assert_eq!(res.status, 429);
+   let elapsed = app.clock.now() - first_at;
+   assert_eq!(
+      res.headers.get("retry-after").unwrap().to_str().unwrap(),
+      (3600 - elapsed).to_string()
+   );
+   assert_eq!(
+      res.json()["errors"][0],
+      json!({"field": "", "code": "rate_limited"})
+   );
+   assert_eq!(
+      app.submit_from(valid_form(), "203.0.113.8").await.status,
+      202
+   );
+}
+
+#[tokio::test]
+async fn fixture_rows_stay_normal() {
+   let app = TestApp::new();
+   for _ in 0..4 {
+      let res = app.submit(valid_form()).await;
+      assert_eq!(res.status, 202);
+      assert_eq!(column_of(&app, "state", &reference_of(&res)), "received");
+   }
+}
+
+#[tokio::test]
+async fn field_errors_come_back_together() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["title"] = json!("a".repeat(121));
+   form["privacy"] = json!(false);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 422);
+   let errors = res.json()["errors"].clone();
+   let errors = errors.as_array().unwrap();
+   assert!(errors.contains(&json!({"field": "title", "code": "too_long", "max": 120})));
+   assert!(errors.contains(&json!({"field": "privacy", "code": "must_accept"})));
+   assert_eq!(app.count("submission"), 0);
+}
+
+#[tokio::test]
+async fn a_body_that_does_not_parse_is_invalid() {
+   let app = TestApp::new();
+   let res = app.post_json("/api/submissions", &json!({"kind": 3})).await;
+   assert_eq!(res.status, 422);
+   assert_eq!(
+      res.json()["errors"][0],
+      json!({"field": "", "code": "invalid"})
+   );
+}
+
+#[tokio::test]
+async fn a_duplicate_body_is_spam() {
+   let app = TestApp::new();
+   let form = valid_form();
+   assert_eq!(app.submit(form.clone()).await.status, 202);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202);
+   let reference = reference_of(&res);
+   assert_eq!(column_of(&app, "state", &reference), "spam");
+   assert!(column_of(&app, "spam_reasons", &reference).contains("duplicate body"));
+}
+
+#[tokio::test]
+async fn a_full_form_in_hebrew_fits_the_body_limit() {
+   let app = TestApp::new();
+   let heb = |n: usize| "א".repeat(n);
+   let link = format!("https://wol.jw.org/{}", "a".repeat(500 - 19));
+   let sources: Vec<Value> = (0..8)
+      .map(|_| json!({"basis": "publication", "citation": heb(200), "link": link}))
+      .collect();
+   let domain = format!(
+      "{}.{}.{}.com",
+      "a".repeat(60),
+      "b".repeat(60),
+      "c".repeat(63)
+   );
+   let email = format!("{}@{}", "x".repeat(64), &domain[..254 - 65]);
+   assert_eq!(email.len(), 254);
+   let mut body = valid_form();
+   body["title"] = json!(heb(120));
+   body["claim"] = json!(heb(600));
+   body["existingEntry"] = json!(format!("https://wol.jw.org/{}", "e".repeat(300 - 19)));
+   body["sources"] = json!(sources);
+   body["reasoning"] = json!(heb(10_000));
+   body["name"] = json!(heb(80));
+   body["email"] = json!(email);
+   assert!(serde_json::to_vec(&body).unwrap().len() < 32 * 1024);
+   let res = app.submit(body).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+}
+
+#[tokio::test]
+async fn bodies_over_32_kib_are_refused() {
+   let app = TestApp::new();
+   let mut bytes = br#"{"x":""#.to_vec();
+   bytes.resize(32 * 1024 + 1, b'a');
+   let res = app.post_raw("/api/submissions", bytes.clone()).await;
+   assert_eq!(res.status, 413);
+   let req = Request::builder()
+      .method("POST")
+      .uri("/api/submissions")
+      .header(header::CONTENT_TYPE, "application/json")
+      .header(header::CONTENT_LENGTH, bytes.len())
+      .body(Body::from(bytes))
+      .unwrap();
+   let res = app.router.clone().oneshot(req).await.unwrap();
+   assert_eq!(res.status().as_u16(), 413);
+}
+
+#[tokio::test]
+async fn ip_is_stored_only_as_a_daily_keyed_hash() {
+   let app = TestApp::new();
+   let res = app.submit_from(valid_form(), "203.0.113.7").await;
+   assert_eq!(res.status, 202);
+   let reference = reference_of(&res);
+   let hash = column_of(&app, "ip_hash", &reference);
+   assert_eq!(hash.len(), 64);
+   assert!(hash.bytes().all(|b| b.is_ascii_hexdigit()));
+   assert_ne!(hash, sha256_hex(b"203.0.113.7"));
+   let cells: Vec<String> = app.state.db.with(|c| {
+      let mut stmt = c.prepare("SELECT * FROM submission").unwrap();
+      let n = stmt.column_count();
+      stmt
+         .query_map([], |row| {
+            Ok((0..n)
+               .map(|i| match row.get_ref(i).unwrap() {
+                  ValueRef::Text(t) => String::from_utf8_lossy(t).into_owned(),
+                  other => format!("{other:?}"),
+               })
+               .collect::<Vec<_>>())
+         })
+         .unwrap()
+         .flat_map(|r| r.unwrap())
+         .collect()
+   });
+   assert!(!cells.is_empty());
+   assert!(cells.iter().all(|cell| !cell.contains("203.0.113.7")));
+}
+
+#[tokio::test]
+async fn the_challenge_is_rate_limited() {
+   let app = TestApp::new();
+   for _ in 0..30 {
+      app.challenge_from("203.0.113.5").await;
+   }
+   let res = app
+      .get_with(
+         "/api/submissions/challenge",
+         &[("x-forwarded-for", "203.0.113.5")],
+      )
+      .await;
+   assert_eq!(res.status, 429);
+}
+
+#[test]
+#[ignore = "versions.ts arrives in Task 12"]
+fn frontend_versions_match_the_service() {
+   let path = concat!(
+      env!("CARGO_MANIFEST_DIR"),
+      "/../../frontend/src/submissions/versions.ts"
+   );
+   let text = std::fs::read_to_string(path).unwrap();
+   assert_eq!(text.matches("'2026-12-05'").count(), 2, "{text}");
+}

@@ -3,22 +3,25 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
+use axum::Json;
 use axum::Router;
 use axum::extract::{MatchedPath, Request, State};
 use axum::http::{HeaderValue, Method, StatusCode, header};
 use axum::middleware::{self, Next};
-use axum::response::Response;
-use axum::routing::get;
+use axum::response::{IntoResponse, Response};
+use axum::routing::{get, post};
 use tokio::sync::Notify;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
 
+use crate::api::submit;
 use crate::challenge::UsedChallenges;
 use crate::clock::Clock;
 use crate::config::Config;
 use crate::db::Db;
 use crate::mail::Mailer;
 use crate::ratelimit::RateLimiter;
+use crate::validate::FieldError;
 
 #[derive(Clone)]
 pub struct AppState {
@@ -68,6 +71,8 @@ const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 pub fn app(state: AppState) -> Router {
    Router::new()
       .route("/api/health", get(health))
+      .route("/api/submissions/challenge", get(submit::challenge))
+      .route("/api/submissions", post(submit::submit))
       .with_state(state)
       .layer(RequestBodyLimitLayer::new(BODY_LIMIT))
       .layer(TimeoutLayer::with_status_code(
@@ -76,6 +81,87 @@ pub fn app(state: AppState) -> Router {
       ))
       .layer(middleware::from_fn(security_headers))
       .layer(middleware::from_fn(request_log))
+}
+
+/// What a handler can fail with; every variant answers as `{"errors":[{"field","code"}]}`.
+#[derive(Debug)]
+pub enum ApiError {
+   Fields(Vec<FieldError>),
+   /// Seconds until the caller may try again.
+   RateLimited(u64),
+   NotFound,
+   /// The body overran the limit while it was being read (no `Content-Length` to refuse it up front).
+   TooLarge,
+   Internal,
+}
+
+impl ApiError {
+   /// One error without a field.
+   pub fn code(code: &'static str) -> ApiError {
+      ApiError::Fields(vec![FieldError {
+         field: String::new(),
+         code,
+         max: None,
+      }])
+   }
+
+   /// One error on a named field.
+   pub fn field(field: &str, code: &'static str) -> ApiError {
+      ApiError::Fields(vec![FieldError {
+         field: field.to_owned(),
+         code,
+         max: None,
+      }])
+   }
+}
+
+impl From<rusqlite::Error> for ApiError {
+   fn from(err: rusqlite::Error) -> ApiError {
+      tracing::error!("database error: {err}");
+      ApiError::Internal
+   }
+}
+
+impl From<crate::store::StoreError> for ApiError {
+   fn from(err: crate::store::StoreError) -> ApiError {
+      match err {
+         crate::store::StoreError::NotFound => ApiError::NotFound,
+         other => {
+            tracing::error!("store error: {other}");
+            ApiError::Internal
+         }
+      }
+   }
+}
+
+impl IntoResponse for ApiError {
+   fn into_response(self) -> Response {
+      let (status, errors) = match self {
+         ApiError::Fields(errors) => (StatusCode::UNPROCESSABLE_ENTITY, errors),
+         ApiError::RateLimited(secs) => {
+            let mut res = (
+               StatusCode::TOO_MANY_REQUESTS,
+               Json(serde_json::json!({"errors": [{"field": "", "code": "rate_limited"}]})),
+            )
+               .into_response();
+            res.headers_mut()
+               .insert(header::RETRY_AFTER, HeaderValue::from(secs));
+            return res;
+         }
+         ApiError::NotFound => (StatusCode::NOT_FOUND, vec![coded("not_found")]),
+         ApiError::TooLarge => (StatusCode::PAYLOAD_TOO_LARGE, vec![coded("too_long")]),
+         ApiError::Internal => (StatusCode::INTERNAL_SERVER_ERROR, vec![coded("server")]),
+      };
+      (status, Json(serde_json::json!({ "errors": errors }))).into_response()
+   }
+}
+
+fn coded(code: &'static str) -> FieldError {
+   FieldError {
+      field: String::new(),
+      code,
+      max: None,
+   }
 }
 
 async fn health(State(state): State<AppState>) -> (StatusCode, &'static str) {

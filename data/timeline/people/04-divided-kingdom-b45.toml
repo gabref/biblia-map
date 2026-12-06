@@ -166,7 +166,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 12:21", "2 Chr 24:26"]
-notes = "Estimated: 1 generation above jozacar (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jozacar (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shomer-father-of-jehozabad"
@@ -183,7 +183,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Ki 12:21"]
-notes = "Estimated: 1 generation above jehozabad-son-of-shomer (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jehozabad-son-of-shomer (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amittai"

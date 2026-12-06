@@ -298,14 +298,15 @@ notes = "Derived: the overthrow of Athaliah took place in the seventh year (2 Ki
 id = "jozacar"
 name = { en = "Jozacar", it = "Iozacar" }
 sex = "male"
+aliases = ["Zabad"]
 parents = ["shimeath"]
 region = "judah"
-refs = ["2 Ki 12:21"]
+refs = ["2 Ki 12:21", "2 Chr 24:26"]
 importance = "minor"
 tags = ["servant-of-king"]
 confidence = "high"
-sources = ["2 Ki 12:20-21"]
-notes = "Servant of Jehoash, son of Shimeath; one of the two who struck the king down at the house of the Mound (2 Ki 12:20-21). 2 Chr 24:26 gives Zabad, son of Shimeath the Ammonitess, which is probably the same man in another spelling (not stated). No parent link: Shimeath is left out (relation only)."
+sources = ["2 Ki 12:20-21", "2 Chr 24:26", { cite = "it-2 “Iozacar”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002533" }]
+notes = "Servant of Jehoash, son of Shimeath; one of the two who struck the king down at the house of the Mound (2 Ki 12:20-21). 2 Chr 24:26 names Zabad, son of Shimeath the Ammonitess, in the same plot; it-2 “Iozacar” (opened) says Iozacar is also called Zabad, so the two names are one man, merged here (the former entry zabad-son-of-shimeath, whose estimate is dropped). Not Zabad son of Ahlai (1 Chr 11:41). Shimeath is the entry shimeath (parent link, 2 Chr 24:26)."
 
 [[people.periods]]
 region = "judah"
@@ -320,14 +321,14 @@ notes = "Window: the end of the reign of Jehoash, 898-859 BCE, and the accession
 id = "jehozabad-son-of-shomer"
 name = { en = "Jehozabad (son of Shomer)", it = "Iozabad (figlio di Somer)" }
 sex = "male"
-parents = ["shomer-father-of-jehozabad"]
+parents = ["shomer-father-of-jehozabad", "shimrith"]
 region = "judah"
-refs = ["2 Ki 12:21"]
+refs = ["2 Ki 12:21", "2 Chr 24:26"]
 importance = "minor"
 tags = ["servant-of-king"]
 confidence = "high"
-sources = ["2 Ki 12:20-21"]
-notes = "Servant of Jehoash, son of Shomer; one of the two who struck the king down (2 Ki 12:20-21). 2 Chr 24:26 gives Jehozabad son of Shimrith the Moabitess; the parent’s name differs between the two books. No parent link: Shomer is left out (relation only)."
+sources = ["2 Ki 12:20-21", "2 Chr 24:26", { cite = "it-2 “Iozabad”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002399" }]
+notes = "Servant of Jehoash, one of the two who struck the king down (2 Ki 12:20-21, “Jehozabad the son of Shomer”). 2 Chr 24:26 names Jehozabad the son of Shimrith the Moabitess in the same plot. it-2 “Iozabad” (opened), entry 3, cites both accounts for one conspirator, son of a Moabite woman named Shimrith and of Shomer, so the two entries are one man, merged here with both parent identifications: Shomer (shomer-father-of-jehozabad) and Shimrith (shimrith, 2 Chr 24:26)."
 
 [[people.periods]]
 region = "judah"

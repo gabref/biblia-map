@@ -557,12 +557,13 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "hodiah-levite-explained-law"
-name = { en = "Hodiah (Levite)", it = "Odia (levita)" }
+name = { en = "Hodiah (Levite, Neh 8:7; 9:5)", it = "Odia (levita, Neemia 8:7; 9:5)" }
+tags = ["levite"]
 importance = "minor"
-refs = ["Neh 8:7"]
+refs = ["Neh 8:7", "Neh 9:5"]
 confidence = "high"
-sources = ["Neh 8:7", "Neh 8:2", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }]
-notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. it-1 “Hodiah” (opened), entry 2, says this Levite who assisted Ezra in explaining the Law was evidently also one of those who called on the people to bless Jehovah (Neh 9:5). The wording is qualified (“evidently”), so the entries stay separate (hodiah-levite-prayed-fast) and the identity is probable, not certain; neither is identified with a covenant signer of Neh 10:13 or 10:18."
+sources = ["Neh 8:7", "Neh 8:2", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }, "Neh 9:5"]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7) and among the Levites who called on the people to praise Jehovah at the fast and prayer of the 24th day (Neh 9:5). it-1 “Hodiah” (opened), entry 2, says the Levite who assisted Ezra in explaining the Law was “evidently also one of those who called upon the sons of Israel to bless Jehovah”; the wording is qualified, so the identity of the two appearances is probable, not certain. The covenant signers of Neh 10:13 and 10:18 are not merged with him: the article says their descendants, “if not they themselves”, sealed the agreement."
 
 [[people.periods]]
 place = "jerusalem"
@@ -573,6 +574,15 @@ confidence = "low"
 sources = ["Neh 8:7", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
 
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:5", "Neh 9:4", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
 id = "jamin-levite-explained-law"
 name = { en = "Jamin (Levite)", it = "Iamin (levita)" }

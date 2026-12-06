@@ -1951,7 +1951,7 @@ ismachiah,Ismachiah,Ismachia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,i
 jehiel-levite-overseer-hezekiah,Jehiel,Iehiel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jehiel-commissioner-hezekiah
 jerimoth-levite-overseer-hezekiah,Jerimoth,Ierimot,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jerimoth-commissioner-hezekiah
 jozabad-levite-overseer-hezekiah,Jozabad,Iozabad,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jozabad-commissioner-hezekiah
-mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-commissioner-hezekiah
+mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-son-of-amasai-hezekiah
 nahath-levite-overseer-hezekiah,Nahath,Naat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,nahath-commissioner-hezekiah
 imnah-father-of-kore,Imnah,Imna,,man,2 Chr 31:14,,"Levite, father of Kore",,imnah-father-of-kore
 kore-son-of-imnah,Kore,Core,,man,2 Chr 31:14,,"son of Imnah, Levite gatekeeper of the east",,kore-son-of-imnah
@@ -2748,7 +2748,7 @@ bartimaeus,Bartimaeus,Bartimeo,,man,Mark 10:46,,blind beggar of Jericho,,bartima
 timaeus,Timaeus,Timeo,,man,Mark 10:46,,father of Bartimaeus,,timaeus
 alexander-son-of-simon,Alexander,Alessandro,,man,Mark 15:21,,son of Simon of Cyrene,,alexander-son-of-simon
 rufus,Rufus,Rufo,,man,Mark 15:21,Rom 16:13,son of Simon of Cyrene,yes,rufus
-james-the-less,James the Less,Giacomo il minore,,man,Mark 15:40,Luke 24:10,"son of Mary, called the Less",yes,james-the-less
+james-the-less,James the Less,Giacomo il minore,,man,Mark 15:40,Luke 24:10,"son of Mary, called the Less",yes,james-son-of-alphaeus
 salome,Salome,Salome,,woman,Mark 15:40,Mark 16:1,woman at the stake and tomb,,salome
 theophilus,Theophilus,Teofilo,,man,Luke 1:3,Acts 1:1,addressee of Luke and Acts,,theophilus
 elizabeth,Elizabeth,Elisabetta,,woman,Luke 1:5,Luke 1:24; Luke 1:57,"wife of Zechariah, mother of John",,elizabeth
@@ -2813,7 +2813,7 @@ simon-father-of-judas-iscariot,Simon,Simone,,man,John 6:71,John 13:2,father of J
 lazarus-of-bethany,Lazarus,Lazzaro,,man,John 11:1,John 12:1,"brother of Mary and Martha, raised",,lazarus-of-bethany
 malchus,Malchus,Malco,,man,John 18:10,,"high priest's slave, ear cut off",,malchus
 clopas,Clopas,Clopa,,man,John 19:25,,husband of a Mary at the stake,yes,clopas
-mary-wife-of-clopas,Mary,Maria,,woman,John 19:25,,"wife of Clopas, stood by the torture stake",yes,mary-wife-of-clopas
+mary-wife-of-clopas,Mary,Maria,,woman,John 19:25,,"wife of Clopas, stood by the torture stake",yes,mary-mother-of-james-and-joses
 joseph-barsabbas,Joseph Barsabbas,Giuseppe Barsabba,,man,Acts 1:23,,"candidate to replace Judas Iscariot, also called Justus",,joseph-barsabbas
 matthias,Matthias,Mattia,,man,Acts 1:23,Acts 1:26,chosen to replace Judas,,matthias
 alexander-high-priestly-family,Alexander,Alessandro,,man,Acts 4:6,,related to the chief priest,,alexander-high-priestly-family

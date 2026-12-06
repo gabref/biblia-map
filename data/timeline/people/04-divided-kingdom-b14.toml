@@ -579,7 +579,7 @@ importance = "minor"
 tags = ["levite"]
 confidence = "high"
 sources = ["2 Chr 29:3", "2 Chr 29:12-17"]
-notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father is not an entry here, so no parent link is written."
+notes = "A Levite of the Gershonites, son of Joah, named among those who rose to work (2 Chr 29:12). His father is Joah (entry joah-son-of-zimmah-hezekiah, parent link), who acts in the same scene."
 
 [[people.periods]]
 region = "judah"

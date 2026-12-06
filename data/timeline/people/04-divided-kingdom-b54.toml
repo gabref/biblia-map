@@ -498,6 +498,15 @@ importance = "minor"
 sources = ["2 Chr 24:26"]
 notes = "2 Chr 24:26: the Moabitess, mother of Jehozabad, a conspirator against King Joash. Jehozabad has no entry in the data yet."
 
+[[people.periods]]
+region = "judah"
+when = { between = ["910 BCE", "865 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["2 Chr 24:26"]
+notes = "Estimated: 1 generation above jehozabad-son-of-shomer (reference year 858 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+
 [[people]]
 id = "hadlai"
 name = { en = "Hadlai", it = "Hadlai" }

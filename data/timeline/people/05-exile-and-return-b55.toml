@@ -813,8 +813,8 @@ when = { between = ["25 BCE", "20 CE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Matt 16:17"]
-notes = "Estimated: 1 generation above peter (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["Matt 16:17", "John 1:42"]
+notes = "Estimated: 1 generation above peter (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "barachiah"
@@ -843,27 +843,6 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Matt 27:56", "Mark 15:40"]
-notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
-
-
-[[people]]
-id = "james-the-less"
-name = { en = "James the Less (son of Mary)", it = "Giacomo il minore" }
-sex = "male"
-parents = ["mary-mother-of-james-and-joses"]
-born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"], notes = "At Jesus' death (33 CE) his mother is already called by his name, so he was born by then." }
-refs = ["Mark 15:40"]
-importance = "minor"
-sources = ["Mark 15:40"]
-notes = "Mark 15:40: “Mary the mother of James the Less and of Joses”. Mary is the entry mary-mother-of-james-and-joses. Not linked to James son of Alphaeus (entry james-son-of-alphaeus): the verse does not say they are one man."
-
-[[people.periods]]
-region = "galilee"
-when = { between = ["30 CE", "85 CE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Mark 15:40"]
 notes = "Estimated: 1 generation below mary-mother-of-james-and-joses (reference year 31 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and the window starts no later than 33 CE: its own stated birth (before 33 CE) means it was alive by then. Not a date stated by any source."
 
 

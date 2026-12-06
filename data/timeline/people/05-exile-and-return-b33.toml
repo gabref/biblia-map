@@ -240,26 +240,6 @@ confidence = "low"
 sources = ["Neh 10:9", "Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
 notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
-id = "hodiah-levite-prayed-fast"
-name = { en = "Hodiah (Levite, Neh 9:5)", it = "Odia (levita, Neemia 9:5)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 9:5"]
-tags = ["levite"]
-confidence = "high"
-sources = ["Neh 9:5", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:5). The Hodiah of Neh 8:7 (hodiah-levite-explained-law) may be the same man or not: no verse says. it-1 “Hodiah” (opened), entry 2, says this Levite who assisted Ezra in explaining the Law was evidently also one of those who called on the people to bless Jehovah (Neh 9:5). The wording is qualified (“evidently”), so the entries stay separate (hodiah-levite-explained-law) and the identity is probable, not certain; neither is identified with a covenant signer of Neh 10:13 or 10:18."
-
-[[people.periods]]
-place = "jerusalem"
-when = "455 BCE"
-role = "lived"
-label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
-confidence = "low"
-sources = ["Neh 9:5", "Neh 9:4", "Neh 9:1"]
-notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
-
-[[people]]
 id = "pethahiah-levite-prayed-fast"
 name = { en = "Pethahiah (Levite, Neh 9:5)", it = "Petaia (levita, Neemia 9:5)" }
 sex = "male"

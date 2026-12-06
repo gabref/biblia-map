@@ -342,3 +342,95 @@ async fn the_receipt_is_rate_limited() {
    }
    assert_eq!(app.get("/api/receipt/x").await.status, 429);
 }
+
+#[tokio::test]
+async fn a_missing_credit_row_is_created_with_a_proposed_name() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["credit"] = json!(false);
+   form["name"] = Value::Null;
+   let row = make(&app, form).await;
+   // the form always leaves a row behind; remove it to reach the creation branch
+   app.state.db.with(|c| {
+      c.execute("UPDATE submission SET contributor_id = NULL", [])
+         .unwrap();
+      c.execute("DELETE FROM credit", []).unwrap();
+   });
+   publish(&app, &row);
+   let res = app
+      .post_json(
+         &url(&row, "/credit"),
+         &json!({"credited": true, "name": "Berta"}),
+      )
+      .await;
+   assert_eq!(res.status, 200);
+   assert_eq!(res.json()["credit"]["proposedName"], "Berta");
+   assert_eq!(res.json()["credit"]["credited"], true);
+   assert_eq!(res.json()["credit"]["name"], Value::Null);
+   let (id, name, proposed, credited): (String, Option<String>, Option<String>, bool) =
+      app.state.db.with(|c| {
+         c.query_row(
+            "SELECT id, name, proposed_name, credited FROM credit WHERE submission_id = ?1",
+            [row.id],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+         )
+         .unwrap()
+      });
+   assert_eq!(
+      (name, proposed.as_deref(), credited),
+      (None, Some("Berta"), true)
+   );
+   assert_eq!(contributor_id(&app, &row), id);
+   assert_eq!(
+      app.get(&format!("/api/contributors?ids={id}")).await.json(),
+      json!({})
+   );
+}
+
+#[tokio::test]
+async fn a_name_added_to_an_uncredited_submission_waits_for_approval() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["credit"] = json!(false);
+   form["name"] = Value::Null;
+   let row = make(&app, form).await;
+   let cid = contributor_id(&app, &row);
+   publish(&app, &row);
+   let res = app
+      .post_json(
+         &url(&row, "/credit"),
+         &json!({"credited": true, "name": "Berta"}),
+      )
+      .await;
+   assert_eq!(res.json()["credit"]["proposedName"], "Berta");
+   assert_eq!(
+      app.get(&format!("/api/contributors?ids={cid}"))
+         .await
+         .json(),
+      json!({})
+   );
+}
+
+#[tokio::test]
+async fn gets_and_posts_share_the_receipt_budget() {
+   let app = TestApp::new();
+   for n in 0..30 {
+      let res = if n % 2 == 0 {
+         app.get_with("/api/receipt/x", &[("x-forwarded-for", "203.0.113.1")])
+            .await
+      } else {
+         app.post_json("/api/receipt/x/withdraw", &json!({})).await
+      };
+      assert_eq!(res.status, 404);
+   }
+   assert_eq!(
+      app.post_json("/api/receipt/x/email", &json!({"email": null}))
+         .await
+         .status,
+      429
+   );
+   let res = app
+      .get_with("/api/receipt/x", &[("x-forwarded-for", "203.0.113.1")])
+      .await;
+   assert_eq!(res.status, 429);
+}

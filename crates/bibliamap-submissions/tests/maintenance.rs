@@ -448,6 +448,35 @@ fn backups_replace_stale_partials_and_stay_private() {
    );
 }
 
+#[tokio::test]
+async fn every_maintenance_run_truncates_the_wal_even_when_it_changed_nothing() {
+   use std::sync::Arc;
+   let dir = tempfile::tempdir().unwrap();
+   let mut cfg = bibliamap_submissions::config::Config::for_tests();
+   cfg.database_path = dir.path().join("submissions.sqlite3");
+   let db = bibliamap_submissions::db::Db::open(&cfg.database_path).unwrap();
+   db.with(|c| {
+      c.execute("CREATE TABLE scratch (v TEXT)", []).unwrap();
+      c.execute("INSERT INTO scratch VALUES ('x')", []).unwrap();
+   });
+   let wal = dir.path().join("submissions.sqlite3-wal");
+   assert!(std::fs::metadata(&wal).unwrap().len() > 0);
+   let state = bibliamap_submissions::http::AppState::new(
+      cfg,
+      db,
+      Arc::new(bibliamap_submissions::clock::FakeClock::new(T0)),
+      Arc::new(bibliamap_submissions::mail::FakeMailer::default()),
+   );
+   bibliamap_submissions::tasks::spawn(state);
+   for _ in 0..400 {
+      if std::fs::metadata(&wal).unwrap().len() == 0 {
+         break;
+      }
+      tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+   }
+   assert_eq!(std::fs::metadata(&wal).unwrap().len(), 0);
+}
+
 #[test]
 fn deleted_values_are_overwritten_and_the_wal_is_truncated_after_a_purge() {
    let dir = tempfile::tempdir().unwrap();

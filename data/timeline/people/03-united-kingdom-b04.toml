@@ -341,11 +341,12 @@ sex = "male"
 parents = ["maoch"]
 roles = ["ruler"]
 region = "philistia"
-refs = ["1 Sam 21:10", "1 Sam 27:2"]
+aliases = ["Achish (son of Maacah)", "Achis (figlio di Maaca)"]
+refs = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Sam 21:10", "1 Sam 27:2"]
-notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). The Achish of 1 Ki 2:39, son of Maacah, in Solomon’s time may be the same man: it-1 “Achis” gives one Achish, son of Maoch or Maacah; the verses are some 40 years apart, so the two entries are not merged. Maoch is not in the data."
+sources = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40", "it-1 “Achis”"]
+notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). 1 Ki 2:39-40 gives a king of Gath, Achish son of Maacah, to whom two slaves of Shimei fled in Solomon’s reign; it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, who lived into Solomon’s reign, so he is one man with the Achish of David’s days, and the roughly 40 years between the verses are bridged by Insight. Merged from achish-son-of-maacah; his father Maoch (Maacah) is entry maoch."
 
 [[people.periods]]
 region = "philistia"
@@ -355,6 +356,15 @@ label = { en = "King of Gath; David takes refuge with him", it = "Re di Gat; Dav
 confidence = "low"
 sources = ["1 Sam 21:10", "1 Sam 27:2"]
 notes = "Window: David’s years before he became king, up to the end of Saul’s reign (1078 BCE, entry saul), open at the start because David’s own age does not matter for this person; the verses place this person in Saul’s lifetime and in David’s flight or youth. David is with him while Saul still lives (1 Sam 27:1-4)."
+
+[[people.periods]]
+region = "philistia"
+when = { between = ["1037 BCE", "998 BCE"] }
+role = "reigned"
+label = { en = "King of Gath; Shimei’s slaves flee to him", it = "Re di Gat; gli schiavi di Simei fuggono da lui" }
+confidence = "low"
+sources = ["1 Ki 2:39-40"]
+notes = "Window: Shimei was confined to Jerusalem by Solomon, and the flight came three years later (1 Ki 2:36-39), so it falls inside Solomon’s reign, 1037 to 998 BCE (entry solomon). The verses give no year."
 
 [[people]]
 id = "abiathar"

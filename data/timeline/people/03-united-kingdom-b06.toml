@@ -694,27 +694,6 @@ sources = ["1 Ki 1:8"]
 notes = "Window: the scene of 1 Ki 1:5-10 falls in David’s last days (1 Ki 1:1), inside his reign at Jerusalem (1070-1037 BCE, entry david) and before his death in 1037."
 
 [[people]]
-id = "achish-son-of-maacah"
-name = { en = "Achish (son of Maacah)", it = "Achis (figlio di Maaca)" }
-sex = "male"
-parents = ["maoch"]
-roles = ["ruler"]
-refs = ["1 Ki 2:39-40"]
-importance = "minor"
-sources = ["1 Ki 2:39-40"]
-notes = "King of Gath to whom two slaves of Shimei fled (1 Ki 2:39); Shimei went there to recover them (1 Ki 2:40). Whether he is the Achish of David’s days (1 Sam 21:10; 27:2) the verses do not say. His father Maacah is named only as a relation and is not entered. it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, so he may be the Achish of David’s days (entry achish-son-of-maoch); the two entries are not merged."
-confidence = "medium"
-
-[[people.periods]]
-region = "philistia"
-when = { between = ["1037 BCE", "998 BCE"] }
-role = "reigned"
-label = { en = "King of Gath", it = "Re di Gat" }
-confidence = "low"
-sources = ["1 Ki 2:39-40"]
-notes = "Window: Shimei was confined to Jerusalem by Solomon, and the flight came three years later (1 Ki 2:36-39), so it falls inside Solomon’s reign, 1037 to 998 BCE (entry solomon). The verses give no year."
-
-[[people]]
 id = "azariah-son-of-zadok"
 name = { en = "Azariah (son of Zadok)", it = "Azaria (figlio di Zadoc)" }
 sex = "male"

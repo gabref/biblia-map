@@ -613,7 +613,8 @@ sex = "male"
 refs = ["1 Sam 27:2", "1 Ki 2:39"]
 importance = "minor"
 aliases = ["Maacah", "Maaca"]
-notes = "1 Sam 27:2: father of Achish, king of Gath; 1 Ki 2:39 gives the father of the king of Gath as Maacah. it-1 “Achis” (opened) says Achish was the son of Maoch or Maacah, so the two are variant forms of one name. A man, not the women named Maacah. Merged from maacah-father-of-achish."
+sources = ["1 Sam 27:2", "1 Ki 2:39", "it-1 “Achis”"]
+notes = "1 Sam 27:2: father of Achish, king of Gath; 1 Ki 2:39 gives the father of the king of Gath as Maacah. it-1 “Achis” (opened) says Achish was the son of Maoch or Maacah, so the two are variant forms of one name. A man, not the women named Maacah. His son is entry achish-son-of-maoch (the king of 1 Sam 27:2 and 1 Ki 2:39). Merged from maacah-father-of-achish."
 
 [[people.periods]]
 region = "philistia"

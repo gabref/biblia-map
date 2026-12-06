@@ -374,6 +374,35 @@ class Windows(unittest.TestCase):
         self.assertEqual(e.region, "egypt")  # the person's own region wins
         self.assertIn("2 generations above dated (reference year 700 BCE, from its first period)", e.notes)
 
+    def test_relative_scene_region_only_when_it_overlaps_the_window(self):
+        tree = """
+            [[people]]
+            id = "mid"
+            name = "Mid"
+
+            [[people]]
+            id = "kid"
+            name = "Kid"
+            parents = ["mid"]
+            born = "700 BCE"
+
+            [[people]]
+            id = "grandkid"
+            name = "Grandkid"
+            parents = ["kid"]
+
+            [[people.periods]]
+            region = "canaan"
+            when = "{scene}"
+            """
+        # mid is one generation above kid (born 700 BCE): the window is 740-720 BCE, and kid has
+        # no region, so the region would come from grandkid's scene, if the scene overlaps it
+        far = est_for(self.load(tree.format(scene="c. 600 BCE - 560 BCE")), "mid")
+        self.assertEqual(far.target, "born")  # the scene starts long after the window: no region
+        self.assertIsNone(far.region)
+        near = est_for(self.load(tree.format(scene="c. 735 BCE - 560 BCE")), "mid")
+        self.assertEqual(near.region, "canaan")  # the scene runs through the window
+
     def test_intersection(self):
         data = self.load(FAMILY + """
             [[people]]
@@ -563,6 +592,7 @@ class Windows(unittest.TestCase):
         [[people]]
         id = "open-kid"
         name = "Kid"
+        region = "egypt"
         parents = ["open"]
         """
 
@@ -821,7 +851,7 @@ class Regions(unittest.TestCase):
             [[people]]
             id = "king"
             name = "King"
-            periods = [{ region = "judah", when = "900 BCE" }]
+            periods = [{ region = "judah", when = "900 BCE - 850 BCE" }]
 
             [[people]]
             id = "prince"
@@ -976,6 +1006,7 @@ born = "1000 BCE"
 [[people]]
 id = "izhar"
 name = "Izhar"
+region = "sinai"
 parents = ["levi"]
 
 [[people]]
@@ -1038,7 +1069,7 @@ class Scenes(unittest.TestCase):
             fx.close()
 
     def test_birth_window_written_as_born_when_mixed(self):
-        fx = Fixture({"s.toml": SCENES.replace('region = "sinai", ', 'place = "nowhere", ')})
+        fx = Fixture({"s.toml": SCENES.replace('region = "sinai"\n', '').replace('region = "sinai", ', 'place = "nowhere", ')})
         try:
             e = est_for(fx.data(), "izhar")
             self.assertEqual((e.status, e.target), ("estimated", "born"))
@@ -1505,7 +1536,7 @@ class StatedBounds(unittest.TestCase):
 
             [[people.periods]]
             region = "galilee"
-            when = "c. 20 CE"
+            when = "c. 20 CE - c. 60 CE"
 
             [[people]]
             id = "joses"

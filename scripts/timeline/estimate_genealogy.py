@@ -975,7 +975,17 @@ def anchor_text(people, hit: Hit, gl, eras: set[str], direction: str, data: Data
 NOT_HOME_ROLES = {"exiled", "imprisoned"}
 
 
-def longest_period_region(person: Person, place_region: dict) -> object:
+def period_overlaps(w: When, window: tuple[float, float]) -> bool:
+    """Whether a period's years overlap the window; an open end reaches without limit."""
+    start = w.start.mid() if w.start is not None else float("-inf")
+    end = w.end.mid() if w.end is not None else float("inf")
+    return end >= window[0] and start <= window[1]
+
+
+def longest_period_region(person: Person, place_region: dict,
+                          window: tuple[float, float] | None = None) -> object:
+    """The region of the person's longest real period; with a window, only periods whose years
+    overlap it count (a relative's scene says nothing about a window that ends before it)."""
     best, best_len = None, -1.0
     for period in as_list(person.raw.get("periods")):
         if not isinstance(period, dict) or is_estimate(period) or period.get("role") in NOT_HOME_ROLES:
@@ -990,14 +1000,22 @@ def longest_period_region(person: Person, place_region: dict) -> object:
             length = w.end_ref() - w.start_ref()
         except (DateError, KeyError):
             continue
+        if window is not None and not period_overlaps(w, window):
+            continue
         if length > best_len:
             best, best_len = region, length
     return best
 
 
-def own_region(person: Person, place_region: dict) -> object:
-    """A person's region: the longest real period's, else the entry's own `region`."""
-    return longest_period_region(person, place_region) or person.raw.get("region") or None
+def own_region(person: Person, place_region: dict, window: tuple[float, float] | None = None) -> object:
+    """A person's region: the longest real period's (overlapping the window, when one is given),
+    else the entry's own `region` (not when the window is given and every scene lies outside it)."""
+    found = longest_period_region(person, place_region, window)
+    if found:
+        return found
+    if window is not None and longest_period_region(person, place_region):
+        return None  # it has scenes, but none near the window: its `region` is not known to fit it
+    return person.raw.get("region") or None
 
 
 def relatives(people: dict[str, Person], start: str, max_gen: int) -> list[tuple[int, int, str]]:
@@ -1023,17 +1041,18 @@ def relatives(people: dict[str, Person], start: str, max_gen: int) -> list[tuple
     return sorted(out.values())
 
 
-def pick_region(data: Data, p: Person, anchors: list[Hit], max_gen: int = 6) -> tuple[object, tuple[str, int] | None]:
+def pick_region(data: Data, p: Person, anchors: list[Hit], max_gen: int = 6,
+                window: tuple[float, float] | None = None) -> tuple[object, tuple[str, int] | None]:
     """The person's own region; else the anchors' (nearest first); else the nearest relative
     straight up or down (within max_gen) that has one. Returns the region and where it came from."""
     if p.raw.get("region"):
         return p.raw["region"], (p.id, 0)
     for hit in anchors:
-        r = own_region(data.people[hit.anchor], data.place_region)
+        r = own_region(data.people[hit.anchor], data.place_region, window)
         if r:
             return r, (hit.anchor, hit.gens)
     for dist, _, rid in relatives(data.people, p.id, max_gen):
-        r = own_region(data.people[rid], data.place_region)
+        r = own_region(data.people[rid], data.place_region, window)
         if r:
             return r, (rid, dist)
     return None, None
@@ -1347,7 +1366,7 @@ def finish(data: Data, p: Person, above: Hit | None, below: Hit | None, lo: floa
     own = p.born
     floruit = has is not None and "floruit" in has
     anchors = sorted([h for h in (above, below) if h], key=lambda h: h.gens)
-    region, region_from = pick_region(data, p, anchors, max_gen)
+    region, region_from = pick_region(data, p, anchors, max_gen, (lo, hi))
     target = "period"
     tail = ". Not a date stated by any source."
     status, reason = "estimated", ""
@@ -1562,6 +1581,12 @@ def born_line(est: Estimate) -> list[str]:
     return ["born = { " + ", ".join(items) + " }\n"]
 
 
+def dropped(est: Estimate) -> bool:
+    """A refreshed estimate that finds no region: its older Estimated: period is removed, because
+    the region it carries was taken from a relative's scene that does not fit the person."""
+    return est.status == "no-region" and any(isinstance(x, dict) and is_estimate(x) for x in as_list(est.person.raw.get("periods")))
+
+
 def estimate_lines(est: Estimate) -> list[str]:
     return born_line(est) if est.target == "born" else period_block(est)
 
@@ -1632,6 +1657,17 @@ def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
         raise WriteError("could not match [[people]] headers to entries; edit by hand")
     for index, block in sorted(edits, key=lambda e: -secs[e[0]][0]):
         start, end = secs[index]
+        if not block:  # no region is known any more: the older Estimated: period or birth is removed
+            old_period = estimate_period_range(lines, start, end)
+            if old_period:
+                i, k = old_period
+                if i > start and not lines[i - 1].strip():
+                    i -= 1
+                del lines[i:k]
+            old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
+            if old_born is not None:
+                del lines[old_born]
+            continue
         as_born = ESTIMATE_BORN.match(block[0]) is not None
         old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
         old_period = estimate_period_range(lines, start, end)
@@ -1682,7 +1718,7 @@ def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None,
     by_file: dict[Path, list[Estimate]] = {}
     limited = only is not None or only_ids is not None
     for e in ests:
-        if e.status != "estimated":
+        if e.status != "estimated" and not dropped(e):
             continue
         if limited and e.person.file.resolve() not in (only or set()) and e.person.id not in (only_ids or set()):
             continue
@@ -1691,15 +1727,17 @@ def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None,
     for path, items in sorted(by_file.items()):
         text = data.files[path]
         try:
-            new = edit_text(text, [(e.person.index, estimate_lines(e)) for e in items])
+            new = edit_text(text, [(e.person.index, [] if dropped(e) else estimate_lines(e)) for e in items])
             doc = tomllib.loads(new)
             check_written(doc, items)
         except (WriteError, tomllib.TOMLDecodeError) as err:
             messages.append(f"NOT written {path}: {err}")
             continue
         path.write_text(new, encoding="utf-8")
-        births = sum(1 for e in items if e.target == "born")
-        messages.append(f"wrote {len(items)} estimate(s) to {path}"
+        births = sum(1 for e in items if e.target == "born" and e.status == "estimated")
+        gone = sum(1 for e in items if dropped(e))
+        messages.append(f"wrote {len(items) - gone} estimate(s) to {path}"
+                        + (f", removed {gone} older estimate(s) that no region fits any more" if gone else "")
                         + (f" ({births} as the birth, no region known)" if births else ""))
     return messages
 
@@ -1710,6 +1748,10 @@ def check_written(doc: dict, items: list[Estimate]) -> None:
         entry = people[e.person.index]
         if entry.get("id") != e.person.id:
             raise WriteError(f"entry {e.person.index} is not {e.person.id} after editing")
+        if dropped(e):
+            if any(isinstance(x, dict) and is_estimate(x) for x in as_list(entry.get("periods"))):
+                raise WriteError(f"{e.person.id}: an Estimated: period is left after removing it")
+            continue
         est = [x for x in as_list(entry.get("periods")) if isinstance(x, dict) and is_estimate(x)]
         born = entry.get("born")
         born_est = isinstance(born, dict) and is_estimate(born)

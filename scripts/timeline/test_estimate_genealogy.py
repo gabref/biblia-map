@@ -1028,6 +1028,93 @@ periods = [{ region = "sinai", when = "1010 BCE" }]
 """
 
 
+class Removal(unittest.TestCase):
+    """A refresh that finds no region removes the older Estimated: period, and only that one."""
+
+    TWO = """[[people]]
+id = "a"
+name = "A"
+
+[[people.periods]]
+region = "egypt"
+when = "c. 800 BCE"
+notes = "Written by hand."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["740 BCE", "720 BCE"] }
+notes = "Estimated: test. Not a date stated by any source."
+
+[[people]]
+id = "b"
+name = "B"
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["740 BCE", "720 BCE"] }
+notes = "Estimated: test. Not a date stated by any source."
+"""
+
+    def test_empty_block_removes_only_the_estimate(self):
+        for index in (0, 1):  # the second entry is the last in the file
+            new = eg.edit_text(self.TWO, [(index, [])])
+            doc = tomllib.loads(new)
+            periods = doc["people"][index].get("periods", [])
+            self.assertFalse(any(eg.is_estimate(x) for x in periods))
+            self.assertEqual(len(doc["people"]), 2)
+        kept = tomllib.loads(eg.edit_text(self.TWO, [(0, [])]))["people"][0]["periods"]
+        self.assertEqual([x["notes"] for x in kept], ["Written by hand."])
+        self.assertEqual(len(tomllib.loads(eg.edit_text(self.TWO, [(0, []), (1, [])]))["people"]), 2)
+        doubled = '[[people]]\nid = "d"\nname = "D"\n\n[[people.periods]]\nregion = "sinai"\nwhen = { between = ["740 BCE", "720 BCE"] }\nnotes = "Estimated: test."\n\n[[people.periods]]\nregion = "sinai"\nwhen = { between = ["740 BCE", "720 BCE"] }\nnotes = "Estimated: test."\n'
+        doc = tomllib.loads(eg.edit_text(doubled, [(0, [])]))
+        self.assertFalse(any(eg.is_estimate(x) for x in doc["people"][0].get("periods", [])))
+
+    def test_empty_block_with_an_estimated_birth_in_the_same_entry(self):
+        text = ('[[people]]\nid = "c"\nname = "C"\nborn = { between = ["740 BCE", "720 BCE"], '
+                'notes = "Estimated: test." }\n\n[[people.periods]]\nregion = "sinai"\n'
+                'when = "c. 700 BCE"\nnotes = "Written by hand."\n')
+        doc = tomllib.loads(eg.edit_text(text, [(0, [])]))
+        self.assertEqual(len(doc["people"][0]["periods"]), 1)
+
+    def test_refresh_drops_an_older_period_when_no_region_fits(self):
+        fx = Fixture({"a.toml": """
+            [[people]]
+            id = "mid"
+            name = "Mid"
+            born = "before 710 BCE"
+
+            [[people.periods]]
+            region = "canaan"
+            when = { between = ["740 BCE", "720 BCE"] }
+            role = "lived"
+            notes = "Estimated: old."
+
+            [[people]]
+            id = "kid"
+            name = "Kid"
+            parents = ["mid"]
+            born = "700 BCE"
+
+            [[people]]
+            id = "grandkid"
+            name = "Grandkid"
+            parents = ["kid"]
+
+            [[people.periods]]
+            region = "canaan"
+            when = "c. 600 BCE - 560 BCE"
+            """, "m.toml": MEASURE})
+        try:
+            out = fx.run("--write", "--refresh")
+            self.assertIn("removed 1 older estimate", out)
+            doc = tomllib.loads(fx.text("a.toml"))
+            mid = next(x for x in doc["people"] if x["id"] == "mid")
+            self.assertEqual(mid.get("periods", []), [])
+            self.assertEqual(fx.run("--write", "--refresh").count("removed"), 0)  # a fixed point
+        finally:
+            fx.close()
+
+
 class Scenes(unittest.TestCase):
     """Fix 4: a birth window and a first-period window are different moments of one life."""
 

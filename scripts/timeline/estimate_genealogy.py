@@ -1459,7 +1459,10 @@ def estimate_all(data: Data, gl: dict[tuple[str, str], GenLength], max_gen: int,
     parents_first(data, out)
     for est in out:
         if est.person.estimated and est.status not in ("estimated", "skipped"):
-            est.reason += "; its older Estimated: period stays in the file, check it by hand"
+            if dropped(est):
+                est.reason += "; its older Estimated: period is removed with --write (no region fits it any more)"
+            else:
+                est.reason += "; its older Estimated: period stays in the file, check it by hand"
     return out
 
 
@@ -1658,15 +1661,16 @@ def edit_text(text: str, edits: list[tuple[int, list[str]]]) -> str:
     for index, block in sorted(edits, key=lambda e: -secs[e[0]][0]):
         start, end = secs[index]
         if not block:  # no region is known any more: the older Estimated: period or birth is removed
-            old_period = estimate_period_range(lines, start, end)
-            if old_period:
+            old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
+            if old_born is not None:
+                del lines[old_born]
+                end -= 1
+            while (old_period := estimate_period_range(lines, start, end)):  # a doubled estimate goes too
                 i, k = old_period
                 if i > start and not lines[i - 1].strip():
                     i -= 1
                 del lines[i:k]
-            old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
-            if old_born is not None:
-                del lines[old_born]
+                end -= k - i
             continue
         as_born = ESTIMATE_BORN.match(block[0]) is not None
         old_born = next((n for n in range(start, plain_end(lines, start, end)) if ESTIMATE_BORN.match(lines[n])), None)
@@ -1736,7 +1740,8 @@ def write_estimates(data: Data, ests: list[Estimate], only: set[Path] | None,
         path.write_text(new, encoding="utf-8")
         births = sum(1 for e in items if e.target == "born" and e.status == "estimated")
         gone = sum(1 for e in items if dropped(e))
-        messages.append(f"wrote {len(items) - gone} estimate(s) to {path}"
+        wrote = f"wrote {len(items) - gone} estimate(s) to {path}" if len(items) > gone else f"edited {path}"
+        messages.append(wrote
                         + (f", removed {gone} older estimate(s) that no region fits any more" if gone else "")
                         + (f" ({births} as the birth, no region known)" if births else ""))
     return messages

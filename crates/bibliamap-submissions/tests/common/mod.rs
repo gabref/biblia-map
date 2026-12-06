@@ -87,6 +87,11 @@ impl TestApp {
       }
    }
 
+   /// Sends a request built by the caller.
+   pub async fn send_raw(&self, req: Request<Body>) -> TestResponse {
+      self.send(req).await
+   }
+
    pub async fn get(&self, uri: &str) -> TestResponse {
       self.get_with(uri, &[]).await
    }
@@ -274,6 +279,18 @@ impl TestApp {
          format!("csrf:{id}").as_bytes(),
       );
       (cookie, csrf)
+   }
+
+   /// Lets spawned tasks run until the FakeMailer holds `n` mails or about a second has passed;
+   /// returns how many it holds. Callers assert the count.
+   pub async fn wait_for_mail(&self, n: usize) -> usize {
+      for _ in 0..200 {
+         if self.mailer.sent().len() >= n {
+            break;
+         }
+         tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+      }
+      self.mailer.sent().len()
    }
 
    /// A GET with a fresh admin session.

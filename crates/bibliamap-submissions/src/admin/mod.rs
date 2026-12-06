@@ -8,14 +8,16 @@ pub use auth::{AdminError, create_admin};
 pub use session::{AdminSession, check_post};
 
 use axum::Router;
-use axum::http::StatusCode;
-use axum::middleware;
-use axum::response::Response;
+use axum::extract::Request;
+use axum::http::{HeaderValue, StatusCode, Uri, header};
+use axum::middleware::{self, Next};
+use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 
 use crate::http::AppState;
 
-/// Nested at `/api/admin/`. The session gate wraps every route and the fallback.
+/// Nested at `/api/admin/`. The session gate wraps every route and the fallback, and the admin
+/// headers wrap the gate, so its refusals and axum's own rejections carry them too.
 pub fn router(state: AppState) -> Router<AppState> {
    Router::new()
       .route("/", get(home))
@@ -29,6 +31,39 @@ pub fn router(state: AppState) -> Router<AppState> {
       )
       .fallback(not_found)
       .layer(middleware::from_fn_with_state(state, session::gate))
+      .layer(middleware::from_fn(admin_headers))
+}
+
+/// CSP, `Referrer-Policy: same-origin` (forms must send their real `Origin`) and `nosniff` on every
+/// admin response.
+async fn admin_headers(req: Request, next: Next) -> Response {
+   let mut res = next.run(req).await;
+   let headers = res.headers_mut();
+   headers.insert(
+      header::CONTENT_SECURITY_POLICY,
+      HeaderValue::from_static(html::CSP),
+   );
+   headers.insert(
+      header::REFERRER_POLICY,
+      HeaderValue::from_static("same-origin"),
+   );
+   headers.insert(
+      header::X_CONTENT_TYPE_OPTIONS,
+      HeaderValue::from_static("nosniff"),
+   );
+   res
+}
+
+/// `/api/admin` without the slash: 308 to `/api/admin/`, query kept.
+pub async fn to_slash(uri: Uri) -> Response {
+   let location = match uri.query() {
+      Some(q) => format!("/api/admin/?{q}"),
+      None => "/api/admin/".to_owned(),
+   };
+   match HeaderValue::from_str(&location) {
+      Ok(value) => (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, value)]).into_response(),
+      Err(_) => html::see_other("/api/admin/"),
+   }
 }
 
 /// `GET /api/admin/`: a placeholder until the review queue exists.

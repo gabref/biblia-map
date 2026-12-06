@@ -9,7 +9,7 @@ use axum::extract::{MatchedPath, Request, State};
 use axum::http::{HeaderValue, Method, StatusCode, header};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Response};
-use axum::routing::{get, post};
+use axum::routing::{any, get, post};
 use tokio::sync::{Mutex, Notify};
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
@@ -88,6 +88,7 @@ pub fn app(state: AppState) -> Router {
       .route("/api/receipt/{token}/withdraw", post(receipt::withdraw))
       .route("/api/contributors", get(public::contributors))
       .route("/api/privacy-contact", get(public::privacy_contact))
+      .route("/api/admin", any(admin::to_slash))
       .nest("/api/admin/", admin::router(state.clone()))
       .with_state(state)
       .layer(RequestBodyLimitLayer::new(BODY_LIMIT))
@@ -193,9 +194,9 @@ async fn health(State(state): State<AppState>) -> (StatusCode, &'static str) {
 
 pub async fn security_headers(req: Request, next: Next) -> Response {
    let path = req.uri().path();
+   let admin = path == "/api/admin" || path.starts_with("/api/admin/");
    let sensitive = req.method() == Method::POST
-      || path == "/api/admin"
-      || path.starts_with("/api/admin/")
+      || admin
       || path == "/api/receipt"
       || path.starts_with("/api/receipt/");
    let mut res = next.run(req).await;
@@ -207,10 +208,10 @@ pub async fn security_headers(req: Request, next: Next) -> Response {
    headers.insert("x-robots-tag", HeaderValue::from_static("noindex"));
    if sensitive {
       headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-      headers.insert(
-         header::REFERRER_POLICY,
-         HeaderValue::from_static("no-referrer"),
-      );
+      // Admin pages hold HTML forms: under `no-referrer` browsers send `Origin: null` on their
+      // POSTs, which the Origin check refuses. `same-origin` still sends no Referer elsewhere.
+      let policy = if admin { "same-origin" } else { "no-referrer" };
+      headers.insert(header::REFERRER_POLICY, HeaderValue::from_static(policy));
    }
    res
 }

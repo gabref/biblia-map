@@ -266,6 +266,7 @@ async fn forgot_answers_the_same_and_the_link_works_once() {
          .text()
          .contains("If this is the admin address, a link is on its way.")
    );
+   assert_eq!(app.wait_for_mail(1).await, 1);
    let sent = app.mailer.sent();
    assert_eq!(sent.len(), 1);
    assert_eq!(sent[0].to, "admin@example.test");
@@ -345,6 +346,7 @@ async fn forgot_answers_the_same_and_the_link_works_once() {
       )
       .await;
    assert_eq!(res.status, 200);
+   assert_eq!(app.wait_for_mail(2).await, 2);
    let sent = app.mailer.sent();
    assert_eq!(sent.len(), 2);
    let late = reset_path(&sent[1].text);
@@ -525,4 +527,186 @@ fn admin_create_reads_the_password_from_stdin() {
    assert_eq!(email, "admin@example.test");
    assert!(hash.starts_with("$argon2id$v=19$m=19456,t=2,p=1$"));
    assert!(!hash.contains("correct horse battery"));
+}
+
+#[tokio::test]
+async fn admin_pages_let_forms_send_their_origin() {
+   let app = TestApp::new();
+   // `no-referrer` makes browsers send `Origin: null` on form POSTs, which `check_post` refuses;
+   // `same-origin` sends the real origin to us and still no Referer (with a reset token) elsewhere.
+   let page = app.get("/api/admin/login").await;
+   assert_eq!(page.headers["referrer-policy"], "same-origin");
+   assert_eq!(page.headers["x-content-type-options"], "nosniff");
+   let gated = app.get("/api/admin/submissions/1").await;
+   assert_eq!(gated.status, 303);
+   assert_eq!(gated.headers["referrer-policy"], "same-origin");
+   assert_eq!(gated.headers["content-security-policy"], CSP);
+   // The public API keeps `no-referrer`.
+   let receipt = app.get("/api/receipt/unknown-token").await;
+   assert_eq!(receipt.headers["referrer-policy"], "no-referrer");
+}
+
+#[tokio::test]
+async fn rejections_in_the_admin_area_carry_the_headers() {
+   let app = TestApp::new();
+   let base = app.state.cfg.public_base_url.clone();
+   // A body axum's `Form` refuses before the handler runs.
+   let res = app
+      .send_raw(
+         axum::http::Request::builder()
+            .method("POST")
+            .uri("/api/admin/login")
+            .header("content-type", "application/json")
+            .header("origin", base.as_str())
+            .body(axum::body::Body::from("{}"))
+            .unwrap(),
+      )
+      .await;
+   assert_eq!(res.status, 415);
+   assert_eq!(res.headers["content-security-policy"], CSP);
+   assert_eq!(res.headers["referrer-policy"], "same-origin");
+   assert_eq!(res.headers["x-content-type-options"], "nosniff");
+}
+
+#[tokio::test]
+async fn the_gate_checks_the_origin_of_every_post() {
+   let app = TestApp::new();
+   let (cookie, csrf) = app.login().await;
+   let base = app.state.cfg.public_base_url.clone();
+   let ip = "203.0.113.70";
+   let fields = [("csrf", csrf.as_str())];
+   // A path with no handler yet: only the gate stands between the request and the fallback.
+   let res = app
+      .post_form_as(
+         "/api/admin/submissions/1/move",
+         &fields,
+         Some(&cookie),
+         None,
+         ip,
+      )
+      .await;
+   assert_eq!(res.status, 403);
+   let res = app
+      .post_form_as(
+         "/api/admin/submissions/1/move",
+         &fields,
+         Some(&cookie),
+         Some("https://evil.example"),
+         ip,
+      )
+      .await;
+   assert_eq!(res.status, 403);
+   let res = app
+      .post_form_as(
+         "/api/admin/submissions/1/move",
+         &fields,
+         Some(&cookie),
+         Some(&base),
+         ip,
+      )
+      .await;
+   assert_eq!(res.status, 404);
+}
+
+#[tokio::test]
+async fn the_reset_mail_leaves_after_the_answer() {
+   let app = TestApp::new();
+   admin(&app);
+   let res = app
+      .post_form_from(
+         "/api/admin/forgot",
+         &[("email", "admin@example.test")],
+         "203.0.113.80",
+      )
+      .await;
+   assert_eq!(res.status, 200);
+   // Nothing of the matching branch ran before the answer, so its timing cannot tell.
+   assert_eq!(app.count("reset_token"), 0);
+   assert!(app.mailer.sent().is_empty());
+   assert_eq!(app.wait_for_mail(1).await, 1);
+   assert_eq!(app.count("reset_token"), 1);
+}
+
+#[tokio::test]
+async fn reset_mail_is_capped_per_account_across_addresses() {
+   let app = TestApp::new();
+   admin(&app);
+   let mut bodies = Vec::new();
+   for ip in [
+      "203.0.113.90",
+      "203.0.113.91",
+      "203.0.113.92",
+      "203.0.113.93",
+   ] {
+      let res = app
+         .post_form_from("/api/admin/forgot", &[("email", "admin@example.test")], ip)
+         .await;
+      assert_eq!(res.status, 200);
+      bodies.push(res.body);
+      // Let each send finish, so the count below is not a race.
+      app.wait_for_mail(bodies.len().min(3)).await;
+   }
+   assert!(bodies.windows(2).all(|w| w[0] == w[1]));
+   // Three mails an hour for the account, whatever the address; the fourth answer is the same page.
+   assert_eq!(app.wait_for_mail(4).await, 3);
+   app.clock.advance(3600);
+   let res = app
+      .post_form_from(
+         "/api/admin/forgot",
+         &[("email", "admin@example.test")],
+         "203.0.113.94",
+      )
+      .await;
+   assert_eq!(res.status, 200);
+   assert_eq!(app.wait_for_mail(4).await, 4);
+}
+
+#[tokio::test]
+async fn a_reset_lifts_the_login_lock() {
+   let app = TestApp::new();
+   admin(&app);
+   for _ in 0..5 {
+      login_from(&app, "wrong password!!", "/api/admin/", "203.0.113.60").await;
+   }
+   assert_eq!(
+      login_from(&app, ADMIN_PASSWORD, "/api/admin/", "203.0.113.61")
+         .await
+         .status,
+      429
+   );
+   app.post_form_from(
+      "/api/admin/forgot",
+      &[("email", "admin@example.test")],
+      "203.0.113.60",
+   )
+   .await;
+   assert_eq!(app.wait_for_mail(1).await, 1);
+   let path = reset_path(&app.mailer.sent()[0].text);
+   let res = app
+      .post_form_from(
+         &path,
+         &[
+            ("password", "a new long passphrase"),
+            ("password2", "a new long passphrase"),
+         ],
+         "203.0.113.60",
+      )
+      .await;
+   assert_eq!(res.status, 303);
+   // Both the account counter and the resetting address's counter are cleared.
+   for ip in ["203.0.113.60", "203.0.113.61"] {
+      let res = login_from(&app, "a new long passphrase", "/api/admin/", ip).await;
+      assert_eq!(res.status, 303, "{ip}");
+   }
+}
+
+#[tokio::test]
+async fn the_bare_admin_path_redirects_to_the_slash() {
+   let app = TestApp::new();
+   let res = app.get("/api/admin").await;
+   assert_eq!(res.status, 308);
+   assert_eq!(location(&res), "/api/admin/");
+   let res = app.get("/api/admin?state=accepted").await;
+   assert_eq!(res.status, 308);
+   assert_eq!(location(&res), "/api/admin/?state=accepted");
 }

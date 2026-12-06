@@ -180,7 +180,8 @@ pub async fn login_submit(
    let next = safe_next(&form.next).to_owned();
    let ip = ip_key(&headers, &peer);
    // One check at a time, so parallel guesses cannot all pass `peek` before any failure is counted.
-   let _turn = state.login_lock().lock().await;
+   // Held over peek → verify → hit only.
+   let turn = state.login_lock().lock().await;
    let now = state.clock.now();
    let limits = state.limits();
    let wait = [
@@ -224,8 +225,10 @@ pub async fn login_submit(
    if !(email_ok && verified) {
       limits.hit(&LOGIN_FAILURES, &ip, now).ok();
       limits.hit(&LOGIN_FAILURES, ACCOUNT_KEY, now).ok();
+      drop(turn);
       return login_form(StatusCode::OK, &next, Some("Wrong email or password."));
    }
+   drop(turn);
 
    let cookie = match AdminSession::start(&state, now).await {
       Ok(cookie) => cookie,
@@ -320,8 +323,12 @@ pub async fn forgot_submit(
          return server_error();
       }
    };
-   if matched {
-      send_reset_link(&state, now).await;
+   // On a match the link is stored and mailed after the answer, so the response time is the same
+   // either way. At most 3 links an hour for the account across all addresses, so many addresses
+   // cannot use up the daily mail cap; over that, nothing is sent and the answer stays the same.
+   if matched && state.limits().hit(&FORGOT, ACCOUNT_KEY, now).is_ok() {
+      let state = state.clone();
+      tokio::spawn(async move { send_reset_link(&state, now).await });
    }
    html::message(
       StatusCode::OK,
@@ -418,10 +425,12 @@ pub struct ResetForm {
    password2: String,
 }
 
-/// `POST /api/admin/reset/{token}`: sets the password, uses up every reset link, ends every session.
+/// `POST /api/admin/reset/{token}`: sets the password, uses up every reset link, ends every session,
+/// and lifts the login lock of the account and of the address that reset it.
 pub async fn reset_submit(
    State(state): State<AppState>,
    headers: HeaderMap,
+   peer: Peer,
    Path(token): Path<String>,
    Form(form): Form<ResetForm>,
 ) -> Response {
@@ -479,7 +488,12 @@ pub async fn reset_submit(
       })
       .await;
    match done {
-      Ok(true) => see_other(LOGIN),
+      Ok(true) => {
+         let limits = state.limits();
+         limits.clear(&LOGIN_FAILURES, ACCOUNT_KEY);
+         limits.clear(&LOGIN_FAILURES, &ip_key(&headers, &peer));
+         see_other(LOGIN)
+      }
       Ok(false) => link_gone(),
       Err(err) => {
          tracing::error!("admin: could not reset the password: {err}");

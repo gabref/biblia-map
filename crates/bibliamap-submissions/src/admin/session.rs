@@ -207,9 +207,14 @@ fn is_open(path: &str) -> bool {
       .is_some_and(|token| !token.is_empty() && !token.contains('/'))
 }
 
-/// Middleware over the whole admin nest, its fallback included: everything but the open paths
-/// needs a live session, which is handed on to the handler.
+/// Middleware over the whole admin nest, its fallback included: every request other than GET or
+/// HEAD needs the right `Origin` (handlers still check the CSRF token), and everything but the open
+/// paths needs a live session, which is handed on to the handler.
 pub async fn gate(State(state): State<AppState>, mut req: Request, next: Next) -> Response {
+   let navigation = matches!(*req.method(), Method::GET | Method::HEAD);
+   if !navigation && check_post(req.headers(), &state.cfg, None, None).is_err() {
+      return forbidden();
+   }
    let uri = original_uri(req.extensions().get::<OriginalUri>(), req.uri());
    if is_open(uri.path()) {
       return next.run(req).await;

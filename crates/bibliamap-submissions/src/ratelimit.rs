@@ -101,6 +101,11 @@ impl RateLimiter {
       }
    }
 
+   /// Forgets what `key` has counted under `rule`.
+   pub fn clear(&self, rule: &Rule, key: &str) {
+      self.lock().remove(&(rule.name, key.to_owned()));
+   }
+
    /// Drops the windows that have ended.
    pub fn prune(&self, now: i64) {
       self.lock().retain(|_, s| now - s.started < s.window);
@@ -193,6 +198,20 @@ mod tests {
       rl.hit(&LOGIN_FAILURES, "acct", 1000).ok();
       assert!(rl.peek(&LOGIN_FAILURES, "acct", 1000).is_err()); // 5 failures: count >= limit
       assert!(rl.peek(&LOGIN_FAILURES, "acct", 1900).is_ok()); // window over
+   }
+
+   #[test]
+   fn clear_forgets_one_key_of_one_rule() {
+      let rl = RateLimiter::default();
+      for _ in 0..5 {
+         rl.hit(&LOGIN_FAILURES, "account", 1000).ok();
+         rl.hit(&LOGIN_FAILURES, "ip:a", 1000).ok();
+         rl.hit(&FORGOT, "account", 1000).ok();
+      }
+      rl.clear(&LOGIN_FAILURES, "account");
+      assert!(rl.peek(&LOGIN_FAILURES, "account", 1000).is_ok());
+      assert!(rl.peek(&LOGIN_FAILURES, "ip:a", 1000).is_err());
+      assert!(rl.peek(&FORGOT, "account", 1000).is_err());
    }
 
    #[test]

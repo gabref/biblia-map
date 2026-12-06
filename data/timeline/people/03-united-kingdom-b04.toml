@@ -346,7 +346,7 @@ refs = ["1 Sam 21:10", "1 Sam 27:2"]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Sam 21:10", "1 Sam 27:2"]
-notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). The Achish of 1 Ki 2:39, son of Maacah, in Solomon’s time is not assumed to be the same man. Maoch is not in the data."
+notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). The Achish of 1 Ki 2:39, son of Maacah, in Solomon’s time may be the same man: it-1 “Achis” gives one Achish, son of Maoch or Maacah; the verses are some 40 years apart, so the two entries are not merged. Maoch is not in the data."
 
 [[people.periods]]
 region = "philistia"

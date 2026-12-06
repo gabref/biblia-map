@@ -375,9 +375,9 @@ notes = "Estimated: 1 generation below caleb-son-of-jephunneh (reference year 15
 id = "kenaz-father-of-othniel"
 name = { en = "Kenaz", it = "Chenaz" }
 sex = "male"
-refs = ["Josh 15:17", "Judg 1:13", "Judg 3:9"]
+refs = ["Josh 15:17", "Judg 1:13", "Judg 3:9", "1 Chr 4:13"]
 importance = "minor"
-notes = "Othniel the son of Kenaz (Josh 15:17; Judg 1:13; 3:9); 1 Chr 4:13 gives Kenaz the sons Othniel and Seraiah. The verses call Othniel Caleb's brother (younger brother, Judg 1:13), so Kenaz may also be Caleb's relative: no verse states the tie, so none is written. Not the Kenaz son of Eliphaz (Gen 36:11) nor the Kenaz son of Elah (1 Chr 4:15)."
+notes = "Othniel the son of Kenaz (Josh 15:17; Judg 1:13; 3:9); 1 Chr 4:13 gives Kenaz the sons Othniel and Seraiah. Judg 1:13 and 3:9 call Othniel “the younger brother of Caleb”; the phrase can be read of Othniel or of Kenaz, and it-2 “Othniel” (not opened here) takes Othniel as Caleb’s nephew, so no verse states Kenaz’s tie to Caleb and none is written. Not the Kenaz son of Eliphaz (Gen 36:11) nor the Kenaz son of Elah (1 Chr 4:15)."
 
 [[people.periods]]
 region = "canaan"
@@ -410,18 +410,20 @@ id = "elihu-ancestor-of-samuel"
 name = { en = "Elihu", it = "Eliu" }
 sex = "male"
 parents = ["tohu"]
-refs = ["1 Sam 1:1"]
+refs = ["1 Sam 1:1", "1 Chr 6:27", "1 Chr 6:34"]
 importance = "minor"
-notes = "1 Sam 1:1: Elkanah (father of Samuel), son of Jeroham, son of Elihu, son of Tohu. The checklist suggests Elihu is the Eliel of 1 Chr 6:34 and the Eliab of 1 Chr 6:27; the verses do not say so and the lines differ, so no identification is made. Jeroham (id jeroham-father-of-elkanah) is already in the data."
+aliases = ["Eliab", "Eliel"]
+sources = ["1 Sam 1:1", { cite = "it-1 “Eliu”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001306" }]
+notes = "1 Sam 1:1: Elkanah (father of Samuel), son of Jeroham, son of Elihu, son of Tohu. it-1 “Eliu” (opened, https://wol.jw.org/it/wol/d/r6/lp-i/1200001306) says he is also called Eliab and Eliel in 1 Chr 6:27 and 6:34, so the three names are one man. Jeroham (id jeroham-father-of-elkanah) is already in the data."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1235 BCE", "1165 BCE"] }
+when = { between = ["1335 BCE", "1195 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Sam 1:1"]
-notes = "Estimated: 1 generation above jeroham-father-of-elkanah (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["1 Sam 1:1", "1 Chr 6:27", "1 Chr 6:34"]
+notes = "Estimated: 2 generations above elkanah-father-of-samuel (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "tohu"
@@ -431,7 +433,7 @@ aliases = ["Toah", "Toa"]
 parents = ["zuph"]
 refs = ["1 Sam 1:1", "1 Chr 6:34"]
 importance = "minor"
-notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34-35: Elkanah son of Jeroham son of Eliel son of Toah son of Zuph. 1 Sam 1:1 Tohu, 1 Chr 6:34 Toah: the same man in the two lists (same father Zuph, same line down to Jeroham and Elkanah); the entry toah was merged into this one. In the parallel line 1 Chr 6:26 Nahath stands in this place (entry nahath-son-of-zophai), left apart."
+notes = "1 Sam 1:1: Elkanah, son of Jeroham, son of Elihu, son of Tohu, son of Zuph, an Ephraimite. 1 Chr 6:34-35: Elkanah son of Jeroham son of Eliel son of Toah son of Zuph. 1 Sam 1:1 Tohu, 1 Chr 6:34 Toah: the same man in the two lists (same father Zuph, same line down to Jeroham and Elkanah); the entry toah was merged into this one. In the parallel line 1 Chr 6:26 Nahath stands in this place (entry nahath-son-of-zophai), left apart. it-2 “Tohu” (opened) says he seems to be the one called Toa and Naat in Chronicles, so Nahath of 1 Chr 6:26 (entry nahath-son-of-zophai) is probably the same man; the identification is not certain, so the two entries are not merged."
 
 [[people.periods]]
 region = "canaan"
@@ -446,18 +448,20 @@ notes = "Estimated: 2 generations above jeroham-father-of-elkanah (reference yea
 id = "zuph"
 name = { en = "Zuph", it = "Zuf" }
 sex = "male"
-refs = ["1 Sam 1:1"]
+refs = ["1 Sam 1:1", "1 Chr 6:26", "1 Chr 6:35"]
 importance = "minor"
-notes = "1 Sam 1:1: the earliest father named in the line of Elkanah, an Ephraimite. 1 Chr 6:35 names a Zuph son of Elkanah in a Kohathite line; no verse says the two are the same, so no parent is written."
+parents = ["elkanah-son-of-mahath"]
+aliases = ["Zophai"]
+notes = "1 Sam 1:1: the earliest father named in the line of Elkanah; 1 Chr 6:33-35 gives the same line as Kohathite Levites, Zuph being the son of Elkanah, and it-2 “Zuf” (opened) calls him a Kohathite Levite, ancestor of Samuel, also called Zophai (1 Chr 6:26). “An Ephraimite” in 1 Sam 1:1 is the family’s residence in Ephraim, not a tribal descent; Elkanah (entry elkanah-son-of-mahath) is linked as his father."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1430 BCE", "1230 BCE"] }
+when = { between = ["1530 BCE", "1260 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Sam 1:1"]
-notes = "Estimated: 3 generations above jeroham-father-of-elkanah (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["1 Sam 1:1", "1 Chr 6:26", "1 Chr 6:35"]
+notes = "Estimated: 4 generations above elkanah-father-of-samuel (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "abiel"
@@ -466,7 +470,7 @@ sex = "male"
 parents = ["zeror"]
 refs = ["1 Sam 9:1", "1 Sam 14:51"]
 importance = "minor"
-notes = "1 Sam 9:1: Kish, Saul's father, was the son of Abiel, son of Zeror. 1 Sam 14:51: Ner, the father of Abner, was the son of Abiel. 1 Chr 8:33, however, says Ner became father to Kish. The entry kish-father-of-saul (outside this file) gives Ner as Kish's father; the sources are not reconciled here, and the links to Abiel's sons are left to be added outside this file."
+notes = "1 Sam 9:1: Kish, Saul's father, was the son of Abiel, son of Zeror. 1 Sam 14:51: Ner, the father of Abner, was the son of Abiel. 1 Chr 8:33, however, says Ner became father to Kish. The entry kish-father-of-saul (outside this file) gives Ner as Kish's father; the sources are not reconciled here, and the links to Abiel's sons are left to be added outside this file. it-1 “Abiel” (opened) says there is reason to think Abiel is called Jeiel in Chronicles and that he was Ner’s father, so he is probably jeiel-father-of-gibeon; not merged here. Ner is the immediate father of Abner’s line and of Kish, Saul’s father in 1 Chr 9:36-39; 1 Sam 9:1 skips a generation, so the two men named Kish should not be confused."
 
 [[people.periods]]
 region = "canaan"
@@ -536,7 +540,7 @@ name = { en = "Bedan", it = "Bedan" }
 sex = "male"
 refs = ["1 Sam 12:11"]
 importance = "minor"
-notes = "1 Sam 12:11: Samuel names Jerubbaal, Bedan, Jephthah and Samuel as those Jehovah sent to rescue Israel from its enemies. The verse says nothing else of Bedan: no father, tribe, place or time. Not the Bedan of 1 Chr 7:17 (a descendant of Benjamin or Manasseh, batch 50). No Insight page was opened, so no identification is offered."
+notes = "1 Sam 12:11: Samuel names Jerubbaal, Bedan, Jephthah and Samuel as those Jehovah sent to rescue Israel from its enemies. The verse says nothing else of Bedan: no father, tribe, place or time. Not the Bedan of 1 Chr 7:17, a descendant of Manasseh (1 Chr 7:14-17, “the son of Ulam was Bedan”, a son of Gilead son of Machir). No Insight page was opened, so no identification is offered."
 
 [[people.periods]]
 region = "canaan"
@@ -553,16 +557,18 @@ name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
 refs = ["1 Sam 14:3", "1 Sam 22:9", "1 Sam 22:11-12"]
 importance = "minor"
-notes = "1 Sam 14:3: father of Ahijah the priest; 1 Sam 22:9, 11: father of Ahimelech the priest of Nob. 1 Sam 14:3 also names Ichabod, son of Phinehas, son of Eli; the existing entry ahijah-priest reads him as Ahijah's brother, so no tie to Phinehas is written for Ahitub here. A different Ahitub is the father of Zadok (2 Sam 8:17)."
+parents = ["phinehas-son-of-eli"]
+relations = [{ person = "ichabod", kind = "sibling" }]
+notes = "1 Sam 14:3: father of Ahijah the priest; 1 Sam 22:9, 11: father of Ahimelech the priest of Nob. 1 Sam 14:3 also names Ichabod, son of Phinehas, son of Eli; it-1 “Ichabod” takes Ahitub as Ichabod’s brother, so Phinehas, son of Eli, is linked as his father. A different Ahitub is the father of Zadok (2 Sam 8:17)."
 
 [[people.periods]]
-region = "canaan"
-when = { between = ["1215 BCE", "1085 BCE"] }
+region = "samaria"
+when = { between = ["1110 BCE", "1085 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 14:3", "1 Sam 22:9", "1 Sam 22:11-12"]
-notes = "Estimated: 1 generation above ahijah-priest (reference year 1097 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1078 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below phinehas-son-of-eli (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above ahijah-priest (reference year 1097 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1078 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ahimaaz-father-of-ahinoam"
@@ -602,9 +608,10 @@ notes = "Estimated: 1 generation above palti-son-of-laish (reference year 1091 B
 id = "maoch"
 name = { en = "Maoch", it = "Maoc" }
 sex = "male"
-refs = ["1 Sam 27:2"]
+refs = ["1 Sam 27:2", "1 Ki 2:39"]
 importance = "minor"
-notes = "1 Sam 27:2: father of Achish, king of Gath. 1 Ki 2:39 names the king of Gath as Achish son of Maacah (see maacah-father-of-achish); the two may be one family or one man, but no verse says so."
+aliases = ["Maacah", "Maaca"]
+notes = "1 Sam 27:2: father of Achish, king of Gath; 1 Ki 2:39 gives the father of the king of Gath as Maacah. it-1 “Achis” (opened) says Achish was the son of Maoch or Maacah, so the two are variant forms of one name. A man, not the women named Maacah. Merged from maacah-father-of-achish."
 
 [[people.periods]]
 region = "philistia"
@@ -655,7 +662,7 @@ name = { en = "Ahilud", it = "Ailud" }
 sex = "male"
 refs = ["2 Sam 8:16", "1 Ki 4:12"]
 importance = "minor"
-notes = "2 Sam 8:16; 20:24: father of Jehoshaphat the recorder; 1 Ki 4:12: father of Baana, Solomon's deputy. The two verses give the same father's name; no verse says it is one man, but both sons are in the data and one Ahilud serves for both."
+notes = "2 Sam 8:16; 20:24: father of Jehoshaphat the recorder; 1 Ki 4:12: father of Baana, Solomon's deputy. The two verses give the same father's name; Jehoshaphat’s father is certain (2 Sam 8:16); that Baana’s father is the same Ahilud is probable, not established (the verses give only the same name), and one entry serves for both."
 
 [[people.periods]]
 region = "judah"
@@ -670,8 +677,9 @@ notes = "Estimated: 1 generation above baana-son-of-ahilud (reference year 1017 
 id = "ahitub-father-of-zadok"
 name = { en = "Ahitub", it = "Ahitub" }
 sex = "male"
-refs = ["2 Sam 8:17", "1 Chr 18:16"]
+refs = ["2 Sam 8:17", "1 Chr 18:16", "1 Chr 6:7-8"]
 importance = "minor"
+parents = ["amariah-son-of-meraioth"]
 notes = "2 Sam 8:17; 1 Chr 18:16: father of Zadok the priest. 1 Chr 6:7-8: Amariah became father to Ahitub, and Ahitub to Zadok: this Ahitub. Not the later Ahitub son of Amariah of 1 Chr 6:11-12 (ahitub-son-amariah-father), father of a later Zadok."
 
 [[people.periods]]
@@ -680,8 +688,8 @@ when = { between = ["1170 BCE", "1005 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["2 Sam 8:17", "1 Chr 18:16"]
-notes = "Estimated: 1 generation above zadok-son-ahitub-priest (reference year 1034 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 998 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["2 Sam 8:17", "1 Chr 18:16", "1 Chr 6:7-8"]
+notes = "Estimated: 1 generation above zadok-son-ahitub-priest (reference year 1034 BCE, from its first period; imprecise anchor: known only between 1070 BCE and 998 BCE, and the window carries that width), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "jehoiada-father-of-benaiah"
@@ -827,9 +835,10 @@ notes = "Estimated: 1 generation above sheba-son-of-bichri (reference year 1053 
 id = "jaare-oregim"
 name = { en = "Jaare-oregim", it = "Iaare-Oreghim" }
 sex = "male"
-refs = ["2 Sam 21:19"]
+refs = ["2 Sam 21:19", "1 Chr 20:5"]
 importance = "minor"
-notes = "2 Sam 21:19: father of Elhanan the Bethlehemite, who struck down Goliath the Gittite. 1 Chr 20:5 reads Jair for this name (not opened here)."
+aliases = ["Jair", "Iair"]
+notes = "2 Sam 21:19 reads Jaare-oregim as the father of Elhanan the Bethlehemite, who struck down Goliath the Gittite; 1 Chr 20:5 reads Jair as the father of Elhanan, who struck down Lahmi, the brother of Goliath. it-1 “Iair” (opened) takes the 1 Chr 20:5 form as the original and says 2 Sam 21:19 must contain a copying error, so Jaare-oregim and Jair are one name; both readings are kept here, and Lahmi is not Goliath. Merged from jair-father-of-elhanan."
 
 [[people.periods]]
 region = "judah"
@@ -837,7 +846,7 @@ when = { between = ["1175 BCE", "1045 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["2 Sam 21:19"]
+sources = ["2 Sam 21:19", "1 Chr 20:5", { cite = "it-1 “Iair”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002305" }]
 notes = "Estimated: 1 generation above elhanan-son-of-jaare-oregim (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
@@ -847,24 +856,6 @@ sex = "male"
 refs = ["2 Sam 23:9"]
 importance = "minor"
 notes = "2 Sam 23:9: Eleazar was the son of Dodo, the son of an Ahohi (Ahohite). The Hebrew name may be that of a man or of a clan; Ahoah son of Bela (1 Chr 8:4, batch 51) may be the same name. No verse settles it."
-
-[[people]]
-id = "dodo-the-ahohite"
-name = { en = "Dodo", it = "Dodo" }
-sex = "male"
-ancestors = [{ person = "ahohi", refs = "2 Sam 23:9" }]
-refs = ["2 Sam 23:9", "1 Chr 11:12"]
-importance = "minor"
-notes = "2 Sam 23:9; 1 Chr 11:12: father of Eleazar, one of the three mighty warriors; 1 Chr 11:12 calls him the Ahohite. 1 Chr 27:4 names Dodai the Ahohite over the second division (entry dodai): the same name in another form, but no verse says it is the same man. Not Dodo of Bethlehem, father of Elhanan (2 Sam 23:24)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1175 BCE", "1045 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Sam 23:9", "1 Chr 11:12"]
-notes = "Estimated: 1 generation above eleazar-son-of-dodo (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "agee"
@@ -941,7 +932,7 @@ aliases = ["Hashem", "Asem"]
 sex = "male"
 refs = ["2 Sam 23:32"]
 importance = "minor"
-notes = "2 Sam 23:32: the sons of Jashen, Jonathan, among David's thirty. 1 Chr 11:34 reads Hashem the Gizonite, and then Jonathan son of Shagee the Hararite; the lists are not reconciled here, so the link to Jonathan is left to the entry that names him."
+notes = "2 Sam 23:32: the sons of Jashen, Jonathan, among David's thirty. 1 Chr 11:34 reads Hashem the Gizonite, and then Jonathan son of Shagee the Hararite; the lists are not reconciled here, Jonathan is not Jashen’s son: 1 Chr 11:34 names Jonathan as the son of Shagee, and “sons of Hashem” is the parallel of “sons of Jashen” in the list. No parent link to Jonathan is written."
 
 [[people.periods]]
 region = "judah"
@@ -1005,29 +996,12 @@ sources = ["2 Sam 23:36"]
 notes = "Estimated: 1 generation above igal-son-of-nathan (reference year 1057 BCE, from its first period; imprecise anchor: known only between 1077 BCE and 1037 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "maacah-father-of-achish"
-name = { en = "Maacah", it = "Maaca" }
-sex = "male"
-refs = ["1 Ki 2:39"]
-importance = "minor"
-notes = "1 Ki 2:39: father of Achish, king of Gath, in Solomon's time. 1 Sam 27:2 names Achish son of Maoch (see maoch); no verse says whether this is the same Achish or the same father. A man, not the women named Maacah."
-
-[[people.periods]]
-region = "philistia"
-when = { between = ["1135 BCE", "1005 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Ki 2:39"]
-notes = "Estimated: 1 generation above achish-son-of-maacah (reference year 1017 BCE, from its first period; imprecise anchor: known only between 1037 BCE and 998 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
-[[people]]
 id = "shisha"
 name = { en = "Shisha", it = "Sisa" }
 sex = "male"
 refs = ["1 Ki 4:3"]
 importance = "minor"
-notes = "1 Ki 4:3: father of Elihoreph and Ahijah, Solomon's secretaries."
+notes = "1 Ki 4:3: father of Elihoreph and Ahijah, Solomon's secretaries. 2 Sam 20:25 (Sheva) and 1 Chr 18:16 (Shavsha) name the secretary of David’s time; Shisha may be the same name, and the secretary Seraiah (entry seraiah-secretary) may be the same man under another form, but no verse says so, so no identification is made."
 
 [[people.periods]]
 region = "judah"

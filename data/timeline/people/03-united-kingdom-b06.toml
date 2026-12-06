@@ -47,7 +47,7 @@ id = "eleazar-son-of-dodo"
 name = { en = "Eleazar (son of Dodo)", it = "Eleazaro (figlio di Dodo)" }
 aliases = ["Eleazar son of Dodo"]
 sex = "male"
-parents = ["dodo-the-ahohite"]
+parents = ["dodai"]
 refs = ["2 Sam 23:9-10"]
 importance = "minor"
 sources = ["2 Sam 23:9-10"]
@@ -694,12 +694,12 @@ notes = "Window: the scene of 1 Ki 1:5-10 falls in David’s last days (1 Ki 1:1
 id = "achish-son-of-maacah"
 name = { en = "Achish (son of Maacah)", it = "Achis (figlio di Maaca)" }
 sex = "male"
-parents = ["maacah-father-of-achish"]
+parents = ["maoch"]
 roles = ["ruler"]
 refs = ["1 Ki 2:39-40"]
 importance = "minor"
 sources = ["1 Ki 2:39-40"]
-notes = "King of Gath to whom two slaves of Shimei fled (1 Ki 2:39); Shimei went there to recover them (1 Ki 2:40). Whether he is the Achish of David’s days (1 Sam 21:10; 27:2) the verses do not say. His father Maacah is named only as a relation and is not entered."
+notes = "King of Gath to whom two slaves of Shimei fled (1 Ki 2:39); Shimei went there to recover them (1 Ki 2:40). Whether he is the Achish of David’s days (1 Sam 21:10; 27:2) the verses do not say. His father Maacah is named only as a relation and is not entered. it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, so he may be the Achish of David’s days (entry achish-son-of-maoch); the two entries are not merged."
 confidence = "medium"
 
 [[people.periods]]

@@ -8,9 +8,9 @@ name = { en = "Reba", it = "Reba" }
 sex = "male"
 roles = ["ruler"]
 region = "midian"
-refs = ["Num 31:8"]
-sources = ["Num 31:8"]
-notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). No other detail is read."
+refs = ["Num 31:8", "Josh 13:21"]
+sources = ["Num 31:8", "Josh 13:21"]
+notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). Josh 13:21 names him again with the other four and calls them Midianite chieftains, vassals of Sihon who dwelt in the land, whom Moses defeated."
 
 [[people.periods]]
 region = "midian"
@@ -28,9 +28,9 @@ name = { en = "Rekem", it = "Rechem" }
 sex = "male"
 roles = ["ruler"]
 region = "midian"
-refs = ["Num 31:8"]
-sources = ["Num 31:8"]
-notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). No other detail is read."
+refs = ["Num 31:8", "Josh 13:21"]
+sources = ["Num 31:8", "Josh 13:21"]
+notes = "One of the five kings of Midian killed in the war of Num 31 (Num 31:8). Josh 13:21 names him again with the other four and calls them Midianite chieftains, vassals of Sihon who dwelt in the land, whom Moses defeated."
 
 [[people.periods]]
 region = "midian"
@@ -47,9 +47,10 @@ id = "jair-son-of-manasseh"
 name = { en = "Jair (son of Manasseh)", it = "Iair (figlio di Manasse)" }
 sex = "male"
 region = "transjordan"
-refs = ["Num 32:41", "Deut 3:14"]
-sources = ["Num 32:41", "Deut 3:14"]
-notes = "Num 32:41: captured the tent villages in Gilead and named them Havvoth-jair. Not the judge Jair of Judg 10:3 (entry jair-the-gileadite)."
+refs = ["Num 32:41", "Deut 3:14", "1 Chr 2:21-23"]
+sources = ["Num 32:41", "Deut 3:14", "1 Chr 2:21-23"]
+parents = ["segub-son-of-hezron"]
+notes = "1 Chr 2:21-23: Segub became father to Jair, who held 23 towns in Gilead (Havvoth-jair); his father Segub was of Judah through Hezron, and his mother’s father Machir was of Manasseh, so Num 32:41 “son of Manasseh” means a Manassite by descent, not Manasseh’s own son. Num 32:41: captured the tent villages in Gilead and named them Havvoth-jair. Not the judge Jair of Judg 10:3 (entry jair-the-gileadite)."
 
 [[people.periods]]
 region = "transjordan"
@@ -136,20 +137,19 @@ id = "carmi-father-of-achar"
 name = { en = "Carmi", it = "Carmi" }
 sex = "male"
 parents = ["zabdi-son-of-zerah"]
-region = "canaan"
 refs = ["Josh 7:1", "1 Chron 2:7"]
 importance = "minor"
 sources = ["Josh 7:1", "1 Chron 2:7"]
-notes = "Father of Achan (Josh 7:1), called Achar in 1 Chron 2:7. Zabdi, Zerah and the other names above him in Josh 7:1 are left out as lineage only."
+notes = "Father of Achan (Josh 7:1), called Achar in 1 Chron 2:7. Zabdi (entry zabdi-son-of-zerah) is linked as his father (Josh 7:1). The verses do not say where Carmi lived."
 
 [[people.periods]]
 region = "canaan"
-when = { to = "1467 BCE" }
+when = { between = ["1680 BCE", "1500 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Josh 7:1", "1 Chron 2:7"]
-notes = "Window: father of Achan (Josh 7:1), whose act falls in the conquest (event conquest-of-canaan, 1473-1467 BCE). Only an upper bound is drawn: no verse says when Carmi lived or when he died."
-
+notes = "Estimated: 3 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and 1 generation above achan (reference year 1470 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); the birth window (1680 BCE–1501 BCE) and the first-period window (1568 BCE–1501 BCE) are different moments of one life, so they are joined, from the earliest birth to the latest first period. Not a date stated by any source."
 
 [[people]]
 id = "adoni-zedek"
@@ -157,10 +157,10 @@ name = { en = "Adoni-zedek", it = "Adoni-Zedec" }
 sex = "male"
 roles = ["ruler"]
 region = "judah"
-refs = ["Josh 10:1", "Josh 10:3", "Josh 10:5"]
+refs = ["Josh 10:1", "Josh 10:3", "Josh 10:5", "Josh 10:10-11", "Josh 10:22-27"]
 importance = "minor"
-sources = ["Josh 10:1", "Josh 10:3"]
-notes = "King of Jerusalem; led the five Amorite kings against Gibeon and was defeated (Josh 10:1-5). it-1 “Adoni-zedek” (opened) gives no date."
+sources = ["Josh 10:1", "Josh 10:3", "Josh 10:10-11", "Josh 10:22-27"]
+notes = "King of Jerusalem; led the five Amorite kings against Gibeon and was defeated and put to death with the four other kings (Josh 10:1-5, 10-11, 22-27). it-1 “Adoni-zedek” (opened) gives no date."
 
 [[people.periods]]
 place = "jerusalem"
@@ -358,85 +358,81 @@ role = "reigned"
 label = { en = "King of Mesopotamia; oppressed Israel 8 years", it = "Re di Mesopotamia; oppresse Israele 8 anni" }
 confidence = "low"
 sources = ["Judg 3:8", { cite = "it-1 “Cushan-rishathaim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001091" }]
-notes = "Window: the window the existing entries of the early judges use (from the land division, c. 1467 BCE, to the start of Jephthah, c. 1173 BCE); the oppression comes before Othniel (entry othniel, event othniel-delivers-israel). Eight years (Judg 3:8). No source gives a year. The window is a bound, not a length; no source gives a year."
+notes = "Window: the window the existing entries of the early judges use (from the land division, c. 1467 BCE, to the start of Jephthah, c. 1173 BCE); the oppression comes before Othniel (entry othniel, event othniel-delivers-israel). Eight years (Judg 3:8) is the duration of the oppression; where it falls in the calendar is inferred from the order of the judges, and no source gives a year. The window is a bound, not a length."
 
 
 [[people]]
 id = "gera-father-of-ehud"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
-region = "canaan"
 refs = ["Judg 3:15"]
 importance = "minor"
 sources = ["Judg 3:15"]
-notes = "Benjaminite, father of the judge Ehud (Judg 3:15). Only an upper bound is drawn."
+notes = "Benjaminite, father of the judge Ehud (Judg 3:15). The verse does not say where he lived."
 
 [[people.periods]]
-region = "canaan"
-when = { to = "1173 BCE" }
+region = ["canaan", "transjordan"]
+when = { between = ["1565 BCE", "1200 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Judg 3:15"]
-notes = "Window: father of Ehud (entry ehud-son-of-gera), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
-
+notes = "Estimated: 1 generation above ehud-son-of-gera (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "anath"
 name = { en = "Anath", it = "Anat" }
 sex = "male"
-region = "canaan"
 refs = ["Judg 3:31"]
 importance = "minor"
 sources = ["Judg 3:31"]
-notes = "Father of the judge Shamgar (Judg 3:31). Only an upper bound is drawn."
+notes = "Father of the judge Shamgar (Judg 3:31). The verse does not say where he lived."
 
 [[people.periods]]
 region = "canaan"
-when = { to = "1173 BCE" }
+when = { between = ["1565 BCE", "1200 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Judg 3:31"]
-notes = "Window: father of Shamgar (entry shamgar), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
-
+notes = "Estimated: 1 generation above shamgar (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "abinoam"
 name = { en = "Abinoam", it = "Abinoam" }
 sex = "male"
-region = "canaan"
 refs = ["Judg 4:6"]
 importance = "minor"
 sources = ["Judg 4:6"]
-notes = "Father of Barak, of Kedesh-naphtali (Judg 4:6). Only an upper bound is drawn."
+notes = "Father of Barak (Judg 4:6); the verse gives Kedesh-naphtali as Barak’s place, not his father’s."
 
 [[people.periods]]
-region = "canaan"
-when = { to = "1173 BCE" }
+region = "galilee"
+when = { between = ["1565 BCE", "1200 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Judg 4:6"]
-notes = "Window: father of Barak (entry barak), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
-
+notes = "Estimated: 1 generation above barak (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "puah-father-of-tola"
 name = { en = "Puah", it = "Pua" }
 sex = "male"
 parents = ["dodo-grandfather-of-tola"]
-region = "canaan"
 refs = ["Judg 10:1"]
 importance = "minor"
 sources = ["Judg 10:1"]
-notes = "Father of the judge Tola; Tola is also called son of Dodo, listed there as Puah’s father (Judg 10:1). Dodo is left out as lineage only. Only an upper bound is drawn."
+notes = "Father of the judge Tola; Tola is also called son of Dodo, listed there as Puah’s father (Judg 10:1). Dodo (entry dodo-grandfather-of-tola) is linked as his father. Judg 10:1 says Tola, not Puah, lived in Shamir."
 
 [[people.periods]]
 region = "canaan"
-when = { to = "1173 BCE" }
+when = { between = ["1565 BCE", "1200 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Judg 10:1"]
-notes = "Window: father of Tola (entry tola-son-of-puah), who acted in the window of the early judges (from c. 1467 to c. 1173 BCE). Only the upper bound is drawn: no verse says when the father lived."
-
+notes = "Estimated: 1 generation above tola-son-of-puah (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "lappidoth"
@@ -468,6 +464,7 @@ region = "galilee"
 refs = ["Judg 4:11", "Judg 4:17"]
 importance = "minor"
 sources = ["Judg 4:11", "Judg 4:17"]
+ancestors = [{ person = "hobab", refs = "Judg 4:11" }]
 notes = "A Kenite, descendant of Hobab, Moses’ father-in-law, who had separated from the other Kenites and pitched his tent near Kedesh; Jael was his wife (Judg 4:11, 17). There was peace between Jabin of Hazor and his house."
 
 [[people.periods]]
@@ -532,13 +529,13 @@ sources = ["Judg 7:25", "Judg 8:3"]
 notes = "A prince of Midian captured and killed at the rock of Oreb (Judg 7:25)."
 
 [[people.periods]]
-region = "midian"
+region = ["canaan", "transjordan"]
 when = { between = ["1467 BCE", "1173 BCE"] }
 role = "lived"
 label = { en = "Prince of Midian, killed after Gideon’s attack", it = "Principe di Madian, ucciso dopo l’attacco di Gedeone" }
 confidence = "low"
 sources = ["Judg 7:25"]
-notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+notes = "Midian is his people; Judg 7:24-25 places the capture and death at the Jordan crossings, the rock of Oreb. Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
 
 
 [[people]]
@@ -552,13 +549,13 @@ sources = ["Judg 7:25", "Judg 8:3"]
 notes = "A prince of Midian captured and killed at the winepress of Zeeb (Judg 7:25)."
 
 [[people.periods]]
-region = "midian"
+region = ["canaan", "transjordan"]
 when = { between = ["1467 BCE", "1173 BCE"] }
 role = "lived"
 label = { en = "Prince of Midian, killed after Gideon’s attack", it = "Principe di Madian, ucciso dopo l’attacco di Gedeone" }
 confidence = "low"
 sources = ["Judg 7:25"]
-notes = "Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
+notes = "Midian is his people; Judg 7:24-25 places the capture and death at the Jordan crossings, the winepress of Zeeb. Window: contemporary of Gideon (event gideon-defeats-midian, window of the early judges); no year is given."
 
 
 [[people]]
@@ -628,20 +625,19 @@ notes = "Window: son of Gideon, young at the pursuit of the Midianite kings (eve
 id = "ebed-father-of-gaal"
 name = { en = "Ebed", it = "Ebed" }
 sex = "male"
-region = "samaria"
 refs = ["Judg 9:26", "Judg 9:28"]
 importance = "minor"
 sources = ["Judg 9:26", "Judg 9:28"]
-notes = "Father of Gaal (Judg 9:26, 28). Nothing else is said of him."
+notes = "Father of Gaal (Judg 9:26, 28). Gaal came to Shechem (Judg 9:26), but the verses do not say where Ebed lived."
 
 [[people.periods]]
 region = "samaria"
-when = { to = "1173 BCE" }
+when = { between = ["1565 BCE", "1200 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Judg 9:26"]
-notes = "Window: father of Gaal (entry gaal), who rose against Abimelech inside the window of the early judges (to c. 1173 BCE). Only the upper bound is drawn: no verse says when Ebed lived."
-
+sources = ["Judg 9:26", "Judg 9:28"]
+notes = "Estimated: 1 generation above gaal (reference year 1320 BCE, from its first period; imprecise anchor: known only between 1467 BCE and 1173 BCE, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "gaal"
@@ -752,7 +748,8 @@ region = "canaan"
 refs = ["Judg 17:7-13", "Judg 18:30"]
 importance = "minor"
 sources = ["Judg 18:30", { cite = "it-2 “Jonathan”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002506" }]
-notes = "A young Levite, priest to Micah and then to the tribe of Dan. Judg 18:30 (NWT) calls him son of Gershom, son of Moses. it-2 “Jonathan” (opened) reads “until the day the inhabitants of the land went into exile” as running to the capture of the Ark (1 Sam 4) and rejects a link with the northern exile; it gives no date and says nothing of the reading Moses/Manasseh. The father Gershom is not in the data."
+parents = ["gershom-son-of-moses"]
+notes = "A young Levite, priest to Micah and then to the tribe of Dan. Judg 18:30 (NWT) calls him son of Gershom, son of Moses. it-2 “Jonathan” (opened) reads “until the day the inhabitants of the land went into exile” as running to the capture of the Ark (1 Sam 4) and rejects a link with the northern exile; it gives no date and says nothing of the reading Moses/Manasseh. Gershom is linked as his father (entry gershom-son-of-moses). The Ark-capture reading of Judg 18:30 is an endpoint for the family’s priesthood at Dan, not for Jonathan himself."
 
 [[people.periods]]
 place = "dan"
@@ -811,10 +808,11 @@ name = { en = "Orpah", it = "Orpa" }
 sex = "female"
 relations = [{ person = "naomi", kind = "relative", label = { en = "daughter-in-law of Naomi", it = "nuora di Naomi" } }]
 region = "transjordan"
-refs = ["Ruth 1:4", "Ruth 1:14"]
+refs = ["Ruth 1:4", "Ruth 1:14", "Ruth 1:2", "Ruth 4:10"]
 importance = "minor"
 sources = ["Ruth 1:4", "Ruth 1:14"]
-notes = "A Moabite woman married to one of Naomi’s sons (Ruth 1:4); she turned back to her people (Ruth 1:14). The verses do not say which son."
+spouses = ["chilion"]
+notes = "A Moabite woman married to one of Naomi’s sons (Ruth 1:4); she turned back to her people (Ruth 1:14). Ruth 1:2-4 names Mahlon and Chilion and the two wives, and Ruth 4:10 says Ruth was Mahlon’s wife, so Orpah is taken as Chilion’s wife (it-2 “Orpa”)."
 
 [[people.periods]]
 region = "transjordan"
@@ -830,20 +828,19 @@ id = "jeroham-father-of-elkanah"
 name = { en = "Jeroham", it = "Ieroam" }
 sex = "male"
 parents = ["elihu-ancestor-of-samuel"]
-region = "canaan"
 refs = ["1 Sam 1:1"]
 importance = "minor"
 sources = ["1 Sam 1:1"]
-notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu, Tohu and Zuph above him in the verse are left out as lineage only."
+notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu (entry elihu-ancestor-of-samuel) is linked as his father. 1 Sam 1:1 gives Ramathaim-zophim as Elkanah’s home, not Jeroham’s."
 
 [[people.periods]]
 region = "canaan"
-when = { to = "before 1137 BCE" }
+when = { between = ["1235 BCE", "1165 BCE"] }
 role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 1:1"]
-notes = "Window: father of Elkanah (entry elkanah-father-of-samuel, alive in Eli’s time, before 1137 BCE). Only the upper bound is drawn: no verse says when Jeroham lived."
-
+notes = "Estimated: 1 generation above elkanah-father-of-samuel (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "peninnah"
@@ -854,7 +851,7 @@ region = "canaan"
 refs = ["1 Sam 1:2", "1 Sam 1:4-6"]
 importance = "minor"
 sources = ["1 Sam 1:2", "1 Sam 1:4-6"]
-notes = "The second wife of Elkanah, who had children while Hannah had none (1 Sam 1:2)."
+notes = "One of Elkanah’s two wives, who had children while Hannah had none (1 Sam 1:2)."
 
 [[people.periods]]
 region = "canaan"
@@ -875,7 +872,8 @@ region = "canaan"
 refs = ["1 Sam 4:19-22", "1 Sam 14:3"]
 importance = "minor"
 sources = ["1 Sam 4:19-22", "1 Sam 14:3"]
-notes = "Son of Phinehas; his mother named him when the Ark was captured (1 Sam 4:21); 1 Sam 14:3 calls Ahijah son of Ahitub “brother of Ichabod”, son of Phinehas, son of Eli."
+relations = [{ person = "ahitub-father-of-ahimelech", kind = "sibling" }]
+notes = "Son of Phinehas; his mother named him when the Ark was captured (1 Sam 4:21); 1 Sam 14:3 calls Ahitub “the brother of Ichabod, the son of Phinehas, the son of Eli” (it-1 “Ichabod”: Ahitub is Ichabod’s brother and Ahijah’s father)."
 
 [[people.periods]]
 place = "shiloh"

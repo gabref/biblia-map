@@ -51,7 +51,7 @@ refs = ["Ex 6:18", "Num 3:19"]
 importance = "minor"
 confidence = "high"
 sources = ["Ex 6:18", "Num 3:19"]
-notes = "Ex 6:18 and Num 3:19: son of Kohath; father of Korah, Nepheg and Zichri (Ex 6:21). Num 3:27: the Izharite family."
+notes = "Ex 6:18 and Num 3:19: son of Kohath; father of Korah, Nepheg and Zichri (Ex 6:21). Num 3:27: the Izharite family. 1 Chr 6:22 lists Amminadab in the place Ex 6:21 gives to Izhar (Amminadab his son, Korah his son); Amminadab may be another name of Izhar (entry amminadab-son-of-kohath), but no verse says so, so the two entries stay apart."
 
 [[people.periods]]
 region = "sinai"
@@ -312,7 +312,7 @@ refs = ["Ex 6:24"]
 importance = "minor"
 confidence = "high"
 sources = ["Ex 6:24"]
-notes = "Ex 6:24: son of Korah."
+notes = "Ex 6:24: son of Korah. 1 Chr 6:37 gives Ebiasaph as son of Korah (entry ebiasaph), the same place as Abiasaph in Ex 6:24: probably the same man under another spelling; the chain of 1 Chr 6:23 (Elkanah his son, Ebiasaph his son) is a different line, so no merge is made."
 
 [[people.periods]]
 region = "canaan"
@@ -769,11 +769,12 @@ notes = "Estimated: 1 generation above pagiel (reference year 1512 BCE, from its
 id = "deuel"
 name = { en = "Deuel", it = "Deuel" }
 sex = "male"
-refs = ["Num 1:14"]
+refs = ["Num 1:14", "Num 2:14"]
 importance = "minor"
 confidence = "high"
-sources = ["Num 1:14"]
-notes = "Named only as the father of Eliasaph, chieftain of Gad (Num 1:5-16); the verse states no tie to the tribal forefather."
+sources = ["Num 1:14", "Num 2:14"]
+aliases = ["Reuel"]
+notes = "Named only as the father of Eliasaph, chieftain of Gad (Num 1:5-16); the verse states no tie to the tribal forefather. Num 2:14 gives the same chieftain’s father as Reuel (“Eliasaph the son of Reuel”), a variant spelling in the parallel list; not Reuel (Jethro), Moses’ father-in-law."
 
 [[people.periods]]
 region = "sinai"
@@ -781,8 +782,8 @@ when = { between = ["1610 BCE", "1540 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Num 1:14"]
-notes = "Estimated: 1 generation above eliasaph-son-of-deuel (reference year 1512 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Num 1:14", "Num 2:14"]
+notes = "Estimated: 1 generation above eliasaph-son-of-deuel (reference year 1512 BCE, from its first period), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "enan"
@@ -1187,11 +1188,11 @@ id = "shuthelah-son-of-ephraim"
 name = { en = "Shuthelah", it = "Sutela" }
 sex = "male"
 parents = ["ephraim"]
-refs = ["Num 26:35", "Num 26:36"]
+refs = ["Num 26:35", "Num 26:36", "1 Chr 7:20"]
 importance = "minor"
 confidence = "high"
-sources = ["Num 26:35", "Num 26:36"]
-notes = "Num 26:35: son of Ephraim, head of the Shuthelahite family; Num 26:36: father of Eran. 1 Chr 7:20 (batch 50) also names a Shuthelah in Ephraim's line; whether it is the same man was not checked."
+sources = ["Num 26:35", "Num 26:36", "1 Chr 7:20"]
+notes = "Num 26:35: son of Ephraim, head of the Shuthelahite family; Num 26:36: father of Eran. 1 Chr 7:20 names “Shuthelah, Bered his son” in Ephraim’s line: the first Shuthelah of that verse is this man (the entry bered links to him); the Shuthelah of 1 Chr 7:21 is a later man of the same name."
 
 [[people.periods]]
 region = "egypt"
@@ -1199,7 +1200,7 @@ when = { between = ["1705 BCE", "1640 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Num 26:35", "Num 26:36"]
+sources = ["Num 26:35", "Num 26:36", "1 Chr 7:20"]
 notes = "Estimated: 1 generation below ephraim (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]

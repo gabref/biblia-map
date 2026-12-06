@@ -5,12 +5,15 @@ confidence = "high"
 
 [[people]]
 id = "dodai"
-name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
+name = { en = "Dodo the Ahohite", it = "Dodai l’aoita" }
 sex = "male"
-refs = ["1 Chr 27:4"]
+refs = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
 tags = ["officer"]
 importance = "minor"
-sources = ["1 Chr 27:4"]
+sources = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
+aliases = ["Dodo", "Dodo l’aoita", "Dodai"]
+ancestors = [{ person = "ahohi", refs = "2 Sam 23:9" }]
+notes = "2 Sam 23:9 and 1 Chr 11:12: Dodo the Ahohite, father of Eleazar, one of the three mighty warriors; 1 Chr 27:4 gives Dodai the Ahohite over the second division. it-1 “Dodo” (opened) treats Dodai as an alternate form of Dodo and says he served as chief of the division perhaps in a representative sense through his son Eleazar, so the command may have been Eleazar’s for his father. Not Dodo of Bethlehem, father of Elhanan (2 Sam 23:24). Merged from dodo-the-ahohite."
 
 [[people.periods]]
 region = "judah"

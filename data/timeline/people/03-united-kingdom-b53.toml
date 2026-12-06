@@ -336,15 +336,6 @@ sources = ["1 Chr 12:7"]
 notes = "Estimated: 1 generation above joelah (reference year 1079 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "jair-father-of-elhanan"
-name = { en = "Jair (father of Elhanan)", it = "Iair (padre di Elanan)" }
-sex = "male"
-refs = ["1 Chr 20:5"]
-importance = "minor"
-sources = ["1 Chr 20:5"]
-notes = "1 Chr 20:5: Elhanan the son of Jair struck down Lahmi, the brother of Goliath. 2 Sam 21:19 reads Elhanan the son of Jaare-oregim striking Goliath (entry elhanan-son-of-jaare-oregim); the two verses differ in the father’s name and in the Philistine, and are not merged here. Not Jair the Gileadite or Jair father of Mordecai."
-
-[[people]]
 id = "ladan-son-of-gershon"
 name = { en = "Ladan (Gershonite)", it = "Ladan (ghersonita)" }
 sex = "male"

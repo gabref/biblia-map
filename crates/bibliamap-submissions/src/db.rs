@@ -34,6 +34,9 @@ impl Db {
       let mut conn = Connection::open(path)?;
       conn.pragma_update(None, "journal_mode", "WAL")?;
       conn.pragma_update(None, "foreign_keys", true)?;
+      // Deleted and cleared values are overwritten in the pages, not left behind for a backup or a
+      // disk image to find.
+      conn.pragma_update(None, "secure_delete", true)?;
       conn.busy_timeout(std::time::Duration::from_secs(5))?;
       migrate(&mut conn)?;
       Ok(Db {
@@ -44,6 +47,7 @@ impl Db {
    pub fn open_in_memory() -> rusqlite::Result<Db> {
       let mut conn = Connection::open_in_memory()?;
       conn.pragma_update(None, "foreign_keys", true)?;
+      conn.pragma_update(None, "secure_delete", true)?;
       migrate(&mut conn)?;
       Ok(Db {
          conn: Arc::new(Mutex::new(conn)),

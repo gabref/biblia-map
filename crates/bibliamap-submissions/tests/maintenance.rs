@@ -447,3 +447,39 @@ fn backups_replace_stale_partials_and_stay_private() {
          .is_some()
    );
 }
+
+#[test]
+fn deleted_values_are_overwritten_and_the_wal_is_truncated_after_a_purge() {
+   let dir = tempfile::tempdir().unwrap();
+   let path = dir.path().join("submissions.sqlite3");
+   let db = bibliamap_submissions::db::Db::open(&path).unwrap();
+   assert_eq!(
+      db.with(|c| c
+         .query_row("PRAGMA secure_delete", [], |r| r.get::<_, i64>(0))
+         .unwrap()),
+      1
+   );
+   assert_eq!(
+      bibliamap_submissions::db::Db::open_in_memory()
+         .unwrap()
+         .with(|c| c
+            .query_row("PRAGMA secure_delete", [], |r| r.get::<_, i64>(0))
+            .unwrap()),
+      1
+   );
+   db.with(|c| {
+      c.execute("CREATE TABLE scratch (v TEXT)", []).unwrap();
+      c.execute(
+         "INSERT INTO scratch VALUES ('remnant-address@example.test')",
+         [],
+      )
+      .unwrap();
+      c.execute("DELETE FROM scratch", []).unwrap();
+   });
+   let wal = dir.path().join("submissions.sqlite3-wal");
+   assert!(std::fs::metadata(&wal).unwrap().len() > 0);
+   db.with(|c| bibliamap_submissions::tasks::checkpoint_truncate(c).unwrap());
+   assert_eq!(std::fs::metadata(&wal).unwrap().len(), 0);
+   let raw = std::fs::read(&path).unwrap();
+   assert!(!raw.windows(6).any(|w| w == b"remnan"));
+}

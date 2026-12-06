@@ -293,6 +293,12 @@ pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Resul
    Ok(Some(target))
 }
 
+/// Folds the write-ahead log into the database and truncates it, so cleared values do not linger in
+/// WAL frames.
+pub fn checkpoint_truncate(conn: &Connection) -> rusqlite::Result<()> {
+   conn.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |_| Ok(()))
+}
+
 /// Runs maintenance and the backup now and then every hour, then prunes the rate limiter.
 pub fn spawn(state: AppState) {
    tokio::spawn(async move {
@@ -314,6 +320,11 @@ async fn run_once(state: &AppState) {
       .await
    {
       Ok(m) => {
+         if m != Maintenance::default() {
+            if let Err(err) = state.db.call(|conn| checkpoint_truncate(conn)).await {
+               tracing::error!("checkpoint failed: {err}");
+            }
+         }
          if m.reminded > 0 {
             state.wake_outbox();
          }

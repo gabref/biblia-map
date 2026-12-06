@@ -223,6 +223,67 @@ fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step
    }))
 }
 
+/// Just before the hand-off to the mailer: reads the row again, with its submission and recipient,
+/// in one short transaction. Mail whose row is gone or blanked, whose submission was erased or
+/// purged since `next_step` chose it, or whose recipient has no address now, is not sent. The
+/// message sent is the one read here, not the one `next_step` read.
+fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite::Result<Step> {
+   let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+   let row = tx
+      .query_row(
+         "SELECT id, recipient, submission_id, subject, text FROM email_outbox \
+          WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         [key],
+         |r| {
+            Ok((
+               r.get::<_, i64>(0)?,
+               r.get::<_, String>(1)?,
+               r.get::<_, Option<i64>>(2)?,
+               r.get::<_, String>(3)?,
+               r.get::<_, String>(4)?,
+            ))
+         },
+      )
+      .optional()?;
+   let Some((id, recipient, submission_id, subject, text)) = row else {
+      return Ok(Step::Skipped); // gone, or settled by someone else: nothing to mark
+   };
+   let erased = match submission_id {
+      None => false,
+      Some(sid) => tx
+         .query_row(
+            "SELECT content_purged_at IS NOT NULL FROM submission WHERE id = ?1",
+            [sid],
+            |r| r.get::<_, bool>(0),
+         )
+         .optional()?
+         .unwrap_or(true),
+   };
+   let address = if erased || subject.is_empty() || text.is_empty() {
+      None
+   } else {
+      Recipient::parse(&recipient)
+         .map(|rc| resolve_address(&tx, cfg, rc, submission_id))
+         .transpose()?
+         .flatten()
+   };
+   let Some(to) = address else {
+      tx.execute(
+         "UPDATE email_outbox SET failed_at = ?2, last_error = 'no address' WHERE id = ?1",
+         params![id, now],
+      )?;
+      tx.commit()?;
+      return Ok(Step::Skipped);
+   };
+   tx.commit()?;
+   Ok(Step::Send(Email {
+      to,
+      subject,
+      text,
+      idempotency_key: key.to_owned(),
+   }))
+}
+
 /// One pass over the mail that is due: sends until the queue is empty or the daily cap is hit.
 pub async fn deliver_due(state: &AppState) -> Delivery {
    let mut d = Delivery::default();
@@ -230,7 +291,7 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
       let now = state.clock.now();
       let cfg = state.cfg.clone();
       let step = state.db.call(move |conn| next_step(conn, &cfg, now)).await;
-      let email = match step {
+      let chosen = match step {
          Ok(Step::Idle) => break,
          Ok(Step::Skipped) => {
             d.skipped += 1;
@@ -240,7 +301,25 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
             d.capped = waiting;
             break;
          }
+         Ok(Step::Send(chosen)) => chosen,
+         Err(err) => {
+            tracing::error!("outbox: database error: {err}");
+            break;
+         }
+      };
+      let key = chosen.idempotency_key;
+      let cfg = state.cfg.clone();
+      let now = state.clock.now();
+      let email = match state
+         .db
+         .call(move |conn| confirm(conn, &cfg, &key, now))
+         .await
+      {
          Ok(Step::Send(email)) => email,
+         Ok(_) => {
+            d.skipped += 1;
+            continue;
+         }
          Err(err) => {
             tracing::error!("outbox: database error: {err}");
             break;
@@ -352,4 +431,90 @@ pub fn spawn_worker(state: AppState) {
          }
       }
    });
+}
+
+#[cfg(test)]
+mod tests {
+   use super::*;
+   use crate::db::Db;
+
+   fn setup() -> (Db, Config) {
+      let db = Db::open_in_memory().unwrap();
+      db.with(|c| {
+         c.execute(
+            "INSERT INTO submission (id, ref_year, ref_seq, reference, created_at, updated_at, state, kind, lang, title, email,
+                notice_version, licence_version)
+             VALUES (1, 2026, 1, 'RS-2026-0001', 0, 0, 'received', 'person', 'it', 'Abraham', 'a@example.test', 'n', 'l')",
+            [],
+         )
+         .unwrap();
+         enqueue(c, "k1", Some(1), Recipient::Contributor, "Subject", "Body about Abraham", 0).unwrap();
+      });
+      (db, Config::for_tests())
+   }
+
+   fn chosen(db: &Db, cfg: &Config) -> String {
+      match db.with(|c| next_step(c, cfg, 10).unwrap()) {
+         Step::Send(email) => email.idempotency_key,
+         _ => panic!("expected a mail to send"),
+      }
+   }
+
+   fn confirmed(db: &Db, cfg: &Config, key: &str) -> Option<Email> {
+      match db.with(|c| confirm(c, cfg, key, 10).unwrap()) {
+         Step::Send(email) => Some(email),
+         _ => None,
+      }
+   }
+
+   #[test]
+   fn a_mail_chosen_before_an_erasure_is_not_handed_over() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      assert!(confirmed(&db, &cfg, &key).is_some());
+      db.with(|c| crate::store::withdraw(c, 1, crate::model::Actor::Owner, 5).unwrap());
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
+
+   #[test]
+   fn a_mail_chosen_before_a_purge_or_an_address_removal_is_not_handed_over() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute("UPDATE submission SET email = NULL WHERE id = 1", [])
+            .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+      let failed: Option<i64> = db.with(|c| {
+         c.query_row(
+            "SELECT failed_at FROM email_outbox WHERE idempotency_key = 'k1'",
+            [],
+            |r| r.get(0),
+         )
+         .unwrap()
+      });
+      assert_eq!(failed, Some(10));
+
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute(
+            "UPDATE submission SET content_purged_at = 5 WHERE id = 1",
+            [],
+         )
+         .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
+
+   #[test]
+   fn a_row_blanked_after_it_was_chosen_is_not_sent() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute("UPDATE email_outbox SET subject = '', text = ''", [])
+            .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
 }

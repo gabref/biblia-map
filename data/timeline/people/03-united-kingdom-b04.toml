@@ -552,15 +552,16 @@ notes = "Window: the clash at Gibeon is at the start of the war between David (k
 id = "chileab"
 name = { en = "Chileab", it = "Chileab" }
 sex = "male"
+aliases = ["Daniel", "Daniele"]
 parents = ["david", "abigail-wife-of-nabal"]
 born = { between = ["1077 BCE", "1070 BCE"], confidence = "medium", sources = ["2 Sam 3:2-5"], notes = "Derived: 2 Sam 3:2-5 says he was born at Hebron; David reigned there from 1077 to 1070 BCE (entry david)." }
 region = "judah"
-refs = ["2 Sam 3:2-5"]
+refs = ["2 Sam 3:2-5", "1 Chr 3:1"]
 importance = "minor"
 tags = ["king-family"]
 confidence = "medium"
-sources = ["2 Sam 3:2-5"]
-notes = "The second son born to David at Hebron, by Abigail, the widow of Nabal (2 Sam 3:2-5). 1 Chr 3:1 gives a different name for him; not used here."
+sources = ["2 Sam 3:2-5", "1 Chr 3:1", { cite = "Watch Tower Publications Index, “Daniele (figlio di Davide)”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200271548" }]
+notes = "The second son born to David at Hebron, by Abigail, the widow of Nabal (2 Sam 3:2-5). 1 Chr 3:1 gives Daniel as the second son born to David at Hebron, by Abigail the Carmelite; the Watch Tower Publications Index (“Daniele (figlio di Davide)”) says “also called Chileab”, so the entry daniel-son-of-david is merged here and Daniel is kept as an alias."
 
 [[people.periods]]
 place = "hebron"

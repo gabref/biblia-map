@@ -119,7 +119,7 @@ refs = ["Jer 21:1-2", "Jer 38:1"]
 importance = "minor"
 relations = [{ person = "zedekiah", kind = "servant" }]
 sources = ["Jer 21:1", "Jer 38:1"]
-notes = "Sent by King Zedekiah, with the priest Zephaniah son of Maaseiah, to ask Jeremiah to inquire of Jehovah while Nebuchadnezzar was making war (Jer 21:1-2). A Pashhur son of Malchijah is also one of the four who heard Jeremiah in Jer 38:1; the same verse names the father of Gedaliah as another Pashhur. The verses do not call him a priest. His father Malchijah is linked as his parent."
+notes = "Sent by King Zedekiah, with the priest Zephaniah son of Maaseiah, to ask Jeremiah to inquire of Jehovah while Nebuchadnezzar was making war (Jer 21:1-2). A Pashhur son of Malchijah is also one of the four who heard Jeremiah in Jer 38:1; the same verse names the father of Gedaliah as another Pashhur. The verses do not call him a priest. His father Malchijah is linked as his parent. Possibly the priestly Pashhur son of Malchijah of 1 Chr 9:12 and Neh 11:12 (entry pashhur-father-of-jeroham); it-2 “Pasur”, no. 2 leaves it open, so the entries are kept apart."
 
 [[people.periods]]
 region = "judah"
@@ -189,7 +189,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Hos 1:6-7"]
-notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "lo-ammi"
@@ -209,7 +209,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Hos 1:8-9"]
-notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below gomer-daughter-of-diblaim (reference year 804 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "amaziah-priest-of-bethel"

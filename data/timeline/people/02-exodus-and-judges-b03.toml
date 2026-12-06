@@ -46,10 +46,12 @@ notes = "Window: event war-against-midian (between 1474 and 1473 BCE; Num 31:1-2
 id = "jair-son-of-manasseh"
 name = { en = "Jair (son of Manasseh)", it = "Iair (figlio di Manasse)" }
 sex = "male"
+parents = ["segub-son-of-hezron"]
+ancestors = [{ person = "manasseh-son-of-joseph", refs = "Num 32:41" }]
 region = "transjordan"
-refs = ["Num 32:41", "Deut 3:14"]
+refs = ["Num 32:41", "Deut 3:14", "1 Chr 2:22"]
 sources = ["Num 32:41", "Deut 3:14"]
-notes = "Num 32:41: captured the tent villages in Gilead and named them Havvoth-jair. Not the judge Jair of Judg 10:3 (entry jair-the-gileadite)."
+notes = "Num 32:41: captured the tent villages in Gilead and named them Havvoth-jair. 1 Chr 2:22 makes Segub his father (“Segub became father to Jair”) and 2:21-23 gives his mother’s line through Machir son of Manasseh, so Manasseh (Num 32:41, “son of Manasseh”) is an ancestor, not a second father. Not the judge Jair of Judg 10:3 (entry jair-the-gileadite)."
 
 [[people.periods]]
 region = "transjordan"

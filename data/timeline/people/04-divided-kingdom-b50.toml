@@ -607,17 +607,7 @@ sex = "male"
 refs = ["1 Chr 7:12"]
 importance = "minor"
 sources = ["1 Chr 7:12"]
-notes = "1 Chr 7:12: \"the Hushim were the sons of Aher\". The verse states no parent and no tribe for Aher."
-
-[[people]]
-id = "hushim-sons-of-aher"
-name = { en = "Hushim", it = "Usim" }
-sex = "male"
-parents = ["aher"]
-refs = ["1 Chr 7:12"]
-importance = "minor"
-sources = ["1 Chr 7:12"]
-notes = "1 Chr 7:12: \"the Hushim were the sons of Aher\"; the name is plural, a family listed as the sons of Aher. The checklist id said \"descendant ... Benjamin\"; the verse states neither. A man Hushim is already in the data as a son of Dan (Gen 46:23, hushim-son-of-dan): same name, different spelling in the lists, not merged."
+notes = "1 Chr 7:12: \"the Hushim were the sons of Aher\". The verse states no parent and no tribe for Aher. “The Hushim were the sons of Aher”: Hushim is a plural family name (a man Hushim is also Dan’s son, entry hushim-son-of-dan), so it is recorded here, not as a person."
 
 [[people]]
 id = "maacah-wife-of-machir"
@@ -677,29 +667,19 @@ sources = ["1 Chr 7:16"]
 notes = "Estimated: 2 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
-id = "ulam-son-of-sheresh"
+id = "ulam-father-of-bedan"
 name = { en = "Ulam", it = "Ulam" }
 sex = "male"
-parents = ["sheresh"]
 refs = ["1 Chr 7:16", "1 Chr 7:17"]
 importance = "minor"
 sources = ["1 Chr 7:16", "1 Chr 7:17"]
-notes = "1 Chr 7:16: \"and his sons were Ulam and Rekem\", straight after \"the name of his brother was Sheresh\". The verse leaves open whether \"his\" is Sheresh or Peresh; the nearest man named is Sheresh, which the checklist follows. Rekem is not in this batch. Do not confuse with Ulam first-born of Eshek (1 Chr 8:39)."
-
-[[people.periods]]
-region = "egypt"
-when = { between = ["1645 BCE", "1455 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:16", "1 Chr 7:17"]
-notes = "Estimated: 3 generations below manasseh-son-of-joseph (reference year 1733 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 7:16: \"and his sons were Ulam and Rekem\", straight after \"the name of his brother was Sheresh\". The verse leaves open whether \"his\" is Sheresh or Peresh (the two brothers born to Maacah), so no parent link is written; the id says only that he is the father of Bedan (1 Chr 7:17). Rekem is not in this batch. Do not confuse with Ulam first-born of Eshek (1 Chr 8:39)."
 
 [[people]]
 id = "bedan-son-of-ulam"
 name = { en = "Bedan", it = "Bedan" }
 sex = "male"
-parents = ["ulam-son-of-sheresh"]
+parents = ["ulam-father-of-bedan"]
 refs = ["1 Chr 7:17"]
 importance = "minor"
 sources = ["1 Chr 7:17"]
@@ -750,7 +730,7 @@ parents = ["shemida"]
 refs = ["1 Chr 7:19"]
 importance = "minor"
 sources = ["1 Chr 7:19"]
-notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem is listed second of the four names (Ahian, Shechem, Likhi, Aniam) and is not in this batch."
 
 [[people.periods]]
 region = "egypt"
@@ -769,7 +749,7 @@ parents = ["shemida"]
 refs = ["1 Chr 7:19"]
 importance = "minor"
 sources = ["1 Chr 7:19"]
-notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem is listed second of the four names (Ahian, Shechem, Likhi, Aniam) and is not in this batch."
 
 [[people.periods]]
 region = "egypt"
@@ -788,7 +768,7 @@ parents = ["shemida"]
 refs = ["1 Chr 7:19"]
 importance = "minor"
 sources = ["1 Chr 7:19"]
-notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem, the fourth son named, is not in this batch."
+notes = "1 Chr 7:19: one of \"the sons of Shemida\". Shemida is in the data as a son of Gilead (Num 26:32). Shechem is listed second of the four names (Ahian, Shechem, Likhi, Aniam) and is not in this batch."
 
 [[people.periods]]
 region = "egypt"
@@ -1025,20 +1005,11 @@ notes = "1 Chr 7:26: \"Ladan his son\", son of Tahan. Renamed from the checklist
 id = "birzaith"
 name = { en = "Birzaith", it = "Birzait" }
 sex = "male"
-parents = ["malchiel"]
+ancestors = [{ person = "malchiel", refs = "1 Chr 7:31" }]
 refs = ["1 Chr 7:31"]
 importance = "minor"
-sources = ["1 Chr 7:31"]
-notes = "1 Chr 7:31: Malchiel \"was the father of Birzaith\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1745 BCE", "1635 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 7:31"]
-notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at malchiel: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
+sources = ["1 Chr 7:31", { cite = "it-1 “Birzait”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000751" }]
+notes = "1 Chr 7:31: Malchiel \"was the father of Birzaith\". The wording can also name a locality associated with Malchiel: it-1 “Birzait” says some take Birzait as the name of a place and does not call it Malchiel’s son, so Malchiel is linked only as an ancestor and the link is not used as a biological anchor."
 
 [[people]]
 id = "japhlet"
@@ -1063,11 +1034,12 @@ notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its
 id = "shomer-son-of-heber"
 name = { en = "Shomer", it = "Somer" }
 sex = "male"
+aliases = ["Shemer", "Semer"]
 parents = ["heber-son-of-beriah"]
-refs = ["1 Chr 7:32"]
+refs = ["1 Chr 7:32", "1 Chr 7:34"]
 importance = "minor"
-sources = ["1 Chr 7:32"]
-notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". Possibly the Shemer of 7:34, father of Ahi (entry shemer-father-of-ahi): another spelling, but no verse names the same father or sons for both, so they are kept apart."
+sources = ["1 Chr 7:32", "1 Chr 7:34", { cite = "it-2 “Semer”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004004" }]
+notes = "1 Chr 7:32: \"Heber became father to Japhlet, Shomer, and Hotham\". 1 Chr 7:34 names the sons of Shemer (Ahi, Rohgah, Jehubbah, Aram; Helem his brother); it-2 “Semer”, no. 1 says Semer is called Somer in 7:32, so the entry shemer-father-of-ahi is merged here and Shemer is an alias. Not Shemer who owned the hill of Samaria (1 Ki 16:24)."
 
 [[people.periods]]
 region = "canaan"
@@ -1075,7 +1047,7 @@ when = { between = ["1745 BCE", "1635 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 7:32"]
+sources = ["1 Chr 7:32", "1 Chr 7:34"]
 notes = "Estimated: 3 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at heber-son-of-beriah: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
 
 [[people]]
@@ -1177,56 +1149,83 @@ notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its
 id = "ahi-son-of-shemer"
 name = { en = "Ahi", it = "Ahi" }
 sex = "male"
-parents = ["shemer-father-of-ahi"]
+parents = ["shomer-son-of-heber"]
 refs = ["1 Chr 7:34"]
 importance = "minor"
 sources = ["1 Chr 7:34"]
 notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1715 BCE", "1540 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:34"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at heber-son-of-beriah: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
 
 [[people]]
 id = "rohgah"
 name = { en = "Rohgah", it = "Roga" }
 sex = "male"
-parents = ["shemer-father-of-ahi"]
+parents = ["shomer-son-of-heber"]
 refs = ["1 Chr 7:34"]
 importance = "minor"
 sources = ["1 Chr 7:34"]
 notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1715 BCE", "1540 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:34"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at heber-son-of-beriah: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
 
 [[people]]
 id = "jehubbah"
 name = { en = "Jehubbah", it = "Ieubba" }
 sex = "male"
-parents = ["shemer-father-of-ahi"]
+parents = ["shomer-son-of-heber"]
 refs = ["1 Chr 7:34"]
 importance = "minor"
 sources = ["1 Chr 7:34"]
 notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
+
+[[people.periods]]
+region = "canaan"
+when = { between = ["1715 BCE", "1540 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
+sources = ["1 Chr 7:34"]
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at heber-son-of-beriah: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
 
 [[people]]
 id = "aram-son-of-shemer"
 name = { en = "Aram", it = "Aram" }
 sex = "male"
-parents = ["shemer-father-of-ahi"]
+parents = ["shomer-son-of-heber"]
 refs = ["1 Chr 7:34"]
 importance = "minor"
 sources = ["1 Chr 7:34"]
 notes = "1 Chr 7:34: one of \"the sons of Shemer\"."
 
-[[people]]
-id = "shemer-father-of-ahi"
-name = { en = "Shemer", it = "Semer" }
-sex = "male"
-refs = ["1 Chr 7:34"]
-importance = "minor"
+[[people.periods]]
+region = "canaan"
+when = { between = ["1715 BCE", "1540 BCE"] }
+role = "lived"
+label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
+confidence = "low"
 sources = ["1 Chr 7:34"]
-notes = "1 Chr 7:34: father of Ahi, Rohgah, Jehubbah and Aram; \"Helem his brother\" (7:35). Possibly the same man as Shomer, son of Heber (7:32): different spelling, not merged, so no parent is given. Not Shemer who owned the hill of Samaria (1 Ki 16:24)."
+notes = "Estimated: 4 generations below asher (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); and at beriah-son-of-asher: narrowed to its stated birth (before 1728 BCE); at heber-son-of-beriah: the count (1710 BCE–1636 BCE) does not meet its stated birth (before 1728 BCE), so it is taken as 1774 BCE–1728 BCE, between that bound and the stated dates of its relatives on the way, with no generation length counted for it. Not a date stated by any source."
 
 [[people]]
 id = "helem"
 name = { en = "Helem", it = "Elem" }
 sex = "male"
-relations = [{ person = "shemer-father-of-ahi", kind = "sibling" }]
+relations = [{ person = "shomer-son-of-heber", kind = "sibling" }]
 refs = ["1 Chr 7:35"]
 importance = "minor"
 sources = ["1 Chr 7:35"]

@@ -10,7 +10,7 @@ refs = ["1 Chr 4:2"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 4:2"]
-notes = "1 Chr 4:2: son of Shobal. 4:1 lists Shobal among the sons (descendants) of Judah; 1 Chr 2:50 makes Shobal a son of Hur (shobal-son-of-hur), and Reaiah is linked to him."
+notes = "1 Chr 4:2: son of Shobal. 4:1 lists Shobal among the sons (descendants) of Judah; 1 Chr 2:50 makes Shobal a son of Hur (shobal-son-of-hur), and Reaiah is linked to him. 1 Chr 2:52 names Haroeh among Shobal’s sons (entry haroeh); the two may be one man under two names; not stated, not merged."
 
 [[people.periods]]
 region = "egypt"
@@ -791,33 +791,33 @@ notes = "1 Chr 4:18: daughter of Pharaoh (which Pharaoh is not stated), whom Mer
 [[people]]
 id = "miriam-child-of-bithiah"
 name = { en = "Miriam", it = "Miriam" }
-parents = ["bithiah"]
-refs = ["1 Chr 4:17"]
+parents = ["bithiah", "mered"]
+refs = ["1 Chr 4:17", "1 Chr 4:18"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Chr 4:17"]
-notes = "1 Chr 4:17: \"she conceived and bore Miriam, Shammai and Ishbah\"; 4:18 closes \"these were the sons of Bithiah\". The woman of 4:17 is not named, so the tie to Bithiah rests on that closing sentence (medium). Not Miriam sister of Moses."
+sources = ["1 Chr 4:17", "1 Chr 4:18"]
+notes = "1 Chr 4:17: \"she conceived and bore Miriam, Shammai and Ishbah\"; 4:18 closes \"these were the sons of Bithiah\". The woman of 4:17 is not named, so the tie to Bithiah rests on that closing sentence (medium); Mered is the father as 4:17-18 gives him as the man who married Bithiah (same qualification, medium). Not Miriam sister of Moses."
 
 [[people]]
 id = "shammai-child-of-bithiah"
 name = { en = "Shammai", it = "Sammai" }
-parents = ["bithiah"]
-refs = ["1 Chr 4:17"]
+parents = ["bithiah", "mered"]
+refs = ["1 Chr 4:17", "1 Chr 4:18"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Chr 4:17"]
-notes = "1 Chr 4:17-18: see miriam-child-of-bithiah for the tie to Bithiah. Not Shammai of 1 Chr 2:28."
+sources = ["1 Chr 4:17", "1 Chr 4:18"]
+notes = "1 Chr 4:17-18: see miriam-child-of-bithiah for the tie to Bithiah. Not Shammai of 1 Chr 2:28. Mered is linked as father, with the same medium qualification."
 
 [[people]]
 id = "ishbah"
 name = { en = "Ishbah", it = "Isba" }
 sex = "male"
-parents = ["bithiah"]
-refs = ["1 Chr 4:17"]
+parents = ["bithiah", "mered"]
+refs = ["1 Chr 4:17", "1 Chr 4:18"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Chr 4:17"]
-notes = "1 Chr 4:17-18: father of Eshtemoa; see miriam-child-of-bithiah for the tie to Bithiah."
+sources = ["1 Chr 4:17", "1 Chr 4:18"]
+notes = "1 Chr 4:17-18: father of Eshtemoa; see miriam-child-of-bithiah for the tie to Bithiah. Mered is linked as father, with the same medium qualification."
 
 [[people]]
 id = "jered"
@@ -837,8 +837,8 @@ parents = ["jered"]
 refs = ["1 Chr 4:18"]
 importance = "minor"
 confidence = "high"
-sources = ["1 Chr 4:18"]
-notes = "1 Chr 4:18: Jered the father of Gedor. May be the Gedor of 4:4 (son of Penuel) or a place-name; not stated, not merged."
+sources = ["1 Chr 4:18", { cite = "it-1 “Ghedor”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001639" }]
+notes = "1 Chr 4:18: Jered the father of Gedor. May be the Gedor of 4:4 (son of Penuel) or a place-name; not stated, not merged. it-1 “Ghedor” treats him as a man, son of Jered (entry 3), but says that Soco and Zanoah in the same verse are town names and that, according to some, Gedor here is a town whose founder was Jered; the reading is not settled. Kept as a person, linked to Jered, with the founder reading possible."
 
 [[people]]
 id = "heber-father-of-soco"
@@ -863,7 +863,7 @@ sources = ["1 Chr 4:18"]
 notes = "1 Chr 4:18: born to Mered's Jewish wife (see jered); father of Zanoah."
 
 [[people]]
-id = "hodiah-husband-of-naham"
+id = "hodiah-husband-of-nahams-sister"
 name = { en = "Hodiah", it = "Odia" }
 sex = "male"
 relations = [{ person = "naham", kind = "relative", label = { en = "brother-in-law", it = "cognato" } }]
@@ -877,7 +877,7 @@ notes = "1 Chr 4:19: his wife was the sister of Naham (neither wife nor Hodiah's
 id = "naham"
 name = { en = "Naham", it = "Naam" }
 sex = "male"
-relations = [{ person = "hodiah-husband-of-naham", kind = "relative", label = { en = "brother-in-law", it = "cognato" } }]
+relations = [{ person = "hodiah-husband-of-nahams-sister", kind = "relative", label = { en = "brother-in-law", it = "cognato" } }]
 refs = ["1 Chr 4:19"]
 importance = "minor"
 confidence = "high"
@@ -1014,81 +1014,45 @@ notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 
 id = "jokim"
 name = { en = "Jokim", it = "Iochim" }
 sex = "male"
-parents = ["shelah-son-of-judah"]
+ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 4:21-22" }]
 refs = ["1 Chr 4:22"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Chr 4:22"]
-notes = "1 Chr 4:21-22: named in the list that continues \"the sons of Shelah were ...\"; tie to Shelah read from that list (medium). The records are called ancient (4:22)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:22"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 4:22", { cite = "it-2 “Jokim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002496" }]
+notes = "1 Chr 4:21-22: named in the list that continues \"the sons of Shelah were ...\"; tie to Shelah read from that list (medium); it-2 “Jokim” also calls him a descendant of Judah through Shelah; linked as a descendant of Shelah (ancestors), not as his son, because 4:21-22 mixes households, towns and men without saying how many generations lie between. The records are called ancient (4:22)."
 
 [[people]]
 id = "joash-married-moabite-women"
 name = { en = "Joash", it = "Ioas" }
 sex = "male"
-parents = ["shelah-son-of-judah"]
+ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 4:21-22" }]
 refs = ["1 Chr 4:22"]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Chr 4:22"]
-notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); with Saraph, became husbands of Moabite women. The verse in this translation does not say \"ruled\"."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:22"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); linked as a descendant of Shelah (ancestors), not as his son, because 4:21-22 mixes households, towns and men without saying how many generations lie between; with Saraph, became husbands of Moabite women. The verse in this translation does not say \"ruled\"."
 
 [[people]]
 id = "saraph"
 name = { en = "Saraph", it = "Saraf" }
 sex = "male"
-parents = ["shelah-son-of-judah"]
+ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 4:21-22" }]
 refs = ["1 Chr 4:22"]
 importance = "minor"
 confidence = "medium"
 sources = ["1 Chr 4:22"]
-notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); with Joash, became husband of Moabite women."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:22"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "1 Chr 4:21-22: in the list of Shelah's line (medium); linked as a descendant of Shelah (ancestors), not as his son, because 4:21-22 mixes households, towns and men without saying how many generations lie between; with Joash, became husband of Moabite women."
 
 [[people]]
 id = "jashubi-lehem"
 name = { en = "Jashubi-lehem", it = "Iasubi-Leem" }
 sex = "male"
-parents = ["shelah-son-of-judah"]
+ancestors = [{ person = "shelah-son-of-judah", refs = "1 Chr 4:21-22" }]
 refs = ["1 Chr 4:22"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Chr 4:22"]
-notes = "1 Chr 4:21-22: last name of the list of Shelah's line (medium)."
-
-[[people.periods]]
-region = "canaan"
-when = { between = ["1710 BCE", "1585 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["1 Chr 4:22"]
-notes = "Estimated: 2 generations below judah-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 4:22", { cite = "it-1 “Iasubi-Leem”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002338" }]
+notes = "1 Chr 4:21-22: last name of the list of Shelah’s line (medium). it-1 “Iasubi-Leem” calls it a personal name, “perhaps a descendant of Shelah” (some translators read “returned to Lehem” instead), so the descent is possible, not certain, and no generation count is asserted (ancestors link)."
 
 [[people]]
 id = "shallum-son-of-shaul"
@@ -1213,9 +1177,9 @@ notes = "1 Chr 4:34: father of Joshah (batch 48). Joshah is one of the names of 
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["795 BCE", "725 BCE"] }
+when = { between = ["800 BCE", "725 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 4:34"]
-notes = "Estimated: 1 generation above joshah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above joshah (reference year 731 BCE, from its first period; imprecise anchor: known only between 745 BCE and 717 BCE, and the window carries that width), 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."

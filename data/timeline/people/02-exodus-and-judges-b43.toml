@@ -307,12 +307,13 @@ notes = "Window: the tabernacle inventory of Ex 38:21 comes between the golden c
 id = "abiasaph"
 name = { en = "Abiasaph", it = "Abiasaf" }
 sex = "male"
+aliases = ["Ebiasaph", "Ebiasaf"]
 parents = ["korah-son-of-izhar"]
-refs = ["Ex 6:24"]
+refs = ["Ex 6:24", "1 Chr 6:37"]
 importance = "minor"
 confidence = "high"
-sources = ["Ex 6:24"]
-notes = "Ex 6:24: son of Korah."
+sources = ["Ex 6:24", "1 Chr 6:37", { cite = "it-1 “Abiasaf”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000029" }]
+notes = "Ex 6:24: son of Korah. 1 Chr 6:37 gives Ebiasaph as son of Korah; it-1 “Abiasaf” says he is “apparently” called Ebiasaph there, so the entry ebiasaph is merged here. 1 Chr 6:23 also lists an Ebiasaph, the son of Elkanah; it-1 says he may “perhaps” be the same man; that identification is not asserted and the Elkanah link is not carried over (entry elkanah-son-of-assir keeps its own line)."
 
 [[people.periods]]
 region = "canaan"
@@ -320,7 +321,7 @@ when = { between = ["1650 BCE", "1400 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Ex 6:24"]
+sources = ["Ex 6:24", "1 Chr 6:37"]
 notes = "Estimated: 4 generations below levi-son-of-jacob (reference year 1770 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]

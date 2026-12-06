@@ -27,10 +27,12 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david)
 id = "josheb-basshebeth"
 name = { en = "Josheb-basshebeth", it = "Ioseb-Bassebet" }
 sex = "male"
-refs = ["2 Sam 23:8"]
+aliases = ["Jashobeam", "Iasobeam"]
+parents = ["zabdiel-father-of-jashobeam"]
+refs = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2"]
 importance = "minor"
-sources = ["2 Sam 23:8"]
-notes = "A Tahchemonite, head of the three, the first group of David’s mighty warriors (2 Sam 23:8)."
+sources = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2", { cite = "it-1 “Iasobeam”, no. 2", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002336" }]
+notes = "A Tahchemonite, head of the three, the first group of David’s mighty warriors (2 Sam 23:8). 1 Chr 11:11 calls Jashobeam “the son of a Hachmonite” and 1 Chr 27:2 “the son of Zabdiel”; it-1 “Iasobeam”, no. 2 says 2 Sam 23:8 calls him Ioseb-Bassebet, so he is linked to Zabdiel. The Korahite Jashobeam of 1 Chr 12:6 is a separate man."
 confidence = "high"
 
 [[people.periods]]

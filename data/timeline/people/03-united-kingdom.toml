@@ -119,8 +119,9 @@ confidence = "low"
 [[people]]
 id = "asaph"
 name = { en = "Asaph", it = "Asaf" }
+parents = ["berechiah-father-of-asaph"]
 region = "judah"
-refs = ["1 Chr 16:4-7"]
+refs = ["1 Chr 16:4-7", "1 Chr 6:39"]
 tags = ["levite", "writer"]
 
 [[people.periods]]
@@ -134,9 +135,9 @@ confidence = "low"
 id = "heman"
 name = { en = "Heman", it = "Eman" }
 region = "judah"
-refs = ["1 Ki 4:31", "1 Chr 15:17-19"]
+refs = ["1 Chr 15:17-19"]
 tags = ["levite", "writer"]
-
+notes = "The Kohathite singer (1 Chr 15:17-19; son of Joel, 1 Chr 6:33). The wise Heman of 1 Ki 4:31 is of Judah, through Zerah (entry heman-son-of-zerah); it-1 “Eman” keeps them apart."
 [[people.periods]]
 region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
@@ -148,9 +149,9 @@ id = "ethan"
 name = { en = "Ethan", it = "Etan" }
 parents = ["kishi"]
 region = "judah"
-refs = ["1 Ki 4:31", "1 Chr 15:17-19", "1 Chr 6:44"]
+refs = ["1 Chr 15:17-19", "1 Chr 6:44"]
 tags = ["levite", "writer"]
-
+notes = "The Merarite singer, son of Kishi (1 Chr 6:44; 15:17-19). “Ethan the Ezrahite” of 1 Ki 4:31 is a different man (entry ethan-son-of-zerah); it-1 “Etan” keeps them apart."
 [[people.periods]]
 region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
@@ -214,7 +215,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 9:1-3", "1 Chr 8:33", "1 Chr 9:39"]
-notes = "Estimated: 1 generation up to ner and 1 generation down to abner (a sibling) (reference year 1096 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1075 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation up to ner and 1 generation down to abner (a sibling) (reference year 1096 BCE, from its first period; imprecise anchor: known only between 1117 BCE and 1075 BCE, and the window carries that width), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "bath-sheba"
@@ -235,7 +236,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Sam 11:1-12:25", "1 Chr 3:5"]
-notes = "Estimated: 1 generation above solomon (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above solomon (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 # ---- Added in batch gaps-kingdom-01 (research log: docs/timeline/research-log/gaps-kingdom-01.md) ----
 # Everyone below has a window, not a year, unless a source states one; each note says why.
@@ -500,7 +501,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["2 Sam 2:18", "2 Sam 17:25", "1 Chr 2:16"]
-notes = "Estimated: 1 generation above asahel-son-of-zeruiah (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 40 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above asahel-son-of-zeruiah (reference year 1076 BCE, from its first period), each generation counted with the range of its parent's era: 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-51 years a generation (from first period to first period, measured on 41 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ner"
@@ -509,11 +510,11 @@ sex = "male"
 parents = ["abiel"]
 born = { year = "before 1117 BCE", confidence = "low", notes = "His son Kish is the father of Saul (1 Chr 8:33), who began to reign in 1117 BCE; no age is given, so the bound is that date (a loose one, since Ner was older than Saul). Only an upper bound: no source dates this person’s birth." }
 region = "canaan"
-refs = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39"]
+refs = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39", "1 Chr 9:36"]
 tags = ["king-family"]
 confidence = "medium"
-sources = ["1 Sam 14:50", "1 Chr 8:33", { cite = "it-2 “Ner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003226" }]
-notes = "1 Sam 14:50: Abner was the son of Ner, Saul’s uncle. 1 Chr 8:33: Ner became father to Kish, who became father to Saul. it-2 “Ner”: a Benjamite, son of Abiel (Jeiel), grandfather of Saul. Abiel is not in the data."
+sources = ["1 Sam 14:50", "1 Chr 8:33", { cite = "it-2 “Ner”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003226" }, "1 Chr 9:36", { cite = "it-1 “Chis”, nos. 2-3", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002631" }]
+notes = "1 Sam 14:50: Abner was the son of Ner, Saul’s uncle. 1 Chr 8:33: Ner became father to Kish, who became father to Saul. it-2 “Ner”: a Benjamite, son of Abiel (Jeiel), grandfather of Saul. 1 Chr 9:36 lists Ner among the sons of Jeiel (entry jeiel-father-of-gibeon), and it-1 “Chis”, nos. 2-3 makes Ner the brother of Kish son of Jeiel and the grandfather of Saul, so the entry ner-son-of-jeiel is merged here; the Kish son of Jeiel (entry kish-son-of-jeiel) stays distinct from Kish the father of Saul. Abiel and Jeiel are probably one man (it-1 “Abiel”, no. 1), so the parent link stays on Abiel."
 
 [[people.periods]]
 region = "canaan"
@@ -521,7 +522,7 @@ when = { between = ["1315 BCE", "1180 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39"]
+sources = ["1 Sam 14:50-51", "1 Chr 8:33", "1 Chr 9:39", "1 Chr 9:36"]
 notes = "Estimated: 2 generations above saul (reference year 1117 BCE, from its first period), 32-97 years a generation (from first period to first period, measured on 10 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]

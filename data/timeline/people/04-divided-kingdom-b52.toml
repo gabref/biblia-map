@@ -70,16 +70,6 @@ sources = ["1 Chr 8:30", "1 Chr 9:36"]
 notes = "1 Chr 8:30 and 9:36: a son of Jeiel."
 
 [[people]]
-id = "ner-son-of-jeiel"
-name = { en = "Ner (son of Jeiel)", it = "Ner" }
-sex = "male"
-parents = ["jeiel-father-of-gibeon"]
-refs = ["1 Chr 9:36"]
-importance = "minor"
-sources = ["1 Chr 9:36"]
-notes = "1 Chr 9:36: a son of Jeiel. The list of 1 Chr 8:30 does not name him; whether he is the Ner who became father to Kish (1 Chr 9:39) the verses do not say, so he is kept apart from that Ner."
-
-[[people]]
 id = "nadab-son-of-jeiel"
 name = { en = "Nadab (son of Jeiel)", it = "Nadab" }
 sex = "male"

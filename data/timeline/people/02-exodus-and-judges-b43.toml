@@ -11,7 +11,7 @@ refs = ["Ex 6:17", "Num 3:18"]
 importance = "minor"
 confidence = "high"
 sources = ["Ex 6:17", "Num 3:18"]
-notes = "Ex 6:17 and Num 3:18: son of Gershon, by his family; Num 3:21: head of the Libnite family. Num 26:58 lists the Libnites among the Levite families."
+notes = "Ex 6:17 and Num 3:18: son of Gershon, by his family; Num 3:21: head of the Libnite family. Num 26:58 lists the Libnites among the Levite families. 1 Chr 23:7 gives Ladan in Libni’s place (entry ladan-son-of-gershon): probably the same man; not stated, so not merged."
 
 [[people.periods]]
 region = "canaan"

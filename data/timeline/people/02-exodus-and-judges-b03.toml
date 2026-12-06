@@ -834,13 +834,13 @@ sources = ["1 Sam 1:1"]
 notes = "Father of Elkanah, Samuel’s father (1 Sam 1:1). Elihu (entry elihu-ancestor-of-samuel) is linked as his father. 1 Sam 1:1 gives Ramathaim-zophim as Elkanah’s home, not Jeroham’s."
 
 [[people.periods]]
-region = "canaan"
-when = { between = ["1235 BCE", "1165 BCE"] }
+region = "judah"
+when = { between = ["1530 BCE", "1090 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Sam 1:1"]
-notes = "Estimated: 1 generation above elkanah-father-of-samuel (reference year 1137 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 5 generations above bukkiah (reference year 1037 BCE, from its first period), each generation counted with the range of its parent's era: 31-98 years a generation (from first period to first period, measured on 9 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)); 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "peninnah"

@@ -410,9 +410,9 @@ id = "ethan-son-of-zerah"
 name = { en = "Ethan", it = "Etan" }
 sex = "male"
 parents = ["zerah-son-of-judah"]
-refs = ["1 Chr 2:6", "1 Chr 2:8"]
+refs = ["1 Chr 2:6", "1 Chr 2:8", "1 Ki 4:31"]
 importance = "minor"
-notes = "1 Chr 2:6: son of Zerah son of Judah (2:4). Not said to be Ethan the Ezrahite of 1 Ki 4:31."
+notes = "1 Chr 2:6: son of Zerah son of Judah (2:4). Not said to be Ethan the Ezrahite of 1 Ki 4:31. 1 Ki 4:31 names Ethan the Ezrahite among the wise men; the writer of Psalm 89 may be this man (it-1 “Ethan” no. 1); not the Levite singer ethan."
 
 [[people.periods]]
 region = "canaan"
@@ -428,9 +428,9 @@ id = "heman-son-of-zerah"
 name = { en = "Heman", it = "Eman" }
 sex = "male"
 parents = ["zerah-son-of-judah"]
-refs = ["1 Chr 2:6"]
+refs = ["1 Chr 2:6", "1 Ki 4:31"]
 importance = "minor"
-notes = "1 Chr 2:6: son of Zerah son of Judah. Not said to be Heman of 1 Ki 4:31."
+notes = "1 Chr 2:6: son of Zerah son of Judah. Not said to be Heman of 1 Ki 4:31. 1 Ki 4:31 names Heman among the wise men of Solomon’s time, and the Heman the Ezrahite of the Psalm 88 superscription belongs here (Ezrahite as a spelling of Zerahite, it-1 “Eman” no. 1); not the Levite singer heman."
 
 [[people.periods]]
 region = "canaan"

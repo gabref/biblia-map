@@ -79,16 +79,17 @@ id = "ahinadab"
 name = { en = "Ahinadab (son of Iddo)", it = "Ainadab (figlio di Iddo)" }
 sex = "male"
 parents = ["iddo-father-of-ahinadab"]
-region = "judah"
+region = "transjordan"
 refs = ["1 Ki 4:14"]
 tags = ["official"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Ki 4:7", "1 Ki 4:14"]
-notes = "One of Solomon’s twelve deputies, in Mahanaim (1 Ki 4:14). His father Iddo is only named, so no parent is linked."
+notes = "One of Solomon’s twelve deputies, in Mahanaim (1 Ki 4:14). His father Iddo is linked (entry iddo-father-of-ahinadab)."
 
 [[people.periods]]
-region = "judah"
+region = "transjordan"
+place = "mahanaim"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon in Mahanaim", it = "Delegato di Salomone a Maanaim" }
@@ -101,7 +102,7 @@ id = "baana-son-of-ahilud"
 name = { en = "Baana (son of Ahilud)", it = "Baana (figlio di Ailud)" }
 sex = "male"
 parents = ["ahilud"]
-region = "judah"
+region = "samaria"
 refs = ["1 Ki 4:12"]
 tags = ["official"]
 importance = "minor"
@@ -110,7 +111,8 @@ sources = ["1 Ki 4:7", "1 Ki 4:12"]
 notes = "One of Solomon’s twelve deputies, over Taanach, Megiddo and Beth-shean (1 Ki 4:12). Ahilud is only named (the recorder Jehoshaphat is also a son of Ahilud, 1 Ki 4:3, but the verses do not call the two brothers)."
 
 [[people.periods]]
-region = "judah"
+region = "samaria"
+place = "megiddo"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon at Taanach, Megiddo and Beth-shean", it = "Delegato di Salomone a Taanac, Meghiddo e Bet-Sean" }
@@ -122,7 +124,7 @@ notes = "Window: Solomon’s reign, 1037-998 BCE (entry solomon); the list of th
 id = "baana-son-of-hushai"
 name = { en = "Baana (son of Hushai)", it = "Baana (figlio di Husai)" }
 sex = "male"
-region = "judah"
+region = "galilee"
 refs = ["1 Ki 4:16"]
 tags = ["official"]
 importance = "minor"
@@ -131,7 +133,7 @@ sources = ["1 Ki 4:7", "1 Ki 4:16"]
 notes = "One of Solomon’s twelve deputies, in Asher and Bealoth (1 Ki 4:16). The verse does not say whether his father Hushai is David’s friend Hushai the Archite (entry hushai), so no parent is linked."
 
 [[people.periods]]
-region = "judah"
+region = "galilee"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon in Asher and Bealoth", it = "Delegato di Salomone in Aser e Bealot" }
@@ -144,7 +146,7 @@ id = "jehoshaphat-son-of-paruah"
 name = { en = "Jehoshaphat (son of Paruah)", it = "Giosafat (figlio di Parua)" }
 sex = "male"
 parents = ["paruah"]
-region = "judah"
+region = "galilee"
 refs = ["1 Ki 4:17"]
 tags = ["official"]
 importance = "minor"
@@ -153,7 +155,7 @@ sources = ["1 Ki 4:7", "1 Ki 4:17"]
 notes = "One of Solomon’s twelve deputies, in Issachar (1 Ki 4:17). Not the recorder Jehoshaphat son of Ahilud (1 Ki 4:3)."
 
 [[people.periods]]
-region = "judah"
+region = "galilee"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon in Issachar", it = "Delegato di Salomone in Issacar" }
@@ -166,7 +168,7 @@ id = "shimei-son-of-ela"
 name = { en = "Shimei (son of Ela)", it = "Simei (figlio di Ela)" }
 sex = "male"
 parents = ["ela"]
-region = "judah"
+region = "canaan"
 refs = ["1 Ki 4:18"]
 tags = ["official"]
 importance = "minor"
@@ -175,7 +177,7 @@ sources = ["1 Ki 4:7", "1 Ki 4:18"]
 notes = "One of Solomon’s twelve deputies, in Benjamin (1 Ki 4:18). The verse does not link him to any other Shimei."
 
 [[people.periods]]
-region = "judah"
+region = "canaan"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon in Benjamin", it = "Delegato di Salomone in Beniamino" }
@@ -188,16 +190,16 @@ id = "geber"
 name = { en = "Geber", it = "Gheber" }
 sex = "male"
 parents = ["uri-father-of-geber"]
-region = "judah"
+region = "transjordan"
 refs = ["1 Ki 4:19"]
 tags = ["official"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Ki 4:7", "1 Ki 4:19"]
-notes = "Geber son of Uri was Solomon’s deputy in Gilead (1 Ki 4:19). 1 Ki 4:13 also names a deputy at Ramoth-gilead only as “the son of Geber”; the verses do not say whether this is the same Geber, so 1 Ki 4:13 is not used here. Uri is only named, so no parent is linked."
+notes = "Geber son of Uri was Solomon’s deputy in Gilead (1 Ki 4:19). 1 Ki 4:13 also names a deputy at Ramoth-gilead only as “the son of Geber”; the verses do not say whether this is the same Geber, so 1 Ki 4:13 is not used here. Uri is linked as his father (entry uri-father-of-geber)."
 
 [[people.periods]]
-region = "judah"
+region = "transjordan"
 when = { between = ["1037 BCE", "998 BCE"] }
 role = "served"
 label = { en = "Deputy of Solomon in Gilead", it = "Delegato di Salomone in Galaad" }
@@ -256,12 +258,13 @@ id = "hiram-craftsman"
 name = { en = "Hiram (craftsman)", it = "Hiram (artigiano)" }
 sex = "male"
 region = "judah"
-refs = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14"]
+refs = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14", "2 Chr 4:11-16"]
 tags = ["craftsman"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14", { cite = "it-1 “Hiram-abi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002036" }]
-notes = "Brought from Tyre by Solomon; a skilled coppersmith who made the temple’s copper work (1 Ki 7:13-14, 40). 2 Chr 2:13-14 calls him Huram-abi (Hiram-abi), sent by the king of Tyre. Disagreement in the verses: his mother is of Naphtali (1 Ki 7:14) or a Danite woman (2 Chr 2:14); both say his father was a man of Tyre. it-1 “Hiram-abi” (opened) gives no parentage and no date. He is not the king of Tyre (entry hiram-king-of-tyre). Mother and father are not named, so no parent is linked."
+sources = ["1 Ki 7:13-14", "1 Ki 7:40", "2 Chr 2:13-14", { cite = "it-1 “Hiram-abi”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002036" }, "2 Chr 4:11-16"]
+aliases = ["Hiram-abi", "Huram-abi", "Hiram-Abi"]
+notes = "Brought from Tyre by Solomon; a skilled coppersmith who made the temple’s copper work (1 Ki 7:13-14, 40). 2 Chr 2:13-14 calls him Huram-abi (Hiram-abi), sent by the king of Tyre. Disagreement in the verses: his mother is of Naphtali (1 Ki 7:14) or a Danite woman (2 Chr 2:14); both say his father was a man of Tyre. it-1 “Hiram-abi” (opened) gives no parentage and no date. He is not the king of Tyre (entry hiram-king-of-tyre). His father was a Tyrian and his mother is not named; no parent is linked. it-1 “Hiram” (opened) treats the craftsman of 1 Ki 7:13-14 and the Hiram-abi of 2 Chr 2:13-14 as one man, and explains the mother’s two descriptions (Naphtali, Dan) as a Danite-born woman first widowed by a man of Naphtali and then married to a Tyrian; that explanation is the publication’s, not stated by the verses. He made the pillars, the Sea and the vessels (2 Chr 4:11-16). Merged from hiram-abi."
 
 [[people.periods]]
 region = "judah"
@@ -345,12 +348,12 @@ groups = ["kingdom-of-aram-damascus"]
 tags = ["resister"]
 confidence = "medium"
 sources = ["1 Ki 11:23-25", "1 Chr 18:3-6", { cite = "it-2 “Rezon”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003722" }]
-notes = "Son of Eliada, who fled from Hadadezer of Zobah, led a raiding band after David’s victory, settled in Damascus and began to reign there; a resister of Solomon all his days (1 Ki 11:23-25). it-2 “Rezon” (opened) says he began to reign at an undisclosed time, gives no dates, and offers the identification with Hezion (1 Ki 15:18) only as “some suggest”; that identification is not used. Birth and death are not dated."
+notes = "Son of Eliada, who fled from Hadadezer of Zobah, led a raiding band after David’s victory, settled in Damascus and began to reign there; a resister of Solomon all his days (1 Ki 11:23-25). it-2 “Rezon” (opened) says he began to reign at an undisclosed time, gives no dates, and offers the identification with Hezion (1 Ki 15:18) only as “some suggest”; that identification is not used. Birth and death are not dated. “All the days of Solomon” (1 Ki 11:25) puts the end of his reign after Solomon’s last year, 998 BCE; no exact end is given."
 
 [[people.periods]]
 region = "aram"
 place = "damascus"
-when = { from = { between = ["1077 BCE", "1037 BCE"] }, to = "after 1037 BCE" }
+when = { from = { between = ["1077 BCE", "1037 BCE"] }, to = "after 998 BCE" }
 role = "reigned"
 of = "kingdom-of-aram-damascus"
 label = { en = "King at Damascus, resister of Solomon", it = "Re a Damasco, avversario di Salomone" }
@@ -406,7 +409,7 @@ notes = "Window: David’s reign, 1077-1037 BCE (entry david); the list of the w
 
 [[people]]
 id = "hepher-mecherathite-davids-warrior"
-name = { en = "Hepher (the Mecherathite)", it = "Efer (il mecheratita)" }
+name = { en = "Hepher (the Mecherathite)", it = "Hefer (il mecheratita)" }
 sex = "male"
 region = "judah"
 refs = ["1 Chr 11:36"]
@@ -435,7 +438,8 @@ tags = ["warrior"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 11:38"]
-notes = "One of David’s mighty warriors, named as the brother of Nathan (1 Chr 11:38). Nathan is only named and has no entry, so no sibling is linked. Not linked to the prophet Joel."
+relations = [{ person = "nathan-brother-of-joel", kind = "sibling" }]
+notes = "One of David’s mighty warriors, named as the brother of Nathan (1 Chr 11:38). Nathan has an entry (nathan-brother-of-joel), linked as his brother. Not linked to the prophet Joel."
 
 [[people.periods]]
 region = "judah"

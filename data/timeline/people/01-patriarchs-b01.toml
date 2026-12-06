@@ -165,7 +165,7 @@ sex = "male"
 relations = [{ person = "mamre", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
 importance = "minor"
-notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
 region = "canaan"
@@ -184,7 +184,7 @@ sex = "male"
 relations = [{ person = "mamre", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
 importance = "minor"
-notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
 region = "canaan"
@@ -203,7 +203,7 @@ sex = "male"
 relations = [{ person = "eshcol", kind = "sibling" }, { person = "aner", kind = "sibling" }]
 refs = ["Gen 14:13", "Gen 14:24"]
 importance = "minor"
-notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18); the text does not tie the man’s name to it."
+notes = "Amorite, ally of Abram, took part in the pursuit and was to receive his share (Gen 14:13, 24). Gen 14:13 calls Mamre the brother of Eshcol and Aner. No date is stated. Mamre is also the name of a place near Hebron (Gen 13:18), and Gen 14:13 calls those trees “the big trees of Mamre the Amorite”, so the verse connects the trees with the man; it does not say how the place got its name."
 
 [[people.periods]]
 region = "canaan"
@@ -222,7 +222,7 @@ sex = "male"
 relations = [{ person = "abraham", kind = "servant", label = { en = "household member and presumed heir", it = "membro della casa e presunto erede" } }]
 refs = ["Gen 15:2-3"]
 importance = "minor"
-notes = "A man of Damascus in Abram’s household, whom Abram named as his heir while childless (Gen 15:2-3). it-1 “Abraham” calls him a house steward and says the oldest servant sent to find a wife for Isaac was likely Eliezer (about 1878 BCE); the verses do not name that servant, so only Gen 15 is used here."
+notes = "A man of Damascus in Abram’s household, whom Abram named as his heir while childless (Gen 15:2-3). it-1 “Abraham” calls him a house steward and tentatively takes the oldest servant sent to find a wife for Isaac (Gen 24:2) to be likely Eliezer; the verses do not name that servant, so only Gen 15 is used here. The year of that errand, about 1878 BCE, is a separate calculation: Isaac was 40 when he married (Gen 25:20; it-1 “Isaac”)."
 
 [[people.periods]]
 region = "canaan"
@@ -240,10 +240,10 @@ name = { en = "Phicol", it = "Ficol" }
 sex = "male"
 refs = ["Gen 21:22", "Gen 21:32", "Gen 26:26"]
 importance = "minor"
-notes = "Chief of the army of the Philistine king Abimelech (Gen 21:22, 32); a Phicol with the same title comes to Isaac at Gerar (Gen 26:26). The text does not say whether it is the same man or the same Abimelech, so two separate windows are given."
+notes = "Chief of the army of the Philistine king Abimelech (Gen 21:22, 32); a Phicol with the same title comes with Abimelech from Gerar to Isaac at Beer-sheba (Gen 26:23, 26). The text does not say whether it is the same man or the same Abimelech, so two separate windows are given."
 
 [[people.periods]]
-place = "gerar"
+place = "beer-sheba"
 when = { between = ["1918 BCE", "1881 BCE"] }
 role = "served"
 label = { en = "Army chief at the covenant with Abraham", it = "Capo dell’esercito, patto con Abraamo" }
@@ -252,7 +252,7 @@ sources = ["Gen 21:22-32"]
 notes = "Window: the covenant at Beer-sheba comes after Isaac’s birth (Gen 21:5: Abraham 100; 1918 BCE, entry isaac) and before Sarah’s death in 1881 BCE (Gen 23, entry ephron), by the order of the text."
 
 [[people.periods]]
-place = "gerar"
+place = "beer-sheba"
 when = { between = ["1843 BCE", "1738 BCE"] }
 role = "served"
 label = { en = "Army chief visiting Isaac", it = "Capo dell’esercito, da Isacco" }
@@ -267,10 +267,10 @@ name = { en = "Ahuzzath", it = "Auzat" }
 sex = "male"
 refs = ["Gen 26:26"]
 importance = "minor"
-notes = "Personal adviser of Abimelech of Gerar, who came with Phicol to make a covenant with Isaac (Gen 26:26-31)."
+notes = "Personal adviser of Abimelech of Gerar, who came with Phicol from Gerar to Isaac at Beer-sheba to make a covenant with him (Gen 26:23, 26-31)."
 
 [[people.periods]]
-place = "gerar"
+place = "beer-sheba"
 when = { between = ["1843 BCE", "1738 BCE"] }
 role = "served"
 label = { en = "Adviser of Abimelech, covenant with Isaac", it = "Consigliere di Abimelec, patto con Isacco" }
@@ -325,7 +325,7 @@ sex = "male"
 parents = ["judah-son-of-jacob"]
 spouses = ["tamar-wife-of-er"]
 died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
-refs = ["Gen 38:3", "Gen 46:12"]
+refs = ["Gen 38:3", "Gen 46:12", "Gen 38:6-7"]
 importance = "minor"
 notes = "Judah’s firstborn; his wife was Tamar; Jehovah put him to death for being bad (Gen 38:3, 6-7). He died in Canaan (Gen 46:12). No year is stated."
 
@@ -345,7 +345,7 @@ name = { en = "Onan", it = "Onan" }
 sex = "male"
 parents = ["judah-son-of-jacob"]
 died = { year = "before 1728 BCE", confidence = "low", sources = "Gen 46:12" }
-refs = ["Gen 38:4", "Gen 46:12"]
+refs = ["Gen 38:4", "Gen 46:12", "Gen 38:8-10"]
 importance = "minor"
 notes = "Judah’s second son; refused to raise offspring for his brother Er and was put to death by Jehovah (Gen 38:8-10). He died in Canaan (Gen 46:12). No year is stated."
 

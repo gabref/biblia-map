@@ -360,7 +360,8 @@ died = { year = "1881 BCE", confidence = "high", sources = [{ cite = "it-1 “Ab
 spouses = ["abraham"]
 region = "canaan"
 refs = ["Gen 11:29-23:20"]
-notes = "Gen 17:17, 21:5: Sarah was 90 when Isaac was born (1918 BCE): 1918 + 90 = 2008 BCE. Gen 23:1: she lived 127 years: 2008 − 127 = 1881 BCE, the year it-1 “Abraham” gives for her death."
+parents = ["terah"]
+notes = "Gen 17:17, 21:5: Sarah was 90 when Isaac was born (1918 BCE): 1918 + 90 = 2008 BCE. Gen 23:1: she lived 127 years: 2008 − 127 = 1881 BCE, the year it-1 “Abraham” gives for her death. Gen 20:12: Abraham calls her “the daughter of my father but not the daughter of my mother”, so Terah (Gen 11:26) is her father; her mother is not named."
 
 [[people.passages]]
 refs = ["Heb 11:11"]
@@ -439,7 +440,7 @@ region = "egypt"
 refs = ["Gen 30:22-50:26"]
 tags = ["patriarch"]
 importance = "major"
-notes = "Sold into Egypt at 17 (Gen 37:2), in 1750 BCE (it-1 “Jacob”): 1750 + 17 = 1767 BCE; the same year follows from 1781 + 14 years of service for the wives (Gen 29:20-30, 30:25). Died at 110 (Gen 50:26): 1767 − 110 = 1657 BCE. Stood before Pharaoh at 30 (Gen 41:46): 1767 − 30 = 1737 BCE; it-1 “Isaac” puts Isaac’s death in 1738, the year before Joseph became prime minister."
+notes = "Sold into Egypt at 17 (Gen 37:2), in 1750 BCE (it-1 “Jacob”): 1750 + 17 = 1767 BCE; the same year follows from 1781 − 14 = 1767 BCE, the 14 years of service for the wives (Gen 29:20-30, 30:25). Died at 110 (Gen 50:26): 1767 − 110 = 1657 BCE. Stood before Pharaoh at 30 (Gen 41:46): 1767 − 30 = 1737 BCE; it-1 “Isaac” puts Isaac’s death in 1738, the year before Joseph became prime minister."
 
 [[people.periods]]
 region = "canaan"
@@ -545,7 +546,7 @@ parents = ["jacob", "bilhah"]
 region = "canaan"
 refs = ["Gen 35:23-26"]
 importance = "normal"
-notes = "First son of Bilhah (Gen 30:5-6). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26."
+notes = "First son of Bilhah (Gen 30:5-6). Gen 29:20-30 and 30:25: Jacob reached Paddan-aram in 1781 BCE (it-1 “Jacob”: he left Beer-sheba at 77; 1858 − 77), served seven years for Rachel, then married Leah and Rachel (1774 BCE), and Joseph was born when the 14 years were complete (1767 BCE, Joseph’s birth counted from Gen 37:2 and it-1 “Jacob”). So the sons born in Paddan-aram fall between 1774 and 1767 BCE. No article gives a year for any of them; the order of birth is in Gen 29:32-30:24 and 35:23-26. Rachel claimed him as her own son: “God has given me a son” (Gen 30:3-6); his mother by birth is Bilhah."
 
 [[people.passages]]
 refs = ["Acts 7:8-9"]
@@ -1001,7 +1002,7 @@ roles = ["ruler"]
 region = "canaan"
 refs = ["Gen 20:1-2", "Gen 21:22"]
 importance = "minor"
-notes = "King of Gerar who took Sarah (Gen 20:2), after Sodom’s destruction and before Isaac’s birth (Gen 19, 20, 21:2): about 1919 BCE. Whether he is the Abimelech of Gen 21:22 and Gen 26:1 is not settled here."
+notes = "King of Gerar who took Sarah (Gen 20:2), after Sodom’s destruction and before Isaac’s birth (Gen 19, 20, 21:2): about 1919 BCE. Gen 21:22-32 continues the account with the same name and the same people, so the covenant with Abraham at Beer-sheba is attributed to this king; whether the Abimelech of Gen 26:1, 26 (in Isaac’s time) is the same man is not settled here."
 
 [[people.periods]]
 region = "canaan"
@@ -1172,7 +1173,7 @@ parents = ["joseph", "asenath"]
 region = "egypt"
 refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
 importance = "minor"
-notes = "Firstborn of Joseph (Gen 41:51). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year)."
+notes = "Firstborn of Joseph (Gen 41:51). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year). Jacob adopted him as his own son, Gen 48:5."
 
 [[people]]
 id = "ephraim"
@@ -1183,7 +1184,7 @@ parents = ["joseph", "asenath"]
 region = "egypt"
 refs = ["Gen 41:50-52", "Gen 48:1", "Gen 48:5"]
 importance = "minor"
-notes = "Second son of Joseph (Gen 41:52). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year)."
+notes = "Second son of Joseph (Gen 41:52). Gen 41:46-50: Joseph was 30 in 1737 BCE; the sons were born before the famine year during the seven years of abundance. Counting seven years from 1737 puts the famine at about 1730 BCE, so the window 1737-1730 BCE is an estimate (it-2 “Joseph” gives no year). Jacob adopted him as his own son, Gen 48:5."
 
 [[people]]
 id = "tamar-wife-of-er"
@@ -1192,6 +1193,7 @@ sex = "female"
 region = "canaan"
 refs = ["Gen 38:6", "Gen 38:27-30"]
 importance = "minor"
+spouses = ["er-son-of-judah"]
 notes = "Wife of Judah’s firstborn Er (Gen 38:6); mother of the twins Perez and Zerah (Gen 38:27-30). No year is given; Perez already had two sons when the family went to Egypt (Gen 46:12), so she bore them before 1728 BCE."
 
 [[people.periods]]

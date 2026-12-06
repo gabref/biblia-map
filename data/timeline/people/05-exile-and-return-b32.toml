@@ -162,8 +162,8 @@ region = "judah"
 refs = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
 importance = "minor"
 confidence = "high"
-sources = ["Neh 12:10", "Neh 12:12", "Neh 12:26"]
-notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which carries the parent link to him)."
+sources = ["Neh 12:10", "Neh 12:12", "Neh 12:26", { cite = "it-2 “Joiakim”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002493" }]
+notes = "Son of Jeshua son of Jozadak (Neh 12:26); Jeshua became father to Joiakim and Joiakim to Eliashib (Neh 12:10). The parent link is to Jeshua the high priest because Neh 12:26 names Jozadak. The verses never call Joiakim high priest or priest, but it-2 “Joiakim” (opened) calls him son and evidently the successor of the high priest Jeshua, in office when Ezra returned; the window of his days stays open and is not a dated tenure: he is the man in whose days the heads of the priestly houses were listed (Neh 12:12-21) and the Levites served (Neh 12:26). His son Eliashib is the high priest of Neh 3:1 (entry eliashib-high-priest, which carries the parent link to him)."
 
 [[people.periods]]
 region = "judah"
@@ -352,8 +352,8 @@ region = "judah"
 refs = ["Neh 12:16"]
 importance = "minor"
 confidence = "high"
-sources = ["Neh 12:16"]
-notes = "Named as the head of the priestly house of Iddo in the days of Joiakim (Neh 12:12-21: 'for Iddo, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Other men named Zechariah in Neh 12 are not written as this man."
+sources = ["Neh 12:16", { cite = "it-2 “Zechariah”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004681" }]
+notes = "Named as the head of the priestly house of Iddo in the days of Joiakim (Neh 12:12-21: 'for Iddo, ...'). The house name is a clan, not a parent: no family link is written. The verse names him and nothing more. Other men named Zechariah in Neh 12 are not written as this man. Probably the prophet Zechariah (entry zechariah), who is “son of Berechiah the son of Iddo” (Zech 1:1) and “the son of Iddo” (Ezra 5:1): it-2 “Zaccaria” (opened), entry 20, ties the prophet to Iddo’s house and cites Neh 12:16 but does not state the identification outright, so the entries stay separate."
 
 [[people.periods]]
 region = "judah"
@@ -741,12 +741,13 @@ notes = "Window: Nehemiah himself led the dedication (Neh 12:31, 38, 40) and the
 id = "zechariah-son-of-jonathan"
 name = { en = "Zechariah (son of Jonathan)", it = "Zaccaria (figlio di Gionatan)" }
 sex = "male"
+ancestors = [{ person = "zaccur-son-of-asaph", refs = "Neh 12:35" }]
 region = "judah"
 refs = ["Neh 12:35"]
 importance = "minor"
 confidence = "high"
 sources = ["Neh 12:35"]
-notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Neh 12:35 gives his line up to Asaph (Jonathan, Shemaiah, Mattaniah, Micaiah, Zaccur); those names are only links in a line and have no entries (see the report), so no parent link is written. The priest Zechariah with the trumpets of Neh 12:41 may be the same man; the verses do not say so."
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Neh 12:35 gives his line up to Asaph (Jonathan, Shemaiah, Mattaniah, Micaiah, Zaccur); the nearest of them in the data is Zaccur son of Asaph (entry zaccur-son-of-asaph, 1 Chr 25:2), linked as a forefather; Jonathan, Shemaiah, Mattaniah and Micaiah have no entries, so no parent link is written. The priest Zechariah with the trumpets of Neh 12:41 may be the same man; the verses do not say so."
 
 [[people.periods]]
 region = "judah"
@@ -950,8 +951,8 @@ region = "judah"
 refs = ["Neh 12:41"]
 importance = "minor"
 confidence = "high"
-sources = ["Neh 12:41"]
-notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41). Miniamin in Neh 12:17 is a house with no head named; the verses do not link the two."
+sources = ["Neh 12:41", { cite = "it-2 “Miamin”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003047" }]
+notes = "Named in the account of the dedication of the wall of Jerusalem (Neh 12:27-43). The verse names him and nothing more. Named among the priests with the trumpets (Neh 12:41). Miniamin in Neh 12:17 is a house with no head named; the verses do not link the two. it-2 “Miamin” (opened), entry 4, says the Mijamin of Neh 10:7 (entry mijamin-priest-sealed-agreement) “seems to correspond” to this Miniamin; the wording is tentative, so the entries stay separate."
 
 [[people.periods]]
 region = "judah"

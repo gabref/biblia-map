@@ -56,6 +56,8 @@ sources = [{ cite = "it-2 “Jesus Christ”", url = "https://wol.jw.org/en/wol/
 id = "mary-mother-of-jesus"
 name = { en = "Mary", it = "Maria" }
 sex = "female"
+notes = "The NWT study note on Luke 3:23 says Heli was evidently her father (Joseph being his son-in-law); this is the note’s reading, not stated in the verse, so the link is marked low confidence."
+parents = [{ person = "heli", kind = "blood", confidence = "low", label = { en = "probable father", it = "probabile padre" }, sources = ["Luke 3:23", { cite = "NWT “Luca — Approfondimenti al capitolo 3”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1001070647" }] }]
 roles = ["disciple"]
 relations = [{ person = "elizabeth", kind = "relative", label = { en = "relative", it = "parente" } }]
 region = "judah"

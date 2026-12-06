@@ -5,12 +5,13 @@
 id = "hattush-sons-david-returned"
 name = { en = "Hattush (of the sons of David)", it = "Attus (dei figli di Davide)" }
 sex = "male"
+ancestors = [{ person = "david", refs = "Ezra 8:2" }]
 importance = "minor"
 refs = ["Ezra 8:2"]
 tags = ["returned-with-ezra"]
 confidence = "high"
 sources = ["Ezra 8:2"]
-notes = "Named among the heads who went up with Ezra: \"of the sons of David, Hattush\" (Ezra 8:2). The verse gives no father. Not the Hattush of Neh 3:10 (hattush-son-of-hashabneiah), of Neh 10:4 (hattush-priest-sealed-agreement) or of Neh 12:2: no verse connects them."
+notes = "Named among the heads who went up with Ezra: \"of the sons of David, Hattush\" (Ezra 8:2). The verse gives no father; “of the sons of David” is a descent from David (entry david), linked as a forefather, not a parent. Not the Hattush of Neh 3:10 (hattush-son-of-hashabneiah), of Neh 10:4 (hattush-priest-sealed-agreement) or of Neh 12:2: no verse connects them."
 
 [[people.periods]]
 region = "babylonia"
@@ -157,8 +158,8 @@ importance = "minor"
 refs = ["Neh 8:7"]
 tags = ["levite"]
 confidence = "high"
-sources = ["Neh 8:7"]
-notes = "Named among the Levites who were explaining the Law to the people (Neh 8:7). The Shabbethai of Ezra 10:15 and of Neh 11:16 are not shown to be this man."
+sources = ["Neh 8:7", { cite = "it-2 “Shabbethai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003924" }]
+notes = "Named among the Levites who were explaining the Law to the people (Neh 8:7). The Shabbethai of Ezra 10:15 and of Neh 11:16 are not shown to be this man. it-2 “Shabbethai” (opened) treats the Levite who helped explain the Law (Neh 8:7) and the head living in Jerusalem (Neh 11:16) as one man, but only tentatively, depending on the identification with the Shabbethai of Ezra 10:15; the entries stay separate (shabbethai-levite-head)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -266,8 +267,8 @@ importance = "minor"
 refs = ["Neh 9:5"]
 tags = ["levite"]
 confidence = "high"
-sources = ["Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:5). Not the Pethahiah of Ezra 10:23, and not the Pethahiah son of Meshezabel of Neh 11:24 (of Zerah of Judah): no verse ties them."
+sources = ["Neh 9:5", { cite = "it-2 “Petaia”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003453" }]
+notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:5). Possibly the Levite Pethahiah of Ezra 10:23 (entry pethahiah-levite-married-foreign): it-2 “Petaia” (opened), entries 2 and 3, says each “perhaps” is the same as the other. The word is tentative, so the entries are not merged. Not the Pethahiah son of Meshezabel of Neh 11:24 (of Zerah of Judah): no verse ties them."
 
 [[people.periods]]
 place = "jerusalem"
@@ -350,8 +351,8 @@ importance = "minor"
 refs = ["Neh 10:7"]
 tags = ["covenant", "priest"]
 confidence = "high"
-sources = ["Neh 10:7"]
-notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8 closes the list of 10:2-8 with \"these are the priests\"). Mijamin is also a priestly house (Neh 12:5): read as a name the signer shares."
+sources = ["Neh 10:7", { cite = "it-2 “Miamin”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003047" }]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the priests (10:8 closes the list of 10:2-8 with \"these are the priests\"). Mijamin is also a priestly house (Neh 12:5): read as a name the signer shares. it-2 “Miamin” (opened), entry 4, says this priest of Neh 10:7 “seems to correspond” to the Miniamin of Neh 12:41 (entry miniamin-priest-trumpeter-wall); the wording is tentative, so the entries stay separate. The priest who returned with Zerubbabel (Neh 12:5) is a different entry in the article. That the signer sealed personally is not stated."
 
 [[people.periods]]
 place = "jerusalem"
@@ -810,8 +811,8 @@ importance = "minor"
 refs = ["Neh 10:19"]
 tags = ["covenant", "head-of-the-people"]
 confidence = "high"
-sources = ["Neh 10:19"]
-notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1), in \"the heads of the people\" (10:14-27). The verse gives the name only: a man or a place is not stated (1 Chr 7:8 has a man called Anathoth)."
+sources = ["Neh 10:19", { cite = "it-1 “Anatot”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000269" }]
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1), in \"the heads of the people\" (10:14-27). The verse gives the name only. it-1 “Anatot” (opened), entry 2, reads Neh 10:19 as one of the heads of the people, or a descendant of one, who sealed in Nehemiah’s day, and the city is a separate entry (3) that does not cite the sealing. So the entry stands for the head or his representative; that he sealed personally is not stated (1 Chr 7:8 has a man called Anathoth)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1034,13 +1035,15 @@ notes = "Window: Neh 11:1-3 puts these heads in Jerusalem after the lots were ca
 id = "seraiah-son-of-hilkiah"
 name = { en = "Seraiah (son of Hilkiah, leader of the house of God)", it = "Seraia (figlio di Ilchia, preposto alla casa di Dio)" }
 sex = "male"
+ancestors = [{ person = "meshullam-son-of-zadok", refs = "Neh 11:11" }]
+aliases = ["Azariah", "Azaria"]
 roles = ["priest"]
 importance = "minor"
-refs = ["Neh 11:11"]
+refs = ["Neh 11:11", "1 Chr 9:11"]
 tags = ["jerusalem-resident", "priest"]
 confidence = "high"
-sources = ["Neh 11:11"]
-notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"). His line (Hilkiah, Meshullam, Zadok, Meraioth, Ahitub) is left out as genealogy. Not the chief priest Seraiah of 2 Ki 25:18, who lived before the fall of Jerusalem."
+sources = ["Neh 11:11", "1 Chr 9:11", { cite = "it-1 “Azaria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000486" }]
+notes = "Named among the priests who lived in Jerusalem (Neh 11:10-14, \"Of the priests\"), “a leader of the house of the true God” (Neh 11:11; 1 Chr 9:11). The parallel list 1 Chr 9:11 gives the same line (son of Hilkiah son of Meshullam son of Zadok son of Meraioth son of Ahitub) with the name Azariah; it-1 “Azaria” (entry 23, opened) says the Seraiah of Neh 11:11 is the Azariah of 1 Chr 9:11, so the two names are one man. Meshullam son of Zadok is linked as a forefather (entry meshullam-son-of-zadok); the rest of the line is left out as genealogy. Not merged with the earlier Azariah son of Hilkiah (azariah-son-of-hilkiah, 1 Chr 6:13-14), nor the chief priest Seraiah of 2 Ki 25:18, who lived before the fall of Jerusalem."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1105,8 +1108,8 @@ importance = "minor"
 refs = ["Neh 11:16"]
 tags = ["jerusalem-resident", "levite"]
 confidence = "high"
-sources = ["Neh 11:16"]
-notes = "One of the heads of the Levites in charge of the outside business of the house of the true God (Neh 11:16). The Shabbethai of Ezra 10:15 and Neh 8:7 are not shown to be this man."
+sources = ["Neh 11:16", { cite = "it-2 “Shabbethai”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003924" }]
+notes = "One of the heads of the Levites in charge of the outside business of the house of the true God (Neh 11:16). The Shabbethai of Ezra 10:15 and Neh 8:7 are not shown to be this man. it-2 “Shabbethai” (opened) treats the Levite who helped explain the Law (Neh 8:7) and the head living in Jerusalem (Neh 11:16) as one man, but only tentatively, depending on the identification with the Shabbethai of Ezra 10:15; the entries stay separate (shabbethai-levite-explained-law)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1608,8 +1611,8 @@ importance = "minor"
 refs = ["Neh 12:8"]
 tags = ["returned-with-zerubbabel", "levite"]
 confidence = "high"
-sources = ["Neh 12:8"]
-notes = "Named among the Levites of the list of those who went up with Zerubbabel and Jeshua (Neh 12:1, 12:8-9). Insight (it-2 \"Sherebiah\") lists a Sherebiah who returned with Zerubbabel in 537 BCE apart from the one of Ezra 8:18, as the review of batch 26 recorded; not linked to the others."
+sources = ["Neh 12:8", { cite = "it-2 “Serebia”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004020" }]
+notes = "Named among the Levites of the list of those who went up with Zerubbabel and Jeshua (Neh 12:1, 12:8-9). it-2 “Serebia” (opened), entries 1 and 2, lists the Levite who returned with Zerubbabel in 537 BCE (Neh 12:1, 8) apart from the Levite of Ezra 8:17-18 who came with Ezra in 468 BCE; not linked to the others."
 
 [[people.periods]]
 region = "judah"

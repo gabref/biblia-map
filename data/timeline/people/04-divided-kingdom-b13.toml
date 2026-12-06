@@ -177,13 +177,15 @@ notes = "Taken after the fall of Jerusalem (2 Ki 25:8, 25:18) and struck down at
 id = "jaazaniah-son-of-maacathite"
 name = { en = "Jaazaniah (son of the Maacathite)", it = "Iaazania (figlio del maacatita)" }
 sex = "male"
+aliases = ["Jezaniah", "Iezania", "Azariah", "Azaria"]
+parents = ["hoshaiah-father-of-jezaniah"]
 region = "judah"
-refs = ["2 Ki 25:23"]
+refs = ["2 Ki 25:23", "Jer 43:2", "Jer 40:8", "Jer 42:1"]
 importance = "minor"
 tags = ["army-chief"]
 confidence = "high"
-sources = ["2 Ki 25:23"]
-notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23). The list at Jer 40:8 names Jezaniah the son of the Maacathite in the same group, evidently the same man; the verses do not say so and no alias is written."
+sources = ["2 Ki 25:23", "Jer 43:2", "Jer 40:8", "Jer 42:1", { cite = "it-1 “Iezania”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002462" }, { cite = "it-1 “Azaria”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000486" }]
+notes = "Army chief who came to Gedaliah at Mizpah (2 Ki 25:23; Jer 40:8, “Jezaniah the son of the Maacathite”). Jer 42:1 names Jezaniah the son of Hoshaiah and Jer 43:2 Azariah the son of Hoshaiah, in the same scene: one of the presumptuous men who told Jeremiah he was lying and refused the word not to go to Egypt (Jer 43:2-3). it-1 “Iezania” (opened) says Iezania is also called Azaria (Jer 43:2) and Iaazania (2 Ki 25:23), and it-1 “Azaria” (opened, entry 20) says Azaria son of Osaia is also called Iezania (Jer 40:8; 42:1) and Iaazania, so the entries jaazaniah-son-of-maacathite and jaazaniah-son-of-maacathite are one man, merged here. The verses give both “son of the Maacathite” and “son of Hoshaiah”; neither article reconciles them, so both are kept and the Maacathite is not made a second father. Hoshaiah’s own father is not given. Not the Azariah companion of Daniel (Abednego) or other Azariahs in the data."
 
 [[people.periods]]
 region = "judah"
@@ -194,6 +196,15 @@ confidence = "medium"
 sources = ["2 Ki 25:22-25", "Jer 40:7-8"]
 notes = "Derived: the chiefs came after Nebuchadnezzar appointed Gedaliah (2 Ki 25:23), who was killed in the seventh month (2 Ki 25:25), the same year as the fall of Jerusalem, 607 BCE (event gedaliah-governor-and-murder)."
 
+
+[[people.periods]]
+region = "judah"
+when = "607 BCE"
+role = "lived"
+label = { en = "Opposes Jeremiah's word and leaves for Egypt", it = "Si oppone alla parola di Geremia e parte per l'Egitto" }
+confidence = "low"
+sources = ["Jer 42:7", "Jer 43:2-7"]
+notes = "Window: from event flight-to-egypt, 607 BCE (that entry derives it as the same autumn as the murder of Gedaliah and says no verse or article opened gives the year). Jer 42:7 puts Jehovah's answer ten days after the request. The place is not stated in Jer 43:2; Mizpah is not named there, so only the region may be drawn: place left out."
 [[people]]
 id = "kareah"
 name = { en = "Kareah", it = "Carea" }

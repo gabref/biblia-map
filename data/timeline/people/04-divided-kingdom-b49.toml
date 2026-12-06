@@ -287,20 +287,20 @@ id = "jehozadak-son-of-seraiah"
 name = { en = "Jehozadak", it = "Iozadac" }
 sex = "male"
 parents = ["seraiah-chief-priest"]
-refs = ["1 Chr 6:14", "1 Chr 6:15"]
+refs = ["1 Chr 6:14", "1 Chr 6:15", "Hag 1:1"]
 importance = "minor"
 confidence = "high"
-sources = ["1 Chr 6:14", "1 Chr 6:15"]
-notes = "1 Chr 6:14: Seraiah became father to Jehozadak; 6:15: Jehozadak went into exile when Jehovah took Judah and Jerusalem into exile by the hand of Nebuchadnezzar. Father of Jeshua the high priest (Ezra 3:2; existing jeshua-son-of-jozadak, whose entry says Jehozadak has no entry). No period of his own is written: the exile is a scene he went through, not a dated act, and the estimator places him."
+sources = ["1 Chr 6:14", "1 Chr 6:15", "Hag 1:1", { cite = "it-2 “Iozadac”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002400" }]
+notes = "1 Chr 6:14: Seraiah became father to Jehozadak; 6:15: Jehozadak went into exile when Jehovah took Judah and Jerusalem into exile by the hand of Nebuchadnezzar. Father of Joshua (Jeshua) the high priest (Hag 1:1, “Joshua son of Jehozadak”; Ezra 3:2; entry jeshua-son-of-jozadak). it-2 “Iozadac” (opened) says Jehozadak, father of the high priest Jeshua, was taken into exile after Nebuchadnezzar killed his father, the chief priest Seraiah, so the two lists describe one man; this entry replaces the former jehozadak-father-high-priest. No period of his own is written: the exile is a scene he went through, not a dated act, and the estimator places him."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["600 BCE", "555 BCE"] }
+when = { between = ["590 BCE", "545 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["1 Chr 6:14", "1 Chr 6:15"]
-notes = "Estimated: 1 generation below seraiah-chief-priest (reference year 607 BCE, from its first period; imprecise anchor: its start is open, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+sources = ["1 Chr 6:14", "1 Chr 6:15", "Hag 1:1"]
+notes = "Estimated: 3 generations below hilkiah-high-priest (reference year 642 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above jeshua-son-of-jozadak (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hebron-son-of-kohath"

@@ -32,16 +32,7 @@ refs = ["Ezra 10:6"]
 tags = ["foreign-wives"]
 confidence = "high"
 sources = ["Ezra 10:6"]
-notes = "Named only as the owner of the chamber Ezra went to (Ezra 10:6); the verse does not say he was there, and does not say which Eliashib is his father (the father has no entry)."
-
-[[people.periods]]
-place = "jerusalem"
-when = "468 BCE"
-role = "lived"
-label = { en = "Ezra goes to his chamber to mourn", it = "Esdra va nella sua stanza a fare cordoglio" }
-confidence = "low"
-sources = ["Ezra 10:6", "Ezra 10:9", "Ezra 7:8-9"]
-notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
+notes = "Named only as the owner of the chamber Ezra went to (Ezra 10:6); the verse does not say he was there, and does not say which Eliashib is his father (the father has no entry). No period is written: the verse records a visit to his chamber, not his own presence there."
 
 [[people]]
 id = "jonathan-son-of-asahel"
@@ -61,7 +52,7 @@ role = "lived"
 label = { en = "Objects to the plan to send the foreign wives away", it = "Si oppone al piano di mandare via le mogli straniere" }
 confidence = "low"
 sources = ["Ezra 10:15", "Ezra 10:9", "Ezra 7:8-9"]
-notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
+notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the objections of Ezra 10:15 answer the proposal made at that gathering (Ezra 10:9-14), so they fall at the gathering itself, within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
 
 [[people]]
 id = "jahzeiah"
@@ -81,7 +72,7 @@ role = "lived"
 label = { en = "Objects to the plan to send the foreign wives away", it = "Si oppone al piano di mandare via le mogli straniere" }
 confidence = "low"
 sources = ["Ezra 10:15", "Ezra 10:9", "Ezra 7:8-9"]
-notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
+notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the objections of Ezra 10:15 answer the proposal made at that gathering (Ezra 10:9-14), so they fall at the gathering itself, within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
 
 [[people]]
 id = "meshullam-levite-of-ezra-10"
@@ -101,7 +92,7 @@ role = "lived"
 label = { en = "Levite who supports the objection of Jonathan and Jahzeiah", it = "Levita che appoggia l’opposizione di Gionatan e Iazeia" }
 confidence = "low"
 sources = ["Ezra 10:15", "Ezra 10:9", "Ezra 7:8-9"]
-notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
+notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the objections of Ezra 10:15 answer the proposal made at that gathering (Ezra 10:9-14), so they fall at the gathering itself, within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
 
 [[people]]
 id = "shabbethai"
@@ -121,10 +112,10 @@ role = "lived"
 label = { en = "Levite who supports the objection of Jonathan and Jahzeiah", it = "Levita che appoggia l’opposizione di Gionatan e Iazeia" }
 confidence = "low"
 sources = ["Ezra 10:15", "Ezra 10:9", "Ezra 7:8-9"]
-notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the scene of this verse falls between his arrival in the 5th month and that day, so within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
+notes = "Window: Ezra 10:9 puts the gathering at Jerusalem on the 20th day of the 9th month of the year of Ezra's arrival (Ezra 7:8-9), and the objections of Ezra 10:15 answer the proposal made at that gathering (Ezra 10:9-14), so they fall at the gathering itself, within the same year; entry ezra and event ezra-journey-to-jerusalem put the arrival in 468 BCE. The verses give no day for this scene."
 
 [[people]]
-id = "eliezer-son-of-jeshua"
+id = "eliezer-of-jeshua"
 name = { en = "Eliezer (of the sons of Jeshua)", it = "Eliezer (dei figli di Iesua)" }
 sex = "male"
 importance = "minor"
@@ -132,7 +123,7 @@ refs = ["Ezra 10:18"]
 tags = ["foreign-wives", "priestly-house"]
 confidence = "high"
 sources = ["Ezra 10:18"]
-notes = "Named among the men found to have married foreign women (Ezra 10:18). Of the sons of Jeshua the son of Jehozadak and his brothers, among the sons of the priests (Ezra 10:18); the verse says sons, and Jeshua (entry jeshua-son-of-jozadak) came up in 537, so no parents link is written."
+notes = "Named among the men found to have married foreign women (Ezra 10:18). Of the sons of Jeshua the son of Jehozadak and his brothers, among the sons of the priests (Ezra 10:18); the verse says sons, and Jeshua (entry jeshua-son-of-jozadak) came up in 537, so no parents link is written. “Sons of Jeshua … and his brothers” may mean Jeshua’s wider priestly family rather than his immediate children, so no parent link is written and the id carries the house, not a father."
 
 [[people.periods]]
 region = "judah"
@@ -144,7 +135,7 @@ sources = ["Ezra 10:18", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:18; the verse gives no day for each man."
 
 [[people]]
-id = "maaseiah-son-of-jeshua"
+id = "maaseiah-of-jeshua"
 name = { en = "Maaseiah (of the sons of Jeshua)", it = "Maaseia (dei figli di Iesua)" }
 sex = "male"
 importance = "minor"
@@ -152,7 +143,7 @@ refs = ["Ezra 10:18"]
 tags = ["foreign-wives", "priestly-house"]
 confidence = "high"
 sources = ["Ezra 10:18"]
-notes = "Named among the men found to have married foreign women (Ezra 10:18). Of the sons of Jeshua the son of Jehozadak and his brothers, among the sons of the priests (Ezra 10:18); the verse says sons, and Jeshua (entry jeshua-son-of-jozadak) came up in 537, so no parents link is written."
+notes = "Named among the men found to have married foreign women (Ezra 10:18). Of the sons of Jeshua the son of Jehozadak and his brothers, among the sons of the priests (Ezra 10:18); the verse says sons, and Jeshua (entry jeshua-son-of-jozadak) came up in 537, so no parents link is written. “Sons of Jeshua … and his brothers” may mean Jeshua’s wider priestly family rather than his immediate children, so no parent link is written and the id carries the house, not a father."
 
 [[people.periods]]
 region = "judah"
@@ -204,7 +195,7 @@ sources = ["Ezra 10:18", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:18; the verse gives no day for each man."
 
 [[people]]
-id = "hanani-son-of-immer"
+id = "hanani-of-immer"
 name = { en = "Hanani (of the sons of Immer)", it = "Hanani (dei figli di Immer)" }
 sex = "male"
 importance = "minor"
@@ -224,7 +215,7 @@ sources = ["Ezra 10:20", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:20; the verse gives no day for each man."
 
 [[people]]
-id = "maaseiah-son-of-harim"
+id = "maaseiah-of-harim"
 name = { en = "Maaseiah (of the sons of Harim)", it = "Maaseia (dei figli di Arim)" }
 sex = "male"
 importance = "minor"
@@ -244,7 +235,7 @@ sources = ["Ezra 10:21", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:21; the verse gives no day for each man."
 
 [[people]]
-id = "elijah-son-of-harim"
+id = "elijah-of-harim"
 name = { en = "Elijah (of the sons of Harim)", it = "Elia (dei figli di Arim)" }
 sex = "male"
 importance = "minor"
@@ -264,7 +255,7 @@ sources = ["Ezra 10:21", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:21; the verse gives no day for each man."
 
 [[people]]
-id = "shemaiah-son-of-harim-10-21"
+id = "shemaiah-of-harim-10-21"
 name = { en = "Shemaiah (of the sons of Harim)", it = "Semaia (dei figli di Arim)" }
 sex = "male"
 importance = "minor"
@@ -284,7 +275,7 @@ sources = ["Ezra 10:21", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:21; the verse gives no day for each man."
 
 [[people]]
-id = "jehiel-son-of-harim"
+id = "jehiel-of-harim"
 name = { en = "Jehiel (of the sons of Harim)", it = "Iehiel (dei figli di Arim)" }
 sex = "male"
 importance = "minor"
@@ -304,7 +295,7 @@ sources = ["Ezra 10:21", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:21; the verse gives no day for each man."
 
 [[people]]
-id = "uzziah-son-of-harim"
+id = "uzziah-of-harim"
 name = { en = "Uzziah (of the sons of Harim)", it = "Uzzia (dei figli di Arim)" }
 sex = "male"
 importance = "minor"
@@ -324,7 +315,7 @@ sources = ["Ezra 10:21", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:21; the verse gives no day for each man."
 
 [[people]]
-id = "elioenai-son-of-pashhur"
+id = "elioenai-of-pashhur"
 name = { en = "Elioenai (of the sons of Pashhur)", it = "Elioenai (dei figli di Pasur)" }
 sex = "male"
 importance = "minor"
@@ -344,7 +335,7 @@ sources = ["Ezra 10:22", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:22; the verse gives no day for each man."
 
 [[people]]
-id = "maaseiah-son-of-pashhur"
+id = "maaseiah-of-pashhur"
 name = { en = "Maaseiah (of the sons of Pashhur)", it = "Maaseia (dei figli di Pasur)" }
 sex = "male"
 importance = "minor"
@@ -364,7 +355,7 @@ sources = ["Ezra 10:22", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:22; the verse gives no day for each man."
 
 [[people]]
-id = "nethanel-son-of-pashhur"
+id = "nethanel-of-pashhur"
 name = { en = "Nethanel (of the sons of Pashhur)", it = "Netanel (dei figli di Pasur)" }
 sex = "male"
 importance = "minor"
@@ -384,7 +375,7 @@ sources = ["Ezra 10:22", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:22; the verse gives no day for each man."
 
 [[people]]
-id = "jozabad-son-of-pashhur"
+id = "jozabad-of-pashhur"
 name = { en = "Jozabad (of the sons of Pashhur)", it = "Iozabad (dei figli di Pasur)" }
 sex = "male"
 importance = "minor"
@@ -625,7 +616,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "malchijah-son-parosh-married"
+id = "malchijah-of-parosh-married"
 name = { en = "Malchijah (of the sons of Parosh, first of the name)", it = "Malchia (dei figli di Paros, primo con questo nome)" }
 sex = "male"
 importance = "minor"
@@ -645,7 +636,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "mijamin-son-of-parosh"
+id = "mijamin-of-parosh"
 name = { en = "Mijamin (of the sons of Parosh)", it = "Miamin (dei figli di Paros)" }
 sex = "male"
 importance = "minor"
@@ -665,7 +656,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "eleazar-son-of-parosh"
+id = "eleazar-of-parosh"
 name = { en = "Eleazar (of the sons of Parosh)", it = "Eleazaro (dei figli di Paros)" }
 sex = "male"
 importance = "minor"
@@ -685,7 +676,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "malchijah-another-son-parosh"
+id = "malchijah-another-of-parosh"
 name = { en = "Malchijah (of the sons of Parosh, second of the name)", it = "Malchia (dei figli di Paros, secondo con questo nome)" }
 sex = "male"
 importance = "minor"
@@ -705,7 +696,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "benaiah-son-of-parosh"
+id = "benaiah-of-parosh"
 name = { en = "Benaiah (of the sons of Parosh)", it = "Benaia (dei figli di Paros)" }
 sex = "male"
 importance = "minor"
@@ -725,7 +716,7 @@ sources = ["Ezra 10:25", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:25; the verse gives no day for each man."
 
 [[people]]
-id = "mattaniah-son-of-elam"
+id = "mattaniah-of-elam"
 name = { en = "Mattaniah (of the sons of Elam)", it = "Mattania (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -745,7 +736,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "zechariah-son-of-elam"
+id = "zechariah-of-elam"
 name = { en = "Zechariah (of the sons of Elam)", it = "Zaccaria (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -765,7 +756,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "jehiel-son-of-elam"
+id = "jehiel-of-elam"
 name = { en = "Jehiel (of the sons of Elam)", it = "Iehiel (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -785,7 +776,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "abdi-son-of-elam"
+id = "abdi-of-elam"
 name = { en = "Abdi (of the sons of Elam)", it = "Abdi (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -805,7 +796,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "jeremoth-son-of-elam"
+id = "jeremoth-of-elam"
 name = { en = "Jeremoth (of the sons of Elam)", it = "Ieremot (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -825,7 +816,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "elijah-son-of-elam"
+id = "elijah-of-elam"
 name = { en = "Elijah (of the sons of Elam)", it = "Elia (dei figli di Elam)" }
 sex = "male"
 importance = "minor"
@@ -845,7 +836,7 @@ sources = ["Ezra 10:26", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:26; the verse gives no day for each man."
 
 [[people]]
-id = "elioenai-son-of-zattu"
+id = "elioenai-of-zattu"
 name = { en = "Elioenai (of the sons of Zattu)", it = "Elioenai (dei figli di Zattu)" }
 sex = "male"
 importance = "minor"
@@ -865,7 +856,7 @@ sources = ["Ezra 10:27", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:27; the verse gives no day for each man."
 
 [[people]]
-id = "eliashib-son-of-zattu"
+id = "eliashib-of-zattu"
 name = { en = "Eliashib (of the sons of Zattu)", it = "Eliasib (dei figli di Zattu)" }
 sex = "male"
 importance = "minor"
@@ -885,7 +876,7 @@ sources = ["Ezra 10:27", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:27; the verse gives no day for each man."
 
 [[people]]
-id = "mattaniah-son-of-zattu"
+id = "mattaniah-of-zattu"
 name = { en = "Mattaniah (of the sons of Zattu)", it = "Mattania (dei figli di Zattu)" }
 sex = "male"
 importance = "minor"
@@ -905,7 +896,7 @@ sources = ["Ezra 10:27", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:27; the verse gives no day for each man."
 
 [[people]]
-id = "jeremoth-son-of-zattu"
+id = "jeremoth-of-zattu"
 name = { en = "Jeremoth (of the sons of Zattu)", it = "Ieremot (dei figli di Zattu)" }
 sex = "male"
 importance = "minor"
@@ -925,7 +916,7 @@ sources = ["Ezra 10:27", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:27; the verse gives no day for each man."
 
 [[people]]
-id = "zabad-son-of-zattu"
+id = "zabad-of-zattu"
 name = { en = "Zabad (of the sons of Zattu)", it = "Zabad (dei figli di Zattu)" }
 sex = "male"
 importance = "minor"
@@ -965,7 +956,7 @@ sources = ["Ezra 10:27", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:27; the verse gives no day for each man."
 
 [[people]]
-id = "jehohanan-son-of-bebai"
+id = "jehohanan-of-bebai"
 name = { en = "Jehohanan (of the sons of Bebai)", it = "Ieoanan (dei figli di Bebai)" }
 sex = "male"
 importance = "minor"
@@ -985,7 +976,7 @@ sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
 
 [[people]]
-id = "hananiah-son-of-bebai"
+id = "hananiah-of-bebai"
 name = { en = "Hananiah (of the sons of Bebai)", it = "Hanania (dei figli di Bebai)" }
 sex = "male"
 importance = "minor"
@@ -1005,7 +996,7 @@ sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
 
 [[people]]
-id = "zabbai-son-of-bebai"
+id = "zabbai-of-bebai"
 name = { en = "Zabbai (of the sons of Bebai)", it = "Zabbai (dei figli di Bebai)" }
 sex = "male"
 importance = "minor"
@@ -1045,7 +1036,7 @@ sources = ["Ezra 10:28", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:28; the verse gives no day for each man."
 
 [[people]]
-id = "adaiah-son-of-bani"
+id = "adaiah-of-bani"
 name = { en = "Adaiah (of the sons of Bani)", it = "Adaia (dei figli di Bani)" }
 sex = "male"
 importance = "minor"
@@ -1065,7 +1056,7 @@ sources = ["Ezra 10:29", "Ezra 10:16-17", "Ezra 7:8-9"]
 notes = "Window: the inquiry ran from the 1st day of the 10th month to the 1st day of the 1st month (Ezra 10:16-17), in the year of Ezra's arrival (Ezra 7:8-9). Arithmetic: entry ezra and event ezra-journey-to-jerusalem put the arrival, the 1st day of the 5th month of the 7th year of Artaxerxes, in 468 BCE; the 10th month of that year falls in the winter of 468/467 and the 1st month of the next year in the spring of 467, as event ezra-ends-the-foreign-marriages stores (468-467 BCE). Named in Ezra 10:29; the verse gives no day for each man."
 
 [[people]]
-id = "jashub-son-of-bani"
+id = "jashub-of-bani"
 name = { en = "Jashub (of the sons of Bani)", it = "Iasub (dei figli di Bani)" }
 sex = "male"
 importance = "minor"

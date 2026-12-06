@@ -30,7 +30,7 @@ refs = ["Ezra 1:8", "Ezra 1:11", "Ezra 5:14-16"]
 tags = ["governor"]
 confidence = "high"
 sources = ["Ezra 1:8", "Ezra 1:11", "Ezra 5:14", { cite = "it-2 “Sheshbazzar”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004025" }]
-notes = "Called chieftain of Judah (Ezra 1:8) and the governor Cyrus appointed (Ezra 5:14). The article says it appears more likely that he is the same man as Zerubbabel, and calls this scholars’ opinion, so the entry stays separate and the identity is not asserted. Existing entry zerubbabel notes the same point."
+notes = "Called chieftain of Judah (Ezra 1:8) and the governor Cyrus appointed (Ezra 5:14). The article says it appears more likely that he is the same man as Zerubbabel, and calls this scholars’ opinion, so the entry stays separate and the identity is not asserted. Existing entry zerubbabel notes the same point. Zerubbabel (entry zerubbabel) is probably the same man (Insight’s “appears more likely”); not merged because the verses do not say it."
 
 [[people.periods]]
 region = "judah"
@@ -147,13 +147,13 @@ sources = ["Ezra 5:3", "Ezra 5:6", "Ezra 6:6", "Ezra 6:13"]
 notes = "Official of the region Beyond the River who with Tattenai questioned the builders (Ezra 5:3), joined in the letter to Darius (Ezra 5:6) and was ordered to keep away (Ezra 6:6), then carried out the decree (Ezra 6:13). Ezra 5:6 calls his group the lesser governors."
 
 [[people.periods]]
-region = "persia"
+place = "jerusalem"
 when = { between = ["520 BCE", "515 BCE"] }
 role = "served"
-label = { en = "Official Beyond the River; questions the builders", it = "Funzionario dell’Oltrefiume; interroga i costruttori" }
+label = { en = "Official of Beyond the River; questions the builders in Jerusalem", it = "Funzionario dell’Oltrefiume; interroga i costruttori a Gerusalemme" }
 confidence = "low"
 sources = ["Ezra 5:3", "Ezra 6:13"]
-notes = "Window: the event tattenai-inquiry-and-archive-search is stored as between 520 and 515 BCE (after the work resumed in 520, before the completion in 515); Ezra 6:13 puts his carrying out the decree in the same account. The verses give no year. Place: the verses give none for him; the Persian lane is used as for Tattenai (existing entry)."
+notes = "Window: the event tattenai-inquiry-and-archive-search is stored as between 520 and 515 BCE (after the work resumed in 520, before the completion in 515); Ezra 6:13 puts his carrying out the decree in the same account. The verses give no year. Place: Ezra 5:1-3 puts the encounter with the builders in Judah and Jerusalem; Beyond the River is his jurisdiction (Ezra 5:6), not the place of the scene."
 
 [[people]]
 id = "asaph-keeper-royal-park"
@@ -226,7 +226,7 @@ refs = ["Neh 6:18"]
 tags = ["opponent"]
 confidence = "high"
 sources = ["Neh 6:18"]
-notes = "Tobiah’s son, who had married the daughter of Meshullam son of Berechiah (Neh 6:18). Meshullam is not linked: this Meshullam is named only in this verse."
+notes = "Tobiah’s son, who had married the daughter of Meshullam son of Berechiah (Neh 6:18). His father-in-law is the wall builder Meshullam son of Berechiah (entry meshullam-son-of-berechiah, Neh 3:4, 3:30): the verse gives the same name and the same father."
 
 [[people.periods]]
 region = "judah"
@@ -511,12 +511,13 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "bani-levite-explained-law"
-name = { en = "Bani (Levite who explained the Law)", it = "Bani (levita che spiegava la Legge)" }
+name = { en = "Bani (Levite, Neh 8:7; 9:4-5)", it = "Bani (levita, Neemia 8:7; 9:4-5)" }
+tags = ["levite"]
 importance = "minor"
-refs = ["Neh 8:7"]
+refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
-sources = ["Neh 8:7", "Neh 8:2"]
-notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. Bani is named again among the Levites of Neh 9:4-5; the verses do not say it is the same man."
+sources = ["Neh 8:7", "Neh 8:2", "Neh 9:4", "Neh 9:5", { cite = "it-1 “Bani”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000553" }]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7) and among the Levites at the fast and prayer of the 24th day (Neh 9:4, 9:5). The verse gives no father. it-1 “Bani” (opened) lists Neh 8:7 and 9:4, 5 under one Levite who helped Ezra read and explain the Law (entry 8); entry 9 names a second Bani of the Levites on the platform at 9:4, kept as bani-another-levite-prayed-fast."
 
 [[people.periods]]
 place = "jerusalem"
@@ -527,6 +528,15 @@ confidence = "low"
 sources = ["Neh 8:7", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
 
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
 id = "hanan-levite-explained-law"
 name = { en = "Hanan (Levite)", it = "Hanan (levita)" }
@@ -551,8 +561,8 @@ name = { en = "Hodiah (Levite)", it = "Odia (levita)" }
 importance = "minor"
 refs = ["Neh 8:7"]
 confidence = "high"
-sources = ["Neh 8:7", "Neh 8:2"]
-notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father."
+sources = ["Neh 8:7", "Neh 8:2", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. it-1 “Hodiah” (opened), entry 2, says this Levite who assisted Ezra in explaining the Law was evidently also one of those who called on the people to bless Jehovah (Neh 9:5). The wording is qualified (“evidently”), so the entries stay separate (hodiah-levite-prayed-fast) and the identity is probable, not certain; neither is identified with a covenant signer of Neh 10:13 or 10:18."
 
 [[people.periods]]
 place = "jerusalem"
@@ -583,12 +593,12 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "jeshua-levite-explained-law"
-name = { en = "Jeshua (Levite who explained the Law)", it = "Iesua (levita che spiegava la Legge)" }
+name = { en = "Jeshua (Levite, Neh 8:7; 9:4-5)", it = "Iesua (levita, Neemia 8:7; 9:4-5)" }
 importance = "minor"
-refs = ["Neh 8:7"]
+refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 confidence = "high"
-sources = ["Neh 8:7", "Neh 8:2"]
-notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7). The verse gives no father. Not shown to be the high priest Jeshua son of Jozadak."
+sources = ["Neh 8:7", "Neh 8:2", "Neh 9:4", "Neh 9:5", { cite = "it-1 “Iesua”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002446" }]
+notes = "A Levite named among those who explained the Law to the people while they stood (Neh 8:7), and named in 9:4 and again in 9:5 among the Levites leading the fast and prayer. it-1 “Iesua” (opened) lists Neh 8:7 and 9:4, 5 under one Levite, entry 7, who helped read and explain the Law; the article says he perhaps belonged to the same house as entry 5, the son of Azaniah of Neh 10:9, and does not equate them. Not shown to be the high priest Jeshua son of Jozadak."
 
 [[people.periods]]
 place = "jerusalem"
@@ -599,6 +609,15 @@ confidence = "low"
 sources = ["Neh 8:7", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
 
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
 id = "jozabad-levite-explained-law"
 name = { en = "Jozabad (Levite)", it = "Iozabad (levita)" }
@@ -693,9 +712,9 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 id = "shebaniah-levite-prayed-fast"
 name = { en = "Shebaniah (Levite)", it = "Sebania (levita)" }
 importance = "minor"
-refs = ["Neh 9:4"]
+refs = ["Neh 9:4", "Neh 9:5"]
 confidence = "high"
-sources = ["Neh 9:4", "Neh 9:1"]
+sources = ["Neh 9:4", "Neh 9:1", "Neh 9:5"]
 notes = "A Levite named among those who cried out to Jehovah or called the people to praise him at the fast (Neh 9:4-5). Named in both Neh 9:4 and 9:5."
 
 [[people.periods]]
@@ -879,11 +898,11 @@ notes = "Window: Esth 1:10 is the seventh day of the banquet that Esth 1:3 puts 
 id = "harbona"
 name = { en = "Harbona", it = "Arbona" }
 importance = "minor"
-refs = ["Esth 1:10"]
+refs = ["Esth 1:10", "Esth 7:9"]
 tags = ["court-official"]
 confidence = "high"
-sources = ["Esth 1:10", "Esth 1:3"]
-notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch."
+sources = ["Esth 1:10", "Esth 1:3", "Esth 7:9"]
+notes = "One of the seven court officials who were the king’s personal attendants; he was sent to bring Vashti (Esth 1:10-12). Zethar, the seventh, is in another batch. Esth 7:9: “Harbona, one of the king’s court officials” tells the king of the stake Haman had made for Mordecai, at Esther’s second banquet."
 
 [[people.periods]]
 place = "shushan"

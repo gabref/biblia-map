@@ -48,11 +48,11 @@ id = "meshullam-son-of-berechiah"
 name = { en = "Meshullam (son of Berechiah)", it = "Mesullam (figlio di Berechia)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 3:4", "Neh 3:30"]
+refs = ["Neh 3:4", "Neh 3:30", "Neh 6:18"]
 tags = ["wall-builder"]
 confidence = "high"
-sources = ["Neh 3:4", "Neh 3:30"]
-notes = "Named twice with the same father (Neh 3:4, 3:30); treated as one man because the name and the father are the same. His father Berechiah and grandfather Meshezabel are named only in the line and are left out as genealogy."
+sources = ["Neh 3:4", "Neh 3:30", "Neh 6:18"]
+notes = "Named twice with the same father (Neh 3:4, 3:30); treated as one man because the name and the father are the same. Neh 6:18 names him again as the father-in-law of Jehohanan son of Tobiah (entry jehohanan-son-of-tobiah); same name and father, so the same man. His father Berechiah and grandfather Meshezabel are named only in the line and are left out as genealogy."
 
 [[people.periods]]
 place = "jerusalem"
@@ -292,7 +292,7 @@ refs = ["Neh 3:11"]
 tags = ["wall-builder"]
 confidence = "high"
 sources = ["Neh 3:11"]
-notes = "Repairs with Hasshub son of Pahath-moab (Neh 3:11). The verse gives no tie to Malchijah of the house of Harim in Ezra 10:31 (entry malchijah-son-harim-married); they are kept apart."
+notes = "Repairs with Hasshub son of Pahath-moab (Neh 3:11). The verse gives no tie to Malchijah of the house of Harim in Ezra 10:31 (entry malchijah-of-harim-married); they are kept apart."
 
 [[people.periods]]
 place = "jerusalem"
@@ -572,7 +572,7 @@ refs = ["Neh 3:24", "Neh 10:9"]
 tags = ["wall-builder", "covenant"]
 confidence = "high"
 sources = ["Neh 3:24", "Neh 10:9"]
-notes = "Neh 10:9 lists among the Levites who attested the covenant \"Binnui of the sons of Henadad\": same name and same father as Neh 3:24, so one entry (second period). Henadad has no entry. Bavvai son of Henadad (Neh 3:18) names the same father; no sibling link is written because no verse calls them brothers. Not stated to be the Levite Binnui of Ezra 8:33."
+notes = "Neh 10:9 lists among the Levites who attested the covenant \"Binnui of the sons of Henadad\": same name as Neh 3:24 and the same house (“of the sons of Henadad”). The two verses share a family, not a proven father: Neh 3:24 gives “son of Henadad”, while Neh 10:9 may name a descendant or representative of that house (it-1 “Binnui” says the signer may be a descendant), so the identification of the wall builder with the signer is probable, not certain; one entry (second period). Henadad has no entry. Bavvai son of Henadad (Neh 3:18) names the same father; no sibling link is written because no verse calls them brothers. Not stated to be the Levite Binnui of Ezra 8:33 (second period: whether he sealed personally is not stated)."
 
 [[people.periods]]
 place = "jerusalem"

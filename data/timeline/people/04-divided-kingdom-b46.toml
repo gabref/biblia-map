@@ -639,16 +639,16 @@ sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
 importance = "minor"
-notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). Not resolved here: no link from Shealtiel to Zerubbabel is written. FLAG for the project manager."
+notes = "1 Chr 3:17: Shealtiel is first among the sons of Jeconiah the prisoner (Jeconiah = Jehoiachin: 1 Chr 3:16 and Jer 24:1 give Jeconiah as son of Jehoiakim, 2 Ki 24:6 gives Jehoiachin as son of Jehoiakim). Zerubbabel's father: Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, Matt 1:12 says Shealtiel became father to Zerubbabel, while 1 Chr 3:19 gives the sons of Pedaiah as Zerubbabel and Shimei (see pedaiah-son-of-jeconiah). The link is written on the entry zerubbabel (parents: Pedaiah by 1 Chr 3:19, Shealtiel as a probable legal parent by Ezra 3:2 and Matt 1:12; the legal explanation is Insight’s)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["610 BCE", "565 BCE"] }
+when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:17", "Ezra 3:2", "Ezra 5:2", "Hag 1:1", "Matt 1:12", "Luke 3:27"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "malchiram"
@@ -747,16 +747,16 @@ sex = "male"
 parents = ["jehoiachin"]
 refs = ["1 Chr 3:18", "1 Chr 3:19"]
 importance = "minor"
-notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). Not resolved here: no link from Pedaiah to Zerubbabel is written in this file. FLAG for the project manager."
+notes = "1 Chr 3:18: son of Jeconiah the prisoner; 1 Chr 3:19: the sons of Pedaiah were Zerubbabel and Shimei. Ezra 3:2, Ezra 5:2 and Hag 1:1 call Zerubbabel the son of Shealtiel, and Matt 1:12 says Shealtiel became father to Zerubbabel (see shealtiel). The link is written on the entry zerubbabel (parents: Pedaiah by 1 Chr 3:19, Shealtiel as a probable legal parent by Ezra 3:2 and Matt 1:12; the legal explanation is Insight’s)."
 
 [[people.periods]]
 region = "judah"
-when = { between = ["610 BCE", "565 BCE"] }
+when = { between = ["590 BCE", "565 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["1 Chr 3:18", "1 Chr 3:19"]
-notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation below jehoiachin (reference year 618 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)); and 1 generation above zerubbabel (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "shimei-son-of-pedaiah"

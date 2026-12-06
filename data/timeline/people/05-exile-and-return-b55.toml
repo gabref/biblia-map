@@ -383,8 +383,8 @@ name = { en = "Hoshaiah (father of Jezaniah)", it = "Osaia" }
 sex = "male"
 refs = ["Jer 42:1", "Jer 43:2"]
 importance = "minor"
-sources = ["Jer 42:1", "Jer 43:2"]
-notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (entry azariah-son-of-hoshaiah) in the same scene. The verses do not say whether Jezaniah and Azariah are one man (the two names stand in the same place in the two verses); there is no entry for Jezaniah son of Hoshaiah. The verse gives no father for Hoshaiah."
+sources = ["Jer 42:1", "Jer 43:2", { cite = "it-1 “Iezania”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002462" }]
+notes = "Jer 42:1: the father of Jezaniah; Jer 43:2 gives “Azariah the son of Hoshaiah” (Azariah son of Hoshaiah) in the same scene. it-1 “Iezania” and “Azaria” (opened) treat Jezaniah and Azariah as one man, also called Jaazaniah: entry jaazaniah-son-of-maacathite. The verse gives no father for Hoshaiah."
 
 [[people.periods]]
 region = "judah"
@@ -393,7 +393,7 @@ role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
 sources = ["Jer 42:1", "Jer 43:2"]
-notes = "Estimated: 1 generation above azariah-son-of-hoshaiah (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
+notes = "Estimated: 1 generation above jaazaniah-son-of-maacathite (reference year 607 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 39 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "buzi"
@@ -550,24 +550,6 @@ refs = ["Zeph 1:1"]
 importance = "minor"
 sources = ["Zeph 1:1"]
 notes = "Zeph 1:1: the son of Gedaliah and the father of the prophet Zephaniah (entry zephaniah). Not linked to the Cushi of Jer 36:14: no verse says they are one man."
-
-[[people]]
-id = "jehozadak-father-high-priest"
-name = { en = "Jehozadak (father of Joshua the high priest)", it = "Iozadac" }
-sex = "male"
-refs = ["Hag 1:1"]
-importance = "minor"
-sources = ["Hag 1:1"]
-notes = "Hag 1:1: “Joshua son of Jehozadak, the high priest” (entry jeshua-son-of-jozadak). Probably the Jehozadak son of Seraiah of 1 Chr 6:14-15 (entry jehozadak-son-of-seraiah), but Hag 1:1 does not name his father, so the two are kept apart; the project manager may merge them."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["590 BCE", "545 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Hag 1:1"]
-notes = "Estimated: 1 generation above jeshua-son-of-jozadak (reference year 537 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 38 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "berechiah-father-prophet-zechariah"

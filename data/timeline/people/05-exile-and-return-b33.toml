@@ -122,14 +122,14 @@ notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month;
 
 [[people]]
 id = "sherebiah-levite-explained-law"
-name = { en = "Sherebiah (Levite)", it = "Serebia (levita)" }
+name = { en = "Sherebiah (Levite, Neh 8:7; 9:4-5)", it = "Serebia (levita, Neemia 8:7; 9:4-5)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 8:7"]
+refs = ["Neh 8:7", "Neh 9:4", "Neh 9:5"]
 tags = ["levite"]
 confidence = "high"
-sources = ["Neh 8:7"]
-notes = "Named among the Levites who were explaining the Law to the people (Neh 8:7). Other Sherebiahs (Ezra 8:18, Neh 9:4-5, 10:12, 12:8, 12:24) are separate entries: no verse says they are one man."
+sources = ["Neh 8:7", "Neh 9:4", "Neh 9:5", { cite = "it-2 “Serebia”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004020" }]
+notes = "Named among the Levites who were explaining the Law to the people (Neh 8:7) and among the Levites at the fast and prayer (Neh 9:4, 9:5). it-2 “Serebia” (opened) lists Neh 8:2, 7, 8; 9:1, 4, 5, 38; 10:1, 9, 12 and 12:24 under one Levite (entry 3) who in 455 BCE helped Ezra, and adds that he could be the Levite of Ezra 8:18 or a representative of a family of the same name, perhaps a descendant of the Sherebiah who returned with Zerubbabel; so the entries sherebiah-levite-sealed-agreement (10:12) and sherebiah-levite-chief (12:24) may be this man or a family representative, and he is not assumed to have sealed personally. Not linked to the Sherebiah of Ezra 8:18 or 12:8."
 
 [[people.periods]]
 place = "jerusalem"
@@ -140,6 +140,15 @@ confidence = "low"
 sources = ["Neh 8:7", "Neh 8:4", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
 
+
+[[people.periods]]
+place = "jerusalem"
+when = "455 BCE"
+role = "lived"
+label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+confidence = "low"
+sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
 id = "shabbethai-levite-explained-law"
 name = { en = "Shabbethai (Levite)", it = "Sabbetai (levita)" }
@@ -181,46 +190,6 @@ sources = ["Neh 8:7", "Neh 8:4", "Neh 8:2"]
 notes = "Window: Neh 8:2 puts the reading on the first day of the seventh month; the event law-read-at-the-water-gate stores it as 455 BCE, itself derived from the wall of Neh 6:15 (the verses give no year). The verse names the person and where he stood or what he did that day, nothing else about the time. Place: the square before the Water Gate (Neh 8:1), in Jerusalem."
 
 [[people]]
-id = "jeshua-levite-prayed-fast"
-name = { en = "Jeshua (Levite, Neh 9:4-5)", it = "Iesua (levita, Neemia 9:4-5)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 9:4", "Neh 9:5"]
-tags = ["levite"]
-confidence = "high"
-sources = ["Neh 9:4", "Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:4, Neh 9:5). Named in 9:4 and again in 9:5, one scene. The Jeshua of Neh 8:7 (jeshua-levite-explained-law) and of 10:9 may be the same man or not: no verse says."
-
-[[people.periods]]
-place = "jerusalem"
-when = "455 BCE"
-role = "lived"
-label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
-confidence = "low"
-sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
-notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
-
-[[people]]
-id = "bani-levite-prayed-fast"
-name = { en = "Bani (Levite, Neh 9:4-5)", it = "Bani (levita, Neemia 9:4-5)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 9:4", "Neh 9:5"]
-tags = ["levite"]
-confidence = "high"
-sources = ["Neh 9:4", "Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:4, Neh 9:5). Bani is named twice in 9:4, so two men by the verse (see bani-another-levite-prayed-fast). The Bani of Neh 8:7 is not shown to be either."
-
-[[people.periods]]
-place = "jerusalem"
-when = "455 BCE"
-role = "lived"
-label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
-confidence = "low"
-sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
-notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
-
-[[people]]
 id = "bani-another-levite-prayed-fast"
 name = { en = "Bani (second of the name, Levite, Neh 9:4)", it = "Bani (secondo omonimo, levita, Neemia 9:4)" }
 sex = "male"
@@ -242,14 +211,14 @@ notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after th
 
 [[people]]
 id = "kadmiel-levite-prayed-fast"
-name = { en = "Kadmiel (Levite, Neh 9:4-5)", it = "Cadmiel (levita, Neemia 9:4-5)" }
+name = { en = "Kadmiel (Levite, Neh 9:4-5; 10:9)", it = "Cadmiel (levita, Neemia 9:4-5; 10:9)" }
 sex = "male"
 importance = "minor"
-refs = ["Neh 9:4", "Neh 9:5"]
+refs = ["Neh 9:4", "Neh 9:5", "Neh 10:9"]
 tags = ["levite"]
 confidence = "high"
-sources = ["Neh 9:4", "Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:4, Neh 9:5). Named in 9:4 and again in 9:5, one scene. Not linked to the Kadmiel of Ezra 2:40 (entry kadmiel, 537-536 BCE) or of Neh 12:8: the verses do not say they are one man."
+sources = ["Neh 9:4", "Neh 9:5", "Neh 10:9", { cite = "it-2 “Kadmiel”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002565" }]
+notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:4, 9:5) and among the Levites who attested the written agreement by their seal (Neh 9:38; 10:1, 10:9). it-2 “Kadmiel” (opened) reads these two appearances as a representative of Kadmiel’s house, a later man than the Kadmiel of 537-536 BCE (entry kadmiel). Whether he sealed personally is not stated."
 
 [[people.periods]]
 place = "jerusalem"
@@ -260,26 +229,15 @@ confidence = "low"
 sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
 notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 
-[[people]]
-id = "sherebiah-levite-prayed-fast"
-name = { en = "Sherebiah (Levite, Neh 9:4-5)", it = "Serebia (levita, Neemia 9:4-5)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 9:4", "Neh 9:5"]
-tags = ["levite"]
-confidence = "high"
-sources = ["Neh 9:4", "Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:4, Neh 9:5). Named in 9:4 and again in 9:5, one scene. Not linked to the Sherebiah of Ezra 8:18 or Neh 8:7: no verse says so."
 
 [[people.periods]]
 place = "jerusalem"
 when = "455 BCE"
 role = "lived"
-label = { en = "Levite at the fast and prayer", it = "Levita al digiuno e alla preghiera" }
+label = { en = "Levite sealing the covenant (Neh 10:9)", it = "Levita che appone il sigillo al patto (Neemia 10:9)" }
 confidence = "low"
-sources = ["Neh 9:4", "Neh 9:5", "Neh 9:1"]
-notes = "Window: Neh 9:1 puts the assembly on the 24th day of the month after the Festival of Booths of Neh 8 (the seventh month); the event law-read-at-the-water-gate stores 455 BCE and its note records the fast of the 24th in the same year. The verses give no year. Place: not named in the verse; Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
-
+sources = ["Neh 10:9", "Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
+notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 [[people]]
 id = "hodiah-levite-prayed-fast"
 name = { en = "Hodiah (Levite, Neh 9:5)", it = "Odia (levita, Neemia 9:5)" }
@@ -288,8 +246,8 @@ importance = "minor"
 refs = ["Neh 9:5"]
 tags = ["levite"]
 confidence = "high"
-sources = ["Neh 9:5"]
-notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:5). The Hodiah of Neh 8:7 (hodiah-levite-explained-law) may be the same man or not: no verse says."
+sources = ["Neh 9:5", { cite = "it-1 “Hodiah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002051" }]
+notes = "Named among the Levites at the fast and prayer of the 24th day (Neh 9:5). The Hodiah of Neh 8:7 (hodiah-levite-explained-law) may be the same man or not: no verse says. it-1 “Hodiah” (opened), entry 2, says this Levite who assisted Ezra in explaining the Law was evidently also one of those who called on the people to bless Jehovah (Neh 9:5). The wording is qualified (“evidently”), so the entries stay separate (hodiah-levite-explained-law) and the identity is probable, not certain; neither is identified with a covenant signer of Neh 10:13 or 10:18."
 
 [[people.periods]]
 place = "jerusalem"
@@ -426,26 +384,6 @@ sources = ["Neh 10:8", "Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
 notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
 
 [[people]]
-id = "kadmiel-levite-sealed-agreement"
-name = { en = "Kadmiel (Levite, Neh 10:9)", it = "Cadmiel (levita, Neemia 10:9)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 10:9"]
-tags = ["covenant", "levite"]
-confidence = "high"
-sources = ["Neh 10:9"]
-notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). The verses do not say he is the Kadmiel of Ezra 2:40, Neh 9:4-5 or 12:8."
-
-[[people.periods]]
-place = "jerusalem"
-when = "455 BCE"
-role = "lived"
-label = { en = "Levite sealing the covenant (Neh 10:9)", it = "Levita che appone il sigillo al patto (Neemia 10:9)" }
-confidence = "low"
-sources = ["Neh 10:9", "Neh 9:1", "Neh 9:38", "Neh 10:1", "Neh 8:2", "Neh 6:15"]
-notes = "Window: Neh 9:1 puts the assembly on the 24th day of the seventh month (the month of Neh 8:2); Neh 9:38 and 10:1 continue the same account with no interval stated, so the signing is placed in that month. Year: entry law-read-at-the-water-gate stores 455 BCE for that seventh month, derived from the wall (Neh 6:15, the 25th of Elul, entry walls-rebuilt, 455 BCE: the Nisan of the 20th year of Artaxerxes, Neh 2:1, is 455 BCE in it-2 “Nehemiah, Book of”, and Elul and the seventh month fall in the same year of that count). The verses give no year. Place: Jerusalem, where the people were gathered (Neh 8:1; 9:1)."
-
-[[people]]
 id = "shebaniah-levite-sealed-agreement"
 name = { en = "Shebaniah (Levite, Neh 10:10)", it = "Sebania (levita, Neemia 10:10)" }
 sex = "male"
@@ -554,7 +492,7 @@ refs = ["Neh 10:12"]
 tags = ["covenant", "levite"]
 confidence = "high"
 sources = ["Neh 10:12"]
-notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). Not linked to the other Sherebiahs of Ezra 8:18, Neh 8:7, 9:4-5, 12:8, 12:24."
+notes = "Named among those who attested the written agreement by their seal (Neh 9:38; 10:1). One of the Levites (10:9-13). Not linked to the other Sherebiahs of Ezra 8:18, Neh 8:7, 9:4-5, 12:8, 12:24. it-2 “Serebia” (entry 3) groups Neh 8:7, 9:4-5, 10:12 and 12:24 under one Levite but allows that a representative of a family of the same name is meant; see sherebiah-levite-explained-law. Not assumed to be one man, nor to have sealed personally."
 
 [[people.periods]]
 place = "jerusalem"
@@ -1663,26 +1601,6 @@ sources = ["Neh 12:8", "Neh 12:1", "Neh 12:7"]
 notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
 
 [[people]]
-id = "kadmiel-levite-returned-zerubbabel"
-name = { en = "Kadmiel (Levite who went up with Zerubbabel)", it = "Cadmiel (levita salito con Zorobabele)" }
-sex = "male"
-importance = "minor"
-refs = ["Neh 12:8"]
-tags = ["returned-with-zerubbabel", "levite"]
-confidence = "high"
-sources = ["Neh 12:8"]
-notes = "Named among the Levites of the list of those who went up with Zerubbabel and Jeshua (Neh 12:1, 12:8-9). The Kadmiel of Ezra 2:40 and 3:9 (entry kadmiel) also belongs to the return of 537 and 536 BCE, but the verses do not say it is the same man, so the two are kept separate. Not linked to Neh 9:4-5, 10:9 or the father of Jeshua in 12:24."
-
-[[people.periods]]
-region = "judah"
-when = "537 BCE"
-role = "travelled"
-label = { en = "Went up from Babylon with Zerubbabel and Jeshua (Neh 12:1)", it = "Salito da Babilonia con Zorobabele e Iesua (Neemia 12:1)" }
-confidence = "low"
-sources = ["Neh 12:8", "Neh 12:1", "Neh 12:7"]
-notes = "Window: from event return-from-exile (537 BCE, in 03-exile-and-return.toml), because Neh 12:1 lists these priests and Levites as those who went up with Zerubbabel and Jeshua. Neh 12:7 puts the heads of the priests in the days of Jeshua, whose entry (jeshua-son-of-jozadak) runs from 537 BCE with no end; no narrower window is written. The text gives no birth or death."
-
-[[people]]
 id = "sherebiah-levite-returned-zerubbabel"
 name = { en = "Sherebiah (Levite who went up with Zerubbabel)", it = "Serebia (levita salito con Zorobabele)" }
 sex = "male"
@@ -1791,7 +1709,7 @@ refs = ["Neh 12:24"]
 tags = ["levite"]
 confidence = "high"
 sources = ["Neh 12:24"]
-notes = "One of the heads of the Levites (Neh 12:24), with Hashabiah (entry hashabiah-levite-chief) and Jeshua son of Kadmiel. Not linked to the other Sherebiahs: no verse says so."
+notes = "One of the heads of the Levites (Neh 12:24), with Hashabiah (entry hashabiah-levite-chief) and Jeshua son of Kadmiel. Not linked to the other Sherebiahs: no verse says so. it-2 “Serebia” (entry 3) groups Neh 8:7, 9:4-5, 10:12 and 12:24 under one Levite but allows that a representative of a family of the same name is meant; see sherebiah-levite-explained-law. Not assumed to be one man, nor to have sealed personally."
 
 [[people.periods]]
 region = "judah"

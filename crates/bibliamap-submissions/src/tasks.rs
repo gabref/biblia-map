@@ -242,41 +242,55 @@ fn date_of(now: i64) -> NaiveDate {
       .date_naive()
 }
 
-/// Writes today's copy (`VACUUM INTO`) if it is missing, and deletes copies older than 7 days.
-/// Returns the new file's path.
+/// Deletes a file; a failure is logged with the file's name only.
+fn delete_logged(path: &Path) {
+   if let Err(err) = std::fs::remove_file(path) {
+      let name = path.file_name().map(|n| n.to_string_lossy().into_owned());
+      tracing::error!(
+         "backup: could not delete {}: {}",
+         name.as_deref().unwrap_or("a file"),
+         err.kind()
+      );
+   }
+}
+
+/// Deletes half-written copies and copies older than 7 days. It runs on its own, before a new copy
+/// is attempted, so a full disk or a failing `VACUUM INTO` never keeps expired personal data.
+fn prune_backups(dir: &Path, today: NaiveDate) -> std::io::Result<()> {
+   let cutoff = today - Days::new(BACKUP_DAYS);
+   for entry in std::fs::read_dir(dir)?.flatten() {
+      let name = entry.file_name().to_string_lossy().into_owned();
+      // A crash can leave a half-written copy, which holds personal data.
+      let stale = name.starts_with("submissions-") && name.ends_with(".sqlite3.partial");
+      let old = name
+         .strip_prefix("submissions-")
+         .and_then(|r| r.strip_suffix(".sqlite3"))
+         .and_then(|d| d.parse::<NaiveDate>().ok())
+         .is_some_and(|d| d < cutoff);
+      if stale || old {
+         delete_logged(&entry.path());
+      }
+   }
+   Ok(())
+}
+
+/// Deletes copies older than 7 days (always, first), then writes today's copy (`VACUUM INTO`) if it
+/// is missing. Returns the new file's path.
 pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Result<Option<PathBuf>> {
    let io = |e: std::io::Error| rusqlite::Error::ToSqlConversionFailure(Box::new(e));
    create_private_dir(dir).map_err(io)?;
-   // A crash can leave a half-written copy, which holds personal data.
-   for entry in std::fs::read_dir(dir).map_err(io)?.flatten() {
-      let name = entry.file_name().to_string_lossy().into_owned();
-      if name.starts_with("submissions-") && name.ends_with(".sqlite3.partial") {
-         let _ = std::fs::remove_file(entry.path());
-      }
-   }
    let today = date_of(now);
+   prune_backups(dir, today).map_err(io)?;
    let target = dir.join(format!("submissions-{today}.sqlite3"));
-   let mut written = None;
-   if !target.exists() {
-      let partial = dir.join(format!("submissions-{today}.sqlite3.partial"));
-      // SQLite accepts an existing empty file for VACUUM INTO; created 0600 so it never is wider.
-      create_private_file(&partial).map_err(io)?;
-      conn.execute("VACUUM INTO ?1", [partial.to_string_lossy().as_ref()])?;
-      std::fs::rename(&partial, &target).map_err(io)?;
-      written = Some(target);
+   if target.exists() {
+      return Ok(None);
    }
-   let cutoff = today - Days::new(BACKUP_DAYS);
-   for entry in std::fs::read_dir(dir).map_err(io)?.flatten() {
-      let name = entry.file_name().to_string_lossy().into_owned();
-      let date = name
-         .strip_prefix("submissions-")
-         .and_then(|r| r.strip_suffix(".sqlite3"))
-         .and_then(|d| d.parse::<NaiveDate>().ok());
-      if date.is_some_and(|d| d < cutoff) {
-         let _ = std::fs::remove_file(entry.path());
-      }
-   }
-   Ok(written)
+   let partial = dir.join(format!("submissions-{today}.sqlite3.partial"));
+   // SQLite accepts an existing empty file for VACUUM INTO; created 0600 so it never is wider.
+   create_private_file(&partial).map_err(io)?;
+   conn.execute("VACUUM INTO ?1", [partial.to_string_lossy().as_ref()])?;
+   std::fs::rename(&partial, &target).map_err(io)?;
+   Ok(Some(target))
 }
 
 /// Runs maintenance and the backup now and then every hour, then prunes the rate limiter.

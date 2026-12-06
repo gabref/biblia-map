@@ -370,6 +370,21 @@ fn backups_are_daily_and_kept_7_days() {
    assert_eq!(tables.as_deref(), Some("submission"));
 }
 
+#[test]
+fn expired_copies_go_even_when_todays_copy_cannot_be_written() {
+   let dir = tempfile::tempdir().unwrap();
+   let backups = dir.path().join("backups");
+   std::fs::create_dir_all(&backups).unwrap();
+   std::fs::write(backups.join("submissions-2026-11-27.sqlite3"), b"x").unwrap();
+   std::fs::write(backups.join("submissions-2026-12-04.sqlite3"), b"x").unwrap();
+   // A directory where the partial file belongs: the write of today's copy fails.
+   std::fs::create_dir_all(backups.join("submissions-2026-12-05.sqlite3.partial")).unwrap();
+   let db = bibliamap_submissions::db::Db::open_in_memory().unwrap();
+   assert!(db.with(|c| backup_if_due(c, &backups, T0)).is_err());
+   assert!(!backups.join("submissions-2026-11-27.sqlite3").exists());
+   assert!(backups.join("submissions-2026-12-04.sqlite3").exists());
+}
+
 #[tokio::test]
 async fn spawn_runs_at_startup_and_a_reminder_wakes_the_outbox() {
    let app = TestApp::new();

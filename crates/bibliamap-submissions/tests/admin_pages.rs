@@ -260,7 +260,7 @@ async fn credits_page_approves_a_proposed_name() {
    }
    let html = page(&app, &s, "/api/admin/credits").await.text();
    assert!(html.contains(&cid) && html.contains("Anna B."));
-   let res = post(&app, &s, &format!("/api/admin/credits/{cid}/approve"), &[]).await;
+   let res = post(&app, &s, &format!("/api/admin/credits/{cid}/approve"), &[("seen", "Anna B.")]).await;
    assert_eq!(res.status, 303);
    let names = app
       .get(&format!("/api/contributors?ids={cid}"))
@@ -452,7 +452,12 @@ async fn credits_can_be_refused_edited_and_cleared() {
          .unwrap()
    });
    let uri = |a: &str| format!("/api/admin/credits/{cid}/{a}");
-   assert_eq!(post(&app, &s, &uri("refuse"), &[]).await.status, 303);
+   assert_eq!(
+      post(&app, &s, &uri("refuse"), &[("seen", "Anna B.")])
+         .await
+         .status,
+      303
+   );
    assert_eq!(credit_of(&app, row.id), (Some("Anna".into()), None, true));
    let res = post(&app, &s, &uri("edit"), &[("name", "spam.com")]).await;
    assert_eq!(res.status, 303);
@@ -476,6 +481,48 @@ async fn credits_can_be_refused_edited_and_cleared() {
    assert_eq!(events, 3);
    let html = page(&app, &s, "/api/admin/credits").await.text();
    assert!(html.contains("stays hidden"));
+}
+
+#[tokio::test]
+async fn a_credit_change_is_bound_to_the_proposal_the_owner_saw() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let cid = app
+      .state
+      .db
+      .with(|c| store::credit_for(c, row.id).unwrap().unwrap().id);
+   app.state.db.with(|c| {
+      c.execute("UPDATE credit SET proposed_name = 'Anna B.'", [])
+         .unwrap()
+   });
+   let html = page(&app, &s, "/api/admin/credits").await.text();
+   assert!(html.contains(r#"name="seen" value="Anna B.""#));
+   // The contributor changes the proposal while the page is open.
+   app.state.db.with(|c| {
+      c.execute("UPDATE credit SET proposed_name = 'Other Name'", [])
+         .unwrap()
+   });
+   let uri = |a: &str| format!("/api/admin/credits/{cid}/{a}");
+   for (verb, fields) in [
+      ("approve", vec![("seen", "Anna B.")]),
+      ("refuse", vec![("seen", "Anna B.")]),
+      ("edit", vec![("seen", "Anna B."), ("name", "Anna Rossi")]),
+   ] {
+      let res = post(&app, &s, &uri(verb), &fields).await;
+      assert!(location(&res).contains("changed"), "{verb}");
+      assert_eq!(
+         credit_of(&app, row.id),
+         (Some("Anna".into()), Some("Other Name".into()), true),
+         "{verb}"
+      );
+   }
+   let res = post(&app, &s, &uri("approve"), &[("seen", "Other Name")]).await;
+   assert!(!location(&res).contains("changed"));
+   assert_eq!(
+      credit_of(&app, row.id),
+      (Some("Other Name".into()), None, true)
+   );
 }
 
 #[tokio::test]

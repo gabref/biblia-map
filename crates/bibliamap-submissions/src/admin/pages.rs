@@ -49,6 +49,7 @@ fn flash_text(code: &str) -> Option<&'static str> {
          "Entry ids: 1 to 50, each lowercase letters and digits with single hyphens, separated by commas or spaces."
       }
       "bad_name" => "That name cannot be shown as a credit.",
+      "changed" => "The proposed name changed while you were looking. Review it again.",
       _ => return None,
    })
 }
@@ -882,26 +883,21 @@ pub async fn credits(
    for (c, reference, st) in &rows {
       let base = format!("/api/admin/credits/{}", c.id);
       let mut actions = String::new();
+      let seen = format!(
+         "<input type=\"hidden\" name=\"seen\" value=\"{}\">",
+         escape(c.proposed_name.as_deref().unwrap_or_default())
+      );
       if c.proposed_name.is_some() {
-         actions.push_str(&button_form(
-            csrf,
-            &format!("{base}/approve"),
-            "Approve",
-            "confirm",
-            "1",
-            false,
-         ));
-         actions.push_str(&button_form(
-            csrf,
-            &format!("{base}/refuse"),
-            "Refuse",
-            "confirm",
-            "1",
-            false,
-         ));
+         for (verb, label) in [("approve", "Approve"), ("refuse", "Refuse")] {
+            actions.push_str(&format!(
+               "<form method=\"post\" action=\"{}/{verb}\">{}{seen}<button type=\"submit\" name=\"confirm\" value=\"1\">{label}</button></form>\n",
+               escape(&base),
+               csrf_field(csrf)
+            ));
+         }
       }
       actions.push_str(&format!(
-         "<form method=\"post\" action=\"{}/edit\">{}<input type=\"text\" name=\"name\" maxlength=\"80\" aria-label=\"Name\" value=\"{}\"> <button type=\"submit\">Save name</button></form>\n",
+         "<form method=\"post\" action=\"{}/edit\">{}{seen}<input type=\"text\" name=\"name\" maxlength=\"80\" aria-label=\"Name\" value=\"{}\"> <button type=\"submit\">Save name</button></form>\n",
          escape(&base),
          csrf_field(csrf),
          escape(c.name.as_deref().unwrap_or_default())
@@ -942,6 +938,15 @@ pub async fn credits(
 pub struct NameForm {
    csrf: String,
    name: String,
+   seen: String,
+}
+
+/// A credit form that carries the proposed name the owner was looking at.
+#[derive(Deserialize, Default)]
+#[serde(default)]
+pub struct SeenForm {
+   csrf: String,
+   seen: String,
 }
 
 enum CreditChange {
@@ -984,22 +989,34 @@ fn to_credits(flash: Flash) -> Response {
    ))
 }
 
-async fn change_credit(state: AppState, cid: String, change: CreditChange) -> Response {
+/// `seen` is the proposed name the form showed (empty for none): if the row has another one by now,
+/// nothing changes and the owner is asked to look again.
+async fn change_credit(
+   state: AppState,
+   cid: String,
+   change: CreditChange,
+   seen: Option<String>,
+) -> Response {
    let now = state.clock.now();
    let done = state
       .db
       .call(move |conn| -> Result<Flash, StoreError> {
          let tx = tx(conn)?;
-         let submission: Option<i64> = tx
+         let row: Option<(i64, Option<String>)> = tx
             .query_row(
-               "SELECT submission_id FROM credit WHERE id = ?1",
+               "SELECT submission_id, proposed_name FROM credit WHERE id = ?1",
                [&cid],
-               |r| r.get(0),
+               |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .optional()?;
-         let Some(submission) = submission else {
+         let Some((submission, proposed)) = row else {
             return Err(StoreError::NotFound);
          };
+         if let Some(seen) = &seen
+            && proposed.as_deref().unwrap_or_default() != seen
+         {
+            return Ok(Some("changed"));
+         }
          let (sql, args) = change.statement(&cid);
          let changed = tx.execute(sql, params_from_iter(args.iter()))?;
          if changed == 0 {
@@ -1023,12 +1040,12 @@ pub async fn credit_approve(
    session: AdminSession,
    Path(cid): Path<String>,
    headers: HeaderMap,
-   Form(form): Form<PlainForm>,
+   Form(form): Form<SeenForm>,
 ) -> Response {
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
-   change_credit(state, cid, CreditChange::Approve).await
+   change_credit(state, cid, CreditChange::Approve, Some(form.seen)).await
 }
 
 /// `POST /api/admin/credits/{cid}/refuse`: the proposed name is dropped.
@@ -1037,12 +1054,12 @@ pub async fn credit_refuse(
    session: AdminSession,
    Path(cid): Path<String>,
    headers: HeaderMap,
-   Form(form): Form<PlainForm>,
+   Form(form): Form<SeenForm>,
 ) -> Response {
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
-   change_credit(state, cid, CreditChange::Refuse).await
+   change_credit(state, cid, CreditChange::Refuse, Some(form.seen)).await
 }
 
 /// `POST /api/admin/credits/{cid}/edit`
@@ -1057,7 +1074,7 @@ pub async fn credit_edit(
       return forbidden();
    }
    match check_name(&form.name) {
-      Ok(name) => change_credit(state, cid, CreditChange::Edit(name)).await,
+      Ok(name) => change_credit(state, cid, CreditChange::Edit(name), Some(form.seen)).await,
       Err(_) => to_credits(Some("bad_name")),
    }
 }
@@ -1073,7 +1090,7 @@ pub async fn credit_clear(
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
-   change_credit(state, cid, CreditChange::Clear).await
+   change_credit(state, cid, CreditChange::Clear, None).await
 }
 
 #[cfg(test)]

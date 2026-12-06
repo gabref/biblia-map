@@ -86,13 +86,13 @@ sources = ["Psalm superscriptions (nwtsty)"]
 
 [[overrides]]
 chapters = 88
-writers = ["heman"]
+writers = ["heman-son-of-zerah"]
 writersLabel = { en = "Heman (sons of Korah)", it = "Eman (figli di Cora)" }
 sources = ["Ps 88 superscription"]
 
 [[overrides]]
 chapters = 89
-writers = ["ethan"]
+writers = ["ethan-son-of-zerah"]
 sources = ["Ps 89 superscription"]
 
 [[overrides]]

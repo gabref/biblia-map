@@ -829,7 +829,7 @@ sex = "male"
 parents = ["esau", "adah-wife-of-esau"]
 refs = ["Gen 36:4", "Gen 36:10", "Gen 36:11", "Gen 36:15"]
 importance = "minor"
-notes = "Gen 36:4, 10: son of Esau and Adah, Esau's firstborn (Gen 36:15). Father of five sons (Gen 36:11) and of Amalek by Timna (Gen 36:12). A sheikh in Edom (Gen 36:15-16 names his sons as sheikhs)."
+notes = "Gen 36:4, 10: son of Esau and Adah, Esau's firstborn (Gen 36:15). Father of five sons (Gen 36:11) and of Amalek by Timna (Gen 36:12). Gen 36:15-16 names his sons as sheikhs in Edom; the verse does not give Eliphaz that title."
 
 [[people.periods]]
 region = "canaan"
@@ -1186,9 +1186,10 @@ id = "timna-sister-of-lotan"
 name = { en = "Timna", it = "Timna" }
 sex = "female"
 relations = [{ person = "lotan", kind = "sibling" }]
-refs = ["Gen 36:22"]
+refs = ["Gen 36:22", "Gen 36:20"]
 importance = "minor"
-notes = "Gen 36:22 (1 Chr 1:39): Lotan's sister. Her parents are not stated. A Timna is also the concubine of Eliphaz (Gen 36:12; entry timna-concubine-of-eliphaz); the verses do not say she is this Timna."
+parents = ["seir"]
+notes = "Gen 36:22 (1 Chr 1:39): Lotan's sister. Gen 36:20-22: Lotan is one of the sons of Seir, so Seir is linked as her father. A Timna is also the concubine of Eliphaz (Gen 36:12; entry timna-concubine-of-eliphaz); the verses do not say she is this Timna."
 
 [[people]]
 id = "alvan"
@@ -1260,7 +1261,7 @@ sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
 importance = "minor"
-notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
 id = "eshban"
@@ -1269,7 +1270,7 @@ sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
 importance = "minor"
-notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
 id = "ithran-son-of-dishon"
@@ -1278,7 +1279,7 @@ sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
 importance = "minor"
-notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
 id = "cheran"
@@ -1287,15 +1288,15 @@ sex = "male"
 parents = ["dishon-son-of-anah"]
 refs = ["Gen 36:26"]
 importance = "minor"
-notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah."
+notes = "Gen 36:26: son of Dishon. Which Dishon is not clear in Gen 36 (Dishon son of Seir in Gen 36:21, or son of Anah in Gen 36:25); 1 Chr 1:41 reads: the son of Anah was Dishon, the sons of Dishon were these four, so the link is to the son of Anah. The link is not certain: Gen 36:21 and 1 Chr 1:38 also name a Dishon son of Seir, and no verse says the two Dishons are different men; it follows the verse order of Gen 36:25-26 (Dishon, son of Anah, then “the sons of Dishon”)."
 
 [[people]]
-id = "bela-king-of-zoar"
-name = { en = "Bela", it = "Bela" }
+id = "king-of-zoar"
+name = { en = "King of Zoar", it = "Re di Zoar" }
 sex = "male"
 refs = ["Gen 14:2", "Gen 14:8"]
 importance = "minor"
-notes = "King of Bela, that is Zoar, one of the five kings in the war of Gen 14 (Gen 14:2, 8). No other mention."
+notes = "Unnamed king of Bela, that is Zoar (Gen 14:2, 8), one of the five kings in the war of Gen 14 (Gen 14:2, 8). No other mention."
 
 [[people.periods]]
 region = "canaan"

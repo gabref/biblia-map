@@ -882,11 +882,11 @@ id = "serah"
 name = { en = "Serah", it = "Sera" }
 sex = "female"
 parents = ["asher"]
-refs = ["Gen 46:17"]
+refs = ["Gen 46:17", "Num 26:46"]
 importance = "minor"
-sources = ["Gen 46:17"]
+sources = ["Gen 46:17", "Num 26:46"]
 confidence = "medium"
-notes = "Gen 46:17 names her as the sister of the sons of Asher; Asher is taken as her father from that."
+notes = "Num 26:46: “the name of Asher’s daughter was Serah”, so Asher is her father; Gen 46:17 names her as the sister of the sons of Asher."
 
 [[people.periods]]
 region = "canaan"
@@ -995,39 +995,39 @@ notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from i
 id = "gera-son-of-benjamin"
 name = { en = "Gera", it = "Ghera" }
 sex = "male"
-parents = ["benjamin"]
-refs = ["Gen 46:21"]
+refs = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5"]
 importance = "minor"
-sources = ["Gen 46:21"]
-notes = "Gen 46:21 lists him among the sons of Benjamin."
+sources = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5"]
+parents = ["bela-son-of-benjamin"]
+notes = "Gen 46:21 lists him among the sons of Benjamin; 1 Chr 8:3 lists a Gera among the sons of Bela, Benjamin’s son, so the two lists are read as one man (“son of” reaching the descendant) and Bela is linked as his father. 1 Chr 8:3 and 8:5 each name a Gera and the verses do not say whether that is one son or two, so one entry holds both mentions. Not the Gera of 1 Chr 8:7, a son of Ehud (entry gera-son-of-ehud). Merged from gera-son-of-bela (1 Chr 8:3, 8:5)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1730 BCE", "1660 BCE"] }
+when = { between = ["1700 BCE", "1570 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Gen 46:21", "1 Chr 8:3", "1 Chr 8:5"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "naaman-son-of-benjamin"
 name = { en = "Naaman", it = "Naaman" }
 sex = "male"
-parents = ["benjamin"]
-refs = ["Gen 46:21"]
+refs = ["Gen 46:21", "Num 26:40", "1 Chr 8:4"]
 importance = "minor"
-sources = ["Gen 46:21"]
-notes = "Gen 46:21 lists him among the sons of Benjamin."
+sources = ["Gen 46:21", "Num 26:40", "1 Chr 8:4"]
+parents = ["bela-son-of-benjamin"]
+notes = "Gen 46:21 lists him among the sons of Benjamin; Num 26:40 says “the sons of Bela were Ard and Naaman”, so Bela is his father and Benjamin his grandfather (“son of” reaching the descendant)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1730 BCE", "1660 BCE"] }
+when = { between = ["1700 BCE", "1570 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Gen 46:21", "Num 26:40", "1 Chr 8:4"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "ehi"
@@ -1037,6 +1037,7 @@ parents = ["benjamin"]
 refs = ["Gen 46:21"]
 importance = "minor"
 sources = ["Gen 46:21"]
+notes = "Gen 46:21 lists Ehi among the sons of Benjamin; the parallel lists give Ahiram (Num 26:38) and Aharah (1 Chr 8:1) in that place, and 1 Chr 7:12 names Aher (entry aher). These may be spellings of one man; the verses do not say so, so no entries are merged."
 
 [[people.periods]]
 region = "canaan"
@@ -1070,9 +1071,11 @@ id = "muppim"
 name = { en = "Muppim", it = "Muppim" }
 sex = "male"
 parents = ["benjamin"]
-refs = ["Gen 46:21"]
+refs = ["Gen 46:21", "Num 26:39"]
 importance = "minor"
-sources = ["Gen 46:21"]
+sources = ["Gen 46:21", "Num 26:39"]
+aliases = ["Shephupham", "Sefufam"]
+notes = "Gen 46:21 lists Muppim among the sons of Benjamin; Num 26:38-39 lists Shephupham among the sons of Benjamin in the same place, so he is probably the same man. 1 Chr 8:5 lists a Shephuphan among the sons of Bela (entry shephuphan) and 1 Chr 7:12 a Shuppim among the sons of Ir; whether these are the same man is not stated, so no entries are merged."
 
 [[people.periods]]
 region = "canaan"
@@ -1088,9 +1091,11 @@ id = "huppim"
 name = { en = "Huppim", it = "Uppim" }
 sex = "male"
 parents = ["benjamin"]
-refs = ["Gen 46:21"]
+refs = ["Gen 46:21", "Num 26:39"]
 importance = "minor"
-sources = ["Gen 46:21"]
+sources = ["Gen 46:21", "Num 26:39"]
+aliases = ["Hupham", "Ufam"]
+notes = "Gen 46:21 lists Huppim among the sons of Benjamin; Num 26:38-39 lists Hupham among the sons of Benjamin in the same place, so he is probably the same man. 1 Chr 8:5 lists a Huram among the sons of Bela (entry huram) and 1 Chr 7:12 a Huppim among the sons of Ir; whether these are the same man is not stated, so no entries are merged."
 
 [[people.periods]]
 region = "canaan"
@@ -1105,19 +1110,20 @@ notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from i
 id = "ard"
 name = { en = "Ard", it = "Ard" }
 sex = "male"
-parents = ["benjamin"]
-refs = ["Gen 46:21"]
+refs = ["Gen 46:21", "Num 26:40"]
 importance = "minor"
-sources = ["Gen 46:21"]
+sources = ["Gen 46:21", "Num 26:40"]
+parents = ["bela-son-of-benjamin"]
+notes = "Gen 46:21 lists him among the sons of Benjamin; Num 26:40 says “the sons of Bela were Ard and Naaman”, so Bela is his father and Benjamin his grandfather (“son of” reaching the descendant)."
 
 [[people.periods]]
 region = "canaan"
-when = { between = ["1730 BCE", "1660 BCE"] }
+when = { between = ["1700 BCE", "1570 BCE"] }
 role = "lived"
 label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
 confidence = "low"
-sources = ["Gen 46:21"]
-notes = "Estimated: 1 generation below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+sources = ["Gen 46:21", "Num 26:40"]
+notes = "Estimated: 2 generations below benjamin (reference year 1756 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "hushim-son-of-dan"

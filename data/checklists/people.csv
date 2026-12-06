@@ -95,7 +95,7 @@ amraphel,Amraphel,Amrafel,,man,Gen 14:1,Gen 14:9,king of Shinar,,amraphel
 arioch-king-of-ellasar,Arioch,Arioc,,man,Gen 14:1,Gen 14:9,king of Ellasar,,arioch-king-of-ellasar
 chedorlaomer,Chedorlaomer,Chedorlaomer,,man,Gen 14:1,Gen 14:4; Gen 14:5,king of Elam,,chedorlaomer
 tidal,Tidal,Tidal,,man,Gen 14:1,Gen 14:9,king of Goiim,,tidal
-bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,bela-king-of-zoar
+bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,king-of-zoar
 bera,Bera,Bera,,man,Gen 14:2,,king of Sodom,,bera
 birsha,Birsha,Birsa,,man,Gen 14:2,,king of Gomorrah,,birsha
 shemeber,Shemeber,Semeber,,man,Gen 14:2,,king of Zeboiim,,shemeber
@@ -688,7 +688,7 @@ jaare-oregim,Jaare-oregim,Iaare-Oreghim,,man,2 Sam 21:19,,father of Elhanan,,jaa
 jonathan-nephew-of-david,Jonathan,Gionatan,,man,2 Sam 21:21,1 Chr 20:7,"nephew of David, son of Shimei, killed a Philistine giant",yes,jonathan-nephew-of-david
 josheb-basshebeth,Josheb-basshebeth,Ioseb-Bassebet,,man,2 Sam 23:8,1 Chr 11:11; 1 Chr 27:2,"Tahchemonite, chief of David's three, also called Jashobeam",yes,josheb-basshebeth
 ahohi,Ahohi,Aoi,,man,2 Sam 23:9,,ancestor of Eleazar,yes,ahohi
-dodo-the-ahohite,Dodo,Dodo,,man,2 Sam 23:9,1 Chr 11:12,"Ahohite, father of Eleazar",yes,dodo-the-ahohite
+dodo-the-ahohite,Dodo,Dodo,,man,2 Sam 23:9,1 Chr 11:12,"Ahohite, father of Eleazar",yes,dodai
 eleazar-son-of-dodo,Eleazar,Eleazaro,,man,2 Sam 23:9,1 Chr 11:12,"son of Dodo, among David's three",,eleazar-son-of-dodo
 agee,Agee,Aghee,,man,2 Sam 23:11,,father of Shammah,,agee
 shammah-son-of-agee,Shammah,Samma,,man,2 Sam 23:11,,"son of Agee, Hararite, one of David's three",,shammah-son-of-agee
@@ -729,9 +729,9 @@ ira-the-ithrite,Ira,Ira,,man,2 Sam 23:38,1 Chr 11:40,one of David's thirty,,ira-
 araunah,Araunah,Arauna,,man,2 Sam 24:16,2 Sam 24:24,Jebusite who sold his threshing floor to David,,araunah
 abishag,Abishag,Abisag,,woman,1 Ki 1:3,1 Ki 2:17; 1 Ki 2:22,Shunammite who attended David,,abishag
 rei,Rei,Rei,,man,1 Ki 1:8,,supporter of Solomon,yes,rei
-shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,shimei-supporter-of-solomon
+shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,shimei-named-with-rei
 achish-son-of-maacah,Achish,Achis,,man,1 Ki 2:39,,"son of Maacah, king of Gath in Solomon's day",yes,achish-son-of-maacah
-maacah-father-of-achish,Maacah,Maaca,,man,1 Ki 2:39,,"father of Achish, king of Gath",yes,maacah-father-of-achish
+maacah-father-of-achish,Maacah,Maaca,,man,1 Ki 2:39,,"father of Achish, king of Gath",yes,maoch
 azariah-son-of-zadok,Azariah,Azaria,,man,1 Ki 4:2,,"son of Zadok, priest under Solomon",yes,azariah-son-of-zadok
 ahijah-son-of-shisha,Ahijah,Ahia,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,ahijah-son-of-shisha
 elihoreph,Elihoreph,Elioref,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,elihoreph
@@ -1397,7 +1397,7 @@ nohah,Nohah,Noha,,man,1 Chr 8:2,,son of Benjamin,,nohah
 rapha,Rapha,Rafa,,man,1 Chr 8:2,,son of Benjamin,,rapha
 abihud,Abihud,Abiud,,man,1 Chr 8:3,,"son of Bela, of Benjamin",,abihud
 ahoah,Ahoah,Aoa,,man,1 Chr 8:4,,"son of Bela, of Benjamin",,ahoah
-gera-son-bela-led,Gera,Ghera,,man,1 Chr 8:5,1 Chr 8:7,"son of Bela, led them into exile",yes,gera-son-of-bela
+gera-son-bela-led,Gera,Ghera,,man,1 Chr 8:5,1 Chr 8:7,"son of Bela, led them into exile",yes,gera-son-of-benjamin
 huram,Huram,Uram,,man,1 Chr 8:5,,"son of Bela, of Benjamin",,huram
 shephuphan,Shephuphan,Sefufan,,man,1 Chr 8:5,,"son of Bela, of Benjamin",,shephuphan
 ahihud-son-of-gera,Ahihud,Aiud,,man,1 Chr 8:7,,"son of Gera, of Benjamin",,ahihud-son-of-gera
@@ -1635,7 +1635,7 @@ jediael-manassite-chief-joined,Jediael,Iediael,,man,1 Chr 12:20,,Manassite chief
 jozabad-manassite-chief-joined,Jozabad,Iozabad,,man,1 Chr 12:20,,Manassite chief who joined David,,jozabad-manassite-chief-joined
 michael-manassite-chief-joined,Michael,Michele,,man,1 Chr 12:20,,Manassite chief who joined David,,michael-manassite-chief-joined
 zillethai-manassite-chief-joined,Zillethai,Zilletai,,man,1 Chr 12:20,,Manassite chief who joined David,,zillethai-manassite-chief-joined
-beeliada,Beeliada,Beeliada,,man,1 Chr 14:7,,son of David,,beeliada
+beeliada,Beeliada,Beeliada,,man,1 Chr 14:7,,son of David,,eliada-son-of-david
 uriel-chief-of-kohathites,Uriel,Uriel,,man,1 Chr 15:5,1 Chr 15:11,chief of the Kohathites,yes,uriel-chief-of-kohathites
 joel-gershonite-levite-chief,Joel,Gioele,,man,1 Chr 15:7,1 Chr 15:11,Gershonite Levite chief,yes,joel-gershonite-levite-chief
 shemaiah-chief-sons-elizaphan,Shemaiah,Semaia,,man,1 Chr 15:8,1 Chr 15:11,"chief of the sons of Elizaphan, Levite",yes,shemaiah-chief-sons-elizaphan
@@ -1671,9 +1671,9 @@ zechariah-priest-blew-trumpets,Zechariah,Zaccaria,,man,1 Chr 15:24,,priest who b
 jahaziel-priest-blew-trumpets,Jahaziel,Iahaziel,,man,1 Chr 16:6,,priest who blew trumpets before the ark,,jahaziel-priest-blew-trumpets
 hosah,Hosah,Osa,,man,1 Chr 16:38,1 Chr 26:10; 1 Chr 26:16,Merarite gatekeeper,,hosah
 tou,Tou,Tou,,man,1 Chr 18:9,1 Chr 18:10,king of Hamath,,toi
-shophach,Shophach,Sofac,,man,1 Chr 19:16,1 Chr 19:18,army chief of Hadadezer,,shophach
+shophach,Shophach,Sofac,,man,1 Chr 19:16,1 Chr 19:18,army chief of Hadadezer,,shobach
 sippai,Sippai,Sippai,,man,1 Chr 20:4,,Philistine giant killed by Sibbecai,,saph
-jair-father-of-elhanan,Jair,Iair,,man,1 Chr 20:5,,father of Elhanan,,jair-father-of-elhanan
+jair-father-of-elhanan,Jair,Iair,,man,1 Chr 20:5,,father of Elhanan,,jaare-oregim
 lahmi,Lahmi,Lami,,man,1 Chr 20:5,,"brother of Goliath, killed by Elhanan",,lahmi
 satan,Satan,Satana,,angel,1 Chr 21:1,Job 1:6; Job 1:7; Matt 4:10,"adversary of God, the Devil",yes,
 gad,Gad,Gad,,man,1 Chr 21:9,1 Chr 29:29,prophet and seer of David,,gad
@@ -1761,9 +1761,9 @@ mattaniah-son-of-heman,Mattaniah,Mattania,,man,1 Chr 25:4,1 Chr 25:16,"son of He
 romamti-ezer,Romamti-ezer,Romamti-Ezer,,man,1 Chr 25:4,1 Chr 25:31,"son of Heman, singer",,romamti-ezer
 shebuel-son-of-heman,Shebuel,Sebuel,,man,1 Chr 25:4,1 Chr 25:20,"son of Heman, singer",,shebuel-son-of-heman
 uzziel-son-of-heman,Uzziel,Uzziel,,man,1 Chr 25:4,,"son of Heman, singer",,uzziel-son-of-heman
-izri,Izri,Izri,,man,1 Chr 25:11,,"singer, head of the 4th lot",yes,izri
+izri,Izri,Izri,,man,1 Chr 25:11,,"singer, head of the 4th lot",yes,zeri
 jesharelah,Jesharelah,Iesarela,,man,1 Chr 25:14,,"singer, head of the 7th lot",yes,jesharelah
-azarel-son-of-heman,Azarel,Azarel,,man,1 Chr 25:18,,"son of Heman, singer",,azarel-lot-holder
+azarel-son-of-heman,Azarel,Azarel,,man,1 Chr 25:18,,"son of Heman, singer",,uzziel-son-of-heman
 jathniel,Jathniel,Iatniel,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,jathniel
 jediael-son-of-meshelemiah,Jediael,Iediael,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,jediael-son-of-meshelemiah
 zebadiah-son-of-meshelemiah,Zebadiah,Zebadia,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,zebadiah-son-of-meshelemiah
@@ -1844,7 +1844,7 @@ jehiel-son-of-hachmoni,Jehiel,Iehiel,,man,1 Chr 27:32,,"son of Hachmoni, tutor o
 jonathan-davids-uncle-counselor,Jonathan,Gionatan,,man,1 Chr 27:32,,"David's uncle, counselor",yes,jonathan-nephew-of-david
 benaiah-father-of-jehoiada,Benaiah,Benaia,,man,1 Chr 27:34,,"father of Jehoiada, adviser",yes,benaiah-father-of-jehoiada
 jehoiada-son-of-benaiah,Jehoiada,Ieoiada,,man,1 Chr 27:34,,"son of Benaiah, David's adviser",yes,jehoiada-son-of-benaiah
-hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-abi
+hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-craftsman
 iddo-visionary-wrote-about,Iddo,Iddo,,man,2 Chr 9:29,2 Chr 12:15; 2 Chr 13:22,visionary who wrote about Solomon and Rehoboam,,iddo-visionary-wrote-about
 abihail-daughter-of-eliab,Abihail,Abiail,,woman,2 Chr 11:18,,"daughter of Eliab, wife of Rehoboam",,abihail-daughter-of-eliab
 jerimoth-son-of-david,Jerimoth,Davide,,man,2 Chr 11:18,,"son of David, father of Mahalath",,jerimoth-son-of-david

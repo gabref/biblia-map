@@ -11,7 +11,8 @@ sex = "male"
 refs = ["2 Sam 21:21", "1 Chr 20:7", "1 Chr 27:32"]
 importance = "minor"
 sources = ["2 Sam 21:20-22"]
-notes = "Son of Shimei, David's brother (2 Sam 21:21; 1 Chr 20:7 reads Shimea); he struck down a man of great size at Gath in a war with the Philistines. 1 Chr 27:32: Jonathan, David's nephew, a man of understanding, adviser and secretary. The same man: same name and the same relation to David, and no other nephew of David named Jonathan is in the verses; the entry jonathan-davids-nephew-adviser (checklist id jonathan-davids-uncle-counselor) was merged into this one. Not Jonathan son of Saul."
+parents = ["shammah-brother-of-david"]
+notes = "Son of Shimei, David's brother (2 Sam 21:21; 1 Chr 20:7 reads Shimea); he struck down a man of great size at Gath in a war with the Philistines. 1 Chr 27:32: Jonathan, David's nephew, a man of understanding, adviser and secretary. The same man: same name and the same relation to David, and no other nephew of David named Jonathan is in the verses; the entry jonathan-davids-nephew-adviser (checklist id jonathan-davids-uncle-counselor) was merged into this one. Not Jonathan son of Saul. Shimei/Shimea of 2 Sam 21:21 and 1 Chr 20:7 is David’s brother Shammah (entry shammah-brother-of-david; 2 Sam 13:3 Shimeah, 1 Chr 2:13 Shimea), linked as his father. That he is the adviser of 1 Chr 27:32 is probable (the same name and the same relation to David), not stated (it-1 “Gionatan”, not opened here)."
 confidence = "high"
 
 [[people.periods]]
@@ -27,10 +28,12 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david)
 id = "josheb-basshebeth"
 name = { en = "Josheb-basshebeth", it = "Ioseb-Bassebet" }
 sex = "male"
-refs = ["2 Sam 23:8"]
+refs = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2"]
 importance = "minor"
-sources = ["2 Sam 23:8"]
-notes = "A Tahchemonite, head of the three, the first group of David’s mighty warriors (2 Sam 23:8)."
+sources = ["2 Sam 23:8", "1 Chr 11:11", "1 Chr 27:2"]
+aliases = ["Jashobeam", "Iasobeam"]
+parents = ["zabdiel-father-of-jashobeam"]
+notes = "A Tahchemonite, head of the three, the first group of David’s mighty warriors (2 Sam 23:8). 1 Chr 11:11 calls the head of the three Jashobeam, a Hachmonite, who wielded his spear; 1 Chr 27:2 names Jashobeam the son of Zabdiel over the first division (it-1 “Jashobeam” no. 2). The Korahite Jashobeam of 1 Chr 12:6 is a different man unless confirmed."
 confidence = "high"
 
 [[people.periods]]
@@ -47,7 +50,7 @@ id = "eleazar-son-of-dodo"
 name = { en = "Eleazar (son of Dodo)", it = "Eleazaro (figlio di Dodo)" }
 aliases = ["Eleazar son of Dodo"]
 sex = "male"
-parents = ["dodo-the-ahohite"]
+parents = ["dodai"]
 refs = ["2 Sam 23:9-10"]
 importance = "minor"
 sources = ["2 Sam 23:9-10"]
@@ -109,7 +112,7 @@ sex = "male"
 refs = ["2 Sam 23:25"]
 importance = "minor"
 sources = ["2 Sam 23:25"]
-notes = "Named in the list of David’s mighty warriors, 2 Sam 23:25. A Harodite; not Shammah son of Agee or Shammah the Hararite."
+notes = "Named in the list of David’s mighty warriors, 2 Sam 23:25. A Harodite; not Shammah son of Agee or Shammah the Hararite. Probably the Shamhuth the Izrahite of 1 Chr 27:8, commander of the fifth month (entry shamhuth); not stated, so not merged."
 confidence = "high"
 
 [[people.periods]]
@@ -225,7 +228,7 @@ parents = ["baanah-the-netophathite"]
 refs = ["2 Sam 23:29"]
 importance = "minor"
 sources = ["2 Sam 23:29"]
-notes = "Named in the list of David’s mighty warriors, 2 Sam 23:29. A Netophathite, son of Baanah (named only as his father, not entered)."
+notes = "Named in the list of David’s mighty warriors, 2 Sam 23:29. A Netophathite, son of Baanah (named only as his father, not entered). Probably the Heldai the Netophathite of 1 Chr 27:15, commander of the twelfth month (entry heldai-commander-twelfth-month); not stated, so not merged."
 confidence = "high"
 
 [[people.periods]]
@@ -356,11 +359,11 @@ notes = "Window: David’s reign over all Israel, 1077 to 1037 BCE (entry david:
 id = "jonathan-one-of-the-thirty"
 name = { en = "Jonathan (one of David’s thirty)", it = "Gionatan (uno dei trenta di Davide)" }
 sex = "male"
-parents = ["jashen"]
-refs = ["2 Sam 23:32"]
+refs = ["2 Sam 23:32", "1 Chr 11:34"]
 importance = "minor"
-sources = ["2 Sam 23:32"]
-notes = "Named in the list of David’s mighty warriors, 2 Sam 23:32. Named after “the sons of Jashen”; the text does not say whose son he is. Not Jonathan son of Saul or Jonathan son of Shimei."
+sources = ["2 Sam 23:32", "1 Chr 11:34"]
+parents = ["shagee"]
+notes = "Named in the list of David’s mighty warriors, 2 Sam 23:32. 2 Sam 23:32 names him after “the sons of Jashen” (an adjacent list item, not a patronymic); 1 Chr 11:34 reads “the sons of Hashem the Gizonite, Jonathan the son of Shagee”, so Shagee is linked as his father (entry shagee). Not Jonathan son of Saul or Jonathan son of Shimei."
 confidence = "high"
 
 [[people.periods]]
@@ -672,13 +675,13 @@ sources = ["1 Ki 1:8"]
 notes = "Window: the scene of 1 Ki 1:5-10 falls in David’s last days (1 Ki 1:1), so it lies inside his reign at Jerusalem (1070-1037 BCE, entry david) and before his death in 1037."
 
 [[people]]
-id = "shimei-supporter-of-solomon"
+id = "shimei-named-with-rei"
 name = { en = "Shimei (who did not support Adonijah)", it = "Simei (che non sostenne Adonia)" }
 sex = "male"
 refs = ["1 Ki 1:8"]
 importance = "minor"
 sources = ["1 Ki 1:8"]
-notes = "Named with Zadok, Benaiah, Nathan and Rei among those who did not support Adonijah (1 Ki 1:8). 1 Ki 1:8 says only that he did not support Adonijah, not that he supported Solomon: the id “supporter-of-solomon” comes from the checklist row and is kept. The verse gives no father; he is not shown to be Shimei son of Gera (1 Ki 2:8) or Shimei brother of David (2 Sam 21:21)."
+notes = "Named with Zadok, Benaiah, Nathan and Rei among those who did not support Adonijah (1 Ki 1:8). 1 Ki 1:8 says only that he did not support Adonijah, not that he supported Solomon: the id was “shimei-supporter-of-solomon” (from the checklist row), which asserted more than the verse says, and is now shimei-named-with-rei. The verse gives no father; he is not shown to be Shimei son of Gera (1 Ki 2:8) or Shimei brother of David (2 Sam 21:21)."
 confidence = "medium"
 
 [[people.periods]]
@@ -694,12 +697,12 @@ notes = "Window: the scene of 1 Ki 1:5-10 falls in David’s last days (1 Ki 1:1
 id = "achish-son-of-maacah"
 name = { en = "Achish (son of Maacah)", it = "Achis (figlio di Maaca)" }
 sex = "male"
-parents = ["maacah-father-of-achish"]
+parents = ["maoch"]
 roles = ["ruler"]
 refs = ["1 Ki 2:39-40"]
 importance = "minor"
 sources = ["1 Ki 2:39-40"]
-notes = "King of Gath to whom two slaves of Shimei fled (1 Ki 2:39); Shimei went there to recover them (1 Ki 2:40). Whether he is the Achish of David’s days (1 Sam 21:10; 27:2) the verses do not say. His father Maacah is named only as a relation and is not entered."
+notes = "King of Gath to whom two slaves of Shimei fled (1 Ki 2:39); Shimei went there to recover them (1 Ki 2:40). Whether he is the Achish of David’s days (1 Sam 21:10; 27:2) the verses do not say. His father Maacah is named only as a relation and is not entered. it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, so he may be the Achish of David’s days (entry achish-son-of-maoch); the two entries are not merged."
 confidence = "medium"
 
 [[people.periods]]
@@ -719,7 +722,8 @@ roles = ["priest"]
 refs = ["1 Ki 4:2"]
 importance = "minor"
 sources = ["1 Ki 4:2"]
-notes = "Listed first among Solomon’s high officials as the priest (1 Ki 4:2). The verse says Zadok but not which Zadok: the Zadok of the data (zadok-son-ahitub-priest) is probably meant but is not stated, and 1 Chr 6:8-9 has an Azariah as a grandson of Zadok, so no parent link is written."
+ancestors = [{ person = "zadok-son-ahitub-priest", refs = "1 Ki 4:2" }]
+notes = "Listed first among Solomon’s high officials as the priest (1 Ki 4:2). The verse says Zadok but not which Zadok: the Zadok of the data (zadok-son-ahitub-priest) is probably meant but is not stated; Zadok is linked as an ancestor only. 1 Chr 6:8-9 has an Azariah son of Ahimaaz, a grandson of Zadok (entry azariah-son-of-ahimaaz), who may be this man with “son” meaning descendant; the two entries are kept apart."
 confidence = "high"
 
 [[people.periods]]
@@ -740,7 +744,7 @@ relations = [{ person = "elihoreph", kind = "sibling" }]
 refs = ["1 Ki 4:3"]
 importance = "minor"
 sources = ["1 Ki 4:3"]
-notes = "Secretary of Solomon, with his brother Elihoreph (1 Ki 4:3). His father Shisha is not in the data. Not Ahijah the Shilonite."
+notes = "Secretary of Solomon, with his brother Elihoreph (1 Ki 4:3). His father Shisha is linked (entry shisha). Not Ahijah the Shilonite."
 confidence = "high"
 
 [[people.periods]]
@@ -761,7 +765,7 @@ relations = [{ person = "ahijah-son-of-shisha", kind = "sibling" }]
 refs = ["1 Ki 4:3"]
 importance = "minor"
 sources = ["1 Ki 4:3"]
-notes = "Secretary of Solomon, with his brother Ahijah (1 Ki 4:3). His father Shisha is not in the data."
+notes = "Secretary of Solomon, with his brother Ahijah (1 Ki 4:3). His father Shisha is linked (entry shisha)."
 confidence = "high"
 
 [[people.periods]]

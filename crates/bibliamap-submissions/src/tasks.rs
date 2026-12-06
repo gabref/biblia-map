@@ -320,10 +320,10 @@ async fn run_once(state: &AppState) {
       .await
    {
       Ok(m) => {
-         if m != Maintenance::default() {
-            if let Err(err) = state.db.call(|conn| checkpoint_truncate(conn)).await {
-               tracing::error!("checkpoint failed: {err}");
-            }
+         if m != Maintenance::default()
+            && let Err(err) = state.db.call(|conn| checkpoint_truncate(conn)).await
+         {
+            tracing::error!("checkpoint failed: {err}");
          }
          if m.reminded > 0 {
             state.wake_outbox();

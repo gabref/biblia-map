@@ -9,7 +9,7 @@ use axum::response::Response;
 use rusqlite::{Connection, OptionalExtension, params};
 
 use super::html::{self, escape, forbidden, see_other, server_error};
-use crate::config::Config;
+use crate::config::{Config, canonical_origin};
 use crate::crypto::{ct_eq, hmac_hex, random_token};
 use crate::http::AppState;
 
@@ -185,15 +185,6 @@ impl FromRequestParts<AppState> for AdminSession {
    }
 }
 
-/// `scheme://host[:port]` of a URL.
-fn origin_of(url: &str) -> &str {
-   let start = url.find("://").map_or(0, |i| i + 3);
-   match url[start..].find('/') {
-      Some(i) => &url[..start + i],
-      None => url,
-   }
-}
-
 /// Every admin POST: exactly one `Origin`, equal to the origin of `PUBLIC_BASE_URL`; with a session,
 /// the form's CSRF token must match it.
 pub fn check_post(
@@ -207,7 +198,7 @@ pub fn check_post(
       return Err(StatusCode::FORBIDDEN);
    };
    let origin = origin.to_str().map_err(|_| StatusCode::FORBIDDEN)?;
-   if !origin.eq_ignore_ascii_case(origin_of(&cfg.public_base_url)) {
+   if canonical_origin(origin).as_deref() != Some(cfg.public_origin.as_str()) {
       return Err(StatusCode::FORBIDDEN);
    }
    if let Some(session) = session {
@@ -338,15 +329,6 @@ mod tests {
             .unwrap();
          assert_eq!(ids, ["s2"]);
       });
-   }
-
-   #[test]
-   fn the_origin_is_scheme_host_and_port() {
-      assert_eq!(origin_of("https://a.example"), "https://a.example");
-      assert_eq!(
-         origin_of("https://a.example:8443/x/y"),
-         "https://a.example:8443"
-      );
    }
 
    #[test]

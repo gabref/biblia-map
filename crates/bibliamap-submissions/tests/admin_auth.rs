@@ -704,3 +704,44 @@ async fn the_bare_admin_path_redirects_to_the_slash() {
    assert_eq!(res.status, 308);
    assert_eq!(location(&res), "/api/admin/?state=accepted");
 }
+
+#[tokio::test]
+async fn the_origin_check_compares_canonical_origins() {
+   let env = |k: &str| -> Option<String> {
+      match k {
+         "PUBLIC_BASE_URL" => Some("https://Bibliamap.Example.test:443/".into()),
+         "RESEND_API_KEY" | "MAIL_FROM" | "MAIL_TO" | "ADMIN_EMAIL" | "CONTROLLER_NAME"
+         | "PRIVACY_CONTACT" => Some("x@example.test".into()),
+         "CHALLENGE_SECRET" | "SESSION_SECRET" => Some("s".repeat(40)),
+         _ => None,
+      }
+   };
+   let cfg = bibliamap_submissions::config::Config::from_lookup(env).unwrap();
+   assert_eq!(cfg.public_origin, "https://bibliamap.example.test");
+   let app = TestApp::with_config(cfg);
+   admin(&app);
+   let form = [
+      ("email", "admin@example.test"),
+      ("password", "correct horse battery"),
+   ];
+   // What a browser sends: the default port left out.
+   for origin in [
+      "https://bibliamap.example.test",
+      "https://bibliamap.example.test:443",
+   ] {
+      let res = app
+         .post_form_as("/api/admin/login", &form, None, Some(origin), "203.0.113.5")
+         .await;
+      assert_eq!(res.status, 303, "{origin}");
+   }
+   for origin in [
+      "https://bibliamap.example.test:8443",
+      "http://bibliamap.example.test",
+      "https://evil.test",
+   ] {
+      let res = app
+         .post_form_as("/api/admin/login", &form, None, Some(origin), "203.0.113.5")
+         .await;
+      assert_eq!(res.status, 403, "{origin}");
+   }
+}

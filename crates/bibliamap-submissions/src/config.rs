@@ -44,6 +44,9 @@ pub struct Config {
    pub database_path: PathBuf,
    /// No trailing slash.
    pub public_base_url: String,
+   /// `public_base_url` reduced to `scheme://host[:port]`, lowercase, default port dropped: what a
+   /// browser puts in `Origin`.
+   pub public_origin: String,
    pub global_daily_limit: u32,
    pub controller_name: String,
    pub privacy_contact: String,
@@ -53,6 +56,36 @@ pub struct Config {
 }
 
 const MIN_SECRET_LEN: usize = 32;
+
+/// `scheme://host[:port]` of an absolute http(s) URL in the form browsers send in `Origin`: scheme
+/// and host lowercase, the scheme's default port (80, 443) dropped, no path, query or fragment.
+/// `None` if it is not such a URL.
+pub fn canonical_origin(url: &str) -> Option<String> {
+   let (scheme, rest) = url.trim().split_once("://")?;
+   let scheme = scheme.to_ascii_lowercase();
+   let default_port = match scheme.as_str() {
+      "https" => "443",
+      "http" => "80",
+      _ => return None,
+   };
+   let authority = rest.split(['/', '?', '#']).next()?;
+   if authority.is_empty() || authority.contains(['@', ' ', '\\']) {
+      return None;
+   }
+   let (host, port) = match authority.rfind(':') {
+      Some(i) if !authority[i..].contains(']') => (&authority[..i], Some(&authority[i + 1..])),
+      _ => (authority, None),
+   };
+   let numeric = |p: &str| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit());
+   if host.is_empty() || port.is_some_and(|p| !numeric(p)) {
+      return None;
+   }
+   let host = host.to_ascii_lowercase();
+   Some(match port {
+      Some(p) if p.trim_start_matches('0') != default_port => format!("{scheme}://{host}:{p}"),
+      _ => format!("{scheme}://{host}"),
+   })
+}
 
 impl Config {
    pub fn from_env() -> Result<Config, ConfigError> {
@@ -83,6 +116,10 @@ impl Config {
          ));
       }
       let public_base_url = public_base_url.trim_end_matches('/').to_string();
+      let public_origin = canonical_origin(&public_base_url).ok_or(ConfigError::Invalid(
+         "PUBLIC_BASE_URL",
+         "must be an http:// or https:// address with a host",
+      ))?;
 
       let global_daily_limit = match optional("GLOBAL_DAILY_LIMIT") {
          None => 50,
@@ -109,6 +146,7 @@ impl Config {
             optional("DATABASE_PATH").unwrap_or_else(|| "/data/submissions.db".into()),
          ),
          public_base_url,
+         public_origin,
          global_daily_limit,
          controller_name: required("CONTROLLER_NAME")?,
          privacy_contact: required("PRIVACY_CONTACT")?,
@@ -127,6 +165,7 @@ impl Config {
          session_secret: Secret::new("test-session-secret-long-enough-xxxxxxxxx"),
          database_path: PathBuf::from(":memory:"),
          public_base_url: "https://bibliamap.example.test".into(),
+         public_origin: "https://bibliamap.example.test".into(),
          global_daily_limit: 50,
          controller_name: "Test Controller".into(),
          privacy_contact: "privacy@example.test".into(),
@@ -175,6 +214,30 @@ mod tests {
       assert_eq!(ok.global_daily_limit, 50);
       assert_eq!(ok.listen_addr.to_string(), "0.0.0.0:8080");
       assert_eq!(ok.pow_max_number, 100_000);
+   }
+
+   #[test]
+   fn the_origin_is_canonical() {
+      for (url, origin) in [
+         ("https://X.Example:443", "https://x.example"),
+         ("https://x.example:443/", "https://x.example"),
+         ("http://x.example:80/a/b?c#d", "http://x.example"),
+         ("HTTPS://x.example:8443/a", "https://x.example:8443"),
+         ("https://x.example:80", "https://x.example:80"),
+         ("http://[::1]:8080", "http://[::1]:8080"),
+         ("http://[::1]", "http://[::1]"),
+      ] {
+         assert_eq!(canonical_origin(url).as_deref(), Some(origin), "{url}");
+      }
+      for bad in [
+         "ftp://x",
+         "https://",
+         "https://u@x.example",
+         "https://x:",
+         "x.example",
+      ] {
+         assert_eq!(canonical_origin(bad), None, "{bad}");
+      }
    }
 
    #[test]

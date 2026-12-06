@@ -1,6 +1,7 @@
 //! Router, shared state and the middleware every response passes through.
 
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use axum::Json;
@@ -33,6 +34,7 @@ pub struct AppState {
    limits: Arc<RateLimiter>,
    challenges: Arc<UsedChallenges>,
    outbox_wake: Arc<Notify>,
+   outbox_idle: Arc<AtomicU64>,
    login_lock: Arc<Mutex<()>>,
 }
 
@@ -46,6 +48,7 @@ impl AppState {
          limits: Arc::default(),
          challenges: Arc::default(),
          outbox_wake: Arc::default(),
+         outbox_idle: Arc::default(),
          login_lock: Arc::default(),
       }
    }
@@ -53,6 +56,16 @@ impl AppState {
    /// Tells the outbox worker there is mail to deliver now; call after committing an enqueue.
    pub fn wake_outbox(&self) {
       self.outbox_wake.notify_one();
+   }
+
+   /// How many times the outbox worker has finished a pass and gone to wait; tests use it to know
+   /// the worker is idle.
+   pub fn outbox_idle_count(&self) -> u64 {
+      self.outbox_idle.load(Ordering::SeqCst)
+   }
+
+   pub(crate) fn outbox_idled(&self) {
+      self.outbox_idle.fetch_add(1, Ordering::SeqCst);
    }
 
    pub(crate) async fn outbox_woken(&self) {

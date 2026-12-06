@@ -379,8 +379,20 @@ async fn spawn_runs_at_startup_and_a_reminder_wakes_the_outbox() {
    deliver_due(&app.state).await;
    let before = app.mailer.sent().len();
    app.clock.set(at);
+   // Exactly one stale wake is pending (the submissions' own). The worker's first pass uses it up
+   // and its second ends in the idle wait: from then on only the maintenance wake can deliver.
+   app.state.wake_outbox();
    bibliamap_submissions::mail::outbox::spawn_worker(app.state.clone());
-   tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+   for _ in 0..400 {
+      if app.state.outbox_idle_count() >= 2 {
+         break;
+      }
+      tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+   }
+   assert!(
+      app.state.outbox_idle_count() >= 2,
+      "the worker never went idle"
+   );
    assert_eq!(app.mailer.sent().len(), before);
    // the clock is a year ahead; no hour passes in this test
    bibliamap_submissions::tasks::spawn(app.state.clone());

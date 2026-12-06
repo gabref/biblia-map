@@ -425,6 +425,7 @@ pub fn spawn_worker(state: AppState) {
                d.capped
             );
          }
+         state.outbox_idled();
          tokio::select! {
             () = tokio::time::sleep(WORKER_TICK) => {},
             () = state.outbox_woken() => {},

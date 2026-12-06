@@ -8,6 +8,7 @@ use bibliamap_submissions::config::Config;
 use bibliamap_submissions::db::Db;
 use bibliamap_submissions::http::{AppState, app};
 use bibliamap_submissions::mail::{Mailer, NoopMailer, ResendMailer, outbox};
+use bibliamap_submissions::tasks;
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
@@ -163,6 +164,7 @@ fn serve() -> ExitCode {
    let result: std::io::Result<()> = runtime.block_on(async move {
       let listener = tokio::net::TcpListener::bind(addr).await?;
       outbox::spawn_worker(state.clone());
+      tasks::spawn(state.clone());
       tracing::info!("listening on {addr}");
       axum::serve(
          listener,

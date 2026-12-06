@@ -15,9 +15,9 @@ use crate::http::AppState;
 
 pub const COOKIE: &str = "__Host-bm_admin";
 /// Seconds a session lives without a request.
-const IDLE: i64 = 43_200;
+pub(crate) const IDLE: i64 = 43_200;
 /// Seconds a session lives at most.
-const ABSOLUTE: i64 = 604_800;
+pub(crate) const ABSOLUTE: i64 = 604_800;
 pub(crate) const HOME: &str = "/api/admin/";
 pub(crate) const LOGIN: &str = "/api/admin/login";
 /// The `Set-Cookie` value that removes the session cookie.

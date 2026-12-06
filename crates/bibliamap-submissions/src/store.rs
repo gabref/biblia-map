@@ -443,6 +443,11 @@ pub fn purge_content(conn: &Connection, id: i64, now: i64) -> Result<(), StoreEr
    Ok(())
 }
 
+/// `purge_content` inside the caller's transaction, which the caller commits.
+pub fn purge_content_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
+   purge_in(conn, id, now)
+}
+
 fn purge_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
    let changed = conn.execute(
       "UPDATE submission SET title = NULL, existing_entry = NULL, claim = NULL, sources = NULL, body = NULL,

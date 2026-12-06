@@ -11,4 +11,5 @@ pub mod model;
 pub mod ratelimit;
 pub mod spam;
 pub mod store;
+pub mod tasks;
 pub mod validate;

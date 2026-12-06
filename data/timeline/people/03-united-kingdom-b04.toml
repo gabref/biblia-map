@@ -345,7 +345,7 @@ aliases = ["Achish (son of Maacah)", "Achis (figlio di Maaca)"]
 refs = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40"]
 importance = "minor"
 confidence = "medium"
-sources = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40", "it-1 “Achis”"]
+sources = ["1 Sam 21:10", "1 Sam 27:2", "1 Ki 2:39-40", { cite = "it-1 “Achis”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000078" }]
 notes = "King of Gath to whom David fled (1 Sam 21:10) and again with 600 men (1 Sam 27:2, “the son of Maoch”). 1 Ki 2:39-40 gives a king of Gath, Achish son of Maacah, to whom two slaves of Shimei fled in Solomon’s reign; it-1 “Achis” (opened) gives one Achish, son of Maoch or Maacah, who lived into Solomon’s reign, so he is one man with the Achish of David’s days, and the roughly 40 years between the verses are bridged by Insight. Merged from achish-son-of-maacah; his father Maoch (Maacah) is entry maoch."
 
 [[people.periods]]

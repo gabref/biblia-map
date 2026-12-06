@@ -191,16 +191,7 @@ importance = "minor"
 confidence = "high"
 sources = ["Ex 33:11", "Num 13:8", "Num 13:16", "1 Chr 7:26-27"]
 parents = ["elishama-son-of-ammihud"]
-notes = "Father of Joshua (Hoshea) of the tribe of Ephraim (Num 13:8,16). 1 Chr 7:26-27: “Elishama his son, Nun his son, Joshua his son”, so Elishama is his father. The verses do not say where Nun lived."
-
-[[people.periods]]
-region = ["sinai", "transjordan"]
-when = { between = ["1655 BCE", "1590 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Ex 33:11", "Num 13:8"]
-notes = "Estimated: 1 generation above joshua (reference year 1560 BCE, from its born), 30-92 years a generation (from birth to birth, measured on 14 parent-child pairs in the data, one per parent, Flood to the judges (parents 2370-1100 BCE)). Not a date stated by any source."
+notes = "Father of Joshua (Hoshea) of the tribe of Ephraim (Num 13:8,16). 1 Chr 7:26-27: “Elishama his son, Nun his son, Joshua his son”, so Elishama is his father. The verses do not say where Nun lived. The earlier estimated lifetime (1655-1590 BCE, Sinai and Transjordan) was removed: those regions come from Joshua’s later scenes, not from where Nun lived, and the estimator cannot refresh it (the window counted from Elishama and from Joshua conflict)."
 
 [[people]]
 id = "dibri"

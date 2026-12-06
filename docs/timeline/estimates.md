@@ -159,7 +159,8 @@ out, and every one ends with "Not a date stated by any source."
    counted a generation above a son's first scene, which may lie in another country) says nothing
    about where the person was, so it is skipped; a relative with scenes, none of them near the
    window, gives no region at all (its entry-level `region` is used only when it has no scenes). Nun, Uri and Elisheba, whose relatives' scenes at Sinai or in
-   Transjordan come after the Egypt years, no longer get those regions. When there is still none (Cain's
+   Transjordan come after the Egypt years, no longer get those regions (Nun's old period, a
+   conflict the estimator cannot refresh, was removed by hand). When there is still none (Cain's
    line, Joktan's sons), a period cannot be written, because a period needs a region, so the
    window goes in the person's `born` instead, as `born = { between = [...] }` with the same
    `confidence = "low"`, `sources` and `Estimated:` notes. This is done only when the window

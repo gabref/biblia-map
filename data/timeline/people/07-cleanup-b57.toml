@@ -58,15 +58,6 @@ importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Mahath, a Kohathite Levite in the time of Hezekiah. Not shown to be the Amasai of 1 Chr 6:35 (entry amasai-son-of-elkanah)."
 
-[[people.periods]]
-region = "judah"
-when = { between = ["795 BCE", "755 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Chr 29:12"]
-notes = "Estimated: 1 generation above mahath-son-of-amasai-hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "joah-son-of-zimmah-hezekiah"
 name = { en = "Joah (son of Zimmah, Gershonite Levite)", it = "Ioa (figlio di Zimma, ghersonita)" }
@@ -96,15 +87,6 @@ refs = ["2 Chr 29:12"]
 importance = "minor"
 sources = ["2 Chr 29:12"]
 notes = "2 Chr 29:12: father of Joah, a Gershonite Levite in the time of Hezekiah. Not shown to be the Zimmah of 1 Chr 6:20 (entry zimmah)."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["795 BCE", "755 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["2 Chr 29:12"]
-notes = "Estimated: 1 generation above joah-son-of-zimmah-hezekiah (reference year 745 BCE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "eliphal-son-of-ur"

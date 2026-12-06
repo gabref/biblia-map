@@ -105,21 +105,13 @@ notes = "Estimated: 6 generations below david (reference year 1107 BCE, from its
 id = "joseph-son-of-jonam"
 name = { en = "Joseph", it = "Giuseppe" }
 sex = "male"
+born = { between = ["1005 BCE", "735 BCE"], confidence = "low", sources = ["Luke 3:30"], notes = "Estimated: 6 generations below nathan-son-of-david (reference year 1053 BCE, from its born; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Written as the birth (the birth window only): no region is known for this person or its relatives, and a period needs one. Not a date stated by any source." }
 parents = ["jonam"]
 refs = ["Luke 3:30"]
 importance = "minor"
 confidence = "high"
 sources = ["Luke 3:30"]
 notes = "Son of Jonam in Luke’s list (Luke 3:30). Not Joseph the husband of Mary."
-
-[[people.periods]]
-region = "judah"
-when = { between = ["1005 BCE", "735 BCE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Luke 3:30"]
-notes = "Estimated: 6 generations below nathan-son-of-david (reference year 1053 BCE, from its born; imprecise anchor: known only between 1070 BCE and 1037 BCE, and the window carries that width), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE), used because birth gaps kings and after (parents after 1100 BCE) have only 0 pairs). Not a date stated by any source."
 
 [[people]]
 id = "judas-son-of-joseph"
@@ -187,15 +179,6 @@ confidence = "high"
 sources = ["John 6:71", "John 13:2"]
 notes = "Father of Judas Iscariot (John 6:71; 13:2). The link belongs on the entry judas-iscariot (parents = [\"simon-father-of-judas-iscariot\"])."
 
-[[people.periods]]
-region = "galilee"
-when = { between = ["25 BCE", "20 CE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["John 6:71", "John 13:2"]
-notes = "Estimated: 1 generation above judas-iscariot (reference year 29 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
-
 [[people]]
 id = "clopas"
 name = { en = "Clopas", it = "Clopa" }
@@ -235,15 +218,6 @@ refs = ["Acts 20:4"]
 confidence = "high"
 sources = ["Acts 20:4"]
 notes = "Father of Sopater of Beroea (Acts 20:4). The link belongs on the entry sopater (parents = [\"pyrrhus\"])."
-
-[[people.periods]]
-region = "greece"
-when = { between = ["5 CE", "45 CE"] }
-role = "lived"
-label = { en = "Estimated lifetime from the genealogy", it = "Epoca stimata dalla genealogia" }
-confidence = "low"
-sources = ["Acts 20:4"]
-notes = "Estimated: 1 generation above sopater (reference year 56 CE, from its first period), 11-50 years a generation (from first period to first period, measured on 42 parent-child pairs in the data, one per parent, kings and after (parents after 1100 BCE)). Not a date stated by any source."
 
 [[people]]
 id = "aristobulus"

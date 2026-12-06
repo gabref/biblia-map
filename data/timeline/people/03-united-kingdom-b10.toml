@@ -39,7 +39,7 @@ confidence = "high"
 sources = ["1 Chr 25:3", "1 Chr 25:11"]
 aliases = ["Izri"]
 parents = ["jeduthun"]
-notes = "Named as a son of Jeduthun (1 Chr 25:3). The lot list has an Izri in the fourth place (1 Chr 25:11), probably the same man in another spelling; the text does not say so, so the two are separate entries (see izri).  1 Chr 25:11 gives Izri as holder of the fourth lot; it-2 “Izri” (opened) says Zeri in 1 Chr 25:3 is the same name without the first Hebrew letter, a spelling variant. Merged from izri."
+notes = "Named as a son of Jeduthun (1 Chr 25:3). The lot list has an Izri in the fourth place (1 Chr 25:11), probably the same man in another spelling. 1 Chr 25:11 gives Izri as holder of the fourth lot; it-2 “Izri” (opened) says Zeri in 1 Chr 25:3 is the same name without the first Hebrew letter, a spelling variant. Merged from izri."
 
 [[people.periods]]
 region = "judah"
@@ -350,7 +350,7 @@ tags = ["levite", "singer"]
 confidence = "high"
 sources = ["1 Chr 25:4-5", "1 Chr 25:18"]
 aliases = ["Azarel"]
-notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has an Azarel in the eleventh place (1 Chr 25:18), perhaps the same man in another spelling; Spelling differs in the lot list; the text does not say they are one man. Azarel is kept as a separate entry. it-1 “Azarel” no. 2 (opened) says the holder of the eleventh lot (1 Chr 25:18) is also called Uzziel, so the names are one man. Merged from azarel-lot-holder."
+notes = "Named as a son of Heman (1 Chr 25:4-5), whom David set over the singers with Asaph and Jeduthun (1 Chr 25:1-6). The lot list has an Azarel in the eleventh place (1 Chr 25:18), perhaps the same man in another spelling. it-1 “Azarel” no. 2 (opened) says the holder of the eleventh lot (1 Chr 25:18) is also called Uzziel, so the names are one man. Merged from azarel-lot-holder."
 
 [[people.periods]]
 region = "judah"

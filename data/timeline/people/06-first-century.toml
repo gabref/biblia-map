@@ -310,6 +310,7 @@ born = { year = "before 33 CE", confidence = "medium", sources = ["Mark 15:40"],
 region = "galilee"
 refs = ["Matt 10:3", "Mark 3:18", "Acts 1:13", "Mark 15:40"]
 tags = ["apostle"]
+notes = "Matt 10:3, Mark 3:18 and Acts 1:13 name James the son of Alphaeus among the Twelve; Mark 15:40 names “James the Less”, whose mother is Mary. The NWT note on Mark 3:18 says “evidently” the same disciple, so the two are merged here and the identity is probable, not stated by a verse. Merged from james-the-less; his mother is entry mary-mother-of-james-and-joses."
 
 [[people.periods]]
 region = "galilee"

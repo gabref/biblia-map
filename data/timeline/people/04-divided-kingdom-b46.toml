@@ -511,6 +511,7 @@ name = { en = "Hammath", it = "Ammat" }
 sex = "male"
 refs = ["1 Chr 2:55"]
 importance = "minor"
+sources = ["1 Chr 2:55"]
 notes = "1 Chr 2:55: the Kenites who came from Hammath, the father of the house of Rechab. No parent or child tie is stated to a person with an entry. “Father of the house of Rechab”: the household named in 1 Chr 2:55 stands under Hammath; it is not a man Rechab, and it is not equated with Jehonadab’s father Rechab (2 Ki 10:15)."
 
 [[people]]

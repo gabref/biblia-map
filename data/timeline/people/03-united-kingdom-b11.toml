@@ -5,7 +5,7 @@ confidence = "high"
 
 [[people]]
 id = "dodai"
-name = { en = "Dodo the Ahohite", it = "Dodai l’aoita" }
+name = { en = "Dodai the Ahohite", it = "Dodai l’aoita" }
 sex = "male"
 refs = ["1 Chr 27:4", "2 Sam 23:9", "1 Chr 11:12"]
 tags = ["officer"]

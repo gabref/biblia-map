@@ -429,7 +429,7 @@ notes = "Estimated: 6 generations above bukkiah (reference year 1037 BCE, from i
 id = "tohu"
 name = { en = "Tohu", it = "Tohu" }
 sex = "male"
-sources = ["1 Chr 6:26", { cite = "it-2 “Naat”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003168" }]
+sources = ["1 Sam 1:1", "1 Chr 6:34", "1 Chr 6:26", { cite = "it-2 “Naat”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003168" }]
 aliases = ["Toah", "Toa", "Nahath", "Naat"]
 parents = ["zuph"]
 refs = ["1 Sam 1:1", "1 Chr 6:34", "1 Chr 6:26"]
@@ -841,6 +841,7 @@ sex = "male"
 refs = ["2 Sam 21:19", "1 Chr 20:5"]
 importance = "minor"
 aliases = ["Jair", "Iair"]
+sources = ["2 Sam 21:19", "1 Chr 20:5", { cite = "it-1 “Iair”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002305" }]
 notes = "2 Sam 21:19 reads Jaare-oregim as the father of Elhanan the Bethlehemite, who struck down Goliath the Gittite; 1 Chr 20:5 reads Jair as the father of Elhanan, who struck down Lahmi, the brother of Goliath. it-1 “Iair” (opened) takes the 1 Chr 20:5 form as the original and says 2 Sam 21:19 must contain a copying error, so Jaare-oregim and Jair are one name; both readings are kept here, and Lahmi is not Goliath. Merged from jair-father-of-elhanan."
 
 [[people.periods]]

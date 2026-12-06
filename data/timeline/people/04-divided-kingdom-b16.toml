@@ -524,7 +524,7 @@ notes = "Derived: Jer 39:2 gives the 11th year of Zedekiah, 4th month, 9th day f
 
 [[people]]
 id = "nergal-sharezer"
-name = { en = "Nergal-sharezer (the Rabmag)", it = "Nergal-Sarezer (il rabmàg)" }
+name = { en = "Nergal-sharezer (the Rabmag)", it = "Nergàl-Sarèzer (il rabmàg)" }
 sex = "male"
 region = "babylonia"
 refs = ["Jer 39:3", "Jer 39:13"]

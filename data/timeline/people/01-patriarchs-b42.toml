@@ -1075,7 +1075,7 @@ aliases = ["Shephuphan", "Shephupham", "Sefufam", "Shuppim", "Sefufan", "Sufam",
 refs = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", "1 Chr 7:12"]
 importance = "minor"
 sources = ["Gen 46:21", "Num 26:39", "1 Chr 8:5", { cite = "it-2 “Suppim”, no. 1", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004100" }]
-notes = "Gen 46:21 Muppim, Num 26:39 Shephupham and 1 Chr 8:5 Shephuphan are one man: it-2 “Suppim”, no. 1 says Suppim is called Muppim in Gen 46:21 and Sefufan in 1 Chr 8:5; the entry shephuphan is merged here. 1 Chr 8:5 gives him as a son of Bela, so Bela is the parent and Benjamin an ancestor; it-2 says he descends “through Bela and Ir”, and 1 Chr 7:12 has the Shuppim as sons of Ir, which is not made a third father. 1 Chr 7:12 has “the Shuppim” as the sons of Ir, a plural family name that Insight ties to the same Suppim."
+notes = "Gen 46:21 Muppim, Num 26:39 Shephupham and 1 Chr 8:5 Shephuphan are one man: it-2 “Suppim”, no. 1 says Suppim is called Muppim in Gen 46:21 and Sefufan in 1 Chr 8:5; the entry shephuphan is merged here. 1 Chr 8:5 gives him as a son of Bela, so Bela is the parent and Benjamin an ancestor; it-2 says he possibly (“forse”) descends “through Bela and Ir”, and 1 Chr 7:12 has the Shuppim as sons of Ir, which is not made a third father. 1 Chr 7:12 has “the Shuppim” as the sons of Ir, a plural family name that Insight ties to the same Suppim."
 [[people.periods]]
 region = "canaan"
 when = { between = ["1700 BCE", "1570 BCE"] }

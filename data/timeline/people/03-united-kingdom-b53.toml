@@ -124,7 +124,7 @@ sex = "male"
 refs = ["1 Chr 11:26"]
 importance = "minor"
 sources = ["1 Chr 11:26"]
-notes = "1 Chr 11:26: Elhanan the son of Dodo of Bethlehem; “of Bethlehem” may qualify Dodo or Elhanan, the verse does not decide. Not Dodo the Ahohite, father of Eleazar (entry dodo-the-ahohite, 1 Chr 11:12). Link to add: elhanan-son-of-dodo parents = [dodo-father-of-elhanan]."
+notes = "1 Chr 11:26: Elhanan the son of Dodo of Bethlehem; “of Bethlehem” may qualify Dodo or Elhanan, the verse does not decide. Not Dodo the Ahohite, father of Eleazar (entry dodai, 1 Chr 11:12). Link to add: elhanan-son-of-dodo parents = [dodo-father-of-elhanan]."
 
 [[people.periods]]
 region = "judah"

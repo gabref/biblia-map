@@ -4,6 +4,10 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
    plugins: [ react(), tailwindcss() ],
+   server: {
+      // Research-submissions service: run it with LISTEN_ADDR=127.0.0.1:8787 (see README).
+      proxy: { '/api': 'http://127.0.0.1:8787' },
+   },
    build: {
       rolldownOptions: {
          output: {

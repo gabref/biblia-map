@@ -1,0 +1,8 @@
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!rustfmt.toml
+!crates/
+crates/*/tests/golden
+**/target

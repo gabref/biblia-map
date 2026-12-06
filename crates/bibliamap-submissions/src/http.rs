@@ -14,7 +14,7 @@ use tokio::sync::Notify;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::timeout::TimeoutLayer;
 
-use crate::api::submit;
+use crate::api::{public, receipt, submit};
 use crate::challenge::UsedChallenges;
 use crate::clock::Clock;
 use crate::config::Config;
@@ -73,6 +73,13 @@ pub fn app(state: AppState) -> Router {
       .route("/api/health", get(health))
       .route("/api/submissions/challenge", get(submit::challenge))
       .route("/api/submissions", post(submit::submit))
+      .route("/api/receipt/{token}", get(receipt::view))
+      .route("/api/receipt/{token}/answer", post(receipt::answer))
+      .route("/api/receipt/{token}/credit", post(receipt::credit))
+      .route("/api/receipt/{token}/email", post(receipt::email))
+      .route("/api/receipt/{token}/withdraw", post(receipt::withdraw))
+      .route("/api/contributors", get(public::contributors))
+      .route("/api/privacy-contact", get(public::privacy_contact))
       .with_state(state)
       .layer(RequestBodyLimitLayer::new(BODY_LIMIT))
       .layer(TimeoutLayer::with_status_code(

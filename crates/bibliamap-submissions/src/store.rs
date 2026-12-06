@@ -314,7 +314,20 @@ pub fn move_state(
    now: i64,
 ) -> Result<i64, StoreError> {
    let tx = conn.unchecked_transaction()?;
-   let from = state_of(&tx, id)?;
+   let event = move_state_in(&tx, id, to, actor, now)?;
+   tx.commit()?;
+   Ok(event)
+}
+
+/// `move_state` inside the caller's transaction, which the caller commits.
+pub fn move_state_in(
+   tx: &Connection,
+   id: i64,
+   to: State,
+   actor: Actor,
+   now: i64,
+) -> Result<i64, StoreError> {
+   let from = state_of(tx, id)?;
    if !can_move(from, to, actor) {
       return Err(StoreError::BadMove { from, to });
    }
@@ -323,9 +336,7 @@ pub fn move_state(
           decided_at = CASE WHEN ?4 THEN ?3 ELSE decided_at END WHERE id = ?1",
       params![id, to.as_str(), now, to.is_decision()],
    )?;
-   let event = log_move(&tx, id, actor, Some(from), to, now)?;
-   tx.commit()?;
-   Ok(event)
+   log_move(tx, id, actor, Some(from), to, now)
 }
 
 /// Records a question or answer. An owner question always restarts the "no answer" clock; the caller
@@ -338,7 +349,20 @@ pub fn add_question(
    now: i64,
 ) -> Result<i64, StoreError> {
    let tx = conn.unchecked_transaction()?;
-   state_of(&tx, id)?;
+   let question = add_question_in(&tx, id, author, text, now)?;
+   tx.commit()?;
+   Ok(question)
+}
+
+/// `add_question` inside the caller's transaction, which the caller commits.
+pub fn add_question_in(
+   tx: &Connection,
+   id: i64,
+   author: Actor,
+   text: &str,
+   now: i64,
+) -> Result<i64, StoreError> {
+   state_of(tx, id)?;
    tx.execute(
       "INSERT INTO question (submission_id, at, author, text) VALUES (?1, ?2, ?3, ?4)",
       params![id, now, author.as_str(), text],
@@ -350,7 +374,6 @@ pub fn add_question(
          params![id, now],
       )?;
    }
-   tx.commit()?;
    Ok(question)
 }
 

@@ -337,8 +337,6 @@ fn render_detail(d: &Detail, csrf: &str, flash: Option<&str>) -> String {
    out.push_str(&field("Existing entry", &opt(s.existing_entry.as_deref())));
    out.push_str(&field("Claim", &opt(s.claim.as_deref())));
    out.push_str(&field("Email", &opt(s.email.as_deref())));
-   out.push_str(&field("IP hash", &opt(s.ip_hash.as_deref())));
-   out.push_str(&field("Body hash", &opt(s.body_hash.as_deref())));
    out.push_str(&field("Spam score", &s.spam_score.to_string()));
    out.push_str(&field("Spam reasons", &s.spam_reasons.join(", ")));
    out.push_str(&field("Notice version", &s.notice_version));
@@ -600,8 +598,13 @@ pub async fn move_to(
    if matches!(to, Stage::NeedsInfo | Stage::Published) {
       return back(id, Some("not_allowed"));
    }
-   let Ok(reason) = clean_text(&form.reason, REASON_MAX, true) else {
-      return back(id, Some("bad_reason"));
+   let reason = if to == Stage::Rejected {
+      match clean_text(&form.reason, REASON_MAX, true) {
+         Ok(r) => r,
+         Err(_) => return back(id, Some("bad_reason")),
+      }
+   } else {
+      String::new()
    };
    let now = state.clock.now();
    let done = state
@@ -927,7 +930,7 @@ pub async fn credits(
    }
    table.push_str("</tbody>\n</table>");
    let body = format!(
-      "{}\n<main>\n<h1>Credits</h1>\n{}{table}\n</main>",
+      "{}\n<main>\n<h1>Credits</h1>\n{}<p class=\"muted\">A name saved on a row that is not credited stays hidden from contributors; only the contributor's own consent credits it.</p>\n{table}\n</main>",
       nav(csrf),
       flash_html(query.flash.as_deref())
    );
@@ -949,17 +952,27 @@ enum CreditChange {
 }
 
 impl CreditChange {
-   fn sql(&self) -> &'static str {
+   /// The statement and its parameters, built together.
+   fn statement(&self, cid: &str) -> (&'static str, Vec<String>) {
+      let cid = cid.to_owned();
       match self {
-         CreditChange::Approve => {
+         CreditChange::Approve => (
             "UPDATE credit SET name = proposed_name, proposed_name = NULL
-             WHERE id = ?1 AND proposed_name IS NOT NULL"
-         }
-         CreditChange::Refuse => "UPDATE credit SET proposed_name = NULL WHERE id = ?1",
-         CreditChange::Edit(_) => "UPDATE credit SET name = ?2 WHERE id = ?1",
-         CreditChange::Clear => {
-            "UPDATE credit SET credited = 0, name = NULL, proposed_name = NULL WHERE id = ?1"
-         }
+             WHERE id = ?1 AND proposed_name IS NOT NULL",
+            vec![cid],
+         ),
+         CreditChange::Refuse => (
+            "UPDATE credit SET proposed_name = NULL WHERE id = ?1",
+            vec![cid],
+         ),
+         CreditChange::Edit(name) => (
+            "UPDATE credit SET name = ?2 WHERE id = ?1",
+            vec![cid, name.clone()],
+         ),
+         CreditChange::Clear => (
+            "UPDATE credit SET credited = 0, name = NULL, proposed_name = NULL WHERE id = ?1",
+            vec![cid],
+         ),
       }
    }
 }
@@ -987,10 +1000,8 @@ async fn change_credit(state: AppState, cid: String, change: CreditChange) -> Re
          let Some(submission) = submission else {
             return Err(StoreError::NotFound);
          };
-         let changed = match &change {
-            CreditChange::Edit(name) => tx.execute(change.sql(), params![cid, name])?,
-            _ => tx.execute(change.sql(), params![cid])?,
-         };
+         let (sql, args) = change.statement(&cid);
+         let changed = tx.execute(sql, params_from_iter(args.iter()))?;
          if changed == 0 {
             return Ok(Some("not_allowed"));
          }

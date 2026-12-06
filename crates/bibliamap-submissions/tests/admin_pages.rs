@@ -370,3 +370,138 @@ async fn a_new_receipt_link_replaces_the_old_one() {
    assert_eq!(res.status, 303);
    assert_eq!(receipt_hash(&app, row.id), None);
 }
+
+fn location(res: &TestResponse) -> &str {
+   res.headers["location"].to_str().unwrap()
+}
+
+fn credit_of(app: &TestApp, id: i64) -> (Option<String>, Option<String>, bool) {
+   app.state.db.with(|c| {
+      let k = store::credit_for(c, id).unwrap().unwrap();
+      (k.name, k.proposed_name, k.credited)
+   })
+}
+
+#[tokio::test]
+async fn the_detail_page_shows_no_ip_hash() {
+   let app = TestApp::new();
+   let row = make(&app, valid_form()).await;
+   let hash: String = app.state.db.with(|c| {
+      c.query_row(
+         "SELECT ip_hash FROM submission WHERE id = ?1",
+         [row.id],
+         |r| r.get(0),
+      )
+      .unwrap()
+   });
+   assert!(!hash.is_empty());
+   let html = app
+      .admin_get(&format!("/api/admin/submissions/{}", row.id))
+      .await
+      .text();
+   assert!(!html.contains(&hash) && !html.contains("IP hash"));
+}
+
+#[tokio::test]
+async fn every_admin_post_needs_the_csrf_token() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let cid = app
+      .state
+      .db
+      .with(|c| store::credit_for(c, row.id).unwrap().unwrap().id);
+   let origin = app.state.cfg.public_base_url.clone();
+   let base = format!("/api/admin/submissions/{}", row.id);
+   let mut routes: Vec<String> = ["move", "question", "publish", "erase", "receipt-link"]
+      .iter()
+      .map(|r| format!("{base}/{r}"))
+      .collect();
+   routes.extend(
+      ["approve", "refuse", "edit", "clear"]
+         .iter()
+         .map(|r| format!("/api/admin/credits/{cid}/{r}")),
+   );
+   let fields = [
+      ("to", "in_review"),
+      ("text", "x"),
+      ("entries", "a"),
+      ("name", "Bo"),
+   ];
+   for uri in routes {
+      let res = app
+         .post_form_as(&uri, &fields, Some(&s.0), Some(&origin), "203.0.113.1")
+         .await;
+      assert_eq!(res.status, 403, "{uri}");
+   }
+   assert_eq!(state_of(&app, row.id), "received");
+   assert_eq!(credit_of(&app, row.id).0, Some("Anna".into()));
+}
+
+#[tokio::test]
+async fn credits_can_be_refused_edited_and_cleared() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let cid = app
+      .state
+      .db
+      .with(|c| store::credit_for(c, row.id).unwrap().unwrap().id);
+   app.state.db.with(|c| {
+      c.execute("UPDATE credit SET proposed_name = 'Anna B.'", [])
+         .unwrap()
+   });
+   let uri = |a: &str| format!("/api/admin/credits/{cid}/{a}");
+   assert_eq!(post(&app, &s, &uri("refuse"), &[]).await.status, 303);
+   assert_eq!(credit_of(&app, row.id), (Some("Anna".into()), None, true));
+   let res = post(&app, &s, &uri("edit"), &[("name", "spam.com")]).await;
+   assert_eq!(res.status, 303);
+   assert!(location(&res).contains("bad_name"));
+   assert_eq!(credit_of(&app, row.id).0, Some("Anna".into()));
+   post(&app, &s, &uri("edit"), &[("name", "Anna Rossi")]).await;
+   assert_eq!(
+      credit_of(&app, row.id),
+      (Some("Anna Rossi".into()), None, true)
+   );
+   post(&app, &s, &uri("clear"), &[]).await;
+   assert_eq!(credit_of(&app, row.id), (None, None, false));
+   let events: i64 = app.state.db.with(|c| {
+      c.query_row(
+         "SELECT count(*) FROM event WHERE action = 'credit' AND submission_id = ?1",
+         [row.id],
+         |r| r.get(0),
+      )
+      .unwrap()
+   });
+   assert_eq!(events, 3);
+   let html = page(&app, &s, "/api/admin/credits").await.text();
+   assert!(html.contains("stays hidden"));
+}
+
+#[tokio::test]
+async fn a_question_in_the_wrong_stage_or_after_erase_is_not_allowed() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let q = format!("/api/admin/submissions/{}/question", row.id);
+   let res = post(&app, &s, &q, &[("text", "Why?")]).await;
+   assert_eq!(res.status, 303);
+   assert!(location(&res).contains("not_allowed"));
+   assert_eq!(state_of(&app, row.id), "received");
+   let erase = format!("/api/admin/submissions/{}/erase", row.id);
+   post(&app, &s, &erase, &[]).await;
+   let res = post(&app, &s, &q, &[("text", "Why?")]).await;
+   assert!(location(&res).contains("not_allowed"));
+   assert_eq!(app.count("question"), 0);
+}
+
+#[tokio::test]
+async fn a_bad_reason_does_not_block_other_moves() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let uri = format!("/api/admin/submissions/{}/move", row.id);
+   let long = "x".repeat(601);
+   post(&app, &s, &uri, &[("to", "in_review"), ("reason", &long)]).await;
+   assert_eq!(state_of(&app, row.id), "in_review");
+}

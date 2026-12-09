@@ -129,6 +129,7 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
             title={<span id="study-collections-title">{t('study.collections.title')}</span>}
             description={t('study.collections.description')}
             icon={<Library size={18} />}
+            className="study-collections-head"
             action={creating ? null : (
                <Button size="sm" leading={<FolderPlus size={15} aria-hidden="true" />} onClick={() => setCreating(true)}>
                   {t('study.collections.new')}

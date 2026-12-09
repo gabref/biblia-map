@@ -772,7 +772,49 @@
       }
    }
 
+   @media (max-width: 760px), (pointer: coarse) {
+      /* 16px: iOS zooms the page on focus below that. */
+      .study-input:not(.study-input--title) {
+         font-size: var(--text-md);
+      }
+
+      /* The whole row height is the link. */
+      .study-history__link {
+         display: flex;
+         align-items: center;
+         align-self: stretch;
+         min-height: var(--tap-min);
+      }
+   }
+
    @media (max-width: 760px) {
+      /* "New collection" goes under the description, full width. */
+      .study-collections-head {
+         flex-wrap: wrap;
+      }
+
+      .study-collections-head .ui-card__heading {
+         flex: 1 1 0;
+      }
+
+      .study-collections-head .ui-card__action {
+         flex: 1 1 100%;
+      }
+
+      .study-collections-head .ui-card__action .ui-button {
+         flex: 1;
+      }
+
+      /* Export and Import: two equal buttons in one row. */
+      .study-backup__actions {
+         flex-wrap: nowrap;
+      }
+
+      .study-backup__actions .ui-button {
+         flex: 1 1 0;
+         min-width: 0;
+      }
+
       .study-row__grip {
          display: none;
       }

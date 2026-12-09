@@ -27,9 +27,11 @@ function nameOf(id: string, store: TimelineStore, locale: Locale): string {
    return entry ? entryName(entry, store, locale) : '';
 }
 
-export function ScenePanels({ year, store, scene, selected, onSelect, onPick, showPeople, detailed }: Context & {
+export function ScenePanels({ year, store, scene, selected, onSelect, onPick, showPeople, detailed, onShowAll }: Context & {
    scene: ReturnType<typeof sceneAt>; selected: Person | null; onSelect(id: string): void; onPick(p: MapPick): void;
    showPeople: boolean; detailed: boolean;
+   /** Narrow pages: the empty scene says so in one sentence, with this way out when the people filter is not "All" (design 1.10). */
+   onShowAll?: (() => void) | null;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const events = eventsNear(store.events().filter(e => detailed || e.importance !== 'minor'), year);
@@ -44,7 +46,10 @@ export function ScenePanels({ year, store, scene, selected, onSelect, onPick, sh
                   onClick={() => onSelect(person.id)}><i className="map-dot" style={{ background: paletteVar(person.color) }} />{txt(person.name, locale)}
                   {location.id !== top.id && <small>{txt(location.name, locale)}</small>}</button>)}</div></div>;
          })}
-         {!scene.length && <p>{t('timeline.map.hereEmpty')}</p>}
+         {!scene.length && (onShowAll === undefined ? <p>{t('timeline.map.hereEmpty')}</p> : <div className="map-empty">
+            <p>{t('timeline.map.sceneEmpty')}</p>
+            {onShowAll && <button onClick={onShowAll}>{t('timeline.map.picker.reset')}</button>}
+         </div>)}
       </section>}
       <section className="map-panel"><h2>{t('timeline.map.events')}</h2>
          {events.map(e => <div className="map-row" key={e.id}><strong>{txt(e.title, locale)}</strong> {formatMapDate(e.when, locale)}
@@ -157,19 +162,41 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
          })}</>}
    </div>;
 }
+/** Life, recorded moves and where the person is in the year: the route summary of the panel and of the phone's selection sheet. */
+export function RouteSummary({ store, year, person }: Pick<Context, 'store' | 'year'> & { person: Person }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const at = whereIs(person, year, store.core());
+   const journeyMoves = store.journeys().reduce((total, route) => total + route.legs.filter(leg => leg.people.includes(person.id)).length, 0);
+   const moves = journeyMoves || countPeriodMoves(person.periods, store.core().regions);
+   return <>
+      <p>{formatMapDate({ from: person.born, to: person.died }, locale)} · {t('timeline.map.moves', { count: moves })}</p>
+      <p className="map-status">{t('timeline.map.status.person', { year: formatYear(year, locale),
+         status: at ? t(`timeline.periodRole.${at.period.role}`) + ' · ' + txt(at.location.name, locale) : t('timeline.map.status.unknown') })}</p>
+   </>;
+}
+/** What a place, region or territory is in the year: the summary under the entry in the phone's selection sheet. */
+export function PickSummary({ entry, year, divisions, onDivisions }: Pick<Context, 'year'> & {
+   entry: Picked; divisions: Territory | null; onDivisions(territory: Territory): void;
+}): React.ReactElement | null {
+   const t = useT(), locale = useLocale();
+   const place = entry.kind === 'place' ? entry.row : null, territory = entry.kind === 'territory' ? entry.row : null;
+   const status = place ? placeState(place, year) : territory ? covers(territory.when, year) ? 'active' : 'inactive' : null;
+   if (!status) return null;
+   return <div className="map-pick-summary">
+      <p className="map-status">{t(`timeline.map.status.${status}`, { year: formatYear(year, locale) })}</p>
+      {place && isUncertain(place.confidence) && <p>{t('timeline.map.positionUncertain')}</p>}
+      {territory && territory.divisions.length > 0 && <button onClick={() => onDivisions(territory)}>
+         {t(divisions?.id === territory.id ? 'timeline.map.backToMap' : 'timeline.map.showDivisions')}</button>}
+   </div>;
+}
 export function RoutePanel(props: RouteProps): React.ReactElement {
    const { store, year, params, person, onClose, all, onAll, stops, onStops, onYear } = props;
    const t = useT(), locale = useLocale();
    const journeys = store.journeys().filter(j => j.people[0] === person.id);
-   const at = whereIs(person, year, store.core());
-   const journeyMoves = store.journeys().reduce((total, route) => total + route.legs.filter(leg => leg.people.includes(person.id)).length, 0);
-   const moves = journeyMoves || countPeriodMoves(person.periods, store.core().regions);
    return <section className="map-panel"><header><span className="eyebrow">{t('timeline.map.routeOf')}</span>
       <button onClick={onClose}>{t('timeline.entry.close')}</button></header><h2>{txt(person.name, locale)}</h2>
       <ReviewMark review={person.review} /><UnverifiedLinksNote count={person.unverifiedLinks} />
-      <p>{formatMapDate({ from: person.born, to: person.died }, locale)} · {t('timeline.map.moves', { count: moves })}</p>
-      <p className="map-status">{t('timeline.map.status.person', { year: formatYear(year, locale),
-         status: at ? t(`timeline.periodRole.${at.period.role}`) + ' · ' + txt(at.location.name, locale) : t('timeline.map.status.unknown') })}</p>
+      <RouteSummary store={store} year={year} person={person} />
       {journeys.length > 0 && <div className="tl-seg">{([ 'journeys', 'stops' ] as const).map(tab => <button key={tab} aria-pressed={stops === (tab === 'stops')}
          onClick={() => onStops(tab === 'stops')}>{t(`timeline.map.tab.${tab}`)}</button>)}</div>}
       {!stops && journeys.length ? <><button aria-pressed={all} onClick={onAll}>{t('timeline.map.allJourneys')}</button>

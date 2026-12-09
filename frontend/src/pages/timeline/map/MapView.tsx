@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
-import type { Journey, Territory } from '../../../timeline/contract';
+import type { Journey, SetId, Territory } from '../../../timeline/contract';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
@@ -9,18 +10,21 @@ import { formatDated, formatYear, isSpan, whenBounds } from '../../../timeline/f
 import { txt } from '../../../timeline/format/text';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
+import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
+import { EntrySelection, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
+import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
-import { MapCanvas } from './MapCanvas';
+import { MAP_PHONE, MapCanvas } from './MapCanvas';
 import { covers, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
-import { journeyColor, journeyColors, JourneyRow, PickPanel, RoutePanel, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
-import { isVisible, LevelButtons, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
-import { fitBounds, pxPerDegree, START_VIEW, type Bounds, type MapView as View } from './projection';
+import { journeyColor, journeyColors, JourneyRow, PickPanel, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
+import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
+import { clampView, fitBounds, pxPerDegree, sameView, startView, type Bounds, type MapSize, type MapView as View } from './projection';
 import { boundYear, TimeScrubber } from './TimeScrubber';
 
 const colorsKey = 'bibliamap-map-journey-colors';
@@ -45,11 +49,25 @@ function routeBounds(journeys: Journey[]): Bounds | null {
    }
    return bounds;
 }
+const LAYERS = [ 'terr', 'places', 'gone', 'people', 'mbord', 'mcity' ] as const;
+const DEFAULT_LAYERS: ReadonlySet<MapLayer> = new Set([ 'terr', 'places', 'people' ]);
+/**
+ * Active filters for the "Filters" button (design 4.1.1): "Verified only"; people to show other than
+ * "Main and secondary"; hand-picked people (1 if any); each layer that differs from the default set; a chosen place.
+ */
+export function mapFilterCount({ set, choice, layers, pick }: {
+   set: SetId; choice: PeopleChoice; layers: ReadonlySet<MapLayer>; pick: MapPick | null;
+}): number {
+   return Number(set === 'checked') + Number(choice.level !== 1) + Number(choice.extra.size > 0 || choice.hidden.size > 0)
+      + LAYERS.filter(layer => layers.has(layer) !== DEFAULT_LAYERS.has(layer)).length + Number(pick?.kind === 'place');
+}
 export function MapView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
    const land = useBaseMap('land', true);
    const state = useTimeline(FIRST_FILES.map, { idle: [ 'research/index.json' ] });
-   return <TimelineLayout view="map" title={t('timeline.view.map.title')} description={t('timeline.view.map.description')}>
+   const coarse = useMediaQuery('(pointer: coarse)');
+   return <TimelineLayout view="map" title={t('timeline.view.map.title')} description={t(coarse ? 'timeline.view.map.descriptionTouch' : 'timeline.view.map.description')}
+      about={t(coarse ? 'timeline.map.timeHintTouch' : 'timeline.map.timeHint')}>
       <TimelineGate state={state} isEmpty={s => !s.core().places.length && !s.territories().length && !s.journeys().length && !s.people().length && !s.events().length}>
          {store => <MapPage key={store.set} store={store} params={params} land={land} />}
       </TimelineGate>
@@ -59,13 +77,22 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const t = useT(), locale = useLocale();
    const rawYear = parseYear(useViewParam('year')), sel = useViewParam('sel'), pickParam = useViewParam('pick');
    const journeyParam = useViewParam('journey');
-   const [ view, setView ] = useState<View>(() => {
+   // The route a journey link opens on; the opening view is refitted when a phone's stage is measured.
+   const [ opening ] = useState(() => {
       const entry = journeyParam && store.get(journeyParam);
-      const bounds = entry && entry.kind === 'journey' && routeBounds([ entry.row ]);
-      return bounds ? fitBounds(bounds, 0.7) : START_VIEW;
+      return (entry && entry.kind === 'journey' && routeBounds([ entry.row ])) || null;
    });
-   const [ base, setBase ] = useState<'old' | 'new'>('old'), [ lens, setLens ] = useState<Lens>('on');
-   const [ layers, setLayers ] = useState<ReadonlySet<MapLayer>>(new Set([ 'terr', 'places', 'people' ]));
+   const [ view, setView ] = useState<View>(() => opening ? fitBounds(opening, 0.7) : startView());
+   // The measured stage on phones (MapCanvas); undefined for the 900x560 desktop stage.
+   const [ stage, setStage ] = useState<MapSize>();
+   const phone = useMediaQuery(MAP_PHONE), narrow = useTimelineNarrow();
+   const [ base, setBase ] = useState<'old' | 'new'>('old');
+   // The lens covers a fifth of a phone's map: closed there until asked for.
+   const [ lens, setLens ] = useState<Lens>(() => phone ? 'off' : 'on');
+   const [ layers, setLayers ] = useState<ReadonlySet<MapLayer>>(DEFAULT_LAYERS);
+   // Narrow: a tap on the map or a name opens the selection in a bottom sheet (design 4.5).
+   const [ sheet, setSheet ] = useState<{ kind: 'person' | 'pick'; fromMap: boolean } | null>(null);
+   const mapSurface = useRef<HTMLElement | null>(null);
    const [ enlarged, setEnlarged ] = useState(false), [ choosing, setChoosing ] = useState(false);
    const [ choice, setChoice ] = useState(readPeopleChoice), [ colors, setColors ] = useState(readColors);
    const [ subdivision, setSubdivision ] = useState<{ parent: Territory; previous: View } | null>(null);
@@ -89,18 +116,30 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
    const visible = useMemo(() => new Set(people.filter(p => isVisible(p, choice)).map(p => p.id)), [ people, choice ]);
    const divisions = subdivision?.parent ?? null, context = { year, store, params };
-   const content = useMemo(() => mapContent({ store, year, view, base, layers, divisions, lens, visiblePeople: visible }),
-      [ store, store.version, year, view, base, layers, divisions, lens, visible ]);
+   const content = useMemo(() => mapContent({ store, year, view, base, layers, divisions, lens, visiblePeople: visible, size: stage }),
+      [ store, store.version, year, view, base, layers, divisions, lens, visible, stage ]);
+   function onStage(next: MapSize | undefined) {
+      if (next?.w === stage?.w && next?.h === stage?.h) return;
+      // The start view (and a journey link's opening fit) belong to the stage size; any other view is kept and clamped.
+      if (sameView(view, startView(stage))) setView(startView(next));
+      else if (opening && sameView(view, fitBounds(opening, 0.7, stage))) setView(fitBounds(opening, 0.7, next));
+      else setView(clampView(view, next));
+      setStage(next);
+   }
    const { scene, places } = content;
    function onYear(y: number) { setViewParams({ year: String(boundYear(y)) }); }
-   function onPick(p: MapPick | null) {
+   function onPick(p: MapPick | null, fromMap = false) {
       setViewParams({ pick: p ? p.kind + ':' + p.id : null });
       if (p) setEnlarged(false);
+      if (p && narrow) setSheet({ kind: 'pick', fromMap });
    }
-   function onSelect(id: string | null) {
-      setViewParams({ sel: selected?.id === id ? null : id, journey: null });
+   function onSelect(id: string | null, fromMap = false) {
+      // Narrow: a tap always selects (and opens the sheet); a second tap on the same person does not clear it.
+      const keep = narrow && !!id;
+      setViewParams({ sel: !keep && selected?.id === id ? null : id, journey: null });
       setLeg(null); setAll(false); setStops(false);
       if (id) setEnlarged(false);
+      if (keep) setSheet({ kind: 'person', fromMap });
    }
    function onChoice(next: PeopleChoice) {
       setChoice(next); savePeopleChoice(next);
@@ -118,9 +157,10 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       setSubdivision(null);
    }
    function onDivisions(territory: Territory) {
+      setSheet(null);
       if (territory.id === divisions?.id) { back(); return; }
       setSubdivision({ parent: territory, previous: subdivision?.previous ?? view });
-      setView(fitBounds(territory.bbox, 0.8)); setBase('old');
+      setView(fitBounds(territory.bbox, 0.8, stage)); setBase('old');
       setLayers(current => new Set(current).add('terr'));
       if (!covers(territory.when, year)) {
          const { lo, hi } = whenBounds(territory.when);
@@ -133,7 +173,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       setViewParams({ journey: j?.id ?? null, sel: selected?.id ?? null, year: String(boundYear(lo ?? year)) });
       setClockKey(k => k + 1); setLeg(null);
       const bounds = j && routeBounds([ j ]);
-      if (bounds) setView(fitBounds(bounds, 0.7));
+      if (bounds) setView(fitBounds(bounds, 0.7, stage));
    }
    function colorOf(id: string) {
       const entry = store.get(id);
@@ -169,17 +209,32 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       || (pickParam && (!match || resolvedPick.status === 'notShown' || (resolvedPick.status === 'found' && !picked)));
    const missing = personEntry.status === 'notShown' ? sel : journeyEntry.status === 'notShown' ? journeyParam
       : resolvedPick.status === 'notShown' ? match?.[2] : null;
+   const filterCount = mapFilterCount({ set: store.set, choice, layers, pick });
+   // "Show all" also turns the People layer back on: the scene is empty with it off whatever the people filter says.
+   const showsAll = choice.level === 2 && !choice.hidden.size && layers.has('people');
+   const legend = base === 'new' || layers.has('mbord') || layers.has('mcity');
+   const sheetPerson = sheet?.kind === 'person' && (selected ?? null);
    return <div className="map-page">
       {sourceError?.status === 'error' && <ErrorState title={t('timeline.error.title')} error={sourceError.error} onRetry={sourceError.retry} />}
       {unknown && <p role="status">{store.set === 'checked' && missing ? t('timeline.set.notInSet', { name: missing }) : t('timeline.notShown')}</p>}
       <div className="map-columns"><div className="map-main">
          <MapCanvas {...context} content={content} landMap={land} view={view} onView={setView} base={base} onBase={setBase} layers={layers}
             selected={selected} journey={stops ? null : journey ?? routes.find(j => covers(j.when, year)) ?? null}
-            legSel={leg} allJourneys={all && !stops} pick={pick} onPick={onPick} onSelect={onSelect} visiblePeople={visible}
-            lens={lens} onLens={setLens} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)} />
+            legSel={leg} allJourneys={all && !stops} pick={pick} onPick={p => onPick(p, true)} onSelect={id => onSelect(id, true)} visiblePeople={visible}
+            lens={lens} onLens={setLens} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
+            onSize={onStage} focusRef={mapSurface} />
          {!enlarged && <>
             <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} />
-            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'} />
+            {/* Narrow: the time bar's key and the modern-map caption, in the page's one "Legend" disclosure. */}
+            {narrow && <LegendDisclosure>
+               {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}
+               <p className="caption">{t('timeline.map.scrubberCaption')}</p>
+            </LegendDisclosure>}
+            <ScenePanels {...context} scene={scene} selected={selected} onPick={onPick} onSelect={onSelect} detailed={detail} showPeople={!world && base === 'old'}
+               onShowAll={narrow ? showsAll ? null : () => {
+                  onChoice(levelChoice(2));
+                  setLayers(current => new Set(current).add('people'));
+               } : undefined} />
             {!world && <ChartTable caption={t('timeline.map.onScene', { year: yearLabel })} columns={sceneColumns} rows={sceneRows} />}
             <ChartTable caption={t('timeline.map.powers') + ' · ' + yearLabel}
                columns={[ { key: 'name', label: t('timeline.kind.territory') }, { key: 'when', label: t('timeline.entry.when') } ]}
@@ -187,13 +242,13 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
          </>}
       </div>
       {!enlarged && <aside className="map-side" aria-label={t('timeline.map.layers')}>
-         <section className="map-panel"><h2>{t('timeline.map.peopleToShow')}</h2>
+         <TimelineFilters count={filterCount}><section className="map-panel map-filters"><h2>{t('timeline.map.peopleToShow')}</h2>
             <small>{t('timeline.map.picker.count', { shown: visible.size, total: people.length })}</small>
             <LevelButtons choice={choice} onChange={onChoice} />
             <button aria-haspopup="dialog" onClick={() => setChoosing(true)}>{t('timeline.map.choosePeople')}</button>
             {(choice.extra.size > 0 || choice.hidden.size > 0) && <small>{t('timeline.map.customNote')}</small>}
             <h3>{t('timeline.map.layers')}</h3>
-            <div className="map-chips">{([ 'terr', 'places', 'gone', 'people', 'mbord', 'mcity' ] as const).map(layer => {
+            <div className="map-chips">{LAYERS.map(layer => {
                const forced = base === 'new' && (layer === 'mbord' || layer === 'mcity');
                return <button key={layer} aria-pressed={forced || layers.has(layer)} disabled={forced}
                   title={forced ? t('timeline.map.layer.forced') : undefined} onClick={() => toggleLayer(layer)}>{t(`timeline.map.layer.${layer}`)}</button>;
@@ -204,17 +259,25 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
                {layers.has('gone') && ' · ' + t('timeline.map.goneNote', { count: places.filter(p => p.state === 'gone').length })}</p>
             <Disclosure label={t('timeline.map.selectPlace')}><div className="map-chips">{places.map(({ place }) =>
                <button key={place.id} onClick={() => onPick({ kind: 'place', id: place.id })}>{txt(place.name, locale)}</button>)}</div></Disclosure>
-         </section>
+         </section></TimelineFilters>
          {picked && <PickPanel key={picked.row.id} {...context} entry={picked} divisions={divisions} onDivisions={onDivisions} onClose={() => onPick(null)} />}
          {!selected && journey && !journey.people.length && <section className="map-panel"><JourneyRow route={journey} {...journeyProps} /></section>}
          {selected && <RoutePanel key={selected.id} year={year} {...journeyProps} person={selected}
             all={all} onAll={() => {
                setAll(!all);
                const bounds = !all && routeBounds(routes);
-               if (bounds) setView(fitBounds(bounds, 0.7));
+               if (bounds) setView(fitBounds(bounds, 0.7, stage));
             }} stops={stops} onStops={setStops} onClose={() => onSelect(null)} onYear={y => { onYear(y); setClockKey(k => k + 1); }} />}
          <TerritoryPanel {...context} pick={pick} onPick={onPick} />
       </aside>}</div>
       {choosing && <PeoplePicker open onClose={() => setChoosing(false)} people={people} {...choice} onChange={onChoice} />}
+      {narrow && <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={sheet?.fromMap ? mapSurface : undefined}
+         title={sheet?.kind === 'person' ? [ t('timeline.map.routeOf'), sheetPerson && txt(sheetPerson.name, locale) ].filter(Boolean).join(' ')
+            : t(`timeline.map.pick.${picked?.kind ?? (match?.[1] as MapPick['kind'] | undefined) ?? 'place'}`)}>
+         {sheet?.kind === 'person' ? <EntrySelection store={store} params={params} entry={personEntry} id={sel ?? undefined}
+            extra={sheetPerson && <RouteSummary store={store} year={year} person={sheetPerson} />} />
+            : sheet && <EntrySelection store={store} params={params} entry={resolvedPick} id={match?.[2]}
+               extra={picked && <PickSummary entry={picked} year={year} divisions={divisions} onDivisions={onDivisions} />} />}
+      </SelectionSheet>}
    </div>;
 }

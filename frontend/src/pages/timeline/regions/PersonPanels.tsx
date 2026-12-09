@@ -17,9 +17,11 @@ import { VirtualList } from '../../../timeline/ui/VirtualList';
 import { regionDate } from './regionDates';
 import { contemporaries } from './regionsLayout';
 
+import { useRegionYear, type RegionYearSource } from './regionYear';
+
 interface Props {
    store: TimelineStore; params: RouteParams; person: Person | null; message: string; minor: boolean;
-   year: number; pinned: boolean; step(years: number): void; select(id: string | null): void;
+   yearSource: RegionYearSource; yearKey: string; year: number; pinned: boolean; step(years: number): void; select(id: string | null): void;
 }
 
 function regionNames(ids: string[], store: TimelineStore, locale: ReturnType<typeof useLocale>) {
@@ -105,12 +107,22 @@ function PersonSources({ person, store, params }: Pick<Props, 'store' | 'params'
 }
 
 export function PersonPanels(props: Props): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   const { person, store, year, select } = props;
+   const t = useT();
+   const { person, store } = props;
    return <><div className="regions-panels"><section className="regions-panel">
       {person ? <PersonDetail {...props} person={person} /> : <><h2>{t('timeline.regions.person')}</h2><p>{props.message}</p></>}
    </section>
-      <section className="regions-panel">
+      <ContemporariesPanel {...props} />
+      <AllPeople {...props} />
+   </div>{person && <PersonSources key={person.id} person={person} store={store} params={props.params} />}</>;
+}
+
+
+function ContemporariesPanel(props: Props): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const { person, store, select } = props;
+   const year = useRegionYear(props.yearSource, props.yearKey, props.year);
+   return <section className="regions-panel">
          <h2 className="regions-year">{t('timeline.regions.contemporaries', { year: formatYear(year, locale) })}</h2>
          <small>{t(props.pinned ? 'timeline.regions.yearPinned' : 'timeline.regions.yearFollows')}</small>
          <div className="tl-seg"><button type="button" aria-label={t('timeline.regions.back10')} onClick={() => props.step(-10)}>[ −10</button>
@@ -119,7 +131,5 @@ export function PersonPanels(props: Props): React.ReactElement {
             <div className="tl-seg">{group.people.map(({ person: p, role }) => <button key={p.id} type="button" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}>
                <i className="regions-swatch" style={{ background: paletteVar(p.color) }} />{txt(p.name, locale)} · {t(`timeline.periodRole.${role}`)}
             </button>)}</div></div>)}
-      </section>
-      <AllPeople {...props} />
-   </div>{person && <PersonSources key={person.id} person={person} store={store} params={props.params} />}</>;
+      </section>;
 }

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady, isMobileProject } from './support';
+import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => {
@@ -33,9 +34,56 @@ test('the period strip sits directly above the fan', async ({ page }) => {
    expect(b.y - (a.y + a.height)).toBeLessThan(16);
 });
 
+test('on a phone the fan scrolls sideways and a tapped fulfilment opens the selection sheet', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   const well = page.getByRole('region', { name: 'Fan of one prophecy' });
+   const scroller = well.getByRole('region', { name: /scroll sideways/ });
+   await expect(scroller).toBeVisible();
+   expect(await scroller.evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+   // The landing's hit circle, centred so the fixed tab bar does not take the tap.
+   const mark = well.locator('[data-landing] > circle').first();
+   await mark.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   const box = (await mark.boundingBox())!;
+   expect(box.width).toBeGreaterThanOrEqual(44);
+   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+   const sheet = page.getByRole('dialog');
+   await expect(sheet.getByRole('link', { name: /in BibliaMap/ })).toBeVisible();
+   await expect(page.getByRole('tooltip')).toHaveCount(0);
+   await sheet.getByRole('button', { name: /Close/ }).click();
+   await expect(scroller).toBeFocused();
+   // Link rows (the prophecy's "Open" and "Go to" rows): 44px targets whose boxes do not overlap (1.2).
+   const links = await page.locator('.tl-row-links a').evaluateAll(els => els.map(el => {
+      const r = el.getBoundingClientRect();
+      return { name: el.textContent, top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+   }));
+   expect(links.length).toBeGreaterThan(1);
+   for (const [i, a] of links.entries()) {
+      expect(a.bottom - a.top, a.name ?? '').toBeGreaterThanOrEqual(44);
+      for (const b of links.slice(i + 1)) {
+         const overlap = a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+         expect(overlap, `${a.name} / ${b.name}`).toBe(false);
+      }
+   }
+});
+
 test('a chapter in the canonical band selects its prophecy', async ({ page }) => {
    const band = page.getByRole('img', { name: /chapters in canonical order/ });
    await band.locator('[data-chapter="daniel-2"] rect').click();
    await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'statue-dream');
    await expect(page.getByRole('heading', { name: 'The statue dream' })).toBeVisible();
+});
+
+test('the Fan clips the moving time axis and leaves the modern zone label in place', async ({ page }) => {
+   await gotoReady(page, '/timeline/prophecies?win=-900..-500');
+   const host = page.locator('.pf-fan .pf-drawing');
+   await checkTimelineDrag(page, host, host.locator('svg text').filter({ hasText: /^Modern/ }).first());
+   await expect(page).toHaveURL(url => url.searchParams.get('win') !== '-900..-500');
+});
+
+test('the Canon Band date gutter stays still during a clipped pan', async ({ page }) => {
+   const well = page.locator('.pf-band-well');
+   await well.getByRole('button', { name: 'Zoom in', exact: true }).click();
+   const host = well.locator('.pf-band');
+   await checkTimelineDrag(page, host, host.locator('.pf-band-date').first(), 200);
 });

@@ -53,6 +53,11 @@
       margin-left: calc(-1 * var(--space-2));
    }
 
+   /* Keep the same grid row and gap as the small button until the link is ready. */
+   .read-header__jw-placeholder {
+      block-size: var(--control-h-sm);
+   }
+
    .read-nav {
       display: flex;
       align-items: center;
@@ -134,6 +139,12 @@
 
    .read-loading {
       padding-top: var(--space-4, 1rem);
+   }
+
+   /* In the stacked layout the summary belongs after the scripture, not in
+      the initial viewport while the already-visible text skeleton is short. */
+   .read-layout:not(.read-layout--wide) .read-loading {
+      min-block-size: 100dvh;
    }
 
    /* ---------- Text ---------- */
@@ -680,6 +691,88 @@
       .read-cc__bar {
          min-height: var(--tap-min, 2.75rem);
       }
+
+      /* The header stops being a box so the chapter row can stick to the page, not to the header. */
+      .read-header {
+         display: contents;
+      }
+
+      .read-nav {
+         position: sticky;
+         top: var(--topbar-h);
+         z-index: var(--z-sticky);
+         margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+         padding: var(--space-2) var(--gutter-end) var(--space-2) var(--gutter-start);
+         width: auto;
+         min-width: 0;
+         background: var(--bg);
+      }
+
+      .read-nav .read-nav__chapter {
+         width: 4.75rem;
+      }
+
+      /* Let the grid track shrink to the screen; a wide tab list scrolls inside itself. */
+      .read-toolbar,
+      .read-layout {
+         min-width: 0;
+      }
+
+      /* The two filters fill the row in equal columns. */
+      .read-toolbar .ui-tabs {
+         display: flex;
+         width: 100%;
+      }
+
+      .read-toolbar .ui-tabs__tab {
+         flex: 1;
+      }
+
+      .read-verse {
+         min-height: var(--tap-min, 2.75rem);
+         align-items: center;
+      }
+
+      .read-footer {
+         gap: var(--space-3);
+      }
+
+      .read-footer__link {
+         flex: 1 1 0;
+         min-width: 0;
+         align-content: center;
+         border: 1px solid var(--line);
+      }
+
+      /* Chapter links: each owns a full 44px row (no overlapping hit areas); the pill is drawn inside it. */
+      .read-cc__chapters {
+         row-gap: 0;
+      }
+
+      .read-cc__chapters a {
+         position: relative;
+         min-height: var(--tap-min);
+         border-color: transparent;
+      }
+
+      .read-cc__chapters a::before {
+         position: absolute;
+         inset: calc((100% - 1.875rem) / 2) 0;
+         content: "";
+         border: 1px solid var(--line, rgb(127 127 127 / 0.2));
+         border-radius: var(--radius-full, 999px);
+         pointer-events: none;
+      }
+
+      .read-cc__chapters a:hover::before {
+         background: var(--accent-soft, rgb(143 174 245 / 0.14));
+      }
+
+      /* A verse scrolled to clears the app bar and the sticky chapter row (its padding plus a 44px control). */
+      .read-verse {
+         --read-sticky-h: calc(var(--topbar-h) + var(--tap-min) + var(--space-2) * 2);
+         scroll-margin-top: calc(var(--read-sticky-h) + var(--space-3));
+      }
    }
 
    @keyframes read-fade-in {
@@ -727,3 +820,21 @@
 .read-legend__scale span[data-heat="3"] { --step-heat: 0.1; }
 .read-legend__scale span[data-heat="4"] { --step-heat: 0.17; }
 .read-legend__scale span[data-heat="5"] { --step-heat: 0.26; }
+
+@layer components {
+   @media (max-width: 760px), (pointer: coarse) {
+      .read-verse,
+      .read-cc__bar,
+      .read-cc__more,
+      .read-cc__chips a.ui-chip,
+      .read-cc__chapters a {
+         min-height: var(--tap-min);
+      }
+
+      .read-cc__more,
+      .read-cc__chips a.ui-chip,
+      .read-cc__chapters a {
+         min-width: var(--tap-min);
+      }
+   }
+}

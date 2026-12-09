@@ -6,7 +6,7 @@
 }
 .spiral-drawing { position: relative; }
 .spiral-drawing svg { display: block; width: 100%; height: auto; }
-.spiral-drawing svg text { font-size: 12px; }
+.spiral-drawing svg text { font-size: var(--spiral-font, 12px); }
 .spiral-drawing :is([data-era], [data-person]) { cursor: pointer; }
 .spiral-legend { padding: 6px 8px; color: var(--ink-2); }
 .spiral-legend i, .spiral-swatch { display: inline-block; background: currentColor; border-radius: 1px; }
@@ -39,3 +39,64 @@
 .spiral-event-row { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); }
 .spiral-ref-row { grid-template-columns: minmax(0, 128px) minmax(0, 1fr); padding: 8px; border-radius: 8px; background: var(--surface-raised); }
 .spiral-panel > .tl-row-links:last-child { margin-top: auto; gap: 10px 16px; }
+
+/* The era panel inside the accordion row and the sheet, the chapter panel inside the sheet: no card chrome. */
+.spiral-summary--inline, .spiral-chapter--sheet { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+:is(.spiral-summary--inline, .spiral-chapter--sheet) :is(h2, h3, p, dl, dd, ol, ul) { margin: 0; }
+:is(.spiral-summary--inline, .spiral-chapter--sheet) :is(ol, ul) { padding: 0; list-style: none; }
+:is(.spiral-summary--inline, .spiral-chapter--sheet) li + li { margin-block-start: var(--space-2); }
+:is(.spiral-summary--inline, .spiral-chapter--sheet) h3 { font-size: var(--text-md); }
+.spiral-chapter--sheet dl { display: grid; gap: var(--space-1) var(--space-3); grid-template-columns: auto minmax(0, 1fr); }
+/* Inside the filters sheet the labels panel is a plain group, not a card in a card. */
+.tl-filters-body .spiral-labels { padding: 0; border: 0; background: none; }
+.spiral-show-all { align-self: flex-start; margin-top: var(--space-2); }
+.spiral-tools { position: absolute; right: var(--space-2); bottom: var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* A tablet under 900px (PM ruling, wave D): the drawing is never taller than the screen under the top bar and the
+   filter row, so the spiral and the panels after it are in reach. From 900px the drawing keeps its column width. */
+@media (min-width: 761px) and (width < 900px) {
+   .spiral-drawing { width: min(100%, calc((100dvh - var(--topbar-h) - var(--tap-min) - var(--space-4)) * 860 / 800)); margin-inline: auto; }
+}
+
+/* Phones (design 5.12): a full-bleed square viewport, at most 62dvh, with its own pan and zoom. */
+@media (max-width: 760px) {
+   .spiral-overview { gap: var(--space-5); }
+   .spiral-well {
+      flex-basis: 100%; margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding: var(--space-2) 0 0; border-radius: 0; border-inline: 0;
+   }
+   .spiral-drawing { --spiral-h: 62dvh; }
+   .spiral-well-foot { padding-inline: var(--gutter-start) var(--gutter-end); }
+   .spiral-side { flex-basis: 100%; max-width: none; }
+   .spiral-panel { padding: var(--space-4); }
+   /* One column: the date (often with alternative datings) over the title, not a narrow column beside it. */
+   .spiral-event-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+   .spiral-event-row > span:first-child { color: var(--ink-2); font-size: var(--text-sm); }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+   .spiral-eras button { min-height: var(--tap-min); padding: var(--space-2); border-radius: var(--radius-sm); }
+   .spiral-eras button[aria-expanded="true"] { background: var(--select-soft); border-color: var(--select); }
+   /* --ink-3 at 12px falls under 4.5:1 on --select-soft (as for pressed buttons in timeline.css). */
+   .spiral-eras button[aria-expanded="true"] small { color: var(--ink-2); }
+   .spiral-era-body { padding: var(--space-2) var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+   .spiral-drawing { --spiral-h: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+   /* Show the chart and collapsed era list alongside one another when there is room. */
+   .spiral-well { flex: 1 1 55%; }
+   .spiral-side { flex: 1 1 35%; }
+   /* The drawing is short and centred: the tools stand beside it instead of covering it. */
+   .spiral-tools { right: auto; bottom: 0; left: calc(100% + var(--space-3)); }
+}
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+   /* Keep the 860:800 ratio when the height cap bites, so the hit test needs no letterbox. */
+   .spiral-drawing {
+      width: min(100%, calc(var(--spiral-h) * 860 / 800)); margin-inline: auto; aspect-ratio: 860 / 800;
+      user-select: none; -webkit-user-select: none;
+   }
+   .spiral-drawing svg { height: 100%; }
+}
+/* Tap targets (design 1.2): the chapter's ‹ › and × are 44px wide too. */
+@media (max-width: 760px), (pointer: coarse) {
+   :is(.spiral-panel, .spiral-chapter) .tl-seg button { min-width: var(--tap-min); }
+}

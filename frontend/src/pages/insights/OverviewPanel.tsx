@@ -234,7 +234,7 @@ export function OverviewPanel({ datasetId, books, kind, location }: InsightsPane
             </Card>
 
             <div className="ins-stack">
-               <Card as="section" aria-labelledby="ins-testament-title">
+               <Card as="section" className="ins-testament" aria-labelledby="ins-testament-title">
                   <CardHeader
                      title={<span id="ins-testament-title">{t('insights.overview.testament.title')}</span>}
                      description={t('insights.overview.testament.finding', {

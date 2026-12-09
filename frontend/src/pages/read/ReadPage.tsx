@@ -287,12 +287,12 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
          <header className="read-header">
             <div className="read-header__titles">
                <p className="t-eyebrow">{t('read.eyebrow')}</p>
-               {data ? <h1 className="read-header__title">{title}</h1> : <Skeleton width="12ch" height="2.5rem" variant="block" />}
-               {data ? (
-                  <p className="t-caption read-header__meta">
-                     {t('read.chapter.meta', { verses: data.verses.length, count: totalCount })}
-                  </p>
-               ) : null}
+               {data ? <h1 className="read-header__title">{title}</h1> : (
+                  <Skeleton className="read-header__title" width="12ch" height="1lh" variant="block" />
+               )}
+               <p className="t-caption read-header__meta" aria-hidden={data ? undefined : true}>
+                  {data ? t('read.chapter.meta', { verses: data.verses.length, count: totalCount }) : '\u00a0'}
+               </p>
                {jwChapterHref ? (
                   <a
                      className="ui-button ui-button--ghost ui-button--sm read-header__jw"
@@ -304,7 +304,7 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
                      <ExternalLink size={15} aria-hidden="true" />
                      <span className="ui-button__label">{t('read.jw.chapter')}</span>
                   </a>
-               ) : null}
+               ) : !data && <span className="read-header__jw read-header__jw-placeholder" aria-hidden="true" />}
             </div>
             <ChapterNav books={data?.books ?? []} bookNumber={bookNumber} chapterNumber={chapterNumber} params={params} />
          </header>

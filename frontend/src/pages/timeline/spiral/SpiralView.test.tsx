@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
@@ -7,12 +7,14 @@ import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { chapters as checkedChapters } from '../../../timeline/__fixtures__/checked/chapters';
 import { year } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
+import { people } from '../../../timeline/__fixtures__/all/people';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
-import { SpiralView } from './SpiralView';
+import type { Label } from './SpiralChart';
+import { DEFAULT_LABELS, SpiralView, filterCount } from './SpiralView';
 import { spiralPoint } from './spiralGeometry';
 
 beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 function renderView(query = '', override?: Record<string, unknown>) {
    const { requests } = mockTimelineFetch({ override });
@@ -25,11 +27,11 @@ it('selects an era from the list and links its summary to the same window', asyn
    renderView();
    fireEvent.click(await screen.findByRole('button', { name: /^Exile/ }));
    expect(window.location.search).toContain('era=era-exile');
-   expect(screen.getByRole('heading', { name: 'Exile' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Exile' })).toBeVisible();
    expect(screen.getByRole('link', { name: /Open the era in Regions/ })).toHaveAttribute('href', '/timeline/regions?win=-606..-536');
    expect(screen.getByRole('heading', { name: 'Jeremiah 52' })).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
-   expect(screen.getByRole('heading', { name: 'Daniel 2' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Daniel 2' })).toBeVisible();
    expect(window.location.search).toContain('pin=daniel-2');
    fireEvent.click(screen.getByRole('button', { name: /^Patriarchs/ }));
    expect(screen.getByRole('heading', { name: 'Daniel 2' })).toBeVisible();
@@ -146,7 +148,7 @@ it('clears tagged fulfilment marks on chapter change without a prophecy cache', 
    const svg = await screen.findByRole('img');
    expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(1);
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
-   expect(screen.getByRole('heading', { name: 'Jeremiah 52' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Jeremiah 52' })).toBeVisible();
    expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(0);
    expect(requests).not.toContain('all/prophecies.json');
 });
@@ -162,7 +164,7 @@ it('shows only the highlighted chapter’s cached fulfilments and clears them on
    expect(screen.getByRole('link', { name: 'The statue dream' })).toHaveAttribute('href', '/timeline/prophecies?sel=statue-dream');
    expect.soft(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(4);
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
-   expect(screen.getByRole('heading', { name: 'Matthew 24' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Matthew 24' })).toBeVisible();
    expect(svg.querySelectorAll('[data-fulfilment-mark]')).toHaveLength(0);
    expect(requests.slice(alreadyLoaded).sort()).toEqual(['all/core.json', 'all/chapters.json', 'all/events.json', 'all/people.json'].sort());
 });
@@ -204,10 +206,106 @@ it('keeps reference numbers distinct when several rows land on the same future s
    expect(svg.querySelectorAll('path[stroke-dasharray="5 3"]')).toHaveLength(2);
 });
 
+it('counts each label kind away from the default, a pinned person while people are drawn, and the verified set', () => {
+   expect(filterCount(new Set(DEFAULT_LABELS), null)).toBe(0);
+   expect(filterCount(new Set(DEFAULT_LABELS), 'daniel')).toBe(0);
+   expect(filterCount(new Set<Label>(['books', 'events', 'eras']), null)).toBe(1);
+   expect(filterCount(new Set<Label>(['books', 'eras', 'people']), null)).toBe(3);
+   expect(filterCount(new Set<Label>([...DEFAULT_LABELS, 'people']), 'daniel')).toBe(2);
+   expect(filterCount(new Set(DEFAULT_LABELS), null, 'all')).toBe(0);
+   expect(filterCount(new Set(DEFAULT_LABELS), null, 'checked')).toBe(1);
+   expect(filterCount(new Set<Label>([...DEFAULT_LABELS, 'people']), 'daniel', 'checked')).toBe(3);
+});
+
+/** A 430 × 400 phone viewport at (80, 120): the phone and narrow queries match. */
+function phone() {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('(max-width: 760px)') || query.includes('(width < 900px)'), media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(430);
+   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(80, 120, 430, 400));
+}
+function pointer(type: string, target: EventTarget, id: number, x: number, y: number, kind = 'touch') {
+   target.dispatchEvent(new PointerEvent(type, { bubbles: true, button: 0, pointerId: id, pointerType: kind, clientX: x, clientY: y }));
+}
+
+it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it in the sheet', async () => {
+   phone();
+   renderView('?pin=matthew-24');
+   const svg = await screen.findByRole('img');
+   const layer = svg.querySelector('[data-pan-zoom]')!;
+   const ring = svg.querySelector('circle[stroke="var(--select)"]')!;
+   const [ cx, cy ] = [ Number(ring.getAttribute('cx')), Number(ring.getAttribute('cy')) ];
+   // Where the mark is on screen, from the layer's transform (viewBox units; 430 px show 860 units).
+   function onScreen() {
+      const [ , tx, ty, k ] = layer.getAttribute('transform')!.match(/translate\((\S+) (\S+)\) scale\((\S+)\)/)!.map(Number);
+      return { k, clientX: 80 + (tx + k * cx) / 2, clientY: 120 + (ty + k * cy) / 2 };
+   }
+   expect(svg.querySelectorAll('text')).toHaveLength(0);
+   const start = onScreen();
+   expect(start.k).toBe(1);
+   fireEvent.click(screen.getByRole('button', { name: /Unpin Matthew 24/ }));
+   fireEvent.click(svg, start);
+   expect(window.location.search).toContain('pin=matthew-24');
+   expect(screen.getByRole('dialog', { name: 'Matthew 24' })).toBeInTheDocument();
+   fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Close' }));
+   fireEvent.click(screen.getAllByRole('button', { name: /Unpin Matthew 24/ })[0]);
+   expect(window.location.search).not.toContain('pin=');
+   const drawing = svg.parentElement!;
+   expect(drawing).toHaveStyle({ touchAction: 'pan-y' });
+   act(() => {
+      // Pinch from 100px apart to 200px apart, then drag the drawing 30px left and 20px up.
+      pointer('pointerdown', drawing, 1, 250, 300);
+      pointer('pointerdown', drawing, 2, 350, 300);
+      pointer('pointermove', window, 2, 450, 300);
+      pointer('pointerup', window, 1, 250, 300);
+      pointer('pointerup', window, 2, 450, 300);
+      pointer('pointerdown', drawing, 3, 300, 300);
+      pointer('pointermove', window, 3, 270, 280);
+      pointer('pointerup', window, 3, 270, 280);
+   });
+   const zoomed = onScreen();
+   expect(zoomed.k).toBe(2);
+   expect(drawing).toHaveStyle({ touchAction: 'none' });
+   expect(svg.querySelectorAll('text').length).toBeGreaterThan(0);
+   expect(zoomed.clientX).not.toBeCloseTo(start.clientX);
+   vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000);
+   fireEvent.pointerDown(svg, { pointerType: 'mouse' });
+   fireEvent.click(svg, zoomed);
+   expect(window.location.search).toContain('pin=matthew-24');
+   fireEvent.click(screen.getByRole('button', { name: 'Reset the view' }));
+   expect(onScreen()).toEqual(start);
+});
+
+it('on a phone, merges the era list and panel into an accordion and caps its lists at eight', async () => {
+   phone();
+   const exiles = Array.from({ length: 11 }, (_, i) => ({ ...people.people.find(p => p.id === 'daniel')!, id: 'exile-' + i }));
+   renderView('?era=era-exile', { 'all/people.json': { people: exiles } });
+   const row = await screen.findByRole('button', { name: /^Exile/ });
+   expect(row).toHaveAttribute('aria-expanded', 'true');
+   const body = document.getElementById(row.getAttribute('aria-controls')!)!;
+   const alive = within(body).getByRole('heading', { name: 'Who was alive' }).parentElement!;
+   expect(within(alive).getAllByRole('listitem')).toHaveLength(8);
+   fireEvent.click(within(alive).getByRole('button', { name: 'Show all (11)' }));
+   expect(within(alive).getAllByRole('listitem')).toHaveLength(11);
+   // One copy of the era panel: none under the table.
+   expect(screen.getAllByText(/^Era \d+ of \d+$/)).toHaveLength(1);
+   fireEvent.click(screen.getByRole('button', { name: /^Patriarchs/ }));
+   expect(screen.getByRole('button', { name: /^Exile/ })).toHaveAttribute('aria-expanded', 'false');
+   fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
+   const again = screen.getByRole('heading', { name: 'Who was alive' }).parentElement!;
+   expect(within(again).getAllByRole('listitem')).toHaveLength(8);
+   fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
+   expect(screen.getByRole('button', { name: /^Exile/ })).toHaveAttribute('aria-expanded', 'false');
+   expect(window.location.search).toContain('era=era-exile');
+});
+
 it('leaves plain wheel scrolling to the page and zooms only with a modifier', async () => {
    renderView();
    const svg = await screen.findByRole('img');
-   const group = svg.firstElementChild!;
+   const group = svg.querySelector('[data-pan-zoom] > g')!;
    const initial = group.getAttribute('transform');
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100 })).toBe(true);
    expect(group.getAttribute('transform')).toBe(initial);
@@ -215,4 +313,118 @@ it('leaves plain wheel scrolling to the page and zooms only with a modifier', as
    await waitFor(() => expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 100, ctrlKey: true })).toBe(false));
    expect(group.getAttribute('transform')).not.toBe(initial);
    expect(svg).toHaveAttribute('viewBox', '0 0 860 800');
+});
+
+it('on a tablet (narrow, not a phone), caps the era lists and grows the labels so they render at 11px', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('(width < 900px)'), media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(710);
+   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(660);
+   const exiles = Array.from({ length: 11 }, (_, i) => ({ ...people.people.find(p => p.id === 'daniel')!, id: 'exile-' + i }));
+   renderView('?era=era-exile', { 'all/people.json': { people: exiles } });
+   const svg = await screen.findByRole('img');
+   // 11px on screen at 710 / 860 is 13.3 drawing units: rounded up to 14.
+   await waitFor(() => expect(svg.style.getPropertyValue('--spiral-font')).toBe('14px'));
+   const alive = (await screen.findByRole('heading', { name: 'Who was alive' })).parentElement!;
+   expect(within(alive).getAllByRole('listitem')).toHaveLength(8);
+   expect(within(alive).getByRole('button', { name: 'Show all (11)' })).toBeVisible();
+   vi.unstubAllGlobals();
+});
+
+it('on a touch screen, the labels note and the person legend use touch wording', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   renderView();
+   expect(await screen.findByText('Person · tap to pin')).toBeInTheDocument();
+   expect(screen.getByText(/tap an arc to pin the person/)).toBeInTheDocument();
+   expect(screen.queryByText(/hover/i)).toBeNull();
+   vi.unstubAllGlobals();
+});
+
+it('on a phone, a pinch moves with its midpoint from 1x: the content first under the fingers stays under them', async () => {
+   phone();
+   renderView();
+   const svg = await screen.findByRole('img');
+   const layer = svg.querySelector('[data-pan-zoom]')!;
+   const drawing = svg.parentElement!;
+   act(() => {
+      // One finger stays at 250; the other spreads from 350 to 450: the midpoint moves from 300 to 350 (client px).
+      pointer('pointerdown', drawing, 1, 250, 300);
+      pointer('pointerdown', drawing, 2, 350, 300);
+      pointer('pointermove', window, 2, 450, 300);
+      pointer('pointerup', window, 1, 250, 300);
+      pointer('pointerup', window, 2, 450, 300);
+   });
+   // The layer's transform is in viewBox units: 430 element px show 860 units.
+   const [ , tx, , k ] = layer.getAttribute('transform')!.match(/translate\((\S+) (\S+)\) scale\((\S+)\)/)!.map(Number);
+   expect(k).toBe(2);
+   // Element x 220 (client 300) was under the first midpoint; it is now under the second (client 350).
+   expect(80 + tx / 2 + 220 * k).toBeCloseTo(350);
+});
+
+it('on a landscape phone the labels are sized from the measured drawing: none under 11px, 11px or more by 2.5x', async () => {
+   phone();
+   // The height cap leaves a 260px-wide drawing.
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(260);
+   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(242);
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(80, 120, 260, 242));
+   renderView();
+   const svg = await screen.findByRole('img');
+   const font = () => parseFloat(svg.style.getPropertyValue('--spiral-font') || '12');
+   const k = () => Number(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')!.match(/scale\((\S+)\)/)![1]);
+   const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
+   for (let i = 0; i < 6; i++) {
+      const shown = svg.querySelectorAll('text').length > 0;
+      expect(shown).toBe(font() * 260 / 860 * k() >= 11 - 1e-6 && k() >= 2);
+      if (k() >= 2.5) expect(shown).toBe(true);
+      fireEvent.click(zoomIn);
+   }
+   expect(k()).toBe(3);
+});
+
+it('on a touch tablet (under 1100px, coarse) the spiral pinches and zooms with its tools; its labels stay at 1x', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 1100px) and (pointer: coarse)' || query === '(pointer: coarse)',
+      media: query, addEventListener: () => undefined, removeEventListener: () => undefined }));
+   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(640);
+   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(595);
+   renderView();
+   const svg = await screen.findByRole('img');
+   expect(svg.parentElement).toHaveStyle({ touchAction: 'pan-y' });
+   expect(svg.querySelectorAll('text').length).toBeGreaterThan(0);
+   fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+   expect(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')).toMatch(/scale\(1\.25\)/);
+   expect(svg.parentElement).toHaveStyle({ touchAction: 'none' });
+});
+
+it('on a tablet, an era’s expanded lists do not follow it to another era and back', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('(width < 900px)'), media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   const exiles = Array.from({ length: 11 }, (_, i) => ({ ...people.people.find(p => p.id === 'daniel')!, id: 'exile-' + i }));
+   renderView('?era=era-exile', { 'all/people.json': { people: exiles } });
+   const alive = () => screen.getByRole('heading', { name: 'Who was alive' }).parentElement!;
+   await screen.findByRole('heading', { name: 'Who was alive' });
+   fireEvent.click(within(alive()).getByRole('button', { name: 'Show all (11)' }));
+   expect(within(alive()).getAllByRole('listitem')).toHaveLength(11);
+   fireEvent.click(screen.getByRole('button', { name: /^Patriarchs/ }));
+   fireEvent.click(screen.getByRole('button', { name: /^Exile/ }));
+   expect(within(alive()).getAllByRole('listitem')).toHaveLength(8);
+   vi.unstubAllGlobals();
+});
+
+it('starts with the era folded on a landscape phone, then shows two rows with access to the rest', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('(orientation: landscape)') || query.includes('(width < 900px)'),
+      media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const exiles = Array.from({ length: 11 }, (_, i) => ({ ...people.people.find(p => p.id === 'daniel')!, id: 'exile-' + i }));
+      renderView('?era=era-exile', { 'all/people.json': { people: exiles } });
+      const era = await screen.findByRole('button', { name: /^Exile/ });
+      expect(era).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(era);
+      const alive = within(screen.getByRole('heading', { name: 'Who was alive' }).parentElement!);
+      expect(alive.getAllByRole('listitem')).toHaveLength(2);
+      fireEvent.click(alive.getByRole('button', { name: 'Show all (11)' }));
+      expect(alive.getAllByRole('listitem')).toHaveLength(11);
+   } finally { vi.unstubAllGlobals(); }
 });

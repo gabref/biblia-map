@@ -256,12 +256,19 @@ describe('lazy dictionaries', () => {
    it('initI18n() loads only the locale resolved from ?lang=', async () => {
       window.history.replaceState({}, '', '/about?lang=it');
       const i18n = await freshI18n();
+      const requestIdle = vi.fn();
+      vi.stubGlobal('requestIdleCallback', requestIdle);
 
-      await expect(i18n.initI18n()).resolves.toBe('it');
-      expect(i18n.isLocaleLoaded('it')).toBe(true);
-      expect(i18n.isLocaleLoaded('en')).toBe(false);
-      expect(i18n.getRenderedLocale()).toBe('it');
-      expect(i18n.t('shell.nav.read')).toBe('Leggi');
+      try {
+         await expect(i18n.initI18n()).resolves.toBe('it');
+         expect(i18n.isLocaleLoaded('it')).toBe(true);
+         expect(i18n.isLocaleLoaded('en')).toBe(false);
+         expect(requestIdle).not.toHaveBeenCalled();
+         expect(i18n.getRenderedLocale()).toBe('it');
+         expect(i18n.t('shell.nav.read')).toBe('Leggi');
+      } finally {
+         vi.unstubAllGlobals();
+      }
    });
 
    it('follows the same resolution order (stored choice over navigator)', async () => {

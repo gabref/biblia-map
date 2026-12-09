@@ -545,6 +545,39 @@
    color: var(--ink-2);
 }
 
+/*
+ * "Between the testaments" keeps its 2x2 grid. When the card is so narrow that the row-label
+ * column would drop under 80px (0.3 x table width - 9.6px of spacing: under 299px of table),
+ * each row label moves above its row. The query measures the card's content box = the table.
+ */
+.ins-testament {
+   container: ins-testament / inline-size;
+}
+
+@container ins-testament (max-width: 298px) {
+   .ins-flow-matrix,
+   .ins-flow-matrix thead,
+   .ins-flow-matrix tbody {
+      display: block;
+   }
+
+   .ins-flow-matrix tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-bottom: var(--space-2);
+   }
+
+   .ins-flow-matrix thead td {
+      display: none;
+   }
+
+   .ins-flow-matrix tbody th {
+      grid-column: 1 / -1;
+      margin-top: var(--space-1);
+   }
+}
+
 /* ---------- Chord ---------- */
 
 .ins-chord-layout {
@@ -763,8 +796,12 @@
 
 /* Book matrix */
 
-.ins-matrix-scroll {
+.ins-matrix-wrap {
+   min-width: 0;
    padding: var(--space-3) var(--space-4) 0;
+}
+
+.ins-matrix-scroll {
    overflow-x: auto;
 }
 
@@ -789,7 +826,7 @@
 
 .ins-matrix__axis {
    fill: var(--ink-3);
-   font-size: 9px;
+   font-size: var(--text-2xs);
    font-weight: 600;
 }
 
@@ -1334,6 +1371,14 @@
    animation: ins-grow-y var(--dur-slower) var(--ease-enter) backwards;
 }
 
+@media (max-width: 760px), (pointer: coarse) {
+   .ins-spark { min-width: calc(var(--ins-chapters) * var(--tap-min)); }
+   .ins-spark__bars { gap: 0; }
+   .ins-spark__bars li { min-width: var(--tap-min); max-width: none; }
+   /* Keep a visible seam between bars without creating a gap between adjacent touch targets. */
+   .ins-spark__bar { padding-inline: calc(var(--space-1) / 4); }
+}
+
 .ins-spark__bar span {
    display: block;
    min-height: 1px;
@@ -1507,6 +1552,67 @@
 
    .ins-range {
       flex: 1 1 100%;
+      max-width: none;
+   }
+
+   /* Reference type: full width, equal columns. */
+   .ins-header__filter {
+      width: 100%;
+   }
+
+   .ins-header__filter .ui-tabs,
+   .ins-book-hubs__head .ui-tabs {
+      display: flex;
+      width: 100%;
+   }
+
+   /* Equal columns; a long label ("Riferimenti incrociati") wraps at a space instead of overflowing. */
+   .ins-header__filter .ui-tabs__tab,
+   .ins-book-hubs__head .ui-tabs__tab {
+      flex: 1 1 0;
+      line-height: var(--leading-snug);
+      text-align: center;
+      text-wrap: balance;
+      white-space: normal;
+   }
+
+   /* Hub verses (book profile): title on its own row, the segmented control full width below. */
+   .ins-book-hubs__head {
+      flex-direction: column;
+      align-items: stretch;
+   }
+
+   .ins-book-hubs__head .ui-card__action {
+      flex-shrink: 1;
+   }
+
+   /*
+    * Books matrix: drawn at its natural size (10px cells) in a region that scrolls both ways,
+    * instead of squeezing 66 columns into the card.
+    */
+   .ins-matrix-scroll {
+      max-height: 70dvh;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border-radius: var(--radius-sm);
+   }
+
+   .ins-matrix-scroll:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+   }
+
+   .ins-matrix {
+      width: var(--ins-matrix-size);
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+   }
+
+   /* The read-out of a tapped cell clears the sticky top bar and the tab bar when scrolled to. */
+   .ins-chord-picked {
+      scroll-margin-top: calc(var(--topbar-h) + var(--space-3));
+      scroll-margin-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--space-3));
    }
 
    .ins-strip-legend {
@@ -1556,6 +1662,8 @@
 
    .ins-range input {
       height: var(--tap-min);
+      min-height: var(--tap-min);
+      margin: 0;
    }
 
    .ins-more {

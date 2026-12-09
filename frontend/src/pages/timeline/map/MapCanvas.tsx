@@ -1,9 +1,10 @@
-import { useEffect, useId, useMemo, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { geoPath, type GeoProjection } from 'd3-geo';
 import { Globe, House, Maximize2, Minimize2, X } from 'lucide-react';
-import type { FeatureCollection, MultiLineString } from 'geojson';
+import type { MultiLineString } from 'geojson';
 import { ErrorState } from '../../../components/ErrorState';
-import { useLocale, useT } from '../../../i18n';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { useLocale, useT, type Locale } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import type { Journey, Person, Position, Territory } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
@@ -11,9 +12,10 @@ import { paletteVar } from '../../../timeline/format/colors';
 import { formatYear } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
-import { useBaseMap } from './baseMap';
+import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
 import { inside, isUncertain, legStyle, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
-import { clampView, KYW, MAP_H, MAP_W, mapProjection, pxPerDegree, START_VIEW, viewBounds, ZOOM_MIN, zoomAt, type MapView } from './projection';
+import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
 export interface MapCanvasProps {
@@ -26,25 +28,85 @@ export interface MapCanvasProps {
    enlarged?: boolean; onEnlarge?(): void;
    content?: ReturnType<typeof mapContent>;
    landMap?: ReturnType<typeof useBaseMap>;
+   /** Told the measured stage on phones (undefined for the 900x560 desktop stage), so the page computes content and fits for it. */
+   onSize?(size: MapSize | undefined): void;
+   /** Receives the map's focusable surface (the selection sheet returns focus to it). */
+   focusRef?: React.RefObject<HTMLElement | null>;
+}
+/**
+ * Where the map draws its measured stage at 1:1 instead of the 900:560 ratio (design 5.10): phones, and a phone held
+ * sideways (1.8). The sideways branch stops at the desktop band: a short desktop window (1280x480) keeps the 900x560 stage.
+ */
+export const MAP_PHONE = '(max-width: 760px), (orientation: landscape) and (max-height: 500px) and (width < 1100px)';
+/** Double tap: two touch taps within this time and distance zoom in by two wheel steps. */
+const DOUBLE_TAP_MS = 300, DOUBLE_TAP_PX = 24, DOUBLE_TAP_ZOOM = 1.5625;
+
+/** The stage's size in CSS pixels while `on`, kept by a ResizeObserver; undefined otherwise. */
+function useStageSize(ref: React.RefObject<Element | null>, on: boolean, exact = false): MapSize | undefined {
+   const [ size, setSize ] = useState<MapSize>();
+   useLayoutEffect(() => {
+      const element = ref.current;
+      if (!on || !element) return;
+      function measure() {
+         const { width: w, height: h } = exact ? element!.getBoundingClientRect()
+            : { width: element!.clientWidth, height: element!.clientHeight };
+         if (w > 0 && h > 0) setSize(previous => previous?.w === w && previous.h === h ? previous : { w, h });
+      }
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(element);
+      return () => observer.disconnect();
+   }, [ ref, on, exact ]);
+   return on ? size : undefined;
 }
 const continents = [
    [ 'europe', 16, 49.5 ], [ 'asia', 96, 46 ], [ 'africa', 21, 3 ], [ 'northAmerica', -101, 46 ],
    [ 'southAmerica', -59, -11 ], [ 'oceania', 134, -25 ], [ 'atlantic', -36, 27 ], [ 'pacific', -140, 8 ], [ 'indian', 80, -22 ],
 ] as const;
 
-function Geography({ features, projection, land, borders, props, inset = false }: {
-   features: ReturnType<typeof mapContent>['main']; projection: GeoProjection; land: FeatureCollection | null;
-   borders: MultiLineString | null; props: MapCanvasProps; inset?: boolean;
+type LabelBoxes = ReturnType<typeof createLabelBoxes>;
+interface PlaceLabel { name: string; extra: string; x?: number; y: number }
+/**
+ * Where each place's label goes, claimed in `boxes` in drawing order. The main map passes the same box set on to the
+ * people labels, so a person's name never covers a place's.
+ */
+function layoutPlaceLabels(places: ReturnType<typeof mapContent>['main']['places'], projection: GeoProjection,
+   props: Pick<MapCanvasProps, 'base' | 'layers'>, locale: Locale, boxes: LabelBoxes, scale = 1): Map<string, PlaceLabel> {
+   const [ halfWidth, halfHeight ] = projection.translate();
+   const modern = props.base === 'new';
+   const labels = new Map<string, PlaceLabel>();
+   for (const { place } of places) {
+      const [ x, y ] = projection([ place.lon!, place.lat! ])!;
+      const showAncient = !modern && props.layers.has('places');
+      const today = modern || props.layers.has('mcity') ? txt(place.today?.name, locale) : '';
+      const name = showAncient ? txt(place.name, locale) : today;
+      const extra = showAncient && today ? ' (' + today + ')' : '';
+      const labelWidth = textWidth(name + extra, 11 * scale);
+      const labelY = Math.max(11 * scale, Math.min(halfHeight * 2 - 3, y - 3 * scale));
+      const labelX = [ x + 6 * scale, x - 6 * scale - labelWidth ].find(left => left >= 0 && left + labelWidth <= halfWidth * 2
+         && boxes.fits(left, labelY - 10 * scale, labelWidth, 13 * scale, 1));
+      labels.set(place.id, { name, extra, x: labelX, y: labelY });
+   }
+   return labels;
+}
+function Coastline({ path, view, size }: { path: string | null; view: MapView; size: MapSize }) {
+   return path && <g transform={coastlineTransform(view, size)}>
+      <path d={path} fill="var(--land)" stroke="var(--coast)" vectorEffect="non-scaling-stroke" />
+   </g>;
+}
+function Geography({ features, projection, borders, props, inset = false, labels: given, labelScale = 1 }: {
+   features: ReturnType<typeof mapContent>['main']; projection: GeoProjection;
+   borders: MultiLineString | null; props: MapCanvasProps; inset?: boolean; labelScale?: number;
+   /** Place labels laid out by the caller (the main map shares its box set with the people labels). */
+   labels?: Map<string, PlaceLabel>;
 }): React.ReactElement {
    const locale = useLocale();
    const path = useMemo(() => geoPath(projection), [ projection ]);
-   const landPath = useMemo(() => land && path(land), [ land, path ]);
    const borderPath = useMemo(() => borders && path(borders), [ borders, path ]);
-   const boxes = createLabelBoxes();
-   const [ halfWidth, halfHeight ] = projection.translate();
+   const labels = given ?? layoutPlaceLabels(features.places, projection, props, locale, createLabelBoxes(), labelScale);
    const modern = props.base === 'new';
    return <>
-      {landPath && <path d={landPath} fill="var(--land)" stroke="var(--coast)" vectorEffect="non-scaling-stroke" />}
       {features.territories.map(({ territory, dashed }) => {
          // D3 spherical polygons use closed, clockwise outer rings. The contract stores open CCW rings.
          const coordinates = territory.polygons.map(polygon => polygon.map(ring => [ ...ring, ring[0] ].reverse()));
@@ -59,13 +121,7 @@ function Geography({ features, projection, land, borders, props, inset = false }
       {features.places.map(({ place, state }) => {
          const [ x, y ] = projection([ place.lon!, place.lat! ])!;
          const showAncient = !modern && props.layers.has('places');
-         const today = modern || props.layers.has('mcity') ? txt(place.today?.name, locale) : '';
-         const name = showAncient ? txt(place.name, locale) : today;
-         const extra = showAncient && today ? ' (' + today + ')' : '';
-         const labelWidth = textWidth(name + extra);
-         const labelY = Math.max(11, Math.min(halfHeight * 2 - 3, y - 3));
-         const labelX = [ x + 6, x - 6 - labelWidth ].find(left => left >= 0 && left + labelWidth <= halfWidth * 2
-            && boxes.fits(left, labelY - 10, labelWidth, 13, 1));
+         const { name, extra, x: labelX, y: labelY } = labels.get(place.id)!;
          const picked = props.pick?.id === place.id;
          const uncertain = isUncertain(place.confidence);
          const ink = showAncient ? 'var(--ink)' : 'var(--accent)';
@@ -82,9 +138,14 @@ function Geography({ features, projection, land, borders, props, inset = false }
    </>;
 }
 
-function Routes({ journeys, projection, props }: { journeys: Journey[]; projection: GeoProjection; props: MapCanvasProps }): React.ReactElement {
+function Routes({ journeys, projection, props, size, phone, labelScale }: {
+   journeys: Journey[]; projection: GeoProjection; props: MapCanvasProps; size: MapSize; phone: boolean; labelScale: number;
+}): React.ReactElement {
+   // Stop numbers: 11px on a phone (drawn 1:1) and on a scaled-down tablet stage; the desktop's 9 otherwise.
+   const stop = phone ? { r: 8, font: 11, y: 4 } : labelScale > 1 ? { r: 8 * labelScale, font: 11 * labelScale, y: 4 * labelScale }
+      : { r: 7, font: 9, y: 3 };
    const markerId = useId();
-   const bounds = viewBounds(props.view);
+   const bounds = viewBounds(props.view, size.w, size.h);
    const path = geoPath(projection);
    return <g pointerEvents="none">{journeys.map(journey => {
       const color = props.colorOf(journey.id), arrow = markerId + journey.id;
@@ -103,71 +164,164 @@ function Routes({ journeys, projection, props }: { journeys: Journey[]; projecti
             const { lon, lat } = entry.row;
             if (lon === null || lat === null || !inside(lon, lat, bounds)) return null;
             const [ x, y ] = projection([ lon, lat ])!;
-            return <g key={i} transform={`translate(${x} ${y})`}><circle r={7} stroke={color} fill="var(--surface)"
+            return <g key={i} transform={`translate(${x} ${y})`}><circle r={stop.r} stroke={color} fill="var(--surface)"
                strokeDasharray={isUncertain(entry.row.confidence) ? '3 2' : undefined} />
-               <text y={3} textAnchor="middle" fill="var(--ink)" fontSize={9}>{i + 1}</text></g>;
+               <text y={stop.y} textAnchor="middle" fill="var(--ink)" fontSize={stop.font}>{i + 1}</text></g>;
          })}
       </g>;
    })}</g>;
 }
 
-function pointInMap(element: HTMLElement, x: number, y: number): Position {
+function pointInMap(element: Element, x: number, y: number, { w, h }: MapSize): Position {
    const rect = element.getBoundingClientRect();
-   return [ (x - rect.left) * MAP_W / (rect.width || MAP_W), (y - rect.top) * MAP_H / (rect.height || MAP_H) ];
+   return [ (x - rect.left) * w / (rect.width || w), (y - rect.top) * h / (rect.height || h) ];
 }
+const distance = ([ ax, ay ]: Position, [ bx, by ]: Position) => Math.hypot(bx - ax, by - ay);
+const midpoint = ([ ax, ay ]: Position, [ bx, by ]: Position): Position => [ (ax + bx) / 2, (ay + by) / 2 ];
 export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const { view, year, store, onView, base, layers, lens, divisions } = props;
    const t = useT(), locale = useLocale();
    const ownLand = useBaseMap('land', !props.landMap);
    const land = props.landMap ?? ownLand, borders = useBaseMap('borders', base === 'new' || layers.has('mbord'));
-   const container = useRef<HTMLDivElement>(null);
+   const container = useRef<HTMLDivElement>(null), surface = useRef<HTMLDivElement | null>(null);
    const drag = useRef<{ x: number; y: number; view: MapView; moved: boolean } | null>(null);
+   // Pointers down on the map: two of them pinch (zoom around their midpoint, pan by its movement).
+   const pointers = useRef(new Map<number, Position>());
+   const pinch = useRef<{ d: number; mid: Position; view: MapView } | null>(null);
+   const pinchFrame = useRef<number | null>(null);
+   const pendingPinch = useRef<{ gesture: NonNullable<typeof pinch.current>; a: Position; b: Position } | null>(null);
+   const pinchUpdate = useRef({ onView, size: MAP_SIZE });
+   // MapView stores the objects we emit. A React commit can acknowledge an earlier frame
+   // after a newer one was already sent, so track each unacknowledged view by identity.
+   const pinchViews = useRef<WeakSet<MapView> | null>(null);
+   const lastTap = useRef<{ at: number; x: number; y: number } | null>(null);
    const suppressClick = useRef(false);
-   const projection = useMemo(() => mapProjection(view), [ view ]);
-   const content = props.content ?? mapContent(props);
+   const phone = useMediaQuery(MAP_PHONE), narrow = useTimelineNarrow();
+   const measured = useStageSize(surface, phone);
+   const size = measured ?? MAP_SIZE;
+   useLayoutEffect(() => { pinchUpdate.current = { onView, size }; }, [ onView, size ]);
+   function cancelPinch() {
+      if (pinchFrame.current !== null) cancelAnimationFrame(pinchFrame.current);
+      pinchFrame.current = null; pendingPinch.current = null;
+      pinch.current = null;
+      pinchViews.current = null;
+   }
+   useLayoutEffect(() => {
+      if (pinchViews.current?.delete(view)) return;
+      cancelPinch();
+   }, [ view ]);
+   useLayoutEffect(() => cancelPinch, []);
+   // A tablet draws the 900:560 stage smaller than 900px: labels grow in viewBox units to stay 11px on screen (1.3).
+   const shown = useStageSize(surface, narrow, true);
+   const labelScale = shown ? Math.max(1, size.w / shown.w) : 1;
+   const onSize = useRef(props.onSize);
+   useLayoutEffect(() => { onSize.current = props.onSize; }, [ props.onSize ]);
+   useLayoutEffect(() => { onSize.current?.(measured); }, [ measured ]);
+   const projection = useMemo(() => mapProjection(view, size.w, size.h), [ view, size ]);
+   const content = props.content ?? mapContent({ ...props, size });
    const { main, detail, inset, scene } = content;
+   const detailed = view.zoom >= COAST_DETAIL_ZOOM;
+   const fineLand = useDetailedCoastline(!!land.land);
    const journeys = base === 'new' ? [] : props.allJourneys && props.selected
       ? store.journeys().filter(j => j.people[0] === props.selected!.id) : props.journey ? [ props.journey ] : [];
    const world = pxPerDegree(view) < 6, max = lens === 'max';
    const { magnification, width, height, view: lensView, fits: lensFits, shown: showLens } = inset;
+   const lensSvg = useRef<SVGSVGElement>(null);
+   const lensShown = useStageSize(lensSvg, !!detail, true);
+   const lensLabelScale = lensShown ? Math.max(1, width / lensShown.w) : labelScale;
    const lensProjection = useMemo(() => mapProjection(lensView, width, height), [ max ]);
    const [ w, s, e, n ] = viewBounds(lensView, width, height);
    const [ left, top ] = projection([ w, n ])!, [ right, bottom ] = projection([ e, s ])!;
-   const home = view.lon === START_VIEW.lon && view.lat === START_VIEW.lat && view.zoom === START_VIEW.zoom;
-   const center: Position = [ MAP_W / 2, MAP_H / 2 ];
+   const start = startView(measured);
+   const home = sameView(view, start);
+   const center: Position = [ size.w / 2, size.h / 2 ];
    useEffect(() => {
       const element = container.current!;
       function wheel(event: WheelEvent) {
          event.preventDefault();
-         if (event.deltaY) onView(zoomAt(view, event.deltaY < 0 ? 1.25 : 0.8, pointInMap(element, event.clientX, event.clientY)));
+         if (event.deltaY) onView(zoomAt(view, event.deltaY < 0 ? 1.25 : 0.8, pointInMap(element, event.clientX, event.clientY, size), size));
       }
       element.addEventListener('wheel', wheel, { passive: false });
       return () => element.removeEventListener('wheel', wheel);
-   }, [ view, onView ]);
-   const geography = { land: land.land, borders: borders.borders, props };
+   }, [ view, onView, size ]);
+   const geography = { borders: borders.borders, props };
    const atlasError = land.error ? land : borders;
+   // One box set for the main map: place labels claim theirs first, then people labels fit around them.
    const peopleLabels = createLabelBoxes();
+   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale);
+   function endPointer(id: number) {
+      pointers.current.delete(id);
+      if (pinch.current && pointers.current.size < 2) {
+         // The pinch is over. A finger still down does not take over as a drag: the map would jump to it.
+         pinch.current = null; drag.current = null; suppressClick.current = true;
+         return true;
+      }
+      return false;
+   }
+   const zoomButtons = [
+      <button key="in" aria-label={t('timeline.map.zoomIn')} onClick={() => onView(zoomAt(view, 1.25, center, size))}>+</button>,
+      <button key="out" aria-label={t('timeline.map.zoomOut')} onClick={() => onView(zoomAt(view, 0.8, center, size))}>−</button>,
+   ];
+   const iconSize = phone ? 18 : 14;
+   // A short measured stage (a phone held sideways) shrinks the lens so it stays inside the map.
+   const lensFit = measured ? Math.min(1, (measured.h - 16) / height) : 1;
    return <section className="map-well">
-      <div className="map-well-head"><span className="caption">{home ? t('timeline.map.view.start') : view.zoom === ZOOM_MIN
-         ? t('timeline.map.view.world') : t('timeline.map.view.zoom', { percent: Math.round(view.zoom / START_VIEW.zoom * 100) })}
+      <div className="map-well-head"><span className="caption">{home ? t('timeline.map.view.start') : view.zoom === zoomMin(size)
+         ? t('timeline.map.view.world') : t('timeline.map.view.zoom', { percent: Math.round(view.zoom / start.zoom * 100) })}
          {props.enlarged && ' · ' + t('timeline.map.view.enlarged')}</span>
-         {props.onEnlarge && <button onClick={props.onEnlarge}>{t(props.enlarged ? 'timeline.map.reduce' : 'timeline.map.enlarge')}</button>}</div>
-      <div className="map-stage" ref={container}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
+         {/* On a phone the stage already takes the screen: "Enlarge" would only hide the panels below. */}
+         {props.onEnlarge && !phone && <button onClick={props.onEnlarge}>{t(props.enlarged ? 'timeline.map.reduce' : 'timeline.map.enlarge')}</button>}</div>
+      <div className="map-stage" ref={container} style={labelScale > 1 ? { '--map-label-scale': labelScale } as React.CSSProperties : undefined}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
+         ref={element => { surface.current = element; if (props.focusRef) props.focusRef.current = element; }}
          onKeyDown={event => {
             const delta: Record<string, Position> = { ArrowLeft: [ -40, 0 ], ArrowRight: [ 40, 0 ], ArrowUp: [ 0, 40 ], ArrowDown: [ 0, -40 ] };
             if (delta[event.key]) {
                const [ dx, dy ] = delta[event.key];
-               onView(clampView({ ...view, lon: view.lon + dx / pxPerDegree(view), lat: view.lat + dy / (KYW * view.zoom) }));
-            } else if ([ '+', '=', '-', '−' ].includes(event.key)) onView(zoomAt(view, ['-', '−'].includes(event.key) ? 0.8 : 1.25, center));
+               onView(clampView({ ...view, lon: view.lon + dx / pxPerDegree(view), lat: view.lat + dy / (KYW * view.zoom) }, size));
+            } else if ([ '+', '=', '-', '−' ].includes(event.key)) onView(zoomAt(view, ['-', '−'].includes(event.key) ? 0.8 : 1.25, center, size));
             else return;
             event.preventDefault();
          }}
          onPointerDown={event => {
             if (event.button !== 0) return;
+            if (event.isPrimary) { pointers.current.clear(); pinch.current = null; }
+            pointers.current.set(event.pointerId, [ event.clientX, event.clientY ]);
+            if (pointers.current.size === 2) {
+               const [ a, b ] = [ ...pointers.current.values() ];
+               pinch.current = { d: distance(a, b), mid: midpoint(a, b), view };
+               drag.current = null; lastTap.current = null; suppressClick.current = true;
+               return;
+            }
+            if (pointers.current.size > 2) return;
             drag.current = { x: event.clientX, y: event.clientY, view, moved: false };
             suppressClick.current = false;
          }}
          onPointerMove={event => {
+            const gesture = pinch.current;
+            if (gesture && pointers.current.has(event.pointerId)) {
+               pointers.current.set(event.pointerId, [ event.clientX, event.clientY ]);
+               const [ a, b ] = pointers.current.values();
+               pendingPinch.current = { gesture, a, b };
+               if (pinchFrame.current === null) pinchFrame.current = requestAnimationFrame(() => {
+                  pinchFrame.current = null;
+                  const pending = pendingPinch.current, element = surface.current;
+                  pendingPinch.current = null;
+                  if (!pending || !element) return;
+                  const { gesture, a, b } = pending;
+                  const { onView, size } = pinchUpdate.current;
+                  const mid = midpoint(a, b), d = distance(a, b);
+                  const rect = element.getBoundingClientRect();
+                  const sx = size.w / (rect.width || size.w), sy = size.h / (rect.height || size.h);
+                  const zoomed = zoomAt(gesture.view, gesture.d > 0 && d > 0 ? d / gesture.d : 1,
+                     [ (gesture.mid[0] - rect.left) * sx, (gesture.mid[1] - rect.top) * sy ], size);
+                  // The place first under the fingers follows their midpoint, even if they lifted before this frame.
+                  const next = clampView({ zoom: zoomed.zoom, lon: zoomed.lon - (mid[0] - gesture.mid[0]) * sx / pxPerDegree(zoomed),
+                     lat: zoomed.lat + (mid[1] - gesture.mid[1]) * sy / (KYW * zoomed.zoom) }, size);
+                  (pinchViews.current ??= new WeakSet()).add(next);
+                  onView(next);
+               });
+               return;
+            }
             const start = drag.current;
             if (!start || !event.buttons) return;
             const dx = event.clientX - start.x, dy = event.clientY - start.y;
@@ -175,64 +329,86 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             start.moved = true;
             event.currentTarget.setPointerCapture?.(event.pointerId);
             const rect = event.currentTarget.getBoundingClientRect();
-            onView(clampView({ ...start.view, lon: start.view.lon - dx * MAP_W / (rect.width || MAP_W) / pxPerDegree(start.view),
-               lat: start.view.lat + dy * MAP_H / (rect.height || MAP_H) / (KYW * start.view.zoom) }));
+            onView(clampView({ ...start.view, lon: start.view.lon - dx * size.w / (rect.width || size.w) / pxPerDegree(start.view),
+               lat: start.view.lat + dy * size.h / (rect.height || size.h) / (KYW * start.view.zoom) }, size));
          }}
-         onPointerUp={() => { suppressClick.current = !!drag.current?.moved; drag.current = null; }}
-         onPointerCancel={() => { drag.current = null; }}
+         onPointerUp={event => {
+            if (endPointer(event.pointerId)) return;
+            const current = drag.current;
+            if (!current) return;
+            suppressClick.current = current.moved; drag.current = null;
+            if (current.moved || event.pointerType !== 'touch') return;
+            // A second tap close in time and place zooms in there. Its click must not pick what it lands on.
+            const now = Date.now(), last = lastTap.current;
+            if (last && now - last.at <= DOUBLE_TAP_MS && Math.hypot(event.clientX - last.x, event.clientY - last.y) <= DOUBLE_TAP_PX) {
+               lastTap.current = null; suppressClick.current = true;
+               onView(zoomAt(view, DOUBLE_TAP_ZOOM, pointInMap(event.currentTarget, event.clientX, event.clientY, size), size));
+            } else lastTap.current = { at: now, x: event.clientX, y: event.clientY };
+         }}
+         onPointerCancel={event => { endPointer(event.pointerId); drag.current = null; lastTap.current = null; }}
          onClickCapture={event => { if (suppressClick.current) { event.stopPropagation(); suppressClick.current = false; } }}
          onClick={() => props.onPick(null)}>
-         <svg viewBox="0 0 900 560" role="img" aria-label={t('timeline.map.takeaway', { year: formatYear(year, locale),
+         <svg viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label={t('timeline.map.takeaway', { year: formatYear(year, locale),
             territories: content.territoryCount, places: content.places.length, people: scene.length })}>
-            <Geography {...geography} projection={projection} features={main} />
-            <Routes props={props} projection={projection} journeys={journeys} />
+            <Coastline path={(detailed && fineLand) || land.land} view={view} size={size} />
+            <Geography {...geography} projection={projection} features={main} labels={placeLabels} />
+            <Routes props={props} projection={projection} journeys={journeys} size={size} phone={!!measured} labelScale={labelScale} />
             {scene.map(({ person, lon, lat }) => {
                const [ x, y ] = projection([ lon, lat ])!, selected = props.selected?.id === person.id;
-               const name = txt(person.name, locale), labelWidth = textWidth(name);
-               const offset = [ 13, 27, -13, -27 ].find(dy => peopleLabels.fits(x + 6, y + dy - 10, labelWidth, 12, 1));
+               const name = txt(person.name, locale), labelWidth = textWidth(name, 11 * labelScale);
+               const offset = [ 13, 27, -13, -27 ].map(dy => dy * labelScale)
+                  .find(dy => peopleLabels.fits(x + 6 * labelScale, y + dy - 10 * labelScale, labelWidth, 12 * labelScale, 1));
                return <g key={person.id} data-person={person.id} className={cx(selected && 'map-moving-person')}
                   style={{ transform: `translate(${x}px, ${y}px)` }} onClick={ev => { ev.stopPropagation(); props.onSelect(person.id); }}>
                   {selected && <circle r={10} stroke="var(--select)" strokeWidth={2.4} fill="var(--select-soft)" />}
                   <circle r={3.4} fill={paletteVar(person.color)} />
-                  {offset !== undefined && <text x={6} y={offset} className="map-label" fill="var(--ink)">{name}</text>}
+                  {offset !== undefined && <text x={6 * labelScale} y={offset} className="map-label" fill="var(--ink)">{name}</text>}
                </g>;
             })}
             {world && continents.map(([ key, lon, lat ]) => {
-               if (!inside(lon, lat, viewBounds(view))) return null;
+               if (!inside(lon, lat, viewBounds(view, size.w, size.h))) return null;
                const [ x, y ] = projection([ lon, lat ])!;
                return <text key={key} x={x} y={y} textAnchor="middle" className="map-label" fill="var(--ink-2)">{t(`timeline.map.world.${key}`)}</text>;
             })}
-            {showLens && right >= 0 && left <= MAP_W && bottom >= 0 && top <= MAP_H && <rect x={left} y={top} width={right-left} height={bottom-top}
+            {showLens && right >= 0 && left <= size.w && bottom >= 0 && top <= size.h && <rect x={left} y={top} width={right-left} height={bottom-top}
                fill="none" stroke="var(--ink-2)" strokeDasharray="4 3" pointerEvents="none" />}
          </svg>
       </div>
       <div className="map-tools">
-         <div role="group" aria-label={t('timeline.map.zoom')} className="tl-seg">
-            <button aria-label={t('timeline.map.zoomOut')} onClick={() => onView(zoomAt(view, 0.8, center))}>−</button>
-            <button aria-label={t('timeline.map.zoomIn')} onClick={() => onView(zoomAt(view, 1.25, center))}>+</button>
-            <button aria-label={t('timeline.map.view.start')} onClick={() => { props.onBack?.(); onView(START_VIEW); }}><House size={14} /></button>
-            <button aria-label={t('timeline.map.view.world')} onClick={() => { props.onBack?.(); onView({ lon: 0, lat: 12, zoom: ZOOM_MIN }); }}><Globe size={14} /></button>
+         {/* Phones: a vertical stack at the bottom right (thumb side), "+" on top. */}
+         <div role="group" aria-label={t('timeline.map.zoom')} className="tl-seg map-zoom-tools">
+            {phone ? zoomButtons : [ ...zoomButtons ].reverse()}
+            <button aria-label={t('timeline.map.view.start')} onClick={() => { props.onBack?.(); onView(startView(measured)); }}><House size={iconSize} /></button>
+            <button aria-label={t('timeline.map.view.world')} onClick={() => { props.onBack?.(); onView(worldView(measured)); }}><Globe size={iconSize} /></button>
          </div>
-         <div role="group" aria-label={t('timeline.map.base')} className="tl-seg">{([ 'old', 'new' ] as const).map(b =>
+         <div role="group" aria-label={t('timeline.map.base')} className="tl-seg map-base-tools">{([ 'old', 'new' ] as const).map(b =>
             <button key={b} aria-pressed={base === b} onClick={() => props.onBase(b)}>{t(`timeline.map.base.${b}`)}</button>)}</div>
          {divisions && <div className="map-crumb"><button onClick={props.onBack}>‹ {t('timeline.map.crumb.back')}</button> · {txt(divisions.name, locale)} › {t('timeline.map.crumb.count', { count: divisions.divisions.length })}</div>}
       </div>
-      {detail ? <div className="map-lens" style={{ width: width / MAP_W * 100 + '%' }}>
-         <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" onClick={() => props.onPick(null)}>
-            <Geography {...geography} inset projection={lensProjection} features={detail} />
+      {detail ? <div className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
+         <svg ref={lensSvg} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
+            style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties} onClick={() => props.onPick(null)}>
+            <Coastline path={fineLand ?? land.land} view={lensView} size={{ w: width, h: height }} />
+            <Geography {...geography} inset projection={lensProjection} features={detail} labelScale={lensLabelScale} />
          </svg>
-         <div className="map-lens-head"><span>{t('timeline.map.lens.title')}</span> ×{(magnification / pxPerDegree(view)).toFixed(1)}
-            <button aria-label={t(max ? 'timeline.map.lens.restore' : 'timeline.map.lens.max')} onClick={() => props.onLens(max ? 'on' : 'max')}>
-               {max ? <Minimize2 size={12} /> : <Maximize2 size={12} />}</button>
-            <button aria-label={t('timeline.map.lens.close')} onClick={() => props.onLens('off')}><X size={12} /></button>
+         <div className="map-lens-head">
+            <div className="map-lens-title">
+               <span>{t('timeline.map.lens.title')}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
+            </div>
+            <div className="map-lens-actions">
+               <button aria-label={t(max ? 'timeline.map.lens.restore' : 'timeline.map.lens.max')} onClick={() => props.onLens(max ? 'on' : 'max')}>
+                  {max ? <Minimize2 size={12} /> : <Maximize2 size={12} />}</button>
+               <button aria-label={t('timeline.map.lens.close')} onClick={() => props.onLens('off')}><X size={12} /></button>
+            </div>
          </div></div> : <button className="map-lens-show" onClick={() => {
-            if (!lensFits) onView(START_VIEW);
+            if (!lensFits) onView(start);
             props.onLens('on');
          }}>{t('timeline.map.lens.show')}</button>}
       {!!journeys.length && <div className="map-route-legend">{([ 'land', 'sea', 'supposed' ] as const).map(key =>
          <span key={key}><i className={'map-key-' + key} />{t(`timeline.map.legend.${key}`)}</span>)}</div>}
       </div>
-      {(base === 'new' || layers.has('mbord') || layers.has('mcity')) && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}
+      {/* When narrow this caption moves into the page's one "Legend" disclosure (MapView). */}
+      {!narrow && (base === 'new' || layers.has('mbord') || layers.has('mcity')) && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}
       {atlasError.error && <ErrorState title={t('timeline.map.atlasError')} error={atlasError.error} onRetry={atlasError.retry} />}
    </section>;
 }

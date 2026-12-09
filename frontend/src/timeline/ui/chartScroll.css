@@ -1,0 +1,67 @@
+/* ChartScroll (design 4.2): scroll mode for time charts under 900px. From 900px the two elements stay, nothing scrolls. */
+.tl-chart-scroll { position: relative; min-width: 0; }
+.tl-chart-host { position: relative; width: 100%; }
+
+.tl-chart-scroll[data-scroll] {
+   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: thin;
+}
+.tl-chart-scroll[data-scroll]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* Edge fades: sticky overlays rather than a mask, so the sticky lane labels above them stay crisp. */
+.tl-chart-fades {
+   position: absolute; inset: 0; z-index: 2; display: flex; justify-content: space-between; pointer-events: none;
+}
+.tl-chart-fades > span {
+   position: sticky; flex: none; width: var(--space-6); opacity: 0; transition: opacity var(--dur-fast) var(--ease-standard);
+   --fade-from: var(--chart-fade, var(--bg-sunken));
+}
+.tl-chart-fades > [data-side="start"] { left: 0; background: linear-gradient(to right, var(--fade-from), transparent); }
+.tl-chart-fades > [data-side="end"] { right: 0; background: linear-gradient(to left, var(--fade-from), transparent); }
+.tl-chart-scroll[data-overflow-start="true"] .tl-chart-fades > [data-side="start"],
+.tl-chart-scroll[data-overflow-end="true"] .tl-chart-fades > [data-side="end"] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .tl-chart-fades > span { transition: none; } }
+
+/*
+ * Sticky HTML lane labels (4.2), shared by main, regions and the canon band. Markup inside the host:
+ *   <div className="tl-lane-labels"><span className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y, W)}>…</span></div>
+ * Every label sits in the same grid cell, placed by its own top margin, and sticks to the scroller's left edge.
+ * Only shown in scroll mode; from 900px the SVG's own lane names are in view.
+ */
+.tl-lane-labels {
+   position: absolute; inset: 0; z-index: 3; display: grid; grid-template: 1fr / 1fr; pointer-events: none;
+}
+.tl-chart-scroll:not([data-scroll]) .tl-lane-labels { display: none; }
+.tl-lane-label {
+   grid-area: 1 / 1; align-self: start; justify-self: start; position: sticky; left: var(--space-2);
+   padding: 0 var(--space-1); border-radius: var(--radius-sm); white-space: nowrap; pointer-events: none;
+   font-size: var(--text-2xs); font-weight: 700; line-height: 1.5; color: var(--ink-2); background: var(--bg-sunken);
+}
+
+/* The clip is inactive at rest: labels and hit areas may extend past the axis as before. */
+:is([data-window-drag], [data-window-pinch]) [data-window-clip] {
+   clip-path: inset(0 var(--window-right) 0 var(--window-left));
+}
+:is([data-window-drag], [data-window-pinch]) svg [data-window-clip] {
+   clip-path: inset(0 var(--window-right) 0 var(--window-left)) view-box;
+}
+[data-window-drag] [data-window-track] {
+   transform-box: view-box;
+   transform: translateX(var(--window-shift));
+}
+[data-window-fixed-edge] { display: none; }
+:is([data-window-drag], [data-window-pinch]) [data-window-fixed-edge] {
+   display: inline;
+   clip-path: inset(0 0 0 calc(100% - var(--window-right))) view-box;
+}
+/* A connector into a fixed zone keeps both halves aligned until the real pan commits. */
+[data-window-drag] [data-window-track] [data-window-connector] {
+   transform-box: view-box;
+   transform: translateX(calc(0% - var(--window-shift)));
+}
+
+[data-window-pinch] :is([data-window-track], [data-window-connector]) {
+   transform-box: view-box;
+   transform-origin: 0 0;
+}
+/* Avoid restyling or measuring every text glyph on each touch sample. Fixed labels are outside the track. */
+[data-window-pinch] [data-window-track] text { visibility: hidden; }

@@ -1,6 +1,8 @@
+import { useAsyncData } from '../../hooks/useAsyncData';
 import { useT } from '../../i18n';
 import { navigate } from '../../routing/routes';
 import type { SetId, TimelineManifest } from '../contract';
+import { loadTimelineManifest } from '../data/loader';
 import { setEntryTotal } from '../data/sets';
 
 export function switchSet(set: SetId): void {
@@ -20,4 +22,9 @@ export function SetSwitch({ set, manifest }: { set: SetId; manifest: TimelineMan
       </div>
       <p className="caption">{t('timeline.set.help')}</p>
    </div>;
+}
+/** The set switch once the manifest (which has the entry counts) has loaded. */
+export function ManifestSetSwitch({ set }: { set: SetId }): React.ReactElement | null {
+   const { data } = useAsyncData(loadTimelineManifest, []);
+   return data ? <SetSwitch manifest={data} set={set} /> : null;
 }

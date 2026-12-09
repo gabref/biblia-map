@@ -1,9 +1,10 @@
+import { useId, useMemo, useState } from 'react';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { AppLink } from '../../../routing/AppLink';
 import { researchHref, timelineHref, type RouteParams } from '../../../routing/routes';
-import type { KinLink, Person } from '../../../timeline/contract';
+import type { KinLink, Lineage, Person } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
 import { formatDated } from '../../../timeline/format/dates';
@@ -14,8 +15,96 @@ import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
+import { setViewParams } from '../../../timeline/urlState';
+import type { Highlight, Level, TreePill } from './treeLayout';
 
 type People = ReadonlyMap<string, Person>;
+
+/** The tree's filters: inline from 900px as before; when narrow, the content of the filters sheet (design §5.11). */
+export function GenealogyFilters({ narrow, people, level, onLevel, open, onCloseOpened, pills, toggleRun, highlight, onHighlight,
+   line, lineages, selected, select, shown }: {
+   narrow: boolean; people: People; level: Level; onLevel(level: Level): void; open: ReadonlySet<string>; onCloseOpened(): void;
+   pills: TreePill[]; toggleRun(pill: TreePill): void; highlight: Highlight; onHighlight(highlight: Highlight): void;
+   line: Lineage | null; lineages: Lineage[]; selected: string; select(id: string): void; shown: number;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const [more, setMore] = useState(false);
+   const legal = useMemo(() => [...people.values()].filter(p =>
+      [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
+   const runs = pills.filter(p => p.kind !== 'gap').map(p => ({ pill: p, label: `${txt(people.get(p.child)!.name, locale)} · ${p.label}` }));
+   const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
+   const levels = <div className="tl-seg">{(['main', 'secondary', 'all'] as const).map((key, i) =>
+      <button type="button" key={key} aria-pressed={i === level} onClick={() => onLevel(i as Level)}>
+         {t(`timeline.genealogy.level.${key}`)}</button>)}
+      {!narrow && closeOpened}
+   </div>;
+   const lightUp = <div className="tl-seg">{(['anc', 'desc', 'both'] as const).map(h =>
+      <button type="button" key={h} aria-pressed={!line && highlight === h} onClick={() => onHighlight(h)}>
+         {t(`timeline.genealogy.hl.${h}`)}</button>)}</div>;
+   const count = <span className="gen-count">{t('timeline.genealogy.count', { count: shown })}</span>;
+   const cases = <Disclosure label={t('timeline.genealogy.cases')}>
+      <div className="gen-cases"><div><h3>{t('timeline.genealogy.cases.lines')}</h3>
+         <div className="tl-seg">{lineages.map(l => <button type="button" key={l.id} aria-pressed={line?.id === l.id}
+            onClick={() => setViewParams({ line: l.id, sel: l.to })}>{txt(l.title, locale)}</button>)}</div></div>
+         <div><h3>{t('timeline.genealogy.cases.legal')}</h3><div className="tl-seg">
+            {(more ? legal : legal.slice(0, 6)).map(p => <button type="button" key={p.id} aria-pressed={!line && p.id === selected}
+               onClick={() => select(p.id)}>{txt(p.name, locale)}</button>)}
+            {legal.length > 6 && <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
+               {more ? t('timeline.genealogy.fewer') : t('timeline.genealogy.more', { count: legal.length - 6 })}</button>}
+         </div></div>
+      </div>
+   </Disclosure>;
+   if (narrow) return <>
+      <FilterGroup title={t('timeline.genealogy.show')}>
+         {levels}
+         {closeOpened && <div className="tl-seg gen-close-opened">{closeOpened}</div>}
+         {runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
+            <HiddenRuns runs={runs} toggleRun={toggleRun} />
+         </Disclosure>}
+      </FilterGroup>
+      <FilterGroup title={t('timeline.genealogy.lightUp')}>{lightUp}</FilterGroup>
+      {cases}
+      {count}
+   </>;
+   return <section className="panel gen-filters">
+      <div className="gen-filter-row">
+         <Disclosure label={t('timeline.genealogy.show')} defaultOpen>
+            {levels}
+            {runs.length > 0 && <div className="tl-seg gen-run-controls">
+               {runs.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
+            </div>}
+         </Disclosure>
+         <Disclosure label={t('timeline.genealogy.lightUp')} defaultOpen>{lightUp}</Disclosure>
+         {count}
+      </div>
+      {cases}
+   </section>;
+}
+
+function FilterGroup({ title, children }: { title: string; children: React.ReactNode }): React.ReactElement {
+   const id = useId();
+   return <section className="gen-filter-group" aria-labelledby={id}><h3 id={id}>{title}</h3>{children}</section>;
+}
+
+/** Folded for comparison: case and accents do not matter in the search. */
+function fold(text: string) { return text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(); }
+
+/** The buttons that open or close hidden generations, with a search field first when there are more than 12. */
+function HiddenRuns({ runs, toggleRun }: {
+   runs: Array<{ pill: TreePill; label: string }>; toggleRun(pill: TreePill): void;
+}): React.ReactElement {
+   const t = useT();
+   const [query, setQuery] = useState('');
+   const needle = fold(query.trim());
+   const shown = needle ? runs.filter(run => fold(run.label).includes(needle)) : runs;
+   return <div className="gen-runs">
+      {runs.length > 12 && <input type="search" className="ui-input gen-run-search" value={query} placeholder={t('timeline.genealogy.hiddenSearch')}
+         aria-label={t('timeline.genealogy.hiddenSearch')} onChange={event => setQuery(event.target.value)} />}
+      {shown.length ? <div className="gen-run-list">
+         {shown.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
+      </div> : <p className="gen-run-empty" role="status">{t('timeline.genealogy.hiddenNoMatch')}</p>}
+   </div>;
+}
 interface Props {
    store: TimelineStore; people: People; person: Person; params: RouteParams;
    counts: { anc: number; desc: number }; select(id: string): void;

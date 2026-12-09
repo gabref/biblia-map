@@ -6,6 +6,7 @@ import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { mockTimelineFetch, readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { PropheciesView } from './PropheciesView';
+import { DEFAULT_FILTERS, filterCount } from './prophecyFilters';
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -26,11 +27,11 @@ it.each(['statue-dream', 'statue-1914'])('opens the owning prophecy from sel=%s'
 it('shows hits for the chosen convergence year and opens their prophecy', async () => {
    renderView();
    fireEvent.click(await screen.findByRole('button', { name: 'Convergence on a year' }));
-   fireEvent.click(screen.getByRole('button', { name: '607 B.C.E.' }));
+   fireEvent.click(await screen.findByRole('button', { name: '607 B.C.E.' }));
    expect(location.search).toContain('mode=conv');
    expect(location.search).toContain('year=-606');
-   const results = screen.getByRole('region', { name: /Converge on 607 B.C.E./ });
-   expect(within(results).getAllByRole('button')).toHaveLength(2);
+   const results = await screen.findByRole('region', { name: /Converge on 607 B.C.E./ });
+   await waitFor(() => expect(within(results).getAllByRole('button')).toHaveLength(2));
    fireEvent.click(within(results).getByRole('button', { name: /Earlier pattern/ }));
    expect(location.search).toContain('sel=statue-dream');
    expect(location.search).not.toContain('mode=conv');
@@ -149,8 +150,8 @@ it('offers a lone 1914 landing and an empty convergence result for a year with n
    renderView('?mode=conv&year=10');
    expect(await screen.findByText('No fulfilments land in this year.')).toBeVisible();
    fireEvent.click(screen.getByRole('button', { name: '1914 C.E.' }));
-   const panel = screen.getByRole('region', { name: 'Converge on 1914 C.E.' });
-   expect(within(panel).getAllByRole('button')).toHaveLength(1);
+   const panel = await screen.findByRole('region', { name: 'Converge on 1914 C.E.' });
+   await waitFor(() => expect(within(panel).getAllByRole('button')).toHaveLength(1));
 });
 
 it('restores the selected prophecy when switching from verified only to the complete set', async () => {
@@ -259,4 +260,139 @@ it('fits the writing-date axis to the eras of the visible chapters on zoom', asy
    expect(y('matthew-24')).toBeCloseTo(86 + 226 * 60 / 70);
    fireEvent.click(within(band).getByRole('button', { name: 'All' }));
    expect(y('matthew-24')).toBeCloseTo(original);
+});
+
+function mockNarrow(): void {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+
+it('counts each filter that differs from its default, and "Verified only"', () => {
+   expect(filterCount(DEFAULT_FILTERS)).toBe(0);
+   expect(filterCount(DEFAULT_FILTERS, 'checked')).toBe(1);
+   expect(filterCount({ ...DEFAULT_FILTERS, modern: 0 })).toBe(1);
+   expect(filterCount({ ...DEFAULT_FILTERS, modern: 0, future: 0 })).toBe(2);
+   expect(filterCount({ ...DEFAULT_FILTERS, kinds: ['literal', 'major'] })).toBe(3);
+   expect(filterCount({ ...DEFAULT_FILTERS, zones: ['bible'] }, 'checked')).toBe(3);
+});
+
+it('narrow: moves the filters into the sheet and renders each zoom bar under its chart', async () => {
+   mockNarrow();
+   try {
+      renderView('?sel=statue-dream');
+      await screen.findByRole('heading', { name: 'The statue dream' });
+      expect(screen.queryByRole('group', { name: 'Show' })).toBeNull();
+      expect(screen.queryByRole('group', { name: 'Kind' })).toBeNull();
+      expect(document.querySelector('.pf-stat')).toHaveTextContent(/prophecies · .* fulfilments/);
+      for (const name of ['Fan of one prophecy', 'When each chapter was written']) {
+         const well = screen.getByRole('region', { name });
+         const scroller = well.querySelector('.tl-chart-scroll')!;
+         const bar = within(well).getByRole('button', { name: 'Zoom in' }).closest('.tl-zoombar')!;
+         expect(scroller).toHaveAttribute('role', 'region');
+         expect(scroller.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      }
+      // The canon band has no period strip, so its bar keeps "All".
+      expect(within(screen.getByRole('region', { name: 'When each chapter was written' })).getByRole('button', { name: 'All' })).toBeVisible();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+      const sheet = screen.getByRole('dialog', { name: 'Filters' });
+      fireEvent.click(within(within(sheet).getByRole('group', { name: 'Show' })).getByRole('button', { name: 'Future' }));
+      fireEvent.click(within(within(sheet).getByRole('group', { name: 'Kind' })).getByRole('button', { name: 'literal' }));
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+      expect(screen.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
+      expect(screen.getByRole('separator', { name: /Future closed/ })).toHaveAttribute('aria-valuenow', '0');
+   } finally { vi.unstubAllGlobals(); }
+});
+
+it('narrow: a tap on a fulfilment isolates it and opens the selection sheet with its chapter link', async () => {
+   mockNarrow();
+   try {
+      renderView('?sel=statue-dream');
+      const chart = await screen.findByRole('img', { name: /The statue dream/ });
+      // A real tap, at the lone glyph's centre: that landing, no list.
+      const glyph = chart.querySelector('[data-landing="statue-1914"] circle')!;
+      fireEvent.click(chart.querySelector('[data-landing="statue-1914"]')!,
+         { detail: 1, clientX: Number(glyph.getAttribute('cx')), clientY: Number(glyph.getAttribute('cy')) });
+      const sheet = await screen.findByRole('dialog', { name: 'The statue dream' });
+      expect(await within(sheet).findByText('Fulfilment', { selector: '.eyebrow' })).toBeVisible();
+      expect(within(sheet).getByRole('link', { name: /in BibliaMap/ })).toBeVisible();
+      expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'true');
+      // Closing and tapping again keeps it selected rather than releasing it.
+      fireEvent.click(within(sheet).getByRole('button', { name: /Close/ }));
+      fireEvent.click(chart.querySelector('[data-landing="statue-1914"]')!);
+      expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'true');
+   } finally { vi.unstubAllGlobals(); }
+});
+
+it('on a wide touch screen, the band and fan notes use touch wording', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   try {
+      renderView();
+      expect(await screen.findByText('Tap a chapter with a gold ring to open its first prophecy; tap again for the next.')).toBeVisible();
+      expect(screen.getByText('Tap a mark to select it.')).toBeVisible();
+      expect(screen.getByText('Pinch to zoom. Drag to move through the chapters.')).toBeVisible();
+      expect(screen.queryByText(/Hover over/)).toBeNull();
+   } finally { vi.unstubAllGlobals(); }
+});
+
+it('band pinch: a pinch out at all chapters stores nothing, so the next pinch in zooms at once', async () => {
+   const listeners = vi.spyOn(HTMLElement.prototype, 'addEventListener');
+   renderView();
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   const host = band.querySelector<HTMLElement>('.pf-band')!;
+   await waitFor(() => expect(listeners.mock.calls.some(([event], index) =>
+      event === 'touchmove' && listeners.mock.contexts[index] === host)).toBe(true));
+   const shown = () => band.querySelectorAll('[data-chapter]').length;
+   const all = shown();
+   function touch(type: string, xs: number[]) {
+      const e = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(e, 'touches', { value: xs.map(clientX => ({ clientX, clientY: 0 })) });
+      host.dispatchEvent(e);
+      if (type === 'touchmove') expect(e.defaultPrevented).toBe(true);
+   }
+   // Pinch out hard while every chapter is already shown.
+   await act(async () => {
+      touch('touchstart', [400, 600]);
+      for (const d of [150, 100, 60, 30]) touch('touchmove', [500 - d, 500 + d]);
+      touch('touchend', []);
+   });
+   expect(shown()).toBe(all);
+   // A modest pinch in is enough.
+   await act(async () => {
+      touch('touchstart', [400, 600]);
+      touch('touchmove', [370, 630]);
+      touch('touchend', []);
+   });
+   expect(shown()).toBeLessThan(all);
+});
+
+it.each([1, 0.5])('narrow: landings within 22 screen px open a list (host scale %s)', async scale => {
+   mockNarrow();
+   try {
+      renderView('?mode=conv&year=-606');
+      const chart = await screen.findByRole('img', { name: /Converge on/ });
+      const [, , width, height] = chart.getAttribute('viewBox')!.split(' ').map(Number);
+      const left = 77, top = 53;
+      vi.spyOn(chart.closest('.pf-drawing')!, 'getBoundingClientRect')
+         .mockReturnValue({ width: width * scale, height: height * scale, left, top } as DOMRect);
+      const glyphs = [...chart.querySelectorAll('[data-landing]')].map(g => {
+         const circle = g.querySelector('circle')!;
+         return { id: g.getAttribute('data-landing')!, x: Number(circle.getAttribute('cx')), y: Number(circle.getAttribute('cy')) };
+      });
+      expect(glyphs.length).toBeGreaterThan(1);
+      const [ a, b ] = glyphs;
+      expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeLessThanOrEqual(22);
+      // Tapping the earlier glyph's centre: both are within 22px, so the list asks.
+      fireEvent.click(chart.querySelector(`[data-landing="${b.id}"]`)!,
+         { detail: 1, clientX: left + a.x * scale, clientY: top + a.y * scale });
+      const count = glyphs.filter(g => Math.hypot(g.x - a.x, g.y - a.y) * scale <= 22).length;
+      const list = await screen.findByRole('dialog', { name: `${count} entries here` });
+      fireEvent.click(within(list).getAllByRole('button').find(el => el.closest('.tl-selection-list'))!);
+      expect(await within(screen.getByRole('dialog')).findByText('Fulfilment', { selector: '.eyebrow' })).toBeVisible();
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Back to the list' }));
+      expect(await screen.findByRole('dialog', { name: /entries here/ })).toBeVisible();
+   } finally { vi.unstubAllGlobals(); }
 });

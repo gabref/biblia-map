@@ -35,3 +35,56 @@
 .pf-detail dl { display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 6px 12px; }
 .pf-hit { width: 100%; text-align: start; padding: 8px; }
 .pf-hit small { margin-inline-start: auto; }
+
+/* ---------- Narrow (design 5.13): rendered by the view only under 900px ---------- */
+.pf-stat { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+/* Prophecy list as cards: the title wraps, then the meta line, then the mini-timeline. */
+.pf-cards { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.pf-list-card {
+   display: grid; gap: var(--space-1); width: 100%; padding: var(--space-3); text-align: start;
+   color: var(--ink); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.pf-list-card strong { font-size: var(--text-md); overflow-wrap: anywhere; }
+.pf-list-card small { font-size: var(--text-sm); }
+.pf-mini-wrap { display: block; margin-top: var(--space-1); }
+/* The track stretches to the card; the marks are placed in percent and keep their size. */
+.pf-mini { position: relative; display: block; height: 18px; }
+.pf-mini > svg { display: block; width: 100%; height: 18px; }
+.pf-mini > span { position: absolute; top: 2px; line-height: 0; transform: translateX(-50%); }
+
+@media (width < 900px) {
+   /* The wells bleed to the screen edges; their text and controls are padded back in by the gutter (1.4). */
+   .pf-well {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding-inline: var(--gutter-start) var(--gutter-end); border-radius: 0; border-inline: 0;
+   }
+   .pf-well > .tl-chart-scroll { margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1); }
+   /* One finger scrolls the chart sideways or the page down (4.4). */
+   .tl-chart-scroll[data-scroll] > .pf-drawing { touch-action: pan-x pan-y; }
+   /* The sticky HTML labels carry the band's years while it scrolls. */
+   .tl-chart-scroll[data-scroll] .pf-band-date { display: none; }
+   /* Fan / convergence: a full-width two-segment control above the chart. */
+   .pf-toolbar .pf-mode { display: grid; flex: 1 1 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+   .pf-panels { flex-direction: column; align-items: stretch; }
+   .pf-list, .pf-detail { flex: none; }
+   /* Chain of fulfilments: full-width cards, stacked; the arrow points down. */
+   .pf-chain { flex-direction: column; flex-wrap: nowrap; }
+   .pf-chain li { flex-direction: column; align-items: stretch; }
+   .pf-chain li > [role="img"] { align-self: center; transform: rotate(90deg); }
+   .pf-chain li > div, .pf-card { width: 100%; max-width: none; }
+   .tl-filters-sheet .pf-controls > span { flex-basis: 100%; }
+}
+
+/* Phones: the band's bar has six buttons (it keeps "All"), so its label takes a row of its own above them. */
+@media (max-width: 760px) {
+   .pf-band-well .tl-zoombar { flex-wrap: wrap; justify-content: space-between; }
+   .pf-band-well .tl-zoom-label { order: -1; flex-basis: 100%; }
+}
+
+/* Tap targets (1.2): phones and coarse pointers. */
+@media (max-width: 760px), (pointer: coarse) {
+   .pf-controls { gap: var(--space-2); }
+   .pf-controls button, .pf-hit {
+      min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm);
+   }
+}

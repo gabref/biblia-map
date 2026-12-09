@@ -15,7 +15,7 @@
 .regions-lane { position: relative; }
 .regions-drawing { display: block; width: 100%; height: auto; overflow: hidden; fill: var(--ink); font-size: 11px; }
 .regions-drawing text.regions-in-bar.regions-selected-king { fill: var(--on-select); stroke: none; }
-.regions-drawing text.regions-number { font-size: 9px; font-weight: 700; }
+.regions-drawing text.regions-number { font-size: 11px; font-weight: 700; }
 .regions-hit, .regions-person-row { cursor: pointer; }
 .regions-event-hit {
    position: absolute; transform: translateY(-50%); min-width: 8px; padding: 0;
@@ -55,3 +55,52 @@
 .regions-person-row > span, .regions-person-row small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .regions-person-row > svg { width: 100%; }
 .regions-person-item .caption { padding-inline: 6px; }
+
+/* ---------- Narrow (design 5.9): scroll mode, sticky lane labels, zoom bar under the chart ---------- */
+@media (width < 900px) {
+   /* The well bleeds to the screen edges so the chart gets the full width; everything but the chart is padded back in. */
+   .regions-well {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1); padding-inline: 0;
+      border-inline: 0; border-radius: 0;
+   }
+   .regions-well > :not(:first-child), .regions-well .tl-period { padding-inline: var(--gutter-start) var(--gutter-end); }
+   /* Inside the scroller: one finger scrolls the chart sideways or the page up and down (4.4). */
+   .regions-chart { touch-action: pan-x pan-y; }
+   .regions-under { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+   .regions-show-all { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+   .regions-show-all p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+   .regions-panel { padding: var(--space-4); border-radius: var(--radius-lg); }
+   .regions-all .tl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+/* In scroll mode the sticky HTML label shows the name; the SVG copy under it would peek out beside it. */
+.tl-chart-scroll[data-scroll] .regions-lane-name { opacity: 0; }
+/* In the filters sheet the controls are the sheet's content, not a card inside it. */
+.tl-filters-sheet .regions-controls { padding: 0; border: 0; border-radius: 0; background: none; gap: var(--space-4); }
+.regions-lane-label { font-weight: 700; }
+.regions-lane-label.regions-lane-child { font-weight: 500; }
+.regions-lane-label button {
+   position: relative; display: inline-flex; align-items: center; gap: 2px; min-height: 20px; padding: 0; border: 0;
+   background: transparent; color: inherit; font: inherit; cursor: pointer; pointer-events: auto;
+}
+/* The label stays small (clear of a collapsed lane's summary line); its hit area fills its own row from the row's top,
+   44px or the whole of a shorter row (`--lane-row-h`, RegionLane), so neighbouring rows never share a point (1.2). */
+.regions-lane-label button::after {
+   content: ""; position: absolute; top: -1px; inset-inline: calc(var(--space-1) * -1); height: min(var(--tap-min), var(--lane-row-h));
+}
+.regions-lane-label button svg { flex: none; transition: transform var(--dur-fast) var(--ease-standard); }
+.regions-lane-label button[aria-expanded="true"] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .regions-lane-label button svg { transition: none; } }
+
+/* Tap targets (1.2): 44px event hits centred on the mark, and a 44px chevron. */
+@media (max-width: 760px), (pointer: coarse) {
+   .regions-event-hit { min-width: var(--tap-min); min-height: var(--tap-min); }
+   .regions-event-hit--centred { transform: translate(-50%, -50%); }
+   .regions-chevron::after { content: ""; position: absolute; inset: -12px; }
+}
+
+.regions-layers { position: relative; }
+.regions-cursor { position: absolute; inset: 0; pointer-events: none; }
+.regions-cursor-line { position: absolute; inset-block: 0; transform: translateX(-50%); }
+.regions-cursor .regions-drawing { position: relative; }
+.regions-event-window { position: absolute; inset: 0; pointer-events: none; }
+.regions-event-window > button { pointer-events: auto; }

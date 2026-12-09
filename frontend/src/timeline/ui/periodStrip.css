@@ -1,0 +1,62 @@
+.tl-period > button:disabled { opacity: .5; cursor: default; }
+.tl-period { min-width: 0; }
+.tl-period .eyebrow { min-width: 76px; }
+.tl-period-box {
+   flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; border: 1px solid var(--line);
+   background: var(--bg-sunken); border-radius: 8px;
+}
+.tl-period-track { height: 40px; position: relative; display: flex; align-items: stretch; }
+.tl-period-segment {
+   flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; text-align: left;
+   padding: 2px 6px; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink-2);
+}
+.tl-period .tl-period-segment { font-size: 11px; font-weight: 650; }
+.tl-period-segment[data-visible="true"] { color: var(--ink); }
+.tl-period-segment small { display: block; color: var(--ink-3); font-size: var(--text-2xs); }
+.tl-period-window {
+   position: absolute; inset-block: 0; min-width: 14px; cursor: grab; padding: 0; touch-action: none;
+   border-radius: 7px; border: 1.5px solid var(--select); background: var(--select-soft);
+}
+.tl-period-window:active { cursor: grabbing; }
+/* "All": the window covers the whole track and there is nothing to drag, so hits (and swipes) reach the segments and the scroll box. */
+.tl-period-window[data-all="true"] { pointer-events: none; }
+.tl-period-grip { position: absolute; inset-block: 0; width: 10px; cursor: ew-resize; display: grid; place-items: center; touch-action: none; }
+.tl-period-grip::after { content: ''; width: 3px; height: 16px; border-radius: 2px; background: var(--select); }
+.tl-period-year, .tl-period-visible { width: 1.5px; background: var(--ink); opacity: .75; position: absolute; inset-block: 0; pointer-events: none; }
+.tl-zone-handle { cursor: ew-resize; touch-action: none; }
+
+/* The part of the window the chart shows (ChartScroll's visible range): two year lines and a soft band between. */
+.tl-period-visible {
+   width: auto; opacity: 1; box-sizing: border-box; border-inline: 1.5px solid var(--ink); background: var(--select-soft);
+}
+
+/*
+ * Touch: each grip gets a 44px hit area (17px outside the window, up to 27px inside). The inside part is cut by
+ * --grip-reach (gripReach in PeriodStrip.tsx) so the middle 16px of a narrow window always belongs to the window.
+ * --grip-shift moves the end grip's area to the drawn edge of a window under its 14px minimum width.
+ * The grip itself takes no hits; only its ::before does.
+ */
+@media (pointer: coarse) {
+   .tl-period-grip { pointer-events: none; }
+   .tl-period-grip::before { content: ''; position: absolute; inset-block: 0; pointer-events: auto; }
+   .tl-period-grip[data-edge="start"]::before { left: -17px; right: calc(10px - var(--grip-reach, 27px)); }
+   .tl-period-grip[data-edge="end"]::before {
+      right: calc(-17px - var(--grip-shift, 0px)); left: calc(10px - var(--grip-reach, 27px) + var(--grip-shift, 0px));
+   }
+}
+
+/* Narrow (4.3): full-width strip, sticky under the top bar, 44px track and "All". */
+@media (width < 900px) {
+   .tl-period { position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); background: var(--bg-sunken); }
+   .tl-period .eyebrow {
+      position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+   }
+   .tl-period-box { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+   .tl-period-track { height: var(--tap-min); }
+   .tl-period .tl-period-segment { font-size: var(--text-xs); }
+   .tl-period > .tl-period-all { min-width: var(--tap-min); min-height: var(--tap-min); border-radius: var(--radius-sm); }
+}
+/* A phone held sideways has no height to spare: the strip scrolls away with the page (1.8). */
+@media (width < 900px) and (orientation: landscape) and (max-height: 500px) {
+   .tl-period { position: static; }
+}

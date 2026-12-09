@@ -24,6 +24,27 @@ export function chapterValue(stat: Pick<ChapterStat, 'incoming' | 'outgoing'>, m
 }
 
 /**
+ * Index of the bar whose centre is nearest to a pointer x (book profile, "References by chapter").
+ * On a phone the bars are 5 to 14px wide, too narrow to hit, so a tap anywhere on the chart picks
+ * the closest one. -1 when there are no bars.
+ */
+export function nearestBarIndex(centres: readonly number[], x: number): number {
+   let best = -1;
+   let bestDistance = Infinity;
+
+   centres.forEach((centre, index) => {
+      const distance = Math.abs(centre - x);
+
+      if (distance < bestDistance) {
+         best = index;
+         bestDistance = distance;
+      }
+   });
+
+   return best;
+}
+
+/**
  * Upper bounds of `steps` colour classes chosen at quantiles of the non-zero values, so every
  * class holds a similar number of chapters. A linear scale would be dominated by a few very
  * dense chapters and leave the rest of the grid one flat colour. Bounds are strictly increasing.

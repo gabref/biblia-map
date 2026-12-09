@@ -289,6 +289,19 @@
       margin-top: var(--space-2);
    }
 
+   .home-insights__research {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      color: var(--accent);
+      font-size: var(--text-sm);
+      text-underline-offset: 0.2em;
+   }
+
+   .home-insights__research:hover {
+      color: var(--accent-hover);
+   }
+
    /* ---------- Not found ---------- */
    .not-found {
       display: grid;
@@ -352,9 +365,26 @@
          gap: var(--space-4);
       }
 
-      .home-continue__link,
-      .home-hero__query {
+      .home-continue__link {
          min-height: var(--tap-min);
+      }
+   }
+
+   /* The "Try" chips keep their 28px look; the tap area is 44px (same pattern as ui.css). */
+   @media (max-width: 760px), (pointer: coarse) {
+      .home-hero__query {
+         position: relative;
+      }
+
+      /* Rows are far enough apart that neighbouring 44px hit areas do not overlap. */
+      .home-hero__try {
+         row-gap: calc(var(--tap-min) - 1.75rem + var(--space-2));
+      }
+
+      .home-hero__query::after {
+         position: absolute;
+         inset: min(0px, calc((100% - var(--tap-min)) / 2)) 0;
+         content: "";
       }
    }
 }

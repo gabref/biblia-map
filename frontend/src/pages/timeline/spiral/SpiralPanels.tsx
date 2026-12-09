@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { Button } from '../../../components/ui/Button';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { chapterHref, researchHref, timelineHref, type RouteParams } from '../../../routing/routes';
@@ -68,16 +71,46 @@ function targetName(ref: RefersTo, store: TimelineStore, locale: Locale): string
    }
 }
 
-export function EraPanel({ era, layout, params }: {
+/** Phones (design 5.12): the era lists are capped and the era list and panel merge into one accordion. */
+export const SPIRAL_LANDSCAPE = '(orientation: landscape) and (max-height: 500px) and (pointer: coarse)';
+export const SPIRAL_PHONE_LIST = `(max-width: 760px), ${SPIRAL_LANDSCAPE}`;
+/**
+ * The era lists are capped wherever the timeline is narrow or the phone is held sideways (PM ruling, wave D): the
+ * uncapped era panel is about 5,000px tall on a tablet. Desktop keeps the full lists.
+ */
+export const SPIRAL_LIST_CAP = `(width < 900px), ${SPIRAL_LANDSCAPE}`;
+
+/** The first few rows and a "Show all (n)" button while capped. */
+function Capped<T>({ items, limit, onShowAll, children }: {
+   items: T[]; limit: number | undefined; onShowAll(): void; children(item: T): React.ReactNode;
+}): React.ReactElement {
+   const t = useT();
+   const shown = limit === undefined ? items : items.slice(0, limit);
+   return <>
+      <ul>{shown.map(children)}</ul>
+      {shown.length < items.length && <Button size="sm" variant="ghost" className="spiral-show-all" onClick={onShowAll}>
+         {t('timeline.spiral.showAll', { count: items.length })}</Button>}
+   </>;
+}
+
+export function EraPanel({ era, layout, params, heading = true, className = 'spiral-panel spiral-summary' }: {
    era: SpiralEra; layout: SpiralLayout; params: RouteParams;
+   /** false where the era's name is already shown (the accordion row, the sheet title). */
+   heading?: boolean; className?: string;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const capped = useMediaQuery(SPIRAL_LIST_CAP);
+   const landscape = useMediaQuery(SPIRAL_LANDSCAPE);
+   const limit = landscape ? 2 : capped ? 8 : undefined;
+   // Expanded lists are local: callers key the panel by era, so another era starts collapsed.
+   const [ open, setOpen ] = useState({ events: false, people: false });
+   const showAll = (list: 'events' | 'people') => setOpen({ ...open, [list]: true });
    const windowParam: Array<[string, string]> = [['win', [era.lo, era.hi].join('..')]];
    const events = layout.events.filter(e => era.lo <= e.year && e.year <= era.hi);
    const people = layout.people.filter(p => p.lo <= era.hi && p.hi >= era.lo);
-   return <section className="spiral-panel spiral-summary">
+   return <section className={className}>
       <p className="eyebrow">{t('timeline.spiral.eraOf', { n: layout.eras.indexOf(era) + 1, total: layout.eras.length })}</p>
-      <h2>{txt(era.event.title, locale)}</h2>
+      {heading && <h2>{txt(era.event.title, locale)}</h2>}
       <div>{spiralDate(era.event.when, locale)} · {t('timeline.spiral.span', { count: era.hi - era.lo })} <ReviewMark review={era.event.review} /></div>
       <UnverifiedLinksNote count={era.event.unverifiedLinks} />
       <h3>{t('timeline.spiral.booksWritten')}</h3>
@@ -85,13 +118,19 @@ export function EraPanel({ era, layout, params }: {
          <i className="spiral-swatch" style={{ background: chapterColor(book) }} />{bookName(book, locale)} · {count}</span>)}
          {!era.books.size && <p>{t('timeline.spiral.noBooks')}</p>}</div>
       <div className="spiral-summary-lists">
-         <div><h3>{t('timeline.spiral.events')}</h3><ul>{events.map(({ event }) => <li className="spiral-event-row" key={event.id}>
-            <span>{spiralDate(event.when, locale)}</span><span>{txt(event.title, locale)} <ReviewMark review={event.review} /></span>
-            {event.unverifiedLinks > 0 && <UnverifiedLinksNote count={event.unverifiedLinks} />}
-         </li>)}</ul></div>
-         <div><h3>{t('timeline.spiral.alive')}</h3><ul>{people.map(({ person }) => <li key={person.id}>
-            <strong>{txt(person.name, locale)}</strong> <ReviewMark review={person.review} /><div>{personDates(person, locale)}</div><UnverifiedLinksNote count={person.unverifiedLinks} />
-         </li>)}</ul></div>
+         <div><h3>{t('timeline.spiral.events')}</h3>
+            <Capped items={events} limit={open.events ? undefined : limit} onShowAll={() => showAll('events')}>
+               {({ event }) => <li className="spiral-event-row" key={event.id}>
+                  <span>{spiralDate(event.when, locale)}</span><span>{txt(event.title, locale)} <ReviewMark review={event.review} /></span>
+                  {event.unverifiedLinks > 0 && <UnverifiedLinksNote count={event.unverifiedLinks} />}
+               </li>}
+            </Capped></div>
+         <div><h3>{t('timeline.spiral.alive')}</h3>
+            <Capped items={people} limit={open.people ? undefined : limit} onShowAll={() => showAll('people')}>
+               {({ person }) => <li key={person.id}>
+                  <strong>{txt(person.name, locale)}</strong> <ReviewMark review={person.review} /><div>{personDates(person, locale)}</div><UnverifiedLinksNote count={person.unverifiedLinks} />
+               </li>}
+            </Capped></div>
       </div>
       <div className="tl-row-links">
          <AppLink href={timelineHref('regions', params, windowParam)}>{t('timeline.spiral.openRegions')}</AppLink>
@@ -100,8 +139,14 @@ export function EraPanel({ era, layout, params }: {
    </section>;
 }
 
-export function ChapterPanel({ chapter, store, params, pinned }: {
+export function chapterBibliaMapHref(chapter: Chapter, params: RouteParams): string {
+   return chapterHref({ bookNumber: chapter.book, chapterNumber: chapter.chapter }, params);
+}
+
+export function ChapterPanel({ chapter, store, params, pinned, sheet = false }: {
    chapter: Chapter | undefined; store: TimelineStore; params: RouteParams; pinned: boolean;
+   /** In the selection sheet: the sheet's title names the chapter and its footer opens it in BibliaMap. */
+   sheet?: boolean;
 }): React.ReactElement {
    const locale = useLocale(), t = useT(), all = store.chapters();
    const index = chapter ? all.indexOf(chapter) : -1;
@@ -118,10 +163,10 @@ export function ChapterPanel({ chapter, store, params, pinned }: {
    const state = refersState(chapter, store.set, chapter.unverifiedLinks);
    const jw = jwFinderChapterHref(chapter.book, chapter.chapter, { lang: locale, publicationSymbol: undefined });
    const research = store.researchIndex()?.byEntry[chapter.id] ?? [];
-   return <section className="spiral-panel spiral-chapter">
+   return <section className={sheet ? 'spiral-chapter spiral-chapter--sheet' : 'spiral-panel spiral-chapter'}>
       <div className="spiral-panel-head"><p className="eyebrow">{t('timeline.spiral.chapter')}</p>{buttons}</div>
       <div className="tl-entry-heading" style={{ borderColor: chapterColor(chapter.book) }}>
-         <h2>{title}</h2><ReviewMark review={chapter.review} />
+         {!sheet && <h2>{title}</h2>}<ReviewMark review={chapter.review} />
       </div>
       <div className="tl-row-links"><span className="tl-badge">{t('timeline.spiral.writtenOn', { date: writtenDate(chapter, locale) })}</span>
          {chapter.writtenFrom && <span className="tl-badge">{t(`timeline.writtenFrom.${chapter.writtenFrom}`)}</span>}</div>
@@ -138,7 +183,7 @@ export function ChapterPanel({ chapter, store, params, pinned }: {
             {prophecyName(id, i, store, locale)}</AppLink></li>)}</ul></>}
       <h3>{t('timeline.entry.sources')}</h3><SourceList sources={chapter.sources} params={params} />
       <div className="tl-row-links">
-         <AppLink href={chapterHref({ bookNumber: chapter.book, chapterNumber: chapter.chapter }, params)}>{t('timeline.entry.openBibliaMap', { ref: title })}</AppLink>
+         {!sheet && <AppLink href={chapterBibliaMapHref(chapter, params)}>{t('timeline.entry.openBibliaMap', { ref: title })}</AppLink>}
          {jw && <a href={jw} target="_blank" rel="noreferrer">{t('timeline.entry.openJw', { ref: title })}</a>}
          <AppLink href={researchHref(research.length === 1 ? research[0] : undefined, params)}>{t('timeline.research.read')}</AppLink>
       </div>

@@ -167,3 +167,18 @@ describe('navigate / useRoute', () => {
       window.removeEventListener(NAVIGATE_EVENT, onNavigate);
    });
 });
+
+it('keeps shell and shared link params stable while a timeline view updates its query', () => {
+   window.history.replaceState(null, '', '/timeline/regions?ds=nwt&year=-600');
+   let renders = 0;
+   const { result } = renderHook(() => { renders++; return useRoute('shell'); });
+   const first = result.current;
+   act(() => navigate('/timeline/regions?year=-610&ds=nwt&sel=jeremiah', { replace: true }));
+   expect(renders).toBe(1);
+   expect(result.current).toBe(first);
+   act(() => navigate('/timeline/regions?ds=nwt&set=checked', { replace: true }));
+   expect(result.current.params).toEqual({ ds: 'nwt', set: 'checked' });
+   act(() => navigate('/timeline/genealogy?ds=nwt&set=checked'));
+   expect(result.current.route).toEqual({ name: 'timeline', view: 'genealogy' });
+   window.history.replaceState(null, '', '/');
+});

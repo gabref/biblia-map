@@ -1,0 +1,178 @@
+import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { useT } from '../../i18n';
+import { prefersReducedMotion } from '../../lib/motion';
+import { TIMELINE_NARROW } from './TimelineFilters';
+import './chartScroll.css';
+
+/** The part of a time chart's scale ChartScroll needs: viewBox x for a window value (a year, or a chapter index). */
+export interface ChartScrollScale {
+   x(value: number): number | null;
+   invert(x: number): number | null;
+   /** viewBox x where the main zone starts and ends (main, regions, fan); used for edges that `invert` cannot place. */
+   readonly mainStart?: number; readonly mainEnd?: number;
+}
+export interface ChartScrollApi {
+   /** The inner host: bind wheel, pinch, drag and hover here, never on the scroller. */
+   readonly host: HTMLDivElement | null;
+   readonly scroller: HTMLDivElement | null;
+   /** Centre viewBox x in the scroller (show this mark). Call it after the window change has rendered. */
+   reveal(x: number): void;
+   /** Put `value` at `offset` px from the scroller's left edge (4.2 c). Call it after the new window has rendered. */
+   anchor(value: number, offset: number): void;
+   /** The pinch anchor for a client x: the value under it (nearest main-zone edge where `invert` is null) and its offset. */
+   anchorAt(clientX: number): { value: number; offset: number } | null;
+}
+export interface ChartScrollProps {
+   /** Natural width of the drawing in CSS px when narrow: the SVG's viewBox width. */
+   width: number;
+   /** The chart's title; the scroll region is named after it. */
+   label: string;
+   scale: ChartScrollScale;
+   /** The window the chart draws. A change resets the scroll to the start (4.2 b). */
+   window: readonly [ number, number ];
+   /** The values at the scroller's edges, clamped to the window; null when nothing scrolls (from 900px). */
+   onVisible?(range: [ number, number ] | null): void;
+   className?: string;
+   /** Class and handlers for the inner host (the drawing). */
+   hostProps?: HTMLAttributes<HTMLDivElement>;
+   children: ReactNode;
+   ref?: Ref<ChartScrollApi>;
+}
+
+/**
+ * Scroll mode for time charts (design 4.2). Under 900px the drawing is laid out at its natural width inside a
+ * native horizontal scroller; from 900px the same two elements render, but nothing scrolls.
+ */
+export function ChartScroll({ width, label, scale, window: range, onVisible, className, hostProps, children, ref }: ChartScrollProps): React.ReactElement {
+   const t = useT();
+   const narrow = useMediaQuery(TIMELINE_NARROW);
+   const scroller = useRef<HTMLDivElement>(null);
+   const host = useRef<HTMLDivElement>(null);
+   const latest = useRef({ scale, range, width, narrow });
+   useLayoutEffect(() => { latest.current = { scale, range, width, narrow }; });
+
+   // Host px per viewBox unit: 1 when narrow (the host is `width` px wide), the stretch factor from 900px.
+   const ratio = () => (host.current?.getBoundingClientRect().width || latest.current.width) / latest.current.width;
+   const maxScroll = (el: HTMLElement) => Math.max(0, el.scrollWidth - el.clientWidth);
+   function valueAt(x: number, side: 'start' | 'end'): number {
+      const { scale: s, range: [ lo, hi ] } = latest.current;
+      const value = s.invert(x);
+      if (value !== null) return Math.max(lo, Math.min(hi, value));
+      // Inside the left gutter: the start. Inside the gap, modern or future zone: the end.
+      if (s.mainEnd !== undefined && x >= s.mainEnd) return hi;
+      if (s.mainStart !== undefined && x <= s.mainStart) return lo;
+      return side === 'start' ? lo : hi;
+   }
+   function visible(): [ number, number ] | null {
+      const el = scroller.current;
+      if (!el || !latest.current.narrow) return null;
+      const r = ratio();
+      return [ valueAt(el.scrollLeft / r, 'start'), valueAt((el.scrollLeft + el.clientWidth) / r, 'end') ];
+   }
+
+   const reported = useRef<[ number, number ] | null | undefined>(undefined);
+   const report = useEffectEvent(() => {
+      const el = scroller.current;
+      if (!el) return;
+      if (narrow) {
+         el.dataset.overflowStart = String(el.scrollLeft > 1);
+         el.dataset.overflowEnd = String(el.scrollLeft + el.clientWidth < el.scrollWidth - 1);
+      } else {
+         delete el.dataset.overflowStart;
+         delete el.dataset.overflowEnd;
+      }
+      const next = visible();
+      const last = reported.current;
+      if (last !== undefined && (last === next || (last && next && last[0] === next[0] && last[1] === next[1]))) return;
+      reported.current = next;
+      onVisible?.(next);
+   });
+   const frame = useRef(0);
+   const schedule = useEffectEvent(() => {
+      if (frame.current) return;
+      frame.current = requestAnimationFrame(() => { frame.current = 0; report(); });
+   });
+   useEffect(() => {
+      const el = scroller.current!;
+      const onScroll = () => schedule();
+      el.addEventListener('scroll', onScroll, { passive: true });
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(onScroll);
+      observer?.observe(el);
+      return () => {
+         el.removeEventListener('scroll', onScroll);
+         observer?.disconnect();
+         cancelAnimationFrame(frame.current);
+         frame.current = 0;
+      };
+   }, []);
+
+   // (b) A new window starts at the left edge. Pinch and reveal re-position after this, from the view's effects.
+   const shown = useRef(range);
+   useLayoutEffect(() => {
+      const [ lo, hi ] = shown.current;
+      shown.current = range;
+      if ((lo !== range[0] || hi !== range[1]) && scroller.current) scroller.current.scrollLeft = 0;
+   }, [ range[0], range[1] ]);
+   useLayoutEffect(() => { schedule(); }, [ narrow, scale, range[0], range[1], width ]);
+
+   useImperativeHandle(ref, () => ({
+      get host() { return host.current; },
+      get scroller() { return scroller.current; },
+      reveal(x) {
+         const el = scroller.current;
+         if (!el || !latest.current.narrow) return;
+         const left = Math.max(0, Math.min(maxScroll(el), x * ratio() - el.clientWidth / 2));
+         if (typeof el.scrollTo === 'function') el.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+         else el.scrollLeft = left;
+      },
+      anchor(value, offset) {
+         const el = scroller.current;
+         const x = latest.current.scale.x(value);
+         if (!el || !latest.current.narrow || x === null) return;
+         el.scrollLeft = Math.max(0, Math.min(maxScroll(el), x * ratio() - offset));
+      },
+      anchorAt(clientX) {
+         const el = scroller.current, inner = host.current;
+         if (!el || !inner) return null;
+         const { scale: s, width: w } = latest.current;
+         const midX = clientX - inner.getBoundingClientRect().left;
+         let x = midX / ratio();
+         let value = s.invert(x);
+         if (value === null && s.mainStart !== undefined && s.mainEnd !== undefined) {
+            x = Math.abs(x - s.mainStart) < Math.abs(x - s.mainEnd) ? s.mainStart : s.mainEnd;
+            value = s.invert(Math.max(0, Math.min(w, x)));
+         }
+         return value === null ? null : { value, offset: midX - el.scrollLeft };
+      },
+   }), []);
+
+   const { className: hostClass, style: hostStyle, ...hostRest } = hostProps ?? {};
+   return <div ref={scroller} className={'tl-chart-scroll' + (className ? ' ' + className : '')} data-scroll={narrow || undefined}
+      tabIndex={narrow ? 0 : undefined} role={narrow ? 'region' : undefined}
+      aria-label={narrow ? t('timeline.chart.scrollRegion', { title: label }) : undefined}>
+      <div ref={host} {...hostRest} className={'tl-chart-host' + (hostClass ? ' ' + hostClass : '')}
+         style={narrow ? { ...hostStyle, width } : hostStyle}>
+         {children}
+         {narrow && <div className="tl-chart-fades" aria-hidden="true"><span data-side="start" /><span data-side="end" /></div>}
+      </div>
+   </div>;
+}
+
+/** A ref for the inner host that the wheel, drag and pinch hooks can bind to. */
+export function useChartScroll(): { api: RefObject<ChartScrollApi | null>; host: RefObject<HTMLDivElement | null> } {
+   const api = useRef<ChartScrollApi | null>(null);
+   const host = useMemo<RefObject<HTMLDivElement | null>>(() => ({
+      get current() { return api.current?.host ?? null; },
+      set current(_: HTMLDivElement | null) { /* owned by ChartScroll */ },
+   }), []);
+   return { api, host };
+}
+
+/**
+ * Style for a sticky lane label (`.tl-lane-label` inside `.tl-lane-labels`) at viewBox y. A percentage margin
+ * resolves against the host's width, so the label follows the drawing's scale without measuring it.
+ */
+export function laneLabelStyle(y: number, width: number): CSSProperties {
+   return { marginTop: `${y / width * 100}%` };
+}

@@ -21,6 +21,25 @@ export function mockTimelineFetch(options: { fail?: string[]; override?: Record<
    return { requests, restore: () => mock.mockRestore() };
 }
 
+/** Keep optional prefetch off the real clock. Tests that exercise it can run the queued idle turn. */
+export function controlTimelineIdle() {
+   let next = 0;
+   const pending = new Map<number, IdleRequestCallback>();
+   vi.stubGlobal('requestIdleCallback', (callback: IdleRequestCallback) => {
+      pending.set(++next, callback);
+      return next;
+   });
+   vi.stubGlobal('cancelIdleCallback', (id: number) => { pending.delete(id); });
+   return {
+      get scheduled() { return pending.size > 0; },
+      flush() {
+         const callbacks = [...pending.values()];
+         pending.clear();
+         for (const callback of callbacks) callback({ didTimeout: false, timeRemaining: () => 10 });
+      },
+   };
+}
+
 export async function readyStore(set: SetId, files: readonly SetFile[]): Promise<TimelineStore> {
    mockTimelineFetch();
    const store = getTimelineStore(set, await loadTimelineManifest());

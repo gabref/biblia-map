@@ -69,9 +69,10 @@ test.describe('verse search palette', () => {
    });
 });
 
-test('the shell search button opens the palette (touch and mouse)', async ({ page }) => {
+test('the shell search button opens the palette (touch and mouse)', async ({ page }, testInfo) => {
    await gotoReady(page, '/');
-   await page.getByRole('button', { name: /search verses/i }).first().click();
+   const name = isMobileProject(testInfo) ? 'Search a verse' : 'Search verses…';
+   await page.getByRole('button', { name, exact: true }).click();
    await searchFor(page, 'John 3:16');
    await expect(page).toHaveURL(/\/verse\/john\/3\/16/);
 });

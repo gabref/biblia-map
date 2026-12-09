@@ -7,7 +7,11 @@ import { clearTimelineCache } from '../../timeline/data/loader';
 import { ResearchPage } from './ResearchPage';
 
 beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+   vi.restoreAllMocks();
+   vi.unstubAllGlobals();
+   window.history.replaceState(null, '', '/');
+});
 
 function RoutedResearch(): React.ReactElement | null {
    const { route, params } = useRoute();
@@ -126,4 +130,37 @@ it('retries the selected body after a failed request', async () => {
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
    expect(await screen.findByText('<b>not html</b>')).toBeVisible();
+});
+
+it('on a phone, the search and the kind filter survive opening an article and the back link', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(max-width: 760px)' || query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   renderPage('/research');
+   fireEvent.change(await screen.findByRole('searchbox'), { target: { value: 'abraham' } });
+   fireEvent.click(screen.getByRole('button', { name: /^People/ }));
+   expect(window.location.search).toContain('q=abraham');
+   fireEvent.click(screen.getByRole('button', { name: /^Dating Abraham/ }));
+   fireEvent.click(await screen.findByRole('link', { name: 'All articles' }));
+   expect(await screen.findByRole('searchbox')).toHaveValue('abraham');
+   expect(screen.getByRole('button', { name: /^People/ })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('on a phone, /research is the list alone and an article has a back link and no list', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(max-width: 760px)' || query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   renderPage('/research');
+   expect(await screen.findByRole('searchbox')).toBeVisible();
+   expect(screen.queryByRole('article')).toBeNull();
+   fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'zzzz' } });
+   expect(screen.getByText('No article matches.')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+   expect(screen.getByRole('searchbox')).toHaveValue('');
+   fireEvent.click(screen.getByRole('button', { name: /^Dating Abraham/ }));
+   expect(await screen.findByRole('article')).toBeVisible();
+   expect(screen.queryByRole('searchbox')).toBeNull();
+   expect(screen.getByRole('link', { name: 'All articles' })).toHaveAttribute('href', '/research');
 });

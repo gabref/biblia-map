@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import type { ZoneWidths } from '../scale/timeScale';
 
@@ -42,6 +43,8 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
    onChange(zone: keyof ZoneWidths, width: number): void;
 }): React.ReactElement {
    const t = useT();
+   // A wide hit rect only for touch: on desktop the chart is scaled down and it would catch clicks meant for marks.
+   const hit = useMediaQuery('(pointer: coarse)') ? 44 : 14;
    const drag = useRef<{ zone: keyof ZoneWidths; x: number; width: number; ratio: number } | null>(null);
    return <g>{handles.map(h => {
       // Split overlapping hit areas vertically so every closed zone can be reopened.
@@ -69,7 +72,7 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
             const start = drag.current;
             if (start?.zone === h.zone) resize(start.width + (start.x - e.clientX) * start.ratio);
          }} onLostPointerCapture={() => { drag.current = null; }}>
-         <rect x={h.x - 7} y={y} width={14} height={slice} fill="transparent" />
+         <rect x={h.x - hit / 2} y={y} width={hit} height={slice} fill="transparent" />
          <rect x={h.x - 2.5} y={y + (slice - grip) / 2} width={5} height={grip} rx={2.5} fill={h.width ? 'var(--line-strong)' : 'var(--accent)'} />
       </g>;
    })}</g>;

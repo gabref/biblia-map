@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Sheet } from '../../../components/ui/Sheet';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Person } from '../../../timeline/contract';
 import { paletteVar } from '../../../timeline/format/colors';
@@ -41,6 +42,8 @@ export function PeoplePicker({ open, onClose, people, level, hidden, extra, onCh
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const [ query, setQuery ] = useState('');
+   // Phones: a bottom sheet (design 1.7); the search field comes first, so it stays above the keyboard.
+   const phone = useMediaQuery('(max-width: 760px)');
    const choice = { level, hidden, extra };
    useEffect(() => {
       if (!open) return;
@@ -60,7 +63,7 @@ export function PeoplePicker({ open, onClose, people, level, hidden, extra, onCh
    const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase(locale);
    const term = normalize(query.trim());
    const found = people.filter(p => normalize(txt(p.name, locale)).includes(term));
-   return <Sheet open={open} onClose={onClose} side="center" size="lg" className="map-picker" title={t('timeline.map.picker.title')}
+   return <Sheet open={open} onClose={onClose} side={phone ? 'bottom' : 'center'} size="lg" className="map-picker" title={t('timeline.map.picker.title')}
       description={t('timeline.map.picker.count', { shown: people.filter(p => isVisible(p, choice)).length, total: people.length })}
       footer={<><span className="caption">{t('timeline.map.picker.note')}</span>
          <button onClick={() => onChange(levelChoice(2))}>{t('timeline.map.picker.reset')}</button>

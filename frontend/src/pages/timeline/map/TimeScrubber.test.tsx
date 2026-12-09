@@ -1,0 +1,56 @@
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+import { readyStore } from '../../../timeline/__fixtures__/testing';
+import { FIRST_FILES } from '../../../timeline/views';
+import { TimeScrubber } from './TimeScrubber';
+
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+async function renderScrubber({ phone = false, width = 900 } = {}) {
+   const store = await readyStore('all', FIRST_FILES.map);
+   if (phone) vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, width, 64));
+   const onYear = vi.fn();
+   const view = render(<TimeScrubber year={-600} onYear={onYear} powers={store.core().groups} eras={store.eras()} selected={null} axis={store.core().axis} />);
+   return { ...view, onYear, slider: screen.getByRole('slider', { name: 'Year' }) };
+}
+
+it('a second finger cancels the pending tap: lifting either finger commits no year', async () => {
+   const { slider, onYear } = await renderScrubber({ phone: true, width: 360 });
+   for (const order of [ [ 2, 1 ], [ 1, 2 ] ]) {
+      fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 1, clientX: 100 });
+      fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 2, clientX: 250 });
+      for (const id of order) fireEvent.pointerUp(slider, { pointerType: 'touch', pointerId: id, clientX: id === 1 ? 100 : 250 });
+   }
+   expect(onYear).not.toHaveBeenCalled();
+   // Once every finger has lifted, a single tap commits its year again.
+   fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 3, clientX: 180 });
+   fireEvent.pointerUp(slider, { pointerType: 'touch', pointerId: 3, clientX: 180 });
+   expect(onYear).toHaveBeenCalledTimes(1);
+});
+it('ignores taps that start while another finger is still down', async () => {
+   const { slider, onYear } = await renderScrubber({ phone: true, width: 360 });
+   fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 1, clientX: 100 });
+   fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 2, clientX: 250 });
+   fireEvent.pointerUp(slider, { pointerType: 'touch', pointerId: 2, clientX: 250 });
+   fireEvent.pointerDown(slider, { pointerType: 'touch', pointerId: 3, clientX: 300 });
+   fireEvent.pointerUp(slider, { pointerType: 'touch', pointerId: 3, clientX: 300 });
+   expect(onYear).not.toHaveBeenCalled();
+});
+
+it('plays at the same pace on a 360px phone bar as on the 900px desktop bar', async () => {
+   async function yearsAfterTicks(options: { phone?: boolean; width?: number }) {
+      vi.useFakeTimers();
+      const { onYear, unmount } = await renderScrubber(options);
+      fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+      act(() => { vi.advanceTimersByTime(90 * 5); });
+      const years = onYear.mock.calls.map(([ y ]) => y);
+      unmount(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals();
+      return years;
+   }
+   const desktop = await yearsAfterTicks({});
+   const phone = await yearsAfterTicks({ phone: true, width: 360 });
+   expect(desktop.length).toBe(5);
+   expect(phone).toEqual(desktop);
+});

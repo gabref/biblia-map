@@ -21,6 +21,7 @@ import {
    useToast,
    VerseCard,
 } from '../components/ui';
+import { useT } from '../i18n';
 
 type DemoTab = 'refs' | 'notes' | 'both';
 
@@ -57,6 +58,7 @@ export function StyleguidePage(): React.ReactElement {
    const [ sheetSide, setSheetSide ] = useState<'responsive' | 'center' | null>(null);
    const [ edition, setEdition ] = useState('nwtsty');
    const { toast } = useToast();
+   const t = useT();
 
    return (
       <div className="page-stack">
@@ -228,6 +230,20 @@ export function StyleguidePage(): React.ReactElement {
                <Skeleton lines={3} />
                <Skeleton variant="block" height={64} />
             </TabPanel>
+         </Card>
+
+         <Card as="section" className="sg-touch">
+            <CardHeader title={t('styleguide.touch.title')} description="Phones and touch: 44px targets, 16px inputs. Dashed lines mark the hit areas." />
+            <div className="flex flex-wrap items-center gap-3">
+               <Button>Default button</Button>
+               <Button size="sm">Small button</Button>
+               <Chip onClick={() => undefined}>Chip</Chip>
+            </div>
+            <div className="mt-4 max-w-sm">
+               <Field label="Text input">
+                  {(id) => <input id={id} className="ui-input" defaultValue="16px on phones" />}
+               </Field>
+            </div>
          </Card>
 
          <Card as="section">

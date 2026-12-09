@@ -4,7 +4,7 @@ import type { BookPair } from '../../graph/matrix';
 import type { Chapter, SourceAdjacency, VerseIndex } from '../../types/generated';
 import { canonSection, canonSectionIndex, isHebrewBook } from './canon';
 import { bookPairEdges, groupVersePairs, layoutFlows, parsePairParam } from './flows';
-import { bucketOf, chapterMatrixFromAdjacency, chapterValue, legendStops, quantileThresholds } from './heatmap';
+import { bucketOf, chapterMatrixFromAdjacency, chapterValue, legendStops, nearestBarIndex, quantileThresholds } from './heatmap';
 import { computeVerseDegrees, hasStudyDegrees, rankHubs } from './hubs';
 import { locatorFromChapters, locatorFromSearchIndex, locatorFromVerseIndex } from './locator';
 import { verseNumberFromLabel } from './OverviewPanel';
@@ -261,6 +261,16 @@ describe('heatmap scale', () => {
          outgoing: [ [ [ 40, 1, 1, 2 ] ], [ [ 1, 1, 0, 1 ] ] ],
          incoming: [ [ [ 1, 1, 0, 1 ], [ 40, 1, 0, 1 ] ], [] ],
       });
+   });
+
+   it('picks the chapter bar nearest to a tap', () => {
+      const centres = [ 4, 13, 22, 31 ];
+
+      expect(nearestBarIndex(centres, 0)).toBe(0);
+      expect(nearestBarIndex(centres, 17)).toBe(1);
+      expect(nearestBarIndex(centres, 18)).toBe(2);
+      expect(nearestBarIndex(centres, 500)).toBe(3);
+      expect(nearestBarIndex([], 10)).toBe(-1);
    });
 });
 

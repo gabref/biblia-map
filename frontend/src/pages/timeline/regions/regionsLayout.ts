@@ -100,6 +100,18 @@ export function emptyLanes(contents: readonly LaneContent[]): string[] {
    return contents.filter(l => !l.region.parent && !occupied.has(l.region.id)).map(l => l.region.id);
 }
 
+/**
+ * Phones (design 5.9, 8.6, PM ruling 2026-12-06): the lanes that start collapsed. A lane is open when it, or a lane
+ * under it, has an event or a written chapter in the window; people alone and world powers alone leave it collapsed
+ * (people with open-ended dates are in almost every lane, so they would open them all).
+ */
+export function defaultCollapsed(contents: readonly LaneContent[]): Set<string> {
+   const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
+   const busy = (lane: LaneContent): boolean => !!(lane.events.length || lane.chapters.length)
+      || lane.children.some(child => { const sub = byId.get(child.id); return !!sub && busy(sub); });
+   return new Set(contents.filter(lane => !busy(lane)).map(lane => lane.region.id));
+}
+
 export function contemporaries(store: TimelineStore, year: number, includeMinor = true) {
    const groups = new Map<string, Map<string, { person: Person; role: Role }>>();
    for (const person of store.people()) {
@@ -257,12 +269,25 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    row.height = Math.max(28, y - row.y + used * eventRowHeight + 10);
 }
 
-export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null, locale: Locale, chartWidth = VIEW_WIDTH): FamilyLayout[] {
+interface ChartGeometry {
+   chartWidth: number;
+   touch: boolean;
+}
+
+export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
+   locale: Locale, { chartWidth, touch, base }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
+   // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
+   // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
+   const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
+   const baseRows = new Map(base?.flatMap(family => family.rows.map(row => [row.lane.region.id, row] as const)));
    const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
    const families: FamilyLayout[] = [];
    const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
-   // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts.
+   // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts. In scroll mode the host is drawn at
+   // VIEW_WIDTH, so this is 13 there.
    const eventRowHeight = 13 * Math.max(1, VIEW_WIDTH / chartWidth);
+   // 44 CSS px (the shared --tap-min), expressed in viewBox units for a scaled host.
+   const collapsedHeight = touch ? 44 * Math.max(1, VIEW_WIDTH / chartWidth) : 36;
    const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
@@ -274,10 +299,18 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
       const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, eventRowHeight, ...summary(members) };
       function add(lane: LaneContent, subtree: LaneContent[]) {
          if (!subtree.some(hasContent)) return;
-         const row: Row = { lane, y: family.height, height: 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
+         const isCollapsed = collapsed.has(lane.region.id);
+         const previous = baseRows.get(lane.region.id);
+         const repack = previous && (isCollapsed ? subtree.some(member => member.periods.some(p => p.person.id === selected)
+            || member.kings.some(p => p.person.id === selected)) : lane.periods.some(p => p.person.id === selected));
+         let row: Row;
+         if (previous?.y === family.height && !repack) row = previous;
+         else {
+            row = { lane, y: family.height, height: isCollapsed ? collapsedHeight : 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
+            if (isCollapsed) row.strip = compressed(subtree, scale, selected);
+            else openRow(row, scale, selected, locale, dots, eventRowHeight);
+         }
          family.rows.push(row);
-         if (collapsed.has(lane.region.id)) row.strip = compressed(subtree, scale, selected);
-         else openRow(row, scale, selected, locale, dots, eventRowHeight);
          family.height += row.height;
          for (const mark of [ ...row.periods, ...row.kings ]) {
             const periods = marks.get(mark.person) ?? new Map();
@@ -305,5 +338,49 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
          }
       }
    }
-   return families;
+   if (!base) return families;
+   return families.map(family => {
+      const previous = baseFamilies.get(family.region.id);
+      if (!previous || previous.top !== family.top || previous.rows.length !== family.rows.length
+         || family.rows.some((row, i) => row !== previous.rows[i]) || previous.connections.length !== family.connections.length) return family;
+      return family.connections.every((c, i) => {
+         const old = previous.connections[i];
+         return c.person === old.person && c.fromX === old.fromX && c.toX === old.toX && c.fromY === old.fromY && c.toY === old.toY;
+      }) ? previous : family;
+   });
+}
+
+/** Height budget for the lanes a phone opens by default (PM ruling 2026-12-06), in viewBox units (px in scroll mode). */
+export const PHONE_OPEN_BUDGET = 1200;
+
+/**
+ * Phones: the lanes that start collapsed when the window or the data changes. Top-level lanes that pass the
+ * event-or-chapter rule (`defaultCollapsed`) are ranked by events + chapters in the window, most first, ties in lane
+ * order, and opened in that order while the whole chart stays within `budget`; the first-ranked lane always opens.
+ * Inside an opened lane, child lanes follow the event-or-chapter rule. Lane order on screen does not change.
+ *
+ * A family's height depends only on its own lanes, so two layouts (opened as the rule says, and fully collapsed)
+ * give each family's two possible heights.
+ */
+export function budgetCollapsed(contents: LaneContent[], scale: TimeScale, locale: Locale,
+   { budget = PHONE_OPEN_BUDGET, ...geometry }: ChartGeometry & { budget?: number }): Set<string> {
+   const rule = defaultCollapsed(contents);
+   const roots = contents.filter(lane => !lane.region.parent);
+   const collapsed = new Set([ ...rule, ...roots.map(lane => lane.region.id) ]);
+   const open = new Map(chartLayout(contents, scale, rule, null, locale, geometry).map(f => [ f.region.id, f.height ]));
+   const shut = new Map(chartLayout(contents, scale, collapsed, null, locale, geometry).map(f => [ f.region.id, f.height ]));
+   const byId = new Map(contents.map(lane => [ lane.region.id, lane ]));
+   const marks = (lane: LaneContent): number => lane.events.length + lane.chapters.length
+      + lane.children.reduce((n, child) => n + (byId.has(child.id) ? marks(byId.get(child.id)!) : 0), 0);
+   const ranked = roots.map((lane, index) => ({ id: lane.region.id, marks: marks(lane), index }))
+      .filter(lane => !rule.has(lane.id) && open.has(lane.id))
+      .sort((a, b) => b.marks - a.marks || a.index - b.index);
+   let height = [...shut.values()].reduce((sum, h) => sum + h, 0);
+   for (const [ i, { id } ] of ranked.entries()) {
+      const next = height - shut.get(id)! + open.get(id)!;
+      if (i > 0 && next > budget) break;
+      collapsed.delete(id);
+      height = next;
+   }
+   return collapsed;
 }

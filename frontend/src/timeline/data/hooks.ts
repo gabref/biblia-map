@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAsyncData, type AsyncState } from '../../hooks/useAsyncData';
-import { useRoute } from '../../routing/routes';
+import { useQueryParam } from '../../routing/routes';
 import type { Passage, SetId } from '../contract';
 import type { SetFile } from '../views';
 import { loadPassages, loadTimelineManifest, TimelineManifestLoadError, TimelineOutOfDateError } from './loader';
@@ -12,7 +12,7 @@ export type TimelineState =
    | { status: 'error'; error: Error; outOfDate: boolean; retry?: () => void }
    | { status: 'ready'; store: TimelineStore; set: SetId; version: number };
 
-export function useTimelineSet(): SetId { return parseSet(useRoute().params.set); }
+export function useTimelineSet(): SetId { return parseSet(useQueryParam('set')); }
 const noopSubscribe = () => () => {};
 function useVersion(store: TimelineStore | null) {
    return useSyncExternalStore(store?.subscribe ?? noopSubscribe, () => store?.version ?? 0);

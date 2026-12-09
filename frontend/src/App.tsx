@@ -1,9 +1,10 @@
-import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard } from 'lucide-react';
+import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, SlidersHorizontal } from 'lucide-react';
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { LoadingShimmer } from './components/LoadingShimmer';
+import { ShellSettingsSheet } from './components/ShellSettingsSheet';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
@@ -11,13 +12,15 @@ import { loadDatasets } from './data/generated';
 import { useAsyncData } from './hooks/useAsyncData';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useStudySummary } from './hooks/useStudySummary';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { useTheme } from './hooks/useTheme';
 import { bookName, useLocale, useT, type Locale, type MessageKey, type TranslateFn } from './i18n';
 import type { HomePageProps } from './pages/HomePage';
 import { AppLink } from './routing/AppLink';
 import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
-import { pages, preloadPage, type ShellPageName } from './routing/pageRegistry';
+import { SOURCE_REPO_URL } from './routing/externalLinks';
+import { pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
 import {
    DEFAULT_VERSE,
    NAVIGATE_EVENT,
@@ -54,6 +57,8 @@ interface NavItem {
    id: NavId;
    href: string;
    label: MessageKey;
+   /** Short label for the phone tab bar (`shell.tab.*`); the full label stays in the link's name. Omitted: no phone tab. */
+   tab?: MessageKey;
    icon: React.ReactNode;
 }
 
@@ -170,7 +175,7 @@ function focusPageHeading(main: HTMLElement | null): () => void {
 export function App(): React.ReactElement {
    const t = useT();
    const { toast } = useToast();
-   const location = useRoute();
+   const location = useRoute('shell');
    const { route, params } = location;
    const pathname = window.location.pathname;
    const isStyleguide = STYLEGUIDE_PATH.test(pathname);
@@ -186,7 +191,25 @@ export function App(): React.ReactElement {
    const study = useStudySummary();
    const { lastVisited, savedCount } = study;
    const theme = useTheme();
+   const phone = useMediaQuery('(max-width: 760px)');
+   const [ settingsOpen, setSettingsOpen ] = useState(false);
+   // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
+   useEffect(preloadPagesWhenIdle, []);
    const mainRef = useRef<HTMLElement | null>(null);
+   const topbar = useMediaQuery('(max-width: 1100px)');
+   // The sidebar mounts after the dataset registry loads, so bind to the element's lifecycle.
+   const sidebarRef = useCallback((bar: HTMLElement | null) => {
+      if (!topbar || !bar) return;
+      const style = document.documentElement.style;
+      const update = () => style.setProperty('--topbar-h', `${bar.getBoundingClientRect().height}px`);
+      update();
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+      observer?.observe(bar, { box: 'border-box' });
+      return () => {
+         observer?.disconnect();
+         style.removeProperty('--topbar-h');
+      };
+   }, [topbar]);
    const pendingFocus = useRef<'push' | 'pop' | null>(null);
    const [ paletteOpen, setPaletteOpenState ] = useState(false);
    // The palette chunk loads on first use (or idle prefetch), not with the shell.
@@ -344,24 +367,27 @@ export function App(): React.ReactElement {
       const readTarget = route.name === 'read' ? { bookNumber: route.book, chapterNumber: route.chapter } : verseTarget;
 
       return [
-         { id: 'home', href: routeHref({ name: 'home' }, linkParams), label: 'shell.nav.home', icon: <Home size={18} /> },
-         { id: 'verse', href: verseHref(verseTarget, linkParams), label: 'shell.nav.verse', icon: <GitBranch size={18} /> },
-         { id: 'read', href: chapterHref(readTarget, linkParams), label: 'shell.nav.read', icon: <BookOpen size={18} /> },
-         { id: 'insights', href: insightsHref(undefined, linkParams), label: 'shell.nav.insights', icon: <BarChart3 size={18} /> },
-         { id: 'timeline', href: timelineHref('main', linkParams), label: 'timeline.nav.group', icon: <History size={18} /> },
+         { id: 'home', href: routeHref({ name: 'home' }, linkParams), label: 'shell.nav.home', tab: 'shell.tab.home', icon: <Home size={18} /> },
+         { id: 'verse', href: verseHref(verseTarget, linkParams), label: 'shell.nav.verse', tab: 'shell.tab.verse', icon: <GitBranch size={18} /> },
+         { id: 'read', href: chapterHref(readTarget, linkParams), label: 'shell.nav.read', tab: 'shell.tab.read', icon: <BookOpen size={18} /> },
+         { id: 'insights', href: insightsHref(undefined, linkParams), label: 'shell.nav.insights', tab: 'shell.tab.insights', icon: <BarChart3 size={18} /> },
+         { id: 'timeline', href: timelineHref('main', linkParams), label: 'timeline.nav.group', tab: 'shell.tab.timeline', icon: <History size={18} /> },
          { id: 'research', href: researchHref(undefined, linkParams), label: 'timeline.nav.research', icon: <FileText size={18} /> },
-         { id: 'study', href: studyHref(undefined, undefined, linkParams), label: 'shell.nav.study', icon: <Bookmark size={18} /> },
+         { id: 'study', href: studyHref(undefined, undefined, linkParams), label: 'shell.nav.study', tab: 'shell.tab.study', icon: <Bookmark size={18} /> },
       ];
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [ linkParams, lastVisited, currentVerse?.bookNumber, currentVerse?.chapterNumber, currentVerse?.verseNumber, route ]);
 
-   const activeNav: NavId | null =
+   const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
          || route.name === 'research' || (route.name === 'timeline' && route.view !== 'review'))
          ? route.name
          : route.name === 'book' && !isStyleguide
             ? 'insights'
             : null;
+   // On a phone Research has no tab: it is a part of the Timeline section (design 2.2).
+   const activeNav: NavId | null = phone && routeNav === 'research' ? 'timeline' : routeNav;
+   const tabItems = phone ? navItems.filter((item) => item.id !== 'research') : navItems;
    const navRef = useSlidingIndicator<HTMLElement>(activeNav ?? 'none');
 
    if (datasetsState.error) {
@@ -394,7 +420,7 @@ export function App(): React.ReactElement {
          >
             {t('shell.skipToContent')}
          </a>
-         <aside className="sidebar" aria-label={t('shell.nav.primary')}>
+         <aside ref={sidebarRef} className="sidebar" aria-label={t('shell.nav.primary')}>
             <AppLink href={routeHref({ name: 'home' }, linkParams)} className="brand">
                <span className="brand-mark">
                   <img src="/favicon.svg" alt="" />
@@ -409,8 +435,18 @@ export function App(): React.ReactElement {
                <VerseSearchTrigger onOpen={() => setPaletteOpen(true)} onIntent={() => void loadPalette()} />
             </div>
 
+            <button
+               type="button"
+               className="shell-settings-button"
+               aria-label={t('shell.settings.open')}
+               aria-haspopup="dialog"
+               onClick={() => setSettingsOpen(true)}
+            >
+               <SlidersHorizontal size={20} aria-hidden="true" />
+            </button>
+
             <nav ref={navRef} className="nav-list" aria-label={t('home.nav.pages')}>
-               {navItems.map((item) => {
+               {tabItems.map((item) => {
                   const active = item.id === activeNav;
 
                   return (
@@ -420,12 +456,15 @@ export function App(): React.ReactElement {
                            href={item.href}
                            className={active ? 'nav-link active' : 'nav-link'}
                            aria-current={active ? 'page' : undefined}
+                           aria-label={phone ? navLabel(item, t, savedCount) : undefined}
                            data-active={active}
-                           onPointerEnter={() => preloadPage(item.id, datasetId)}
-                           onFocus={() => preloadPage(item.id, datasetId)}
+                           onPointerEnter={(event) => {
+                              if (event.pointerType !== 'touch') preloadPageHref(item.href, datasetId);
+                           }}
+                           onFocus={() => preloadPageHref(item.href, datasetId)}
                         >
                            {item.icon}
-                           <span>{t(item.label)}</span>
+                           <span className="nav-link__label">{t(phone ? (item.tab ?? item.label) : item.label)}</span>
                            {item.id === 'study' && savedCount > 0 ? (
                               <span className="nav-count" aria-label={t('home.nav.savedCount', { count: savedCount })}>
                                  {savedCount > 99 ? '99+' : savedCount}
@@ -474,6 +513,18 @@ export function App(): React.ReactElement {
             </button>
          </CreditLinks>
 
+         {phone ? (
+            <ShellSettingsSheet
+               open={settingsOpen}
+               onClose={() => setSettingsOpen(false)}
+               datasets={datasets}
+               selectedDatasetId={datasetId}
+               onDatasetChange={handleDatasetChange}
+               theme={theme}
+               aboutHref={routeHref({ name: 'about' }, linkParams)}
+            />
+         ) : null}
+
          {paletteRequested ? (
             <Suspense fallback={null}>
                <VerseSearchPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} datasetId={datasetId} lang={lang} params={linkParams} />
@@ -486,6 +537,16 @@ export function App(): React.ReactElement {
          ) : null}
       </div>
    );
+}
+
+/** Full accessible name of a phone tab: the short visible label is not enough on its own. */
+function navLabel(item: NavItem, t: TranslateFn, savedCount: number): string {
+   const full = t(item.label);
+   const short = item.tab ? t(item.tab) : full;
+   // WCAG 2.5.3: the name must contain the visible label; when the full name does not, lead with the label.
+   const name = full.toLowerCase().includes(short.toLowerCase()) ? full : `${short} – ${full}`;
+
+   return item.id === 'study' && savedCount > 0 ? `${name}, ${t('home.nav.savedCount', { count: savedCount })}` : name;
 }
 
 interface RenderArgs {
@@ -541,7 +602,7 @@ function CreditLinks({ className, children }: { className: string; children?: Re
                gabudev.cloud
             </a>
          </span>
-         <a href="https://github.com/gabref/biblia-map" target="_blank" rel="noreferrer">
+         <a href={SOURCE_REPO_URL} target="_blank" rel="noreferrer">
             {t('shell.credit.source')}
             <ArrowUpRight size={13} aria-hidden="true" />
          </a>

@@ -1,0 +1,127 @@
+import { createRef, useState } from 'react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { ChartScroll, useChartScroll, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
+
+import { usePinchWindow, useWindowGesture } from './useWindowGesture';
+
+const W = 1000;
+// viewBox: a 100-unit gutter, the main zone 100..900 for the window, a future zone from 900.
+function linear([ lo, hi ]: [ number, number ]): ChartScrollScale {
+   const k = 800 / (hi - lo);
+   return {
+      mainStart: 100, mainEnd: 900,
+      x: v => 100 + (v - lo) * k,
+      invert: x => x < 100 || x > 900 ? null : lo + (x - 100) / k,
+   };
+}
+function mediaQuery(narrow: boolean) {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(width < 900px)' ? narrow : false, media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+function size(el: HTMLElement, { client, scroll, rect }: { client?: number; scroll?: number; rect?: DOMRect }) {
+   if (client !== undefined) Object.defineProperty(el, 'clientWidth', { configurable: true, value: client });
+   if (scroll !== undefined) Object.defineProperty(el, 'scrollWidth', { configurable: true, value: scroll });
+   if (rect) vi.spyOn(el, 'getBoundingClientRect').mockReturnValue(rect);
+}
+const frame = () => act(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+
+beforeEach(() => mediaQuery(true));
+afterEach(() => vi.unstubAllGlobals());
+
+it('is a focusable, named scroll region at natural width when narrow, and a plain wrapper from 900px', () => {
+   const { unmount } = render(<ChartScroll width={W} label="Main chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);
+   const region = screen.getByRole('region', { name: 'Main chart: scroll sideways to see more' });
+   expect(region).toHaveAttribute('tabindex', '0');
+   expect(region.firstElementChild).toHaveStyle({ width: '1000px' });
+   unmount();
+   mediaQuery(false);
+   render(<ChartScroll width={W} label="Main chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);
+   expect(screen.queryByRole('region')).toBeNull();
+   expect(document.querySelector('.tl-chart-scroll')).not.toHaveAttribute('tabindex');
+   expect(document.querySelector('.tl-chart-host')).not.toHaveAttribute('style');
+});
+
+it('anchor(year, offset) puts the year at the offset: scrollLeft = x(year) * hostWidth / W - offset, clamped', () => {
+   const api = createRef<ChartScrollApi>();
+   render(<ChartScroll ref={api} width={W} label="Chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);
+   const scroller = api.current!.scroller!;
+   size(scroller, { client: 300, scroll: 2000 });
+   size(api.current!.host!, { rect: new DOMRect(0, 0, 2000, 400) });
+   act(() => api.current!.anchor(400, 120));
+   expect(scroller.scrollLeft).toBe((100 + 400) * 2 - 120);
+   act(() => api.current!.anchor(800, 0));
+   expect(scroller.scrollLeft).toBe(2000 - 300);
+   act(() => api.current!.reveal(500));
+   expect(scroller.scrollLeft).toBe(500 * 2 - 150);
+});
+
+it('keeps the year under the fingers through a pinch zoom', () => {
+   const zooms: [ number, number ][] = [];
+   function Chart() {
+      const chart = useChartScroll();
+      const [ win, setWin ] = useState<[ number, number ]>([ 0, 800 ]);
+      const pinchPreview = usePinchWindow(win);
+      const preview = pinchPreview.window ?? win;
+      const scale = linear(preview);
+      useWindowGesture(chart, { scale, width: W, window: win, bounds: [0, 1000], pinchPreview, onWindow: next => {
+         if (next) setWin(next);
+      }, zoomRange(_from, factor, year) {
+         zooms.push([ factor, year ]);
+         const half = (win[1] - win[0]) / factor / 2;
+         return [ year - half, year + half ];
+      } }, true);
+      return <ChartScroll ref={chart.api} width={W} label="Chart" scale={scale} window={preview}><svg /></ChartScroll>;
+   }
+   render(<Chart />);
+   const scroller = document.querySelector<HTMLElement>('.tl-chart-scroll')!, host = scroller.firstElementChild as HTMLElement;
+   size(scroller, { client: 300, scroll: W });
+   scroller.scrollLeft = 200;
+   size(host, { rect: new DOMRect(-200, 0, W, 400) });
+   function touch(type: string, xs: number[]) {
+      const e = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(e, 'touches', { value: xs.map(clientX => ({ clientX, clientY: 0 })) });
+      act(() => { host.dispatchEvent(e); });
+   }
+   // Midpoint at client x 150: host x 350, viewBox x 350 = year 250, 150px from the scroller's edge.
+   touch('touchstart', [ 100, 200 ]);
+   touch('touchmove', [ 50, 250 ]);
+   expect(zooms).toEqual([ [ 2, 250 ] ]);
+   expect(host).not.toHaveAttribute('data-window-drag'); // Pinch repaints at its real scale.
+   expect(scroller.scrollLeft).toBe(linear([50, 450]).x(250)! - 150);
+   touch('touchend', [ 50 ]);
+   const year = 250, offset = 150;
+   const after = linear([ 50, 450 ]);
+   expect(scroller.scrollLeft).toBe(after.x(year)! - offset);
+});
+
+it('reports the visible range, falling back to the window where invert returns null', async () => {
+   const onVisible = vi.fn();
+   const api = createRef<ChartScrollApi>();
+   render(<ChartScroll ref={api} width={W} label="Chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]} onVisible={onVisible}><svg /></ChartScroll>);
+   const scroller = api.current!.scroller!;
+   size(scroller, { client: 300, scroll: W });
+   scroller.scrollLeft = 0;
+   scroller.dispatchEvent(new Event('scroll'));
+   await frame();
+   expect(onVisible).toHaveBeenLastCalledWith([ 0, 200 ]); // left edge in the gutter: the window's start
+   expect(scroller.dataset).toMatchObject({ overflowStart: 'false', overflowEnd: 'true' });
+   scroller.scrollLeft = 700;
+   scroller.dispatchEvent(new Event('scroll'));
+   await frame();
+   expect(onVisible).toHaveBeenLastCalledWith([ 600, 800 ]); // right edge in the future zone: the window's end
+   expect(scroller.dataset).toMatchObject({ overflowStart: 'true', overflowEnd: 'false' });
+});
+
+it('resets the scroll to the start when the window changes', () => {
+   const props = { width: W, label: 'Chart', scale: linear([ 0, 800 ]), children: <svg /> };
+   const { rerender } = render(<ChartScroll {...props} window={[ 0, 800 ]} />);
+   const scroller = document.querySelector<HTMLElement>('.tl-chart-scroll')!;
+   scroller.scrollLeft = 300;
+   rerender(<ChartScroll {...props} window={[ 0, 800 ]} scale={linear([ 0, 800 ])} />);
+   expect(scroller.scrollLeft).toBe(300);
+   rerender(<ChartScroll {...props} window={[ 100, 500 ]} scale={linear([ 100, 500 ])} />);
+   expect(scroller.scrollLeft).toBe(0);
+});

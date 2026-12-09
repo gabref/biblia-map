@@ -1,16 +1,53 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { TimelineOutOfDateError, clearTimelineCache } from '../data/loader';
-import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
+import { controlTimelineIdle, mockTimelineFetch, readyStore } from '../__fixtures__/testing';
 import { RegionsView } from '../../pages/timeline/regions/RegionsView';
 import { GenealogyView } from '../../pages/timeline/genealogy/GenealogyView';
 import { PropheciesView } from '../../pages/timeline/prophecies/PropheciesView';
 import { manifest } from '../__fixtures__';
 import { SetSwitch } from './SetSwitch';
 import { TimelineGate } from './TimelineGate';
+import { TimelineLayout } from './TimelineLayout';
 
 beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+function mockNarrow(narrow: boolean): void {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: narrow && query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+
+it('narrow: renders one copy of the description, behind the "About this view" toggle', () => {
+   mockNarrow(true);
+   mockTimelineFetch();
+   window.history.replaceState(null, '', '/timeline/regions');
+   render(<TimelineLayout view="regions" title="Regions" description="What this view shows" about="Pinch to zoom.">x</TimelineLayout>);
+   const toggle = screen.getByRole('button', { name: 'About this view' });
+   expect(toggle).toHaveAttribute('aria-expanded', 'false');
+   expect(screen.queryByText('What this view shows')).toBeNull();
+   fireEvent.click(toggle);
+   expect(toggle).toHaveAttribute('aria-expanded', 'true');
+   const block = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+   expect(screen.getAllByText('What this view shows')).toHaveLength(1);
+   expect(block).toHaveTextContent('What this view showsPinch to zoom.');
+   expect(screen.getByRole('combobox', { name: 'Timeline views' })).toHaveValue('regions');
+   expect(screen.getByRole('link', { name: 'Research behind the timeline' })).toHaveAttribute('href', '/research');
+});
+
+it('wide: shows the description in the header and no "About this view" toggle', async () => {
+   mockNarrow(false);
+   mockTimelineFetch();
+   window.history.replaceState(null, '', '/timeline/regions');
+   render(<TimelineLayout view="regions" title="Regions" description="What this view shows" about="Pinch to zoom.">x</TimelineLayout>);
+   expect(screen.getAllByText('What this view shows')).toHaveLength(1);
+   expect(screen.queryByText('Pinch to zoom.')).toBeNull();
+   expect(screen.queryByRole('button', { name: 'About this view' })).toBeNull();
+   expect(screen.queryByRole('link', { name: 'Research behind the timeline' })).toBeNull();
+   expect(await screen.findByRole('button', { name: /Verified only/ })).toBeInTheDocument();
+});
 
 it('switches set and keeps the other params', async () => {
    window.history.replaceState(null, '', '/timeline/regions?sel=jeremiah&ds=nwt');
@@ -52,13 +89,20 @@ it.each([
    [ 'people-minor.json', GenealogyView ],
    [ 'research/index.json', RegionsView ],
 ] as const)('retries a failed %s on the mounted timeline view', async (file, View) => {
+   const idle = controlTimelineIdle();
+   window.history.replaceState(null, '', '/timeline/' + (View === GenealogyView ? 'genealogy' : 'regions'));
    const path = 'all/' + file;
    const fail = [ path ];
    const { requests } = mockTimelineFetch({ fail });
    render(<View datasetId="nwt" params={{}} />);
-   expect(await screen.findByRole('alert', {}, { timeout: 3500 })).toHaveTextContent(path);
+   if (file === 'research/index.json') {
+      await screen.findByRole('img', { name: /^Judah/ });
+      await waitFor(() => expect(idle.scheduled).toBe(true));
+      await act(async () => { idle.flush(); });
+   }
+   expect(await screen.findByRole('alert')).toHaveTextContent(path);
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-   await waitFor(() => expect(requests.filter(request => request === path)).toHaveLength(2), { timeout: 3500 });
+   await waitFor(() => expect(requests.filter(request => request === path)).toHaveLength(2));
    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
 });

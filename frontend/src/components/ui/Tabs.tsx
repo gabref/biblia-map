@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useCallback, useEffect, useId, useRef } from 'react';
 
+import { useOverflowEdges } from '../../hooks/useOverflowEdges';
 import { useSlidingIndicator } from '../../hooks/useSlidingIndicator';
 import { cx } from '../../lib/cx';
 
@@ -56,7 +57,50 @@ export function Tabs<TValue extends string>({
 }: TabsProps<TValue>): React.ReactElement {
    const generatedId = useId();
    const base = idBase ?? generatedId;
-   const listRef = useSlidingIndicator<HTMLDivElement>(`${value}:${items.length}`);
+   const slidingRef = useSlidingIndicator<HTMLDivElement>(`${value}:${items.length}`);
+   const listElement = useRef<HTMLDivElement | null>(null);
+   const listRef = useCallback(
+      (element: HTMLDivElement | null) => {
+         listElement.current = element;
+         slidingRef(element);
+      },
+      [ slidingRef ],
+   );
+
+   // Fades at the edges of a list that scrolls sideways (CSS reads data-overflow-start / -end).
+   useOverflowEdges(listElement, items.length);
+
+   // Keep the active tab in view on mount and when it changes (tap, arrow keys or a route change).
+   // Only the list scrolls (sideways): the page never moves.
+   const mounted = useRef(false);
+
+   useEffect(() => {
+      const first = !mounted.current;
+
+      mounted.current = true;
+
+      const list = listElement.current;
+      const tab = list?.querySelector<HTMLElement>('[data-active="true"]');
+
+      if (!list || !tab) {
+         return;
+      }
+
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      const start = tab.offsetLeft;
+      const end = start + tab.offsetWidth;
+      let left = list.scrollLeft;
+
+      if (start < left) {
+         left = start;
+      } else if (end > left + list.clientWidth) {
+         left = end - list.clientWidth;
+      }
+
+      if (left !== list.scrollLeft) {
+         list.scrollTo?.({ left, behavior: reduced || first ? 'auto' : 'smooth' });
+      }
+   }, [ value ]);
 
    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
       const enabled = items.filter((item) => !item.disabled);

@@ -1,36 +1,51 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { clearTimelineCache } from '../../../timeline/data/loader';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { controlTimelineIdle, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
-import { year } from '../../../timeline/__fixtures__/all/core';
+import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { MainView } from './MainView';
+import { defaultOptions, filterCount } from './MainControls';
+import { defaultWidths, mainLanes } from './mainLayout';
 
-beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
-function renderView(url: string) {
+beforeEach(() => {
+   clearTimelineCache();
+   controlTimelineIdle();
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+function mockNarrow(): void {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+function renderView(url: string, override?: Record<string, unknown>) {
    history.replaceState(null, '', url);
-   const { requests } = mockTimelineFetch();
+   const { requests } = mockTimelineFetch({ override });
    return { ...render(<MainView params={url.includes('set=checked') ? { set: 'checked' } : {}} datasetId="nwt" />), requests };
 }
 it('restores a pin and target and keeps the chapter and prophecy list closed until requested', async () => {
-   renderView('/timeline?pin=jeremiah-25&sel=fall-of-jerusalem');
-   expect(await screen.findByRole('heading', { level: 1, name: 'Written → refers to' })).toBeVisible();
-   expect((await screen.findByText('Selected chapter')).parentElement).toHaveTextContent('Jeremiah 25');
-   const list = screen.getByRole('button', { name: /Show the list of chapters and prophecies/ });
+   const { container } = await act(async () => renderView('/timeline?pin=jeremiah-25&sel=fall-of-jerusalem'));
+   const header = () => container.querySelector('.main-chapter-header');
+   expect(screen.getByRole('heading', { level: 1, name: 'Written → refers to' })).toBeVisible();
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   const list = await screen.findByRole('button', { name: /Show the list of chapters and prophecies/ });
    expect(list).toHaveAttribute('aria-expanded', 'false');
    expect(screen.getByText('2 chapters · 1 prophecy')).toBeVisible();
-   fireEvent.click(list);
-   fireEvent.click(screen.getByRole('button', { name: 'Jeremiah 52' }));
-   expect(screen.getByText('Selected chapter').parentElement).toHaveTextContent('Jeremiah 52');
+   await act(async () => { fireEvent.click(list); });
+   const chapter = await screen.findByRole('button', { name: 'Jeremiah 52' });
+   await act(async () => { fireEvent.click(chapter); });
+   expect(header()).toHaveTextContent('Jeremiah 52');
 });
 it('loads the selected entry’s passage bucket and opens its chapter in the chart', async () => {
-   renderView('/timeline?sel=fall-of-jerusalem');
+   await act(async () => { renderView('/timeline?sel=fall-of-jerusalem'); });
    expect(await screen.findByText('Passages that speak of it · 3')).toBeVisible();
-   fireEvent.click(screen.getAllByRole('button', { name: 'In the chart' })[0]);
+   const [first] = await screen.findAllByRole('button', { name: 'In the chart' });
+   await act(async () => { fireEvent.click(first); });
    expect(screen.getByText('Selected chapter').parentElement).toHaveTextContent('Jeremiah 52');
 });
+
 it('shows review status on a pending chapter', async () => {
    renderView('/timeline?pin=jeremiah-52');
    expect(within((await screen.findByText('Selected chapter')).parentElement!).getByText('to be verified')).toBeVisible();
@@ -53,26 +68,34 @@ it('keeps a full-axis grip range selected until All clears it', async () => {
    renderView('/timeline?win=-4025..100');
    const end = await screen.findByRole('slider', { name: 'End of the window' });
    fireEvent.keyDown(end, { key: 'ArrowRight' });
-   const all = within(end.closest<HTMLElement>('[role="group"]')!).getByRole('button', { name: 'All' });
    expect(new URLSearchParams(location.search).get('win')).toBe('-4025..104');
-   expect(end).toHaveAttribute('aria-valuenow', '104');
-   expect(all).toHaveAttribute('aria-pressed', 'false');
+   const updated = await screen.findByRole('slider', { name: 'End of the window', value: { now: 104 } });
+   const strip = within(updated.closest<HTMLElement>('[role="group"]')!);
+   const all = strip.getByRole('button', { name: 'All', pressed: false });
    fireEvent.click(all);
    expect(new URLSearchParams(location.search).has('win')).toBe(false);
-   expect(all).toHaveAttribute('aria-pressed', 'true');
+   expect(await strip.findByRole('button', { name: 'All', pressed: true })).toBeVisible();
 });
 it('drops the oldest of five pins, steps canonically, unpins and clears on a background click', async () => {
    const { container } = renderView('/timeline');
-   const chart = await screen.findByRole('img', { name: /written/ });
-   const marks = [...container.querySelectorAll('[data-chapter]')].slice(0, 5);
-   for (const mark of marks) fireEvent.click(mark);
+   await screen.findByRole('img', { name: /written/ });
+   const chapters = ['genesis-12', 'psalms-90', 'jeremiah-25', 'jeremiah-52', 'daniel-2'];
    const pins = () => new URLSearchParams(location.search).get('pin')?.split(',');
-   expect(pins()).toEqual(marks.slice(1).map(m => m.getAttribute('data-chapter')));
+   const chips = () => screen.queryAllByRole('button', { name: /^Remove / });
+   for (const [index, chapter] of chapters.entries()) {
+      // The URL write is synchronous, but the next click needs the newly committed pin handler.
+      await act(async () => { fireEvent.click(container.querySelector(`[data-chapter="${chapter}"]`)!); });
+      expect(pins()).toEqual(chapters.slice(Math.max(0, index - 3), index + 1));
+      expect(chips()).toHaveLength(Math.min(index + 1, 4));
+   }
    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+   const remove = await screen.findByRole('button', { name: 'Remove Matthew 24' });
    expect(pins()?.at(-1)).toBe('matthew-24');
-   fireEvent.click(screen.getByRole('button', { name: 'Remove Matthew 24' }));
+   fireEvent.click(remove);
+   await waitFor(() => expect(chips()).toHaveLength(3));
    expect(pins()).toHaveLength(3);
-   fireEvent.click(chart);
+   fireEvent.click(screen.getByRole('img', { name: /written/ }));
+   await waitFor(() => expect(chips()).toHaveLength(0));
    expect(pins()).toBeUndefined();
 });
 it('resolves former and minor URL ids and allows the selection to be closed', async () => {
@@ -148,4 +171,115 @@ it('labels chapter, reference and fulfilment dates and lists each alternative be
    const fulfilment = container.querySelector('.main-fulfilments li');
    expect(fulfilment).toHaveTextContent('539 B.C.E. · secular chronology');
    expect(fulfilment).toHaveTextContent('alternative dating · 538 B.C.E. · secular chronology');
+});
+
+it('filterCount is 0 for the default state and counts each changed control', () => {
+   const base = { set: 'all', lanes: new Set(mainLanes), widths: defaultWidths, options: defaultOptions, book: null };
+   expect(filterCount(base)).toBe(0);
+   expect(filterCount({ ...base, set: 'checked' })).toBe(1);
+   expect(filterCount({ ...base, lanes: new Set(['writing', 'people'] as const) })).toBe(3);
+   expect(filterCount({ ...base, widths: { ...defaultWidths, future: 0 } })).toBe(1);
+   expect(filterCount({ ...base, widths: { ...defaultWidths, gap: 0 } })).toBe(1);
+   // Closing the modern era closes the gap too: one change.
+   expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 140 } })).toBe(1);
+   // "Bible times only" is one state, not three.
+   expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 0 } })).toBe(1);
+   expect(filterCount({ ...base, options: { allCurves: true, hideLow: true, arrowLabels: false, yearLine: true } })).toBe(4);
+   expect(filterCount({ ...base, book: 24 })).toBe(1);
+});
+
+it('narrow: the controls move to the filters sheet and the zoom bar sits under the chart', async () => {
+   mockNarrow();
+   const { container } = renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   // The header actions and the controls are not in the page; the Filters button is, in the control row.
+   expect(screen.queryByRole('combobox', { name: 'Books' })).toBeNull();
+   expect(container.querySelector('.main-controls')).toBeNull();
+   const zoom = container.querySelector('.tl-zoombar')!;
+   const chart = container.querySelector('.tl-chart-scroll')!;
+   expect(zoom.parentElement).toBe(chart.parentElement);
+   expect(chart.compareDocumentPosition(zoom) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(within(zoom as HTMLElement).queryByRole('button', { name: 'All' })).toBeNull();
+   fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+   const sheet = screen.getByRole('dialog', { name: 'Filters' });
+   expect(within(sheet).getByRole('combobox', { name: 'Books' })).toBeInTheDocument();
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Writing' }));
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Done' }));
+   expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeInTheDocument();
+});
+
+it('narrow: a tap on a mark opens the selection sheet and closing it returns focus to the chart', async () => {
+   mockNarrow();
+   renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   expect(screen.queryByText(/Click an event/)).toBeNull();
+   fireEvent.click(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!);
+   const sheet = await screen.findByRole('dialog', { name: 'Fall of Jerusalem' });
+   expect(await within(sheet).findByText('Passages that speak of it · 3')).toBeVisible();
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+   expect(screen.queryByRole('dialog', { name: 'Fall of Jerusalem' })).toBeNull();
+   expect(document.activeElement).toBe(screen.getByRole('region', { name: /scroll sideways/ }));
+   // The selection stays: the inline panel under the chart keeps it.
+   expect(new URLSearchParams(location.search).get('sel')).toBe('fall-of-jerusalem');
+   // A second tap on the same mark reopens its sheet (as Map does) instead of clearing the selection.
+   fireEvent.click(screen.getAllByText('Fall of Jerusalem').find(el => el.closest('.main-hit'))!);
+   expect(await screen.findByRole('dialog', { name: 'Fall of Jerusalem' })).toBeVisible();
+   expect(new URLSearchParams(location.search).get('sel')).toBe('fall-of-jerusalem');
+});
+
+it('narrow: a tap on a pinned chapter reopens its sheet and keeps the pin; the pin chip unpins', async () => {
+   mockNarrow();
+   const { container } = renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   const mark = () => container.querySelector('[data-chapter="genesis-12"]')!;
+   const pins = () => new URLSearchParams(location.search).get('pin');
+   fireEvent.click(mark());
+   expect(pins()).toBe('genesis-12');
+   const sheet = await screen.findByRole('dialog', { name: 'Genesis 12' });
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+   expect(screen.queryByRole('dialog', { name: 'Genesis 12' })).toBeNull();
+   fireEvent.click(mark());
+   expect(await screen.findByRole('dialog', { name: 'Genesis 12' })).toBeVisible();
+   expect(pins()).toBe('genesis-12');
+   fireEvent.click(within(screen.getByRole('dialog', { name: 'Genesis 12' })).getByRole('button', { name: 'Close' }));
+   fireEvent.click(screen.getByRole('button', { name: 'Remove Genesis 12' }));
+   expect(pins()).toBeNull();
+});
+it('narrow: a tap among several chapter marks lists them; a pick opens and pins that chapter', async () => {
+   mockNarrow();
+   const { container } = renderView('/timeline');
+   const svg = await screen.findByRole('img', { name: /written/ });
+   const centre = (id: string) => {
+      const rect = container.querySelector(`[data-chapter="${id}"] > rect`)!, size = Number(rect.getAttribute('width'));
+      return [Number(rect.getAttribute('x')) + size / 2, Number(rect.getAttribute('y')) + size / 2];
+   };
+   const [ax, ay] = centre('jeremiah-25'), [bx, by] = centre('daniel-2');
+   fireEvent.click(svg, { detail: 1, clientX: (ax + bx) / 2, clientY: (ay + by) / 2 });
+   const sheet = await screen.findByRole('dialog', { name: /entries here/ });
+   expect(new URLSearchParams(location.search).get('pin')).toBeNull();
+   fireEvent.click(within(sheet).getByRole('button', { name: /Daniel 2/ }));
+   expect(await screen.findByRole('dialog', { name: 'Daniel 2' })).toBeVisible();
+   expect(new URLSearchParams(location.search).get('pin')).toBe('daniel-2');
+   fireEvent.click(screen.getByRole('button', { name: 'Back to the list' }));
+   expect(await screen.findByRole('dialog', { name: /entries here/ })).toBeVisible();
+});
+it('the year line hint uses the touch wording on a touch screen', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+   fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
+   expect(screen.getByText('With “Year line” on, tap the chart to set the year.')).toBeInTheDocument();
+});
+
+it('renders one pin chip when an alias and a canonical ID name the same chapter', async () => {
+   renderView('/timeline?pin=old-jeremiah-25,jeremiah-25', {
+      'all/core.json': { ...core, redirects: { ...core.redirects, 'old-jeremiah-25': 'jeremiah-25' } },
+   });
+   const pin = await screen.findByRole('button', { name: /Remove Jeremiah 25/ });
+   expect(pin).toBeVisible();
+   expect(screen.getAllByRole('button', { name: /Remove Jeremiah 25/ })).toHaveLength(1);
 });

@@ -62,7 +62,7 @@ function EntrySheet({ item, store, params, onClose }: {
    const t = useT(), locale = useLocale();
    const [ attempt, setAttempt ] = useState(0);
    const { data, isLoading, error } = useAsyncData(() => loadDetail(item, store), [ item, store, attempt ]);
-   return <Sheet open side="right" title={txt(item.name, locale)} onClose={onClose}>
+   return <Sheet open side="responsive" title={txt(item.name, locale)} onClose={onClose}>
       {isLoading ? <LoadingShimmer rows={3} label={t('timeline.loading')} />
          : error ? <ErrorState title={t('timeline.error.title')} error={error} onRetry={() => setAttempt(n => n + 1)} />
          : !data ? <p>{t('timeline.notShown')}</p>

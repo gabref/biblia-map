@@ -1,7 +1,7 @@
 import type { Confidence, Leg, Period, Person, Place, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
 import { whenBounds } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { KXW, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapView } from './projection';
+import { KXW, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
 export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function isUncertain(confidence: Confidence): boolean {
@@ -67,9 +67,9 @@ export function whereIs(person: Person, year: number, core: TimelineCore) {
    }
    return null;
 }
-export function sceneAt(people: readonly Person[], year: number, core: TimelineCore, view: MapView, visible: ReadonlySet<string>) {
+export function sceneAt(people: readonly Person[], year: number, core: TimelineCore, view: MapView, visible: ReadonlySet<string>,
+   bounds = viewBounds(view)) {
    if (pxPerDegree(view) < 6) return [];
-   const bounds = viewBounds(view);
    return people.flatMap(person => {
       const at = visible.has(person.id) && whereIs(person, year, core);
       return at && inside(at.lon, at.lat, bounds) ? [ { person, ...at } ] : [];
@@ -110,14 +110,15 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
    return { territories, places };
 }
 
-export function mapContent(props: FeatureOptions & { view: MapView; lens: Lens; visiblePeople: ReadonlySet<string> }) {
-   const { view, store, year, visiblePeople } = props;
+/** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
+export function mapContent(props: FeatureOptions & { view: MapView; lens: Lens; visiblePeople: ReadonlySet<string>; size?: MapSize }) {
+   const { view, store, year, visiblePeople, size = { w: MAP_W, h: MAP_H } } = props;
    const inset = lensGeometry(view, props.lens);
-   const main = mapFeatures(props, view);
+   const main = mapFeatures(props, view, size.w, size.h);
    const detail = inset.shown ? mapFeatures(props, inset.view, inset.width, inset.height) : null;
    // Count a place or territory once even when both the map and its inset show it.
    const places = new Map([...main.places, ...(detail?.places ?? [])].map(mark => [ mark.place.id, mark ]));
    const territoryIds = new Set([...main.territories, ...(detail?.territories ?? [])].map(mark => mark.territory.id));
-   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople) : [];
+   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople, viewBounds(view, size.w, size.h)) : [];
    return { main, detail, inset, scene, places: Array.from(places.values()), territoryCount: territoryIds.size };
 }

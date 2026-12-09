@@ -25,8 +25,8 @@
 .main-drawing text { font-size: 11px; }
 .main-drawing text:where(:not([fill])) { fill: var(--ink); }
 .main-drawing .main-number { stroke: none; font-weight: 700; }
-.main-drawing .main-tick { font-size: 9px; fill: var(--ink-2); }
-.main-drawing .main-pill { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.main-drawing .main-tick { font-size: 11px; fill: var(--ink-2); }
+.main-drawing .main-pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .main-hit { cursor: pointer; }
 .main-drawing .tl-pop { display: grid; gap: 3px; }
 .main-legend { color: var(--ink-2); font-size: var(--text-sm); margin-block: 4px; }
@@ -54,3 +54,64 @@
 .main-fulfilments { padding: 0; list-style: none; }
 .main-fulfilments li { display: grid; grid-template-columns: 84px minmax(0,1fr) auto; gap: 6px; border-top: 1px solid var(--line); padding-block: 6px; }
 .main-picker input { width: 7em; }
+
+/* ---------- Phones and tablets (design 5.8): rendered narrow under 900px ---------- */
+/* Compact chapter strip: title, date and review mark, with previous / next at the right. */
+.main-chapter-header[data-compact] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; }
+.main-chapter-header[data-compact] .main-chapter-heading { min-height: 0; }
+.main-chapter-header[data-compact] .main-chapter-heading > strong { font-size: var(--text-xl); }
+.main-chapter-written { display: block; color: var(--ink-2); font-size: var(--text-sm); }
+.main-chapter-steps { display: flex; gap: var(--space-2); }
+.main-chapter-header[data-compact] .main-pins { grid-column: 1 / -1; margin-inline-start: 0; }
+.main-chapter-steps .main-mini:disabled { opacity: .5; cursor: default; }
+/* Lane names in scroll mode: the sticky HTML labels take the place of the SVG pills, in the same style. */
+.main-drawing .tl-lane-label { text-transform: uppercase; letter-spacing: .06em; }
+.tl-chart-scroll[data-scroll] .main-pill-mark { visibility: hidden; }
+/* Filters sheet: Books full width, the two options as rows, the chip groups wrap. */
+.tl-filters-sheet .main-actions { display: grid; gap: var(--space-2); }
+.tl-filters-sheet .main-actions label:has(select) { display: grid; gap: var(--space-1); }
+.tl-filters-sheet .main-actions select { width: 100%; }
+.main-controls--sheet { display: grid; gap: var(--space-5); padding: 0; }
+.main-controls--sheet .main-row { gap: var(--space-2); }
+.main-controls--sheet .main-row > .eyebrow { flex-basis: 100%; }
+
+@media (width < 900px) {
+   /* The well bleeds to the screen edges (1.4); the chart scroller reaches them, the rest is padded back in. */
+   .main-well {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding-inline: var(--gutter-start) var(--gutter-end);
+      border-radius: 0; border-inline: 0;
+   }
+   .main-well > .tl-chart-scroll { margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1); }
+   /* The sticky strip covers the full width so the chart does not show beside it as it scrolls under. */
+   .main-well > .tl-period {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding-inline: var(--gutter-start) var(--gutter-end);
+   }
+   .main-well > .tl-period { margin-top: 0; }
+   /* Chapter in focus: links as stacked rows; fulfilments as stacked blocks, not three columns. */
+   .main-detail { padding: var(--space-4); }
+   .main-detail-links { display: grid; gap: 0; }
+   .main-detail-links > a { display: flex; align-items: center; min-height: var(--tap-min); }
+   .main-fulfilments li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+}
+
+/* Tap targets (1.2, 4.6). */
+@media (max-width: 760px), (pointer: coarse) {
+   .main-chip, .main-mini, .main-actions select, .main-picker select, .main-picker input {
+      min-height: var(--tap-min); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); border-radius: var(--radius-sm);
+   }
+   .main-mini { min-width: var(--tap-min); }
+   .main-actions select, .main-picker select, .main-picker input { font-size: var(--text-md); }
+   .main-actions label:has(input[type="checkbox"]) { min-height: var(--tap-min); }
+   .main-row, .main-actions { gap: var(--space-2); }
+}
+
+/* Time positions zoom, but point events and other SVG glyphs retain their original silhouettes. */
+.main-drawing[data-window-pinch] [data-window-track] :is(circle, [data-main-pinch-dot], [data-main-pinch-glyph]) {
+   transform-box: fill-box;
+   transform-origin: center;
+}
+.main-pinch-canvas { display: none; }
+.main-drawing[data-main-canvas-pinch] .main-pinch-canvas { display: inline; }
+.main-drawing[data-main-canvas-pinch] [data-window-track] [data-main-pinch-marks] { display: none; }

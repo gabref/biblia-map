@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { useTheme } from '../../hooks/useTheme';
 import { Chip, ReferenceChip, Sheet, TabPanel, Tabs, ThemeToggle, ToastProvider, useToast, VerseCard } from './index';
@@ -49,6 +49,82 @@ describe('Tabs', () => {
       expect(last).toHaveAttribute('aria-selected', 'true');
       expect(last).toHaveFocus();
       expect(screen.getByRole('tabpanel')).toHaveAccessibleName('All');
+   });
+});
+
+describe('Tabs on a narrow screen', () => {
+   const scrollIntoView = vi.fn();
+
+   afterEach(() => {
+      vi.restoreAllMocks();
+      scrollIntoView.mockClear();
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+   });
+
+   function overflow(scrollWidth: number, clientWidth: number): void {
+      vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(scrollWidth);
+      vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(clientWidth);
+   }
+
+   it('flags overflow at the end, then at the start once scrolled', () => {
+      overflow(600, 300);
+      render(<TabsHarness />);
+
+      const list = screen.getByRole('tablist');
+
+      expect(list).toHaveAttribute('data-overflow-end', 'true');
+      expect(list).toHaveAttribute('data-overflow-start', 'false');
+
+      list.scrollLeft = 300;
+      fireEvent.scroll(list);
+
+      expect(list).toHaveAttribute('data-overflow-end', 'false');
+      expect(list).toHaveAttribute('data-overflow-start', 'true');
+   });
+
+   it('flags no overflow when the tabs fit', () => {
+      overflow(300, 300);
+      render(<TabsHarness />);
+
+      expect(screen.getByRole('tablist')).toHaveAttribute('data-overflow-end', 'false');
+   });
+
+   it('scrolls only the tab list sideways on mount (instantly) and on a change', () => {
+      const scrollTo = vi.fn();
+
+      Element.prototype.scrollTo = scrollTo;
+      Element.prototype.scrollIntoView = scrollIntoView;
+      overflow(600, 300);
+      vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(500);
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+
+      const windowScroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+
+      render(<TabsHarness />);
+
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith({ left: 300, behavior: 'auto' });
+      scrollTo.mockClear();
+
+      fireEvent.keyDown(screen.getByRole('tab', { name: 'Cross refs' }), { key: 'ArrowRight' });
+
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ left: 300 }));
+      expect(scrollTo.mock.contexts[0]).toBe(screen.getByRole('tablist'));
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      expect(windowScroll).not.toHaveBeenCalled();
+      delete (Element.prototype as { scrollTo?: unknown }).scrollTo;
+   });
+
+   it('applies the fade mask only while the list overflows', async () => {
+      const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
+      const css = readFileSync('src/styles/ui.css', 'utf8');
+      const base = css.match(/\n\s*\.ui-tabs \{[^}]*\}/)?.[0] ?? '';
+      const masked = css.match(/\.ui-tabs:is\(\[data-overflow-start="true"\], \[data-overflow-end="true"\]\) \{[^}]*\}/)?.[0] ?? '';
+
+      expect(base).not.toBe('');
+      expect(base).not.toContain('mask-image');
+      expect(masked).toContain('mask-image');
    });
 });
 

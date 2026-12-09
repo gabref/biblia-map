@@ -9,26 +9,35 @@ import { chapterName, entryName, refersState } from '../../../timeline/format/en
 import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { pinColors, visible } from './mainLayout';
 import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
 
 export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
-export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpin }: ChapterProps & {
-   pins: readonly string[]; onUnpin(id: string): void;
+export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpin, onPrev, onNext }: ChapterProps & {
+   pins: readonly string[]; onUnpin(id: string): void; onPrev?(): void; onNext?(): void;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   // Narrow (design 5.8): one compact strip; "is about" and the prophecy chips are in "Chapter in focus" below.
+   const narrow = useTimelineNarrow();
    const state = refersState(chapter, store.set, chapter.unverifiedLinks);
-   return <header className="main-chapter-header">
-      <div className="main-chapter-heading"><span className="eyebrow">{t('timeline.main.selectedChapter')}</span>
-         <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} /></div>
-      <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>
-      {chapter.refersTo?.map((r, i) => {
+   return <header className="main-chapter-header" data-compact={narrow || undefined}>
+      <div className="main-chapter-heading"><span className={narrow ? 'visually-hidden' : 'eyebrow'}>{t('timeline.main.selectedChapter')}</span>
+         <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} />
+         {narrow && <span className="main-chapter-written">{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) })
+            : t('timeline.main.dateNotVerified')}</span>}</div>
+      {narrow && <div className="main-chapter-steps">
+         <button type="button" className="main-mini" aria-label={t('timeline.main.prevChapter')} disabled={!onPrev} onClick={onPrev}>‹</button>
+         <button type="button" className="main-mini" aria-label={t('timeline.main.nextChapter')} disabled={!onNext} onClick={onNext}>›</button>
+      </div>}
+      {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
+      {!narrow && chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.name} <small>{ref.date}</small></span>;
       })}
-      {state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
+      {!narrow && state !== 'items' && <span className="main-reference">{t(state === 'selfAnchored' ? 'timeline.main.isTheEvent'
          : state === 'notVerified' ? 'timeline.confidence.unverified' : 'timeline.main.notResearched')}</span>}
-      {prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
+      {!narrow && prophecies.map(p => <AppLink key={p.id} className="main-reference main-gold" href={timelineHref('prophecies', params, [['sel', p.id]])}>
          ◇ {t('timeline.main.prophecyChip')} · {txt(p.title, locale)} · {t('timeline.main.fulfilmentsCount', { count: p.fulfilments.length })}</AppLink>)}
       {!!pins.length && <div className="main-pins"><small>{t('timeline.main.pinned')}</small>{pins.map((id, i) => {
          const name = chapterName(id, store, locale);

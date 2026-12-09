@@ -50,6 +50,8 @@
 .review-row [role="cell"]:first-child > * { display: block; overflow: hidden; text-overflow: ellipsis; }
 .review-row code { font: var(--text-2xs)/1.2 var(--font-mono); color: var(--ink-2); }
 .review-row input { accent-color: var(--select); width: 18px; height: 18px; vertical-align: middle; }
+.review-tick { display: inline-grid; place-items: center; }
+.review-chips { display: contents; }
 .review-head { position: sticky; z-index: 1; top: 0; height: 40px; background: var(--surface-raised); font-weight: 650; }
 .review-status, .review-flag {
    display: inline-block;
@@ -72,3 +74,54 @@
 }
 .review-marks > strong { margin-inline-end: auto; }
 .review-export { display: grid; gap: 16px; }
+
+/* Phones, and touch screens of any width: 44px targets, 16px fields (design 1.2, 5.14). */
+@media (max-width: 760px), (pointer: coarse) {
+   .review-summary { font-size: var(--text-sm); }
+   .review-filters input, .review-export input { font-size: var(--text-md); min-height: var(--tap-min); }
+   .review-filters label { flex: 1 1 100%; }
+   .review-filters label input { width: 100%; }
+   .review-head { height: var(--tap-min); }
+   .review-tick { min-width: var(--tap-min); min-height: var(--tap-min); }
+   .review-row .ui-button, .review-marks .ui-button { min-height: var(--tap-min); }
+   .review-scroll { overscroll-behavior-x: contain; }
+}
+@media (max-width: 760px) {
+   /* Status chips: one row that scrolls sideways, fading only an edge with chips behind it (useOverflowEdges). */
+   .review-chips {
+      display: flex;
+      flex: 1 1 100%;
+      gap: var(--space-2);
+      min-width: 0;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding-block: var(--space-2);
+      scrollbar-width: none;
+      --fade-start: 0px;
+      --fade-end: 0px;
+   }
+   .review-chips:is([data-overflow-start="true"], [data-overflow-end="true"]) {
+      mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent 100%);
+   }
+   .review-chips[data-overflow-start="true"] { --fade-start: 1.5rem; }
+   .review-chips[data-overflow-end="true"] { --fade-end: 1.5rem; }
+   .review-chips > * { flex: none; }
+}
+/* The tab bar is fixed under 1101px: the marks bar sits on top of it, full bleed, and the table
+   leaves room so the last rows are not covered. */
+@media (max-width: 1100px) {
+   .review-scroll { padding-bottom: calc(var(--tap-min) * 2 + var(--space-6)); }
+   .review-marks {
+      bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding: var(--space-2) var(--gutter-end) var(--space-2) var(--gutter-start);
+      border-inline: 0;
+      border-radius: 0;
+   }
+}
+/* On-screen keyboard: the bar would float above it (design 1.10). */
+@media (max-width: 760px) {
+   .app-shell:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible) .review-marks {
+      display: none;
+   }
+}

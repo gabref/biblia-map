@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { LOCALE_STORAGE_KEY } from '../i18n';
@@ -8,6 +8,7 @@ import { DatasetBadge, datasetDisplayName } from './DatasetBadge';
 import { ErrorState } from './ErrorState';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LoadingShimmer } from './LoadingShimmer';
+import { ShellSettingsSheet } from './ShellSettingsSheet';
 
 afterEach(() => {
    vi.restoreAllMocks();
@@ -80,5 +81,38 @@ describe('LoadingShimmer / ErrorState', () => {
       expect(onRetry).toHaveBeenCalledOnce();
       rerender(<ErrorState title="Oops" error={new Error('boom')} />);
       expect(screen.getByRole('button', { name: 'Reload page' })).toBeInTheDocument();
+   });
+});
+
+describe('ShellSettingsSheet', () => {
+   const theme = { preference: 'dark', resolved: 'dark', setPreference: () => undefined, toggle: () => undefined, cycle: () => undefined } as const;
+
+   it('lists the editions as radios, changes the edition and closes with a link to About', () => {
+      const onDatasetChange = vi.fn();
+      const onClose = vi.fn();
+
+      render(
+         <ShellSettingsSheet
+            open
+            onClose={onClose}
+            datasets={datasets}
+            selectedDatasetId="nwtsty"
+            onDatasetChange={onDatasetChange}
+            theme={theme}
+            aboutHref="/about"
+         />,
+      );
+
+      const group = screen.getByRole('radiogroup', { name: 'Edition' });
+      const radios = within(group).getAllByRole('radio');
+
+      expect(radios).toHaveLength(3);
+      expect(radios[0]).toBeChecked();
+      fireEvent.click(radios[1]);
+      expect(onDatasetChange).toHaveBeenCalledWith('nwtsty-i');
+      expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+      expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');
    });
 });

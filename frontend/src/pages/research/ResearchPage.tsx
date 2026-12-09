@@ -1,12 +1,15 @@
+import { ChevronLeft } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ErrorState } from '../../components/ErrorState';
+import { Button } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { ResearchPageProps } from '../../routing/pageRegistry';
-import { bookNumberFromSlug, navigate, researchHref, type RouteParams } from '../../routing/routes';
+import { bookNumberFromSlug, navigate, researchHref, useRoute, type RouteParams } from '../../routing/routes';
 import type { ArticleSummary, ResearchIndex, SetId } from '../../timeline/contract';
 import { useTimeline } from '../../timeline/data/hooks';
 import { loadArticleBody } from '../../timeline/data/loader';
@@ -16,6 +19,7 @@ import { txt } from '../../timeline/format/text';
 import { ReviewMark } from '../../timeline/ui/ReviewMark';
 import { SourceList } from '../../timeline/ui/SourceList';
 import { TimelineGate } from '../../timeline/ui/TimelineGate';
+import { TimelineFilters } from '../../timeline/ui/TimelineFilters';
 import { TimelineLayout } from '../../timeline/ui/TimelineLayout';
 import { UnverifiedLinksNote } from '../../timeline/ui/UnverifiedLinksNote';
 import { VirtualList } from '../../timeline/ui/VirtualList';
@@ -32,10 +36,27 @@ interface ArticleProps {
 
 const kinds: readonly ResearchKindFilter[] = ['all', 'chapter', 'event', 'person', 'prophecy', 'other'];
 
-function ArticleList({ index, article, params }: ArticleProps & { index: ResearchIndex }): React.ReactElement {
+/** The list's search text and kind filter live in the URL (`q`, `kind`), so Back restores them. */
+function useListState(): { query: string; kind: ResearchKindFilter } {
+   useRoute();
+   const search = new URLSearchParams(window.location.search);
+   const kind = search.get('kind');
+   return { query: search.get('q') ?? '', kind: kinds.find(k => k === kind) ?? 'all' };
+}
+function withListState(href: string, query: string, kind: ResearchKindFilter): string {
+   const url = new URL(href, window.location.origin);
+   if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+   if (kind !== 'all') url.searchParams.set('kind', kind); else url.searchParams.delete('kind');
+   return url.pathname + url.search + url.hash;
+}
+
+function ArticleList({ index, article, params }: { index: ResearchIndex; article?: ArticleSummary; params: RouteParams }): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const [query, setQuery] = useState('');
-   const [kind, setKind] = useState<ResearchKindFilter>('all');
+   const { query, kind } = useListState();
+   const setListState = (nextQuery: string, nextKind: ResearchKindFilter) =>
+      navigate(withListState(window.location.pathname + window.location.search, nextQuery, nextKind), { replace: true });
+   const setQuery = (value: string) => setListState(value, kind);
+   const setKind = (value: ResearchKindFilter) => setListState(query, value);
    const shown = useMemo(() => filterArticles(index, query, kind, locale), [index, query, kind, locale]);
    const counts = useMemo(() => {
       const counts = { all: index.articles.length, chapter: 0, event: 0, person: 0, prophecy: 0, other: 0 };
@@ -48,8 +69,8 @@ function ArticleList({ index, article, params }: ArticleProps & { index: Researc
       const entry = index.entries[entryId];
       // A chapter id is <book slug>-<chapter> (contract §5).
       const book = entry?.kind === 'chapter' ? bookNumberFromSlug(entryId.slice(0, entryId.lastIndexOf('-'))) : null;
-      return <button key={summary.id} type="button" className="research-row" aria-pressed={article.id === summary.id}
-         onClick={() => navigate(researchHref(summary.id, params))}>
+      return <button key={summary.id} type="button" className="research-row" aria-pressed={article?.id === summary.id}
+         onClick={() => navigate(withListState(researchHref(summary.id, params), query, kind))}>
          <span className="research-bar" style={{ background: book ? chapterColor(book) : 'var(--ink-3)' }} />
          <span className="research-row-text">
             <strong>{txt(summary.title, locale)}</strong>
@@ -69,7 +90,8 @@ function ArticleList({ index, article, params }: ArticleProps & { index: Researc
       </div>
       {shown.length > 200 ? <VirtualList items={shown} rowHeight={80} maxHeight={820} renderRow={renderRow} label={t('research.results')} />
          : <div className="research-rows">{shown.map(renderRow)}</div>}
-      {!shown.length && <p>{t('research.empty')}</p>}
+      {!shown.length && <EmptyState className="research-empty" title={t('research.noResults')}
+         action={<Button onClick={() => setListState('', 'all')}>{t('research.clear')}</Button>} />}
       <p className="caption" aria-live="polite">{t('research.listNote', { shown: shown.length, total: counts.all })}</p>
    </section>;
 }
@@ -100,6 +122,14 @@ function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }
       {body.data && <ArticleBody blocks={body.data.blocks} lang={body.data.lang} params={params} />}
       <UnverifiedLinksNote count={article.unverifiedLinks} />
    </article>;
+}
+
+function BackLink({ params }: { params: RouteParams }): React.ReactElement {
+   const t = useT();
+   const { query, kind } = useListState();
+   return <AppLink className="research-back" href={withListState(researchHref(undefined, params), query, kind)}>
+      <ChevronLeft size={18} aria-hidden="true" />{t('research.back')}
+   </AppLink>;
 }
 
 function ArticleAside({ index, article, params }: ArticleProps & { index: ResearchIndex }): React.ReactElement {
@@ -134,16 +164,27 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
 
 export function ResearchPage({ articleId, params }: ResearchPageProps): React.ReactElement {
    const t = useT();
+   // Design 5.7: under 761px the list and the article are two states of the page, not two columns.
+   const phone = useMediaQuery('(max-width: 760px)');
    const state = useTimeline(FIRST_FILES.research);
    return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}>
+      <TimelineFilters count={params.set === 'checked' ? 1 : 0} />
       <TimelineGate state={state} isEmpty={store => !articleId && store.researchIndex()?.articles.length === 0}>
          {store => {
             const index = store.researchIndex()!;
+            if (phone && !articleId) return <div className="research-columns"><ArticleList index={index} params={params} /></div>;
             const article = articleId ? index.articles.find(a => a.id === articleId) : index.articles[0];
             if (!article) return articleId ? <EmptyState title={t('research.notFound')}
                description={store.set === 'checked' ? t('timeline.set.notInSet', { name: articleId }) : undefined}
                action={<AppLink href={researchHref(undefined, params)}>{t('research.backToList')}</AppLink>} />
                : <EmptyState title={t('research.empty')} />;
+            if (phone) return <>
+               <BackLink params={params} />
+               <div className="research-columns">
+                  <ResearchArticle article={article} params={params} set={store.set} />
+                  <ArticleAside index={index} article={article} params={params} />
+               </div>
+            </>;
             return <>
                <ol className="research-steps">
                   {([1, 2, 3] as const).map(step => <li className="panel" key={step}>

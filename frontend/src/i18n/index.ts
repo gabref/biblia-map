@@ -1,6 +1,6 @@
 /**
  * BibliaMap i18n (owner: E-F). English source strings live in `en.ts`, Italian in `it.ts`
- * (a `Partial<Messages>`: a missing Italian key falls back to English, then to the key).
+ * (with the same keys, so Italian can load independently).
  *
  * In components:
  *
@@ -153,8 +153,8 @@ export function interpolate(template: string, vars?: TranslateVars, locale: Loca
 }
 
 /**
- * Translate in an explicit locale. Falls back to English, then to the key, when the locale's
- * dictionary lacks the key or has not been loaded yet (`loadLocale` / `initI18n`).
+ * Translate in an explicit locale. If its dictionary has not been loaded yet, falls back
+ * to English when available, then to the key (`loadLocale` / `initI18n`).
  */
 export function translate(locale: Locale, key: MessageKey, vars?: TranslateVars): string {
    const template = dictionaryFor(locale)?.[key] ?? dictionaryFor(DEFAULT_LOCALE)?.[key] ?? key;

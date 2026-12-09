@@ -1,17 +1,44 @@
+import { flushSync } from 'react-dom';
+import { LocateFixed, Maximize, Minus, Plus } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { IconButton } from '../../../components/ui/Button';
+import { EmptyState } from '../../../components/ui/EmptyState';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
+import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
+import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
-import { fitZoom, type TreeLayout, type TreePill } from './treeLayout';
+import { fitZoom, limitOffset, type TreeLayout, type TreePill } from './treeLayout';
+
+interface TreeCoverage { left: number; right: number; top: number; bottom: number }
+function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
+   return { left: (-x - w * margin) / k, right: (w * (1 + margin) - x) / k,
+      top: (-y - h * margin) / k, bottom: (h * (1 + margin) - y) / k };
+}
 
 interface Props {
    layout: TreeLayout; selected: string; summary: string; select(id: string): void; toggleRun(pill: TreePill): void;
+   /** The selected person's name, for the message shown when they have no node in this tree. */
+   name: string;
+   /** Receives the viewport element: the focus target when a sheet opened from the tree closes. */
+   viewportRef?: React.RefObject<HTMLDivElement | null>;
 }
 const legend = ['blood', 'legal', 'gapBlood', 'gapLegal'] as const;
+/** Phones: the tools sit inside the viewport and the bar above it goes (design §5.11). */
+/**
+ * The phone tree (a short viewport with floating tools) on phones and on every touch screen: a 960px-high viewport that
+ * takes every touch would trap the page's scroll on a tablet (design 1.2, 5.11).
+ */
+const PHONE = '(max-width: 760px), (pointer: coarse)';
+/** The phone tree's label size on screen, at every zoom (design 1.3). */
+const PHONE_FONT = 11;
+/** Phones and touch: the pills that open or close generations get a 44px target. */
+const TAP = '(max-width: 760px), (pointer: coarse)';
 
 function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): React.ReactElement {
    const t = useT(), locale = useLocale();
@@ -42,13 +69,20 @@ function FamilyTable({ layout, summary }: Pick<Props, 'layout' | 'summary'>): Re
    ]} rows={rows} />;
 }
 
-function limitOffset(value: number, available: number, scaled: number) {
-   const extra = available - scaled;
-   return extra >= 0 ? extra / 2 : Math.max(extra, Math.min(0, value));
+/** The tree, or a message in its place when the selected person has no node in the tree shown. */
+export function TreeCanvas(props: Props): React.ReactElement {
+   const t = useT();
+   if (props.layout.nodes.some(n => n.id === props.selected)) return <TreeView {...props} />;
+   return <div className="gen-well gen-empty">
+      <EmptyState title={t('timeline.genealogy.notInTree', { name: props.name })} />
+   </div>;
 }
 
-export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Props): React.ReactElement {
+function TreeView({ layout, selected, summary, select, toggleRun, viewportRef }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const phone = useMediaQuery(PHONE), tap = useMediaQuery(TAP);
+   // Narrow, a tap on a name opens the selection sheet at once: a second tap would land on its scrim.
+   const narrow = useTimelineNarrow();
    const ref = useRef<HTMLDivElement | null>(null);
    const [size, setSize] = useState({ w: 800, h: 700 });
    useLayoutEffect(() => {
@@ -68,39 +102,46 @@ export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Pro
    function centred(k: number): PanZoomView {
       return { k, x: size.w / 2 - target.x * k, y: size.h / 2 - target.y * k };
    }
-   const previousView = useRef<PanZoomView | null>(null);
-   const fitting = useRef(false);
-   function clamp(v: PanZoomView): PanZoomView {
-      let { k, x, y } = v;
-      const previous = previousView.current;
-      // A very large tree can fit below 8%. Only Whole tree can enter that view.
-      // Snap gestures to the normal floor while preserving their pointer anchor.
-      if (previous && k < min && !fitting.current && !(k === fit && previous.k === fit)) {
-         const fraction = k === previous.k ? 0 : (min - previous.k) / (k - previous.k);
-         x = previous.x + (x - previous.x) * fraction;
-         y = previous.y + (y - previous.y) * fraction;
-         k = min;
-      }
+   function clamp({ x, y, k }: PanZoomView): PanZoomView {
       return { k, x: limitOffset(x, size.w, layout.width * k), y: limitOffset(y, size.h, layout.height * k) };
    }
-   const pan = usePanZoom({ min: Math.min(min, fit), max, initial: clamp(centred(1)), clamp });
-   useLayoutEffect(() => { previousView.current = pan.view; }, [pan.view]);
+   const layer = useRef<SVGGElement>(null);
+   const [expanded, setExpanded] = useState<{ from: PanZoomView; coverage: TreeCoverage } | null>(null);
+   const coverageRef = useRef<TreeCoverage>(treeCoverage(centred(1), size, 1));
+   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial: clamp(centred(1)), clamp,
+      draw(v) {
+         const next = treeCoverage(v, size, 0), current = coverageRef.current;
+         if (next.left < current.left || next.right > current.right || next.top < current.top || next.bottom > current.bottom) {
+            // Update only the visible set before the ref can paint uncovered space.
+            const coverage = treeCoverage(v, size, 1);
+            flushSync(() => setExpanded({ from: pan.view, coverage }));
+         }
+         layer.current?.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`);
+      } });
+   const coverage = expanded?.from === pan.view ? expanded.coverage : treeCoverage(pan.view, size, 1);
+   useLayoutEffect(() => { coverageRef.current = coverage; }, [coverage]);
    function wholeTree() {
-      fitting.current = true;
       pan.setView(centred(fit));
-      fitting.current = false;
    }
-   const bind = useCallback((el: HTMLDivElement | null) => { ref.current = el; pan.bind(el); }, [pan.bind]);
+   const bind = useCallback((el: HTMLDivElement | null) => {
+      ref.current = el;
+      if (viewportRef) viewportRef.current = el;
+      pan.bind(el);
+   }, [pan.bind, viewportRef]);
    useLayoutEffect(() => {
       pan.setView(centred(pan.view.k));
    }, [selected, target.x, target.y, layout.width, layout.height, size]);
    const { x, y, k } = pan.view;
    function inView(left: number, top: number, w: number, h: number) {
-      return x + (left + w) * k >= -200 && x + left * k <= size.w + 200 &&
-         y + (top + h) * k >= -200 && y + top * k <= size.h + 200;
+      return left + w >= coverage.left && left <= coverage.right &&
+         top + h >= coverage.top && top <= coverage.bottom;
    }
    const visible = new Set(layout.nodes.filter(n => inView(n.x - 8, n.y - 8, 16, 16)).map(n => n.id));
-   const spouses = layout.spouses.filter(pair => visible.has(pair.a) || visible.has(pair.b));
+   function visibleEdge(from: string, to: string) {
+      const a = byId.get(from), b = byId.get(to);
+      return a && b && inView(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+   }
+   const spouses = layout.spouses.filter(pair => visibleEdge(pair.a, pair.b));
    const married = new Set(spouses.flatMap(pair => [pair.a, pair.b]));
    const closeBelow = new Map(layout.pills.filter(p => p.kind === 'close').map(p => [p.child, p]));
    // Delay the single click only where a double click has a second meaning.
@@ -110,33 +151,50 @@ export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Pro
    function clickName(id: string) {
       if (pan.dragged()) return;
       cancelClick();
-      if (closeBelow.has(id)) pending.current = setTimeout(() => select(id), 350);
+      if (closeBelow.has(id) && !narrow) pending.current = setTimeout(() => select(id), 350);
       else select(id);
    }
-   const font = Math.max(11, 8.5 / k);
-   function pillWidth(p: TreePill) { return Math.max(p.w, textWidth(p.label, font) + 8); }
+   // Labels are 11px on screen or more (design 1.3). On the phone tree they are exactly 11px at every zoom; where rows
+   // come closer than a label is tall (an overview), names and pill text are left out rather than overlap.
+   const font = phone ? PHONE_FONT / k : Math.max(11, 8.5 / k);
+   const declutter = phone && layout.rowH * k < PHONE_FONT * 1.2;
+   function pillWidth(p: TreePill) { return declutter ? p.w : Math.max(p.w, textWidth(p.label, font) + 8); }
+   const pillHeight = declutter ? 14 : Math.max(14, font + 2);
+   const pills = layout.pills.map(p => {
+      const w = pillWidth(p);
+      return { p, w, left: p.after ? p.after.x + pillWidth(p.after) / 2 + 4 / k : p.x - w / 2 };
+   }).filter(({ p, w, left }) => inView(left, p.y - pillHeight / 2, w, pillHeight));
+   function clickPill(p: TreePill) { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }
+   // Touch: a transparent 44px target behind each pill that opens or closes generations. It is drawn
+   // under the people, so a tap on a dot or a name next to the pill still selects that person.
+   const hit = 44 / k;
+   const zoomOut = () => pan.zoomBy(0.8), zoomIn = () => pan.zoomBy(1.25), centre = () => pan.setView(centred(k));
    return <>
-      <div className="tl-zoom gen-viewbar">
-         <button type="button" aria-label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={() => pan.zoomBy(0.8)}>−</button>
-         <output className="gen-zoom">{Math.round(k * 100)}%</output>
-         <button type="button" aria-label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={() => pan.zoomBy(1.25)}>+</button>
+      {!phone && <div className="tl-zoom gen-viewbar">
+         <button type="button" aria-label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={zoomOut}>−</button>
+         <output className="gen-zoom" aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>
+         <button type="button" aria-label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>+</button>
          <button type="button" onClick={wholeTree}>{t('timeline.genealogy.wholeTree')}</button>
-         <button type="button" onClick={() => pan.setView(centred(k))}>{t('timeline.genealogy.centre')}</button>
-         <span className="caption">{t('timeline.genealogy.hint')}</span>
-      </div>
+         <button type="button" onClick={centre}>{t('timeline.genealogy.centre')}</button>
+         {/* Narrow, the hint is in "About this view" (design §4.1). */}
+         {!narrow && <span className="caption">{t('timeline.genealogy.hint')}</span>}
+      </div>}
       <div className="gen-well"><div className="gen-viewport" ref={bind} tabIndex={0} role="region" aria-label={t('timeline.genealogy.title')}>
          <svg role="img" aria-label={summary} width="100%" height="100%">
-            <g transform={`translate(${x} ${y}) scale(${k})`}>
-               {layout.links.map((link, i) => (visible.has(link.from) || visible.has(link.to)) &&
+            <g ref={layer} data-tree-drawing="" transform={`translate(${x} ${y}) scale(${k})`}>
+               {layout.links.map((link, i) => visibleEdge(link.from, link.to) &&
                   <path key={i} className={cx('gen-link', link.lit && 'gen-lit')} d={link.d} strokeDasharray={link.dash} />)}
                {spouses.map(pair => <path key={pair.a + '/' + pair.b} className="gen-spouse" d={pair.d} />)}
+               {tap && pills.map(({ p, w, left }) => p.kind !== 'gap' && <rect key={p.id} className="gen-pill-hit"
+                  x={left + w / 2 - Math.max(w, hit) / 2} y={p.y - hit / 2} width={Math.max(w, hit)} height={hit} onClick={() => clickPill(p)} />)}
                {layout.nodes.map(n => {
                   const active = n.id === selected;
                   const name = txt(n.person.name, locale);
                   // Leave room for the neighbour's dot even at the minimum readable font size.
                   const capacity = Math.max(1, Math.floor((layout.colW - 25) / textWidth('M', font)));
                   const label = name.length > capacity ? name.slice(0, capacity - 1) + '…' : name;
-                  const drawLabel = inView(n.x + 10, n.y - font, textWidth(label, font), font * 1.5);
+                  // Too narrow a column for even two letters and the ellipsis: no label.
+                  const drawLabel = !(declutter || (phone && capacity < 3)) && inView(n.x + 10, n.y - font, textWidth(label, font), font * 1.5);
                   if (!visible.has(n.id) && !drawLabel) return null;
                   const color = n.onTimeline ? paletteVar(n.person.color) : 'var(--ink-3)';
                   const hollow = n.person.sex === 'female';
@@ -152,23 +210,32 @@ export function TreeCanvas({ layout, selected, summary, select, toggleRun }: Pro
                      {drawLabel && <text x={n.x + 10} y={n.y} dominantBaseline="central" fontSize={font}>{label}</text>}
                   </g>;
                })}
-               {layout.pills.map(p => {
-                  const w = pillWidth(p), h = Math.max(14, font + 2);
-                  const left = p.after ? p.after.x + pillWidth(p.after) / 2 + 4 / k : p.x - w / 2;
-                  if (!inView(left, p.y - h / 2, w, h)) return null;
-                  return <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')}
-                     onClick={() => { if (!pan.dragged() && p.kind !== 'gap') toggleRun(p); }}>
-                     <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.label}</title>
-                     <rect x={left} y={p.y - h / 2} width={w} height={h} rx={h / 2} strokeDasharray={p.dash} />
-                     <text x={left + w / 2} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>
-                  </g>;
-               })}
+               {pills.map(({ p, w, left }) => <g key={p.id} className={cx('gen-pill', p.kind !== 'gap' && 'gen-clickable')}
+                  onClick={() => clickPill(p)}>
+                  <title>{p.kind === 'gap' ? t('timeline.genealogy.gap', { count: 1 }) : p.label}</title>
+                  <rect x={left} y={p.y - pillHeight / 2} width={w} height={pillHeight} rx={pillHeight / 2} strokeDasharray={p.dash} />
+                  {!declutter && <text x={left + w / 2} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={font}>{p.label}</text>}
+               </g>)}
             </g>
          </svg>
-      </div></div>
-      <div className="gen-legend">{legend.map(key => <span key={key}>
+      </div>
+      {phone && <>
+         <output className="gen-zoom gen-zoom-float" aria-label={t('timeline.zoom.level')}>{Math.round(k * 100)}%</output>
+         <div className="gen-tools">
+            <IconButton variant="secondary" label={t('verse.graph.zoomIn')} disabled={k >= max} onClick={zoomIn}>
+               <Plus size={20} aria-hidden="true" /></IconButton>
+            <IconButton variant="secondary" label={t('verse.graph.zoomOut')} disabled={k <= min} onClick={zoomOut}>
+               <Minus size={20} aria-hidden="true" /></IconButton>
+            <IconButton variant="secondary" label={t('timeline.genealogy.wholeTree')} onClick={wholeTree}>
+               <Maximize size={20} aria-hidden="true" /></IconButton>
+            <IconButton variant="secondary" label={t('timeline.genealogy.centre')} onClick={centre}>
+               <LocateFixed size={20} aria-hidden="true" /></IconButton>
+         </div>
+      </>}
+      </div>
+      <LegendDisclosure><div className="gen-legend">{legend.map(key => <span key={key}>
          <i aria-hidden="true" className={cx('gen-sample', (key === 'legal' || key === 'gapLegal') && 'gen-legal')}>
-            {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div>
+            {(key === 'gapBlood' || key === 'gapLegal') && <b>⋯</b>}</i>{t(`timeline.genealogy.legend.${key}`)}</span>)}</div></LegendDisclosure>
       <p className="caption">{t('timeline.genealogy.caption')}</p>
       <FamilyTable layout={layout} summary={summary} />
    </>;

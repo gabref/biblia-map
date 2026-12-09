@@ -50,6 +50,13 @@ it('shows review status on a pending chapter', async () => {
    renderView('/timeline?pin=jeremiah-52');
    expect(within((await screen.findByText('Selected chapter')).parentElement!).getByText('to be verified')).toBeVisible();
 });
+it('ends the chapter panel with “Suggest a correction”, linking to the Contribute page', async () => {
+   renderView('/timeline?pin=jeremiah-52');
+   const panel = (await screen.findByText('Chapter in focus')).parentElement!;
+   const link = within(panel).getByRole('link', { name: 'Suggest a correction' });
+   expect(link.getAttribute('href')).toMatch(/^\/contribute/);
+   expect(panel.lastElementChild).toBe(link);
+});
 it('describes removed checked references without drawing a self-anchor', async () => {
    renderView('/timeline?pin=jeremiah-25&set=checked');
    expect((await screen.findAllByText('References not yet verified.'))[0]).toBeVisible();

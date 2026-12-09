@@ -419,7 +419,7 @@ export function axisSelection(items: readonly AxisYear[]): { years: number[]; st
  * and the round labels that text covers are blanked.
  */
 export function mergeAxisYears(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], locale: Locale): { labels: Tick[]; text: PlacedAxisYear[] } {
-   const ticked = new Set(ticks.filter(tick => tick.kind === 'selected' && tick.label).map(tick => tick.year));
+   const ticked = new Set(ticks.filter(tick => tick.kind === 'selected' && (tick.label || tick.row !== undefined)).map(tick => tick.year));
    const text = placed.filter(item => item.year === undefined || !ticked.has(item.year));
    return { labels: axisTickLabels(ticks, text, locale), text };
 }

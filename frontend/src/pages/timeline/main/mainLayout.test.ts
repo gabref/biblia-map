@@ -211,4 +211,8 @@ it('turns single selected years into selected ticks, focus first, and prints onl
    expect(merged.text.map(p => p.key)).toEqual(['b']);
    // The round label under the future text gives way; the selected one never does.
    expect(merged.labels.map(t => t.label)).toEqual(['601', '']);
+   // A selected year merged into a range label on the last row ("601–600") keeps its mark and is not printed again.
+   const ranged = mergeAxisYears([{ ...ticks[0], label: '601–600', row: 3 }, { x: 102, year: -599, label: '', zone: 'main', kind: 'selected', row: 3 }],
+      stackAxisYears([item('a', 100, '601 B.C.E.', -600), item('d', 102, '600 B.C.E.', -599)]), 'en');
+   expect(ranged.text).toEqual([]);
 });

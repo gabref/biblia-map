@@ -12,7 +12,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
+import { notableFromCounts, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/ticks';
 import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -78,8 +78,6 @@ function diamond(x: number, y: number, r: number) {
 /** In the modern era the three years every reader knows get labels first, before the years data makes busy. */
 const MODERN: readonly NotableYear[] = [1914, 1945, 2000].map(year => ({ year, weight: 1e6 }));
 type AxisStyle = ReadonlyMap<number, { color: string; weight: number }>;
-/** A selected label's row (Track A stacks colliding selected labels 14px apart); 0 before it does. */
-function tickRow(tick: Tick): number { return (tick as Tick & { row?: number }).row ?? 0; }
 function axisTarget(x: number, scale: TimeScale, notable: number[]): Target | null {
    if (x > scale.modernEnd && scale.zoneOpen('future')) return { kind: 'future' };
    const at = scale.invert(x);
@@ -150,7 +148,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, styles,
             <path d={tick.minor ? `M${tick.x} ${y-1.5}v3` : `M${tick.x} ${y-3}v6`} stroke="var(--line-strong)" />
             {tick.label && (() => {
                // A selected year (owner rule 2026-12-09) is bold in its chapter's colour; the focus is --select.
-               const look = tick.kind === 'selected' ? styles[axis].get(tick.year) : undefined, row = tickRow(tick) * 14;
+               const look = tick.kind === 'selected' ? styles[axis].get(tick.year) : undefined, row = (tick.row ?? 0) * TICK_ROW_PX;
                return <text className={look ? 'main-tick main-tick--selected' : 'main-tick'} x={tick.x} y={axis === 0 ? y + 15 + row : y - 6 - row}
                   textAnchor={tick.anchor ?? 'middle'} style={look && { fill: look.color, fontWeight: look.weight, ...halo }}>{tick.label}</text>;
             })()}</g>)}

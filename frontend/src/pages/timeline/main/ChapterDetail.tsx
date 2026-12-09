@@ -10,6 +10,7 @@ import { txt } from '../../../timeline/format/text';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
+import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
@@ -77,6 +78,7 @@ export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNe
             {jw && <a href={jw} target="_blank" rel="noreferrer">{t('timeline.main.openJw')}</a>}
             {articles.map(id => <AppLink key={id} href={researchHref(id, params)}>{t('timeline.research.read')}</AppLink>)}
          </div>
+         <SuggestCorrection params={params} />
       </section>
       <section className="panel main-detail"><h2>{t('timeline.main.propsTitle')}</h2>
          {prophecies.length === 0 && <p>{t('timeline.main.noProps')}</p>}

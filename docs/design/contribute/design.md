@@ -58,7 +58,7 @@ If the form's rules change, change this page with them.
 | Page footer | "Contribute" link beside "About" | up to 1100px |
 | Research list header | "How to contribute" (quiet button) beside "Send your research" | all |
 | About page | A "Contribute" section, last before the technical details, and in its contents list | all |
-| Timeline entry card | "Suggest a correction", a quiet last line | all, except the owner's review page |
+| Timeline entry card | "Suggest a correction", the last line of everything shown about the entry (after passages and research where a view adds them; `SuggestCorrection`) | all, except the owner's review page |
 
 The "Chapter in focus" panel on `/timeline` has no "Suggest a correction" yet. It lives in
 `pages/timeline/main/`, which was being reworked when this page was built: add the same `.tl-suggest`

@@ -12,6 +12,7 @@ import { txt } from '../../../timeline/format/text';
 import { verseRangeHref, verseRangeJwHref, verseRangeLabel } from '../../../timeline/format/verses';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { EntryCard } from '../../../timeline/ui/EntryCard';
+import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
 import { PassagesPanel } from '../../../timeline/ui/PassagesPanel';
 import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
@@ -88,9 +89,10 @@ export function PickPanel({ entry, year, params, store, divisions, onDivisions, 
       {territory && territory.divisions.length > 0 && <><h3>{t('timeline.map.divisions')}</h3>
          <div className="map-chips">{territory.divisions.map(id => <span className="tl-badge" key={id}>{nameOf(id, store, locale)}</span>)}</div>
          <button onClick={() => onDivisions(territory)}>{t(divisions?.id === row.id ? 'timeline.map.backToMap' : 'timeline.map.showDivisions')}</button></>}
-      <Disclosure label={t('timeline.entry.sources')}><EntryCard entry={entry} store={store} params={params} headingLevel={3} /></Disclosure>
+      <Disclosure label={t('timeline.entry.sources')}><EntryCard entry={entry} store={store} params={params} headingLevel={3} suggest={false} /></Disclosure>
       {territory && <PassagesPanel store={store} params={params} id={territory.group} isPerson={false} />}
       {store.researchIndex() && <ResearchCards store={store} params={params} id={row.id} />}
+      <SuggestCorrection params={params} />
    </section>;
 }
 export function TerritoryPanel({ year, store, pick, onPick }: Context & { pick: MapPick | null; onPick(p: MapPick): void }): React.ReactElement {

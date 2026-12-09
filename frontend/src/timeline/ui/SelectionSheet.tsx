@@ -11,6 +11,7 @@ import type { EntryRef, TimelineStore } from '../data/store';
 import { EntryCard } from './EntryCard';
 import { PassagesPanel } from './PassagesPanel';
 import { ResearchCards } from './ResearchCards';
+import { SuggestCorrection } from './SuggestCorrection';
 
 /** The row a list pick came from, kept by the sheet so Back can put focus on it again (the list remounts). */
 const PickedRow = createContext<{ current: string | null } | null>(null);
@@ -70,9 +71,10 @@ export function EntrySelection({ store, entry, params, extra, id, onClose, onSho
    const { entry: found } = state;
    return <div className="tl-selection-body">
       <div>
-         <EntryCard {...{ store, params, onClose, entry: found }} />
+         <EntryCard {...{ store, params, onClose, entry: found }} suggest={false} />
          {extra && <div className="tl-selection-extra">{extra}</div>}
          <PassagesPanel store={store} id={found.row.id} isPerson={found.kind === 'person'} params={params} onShowInChart={onShowInChart} />
+         <SuggestCorrection params={params} />
       </div>
       <div><ResearchCards store={store} id={found.row.id} params={params} /></div>
    </div>;

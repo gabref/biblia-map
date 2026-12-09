@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { ErrorState } from '../../components/ErrorState';
 import { useLocale, useT, type MessageKey } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
-import { contributeHref, type RouteParams } from '../../routing/routes';
+import type { RouteParams } from '../../routing/routes';
 import type { When } from '../contract';
 import { useResolvedEntry } from '../data/hooks';
 import type { EntryRef, TimelineStore } from '../data/store';
@@ -13,11 +13,12 @@ import { verseRangeHref, verseRangeLabel } from '../format/verses';
 import { ContributedBy } from './ContributedBy';
 import { ReviewMark } from './ReviewMark';
 import { SourceList } from './SourceList';
+import { SuggestCorrection } from './SuggestCorrection';
 import { UnverifiedLinksNote } from './UnverifiedLinksNote';
 
 interface Props {
    entry: EntryRef; store: TimelineStore; params: RouteParams; onClose?(): void; headingLevel?: 2 | 3; children?: React.ReactNode;
-   /** The "Suggest a correction" link to the Contribute page; off in the owner's review tool. */
+   /** The closing "Suggest a correction" link. Off in the owner's review tool, and where a view shows more under the card. */
    suggest?: boolean;
 }
 function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { id: string }): React.ReactElement {
@@ -118,6 +119,6 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, sug
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
       <ContributedBy ids={row.contributedBy} />
       {children}
-      {suggest && <AppLink className="tl-suggest" href={contributeHref(params)}>{t('contribute.suggest')}</AppLink>}
+      {suggest && <SuggestCorrection params={params} />}
    </article>;
 }

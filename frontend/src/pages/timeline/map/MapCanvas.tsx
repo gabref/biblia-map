@@ -14,7 +14,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { clampLensCentre, inside, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, sameCentre, type Lens, type MapLayer, type MapPick } from './mapData';
+import { BIBLE_LANDS_BOX, clampLensCentre, inside, lensConnector, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, sameCentre, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
@@ -238,6 +238,26 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const frameDrag = useRef<{ id: number; x: number; y: number; centre: Position } | null>(null);
    const lensDrag = useRef<{ id: number; x: number; y: number; centre: Position; moved: boolean } | null>(null);
    const lensDragged = useRef(false);
+   // The lens's box on the stage in SVG units, measured (its CSS place differs on phones), for the connector line.
+   const lensBoxRef = useRef<HTMLDivElement>(null);
+   const [ lensBox, setLensBox ] = useState<{ left: number; top: number; right: number; bottom: number } | null>(null);
+   useLayoutEffect(() => {
+      const element = lensBoxRef.current, stage = surface.current;
+      if (!element || !stage) { setLensBox(null); return; }
+      function measure() {
+         const a = element!.getBoundingClientRect(), b = stage!.getBoundingClientRect();
+         if (!b.width || !a.width) return;
+         const k = size.w / b.width;
+         const next = { left: (a.left - b.left) * k, top: (a.top - b.top) * k, right: (a.right - b.left) * k, bottom: (a.bottom - b.top) * k };
+         setLensBox(previous => previous && [ 'left', 'top', 'right', 'bottom' ].every(key =>
+            Math.abs(previous[key as keyof typeof next] - next[key as keyof typeof next]) < 0.5) ? previous : next);
+      }
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(element); observer.observe(stage);
+      return () => observer.disconnect();
+   }, [ size.w, size.h, max, !!detail ]);
    function moveLens(next: Position) { props.onLensCentre?.(clampLensCentre(next, lens)); }
    const lensPlace = lensRegion(lensCentre, store.core().regions);
    const lensTitle = lensPlace === 'home' ? t('timeline.map.lens.title') : lensPlace ? txt(lensPlace.name, locale) : t('timeline.map.lens.name');
@@ -385,6 +405,19 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
                const [ x, y ] = projection([ lon, lat ])!;
                return <text key={key} x={x} y={y} textAnchor="middle" className="map-label" fill="var(--ink-2)">{t(`timeline.map.world.${key}`)}</text>;
             })}
+            {frameShown && lensBox && (() => {
+               const d = lensConnector({ left, top, right, bottom }, lensBox);
+               return d && <path d={d} className="map-lens-connector" fill="none" stroke="var(--ink-3)" strokeDasharray="2 3" pointerEvents="none" />;
+            })()}
+            {world && (() => {
+               // Where the Bible lands are, at world zoom (prototype): a dashed box with its name.
+               const [ w, s, e, n ] = BIBLE_LANDS_BOX;
+               const [ x1, y1 ] = projection([ w, n ])!, [ x2, y2 ] = projection([ e, s ])!;
+               return <g className="map-bible-lands" pointerEvents="none">
+                  <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} fill="none" stroke="var(--ink-2)" strokeDasharray="3 3" opacity={0.9} />
+                  <text x={x1 + 2} y={y2 + 13 * labelScale} className="map-label" fill="var(--ink-2)">{t('timeline.map.lens.title')}</text>
+               </g>;
+            })()}
             {frameShown && <rect x={left} y={top} width={right - left} height={bottom - top} className="map-lens-frame-mark"
                fill="color-mix(in oklab, var(--ink) 7%, transparent)" stroke="var(--ink-2)" strokeWidth={1.2} pointerEvents="none" />}
          </svg>
@@ -423,7 +456,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             <button key={b} aria-pressed={base === b} onClick={() => props.onBase(b)}>{t(`timeline.map.base.${b}`)}</button>)}</div>
          {divisions && <div className="map-crumb"><button onClick={props.onBack}>‹ {t('timeline.map.crumb.back')}</button> · {txt(divisions.name, locale)} › {t('timeline.map.crumb.count', { count: divisions.divisions.length })}</div>}
       </div>
-      {detail ? <div className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
+      {detail ? <div ref={lensBoxRef} className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
          <svg ref={lensSvg} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
             style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties}
             onPointerDown={event => {

@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { clampLensCentre, eventsNear, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { clampLensCentre, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -88,5 +88,16 @@ describe('movable lens (MAP-1)', () => {
       const near = core.regions.find(region => region.lon !== null)!;
       expect(lensRegion([ near.lon! + 0.5, near.lat! ], core.regions)).toBe(near);
       expect(lensRegion([ -100, 0 ], core.regions)).toBeNull();
+   });
+});
+
+describe('lens connector', () => {
+   const lens = { left: 714, top: 10, right: 890, bottom: 246 };
+   it('joins the frame to the lens only when they are apart', () => {
+      expect(lensConnector({ left: 400, top: 300, right: 450, bottom: 360 }, lens)).toBe('M450 300L714 246');
+      // Under the lens: a line straight up.
+      expect(lensConnector({ left: 760, top: 300, right: 800, bottom: 360 }, lens)).toBe('M800 300L800 246');
+      // Touching or under the lens: nothing.
+      expect(lensConnector({ left: 700, top: 200, right: 760, bottom: 260 }, lens)).toBeNull();
    });
 });

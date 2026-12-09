@@ -146,8 +146,11 @@ it('shows the lens at the start and world names at world scale', async () => {
    const { props, rerender, container } = await renderCanvas();
    expect(screen.getByText('Bible lands')).toBeVisible();
    rerender(<MapCanvas {...props} view={{ lon: 0, lat: 12, zoom: ZOOM_MIN }} />);
-   expect(screen.queryByText('Bible lands')).toBeNull();
+   expect(container.querySelector('.map-lens')).toBeNull();
    expect(screen.getByText('Africa')).toBeVisible();
+   // Where to zoom in: the Bible lands framed, with their name.
+   expect(container.querySelector('.map-bible-lands rect')).toHaveAttribute('stroke-dasharray', '3 3');
+   expect(container.querySelector('.map-bible-lands')).toHaveTextContent('Bible lands');
    expect(container.querySelector('[data-person]')).toBeNull();
 });
 it('moves the lens by its frame on the map, inside the lens and with the arrow keys, and resets it (MAP-1)', async () => {

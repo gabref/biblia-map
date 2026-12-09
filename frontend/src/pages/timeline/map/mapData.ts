@@ -118,6 +118,19 @@ export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_
    return { magnification, fits, shown: lens !== 'off' && fits, width, height, max,
       view: { lon, lat, zoom: magnification / KXW } };
 }
+/** The Bible lands box drawn at world zoom (prototype): west, south, east, north. */
+export const BIBLE_LANDS_BOX: Bounds = [ 8, 22, 56, 46 ];
+export interface Box { left: number; top: number; right: number; bottom: number }
+/**
+ * The dashed line from the lens frame on the map to the lens (prototype): only when they are apart, from the frame's
+ * top right corner to the lens's bottom left corner, or straight up to the lens's bottom when the frame is under it.
+ */
+export function lensConnector(frame: Box, lens: Box): string | null {
+   if (!(frame.right < lens.left - 8 || frame.top > lens.bottom + 8)) return null;
+   const x1 = Math.min(frame.right, lens.right), x2 = frame.right < lens.left ? lens.left : x1;
+   const f = (n: number) => Math.round(n * 10) / 10;
+   return `M${f(x1)} ${f(frame.top)}L${f(x2)} ${f(lens.bottom)}`;
+}
 /**
  * The lens title: "Bible lands" where it opens; once moved, the nearest region with a position within about 4° (the
  * prototype's rule, longitude weighted 0.8); otherwise `null` (the page says "Lens").

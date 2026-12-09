@@ -10,9 +10,13 @@ export function whenMid(when: When | null): number | null {
    const { lo, hi } = whenBounds(when);
    return lo !== null && hi !== null ? (lo + hi) / 2 : lo ?? hi;
 }
-export function formatYear(year: number, locale: Locale): string {
+/** The number people read, without the era: 600 for 600 B.C.E. (astronomical −599), 100 for 100 C.E. */
+export function formatYearNumber(year: number): string {
    year = Math.round(year);
-   return translate(locale, year <= 0 ? 'timeline.year.bce' : 'timeline.year.ce', { year: year <= 0 ? 1 - year : year });
+   return String(year <= 0 ? 1 - year : year);
+}
+export function formatYear(year: number, locale: Locale): string {
+   return translate(locale, Math.round(year) <= 0 ? 'timeline.year.bce' : 'timeline.year.ce', { year: formatYearNumber(year) });
 }
 export function formatRange(lo: number | null, hi: number | null, locale: Locale): string {
    const unknown = translate(locale, 'timeline.year.unknown');
@@ -20,7 +24,7 @@ export function formatRange(lo: number | null, hi: number | null, locale: Locale
    const end = hi === null ? unknown : formatYear(hi, locale);
    if (lo === null) return `${unknown}–${end}`;
    const sameEra = hi !== null && (lo <= 0) === (hi <= 0);
-   return `${sameEra ? (lo <= 0 ? 1 - lo : lo) : formatYear(lo, locale)}–${end}`;
+   return `${sameEra ? formatYearNumber(lo) : formatYear(lo, locale)}–${end}`;
 }
 export function formatWhen(when: When | null, locale: Locale): string {
    if (!when) return translate(locale, 'timeline.year.unknown');

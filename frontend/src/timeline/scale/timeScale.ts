@@ -2,7 +2,17 @@ import type { Locale } from '../../i18n';
 import type { Axis, ZoneId } from '../contract';
 import { buildTicks, MAIN_STEPS, MODERN_STEPS, type Tick, type TickOptions } from './ticks';
 
-export type { Tick, TickAnchor, TickOptions } from './ticks';
+export type { NotableYear, Tick, TickAnchor, TickKind, TickOptions } from './ticks';
+
+/** A small id per array, so memoised `selected` / `notable` arrays make a cheap cache key. */
+const arrayIds = new WeakMap<object, number>();
+let nextArrayId = 1;
+function arrayKey(value: readonly unknown[] | undefined): string {
+   if (!value?.length) return '';
+   let id = arrayIds.get(value);
+   if (!id) arrayIds.set(value, id = nextArrayId++);
+   return String(id);
+}
 
 export const MAIN_BOUNDS = [ -4025, 100 ] as const;
 export interface ZoneWidths { gap: number; modern: number; future: number }
@@ -75,7 +85,7 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
    }
    const tickCache = new Map<string, Tick[]>();
    function ticks(minPx: number, locale: Locale, options: TickOptions = {}): Tick[] {
-      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}`;
+      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}|${options.eraOnEvery ? 1 : 0}|${arrayKey(options.selected)}|${arrayKey(options.notable)}`;
       let cached = tickCache.get(key);
       if (!cached) {
          const weighted = !window && !extended && years.length > 2;
@@ -84,6 +94,8 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
                anchors: weighted ? years : undefined },
             ...(!extended && widths.modern ? [{ zone: 'modern' as const, a: modernLo, b: modernHi, start: mainEnd, end, steps: MODERN_STEPS }] : []),
          ], x, minPx, locale, options);
+         // A view that forgets to memoise its arrays must not grow the cache without end.
+         if (tickCache.size >= 32) tickCache.clear();
          tickCache.set(key, cached);
       }
       return cached.slice();

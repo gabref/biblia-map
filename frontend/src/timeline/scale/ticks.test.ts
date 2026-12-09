@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAxis } from '../__fixtures__';
 import { createTimeScale, type Tick } from './timeScale';
-import { labelBox, roundYears, spaceTickLabels, TICK_LABEL_GAP } from './ticks';
+import { labelBox, notableFromCounts, roundYears, spaceTickLabels, TICK_LABEL_GAP } from './ticks';
 
 const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
 /** The era boundaries of data/timeline/events/00-eras.toml (4026, 2370, 1728, 1513, 1117, 997, 607, 537, 443, 2 B.C.E., 100 C.E.). */
@@ -106,6 +106,32 @@ describe('ticks', () => {
       expect(ticks.every(t => t.year % 5 === 0)).toBe(true);
       expect(labelled(ticks).every(t => t.label.endsWith('C.E.'))).toBe(true);
    });
+   it('puts the era on every label when asked, with a step that leaves room for it', () => {
+      for (const window of [ null, [ -1100, -500 ], [ -660, -560 ], [ -630, -600 ], [ -40, 60 ] ] as const) {
+         const s = createTimeScale({ ...zones, window: window && [ window[0], window[1] ], eras: realEras });
+         const ticks = s.ticks(30, 'en', { eraOnEvery: true });
+         expect(labelled(ticks).every(t => /C\.E\.$/.test(t.label))).toBe(true);
+         expect(labelled(main(ticks)).length).toBeGreaterThanOrEqual(5);
+         expectRoom(main(ticks), 30);
+      }
+      const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
+      expect(labelled(main(s.ticks(30, 'it', { eraOnEvery: true }))).map(t => t.label).slice(0, 3))
+         .toEqual([ '660 a.E.V.', '640 a.E.V.', '620 a.E.V.' ]);
+      // Cached apart from the default labels.
+      expect(labelled(main(s.ticks(30, 'it')))[1].label).toBe('640');
+   });
+   it('returns no tick at a NaN position (a window of one year)', () => {
+      const ticks = createTimeScale({ ...zones, window: [ -606, -606 ] }).ticks(30, 'en', { minor: true });
+      expect(ticks.every(t => Number.isFinite(t.x))).toBe(true);
+   });
+   it('keeps a wide era-weighted scale to round fills', () => {
+      // The spiral: one long zone, ticks(12).
+      const s = createTimeScale({ ...zones, width: 2827, widths: { gap: 0, modern: 0, future: 0 }, window: null, eras: realEras });
+      const ticks = labelled(s.ticks(12, 'en'));
+      expect(ticks.length).toBeLessThanOrEqual(30);
+      const boundaries = new Set(realEras.flatMap(e => [ e.lo, e.hi ]));
+      expect(ticks.filter(t => !boundaries.has(t.year)).every(t => (1 - t.year) % 50 === 0 || t.year % 50 === 0)).toBe(true);
+   });
    it('does not add minor ticks unless asked', () => {
       const s = createTimeScale({ ...zones, window: null, eras: realEras });
       expect(s.ticks(30, 'en').some(t => t.minor)).toBe(false);
@@ -127,5 +153,56 @@ describe('spaceTickLabels', () => {
    it('measures a label with its anchor', () => {
       const out = spaceTickLabels([ { ...tick(0, -999, '1000 B.C.E.'), anchor: 'start' }, tick(70, -899, '900') ]);
       expect(out[1].label).toBe('');
+   });
+});
+
+describe('selected and notable years', () => {
+   const shownLabels = (ticks: Tick[]) => labelled(main(ticks)).map(t => t.label);
+   it('labels a selected year exactly and lets the round label beside it give way', () => {
+      const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
+      const selected = [ -600 ];   // 601 B.C.E.
+      const ticks = main(s.ticks(30, 'en', { selected }));
+      expect(ticks.find(t => t.year === -600)).toMatchObject({ label: '601', kind: 'selected' });
+      const round600 = ticks.find(t => t.year === -599)!;
+      expect(round600.label).toBe('');                 // the mark stays, its label gives way
+      expect(round600.kind).toBe('round');
+      expect(shownLabels(ticks)[0]).toBe('660 B.C.E.');
+      expectRoom(ticks.filter(t => t.kind !== 'selected'), 30);
+      // Never blanked, even against the era label or another selected year.
+      const crowded = main(s.ticks(30, 'en', { selected: [ -659, -658 ] }));
+      expect(labelled(crowded).filter(t => t.kind === 'selected').map(t => t.year)).toEqual([ -659, -658 ]);
+   });
+   it('puts a heavy notable year in place of the round year within half a step', () => {
+      const s = createTimeScale({ ...zones, window: [ -1100, -500 ] });
+      const notable = [ { year: -606, weight: 12 } ];
+      const ticks = main(s.ticks(30, 'en', { notable }));
+      expect(shownLabels(ticks)).toContain('607');
+      expect(ticks.some(t => t.year === -599)).toBe(false);   // 600 replaced (mark and label)
+      expect(ticks.find(t => t.year === -606)!.kind).toBe('notable');
+      expectRoom(ticks, 30);
+   });
+   it('shows only the heaviest notable years zoomed out and more of them zoomed in', () => {
+      const notable = notableFromCounts(new Map([ [ -606, 9 ], [ -586, 5 ], [ -616, 4 ], [ -596, 3 ], [ -626, 1 ] ]));
+      expect(notable.map(n => n.year)).toEqual([ -606, -586, -616, -596 ]);   // weight ≥ 2, heaviest first
+      const notableIn = (window: [ number, number ]) => main(createTimeScale({ ...zones, window }).ticks(30, 'en', { notable }))
+         .filter(t => t.kind === 'notable' && t.label).map(t => t.year);
+      expect(notableIn([ -4025, 100 ])).toEqual([ -606 ]);
+      expect(notableIn([ -660, -560 ]).sort((a, b) => a - b)).toEqual([ -616, -606, -596, -586 ]);
+   });
+   it('keeps era boundaries in the full view and marks every major tick with its kind', () => {
+      const s = createTimeScale({ ...zones, window: null, eras: realEras });
+      const ticks = main(s.ticks(30, 'en', { minor: true, notable: [ { year: -1942, weight: 3 } ], selected: [ -1000 ] }));
+      expect(ticks.filter(t => !t.minor).every(t => t.kind)).toBe(true);
+      expect(ticks.filter(t => t.minor).every(t => !t.kind)).toBe(true);
+      for (const year of [ -4025, -1512, -606, 100 ]) expect(ticks.find(t => t.year === year)?.kind).toBe('era');
+      expect(ticks.find(t => t.year === -1000)).toMatchObject({ kind: 'selected', label: '1001' });
+      expect(labelled(ticks)[0].label).toBe('4026 B.C.E.');
+   });
+   it('caches by the identity of the arrays', () => {
+      const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
+      const a = [ -600 ], b = [ -640 ];
+      expect(main(s.ticks(30, 'en', { selected: a })).find(t => t.kind === 'selected')!.year).toBe(-600);
+      expect(main(s.ticks(30, 'en', { selected: b })).find(t => t.kind === 'selected')!.year).toBe(-640);
+      expect(main(s.ticks(30, 'en')).some(t => t.kind === 'selected')).toBe(false);
    });
 });

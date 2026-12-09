@@ -1,9 +1,10 @@
-import { useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { Pin } from 'lucide-react';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../i18n';
 import { formatYear } from '../format/dates';
 import { textWidth } from '../scale/packing';
+import { useCommittedRef } from './useCommittedRef';
 import { yearMarkColors } from './yearLine';
 
 /** The caption beside the year flag. A coarse pointer has nothing to follow and taps rather than clicks (1.6). */
@@ -14,21 +15,23 @@ export function useYearFlagCaption(pinned: boolean): string {
       : pinned ? 'timeline.yearLine.pinned' : 'timeline.yearLine.follow');
 }
 
-/** Class of the flag's drag handle: a host that pans on drag leaves pointers that start on it alone. */
+/** Class of the flag's drag handle. Its pointerdown does not reach the host, so the chart does not pan from it. */
 export const YEAR_FLAG_HIT_CLASS = 'tl-year-flag-hit';
 /** Side of the flag's touch target (mobile design: 44 px). */
 export const YEAR_FLAG_HIT = 44;
+/** A press on the flag that moves less than this is a tap (it reaches the chart as a click), not a drag. */
+export const YEAR_FLAG_SLOP = 4;
 
 /**
- * The year line with its flag. With `onDrag` the flag gets a 44 px handle (`touch-action: none`) and a drag reports
- * the pointer's clientX, so a phone can move the year without hovering (X-3).
+ * The year line with its flag. With `onDrag` the flag gets a 44 px handle and a drag reports the pointer's clientX, so a
+ * phone can move the year without hovering (X-3). Pass `onDrag` for touch or narrow layouts, or when the year is pinned:
+ * the handle covers 44 px under the top of the line, which on desktop in follow mode would sit under the cursor.
  */
 export function YearFlag({ x, year, pinned, viewWidth, height, onDrag }: {
    x: number; year: number; pinned: boolean; viewWidth: number; height: number; onDrag?(clientX: number): void;
 }): React.ReactElement {
    const label = formatYear(year, useLocale());
    const caption = useYearFlagCaption(pinned);
-   const dragging = useRef(false);
    const width = textWidth(label, 12) + (pinned ? 27 : 14);
    const left = Math.max(0, Math.min(viewWidth - width, x - width / 2));
    const right = left + width + 5;
@@ -41,21 +44,65 @@ export function YearFlag({ x, year, pinned, viewWidth, height, onDrag }: {
       {pinned && <Pin x={left + 4} y={3} size={12} color={on} />}
       <text x={left + (pinned ? 19 : 6)} y={13} fontSize={12} fontWeight={700} fill={on}>{label}</text>
       <text x={fits ? right : left - 5} y={13} textAnchor={fits ? 'start' : 'end'} className="tl-chart-label">{caption}</text>
-      {onDrag && <rect className={YEAR_FLAG_HIT_CLASS} x={left + width / 2 - hitWidth / 2} y={0}
-         width={hitWidth} height={YEAR_FLAG_HIT} fill="transparent" pointerEvents="all" style={{ touchAction: 'none', cursor: 'ew-resize' }}
-         onPointerDown={e => {
-            if (e.button !== 0) return;
-            e.stopPropagation();
-            e.currentTarget.setPointerCapture?.(e.pointerId);
-            dragging.current = true;
-         }}
-         onPointerMove={e => { if (dragging.current) onDrag(e.clientX); }}
-         onPointerUp={() => { dragging.current = false; }}
-         onPointerCancel={() => { dragging.current = false; }}
-         onLostPointerCapture={() => { dragging.current = false; }}
-         // The click that ends a drag (or a tap on the flag) is not a click on the chart.
-         onClick={e => e.stopPropagation()} />}
+      {onDrag && <FlagHandle x={left + width / 2 - hitWidth / 2} width={hitWidth} onDrag={onDrag} />}
    </g>;
+}
+
+/**
+ * The drag handle. Native listeners, because React's are attached at the root: the pointerdown must stop before the
+ * host's own pan listener, and Chromium ignores `touch-action` on SVG children inside a scroller, so only a non-passive
+ * `touchmove` that calls preventDefault keeps a finger drag from scrolling the chart (C-1).
+ */
+function FlagHandle({ x, width, onDrag }: { x: number; width: number; onDrag(clientX: number): void }): React.ReactElement {
+   const ref = useRef<SVGRectElement>(null);
+   const drag = useCommittedRef(onDrag);
+   useEffect(() => {
+      const el = ref.current!;
+      let active: { id: number; x: number; moved: boolean } | null = null;
+      let swallowClick = false;
+      function down(e: PointerEvent) {
+         if (e.button !== 0 || active) return;
+         e.stopPropagation();
+         active = { id: e.pointerId, x: e.clientX, moved: false };
+         swallowClick = false;
+         try { el.setPointerCapture(e.pointerId); } catch { /* not supported or pointer gone */ }
+      }
+      function move(e: PointerEvent) {
+         if (!active || e.pointerId !== active.id) return;
+         if (!active.moved && Math.abs(e.clientX - active.x) < YEAR_FLAG_SLOP) return;
+         active.moved = true;
+         drag.current(e.clientX);
+      }
+      function end(e: PointerEvent) {
+         if (!active || e.pointerId !== active.id) return;
+         swallowClick = active.moved;
+         active = null;
+      }
+      function touchMove(e: TouchEvent) { if (active && e.cancelable) e.preventDefault(); }
+      // The click that ends a drag is not a click on the chart; a tap on the flag is.
+      function click(e: MouseEvent) {
+         if (swallowClick) e.stopPropagation();
+         swallowClick = false;
+      }
+      el.addEventListener('pointerdown', down);
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', end);
+      el.addEventListener('pointercancel', end);
+      el.addEventListener('lostpointercapture', end);
+      el.addEventListener('touchmove', touchMove, { passive: false });
+      el.addEventListener('click', click);
+      return () => {
+         el.removeEventListener('pointerdown', down);
+         el.removeEventListener('pointermove', move);
+         el.removeEventListener('pointerup', end);
+         el.removeEventListener('pointercancel', end);
+         el.removeEventListener('lostpointercapture', end);
+         el.removeEventListener('touchmove', touchMove);
+         el.removeEventListener('click', click);
+      };
+   }, [ drag ]);
+   return <rect ref={ref} className={YEAR_FLAG_HIT_CLASS} x={x} y={0} width={width} height={YEAR_FLAG_HIT} fill="transparent"
+      pointerEvents="all" style={{ touchAction: 'none', cursor: 'ew-resize' }} />;
 }
 
 /**

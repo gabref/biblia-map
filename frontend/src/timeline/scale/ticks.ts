@@ -1,6 +1,6 @@
 import type { Locale } from '../../i18n';
 import type { ZoneId } from '../contract';
-import { formatYear } from '../format/dates';
+import { formatYear, formatYearNumber } from '../format/dates';
 import { textWidth } from './packing';
 
 /** `textAnchor` of a tick label: `start` / `end` keep the first and last label inside the chart (X-2). */
@@ -9,8 +9,41 @@ export type TickAnchor = 'start' | 'middle' | 'end';
  * A year tick. `label` is '' for a minor tick (drawn 3 px tall, no label) and for a label blanked by a collision.
  * `anchor` is set on every labelled tick; `minor` only on minor ticks (asked for with `{ minor: true }`).
  */
-export interface Tick { x: number; year: number; label: string; zone: ZoneId; minor?: boolean; anchor?: TickAnchor }
-export interface TickOptions { minor?: boolean }
+/** Why a major tick is there: a selected item's year, a year many entries share, a round year, an era boundary. */
+export type TickKind = 'selected' | 'notable' | 'round' | 'era';
+export interface Tick {
+   x: number; year: number; label: string; zone: ZoneId; minor?: boolean; anchor?: TickAnchor;
+   /** Set on every major tick `ticks()` returns; minor ticks have none. */
+   kind?: TickKind;
+}
+/** A year that deserves a label because many entries are there (chapters written, references landing). */
+export interface NotableYear { year: number; weight: number }
+export interface TickOptions {
+   /** Add minor ticks (no label) at step / 5 or step / 2. */
+   minor?: boolean;
+   /**
+    * Every label carries its era ("600 B.C.E.", "550 B.C.E."), not only the first B.C.E. one; the step is chosen for the
+    * wider labels. For scroll mode (< 900 px or a coarse pointer), where the first label scrolls out of view.
+    */
+   eraOnEvery?: boolean;
+   /**
+    * Years of what is selected (astronomical): each gets a labelled tick with its exact year ("601", not "600"), is never
+    * blanked, and round labels that collide with it give way (their mark stays). Memoise the array: it is the cache key.
+    */
+   selected?: readonly number[];
+   /**
+    * Data-driven years, placed after the selected ones in descending weight while their labels keep the spacing rule at
+    * this zoom (zooming in shows more of them). A notable year within half a step of a round tick replaces it.
+    * Memoise the array: it is the cache key. See `notableFromCounts`.
+    */
+   notable?: readonly NotableYear[];
+}
+
+/** Years with at least `minWeight` entries, heaviest first: the `notable` option of `ticks()`. */
+export function notableFromCounts(counts: ReadonlyMap<number, number>, minWeight = 2): NotableYear[] {
+   return [ ...counts ].filter(([ , weight ]) => weight >= minWeight).map(([ year, weight ]) => ({ year, weight }))
+      .sort((a, b) => b.weight - a.weight || a.year - b.year);
+}
 
 export const TICK_FONT = 11;
 /** Room between two tick labels. */
@@ -40,7 +73,7 @@ export function roundYears(a: number, b: number, step: number): number[] {
 
 /** The first B.C.E. label carries the era ("600 B.C.E."), the next ones are the bare number; C.E. always has it. */
 export function tickLabel(year: number, locale: Locale, era: boolean): string {
-   return year <= 0 && !era ? String(1 - Math.round(year)) : formatYear(year, locale);
+   return year <= 0 && !era ? formatYearNumber(year) : formatYear(year, locale);
 }
 
 export function tickAnchor(x: number, width: number, start: number, end: number): TickAnchor {
@@ -71,7 +104,7 @@ function roundness(year: number): number {
  * 500 before 100), `notable` years before all of them. The label that carries the B.C.E. era is kept first, so the
  * bare numbers after it stay readable. Tick marks are all kept.
  */
-export function spaceTickLabels(ticks: readonly Tick[], notable: ReadonlySet<number> = new Set(), font = TICK_FONT, gap = 4): Tick[] {
+export function spaceTickLabels(ticks: readonly Tick[], notable: ReadonlySet<number> = new Set(), font = TICK_FONT, gap = TICK_LABEL_GAP): Tick[] {
    const labelled = ticks.map((tick, i) => i).filter(i => ticks[i].label);
    const era = labelled.filter(i => ticks[i].year <= 0).sort((a, b) => ticks[a].x - ticks[b].x)[0];
    const rank = (i: number) => i === era ? 12 : notable.has(ticks[i].year) ? 11 : roundness(ticks[i].year);
@@ -105,14 +138,76 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    let eraShown = false;
    /** The one label that carries the B.C.E. era. It is wider: its neighbour gives way rather than the whole step. */
    const eraTicks = new WeakSet<Tick>();
-   function make(year: number, spec: TickZone, era: boolean): Tick | null {
+   const every = !!options.eraOnEvery;
+   function make(year: number, spec: TickZone, era: boolean, kind: TickKind): Tick | null {
       const pixel = x(year);
-      if (pixel === null) return null;
-      const label = tickLabel(year, locale, era);
-      const tick: Tick = { x: pixel, year, zone: spec.zone, label,
+      if (pixel === null || !Number.isFinite(pixel)) return null;
+      const label = tickLabel(year, locale, era || every);
+      const tick: Tick = { x: pixel, year, zone: spec.zone, label, kind,
          anchor: tickAnchor(pixel, textWidth(label, TICK_FONT), spec.start, spec.end) };
-      if (era && year <= 0) eraTicks.add(tick);
+      if (era && !every && year <= 0) eraTicks.add(tick);
       return tick;
+   }
+   function zonePitch(spec: TickZone): number {
+      const xa = x(spec.a), xb = x(spec.b);
+      const span = xa === null || xb === null || !Number.isFinite(xb - xa) ? 0 : Math.abs(xb - xa);
+      return Math.max(minPx, span / MAX_LABELS);
+   }
+   /**
+    * Selected and notable years on top of the round ticks of a zone. Selected years always keep their label; notable years
+    * go in by weight while their labels have room at this zoom; a notable year replaces the round tick within half a step
+    * of it; then every label is placed again by priority (selected, the era label, era boundaries, notable, round) and the
+    * ones that collide are blanked, keeping their marks.
+    */
+   function overlay(spec: TickZone, base: readonly Tick[]): Tick[] {
+      const inZone = (year: number) => year >= spec.a && year <= spec.b;
+      const selectedYears = [ ...new Set((options.selected ?? []).filter(inZone)) ];
+      const notableYears = (options.notable ?? []).filter(n => inZone(n.year) && !selectedYears.includes(n.year))
+         .slice().sort((a, b) => b.weight - a.weight || a.year - b.year);
+      if (!selectedYears.length && !notableYears.length) return [ ...base ];
+      const pitch = zonePitch(spec);
+      const majors = base.filter(tick => !tick.minor);
+      const selected = selectedYears.map(year => make(year, spec, false, 'selected')).filter((t): t is Tick => t !== null);
+      const eras = majors.filter(tick => tick.kind === 'era' && !selectedYears.includes(tick.year));
+      const placed: Tick[] = [ ...selected, ...eras ];
+      const notable: Tick[] = [], weight = new Map<number, number>();
+      for (const { year, weight: w } of notableYears) {
+         if (eras.some(tick => tick.year === year)) continue;
+         const tick = make(year, spec, false, 'notable');
+         if (!tick || !placed.every(p => Math.abs(p.x - tick.x) >= pitch && (p.x < tick.x ? clear(p, tick) : clear(tick, p)))) continue;
+         placed.push(tick); notable.push(tick); weight.set(year, w);
+      }
+      const rounds = majors.filter(tick => tick.kind === 'round');
+      const kept = rounds.filter((tick, i) => {
+         const near = [ rounds[i - 1], rounds[i + 1] ].filter(Boolean).map(n => Math.abs(n.year - tick.year));
+         const step = near.length ? Math.min(...near) : spec.b - spec.a;
+         return !selectedYears.includes(tick.year) && !notable.some(n => Math.abs(n.year - tick.year) < step / 2 || n.year === tick.year);
+      });
+      const shown = new Set([ ...selected, ...eras, ...notable, ...kept ].map(tick => tick.year));
+      const minorTicks = base.filter(tick => tick.minor && !shown.has(tick.year));
+      const all = [ ...selected, ...eras, ...notable, ...kept ].sort((a, b) => a.x - b.x);
+      const rank = (tick: Tick) => tick.kind === 'selected' ? 4 : tick.kind === 'era' ? 3 : tick.kind === 'notable' ? 2 : 1;
+      const order = all.slice().sort((a, b) => rank(b) - rank(a) || (a.kind === 'notable' ? weight.get(b.year)! - weight.get(a.year)! : 0)
+         || roundness(b.year) - roundness(a.year) || a.x - b.x);
+      const excluded = new Set<Tick>();
+      for (let attempt = 0; attempt < 4; attempt++) {
+         // The era goes on the first B.C.E. label, which is placed right after the selected years.
+         const carrier = every || eraShown ? undefined : all.find(tick => tick.year <= 0 && !excluded.has(tick));
+         const labelOf = (tick: Tick) => tickLabel(tick.year, locale, every || tick === carrier);
+         const boxes: Array<[ number, number ]> = [], labelled = new Map<Tick, Tick>();
+         for (const tick of carrier ? [ ...order.filter(t => t.kind === 'selected' && t !== carrier), carrier, ...order.filter(t => t.kind !== 'selected' && t !== carrier) ] : order) {
+            if (excluded.has(tick)) continue;
+            const label = labelOf(tick);
+            const next = { ...tick, label, anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT), spec.start, spec.end) };
+            const [ a, b ] = labelBox(next);
+            if (tick.kind !== 'selected' && !boxes.every(([ lo, hi ]) => b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP)) continue;
+            boxes.push([ a, b ]);
+            labelled.set(tick, next);
+         }
+         if (carrier && !labelled.has(carrier)) { excluded.add(carrier); continue; }
+         return [ ...all.map(tick => labelled.get(tick) ?? blank(tick)), ...minorTicks ];
+      }
+      return [ ...all.map(blank), ...minorTicks ];
    }
    function fits(ticks: readonly Tick[], pitch: number): boolean {
       return ticks.every((tick, i) => !i || (tick.x - ticks[i - 1].x >= pitch && (eraTicks.has(ticks[i - 1]) || clear(ticks[i - 1], tick))));
@@ -125,7 +220,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    function onStep(spec: TickZone, a: number, b: number, step: number, era: boolean): Tick[] {
       const ticks: Tick[] = [];
       for (const year of roundYears(a, b, step)) {
-         const tick = make(year, spec, era && year <= 0);
+         const tick = make(year, spec, era && year <= 0, 'round');
          if (!tick) continue;
          if (year <= 0) era = false;
          ticks.push(tick);
@@ -135,7 +230,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    function minors(spec: TickZone, a: number, b: number, step: number, majors: readonly Tick[]): Tick[] {
       if (!options.minor) return [];
       const xa = x(a), xb = x(b);
-      if (xa === null || xb === null || b <= a) return [];
+      if (xa === null || xb === null || b <= a || !Number.isFinite(xb - xa)) return [];
       const perYear = (xb - xa) / (b - a);
       const minor = [ step / 5, step / 2 ].find(m => Number.isInteger(m) && m >= 1 && m * perYear >= MINOR_MIN_PX);
       if (!minor) return [];
@@ -143,7 +238,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       for (const year of roundYears(a, b, minor)) {
          if (majors.some(tick => Math.abs(tick.year - year) < minor * 0.75)) continue;
          const pixel = x(year);
-         if (pixel !== null) ticks.push({ x: pixel, year, zone: spec.zone, label: '', minor: true });
+         if (pixel !== null && Number.isFinite(pixel)) ticks.push({ x: pixel, year, zone: spec.zone, label: '', minor: true });
       }
       return ticks;
    }
@@ -169,12 +264,15 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       }
       return [ ...kept, ...minors(spec, a, b, step, kept) ];
    }
-   /** Era-weighted full view: the era boundaries first, then round years where a gap of 2 × minPx is left. */
+   /**
+    * Era-weighted full view: the era boundaries first (`minPx` apart), then round years where a gap of 2 × pitch is left;
+    * fills keep the `MAX_LABELS` pitch, so a wide scale (the spiral) does not fill up with 20- and 25-year steps.
+    */
    function weighted(spec: TickZone, anchors: readonly number[]): Tick[] {
       let era = !eraShown;
       const made: Tick[] = [];
       for (const year of anchors) {
-         const tick = make(year, spec, era && year <= 0);
+         const tick = make(year, spec, era && year <= 0, 'era');
          if (!tick) continue;
          if (year <= 0) era = false;
          made.push(tick);
@@ -185,15 +283,18 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
          if (room(kept[kept.length - 1], tick, minPx) && room(tick, last, minPx)) kept.push(tick);
       }
       kept.push(last);
+      const pitch = Math.max(minPx, (last.x - made[0].x) / MAX_LABELS);
       const ticks: Tick[] = [];
       kept.forEach((left, i) => {
          ticks.push(left);
          const right = kept[i + 1];
-         if (!right || right.x - left.x < 2 * minPx) return;
+         if (!right || right.x - left.x < 2 * pitch) return;
          for (const step of spec.steps) {
+            // Too many years for the room: skip before building a candidate per year.
+            if ((right.year - left.year) / step > (right.x - left.x) / pitch + 1) continue;
             const fill = onStep(spec, left.year + 1, right.year - 1, step, false)
-               .filter(tick => room(left, tick, minPx) && room(tick, right, minPx));
-            if (!fill.length || !allRoom(fill, minPx)) continue;
+               .filter(tick => room(left, tick, pitch) && room(tick, right, pitch));
+            if (!fill.length || !allRoom(fill, pitch)) continue;
             ticks.push(...fill, ...minors(spec, left.year, right.year, step, [ left, ...fill, right ]));
             return;
          }
@@ -202,7 +303,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    }
    for (const spec of zones) {
       if (spec.b < spec.a) continue;
-      const ticks = spec.anchors && spec.anchors.length > 2 ? weighted(spec, spec.anchors) : ladder(spec, spec.a, spec.b);
+      const ticks = overlay(spec, spec.anchors && spec.anchors.length > 2 ? weighted(spec, spec.anchors) : ladder(spec, spec.a, spec.b));
       if (ticks.some(tick => tick.label && tick.year <= 0)) eraShown = true;
       result.push(...ticks);
    }

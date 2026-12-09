@@ -385,27 +385,52 @@ it('draws a pinned year with the selection colour and a passing year with the ac
    expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--accent)');
 });
 
-it('gives the flag a 44 px drag handle only when it can be dragged, and reports clientX while dragging', () => {
+it('gives the flag a 44 px drag handle only when it can be dragged', () => {
    const { container, rerender } = render(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} /></svg>);
    expect(container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)).toBeNull();
-   const onDrag = vi.fn(), onClick = vi.fn();
-   rerender(<svg onClick={onClick}><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={onDrag} /></svg>);
+   rerender(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={vi.fn()} /></svg>);
    const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
    expect(Number(hit.getAttribute('width'))).toBeGreaterThanOrEqual(44);
    expect(hit).toHaveAttribute('height', '44');
    expect(Number(hit.getAttribute('x')) + Number(hit.getAttribute('width')) / 2).toBeCloseTo(300);
    expect(hit).toHaveAttribute('pointer-events', 'all');
-   expect((hit as SVGElement).style.touchAction).toBe('none');
-   fireEvent.pointerMove(hit, { clientX: 310 });
+});
+
+it('drags the flag with one pointer, keeps the pan and the page scroll out of it, and lets a tap through', () => {
+   const onDrag = vi.fn(), onClick = vi.fn(), hostDown = vi.fn();
+   const { container } = render(<div ref={el => { el?.addEventListener('pointerdown', hostDown); }}>
+      <svg onClick={onClick}><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={onDrag} /></svg></div>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   fireEvent.pointerMove(hit, { clientX: 310, pointerId: 1 });
    expect(onDrag).not.toHaveBeenCalled();
+   // A tap: no drag, the click reaches the chart (pin / release).
    fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 1 });
-   fireEvent.pointerMove(hit, { clientX: 320, pointerId: 1 });
-   fireEvent.pointerMove(hit, { clientX: 340, pointerId: 1 });
-   fireEvent.pointerUp(hit, { clientX: 340, pointerId: 1 });
-   fireEvent.pointerMove(hit, { clientX: 360, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.pointerUp(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.click(hit);
+   expect(onDrag).not.toHaveBeenCalled();
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(hostDown).not.toHaveBeenCalled();
+   // A drag: touchmove is cancelled (no scroll), a second finger is ignored, the closing click is swallowed.
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 2 });
+   expect(fireEvent.touchMove(hit)).toBe(false);
+   fireEvent.pointerMove(hit, { clientX: 320, pointerId: 2 });
+   fireEvent.pointerDown(hit, { clientX: 500, button: 0, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerUp(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerUp(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerMove(hit, { clientX: 360, pointerId: 2 });
    expect(onDrag.mock.calls).toEqual([ [ 320 ], [ 340 ] ]);
    fireEvent.click(hit);
-   expect(onClick).not.toHaveBeenCalled();
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(fireEvent.touchMove(hit)).toBe(true);
+});
+
+it('pins the year line at a dragged year', () => {
+   const { result } = renderHook(() => useYearLine({ enabled: true, yearAt: x => x }));
+   act(() => result.current.pin(-606));
+   expect(result.current).toMatchObject({ year: -606, pinned: true });
 });
 
 it('shows the year readout chip with the selection border when pinned', () => {

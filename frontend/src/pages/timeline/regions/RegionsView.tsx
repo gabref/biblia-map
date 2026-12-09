@@ -160,8 +160,13 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const families = useMemo(() => scale === committedScale ? committedFamilies : layoutPreview(scale),
       [scale, committedScale, committedFamilies, layoutPreview]);
    // One ask per render, shared by every lane and the cursor strip; only a pinch preview needs its own.
-   const ticks = useMemo(() => scale === committedScale ? committedTicks : regionTicks(scale, locale, { ...axis, eraOnEvery: narrow || touch }),
-      [scale, committedScale, committedTicks, locale, axis, narrow, touch]);
+   // A pinch preview keeps its selected label rows inside the strip the committed layout reserved (`header`).
+   const ticks = useMemo(() => {
+      if (scale === committedScale) return committedTicks;
+      const rows = Math.round((header - HEADER) / TICK_ROW_PX);
+      return regionTicks(scale, locale, { ...axis, eraOnEvery: narrow || touch })
+         .map(tick => tick.row && tick.row > rows ? { ...tick, row: rows } : tick);
+   }, [scale, committedScale, committedTicks, locale, axis, narrow, touch, header]);
    const canPan = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);

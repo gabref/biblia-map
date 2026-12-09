@@ -5,8 +5,10 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
+import type { EntryRef } from '../../../timeline/data/store';
+import type { Chapter, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, type LaneContent, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -256,22 +258,31 @@ describe('regionTicks (R-1)', () => {
 });
 
 describe('axis years (round 2)', () => {
+   const lane = (over: Partial<LaneContent>): LaneContent => ({ region: { id: 'r' } as LaneContent['region'], children: [], periods: [], kings: [],
+      events: [], chapters: [], groups: [], ...over });
+   const instant = (year: number, q = 'exact') => ({ lo: year, hi: year, q, p: 'year' }) as unknown as When;
+   const person = (id: string, born: number | null, died: number | null) => ({ id, born: born === null ? null : instant(born), died: died === null ? null : instant(died) }) as unknown as Person;
+   const mark = (p: Person) => ({ person: p, period: {}, index: 0, first: true, last: true }) as unknown as LaneContent['periods'][number];
+
    it('counts births, deaths, events and chapters per year, and keeps years with two or more', () => {
-      const scale = scaleFor([ -700, -500 ]);
-      const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
-      const counts = yearCounts(lanes);
-      const total = [ ...counts.values() ].reduce((a, b) => a + b, 0);
-      expect(total).toBeGreaterThan(0);
-      for (const [ year ] of counts) expect(Number.isInteger(year)).toBe(true);
-      expect(notableYears(lanes).every(n => n.weight >= 2)).toBe(true);
-      const fake = { ...lanes[0], events: [], chapters: [], periods: [], kings: [] };
-      expect(yearCounts([ fake ]).size).toBe(0);
+      const a = person('a', -600, -550), b = person('b', null, -600);
+      const lanes = [ lane({ periods: [ mark(a), mark(a) ], kings: [ mark(b) ],
+         events: [ { when: instant(-600) } ] as unknown as TimelineEvent[], chapters: [ { written: instant(-550) } ] as unknown as Chapter[] }),
+         lane({ periods: [ mark(a) ] }) ];
+      // -600: a's birth, b's death and one event; -550: a's death and one chapter. a counts once across lanes.
+      expect(Object.fromEntries(yearCounts(lanes))).toEqual({ '-600': 3, '-550': 2 });
+      expect(notableYears(lanes)).toEqual([ { year: -600, weight: 3 }, { year: -550, weight: 2 } ]);
+      expect(notableYears([ lane({ events: [ { when: instant(-1) } ] as unknown as TimelineEvent[] }) ])).toEqual([]);
    });
-   it('collects a person’s exact years, rounded and unique', () => {
-      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
-      const years = selectedYears({ kind: 'person', row: jeremiah });
-      expect(years.length).toBeGreaterThan(0);
-      expect(years).toEqual([ ...new Set(years) ].sort((a, b) => a - b));
+   it('selects only single years: exact and circa dates, not ranges, before/after or spans', () => {
+      const person2 = { kind: 'person', row: { born: instant(-646, 'circa'), died: instant(-580), periods: [] } } as unknown as EntryRef;
+      expect(selectedYears(person2)).toEqual([ -646, -580 ]);
+      const vague = { kind: 'person', row: { born: instant(-646, 'between'), died: instant(-580, 'before'), periods: [] } } as unknown as EntryRef;
+      expect(selectedYears(vague)).toEqual([]);
+      const span = { kind: 'event', row: { when: { from: instant(-600), to: instant(-590) } } } as unknown as EntryRef;
+      expect(selectedYears(span)).toEqual([]);
+      expect(selectedYears({ kind: 'event', row: { when: instant(-587) } } as unknown as EntryRef)).toEqual([ -587 ]);
+      expect(selectedYears({ kind: 'chapter', row: { written: instant(-580, 'circa') } } as unknown as EntryRef)).toEqual([ -580 ]);
       expect(selectedYears(null)).toEqual([]);
    });
    it('a selected year is labelled exactly on the axis, a round one gives way', () => {

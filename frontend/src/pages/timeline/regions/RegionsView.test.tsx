@@ -441,6 +441,17 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
+it('puts the selected person’s exact year on the axis and lets the flag caption give way when they clash', async () => {
+   renderView('?win=-660..-560&sel=jeremiah&year=-585');
+   const strip = await waitFor(() => {
+      const el = document.querySelector('.regions-cursor');
+      expect(el?.querySelector('text.regions-axis-selected')).toBeTruthy();
+      return el!;
+   });
+   expect(strip.querySelector('text.regions-axis-selected')).toHaveTextContent(/^581/);
+   expect(strip).toHaveAttribute('data-caption-clash');
+});
+
 it('narrow: a tap on a person bar selects them and opens the sheet', async () => {
    mockMedia([ NARROW ]);
    try {

@@ -1,9 +1,9 @@
 import { bookName, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
+import type { Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
@@ -137,20 +137,24 @@ export const AXIS_WIDTH = 946;
 /** Height of the year strip over the first lane; selected years' extra label rows add to it. */
 export const HEADER = 32;
 
+/** The year of a date that names a single year (exact or circa), else null: ranges, before/after and spans are not ticks. */
+function singleYear(when: When | Instant | null): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
+}
+
 /**
- * The exact years of what is selected, for the axis ("601", not "600"): a person's birth, death and the ends of their
- * periods, an event's start and end, the year a chapter was written. Rounded, ascending, no duplicates.
+ * The exact years of what is selected, for the axis ("601", not "600"): a person's birth and death, an event's date, the
+ * year a chapter was written, each only when the date is one year (exact or circa). The bars already show the ranges.
+ * Rounded, ascending, no duplicates.
  */
 export function selectedYears(entry: EntryRef | null | undefined): number[] {
    if (!entry) return [];
-   const years: Array<number | null> = [];
-   const bounds = (when: When | null) => { const { lo, hi } = whenBounds(when); years.push(lo, hi); };
-   if (entry.kind === 'person') {
-      years.push(entry.row.born?.lo ?? null, entry.row.died?.lo ?? null);
-      entry.row.periods.forEach(period => bounds(period.when));
-   } else if (entry.kind === 'event') bounds(entry.row.when);
-   else if (entry.kind === 'chapter') years.push(whenMid(entry.row.written));
-   return [ ...new Set(years.filter((year): year is number => year !== null && Number.isFinite(year)).map(Math.round)) ].sort((a, b) => a - b);
+   const years = entry.kind === 'person' ? [ singleYear(entry.row.born), singleYear(entry.row.died) ]
+      : entry.kind === 'event' ? [ singleYear(entry.row.when) ]
+      : entry.kind === 'chapter' ? [ singleYear(entry.row.written) ] : [];
+   return [ ...new Set(years.filter((year): year is number => year !== null)) ].sort((a, b) => a - b);
 }
 
 /** How many things sit on each year in the lanes: births, deaths, events, chapters written. */

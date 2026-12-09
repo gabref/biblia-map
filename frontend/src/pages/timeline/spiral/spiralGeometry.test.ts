@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createHitGrid, spineTicks, spiralArc, spiralFutureT, spiralPoint, spiralT, spiralTickYears, spiralYearLabels } from './spiralGeometry';
+import { createHitGrid, spineTicks, spiralArc, spiralFutureT, spiralPoint, spiralT, spiralTickYears, spiralYearCounts, spiralYearLabels } from './spiralGeometry';
 
 it('starts near the centre and ends the main axis at the top', () => {
    expect(spiralPoint(0).map(Math.round)).toEqual([ 430, 470 ]);
@@ -52,6 +52,11 @@ it('labels round years: the first B.C.E. label drawn carries the era, the later 
    const italian: string[] = [];
    spiralYearLabels([ -599, -549, 1914, 2000 ], 'it', (_, text) => { italian.push(text); return true; });
    expect(italian).toEqual([ '600 a.E.V.', '550', '1914 E.V.', '2000 E.V.' ]);
+   // A one-digit B.C.E. year keeps its era (review m-7).
+   const small: string[] = [];
+   spiralYearLabels([ -599, -1, 1914 ], 'en', (_, text) => { small.push(text); return true; });
+   expect(small).toEqual([ '600 B.C.E.', '2 B.C.E.', '1914 C.E.' ]);
+   expect([ ...spiralYearCounts([ -606.4, -606, 33 ]) ]).toEqual([ [ -606, 2 ], [ 33, 1 ] ]);
 });
 
 it('draws a short tick across the spine at each year, and lists the labelled ticks then 1914 and 2000', () => {

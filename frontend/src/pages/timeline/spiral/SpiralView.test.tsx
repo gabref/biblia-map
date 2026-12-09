@@ -191,10 +191,12 @@ it('places round year labels where the main spiral has room, the era on the firs
    renderView();
    const svg = await screen.findByRole('img');
    const years = [ ...svg.querySelectorAll('text') ].map(text => text.textContent!).filter(text => /^\d+( B\.C\.E\.| C\.E\.)?$/.test(text));
-   expect(years.filter(text => text.endsWith('B.C.E.'))).toHaveLength(1);
+   // The era on the first B.C.E. label, and on one-digit years ("2 B.C.E.", never a bare "2" by a chord number, m-7).
+   expect(years.filter(text => text.endsWith('B.C.E.') && !/^\d B\.C\.E\.$/.test(text))).toHaveLength(1);
+   expect(years.filter(text => /^\d$/.test(text))).toEqual([]);
    expect(years.length).toBeGreaterThan(4);
-   // Round years (and era boundaries), never the old "1201", "901".
-   expect(years).toContain('1500');
+   // Round years (era boundaries and years with many chapters or events first), never the old "1201", "901".
+   expect(years).toContain('3000');
    expect(years.filter(text => /^\d+01$/.test(text))).toEqual([]);
    // A tick across the spine at each year label, today in the selection colour with its label, the gap's length.
    expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBeGreaterThanOrEqual(years.length);

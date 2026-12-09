@@ -19,6 +19,8 @@ import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
+import { whenMid } from '../../../timeline/format/dates';
+import type { Tick } from '../../../timeline/scale/ticks';
 import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
@@ -31,7 +33,7 @@ const zones = [
 ].map(z => ({ ...z, guide: spiralArc(z.start, z.end), path: z.band && spiralArc(z.start, z.end, 4) }));
 
 /** `font` is the label size in viewBox units: 12, or more where the drawing is scaled down (a tablet, design 1.3). */
-function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, font = 12) {
+function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12) {
    const boxes = createLabelBoxes();
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
    const placed: Array<{ text: string; x: number; y: number; fill: string }> = [];
@@ -55,7 +57,7 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
       place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
    }
    if (labels.has('years')) {
-      spiralYearLabels(spiralTickYears(layout.scale.ticks(12, locale)), locale, (year, text) => place(layout.time(year), -9, text));
+      spiralYearLabels(spiralTickYears(ticks), locale, (year, text) => place(layout.time(year), -9, text));
    }
    place(1.015, 28, translate(locale, 'timeline.spiral.gapYears'));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));
@@ -162,10 +164,14 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const font = !box.w ? 12 : phone ? Math.max(12, Math.ceil(11 * SPIRAL.W / (box.w * LABELS_AT)))
       : narrow ? Math.max(12, Math.ceil(11 * SPIRAL.W / box.w)) : 12;
    // Ticks across the spine at the year labels (prototype), and today's in the selection colour.
-   const yearTicks = useMemo(() => labels.has('years') ? spineTicks(spiralTickYears(layout.scale.ticks(12, locale)).map(layout.time)) : '',
-      [layout, labels, locale]);
+   // The spine's year ticks, once per render: round years, years with many chapters or events first, the selected
+   // chapter's year exact (owner rule 2026-12-09).
+   const chapterYear = chapter ? whenMid(chapter.written) : null;
+   const selectedYears = useMemo(() => chapterYear === null ? undefined : [ Math.round(chapterYear) ], [chapterYear]);
+   const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }), [layout, locale, selectedYears]);
+   const yearTicks = useMemo(() => labels.has('years') ? spineTicks(spiralTickYears(ticks).map(layout.time)) : '', [layout, labels, ticks]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
-   const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords, font), [layout, labels, locale, chords, font]);
+   const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
    const bands = useMemo(() => layout.eras.map(e => spiralArc(layout.time(e.lo), layout.time(e.hi), 4)), [layout]);
    const position = chapter && layout.positions.get(chapter.id);
    const visiblePerson = labels.has('people') && card && 'born' in card.item ? card.item.id : pinnedPerson;

@@ -4,7 +4,7 @@ import { chapterColor } from '../../../timeline/format/colors';
 import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { tickLabel } from '../../../timeline/scale/ticks';
+import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
 import type { Locale } from '../../../i18n';
 
 export const SPIRAL = { W: 860, H: 800, CX: 430, CY: 420, R0: 50, R1: 310, TURNS: 2.5, SLOTS: 7 } as const;
@@ -72,8 +72,18 @@ export const SPIRAL_MODERN_YEARS = [ 1914, 2000 ] as const;
 export function spiralYearLabels(years: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
    let era = true;
    for (const year of years) {
-      if (place(year, tickLabel(year, locale, era)) && year <= 0) era = false;
+      // A one-digit B.C.E. year keeps its era: a bare "2" reads as a chord number (review m-7).
+      if (place(year, tickLabel(year, locale, era || (year <= 0 && 1 - year < 10))) && year <= 0) era = false;
    }
+}
+/** Chapters written and events per year (rounded): the spiral's notable years (owner rule 2026-12-09). */
+export function spiralYearCounts(years: Iterable<number>): Map<number, number> {
+   const counts = new Map<number, number>();
+   for (const year of years) {
+      const y = Math.round(year);
+      counts.set(y, (counts.get(y) ?? 0) + 1);
+   }
+   return counts;
 }
 
 /** Short ticks across the spine (prototype `seg(t, −4, 4)`), one per year label, as one path. */
@@ -190,7 +200,9 @@ export function layoutSpiral(store: TimelineStore) {
       }
    }
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
-   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs };
+   // Years with many chapters written or events: labelled before round years on the spine.
+   const notable = notableFromCounts(spiralYearCounts([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs, notable };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;

@@ -167,3 +167,22 @@ fn article_counts_removed_about_items_plus_the_most_affected_translation() {
    assert_eq!(blocks[2]["rows"][0][0], json!(["Davide"]));
    assert_eq!(blocks[2]["rows"][0][1][0]["id"], "jeremiah-25");
 }
+
+#[test]
+fn reserved_article_ids_are_refused() {
+   for id in ["submit", "status", "privacy"] {
+      let meta = META.replace("why-607", id);
+      let (_, report) = common::load_all_from(&[
+         (&format!("research/{id}/meta.toml"), &meta),
+         (&format!("research/{id}/it.md"), "Testo."),
+      ]);
+      let errors = common::strings(&report.errors);
+      assert!(
+         common::has(
+            &errors,
+            &format!("article id `{id}` is reserved for the research pages; choose another")
+         ),
+         "{errors:?}"
+      );
+   }
+}

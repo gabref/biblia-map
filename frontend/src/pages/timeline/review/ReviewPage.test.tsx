@@ -366,6 +366,8 @@ it('shows the index summary and research link while the body is pending and afte
    expect(await dialog.findByText('Reading Jeremiah 25')).toBeVisible();
    const link = dialog.getByRole('link', { name: 'Open the research' });
    expect(link).toHaveAttribute('href', '/research/seventy-years');
+   // The summary commits before the effect that requests the body runs.
+   await waitFor(() => expect(body).toHaveBeenCalledTimes(1));
    fail(new Error('body unavailable'));
    const retry = await dialog.findByRole('button', { name: 'Try again' });
    expect(dialog.getByText('Reading Jeremiah 25')).toBeVisible();

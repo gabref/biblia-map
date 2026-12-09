@@ -100,3 +100,57 @@ docker compose up --build
 Then open `http://localhost:8080`.
 
 The deployed domain is `bibliamap.gabudev.cloud`.
+
+## Research submissions service
+
+`crates/bibliamap-submissions` is a small Rust service (axum, SQLite) behind `/api`. Visitors send timeline research through a form. The service stores it, holds suspected spam for review, and notifies the owner about other submissions through Resend. The owner reviews submissions at `/api/admin`, including returning suspected spam to review. Accepted research is turned into timeline data with `review = "pending"`. The design is in `docs/superpowers/specs/2026-12-05-research-submissions-design.md`.
+
+In production it is the second container in `deploy/docker-compose.yml`. Traefik routes ``Host(`bibliamap.gabudev.cloud`) && PathPrefix(`/api`)`` to it (priority 100), so the frontend and the API share one origin and there is no CORS. The image is built from the repo root by `crates/bibliamap-submissions/Dockerfile` (distroless, non-root, no shell) and pushed to GHCR by the same workflow as the frontend.
+
+### Run it locally
+
+Export dummy values in the shell (the secrets need at least 32 characters; nothing is sent while `RESEND_API_KEY=disabled`):
+
+```bash
+export RESEND_API_KEY=disabled
+export LISTEN_ADDR=127.0.0.1:8787
+export DATABASE_PATH="$(mktemp -d)/submissions.sqlite3"
+export PUBLIC_BASE_URL=http://127.0.0.1:5173
+export MAIL_FROM='BibliaMap <noreply@example.test>'
+export MAIL_TO=owner@example.test
+export ADMIN_EMAIL=admin@example.test          # CLI default for admin create only
+export CHALLENGE_SECRET=dummy-challenge-secret-0123456789abcdef
+export SESSION_SECRET=dummy-session-secret-0123456789abcdef0
+export CONTROLLER_NAME='Local test'
+export PRIVACY_CONTACT=privacy@example.test
+cargo run -p bibliamap-submissions          # same as `... -- serve`
+cd frontend && npm run dev                  # the dev server proxies /api to 127.0.0.1:8787
+```
+
+`cargo run -p bibliamap-submissions -- --health` (with the same `LISTEN_ADDR`) is the container's health check: it exits 0 when `/api/health` answers `ok`, which needs `SELECT 1` to succeed on the database.
+
+### Production notes
+
+- **Networking.** The client key (rate limits) trusts `X-Forwarded-For` only when the peer is loopback or a private address. Traefik must therefore reach the container over the private Docker network (`vps-reverse`), and the container port is never published: no `ports:` for this service. Otherwise every client is keyed as the proxy, or a spoofed header counts as the client.
+- **Data.** The SQLite database is on the named volume `bibliamap-submissions-data` (`/data`). Daily backups are written to `/data/backups` on the same volume, kept for today and the previous six UTC dates (directory `0700`, files `0600`). As the privacy notice explains, purged submissions can stay in backups for up to 7 more days. These copies cannot protect against loss of the volume.
+- **Secrets.** Only the VPS `.env` (next to `docker-compose.yml`, mode `0600`) holds them. The deploy workflow creates an empty file if missing and never writes into it. The workflow never sees the values.
+
+### Launch checklist (owner)
+
+1. Create a Resend API key with sending access only, restricted to the `gabudev.cloud` domain (the sending domain must be verified: DKIM, SPF, DMARC).
+2. Fill the VPS `.env` in the work folder. Names (no values here): `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO`, `CHALLENGE_SECRET`, `SESSION_SECRET` (both secrets at least 32 random characters, e.g. `openssl rand -hex 32`), `CONTROLLER_NAME`, `PRIVACY_CONTACT`. The non-secret defaults (`DATABASE_PATH`, `PUBLIC_BASE_URL`, `GLOBAL_DAILY_LIMIT`, `RUST_LOG`) are in the compose file. The service refuses to start if a required value is missing (`config: <NAME> is not set`). `RUST_LOG` controls submissions-service diagnostics (default `info`). Dependency diagnostics stay off to protect private URLs.
+3. Start it (`docker compose up -d`) and check that `docker compose ps` shows `bibliamap-submissions` as healthy. Then create the admin account. Set `ADMIN_EMAIL` in the VPS configuration for the CLI command below, or pass `--email` to `admin create`. The server does not need `ADMIN_EMAIL` to start. The distroless image has no shell, and `-T` turns off the TTY so the piped line reaches the binary; the password is never echoed or kept in shell history. Do not use a bare `docker compose exec ... admin create`: it would echo the password or drop the pipe.
+
+   ```bash
+   read -rs PW && printf '%s\n' "$PW" | docker compose exec -T bibliamap-submissions bibliamap-submissions admin create; unset PW
+   ```
+
+4. Create the privacy mailbox given in `PRIVACY_CONTACT`; it must exist and be read.
+5. Sign in to `/api/admin` once with Firefox and once with Safari on the live site. The `Origin` check on form POSTs and the webmail link hop were verified only in Chromium.
+6. Turn off Traefik access logging for `/api/receipt/`, `/api/admin/reset/` and `/research/status/`, or filter those paths and any Referer values containing them before writing or shipping logs. These URLs contain private tokens. If there is no way to exclude them, turn off the access log for the affected routers.
+7. Check the client rate-limit key on the live site. The service uses the rightmost `X-Forwarded-For` value from Traefik. If Cloudflare or another proxy sits in front, configure its addresses in Traefik's `forwardedHeaders.trustedIPs` and verify that the value reaching the API represents the visitor rather than the edge. Otherwise visitors can share one quota.
+8. After deploy, smoke-test mail on the live site. Submit research with a test address and check that the owner notice arrives. From admin, ask a question and check the contributor's mail. Answer on the receipt and check the owner's mail. Run forgot-password and check that the reset mail arrives. Then withdraw the test submission using its receipt.
+9. Open items of design section 9:
+   - the **[legal check]** list of the study (section 6.12): Art. 9 and explicit consent, household exemption, Resend on the DPF list and the status of appeal C-703/25 P, age threshold, record of processing and DPIA, final wording of notice, consent and licence in EN/IT/PT, licence wording against Italian copyright law;
+   - the controller name and the privacy contact address shown on the site (`CONTROLLER_NAME`, `PRIVACY_CONTACT`);
+   - whether the site is public (nginx still sends `noindex`).

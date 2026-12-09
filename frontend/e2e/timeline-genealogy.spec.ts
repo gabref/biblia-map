@@ -77,3 +77,20 @@ test('choosing a parent in the side list changes the URL and the family panel', 
    await expect(panel.getByRole('heading', { name: 'Mahlon', exact: true })).toBeVisible();
    await expect(panel.getByRole('button', { name: /Obed.*by law/i })).toBeVisible();
 });
+
+test('phone: a short touch drag on a name pans the tree and does not select it', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/genealogy?sel=paul');
+   const canvas = page.getByRole('region', { name: 'Family tree', exact: true });
+   await canvas.scrollIntoViewIfNeeded();
+   const name = page.locator('.gen-person text', { hasText: 'Abraham' });
+   const at = (await name.boundingBox())!;
+   const [ x, y ] = [ Math.round(at.x + at.width / 2), Math.round(at.y + at.height / 2) ];
+   const cdp = await page.context().newCDPSession(page);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x, y } ] });
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: x + 4, y } ] });
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   await page.waitForTimeout(400);
+   await expect(page.getByRole('dialog', { name: 'Abraham' })).toBeHidden();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'paul');
+});

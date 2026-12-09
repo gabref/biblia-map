@@ -17,6 +17,9 @@
  * | `/study`, `/study/<id>`, `/study/<id>/print` | `{ name: 'study', collectionId?, print? }` |
  * | `/timeline`, `/timeline/<view>`         | `{ name: 'timeline', view }`               |
  * | `/research`, `/research/<id>`           | `{ name: 'research', articleId? }`         |
+ * | `/research/submit`                      | `{ name: 'researchSubmit' }`              |
+ * | `/research/status/<token>`              | `{ name: 'researchStatus', token }`       |
+ * | `/research/privacy`                     | `{ name: 'researchPrivacy' }`             |
  * | `/about`                               | `{ name: 'about' }`                       |
  * | anything else / invalid ref            | `{ name: 'notFound' }`                    |
  *
@@ -52,6 +55,9 @@ export type AppRoute =
    | { name: 'study'; collectionId?: string; print?: boolean }
    | { name: 'timeline'; view: TimelinePageId }
    | { name: 'research'; articleId?: string }
+   | { name: 'researchSubmit' }
+   | { name: 'researchStatus'; token: string }
+   | { name: 'researchPrivacy' }
    | { name: 'about' }
    | { name: 'notFound' };
 
@@ -243,10 +249,19 @@ function parsePath(segments: string[], search: URLSearchParams): Omit<ParsedLoca
          }
          return { route: notFound };
       }
-      case 'research':
-         if (!rest.length) return { route: { name: 'research' } };
-         return { route: rest.length === 1 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(rest[0])
-            ? { name: 'research', articleId: rest[0] } : notFound };
+      case 'research': {
+         const [ page, token ] = rest;
+         if (rest.length === 0) return { route: { name: 'research' } };
+         if (page === 'status') {
+            return { route: rest.length === 2 && /^[A-Za-z0-9_-]{43}$/.test(token)
+               ? { name: 'researchStatus', token } : notFound };
+         }
+         if (rest.length !== 1) return { route: notFound };
+         if (page === 'submit') return { route: { name: 'researchSubmit' } };
+         if (page === 'privacy') return { route: { name: 'researchPrivacy' } };
+         return { route: /^[a-z0-9]+(-[a-z0-9]+)*$/.test(page)
+            ? { name: 'research', articleId: page } : notFound };
+      }
       case 'study': {
          if (rest.length === 0) {
             return { route: { name: 'study' } };
@@ -369,6 +384,18 @@ export function researchHref(articleId?: string, params?: RouteParams): string {
    return withQuery(articleId ? `/research/${encodeURIComponent(articleId)}` : '/research', params);
 }
 
+export function researchSubmitHref(params?: RouteParams): string {
+   return withQuery('/research/submit', params);
+}
+
+export function researchStatusHref(token: string, params?: RouteParams): string {
+   return withQuery(`/research/status/${encodeURIComponent(token)}`, params);
+}
+
+export function researchPrivacyHref(params?: RouteParams): string {
+   return withQuery('/research/privacy', params);
+}
+
 /** Canonical href for any route (inverse of `parseLocation`). `notFound` maps to `/`. */
 export function routeHref(route: AppRoute, params?: RouteParams): string {
    switch (route.name) {
@@ -387,6 +414,12 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
          return timelineHref(route.view, params);
       case 'research':
          return researchHref(route.articleId, params);
+      case 'researchSubmit':
+         return researchSubmitHref(params);
+      case 'researchStatus':
+         return researchStatusHref(route.token, params);
+      case 'researchPrivacy':
+         return researchPrivacyHref(params);
       case 'study':
          return studyHref(route.collectionId, { print: route.print }, params);
       case 'about':
@@ -401,6 +434,15 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
  */
 export function navigate(href: string, opts?: { replace?: boolean }): void {
    const replace = opts?.replace ?? false;
+
+   // Keep private receipt URLs out of a public document that may already be running analytics.
+   const target = new URL(href, window.location.href);
+   if (parseLocation(target).route.name === 'researchStatus'
+      && parseLocation(new URL(window.location.href)).route.name !== 'researchStatus') {
+      if (replace) window.location.replace(href);
+      else window.location.assign(href);
+      return;
+   }
 
    if (replace) {
       window.history.replaceState(window.history.state, '', href);

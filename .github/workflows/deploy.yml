@@ -8,6 +8,7 @@ on:
 
 env:
    IMAGE_NAME: ghcr.io/gabref/bibliamap-frontend:latest
+   SUBMISSIONS_IMAGE: ghcr.io/gabref/bibliamap-submissions:latest
    DATASET_ID: nwtsty
    ASSET_PATH: assets/nwtsty_E.jwpub
    GENERATED_OUTPUT: frontend/public/generated/nwtsty
@@ -139,6 +140,11 @@ jobs:
               docker build -t "${{ env.IMAGE_NAME }}" ./frontend
               docker push "${{ env.IMAGE_NAME }}"
 
+         - name: Build and push submissions service
+           run: |
+              docker build -t "${{ env.SUBMISSIONS_IMAGE }}" -f crates/bibliamap-submissions/Dockerfile .
+              docker push "${{ env.SUBMISSIONS_IMAGE }}"
+
    deploy:
       needs: build-and-push
       runs-on: ubuntu-latest
@@ -155,7 +161,9 @@ jobs:
          - name: Prepare VPS folder
            run: |
               ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" '
-                mkdir -p "${{ secrets.WORK_DIR }}"
+                mkdir -p "${{ secrets.WORK_DIR }}" &&
+                touch "${{ secrets.WORK_DIR }}/.env" &&
+                chmod 600 "${{ secrets.WORK_DIR }}/.env"
               '
 
          - name: Copy deploy files

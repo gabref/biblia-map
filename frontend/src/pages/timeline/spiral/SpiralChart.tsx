@@ -266,7 +266,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
             style={font !== 12 ? { '--spiral-font': `${font}px` } as React.CSSProperties : undefined}
             onPointerDown={e => { lastPointer.current = e.pointerType; }}
             onPointerMove={e => {
-               if (e.pointerType === 'touch' || (layer && (e.buttons || pan.dragged()))) return;
+               if (e.pointerType === 'touch' || (layer && (e.buttons || pan.dragging()))) return;
                hover(hit(e.currentTarget, e.clientX, e.clientY) ?? pickPerson(e.target), e.clientX, e.clientY, e.pointerType);
             }}
             onPointerLeave={() => hover(null, 0, 0)}

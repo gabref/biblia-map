@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { chapters as checkedChapters } from '../../../timeline/__fixtures__/checked/chapters';
 import { year } from '../../../timeline/__fixtures__/all/core';
@@ -343,10 +343,12 @@ it('on a touch screen, the labels note and the person legend use touch wording',
 
 it('on a phone, a pinch moves with its midpoint from 1x: the content first under the fingers stays under them', async () => {
    phone();
+   const listeners = watchNativeListeners();
    renderView();
    const svg = await screen.findByRole('img');
    const layer = svg.querySelector('[data-pan-zoom]')!;
    const drawing = svg.parentElement!;
+   await waitForNativeListener(listeners, drawing, 'pointerdown');
    act(() => {
       // One finger stays at 250; the other spreads from 350 to 450: the midpoint moves from 300 to 350 (client px).
       pointer('pointerdown', drawing, 1, 250, 300);

@@ -71,6 +71,7 @@ fn sub_layer(confidence: Option<Confidence>, sources: &raw::Sources) -> MetaLaye
       sources,
       review: None,
       reviewed_by: None,
+      contributed_by: &[],
    }
 }
 

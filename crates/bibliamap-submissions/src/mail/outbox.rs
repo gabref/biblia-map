@@ -1,0 +1,521 @@
+//! The outbox: mail is queued in the same transaction as the event that causes it and delivered
+//! by a worker with retries and a global daily cap. Addresses are resolved at send time, so a
+//! purged contributor address is never mailed.
+
+use std::time::Duration;
+
+use rusqlite::{Connection, OptionalExtension, params};
+
+use super::{Email, MailError};
+use crate::config::Config;
+use crate::http::AppState;
+
+const DAY: i64 = 86_400;
+const MAX_ATTEMPTS: i64 = 12;
+const MAX_BACKOFF: i64 = 21_600;
+const WORKER_TICK: Duration = Duration::from_secs(60);
+/// What a reset mail's row keeps instead of the text, which holds the one-time link.
+const RESET_PLACEHOLDER: &str = "[reset link]";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Recipient {
+   Owner,
+   Contributor,
+   Admin,
+}
+
+impl Recipient {
+   fn as_str(self) -> &'static str {
+      match self {
+         Recipient::Owner => "owner",
+         Recipient::Contributor => "contributor",
+         Recipient::Admin => "admin",
+      }
+   }
+
+   fn parse(s: &str) -> Option<Recipient> {
+      match s {
+         "owner" => Some(Recipient::Owner),
+         "contributor" => Some(Recipient::Contributor),
+         "admin" => Some(Recipient::Admin),
+         _ => None,
+      }
+   }
+}
+
+/// What one `deliver_due` pass did.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Delivery {
+   pub sent: u32,
+   pub retried: u32,
+   pub failed: u32,
+   pub skipped: u32,
+   /// Due mail left waiting because the daily cap was reached.
+   pub capped: u32,
+}
+
+/// Queues one mail; a repeated `key` is ignored. Callers wake the worker with `AppState::wake_outbox`.
+pub fn enqueue(
+   conn: &Connection,
+   key: &str,
+   submission_id: Option<i64>,
+   recipient: Recipient,
+   subject: &str,
+   text: &str,
+   now: i64,
+) -> rusqlite::Result<()> {
+   conn.execute(
+      "INSERT OR IGNORE INTO email_outbox \
+       (idempotency_key, submission_id, recipient, subject, text, created_at, next_attempt_at) \
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)",
+      params![key, submission_id, recipient.as_str(), subject, text, now],
+   )?;
+   Ok(())
+}
+
+/// Rows sent in the current UTC day, queued and immediate mail alike, against the global limit.
+fn cap_reached(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<bool> {
+   let start = now - now.rem_euclid(DAY);
+   let sent: i64 = conn.query_row(
+      "SELECT count(*) FROM email_outbox WHERE sent_at >= ?1 AND sent_at < ?2",
+      [start, start + DAY],
+      |r| r.get(0),
+   )?;
+   Ok(sent >= i64::from(cfg.global_daily_limit))
+}
+
+fn resolve_address(
+   conn: &Connection,
+   cfg: &Config,
+   recipient: Recipient,
+   submission_id: Option<i64>,
+) -> rusqlite::Result<Option<String>> {
+   Ok(match recipient {
+      Recipient::Owner => Some(cfg.mail_to.clone()),
+      Recipient::Admin => conn
+         .query_row("SELECT email FROM admin WHERE id = 1", [], |r| r.get(0))
+         .optional()?,
+      Recipient::Contributor => match submission_id {
+         None => None,
+         Some(id) => conn
+            .query_row("SELECT email FROM submission WHERE id = ?1", [id], |r| {
+               r.get::<_, Option<String>>(0)
+            })
+            .optional()?
+            .flatten(),
+      },
+   })
+}
+
+enum Sent<'a> {
+   /// A queued row, by idempotency key.
+   Queued(&'a str),
+   /// A mail that was never queued (password reset): its sent row is created now, without the text.
+   Immediate {
+      key: &'a str,
+      recipient: Recipient,
+      subject: &'a str,
+   },
+}
+
+fn record_sent(conn: &Connection, sent: Sent<'_>, now: i64) -> rusqlite::Result<()> {
+   match sent {
+      Sent::Queued(key) => conn.execute(
+         "UPDATE email_outbox SET sent_at = ?2, attempts = attempts + 1, last_error = NULL \
+          WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         params![key, now],
+      )?,
+      Sent::Immediate {
+         key,
+         recipient,
+         subject,
+      } => conn.execute(
+         "INSERT OR IGNORE INTO email_outbox \
+          (idempotency_key, recipient, subject, text, created_at, attempts, next_attempt_at, sent_at) \
+          VALUES (?1, ?2, ?3, ?4, ?5, 1, ?5, ?5)",
+         params![key, recipient.as_str(), subject, RESET_PLACEHOLDER, now],
+      )?,
+   };
+   Ok(())
+}
+
+/// Returns whether the mail was given up on (permanent error or too many attempts).
+fn record_failure(
+   conn: &Connection,
+   key: &str,
+   err: &MailError,
+   now: i64,
+) -> rusqlite::Result<bool> {
+   let (MailError::Retry(msg) | MailError::Permanent(msg)) = err;
+   let Some(attempts) = conn
+      .query_row(
+         "SELECT attempts FROM email_outbox WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         [key],
+         |r| r.get::<_, i64>(0),
+      )
+      .optional()?
+   else {
+      return Ok(false); // the row is gone or already settled; nothing to mark
+   };
+   let attempts = attempts + 1;
+   let give_up = matches!(err, MailError::Permanent(_)) || attempts >= MAX_ATTEMPTS;
+   let wait = (60_i64 << (attempts - 1).clamp(0, 20)).min(MAX_BACKOFF);
+   conn.execute(
+      "UPDATE email_outbox SET attempts = ?2, next_attempt_at = ?3, last_error = ?4, \
+       failed_at = CASE WHEN ?5 THEN ?6 ELSE NULL END \
+       WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+      params![key, attempts, now + wait, msg, give_up, now],
+   )?;
+   Ok(give_up)
+}
+
+enum Step {
+   Idle,
+   Skipped,
+   Capped(u32),
+   Send(Email),
+}
+
+fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step> {
+   let due =
+      "FROM email_outbox WHERE sent_at IS NULL AND failed_at IS NULL AND next_attempt_at <= ?1";
+   let row = conn
+      .query_row(
+         &format!(
+            "SELECT id, recipient, submission_id, subject, text, idempotency_key {due} ORDER BY id LIMIT 1"
+         ),
+         [now],
+         |r| {
+            Ok((
+               r.get::<_, i64>(0)?,
+               r.get::<_, String>(1)?,
+               r.get::<_, Option<i64>>(2)?,
+               r.get::<_, String>(3)?,
+               r.get::<_, String>(4)?,
+               r.get::<_, String>(5)?,
+            ))
+         },
+      )
+      .optional()?;
+   let Some((id, recipient, submission_id, subject, text, key)) = row else {
+      return Ok(Step::Idle);
+   };
+   let address = Recipient::parse(&recipient)
+      .map(|rc| resolve_address(conn, cfg, rc, submission_id))
+      .transpose()?
+      .flatten();
+   let Some(to) = address else {
+      conn.execute(
+         "UPDATE email_outbox SET failed_at = ?2, last_error = 'no address' WHERE id = ?1",
+         params![id, now],
+      )?;
+      return Ok(Step::Skipped);
+   };
+   if cap_reached(conn, cfg, now)? {
+      let waiting: i64 = conn.query_row(&format!("SELECT count(*) {due}"), [now], |r| r.get(0))?;
+      return Ok(Step::Capped(u32::try_from(waiting).unwrap_or(u32::MAX)));
+   }
+   Ok(Step::Send(Email {
+      to,
+      subject,
+      text,
+      idempotency_key: key,
+   }))
+}
+
+/// Just before the hand-off to the mailer: reads the row again, with its submission and recipient,
+/// in one short transaction. Mail whose row is gone or blanked, whose submission was erased or
+/// purged since `next_step` chose it, or whose recipient has no address now, is not sent. The
+/// message sent is the one read here, not the one `next_step` read.
+fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite::Result<Step> {
+   let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+   let row = tx
+      .query_row(
+         "SELECT id, recipient, submission_id, subject, text FROM email_outbox \
+          WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
+         [key],
+         |r| {
+            Ok((
+               r.get::<_, i64>(0)?,
+               r.get::<_, String>(1)?,
+               r.get::<_, Option<i64>>(2)?,
+               r.get::<_, String>(3)?,
+               r.get::<_, String>(4)?,
+            ))
+         },
+      )
+      .optional()?;
+   let Some((id, recipient, submission_id, subject, text)) = row else {
+      return Ok(Step::Skipped); // gone, or settled by someone else: nothing to mark
+   };
+   let erased = match submission_id {
+      None => false,
+      Some(sid) => tx
+         .query_row(
+            "SELECT content_purged_at IS NOT NULL FROM submission WHERE id = ?1",
+            [sid],
+            |r| r.get::<_, bool>(0),
+         )
+         .optional()?
+         .unwrap_or(true),
+   };
+   let address = if erased || subject.is_empty() || text.is_empty() {
+      None
+   } else {
+      Recipient::parse(&recipient)
+         .map(|rc| resolve_address(&tx, cfg, rc, submission_id))
+         .transpose()?
+         .flatten()
+   };
+   let Some(to) = address else {
+      tx.execute(
+         "UPDATE email_outbox SET failed_at = ?2, last_error = 'no address' WHERE id = ?1",
+         params![id, now],
+      )?;
+      tx.commit()?;
+      return Ok(Step::Skipped);
+   };
+   tx.commit()?;
+   Ok(Step::Send(Email {
+      to,
+      subject,
+      text,
+      idempotency_key: key.to_owned(),
+   }))
+}
+
+/// One pass over the mail that is due: sends until the queue is empty or the daily cap is hit.
+pub async fn deliver_due(state: &AppState) -> Delivery {
+   let mut d = Delivery::default();
+   loop {
+      let now = state.clock.now();
+      let cfg = state.cfg.clone();
+      let step = state.db.call(move |conn| next_step(conn, &cfg, now)).await;
+      let chosen = match step {
+         Ok(Step::Idle) => break,
+         Ok(Step::Skipped) => {
+            d.skipped += 1;
+            continue;
+         }
+         Ok(Step::Capped(waiting)) => {
+            d.capped = waiting;
+            break;
+         }
+         Ok(Step::Send(chosen)) => chosen,
+         Err(err) => {
+            tracing::error!("outbox: database error: {err}");
+            break;
+         }
+      };
+      let key = chosen.idempotency_key;
+      let cfg = state.cfg.clone();
+      let now = state.clock.now();
+      let email = match state
+         .db
+         .call(move |conn| confirm(conn, &cfg, &key, now))
+         .await
+      {
+         Ok(Step::Send(email)) => email,
+         Ok(_) => {
+            d.skipped += 1;
+            continue;
+         }
+         Err(err) => {
+            tracing::error!("outbox: database error: {err}");
+            break;
+         }
+      };
+      let result = state.mailer.send(&email).await;
+      let now = state.clock.now();
+      let recorded = match result {
+         Ok(()) => {
+            d.sent += 1;
+            let key = email.idempotency_key.clone();
+            state
+               .db
+               .call(move |conn| record_sent(conn, Sent::Queued(&key), now))
+               .await
+         }
+         Err(err) => state
+            .db
+            .call(move |conn| record_failure(conn, &email.idempotency_key, &err, now))
+            .await
+            .map(|gave_up| {
+               if gave_up {
+                  d.failed += 1;
+               } else {
+                  d.retried += 1;
+               }
+            }),
+      };
+      if let Err(err) = recorded {
+         tracing::error!("outbox: could not record a send result: {err}");
+         break;
+      }
+   }
+   d
+}
+
+/// Sends at once, outside the queue (password reset). Counts against the same daily cap and leaves a
+/// sent row holding the subject and a placeholder, never the text with its link.
+pub async fn send_now(
+   state: &AppState,
+   recipient: Recipient,
+   key: &str,
+   subject: &str,
+   text: &str,
+) -> Result<(), MailError> {
+   let cfg = state.cfg.clone();
+   let now = state.clock.now();
+   let gate = state
+      .db
+      .call(move |conn| -> rusqlite::Result<Result<String, MailError>> {
+         let Some(to) = resolve_address(conn, &cfg, recipient, None)? else {
+            return Ok(Err(MailError::Permanent("no address".into())));
+         };
+         if cap_reached(conn, &cfg, now)? {
+            return Ok(Err(MailError::Retry("daily cap reached".into())));
+         }
+         Ok(Ok(to))
+      })
+      .await
+      .map_err(|_| MailError::Retry("database error".into()))??;
+   let email = Email {
+      to: gate,
+      subject: subject.to_owned(),
+      text: text.to_owned(),
+      idempotency_key: key.to_owned(),
+   };
+   state.mailer.send(&email).await?;
+   let (key, subject) = (key.to_owned(), subject.to_owned());
+   let now = state.clock.now();
+   let recorded = state
+      .db
+      .call(move |conn| {
+         record_sent(
+            conn,
+            Sent::Immediate {
+               key: &key,
+               recipient,
+               subject: &subject,
+            },
+            now,
+         )
+      })
+      .await;
+   if let Err(err) = recorded {
+      // The mail went out; only its record is missing.
+      tracing::error!("outbox: could not record a sent mail: {err}");
+   }
+   Ok(())
+}
+
+/// Delivers every 60 seconds, or at once when `AppState::wake_outbox` is called. Needs a running runtime.
+pub fn spawn_worker(state: AppState) {
+   tokio::spawn(async move {
+      loop {
+         let d = deliver_due(&state).await;
+         if d != Delivery::default() {
+            tracing::info!(
+               "outbox: sent {} retried {} failed {} skipped {} capped {}",
+               d.sent,
+               d.retried,
+               d.failed,
+               d.skipped,
+               d.capped
+            );
+         }
+         state.outbox_idled();
+         tokio::select! {
+            () = tokio::time::sleep(WORKER_TICK) => {},
+            () = state.outbox_woken() => {},
+         }
+      }
+   });
+}
+
+#[cfg(test)]
+mod tests {
+   use super::*;
+   use crate::db::Db;
+
+   fn setup() -> (Db, Config) {
+      let db = Db::open_in_memory().unwrap();
+      db.with(|c| {
+         c.execute(
+            "INSERT INTO submission (id, ref_year, ref_seq, reference, created_at, updated_at, state, kind, lang, title, email,
+                notice_version, licence_version)
+             VALUES (1, 2026, 1, 'RS-2026-0001', 0, 0, 'received', 'person', 'it', 'Abraham', 'a@example.test', 'n', 'l')",
+            [],
+         )
+         .unwrap();
+         enqueue(c, "k1", Some(1), Recipient::Contributor, "Subject", "Body about Abraham", 0).unwrap();
+      });
+      (db, Config::for_tests())
+   }
+
+   fn chosen(db: &Db, cfg: &Config) -> String {
+      match db.with(|c| next_step(c, cfg, 10).unwrap()) {
+         Step::Send(email) => email.idempotency_key,
+         _ => panic!("expected a mail to send"),
+      }
+   }
+
+   fn confirmed(db: &Db, cfg: &Config, key: &str) -> Option<Email> {
+      match db.with(|c| confirm(c, cfg, key, 10).unwrap()) {
+         Step::Send(email) => Some(email),
+         _ => None,
+      }
+   }
+
+   #[test]
+   fn a_mail_chosen_before_an_erasure_is_not_handed_over() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      assert!(confirmed(&db, &cfg, &key).is_some());
+      db.with(|c| crate::store::withdraw(c, 1, crate::model::Actor::Owner, 5).unwrap());
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
+
+   #[test]
+   fn a_mail_chosen_before_a_purge_or_an_address_removal_is_not_handed_over() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute("UPDATE submission SET email = NULL WHERE id = 1", [])
+            .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+      let failed: Option<i64> = db.with(|c| {
+         c.query_row(
+            "SELECT failed_at FROM email_outbox WHERE idempotency_key = 'k1'",
+            [],
+            |r| r.get(0),
+         )
+         .unwrap()
+      });
+      assert_eq!(failed, Some(10));
+
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute(
+            "UPDATE submission SET content_purged_at = 5 WHERE id = 1",
+            [],
+         )
+         .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
+
+   #[test]
+   fn a_row_blanked_after_it_was_chosen_is_not_sent() {
+      let (db, cfg) = setup();
+      let key = chosen(&db, &cfg);
+      db.with(|c| {
+         c.execute("UPDATE email_outbox SET subject = '', text = ''", [])
+            .unwrap()
+      });
+      assert!(confirmed(&db, &cfg, &key).is_none());
+   }
+}

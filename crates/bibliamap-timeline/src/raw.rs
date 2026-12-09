@@ -371,6 +371,7 @@ pub struct Region {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -447,6 +448,7 @@ pub struct Place {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -511,6 +513,7 @@ pub struct Group {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -547,6 +550,7 @@ pub struct Territory {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -778,6 +782,7 @@ pub struct Person {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -879,6 +884,7 @@ pub struct Lineage {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -938,6 +944,7 @@ pub struct Event {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -973,6 +980,7 @@ pub struct Journey {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -1061,6 +1069,7 @@ pub struct Prophecy {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -1119,6 +1128,7 @@ pub struct Fulfilment {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -1144,6 +1154,7 @@ pub struct WritingFile {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -1168,6 +1179,7 @@ pub struct Override {
    pub confidence: Option<Confidence>,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    #[serde(default)]
    pub sources: Sources,
    pub notes: Option<String>,
@@ -1259,5 +1271,6 @@ pub struct ArticleMeta {
    pub sources: Sources,
    pub review: Option<Review>,
    pub reviewed_by: Option<String>,
+   pub contributed_by: Option<Vec<String>>,
    pub notes: Option<String>,
 }

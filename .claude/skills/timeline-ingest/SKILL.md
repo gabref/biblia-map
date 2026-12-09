@@ -20,6 +20,8 @@ signs `reviewedBy`. Only the owner or a reviewer the owner names marks an entry 
 Before adding an entry, inspect the file's `[defaults]`. For a new fulfilment, also inspect
 the parent prophecy, whose review fields take precedence over the file defaults. If the new
 entry would inherit `checked`, leave it unwritten and report the conflict to the owner.
+When the notes carry `Credit: contributedBy = ["c_…"]`, add that line to every entry built from
+the submission. Never write a name.
 
 ## Procedure
 

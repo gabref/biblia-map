@@ -1,6 +1,7 @@
 mod common;
 
 use common::{compile_fixture, contract::assert_shape, json};
+use serde::de::{Deserialize, Deserializer, IgnoredAny, MapAccess, Visitor};
 use serde_json::{Value, json};
 use std::sync::LazyLock;
 
@@ -379,4 +380,87 @@ fn checked_event_drops_pending_people_and_counts_them() {
    assert_eq!(meeting["refs"], json!([[24025001, 24025001]]));
    assert_eq!(meeting["sources"][0]["cite"], "Jer 25:1");
    assert_eq!(meeting["tags"], json!(["anchor"]));
+}
+
+/// An entry of `events.json` with its keys in file order: a `serde_json::Value` built without
+/// `preserve_order` has them sorted.
+struct Entry(String, Vec<String>);
+
+impl<'de> Deserialize<'de> for Entry {
+   fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+      struct Keys;
+      impl<'de> Visitor<'de> for Keys {
+         type Value = Entry;
+         fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+            f.write_str("an entry")
+         }
+         fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Entry, A::Error> {
+            let (mut id, mut keys) = (String::new(), Vec::new());
+            while let Some(key) = map.next_key::<String>()? {
+               if key == "id" {
+                  id = map.next_value()?;
+               } else {
+                  map.next_value::<IgnoredAny>()?;
+               }
+               keys.push(key);
+            }
+            Ok(Entry(id, keys))
+         }
+      }
+      deserializer.deserialize_map(Keys)
+   }
+}
+
+/// The keys from `confidence` on of the entry `id`, in the order of the raw `events.json` bytes.
+fn tail_keys(raw: &[u8], id: &str) -> Vec<String> {
+   #[derive(serde::Deserialize)]
+   struct File {
+      events: Vec<Entry>,
+   }
+   let file: File = serde_json::from_slice(raw).unwrap();
+   let keys = file
+      .events
+      .into_iter()
+      .find(|e| e.0 == id)
+      .unwrap_or_else(|| panic!("missing {id}"))
+      .1;
+   let start = keys.iter().position(|k| k == "confidence").unwrap();
+   keys[start..].to_vec()
+}
+
+#[test]
+fn contributed_by_reaches_both_sets_after_reviewed_by() {
+   let output = compile_fixture(&[(
+      "events/credited.toml",
+      "events = [{id='credited-event-id', title='Credited', when='70 CE', region='judah', review='checked', reviewedBy='Owner', contributedBy=['c_a1b2c3d4e5']}, {id='plain-event-id', title='Plain', when='71 CE', region='judah', review='checked', reviewedBy='Owner'}]",
+   )]);
+   for set in ["all", "checked"] {
+      let path = format!("{set}/events.json");
+      let events = json(&output, &path);
+      let find = |id: &str| {
+         events["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["id"] == id)
+            .unwrap_or_else(|| panic!("missing {id} in {set}"))
+            .clone()
+      };
+      assert_eq!(
+         find("credited-event-id")["contributedBy"],
+         json!(["c_a1b2c3d4e5"])
+      );
+      assert!(find("plain-event-id").get("contributedBy").is_none());
+      assert_eq!(
+         tail_keys(&output[&path], "credited-event-id"),
+         [
+            "confidence",
+            "review",
+            "reviewedBy",
+            "contributedBy",
+            "sources",
+            "unverifiedLinks"
+         ]
+      );
+   }
 }

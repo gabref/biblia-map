@@ -1,0 +1,331 @@
+f91dce9 fix(timeline): drop exactly the click that follows a drag release
+diff --git a/frontend/src/pages/timeline/prophecies/PropheciesView.test.tsx b/frontend/src/pages/timeline/prophecies/PropheciesView.test.tsx
+index 1835f71..1a692b1 100644
+--- a/frontend/src/pages/timeline/prophecies/PropheciesView.test.tsx
++++ b/frontend/src/pages/timeline/prophecies/PropheciesView.test.tsx
+@@ -236,23 +236,21 @@ it.each([
+    expect(chart).not.toHaveTextContent('hidden fulfilment');
+ });
+ 
+ it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
+    const listeners = watchNativeListeners();
+    renderView('?sel=statue-dream&win=-650..-550');
+    const chart = await screen.findByRole('img', { name: /The statue dream/ });
+    vi.spyOn(chart.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1100, 400));
+    await waitForNativeListener(listeners, chart.parentElement!, 'pointerdown');
+    const mark = chart.querySelector('[data-landing="statue-1914"]')!;
+-   // The click that ends a drag is dropped for 250 ms after the release. Hold the clock so the time the
+-   // release's rerender takes cannot decide whether it is the same gesture.
+-   vi.spyOn(Date, 'now').mockReturnValue(Date.now());
++   // The click that ends a drag is dropped however long the release's rerender takes.
+    fireEvent.pointerDown(mark, { button: 0, pointerId: 1, clientX: 450 });
+    fireEvent.pointerMove(mark, { pointerId: 1, clientX: 519 });
+    fireEvent.pointerUp(mark, { pointerId: 1, clientX: 519 });
+    fireEvent.click(mark);
+    expect(new URLSearchParams(location.search).get('win')).toBe('-660..-560');
+    expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'false');
+ });
+ 
+ it('fits the writing-date axis to the eras of the visible chapters on zoom', async () => {
+    renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map((ch, index) =>
+diff --git a/frontend/src/timeline/ui/interaction.test.ts b/frontend/src/timeline/ui/interaction.test.ts
+index 507b124..c3e39a4 100644
+--- a/frontend/src/timeline/ui/interaction.test.ts
++++ b/frontend/src/timeline/ui/interaction.test.ts
+@@ -1,11 +1,11 @@
+-import { expect, it, vi } from 'vitest';
++import { afterEach, expect, it, vi } from 'vitest';
+ import { renderHook, act } from '@testing-library/react';
+ import { bindDrag, usePinchZoom, useTimeChartWheel } from './wheel';
+ import type { ChartScrollApi } from './ChartScroll';
+ import { usePinchWindow, useWindowGesture } from './useWindowGesture';
+ import { usePanZoom } from './panZoom';
+ import { snapYear } from './yearLine';
+ import { virtualRows } from './VirtualList';
+ 
+ it('plain wheel is not cancelled', () => {
+    const el = document.createElement('div'); const onZoom = vi.fn();
+@@ -266,10 +266,70 @@ it('clamps a pinch at the gesture floor without dropping midpoint motion', () =>
+    act(() => result.current.bind(el));
+    act(() => {
+       pointer('pointerdown', el, { id: 1, x: 100, kind: 'touch' });
+       pointer('pointerdown', el, { id: 2, x: 300, kind: 'touch' });
+       pointer('pointermove', window, { id: 2, x: 160, kind: 'touch' });
+    });
+    expect(draw).toHaveBeenLastCalledWith({ x: 30, y: 0, k: 0.5 });
+    act(() => { pointer('pointermove', window, { id: 2, x: 140, kind: 'touch' }); });
+    expect(draw).toHaveBeenLastCalledWith({ x: 20, y: 0, k: 0.5 });
+ });
++
++// The click the browser fires after a drag release is dropped once, however late it arrives.
++function dragSetup() {
++   const el = document.createElement('div');
++   document.body.append(el);
++   vi.spyOn(el, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 400));
++   const { result } = renderHook(() => usePanZoom({ min: 0.1, max: 8, initial: { x: 0, y: 0, k: 1 } }));
++   act(() => { result.current.bind(el); });
++   const seen: boolean[] = [];
++   el.addEventListener('click', () => seen.push(result.current.dragged()));
++   const drag = () => act(() => {
++      pointer('pointerdown', el, { id: 1, x: 100 });
++      pointer('pointermove', window, { id: 1, x: 160 });
++      pointer('pointerup', window, { id: 1, x: 160 });
++   });
++   return { el, seen, drag, result };
++}
++afterEach(() => { vi.useRealTimers(); document.body.innerHTML = ''; });
++it('ignores the click that follows a drag even when it arrives after 400 ms', () => {
++   vi.useFakeTimers();
++   const { el, seen, drag, result } = dragSetup();
++   drag();
++   vi.advanceTimersByTime(400);
++   el.click();
++   expect(seen).toEqual([ true ]);
++   vi.runOnlyPendingTimers();
++   expect(result.current.dragged()).toBe(false);
++});
++it('still selects on a tap that is not a drag', () => {
++   vi.useFakeTimers();
++   const { el, seen } = dragSetup();
++   act(() => { pointer('pointerdown', el, { id: 1, x: 100 }); pointer('pointerup', window, { id: 1, x: 100 }); });
++   el.click();
++   expect(seen).toEqual([ false ]);
++});
++it('does not swallow a tap after a drag whose click never came', () => {
++   vi.useFakeTimers();
++   const { el, seen, drag } = dragSetup();
++   drag();
++   act(() => { pointer('pointerdown', el, { id: 2, x: 100 }); pointer('pointerup', window, { id: 2, x: 100 }); });
++   el.click();
++   expect(seen).toEqual([ false ]);
++});
++it('lets go of an unclaimed drag click after a second', () => {
++   vi.useFakeTimers();
++   const { el, seen, drag } = dragSetup();
++   drag();
++   vi.advanceTimersByTime(1001);
++   el.click();
++   expect(seen).toEqual([ false ]);
++});
++it('drops exactly one click after a drag', () => {
++   vi.useFakeTimers();
++   const { el, seen, drag } = dragSetup();
++   drag();
++   el.click();
++   vi.runOnlyPendingTimers();
++   el.click();
++   expect(seen).toEqual([ true, false ]);
++});
+diff --git a/frontend/src/timeline/ui/panZoom.ts b/frontend/src/timeline/ui/panZoom.ts
+index e88fa8f..74d00c7 100644
+--- a/frontend/src/timeline/ui/panZoom.ts
++++ b/frontend/src/timeline/ui/panZoom.ts
+@@ -1,26 +1,26 @@
+ import { useEffect, useEffectEvent, useRef, useState } from 'react';
+-import { bindDrag } from './wheel';
++import { bindDrag, useClickGuard } from './wheel';
+ 
+ export interface PanZoomView { x: number; y: number; k: number }
+ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = min }: {
+    min: number; max: number; initial: PanZoomView; clamp?(view: PanZoomView): PanZoomView;
+    /** Whole-tree fit can be below the floor used by wheel, buttons and pinch. */
+    programmaticMin?: number;
+    /** Paint the live transform; React only gets the view when the gesture ends. */
+    draw?(view: PanZoomView): void;
+ }) {
+    const [ view, update ] = useState(initial);
+    const live = useRef(view);
+    const pending = useRef(false);
+    const [ el, bind ] = useState<HTMLElement | null>(null);
+-   const until = useRef(0);
++   const guard = useClickGuard();
+    const constrain = (v: PanZoomView) => clamp?.(v) ?? v;
+    function apply(v: PanZoomView, preview = false) {
+       live.current = constrain(v);
+       pending.current = preview;
+       if (preview && draw) draw(live.current);
+       else update(live.current);
+    }
+    function commit() {
+       if (!pending.current) return;
+       pending.current = false;
+@@ -77,43 +77,43 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
+          pointers.set(e.pointerId, [ e.clientX, e.clientY ]);
+          if (pointers.size === 2) pinch = measure();
+       }
+       function move(e: PointerEvent) {
+          if (!pointers.has(e.pointerId)) return;
+          pointers.set(e.pointerId, [ e.clientX, e.clientY ]);
+          if (!pinch) return;
+          const next = measure(), rect = el!.getBoundingClientRect();
+          pinchBy(next.x - pinch.x, next.y - pinch.y, pinch.d > 0 && next.d > 0 ? next.d / pinch.d : 1, [ next.x - rect.left, next.y - rect.top ]);
+          pinch = next;
+-         until.current = Date.now() + 250;
++         guard.arm();
+       }
+       function up(e: PointerEvent) {
+          if (!pointers.delete(e.pointerId)) return;
+          if (pinch || (pending.current && pointers.size === 0)) {
+-            until.current = Date.now() + 250;
++            guard.arm();
+             commit();
+          }
+          pinch = null;
+       }
+       const unbind = bindDrag(el, (dx, dy) => pan(dx, dy, true), (interrupted) => {
+-         until.current = Date.now() + 250;
++         guard.arm();
+          // The second pointer extends the same gesture into a pinch.
+          if (!interrupted) commit();
+       });
+       el.addEventListener('pointerdown', down);
+       window.addEventListener('pointermove', move);
+       window.addEventListener('pointerup', up);
+       window.addEventListener('pointercancel', up);
+       el.addEventListener('wheel', wheel, { passive: false });
+       el.addEventListener('keydown', key);
+       return () => {
+          unbind();
+          el.removeEventListener('pointerdown', down);
+          window.removeEventListener('pointermove', move);
+          window.removeEventListener('pointerup', up);
+          window.removeEventListener('pointercancel', up);
+          el.removeEventListener('wheel', wheel);
+          el.removeEventListener('keydown', key);
+       };
+    }, [ el ]);
+-   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || Date.now() < until.current };
++   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || guard.active() };
+ }
+diff --git a/frontend/src/timeline/ui/wheel.ts b/frontend/src/timeline/ui/wheel.ts
+index 237c3f9..a2e59e6 100644
+--- a/frontend/src/timeline/ui/wheel.ts
++++ b/frontend/src/timeline/ui/wheel.ts
+@@ -70,69 +70,108 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
+    window.addEventListener('pointermove', drag);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    return () => {
+       el.removeEventListener('pointerdown', down);
+       window.removeEventListener('pointermove', drag);
+       window.removeEventListener('pointerup', up);
+       window.removeEventListener('pointercancel', up);
+    };
+ }
++const CLICK_GUARD_EXPIRY = 1000;
++/**
++ * Swallows exactly the click the browser fires after a drag or pinch is released. Armed on release, it stays
++ * armed through that click's dispatch (so `active()` is true for every handler of it) and then lets go. A fresh
++ * pointerdown or a 1 s expiry disarms it, so a later, real click is never dropped, however slow the release's
++ * rerender was.
++ */
++export function useClickGuard(): { arm(): void; active(): boolean } {
++   const guard = useRef<{ arm(): void; active(): boolean; stop(): void } | null>(null);
++   if (!guard.current) {
++      let armed = false;
++      let timer: ReturnType<typeof setTimeout> | undefined;
++      const stop = () => {
++         armed = false;
++         clearTimeout(timer);
++         window.removeEventListener('click', onClick, true);
++         window.removeEventListener('pointerdown', stop, true);
++      };
++      // Capture phase, before the handlers read active(); the guard lets go once the dispatch is over.
++      function onClick() {
++         window.removeEventListener('click', onClick, true);
++         clearTimeout(timer);
++         timer = setTimeout(stop, 0);
++      }
++      guard.current = {
++         arm() {
++            stop();
++            armed = true;
++            window.addEventListener('click', onClick, true);
++            window.addEventListener('pointerdown', stop, true);
++            timer = setTimeout(stop, CLICK_GUARD_EXPIRY);
++         },
++         active: () => armed,
++         stop,
++      };
++   }
++   useEffect(() => guard.current!.stop, []);
++   return guard.current;
++}
+ /** Mouse drag pans the window. `touch: false` leaves touch to the native scroll (time charts when narrow). */
+ export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; touch?: boolean; onPan(dxFraction: number, firstMove: boolean): void; onEnd?(): void }) {
+-   const until = useRef(0);
++   const guard = useClickGuard();
+    const pan = useEffectEvent(options.onPan);
+    const end = useEffectEvent(() => options.onEnd?.());
+    const touch = useRef(options.touch);
+    useEffect(() => { touch.current = options.touch; });
+    useElementBinding(ref, options.enabled, el => {
+       let width = 1;
+       return bindDrag(el,
+          (dx, _dy, firstMove) => {
+             if (firstMove) width = el.getBoundingClientRect().width || 1;
+             pan(dx / width, firstMove);
+          },
+-         () => { until.current = Date.now() + 250; end(); },
++         () => { guard.arm(); end(); },
+          { get touch() { return touch.current; } },
+       );
+    });
+-   return { dragged: () => Date.now() < until.current };
++   return { dragged: guard.active };
+ }
+ 
+ export interface PinchHandlers {
+    /** A second finger went down: the midpoint in client coordinates. */
+    onStart(midClientX: number, midClientY: number): void;
+    /** Distance ratio since the last report (> 1: fingers apart, zoom in). Reported past a 2% change. */
+    onZoom(factor: number): void;
+    onEnd(): void;
+ }
+ /**
+  * Two-finger pinch from touch events on the element (time charts: the inner host of ChartScroll).
+  * The page keeps one-finger scrolling: preventDefault only while two touches are down and only when the
+  * event is cancelable. A pinch the browser already owns (not cancelable) is ignored until every finger lifts.
+  */
+ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: PinchHandlers, enabled = true): { pinched(): boolean } {
+    const start = useEffectEvent(handlers.onStart);
+    const zoom = useEffectEvent(handlers.onZoom);
+    const stop = useEffectEvent(handlers.onEnd);
+    const active = useRef(false);
+-   const until = useRef(0);
++   const guard = useClickGuard();
+    useElementBinding(ref, enabled, el => {
+       let distance = 0;
+       let ignored = false;
+       function pair(e: TouchEvent) {
+          const [ a, b ] = [ e.touches[0], e.touches[1] ];
+          return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+       }
+       function finish() {
+          active.current = false;
+-         until.current = Date.now() + 250;
++         guard.arm();
+          stop();
+       }
+       function touchstart(e: TouchEvent) {
+          if (e.touches.length !== 2 || active.current || ignored) return;
+          const p = pair(e);
+          distance = p.d;
+          active.current = true;
+          start(p.x, p.y);
+       }
+       function touchmove(e: TouchEvent) {
+@@ -160,12 +199,12 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
+       el.addEventListener('touchend', touchend, opts);
+       el.addEventListener('touchcancel', touchend, opts);
+       return () => {
+          active.current = false;
+          el.removeEventListener('touchstart', touchstart);
+          el.removeEventListener('touchmove', touchmove);
+          el.removeEventListener('touchend', touchend);
+          el.removeEventListener('touchcancel', touchend);
+       };
+    });
+-   return { pinched: () => active.current || Date.now() < until.current };
++   return { pinched: () => active.current || guard.active() };
+ }

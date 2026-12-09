@@ -4,24 +4,28 @@ import { cx } from '../../lib/cx';
 
 export interface FieldProps {
    label: string;
+   /** Optional stable control id, for links from a form error summary. */
+   id?: string;
    /** Helper text under the control. */
    hint?: string;
    className?: string;
-   /** Render prop receiving the id to put on the control. */
-   children: (id: string) => React.ReactNode;
+   /** Render prop receiving the control id and the optional hint id for aria-describedby. */
+   children: (id: string, hintId?: string) => React.ReactNode;
 }
 
 /** Label + control + hint, wired by id. */
-export function Field({ label, hint, className, children }: FieldProps): React.ReactElement {
-   const id = useId();
+export function Field({ label, id: providedId, hint, className, children }: FieldProps): React.ReactElement {
+   const generatedId = useId();
+   const id = providedId ?? generatedId;
+   const hintId = hint ? id + '-hint' : undefined;
 
    return (
       <div className={cx('ui-field', className)}>
          <label className="ui-field__label" htmlFor={id}>
             {label}
          </label>
-         {children(id)}
-         {hint ? <p className="ui-field__hint">{hint}</p> : null}
+         {children(id, hintId)}
+         {hint ? <p id={hintId} className="ui-field__hint">{hint}</p> : null}
       </div>
    );
 }

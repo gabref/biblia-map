@@ -612,6 +612,29 @@ impl Checker {
       }
    }
 
+   fn check_contributors(&mut self, ids: Option<&[String]>, at: At) {
+      let Some(ids) = ids else { return };
+      if ids.is_empty() {
+         self.error(at, "`contributedBy` must not be empty");
+      }
+      let mut seen = BTreeSet::new();
+      for id in ids {
+         let valid = id.len() == 12
+            && id.starts_with("c_")
+            && id[2..]
+               .bytes()
+               .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit());
+         if !valid {
+            self.error(
+               at,
+               format!("contributor id `{id}` must be `c_` and 10 characters from a-z and 0-9"),
+            );
+         } else if !seen.insert(id) {
+            self.error(at, format!("contributor id `{id}` is listed twice"));
+         }
+      }
+   }
+
    fn check_defaults(&mut self, defaults: &raw::Defaults, src: Src) -> EntryReview {
       let at = At {
          path: src.path,
@@ -1390,6 +1413,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for region in &file.regions {
          let at = src.at(&region.id);
          checker.check_review(defaults, region.review, region.reviewed_by.as_deref(), at);
+         checker.check_contributors(region.contributed_by.as_deref(), at);
          checker.declare_entry(region.id.get_ref(), &region.former_ids, "region", at);
          checker
             .regions
@@ -1402,6 +1426,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for place in &file.places {
          let at = src.at(&place.id);
          checker.check_review(defaults, place.review, place.reviewed_by.as_deref(), at);
+         checker.check_contributors(place.contributed_by.as_deref(), at);
          checker.declare_entry(place.id.get_ref(), &place.former_ids, "place", at);
          if place.lat.is_some() && place.lon.is_some() {
             checker.located.insert(place.id.get_ref().clone());
@@ -1417,6 +1442,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for group in &file.groups {
          let at = src.at(&group.id);
          checker.check_review(defaults, group.review, group.reviewed_by.as_deref(), at);
+         checker.check_contributors(group.contributed_by.as_deref(), at);
          checker.declare_entry(group.id.get_ref(), &group.former_ids, "group", at);
          checker
             .groups
@@ -1432,6 +1458,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for person in &file.people {
          let at = src.at(&person.id);
          checker.check_review(defaults, person.review, person.reviewed_by.as_deref(), at);
+         checker.check_contributors(person.contributed_by.as_deref(), at);
          checker.declare_entry(person.id.get_ref(), &person.former_ids, "person", at);
          checker.people.insert(person.id.get_ref().clone());
          checker.parents_of.insert(
@@ -1461,6 +1488,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for event in &file.events {
          let at = src.at(&event.id);
          checker.check_review(defaults, event.review, event.reviewed_by.as_deref(), at);
+         checker.check_contributors(event.contributed_by.as_deref(), at);
          checker.declare_entry(event.id.get_ref(), &event.former_ids, "event", at);
          checker
             .events
@@ -1481,6 +1509,7 @@ pub fn validate(sources: &[Source]) -> Report {
             prophecy.reviewed_by.as_deref(),
             at,
          );
+         checker.check_contributors(prophecy.contributed_by.as_deref(), at);
          checker.declare_entry(prophecy.id.get_ref(), &prophecy.former_ids, "prophecy", at);
 
          for fulfilment in &prophecy.fulfilments {
@@ -1491,6 +1520,7 @@ pub fn validate(sources: &[Source]) -> Report {
                fulfilment.reviewed_by.as_deref(),
                at,
             );
+            checker.check_contributors(fulfilment.contributed_by.as_deref(), at);
             let id = fulfilment.id.get_ref();
             checker.declare_entry(id, &fulfilment.former_ids, "fulfilment", at);
             checker
@@ -1517,6 +1547,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for lineage in &file.lineages {
          let at = src.at(&lineage.id);
          checker.check_review(defaults, lineage.review, lineage.reviewed_by.as_deref(), at);
+         checker.check_contributors(lineage.contributed_by.as_deref(), at);
          checker.declare_entry(lineage.id.get_ref(), &lineage.former_ids, "lineage", at);
       }
    }
@@ -1526,6 +1557,7 @@ pub fn validate(sources: &[Source]) -> Report {
       for journey in &file.journeys {
          let at = src.at(&journey.id);
          checker.check_review(defaults, journey.review, journey.reviewed_by.as_deref(), at);
+         checker.check_contributors(journey.contributed_by.as_deref(), at);
          checker.declare_entry(journey.id.get_ref(), &journey.former_ids, "journey", at);
       }
    }
@@ -1540,6 +1572,7 @@ pub fn validate(sources: &[Source]) -> Report {
             territory.reviewed_by.as_deref(),
             at,
          );
+         checker.check_contributors(territory.contributed_by.as_deref(), at);
          let id = territory.id.get_ref();
          checker.declare_entry(id, &territory.former_ids, "territory", at);
          checker
@@ -1556,6 +1589,7 @@ pub fn validate(sources: &[Source]) -> Report {
          file.reviewed_by.as_deref(),
          src.at(&file.book),
       );
+      checker.check_contributors(file.contributed_by.as_deref(), src.at(&file.book));
       for item in &file.overrides {
          checker.check_review(
             defaults,
@@ -1563,6 +1597,7 @@ pub fn validate(sources: &[Source]) -> Report {
             item.reviewed_by.as_deref(),
             src.at(&item.chapters),
          );
+         checker.check_contributors(item.contributed_by.as_deref(), src.at(&item.chapters));
       }
 
       let overrides = file
@@ -2453,6 +2488,7 @@ fn check_writing(
          || item.refers_to.is_some()
          || item.review.is_some()
          || item.reviewed_by.is_some()
+         || item.contributed_by.is_some()
          || item.confidence.is_some()
          || !item.sources.is_empty()
          || item.notes.is_some();
@@ -3880,5 +3916,39 @@ importance = "major"
       ]);
       assert!(errors.is_empty(), "{errors:?}");
       assert!(warnings.is_empty(), "{warnings:?}");
+   }
+
+   const EVENT: &str = "[[events]]\nid = \"e\"\ntitle = { en = \"X\", it = \"X\" }\nwhen = \"607 BCE\"\nregion = []\n";
+
+   #[test]
+   fn contributed_by_takes_contributor_ids() {
+      let toml =
+         format!("{EVENT}contributedBy = [\"c_a1b2c3d4e5\", \"C_bad\", \"c_a1b2c3d4e5\"]\n");
+      let (errors, _) = check(&[("events/e.toml", FileKind::Events, toml.as_str())]);
+      assert!(
+         has(
+            &errors,
+            "contributor id `C_bad` must be `c_` and 10 characters from a-z and 0-9"
+         ),
+         "{errors:?}"
+      );
+      assert!(
+         has(&errors, "contributor id `c_a1b2c3d4e5` is listed twice"),
+         "{errors:?}"
+      );
+      assert!(!has(&errors, "contributor id `c_a1b2c3d4e5` must be"));
+   }
+
+   #[test]
+   fn contributed_by_is_never_empty_and_never_in_defaults() {
+      let empty = format!("{EVENT}contributedBy = []\n");
+      let (errors, _) = check(&[("events/e.toml", FileKind::Events, empty.as_str())]);
+      assert!(
+         has(&errors, "`contributedBy` must not be empty"),
+         "{errors:?}"
+      );
+      let defaults = format!("[defaults]\ncontributedBy = [\"c_a1b2c3d4e5\"]\n{EVENT}");
+      let (errors, _) = check(&[("events/e.toml", FileKind::Events, defaults.as_str())]);
+      assert!(has(&errors, "contributedBy"), "{errors:?}"); // unknown field in [defaults]
    }
 }

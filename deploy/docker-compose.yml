@@ -4,6 +4,11 @@ services:
     restart: unless-stopped
     environment:
       LISTEN_PORT: 80
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     networks:
       - vps-reverse
     labels:
@@ -13,6 +18,38 @@ services:
       - traefik.http.routers.bibliamap.entrypoints=websecure
       - traefik.http.routers.bibliamap.tls.certresolver=myresolver
       - traefik.http.services.bibliamap.loadbalancer.server.port=80
+
+  # No `ports:` on purpose: only Traefik reaches it, over the private vps-reverse network.
+  # The client key trusts X-Forwarded-For only from loopback/private peers.
+  bibliamap-submissions:
+    image: ghcr.io/gabref/bibliamap-submissions:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/submissions.sqlite3
+      PUBLIC_BASE_URL: https://bibliamap.gabudev.cloud
+      GLOBAL_DAILY_LIMIT: "50"
+      RUST_LOG: ${RUST_LOG:-info}
+    volumes:
+      - bibliamap-submissions-data:/data
+    networks:
+      - vps-reverse
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=vps-reverse
+      - traefik.http.routers.bibliamap-api.rule=Host(`bibliamap.gabudev.cloud`) && PathPrefix(`/api`)
+      - traefik.http.routers.bibliamap-api.priority=100
+      - traefik.http.routers.bibliamap-api.entrypoints=websecure
+      - traefik.http.routers.bibliamap-api.tls.certresolver=myresolver
+      - traefik.http.services.bibliamap-api.loadbalancer.server.port=8080
+
+volumes:
+  bibliamap-submissions-data:
 
 networks:
   vps-reverse:

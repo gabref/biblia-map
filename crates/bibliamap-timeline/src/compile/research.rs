@@ -101,6 +101,7 @@ pub(super) fn research(ctx: &Context) -> (Vec<ArticleSummary>, BTreeMap<String, 
          sources: &article.sources,
          review: article.review,
          reviewed_by: article.reviewed_by.as_deref(),
+         contributed_by: &[],
       }]);
       articles.push(ArticleSummary {
          id: id.clone(),
@@ -113,6 +114,7 @@ pub(super) fn research(ctx: &Context) -> (Vec<ArticleSummary>, BTreeMap<String, 
          meta: ArticleMeta {
             review,
             reviewed_by,
+            contributed_by: article.contributed_by.clone().unwrap_or_default(),
             sources: ctx.sources(&article.sources),
             unverified_links: links.dropped,
          },

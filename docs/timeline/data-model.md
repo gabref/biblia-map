@@ -278,6 +278,12 @@ no review fields.
 The summary counts each entry once, including each fulfilment and writing override.
 See [research rules §4](research-rules.md#4-review-who-has-checked-it).
 
+**Contributors.** `contributedBy` is a list of contributor ids (`c_` followed by 10 characters from
+a-z and 0-9) on the same records as `review`, and on an article's `meta.toml`. It credits the people
+whose submission produced the entry; it never holds a name. It is never empty and is not allowed
+in `[defaults]`. The compiled entry takes the first non-empty list in the chain that gives
+`sources`.
+
 **Fallback rule.** A value without `confidence`/`sources` takes them from the record that contains
 it (a date inside an event → the event; a fulfilment → its prophecy), then from the file's
 `[defaults]` table, then `unverified` / none. Overrides in a writing file are their own
@@ -1043,6 +1049,7 @@ chapter.
 | `confidence`, `sources`, `notes` | ✓ | ✓ | | |
 | `review` | ✓ | ✓ | `"pending"` \| `"checked"` | Falls back to the file's `[defaults]`. |
 | `reviewedBy` | ✓ | ✓ | text | Name of the reviewer who checked the entry. Falls back to the file's `[defaults]`. |
+| `contributedBy` | ✓ | ✓ | list of contributor ids | Ids (`c_` + 10 characters from a-z and 0-9) of the people whose submission produced the entry. Never empty, never in `[defaults]`; no names are stored. |
 | `[defaults]` | ✓ | | | File-wide fallback for overrides. |
 
 ### Semantics
@@ -1169,6 +1176,7 @@ stand alone. The accepted Markdown is defined in [compiled-contract §7](compile
 | `sources` | | Citations, optionally with an HTTPS link. |
 | `review` | | `pending` (default) or `checked`. |
 | `reviewedBy` | | Nonblank reviewer name for a checked article. |
+| `contributedBy` | | Contributor ids, as on any entry. |
 | `notes` | | Private editorial notes. |
 
 English shorthand is accepted for the title and summary. Italian and Portuguese translations
@@ -1238,6 +1246,8 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | --- | --- |
 | TOML syntax, unknown or missing fields, wrong types or enum values, text with missing or blank English | Text with English but missing or blank Italian |
 | `` `reviewedBy` must not be blank `` | `` `checked` needs `reviewedBy`: say who checked it `` |
+| `` `contributedBy` must not be empty ``; ``contributor id `X` must be `c_` and 10 characters from a-z and 0-9``; ``contributor id `X` is listed twice`` | |
+| ``article id `X` is reserved for the research pages; choose another`` (`submit`, `status`, `privacy`) | |
 | `` a source needs `cite` `` | `` `reviewedBy` without `review = "checked"` `` |
 | ``source link must be an `https://` address`` | `{field} has no Portuguese text` when `pt` is supplied empty or blank |
 | A file or folder that does not belong under `data/timeline/` | Event without region or place |

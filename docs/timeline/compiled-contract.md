@@ -284,6 +284,7 @@ them except `confidence`.
 | `confidence` | `high` \| `medium` \| `low` \| `unverified` | Effective value after the fallback rule. |
 | `review` | `pending` \| `checked` | Effective value. It follows the same fallback rule as `confidence` (record → container → file `[defaults]`), and the default is `pending`. |
 | `reviewedBy?` | string | Present only when the effective `review` is `checked` and a reviewer is recorded (record or fallback). |
+| `contributedBy?` | `string[]` | Contributor ids (`c_` + 10 characters from a-z and 0-9). Present only when non-empty: the first non-empty list in the chain that gives `sources` (record → container, e.g. override → book). Identical in `all` and `checked`. |
 | `sources` | `Source[]` | Effective list. |
 | `unverifiedLinks` | number | Links removed from this entry in the `checked` set ([§15](#15-sets-checklists-and-review-marks)). Always `0` in `all`. |
 
@@ -357,7 +358,7 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 | `top` | string | Derived: the top-level region (itself when `parent` is `null`). |
 | `color` | `PaletteKey` | Effective ([§8](#colours)). |
 | `lat`, `lon` | `number \| null` | Both or neither. |
-| metadata | | `confidence`, `review`, `reviewedBy?`, `sources` |
+| metadata | | `confidence`, `review`, `reviewedBy?`, `contributedBy?`, `sources` |
 
 **Group**
 
@@ -522,7 +523,8 @@ error.
 
 **Section.** `{ verses: [from, to], …only the keys that differ from the resolved chapter }`. The
 keys a section may carry are `written`, `writtenFrom`, `writers`, `writersLabel`, `regions`,
-`places`, `placeName`, `refersTo`, `confidence`, `sources`, `review` and `reviewedBy`. `from` and
+`places`, `placeName`, `refersTo`, `confidence`, `sources`, `review`, `reviewedBy` and
+`contributedBy`. `from` and
 `to` are verse numbers. A reader inherits omitted keys from the chapter, then ignores any
 inherited `reviewedBy` if the section's effective `review` is `pending`. The compiler omits
 `reviewedBy` on every pending chapter, section or entry. A key that is
@@ -686,7 +688,7 @@ may exist in Italian alone.
 | `refs` | `VerseRange[]` | |
 | `updated` | string | `YYYY-MM-DD`. |
 | `bodies` | `{ it?: BodyFile, en?: BodyFile, pt?: BodyFile }` | One key per body that exists. Each `BodyFile = { hash, bytes }`, and the file is `research/<id>.<lang>.json`. At least one key is present. |
-| `review`, `reviewedBy?`, `sources`, `unverifiedLinks` | | From `meta.toml`; `unverifiedLinks` as in [§15](#15-sets-checklists-and-review-marks) (`review` default `pending`). There is no `confidence`: `meta.toml` has none, and an article argues rather than asserts. |
+| `review`, `reviewedBy?`, `contributedBy?`, `sources`, `unverifiedLinks` | | From `meta.toml`; `contributedBy` is the article's own list, omitted when empty; `unverifiedLinks` as in [§15](#15-sets-checklists-and-review-marks) (`review` default `pending`). There is no `confidence`: `meta.toml` has none, and an article argues rather than asserts. |
 
 `entries` lets the Research view name and link every related entry without loading
 `people.json` or `events.json`. `EntryKind`: `region` \| `place` \| `group` \| `territory` \|
@@ -1137,6 +1139,8 @@ Missing or blank English is an error. With English present, missing or blank Ita
 The source schema and validator also support `review`/`reviewedBy`, Portuguese (`pt`) in text
 tables and `{ cite, url }` sources. Chapter ids in a research article's `about` are a separate
 planned addition.
+
+`contributedBy` is an additive optional key on every entry, on a section (only when it differs from its chapter's) and on article metadata; the contract version stays 3. It lists the ids of the people whose submission produced the entry, and is omitted when empty.
 
 ## 15. Sets, checklists and review marks
 

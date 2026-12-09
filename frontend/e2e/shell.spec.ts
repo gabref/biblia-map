@@ -244,3 +244,24 @@ test.describe('collapsible left menu: focus', () => {
    });
 
 });
+
+test.describe('rail: timeline views flyout', () => {
+   test('reaches another view from the folded menu with the keyboard', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await page.addInitScript(() => localStorage.setItem('biblia-map:navRail', '1'));
+      await gotoReady(page, '/timeline/map');
+      const button = page.getByRole('button', { name: 'Timeline views' });
+      await button.focus();
+      await page.keyboard.press('Enter');
+      const panel = page.getByRole('group', { name: 'Timeline views' });
+      await expect(panel).toBeVisible();
+      await expect(panel.getByRole('link', { name: 'Map in time' })).toHaveAttribute('aria-current', 'page');
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(button).toBeFocused();
+      await page.keyboard.press('Space');
+      await panel.getByRole('link', { name: 'Regions and people' }).press('Enter');
+      await expect(page).toHaveURL(/\/timeline\/regions/);
+      await expect(panel).toBeHidden();
+   });
+});

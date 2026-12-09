@@ -792,6 +792,7 @@
    }
 
    .is-rail .sidebar {
+      z-index: var(--z-nav);
       align-items: center;
       padding-inline: var(--space-2);
       overflow: hidden auto;
@@ -863,6 +864,60 @@
    .is-rail .sidebar-tools {
       flex-direction: column;
       align-items: center;
+   }
+
+   /* Timeline views in the rail: a disclosure button under the icon, a panel to the right of the rail. */
+   .rail-views__button {
+      display: grid;
+      width: 2.5rem;
+      height: 1.5rem;
+      margin-top: 2px;
+      padding: 0;
+      place-items: center;
+      color: var(--ink-3);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+   }
+
+   .rail-views__button:hover,
+   .rail-views__button[aria-expanded="true"] {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel {
+      position: fixed;
+      left: calc(var(--sidebar-width) + var(--space-1));
+      z-index: var(--z-nav);
+      display: grid;
+      min-width: 12rem;
+      padding: var(--space-2);
+      color: var(--ink-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-2);
+      font-size: var(--text-sm);
+   }
+
+   .rail-views__panel a {
+      padding: var(--space-2) var(--space-3);
+      color: inherit;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+   }
+
+   .rail-views__panel a:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel a[aria-current="page"] {
+      box-shadow: inset 3px 0 var(--select);
+      color: var(--select);
+      font-weight: 650;
    }
 
    /* Wide sidebar: the edition picker gets its own row; language + theme sit below it. */

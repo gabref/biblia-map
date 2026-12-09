@@ -3,6 +3,7 @@ import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useS
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { RailViewsFlyout } from './components/RailViewsFlyout';
 import { LoadingShimmer } from './components/LoadingShimmer';
 import { ShellSettingsSheet } from './components/ShellSettingsSheet';
 import { ThemeToggle } from './components/ui/ThemeToggle';
@@ -535,7 +536,10 @@ export function App(): React.ReactElement {
                            ) : null}
                         </AppLink>
                         {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
-                           <TimelineSubnav active={route.view} params={linkParams} />
+                           <>
+                              <TimelineSubnav active={route.view} params={linkParams} />
+                              {railOn ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
+                           </>
                         )}
                      </Fragment>
                   );

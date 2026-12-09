@@ -354,6 +354,34 @@ describe('App left menu rail', () => {
       expect(nav.getByRole('link', { name: 'Research' })).not.toHaveAttribute('title');
    });
 
+   it('lists the timeline views in a flyout while folded: opens, marks the current view, Escape returns focus, a link closes it', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      await renderAt('/timeline/regions');
+      const button = screen.getByRole('button', { name: 'Timeline views' });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+      const group = within(screen.getByRole('group', { name: 'Timeline views' }));
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveAttribute('aria-current', 'page');
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveFocus();
+      expect(group.getByRole('link', { name: 'Map in time' })).toHaveAttribute('href', '/timeline/map');
+
+      fireEvent.keyDown(group.getByRole('link', { name: 'Map in time' }), { key: 'Escape' });
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+      expect(button).toHaveFocus();
+
+      fireEvent.click(button);
+      fireEvent.click(within(screen.getByRole('group', { name: 'Timeline views' })).getByRole('link', { name: 'Map in time' }));
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+   });
+
+   it('has no flyout button when the menu is open', async () => {
+      await renderAt('/timeline/regions');
+      expect(screen.queryByRole('button', { name: 'Timeline views' })).toBeNull();
+   });
+
    it('starts folded when the choice was stored', async () => {
       window.localStorage.setItem('biblia-map:navRail', '1');
       await renderAt('/');

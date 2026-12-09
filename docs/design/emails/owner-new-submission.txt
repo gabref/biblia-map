@@ -7,7 +7,6 @@ Ioiachim: inizio del regno nel 628 a.E.V.
 
 Kind: Event
 Language: Italian
-Spam check: Not flagged
 
 Claim:
 Ioiachim iniziò a regnare nel 628 a.E.V.: il suo quarto anno coincide con il primo di Nabucodonosor (Ger 25:1).

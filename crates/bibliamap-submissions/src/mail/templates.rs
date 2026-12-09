@@ -139,7 +139,7 @@ impl Doc {
 
    /// `eyebrow_html` is the eyebrow already escaped, possibly with markup.
    fn with_eyebrow(lang: Lang, eyebrow: &str, eyebrow_html: &str, heading: &str) -> Doc {
-      let rule = "=".repeat(heading.chars().count().min(72));
+      let rule = "=".repeat(heading.chars().count());
       Doc {
          lang,
          text: format!("{eyebrow}\n\n{heading}\n{rule}\n\n"),
@@ -217,7 +217,7 @@ impl Doc {
       self.html.push_str(&format!(
          "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:{margin};\"><tr>\
           <td bgcolor=\"{ACCENT}\" style=\"border-radius:6px;background-color:{ACCENT};\">\
-          <a href=\"{url}\" target=\"_blank\" style=\"display:inline-block;padding:12px 21px;font-family:{SANS};font-size:16px;line-height:20px;font-weight:600;color:{ON_ACCENT};text-decoration:none;border-radius:6px;background-color:{ACCENT};border:1px solid {ACCENT};\">{}</a>\
+          <a href=\"{url}\" target=\"_blank\" style=\"display:inline-block;padding:13px 22px;font-family:{SANS};font-size:16px;line-height:20px;font-weight:600;color:{ON_ACCENT};text-decoration:none;border-radius:6px;background-color:{ACCENT};\">{}</a>\
           </td></tr></table>\n",
          escape(label)
       ));
@@ -244,11 +244,14 @@ impl Doc {
       self.fallback(fallback, url);
    }
 
-   /// Short labelled values side by side, wrapping on narrow screens: `(label, text, html)`.
+   /// Short labelled values side by side, wrapping on narrow screens: `(label, text, html)`. An
+   /// empty `text` leaves the item out of the text part (a row lower down says it in full).
    fn facts(&mut self, items: &[(&str, &str, &str)]) {
       self.html.push_str("<div style=\"margin:0 0 8px;\">");
       for (label, text, html) in items {
-         self.text.push_str(&format!("{label}: {text}\n"));
+         if !text.is_empty() {
+            self.text.push_str(&format!("{label}: {text}\n"));
+         }
          self.html.push_str(&format!(
             "<div style=\"display:inline-block;vertical-align:top;margin:0 28px 10px 0;\">\
              <p style=\"{LABEL_STYLE}font-family:{SANS};color:{INK_3};\">{}</p>\
@@ -271,6 +274,11 @@ impl Doc {
       } else {
          self.text.push_str(&format!("{label}: {text}\n"));
       }
+      self.row_html(label, html, size);
+   }
+
+   /// One labelled value in the HTML part only.
+   fn row_html(&mut self, label: &str, html: &str, size: (u32, u32)) {
       let (font, line) = size;
       self.html.push_str(&format!(
          "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
@@ -307,16 +315,12 @@ impl Doc {
       }
       let text = format!("{}-- \nBibliaMap\n{footer}\n", self.text);
       let lang = self.lang.as_str();
-      let notch = |color: &str, height: u32| {
-         format!(
-            "<tr><td width=\"4\" height=\"{height}\" bgcolor=\"{color}\" style=\"width:4px;height:{height}px;background-color:{color};font-size:0;line-height:0;\">&nbsp;</td></tr>"
-         )
-      };
+      // The ink parts are borders: forced dark lightens borders but keeps a dark background dark,
+      // which would leave only the gilt notch on a dark page.
       let rule = format!(
-         "<table role=\"presentation\" width=\"4\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">{}{}{}</table>",
-         notch(INK, 9),
-         notch(GILT, 8),
-         notch(INK, 9)
+         "<table role=\"presentation\" width=\"4\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
+          <td width=\"4\" height=\"8\" bgcolor=\"{GILT}\" style=\"width:4px;height:8px;background-color:{GILT};border-top:9px solid {INK};border-bottom:9px solid {INK};font-size:0;line-height:0;\">&nbsp;</td>\
+          </tr></table>"
       );
       let html = format!(
          "<!doctype html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n\
@@ -553,7 +557,7 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
    doc.facts(&[
       ("Kind", kind, kind),
       ("Language", language, language),
-      ("Spam check", "Not flagged", &not_flagged),
+      ("Spam check", "", &not_flagged),
    ]);
    doc.button_html(OPEN_ADMIN, n.admin_url, "4px 0 20px");
 
@@ -590,7 +594,7 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
    doc.row("Sources", text.trim_end(), &html, true, VALUE);
    match n.reasoning {
       Some(r) => doc.row("Reasoning", r, &multiline(r), true, VALUE),
-      None => doc.field("Reasoning", "None", &muted("None")),
+      None => doc.row_html("Reasoning", &muted("None"), VALUE),
    }
    links_row(&mut doc, n);
 
@@ -1116,6 +1120,63 @@ mod tests {
             assert!(!part.contains("/research/status/"));
          }
       }
+   }
+
+   #[test]
+   fn the_owner_text_part_names_the_spam_check_once_and_skips_an_empty_reasoning() {
+      let sources = sources();
+      let mail = new_submission(&notice(&sources, &[]));
+      assert_eq!(mail.text.matches("Spam check").count(), 1, "{}", mail.text);
+      assert!(mail.text.contains("Spam check: Not flagged, score 2"));
+      // the HTML keeps the verdict at the top and the full row lower down
+      assert_eq!(mail.html.matches(">Spam check<").count(), 2);
+      assert!(mail.text.contains("Reasoning:\nLine one"));
+
+      let mail = new_submission(&OwnerNotice {
+         reasoning: None,
+         ..notice(&sources, &[])
+      });
+      assert!(!mail.text.contains("Reasoning"), "{}", mail.text);
+      assert!(mail.html.contains(">Reasoning<"));
+   }
+
+   #[test]
+   fn the_title_underline_is_as_long_as_the_title() {
+      let sources = sources();
+      let title = "a".repeat(100);
+      let mail = new_submission(&OwnerNotice {
+         title: &title,
+         ..notice(&sources, &[])
+      });
+      assert!(
+         mail
+            .text
+            .contains(&format!("\n{title}\n{}\n\n", "=".repeat(100)))
+      );
+      let title = "è".repeat(7);
+      let mail = new_submission(&OwnerNotice {
+         title: &title,
+         ..notice(&sources, &[])
+      });
+      assert!(mail.text.contains(&format!("\n{title}\n=======\n\n")));
+   }
+
+   #[test]
+   fn the_button_has_no_border_and_the_wordmark_rule_survives_forced_dark() {
+      let sources = sources();
+      let mail = new_submission(&notice(&sources, &[]));
+      let a = &mail.html[mail.html.find(">Open in admin</a>").unwrap() - 400..];
+      let a = &a[a.find("<a ").unwrap()..];
+      assert!(!a[..a.find('>').unwrap()].contains("border:"), "{a}");
+      // The ink parts of the rule are borders, which forced dark lightens, not backgrounds,
+      // which it keeps dark on a dark page.
+      assert!(!mail.html.contains(&format!("bgcolor=\"{INK}\"")));
+      assert!(mail.html.contains(&format!("border-top:9px solid {INK}")));
+      assert!(
+         mail
+            .html
+            .contains(&format!("border-bottom:9px solid {INK}"))
+      );
    }
 
    #[test]

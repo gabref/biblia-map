@@ -7,7 +7,6 @@ Carchemish
 
 Kind: Place
 Language: English
-Spam check: Not flagged
 
 Claim:
 The battle of Carchemish was fought in 625 BCE.
@@ -16,8 +15,6 @@ Existing entry: New entry
 
 Sources:
 1. [Scripture] Geremia 25:1; 2 Re 23:36
-
-Reasoning: None
 
 Contributor
 

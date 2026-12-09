@@ -3,11 +3,10 @@ Subject: New research: IoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimI
 New research · RS-2026-0009
 
 IoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoiachimIoia
-========================================================================
+====================================================================================================
 
 Kind: Event
 Language: Italian
-Spam check: Not flagged
 
 Claim:
 See https://www.example.org/a-very-long-path-without-any-spaces-at-all/that-keeps-going-and-going/for-ever

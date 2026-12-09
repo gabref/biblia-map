@@ -813,7 +813,7 @@ async fn detail_pages_follow_the_design_markup() {
    assert!(
       !html.contains("style=")
          && !html.contains("<script")
-         && !html.contains("<form method=\"post\" action=\"/api/admin/submissions/1/erase\"")
+         && !html.contains(&format!("<form method=\"post\" action=\"{uri}/erase\""))
    );
 
    go(&app, row.id, State::InReview);
@@ -964,4 +964,72 @@ async fn the_receipt_link_page_uses_a_copy_box_and_warns_it_is_shown_once() {
    assert!(html.contains("<textarea id=\"link\" class=\"copybox\" readonly rows=\"4\""));
    assert!(html.contains("This page shows the link only once."));
    assert!(html.contains("<a href=\"/api/admin/\" aria-current=\"page\">Submissions</a>"));
+}
+
+#[tokio::test]
+async fn hostile_text_in_sources_and_credits_is_escaped_and_hosts_cannot_be_spoofed() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let sources = json!([
+      {"basis": "publication", "citation": "<img src=x onerror=1>", "link": "https://evil.example\\.wol.jw.org/x"},
+      {"basis": "historical", "citation": "c", "link": "https://a.example/\"><script>1</script>"}
+   ]);
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET sources = ?2 WHERE id = ?1",
+         rusqlite::params![row.id, sources.to_string()],
+      )
+      .unwrap();
+      c.execute(
+         "UPDATE credit SET name = '<i>Nome</i>', proposed_name = '\"><b>Nuovo</b>' WHERE submission_id = ?1",
+         [row.id],
+      )
+      .unwrap();
+   });
+   let html = page(&app, &s, &format!("/api/admin/submissions/{}", row.id))
+      .await
+      .text();
+   assert!(html.contains("&lt;img src=x onerror=1&gt;") && !html.contains("<img"));
+   assert!(!html.contains("<script>1"));
+   // the browser would open evil.example, so that is the host shown, and it is not a known one
+   assert!(html.contains("<span class=\"host host--unknown\">evil.example</span>"));
+   assert!(!html.contains("<span class=\"host\">"));
+   let credits = page(&app, &s, "/api/admin/credits").await.text();
+   assert!(credits.contains("&lt;i&gt;Nome&lt;/i&gt;"));
+   assert!(credits.contains("&quot;&gt;&lt;b&gt;Nuovo&lt;/b&gt;"));
+   assert!(!credits.contains("<i>Nome") && !credits.contains("<b>Nuovo"));
+}
+
+#[tokio::test]
+async fn spam_texts_tell_the_truth_and_closed_credits_are_not_promised() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   go(&app, row.id, State::InReview);
+   let uri = format!("/api/admin/submissions/{}", row.id);
+   let html = page(&app, &s, &uri).await.text();
+   assert!(html.contains("their page goes back to <b>“Sent”</b>"));
+   assert!(html.contains("Not spam for 7 days; after that the text, the credit and their link are deleted automatically"));
+   go(&app, row.id, State::Spam);
+   let html = page(&app, &s, &uri).await.text();
+   assert!(html.contains(
+      "after 7 days the text, the credit and the contributor’s link are deleted automatically"
+   ));
+
+   let other = make(&app, valid_form()).await;
+   go(&app, other.id, State::InReview);
+   post(
+      &app,
+      &s,
+      &format!("/api/admin/submissions/{}/move", other.id),
+      &[("to", "rejected"), ("understood", "1")],
+   )
+   .await;
+   let html = page(&app, &s, &format!("/api/admin/submissions/{}", other.id))
+      .await
+      .text();
+   assert!(html.contains("The contributor sees: <b>“Not used”</b>.</p>"));
+   let credits = page(&app, &s, "/api/admin/credits").await.text();
+   assert!(credits.contains("Not shown: submission closed"));
 }

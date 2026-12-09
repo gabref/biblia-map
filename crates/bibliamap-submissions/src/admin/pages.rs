@@ -933,6 +933,10 @@ fn credit_item(c: &Credit, reference: &str, submission_state: &str, csrf: &str) 
       "<input type=\"hidden\" name=\"seen\" value=\"{}\">",
       escape(c.proposed_name.as_deref().unwrap_or_default())
    );
+   let closed = matches!(
+      submission_state.parse::<Stage>(),
+      Ok(Stage::Rejected | Stage::Withdrawn)
+   );
    let (name_html, status) = match (c.credited, name) {
       (false, _) => (
          name.map_or_else(
@@ -941,13 +945,14 @@ fn credit_item(c: &Credit, reference: &str, submission_state: &str, csrf: &str) 
          ),
          "<span class=\"chip chip--rejected\">Not credited</span>",
       ),
-      (true, None) => (
-         "<span class=\"credit-name credit-name--none\">No name</span>".to_owned(),
-         "<span class=\"chip chip--in_review\">Shown after publishing</span>",
-      ),
-      (true, Some(n)) => (
-         format!("<span class=\"credit-name\">{}</span>", escape(n)),
-         if published {
+      (true, n) => (
+         n.map_or_else(
+            || "<span class=\"credit-name credit-name--none\">No name</span>".to_owned(),
+            |n| format!("<span class=\"credit-name\">{}</span>", escape(n)),
+         ),
+         if closed {
+            "<span class=\"chip chip--rejected\">Not shown: submission closed</span>"
+         } else if n.is_some() && published {
             "<span class=\"chip chip--published\">Shown on the site</span>"
          } else {
             "<span class=\"chip chip--in_review\">Shown after publishing</span>"
@@ -969,11 +974,18 @@ fn credit_item(c: &Credit, reference: &str, submission_state: &str, csrf: &str) 
             "no name is shown".to_owned(),
          ),
       };
+      let when = if published {
+         "on the site within 10 minutes"
+      } else if closed {
+         "in the record, but the submission is closed, so no name is ever shown"
+      } else {
+         "on the site once the submission is published"
+      };
       actions.push_str(&format!(
          "<div class=\"proposal\">\n<p><span class=\"eyebrow\">Proposed new name</span><br><span class=\"proposal-name\">{0}</span></p>\n<div class=\"btn-row\">\n\
           <form method=\"post\" action=\"{base}/approve\">{csrf}{seen}<button type=\"submit\" class=\"btn btn--primary btn--block\" name=\"confirm\" value=\"1\">Approve</button></form>\n\
           <form method=\"post\" action=\"{base}/refuse\">{csrf}{seen}<button type=\"submit\" class=\"btn btn--block\" name=\"confirm\" value=\"1\">Refuse</button></form>\n</div>\n\
-          <p class=\"act-note\"><b>Approve</b>: “{0}” {replaces} on the site within 10 minutes. <b>Refuse</b>: the proposal is dropped and {stays}. The contributor sees the result on their receipt page; no email is sent.</p>\n</div>\n",
+          <p class=\"act-note\"><b>Approve</b>: “{0}” {replaces} {when}. <b>Refuse</b>: the proposal is dropped and {stays}. The contributor sees the result on their receipt page; no email is sent.</p>\n</div>\n",
          escape(proposed),
          csrf = csrf_field(csrf)
       ));

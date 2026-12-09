@@ -22,7 +22,7 @@ pub(crate) fn host_of(link: &str) -> Option<String> {
    let rest = link
       .strip_prefix("https://")
       .or_else(|| link.strip_prefix("http://"))?;
-   let authority = rest.split(['/', '?', '#']).next()?;
+   let authority = rest.split(['/', '?', '#', '\\']).next()?;
    let host_port = authority.rsplit('@').next()?;
    let host = match host_port.strip_prefix('[') {
       Some(v6) => v6.split(']').next()?,
@@ -34,6 +34,14 @@ pub(crate) fn host_of(link: &str) -> Option<String> {
 
 /// Whether a host is on the known list or is the site itself (or a subdomain of either).
 pub(crate) fn known_host(host: &str, site_host: &str) -> bool {
+   // Only plain host names can be known: anything else (backslash, percent, brackets, ...) is not.
+   if host.is_empty()
+      || !host
+         .bytes()
+         .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
+   {
+      return false;
+   }
    KNOWN_HOSTS.iter().any(|k| is_or_under(host, k)) || is_or_under(host, site_host)
 }
 

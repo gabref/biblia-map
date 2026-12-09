@@ -91,24 +91,35 @@ fn next_box(s: &Submission) -> String {
       Stage::Published => "<p class=\"next-text\">Finished. The entries are on the timeline. Nothing to do.</p>\n".to_owned(),
       Stage::Rejected => format!("<p class=\"next-text\">Closed. Nothing to do. A rejected submission cannot be reopened.{auto}</p>\n"),
       Stage::Withdrawn => "<p class=\"next-text\">Closed. The text and the personal data are erased; only the reference and the dates remain. Nothing to do.</p>\n".to_owned(),
-      Stage::Spam => "<p class=\"next-text\">The spam check stopped this one. If it is real research, press <b>Not spam</b> and it goes to In review. If it is spam, do nothing.</p>\n".to_owned(),
+      Stage::Spam => "<p class=\"next-text\">The spam check stopped this one. If it is real research, press <b>Not spam</b> and it goes to In review. If it is spam, do nothing: after 7 days the text, the credit and the contributor’s link are deleted automatically, and Not spam can no longer bring them back.</p>\n".to_owned(),
    };
    let extra = match s.state {
       Stage::Published => " With links to the entries.",
-      Stage::Rejected if s.reject_reason.as_deref().is_some_and(|r| !r.is_empty()) => {
-         " With your reason."
+      Stage::Rejected
+         if s
+            .reject_reason
+            .as_deref()
+            .is_some_and(|r| !r.is_empty() && !matches!(r, "no answer" | "expired")) =>
+      {
+         " With your reason, for 30 days."
       }
-      Stage::Withdrawn => " Their receipt link no longer works.",
       Stage::Spam => " They are never told it was marked as spam.",
       _ => "",
+   };
+   let sees = if s.state == Stage::Withdrawn {
+      "The contributor sees nothing: their receipt link no longer works.".to_owned()
+   } else {
+      format!(
+         "The contributor sees: <b>“{}”</b>.{extra}",
+         contributor_sees(s.state)
+      )
    };
    format!(
       "<section class=\"next next--{}\" aria-labelledby=\"next-h\">\n\
        <h2 class=\"next-label\" id=\"next-h\">What to do next</h2>\n{text}\
-       <p class=\"next-sees\">The contributor sees: <b>“{}”</b>.{extra}</p>\n\
+       <p class=\"next-sees\">{sees}</p>\n\
        <p class=\"next-jump\"><a href=\"#actions\">Go to the actions ↓</a></p>\n</section>\n",
-      s.state.as_str(),
-      contributor_sees(s.state)
+      s.state.as_str()
    )
 }
 
@@ -175,20 +186,21 @@ fn sources_card(s: &Submission, site_host: &str) -> String {
                };
                format!("<span class=\"{class}\">{}</span> ", escape(h))
             });
-            let url = format!("<span class=\"url\">{}</span>", escape(l));
+            // The warning sits right after the host, so the two never part.
             let warn = if unknown {
-               " <span class=\"chip chip--warn\">Unknown site</span>"
+               "<span class=\"chip chip--warn\">Unknown site</span> "
             } else {
                ""
             };
+            let url = format!("<span class=\"url\">{}</span>", escape(l));
             if l.starts_with("https://") {
                format!(
-                  "<p class=\"source-link\"><a href=\"{}\" rel=\"noreferrer noopener\">{host_html}{url}</a>{warn}</p>",
+                  "<p class=\"source-link\"><a href=\"{}\" rel=\"noreferrer noopener\">{host_html}{warn}{url}</a></p>",
                   escape(l)
                )
             } else {
                format!(
-                  "<p class=\"source-link\">{host_html}{url}{warn} <span class=\"chip chip--warn\">Not https, not linked</span></p>"
+                  "<p class=\"source-link\">{host_html}{warn}{url} <span class=\"chip chip--warn\">Not https, not linked</span></p>"
                )
             }
          }
@@ -255,6 +267,7 @@ fn contributor_card(s: &Submission, credit: Option<&Credit>) -> String {
          "{}<small>Used only for “question waiting” and “published” emails. Deleted 90 days after the decision.</small>",
          escape(e)
       ),
+      None if s.state == Stage::Withdrawn => "<span class=\"muted\">None</span>".to_owned(),
       None => "<span class=\"muted\">None given</span><small>They follow the submission only through their receipt link.</small>".to_owned(),
    };
    let credit_html = match credit {
@@ -272,8 +285,11 @@ fn contributor_card(s: &Submission, credit: Option<&Credit>) -> String {
             if let Some(p) = c.proposed_name.as_deref() {
                line.push_str(&format!(" · proposes the new name <b>{}</b>", escape(p)));
             }
-            let when = if s.state == Stage::Published {
+            let has_name = c.name.as_deref().is_some_and(|n| !n.is_empty());
+            let when = if s.state == Stage::Published && has_name {
                "The name is shown on the entries."
+            } else if s.state == Stage::Published {
+               "No name is shown yet."
             } else {
                "The name is shown only after you publish."
             };
@@ -403,7 +419,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
 
    // The main step.
    let (main_title, main_html) = match s.state {
-      Stage::Received => (
+      Stage::Received if can(Stage::InReview) => (
          "Next step",
          format!(
             "{}\n<p class=\"act-note\">Moves it to <b>In review</b>. The contributor sees <b>“{}”</b>. No email is sent.</p>",
@@ -418,7 +434,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
             seen_label(Stage::InReview)
          ),
       ),
-      Stage::InReview => (
+      Stage::InReview if can(Stage::Accepted) => (
          "Decide",
          format!(
             "{}\n<p class=\"act-note\">Moves it to <b>Accepted</b>: you will add it to the timeline. The contributor sees <b>“{}”</b>. No email is sent.</p>",
@@ -433,7 +449,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
             seen_label(Stage::Accepted)
          ),
       ),
-      Stage::Accepted => {
+      Stage::Accepted if can(Stage::Published) => {
          let name = credit
             .filter(|c| c.credited)
             .and_then(|c| c.name.clone())
@@ -459,7 +475,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
             ),
          )
       }
-      Stage::Spam => (
+      Stage::Spam if can(Stage::InReview) => (
          "If it is real research",
          format!(
             "{}\n<p class=\"act-note\">Moves it to <b>In review</b>. The contributor sees <b>“{}”</b>. No email is sent.</p>",
@@ -479,7 +495,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
          "<p class=\"act-none\">Waiting for the contributor. There is no main step now.</p>"
             .to_owned(),
       ),
-      Stage::Published | Stage::Rejected | Stage::Withdrawn => (
+      _ => (
          "Next step",
          "<p class=\"act-none\">This submission is closed. There is no step to take.</p>"
             .to_owned(),
@@ -530,7 +546,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
          "Stop waiting",
          "Take it back to In review",
          &format!(
-            "{}\n<p class=\"act-note\">Use it when you can decide without the answer. The contributor sees <b>“{}”</b>; your question stays on their page. No email is sent.</p>",
+            "{}\n<p class=\"act-note\">Use it when you can decide without the answer. The contributor sees <b>“{}”</b>; your question stays on their page, but they can no longer answer it. No email is sent.</p>",
             button_form(csrf, &move_url, "btn btn--block", "Back to In review", "to", "in_review"),
             seen_label(Stage::InReview)
          ),
@@ -543,7 +559,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
           <p class=\"hint\" id=\"reason-hint\">The contributor reads this text on their receipt page. Write in {lang}.</p>\n</div>\n\
           <label class=\"check\"><input type=\"checkbox\" name=\"understood\" value=\"1\" required> <span>I understand that a rejection cannot be undone.</span></label>\n\
           <button type=\"submit\" class=\"btn btn--block btn--needs-check\" name=\"to\" value=\"rejected\">Reject submission</button>\n</form>\n\
-          <p class=\"act-note\">Closes it for good. The contributor sees <b>“{}”</b> and your reason. No email is sent.</p>",
+          <p class=\"act-note\">Closes it for good. The contributor sees <b>“{}”</b>, with your reason if you type one, for 30 days. No email is sent.</p>",
          escape(&move_url),
          csrf_field(csrf),
          seen_label(Stage::Rejected)
@@ -557,7 +573,7 @@ fn actions(s: &Submission, credit: Option<&Credit>, csrf: &str) -> String {
          "Mark as spam",
          "Hide it without telling the sender",
          &format!(
-            "{}\n<p class=\"act-note\">Moves it to <b>Spam</b>. The contributor is not told: their page keeps saying <b>“{}”</b>. You can undo this with Not spam.</p>",
+            "{}\n<p class=\"act-note\">Moves it to <b>Spam</b>. The contributor is not told: their page goes back to <b>“{}”</b>. You can undo this with Not spam for 7 days; after that the text, the credit and their link are deleted automatically. No email is sent.</p>",
             button_form(csrf, &move_url, "btn btn--block", "Mark as spam", "to", "spam"),
             seen_label(Stage::Spam)
          ),

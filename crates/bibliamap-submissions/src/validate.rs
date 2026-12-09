@@ -140,11 +140,25 @@ fn has_domain_like_dot(text: &str) -> bool {
    })
 }
 
-/// Whether an `https://` link has a host: text up to the first `/`, `?` or `#`, no `@`, with a dot.
+/// Whether an `https://` link has a host: text up to the first `/`, `?` or `#`, with a dot, only
+/// `[A-Za-z0-9.-]` and an optional `:port`. A backslash anywhere is refused: browsers read it as a
+/// `/`, so the host they open would differ from the one we show.
 fn has_real_host(link: &str) -> bool {
+   if link.contains('\\') {
+      return false;
+   }
    let rest = link.strip_prefix("https://").unwrap_or(link);
-   let host = rest.split(['/', '?', '#']).next().unwrap_or_default();
-   !host.is_empty() && !host.contains('@') && host.contains('.')
+   let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+   let host = match authority.split_once(':') {
+      Some((host, port)) if !port.is_empty() && port.bytes().all(|b| b.is_ascii_digit()) => host,
+      Some(_) => return false,
+      None => authority,
+   };
+   !host.is_empty()
+      && host.contains('.')
+      && host
+         .bytes()
+         .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
 }
 
 /// Match a dotted hostname with an optional port, not a path or a different URL scheme.
@@ -319,6 +333,10 @@ impl Collector {
    fn link(&mut self, field: &str, raw: Option<&str>, max: usize) -> Option<String> {
       let mut text = self.text(field, raw?, max, false, false)?;
       if text.is_empty() {
+         return None;
+      }
+      if text.contains('\\') {
+         self.push(field, "invalid", None);
          return None;
       }
       const SCHEME: &str = "https://";
@@ -646,6 +664,27 @@ mod tests {
          assert!(has(&errors, "existingEntry", code), "{input}");
          assert!(has(&errors, "sources[0].link", code), "{input}");
       }
+   }
+
+   #[test]
+   fn links_that_browsers_would_read_as_another_host_are_invalid() {
+      for input in [
+         r"https://evil.example\.wol.jw.org/x",
+         r"evil.example\.wol.jw.org/x",
+         r"https://wol.jw.org/a\b",
+         "https://wol_jw.org/x",
+         "https://wol.jw.org%2eevil.example/x",
+         "https://wol.jw.org:80a/x",
+         "https://exämple.org/x",
+      ] {
+         let mut form = good_form();
+         form.existing_entry = Some(input.into());
+         form.sources[0].link = Some(input.into());
+         let errors = errors_of(form);
+         assert!(has(&errors, "existingEntry", "invalid"), "{input}");
+         assert!(has(&errors, "sources[0].link", "invalid"), "{input}");
+      }
+      assert!(has_real_host("https://wol.jw.org:8443/x"));
    }
 
    #[test]

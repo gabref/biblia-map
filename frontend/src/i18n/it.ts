@@ -1095,6 +1095,7 @@ export const it: Messages = {
    'timeline.regions.kingsOf': 'Re di {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}} in questo periodo',
+   'timeline.regions.writerRow': 'Scrittore: {name}',
    'timeline.regions.shape.title': 'Forma = cosa faceva',
    'timeline.regions.shape.solid': 'Regnò, governò, giudicò, guidò',
    'timeline.regions.shape.hollow': 'Profetizzò, servì, svolse il ministero',

@@ -104,3 +104,6 @@
 .regions-cursor .regions-drawing { position: relative; }
 .regions-event-window { position: absolute; inset: 0; pointer-events: none; }
 .regions-event-window > button { pointer-events: auto; }
+.regions-writers { display: grid; gap: 8px; }
+.regions-drawing text.regions-axis-selected { font-weight: 700; fill: var(--select); paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 3px; }
+.regions-cursor[data-caption-clash] .tl-year-flag .tl-chart-label { display: none; }

@@ -1,10 +1,11 @@
 import { bookName, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
-import type { TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
-import type { TimeScale } from '../../../timeline/scale/timeScale';
+import type { Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
+import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
+import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
+import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
@@ -133,6 +134,72 @@ export function contemporaries(store: TimelineStore, year: number, includeMinor 
 export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
 export const AXIS_WIDTH = 946;
+/** Height of the year strip over the first lane; selected years' extra label rows add to it. */
+export const HEADER = 32;
+
+/** The year of a date that names a single year (exact or circa), else null: ranges, before/after and spans are not ticks. */
+function singleYear(when: When | Instant | null): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
+}
+
+/**
+ * The exact years of what is selected, for the axis ("601", not "600"): a person's birth and death, an event's date, the
+ * year a chapter was written, each only when the date is one year (exact or circa). The bars already show the ranges.
+ * Rounded, ascending, no duplicates.
+ */
+export function selectedYears(entry: EntryRef | null | undefined): number[] {
+   if (!entry) return [];
+   const years = entry.kind === 'person' ? [ singleYear(entry.row.born), singleYear(entry.row.died) ]
+      : entry.kind === 'event' ? [ singleYear(entry.row.when) ]
+      : entry.kind === 'chapter' ? [ singleYear(entry.row.written) ] : [];
+   return [ ...new Set(years.filter((year): year is number => year !== null)) ].sort((a, b) => a - b);
+}
+
+/** How many things sit on each year in the lanes: births, deaths, events, chapters written. */
+export function yearCounts(contents: readonly LaneContent[]): Map<number, number> {
+   const counts = new Map<number, number>();
+   const add = (year: number | null | undefined) => {
+      if (year === null || year === undefined || !Number.isFinite(year)) return;
+      counts.set(Math.round(year), (counts.get(Math.round(year)) ?? 0) + 1);
+   };
+   const people = new Set<Person>();
+   for (const lane of contents) {
+      for (const { person } of [ ...lane.kings, ...lane.periods ]) {
+         if (people.has(person)) continue;
+         people.add(person);
+         add(person.born?.lo);
+         add(person.died?.lo);
+      }
+      lane.events.forEach(event => add(whenMid(event.when)));
+      lane.chapters.forEach(chapter => add(whenMid(chapter.written)));
+   }
+   return counts;
+}
+
+export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
+   return notableFromCounts(yearCounts(contents));
+}
+
+/**
+ * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
+ * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
+ */
+export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null): { labels: Tick[]; clash: boolean } {
+   const labelled = ticks.filter(tick => tick.label && !tick.minor);
+   if (!avoid) return { labels: labelled, clash: false };
+   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick); return !(to < avoid.start || from > avoid.end); };
+   return { labels: labelled.filter(tick => tick.kind === 'selected' || !under(tick)),
+      clash: labelled.some(tick => tick.kind === 'selected' && under(tick)) };
+}
+
+export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[]; eraOnEvery: boolean }
+
+/** The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first. */
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis): Tick[] {
+   return scale.ticks(36, locale, axis);
+}
 
 export function pixelRange(scale: TimeScale, when: When | null) {
    const { lo, hi } = whenBounds(when);
@@ -185,6 +252,8 @@ interface Connection { person: Person; fromX: number; fromY: number; toX: number
 export interface FamilyLayout {
    region: Region; rows: Row[]; top: number; height: number; connections: Connection[];
    people: number; events: number; eventRowHeight: number;
+   /** Strip over the lane's top (the first lane only, else 0), where the year labels sit. */
+   header: number;
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
@@ -234,25 +303,46 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
    if (lane.kings.length) y += 22 + used * 12;
 
-   const peopleRows = createRowPacker();
-   used = 0;
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
-   for (const item of [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1)) {
-      const { x1, x2 } = pixelRange(scale, item.period.when);
-      const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
-      const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
-      const labelX = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
-      for (const label of [ suffix ? name + ' · ' + suffix : name, name, '' ]) {
-         const right = labelX + textWidth(label);
-         if (label && right > VIEW_WIDTH) continue;
-         const slot = peopleRows.place(left, right, 10, 2);
-         if (slot < 0) continue;
-         row.periods.push({ ...item, x1, x2, y: y + 5 + slot * 13, label, labelX, labelY: y + 9 + slot * 13 });
-         used = Math.max(used, slot + 1);
-         break;
+   const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1);
+   // A bar that runs past the window has no room for its name after the end: the name sits on its visible start, above
+   // the bar (R-2). Such a row is 20 units tall instead of 13; the lane takes the taller pitch when any bar needs it.
+   let pitch = 13;
+   for (let pass = 0; pass < 2; pass++) {
+      const peopleRows = createRowPacker();
+      const placed: PeriodMark[] = [];
+      let wrapped = false;
+      used = 0;
+      for (const item of ordered) {
+         const { x1, x2 } = pixelRange(scale, item.period.when);
+         const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
+         const full = suffix ? name + ' · ' + suffix : name;
+         const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
+         const after = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
+         const [ off, above ] = pitch === 20 ? [ 16, true ] : [ 5, false ];
+         const candidates = [ ...[ full, name ].map(label => ({ label, labelX: after, atStart: false })),
+            ...(above ? [ full, name ].map(label => ({ label, labelX: x1 + 4, atStart: true })) : []) ];
+         let mark: PeriodMark | null = null;
+         if (![ full, name ].some(label => after + textWidth(label) <= scale.mainEnd)) wrapped = true;
+         for (const { label, labelX, atStart } of [ ...candidates, { label: '', labelX: after, atStart: false } ]) {
+            const end = labelX + textWidth(label);
+            // The name of a start-anchored bar sits over the bar: the row holds the bar as well as the name.
+            const right = atStart ? Math.max(x2, end) : Math.max(labelX, x2) + textWidth(label);
+            if (label && end > scale.mainEnd) continue;
+            const slot = peopleRows.place(atStart ? Math.min(left, x1) : left, label ? right : labelX, 10, 2);
+            if (slot < 0) continue;
+            mark = { ...item, x1, x2, y: y + off + slot * pitch, label, labelX,
+               labelY: y + off + slot * pitch + (atStart ? -7 : 4) };
+            used = Math.max(used, slot + 1);
+            break;
+         }
+         if (mark) placed.push(mark);
       }
+      if (pass === 0 && wrapped) { pitch = 20; continue; }
+      row.periods.push(...placed);
+      break;
    }
-   if (used) y += 8 + used * 13;
+   if (used) y += 8 + used * pitch;
 
    const eventRows = createRowPacker();
    used = 0;
@@ -271,11 +361,12 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 
 interface ChartGeometry {
    chartWidth: number;
+   header?: number;
    touch: boolean;
 }
 
 export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
-   locale: Locale, { chartWidth, touch, base }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
+   locale: Locale, { chartWidth, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
    // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
    // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
    const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
@@ -296,7 +387,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    for (const root of contents.filter(l => !l.region.parent)) {
       const members = descendants(root);
       if (!members.some(hasContent)) continue;
-      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, eventRowHeight, ...summary(members) };
+      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : header, header: families.length ? 0 : header, top, eventRowHeight, ...summary(members) };
       function add(lane: LaneContent, subtree: LaneContent[]) {
          if (!subtree.some(hasContent)) return;
          const isCollapsed = collapsed.has(lane.region.id);

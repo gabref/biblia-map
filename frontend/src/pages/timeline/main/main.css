@@ -1,4 +1,5 @@
-.main-timeline { min-width: 0; }
+/* Hovering a chapter changes the focus and the height of the parts below the chart: keep the chart still under the pointer. */
+.main-timeline { min-width: 0; overflow-anchor: none; }
 .main-timeline .eyebrow::before { background: var(--select); }
 .main-timeline .page-header { flex-wrap: wrap; }
 .main-timeline .page-header-actions { flex-shrink: 1; min-width: 0; }

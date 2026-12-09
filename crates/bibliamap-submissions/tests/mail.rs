@@ -107,6 +107,7 @@ fn mailer(url: String) -> ResendMailer {
       "BibliaMap <bibliamap@example.test>".into(),
       url,
    )
+   .unwrap()
 }
 
 #[tokio::test]

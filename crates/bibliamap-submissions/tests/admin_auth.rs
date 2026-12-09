@@ -710,8 +710,9 @@ async fn the_origin_check_compares_canonical_origins() {
    let env = |k: &str| -> Option<String> {
       match k {
          "PUBLIC_BASE_URL" => Some("https://Bibliamap.Example.test:443/".into()),
-         "RESEND_API_KEY" | "MAIL_FROM" | "MAIL_TO" | "ADMIN_EMAIL" | "CONTROLLER_NAME"
-         | "PRIVACY_CONTACT" => Some("x@example.test".into()),
+         "RESEND_API_KEY" | "MAIL_FROM" | "MAIL_TO" | "CONTROLLER_NAME" | "PRIVACY_CONTACT" => {
+            Some("x@example.test".into())
+         }
          "CHALLENGE_SECRET" | "SESSION_SECRET" => Some("s".repeat(40)),
          _ => None,
       }

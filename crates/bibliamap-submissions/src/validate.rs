@@ -76,6 +76,16 @@ pub struct CleanSubmission {
 pub fn clean_text(raw: &str, max: usize, multiline: bool) -> Result<String, &'static str> {
    let normal: String = raw.nfc().collect();
    let text = normal.replace("\r\n", "\n");
+   // Check before trimming so Unicode separators at the edges are refused too.
+   if text.chars().any(|c| {
+      matches!(
+         c,
+         '\u{061C}' | '\u{200E}' | '\u{200F}' | '\u{2028}' | '\u{2029}'
+            | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}'
+      )
+   }) {
+      return Err("control_chars");
+   }
    let text = text.trim();
    for c in text.chars() {
       let allowed = c == '\t' || (c == '\n' && multiline);
@@ -138,19 +148,17 @@ fn has_real_host(link: &str) -> bool {
 }
 
 pub fn check_email(raw: &str) -> Result<String, &'static str> {
-   let email = clean_text(raw, EMAIL_MAX, false).map_err(|e| match e {
-      "too_long" => "too_long",
-      _ => "email",
-   })?;
+   let email = clean_text(raw, EMAIL_MAX, false)?;
+   if raw.contains(char::is_whitespace) || email.contains(['<', '>', ',', ';', '"', '(', ')']) {
+      return Err("email");
+   }
    let mut parts = email.split('@');
    let (Some(local), Some(domain), None) = (parts.next(), parts.next(), parts.next()) else {
       return Err("email");
    };
    let local_len = local.chars().count();
    let ok = (1..=64).contains(&local_len)
-      && !local.contains(char::is_whitespace)
       && domain.contains('.')
-      && !domain.contains(char::is_whitespace)
       && domain
          .split('.')
          .all(|l| !l.is_empty() && !l.starts_with('-') && !l.ends_with('-'));
@@ -321,6 +329,12 @@ pub fn validate_form(form: SubmissionForm) -> Result<CleanSubmission, Vec<FieldE
       c.push("lang", "invalid", None);
    }
    let title = c.required("title", &form.title, TITLE_MAX, false);
+   if title.as_ref().is_some_and(|t| {
+      let lower = t.to_ascii_lowercase();
+      !links(&lower).is_empty() || lower.contains("www.")
+   }) {
+      c.push("title", "no_links", None);
+   }
    let claim = c.required("claim", &form.claim, CLAIM_MAX, true);
    let existing_entry = c.link(
       "existingEntry",
@@ -366,16 +380,17 @@ pub fn validate_form(form: SubmissionForm) -> Result<CleanSubmission, Vec<FieldE
 
    let mut credit_name = None;
    if form.credit {
-      match form.name.as_deref().map(str::trim) {
+      match form.name.as_deref() {
          None | Some("") => c.push("name", "required", None),
          Some(raw) => match check_name(raw) {
             Ok(name) => credit_name = Some(name),
+            Err("name") if raw.trim().is_empty() => c.push("name", "required", None),
             Err(code) => c.push("name", code, Some(NAME_MAX)),
          },
       }
    }
    let mut email = None;
-   if let Some(raw) = form.email.as_deref().filter(|e| !e.trim().is_empty()) {
+   if let Some(raw) = form.email.as_deref().filter(|e| !e.is_empty()) {
       match check_email(raw) {
          Ok(clean) => email = Some(clean),
          Err(code) => c.push("email", code, Some(EMAIL_MAX)),
@@ -476,6 +491,42 @@ mod tests {
       assert_eq!(clean_text("a\r\nb", 10, true).unwrap(), "a\nb");
       assert_eq!(clean_text("a\nb", 10, false), Err("control_chars"));
       assert_eq!(clean_text("a\u{7}b", 10, true), Err("control_chars"));
+   }
+
+   #[test]
+   fn bidi_controls_and_unicode_separators_are_refused() {
+      for c in [
+         '\u{061C}', '\u{200E}', '\u{200F}', '\u{2028}', '\u{2029}', '\u{202A}', '\u{202B}',
+         '\u{202C}', '\u{202D}', '\u{202E}', '\u{2066}', '\u{2067}', '\u{2068}', '\u{2069}',
+      ] {
+         for multiline in [false, true] {
+            assert_eq!(
+               clean_text(&format!("a{c}b"), 20, multiline),
+               Err("control_chars")
+            );
+            assert_eq!(
+               clean_text(&format!("{c}a"), 20, multiline),
+               Err("control_chars")
+            );
+         }
+      }
+      assert_eq!(check_email("a\u{200E}@example.test"), Err("control_chars"));
+      assert!(clean_text("שלום", 20, false).is_ok());
+   }
+
+   #[test]
+   fn titles_cannot_contain_links() {
+      for link in [
+         "https://example.test",
+         "HTTP://example.test",
+         "www.example.test",
+      ] {
+         let form = SubmissionForm {
+            title: format!("Source {link}"),
+            ..good_form()
+         };
+         assert!(has(&errors_of(form), "title", "no_links"));
+      }
    }
 
    #[test]
@@ -613,7 +664,12 @@ mod tests {
 
    #[test]
    fn emails_follow_the_rule() {
-      assert_eq!(check_email(" a@b.it ").unwrap(), "a@b.it");
+      assert_eq!(check_email("a+b@b.it").unwrap(), "a+b@b.it");
+      for c in ['<', '>', ',', ';', '"', '(', ')', ' ', '\u{00a0}'] {
+         assert_eq!(check_email(&format!("a{c}@b.it")), Err("email"));
+         assert_eq!(check_email(&format!("a@b{c}.it")), Err("email"));
+      }
+      assert_eq!(check_email(" a@b.it "), Err("email"));
       for bad in ["a", "a@b", "@b.it", "a@@b.it", "a b@c.it", "a@b .it"] {
          assert_eq!(check_email(bad), Err("email"), "{bad}");
       }

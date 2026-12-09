@@ -49,6 +49,7 @@ export interface Receipt {
    title: string | null;
    kind: SubmissionKind;
    state: PublicState;
+   rejectReason: string | null;
    questions: { at: string; author: 'owner' | 'contributor'; text: string }[];
    publishedEntries: string[];
    credit: { credited: boolean; name: string | null; proposedName: string | null };

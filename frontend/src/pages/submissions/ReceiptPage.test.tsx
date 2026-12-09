@@ -21,6 +21,7 @@ const receipt: Receipt = {
    publishedEntries: [],
    credit: { credited: true, name: 'Ada Rossi', proposedName: null },
    hasEmail: false,
+   rejectReason: null,
 };
 
 function open(initial: Receipt | null = receipt, replies: Record<string, Receipt | null> = {}) {
@@ -71,6 +72,15 @@ it.each([
    expect(Boolean(screen.queryByRole('textbox', { name: 'Your answer' }))).toBe(state === 'needs_info');
    act(() => setLocale('it'));
    expect(await screen.findByText(italian)).toBeVisible();
+});
+
+it('shows a rejection reason immediately below the state as plain text', async () => {
+   const reason = '<b>The source does not support the claim.</b>';
+   open({ ...receipt, state: 'rejected', rejectReason: reason });
+   const state = await screen.findByText('Not used');
+   const reasonLine = screen.getByText(reason);
+   expect(state.closest('p')?.nextElementSibling).toBe(reasonLine);
+   expect(reasonLine.querySelector('b')).toBeNull();
 });
 
 it('answers a question and keeps the conversation in order as text', async () => {

@@ -5,7 +5,7 @@ use bibliamap_submissions::clock::Clock;
 use bibliamap_submissions::crypto::sha256_hex;
 use bibliamap_submissions::mail::outbox::deliver_due;
 use bibliamap_submissions::model::{Actor, State};
-use bibliamap_submissions::store;
+use bibliamap_submissions::{store, tasks};
 use common::{TestApp, TestResponse, valid_form};
 use serde_json::{Value, json};
 
@@ -92,7 +92,7 @@ fn buttons(html: &str, field: &str) -> Vec<String> {
 async fn submitted_markup_is_shown_as_text() {
    let app = TestApp::new();
    let mut form = valid_form();
-   form["title"] = json!("Tom & Jerry");
+   form["title"] = json!("Tom & Jerry `<b>title</b>`");
    form["reasoning"] = json!("`<script>alert(1)</script>`");
    let row = make(&app, form).await;
    let res = app
@@ -102,7 +102,9 @@ async fn submitted_markup_is_shown_as_text() {
    assert_eq!(res.headers["content-security-policy"], CSP);
    let html = res.text();
    assert!(html.contains("&lt;script&gt;alert(1)&lt;/script&gt;") && !html.contains("<script>"));
-   assert!(html.contains("Tom &amp; Jerry"));
+   let expected = "Tom &amp; Jerry `&lt;b&gt;title&lt;/b&gt;`";
+   assert!(html.contains(expected) && !html.contains("<b>title</b>"));
+   assert!(app.admin_get("/api/admin/").await.text().contains(expected));
 }
 
 #[tokio::test]
@@ -143,6 +145,88 @@ async fn only_allowed_moves_have_buttons_and_succeed() {
    let res = post(&app, &s, &move_uri, &[("to", "published")]).await;
    assert_eq!(res.status, 303);
    assert_eq!(state_of(&app, row.id), "accepted");
+}
+
+#[tokio::test]
+async fn not_spam_is_protected_audited_and_stops_spam_retention() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["website"] = json!("filled honeypot");
+   let row = make(&app, form).await;
+   assert_eq!(state_of(&app, row.id), "spam");
+   let s = app.login().await;
+   let uri = format!("/api/admin/submissions/{}", row.id);
+   let action = format!("{uri}/move");
+   let html = page(&app, &s, &uri).await.text();
+   assert_eq!(buttons(&html, "to"), ["in_review"]);
+   assert!(html.contains(">Not spam</button>"));
+   let bad_origin = app
+      .post_form_as(
+         &action,
+         &[("to", "in_review"), ("csrf", &s.1)],
+         Some(&s.0),
+         Some("https://elsewhere.example.test"),
+         "203.0.113.1",
+      )
+      .await;
+   assert_eq!(bad_origin.status, 403);
+   let bad_csrf = (s.0.clone(), "invalid".to_owned());
+   assert_eq!(
+      post(&app, &bad_csrf, &action, &[("to", "in_review")])
+         .await
+         .status,
+      403
+   );
+   assert_eq!(state_of(&app, row.id), "spam");
+   assert_eq!(
+      post(&app, &s, &action, &[("to", "in_review")]).await.status,
+      303
+   );
+   app.state.db.with(|conn| {
+      let sub = store::load(conn, row.id).unwrap().unwrap();
+      assert_eq!(sub.state, State::InReview);
+      assert_eq!(sub.decided_at, None);
+      let events: i64 = conn.query_row(
+         "SELECT count(*) FROM event WHERE submission_id = ?1 AND actor = 'owner' AND action = 'move' AND from_state = 'spam' AND to_state = 'in_review'",
+         [row.id],
+         |r| r.get(0),
+      ).unwrap();
+      assert_eq!(events, 1);
+      tasks::run_maintenance(conn, &app.state.cfg, app.clock.now() + 8 * 86_400).unwrap();
+   });
+   let res = app.get(&format!("/api/receipt/{}", row.token)).await;
+   assert_eq!(res.status, 200);
+   assert_eq!(res.json()["state"], "in_review");
+   assert_eq!(res.json()["title"], "Abraham");
+}
+
+#[tokio::test]
+async fn the_receipt_shows_the_owners_reason_until_content_purge() {
+   let app = TestApp::new();
+   let row = make(&app, valid_form()).await;
+   go(&app, row.id, State::InReview);
+   let receipt = format!("/api/receipt/{}", row.token);
+   assert!(app.get(&receipt).await.json()["rejectReason"].is_null());
+   let s = app.login().await;
+   let reason = "The source does not support <this claim>.";
+   let res = post(
+      &app,
+      &s,
+      &format!("/api/admin/submissions/{}/move", row.id),
+      &[("to", "rejected"), ("reason", reason)],
+   )
+   .await;
+   assert_eq!(res.status, 303);
+   let body = app.get(&receipt).await.json();
+   assert_eq!(body["state"], "rejected");
+   assert_eq!(body["rejectReason"], reason);
+   app.state.db.with(|conn| {
+      tasks::run_maintenance(conn, &app.state.cfg, app.clock.now() + 31 * 86_400).unwrap();
+      assert_eq!(
+         store::load(conn, row.id).unwrap().unwrap().reject_reason,
+         None
+      );
+   });
 }
 
 #[tokio::test]

@@ -175,7 +175,7 @@ only, idempotency key = event id. Sender e.g. `BibliaMap <bibliamap@gabudev.clou
 | Contributor answered | owner | reference, link |
 | Password reset | admin email | single-use link |
 | Question for you | contributor's email, if given | reference, "open your link"; no text |
-| Published | contributor's email, if given | reference, "your research is on the timeline", link to the receipt page |
+| Published | contributor's email, if given | reference, "your research is on the timeline", open the private receipt link you kept (no link in the email because only the token hash is stored) |
 
 Failed sends are retried by a background task (rows `email_pending`); the global daily cap of
 the study §4.2 applies to all mail.

@@ -76,14 +76,13 @@ pub async fn submit(
 ) -> Result<(StatusCode, Json<Accepted>), ApiError> {
    let now = state.clock.now();
    let client = client_key(&headers, peer_of(&peer));
-   state
-      .limits()
-      .hit(&SUBMIT_HOUR, &client, now)
-      .map_err(ApiError::RateLimited)?;
-   state
-      .limits()
-      .hit(&SUBMIT_DAY, &client, now)
-      .map_err(ApiError::RateLimited)?;
+   let rules = [SUBMIT_HOUR, SUBMIT_DAY];
+   for rule in &rules {
+      state
+         .limits()
+         .peek(rule, &client, now)
+         .map_err(ApiError::RateLimited)?;
+   }
 
    let bytes = body.map_err(|rejection| {
       if rejection.status() == StatusCode::PAYLOAD_TOO_LARGE {
@@ -125,6 +124,10 @@ pub async fn submit(
       .next()
       .unwrap_or_default()
       .to_owned();
+   state
+      .limits()
+      .hit_all(&rules, &client, now)
+      .map_err(ApiError::RateLimited)?;
    let cfg = state.cfg.clone();
    let created = state
       .db

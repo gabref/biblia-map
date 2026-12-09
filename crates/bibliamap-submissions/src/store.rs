@@ -333,8 +333,8 @@ pub fn move_state_in(
    }
    tx.execute(
       "UPDATE submission SET state = ?2, updated_at = ?3, reminded_at = NULL,
-          decided_at = CASE WHEN ?4 THEN ?3 ELSE decided_at END WHERE id = ?1",
-      params![id, to.as_str(), now, to.is_decision()],
+          decided_at = CASE WHEN ?4 THEN ?3 WHEN ?5 THEN NULL ELSE decided_at END WHERE id = ?1",
+      params![id, to.as_str(), now, to.is_decision(), from == State::Spam],
    )?;
    log_move(tx, id, actor, Some(from), to, now)
 }

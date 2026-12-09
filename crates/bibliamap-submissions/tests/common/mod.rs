@@ -18,6 +18,7 @@ use serde_json::{Value, json};
 use tower::ServiceExt;
 
 /// The password `login()` uses.
+const ADMIN_EMAIL: &str = "admin@example.test";
 pub const ADMIN_PASSWORD: &str = "correct horse battery";
 
 /// 2026-12-05T12:00:00Z
@@ -238,13 +239,12 @@ impl TestApp {
 
    /// Creates the admin account with `ADMIN_PASSWORD` unless one exists.
    pub fn ensure_admin(&self) {
-      let email = self.state.cfg.admin_email.clone();
       self.state.db.with(|conn| {
          let n: i64 = conn
             .query_row("SELECT count(*) FROM admin", [], |r| r.get(0))
             .unwrap();
          if n == 0 {
-            create_admin(conn, &email, ADMIN_PASSWORD).unwrap();
+            create_admin(conn, ADMIN_EMAIL, ADMIN_PASSWORD).unwrap();
          }
       });
    }
@@ -253,12 +253,11 @@ impl TestApp {
    /// value (`__Host-bm_admin=<id>`) and the session's CSRF token.
    pub async fn login(&self) -> (String, String) {
       self.ensure_admin();
-      let email = self.state.cfg.admin_email.clone();
       let res = self
          .post_form_from(
             "/api/admin/login",
             &[
-               ("email", email.as_str()),
+               ("email", ADMIN_EMAIL),
                ("password", ADMIN_PASSWORD),
                ("next", "/api/admin/"),
             ],

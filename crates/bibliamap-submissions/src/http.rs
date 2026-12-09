@@ -283,19 +283,37 @@ mod tests {
 
       let router = Router::new()
          .route("/api/receipt/{token}", get(|| async { "ok" }))
+         .route("/api/receipt/{token}/answer", get(|| async { "ok" }))
+         .route("/api/admin/reset/{token}", get(|| async { "ok" }))
          .layer(middleware::from_fn(request_log));
-      let req = Request::builder()
-         .uri("/api/receipt/SECRET-TOKEN-123?x=1")
-         .body(Body::empty())
-         .unwrap();
-      let res = router.oneshot(req).await.unwrap();
-      assert_eq!(res.status(), 200);
-
-      let line = String::from_utf8(buf.0.lock().unwrap().clone()).unwrap();
-      assert!(line.contains("GET /api/receipt/{token} 200"), "{line}");
-      assert!(
-         !line.contains("SECRET-TOKEN-123") && !line.contains("x=1"),
-         "{line}"
-      );
+      for (uri, status, expected) in [
+         (
+            "/api/receipt/SECRET-RECEIPT?x=1",
+            200,
+            "/api/receipt/{token}",
+         ),
+         (
+            "/api/receipt/SECRET-RECEIPT/answer",
+            200,
+            "/api/receipt/{token}/answer",
+         ),
+         (
+            "/api/admin/reset/SECRET-RESET",
+            200,
+            "/api/admin/reset/{token}",
+         ),
+         ("/api/admin/reset/SECRET-RESET/extra", 404, "unmatched"),
+      ] {
+         let req = Request::builder()
+            .uri(uri)
+            .header(header::REFERER, "https://example.test/SECRET-REFERER")
+            .body(Body::empty())
+            .unwrap();
+         let res = router.clone().oneshot(req).await.unwrap();
+         assert_eq!(res.status(), status);
+         let log = String::from_utf8(buf.0.lock().unwrap().clone()).unwrap();
+         assert!(log.contains(&format!("GET {expected} {status} ")), "{log}");
+         assert!(!log.contains("SECRET-") && !log.contains("x=1"), "{log}");
+      }
    }
 }

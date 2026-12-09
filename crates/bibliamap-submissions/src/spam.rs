@@ -5,7 +5,8 @@ use std::collections::BTreeSet;
 use crate::crypto::sha256_hex;
 use crate::validate::{CleanSubmission, links};
 
-pub const THRESHOLD: u32 = 3;
+const THRESHOLD: u32 = 3;
+const UNKNOWN_HOST_THRESHOLD: usize = 5;
 pub const KNOWN_HOSTS: &[&str] = &["wol.jw.org", "www.jw.org", "jw.org", "wikipedia.org"];
 const MAX_LINKS: usize = 10;
 
@@ -64,8 +65,8 @@ pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> 
       .filter_map(|l| host_of(l))
       .filter(|h| !KNOWN_HOSTS.iter().any(|k| is_or_under(h, k)) && !is_or_under(h, &site_host))
       .collect();
+   let unknown_hosts = unknown.len();
    for host in unknown {
-      score += 1;
       reasons.push(format!("unknown host {host}"));
    }
    for _ in all.iter().filter(|l| l.starts_with("http://")) {
@@ -80,10 +81,13 @@ pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> 
       score += 3;
       reasons.push("duplicate body".to_owned());
    }
+   // Links to distinct outside hosts alone need a higher bar. Keep the existing
+   // combined threshold when another spam signal is present.
+   let total = score + unknown_hosts as u32;
    Verdict {
-      score,
+      score: total,
       reasons,
-      spam: score >= THRESHOLD,
+      spam: unknown_hosts >= UNKNOWN_HOST_THRESHOLD || (score > 0 && total >= THRESHOLD),
    }
 }
 
@@ -157,6 +161,27 @@ mod tests {
          score(&with_links(&["https://wol.jw.org/x"; 11]), OWN, false).score,
          3
       );
+   }
+
+   #[test]
+   fn five_distinct_outside_hosts_flag_spam_on_their_own() {
+      let hosts = [
+         "https://a.example/one",
+         "https://b.example/two",
+         "https://c.example/three",
+         "https://d.example/four",
+         "https://a.example/other",
+         "https://jw.org/x",
+         "https://wol.jw.org/x",
+         "https://en.wikipedia.org/y",
+         "https://e.example/five",
+      ];
+      let four = score(&with_links(&hosts[..8]), OWN, false);
+      assert_eq!(four.score, 4);
+      assert!(!four.spam);
+      let five = score(&with_links(&hosts), OWN, false);
+      assert_eq!(five.score, 5);
+      assert!(five.spam);
    }
 
    #[test]

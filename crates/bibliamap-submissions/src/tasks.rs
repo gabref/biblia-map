@@ -257,7 +257,7 @@ fn delete_logged(path: &Path) {
 /// Deletes half-written copies and copies older than 7 days. It runs on its own, before a new copy
 /// is attempted, so a full disk or a failing `VACUUM INTO` never keeps expired personal data.
 fn prune_backups(dir: &Path, today: NaiveDate) -> std::io::Result<()> {
-   let cutoff = today - Days::new(BACKUP_DAYS);
+   let cutoff = today - Days::new(BACKUP_DAYS - 1);
    for entry in std::fs::read_dir(dir)?.flatten() {
       let name = entry.file_name().to_string_lossy().into_owned();
       // A crash can leave a half-written copy, which holds personal data.
@@ -274,7 +274,7 @@ fn prune_backups(dir: &Path, today: NaiveDate) -> std::io::Result<()> {
    Ok(())
 }
 
-/// Deletes copies older than 7 days (always, first), then writes today's copy (`VACUUM INTO`) if it
+/// Deletes copies outside the last 7 UTC dates (including today), then writes today's copy (`VACUUM INTO`) if it
 /// is missing. Returns the new file's path.
 pub fn backup_if_due(conn: &Connection, dir: &Path, now: i64) -> rusqlite::Result<Option<PathBuf>> {
    let io = |e: std::io::Error| rusqlite::Error::ToSqlConversionFailure(Box::new(e));

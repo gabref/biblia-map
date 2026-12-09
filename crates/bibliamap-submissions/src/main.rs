@@ -10,6 +10,9 @@ use bibliamap_submissions::http::{AppState, app};
 use bibliamap_submissions::mail::{Mailer, NoopMailer, ResendMailer, outbox};
 use bibliamap_submissions::tasks;
 use clap::{Parser, Subcommand};
+use tracing_subscriber::{
+   EnvFilter, filter::filter_fn, layer::SubscriberExt, util::SubscriberInitExt,
+};
 
 #[derive(Parser)]
 #[command(
@@ -131,7 +134,20 @@ fn serve() -> ExitCode {
          return ExitCode::from(2);
       }
    };
-   tracing_subscriber::fmt().with_ansi(false).init();
+   tracing_subscriber::registry()
+      .with(
+         EnvFilter::builder()
+            .with_default_directive(tracing::Level::INFO.into())
+            .from_env_lossy(),
+      )
+      // Dependency diagnostics (e.g. HTTP internals) need not follow our
+      // template-only logging rule. Never enable them, even with RUST_LOG=trace.
+      .with(filter_fn(|metadata| {
+         let target = metadata.target();
+         target == "bibliamap_submissions" || target.starts_with("bibliamap_submissions::")
+      }))
+      .with(tracing_subscriber::fmt::layer().with_ansi(false))
+      .init();
    let db = match Db::open(&cfg.database_path) {
       Ok(db) => db,
       Err(err) => {
@@ -143,11 +159,17 @@ fn serve() -> ExitCode {
       tracing::warn!("RESEND_API_KEY is disabled; mail is suppressed");
       Arc::new(NoopMailer)
    } else {
-      Arc::new(ResendMailer::new(
+      match ResendMailer::new(
          cfg.resend_api_key.clone(),
          cfg.mail_from.clone(),
          "https://api.resend.com".into(),
-      ))
+      ) {
+         Ok(mailer) => Arc::new(mailer),
+         Err(_) => {
+            tracing::error!("startup: failed to build the Resend HTTP client");
+            return ExitCode::from(1);
+         }
+      }
    };
    let addr = cfg.listen_addr;
    let state = AppState::new(cfg, db, Arc::new(SystemClock), mailer);

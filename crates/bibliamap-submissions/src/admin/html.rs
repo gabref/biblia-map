@@ -145,10 +145,9 @@ mod tests {
 
    #[test]
    fn admin_css_uses_the_site_tokens() {
-      let tokens_path = concat!(
-         env!("CARGO_MANIFEST_DIR"),
-         "/../../frontend/src/styles/tokens.css"
-      );
+      let manifest_dir = std::env::var_os("CARGO_MANIFEST_DIR").expect("run with cargo test");
+      let tokens_path =
+         std::path::Path::new(&manifest_dir).join("../../frontend/src/styles/tokens.css");
       let tokens = declarations(&std::fs::read_to_string(tokens_path).unwrap());
       let admin = declarations(ADMIN_CSS);
       for name in [

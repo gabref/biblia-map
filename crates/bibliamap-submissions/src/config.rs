@@ -38,7 +38,6 @@ pub struct Config {
    pub resend_api_key: Secret,
    pub mail_from: String,
    pub mail_to: String,
-   pub admin_email: String,
    pub challenge_secret: Secret,
    pub session_secret: Secret,
    pub database_path: PathBuf,
@@ -139,7 +138,6 @@ impl Config {
          resend_api_key: Secret(required("RESEND_API_KEY")?),
          mail_from: required("MAIL_FROM")?,
          mail_to: required("MAIL_TO")?,
-         admin_email: required("ADMIN_EMAIL")?,
          challenge_secret: secret("CHALLENGE_SECRET")?,
          session_secret: secret("SESSION_SECRET")?,
          database_path: PathBuf::from(
@@ -160,7 +158,6 @@ impl Config {
          resend_api_key: Secret::new("test-resend-key-that-is-long-enough-xx"),
          mail_from: "BibliaMap <bibliamap@example.test>".into(),
          mail_to: "owner@example.test".into(),
-         admin_email: "admin@example.test".into(),
          challenge_secret: Secret::new("test-challenge-secret-long-enough-xxxxxxx"),
          session_secret: Secret::new("test-session-secret-long-enough-xxxxxxxxx"),
          database_path: PathBuf::from(":memory:"),
@@ -186,7 +183,6 @@ mod tests {
          ("RESEND_API_KEY", secret.clone()),
          ("MAIL_FROM", "BibliaMap <noreply@example.test>".to_string()),
          ("MAIL_TO", "owner@example.test".to_string()),
-         ("ADMIN_EMAIL", "admin@example.test".to_string()),
          ("CHALLENGE_SECRET", secret.clone()),
          ("SESSION_SECRET", secret),
          (

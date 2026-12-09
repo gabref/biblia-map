@@ -199,6 +199,8 @@ function ReceiptView({ token, params }: Props) {
                <h2>{receipt.title ?? t('receipt.deleted')}</h2>
                <p><ReceiptDate date={receipt.createdAt} /></p>
                <p role="status"><strong>{t(`receipt.state.${receipt.state}`)}</strong></p>
+               {receipt.state === 'rejected' && receipt.rejectReason &&
+                  <p><strong>{t('receipt.rejectReason')}</strong> {receipt.rejectReason}</p>}
             </Card>
             {(receipt.questions.length > 0 || receipt.state === 'needs_info') && (
                <Card as="section" className="receipt-card">

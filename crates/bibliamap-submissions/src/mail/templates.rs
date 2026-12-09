@@ -113,6 +113,17 @@ mod tests {
    }
 
    #[test]
+   fn an_owner_notice_includes_the_title_in_the_plain_text_body_only() {
+      let (subject, body) = new_submission("R", Kind::Place, "Tom & Jerry `<b>title</b>`", "u");
+      assert!(!subject.contains("Tom & Jerry"));
+      assert!(
+         body
+            .lines()
+            .any(|line| line == "Title: Tom & Jerry `<b>title</b>`")
+      );
+   }
+
+   #[test]
    fn long_titles_are_cut_to_120_characters() {
       let title = "è".repeat(200);
       let (_, t) = new_submission("R", Kind::Place, &title, "u");

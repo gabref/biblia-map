@@ -343,7 +343,16 @@ fn backups_are_daily_and_kept_7_days() {
    let dir = tempfile::tempdir().unwrap();
    let backups = dir.path().join("backups");
    std::fs::create_dir_all(&backups).unwrap();
-   for d in ["2026-11-27", "2026-11-28"] {
+   for d in [
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+   ] {
       std::fs::write(backups.join(format!("submissions-{d}.sqlite3")), b"x").unwrap();
    }
    std::fs::write(backups.join("notes.txt"), b"x").unwrap();
@@ -356,7 +365,20 @@ fn backups_are_daily_and_kept_7_days() {
          .is_none()
    );
    assert!(!backups.join("submissions-2026-11-27.sqlite3").exists());
-   assert!(backups.join("submissions-2026-11-28.sqlite3").exists());
+   assert!(!backups.join("submissions-2026-11-28.sqlite3").exists());
+   assert!(backups.join("submissions-2026-11-29.sqlite3").exists());
+   let copies = std::fs::read_dir(&backups)
+      .unwrap()
+      .filter(|entry| {
+         entry
+            .as_ref()
+            .unwrap()
+            .path()
+            .extension()
+            .is_some_and(|ext| ext == "sqlite3")
+      })
+      .count();
+   assert_eq!(copies, 7);
    assert!(backups.join("notes.txt").exists());
    let copy = rusqlite::Connection::open(backups.join("submissions-2026-12-05.sqlite3")).unwrap();
    let tables: Option<String> = copy

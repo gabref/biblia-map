@@ -80,6 +80,7 @@ fn receipt_json(conn: &Connection, id: i64) -> Result<Value, StoreError> {
       "title": sub.title,
       "kind": sub.kind.as_str(),
       "state": sub.state.public().as_str(),
+      "rejectReason": if sub.state == Phase::Rejected { sub.reject_reason } else { None },
       "questions": questions,
       "publishedEntries": entries,
       "credit": {

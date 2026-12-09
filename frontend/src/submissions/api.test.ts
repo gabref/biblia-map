@@ -31,7 +31,7 @@ it('uses the service paths and JSON shapes without credentials or receipt cachin
    const receipt = {
       reference: 'RS-2026-0042', createdAt: '2026-12-05', title: null, kind: 'place',
       state: 'received', questions: [], publishedEntries: [],
-      credit: { credited: false, name: null, proposedName: null }, hasEmail: false,
+      credit: { credited: false, name: null, proposedName: null }, hasEmail: false, rejectReason: null,
    };
    const challenge = { algorithm: 'SHA-256', challenge: 'hash', maxNumber: 50, salt: 'salt', signature: 'sig' } as const;
    const body = {

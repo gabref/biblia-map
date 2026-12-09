@@ -22,7 +22,7 @@ const limits = { title: 120, existingEntry: 300, claim: 600, citation: 200, link
 
 const localFields = ['kind', 'title', 'existingEntry', 'claim', 'sources', 'reasoning', 'name', 'email', ...consents] as const;
 const codes = [
-   'required', 'too_long', 'invalid', 'control_chars', 'html', 'https_only', 'link_required', 'sources_count',
+   'required', 'too_long', 'invalid', 'control_chars', 'no_links', 'html', 'https_only', 'link_required', 'sources_count',
    'email', 'name', 'must_accept', 'notice_changed', 'pow', 'reload', 'rate_limited', 'not_found', 'server',
 ] as const;
 type ErrorCode = typeof codes[number];

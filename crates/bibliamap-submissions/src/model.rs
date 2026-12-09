@@ -210,6 +210,7 @@ pub fn can_move(from: State, to: State, actor: Actor) -> bool {
             | (InReview, NeedsInfo | Accepted | Rejected | Spam)
             | (NeedsInfo, InReview | Rejected)
             | (Accepted, Published | InReview)
+            | (Spam, InReview)
       ),
       Actor::Contributor => {
          (from == NeedsInfo && to == InReview)

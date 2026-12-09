@@ -70,35 +70,33 @@ impl RateLimiter {
 
    /// Counts one hit; `Err(seconds until the window ends)` when the key is over the limit.
    pub fn hit(&self, rule: &Rule, key: &str, now: i64) -> Result<(), u64> {
+      self.hit_all(std::slice::from_ref(rule), key, now)
+   }
+
+   /// Counts against distinct rules together, or none if any window is full.
+   pub fn hit_all(&self, rules: &[Rule], key: &str, now: i64) -> Result<(), u64> {
       let mut slots = self.lock();
-      let slot = slots.entry((rule.name, key.to_owned())).or_insert(Slot {
-         started: now,
-         window: rule.window,
-         count: 0,
-      });
-      if now - slot.started >= rule.window {
-         *slot = Slot {
+      for rule in rules {
+         check(&slots, rule, key, now)?;
+      }
+      for rule in rules {
+         let slot = slots.entry((rule.name, key.to_owned())).or_insert(Slot {
             started: now,
             window: rule.window,
             count: 0,
-         };
+         });
+         if now - slot.started >= rule.window {
+            slot.started = now;
+            slot.count = 0;
+         }
+         slot.count += 1;
       }
-      if slot.count >= rule.limit {
-         return Err(remaining(slot, now));
-      }
-      slot.count += 1;
       Ok(())
    }
 
    /// Like `hit` but counts nothing: `Err` once the count in the current window is at the limit.
    pub fn peek(&self, rule: &Rule, key: &str, now: i64) -> Result<(), u64> {
-      let slots = self.lock();
-      match slots.get(&(rule.name, key.to_owned())) {
-         Some(slot) if now - slot.started < rule.window && slot.count >= rule.limit => {
-            Err(remaining(slot, now))
-         }
-         _ => Ok(()),
-      }
+      check(&self.lock(), rule, key, now)
    }
 
    /// Forgets what `key` has counted under `rule`.
@@ -109,6 +107,15 @@ impl RateLimiter {
    /// Drops the windows that have ended.
    pub fn prune(&self, now: i64) {
       self.lock().retain(|_, s| now - s.started < s.window);
+   }
+}
+
+fn check(slots: &Slots, rule: &Rule, key: &str, now: i64) -> Result<(), u64> {
+   match slots.get(&(rule.name, key.to_owned())) {
+      Some(slot) if now - slot.started < rule.window && slot.count >= rule.limit => {
+         Err(remaining(slot, now))
+      }
+      _ => Ok(()),
    }
 }
 
@@ -260,6 +267,20 @@ mod tests {
       rl.hit(&LOGIN_FAILURES, "acct", 1000).ok();
       assert!(rl.peek(&LOGIN_FAILURES, "acct", 1000).is_err()); // 5 failures: count >= limit
       assert!(rl.peek(&LOGIN_FAILURES, "acct", 1900).is_ok()); // window over
+   }
+
+   #[test]
+   fn a_daily_rejection_does_not_spend_an_hourly_hit() {
+      let rl = RateLimiter::default();
+      for _ in 0..SUBMIT_DAY.limit {
+         rl.hit(&SUBMIT_DAY, "k", 0).unwrap();
+      }
+      let rules = [SUBMIT_HOUR, SUBMIT_DAY];
+      assert_eq!(rl.hit_all(&rules, "k", 86_399), Err(1));
+      for _ in 0..SUBMIT_HOUR.limit {
+         rl.hit_all(&rules, "k", 86_400).unwrap();
+      }
+      assert_eq!(rl.hit_all(&rules, "k", 86_400), Err(3600));
    }
 
    #[test]

@@ -17,6 +17,7 @@ const receipt: Receipt = {
    publishedEntries: [],
    credit: { credited: true, name: 'Ada Rossi', proposedName: null },
    hasEmail: false,
+   rejectReason: null,
 };
 
 async function mockRequests(page: Page, baseURL: string, initial: Receipt | null, origin = new URL(baseURL).origin) {
@@ -133,4 +134,13 @@ test('shows a dead link without retrying or contacting third parties', async ({ 
    expect(calls).toEqual([`GET ${apiPath}`]);
    expect(external).toEqual([]);
    expect(unexpected).toEqual([]);
+});
+
+test('shows the rejection reason below the state without rendering markup', async ({ page, baseURL }) => {
+   const reason = '<b>The citation does not support this date.</b>';
+   await mockRequests(page, baseURL!, { ...receipt, state: 'rejected', rejectReason: reason });
+   await page.goto(receiptPath);
+   const reasonLine = page.getByRole('status').filter({ hasText: 'Not used' }).locator('+ p');
+   await expect(reasonLine).toHaveText('Reason ' + reason);
+   await expect(reasonLine.locator('b')).toHaveCount(0);
 });

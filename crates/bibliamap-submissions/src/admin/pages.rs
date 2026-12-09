@@ -427,7 +427,11 @@ fn render_detail(d: &Detail, csrf: &str, flash: Option<&str>) -> String {
       if matches!(to, Stage::NeedsInfo | Stage::Published) || !can_move(s.state, to, Actor::Owner) {
          continue;
       }
-      let label = format!("Move to {}", to.as_str().replace('_', " "));
+      let label = if s.state == Stage::Spam && to == Stage::InReview {
+         "Not spam".to_owned()
+      } else {
+         format!("Move to {}", to.as_str().replace('_', " "))
+      };
       let action = format!("{base}/move");
       if to == Stage::Rejected {
          out.push_str(&format!(

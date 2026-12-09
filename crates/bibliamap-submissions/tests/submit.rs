@@ -113,6 +113,43 @@ async fn a_wrong_solution_is_a_pow_error() {
 }
 
 #[tokio::test]
+async fn field_errors_and_bad_pow_do_not_spend_the_submit_quota() {
+   let app = TestApp::new();
+   let ip = "203.0.113.7";
+   let challenge = app.challenge_from(ip).await;
+   app.clock.advance(10);
+   let solution = solve(&challenge);
+   let mut bad_form = valid_form();
+   bad_form["title"] = json!("See HTTPS://example.test");
+   let mut bad_pow = solution.clone();
+   bad_pow["number"] = json!(solution["number"].as_u64().unwrap() + 1);
+   for _ in 0..4 {
+      for (form, pow, code) in [
+         (bad_form.clone(), &solution, "no_links"),
+         (valid_form(), &bad_pow, "pow"),
+      ] {
+         let res = app.submit_with_from(pow, form, ip).await;
+         assert_eq!(res.status, 422);
+         assert_eq!(res.json()["errors"][0]["code"], code);
+      }
+   }
+   assert_eq!(
+      app.submit_with_from(&solution, valid_form(), ip)
+         .await
+         .status,
+      202
+   );
+   for _ in 0..2 {
+      assert_eq!(app.submit_from(valid_form(), ip).await.status, 202);
+   }
+   assert_eq!(
+      app.submit_with_from(&bad_pow, bad_form, ip).await.status,
+      429
+   );
+   assert_eq!(app.count("submission"), 3);
+}
+
+#[tokio::test]
 async fn the_fourth_submission_in_an_hour_waits() {
    let app = TestApp::new();
    let ip = "203.0.113.7";

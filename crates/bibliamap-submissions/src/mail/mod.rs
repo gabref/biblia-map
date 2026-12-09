@@ -1,4 +1,5 @@
-//! Outgoing mail behind a trait: Resend client, fixed text templates and the retrying outbox.
+//! Outgoing mail behind a trait: Resend client, fixed templates (HTML and plain text) and the
+//! retrying outbox.
 
 pub mod outbox;
 pub mod resend;
@@ -18,6 +19,8 @@ pub struct Email {
    pub to: String,
    pub subject: String,
    pub text: String,
+   /// The HTML alternative; `None` sends the text alone.
+   pub html: Option<String>,
    pub idempotency_key: String,
 }
 

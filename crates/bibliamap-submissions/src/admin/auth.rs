@@ -363,8 +363,8 @@ async fn send_reset_link(state: &AppState, now: i64) {
       return;
    }
    let url = format!("{}/api/admin/reset/{token}", state.cfg.public_base_url);
-   let (subject, text) = templates::password_reset(&url);
-   if outbox::send_now(state, Recipient::Admin, &key, &subject, &text)
+   let mail = templates::password_reset(&url);
+   if outbox::send_now(state, Recipient::Admin, &key, &mail)
       .await
       .is_err()
    {

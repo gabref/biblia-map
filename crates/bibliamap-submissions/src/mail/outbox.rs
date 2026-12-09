@@ -1,12 +1,18 @@
 //! The outbox: mail is queued in the same transaction as the event that causes it and delivered
 //! by a worker with retries and a global daily cap. Addresses are resolved at send time, so a
 //! purged contributor address is never mailed.
+//!
+//! Rows never hold a private link: mail that carries the contributor's receipt link is queued with
+//! `RECEIPT_LINK` in its place, and the link is rebuilt from `CHALLENGE_SECRET` just before the
+//! hand-off to the mailer. A sent row keeps the placeholder.
 
 use std::time::Duration;
 
 use rusqlite::{Connection, OptionalExtension, params};
 
+use super::templates::Mail;
 use super::{Email, MailError};
+use crate::admin::html::escape;
 use crate::config::Config;
 use crate::http::AppState;
 
@@ -16,6 +22,9 @@ const MAX_BACKOFF: i64 = 21_600;
 const WORKER_TICK: Duration = Duration::from_secs(60);
 /// What a reset mail's row keeps instead of the text, which holds the one-time link.
 const RESET_PLACEHOLDER: &str = "[reset link]";
+/// Stands for the contributor's receipt link in a queued mail (subject excepted). Validation refuses
+/// control characters in anything a person types, so submitted text can never contain it.
+pub const RECEIPT_LINK: &str = "\u{1}receipt-link\u{1}";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Recipient {
@@ -54,7 +63,8 @@ pub struct Delivery {
    pub capped: u32,
 }
 
-/// Queues one mail; a repeated `key` is ignored. Callers wake the worker with `AppState::wake_outbox`.
+/// Queues a plain-text mail; a repeated `key` is ignored. Callers wake the worker with
+/// `AppState::wake_outbox`.
 pub fn enqueue(
    conn: &Connection,
    key: &str,
@@ -64,11 +74,56 @@ pub fn enqueue(
    text: &str,
    now: i64,
 ) -> rusqlite::Result<()> {
+   insert(
+      conn,
+      key,
+      submission_id,
+      recipient,
+      subject,
+      text,
+      None,
+      now,
+   )
+}
+
+/// Queues a mail with its HTML part, like `enqueue`. Where it should carry the contributor's receipt
+/// link, `mail` has `RECEIPT_LINK` instead, and `submission_id` names the submission.
+pub fn enqueue_mail(
+   conn: &Connection,
+   key: &str,
+   submission_id: Option<i64>,
+   recipient: Recipient,
+   mail: &Mail,
+   now: i64,
+) -> rusqlite::Result<()> {
+   insert(
+      conn,
+      key,
+      submission_id,
+      recipient,
+      &mail.subject,
+      &mail.text,
+      Some(&mail.html),
+      now,
+   )
+}
+
+#[allow(clippy::too_many_arguments)]
+fn insert(
+   conn: &Connection,
+   key: &str,
+   submission_id: Option<i64>,
+   recipient: Recipient,
+   subject: &str,
+   text: &str,
+   html: Option<&str>,
+   now: i64,
+) -> rusqlite::Result<()> {
    conn.execute(
       "INSERT OR IGNORE INTO email_outbox \
-       (idempotency_key, submission_id, recipient, subject, text, created_at, next_attempt_at) \
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)",
-      params![key, submission_id, recipient.as_str(), subject, text, now],
+       (idempotency_key, submission_id, recipient, subject, text, html, created_at, next_attempt_at) \
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)",
+      params![key, submission_id, recipient.as_str(), subject, text, html, now],
    )?;
    Ok(())
 }
@@ -219,8 +274,40 @@ fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step
       to,
       subject,
       text,
+      html: None,
       idempotency_key: key,
    }))
+}
+
+/// Puts the receipt link of `submission_id` in place of `RECEIPT_LINK`, escaped in the HTML part.
+/// `None` when the mail needs a link that cannot be rebuilt (see `store::receipt_token`).
+fn fill_receipt_link(
+   conn: &Connection,
+   cfg: &Config,
+   submission_id: Option<i64>,
+   text: String,
+   html: Option<String>,
+) -> rusqlite::Result<Option<(String, Option<String>)>> {
+   let needed =
+      text.contains(RECEIPT_LINK) || html.as_ref().is_some_and(|h| h.contains(RECEIPT_LINK));
+   if !needed {
+      return Ok(Some((text, html)));
+   }
+   let token = match submission_id {
+      None => None,
+      Some(id) => {
+         crate::store::receipt_token(conn, &cfg.receipt_key(), id).map_err(|err| match err {
+            crate::store::StoreError::Db(db) => db,
+            other => rusqlite::Error::ToSqlConversionFailure(Box::new(other)),
+         })?
+      }
+   };
+   let Some(token) = token else {
+      return Ok(None);
+   };
+   let url = format!("{}/research/status/{token}", cfg.public_base_url);
+   let html = html.map(|h| h.replace(RECEIPT_LINK, &escape(&url)));
+   Ok(Some((text.replace(RECEIPT_LINK, &url), html)))
 }
 
 /// Just before the hand-off to the mailer: reads the row again, with its submission and recipient,
@@ -231,7 +318,7 @@ fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite
    let tx = conn.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
    let row = tx
       .query_row(
-         "SELECT id, recipient, submission_id, subject, text FROM email_outbox \
+         "SELECT id, recipient, submission_id, subject, text, html FROM email_outbox \
           WHERE idempotency_key = ?1 AND sent_at IS NULL AND failed_at IS NULL",
          [key],
          |r| {
@@ -241,11 +328,12 @@ fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite
                r.get::<_, Option<i64>>(2)?,
                r.get::<_, String>(3)?,
                r.get::<_, String>(4)?,
+               r.get::<_, Option<String>>(5)?,
             ))
          },
       )
       .optional()?;
-   let Some((id, recipient, submission_id, subject, text)) = row else {
+   let Some((id, recipient, submission_id, subject, text, html)) = row else {
       return Ok(Step::Skipped); // gone, or settled by someone else: nothing to mark
    };
    let erased = match submission_id {
@@ -267,19 +355,26 @@ fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite
          .transpose()?
          .flatten()
    };
-   let Some(to) = address else {
+   let give_up = |tx: rusqlite::Transaction, reason: &str| -> rusqlite::Result<Step> {
       tx.execute(
-         "UPDATE email_outbox SET failed_at = ?2, last_error = 'no address' WHERE id = ?1",
-         params![id, now],
+         "UPDATE email_outbox SET failed_at = ?2, last_error = ?3 WHERE id = ?1",
+         params![id, now, reason],
       )?;
       tx.commit()?;
-      return Ok(Step::Skipped);
+      Ok(Step::Skipped)
+   };
+   let Some(to) = address else {
+      return give_up(tx, "no address");
+   };
+   let Some((text, html)) = fill_receipt_link(&tx, cfg, submission_id, text, html)? else {
+      return give_up(tx, "no link");
    };
    tx.commit()?;
    Ok(Step::Send(Email {
       to,
       subject,
       text,
+      html,
       idempotency_key: key.to_owned(),
    }))
 }
@@ -357,13 +452,12 @@ pub async fn deliver_due(state: &AppState) -> Delivery {
 }
 
 /// Sends at once, outside the queue (password reset). Counts against the same daily cap and leaves a
-/// sent row holding the subject and a placeholder, never the text with its link.
+/// sent row holding the subject and a placeholder, never either part with its link.
 pub async fn send_now(
    state: &AppState,
    recipient: Recipient,
    key: &str,
-   subject: &str,
-   text: &str,
+   mail: &Mail,
 ) -> Result<(), MailError> {
    let cfg = state.cfg.clone();
    let now = state.clock.now();
@@ -382,12 +476,13 @@ pub async fn send_now(
       .map_err(|_| MailError::Retry("database error".into()))??;
    let email = Email {
       to: gate,
-      subject: subject.to_owned(),
-      text: text.to_owned(),
+      subject: mail.subject.clone(),
+      text: mail.text.clone(),
+      html: Some(mail.html.clone()),
       idempotency_key: key.to_owned(),
    };
    state.mailer.send(&email).await?;
-   let (key, subject) = (key.to_owned(), subject.to_owned());
+   let (key, subject) = (key.to_owned(), mail.subject.clone());
    let now = state.clock.now();
    let recorded = state
       .db

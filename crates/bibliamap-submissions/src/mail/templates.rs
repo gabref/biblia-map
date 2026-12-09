@@ -4,10 +4,18 @@ use crate::model::{Kind, Lang};
 
 const TITLE_MAX_CHARS: usize = 120;
 
-type Mail = (String, String);
+type Pair = (String, String);
+
+/// A rendered mail: the subject, the plain-text part and the HTML part.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Mail {
+   pub subject: String,
+   pub text: String,
+   pub html: String,
+}
 
 /// Owner notice: reference, kind, a cut title and the admin link, nothing else.
-pub fn new_submission(reference: &str, kind: Kind, title: &str, admin_url: &str) -> Mail {
+pub fn new_submission(reference: &str, kind: Kind, title: &str, admin_url: &str) -> Pair {
    let title: String = title.chars().take(TITLE_MAX_CHARS).collect();
    let kind = kind.as_str();
    (
@@ -16,14 +24,14 @@ pub fn new_submission(reference: &str, kind: Kind, title: &str, admin_url: &str)
    )
 }
 
-pub fn contributor_answered(reference: &str, admin_url: &str) -> Mail {
+pub fn contributor_answered(reference: &str, admin_url: &str) -> Pair {
    (
       format!("[BibliaMap] Answer on {reference}"),
       format!("The contributor answered on {reference}.\n\n{admin_url}\n"),
    )
 }
 
-pub fn reminder(reference: &str, admin_url: &str) -> Mail {
+pub fn reminder(reference: &str, admin_url: &str) -> Pair {
    (
       format!("[BibliaMap] {reference} untouched for 12 months"),
       format!(
@@ -33,19 +41,21 @@ pub fn reminder(reference: &str, admin_url: &str) -> Mail {
 }
 
 pub fn password_reset(reset_url: &str) -> Mail {
-   (
-      "[BibliaMap] Reset your admin password".to_owned(),
-      format!(
-         "Open this link within 30 minutes to choose a new password. It works once.\n\n{reset_url}\n\nIf you did not ask for this, ignore this message.\n"
-      ),
-   )
+   let text = format!(
+      "Open this link within 30 minutes to choose a new password. It works once.\n\n{reset_url}\n\nIf you did not ask for this, ignore this message.\n"
+   );
+   Mail {
+      subject: "[BibliaMap] Reset your admin password".to_owned(),
+      html: format!("<pre>{}</pre>", crate::admin::html::escape(&text)),
+      text,
+   }
 }
 
 const FOOTER_EN: &str = "You receive this because you gave this address on the BibliaMap research form. It is deleted 90 days after our decision.\n";
 const FOOTER_IT: &str = "Ricevi questo messaggio perché hai indicato questo indirizzo nel modulo di ricerca di BibliaMap. Viene cancellato 90 giorni dopo la nostra decisione.\n";
 
 /// No link: only the receipt token's hash is stored, so the URL cannot be rebuilt.
-pub fn question_for_you(reference: &str, lang: Lang) -> Mail {
+pub fn question_for_you(reference: &str, lang: Lang) -> Pair {
    match lang {
       Lang::En => (
          format!("A question about your submission {reference}"),
@@ -63,7 +73,7 @@ pub fn question_for_you(reference: &str, lang: Lang) -> Mail {
 }
 
 /// No link, for the same reason as `question_for_you`.
-pub fn published(reference: &str, lang: Lang) -> Mail {
+pub fn published(reference: &str, lang: Lang) -> Pair {
    match lang {
       Lang::En => (
          format!("Your research {reference} is on the timeline"),
@@ -138,7 +148,7 @@ mod tests {
          "R has not moved for 12 months. It will be rejected as expired in 3 months unless you act.\n\nu\n"
       );
       assert_eq!(
-         password_reset("u").0,
+         password_reset("u").subject,
          "[BibliaMap] Reset your admin password"
       );
    }

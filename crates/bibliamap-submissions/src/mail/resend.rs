@@ -57,13 +57,16 @@ impl ResendMailer {
 impl Mailer for ResendMailer {
    fn send<'a>(&'a self, email: &'a Email) -> BoxFuture<'a, Result<(), MailError>> {
       Box::pin(async move {
-         let body = json!({
+         let mut body = json!({
             "from": self.from,
             "to": [email.to],
             "subject": email.subject,
             "text": email.text,
-         })
-         .to_string();
+         });
+         if let Some(html) = &email.html {
+            body["html"] = json!(html);
+         }
+         let body = body.to_string();
          let res = self
             .client
             .post(format!("{}/emails", self.base_url))

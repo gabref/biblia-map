@@ -8,7 +8,9 @@ use axum::http::{HeaderMap, StatusCode};
 use axum::routing::post;
 use bibliamap_submissions::clock::Clock;
 use bibliamap_submissions::config::{Config, Secret};
+use bibliamap_submissions::crypto::sha256_hex;
 use bibliamap_submissions::mail::outbox::{self, Recipient};
+use bibliamap_submissions::mail::templates::Mail;
 use bibliamap_submissions::mail::{Email, MailError, Mailer, ResendMailer};
 use common::TestApp;
 use serde_json::{Value, json};
@@ -97,6 +99,7 @@ fn email() -> Email {
       to: "owner@example.test".into(),
       subject: "S".into(),
       text: "T".into(),
+      html: None,
       idempotency_key: "event-7".into(),
    }
 }
@@ -129,6 +132,21 @@ async fn resend_gets_bearer_idempotency_key_and_text_only() {
    assert_eq!(
       *body,
       json!({"from": "BibliaMap <bibliamap@example.test>", "to": ["owner@example.test"], "subject": "S", "text": "T"})
+   );
+}
+
+#[tokio::test]
+async fn resend_gets_the_html_part_next_to_the_text() {
+   let (url, seen) = serve(200).await;
+   let email = Email {
+      html: Some("<p>T</p>".into()),
+      ..email()
+   };
+   mailer(url).send(&email).await.unwrap();
+   let seen = seen.lock().unwrap();
+   assert_eq!(
+      seen[0].2,
+      json!({"from": "BibliaMap <bibliamap@example.test>", "to": ["owner@example.test"], "subject": "S", "text": "T", "html": "<p>T</p>"})
    );
 }
 
@@ -266,8 +284,11 @@ async fn a_reset_mail_counts_against_the_same_cap() {
       &app.state,
       Recipient::Owner,
       "reset-abc",
-      "Reset",
-      "https://secret/link",
+      &Mail {
+         subject: "Reset".into(),
+         text: "https://secret/link".into(),
+         html: "<a href=\"https://secret/link\">x</a>".into(),
+      },
    )
    .await
    .unwrap();
@@ -284,10 +305,26 @@ async fn a_reset_mail_counts_against_the_same_cap() {
       .unwrap()
    });
    assert_eq!((subject.as_str(), text.as_str()), ("Reset", "[reset link]"));
-   // the real mail carried the link
+   // the real mail carried the link, in both parts; the row keeps neither
    assert_eq!(app.mailer.sent()[0].text, "https://secret/link");
+   assert_eq!(
+      app.mailer.sent()[0].html.as_deref(),
+      Some("<a href=\"https://secret/link\">x</a>")
+   );
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE html IS NOT NULL OR text LIKE '%secret%'"
+      ),
+      0
+   );
    // the cap is now reached for send_now too
-   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-def", "Reset", "x").await;
+   let mail = Mail {
+      subject: "Reset".into(),
+      text: "x".into(),
+      html: "x".into(),
+   };
+   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-def", &mail).await;
    assert!(matches!(err, Err(MailError::Retry(_))));
 }
 
@@ -487,4 +524,157 @@ async fn a_row_reusing_an_id_is_not_marked_by_an_in_flight_send() {
       });
       assert_eq!((sent, failed), (None, None));
    }
+}
+
+/// Submission 1 with a derived receipt token at `generation` (or a random one), and its token.
+fn insert_with_receipt(app: &TestApp, generation: Option<i64>) -> String {
+   insert_submission(app, Some("c@example.org"));
+   let token = match generation {
+      Some(g) => app.state.cfg.receipt_key().token(1, g),
+      None => bibliamap_submissions::crypto::random_token(),
+   };
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET receipt_hash = ?1, receipt_generation = ?2 WHERE id = 1",
+         rusqlite::params![sha256_hex(token.as_bytes()), generation.unwrap_or(0)],
+      )
+      .unwrap();
+   });
+   token
+}
+
+fn mail_with_link() -> Mail {
+   Mail {
+      subject: "Your link".into(),
+      text: format!("Open {}\n", outbox::RECEIPT_LINK),
+      html: format!("<a href=\"{0}\">{0}</a>", outbox::RECEIPT_LINK),
+   }
+}
+
+#[tokio::test]
+async fn the_receipt_link_is_filled_in_at_send_time_and_never_stored() {
+   let app = TestApp::with_config(Config {
+      public_base_url: "https://x.example/a&b".into(),
+      ..Config::for_tests()
+   });
+   let token = insert_with_receipt(&app, Some(2));
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(
+         c,
+         "event-1",
+         Some(1),
+         Recipient::Contributor,
+         &mail_with_link(),
+         now,
+      )
+      .unwrap();
+   });
+   let stored = "SELECT count(*) FROM email_outbox WHERE text LIKE '%research/status%' OR html LIKE '%research/status%'";
+   assert_eq!(rows(&app, stored), 0);
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   let url = format!("https://x.example/a&b/research/status/{token}");
+   assert_eq!(sent.text, format!("Open {url}\n"));
+   let escaped = url.replace('&', "&amp;");
+   assert_eq!(
+      sent.html.as_deref(),
+      Some(format!("<a href=\"{escaped}\">{escaped}</a>").as_str())
+   );
+   assert!(!sent.subject.contains('\u{1}'));
+   // the sent row still holds the placeholder only
+   assert_eq!(rows(&app, stored), 0);
+   assert_eq!(
+      rows(
+         &app,
+         &format!(
+            "SELECT count(*) FROM email_outbox WHERE text LIKE '%{token}%' OR html LIKE '%{token}%'"
+         )
+      ),
+      0
+   );
+}
+
+#[tokio::test]
+async fn a_new_receipt_link_made_after_queueing_is_the_one_sent() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, Some(0));
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(
+         c,
+         "event-1",
+         Some(1),
+         Recipient::Contributor,
+         &mail_with_link(),
+         now,
+      )
+      .unwrap();
+      bibliamap_submissions::store::reissue_receipt(c, &app.state.cfg.receipt_key(), 1, now)
+         .unwrap()
+         .unwrap();
+   });
+   outbox::deliver_due(&app.state).await;
+   let fresh = app.state.cfg.receipt_key().token(1, 1);
+   assert!(app.mailer.sent()[0].text.contains(&fresh));
+}
+
+#[tokio::test]
+async fn a_mail_whose_link_cannot_be_rebuilt_is_not_sent() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(
+         c,
+         "event-1",
+         Some(1),
+         Recipient::Contributor,
+         &mail_with_link(),
+         now,
+      )
+      .unwrap();
+   });
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.skipped), (0, 1));
+   let err: String = app.state.db.with(|c| {
+      c.query_row("SELECT last_error FROM email_outbox", [], |r| r.get(0))
+         .unwrap()
+   });
+   assert_eq!(err, "no link");
+}
+
+#[tokio::test]
+async fn plain_queued_mail_goes_out_as_text_only() {
+   let app = TestApp::new();
+   enqueue(&app, "event-1", Recipient::Owner, None);
+   outbox::deliver_due(&app.state).await;
+   assert_eq!(app.mailer.sent()[0].html, None);
+}
+
+#[tokio::test]
+async fn erasing_blanks_the_html_part_of_sent_mail() {
+   let app = TestApp::new();
+   insert_titled_submission(&app);
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      let mail = Mail {
+         subject: "New: Secret title".into(),
+         text: "Secret title".into(),
+         html: "<h1>Secret title</h1>".into(),
+      };
+      outbox::enqueue_mail(c, "sent-1", Some(1), Recipient::Owner, &mail, now).unwrap();
+   });
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   app.state.db.with(|c| {
+      bibliamap_submissions::store::withdraw(c, 1, bibliamap_submissions::model::Actor::Owner, now)
+         .unwrap();
+   });
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE html LIKE '%Secret%'"
+      ),
+      0
+   );
 }

@@ -509,7 +509,7 @@ fn purge_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
       [id],
    )?;
    conn.execute(
-      "UPDATE email_outbox SET subject = '', text = '' WHERE submission_id = ?1",
+      "UPDATE email_outbox SET subject = '', text = '', html = NULL WHERE submission_id = ?1",
       [id],
    )?;
    Ok(())

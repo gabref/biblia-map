@@ -24,10 +24,38 @@ pub fn sha256_hex(bytes: &[u8]) -> String {
    hex(&Sha256::digest(bytes))
 }
 
-pub fn hmac_hex(key: &[u8], msg: &[u8]) -> String {
+fn hmac_bytes(key: &[u8], msg: &[u8]) -> [u8; 32] {
    let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(key).expect("HMAC takes any key length");
    mac.update(msg);
-   hex(&mac.finalize().into_bytes())
+   mac.finalize().into_bytes().into()
+}
+
+pub fn hmac_hex(key: &[u8], msg: &[u8]) -> String {
+   hex(&hmac_bytes(key, msg))
+}
+
+/// Derives receipt tokens, so a link can be rebuilt for mail while only its hash is stored.
+/// The key comes from `CHALLENGE_SECRET`: rotating that secret invalidates every receipt link.
+#[derive(Clone)]
+pub struct ReceiptKey([u8; 32]);
+
+impl ReceiptKey {
+   pub fn from_secret(secret: &[u8]) -> ReceiptKey {
+      ReceiptKey(hmac_bytes(secret, b"receipt-key-v1"))
+   }
+
+   /// base64url-no-pad(HMAC-SHA256(key, "bibliamap-receipt-v1\0" ‖ id ‖ "\0" ‖ generation)), both
+   /// numbers in decimal: 43 characters, the format of `random_token`.
+   pub fn token(&self, submission_id: i64, generation: i64) -> String {
+      let msg = format!("bibliamap-receipt-v1\0{submission_id}\0{generation}");
+      URL_SAFE_NO_PAD.encode(hmac_bytes(&self.0, msg.as_bytes()))
+   }
+}
+
+impl std::fmt::Debug for ReceiptKey {
+   fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+      f.write_str("ReceiptKey([redacted])")
+   }
 }
 
 const ID_ALPHABET: &[u8; 36] = b"abcdefghijklmnopqrstuvwxyz0123456789";
@@ -95,6 +123,44 @@ mod tests {
          hmac_hex(b"Jefe", b"what do ya want for nothing?"),
          "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
       );
+   }
+
+   #[test]
+   fn receipt_tokens_are_derived_from_the_secret_id_and_generation() {
+      let key = ReceiptKey::from_secret(b"a-challenge-secret-of-32-characters!");
+      let token = key.token(7, 0);
+      assert_eq!(token.len(), 43);
+      assert!(
+         token
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+      );
+      // stable: a second key from the same secret (a restart) gives the same token
+      let again = ReceiptKey::from_secret(b"a-challenge-secret-of-32-characters!");
+      assert_eq!(again.token(7, 0), token);
+      assert_ne!(key.token(7, 1), token);
+      assert_ne!(key.token(8, 0), token);
+      assert_ne!(key.token(70, 0), key.token(7, 0));
+      let other = ReceiptKey::from_secret(b"another-challenge-secret-32-chars!!!");
+      assert_ne!(other.token(7, 0), token);
+      // the published construction, so a later rewrite cannot change every link by accident
+      let inner = {
+         let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(
+            b"a-challenge-secret-of-32-characters!",
+         )
+         .unwrap();
+         mac.update(b"receipt-key-v1");
+         mac.finalize().into_bytes()
+      };
+      let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(&inner).unwrap();
+      mac.update(b"bibliamap-receipt-v1\x007\x000");
+      assert_eq!(token, URL_SAFE_NO_PAD.encode(mac.finalize().into_bytes()));
+   }
+
+   #[test]
+   fn the_receipt_key_never_prints() {
+      let key = ReceiptKey::from_secret(b"a-challenge-secret-of-32-characters!");
+      assert_eq!(format!("{key:?}"), "ReceiptKey([redacted])");
    }
 
    #[test]

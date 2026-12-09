@@ -1,6 +1,7 @@
 const ID_PATTERN = /^c_[a-z0-9]{10}$/;
 const CHUNK_SIZE = 100;
 const CACHE_MS = 600_000;
+const TIMEOUT_MS = 10_000;
 
 type Names = Record<string, string>;
 type Cache = Map<string, { name: string | undefined; expiresAt: number }>;
@@ -8,7 +9,8 @@ type Lookup = { ids: string[]; resolve: (names: Names) => void };
 
 let cache: Cache = new Map();
 let queue: Lookup[] = [];
-let inFlight = new Map<string, Promise<void>>();
+type Chunk = { ids: string[]; request: Promise<Names> };
+let inFlight = new Map<string, Chunk>();
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function namesFor(ids: string[], entries: Cache): Names {
@@ -25,31 +27,46 @@ function isFresh(entries: Cache, id: string, now: number): boolean {
 }
 
 async function fetchNames(ids: string[]): Promise<Names> {
-   const response = await fetch(`/api/contributors?ids=${ids.join(',')}`, { credentials: 'omit' });
-   if (!response.ok) throw new Error('Contributor lookup failed');
-   const data: unknown = await response.json();
-   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid contributor response');
+   const controller = new AbortController();
+   let timeout: ReturnType<typeof setTimeout> | undefined;
+   // The deadline covers the headers and the body; racing it also ends a fetch that ignores the signal.
+   const deadline = new Promise<never>((_, reject) => {
+      timeout = setTimeout(() => {
+         controller.abort();
+         reject(new Error('Contributor lookup timed out'));
+      }, TIMEOUT_MS);
+   });
+   const lookup = async (): Promise<Names> => {
+      const response = await fetch(`/api/contributors?ids=${ids.join(',')}`, { credentials: 'omit', signal: controller.signal });
+      if (!response.ok) throw new Error('Contributor lookup failed');
+      const data: unknown = await response.json();
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid contributor response');
 
-   const names: Names = {};
-   for (const id of ids) {
-      if (!Object.hasOwn(data, id)) continue;
-      const name = (data as Record<string, unknown>)[id];
-      if (typeof name !== 'string') throw new Error('Invalid contributor name');
-      names[id] = name;
+      const names: Names = {};
+      for (const id of ids) {
+         if (!Object.hasOwn(data, id)) continue;
+         const name = (data as Record<string, unknown>)[id];
+         if (typeof name !== 'string') throw new Error('Invalid contributor name');
+         names[id] = name;
+      }
+      return names;
+   };
+   const work = lookup();
+   work.catch(() => undefined);
+   try {
+      return await Promise.race([ work, deadline ]);
+   } finally {
+      clearTimeout(timeout);
    }
-   return names;
 }
 
-function requestChunk(ids: string[], entries: Cache, pending: Map<string, Promise<void>>): Promise<void> {
-   const request: Promise<void> = fetchNames(ids).then(names => {
-      const expiresAt = Date.now() + CACHE_MS;
-      // A successful response may omit an ID. Cache that miss for the same time as a name.
-      for (const id of ids) entries.set(id, { name: names[id], expiresAt });
-   }).finally(() => {
-      for (const id of ids) if (pending.get(id) === request) pending.delete(id);
+function requestChunk(ids: string[], pending: Map<string, Chunk>): Chunk {
+   const chunk: Chunk = { ids, request: undefined as unknown as Promise<Names> };
+   chunk.request = fetchNames(ids).finally(() => {
+      for (const id of ids) if (pending.get(id) === chunk) pending.delete(id);
    });
-   for (const id of ids) pending.set(id, request);
-   return request;
+   for (const id of ids) pending.set(id, chunk);
+   return chunk;
 }
 
 async function flushQueue(): Promise<void> {
@@ -63,14 +80,20 @@ async function flushQueue(): Promise<void> {
    const wanted = [ ...new Set(batch.flatMap(({ ids }) => ids)) ].filter(id => !isFresh(entries, id, now)).sort();
    // An ID that is already being fetched is not requested again: wait for that request instead.
    const missing = wanted.filter(id => !pending.has(id));
-   const requests = new Set<Promise<void>>(wanted.flatMap(id => pending.get(id) ?? []));
+   const chunks = new Set<Chunk>(wanted.flatMap(id => pending.get(id) ?? []));
 
    for (let i = 0; i < missing.length; i += CHUNK_SIZE) {
-      requests.add(requestChunk(missing.slice(i, i + CHUNK_SIZE), entries, pending));
+      chunks.add(requestChunk(missing.slice(i, i + CHUNK_SIZE), pending));
    }
 
    try {
-      await Promise.all(requests);
+      const results = await Promise.all([ ...chunks ].map(async ({ ids, request }) => ({ ids, names: await request })));
+      // Cache only once every request this flush depends on has succeeded.
+      const expiresAt = Date.now() + CACHE_MS;
+      for (const { ids, names } of results) {
+         // A successful response may omit an ID. Cache that miss for the same time as a name.
+         for (const id of ids) entries.set(id, { name: names[id], expiresAt });
+      }
       for (const lookup of batch) lookup.resolve(namesFor(lookup.ids, entries));
    } catch {
       for (const lookup of batch) lookup.resolve({});

@@ -270,8 +270,8 @@ describe('App on a phone', () => {
       expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
    });
 
-   it('marks the timeline tab current on the research submission routes', async () => {
-      await renderAt('/research/submit');
+   it.each([ '/research/submit', `/research/status/${'a'.repeat(43)}`, '/research/privacy' ])('marks the timeline tab current on %s', async (path) => {
+      await renderAt(path);
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
 
       expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');

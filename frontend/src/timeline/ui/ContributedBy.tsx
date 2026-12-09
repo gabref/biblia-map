@@ -12,7 +12,8 @@ export function ContributedBy({ ids }: { ids?: readonly string[] }): React.React
       if (!key) return;
       let current = true;
       void loadContributorNames(key.split(',')).then(found => { if (current) setNames({ key, names: found }); });
-      return () => { current = false; };
+      // A result never outlives its lookup: coming back to the same ids starts from nothing.
+      return () => { current = false; setNames(null); };
    }, [ key ]);
 
    const list = useMemo(() => {
@@ -22,5 +23,5 @@ export function ContributedBy({ ids }: { ids?: readonly string[] }): React.React
    if (list.length === 0) return null;
 
    const joined = new Intl.ListFormat(INTL_TAGS[locale], { type: 'conjunction' }).format(list);
-   return <p className="caption">{t('contrib.researchBy', { names: joined })}</p>;
+   return <p className="caption t-caption">{t('contrib.researchBy', { names: joined })}</p>;
 }

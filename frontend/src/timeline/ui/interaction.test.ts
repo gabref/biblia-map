@@ -182,7 +182,7 @@ it('draws a continuous viewport gesture and commits only when it ends', () => {
    expect(result.current.view).toBe(initial);
    act(() => { pointer('pointerup', window, { id: 1, x: 140, kind: 'touch' }); });
    expect(result.current.view).toEqual({ x: -60, y: 0, k: 2 });
-   expect(result.current.dragged()).toBe(false); // a touch gesture has no release click to drop
+   expect(result.current.dragged()).toBe(false); // pinch: touch events, no pointer release to match
 });
 
 it('previews time chart pan and pinch without committing intermediate windows', async () => {
@@ -356,15 +356,33 @@ it('a click elsewhere neither matches nor consumes the guard', () => {
    click(el);
    expect(seen).toEqual([ true ]);
 });
-it('does not arm after a canceled or touch gesture', () => {
+it('does not arm after a canceled gesture', () => {
    vi.useFakeTimers();
-   for (const [ kind, release ] of [ [ 'mouse', 'pointercancel' ], [ 'touch', 'pointerup' ] ]) {
-      document.body.innerHTML = '';
-      const { el, seen, drag } = dragSetup(kind, release);
-      drag();
-      click(el);
-      expect(seen).toEqual([ false ]);
-   }
+   const { el, seen, drag } = dragSetup('mouse', 'pointercancel');
+   drag();
+   click(el);
+   expect(seen).toEqual([ false ]);
+});
+it('drops the click of a short touch drag too', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup('touch');
+   drag();
+   click(el);
+   expect(seen).toEqual([ true ]);
+});
+it('matches the click to the released pointer when the browser reports one', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   drag();
+   const pc = (pointerId: number, pointerType: string) =>
+      el.dispatchEvent(new PointerEvent('click', { bubbles: true, detail: 1, pointerId, pointerType }));
+   pc(2, 'mouse');
+   vi.advanceTimersByTime(0);
+   pc(1, 'touch');
+   vi.advanceTimersByTime(0);
+   expect(seen).toEqual([ false, false ]);
+   pc(1, 'mouse');
+   expect(seen).toEqual([ false, false, true ]);
 });
 it('hover works again right after a drag that produced no click', () => {
    vi.useFakeTimers();

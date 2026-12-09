@@ -78,9 +78,9 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
    };
 }
 const CLICK_GUARD_EXPIRY = 1000;
-/** Only a released mouse or pen produces the click to drop: a canceled gesture or a touch drag has none. */
-export function clickFollows(release?: PointerEvent): boolean {
-   return !!release && release.type === 'pointerup' && release.pointerType !== 'touch';
+/** A released pointer may be followed by a click (touch too: a short drag still taps); a canceled gesture has none. */
+export function clickFollows(release?: PointerEvent): release is PointerEvent {
+   return !!release && release.type === 'pointerup';
 }
 /**
  * Swallows exactly the pointer click the browser fires after a drag release on `el`. Armed on release, it is
@@ -88,14 +88,15 @@ export function clickFollows(release?: PointerEvent): boolean {
  * active through that click's dispatch. Keyboard and assistive clicks (detail 0) and clicks elsewhere never
  * match and never consume it. A fresh pointerdown or a 1 s expiry disarms it, so a later click is never dropped.
  */
-export function useClickGuard(): { arm(el: Element): void; active(): boolean } {
-   const guard = useRef<{ arm(el: Element): void; active(): boolean; stop(): void } | null>(null);
+export function useClickGuard(): { arm(el: Element, release: PointerEvent): void; active(): boolean } {
+   const guard = useRef<{ arm(el: Element, release: PointerEvent): void; active(): boolean; stop(): void } | null>(null);
    if (!guard.current) {
       let armed: Element | null = null;
+      let pointer: { id: number; type: string } | null = null;
       let inDispatch = false, matched = false;
       let timer: ReturnType<typeof setTimeout> | undefined, settle: ReturnType<typeof setTimeout> | undefined;
       const stop = () => {
-         armed = null;
+         armed = pointer = null;
          inDispatch = matched = false;
          clearTimeout(timer);
          clearTimeout(settle);
@@ -106,7 +107,9 @@ export function useClickGuard(): { arm(el: Element): void; active(): boolean } {
       function onClick(e: MouseEvent) {
          if (!armed) return;
          const t = e.target instanceof Node ? e.target : null;
-         const hit = e.detail !== 0 && !!t && (armed.contains(t) || t.contains(armed));
+         // Where the browser gives the click a pointer (a PointerEvent click), it must be the released one.
+         const same = !(e instanceof PointerEvent) || !e.pointerId || !pointer || (e.pointerId === pointer.id && e.pointerType === pointer.type);
+         const hit = e.detail !== 0 && same && !!t && (armed.contains(t) || t.contains(armed));
          // Handlers of this dispatch see the verdict for this click only; a miss leaves the guard armed.
          inDispatch = true;
          matched = hit;
@@ -114,9 +117,10 @@ export function useClickGuard(): { arm(el: Element): void; active(): boolean } {
          settle = setTimeout(hit ? stop : () => { inDispatch = matched = false; }, 0);
       }
       guard.current = {
-         arm(el) {
+         arm(el, release) {
             stop();
             armed = el;
+            pointer = { id: release.pointerId, type: release.pointerType };
             window.addEventListener('click', onClick, true);
             window.addEventListener('pointerdown', stop, true);
             timer = setTimeout(stop, CLICK_GUARD_EXPIRY);
@@ -145,7 +149,7 @@ export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enable
             if (firstMove) width = el.getBoundingClientRect().width || 1;
             pan(dx / width, firstMove);
          },
-         (interrupted, release) => { moving.current = false; if (!interrupted && clickFollows(release)) guard.arm(el); end(); },
+         (interrupted, release) => { moving.current = false; if (!interrupted && clickFollows(release)) guard.arm(el, release); end(); },
          { get touch() { return touch.current; } },
       );
    });

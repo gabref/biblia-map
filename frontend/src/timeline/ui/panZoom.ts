@@ -91,7 +91,7 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
          pinch = null;
       }
       const unbind = bindDrag(el, (dx, dy) => pan(dx, dy, true), (interrupted, release) => {
-         if (!interrupted && clickFollows(release)) guard.arm(el);
+         if (!interrupted && clickFollows(release)) guard.arm(el, release);
          // The second pointer extends the same gesture into a pinch.
          if (!interrupted) commit();
       });

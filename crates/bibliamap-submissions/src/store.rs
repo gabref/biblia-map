@@ -427,7 +427,7 @@ pub fn receipt_token(
    conn: &Connection,
    key: &ReceiptKey,
    id: i64,
-) -> Result<Option<String>, StoreError> {
+) -> rusqlite::Result<Option<String>> {
    let row: Option<(Option<String>, i64)> = conn
       .query_row(
          "SELECT receipt_hash, receipt_generation FROM submission WHERE id = ?1",

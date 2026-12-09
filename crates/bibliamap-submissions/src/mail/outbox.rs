@@ -295,12 +295,7 @@ fn fill_receipt_link(
    }
    let token = match submission_id {
       None => None,
-      Some(id) => {
-         crate::store::receipt_token(conn, &cfg.receipt_key(), id).map_err(|err| match err {
-            crate::store::StoreError::Db(db) => db,
-            other => rusqlite::Error::ToSqlConversionFailure(Box::new(other)),
-         })?
-      }
+      Some(id) => crate::store::receipt_token(conn, &cfg.receipt_key(), id)?,
    };
    let Some(token) = token else {
       return Ok(None);

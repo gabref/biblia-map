@@ -43,3 +43,13 @@ it('says that the owner may check a link with a link-safety service', async () =
    render(<PrivacyPage datasetId="nwt" params={{}} />);
    expect(await screen.findByText(/Google Safe Browsing or VirusTotal, to check it/i)).toBeVisible();
 });
+
+it('says that an answer is emailed to the owner and how long the copy stays', async () => {
+   vi.stubGlobal('fetch', vi.fn(async () => Response.json({ controller: 'C', contact: 'c@example.test' })));
+   render(<PrivacyPage datasetId="nwt" params={{}} />);
+   expect(
+      await screen.findByText(
+         /your answer is emailed to the owner through Resend.*copy of that email in its outbox for 2 days after sending/i,
+      ),
+   ).toBeVisible();
+});

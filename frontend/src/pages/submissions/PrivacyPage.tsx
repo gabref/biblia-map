@@ -40,6 +40,7 @@ export function PrivacyPage(_props: BasePageProps): React.ReactElement {
          <h2>{t('privacy.recipients.title')}</h2>
          <p>{t('privacy.recipients.host')}</p>
          <p>{t('privacy.recipients.resend')}</p>
+         <p>{t('privacy.recipients.answers')}</p>
          <p>{t('privacy.recipients.link')}</p>
          <p>{t('privacy.recipients.linkcheck')}</p>
          <p>{t('privacy.recipients.transfer')}</p>

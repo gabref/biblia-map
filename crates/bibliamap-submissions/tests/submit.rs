@@ -550,3 +550,107 @@ async fn many_outside_links_are_not_spam() {
          .contains(">More than 5 outside sites</span>")
    );
 }
+
+fn outbox_row(
+   app: &TestApp,
+) -> (
+   String,
+   Option<String>,
+   Option<i64>,
+   Option<i64>,
+   Option<String>,
+) {
+   app.state.db.with(|c| {
+      c.query_row(
+         "SELECT text, html, sent_at, failed_at, last_error FROM email_outbox",
+         [],
+         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+      )
+      .unwrap()
+   })
+}
+
+#[tokio::test]
+async fn the_marker_guard_checks_the_rendered_notice_not_the_stand_in() {
+   let app = TestApp::new();
+   let res = app.submit(valid_form()).await;
+   assert_eq!(res.status, 202);
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   // queued: the stand-in, itself a U+0001 marker
+   let (queued, ..) = outbox_row(&app);
+   assert_eq!(queued, bibliamap_submissions::mail::notices::OWNER_NOTICE);
+   let d = deliver_due(&app.state).await;
+   assert_eq!(d.sent, 1);
+   // sent after the render and the link: no marker, and the row is not failed
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(
+      !mail.subject.contains('\u{1}') && !mail.text.contains('\u{1}') && !html.contains('\u{1}')
+   );
+   assert!(mail.text.contains(&format!("/research/status/{token}")));
+   let (_, _, sent_at, failed_at, last_error) = outbox_row(&app);
+   assert!(sent_at.is_some());
+   assert_eq!((failed_at, last_error), (None, None));
+}
+
+#[tokio::test]
+async fn a_retried_owner_notice_sends_the_first_rendering() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/abc"}
+   ]);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202);
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   app.mailer
+      .fail_next(bibliamap_submissions::mail::MailError::Retry(
+         "HTTP 503".into(),
+      ));
+   let d = deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.retried), (0, 1));
+   assert!(app.mailer.sent().is_empty());
+   // the first pass rendered the notice into the row, with the placeholder only
+   let (first_text, first_html, sent_at, failed_at, _) = outbox_row(&app);
+   assert_eq!((sent_at, failed_at), (None, None));
+   assert!(first_text.contains("livius") && !first_text.contains("/research/status/"));
+   assert!(first_text.contains(bibliamap_submissions::mail::outbox::RECEIPT_LINK));
+
+   // The owner trusts the site before the retry: the retry still sends the first rendering, under
+   // the same idempotency key, and the link is filled in again.
+   app.state.db.with(|c| {
+      let trust =
+         bibliamap_submissions::trust::Trust::load(c, &app.state.cfg.public_base_url).unwrap();
+      bibliamap_submissions::trust::add_site(c, &trust, "livius.org", 1).unwrap();
+   });
+   app.clock.advance(60);
+   let d = deliver_due(&app.state).await;
+   assert_eq!(d.sent, 1);
+   let sent = app.mailer.sent();
+   assert_eq!(sent.len(), 1);
+   let mail = &sent[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(
+      !html.contains("href=\"https://www.livius.org"),
+      "rendered again"
+   );
+   assert!(mail.text.contains("[Unknown site, not linked]"));
+   let link = format!("https://bibliamap.example.test/research/status/{token}");
+   // the same body as the stored rendering, with the link variant kept and filled in
+   let with_link = |stored: &str| {
+      let on = bibliamap_submissions::mail::outbox::LINK_ON;
+      let off = bibliamap_submissions::mail::outbox::LINK_OFF;
+      let end = bibliamap_submissions::mail::outbox::LINK_END;
+      let (head, rest) = stored.split_once(on).unwrap();
+      let (kept, rest) = rest.split_once(off).unwrap();
+      let (_, tail) = rest.split_once(end).unwrap();
+      format!("{head}{kept}{tail}")
+         .replace(bibliamap_submissions::mail::outbox::RECEIPT_LINK, &link)
+   };
+   assert_eq!(mail.text, with_link(&first_text));
+   assert!(!mail.text.contains("unavailable"));
+   assert!(!mail.text.contains('\u{1}') && !html.contains('\u{1}'));
+   let (text, kept, sent_at, ..) = outbox_row(&app);
+   assert!(sent_at.is_some());
+   assert_eq!((text, kept), (first_text, first_html));
+}

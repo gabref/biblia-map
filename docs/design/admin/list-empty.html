@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Submissions · BibliaMap admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/api/admin/"><svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg><span class="brand-name">BibliaMap</span> <span class="brand-tag">admin</span></a>
+<nav class="bar-nav" aria-label="Sections"><a href="/api/admin/" aria-current="page">Submissions</a><a href="/api/admin/credits">Credits</a></nav>
+<form class="bar-out" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><button type="submit" class="btn btn--ghost">Log out</button></form>
+</header>
+<main id="main" class="page page--list">
+<header class="page-head">
+<h1>Submissions</h1>
+</header>
+<nav class="states" aria-label="Filter by state">
+<ul class="states-row">
+<li><a class="state-tab" href="/api/admin/"><span class="state-tab-n">7</span> <span class="state-tab-l">All open</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=received"><span class="state-tab-n">3</span> <span class="state-tab-l">New</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=in_review"><span class="state-tab-n">3</span> <span class="state-tab-l">In review</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=needs_info" aria-current="page"><span class="state-tab-n state-tab-n--zero">0</span> <span class="state-tab-l">Waiting</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=accepted"><span class="state-tab-n">1</span> <span class="state-tab-l">Accepted</span></a></li>
+</ul>
+<ul class="states-row states-row--closed">
+<li><a class="state-tab" href="/api/admin/?state=published"><span class="state-tab-n">12</span> <span class="state-tab-l">Published</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=rejected"><span class="state-tab-n">4</span> <span class="state-tab-l">Rejected</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=withdrawn"><span class="state-tab-n">1</span> <span class="state-tab-l">Withdrawn</span></a></li>
+<li><a class="state-tab" href="/api/admin/?state=spam"><span class="state-tab-n">2</span> <span class="state-tab-l">Spam</span></a></li>
+</ul>
+</nav>
+<div class="list-head">
+<h2>Waiting for answer</h2>
+<p>You asked a question. Nothing to do until the contributor answers.</p>
+</div>
+<div class="empty">
+<p class="empty-title">No questions waiting</p>
+<p>A submission comes here when you ask its contributor a question.</p>
+<p><a href="/api/admin/">See all open submissions</a></p>
+</div>
+</main>
+</body>
+</html>

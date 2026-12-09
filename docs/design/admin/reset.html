@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Choose a new password · BibliaMap admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="main" class="page page--auth">
+<p class="auth-brand"><svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg><span class="brand-name">BibliaMap</span> <span class="brand-tag">admin</span></p>
+<section class="auth-card" aria-labelledby="auth-h">
+<h1 id="auth-h">Choose a new password</h1>
+<p class="banner banner--error" role="alert">The passwords do not match.</p>
+<form method="post" action="/api/admin/reset/8Jm2xQv7Lr0cT5nYb1WzKd9sHf3uEaPo">
+<div class="field">
+<label for="password">New password</label>
+<input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required aria-describedby="password-hint">
+<p class="hint" id="password-hint">12 characters or more.</p>
+</div>
+<div class="field">
+<label for="password2">The same again</label>
+<input id="password2" name="password2" type="password" autocomplete="new-password" minlength="12" required>
+</div>
+<button type="submit" class="btn btn--primary btn--block">Set the password</button>
+</form>
+<p class="hint">After this, every signed-in session ends and you sign in again with the new password.</p>
+</section>
+</main>
+</body>
+</html>

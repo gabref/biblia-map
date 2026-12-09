@@ -384,6 +384,16 @@ it('matches the click to the released pointer when the browser reports one', () 
    pc(1, 'mouse');
    expect(seen).toEqual([ false, false, true ]);
 });
+it('a pointer id of 0 is a real id: a mouse click 0 does not match a touch release 1', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup('touch');
+   drag();
+   el.dispatchEvent(new PointerEvent('click', { bubbles: true, detail: 1, pointerId: 0, pointerType: 'mouse' }));
+   vi.advanceTimersByTime(0);
+   expect(seen).toEqual([ false ]);
+   click(el); // a plain MouseEvent click falls back to containment and is dropped
+   expect(seen).toEqual([ false, true ]);
+});
 it('hover works again right after a drag that produced no click', () => {
    vi.useFakeTimers();
    const { drag, result } = dragSetup();

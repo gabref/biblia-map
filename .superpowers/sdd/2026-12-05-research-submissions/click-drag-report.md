@@ -10,3 +10,6 @@ Commit 81d2360. I1: guard armed with the chart element; consumed only by a point
 
 ## Fix round 2
 Touch releases now arm the guard (a short touch drag still fires a click in Chromium); only pointercancel does not. The guard stores the released pointer's id and type and, when the click is a PointerEvent with a pointerId, requires them to match; otherwise falls back to the containment check. New Playwright regression (mobile project, timeline-genealogy.spec.ts): a 4 px touch drag on a name does not select it (verified red without the fix). Unit tests: touch drag click dropped, pointer-id/type mismatch passes. Checks: typecheck ok, vitest 976 pass, build ok, Playwright main/regions/prophecies/genealogy 48 passed, 20 skipped.
+
+## Fix round 3
+Pointer id 0 is now a real id: every PointerEvent click is compared on id and type; plain MouseEvent clicks keep the containment fallback. Unit test: mouse click id 0 after a touch release id 1 is not matched. Checks: typecheck ok, vitest 977 pass, build ok, Playwright 48 passed/20 skipped.

@@ -108,7 +108,7 @@ export function useClickGuard(): { arm(el: Element, release: PointerEvent): void
          if (!armed) return;
          const t = e.target instanceof Node ? e.target : null;
          // Where the browser gives the click a pointer (a PointerEvent click), it must be the released one.
-         const same = !(e instanceof PointerEvent) || !e.pointerId || !pointer || (e.pointerId === pointer.id && e.pointerType === pointer.type);
+         const same = !(e instanceof PointerEvent) || !pointer || (e.pointerId === pointer.id && e.pointerType === pointer.type);
          const hit = e.detail !== 0 && same && !!t && (armed.contains(t) || t.contains(armed));
          // Handlers of this dispatch see the verdict for this click only; a miss leaves the guard armed.
          inDispatch = true;

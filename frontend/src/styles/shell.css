@@ -761,6 +761,167 @@
          0 0 0 1px var(--line);
    }
 
+   /* ---------- Collapsible left menu (desktop, above 1100px; the toggle is not rendered below that) ---------- */
+   .nav-rail-toggle {
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-3);
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      place-items: center;
+      color: var(--ink-3);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition:
+         color var(--dur-fast) var(--ease-standard),
+         background-color var(--dur-fast) var(--ease-standard);
+   }
+
+   .nav-rail-toggle:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   /* Rail: 64px of icons. Every control keeps its accessible name; only the visible words go. */
+   .app-shell.is-rail {
+      --sidebar-width: 64px;
+   }
+
+   .is-rail .sidebar {
+      z-index: var(--z-nav);
+      align-items: center;
+      padding-inline: var(--space-2);
+      overflow: hidden auto;
+   }
+
+   .is-rail .nav-rail-toggle {
+      position: static;
+      order: 0;
+   }
+
+   .is-rail .brand {
+      padding: 0;
+   }
+
+   .is-rail .brand > span:not(.brand-mark),
+   .is-rail .search-trigger__label,
+   .is-rail .search-trigger__keys,
+   .is-rail .nav-link__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+      clip-path: inset(50%);
+   }
+
+   .is-rail .shell-search {
+      width: 2.5rem;
+   }
+
+   .is-rail .search-trigger {
+      justify-content: center;
+      width: 2.5rem;
+      padding: 0;
+   }
+
+   .is-rail .nav-list {
+      width: 2.5rem;
+   }
+
+   .is-rail .nav-link {
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+   }
+
+   .is-rail .nav-link::before {
+      left: calc(var(--space-2) * -1);
+   }
+
+   .is-rail .nav-count {
+      position: absolute;
+      top: 0;
+      right: -2px;
+      min-width: 1rem;
+      margin: 0;
+      padding: 0 3px;
+      font-size: 0.625rem;
+   }
+
+   .is-rail .nav-sublist,
+   .is-rail .dataset-badge,
+   .is-rail .language-switcher,
+   .is-rail .sidebar-links,
+   .is-rail .sidebar-credit {
+      display: none;
+   }
+
+   .is-rail .sidebar-tools {
+      flex-direction: column;
+      align-items: center;
+   }
+
+   /* Timeline views in the rail: a disclosure button under the icon, a panel to the right of the rail. */
+   .rail-views__button {
+      display: grid;
+      width: 2.5rem;
+      height: 1.5rem;
+      margin-top: 2px;
+      padding: 0;
+      place-items: center;
+      color: var(--ink-3);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+   }
+
+   .rail-views__button:hover,
+   .rail-views__button[aria-expanded="true"] {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel {
+      position: fixed;
+      left: calc(var(--sidebar-width) + var(--space-1));
+      z-index: var(--z-nav);
+      display: grid;
+      min-width: 12rem;
+      max-height: calc(100dvh - 16px);
+      overflow-y: auto;
+      padding: var(--space-2);
+      color: var(--ink-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-2);
+      font-size: var(--text-sm);
+   }
+
+   .rail-views__panel a {
+      padding: var(--space-2) var(--space-3);
+      color: inherit;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+   }
+
+   .rail-views__panel a:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel a[aria-current="page"] {
+      box-shadow: inset 3px 0 var(--select);
+      color: var(--select);
+      font-weight: 650;
+   }
+
    /* Wide sidebar: the edition picker gets its own row; language + theme sit below it. */
    @media (min-width: 1101px) {
       .sidebar:has(.nav-sublist) {

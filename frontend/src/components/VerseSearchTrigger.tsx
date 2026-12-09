@@ -11,10 +11,12 @@ export interface VerseSearchTriggerProps {
    /** Hover/focus: a good moment to fetch the palette chunk. */
    onIntent?: () => void;
    className?: string;
+   /** Tooltip, for the icon-only rail. */
+   title?: string;
 }
 
 /** Shell button that opens the verse search palette; looks like a search field on wide screens. */
-export function VerseSearchTrigger({ onOpen, onIntent, className }: VerseSearchTriggerProps): React.ReactElement {
+export function VerseSearchTrigger({ onOpen, onIntent, className, title }: VerseSearchTriggerProps): React.ReactElement {
    const t = useT();
    const phone = useMediaQuery('(max-width: 760px)');
 
@@ -23,6 +25,7 @@ export function VerseSearchTrigger({ onOpen, onIntent, className }: VerseSearchT
          type="button"
          className={cx('search-trigger', className)}
          onClick={onOpen}
+         title={title}
          onPointerEnter={onIntent}
          onFocus={onIntent}
          // The long label is hidden on narrow screens (icon only on tablets, a short label on phones):

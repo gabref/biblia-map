@@ -30,6 +30,8 @@ export const en = {
    'shell.nav.search': 'Search',
    'shell.nav.more': 'More',
    'shell.nav.styleguide': 'Styleguide',
+   'shell.nav.collapse': 'Collapse the menu to icons',
+   'shell.nav.expand': 'Expand the menu',
    'shell.tab.home': 'Home',
    'shell.tab.verse': 'Study',
    'shell.tab.read': 'Read',

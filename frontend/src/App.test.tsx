@@ -1,7 +1,7 @@
 /**
  * Shell routing integration: real router + App, stub pages (no lazy chunks, no JSON).
  */
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
@@ -314,5 +314,95 @@ describe('App on a phone', () => {
       expect(within(group).getByRole('radio', { name: /Study Bible \(EN\)/ })).toBeChecked();
       expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
       expect(screen.getAllByRole('button', { name: 'Italiano' }).length).toBeGreaterThan(0);
+   });
+});
+
+describe('App left menu rail', () => {
+   beforeEach(() => {
+      window.localStorage.clear();
+      __resetStudyStoreForTests();
+      window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(min-width: 1101px)',
+         media: query,
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+   });
+
+   afterEach(() => {
+      vi.unstubAllGlobals();
+      window.history.replaceState({}, '', '/');
+   });
+
+   it('folds to a rail: toggle state, titles on the icons, choice remembered', async () => {
+      await renderAt('/');
+      const toggle = screen.getByRole('button', { name: 'Collapse the menu to icons' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+
+      fireEvent.click(toggle);
+      const open = screen.getByRole('button', { name: 'Expand the menu' });
+      expect(open).toHaveAttribute('aria-expanded', 'false');
+      expect(document.querySelector('.app-shell')).toHaveClass('is-rail');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('title', 'Research');
+      expect(window.localStorage.getItem('biblia-map:navRail')).toBe('1');
+
+      fireEvent.click(open);
+      expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+      expect(nav.getByRole('link', { name: 'Research' })).not.toHaveAttribute('title');
+   });
+
+   it('lists the timeline views in a flyout while folded: opens, marks the current view, Escape returns focus, a link closes it', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      await renderAt('/timeline/regions');
+      const button = screen.getByRole('button', { name: 'Timeline views' });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+      const group = within(screen.getByRole('group', { name: 'Timeline views' }));
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveAttribute('aria-current', 'page');
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveFocus();
+      expect(group.getByRole('link', { name: 'Map in time' })).toHaveAttribute('href', '/timeline/map');
+
+      fireEvent.keyDown(group.getByRole('link', { name: 'Map in time' }), { key: 'Escape' });
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+      expect(button).toHaveFocus();
+
+      fireEvent.click(button);
+      fireEvent.click(within(screen.getByRole('group', { name: 'Timeline views' })).getByRole('link', { name: 'Map in time' }));
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+   });
+
+   it('has no flyout button when the menu is open', async () => {
+      await renderAt('/timeline/regions');
+      expect(screen.queryByRole('button', { name: 'Timeline views' })).toBeNull();
+   });
+
+   it('starts folded when the choice was stored', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      await renderAt('/');
+      expect(document.querySelector('.app-shell')).toHaveClass('is-rail');
+   });
+});
+
+describe('App left menu on a tablet', () => {
+   it('has no rail toggle below 1101px (the menu is a tab bar there)', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(max-width: 1100px)', media: query,
+         addEventListener: () => undefined, removeEventListener: () => undefined,
+      }));
+      try {
+         await renderAt('/');
+         expect(screen.queryByRole('button', { name: /Collapse the menu|Expand the menu/ })).toBeNull();
+         expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+      } finally {
+         vi.unstubAllGlobals();
+         window.localStorage.clear();
+      }
    });
 });

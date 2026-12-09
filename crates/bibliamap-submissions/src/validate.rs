@@ -71,19 +71,46 @@ pub struct CleanSubmission {
    pub lang: Lang,
 }
 
-/// NFC, `\r\n` to `\n`, trim; then reject control characters and over-long text.
+/// The format characters (Unicode category Cf, Unicode 15): bidi controls, zero-width spaces and
+/// joiners, the word joiner, the byte order mark, soft hyphen, tags and the like. Invisible, so they
+/// only serve to make text look like something else.
+fn is_format_char(c: char) -> bool {
+   matches!(
+      c,
+      '\u{00AD}'
+         | '\u{0600}'..='\u{0605}'
+         | '\u{061C}'
+         | '\u{06DD}'
+         | '\u{070F}'
+         | '\u{0890}'..='\u{0891}'
+         | '\u{08E2}'
+         | '\u{180E}'
+         | '\u{200B}'..='\u{200F}'
+         | '\u{202A}'..='\u{202E}'
+         | '\u{2060}'..='\u{2064}'
+         | '\u{2066}'..='\u{206F}'
+         | '\u{FEFF}'
+         | '\u{FFF9}'..='\u{FFFB}'
+         | '\u{110BD}'
+         | '\u{110CD}'
+         | '\u{13430}'..='\u{1343F}'
+         | '\u{1BCA0}'..='\u{1BCA3}'
+         | '\u{1D173}'..='\u{1D17A}'
+         | '\u{E0001}'
+         | '\u{E0020}'..='\u{E007F}'
+   )
+}
+
+/// NFC, `\r\n` to `\n`, trim; then reject control and format characters and over-long text.
 /// Length counts Unicode scalar values after normalisation.
 pub fn clean_text(raw: &str, max: usize, multiline: bool) -> Result<String, &'static str> {
    let normal: String = raw.nfc().collect();
    let text = normal.replace("\r\n", "\n");
    // Check before trimming so Unicode separators at the edges are refused too.
-   if text.chars().any(|c| {
-      matches!(
-         c,
-         '\u{061C}' | '\u{200E}' | '\u{200F}' | '\u{2028}' | '\u{2029}'
-            | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}'
-      )
-   }) {
+   if text
+      .chars()
+      .any(|c| matches!(c, '\u{2028}' | '\u{2029}') || is_format_char(c))
+   {
       return Err("control_chars");
    }
    let text = text.trim();
@@ -159,6 +186,32 @@ fn has_real_host(link: &str) -> bool {
       && host
          .bytes()
          .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+}
+
+/// The `host[:port]` of a link that is safe to make clickable in mail: lowercase `https://`, a real
+/// host (`has_real_host`: ASCII `[A-Za-z0-9.-]`, a dot, an optional numeric port, no `\` anywhere),
+/// and no `@`, `%`, whitespace, control or format character anywhere. `None` means: show it as text.
+pub fn safe_link_authority(link: &str) -> Option<&str> {
+   let rest = link.strip_prefix("https://")?;
+   let bad = |c: char| {
+      matches!(c, '@' | '%' | '\\' | '"' | '<' | '>')
+         || c.is_whitespace()
+         || c.is_control()
+         || is_format_char(c)
+   };
+   if link.chars().any(bad) || !has_real_host(link) {
+      return None;
+   }
+   rest.split(['/', '?', '#']).next()
+}
+
+/// Whether the host part of a link (with or without `https://`) has characters a browser would
+/// show in another form (non-ASCII, as in internationalised names) or that a host cannot have (`_`).
+/// Only for text that looks like a host, with a dot.
+fn has_foreign_host_chars(link: &str) -> bool {
+   let rest = link.strip_prefix("https://").unwrap_or(link);
+   let authority = rest.split(['/', '?', '#']).next().unwrap_or_default();
+   authority.contains('.') && authority.chars().any(|c| !c.is_ascii() || c == '_')
 }
 
 /// Match a dotted hostname with an optional port, not a path or a different URL scheme.
@@ -351,8 +404,15 @@ impl Collector {
             self.push(field, "too_long", Some(max));
             return None;
          }
+      } else if has_foreign_host_chars(&text) {
+         self.push(field, "host_chars", None);
+         return None;
       } else {
          self.push(field, "https_only", None);
+         return None;
+      }
+      if has_foreign_host_chars(&text) {
+         self.push(field, "host_chars", None);
          return None;
       }
       if text.contains(char::is_whitespace) || !has_real_host(&text) {
@@ -548,6 +608,38 @@ mod tests {
    }
 
    #[test]
+   fn invisible_format_characters_are_refused() {
+      for c in [
+         '\u{00AD}',
+         '\u{0600}',
+         '\u{06DD}',
+         '\u{180E}',
+         '\u{200B}',
+         '\u{200C}',
+         '\u{200D}',
+         '\u{2060}',
+         '\u{2064}',
+         '\u{206A}',
+         '\u{FEFF}',
+         '\u{FFF9}',
+         '\u{1D173}',
+         '\u{E0001}',
+         '\u{E0041}',
+      ] {
+         for multiline in [false, true] {
+            assert_eq!(
+               clean_text(&format!("a{c}b"), 20, multiline),
+               Err("control_chars"),
+               "{:04X}",
+               c as u32
+            );
+         }
+      }
+      assert_eq!(check_name("An\u{200B}na"), Err("control_chars"));
+      assert!(clean_text("perché è così", 20, false).is_ok());
+   }
+
+   #[test]
    fn bidi_controls_and_unicode_separators_are_refused() {
       for c in [
          '\u{061C}', '\u{200E}', '\u{200F}', '\u{2028}', '\u{2029}', '\u{202A}', '\u{202B}',
@@ -672,10 +764,8 @@ mod tests {
          r"https://evil.example\.wol.jw.org/x",
          r"evil.example\.wol.jw.org/x",
          r"https://wol.jw.org/a\b",
-         "https://wol_jw.org/x",
          "https://wol.jw.org%2eevil.example/x",
          "https://wol.jw.org:80a/x",
-         "https://exämple.org/x",
       ] {
          let mut form = good_form();
          form.existing_entry = Some(input.into());
@@ -685,6 +775,62 @@ mod tests {
          assert!(has(&errors, "sources[0].link", "invalid"), "{input}");
       }
       assert!(has_real_host("https://wol.jw.org:8443/x"));
+   }
+
+   #[test]
+   fn international_and_underscore_hosts_get_their_own_hint() {
+      for input in [
+         "https://wol_jw.org/x",
+         "https://exämple.org/x",
+         "https://w\u{043E}l.jw.org/x",
+         "exämple.org/x",
+         "a_b.example.org",
+      ] {
+         let mut form = good_form();
+         form.existing_entry = Some(input.into());
+         form.sources[0].link = Some(input.into());
+         let errors = errors_of(form);
+         assert!(has(&errors, "existingEntry", "host_chars"), "{input}");
+         assert!(has(&errors, "sources[0].link", "host_chars"), "{input}");
+      }
+      // text that is no host at all keeps the general message
+      let mut form = good_form();
+      form.sources[0].link = Some("perché".into());
+      assert!(has(&errors_of(form), "sources[0].link", "https_only"));
+      // the punycode form passes
+      let mut form = good_form();
+      form.sources[0].link = Some("https://xn--exmple-cua.org/x".into());
+      assert!(validate_form(form).is_ok());
+   }
+
+   #[test]
+   fn only_plain_https_hosts_are_safe_to_link() {
+      for (link, authority) in [
+         ("https://wol.jw.org/x", "wol.jw.org"),
+         ("https://wol.jw.org", "wol.jw.org"),
+         ("https://a.example:8443?q=1", "a.example:8443"),
+         ("https://Wol.JW.org#f", "Wol.JW.org"),
+      ] {
+         assert_eq!(safe_link_authority(link), Some(authority), "{link}");
+      }
+      for link in [
+         r"https://evil.example\wol.jw.org/x",
+         r"https://wol.jw.org/a\b",
+         "https://w\u{043E}l.jw.org/x",
+         "https://wol.jw.org%2eevil.example/x",
+         "https://u@wol.jw.org/x",
+         "https://wol_jw.org/x",
+         "https://wol.jw.org:x/",
+         "https://wol.jw.org/a b",
+         "https://wol.jw.org/\u{200B}",
+         "http://wol.jw.org/x",
+         "HTTPS://wol.jw.org/x",
+         "javascript:alert(1)",
+         "https://",
+         "https://nodot/x",
+      ] {
+         assert_eq!(safe_link_authority(link), None, "{link}");
+      }
    }
 
    #[test]

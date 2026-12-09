@@ -251,6 +251,16 @@ it('shows field errors next to their fields and links there from the summary', a
    expect(link).toHaveFocus();
 });
 
+it('explains how to write an international or underscore host', async () => {
+   mockSubmit(() => Response.json({ errors: [{ field: 'sources[0].link', code: 'host_chars' }] }, { status: 422 }));
+   open();
+   fill();
+   screen.getAllByLabelText('Link')[0].scrollIntoView = vi.fn();
+   fireEvent.click(send());
+   await advance(6_000);
+   expect(screen.getAllByText(/as shown in the browser bar, e\.g\. https:\/\/xn--/i)[0]).toBeVisible();
+});
+
 it('shows a too long message on a non-JSON 413', async () => {
    mockSubmit(() => new Response('Payload Too Large', { status: 413 }));
    open();

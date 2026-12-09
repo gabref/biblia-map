@@ -137,6 +137,40 @@ mod tests {
       );
    }
 
+   #[test]
+   fn host_of_stops_at_a_backslash_and_drops_credentials_and_port() {
+      for (link, host) in [
+         ("https://wol.jw.org/x", Some("wol.jw.org")),
+         ("http://WOL.jw.org.", Some("wol.jw.org")),
+         (r"https://evil.example\wol.jw.org/x", Some("evil.example")),
+         ("https://a@b.example:8080?x", Some("b.example")),
+         ("https://[::1]:8080/x", Some("::1")),
+         ("https://wol.jw.org#f", Some("wol.jw.org")),
+         ("https://", None),
+         ("ftp://wol.jw.org", None),
+         ("wol.jw.org", None),
+      ] {
+         assert_eq!(host_of(link).as_deref(), host, "{link}");
+      }
+   }
+
+   #[test]
+   fn only_plain_host_names_can_be_known() {
+      let site = "bibliamap.example.test";
+      for host in [
+         r"evil.example\wol.jw.org",
+         "wol.jw.org%2e",
+         "w\u{043E}l.jw.org",
+         "[wol.jw.org]",
+         "wol_jw.org",
+         "WOL.jw.org",
+         "",
+      ] {
+         assert!(!known_host(host, site), "{host}");
+      }
+      assert!(known_host("wol.jw.org", site));
+   }
+
    fn clean(links: &[&str]) -> CleanSubmission {
       CleanSubmission {
          kind: Kind::Other,

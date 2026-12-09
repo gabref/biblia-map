@@ -1592,6 +1592,7 @@ export const it: Messages = {
    'submit.error.no_links': 'Rimuovi i link dal titolo.',
    'submit.error.html': 'Rimuovi l’HTML. Usa testo semplice o Markdown dove è consentito.',
    'submit.error.https_only': 'Il link deve iniziare con https://',
+   'submit.error.host_chars': 'Usa l’indirizzo come appare nella barra del browser, ad es. https://xn--… oppure l’indirizzo semplice del sito.',
    'submit.error.sources_count': 'Indica da 1 a 8 fonti.',
    'submit.error.email': 'Inserisci un indirizzo email valido.',
    'submit.error.name': 'Usa un nome senza link, indirizzi email o lunghe sequenze di cifre.',

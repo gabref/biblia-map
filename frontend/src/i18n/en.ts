@@ -1598,6 +1598,7 @@ export const en = {
    'submit.error.no_links': 'Remove links from the title.',
    'submit.error.html': 'Remove HTML. Use plain text or Markdown where allowed.',
    'submit.error.https_only': 'Start the link with https://',
+   'submit.error.host_chars': 'Use the address as shown in the browser bar, e.g. https://xn--… or the site’s plain address.',
    'submit.error.sources_count': 'Give between 1 and 8 sources.',
    'submit.error.email': 'Enter a valid email address.',
    'submit.error.name': 'Use a name without links, email addresses, or long strings of digits.',

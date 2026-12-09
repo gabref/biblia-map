@@ -130,3 +130,24 @@ it('caches nothing from a flush when one of its chunks fails', async () => {
    await expect(loadContributorNames([ ids[0] ])).resolves.toEqual({ [ids[0]]: 'Anna' });
    expect(fetchMock).toHaveBeenCalledTimes(3);
 });
+
+it('does not let an older flush overwrite a newer cached name', async () => {
+   const ids = Array.from({ length: 101 }, (_, i) => `c_${String(i).padStart(10, '0')}`);
+   let slow!: (response: Response) => void;
+   const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({ [ids[0]]: 'Old' }))
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { slow = resolve; }))
+      .mockResolvedValueOnce(Response.json({ [ids[0]]: 'New' }));
+   vi.stubGlobal('fetch', fetchMock);
+
+   const older = loadContributorNames(ids);
+   await new Promise(resolve => setTimeout(resolve, 5));
+   // The first chunk has finished and left the in-flight map; the second is still pending.
+   const newer = loadContributorNames([ ids[0] ]);
+   expect(await newer).toEqual({ [ids[0]]: 'New' });
+
+   slow(Response.json({}));
+   await older;
+   expect(await loadContributorNames([ ids[0] ])).toEqual({ [ids[0]]: 'New' });
+   expect(fetchMock).toHaveBeenCalledTimes(3);
+});

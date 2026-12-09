@@ -33,14 +33,14 @@ it('shows nothing when the service fails or knows no id', async () => {
    vi.stubGlobal('fetch', vi.fn(() => failing.promise));
    const { container } = render(<ContributedBy ids={[ 'c_aaaaaaaaaa' ]} />);
    expect(container).toBeEmptyDOMElement();
-   await act(async () => { failing.resolve(new Response(null, { status: 503 })); });
+   await act(async () => { await macrotask(); failing.resolve(new Response(null, { status: 503 })); });
    expect(container).toBeEmptyDOMElement();
 
    resetContributorCache();
    const empty = deferred();
    vi.stubGlobal('fetch', vi.fn(() => empty.promise));
    const other = render(<ContributedBy ids={[ 'c_bbbbbbbbbb' ]} />);
-   await act(async () => { empty.resolve(Response.json({})); });
+   await act(async () => { await macrotask(); empty.resolve(Response.json({})); });
    expect(other.container).toBeEmptyDOMElement();
 });
 
@@ -69,14 +69,16 @@ it('never shows a previous result while a new lookup is pending, including a ret
    expect(await screen.findByText('Research by Anna')).toBeInTheDocument();
    view.rerender(<ContributedBy ids={[ 'c_bbbbbbbbbb' ]} />);
    expect(view.container).toBeEmptyDOMElement();
-   await act(async () => { await macrotask(); second.resolve(Response.json({ c_bbbbbbbbbb: 'Bea' })); });
-   expect(screen.getByText('Research by Bea')).toBeInTheDocument();
+   await act(async () => { await macrotask(); });
 
+   // Back to A, whose cache entry has expired, while B is still pending.
    vi.setSystemTime(601_000);
    view.rerender(<ContributedBy ids={[ 'c_aaaaaaaaaa' ]} />);
+   await act(async () => { await macrotask(); });
    expect(view.container).toBeEmptyDOMElement();
-   await act(async () => { await macrotask(); third.resolve(Response.json({ c_aaaaaaaaaa: 'Anna' })); });
+   await act(async () => { third.resolve(Response.json({ c_aaaaaaaaaa: 'Anna' })); });
    expect(screen.getByText('Research by Anna')).toBeInTheDocument();
+   second.resolve(Response.json({}));
    vi.useRealTimers();
 });
 

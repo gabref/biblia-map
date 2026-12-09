@@ -4,12 +4,13 @@ const CACHE_MS = 600_000;
 const TIMEOUT_MS = 10_000;
 
 type Names = Record<string, string>;
-type Cache = Map<string, { name: string | undefined; expiresAt: number }>;
+type Cache = Map<string, { name: string | undefined; expiresAt: number; seq: number }>;
 type Lookup = { ids: string[]; resolve: (names: Names) => void };
 
 let cache: Cache = new Map();
 let queue: Lookup[] = [];
-type Chunk = { ids: string[]; request: Promise<Names> };
+type Chunk = { ids: string[]; seq: number; request: Promise<Names> };
+let requestSeq = 0;
 let inFlight = new Map<string, Chunk>();
 let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -61,7 +62,7 @@ async function fetchNames(ids: string[]): Promise<Names> {
 }
 
 function requestChunk(ids: string[], pending: Map<string, Chunk>): Chunk {
-   const chunk: Chunk = { ids, request: undefined as unknown as Promise<Names> };
+   const chunk: Chunk = { ids, seq: ++requestSeq, request: undefined as unknown as Promise<Names> };
    chunk.request = fetchNames(ids).finally(() => {
       for (const id of ids) if (pending.get(id) === chunk) pending.delete(id);
    });
@@ -87,12 +88,13 @@ async function flushQueue(): Promise<void> {
    }
 
    try {
-      const results = await Promise.all([ ...chunks ].map(async ({ ids, request }) => ({ ids, names: await request })));
+      const results = await Promise.all([ ...chunks ].map(async ({ ids, seq, request }) => ({ ids, seq, names: await request })));
       // Cache only once every request this flush depends on has succeeded.
       const expiresAt = Date.now() + CACHE_MS;
-      for (const { ids, names } of results) {
+      for (const { ids, seq, names } of results) {
          // A successful response may omit an ID. Cache that miss for the same time as a name.
-         for (const id of ids) entries.set(id, { name: names[id], expiresAt });
+         // A newer request may have cached the ID while this flush waited on a sibling chunk: keep the newer answer.
+         for (const id of ids) if ((entries.get(id)?.seq ?? 0) < seq) entries.set(id, { name: names[id], expiresAt, seq });
       }
       for (const lookup of batch) lookup.resolve(namesFor(lookup.ids, entries));
    } catch {

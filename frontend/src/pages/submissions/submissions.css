@@ -1,0 +1,152 @@
+.submissions-page {
+   max-width: 46rem;
+   min-width: 0;
+   overflow-wrap: anywhere;
+}
+
+.submissions-page h2 {
+   font-size: var(--text-lg);
+}
+
+.submissions-box {
+   display: grid;
+   gap: var(--space-3);
+   min-width: 0;
+   padding: var(--space-5);
+}
+
+form.submissions-box,
+.submissions-fields {
+   display: grid;
+   gap: var(--space-5);
+   min-width: 0;
+}
+
+.submissions-page :is(fieldset, legend) {
+   min-width: 0;
+   margin: 0;
+   padding: 0;
+   border: 0;
+}
+
+.submissions-page legend {
+   margin-bottom: var(--space-2);
+   font-weight: 650;
+}
+
+.submissions-page .submissions-source {
+   padding: var(--space-3);
+   border: 1px solid var(--line);
+   border-radius: var(--radius-md);
+}
+
+.submissions-source legend {
+   padding-inline: var(--space-2);
+}
+
+.submissions-list {
+   display: grid;
+   gap: var(--space-2);
+   padding-inline-start: var(--space-5);
+   list-style: disc;
+}
+
+.submissions-page :is(.ui-input, .ui-select, .ui-textarea) {
+   box-sizing: border-box;
+   width: 100%;
+   min-width: 0;
+   min-height: var(--control-h);
+   border: 1px solid var(--line-strong);
+   border-radius: var(--radius-sm);
+   padding: var(--space-2) var(--space-3);
+   color: var(--ink);
+   background: var(--surface-raised);
+   scroll-margin-block: var(--space-10);
+}
+
+.submissions-page textarea {
+   resize: vertical;
+}
+
+.submissions-page [aria-invalid="true"]:is(input:not([type="checkbox"]), select, textarea) {
+   border-color: var(--accent);
+}
+
+.submissions-page :is(.ui-field__hint, .submissions-contact dt) {
+   color: var(--ink-2);
+}
+
+.submissions-summary,
+.submissions-notice {
+   padding: var(--space-3);
+   border: 1px solid var(--line-strong);
+   border-radius: var(--radius-md);
+   background: var(--surface-raised);
+}
+
+.submissions-notice a {
+   text-decoration: underline;
+}
+
+.submissions-field-error {
+   font-size: var(--text-sm);
+   font-weight: 650;
+}
+
+.submissions-actions,
+.submissions-choice {
+   display: flex;
+   gap: var(--space-2);
+   align-items: center;
+}
+
+.submissions-actions {
+   flex-wrap: wrap;
+}
+
+.submissions-choice {
+   align-items: flex-start;
+   padding-block: var(--space-2);
+   cursor: pointer;
+}
+
+.submissions-choice input {
+   flex: none;
+   margin-top: 0.3em;
+   scroll-margin-block: var(--space-10);
+}
+
+.submissions-credit .ui-field {
+   margin-top: var(--space-3);
+}
+
+.submissions-honeypot {
+   position: absolute;
+   top: 0;
+   left: -10000px;
+}
+
+.submissions-contact dd + dt {
+   margin-top: var(--space-2);
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+   .submissions-box {
+      padding: var(--space-3);
+   }
+
+   .submissions-page :is(.ui-input, .ui-select, .ui-textarea, .submissions-choice, .ui-button, .submissions-notice a, .submissions-summary a) {
+      min-height: var(--tap-min);
+   }
+
+   .submissions-page :is(.ui-input, .ui-select, .ui-textarea, .submissions-choice input) {
+      font-size: var(--text-md);
+   }
+
+   .submissions-notice a,
+   .submissions-summary a {
+      display: inline-flex;
+      align-items: center;
+      min-width: var(--tap-min);
+   }
+}

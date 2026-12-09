@@ -1,7 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ErrorState } from '../../components/ErrorState';
-import { Button } from '../../components/ui/Button';
+import { Button, buttonClassName } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -9,7 +9,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { ResearchPageProps } from '../../routing/pageRegistry';
-import { bookNumberFromSlug, navigate, researchHref, useRoute, type RouteParams } from '../../routing/routes';
+import { bookNumberFromSlug, navigate, researchHref, researchSubmitHref, useRoute, type RouteParams } from '../../routing/routes';
 import type { ArticleSummary, ResearchIndex, SetId } from '../../timeline/contract';
 import { useTimeline } from '../../timeline/data/hooks';
 import { loadArticleBody } from '../../timeline/data/loader';
@@ -169,7 +169,11 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
    // Design 5.7: under 761px the list and the article are two states of the page, not two columns.
    const phone = useMediaQuery('(max-width: 760px)');
    const state = useTimeline(FIRST_FILES.research);
-   return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}>
+   // Load a fresh document for the analytics-free submission flow.
+   return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}
+      actions={!articleId && <a className={buttonClassName()} href={researchSubmitHref(params)}>
+         {t('submit.title')}
+      </a>}>
       <TimelineFilters count={params.set === 'checked' ? 1 : 0} />
       <TimelineGate state={state} isEmpty={store => !articleId && store.researchIndex()?.articles.length === 0}>
          {store => {

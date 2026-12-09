@@ -19,10 +19,13 @@ const maxSources = 8;
 const minChallengeAgeMs = 6_000;
 const refreshChallengeAgeMs = 7_200_000 * 0.9;
 const limits = { title: 120, existingEntry: 300, claim: 600, citation: 200, link: 500, reasoning: 10_000, name: 80, email: 254 };
+const linkInput = { type: 'url', autoCapitalize: 'none', autoCorrect: 'off', spellCheck: false, inputMode: 'url' } as const;
+const hostLabel = '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?';
+const bareHost = new RegExp(`^${hostLabel}(?:\\.${hostLabel})+\\.?(?::[0-9]+)?$`, 'i');
 
 const localFields = ['kind', 'title', 'existingEntry', 'claim', 'sources', 'reasoning', 'name', 'email', ...consents] as const;
 const codes = [
-   'required', 'too_long', 'invalid', 'control_chars', 'no_links', 'html', 'https_only', 'link_required', 'sources_count',
+   'required', 'too_long', 'invalid', 'control_chars', 'no_links', 'html', 'https_only', 'sources_count',
    'email', 'name', 'must_accept', 'notice_changed', 'pow', 'reload', 'rate_limited', 'not_found', 'server',
 ] as const;
 type ErrorCode = typeof codes[number];
@@ -76,7 +79,6 @@ function validate(body: FormBody): FieldError[] {
    body.sources.forEach((source, i) => {
       check(`sources[${i}].citation`, source.citation, limits.citation, true);
       check(`sources[${i}].link`, source.link, limits.link);
-      if (source.basis === 'publication' && !source.link) errors.push({ field: `sources[${i}].link`, code: 'link_required' });
    });
    check('reasoning', body.reasoning, limits.reasoning);
    if (body.credit) check('name', body.name, limits.name, true);
@@ -85,18 +87,34 @@ function validate(body: FormBody): FieldError[] {
    return errors;
 }
 
+// Keep in step with Collector::link. Leave other schemes for the server to reject.
+function normalizeLink(value: string): string | null {
+   if (!value) return null;
+   if (/^https:\/\//i.test(value)) return 'https://' + value.slice(8);
+   const authority = value.split(/[/?#]/, 1)[0];
+   return bareHost.exec(authority)?.[0] === authority ? 'https://' + value : value;
+}
+
+function focusField(field: HTMLElement) {
+   field.focus({ preventScroll: true });
+   field.scrollIntoView({
+      block: 'center',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+   });
+}
+
 function readBody(data: FormData, sourceCount: number, lang: FormBody['lang']): FormBody {
    const read = (field: string) => String(data.get(field) ?? '').trim();
    const credit = data.get('credit') === 'yes';
    return {
       kind: read('kind') as SubmissionKind,
       title: read('title'),
-      existingEntry: read('existingEntry') || null,
+      existingEntry: normalizeLink(read('existingEntry')),
       claim: read('claim'),
       sources: Array.from({ length: sourceCount }, (_, i) => ({
          basis: read(`sources[${i}].basis`) as Basis,
          citation: read(`sources[${i}].citation`),
-         link: read(`sources[${i}].link`) || null,
+         link: normalizeLink(read(`sources[${i}].link`)),
       })),
       reasoning: read('reasoning') || null,
       credit,
@@ -152,13 +170,17 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
    const nextSource = useRef(1);
    const [reasoning, setReasoning] = useState('');
    const [credit, setCredit] = useState(false);
+   const [agreements, setAgreements] = useState({ privacy: false, licence: false, age16: false });
+   const hasAgreed = consents.every(name => agreements[name]);
    const [busy, setBusy] = useState(false);
    const [result, setResult] = useState<SubmitResult | null>(null);
    const [errors, setErrors] = useState<FieldError[]>([]);
    const [failure, setFailure] = useState<{ key: MessageKey; minutes?: number } | null>(null);
    const inFlight = useRef(false);
    const attempt = useRef<ChallengeAttempt | null>(null);
+   const form = useRef<HTMLFormElement>(null);
    const summary = useRef<HTMLDivElement>(null);
+   const focusErrors = useRef(false);
 
    const prepare = useCallback(() => {
       attempt.current?.controller.abort();
@@ -193,14 +215,20 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
    }, [prepare, result]);
 
    useEffect(() => {
-      if (errors.length || failure) summary.current?.focus();
+      if (!focusErrors.current) return;
+      focusErrors.current = false;
+      // The DOM order is the form order, regardless of the order returned by the API.
+      const field = form.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (field) focusField(field);
+      else if (errors.length || failure) summary.current?.focus();
    }, [errors, failure]);
 
    async function send(event: FormEvent<HTMLFormElement>) {
       event.preventDefault();
-      if (inFlight.current) return;
+      if (inFlight.current || !hasAgreed) return;
       const body = readBody(new FormData(event.currentTarget), sources.length, lang);
       const issues = validate(body);
+      focusErrors.current = issues.length > 0;
       setErrors(issues);
       setFailure(null);
       if (issues.length) return;
@@ -233,6 +261,7 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
          // An interrupted or failed POST may have consumed its challenge. Never retry
          // automatically, and give the next user-initiated retry a fresh challenge.
          if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) attempt.current = null;
+         focusErrors.current = true;
          if (error instanceof ApiError && error.status === 413) {
             setFailure({ key: 'submit.error.status413' });
          } else if (error instanceof ApiError && error.status === 429) {
@@ -313,7 +342,7 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                <li>{t('submit.instructions.next')}</li>
             </ul>
          </section>
-         <form className="panel submissions-box" noValidate onSubmit={send} aria-label={t('submit.title')}>
+         <form className="panel submissions-box" noValidate ref={form} onSubmit={send} aria-label={t('submit.title')}>
             {(errors.length > 0 || failure) && <div className="submissions-summary" role="alert" ref={summary} tabIndex={-1}>
                {failure ? <p>{t(failure.key, failure.minutes === undefined ? undefined : { minutes: failure.minutes })}</p> : <>
                   <h2>{t('submit.error.summary')}</h2>
@@ -322,7 +351,8 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                      return <li key={i}>{id
                         ? <a href={'#' + id} onClick={event => {
                            event.preventDefault();
-                           document.getElementById(id)?.focus();
+                           const target = document.getElementById(id);
+                           if (target) focusField(target);
                         }}>{summaryLabel(error.field)} — {errorText(error)}</a>
                         : errorText(error)}</li>;
                   })}</ul>
@@ -334,7 +364,7 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                   onChange={setKind} />)}
                {field('title', 'submit.field.title', props => <input {...props} className="ui-input" required />, t('submit.hint.title'))}
                {field('existingEntry', 'submit.field.existingEntry', props =>
-                  <input {...props} className="ui-input" type="url" />, t('submit.hint.existingEntry'))}
+                  <input {...props} {...linkInput} className="ui-input" />, t('submit.hint.existingEntry'))}
                {field('claim', 'submit.field.claim', props => <textarea {...props} className="ui-textarea" rows={3} required />, t('submit.hint.claim'))}
 
                <fieldset {...control('sources')} tabIndex={-1} className="submissions-fields">
@@ -350,7 +380,7 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                         {field(base + '.citation', 'submit.field.citation', props =>
                            <input {...props} className="ui-input" required />, t('submit.hint.citation'))}
                         {field(base + '.link', 'submit.field.link', props =>
-                           <input {...props} className="ui-input" type="url" required={source.basis === 'publication'} />, t('submit.hint.link'))}
+                           <input {...props} {...linkInput} className="ui-input" />, t('submit.hint.link'))}
                         <div className="submissions-actions">
                            <Button disabled={sources.length === 1} aria-label={t('submit.source.removeRow', { number: i + 1 })} onClick={() => {
                               setSources(rows => rows.filter(row => row.id !== source.id));
@@ -402,7 +432,11 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                   <legend>{t('submit.consent.legend')}</legend>
                   {consents.map(name => <div key={name}>
                      <label className="submissions-choice">
-                        <input {...control(name)} type="checkbox" required />
+                        <input {...control(name)} type="checkbox" required checked={agreements[name]}
+                           onChange={event => {
+                              const checked = event.target.checked;
+                              setAgreements(previous => ({ ...previous, [name]: checked }));
+                           }} />
                         <span>{t(`submit.consent.${name}`)}</span>
                      </label>
                      {fieldErrors(name)}
@@ -410,7 +444,9 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
                </fieldset>
             </fieldset>
             <div className="submissions-actions">
-               <Button type="submit" variant="primary" loading={busy}>{t('submit.send')}</Button>
+               <Button type="submit" variant="primary" loading={busy} disabled={!hasAgreed}
+                  aria-describedby={hasAgreed ? undefined : 'submit-agreements-hint'}>{t('submit.send')}</Button>
+               {!hasAgreed && <p id="submit-agreements-hint" className="ui-field__hint">{t('submit.hint.agreements')}</p>}
                <span role="status">{busy ? t('submit.sending') : null}</span>
             </div>
          </form>

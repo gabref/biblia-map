@@ -13,6 +13,7 @@ const challenge = {
 const token = 'T'.repeat(43);
 const receipt = { reference: 'RS-2026-0001', token };
 const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>();
+const matchMedia = vi.fn((_query: string) => ({ matches: false }));
 
 function mockSubmit(respond: () => Response | Promise<Response> = () => Response.json(receipt, { status: 202 })) {
    fetchMock.mockImplementation(async (url, init) => {
@@ -25,6 +26,8 @@ function mockSubmit(respond: () => Response | Promise<Response> = () => Response
 beforeAll(() => loadLocale('en'));
 beforeEach(() => {
    fetchMock.mockReset();
+   matchMedia.mockReset();
+   vi.stubGlobal('matchMedia', matchMedia);
    vi.stubGlobal('fetch', fetchMock);
    vi.useFakeTimers({ toFake: ['Date', 'performance', 'setTimeout', 'clearTimeout'] });
    vi.stubGlobal('crypto', { subtle: { digest: async (_algorithm: string, data: Uint8Array) => {
@@ -69,6 +72,26 @@ it('starts with every consent unticked and no credit', () => {
    expect(screen.getByText('Only if you want to be told when it is published or receive questions. Never shown; deleted 90 days after our decision.')).toBeInTheDocument();
 });
 
+it('requires all three agreements to enable Send and describes why it is disabled', () => {
+   open();
+   const button = send();
+   const [privacy, licence, age16] = consents();
+   expect(button).toBeDisabled();
+   expect(button).toHaveAccessibleDescription('Tick the three required agreements to send.');
+   fireEvent.click(privacy);
+   fireEvent.click(licence);
+   expect(button).toBeDisabled();
+   fireEvent.click(age16);
+   expect(button).toBeEnabled();
+   expect(button).not.toHaveAttribute('aria-describedby');
+   for (const checkbox of consents()) {
+      fireEvent.click(checkbox);
+      expect(button).toBeDisabled();
+      fireEvent.click(checkbox);
+      expect(button).toBeEnabled();
+   }
+});
+
 it('asks for a name only when credit is chosen', () => {
    open();
    fireEvent.click(screen.getByRole('radio', { name: /credit me on the site/i }));
@@ -89,13 +112,71 @@ it('keeps between 1 and 8 source rows', () => {
    expect(add).toBeEnabled();
 });
 
-it('needs a link for a JW publication before sending', () => {
+it.each(['scripture', 'publication', 'historical'])('sends a %s citation without a link', async basis => {
    open();
    fill();
-   fireEvent.change(screen.getByLabelText('Basis'), { target: { value: 'publication' } });
+   fireEvent.change(screen.getByLabelText('Basis'), { target: { value: basis } });
+   expect(within(screen.getByRole('group', { name: 'Source 1' })).getByLabelText('Link')).not.toBeRequired();
    fireEvent.click(send());
-   const row = screen.getByRole('group', { name: 'Source 1' });
-   expect(within(row).getByText(/add a link for a jw publication/i)).toBeInTheDocument();
+   await advance(6_000);
+   expect(posts()).toHaveLength(1);
+   expect(JSON.parse(String(posts()[0][1]?.body)).sources).toEqual([{ basis, citation: 'Jer 25:1', link: null }]);
+});
+
+it.each([
+   ['Https://wol.jw.org/it/WOL', 'https://wol.jw.org/it/WOL'],
+   ['wol.jw.org/it/wol', 'https://wol.jw.org/it/wol'],
+   ['http://wol.jw.org/it/wol', 'http://wol.jw.org/it/wol'],
+   ['ftp://wol.jw.org/it/wol', 'ftp://wol.jw.org/it/wol'],
+   ['/relative/path', '/relative/path'],
+])('normalizes %s in both link fields before sending', async (value, normalized) => {
+   open();
+   fill();
+   expect(screen.getByRole('form')).toHaveAttribute('novalidate');
+   for (const field of [screen.getByLabelText('Existing entry'), screen.getByLabelText('Link')]) {
+      expect(field).toHaveAttribute('type', 'url');
+      expect(field).toHaveAttribute('autocapitalize', 'none');
+      expect(field).toHaveAttribute('autocorrect', 'off');
+      expect(field).toHaveAttribute('spellcheck', 'false');
+      expect(field).toHaveAttribute('inputmode', 'url');
+      fireEvent.change(field, { target: { value } });
+   }
+   fireEvent.click(send());
+   await advance(6_000);
+   expect(posts()).toHaveLength(1);
+   expect(JSON.parse(String(posts()[0][1]?.body))).toMatchObject({
+      existingEntry: normalized, sources: [{ link: normalized }],
+   });
+});
+
+it('focuses and centers the first invalid control without focusing the summary', () => {
+   open();
+   fill();
+   const title = screen.getByLabelText('Title');
+   const scrollIntoView = vi.fn();
+   title.scrollIntoView = scrollIntoView;
+   fireEvent.change(title, { target: { value: '' } });
+   fireEvent.change(screen.getByLabelText('Claim'), { target: { value: '' } });
+   fireEvent.click(send());
+   expect(title).toHaveFocus();
+   expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'smooth' });
+   expect(screen.getByRole('alert')).toBeVisible();
+   expect(posts()).toHaveLength(0);
+});
+
+it('focuses the invalid source row citation and honors reduced motion', () => {
+   matchMedia.mockReturnValue({ matches: true });
+   open();
+   fill();
+   fireEvent.click(screen.getByRole('button', { name: 'Add source' }));
+   const row = screen.getByRole('group', { name: 'Source 2' });
+   const citation = within(row).getByLabelText('Citation');
+   const scrollIntoView = vi.fn();
+   citation.scrollIntoView = scrollIntoView;
+   fireEvent.click(send());
+   expect(citation).toHaveFocus();
+   expect(matchMedia).toHaveBeenCalledWith('(prefers-reduced-motion: reduce)');
+   expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'instant' });
    expect(posts()).toHaveLength(0);
 });
 
@@ -143,20 +224,27 @@ it('disables send while waiting for the challenge and while posting', async () =
 });
 
 it('shows field errors next to their fields and links there from the summary', async () => {
-   mockSubmit(() => Response.json({ errors: [{ field: 'sources[1].link', code: 'https_only' }] }, { status: 422 }));
+   mockSubmit(() => Response.json({ errors: [
+      { field: 'email', code: 'email' }, { field: 'sources[1].link', code: 'https_only' },
+   ] }, { status: 422 }));
    open();
    fill();
    fireEvent.click(screen.getByRole('button', { name: 'Add source' }));
    const row = screen.getByRole('group', { name: 'Source 2' });
+   const link = within(row).getByLabelText('Link');
+   const scrollIntoView = vi.fn();
+   link.scrollIntoView = scrollIntoView;
    fireEvent.change(within(row).getByLabelText('Citation'), { target: { value: 'Jer 25:2' } });
    fireEvent.click(send());
    await advance(6_000);
-   const error = within(row).getByText(/use an https link/i);
-   const link = within(row).getByLabelText('Link');
+   const error = within(row).getByText('Start the link with https://');
+   expect(link).toHaveFocus();
+   expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'smooth' });
    expect(link).toHaveAttribute('aria-invalid', 'true');
    expect(link.getAttribute('aria-describedby')?.split(' ')).toContain(error.parentElement?.id);
-   const summaryLink = within(screen.getByRole('alert')).getByRole('link', { name: /use an https link/i });
+   const summaryLink = within(screen.getByRole('alert')).getByRole('link', { name: /start the link with https:\/\//i });
    expect(summaryLink).toHaveAttribute('href', '#' + link.id);
+   summaryLink.focus();
    fireEvent.click(summaryLink);
    expect(link).toHaveFocus();
 });

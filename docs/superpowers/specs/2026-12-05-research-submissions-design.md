@@ -14,7 +14,7 @@ decides, and turns accepted research into timeline data with the existing ingest
 contributor who wants it is credited by name on the site.
 
 Why: the owner cannot research every one of thousands of Bible people alone; friends and
-visitors can help, but only research with a basis (verse, publication with link, historical
+visitors can help, but only research with a basis (verse, publication citation (link optional, owner decision 2026-12-09), historical
 source) is usable, and personal data must stay minimal and out of the public git repository.
 
 ## 2. Goals, non-goals, anti-goals

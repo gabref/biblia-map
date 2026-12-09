@@ -147,6 +147,31 @@ fn has_real_host(link: &str) -> bool {
    !host.is_empty() && !host.contains('@') && host.contains('.')
 }
 
+/// Match a dotted hostname with an optional port, not a path or a different URL scheme.
+fn starts_with_bare_host(text: &str) -> bool {
+   let authority = text.split(['/', '?', '#']).next().unwrap_or_default();
+   let host = match authority.split_once(':') {
+      Some((host, port)) if !port.is_empty() && port.bytes().all(|b| b.is_ascii_digit()) => host,
+      Some(_) => return false,
+      None => authority,
+   };
+   let host = host.strip_suffix('.').unwrap_or(host);
+   host.contains('.')
+      && host.split('.').all(|label| {
+         label
+            .as_bytes()
+            .first()
+            .is_some_and(u8::is_ascii_alphanumeric)
+            && label
+               .as_bytes()
+               .last()
+               .is_some_and(u8::is_ascii_alphanumeric)
+            && label
+               .bytes()
+               .all(|b| b.is_ascii_alphanumeric() || b == b'-')
+      })
+}
+
 pub fn check_email(raw: &str) -> Result<String, &'static str> {
    let email = clean_text(raw, EMAIL_MAX, false)?;
    if email.contains(char::is_whitespace) || email.contains(['<', '>', ',', ';', '"', '(', ')']) {
@@ -292,11 +317,23 @@ impl Collector {
 
    /// An optional https link: blank is `None`.
    fn link(&mut self, field: &str, raw: Option<&str>, max: usize) -> Option<String> {
-      let text = self.text(field, raw?, max, false, false)?;
+      let mut text = self.text(field, raw?, max, false, false)?;
       if text.is_empty() {
          return None;
       }
-      if !text.starts_with("https://") {
+      const SCHEME: &str = "https://";
+      if text
+         .get(..SCHEME.len())
+         .is_some_and(|s| s.eq_ignore_ascii_case(SCHEME))
+      {
+         text.replace_range(..SCHEME.len(), SCHEME);
+      } else if starts_with_bare_host(&text) {
+         text.insert_str(0, SCHEME);
+         if text.chars().count() > max {
+            self.push(field, "too_long", Some(max));
+            return None;
+         }
+      } else {
          self.push(field, "https_only", None);
          return None;
       }
@@ -362,12 +399,11 @@ pub fn validate_form(form: SubmissionForm) -> Result<CleanSubmission, Vec<FieldE
             CITATION_MAX,
             false,
          );
-         let link_field = format!("sources[{i}].link");
-         let before = c.errors.len();
-         let link = c.link(&link_field, source.link.as_deref(), LINK_MAX);
-         if basis == Some(Basis::Publication) && link.is_none() && c.errors.len() == before {
-            c.push(link_field, "link_required", None);
-         }
+         let link = c.link(
+            &format!("sources[{i}].link"),
+            source.link.as_deref(),
+            LINK_MAX,
+         );
          if let (Some(basis), Some(citation)) = (basis, citation) {
             sources.push(SourceRow {
                basis,
@@ -558,31 +594,69 @@ mod tests {
    }
 
    #[test]
-   fn a_publication_needs_an_https_link() {
-      let with = |link: Option<&str>| SubmissionForm {
-         sources: vec![SourceForm {
-            basis: "publication".into(),
-            citation: "it-1 p. 460".into(),
-            link: link.map(str::to_owned),
-         }],
+   fn every_basis_accepts_a_citation_without_a_link() {
+      let form = SubmissionForm {
+         sources: ["scripture", "publication", "historical"]
+            .into_iter()
+            .map(|basis| SourceForm {
+               basis: basis.into(),
+               citation: "Citation".into(),
+               link: None,
+            })
+            .collect(),
          ..good_form()
       };
-      assert!(has(
-         &errors_of(with(None)),
-         "sources[0].link",
-         "link_required"
-      ));
-      assert!(has(
-         &errors_of(with(Some("http://wol.jw.org/x"))),
-         "sources[0].link",
-         "https_only"
-      ));
-      assert!(
-         errors_of(with(Some("https://wol.jw.org/a b")))
-            .iter()
-            .any(|e| e.field == "sources[0].link")
-      );
-      assert!(validate_form(with(Some("https://wol.jw.org/x"))).is_ok());
+      let clean = validate_form(form).unwrap();
+      assert_eq!(clean.sources.len(), 3);
+      assert!(clean.sources.iter().all(|source| source.link.is_none()));
+   }
+
+   #[test]
+   fn phone_links_are_normalized_in_both_fields() {
+      for (input, expected) in [
+         ("https://wol.jw.org/it/wol", "https://wol.jw.org/it/wol"),
+         (" Https://wol.jw.org/it/WOL ", "https://wol.jw.org/it/WOL"),
+         ("wol.jw.org/it/wol", "https://wol.jw.org/it/wol"),
+         ("wol.jw.org:443?q=1", "https://wol.jw.org:443?q=1"),
+      ] {
+         let mut form = good_form();
+         form.existing_entry = Some(input.into());
+         form.sources[0].link = Some(input.into());
+         let clean = validate_form(form).unwrap();
+         assert_eq!(clean.existing_entry.as_deref(), Some(expected));
+         assert_eq!(clean.sources[0].link.as_deref(), Some(expected));
+      }
+   }
+
+   #[test]
+   fn insecure_schemes_and_non_hosts_are_not_upgraded() {
+      for (input, code) in [
+         ("http://wol.jw.org/x", "https_only"),
+         ("HTTP://wol.jw.org/x", "https_only"),
+         ("ftp://wol.jw.org/x", "https_only"),
+         ("relative/path", "https_only"),
+         ("//wol.jw.org/x", "https_only"),
+         ("https://wol.jw.org/a b", "invalid"),
+         ("wol.jw.org/a b", "invalid"),
+      ] {
+         let mut form = good_form();
+         form.existing_entry = Some(input.into());
+         form.sources[0].link = Some(input.into());
+         let errors = errors_of(form);
+         assert!(has(&errors, "existingEntry", code), "{input}");
+         assert!(has(&errors, "sources[0].link", code), "{input}");
+      }
+   }
+
+   #[test]
+   fn a_normalized_link_must_still_fit_the_field_limit() {
+      let input = "wol.jw.org/";
+      let mut form = good_form();
+      form.existing_entry = Some(format!("{input}{}", "x".repeat(EXISTING_MAX - input.len())));
+      form.sources[0].link = Some(format!("{input}{}", "x".repeat(LINK_MAX - input.len())));
+      let errors = errors_of(form);
+      assert!(has(&errors, "existingEntry", "too_long"));
+      assert!(has(&errors, "sources[0].link", "too_long"));
    }
 
    #[test]

@@ -16,12 +16,13 @@ import { EntrySelection, SelectionSheet } from '../../../timeline/ui/SelectionSh
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
+import { notableFromCounts } from '../../../timeline/scale/ticks';
 import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
 import { MAP_PHONE, MapCanvas } from './MapCanvas';
-import { combineContent, covers, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
+import { combineContent, covers, entryYearCounts, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
 import { journeyColor, journeyColors, JourneyRow, PickPanel, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
@@ -120,6 +121,8 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const year = boundYear(rawYear ?? (journey && whenBounds(journey.when).lo) ?? -600);
    const people = useMemo(() => store.people(), [ store, store.version ]);
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
+   // Years many entries share: labelled on the time bar before round years (owner rule 2026-12-09).
+   const notable = useMemo(() => notableFromCounts(entryYearCounts(store.events(), store.people())), [ store, store.version ]);
    const visible = useMemo(() => new Set(people.filter(p => isVisible(p, choice)).map(p => p.id)), [ people, choice ]);
    const divisions = subdivision?.parent ?? null, context = { year, store, params };
    // Moving the lens recomputes only the lens (review m-3).
@@ -234,7 +237,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
             lens={lens} onLens={setLens} lensCentre={lensCentre} onLensCentre={setLensCentre} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
             onSize={onStage} focusRef={mapSurface} />
          {!enlarged && <>
-            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} />
+            <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} notable={notable} />
             {/* Narrow: the time bar's key and the modern-map caption, in the page's one "Legend" disclosure. */}
             {narrow && <LegendDisclosure>
                {legend && <p className="caption">{t(`timeline.map.modCaption.${base}`)}</p>}

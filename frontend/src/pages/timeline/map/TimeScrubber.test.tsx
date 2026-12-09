@@ -55,17 +55,25 @@ it('plays at the same pace on a 360px phone bar as on the 900px desktop bar', as
    expect(phone).toEqual(desktop);
 });
 
-it('labels round years on the bar, the first one inside the left edge (MAP-3)', async () => {
+it('labels round years on the bar, the first one inside the left edge, and the year exactly (MAP-3, owner rule)', async () => {
    for (const options of [ {}, { phone: true, width: 360 } ]) {
       const { slider, unmount } = await renderScrubber(options);
       const labels = [ ...slider.querySelectorAll('[data-tick] text') ];
       const years = labels.map(text => text.textContent!);
+      const round = [ ...slider.querySelectorAll('[data-tick]:not([data-kind="selected"]) text') ].map(text => text.textContent!);
       expect(years.length).toBeGreaterThan(options.phone ? 2 : 5);
-      expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
-      // The first label carries the era and starts at the bar's left end instead of being cut there.
+      expect(round.filter(text => /\d01( |$)/.test(text))).toEqual([]);
+      // The current year (−600) is labelled exactly, in bold.
+      const selected = slider.querySelector('[data-kind="selected"] text')!;
+      expect(selected.textContent).toMatch(/^601( B\.C\.E\.)?$/);
+      expect(selected).toHaveAttribute('font-weight', '700');
+      // The first label starts at the bar's left end instead of being cut there.
       expect(labels[0]).toHaveAttribute('text-anchor', 'start');
       expect(years[0]).toMatch(/B\.C\.E\.$/);
-      expect(years.slice(1).filter(text => text.endsWith('B.C.E.'))).toEqual([]);
+      // Desktop: the era on the first B.C.E. label only; phones scroll, so every label has it.
+      const bce = years.filter(text => /^\d+( B\.C\.E\.)?$/.test(text) && !text.endsWith('C.E.') || text.endsWith('B.C.E.'));
+      if (options.phone) expect(bce.every(text => text.endsWith('B.C.E.'))).toBe(true);
+      else expect(years.slice(1).filter(text => text.endsWith('B.C.E.'))).toEqual([]);
       unmount(); vi.restoreAllMocks(); vi.unstubAllGlobals();
    }
 });

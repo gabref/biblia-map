@@ -136,6 +136,21 @@ export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_
    return { magnification, fits, shown: lens !== 'off' && fits, width, height, max,
       view: { lon, lat, zoom: magnification / KXW } };
 }
+/**
+ * Entries per year for the time bar's notable years (owner rule 2026-12-09): each event at its first year, each person
+ * at birth and death. Years shared by many entries are labelled before round ones.
+ */
+export function entryYearCounts(events: ReadonlyArray<{ when: When | null }>, people: ReadonlyArray<Pick<Person, 'born' | 'died'>>): Map<number, number> {
+   const counts = new Map<number, number>();
+   const add = (year: number | null | undefined) => { if (year != null) counts.set(year, (counts.get(year) ?? 0) + 1); };
+   for (const event of events) add(whenBounds(event.when).lo);
+   for (const person of people) { add(person.born?.lo); add(person.died?.hi); }
+   return counts;
+}
+/** The time bar's selected years: the current year and the selected person's birth and death, exact. */
+export function barSelectedYears(year: number, person: Pick<Person, 'born' | 'died'> | null): number[] {
+   return [ ...new Set([ year, person?.born?.lo, person?.died?.hi ].filter((y): y is number => y != null)) ].sort((a, b) => a - b);
+}
 /** The Bible lands box drawn at world zoom (prototype): west, south, east, north. */
 export const BIBLE_LANDS_BOX: Bounds = [ 8, 22, 56, 46 ];
 export interface Box { left: number; top: number; right: number; bottom: number }

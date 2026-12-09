@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { clampLensCentre, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { barSelectedYears, clampLensCentre, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -99,5 +99,16 @@ describe('lens connector', () => {
       expect(lensConnector({ left: 760, top: 300, right: 800, bottom: 360 }, lens)).toBe('M800 300L800 246');
       // Touching or under the lens: nothing.
       expect(lensConnector({ left: 700, top: 200, right: 760, bottom: 260 }, lens)).toBeNull();
+   });
+});
+
+describe('time bar years (owner rule 2026-12-09)', () => {
+   const y = (lo: number, hi = lo) => ({ lo, hi, q: 'exact' as const, p: 'year' as const });
+   it('counts entries per year and selects the year and the selected life exactly', () => {
+      const counts = entryYearCounts([ { when: y(-606) }, { when: y(-606) }, { when: null } ],
+         [ { born: y(-650), died: y(-570) }, { born: null, died: y(-606) } ] as never);
+      expect([ ...counts ]).toEqual([ [ -606, 3 ], [ -650, 1 ], [ -570, 1 ] ]);
+      expect(barSelectedYears(-600, null)).toEqual([ -600 ]);
+      expect(barSelectedYears(-600, { born: y(-650), died: y(-570) } as never)).toEqual([ -650, -600, -570 ]);
    });
 });

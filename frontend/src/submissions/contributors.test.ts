@@ -72,3 +72,23 @@ it('expires known and absent names after 600 seconds', async () => {
    await vi.runAllTimersAsync();
    expect(await refreshed).toEqual({ c_bbbbbbbbbb: 'Bruno' });
 });
+
+it('does not fetch an id that is already being fetched', async () => {
+   let release!: (response: Response) => void;
+   const fetchMock = vi.fn()
+      .mockImplementationOnce(() => new Promise<Response>(resolve => { release = resolve; }))
+      .mockImplementation(async (url: string) => Response.json(
+         Object.fromEntries(url.split('=')[1].split(',').map(id => [ id, 'Bruno' ]))));
+   vi.stubGlobal('fetch', fetchMock);
+
+   const a = loadContributorNames([ 'c_aaaaaaaaaa' ]);
+   await new Promise(resolve => setTimeout(resolve, 5));
+   const b = loadContributorNames([ 'c_aaaaaaaaaa', 'c_bbbbbbbbbb' ]);
+   await new Promise(resolve => setTimeout(resolve, 5));
+   expect(fetchMock).toHaveBeenCalledTimes(2);
+   expect(fetchMock.mock.calls[1][0]).toBe('/api/contributors?ids=c_bbbbbbbbbb');
+
+   release(Response.json({ c_aaaaaaaaaa: 'Anna' }));
+   expect(await a).toEqual({ c_aaaaaaaaaa: 'Anna' });
+   expect(await b).toEqual({ c_aaaaaaaaaa: 'Anna', c_bbbbbbbbbb: 'Bruno' });
+});

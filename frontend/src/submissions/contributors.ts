@@ -8,6 +8,7 @@ type Lookup = { ids: string[]; resolve: (names: Names) => void };
 
 let cache: Cache = new Map();
 let queue: Lookup[] = [];
+let inFlight = new Map<string, Promise<void>>();
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function namesFor(ids: string[], entries: Cache): Names {
@@ -39,24 +40,37 @@ async function fetchNames(ids: string[]): Promise<Names> {
    return names;
 }
 
+function requestChunk(ids: string[], entries: Cache, pending: Map<string, Promise<void>>): Promise<void> {
+   const request: Promise<void> = fetchNames(ids).then(names => {
+      const expiresAt = Date.now() + CACHE_MS;
+      // A successful response may omit an ID. Cache that miss for the same time as a name.
+      for (const id of ids) entries.set(id, { name: names[id], expiresAt });
+   }).finally(() => {
+      for (const id of ids) if (pending.get(id) === request) pending.delete(id);
+   });
+   for (const id of ids) pending.set(id, request);
+   return request;
+}
+
 async function flushQueue(): Promise<void> {
    const batch = queue;
    const entries = cache;
+   const pending = inFlight;
    queue = [];
    timer = undefined;
 
    const now = Date.now();
-   const ids = [ ...new Set(batch.flatMap(({ ids }) => ids)) ].filter(id => !isFresh(entries, id, now)).sort();
-   const requests: Promise<Names>[] = [];
+   const wanted = [ ...new Set(batch.flatMap(({ ids }) => ids)) ].filter(id => !isFresh(entries, id, now)).sort();
+   // An ID that is already being fetched is not requested again: wait for that request instead.
+   const missing = wanted.filter(id => !pending.has(id));
+   const requests = new Set<Promise<void>>(wanted.flatMap(id => pending.get(id) ?? []));
+
+   for (let i = 0; i < missing.length; i += CHUNK_SIZE) {
+      requests.add(requestChunk(missing.slice(i, i + CHUNK_SIZE), entries, pending));
+   }
 
    try {
-      for (let i = 0; i < ids.length; i += CHUNK_SIZE) {
-         requests.push(fetchNames(ids.slice(i, i + CHUNK_SIZE)));
-      }
-      const names = Object.assign({}, ...await Promise.all(requests)) as Names;
-      const expiresAt = Date.now() + CACHE_MS;
-      // A successful response may omit an ID. Cache that miss for the same time as a name.
-      for (const id of ids) entries.set(id, { name: names[id], expiresAt });
+      await Promise.all(requests);
       for (const lookup of batch) lookup.resolve(namesFor(lookup.ids, entries));
    } catch {
       for (const lookup of batch) lookup.resolve({});
@@ -82,4 +96,5 @@ export function resetContributorCache(): void {
    queue = [];
    // In-flight requests can finish, but they cannot populate the replacement cache.
    cache = new Map();
+   inFlight = new Map();
 }

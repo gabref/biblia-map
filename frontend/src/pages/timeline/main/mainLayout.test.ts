@@ -1,8 +1,11 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
-import { chapterCell, chapterCurves, laneOffsets, mainScale, packPeople } from './mainLayout';
+import { span, year } from '../../../timeline/__fixtures__/all/core';
+import type { Chapter } from '../../../timeline/contract';
+import { bandNames, blankedTicks, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+   selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
 beforeEach(clearTimelineCache);
@@ -45,4 +48,128 @@ it('matches only explicit targets, dates and future fulfilments', async () => {
    expect(parseTarget('year:-606..-606')).toEqual({ kind: 'years', lo: -606, hi: -606 });
    expect(formatTarget(parseTarget('year:-606..-606'))).toBe('year:-606..-606');
    expect(parseTarget('year:5..2')).toBeNull();
+});
+
+function book(base: Chapter, number: number, count: number, written: Chapter['written']): Chapter[] {
+   return Array.from({ length: count }, (_, i) => ({ ...base, id: `b${number}-${i + 1}`, book: number, chapter: i + 1, written }));
+}
+it('draws a chapter only when the middle of its writing is inside the window (no marks pushed onto the edge)', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const base = store.chapters()[0];
+   const psalms = book(base, 19, 150, span(-1100, -440));
+   const habakkuk = book(base, 35, 3, year(-628));
+   const scale = mainScale(store, [-630, -600], widths);
+   const { marks } = chapterMarks([...psalms, ...habakkuk], scale, true);
+   expect(marks.filter(m => m.chapter.book === 19)).toEqual([]);
+   expect(marks.filter(m => m.chapter.book === 35)).toHaveLength(3);
+   for (const m of marks) expect(scale.inMain(m.x)).toBe(true);
+});
+it('sizes chapter squares per cluster: a short book is numbered while a dense column keeps a smaller cell', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const base = store.chapters()[0];
+   const habakkuk = book(base, 35, 3, year(-628));
+   const jeremiah = book(base, 24, 52, year(-580));
+   const scale = mainScale(store, [-660, -560], widths);
+   const alone = chapterMarks(habakkuk, scale, true);
+   const both = chapterMarks([...habakkuk, ...jeremiah], scale, true);
+   const cellOf = (result: typeof both, n: number) => result.marks.find(m => m.chapter.book === n)!.cell;
+   expect(cellOf(alone, 35)).toBeGreaterThanOrEqual(13);
+   expect(cellOf(both, 35)).toBe(cellOf(alone, 35));
+   expect(cellOf(both, 24)).toBeLessThan(cellOf(both, 35));
+   expect(both.numbered).toBe(true);
+   expect(both.enlarged).toBe(true);
+   // Each cluster stays within 3 cells of its year and keeps 4px clear of its neighbour.
+   const extent = (n: number) => {
+      const own = both.marks.filter(m => m.chapter.book === n);
+      return [Math.min(...own.map(m => m.x - m.cell / 2)), Math.max(...own.map(m => m.x + m.cell / 2))];
+   };
+   expect(extent(24)[0] - extent(35)[1]).toBeGreaterThanOrEqual(4);
+   for (const m of both.marks) expect(m.row).toBeLessThan(Math.floor(132 / m.cell));
+});
+it('keeps neighbouring clusters 4px apart when both would grow', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const base = store.chapters()[0];
+   const scale = mainScale(store, [-660, -560], widths);
+   const a = book(base, 34, 3, year(-620)), b = book(base, 36, 3, year(-616));
+   const { marks } = chapterMarks([...a, ...b], scale, true);
+   const right = Math.max(...marks.filter(m => m.chapter.book === 34).map(m => m.x + m.cell / 2));
+   const left = Math.min(...marks.filter(m => m.chapter.book === 36).map(m => m.x - m.cell / 2));
+   expect(left - right).toBeGreaterThanOrEqual(4);
+});
+it('keeps the small overview cell and no numbers when not zoomed', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const result = chapterMarks(store.chapters(), mainScale(store, null, widths), false);
+   expect(result.marks.every(m => m.cell === 5)).toBe(true);
+   expect(result).toMatchObject({ numbered: false, enlarged: false });
+});
+
+describe('selected years on the axes', () => {
+   const item = (x1: number, x2 = x1, text = '607 B.C.E.'): AxisYear =>
+      ({ key: text + x1, x1, x2, text, ends: null, weight: 700, color: 'var(--select)' });
+   it('prints the focus chapter’s writing year and every landing, also those of the Prophecies lane', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const chapter = store.chapters().find(c => c.id === 'jeremiah-25')!;
+      const scale = mainScale(store, null, widths);
+      const fulfilments = (id: string) => store.prophecies().find(p => p.id === id)?.fulfilments ?? [];
+      const years = selectedAxisYears({ lit: [{ chapter, mark: { x: 500 }, color: 'var(--select)', focus: true }], scale,
+         locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
+      expect(years.writing).toEqual([expect.objectContaining({ x1: 500, text: '625 B.C.E.', weight: 700 })]);
+      expect(years.referred.map(y => y.text)).toEqual(['607 B.C.E.', '607 B.C.E.', '539 B.C.E.']);
+      // The same year at the same place prints once.
+      expect(stackAxisYears(years.referred).map(y => y.text)).toEqual(['607 B.C.E.', '539 B.C.E.']);
+      // A pinned chapter: its references, not its prophecies; weight 600.
+      const pinned = selectedAxisYears({ lit: [{ chapter, mark: { x: 500 }, color: 'var(--both)', focus: false }], scale,
+         locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
+      expect(pinned.referred.map(y => [y.text, y.weight])).toEqual([['607 B.C.E.', 600]]);
+      // Outside the window: no year on the axis.
+      const outside = selectedAxisYears({ lit: [{ chapter, mark: null, color: 'var(--select)', focus: true }],
+         scale: mainScale(store, [-700, -650], widths), locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
+      expect(outside).toEqual({ writing: [], referred: [] });
+   });
+   it('prints a future landing at its slot and a wide span at its two ends', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const daniel = store.chapters().find(c => c.id === 'matthew-24')!;
+      const years = selectedAxisYears({ lit: [{ chapter: daniel, mark: { x: 900 }, color: 'var(--select)', focus: true }],
+         scale: mainScale(store, null, widths), locale: 'it', hideLow: false, fulfilments: () => [], futureLabel: 'futuro' });
+      expect(years.referred.map(y => y.text)).toEqual(['2 a.E.V.–70 E.V.', 'futuro']);
+      const wide = selectedAxisYears({ lit: [{ chapter: daniel, mark: { x: 900 }, color: 'var(--select)', focus: true }],
+         scale: mainScale(store, [-20, 80], widths), locale: 'en', hideLow: false, fulfilments: () => [], futureLabel: 'future' });
+      expect(wide.referred[0].ends).toEqual(['2 B.C.E.', '70 C.E.']);
+   });
+   it('stacks colliding years in up to four rows and blanks the ordinary tick labels they cover', () => {
+      const placed = stackAxisYears([item(100), item(110, 110, '600 B.C.E.'), item(300, 300, '500 B.C.E.'),
+         ...[1, 2, 3].map(i => item(105 + i, 105 + i, `60${i} B.C.E.`))]);
+      expect(placed.map(p => p.row)).toEqual([0, 1, 0, 2, 3]);
+      const ticks = [{ x: 104, year: -599, label: '600 B.C.E.', zone: 'main' as const },
+         { x: 200, year: -549, label: '550 B.C.E.', zone: 'main' as const }, { x: 120, year: -589, label: '', zone: 'main' as const }];
+      expect([...blankedTicks(ticks, placed)]).toEqual([-599]);
+   });
+});
+it('places era names, then zone names, without overlap; cuts a name to its band and drops the ones under the flag', () => {
+   const names = bandNames([
+      { key: 'first', x1: 100, x2: 300, name: 'First temple', fixed: false },
+      { key: 'return', x1: 180, x2: 320, name: 'Return and restoration', fixed: false },
+      { key: 'tiny', x1: 400, x2: 410, name: 'Tiny era', fixed: false },
+      { key: 'long', x1: 500, x2: 560, name: 'A very long era name', fixed: false },
+      { key: 'zone-modern', x1: 470, x2: 590, name: 'Modern era', fixed: true },
+   ]);
+   expect(names.map(n => [n.key, n.label])).toEqual([['first', 'First temple'], ['long', 'A very l…']]);
+   const flag = flagExtent(200, '600 B.C.E.', 'follows the mouse · click = pin', false, 1128)!;
+   expect(flag[0]).toBeLessThan(200);
+   expect(namesUnderFlag(names, flag)).toBe('first');
+   expect(namesUnderFlag(names, null)).toBe('');
+});
+it('splits a curve 12px before its landing: a solid head and a dashed tail that meet', () => {
+   const [head, tail] = splitCurve(100, 240, 400, 426, 12);
+   const end = head.match(/([-\d.]+),([-\d.]+)$/)!.slice(1).map(Number);
+   expect(tail.startsWith(`M${end[0]},${end[1]}C`)).toBe(true);
+   expect(end[1]).toBeCloseTo(414, 0);
+   expect(tail.endsWith('400,426')).toBe(true);
+});
+it('marks a reference that lands outside the window and leaves it null inside', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const chapter = store.chapters().find(ch => ch.id === 'jeremiah-52')!;
+   const options = { prophecyLane: false, hideLow: false, edgeX: 1111 };
+   expect(chapterCurves(chapter, mainScale(store, [-590, -560], widths), options)[0]).toMatchObject({ outside: 'left' });
+   expect(chapterCurves(chapter, mainScale(store, [-620, -560], widths), options)[0]).toMatchObject({ outside: null });
 });

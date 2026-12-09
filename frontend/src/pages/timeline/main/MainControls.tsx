@@ -40,9 +40,11 @@ export function MainZoomBar({ window, onWindow }: { window: MainWindow; onWindow
  * Lanes, zoom bar and "Show" chips. Narrow (`inSheet`), inside the filters sheet: the lanes group is open in place
  * (no nested disclosure) and the zoom bar is left out (the view draws it under the chart).
  */
-export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, inSheet = false }: OptionProps & {
+export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, marksNote = null, inSheet = false }: OptionProps & {
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
    window: MainWindow; onWindow(window: MainWindow): void; yearNote: string; inSheet?: boolean;
+   /** The chapter squares are enlarged by the zoom (M-6): 'numbered' when they carry the chapter number. */
+   marksNote?: 'enlarged' | 'numbered' | null;
 }): React.ReactElement {
    const t = useT(), coarse = useMediaQuery('(pointer: coarse)');
    const onlyBible = !zones.widths.modern && !zones.widths.future;
@@ -68,11 +70,12 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
          <button type="button" className="main-mini" onClick={onlyBible ? zones.showAll : zones.onlyBible}>
             {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
          {options.yearLine && <small>{yearNote || t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</small>}
+         {marksNote && <small>{t(marksNote === 'numbered' ? 'timeline.main.zoomNumbered' : 'timeline.main.zoomEnlarged')}</small>}
       </div>
    </section>;
 }
 
-export const defaultOptions: MainOptions = { allCurves: false, hideLow: false, arrowLabels: true, yearLine: false };
+export const defaultOptions: MainOptions = { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true };
 /**
  * Controls that differ from their default (design 4.1.1): the set, each lane switched off, each "Show" option, a chosen
  * book, "All curves", "Hide uncertain". Modern era and Future both closed is the state "Bible times only": it counts

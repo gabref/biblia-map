@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocale, useT } from '../../../i18n';
+import { useLocale, useT, type Locale } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { timelineHref, type RouteParams } from '../../../routing/routes';
 import type { Chapter, Prophecy } from '../../../timeline/contract';
@@ -14,6 +14,13 @@ import { pinColors, visible } from './mainLayout';
 import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
 
 export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
+/** Compact strip (M-2): "written 625 B.C.E. → 607–537 B.C.E." with the first reference, "+n" for the others. */
+export function compactDates(chapter: Chapter, store: TimelineStore, locale: Locale, t: ReturnType<typeof useT>): string {
+   const date = formatDated(chapter.written, locale), refs = chapter.refersTo ?? [];
+   if (!refs.length) return t('timeline.main.writtenOn', { date });
+   const first = referenceText(refs[0], store, locale).date;
+   return t('timeline.main.writtenRefers', { date, refers: first + (refs.length > 1 ? ` +${refs.length - 1}` : '') });
+}
 export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpin, onPrev, onNext }: ChapterProps & {
    pins: readonly string[]; onUnpin(id: string): void; onPrev?(): void; onNext?(): void;
 }): React.ReactElement {
@@ -24,7 +31,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
    return <header className="main-chapter-header" data-compact={narrow || undefined}>
       <div className="main-chapter-heading"><span className={narrow ? 'visually-hidden' : 'eyebrow'}>{t('timeline.main.selectedChapter')}</span>
          <strong>{chapterName(chapter.id, store, locale)}</strong> <ReviewMark review={chapter.review} />
-         {narrow && <span className="main-chapter-written">{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) })
+         {narrow && <span className="main-chapter-written">{chapter.written ? compactDates(chapter, store, locale, t)
             : t('timeline.main.dateNotVerified')}</span>}</div>
       {narrow && <div className="main-chapter-steps">
          <button type="button" className="main-mini" aria-label={t('timeline.main.prevChapter')} disabled={!onPrev} onClick={onPrev}>‹</button>

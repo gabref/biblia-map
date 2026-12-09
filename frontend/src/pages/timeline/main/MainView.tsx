@@ -109,6 +109,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const [hover, setHover] = useState<string | null>(null);
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
    const [yearNote, setYearNote] = useState('');
+   const [marksNote, setMarksNote] = useState<'enlarged' | 'numbered' | null>(null);
    const zones = useZoneWidths(defaultWidths, { total: 1092, mainMin: 520 });
    const { gap, modern, future } = zones.widths;
    const widths = useMemo(() => ({ gap, modern, future }), [gap, modern, future]);
@@ -163,7 +164,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    return <>
       <TimelineFilters count={count}>
          {narrow && <MainActions {...{ books, book, onBook, options, onOptions }} />}
-         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, yearNote }} inSheet={narrow} />
+         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, yearNote, marksNote }} inSheet={narrow} />
       </TimelineFilters>
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
@@ -173,7 +174,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
             onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
          <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id}
             below={narrow && <MainZoomBar window={window} onWindow={onWindow} />} regionRef={region}
-            onYearNote={setYearNote} onHover={setHover} onZone={zones.set}
+            onYearNote={setYearNote} onMarksNote={setMarksNote} onHover={setHover} onZone={zones.set}
             onPin={id => {
                // Narrow, a tap on a mark opens its selection sheet (4.5): a pinned chapter's sheet opens again and
                // only the pin chip (or the sheet) unpins it.

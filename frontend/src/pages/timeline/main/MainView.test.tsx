@@ -94,6 +94,10 @@ it('drops the oldest of five pins, steps canonically, unpins and clears on a bac
    fireEvent.click(remove);
    await waitFor(() => expect(chips()).toHaveLength(3));
    expect(pins()).toHaveLength(3);
+   // The year line is on by default: a background click pins or releases the year and keeps the pins (M-1).
+   fireEvent.click(screen.getByRole('img', { name: /written/ }));
+   expect(chips()).toHaveLength(3);
+   fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
    fireEvent.click(screen.getByRole('img', { name: /written/ }));
    await waitFor(() => expect(chips()).toHaveLength(0));
    expect(pins()).toBeUndefined();
@@ -184,7 +188,8 @@ it('filterCount is 0 for the default state and counts each changed control', () 
    expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 140 } })).toBe(1);
    // "Bible times only" is one state, not three.
    expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 0 } })).toBe(1);
-   expect(filterCount({ ...base, options: { allCurves: true, hideLow: true, arrowLabels: false, yearLine: true } })).toBe(4);
+   expect(filterCount({ ...base, options: { allCurves: true, hideLow: true, arrowLabels: false, yearLine: false } })).toBe(4);
+   expect(defaultOptions.yearLine).toBe(true);
    expect(filterCount({ ...base, book: 24 })).toBe(1);
 });
 
@@ -195,6 +200,8 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
    // The header actions and the controls are not in the page; the Filters button is, in the control row.
    expect(screen.queryByRole('combobox', { name: 'Books' })).toBeNull();
    expect(container.querySelector('.main-controls')).toBeNull();
+   // The compact strip carries the writing year and the first referred years (M-2).
+   expect(container.querySelector('.main-chapter-written')).toHaveTextContent(/^written 625 B\.C\.E\. → \S.*\d/);
    const zoom = container.querySelector('.tl-zoombar')!;
    const chart = container.querySelector('.tl-chart-scroll')!;
    expect(zoom.parentElement).toBe(chart.parentElement);
@@ -263,16 +270,22 @@ it('narrow: a tap among several chapter marks lists them; a pick opens and pins 
    fireEvent.click(screen.getByRole('button', { name: 'Back to the list' }));
    expect(await screen.findByRole('dialog', { name: /entries here/ })).toBeVisible();
 });
-it('the year line hint uses the touch wording on a touch screen', async () => {
+it('on a touch screen the year line is on and set to the selected chapter until a tap sets it', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(pointer: coarse)', media: query,
       addEventListener: () => undefined, removeEventListener: () => undefined,
    }));
    renderView('/timeline');
    await screen.findByRole('img', { name: /written/ });
-   fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
-   fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
-   expect(screen.getByText('With “Year line” on, tap the chart to set the year.')).toBeInTheDocument();
+   expect(screen.getByRole('button', { name: 'Year line' })).toHaveAttribute('aria-pressed', 'true');
+   expect(document.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
+   expect(await screen.findByText(/^Year line · 625 B\.C\.E\./)).toBeInTheDocument();
+   expect(screen.getByRole('slider', { name: 'Year line' })).toBeEnabled();
+});
+
+it('says under “Show” when the zoom enlarges the chapter squares', async () => {
+   renderView('/timeline?win=-640..-600');
+   expect(await screen.findByText('Zoom: chapter squares enlarged, with the chapter number.')).toBeInTheDocument();
 });
 
 it('renders one pin chip when an alias and a canonical ID name the same chapter', async () => {

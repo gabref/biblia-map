@@ -25,9 +25,13 @@
 .main-drawing text { font-size: 11px; }
 .main-drawing text:where(:not([fill])) { fill: var(--ink); }
 .main-drawing .main-number { stroke: none; font-weight: 700; }
-.main-drawing .main-tick { font-size: 11px; fill: var(--ink-2); }
+.main-drawing :is(.main-tick, .main-gap-years) { font-size: 11px; fill: var(--ink-2); }
 .main-drawing .main-pill { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .main-hit { cursor: pointer; }
+/* From 900px with a mouse the year line follows the pointer; its slider row is for the keyboard and shows on focus (M-1). */
+.main-yearline--keyboard:not(:focus-within) {
+   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .main-drawing .tl-pop { display: grid; gap: 3px; }
 .main-legend { color: var(--ink-2); font-size: var(--text-sm); margin-block: 4px; }
 .main-gold { color: var(--ink); background: var(--gilt-soft); padding-inline: 5px; border-radius: 3px; }

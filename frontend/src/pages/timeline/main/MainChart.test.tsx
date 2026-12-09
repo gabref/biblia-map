@@ -302,7 +302,8 @@ it('shows a single chapter’s book label in a zoomed, unnumbered cluster', asyn
       vi.spyOn(store, 'chapters').mockReturnValue([first, ...cluster]);
    });
    expect(container.querySelector('[data-chapter="genesis-12"]')).toBeInTheDocument();
-   expect(container.querySelector('.main-number')).toBeNull();
+   // The dense cluster keeps a small unnumbered cell; Genesis 12 alone sizes its own square.
+   expect(container.querySelector('[data-chapter^="cluster-"] .main-number')).toBeNull();
    expect(screen.getByText('Genesis')).toBeInTheDocument();
 });
 
@@ -417,4 +418,87 @@ it('updates the focus overlay and leaves unrelated chapter marks untouched', asy
    expect(container.querySelector('[data-chapter="daniel-2"]')).toBe(untouched);
    expect(observer.takeRecords()).toEqual([]);
    observer.disconnect();
+});
+
+it('names the focus and pinned marks beside them and opens a chapter hover card only while hovering', async () => {
+   const { container } = await renderChart({ pins: ['daniel-2'] });
+   expect(container.querySelector('[data-chapter-label="jeremiah-25"]')).toHaveTextContent('Jer 25');
+   expect(container.querySelector('[data-chapter-label="daniel-2"]')).toHaveTextContent('Dan 2');
+   const mark = container.querySelector('[data-chapter="jeremiah-25"]')!;
+   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
+   const card = screen.getByRole('tooltip');
+   expect(card).toHaveTextContent('Jeremiah 25');
+   expect(card).toHaveTextContent(/written .*B\.C\.E\./);
+   expect(card).toHaveTextContent('Click to pin');
+   expect(card).toHaveTextContent('→');
+   fireEvent.pointerLeave(mark, { pointerType: 'mouse' });
+   expect(screen.queryByRole('tooltip')).toBeNull();
+   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
+   fireEvent.click(mark);
+   expect(screen.queryByRole('tooltip')).toBeNull();
+});
+
+it('releases a pinned year with Escape', async () => {
+   await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const svg = screen.getByRole('img', { name: /written/ });
+   fireEvent.mouseMove(svg, { clientX: 330 });
+   fireEvent.click(svg, { clientX: 330 });
+   expect(screen.getByText('year pinned · click to release')).toBeInTheDocument();
+   fireEvent.keyDown(document.body, { key: 'Escape' });
+   expect(screen.queryByText('year pinned · click to release')).toBeNull();
+});
+it('narrow: with the year line on, a tap near a chapter still selects it and any other tap sets the year', async () => {
+   const onChapters = vi.fn(), onClear = vi.fn();
+   const { container } = await renderChart({ onChapters, onClear,
+      options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const svg = screen.getByRole('img', { name: /written/ });
+   const [x, y] = markCentre(container, 'genesis-12');
+   fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
+   expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
+   fireEvent.click(svg, { detail: 1, clientX: x, clientY: y + 120 });
+   expect(onChapters).toHaveBeenCalledTimes(1);
+   expect(onClear).not.toHaveBeenCalled();
+   expect(container.querySelector('.tl-year-flag')).toBeInTheDocument();
+});
+
+it('prints the selected chapter’s years on both axes and blanks the tick labels under them', async () => {
+   const { container, props } = await renderChart();
+   const offsets = { writing: 236, referred: 430 };
+   const years = [...container.querySelectorAll<SVGTextElement>('[data-window-fixed-source] .main-axis-year, [data-main-axis-years] .main-axis-year')];
+   const at = (text: string) => years.filter(el => el.textContent === text).map(el => Number(el.getAttribute('y')));
+   expect(at('625 B.C.E.')).toContain(offsets.writing + 15);
+   expect(at('607 B.C.E.')).toContain(offsets.referred - 6);
+   expect(at('539 B.C.E.').length).toBeGreaterThan(0);
+   const label = years.find(el => el.textContent === '625 B.C.E.')!;
+   expect(label.style.fontWeight).toBe('700');
+   // No ordinary tick label prints over a selected year on the same row.
+   const x = Number(label.getAttribute('x')), half = textWidth('625 B.C.E.', 11) / 2;
+   for (const tick of container.querySelectorAll('.main-tick')) {
+      if (Number(tick.getAttribute('y')) !== offsets.writing + 15) continue;
+      const tx = Number(tick.getAttribute('x')), th = textWidth(tick.textContent ?? '', 11) / 2;
+      expect(tx + th <= x - half || tx - th >= x + half, tick.textContent ?? '').toBe(true);
+   }
+   // A pinned chapter: its writing year in weight 600.
+   const { container: pinned } = await renderChart({ ...props, pins: ['genesis-12'] });
+   const genesis = [...pinned.querySelectorAll<SVGTextElement>('.main-axis-year')].find(el => el.textContent === '1513 B.C.E.');
+   expect(genesis?.style.fontWeight).toBe('600');
+});
+it('draws gridlines at the labelled ticks, the today line, the gap’s years and a dashed future axis', async () => {
+   const { container } = await renderChart();
+   const labelled = [...container.querySelectorAll('[data-window-track] .main-tick')].length;
+   expect(container.querySelectorAll('.main-grid').length).toBeGreaterThanOrEqual(labelled / 2);
+   expect(container.querySelector('.main-today path')).toHaveAttribute('stroke', 'var(--select)');
+   expect(container.querySelector('.main-today')).toHaveTextContent('Today');
+   expect(container.querySelector('.main-gap-years')).toHaveTextContent('1,770years');
+   expect(container.querySelector('path[stroke-dasharray="2 3"][stroke="var(--line-strong)"]')).toBeInTheDocument();
+});
+it('stops a lit curve that lands outside the window at the edge, dashed, and says where it went; dim ones are not drawn', async () => {
+   const { container, props } = await renderChart({ focus: 'jeremiah-52', window: [-590, -560] });
+   const outside = container.querySelector('[data-main-outside="left"]')!;
+   expect(outside.querySelectorAll('path')).toHaveLength(2);
+   expect(outside.querySelector('path:last-child')).toHaveAttribute('stroke-dasharray', '2 3');
+   expect(screen.getByText(/^← Fall of Jerusalem · 607 B\.C\.E\. \(outside the period\)$/)).toBeInTheDocument();
+   // The dim layer has no curve running onto the left edge.
+   const edge = mainScale(props.store, props.window, props.widths).mainStart;
+   for (const path of container.querySelectorAll('[data-main-curve]')) expect(path.getAttribute('d')).not.toMatch(new RegExp(`,${edge},[-\\d.]+$`));
 });

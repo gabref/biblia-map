@@ -1,9 +1,9 @@
 import { BOOK_ALIASES } from '../../../data/bookAliases';
-import type { Chapter, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
+import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, formatDated, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import { createTimeScale, MAIN_BOUNDS, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
+import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
 import type { Locale } from '../../../i18n';
 
@@ -37,14 +37,47 @@ export function mainScale(store: TimelineStore, window: MainWindow, widths: Zone
    });
    return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: 1092, eras });
 }
-export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number) {
-   if (zoomed) for (const cell of [24, 20, 16, 13, 10, 8, 6.5]) {
+/** Chapter square sizes when zoomed (prototype), largest first; numbers from 13px. */
+export const CELL_LADDER = [24, 20, 16, 13, 10, 8, 6.5];
+export const BASE_CELL = 5;
+/**
+ * The largest cell whose beeswarm fits 132px of height, keeps every mark within 3 cells of its year and inside `room`
+ * (`[left, right]` edges the squares may not cross). Not zoomed, or when nothing fits: the 5px overview cell.
+ */
+export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number, room: readonly [number, number] = [-Infinity, Infinity]) {
+   if (zoomed) for (const cell of CELL_LADDER) {
       const rows = beeswarm(xs, cell, Math.floor(132 / cell));
-      if (rows.every(({ x }, i) => Math.abs(x - xs[i]) <= 3 * cell && x >= minX + cell / 2 - 1)) {
+      if (rows.every(({ x }, i) => Math.abs(x - xs[i]) <= 3 * cell && x >= minX + cell / 2 - 1
+         && x - cell / 2 >= room[0] && x + cell / 2 <= room[1])) {
          return { cell, numbered: cell >= 13, rows };
       }
    }
-   return { cell: 5, numbered: false, rows: beeswarm(xs, 5, 24) };
+   return { cell: BASE_CELL, numbered: false, rows: beeswarm(xs, BASE_CELL, 24) };
+}
+/**
+ * Groups of mark indices that share one cell size: the marks of one book within 36px form a cluster, and clusters whose
+ * spans overlap (or come within 4px) share a group, so two books at the same years never draw over each other.
+ */
+export function markGroups(marks: ReadonlyArray<{ book: number; x: number }>): number[][] {
+   const byBook = new Map<number, number[]>();
+   marks.forEach((m, i) => { const list = byBook.get(m.book); if (list) list.push(i); else byBook.set(m.book, [i]); });
+   const clusters: Array<{ lo: number; hi: number; items: number[] }> = [];
+   for (const indices of byBook.values()) {
+      indices.sort((a, b) => marks[a].x - marks[b].x);
+      let current: typeof clusters[number] | null = null;
+      for (const i of indices) {
+         if (current && marks[i].x - current.hi <= 36) { current.hi = marks[i].x; current.items.push(i); }
+         else clusters.push(current = { lo: marks[i].x, hi: marks[i].x, items: [i] });
+      }
+   }
+   clusters.sort((a, b) => a.lo - b.lo);
+   const groups: typeof clusters = [];
+   for (const c of clusters) {
+      const last = groups.at(-1);
+      if (last && c.lo - last.hi < 4) { last.hi = Math.max(last.hi, c.hi); last.items.push(...c.items); }
+      else groups.push({ ...c, items: [...c.items] });
+   }
+   return groups.map(g => g.items);
 }
 export function visible(when: When | null, scale: TimeScale): boolean {
    const { lo, hi } = whenBounds(when);
@@ -58,6 +91,8 @@ export function clippedX(year: number, scale: TimeScale): number | null {
 export interface Curve {
    chapter: string; x1: number; x2: number; mode: RefersToMode | null; forward: boolean | null;
    width: number; dash: string; lowConfidence: boolean; hiddenZone: boolean; item: RefersTo;
+   /** The landing is a biblical-era year outside the window: the curve stops at that edge (M-7). */
+   outside: 'left' | 'right' | null;
 }
 export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { prophecyLane: boolean; hideLow: boolean; edgeX: number }): Curve[] {
    const written = whenMid(chapter.written);
@@ -72,9 +107,12 @@ export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { pro
       if (!future && landing === null) return [];
       if (!visible(chapter.written, scale) && !(future ? scale.zoneOpen('future') : visible(item.at, scale))) return [];
       const x2 = future ? (scale.zoneOpen('future') ? scale.future(null) : null) : clippedX(landing!, scale);
+      const raw = future ? null : scale.x(landing!);
+      const outside = future || landing! > MAIN_BOUNDS[1] || raw === null || visible(item.at, scale) ? null
+         : raw < scale.mainStart ? 'left' : 'right';
       return [{ chapter: chapter.id, x1, x2: x2 ?? options.edgeX, mode: item.mode, forward: item.forward,
          width: item.mode === 'narrates' ? 1.7 : item.mode === 'recalls' ? 0.9 : 1.2, dash: item.forward ? '5 3' : '',
-         lowConfidence, hiddenZone: x2 === null, item }];
+         lowConfidence, hiddenZone: x2 === null, item, outside } satisfies Curve];
    });
 }
 export interface PeopleRow { person: Person; row: number; x1: number; x2: number; bornKnown: boolean; diedKnown: boolean }
@@ -106,27 +144,45 @@ export function packPeople(people: readonly Person[], scale: TimeScale, options:
       });
 }
 
-export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean) {
+export interface ChapterMark { chapter: Chapter; x: number; row: number; cell: number }
+/**
+ * Chapter marks of the writing lane. A chapter is drawn only when the middle of its writing is inside the window (as the
+ * prototype; no mark is pushed onto an edge). Zoomed, each group of marks (`markGroups`) takes its own cell size, as large
+ * as fits and at least 4px clear of the neighbouring groups (half the space between them each).
+ */
+export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean): { marks: ChapterMark[]; numbered: boolean; enlarged: boolean } {
    const drawn = chapters.flatMap(chapter => {
       const year = whenMid(chapter.written);
-      const x = year !== null && visible(chapter.written, scale) ? clippedX(year, scale) : null;
-      return x === null ? [] : [{ chapter, x }];
+      const x = year !== null && scale.visible(year, year) ? scale.x(year) : null;
+      return x === null ? [] : [{ chapter, x, book: chapter.book }];
    });
-   const { cell, numbered, rows } = chapterCell(drawn.map(d => d.x), zoomed, scale.mainStart);
-   if (numbered) {
+   const marks: ChapterMark[] = drawn.map(({ chapter, x }) => ({ chapter, x, row: 0, cell: BASE_CELL }));
+   const groups = zoomed ? markGroups(drawn) : [drawn.map((_, i) => i)];
+   const spans = groups.map(g => [Math.min(...g.map(i => drawn[i].x)), Math.max(...g.map(i => drawn[i].x))]);
+   groups.forEach((indices, k) => {
+      const room = [k ? (spans[k - 1][1] + spans[k][0]) / 2 + 2 : -Infinity,
+         k + 1 < groups.length ? (spans[k][1] + spans[k + 1][0]) / 2 - 2 : Infinity] as const;
+      const { cell, numbered, rows } = chapterCell(indices.map(i => drawn[i].x), zoomed, scale.mainStart, room);
+      indices.forEach((index, i) => { marks[index] = { ...marks[index], ...rows[i], cell }; });
+      if (!numbered) return;
+      // Numbered columns read top to bottom in chapter order.
       const columns = new Map<string, number[]>();
-      drawn.forEach(({ chapter, x }, i) => {
-         const key = chapter.book + '/' + Math.round(x / cell);
+      for (const index of indices) {
+         const key = drawn[index].book + '/' + Math.round(marks[index].x / cell);
          if (!columns.has(key)) columns.set(key, []);
-         columns.get(key)!.push(i);
-      });
-      for (const indices of columns.values()) {
-         const slots = indices.map(i => rows[i]).sort((a, b) => a.x - b.x || b.row - a.row);
-         indices.sort((a, b) => drawn[a].chapter.chapter - drawn[b].chapter.chapter)
-            .forEach((index, i) => { rows[index] = slots[i]; });
+         columns.get(key)!.push(index);
       }
-   }
-   return { cell, numbered, marks: drawn.map(({ chapter }, i) => ({ chapter, ...rows[i] })) };
+      for (const column of columns.values()) {
+         const slots = column.map(i => ({ x: marks[i].x, row: marks[i].row })).sort((a, b) => a.x - b.x || b.row - a.row);
+         column.sort((a, b) => drawn[a].chapter.chapter - drawn[b].chapter.chapter)
+            .forEach((index, i) => { marks[index] = { ...marks[index], ...slots[i] }; });
+      }
+   });
+   return { marks, numbered: marks.some(m => m.cell >= 13), enlarged: marks.some(m => m.cell > BASE_CELL) };
+}
+/** Centre of a chapter mark's square. */
+export function markY(mark: { row: number; cell: number }, writingAxis: number): number {
+   return writingAxis - 8 - (mark.row + 0.5) * mark.cell;
 }
 
 export function pixels(when: When | null, scale: TimeScale) {
@@ -159,17 +215,42 @@ export function eventRows(events: ReturnType<TimelineStore['events']>, scale: Ti
    });
 }
 
-export function bookLabels(marks: ReturnType<typeof chapterMarks>['marks'], cell: number, zoomed: boolean,
-   writingAxis: number, store: TimelineStore, locale: Locale) {
+/** "Jer 25" / "Ger 25": the short book name of the locale and the chapter number. */
+export function chapterShortName(chapter: Pick<Chapter, 'book' | 'chapter'>, locale: Locale): string {
+   const names = BOOK_ALIASES[chapter.book - 1]?.[locale];
+   return (names?.[1] ?? names?.[0] ?? String(chapter.book)) + ' ' + chapter.chapter;
+}
+export const CHAPTER_LABEL_FONT = 12;
+export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
+/**
+ * The short name beside every lit mark (focus first, then the pins in order): 12px at `x + r + 5`, baseline `y + 4`,
+ * on the left when the mark is within 80px of the right edge or the right side is taken. A label that fits nowhere is left out.
+ */
+export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
+   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes()) {
+   return lit.flatMap(({ mark, focus }) => {
+      const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT);
+      const y = markY(mark, writingAxis), r = mark.cell * 0.41;
+      const sides = mark.x > viewWidth - 80 ? ['end', 'start'] as const : ['start', 'end'] as const;
+      for (const anchor of sides) {
+         const x = anchor === 'start' ? mark.x + r + 5 : mark.x - r - 5;
+         if (boxes.fits(anchor === 'start' ? x : x - width, y - 8, width, 14, 1)) {
+            return [{ id: mark.chapter.id, label, x, y: y + 4, anchor, focus }];
+         }
+      }
+      return [];
+   });
+}
+export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writingAxis: number, store: TimelineStore,
+   locale: Locale, placed: LabelBoxes = createLabelBoxes()) {
    const clusters: Array<{ book: number; left: number; right: number; top: number; count: number }> = [];
-   for (const { chapter, x, row } of [...marks].sort((a, b) => a.chapter.book - b.chapter.book || a.x - b.x)) {
+   for (const { chapter, x, row, cell } of [...marks].sort((a, b) => a.chapter.book - b.chapter.book || a.x - b.x)) {
       const top = writingAxis - 10 - (row + 1) * cell;
       const last = clusters.at(-1);
       if (last && last.book === chapter.book && x - last.right <= 36) {
          last.right = x; last.top = Math.min(last.top, top); last.count++;
       } else clusters.push({ book: chapter.book, left: x, right: x, top, count: 1 });
    }
-   const placed = createLabelBoxes();
    return clusters.sort((a, b) => b.count - a.count).flatMap(c => {
       if (!zoomed && c.count < 2) return [];
       const name = txt(store.book(c.book)?.name, locale), x = (c.left + c.right) / 2;
@@ -179,4 +260,150 @@ export function bookLabels(marks: ReturnType<typeof chapterMarks>['marks'], cell
       }
       return [];
    });
+}
+
+// ---------- Era and zone names (M-8) ----------
+export interface Band { key: string; x1: number; x2: number; name: string; fixed: boolean }
+export interface BandName { key: string; x: number; label: string; fixed: boolean }
+/**
+ * Era names, then zone names, through one set of label boxes: a name is cut to its band ("…") and left out when its
+ * band is too narrow or it would print over a name already placed.
+ */
+export function bandNames(bands: readonly Band[]): BandName[] {
+   const boxes = createLabelBoxes();
+   return bands.flatMap(band => {
+      const chars = Math.floor((band.x2 - band.x1) / 6) - 1;
+      if (chars < Math.min(2, band.name.length)) return [];
+      const label = band.name.length <= chars ? band.name : band.name.slice(0, chars - 1) + '…';
+      const width = textWidth(label), x = (band.x1 + band.x2) / 2;
+      return boxes.fits(x - width / 2, 6, width, 13, 4) ? [{ key: band.key, x, label, fixed: band.fixed }] : [];
+   });
+}
+/** The horizontal extent of the year flag's tab and caption (as `YearFlag` lays them out), or null without a flag. */
+export function flagExtent(x: number | null, label: string, caption: string, pinned: boolean, viewWidth: number): [number, number] | null {
+   if (x === null) return null;
+   const width = textWidth(label, 12) + (pinned ? 27 : 14);
+   const left = Math.max(0, Math.min(viewWidth - width, x - width / 2)), right = left + width + 5;
+   const captionWidth = textWidth(caption);
+   return right + captionWidth < viewWidth ? [left, right + captionWidth] : [left - 5 - captionWidth, left + width];
+}
+/** Names under the year flag are dropped (the flag sits on the same row). Joined keys, so a memo sees a string. */
+export function namesUnderFlag(names: readonly BandName[], flag: [number, number] | null): string {
+   if (!flag) return '';
+   return names.filter(n => {
+      const half = textWidth(n.label) / 2;
+      return n.x + half + 4 > flag[0] && n.x - half - 4 < flag[1];
+   }).map(n => n.key).join(',');
+}
+
+// ---------- Curves that land outside the window (M-7) ----------
+/**
+ * The braid curve of `linkVertical` from (x1, y1) to (x2, y2), split `tail` px (in y) before its end: the head is drawn
+ * solid, the tail dashed. Near its end the curve is vertical, so `tail` in y is about `tail` along the curve.
+ */
+export function splitCurve(x1: number, y1: number, x2: number, y2: number, tail: number): [ string, string ] {
+   const ym = (y1 + y2) / 2;
+   const p = [ [ x1, y1 ], [ x1, ym ], [ x2, ym ], [ x2, y2 ] ];
+   const yAt = (t: number) => (1 - t) ** 3 * y1 + 3 * (1 - t) ** 2 * t * ym + 3 * (1 - t) * t * t * ym + t ** 3 * y2;
+   let lo = 0, hi = 1;
+   const goal = y2 - Math.sign(y2 - y1) * tail;
+   for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if ((yAt(mid) - goal) * Math.sign(y2 - y1) < 0) lo = mid; else hi = mid;
+   }
+   const t = (lo + hi) / 2;
+   const mix = (a: number[], b: number[]) => [ a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t ];
+   const a = mix(p[0], p[1]), b = mix(p[1], p[2]), c = mix(p[2], p[3]);
+   const d = mix(a, b), e = mix(b, c), f = mix(d, e);
+   const pt = (q: number[]) => `${+q[0].toFixed(2)},${+q[1].toFixed(2)}`;
+   return [ `M${pt(p[0])}C${pt(a)},${pt(d)},${pt(f)}`, `M${pt(f)}C${pt(e)},${pt(c)},${pt(p[3])}` ];
+}
+
+// ---------- Selected years on the two axes (M-4) ----------
+export const AXIS_FONT = 11;
+/** A year printed on an axis for the focus or a pinned chapter. `x2` > `x1` for a span; `ends` prints its two ends. */
+export interface AxisYear {
+   key: string; x1: number; x2: number; text: string; ends: [ string, string ] | null; weight: number; color: string;
+}
+export interface PlacedAxisYear extends AxisYear { row: number; boxes: Array<[ number, number ]> }
+/** A span bar wider than this prints its two ends at its two ends instead of one centred label. */
+export const SPAN_ENDS_PX = 140;
+function axisBoxes(item: AxisYear): Array<[ number, number ]> {
+   if (item.ends) return [ [ item.x1, item.x1 + textWidth(item.ends[0], AXIS_FONT) ], [ item.x2 - textWidth(item.ends[1], AXIS_FONT), item.x2 ] ];
+   const x = (item.x1 + item.x2) / 2, half = textWidth(item.text, AXIS_FONT) / 2;
+   return [ [ x - half, x + half ] ];
+}
+/** Stack the selected years in up to 4 rows (14px apart, as the prototype); a year with no free row is left out. */
+export function stackAxisYears(items: readonly AxisYear[], rows = 4): PlacedAxisYear[] {
+   const packer = createRowPacker(), seen = new Set<string>();
+   return items.flatMap(item => {
+      const id = item.text + '@' + Math.round(item.x1) + '-' + Math.round(item.x2);
+      if (seen.has(id)) return [];
+      seen.add(id);
+      const boxes = axisBoxes(item);
+      const row = packer.place(Math.min(...boxes.map(b => b[0])), Math.max(...boxes.map(b => b[1])), rows, 3);
+      return row < 0 ? [] : [ { ...item, row, boxes } ];
+   });
+}
+/** Ordinary tick labels that collide with a selected year on the tick row (row 0): the selected year wins. */
+export function blankedTicks(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], gap = 4): Set<number> {
+   const boxes = placed.filter(p => p.row === 0).flatMap(p => p.boxes);
+   return new Set(ticks.filter(tick => {
+      if (!tick.label) return false;
+      const half = textWidth(tick.label, AXIS_FONT) / 2;
+      return boxes.some(([ a, b ]) => tick.x + half + gap > a && tick.x - half - gap < b);
+   }).map(tick => tick.year));
+}
+function landingYear(when: When | null, scale: TimeScale, base: Pick<AxisYear, 'key' | 'weight' | 'color'>, locale: Locale): AxisYear | null {
+   if (!when) return null;
+   if (isSpan(when)) {
+      const span = pixels(when, scale);
+      if (!span) return null;
+      const { lo, hi } = whenBounds(when);
+      // The two ends print at the two ends only when both are in view (a clipped end is not that year).
+      const whole = lo !== null && hi !== null && scale.visible(lo, lo) && scale.visible(hi, hi);
+      const ends: [ string, string ] | null = whole && span.x2 - span.x1 > SPAN_ENDS_PX
+         ? [ formatDated(when.from, locale), formatDated(when.to, locale) ] : null;
+      return { ...base, x1: span.x1, x2: span.x2, text: formatDated(when, locale), ends };
+   }
+   const mid = whenMid(when);
+   const x = mid !== null && scale.visible(mid, mid) ? scale.x(mid) : null;
+   return x === null ? null : { ...base, x1: x, x2: x, text: formatDated(when, locale), ends: null };
+}
+/**
+ * The selected chapters' years (M-4): the writing year under each lit mark on the upper axis, and on the lower axis
+ * every reference (also those the Prophecies lane draws) and every fulfilment of the focus chapter's prophecies.
+ * A year in a closed zone or outside the window is not printed (the curve's edge label says where it went).
+ */
+export function selectedAxisYears({ lit, scale, locale, hideLow, fulfilments, futureLabel }: {
+   lit: ReadonlyArray<{ chapter: Chapter; mark: { x: number } | null; color: string; focus: boolean }>; scale: TimeScale; locale: Locale;
+   hideLow: boolean; fulfilments(prophecy: string): readonly Fulfilment[]; futureLabel: string;
+}): { writing: AxisYear[]; referred: AxisYear[] } {
+   const writing: AxisYear[] = [], referred: AxisYear[] = [];
+   const low = (c: string) => hideLow && (c === 'low' || c === 'unverified');
+   for (const { chapter, mark, color, focus } of lit) {
+      const base = { weight: focus ? 700 : 600, color };
+      if (mark && chapter.written) writing.push({ ...base, key: chapter.id, x1: mark.x, x2: mark.x, text: formatDated(chapter.written, locale), ends: null });
+      const future = (key: string, order: number | null) => {
+         if (!scale.zoneOpen('future')) return;
+         const x = scale.future(order);
+         referred.push({ ...base, key, x1: x, x2: x, text: futureLabel, ends: null });
+      };
+      (chapter.refersTo ?? []).forEach((item, i) => {
+         if (low(item.confidence)) return;
+         const key = chapter.id + '/r' + i;
+         if (item.target === 'future') return future(key, null);
+         const year = landingYear(item.at, scale, { ...base, key }, locale);
+         if (year) referred.push(year);
+      });
+      if (!focus) continue;
+      for (const id of chapter.prophecies) for (const f of fulfilments(id)) {
+         if (low(f.confidence) || !scale.zoneOpen(f.zoneEnd ?? f.zone)) continue;
+         const key = chapter.id + '/' + f.id;
+         if (f.future) { future(key, f.order); continue; }
+         const year = landingYear(f.when, scale, { ...base, key }, locale);
+         if (year) referred.push(year);
+      }
+   }
+   return { writing, referred };
 }

@@ -251,6 +251,10 @@ export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writi
          last.right = x; last.top = Math.min(last.top, top); last.count++;
       } else clusters.push({ book: chapter.book, left: x, right: x, top, count: 1 });
    }
+   // A label sits above every mark in its columns, also those of another book stacked on the same years.
+   for (const c of clusters) for (const m of marks) {
+      if (m.x + m.cell / 2 > c.left - 2 && m.x - m.cell / 2 < c.right + 2) c.top = Math.min(c.top, writingAxis - 10 - (m.row + 1) * m.cell);
+   }
    return clusters.sort((a, b) => b.count - a.count).flatMap(c => {
       if (!zoomed && c.count < 2) return [];
       const name = txt(store.book(c.book)?.name, locale), x = (c.left + c.right) / 2;

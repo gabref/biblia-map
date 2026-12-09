@@ -4,7 +4,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter } from '../../../timeline/contract';
-import { bandNames, blankedTicks, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+import { bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -172,4 +172,12 @@ it('marks a reference that lands outside the window and leaves it null inside', 
    const options = { prophecyLane: false, hideLow: false, edgeX: 1111 };
    expect(chapterCurves(chapter, mainScale(store, [-590, -560], widths), options)[0]).toMatchObject({ outside: 'left' });
    expect(chapterCurves(chapter, mainScale(store, [-620, -560], widths), options)[0]).toMatchObject({ outside: null });
+});
+it('puts a book name above every mark in its columns, also another book’s marks stacked on the same years', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const base = store.chapters()[0];
+   const { marks } = chapterMarks([...book(base, 24, 4, year(-607)), ...book(base, 25, 5, year(-607))], mainScale(store, [-660, -560], widths), true);
+   const labels = bookLabels(marks, true, 236, store, 'en');
+   const top = Math.min(...marks.map(m => 236 - 8 - (m.row + 1) * m.cell));
+   for (const label of labels) expect(label.y).toBeLessThanOrEqual(top);
 });

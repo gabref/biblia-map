@@ -217,3 +217,10 @@ test('on a phone a tap on a chapter dot names the chapter in the sheet, with a w
    await sheet.getByRole('button', { name: 'Writer: Jeremiah' }).click();
    await expect(page.getByRole('dialog', { name: 'Person' })).toBeVisible();
 });
+
+test('selecting a person puts their exact years on the axis (round 2)', async ({ page }) => {
+   await gotoReady(page, '/timeline/regions?win=-660..-560&sel=jeremiah');
+   const exact = page.locator('.regions-cursor text', { hasText: /^581/ });
+   await expect(exact).toBeVisible();
+   await expect(exact).toHaveAttribute('font-weight', '700');
+});

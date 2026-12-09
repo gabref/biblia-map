@@ -10,8 +10,8 @@ import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { labelBox } from '../../../timeline/scale/ticks';
-import { createTimeScale, type TimeScale } from '../../../timeline/scale/timeScale';
+import { labelBox, TICK_ROW_PX } from '../../../timeline/scale/ticks';
+import { createTimeScale, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, laneContents, LANE_TYPES, regionTicks, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionTicks, selectedYears, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -79,8 +79,8 @@ function ChapterSelection({ store, id, params, onWriter }: {
 }
 
 /** One cursor spans the lane stack, including placeholders for virtualized lanes. */
-function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, yearSource, yearKey }: {
-   scale: TimeScale; year: number; pinned: boolean; chartWidth: number; hasLanes: boolean; yearSource: RegionYearSource; yearKey: string;
+function RegionsCursor({ scale, ticks: axisTicks, header, year: fallback, pinned, chartWidth, hasLanes, yearSource, yearKey }: {
+   scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; chartWidth: number; hasLanes: boolean; yearSource: RegionYearSource; yearKey: string;
 }) {
    const locale = useLocale();
    const caption = useYearFlagCaption(pinned);
@@ -92,18 +92,21 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, ye
    const captionWidth = textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   const ticks = useMemo(() => hasLanes ? regionTicks(scale, locale).filter(tick => tick.label) : [], [hasLanes, scale, locale]);
+   const ticks = useMemo(() => hasLanes ? axisTicks.filter(tick => tick.label && !tick.minor) : [], [hasLanes, axisTicks]);
    const unit = chartWidth / VIEW_WIDTH;
    const color = yearMarkColors(pinned).mark;
    return <div className="regions-cursor" aria-hidden="true">
       {showFlag && <div className="regions-cursor-line" style={{ left: `${100 * x / VIEW_WIDTH}%`, width: (pinned ? 1.8 : 1.2) * unit,
          background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
-      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} 32`}>
+      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
          <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
             {ticks.map(tick => {
                const [ from, to ] = labelBox(tick);
+               // Selected years are bold in the selection colour; their later rows sit TICK_ROW_PX further from the axis .
+               const selected = tick.kind === 'selected', row = tick.row ?? 0;
                return (!showFlag || to < avoidStart || from > avoidEnd) &&
-                  <text key={tick.year} x={tick.x} y={22} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>;
+                  <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
+                     fontWeight={selected ? 700 : undefined} fill={selected ? 'var(--select)' : undefined}>{tick.label}</text>;
             })}
          </WindowTrack>
          {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} />}
@@ -139,13 +142,16 @@ interface DrawingProps {
    onToggle(id: string): void;
    onEvents(ids: string[]): void;
    onChapter(id: string): void;
+   axis: Pick<RegionAxis, 'selected' | 'notable'>;
+   committedTicks: readonly Tick[];
+   header: number;
 }
 
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
-   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents, onChapter }: DrawingProps) {
-   const t = useT();
+   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }: DrawingProps) {
+   const t = useT(), locale = useLocale();
    const pinchPreview = usePinchWindow(committed);
    const preview = pinchPreview.window;
    const scale = useMemo(() => preview === committed ? committedScale : makeScale(preview),
@@ -153,6 +159,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const drawn = useMemo<WindowRange>(() => [scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)!], [scale]);
    const families = useMemo(() => scale === committedScale ? committedFamilies : layoutPreview(scale),
       [scale, committedScale, committedFamilies, layoutPreview]);
+   // One ask per render, shared by every lane and the cursor strip; only a pinch preview needs its own.
+   const ticks = useMemo(() => scale === committedScale ? committedTicks : regionTicks(scale, locale, { ...axis, eraOnEvery: narrow || touch }),
+      [scale, committedScale, committedTicks, locale, axis, narrow, touch]);
    const canPan = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
@@ -167,9 +176,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
          family.rows.some(row => row.chapters.some(({ chapter }) => chapter.writers.includes(selectedId))
             || row.kings.some(k => k.person.id === selectedId) || row.periods.some(p => p.person.id === selectedId)));
-      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter }}
+      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks }}
          selected={touchesSelection ? selectedId : null} />;
-   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter]);
+   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks]);
    return <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
       onVisible={onVisible} hostProps={{
          className: 'regions-chart',
@@ -202,7 +211,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
          {!families.length && <svg className="regions-drawing" viewBox="0 0 1110 72" role="img" aria-label={t('timeline.regions.empty')}>
             <text x={GUTTER} y={52}>{t('timeline.regions.empty')}</text>
          </svg>}
-         <RegionsCursor {...{ scale, year, pinned, chartWidth, yearSource, yearKey }} hasLanes={families.length > 0} />
+         <RegionsCursor {...{ scale, ticks, header, year, pinned, chartWidth, yearSource, yearKey }} hasLanes={families.length > 0} />
       </div>
    </ChartScroll>;
 }
@@ -265,6 +274,17 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const committedContents = useMemo(() => laneContents(store, committedScale, { lanes, regions }),
       [store, store.version, lanes, regions, committedScale]);
 
+   // The axis names what is selected (exact years) and the years with most things on them (R-1, owner rule 2026-12-09).
+   const sheetEntry = sheet?.kind === 'chapter' ? store.get(sheet.id) : sheet?.kind === 'events' && sheet.picked ? store.get(sheet.picked) : null;
+   const axisEntry = sheetEntry ?? selection.entry;
+   const axisSelected = useMemo(() => selectedYears(axisEntry), [axisEntry]);
+   const axisNotable = useMemo(() => notableYears(committedContents), [committedContents]);
+   const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
+   const eraOnEvery = narrow || touch;
+   const committedTicks = useMemo(() => regionTicks(committedScale, locale, { ...axis, eraOnEvery }), [committedScale, locale, axis, eraOnEvery]);
+   // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
+   const header = HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0);
+
    // Collapsed lanes stay local (5.9). When narrow they follow the window until a lane is toggled by hand;
    // a new window derives them again. From 900px only the hand-made set counts, as before.
    const [manual, setManual] = useState<ReadonlySet<string> | null>(null);
@@ -278,7 +298,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const chart = useChartScroll();
    const drawing = chart.host, well = useRef<HTMLDivElement>(null);
    const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
-   const geometry = useMemo(() => ({ chartWidth, touch }), [chartWidth, touch]);
+   const geometry = useMemo(() => ({ chartWidth, touch, header }), [chartWidth, touch, header]);
    // Phones open the busiest lanes within a height budget; recomputed only when the window, the data or the filters change.
    const derived = useMemo(() => narrow ? budgetCollapsed(committedContents, committedScale, locale, geometry) : NONE, [narrow, committedContents, committedScale, locale, geometry]);
    const collapsed = manual ?? derived;
@@ -384,7 +404,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
             <RegionsStrip visible={visible} segments={segments} window={win} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, span, narrow, touch, chartWidth, year,
-                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter }} />
+                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }} />
          </div>
          {narrow && <div className="regions-under">
             <RegionsZoomBar {...zoomProps} />

@@ -6,7 +6,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, stripIntensity, LANE_TYPES } from './regionsLayout';
+import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -252,5 +252,31 @@ describe('regionTicks (R-1)', () => {
       for (const [ i, t ] of labelled.entries()) {
          if (i) expect(labelBox(t)[0]).toBeGreaterThanOrEqual(labelBox(labelled[i - 1])[1]);
       }
+   });
+});
+
+describe('axis years (round 2)', () => {
+   it('counts births, deaths, events and chapters per year, and keeps years with two or more', () => {
+      const scale = scaleFor([ -700, -500 ]);
+      const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
+      const counts = yearCounts(lanes);
+      const total = [ ...counts.values() ].reduce((a, b) => a + b, 0);
+      expect(total).toBeGreaterThan(0);
+      for (const [ year ] of counts) expect(Number.isInteger(year)).toBe(true);
+      expect(notableYears(lanes).every(n => n.weight >= 2)).toBe(true);
+      const fake = { ...lanes[0], events: [], chapters: [], periods: [], kings: [] };
+      expect(yearCounts([ fake ]).size).toBe(0);
+   });
+   it('collects a person’s exact years, rounded and unique', () => {
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
+      const years = selectedYears({ kind: 'person', row: jeremiah });
+      expect(years.length).toBeGreaterThan(0);
+      expect(years).toEqual([ ...new Set(years) ].sort((a, b) => a - b));
+      expect(selectedYears(null)).toEqual([]);
+   });
+   it('a selected year is labelled exactly on the axis, a round one gives way', () => {
+      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [], eraOnEvery: false });
+      const mark = ticks.find(t => t.year === -600)!;
+      expect(mark).toMatchObject({ kind: 'selected', label: '601' });
    });
 });

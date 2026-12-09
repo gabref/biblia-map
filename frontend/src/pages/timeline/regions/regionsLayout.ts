@@ -2,9 +2,9 @@ import { bookName, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
-import type { TimelineStore } from '../../../timeline/data/store';
+import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { spaceTickLabels } from '../../../timeline/scale/ticks';
+import { notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
@@ -134,10 +134,55 @@ export function contemporaries(store: TimelineStore, year: number, includeMinor 
 export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
 export const AXIS_WIDTH = 946;
+/** Height of the year strip over the first lane; selected years' extra label rows add to it. */
+export const HEADER = 32;
 
-/** The year axis of the lanes and of the cursor strip: the shared ticks, labels spaced so none collide (R-1). */
-export function regionTicks(scale: TimeScale, locale: Locale): Tick[] {
-   return spaceTickLabels(scale.ticks(36, locale));
+/**
+ * The exact years of what is selected, for the axis ("601", not "600"): a person's birth, death and the ends of their
+ * periods, an event's start and end, the year a chapter was written. Rounded, ascending, no duplicates.
+ */
+export function selectedYears(entry: EntryRef | null | undefined): number[] {
+   if (!entry) return [];
+   const years: Array<number | null> = [];
+   const bounds = (when: When | null) => { const { lo, hi } = whenBounds(when); years.push(lo, hi); };
+   if (entry.kind === 'person') {
+      years.push(entry.row.born?.lo ?? null, entry.row.died?.lo ?? null);
+      entry.row.periods.forEach(period => bounds(period.when));
+   } else if (entry.kind === 'event') bounds(entry.row.when);
+   else if (entry.kind === 'chapter') years.push(whenMid(entry.row.written));
+   return [ ...new Set(years.filter((year): year is number => year !== null && Number.isFinite(year)).map(Math.round)) ].sort((a, b) => a - b);
+}
+
+/** How many things sit on each year in the lanes: births, deaths, events, chapters written. */
+export function yearCounts(contents: readonly LaneContent[]): Map<number, number> {
+   const counts = new Map<number, number>();
+   const add = (year: number | null | undefined) => {
+      if (year === null || year === undefined || !Number.isFinite(year)) return;
+      counts.set(Math.round(year), (counts.get(Math.round(year)) ?? 0) + 1);
+   };
+   const people = new Set<Person>();
+   for (const lane of contents) {
+      for (const { person } of [ ...lane.kings, ...lane.periods ]) {
+         if (people.has(person)) continue;
+         people.add(person);
+         add(person.born?.lo);
+         add(person.died?.lo);
+      }
+      lane.events.forEach(event => add(whenMid(event.when)));
+      lane.chapters.forEach(chapter => add(whenMid(chapter.written)));
+   }
+   return counts;
+}
+
+export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
+   return notableFromCounts(yearCounts(contents));
+}
+
+export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[]; eraOnEvery: boolean }
+
+/** The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first. */
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis): Tick[] {
+   return scale.ticks(36, locale, axis);
 }
 
 export function pixelRange(scale: TimeScale, when: When | null) {
@@ -191,6 +236,8 @@ interface Connection { person: Person; fromX: number; fromY: number; toX: number
 export interface FamilyLayout {
    region: Region; rows: Row[]; top: number; height: number; connections: Connection[];
    people: number; events: number; eventRowHeight: number;
+   /** Strip over the lane's top (the first lane only, else 0), where the year labels sit. */
+   header: number;
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
@@ -298,11 +345,12 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 
 interface ChartGeometry {
    chartWidth: number;
+   header?: number;
    touch: boolean;
 }
 
 export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
-   locale: Locale, { chartWidth, touch, base }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
+   locale: Locale, { chartWidth, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
    // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
    // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
    const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
@@ -323,7 +371,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    for (const root of contents.filter(l => !l.region.parent)) {
       const members = descendants(root);
       if (!members.some(hasContent)) continue;
-      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : 32, top, eventRowHeight, ...summary(members) };
+      const family: FamilyLayout = { region: root.region, rows: [], connections: [], height: families.length ? 0 : header, header: families.length ? 0 : header, top, eventRowHeight, ...summary(members) };
       function add(lane: LaneContent, subtree: LaneContent[]) {
          if (!subtree.some(hasContent)) return;
          const isCollapsed = collapsed.has(lane.region.id);

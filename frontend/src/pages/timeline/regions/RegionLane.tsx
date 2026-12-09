@@ -10,7 +10,7 @@ import { edgeKnown } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
-import type { TimeScale } from '../../../timeline/scale/timeScale';
+import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { laneLabelStyle } from '../../../timeline/ui/ChartScroll';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
@@ -18,7 +18,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, GUTTER, regionTicks, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
+import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
@@ -30,6 +30,8 @@ interface Props {
    onEvents(ids: string[]): void;
    /** A chapter dot picked by a tap (narrow, or a touch at any width): the sheet names the chapter and its writers (R-3). */
    onChapter(id: string): void;
+   /** The shared year axis (`regionTicks`), the same for every lane and the cursor strip. */
+   ticks: readonly Tick[];
 }
 
 /** Screen px around a tap that count as touching a diamond: half of a 44px target. */
@@ -84,7 +86,7 @@ export const RegionLane = memo(function RegionLane(props: Props): React.ReactEle
    </div>;
 });
 
-function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents, onChapter }: Props): React.ReactElement {
+function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents, onChapter, ticks: axisTicks }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
    const tooltipId = useId();
@@ -154,7 +156,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
       else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0]);
    }
    const actions = useCommittedRef({ pick, tapChapter, show, onToggle, click: hover.click, leave: hover.leave });
-   const ticks = useMemo(() => regionTicks(scale, locale).filter(tick => tick.label), [scale, locale]);
+   // Gridlines only where a major tick is labelled (R-1); the selected year's line is the selection colour.
+   const ticks = useMemo(() => axisTicks.filter(tick => tick.label && !tick.minor), [axisTicks]);
    const drawing = useMemo(() =>
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
@@ -174,8 +177,9 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
             </g>;
          })}
          <WindowTrack width={VIEW_WIDTH} start={GUTTER} end={scale.mainEnd}>
-         {ticks.map(tick => <g key={tick.year} pointerEvents="none">
-            <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : 28} y2={height} stroke="var(--viz-grid)" />
+         {ticks.map(tick => <g key={tick.zone + tick.year} pointerEvents="none">
+            <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : family.header - 4} y2={height}
+               stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--viz-grid)'} strokeOpacity={tick.kind === 'selected' ? 0.55 : 1} />
          </g>)}
          {rows.map(row => {
             const { lane, strip } = row, name = txt(lane.region.name, locale);

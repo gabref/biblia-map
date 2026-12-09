@@ -6,7 +6,7 @@ import { span, verified } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
 import { minorPeople, people } from '../../../timeline/__fixtures__/all/people';
-import { controlTimelineIdle, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { controlTimelineIdle, mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { RegionsView } from './RegionsView';
 import { filterCount } from './RegionsControls';
 import { LANE_TYPES } from './regionsLayout';
@@ -199,14 +199,6 @@ it('opens a link covering the entire extended axis and retains its modern year',
    expect(await screen.findByRole('heading', { name: /Contemporaries in 1914 C.E./ })).toBeVisible();
    expect(screen.getByRole('slider', { name: 'End of the window' })).toHaveAttribute('aria-valuenow', '2050');
 });
-
-const watchNativeListeners = () => vi.spyOn(HTMLElement.prototype, 'addEventListener');
-
-function waitForNativeListener(listeners: ReturnType<typeof watchNativeListeners>, host: Element, type: string) {
-   // The SVG can commit before the host's native listener is attached by a passive effect.
-   return waitFor(() => expect(listeners.mock.calls.some(([event], index) =>
-      event === type && listeners.mock.contexts[index] === host)).toBe(true));
-}
 
 it('allows a plain wheel and zooms at the pointer on Ctrl or Command wheel', async () => {
    const listeners = watchNativeListeners();

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
@@ -97,12 +97,25 @@ function HiddenRuns({ runs, toggleRun }: {
    const [query, setQuery] = useState('');
    const needle = fold(query.trim());
    const shown = needle ? runs.filter(run => fold(run.label).includes(needle)) : runs;
-   return <div className="gen-runs">
-      {runs.length > 12 && <input type="search" className="ui-input gen-run-search" value={query} placeholder={t('timeline.genealogy.hiddenSearch')}
+   // A shown run leaves the list: keep the keyboard where it was, on the next run (or the search, or the list itself).
+   const box = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null), opened = useRef<number | null>(null);
+   useLayoutEffect(() => {
+      const index = opened.current;
+      if (index === null) return;
+      opened.current = null;
+      const buttons = box.current?.querySelectorAll<HTMLButtonElement>('.gen-run-list button');
+      const next = buttons?.length ? buttons[Math.min(index, buttons.length - 1)] : search.current ?? box.current;
+      next?.focus();
+   });
+   return <div className="gen-runs" ref={box} tabIndex={-1}>
+      {runs.length > 12 && <input ref={search} type="search" className="ui-input gen-run-search" value={query} placeholder={t('timeline.genealogy.hiddenSearch')}
          aria-label={t('timeline.genealogy.hiddenSearch')} onChange={event => setQuery(event.target.value)} />}
-      {shown.length ? <div className="gen-run-list">
-         {shown.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
-      </div> : <p className="gen-run-empty" role="status">{t('timeline.genealogy.hiddenNoMatch')}</p>}
+      {/* Always in the page, so screen readers announce what a search found (review m-8). */}
+      <p className={shown.length ? 'visually-hidden' : 'gen-run-empty'} role="status">{!needle ? ''
+         : shown.length ? t('timeline.genealogy.hiddenMatches', { count: shown.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
+      {shown.length > 0 && <div className="gen-run-list">
+         {shown.map(({ pill, label }, i) => <button key={pill.id} type="button" onClick={() => { opened.current = i; toggleRun(pill); }}>{label}</button>)}
+      </div>}
    </div>;
 }
 interface Props {

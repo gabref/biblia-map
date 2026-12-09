@@ -1281,6 +1281,7 @@ export const it: Messages = {
    'timeline.genealogy.hiddenGroup': 'Generazioni nascoste ({count})',
    'timeline.genealogy.hiddenSearch': 'Cerca un nome',
    'timeline.genealogy.hiddenNoMatch': 'Nessun nome corrisponde.',
+   'timeline.genealogy.hiddenMatches': '{count, plural, one {# nome corrisponde} other {# nomi corrispondono}}',
    'timeline.genealogy.closeGenerations': 'Chiudi le generazioni',
    'timeline.genealogy.lightUp': 'Accendi',
    'timeline.genealogy.hl.anc': 'Antenati',

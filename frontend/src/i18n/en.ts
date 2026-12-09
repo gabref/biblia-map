@@ -1287,6 +1287,7 @@ export const en = {
    'timeline.genealogy.hiddenGroup': 'Hidden generations ({count})',
    'timeline.genealogy.hiddenSearch': 'Search a name',
    'timeline.genealogy.hiddenNoMatch': 'No name matches.',
+   'timeline.genealogy.hiddenMatches': '{count, plural, one {# name matches} other {# names match}}',
    'timeline.genealogy.closeGenerations': 'Close generations',
    'timeline.genealogy.lightUp': 'Light up',
    'timeline.genealogy.hl.anc': 'Ancestors',

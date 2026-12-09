@@ -111,8 +111,16 @@ it('phone: the hidden generations in the filters sheet have a search field when 
    fireEvent.change(search, { target: { value: 'heir 12' } });
    expect(within(filters).getByRole('button', { name: 'Heir 12 · 1 hidden generation' })).toBeVisible();
    expect(within(filters).queryByRole('button', { name: /Heir 1 ·/ })).toBeNull();
+   // The count is announced; the status region is always there (review m-8).
+   expect(within(filters).getByRole('status')).toHaveTextContent('1 name matches');
    fireEvent.change(search, { target: { value: 'nobody' } });
    expect(within(filters).getByText('No name matches.')).toBeVisible();
+   // Showing a run keeps the keyboard in the list: on the next run.
+   fireEvent.change(search, { target: { value: 'heir 1' } });
+   const runs = within(filters).getAllByRole('button', { name: /^Heir 1/ });
+   expect(runs.length).toBeGreaterThan(1);
+   fireEvent.click(runs[0]);
+   expect(document.activeElement).toHaveAccessibleName(/^Heir 1/);
 });
 
 function renderView(query: string) {

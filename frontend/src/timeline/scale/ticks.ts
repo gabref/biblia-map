@@ -1,20 +1,30 @@
 import type { Locale } from '../../i18n';
 import type { ZoneId } from '../contract';
-import { formatYear, formatYearNumber } from '../format/dates';
+import { formatRange, formatYear, formatYearNumber } from '../format/dates';
 import { textWidth } from './packing';
 
 /** `textAnchor` of a tick label: `start` / `end` keep the first and last label inside the chart (X-2). */
 export type TickAnchor = 'start' | 'middle' | 'end';
+/** Why a major tick is there: a selected item's year, a year many entries share, a round year, an era boundary. */
+export type TickKind = 'selected' | 'notable' | 'round' | 'era';
+/** Rows for selected labels that would print over each other (as the prototype's `landLabel`). */
+export const SELECTED_ROWS = 4;
+/** Distance between two label rows: a view draws row n `n × TICK_ROW_PX` further from the axis. */
+export const TICK_ROW_PX = 14;
 /**
  * A year tick. `label` is '' for a minor tick (drawn 3 px tall, no label) and for a label blanked by a collision.
  * `anchor` is set on every labelled tick; `minor` only on minor ticks (asked for with `{ minor: true }`).
  */
-/** Why a major tick is there: a selected item's year, a year many entries share, a round year, an era boundary. */
-export type TickKind = 'selected' | 'notable' | 'round' | 'era';
 export interface Tick {
    x: number; year: number; label: string; zone: ZoneId; minor?: boolean; anchor?: TickAnchor;
    /** Set on every major tick `ticks()` returns; minor ticks have none. */
    kind?: TickKind;
+   /**
+    * Label row, 0 (default, the ordinary tick labels) to `SELECTED_ROWS − 1`. Only selected labels move up a row, when
+    * they would print over another selected label; draw row n `n × TICK_ROW_PX` further from the axis. Past the last
+    * row the years are merged into one range label ("539–537") on the earlier tick, and the later tick keeps its mark.
+    */
+   row?: number;
 }
 /** A year that deserves a label because many entries are there (chapters written, references landing). */
 export interface NotableYear { year: number; weight: number }
@@ -131,6 +141,9 @@ function allRoom(ticks: readonly Tick[], minPx: number): boolean {
    return ticks.every((tick, i) => !i || room(ticks[i - 1], tick, minPx));
 }
 function blank(tick: Tick): Tick { return { ...tick, label: '', anchor: undefined }; }
+function overlaps([ a, b ]: readonly [ number, number ], [ lo, hi ]: readonly [ number, number ]): boolean {
+   return !(b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP);
+}
 
 export function buildTicks(zones: readonly TickZone[], x: (year: number) => number | null, minPx: number, locale: Locale,
    options: TickOptions = {}): Tick[] {
@@ -162,7 +175,8 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    function overlay(spec: TickZone, base: readonly Tick[]): Tick[] {
       const inZone = (year: number) => year >= spec.a && year <= spec.b;
       const selectedYears = [ ...new Set((options.selected ?? []).filter(inZone)) ];
-      const notableYears = (options.notable ?? []).filter(n => inZone(n.year) && !selectedYears.includes(n.year))
+      // A zone without steps (the gap) takes selected years only: every year there sits at the same x.
+      const notableYears = (spec.steps.length ? options.notable ?? [] : []).filter(n => inZone(n.year) && !selectedYears.includes(n.year))
          .slice().sort((a, b) => b.weight - a.weight || a.year - b.year);
       if (!selectedYears.length && !notableYears.length) return [ ...base ];
       const pitch = zonePitch(spec);
@@ -189,25 +203,58 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       const rank = (tick: Tick) => tick.kind === 'selected' ? 4 : tick.kind === 'era' ? 3 : tick.kind === 'notable' ? 2 : 1;
       const order = all.slice().sort((a, b) => rank(b) - rank(a) || (a.kind === 'notable' ? weight.get(b.year)! - weight.get(a.year)! : 0)
          || roundness(b.year) - roundness(a.year) || a.x - b.x);
-      const excluded = new Set<Tick>();
-      for (let attempt = 0; attempt < 4; attempt++) {
-         // The era goes on the first B.C.E. label, which is placed right after the selected years.
-         const carrier = every || eraShown ? undefined : all.find(tick => tick.year <= 0 && !excluded.has(tick));
+      const selectedInX = all.filter(tick => tick.kind === 'selected');
+      const others = order.filter(tick => tick.kind !== 'selected');
+      /** Place every label: selected years first on the free row, then the era label, then the rest on row 0. */
+      function place(carrier: Tick | undefined): Map<Tick, Tick> {
          const labelOf = (tick: Tick) => tickLabel(tick.year, locale, every || tick === carrier);
-         const boxes: Array<[ number, number ]> = [], labelled = new Map<Tick, Tick>();
-         for (const tick of carrier ? [ ...order.filter(t => t.kind === 'selected' && t !== carrier), carrier, ...order.filter(t => t.kind !== 'selected' && t !== carrier) ] : order) {
+         const dress = (tick: Tick, label: string) => ({ ...tick, label,
+            anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT), spec.start, spec.end) });
+         const rows: Array<Array<{ tick: Tick; box: [ number, number ]; lo: number; hi: number }>> =
+            Array.from({ length: SELECTED_ROWS }, () => []);
+         const labelled = new Map<Tick, Tick>();
+         const free = (box: [ number, number ], row: number) => rows[row].every(({ box: [ lo, hi ] }) => !overlaps(box, [ lo, hi ]));
+         for (const tick of selectedInX) {
+            const next = dress(tick, labelOf(tick)), box = labelBox(next);
+            const row = rows.findIndex((_, r) => free(box, r));
+            if (row >= 0) {
+               rows[row].push({ tick, box, lo: tick.year, hi: tick.year });
+               labelled.set(tick, { ...next, row });
+               continue;
+            }
+            // Every row is taken: the years join the nearest label of the last row as a range.
+            const last = rows[SELECTED_ROWS - 1], into = last[last.length - 1];
+            into.lo = Math.min(into.lo, tick.year); into.hi = Math.max(into.hi, tick.year);
+            const merged = dress(into.tick, rangeLabel(into.lo, into.hi, every || into.tick === carrier));
+            into.box = labelBox(merged);
+            labelled.set(into.tick, { ...merged, row: SELECTED_ROWS - 1 });
+            labelled.set(tick, { ...blank(tick), row: SELECTED_ROWS - 1 });
+         }
+         for (const tick of carrier && carrier.kind !== 'selected' ? [ carrier, ...others.filter(t => t !== carrier) ] : others) {
             if (excluded.has(tick)) continue;
-            const label = labelOf(tick);
-            const next = { ...tick, label, anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT), spec.start, spec.end) };
-            const [ a, b ] = labelBox(next);
-            if (tick.kind !== 'selected' && !boxes.every(([ lo, hi ]) => b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP)) continue;
-            boxes.push([ a, b ]);
+            const next = dress(tick, labelOf(tick)), box = labelBox(next);
+            if (!free(box, 0)) continue;
+            rows[0].push({ tick, box, lo: tick.year, hi: tick.year });
             labelled.set(tick, next);
          }
-         if (carrier && !labelled.has(carrier)) { excluded.add(carrier); continue; }
-         return [ ...all.map(tick => labelled.get(tick) ?? blank(tick)), ...minorTicks ];
+         return labelled;
       }
-      return [ ...all.map(blank), ...minorTicks ];
+      const excluded = new Set<Tick>();
+      const finish = (labelled: Map<Tick, Tick>) => [ ...all.map(tick => labelled.get(tick) ?? blank(tick)), ...minorTicks ];
+      for (let attempt = 0; attempt < 4; attempt++) {
+         // The era goes on the first B.C.E. label; when that label gives way to a selected year, the next one takes it.
+         const carrier = every || eraShown ? undefined : all.find(tick => tick.year <= 0 && !excluded.has(tick));
+         const labelled = place(carrier);
+         if (!carrier || labelled.get(carrier)?.label) return finish(labelled);
+         excluded.add(carrier);
+      }
+      // No era label found room: keep every label as placed, without the era (selected years are never blanked).
+      excluded.clear();
+      return finish(place(undefined));
+   }
+   function rangeLabel(lo: number, hi: number, era: boolean): string {
+      if (lo === hi) return tickLabel(lo, locale, era);
+      return era || hi > 0 ? formatRange(lo, hi, locale) : `${formatYearNumber(lo)}–${formatYearNumber(hi)}`;
    }
    function fits(ticks: readonly Tick[], pitch: number): boolean {
       return ticks.every((tick, i) => !i || (tick.x - ticks[i - 1].x >= pitch && (eraTicks.has(ticks[i - 1]) || clear(ticks[i - 1], tick))));
@@ -303,16 +350,28 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
    }
    for (const spec of zones) {
       if (spec.b < spec.a) continue;
-      const ticks = overlay(spec, spec.anchors && spec.anchors.length > 2 ? weighted(spec, spec.anchors) : ladder(spec, spec.a, spec.b));
+      const base = !spec.steps.length ? [] : spec.anchors && spec.anchors.length > 2 ? weighted(spec, spec.anchors) : ladder(spec, spec.a, spec.b);
+      const ticks = overlay(spec, base);
       if (ticks.some(tick => tick.label && tick.year <= 0)) eraShown = true;
       result.push(...ticks);
    }
-   // Labels of two zones that meet at a narrow gap: the later one gives way.
-   let previous: Tick | null = null;
-   return result.sort((p, q) => p.x - q.x).map(tick => {
-      if (!tick.label) return tick;
-      if (previous && previous.zone !== tick.zone && !clear(previous, tick)) return blank(tick);
-      previous = tick;
-      return tick;
+   // Labels of two zones that meet at a narrow gap: the one that is not selected gives way (the later one when neither
+   // is); two selected labels go to different rows.
+   const out = result.sort((p, q) => p.x - q.x);
+   const lastInRow: number[] = Array.from({ length: SELECTED_ROWS }, () => -1);
+   out.forEach((tick, i) => {
+      if (!tick.label) return;
+      let row = tick.row ?? 0;
+      const j = lastInRow[row], previous = j >= 0 ? out[j] : null;
+      if (previous && previous.zone !== tick.zone && !clear(previous, tick)) {
+         if (tick.kind !== 'selected') { out[i] = blank(tick); return; }
+         if (previous.kind !== 'selected') out[j] = blank(previous);
+         else {
+            const open = lastInRow.findIndex((k, r) => r > row && (k < 0 || clear(out[k], tick)));
+            if (open >= 0) { row = open; out[i] = { ...tick, row }; }
+         }
+      }
+      lastInRow[row] = i;
    });
+   return out;
 }

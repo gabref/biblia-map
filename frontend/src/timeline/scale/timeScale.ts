@@ -3,15 +3,11 @@ import type { Axis, ZoneId } from '../contract';
 import { buildTicks, MAIN_STEPS, MODERN_STEPS, type Tick, type TickOptions } from './ticks';
 
 export type { NotableYear, Tick, TickAnchor, TickKind, TickOptions } from './ticks';
+export { SELECTED_ROWS, TICK_ROW_PX } from './ticks';
 
-/** A small id per array, so memoised `selected` / `notable` arrays make a cheap cache key. */
-const arrayIds = new WeakMap<object, number>();
-let nextArrayId = 1;
-function arrayKey(value: readonly unknown[] | undefined): string {
-   if (!value?.length) return '';
-   let id = arrayIds.get(value);
-   if (!id) arrayIds.set(value, id = nextArrayId++);
-   return String(id);
+/** Cache key of the `selected` / `notable` options: by content, so a new array with the same years hits the cache. */
+function yearsKey(options: TickOptions): string {
+   return `${options.selected?.join(',') ?? ''}|${options.notable?.map(n => `${n.year}:${n.weight}`).join(',') ?? ''}`;
 }
 
 export const MAIN_BOUNDS = [ -4025, 100 ] as const;
@@ -85,16 +81,18 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
    }
    const tickCache = new Map<string, Tick[]>();
    function ticks(minPx: number, locale: Locale, options: TickOptions = {}): Tick[] {
-      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}|${options.eraOnEvery ? 1 : 0}|${arrayKey(options.selected)}|${arrayKey(options.notable)}`;
+      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}|${options.eraOnEvery ? 1 : 0}|${yearsKey(options)}`;
       let cached = tickCache.get(key);
       if (!cached) {
          const weighted = !window && !extended && years.length > 2;
          cached = buildTicks([
             { zone: 'main', a: lo, b: extended ? hi : Math.min(axis.end, hi), start: x0, end, steps: MAIN_STEPS,
                anchors: weighted ? years : undefined },
+            // The gap has no ticks of its own; a selected year there is drawn at its middle while it is open.
+            ...(!extended && widths.gap ? [{ zone: 'gap' as const, a: axis.end + 0.5, b: modernLo - 0.5, start: mainEnd, end, steps: [] }] : []),
             ...(!extended && widths.modern ? [{ zone: 'modern' as const, a: modernLo, b: modernHi, start: mainEnd, end, steps: MODERN_STEPS }] : []),
          ], x, minPx, locale, options);
-         // A view that forgets to memoise its arrays must not grow the cache without end.
+         // Keys change with every new selection: keep the cache small.
          if (tickCache.size >= 32) tickCache.clear();
          tickCache.set(key, cached);
       }

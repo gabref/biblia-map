@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureAxis } from '../__fixtures__';
 import { createTimeScale, type Tick } from './timeScale';
-import { labelBox, notableFromCounts, roundYears, spaceTickLabels, TICK_LABEL_GAP } from './ticks';
+import { labelBox, notableFromCounts, roundYears, SELECTED_ROWS, spaceTickLabels, TICK_LABEL_GAP } from './ticks';
 
 const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
 /** The era boundaries of data/timeline/events/00-eras.toml (4026, 2370, 1728, 1513, 1117, 997, 607, 537, 443, 2 B.C.E., 100 C.E.). */
@@ -11,6 +11,16 @@ const main = (ticks: Tick[]) => ticks.filter(t => t.zone === 'main');
 const labelled = (ticks: Tick[]) => ticks.filter(t => t.label);
 const step = (ticks: Tick[]) => new Set(ticks.slice(1).map((t, i) => t.year - ticks[i].year));
 
+/** No two labels of the same row overlap. */
+function expectRowsClear(ticks: Tick[]) {
+   const byRow = new Map<number, Tick[]>();
+   for (const tick of labelled(ticks)) byRow.set(tick.row ?? 0, [ ...byRow.get(tick.row ?? 0) ?? [], tick ]);
+   for (const row of byRow.values()) {
+      row.sort((a, b) => a.x - b.x).forEach((tick, i) => {
+         if (i) expect(labelBox(tick)[0] - labelBox(row[i - 1])[1]).toBeGreaterThanOrEqual(TICK_LABEL_GAP - 1e-9);
+      });
+   }
+}
 function expectRoom(ticks: Tick[], minPx: number) {
    const shown = labelled(ticks);
    shown.forEach((tick, i) => {
@@ -168,9 +178,49 @@ describe('selected and notable years', () => {
       expect(round600.kind).toBe('round');
       expect(shownLabels(ticks)[0]).toBe('660 B.C.E.');
       expectRoom(ticks.filter(t => t.kind !== 'selected'), 30);
-      // Never blanked, even against the era label or another selected year.
+      // Never blanked, even against the era label or another selected year: the later one moves up a row.
       const crowded = main(s.ticks(30, 'en', { selected: [ -659, -658 ] }));
-      expect(labelled(crowded).filter(t => t.kind === 'selected').map(t => t.year)).toEqual([ -659, -658 ]);
+      expect(labelled(crowded).filter(t => t.kind === 'selected').map(t => [ t.year, t.row ])).toEqual([ [ -659, 0 ], [ -658, 1 ] ]);
+      expectRowsClear(crowded);
+   });
+   it('keeps two close selected years readable on two rows (Jeremiah 25: 539 and 537 B.C.E.)', () => {
+      const s = createTimeScale({ ...zones, window: null, eras: realEras });
+      const ticks = main(s.ticks(30, 'en', { selected: [ -538, -536 ] }));
+      const picked = ticks.filter(t => t.kind === 'selected');
+      expect(picked.map(t => t.label)).toEqual([ '539', '537' ]);
+      expect(new Set(picked.map(t => t.row)).size).toBe(2);
+      expectRowsClear(ticks);
+   });
+   it('merges selected years into a range only past the last row', () => {
+      const s = createTimeScale({ ...zones, window: null, eras: realEras });
+      const four = main(s.ticks(30, 'en', { selected: [ -540, -539, -538, -537 ] })).filter(t => t.kind === 'selected');
+      expect(four.map(t => t.row)).toEqual([ 0, 1, 2, 3 ]);
+      expect(four.every(t => /^\d+$/.test(t.label))).toBe(true);
+      const six = main(s.ticks(30, 'en', { selected: [ -540, -539, -538, -537, -536, -535 ] }));
+      const picked = six.filter(t => t.kind === 'selected');
+      expect(picked).toHaveLength(6);
+      expect(picked.every(t => (t.row ?? 0) < SELECTED_ROWS)).toBe(true);
+      expect(picked.find(t => t.year === -537)!.label).toBe('538–536');   // 538, then 537 and 536 joined it
+      expect(picked.filter(t => t.label).map(t => t.label)).toEqual([ '541', '540', '539', '538–536' ]);
+      expectRowsClear(six);
+   });
+   it('never blanks a selected year where two zones meet', () => {
+      // Gap closed: 1914 sits right after "100 C.E.".
+      const s = createTimeScale({ ...zones, widths: { gap: 0, modern: 160, future: 140 }, window: [ -200, 100 ] });
+      const ticks = s.ticks(30, 'en', { selected: [ 1914 ] });
+      expect(ticks.find(t => t.year === 1914)).toMatchObject({ kind: 'selected', label: '1914 C.E.' });
+      expectRowsClear(ticks);
+      const both = s.ticks(30, 'en', { selected: [ 100, 1875 ] }).filter(t => t.kind === 'selected');
+      expect(both.map(t => t.label)).toEqual([ '100 C.E.', '1875 C.E.' ]);
+      expect(both[0].row ?? 0).not.toBe(both[1].row ?? 0);
+   });
+   it('shows a selected year in the gap while the gap is open', () => {
+      const open = createTimeScale({ ...zones, window: [ -660, -560 ] });
+      expect(open.ticks(30, 'en', { selected: [ 1260 ] }).find(t => t.year === 1260))
+         .toMatchObject({ zone: 'gap', kind: 'selected', label: '1260 C.E.', x: (open.mainEnd + open.gapEnd) / 2 });
+      const closed = createTimeScale({ ...zones, widths: { gap: 0, modern: 0, future: 140 }, window: [ -660, -560 ] });
+      expect(closed.ticks(30, 'en', { selected: [ 1260 ] }).some(t => t.year === 1260)).toBe(false);
+      expect(open.ticks(30, 'en', { notable: [ { year: 1260, weight: 9 } ] }).some(t => t.year === 1260)).toBe(false);
    });
    it('puts a heavy notable year in place of the round year within half a step', () => {
       const s = createTimeScale({ ...zones, window: [ -1100, -500 ] });
@@ -198,11 +248,20 @@ describe('selected and notable years', () => {
       expect(ticks.find(t => t.year === -1000)).toMatchObject({ kind: 'selected', label: '1001' });
       expect(labelled(ticks)[0].label).toBe('4026 B.C.E.');
    });
-   it('caches by the identity of the arrays', () => {
+   it('caches by the content of the arrays', () => {
       const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
       const a = [ -600 ], b = [ -640 ];
-      expect(main(s.ticks(30, 'en', { selected: a })).find(t => t.kind === 'selected')!.year).toBe(-600);
+      const first = s.ticks(30, 'en', { selected: a });
+      expect(main(first).find(t => t.kind === 'selected')!.year).toBe(-600);
       expect(main(s.ticks(30, 'en', { selected: b })).find(t => t.kind === 'selected')!.year).toBe(-640);
       expect(main(s.ticks(30, 'en')).some(t => t.kind === 'selected')).toBe(false);
+      // A new array with the same years is a cache hit (same tick objects); an array changed in place is not stale.
+      expect(s.ticks(30, 'en', { selected: [ -600 ] })[0]).toBe(first[0]);
+      a[0] = -620;
+      expect(main(s.ticks(30, 'en', { selected: a })).find(t => t.kind === 'selected')!.year).toBe(-620);
+      const notable = [ { year: -606, weight: 3 } ];
+      const withNotable = s.ticks(30, 'en', { notable });
+      notable[0].weight = 4;
+      expect(s.ticks(30, 'en', { notable })[0]).not.toBe(withNotable[0]);
    });
 });

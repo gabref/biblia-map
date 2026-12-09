@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
-import type { Journey, SetId, Territory } from '../../../timeline/contract';
+import type { Journey, Position, SetId, Territory } from '../../../timeline/contract';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { paletteVar } from '../../../timeline/format/colors';
@@ -20,7 +20,7 @@ import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
 import { MAP_PHONE, MapCanvas } from './MapCanvas';
-import { covers, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { covers, LENS_CENTRE, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
 import { journeyColor, journeyColors, JourneyRow, PickPanel, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
@@ -89,6 +89,8 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const [ base, setBase ] = useState<'old' | 'new'>('old');
    // The lens covers a fifth of a phone's map: closed there until asked for.
    const [ lens, setLens ] = useState<Lens>(() => phone ? 'off' : 'on');
+   // Where the lens looks: moved by dragging its frame on the map or inside it (MAP-1). Not in the URL.
+   const [ lensCentre, setLensCentre ] = useState<Position>(LENS_CENTRE);
    const [ layers, setLayers ] = useState<ReadonlySet<MapLayer>>(DEFAULT_LAYERS);
    // Narrow: a tap on the map or a name opens the selection in a bottom sheet (design 4.5).
    const [ sheet, setSheet ] = useState<{ kind: 'person' | 'pick'; fromMap: boolean } | null>(null);
@@ -116,8 +118,8 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
    const visible = useMemo(() => new Set(people.filter(p => isVisible(p, choice)).map(p => p.id)), [ people, choice ]);
    const divisions = subdivision?.parent ?? null, context = { year, store, params };
-   const content = useMemo(() => mapContent({ store, year, view, base, layers, divisions, lens, visiblePeople: visible, size: stage }),
-      [ store, store.version, year, view, base, layers, divisions, lens, visible, stage ]);
+   const content = useMemo(() => mapContent({ store, year, view, base, layers, divisions, lens, lensCentre, visiblePeople: visible, size: stage }),
+      [ store, store.version, year, view, base, layers, divisions, lens, lensCentre, visible, stage ]);
    function onStage(next: MapSize | undefined) {
       if (next?.w === stage?.w && next?.h === stage?.h) return;
       // The start view (and a journey link's opening fit) belong to the stage size; any other view is kept and clamped.
@@ -221,7 +223,7 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
          <MapCanvas {...context} content={content} landMap={land} view={view} onView={setView} base={base} onBase={setBase} layers={layers}
             selected={selected} journey={stops ? null : journey ?? routes.find(j => covers(j.when, year)) ?? null}
             legSel={leg} allJourneys={all && !stops} pick={pick} onPick={p => onPick(p, true)} onSelect={id => onSelect(id, true)} visiblePeople={visible}
-            lens={lens} onLens={setLens} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
+            lens={lens} onLens={setLens} lensCentre={lensCentre} onLensCentre={setLensCentre} colorOf={colorOf} divisions={divisions} onBack={back} enlarged={enlarged} onEnlarge={() => setEnlarged(!enlarged)}
             onSize={onStage} focusRef={mapSurface} />
          {!enlarged && <>
             <TimeScrubber key={clockKey} axis={store.core().axis} year={year} onYear={onYear} powers={store.core().groups} eras={eras} selected={selected} />

@@ -33,6 +33,10 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
    const runs = pills.filter(p => p.kind !== 'gap').map(p => ({ pill: p, label: `${txt(people.get(p.child)!.name, locale)} · ${p.label}` }));
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
+   // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
+   const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
+      <HiddenRuns runs={runs} toggleRun={toggleRun} />
+   </Disclosure>;
    const levels = <div className="tl-seg">{(['main', 'secondary', 'all'] as const).map((key, i) =>
       <button type="button" key={key} aria-pressed={i === level} onClick={() => onLevel(i as Level)}>
          {t(`timeline.genealogy.level.${key}`)}</button>)}
@@ -58,9 +62,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       <FilterGroup title={t('timeline.genealogy.show')}>
          {levels}
          {closeOpened && <div className="tl-seg gen-close-opened">{closeOpened}</div>}
-         {runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
-            <HiddenRuns runs={runs} toggleRun={toggleRun} />
-         </Disclosure>}
+         {hidden}
       </FilterGroup>
       <FilterGroup title={t('timeline.genealogy.lightUp')}>{lightUp}</FilterGroup>
       {cases}
@@ -70,9 +72,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       <div className="gen-filter-row">
          <Disclosure label={t('timeline.genealogy.show')} defaultOpen>
             {levels}
-            {runs.length > 0 && <div className="tl-seg gen-run-controls">
-               {runs.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
-            </div>}
+            {hidden && <div className="gen-hidden">{hidden}</div>}
          </Disclosure>
          <Disclosure label={t('timeline.genealogy.lightUp')} defaultOpen>{lightUp}</Disclosure>
          {count}

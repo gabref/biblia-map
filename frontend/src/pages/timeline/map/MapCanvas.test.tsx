@@ -150,6 +150,36 @@ it('shows the lens at the start and world names at world scale', async () => {
    expect(screen.getByText('Africa')).toBeVisible();
    expect(container.querySelector('[data-person]')).toBeNull();
 });
+it('moves the lens by its frame on the map, inside the lens and with the arrow keys, and resets it (MAP-1)', async () => {
+   const onLensCentre = vi.fn();
+   const { props, rerender, container } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre });
+   const frame = screen.getByRole('group', { name: /Lens frame/ });
+   expect(container.querySelector('.map-lens-frame-mark')).not.toBeNull();
+   // 18.75 px per degree of longitude, 23.33 per degree of latitude at the start view (jsdom: 1 CSS px = 1 unit).
+   fireEvent.pointerDown(frame, { button: 0, pointerId: 1, clientX: 100, clientY: 100 });
+   fireEvent.pointerMove(frame, { pointerId: 1, clientX: 137.5, clientY: 100 - 70 });
+   fireEvent.pointerUp(frame, { pointerId: 1, clientX: 137.5, clientY: 30 });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 37.3, 35.1 ]);
+   fireEvent.keyDown(frame, { key: 'ArrowLeft' });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 34.8, 32.1 ]);
+   fireEvent.keyDown(frame, { key: 'ArrowUp' });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 35.3, 32.6 ]);
+   // Inside the lens the drawing follows the pointer: dragging right looks further west. 67.5 px per degree.
+   const lens = container.querySelector('.map-lens svg')!;
+   fireEvent.pointerDown(lens, { button: 0, pointerId: 2, clientX: 100, clientY: 100 });
+   fireEvent.pointerMove(lens, { pointerId: 2, clientX: 167.5, clientY: 100 });
+   fireEvent.pointerUp(lens, { pointerId: 2, clientX: 167.5, clientY: 100 });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 34.3, 32.1 ]);
+   // The click that ends a drag does not clear the picked place.
+   fireEvent.click(lens);
+   expect(props.onPick).not.toHaveBeenCalled();
+   expect(screen.queryByRole('button', { name: 'Bring the lens back to the Bible lands' })).toBeNull();
+   rerender(<MapCanvas {...props} lensCentre={[ 44.4, 32.5 ]} onLensCentre={onLensCentre} />);
+   // Moved: named after the nearest region, with a button that brings it back.
+   expect(screen.getByText('Babylonia')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Bring the lens back to the Bible lands' }));
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 35.3, 32.1 ]);
+});
 it('places people labels in the same collision set as the place labels, so they never cover a place name', async () => {
    const { container } = await renderCanvas({ visiblePeople: new Set([ 'daniel', 'jeremiah', 'nebuchadnezzar', 'ezekiel' ]) });
    const svg = screen.getByRole('img', { name: /Map in/ });

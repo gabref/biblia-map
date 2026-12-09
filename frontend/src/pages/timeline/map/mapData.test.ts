@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { eventsNear, legStyle, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { clampLensCentre, eventsNear, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -69,5 +69,24 @@ describe('whole world view', () => {
    });
    it('keeps the desktop stage’s whole world as before', () => {
       expect(worldView()).toEqual({ lon: 0, lat: 12, zoom: ZOOM_MIN });
+   });
+});
+
+describe('movable lens (MAP-1)', () => {
+   it('looks at its centre and keeps the whole lens on the world', () => {
+      expect(lensGeometry(START_VIEW, 'on').view).toEqual({ lon: 35.3, lat: 32.1, zoom: 6.75 });
+      expect(lensGeometry(START_VIEW, 'on', [ 23.7, 38 ]).view).toMatchObject({ lon: 23.7, lat: 38 });
+      // 176 px at 67.5 px per degree: 1.304° each side; 236 px at 84 px per degree of latitude: 1.405°.
+      expect(clampLensCentre([ 200, 90 ], 'on')).toEqual([ 178.696, 82.595 ]);
+      expect(clampLensCentre([ -200, -90 ], 'on')).toEqual([ -178.696, -58.595 ]);
+      // The maximised lens is larger: it is kept further in.
+      expect(clampLensCentre([ 200, 90 ], 'max')[0]).toBeLessThan(178.696);
+      expect(lensGeometry(START_VIEW, 'on', [ 999, 0 ]).view.lon).toBe(178.696);
+   });
+   it('names the region the moved lens looks at', () => {
+      expect(lensRegion(LENS_CENTRE, core.regions)).toBe('home');
+      const near = core.regions.find(region => region.lon !== null)!;
+      expect(lensRegion([ near.lon! + 0.5, near.lat! ], core.regions)).toBe(near);
+      expect(lensRegion([ -100, 0 ], core.regions)).toBeNull();
    });
 });

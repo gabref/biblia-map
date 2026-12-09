@@ -187,10 +187,15 @@ it('fits orders eight and nine inside the future band and leaves the final slot 
    expect(paths).toEqual(expected);
 });
 
-it('places intermediate year labels where the main spiral has room', async () => {
+it('places round year labels where the main spiral has room, the era on the first only (S-1)', async () => {
    renderView();
    const svg = await screen.findByRole('img');
-   expect(within(svg).getAllByText(/B\.C\.E\.$/).length).toBeGreaterThan(3);
+   const years = [ ...svg.querySelectorAll('text') ].map(text => text.textContent!).filter(text => /^\d+( B\.C\.E\.| C\.E\.)?$/.test(text));
+   expect(years.filter(text => text.endsWith('B.C.E.'))).toHaveLength(1);
+   expect(years.length).toBeGreaterThan(4);
+   // Round years (and era boundaries), never the old "1201", "901".
+   expect(years).toContain('1500');
+   expect(years.filter(text => /^\d+01$/.test(text))).toEqual([]);
 });
 
 it('keeps reference numbers distinct when several rows land on the same future slot', async () => {
@@ -198,8 +203,10 @@ it('keeps reference numbers distinct when several rows land on the same future s
    const target = sample.refersTo![0];
    renderView('?pin=daniel-2', { 'all/chapters.json': { chapters: [{ ...sample, refersTo: [target, target] }] } });
    const svg = await screen.findByRole('img');
+   // The chord numbers sit on their circles; a bare year label can read "2" too.
+   const numbers = [ ...svg.querySelectorAll('circle[r="7"] + text') ];
    const points = ['1', '2'].map(n => {
-      const label = within(svg).getByText(n);
+      const label = numbers.find(text => text.textContent === n)!;
       return [label.getAttribute('x'), label.getAttribute('y')];
    });
    expect(points[0]).not.toEqual(points[1]);

@@ -1,7 +1,9 @@
 import { linkVertical } from 'd3-shape';
 import type { Axis, Chapter, Fulfilment, FulfilmentKind, Prophecy, When } from '../../../timeline/contract';
 import { whenBounds, whenMid } from '../../../timeline/format/dates';
-import type { EraSpan, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
+import { createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
+import { labelBox, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
 
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
    FOLDED: 9, FOLDED_ONE: 14, Y_ORIGIN: 74, Y_LAND: 284, CHAIN_TOP: 46, CHAIN_ROW: 18 } as const;
@@ -134,4 +136,44 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
       return { ch, x, width, point: bandPoint(start + i, ch.written, window, main) };
    });
    return { columns, marks };
+}
+
+/** Fan axis: ticks at least this far apart (P-1, as the prototype's `TL.ticks(ax, 30)`). */
+export const FAN_TICK_MIN_PX = 30;
+/** Selected landing years on the axis (P-2): rows below the axis, this far apart. */
+export const LANDING_ROWS = 2, LANDING_ROW_H = 14;
+/** A bold label is a little wider than `textWidth` measures for regular text. */
+const BOLD = 1.08;
+export interface LandingLabel { x: number; text: string; anchor: TickAnchor; row: number }
+
+/**
+ * The selected prophecy's landing years on the axis (P-2): one bold label per landing, in the tick labels' row; a label
+ * that collides goes one row down (`LANDING_ROWS` rows), else it is left out (the row text under the axis still says it).
+ * `landings` come first-wins (the isolated fulfilment first). Ordinary tick labels that collide with a landing label in
+ * the first row are blanked: the selected year wins. Labels stay inside `[start, end]`.
+ */
+export function fanAxisLabels(ticks: readonly Tick[], landings: ReadonlyArray<{ x: number; text: string }>, start: number, end: number) {
+   const rows = createRowPacker(), labels: LandingLabel[] = [], seen = new Set<string>();
+   for (const { x, text } of landings) {
+      const key = Math.round(x) + '|' + text;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const width = textWidth(text, TICK_FONT) * BOLD, anchor = tickAnchor(x, width, start, end);
+      const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+      const row = rows.place(left, left + width, LANDING_ROWS, 4);
+      if (row !== -1) labels.push({ x, text, anchor, row });
+   }
+   const taken = labels.filter(label => label.row === 0).map(label => {
+      const width = textWidth(label.text, TICK_FONT) * BOLD;
+      const left = label.anchor === 'start' ? label.x : label.anchor === 'end' ? label.x - width : label.x - width / 2;
+      return [ left, left + width ] as const;
+   });
+   return {
+      ticks: ticks.map(tick => {
+         if (!tick.label) return tick;
+         const [ a, b ] = labelBox(tick);
+         return taken.some(([ lo, hi ]) => b + 4 > lo && a < hi + 4) ? { ...tick, label: '' } : tick;
+      }),
+      labels,
+   };
 }

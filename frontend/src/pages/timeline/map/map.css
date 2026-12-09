@@ -16,6 +16,14 @@
 .map-tools .tl-seg, .map-crumb, .map-route-legend { border-radius: 6px; background: var(--surface); }
 .map-lens, .map-lens-show { top: 1.8%; right: 1.1%; }
 .map-lens { overflow: hidden; border: 1.2px solid var(--ink-2); }
+/* The lens frame on the map is its handle (MAP-1): drag it, or focus it and use the arrow keys. A 44px target at least. */
+.map-lens-frame {
+   position: absolute; transform: translate(-50%, -50%); min-width: var(--tap-min); min-height: var(--tap-min);
+   border-radius: 2px; cursor: move; touch-action: none;
+}
+/* Dragging inside the lens pans it (MAP-1). */
+.map-lens svg { cursor: grab; touch-action: none; }
+.map-lens svg:active { cursor: grabbing; }
 .map-lens-head { position: absolute; inset: 0 0 auto; padding: 3px; background: var(--surface); color: var(--ink); font-size: 11px; }
 .map-lens-title { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-lens-head button { padding: 2px; }

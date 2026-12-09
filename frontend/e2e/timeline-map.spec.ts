@@ -54,6 +54,30 @@ test('a short desktop window (1280x480) keeps the desktop stage, lens and Enlarg
    await expect(page.getByText('Bible lands')).toBeVisible();
 });
 
+test('the lens moves by its frame on the map and with the arrow keys, and comes back (MAP-1)', async ({ page, isMobile }) => {
+   test.skip(isMobile, 'the lens is closed on a phone until asked for');
+   await gotoReady(page, '/timeline/map?year=-600');
+   const frame = page.getByRole('group', { name: /Lens frame/ });
+   const box = (await frame.boundingBox())!;
+   expect(box.width).toBeGreaterThanOrEqual(44);
+   expect(box.height).toBeGreaterThanOrEqual(44);
+   const reset = page.getByRole('button', { name: 'Bring the lens back to the Bible lands' });
+   await expect(reset).toHaveCount(0);
+   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   await page.mouse.down();
+   await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 10, { steps: 6 });
+   await page.mouse.up();
+   // The frame followed the pointer, and the lens has a way back.
+   await expect.poll(async () => (await frame.boundingBox())!.x).toBeGreaterThan(box.x + 100);
+   await expect(reset).toBeVisible();
+   await reset.click();
+   await expect.poll(async () => Math.round((await frame.boundingBox())!.x)).toBe(Math.round(box.x));
+   await frame.focus();
+   await page.keyboard.press('ArrowRight');
+   await expect.poll(async () => (await frame.boundingBox())!.x).toBeGreaterThan(box.x);
+   await expect(page.getByText('Bible lands')).toHaveCount(0);
+});
+
 test('touch tablet: main and lens labels stay at least 11px and lens buttons have full targets', async ({ page, isMobile }) => {
    test.skip(!isMobile, 'coarse pointer');
    await page.setViewportSize({ width: 768, height: 1024 });

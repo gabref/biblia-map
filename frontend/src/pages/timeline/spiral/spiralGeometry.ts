@@ -4,6 +4,8 @@ import { chapterColor } from '../../../timeline/format/colors';
 import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { tickLabel } from '../../../timeline/scale/ticks';
+import type { Locale } from '../../../i18n';
 
 export const SPIRAL = { W: 860, H: 800, CX: 430, CY: 420, R0: 50, R1: 310, TURNS: 2.5, SLOTS: 7 } as const;
 
@@ -58,6 +60,20 @@ export function createHitGrid<T>(cell: number) {
          return hit;
       },
    };
+}
+
+/** Modern years labelled on the spiral besides the ticks of the main axis (prototype). */
+export const SPIRAL_MODERN_YEARS = [ 1914, 2000 ] as const;
+/**
+ * Year labels on the spine, in order: round tick years (S-1), then 1914 and 2000. `place` draws a label if it has room
+ * and says whether it did. The first B.C.E. label that is drawn carries the era ("3000 B.C.E."), the later B.C.E. ones
+ * are the bare number; C.E. labels always carry it (as the time axes, X-1).
+ */
+export function spiralYearLabels(tickYears: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
+   let era = true;
+   for (const year of [ ...tickYears, ...SPIRAL_MODERN_YEARS ]) {
+      if (place(year, tickLabel(year, locale, era)) && year <= 0) era = false;
+   }
 }
 
 export interface SpiralEra {

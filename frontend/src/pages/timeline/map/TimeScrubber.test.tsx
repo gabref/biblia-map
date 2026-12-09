@@ -54,3 +54,18 @@ it('plays at the same pace on a 360px phone bar as on the 900px desktop bar', as
    expect(desktop.length).toBe(5);
    expect(phone).toEqual(desktop);
 });
+
+it('labels round years on the bar, the first one inside the left edge (MAP-3)', async () => {
+   for (const options of [ {}, { phone: true, width: 360 } ]) {
+      const { slider, unmount } = await renderScrubber(options);
+      const labels = [ ...slider.querySelectorAll('[data-tick] text') ];
+      const years = labels.map(text => text.textContent!);
+      expect(years.length).toBeGreaterThan(options.phone ? 2 : 5);
+      expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
+      // The first label carries the era and starts at the bar's left end instead of being cut there.
+      expect(labels[0]).toHaveAttribute('text-anchor', 'start');
+      expect(years[0]).toMatch(/B\.C\.E\.$/);
+      expect(years.slice(1).filter(text => text.endsWith('B.C.E.'))).toEqual([]);
+      unmount(); vi.restoreAllMocks(); vi.unstubAllGlobals();
+   }
+});

@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { geoPath, type GeoProjection } from 'd3-geo';
-import { Globe, House, Maximize2, Minimize2, X } from 'lucide-react';
+import { Globe, House, Maximize2, Minimize2, RotateCcw, X } from 'lucide-react';
 import type { MultiLineString } from 'geojson';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -14,7 +14,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { inside, isUncertain, legStyle, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { clampLensCentre, inside, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, sameCentre, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
@@ -23,7 +23,10 @@ export interface MapCanvasProps {
    base: 'old' | 'new'; onBase(base: 'old' | 'new'): void; layers: ReadonlySet<MapLayer>;
    selected: Person | null; journey: Journey | null; legSel: number | null;
    pick: MapPick | null; onPick(pick: MapPick | null): void; onSelect(id: string): void;
-   lens: Lens; onLens(lens: Lens): void; visiblePeople: ReadonlySet<string>; colorOf(id: string): string;
+   lens: Lens; onLens(lens: Lens): void;
+   /** Where the lens looks (MAP-1); `onLensCentre` lets the user move it by its frame, inside it, or with the arrow keys. */
+   lensCentre?: Position; onLensCentre?(centre: Position): void;
+   visiblePeople: ReadonlySet<string>; colorOf(id: string): string;
    allJourneys?: boolean; divisions?: Territory | null; onBack?(): void;
    enlarged?: boolean; onEnlarge?(): void;
    content?: ReturnType<typeof mapContent>;
@@ -229,7 +232,15 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const lensSvg = useRef<SVGSVGElement>(null);
    const lensShown = useStageSize(lensSvg, !!detail, true);
    const lensLabelScale = lensShown ? Math.max(1, width / lensShown.w) : labelScale;
-   const lensProjection = useMemo(() => mapProjection(lensView, width, height), [ max ]);
+   const lensProjection = useMemo(() => mapProjection(lensView, width, height), [ max, lensView.lon, lensView.lat ]);
+   // The lens centre as drawn (clamped to the world); dragging its frame or inside it moves it (MAP-1).
+   const lensCentre: Position = [ lensView.lon, lensView.lat ];
+   const frameDrag = useRef<{ id: number; x: number; y: number; centre: Position } | null>(null);
+   const lensDrag = useRef<{ id: number; x: number; y: number; centre: Position; moved: boolean } | null>(null);
+   const lensDragged = useRef(false);
+   function moveLens(next: Position) { props.onLensCentre?.(clampLensCentre(next, lens)); }
+   const lensPlace = lensRegion(lensCentre, store.core().regions);
+   const lensTitle = lensPlace === 'home' ? t('timeline.map.lens.title') : lensPlace ? txt(lensPlace.name, locale) : t('timeline.map.lens.name');
    const [ w, s, e, n ] = viewBounds(lensView, width, height);
    const [ left, top ] = projection([ w, n ])!, [ right, bottom ] = projection([ e, s ])!;
    const start = startView(measured);
@@ -265,6 +276,10 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const iconSize = phone ? 18 : 14;
    // A short measured stage (a phone held sideways) shrinks the lens so it stays inside the map.
    const lensFit = measured ? Math.min(1, (measured.h - 16) / height) : 1;
+   const frameShown = showLens && right >= 0 && left <= size.w && bottom >= 0 && top <= size.h;
+   // The frame's handle: the part of the frame on the stage, at least a 44px target (CSS), in stage percentages.
+   const frameBox = { left: Math.max(0, left), right: Math.min(size.w, right), top: Math.max(0, top), bottom: Math.min(size.h, bottom) };
+   const arrows: Record<string, Position> = { ArrowLeft: [ -LENS_STEP, 0 ], ArrowRight: [ LENS_STEP, 0 ], ArrowUp: [ 0, LENS_STEP ], ArrowDown: [ 0, -LENS_STEP ] };
    return <section className="map-well">
       <div className="map-well-head"><span className="caption">{home ? t('timeline.map.view.start') : view.zoom === zoomMin(size)
          ? t('timeline.map.view.world') : t('timeline.map.view.zoom', { percent: Math.round(view.zoom / start.zoom * 100) })}
@@ -370,10 +385,33 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
                const [ x, y ] = projection([ lon, lat ])!;
                return <text key={key} x={x} y={y} textAnchor="middle" className="map-label" fill="var(--ink-2)">{t(`timeline.map.world.${key}`)}</text>;
             })}
-            {showLens && right >= 0 && left <= size.w && bottom >= 0 && top <= size.h && <rect x={left} y={top} width={right-left} height={bottom-top}
-               fill="none" stroke="var(--ink-2)" strokeDasharray="4 3" pointerEvents="none" />}
+            {frameShown && <rect x={left} y={top} width={right - left} height={bottom - top} className="map-lens-frame-mark"
+               fill="color-mix(in oklab, var(--ink) 7%, transparent)" stroke="var(--ink-2)" strokeWidth={1.2} pointerEvents="none" />}
          </svg>
       </div>
+      {frameShown && props.onLensCentre && <div className="map-lens-frame" tabIndex={0} role="group" aria-label={t('timeline.map.lens.frame')}
+         style={{ left: (frameBox.left + frameBox.right) / 2 / size.w * 100 + '%', top: (frameBox.top + frameBox.bottom) / 2 / size.h * 100 + '%',
+            width: (frameBox.right - frameBox.left) / size.w * 100 + '%', height: (frameBox.bottom - frameBox.top) / size.h * 100 + '%' }}
+         onPointerDown={event => {
+            if (event.button !== 0) return;
+            event.currentTarget.setPointerCapture?.(event.pointerId);
+            frameDrag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, centre: lensCentre };
+         }}
+         onPointerMove={event => {
+            const start = frameDrag.current;
+            if (start?.id !== event.pointerId) return;
+            const rect = surface.current!.getBoundingClientRect();
+            const dx = (event.clientX - start.x) * size.w / (rect.width || size.w), dy = (event.clientY - start.y) * size.h / (rect.height || size.h);
+            moveLens([ start.centre[0] + dx / pxPerDegree(view), start.centre[1] - dy / (KYW * view.zoom) ]);
+         }}
+         onPointerUp={event => { if (frameDrag.current?.id === event.pointerId) frameDrag.current = null; }}
+         onPointerCancel={() => { frameDrag.current = null; }}
+         onKeyDown={event => {
+            const step = arrows[event.key];
+            if (!step) return;
+            event.preventDefault();
+            moveLens([ lensCentre[0] + step[0], lensCentre[1] + step[1] ]);
+         }} />}
       <div className="map-tools">
          {/* Phones: a vertical stack at the bottom right (thumb side), "+" on top. */}
          <div role="group" aria-label={t('timeline.map.zoom')} className="tl-seg map-zoom-tools">
@@ -387,15 +425,40 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
       </div>
       {detail ? <div className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
          <svg ref={lensSvg} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
-            style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties} onClick={() => props.onPick(null)}>
+            style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties}
+            onPointerDown={event => {
+               if (event.button !== 0 || !props.onLensCentre) return;
+               // A second finger cancels: the lens only pans with one.
+               lensDrag.current = lensDrag.current ? null : { id: event.pointerId, x: event.clientX, y: event.clientY, centre: lensCentre, moved: false };
+               lensDragged.current = false;
+            }}
+            onPointerMove={event => {
+               const start = lensDrag.current;
+               if (start?.id !== event.pointerId) return;
+               const dx = event.clientX - start.x, dy = event.clientY - start.y;
+               if (!start.moved && Math.hypot(dx, dy) < 3) return;
+               if (!start.moved) { start.moved = true; event.currentTarget.setPointerCapture?.(event.pointerId); }
+               const rect = event.currentTarget.getBoundingClientRect(), k = lensScale(lens);
+               moveLens([ start.centre[0] - dx * width / (rect.width || width) / k.x, start.centre[1] + dy * height / (rect.height || height) / k.y ]);
+            }}
+            onPointerUp={event => {
+               const start = lensDrag.current;
+               if (start?.id !== event.pointerId) return;
+               lensDragged.current = start.moved; lensDrag.current = null;
+            }}
+            onPointerCancel={() => { lensDrag.current = null; }}
+            onClickCapture={event => { if (lensDragged.current) { event.stopPropagation(); lensDragged.current = false; } }}
+            onClick={() => props.onPick(null)}>
             <Coastline path={fineLand ?? land.land} view={lensView} size={{ w: width, h: height }} />
             <Geography {...geography} inset projection={lensProjection} features={detail} labelScale={lensLabelScale} />
          </svg>
          <div className="map-lens-head">
             <div className="map-lens-title">
-               <span>{t('timeline.map.lens.title')}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
+               <span>{lensTitle}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
             </div>
             <div className="map-lens-actions">
+               {props.onLensCentre && !sameCentre(lensCentre, clampLensCentre(LENS_CENTRE, lens)) &&
+                  <button aria-label={t('timeline.map.lens.reset')} onClick={() => props.onLensCentre!(LENS_CENTRE)}><RotateCcw size={12} /></button>}
                <button aria-label={t(max ? 'timeline.map.lens.restore' : 'timeline.map.lens.max')} onClick={() => props.onLens(max ? 'on' : 'max')}>
                   {max ? <Minimize2 size={12} /> : <Maximize2 size={12} />}</button>
                <button aria-label={t('timeline.map.lens.close')} onClick={() => props.onLens('off')}><X size={12} /></button>

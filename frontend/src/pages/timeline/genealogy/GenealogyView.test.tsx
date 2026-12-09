@@ -227,6 +227,22 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
    expect(within(chart).getByText('1 hidden generation', { selector: 'text' })).toBeVisible();
 });
 
+it('desktop: the hidden generations wait in a closed group under the level chips (G-1)', async () => {
+   const [abraham, isaac] = people.people;
+   const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
+      parents: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
+   mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, together] } } });
+   renderView('sel=later');
+   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
+   const group = screen.getByRole('button', { name: 'Hidden generations (1)' });
+   expect(group).toHaveAttribute('aria-expanded', 'false');
+   expect(screen.queryByRole('button', { name: 'Later · 1 hidden generation' })).toBeNull();
+   fireEvent.click(group);
+   fireEvent.click(screen.getByRole('button', { name: 'Later · 1 hidden generation' }));
+   const chart = screen.getByRole('img', { name: /Family tree for Later/ });
+   expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
+});
+
 it('keeps the gap marker clear of the hidden-generations pill when zooming a mixed run', async () => {
    const [abraham, isaac] = people.people;
    const paul = people.people.find(p => p.id === 'paul')!;

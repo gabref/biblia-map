@@ -6,7 +6,6 @@ import { bookName, translate, useLocale, useT, type Locale } from '../../../i18n
 import type { Chapter, Person } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { formatDated } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
@@ -20,7 +19,7 @@ import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
-import { SPIRAL, chapterFulfilments, referenceChords, spiralArc, spiralPoint, type SpiralEra, type SpiralLayout } from './spiralGeometry';
+import { SPIRAL, chapterFulfilments, referenceChords, spiralArc, spiralPoint, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
 export type Label = typeof LABELS[number];
@@ -37,12 +36,14 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
    const placed: Array<{ text: string; x: number; y: number; fill: string }> = [];
    const em = font / 12;
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)') {
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)'): boolean {
       const [x, y] = spiralPoint(t, offset), width = textWidth(text, font);
       const left = x - width / 2;
       if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, y - 11 * em, width, 15 * em, 2)) {
          placed.push({ x, y, text, fill });
+         return true;
       }
+      return false;
    }
    if (labels.has('books')) for (const { book, t } of layout.books) place(t, 35, bookName(book, locale) ?? String(book), chapterColor(book));
    if (labels.has('events')) for (const { event, year } of layout.events) {
@@ -52,8 +53,8 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
       place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
    }
    if (labels.has('years')) {
-      const ticks = [...layout.scale.ticks(12, locale).map(t => t.year), 1914, 2000];
-      for (const year of ticks) place(layout.time(year), -9, formatDated({ lo: year, hi: year, q: 'exact', p: 'year' }, locale));
+      const years = layout.scale.ticks(12, locale).filter(tick => tick.label).map(tick => tick.year);
+      spiralYearLabels(years, locale, (year, text) => place(layout.time(year), -9, text));
    }
    place(1.015, 28, translate(locale, 'timeline.zone.gap'));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));

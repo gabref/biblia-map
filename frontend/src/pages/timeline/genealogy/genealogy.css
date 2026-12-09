@@ -1,7 +1,7 @@
 .gen-page, .gen-main, .gen-side, .gen-card { display: flex; flex-direction: column; min-width: 0; gap: 12px; }
 .gen-page { gap: 18px; }
 .gen-filters { padding: 12px 18px 14px; }
-.gen-filter-row, .gen-cases, .gen-columns, .gen-strip, .gen-legend, .gen-run-controls {
+.gen-filter-row, .gen-cases, .gen-columns, .gen-strip, .gen-legend {
    display: flex; flex-wrap: wrap; gap: 10px 22px;
 }
 .gen-filter-row { align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
@@ -49,7 +49,13 @@
 .gen-tie { background: var(--gilt-soft); padding: 8px 10px; border-radius: 8px; }
 .gen-card .tl-passages { margin-top: 0; }
 .gen-card .tl-vrow { grid-template-columns: minmax(0, 1fr); }
-.gen-run-controls { margin-top: 8px; }
+/* From 900px the hidden generations open under the level chips: a few columns, scrolled when long (G-1). */
+.gen-hidden { margin-top: 8px; }
+.gen-filters .gen-runs { width: min(680px, 100%); }
+.gen-filters .gen-run-list {
+   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-auto-rows: max-content; max-height: 280px; overflow-y: auto;
+}
+@media (pointer: fine) { .gen-filters .gen-run-list button { min-height: 0; padding: var(--space-1) var(--space-2); } }
 .gen-well { position: relative; }
 .gen-pill-hit { fill: transparent; cursor: pointer; }
 .gen-empty { display: grid; place-items: center; min-height: 240px; }

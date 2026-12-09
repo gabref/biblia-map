@@ -6,7 +6,7 @@ import type { Axis, Group, Person, TimelineEvent, When } from '../../../timeline
 import { formatYear, whenBounds } from '../../../timeline/format/dates';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
-import { createTimeScale, MAIN_BOUNDS, type Tick } from '../../../timeline/scale/timeScale';
+import { createTimeScale, MAIN_BOUNDS } from '../../../timeline/scale/timeScale';
 import { createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { MAP_PHONE } from './MapCanvas';
@@ -23,6 +23,8 @@ const ROWS = {
       tick: [ 50, 5, 64 ], cursor: [ 16, 38 ] },
 } as const;
 
+/** Year ticks at least this far apart (prototype `TL.ticks(sax, 40)`). */
+const TICK_MIN_PX = 40;
 /** The desktop bar's width: playback runs at its pace on every screen. */
 const REFERENCE_W = 900;
 function barScale(axis: Axis, eras: TimelineEvent[], width: number) {
@@ -99,19 +101,6 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
       const left = scale.x(boundYear(lo ?? axis.start))!, right = scale.x(boundYear(hi ?? axis.end))!;
       return { x: left, width: Math.max(1, right - left) };
    }
-   /** Phones: ticks at the period boundaries, labelled where a label has room. */
-   function boundaryTicks(): Tick[] {
-      const years = new Set(eras.map(era => boundYear(whenBounds(era.when).lo ?? axis.start)));
-      let right = -Infinity;
-      return [ ...years ].sort((a, b) => a - b).flatMap(y => {
-         const x = scale.x(y);
-         if (x === null) return [];
-         const label = formatYear(y, locale), half = textWidth(label) / 2;
-         const fits = x - half >= Math.max(0, right + 8) && x + half <= W;
-         if (fits) right = x + half;
-         return [ { x, year: y, zone: 'main' as const, label: fits ? label : '' } ];
-      });
-   }
    const activeEra = eras.filter(era => covers(era.when, year)).at(-1);
    const life = selected?.born?.lo != null && selected.died?.hi != null && range({ from: selected.born, to: selected.died });
    const rows = createRowPacker(), x = scale.x(year)!;
@@ -185,9 +174,10 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
          {life && selected && <g fill="var(--select)"><rect {...life} y={Y.life[0]} height={Y.life[1]} />
             {!phone && <text x={life.x} y={Y.life[0]}>{txt(selected.name, locale)}</text>}</g>}
          <path d={`M16 ${Y.axis}H${W - 16}`} stroke="var(--ink-2)" />
-         {(phone ? boundaryTicks() : scale.ticks(40, locale)).map(tick => <g key={tick.year}>
+         {/* Round years from the period boundaries (MAP-3); the end labels are anchored inside the bar. */}
+         {scale.ticks(TICK_MIN_PX, locale).map(tick => <g key={tick.year} data-tick={tick.year}>
             <path d={`M${tick.x} ${Y.tick[0]}v${Y.tick[1]}`} stroke="var(--ink-2)" />
-            {tick.label && <text x={tick.x} y={Y.tick[2]} textAnchor="middle" fill="var(--ink-2)">{tick.label}</text>}</g>)}
+            {tick.label && <text x={tick.x} y={Y.tick[2]} textAnchor={tick.anchor ?? 'middle'} fill="var(--ink-2)">{tick.label}</text>}</g>)}
          {/* The current year is a year the user set: a selection (design 1.5). */}
          <path d={`M${x} ${Y.cursor[0]}v${Y.cursor[1]}`} stroke="var(--select)" strokeWidth={2} />
          <rect x={flagX} y={Y.flag[0]} width={flagW} height={Y.flag[1]} rx={4} fill="var(--select)" />

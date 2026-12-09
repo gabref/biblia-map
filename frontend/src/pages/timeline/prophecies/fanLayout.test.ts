@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 import { core, span, year } from '../../../timeline/__fixtures__/all/core';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { spanPieces, bandPoint, convergenceYears, fanHeight, fanWidths, fulfilmentStyle, landingYear } from './fanLayout';
+import { spanPieces, bandPoint, convergenceYears, fanAxisLabels, fanHeight, fanWidths, fulfilmentStyle, landingYear } from './fanLayout';
+import type { Tick } from '../../../timeline/scale/timeScale';
 
 const rows = prophecies.prophecies;
 const ful = rows[0].fulfilments[0];
@@ -52,4 +53,22 @@ it('splits a crossing period at the gap and draws an open modern start inside it
    ]);
    expect(spanPieces({ ...ful, when: { from: null, to: year(1914) }, zone: 'modern' }, scale, widths))
       .toEqual([{ a: scale.gapEnd, b: scale.x(1914), gap: false }]);
+});
+
+it('puts the selected landing years on the axis and blanks the tick labels they cover (P-2)', () => {
+   const tick = (x: number, label: string): Tick => ({ x, year: x, label, zone: 'main', anchor: 'middle' });
+   const ticks = [ tick(100, '700 B.C.E.'), tick(300, '600'), tick(500, '500'), tick(700, '400') ];
+   const { ticks: kept, labels } = fanAxisLabels(ticks, [
+      { x: 310, text: '607 B.C.E.' }, { x: 320, text: '587 B.C.E.' }, { x: 330, text: '539 B.C.E.' },
+      { x: 310, text: '607 B.C.E.' }, { x: 1085, text: '1914 C.E.' },
+   ], 20, 1090);
+   // 607 in the tick row, 587 one row down, 539 has no room left; the duplicate is drawn once; 1914 ends at the edge.
+   expect(labels).toEqual([
+      { x: 310, text: '607 B.C.E.', anchor: 'middle', row: 0 },
+      { x: 320, text: '587 B.C.E.', anchor: 'middle', row: 1 },
+      { x: 1085, text: '1914 C.E.', anchor: 'end', row: 0 },
+   ]);
+   expect(kept.map(t => t.label)).toEqual([ '700 B.C.E.', '', '500', '400' ]);
+   // Nothing selected: the ticks are untouched.
+   expect(fanAxisLabels(ticks, [], 20, 1090)).toEqual({ ticks, labels: [] });
 });

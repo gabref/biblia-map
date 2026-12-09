@@ -1,7 +1,7 @@
-import type { Confidence, Leg, Period, Person, Place, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
+import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
 import { whenBounds } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { KXW, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
+import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
 export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function isUncertain(confidence: Confidence): boolean {
@@ -88,11 +88,49 @@ export type MapLayer = 'terr' | 'places' | 'gone' | 'people' | 'mbord' | 'mcity'
 export type MapPick = { kind: 'place' | 'region' | 'territory'; id: string };
 export type Lens = 'on' | 'max' | 'off';
 
-export function lensGeometry(view: MapView, lens: Lens) {
+/** Where the lens looks when the page opens, and where its reset button brings it back (the Bible lands). */
+export const LENS_CENTRE: Position = [ 35.3, 32.1 ];
+/** Arrow keys on the lens frame move the lens this many degrees (MAP-1). */
+export const LENS_STEP = 0.5;
+function lensSize(lens: Lens) {
    const max = lens === 'max', magnification = max ? 94 : 67.5;
+   return { max, magnification, width: max ? 300 : 176, height: max ? 400 : 236 };
+}
+/** The lens's own scale: SVG units per degree of longitude and of latitude. */
+export function lensScale(lens: Lens): { x: number; y: number } {
+   const { magnification } = lensSize(lens);
+   return { x: magnification, y: KYW * magnification / KXW };
+}
+/** The lens centre kept so the whole lens stays on the world (prototype `clampL`), to a thousandth of a degree. */
+export function clampLensCentre([ lon, lat ]: Position, lens: Lens): Position {
+   const { width, height } = lensSize(lens), scale = lensScale(lens);
+   const halfLon = width / scale.x / 2, halfLat = height / scale.y / 2;
+   const round = (n: number) => Math.round(n * 1000) / 1000;
+   return [ round(Math.max(-180 + halfLon, Math.min(180 - halfLon, lon))), round(Math.max(LAT_MIN + halfLat, Math.min(LAT_MAX - halfLat, lat))) ];
+}
+export function sameCentre(a: Position, b: Position): boolean { return a[0] === b[0] && a[1] === b[1]; }
+
+/** The lens: fixed magnification, its centre `centre` (moved by dragging its frame or inside it, MAP-1). */
+export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_CENTRE) {
+   const { max, magnification, width, height } = lensSize(lens);
    const fits = pxPerDegree(view) >= 6 && pxPerDegree(view) < 0.75 * magnification;
-   return { magnification, fits, shown: lens !== 'off' && fits, width: max ? 300 : 176, height: max ? 400 : 236,
-      view: { lon: 35.3, lat: 32.1, zoom: magnification / KXW } };
+   const [ lon, lat ] = clampLensCentre(centre, lens);
+   return { magnification, fits, shown: lens !== 'off' && fits, width, height, max,
+      view: { lon, lat, zoom: magnification / KXW } };
+}
+/**
+ * The lens title: "Bible lands" where it opens; once moved, the nearest region with a position within about 4° (the
+ * prototype's rule, longitude weighted 0.8); otherwise `null` (the page says "Lens").
+ */
+export function lensRegion(centre: Position, regions: readonly Region[]): Region | 'home' | null {
+   if (sameCentre(centre, LENS_CENTRE)) return 'home';
+   let best = 16, found: Region | null = null;
+   for (const region of regions) {
+      if (region.lon === null || region.lat === null) continue;
+      const d = ((region.lon - centre[0]) * 0.8) ** 2 + (region.lat - centre[1]) ** 2;
+      if (d < best) { best = d; found = region; }
+   }
+   return found;
 }
 
 interface FeatureOptions {
@@ -111,9 +149,11 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
 }
 
 /** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
-export function mapContent(props: FeatureOptions & { view: MapView; lens: Lens; visiblePeople: ReadonlySet<string>; size?: MapSize }) {
+export function mapContent(props: FeatureOptions & {
+   view: MapView; lens: Lens; lensCentre?: Position; visiblePeople: ReadonlySet<string>; size?: MapSize;
+}) {
    const { view, store, year, visiblePeople, size = { w: MAP_W, h: MAP_H } } = props;
-   const inset = lensGeometry(view, props.lens);
+   const inset = lensGeometry(view, props.lens, props.lensCentre);
    const main = mapFeatures(props, view, size.w, size.h);
    const detail = inset.shown ? mapFeatures(props, inset.view, inset.width, inset.height) : null;
    // Count a place or territory once even when both the map and its inset show it.

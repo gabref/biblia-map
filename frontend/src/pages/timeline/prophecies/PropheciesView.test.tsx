@@ -37,6 +37,23 @@ it('shows hits for the chosen convergence year and opens their prophecy', async 
    expect(location.search).not.toContain('mode=conv');
 });
 
+it('labels round years on the fan axis with gridlines and puts the selected landing years on it in bold (P-1, P-2)', async () => {
+   renderView('?sel=seventy-years');
+   const chart = await screen.findByRole('img', { name: /Seventy years/ });
+   const labels = [ ...chart.querySelectorAll('[data-tick] text') ].sort((a, b) => Number(a.getAttribute('x')) - Number(b.getAttribute('x')));
+   const years = labels.map(text => text.textContent!);
+   expect(years.length).toBeGreaterThan(6);
+   expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
+   expect(labels[0]).toHaveAttribute('text-anchor', 'start');
+   expect(years.filter(text => text.endsWith('B.C.E.'))).toHaveLength(1);
+   // A gridline for each labelled tick, behind the curves.
+   expect(chart.querySelectorAll('path[stroke="var(--line)"][opacity="0.5"]').length).toBeGreaterThanOrEqual(years.length);
+   const landing = [ ...chart.querySelectorAll('[data-landing-year] text') ];
+   expect(landing.map(text => text.textContent)).toEqual(expect.arrayContaining([ '607 B.C.E.', '539 B.C.E.' ]));
+   for (const text of landing) expect(text).toHaveAttribute('font-weight', '700');
+   expect(chart.querySelector('[data-landing-year] path')).toHaveAttribute('stroke', 'var(--select)');
+});
+
 it('folds the future zone without changing the list filter', async () => {
    renderView('?sel=statue-dream');
    const toggles = await screen.findByRole('group', { name: 'Show' });

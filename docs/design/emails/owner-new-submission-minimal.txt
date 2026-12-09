@@ -1,0 +1,26 @@
+Subject: New research: Carchemish (RS-2026-0008)
+
+New research · RS-2026-0008
+
+Carchemish
+==========
+
+Reference: RS-2026-0008
+Kind: Place
+Language: English
+
+Open in admin:
+https://bibliamap.example.test/api/admin/submissions/7
+
+Existing entry: New entry
+Claim: The battle of Carchemish was fought in 625 BCE.
+Sources: 1. [Scripture] Geremia 25:1; 2 Re 23:36
+Reasoning: None
+Credit: No credit requested
+Contributor email: Not given: no mail can reach the contributor
+Spam check: Not flagged, score 0, no signals
+Contributor’s private link (do not share): Not available: this link was made before links could be rebuilt. Use “New receipt link” in admin if the contributor needs one.
+
+-- 
+BibliaMap
+Sent to the owner by the BibliaMap research service.

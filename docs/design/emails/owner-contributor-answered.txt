@@ -1,0 +1,15 @@
+Subject: [BibliaMap] Answer on RS-2026-0007
+
+Answer · RS-2026-0007
+
+The contributor answered
+========================
+
+The contributor answered your question on RS-2026-0007. The submission is back in review.
+
+Open in admin:
+https://bibliamap.example.test/api/admin/submissions/7
+
+-- 
+BibliaMap
+Sent to the owner by the BibliaMap research service.

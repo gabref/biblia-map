@@ -1,0 +1,15 @@
+Subject: [BibliaMap] RS-2026-0007 untouched for 12 months
+
+Reminder · RS-2026-0007
+
+RS-2026-0007 is waiting
+=======================
+
+RS-2026-0007 has not moved for 12 months. It will be rejected as expired in 3 months unless you act.
+
+Open in admin:
+https://bibliamap.example.test/api/admin/submissions/7
+
+-- 
+BibliaMap
+Sent to the owner by the BibliaMap research service.

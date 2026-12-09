@@ -134,6 +134,7 @@ cd frontend && npm run dev                  # the dev server proxies /api to 127
 - **Networking.** The client key (rate limits) trusts `X-Forwarded-For` only when the peer is loopback or a private address. Traefik must therefore reach the container over the private Docker network (`vps-reverse`), and the container port is never published: no `ports:` for this service. Otherwise every client is keyed as the proxy, or a spoofed header counts as the client.
 - **Data.** The SQLite database is on the named volume `bibliamap-submissions-data` (`/data`). Daily backups are written to `/data/backups` on the same volume, kept for today and the previous six UTC dates (directory `0700`, files `0600`). As the privacy notice explains, purged submissions can stay in backups for up to 7 more days. These copies cannot protect against loss of the volume.
 - **Secrets.** Only the VPS `.env` (next to `docker-compose.yml`, mode `0600`) holds them. The deploy workflow creates an empty file if missing and never writes into it. The workflow never sees the values.
+- **Rotating `CHALLENGE_SECRET` invalidates every receipt link.** Contributors' private links are derived from it (with the submission id and a per-submission generation; only a hash is stored), so the service can put the link in mail. After a rotation every existing link stops working, mail no longer carries one, and the owner must make a new link per submission (admin, **New receipt link**) and pass it on. Rotate it only if it leaked.
 
 ### Launch checklist (owner)
 

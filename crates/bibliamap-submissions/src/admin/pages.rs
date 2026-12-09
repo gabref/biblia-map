@@ -821,9 +821,10 @@ pub async fn receipt_link(
       return forbidden();
    }
    let now = state.clock.now();
+   let key = state.cfg.receipt_key();
    let done = state
       .db
-      .call(move |conn| store::reissue_receipt(conn, id, now))
+      .call(move |conn| store::reissue_receipt(conn, &key, id, now))
       .await;
    match done {
       Ok(Some(token)) => {

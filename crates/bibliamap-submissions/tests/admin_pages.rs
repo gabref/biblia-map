@@ -433,6 +433,8 @@ async fn a_new_receipt_link_replaces_the_old_one() {
    assert_eq!(events, 1);
    let hash = receipt_hash(&app, row.id);
    assert_eq!(hash, Some(sha256_hex(new_token.as_bytes())));
+   // derived from the next generation, so mail can carry it again
+   assert_eq!(new_token, app.state.cfg.receipt_key().token(row.id, 1));
 
    // without the CSRF token: refused, hash unchanged
    let origin = app.state.cfg.public_base_url.clone();

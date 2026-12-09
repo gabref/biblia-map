@@ -189,7 +189,7 @@ fn record(
       licence_version: LICENCE_VERSION.to_owned(),
    };
    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-   let created = store::insert_submission_in(&tx, &new, now)?;
+   let created = store::insert_submission_in(&tx, &cfg.receipt_key(), &new, now)?;
    if state != Phase::Spam {
       let admin_url = format!(
          "{}/api/admin/submissions/{}",

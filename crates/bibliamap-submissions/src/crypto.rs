@@ -145,10 +145,9 @@ mod tests {
       assert_ne!(other.token(7, 0), token);
       // the published construction, so a later rewrite cannot change every link by accident
       let inner = {
-         let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(
-            b"a-challenge-secret-of-32-characters!",
-         )
-         .unwrap();
+         let mut mac =
+            <Hmac<Sha256> as KeyInit>::new_from_slice(b"a-challenge-secret-of-32-characters!")
+               .unwrap();
          mac.update(b"receipt-key-v1");
          mac.finalize().into_bytes()
       };

@@ -1,0 +1,92 @@
+import { createHash } from 'node:crypto';
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+import { gotoReady, isMobileProject } from './support';
+import { serveTimelineFixture } from './timelineFixture';
+
+const salt = '1796472000.0123456789abcdef01234567';
+const challenge = {
+   algorithm: 'SHA-256', salt, maxNumber: 5, signature: 'sig',
+   challenge: createHash('sha256').update(salt + '3').digest('hex'),
+};
+const token = 'T'.repeat(43);
+
+const requestLog = new WeakMap<object, { external: string[]; unexpected: string[]; posts: unknown[] }>();
+
+test.beforeEach(async ({ page, baseURL }, testInfo) => {
+   if (isMobileProject(testInfo)) await page.setViewportSize({ width: 360, height: 800 });
+   const origin = new URL(baseURL!).origin;
+   const log = { external: [] as string[], unexpected: [] as string[], posts: [] as unknown[] };
+   requestLog.set(page, log);
+   await serveTimelineFixture(page);
+   await page.route('**/api/**', async route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname;
+      if (path === '/api/submissions/challenge' && request.method() === 'GET') {
+         await route.fulfill({ json: challenge });
+      } else if (path === '/api/submissions' && request.method() === 'POST') {
+         log.posts.push(request.postDataJSON());
+         await route.fulfill({ status: 202, json: { reference: 'RS-2026-0001', token } });
+      } else if (path === '/api/privacy-contact' && request.method() === 'GET') {
+         await route.fulfill({ json: { controller: 'Fixture Controller', contact: 'privacy@example.test' } });
+      } else {
+         log.unexpected.push(request.method() + ' ' + path);
+         await route.fulfill({ status: 404, json: {} });
+      }
+   });
+   // Catch and block external requests as well as recording them.
+   await page.route(url => url.origin !== origin, async route => {
+      log.external.push(route.request().url());
+      await route.abort();
+   });
+});
+
+test.afterEach(({ page }) => {
+   const log = requestLog.get(page)!;
+   expect(log.external).toEqual([]);
+   expect(log.unexpected).toEqual([]);
+});
+
+test('opens the form from research and sends one submission', async ({ page, baseURL }) => {
+   await gotoReady(page, '/research');
+   await page.getByRole('link', { name: 'Send your research' }).click();
+   await page.getByLabel('Kind', { exact: true }).selectOption('event');
+   await page.getByLabel('Title', { exact: true }).fill('Jehoiakim: start of reign');
+   await page.getByLabel('Claim', { exact: true }).fill('The proposed date follows from Jeremiah 25:1.');
+   await page.getByLabel('Citation', { exact: true }).fill('Jer 25:1');
+   for (const checkbox of await page.getByRole('checkbox').all()) await checkbox.check();
+   await page.getByRole('button', { name: 'Send', exact: true }).click();
+   await expect(page.getByText('RS-2026-0001')).toBeVisible();
+   await expect(page.getByLabel('Private receipt link')).toHaveValue(new URL('/research/status/' + token, baseURL).href);
+   expect(requestLog.get(page)!.posts).toEqual([expect.objectContaining({ pow: expect.objectContaining({ number: 3 }) })]);
+});
+
+for (const path of ['/research/submit', '/research/privacy']) {
+   test(path + ' passes axe and fits the mobile shell', async ({ page }, testInfo) => {
+      // Match the site's sweep budget for axe on multiple themes.
+      test.setTimeout(120_000);
+      await gotoReady(page, path);
+      if (path.endsWith('privacy')) await expect(page.getByText('Fixture Controller')).toBeVisible();
+
+      for (const theme of isMobileProject(testInfo) ? ['dark'] : ['dark', 'light']) {
+         await page.evaluate(value => document.documentElement.setAttribute('data-theme', value), theme);
+         await page.waitForTimeout(600);
+         const { violations } = await new AxeBuilder({ page })
+            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+            .disableRules(['label-content-name-mismatch'])
+            .analyze();
+         const blocking = violations.filter(rule => rule.impact === 'serious' || rule.impact === 'critical');
+         expect(blocking.map(rule => ({ id: rule.id, nodes: rule.nodes.map(node => node.target) })), theme).toEqual([]);
+      }
+
+      if (isMobileProject(testInfo)) {
+         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+         if (path.endsWith('submit')) {
+            await expect(page.getByLabel('Title', { exact: true })).toHaveCSS('font-size', '16px');
+            const send = page.getByRole('button', { name: 'Send', exact: true });
+            expect((await send.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+         }
+      }
+   });
+}

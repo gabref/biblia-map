@@ -4,6 +4,8 @@ import { cx } from '../../lib/cx';
 
 export interface FieldProps {
    label: string;
+   /** Optional stable control id, for links from a form error summary. */
+   id?: string;
    /** Helper text under the control. */
    hint?: string;
    className?: string;
@@ -12,8 +14,9 @@ export interface FieldProps {
 }
 
 /** Label + control + hint, wired by id. */
-export function Field({ label, hint, className, children }: FieldProps): React.ReactElement {
-   const id = useId();
+export function Field({ label, id: providedId, hint, className, children }: FieldProps): React.ReactElement {
+   const generatedId = useId();
+   const id = providedId ?? generatedId;
 
    return (
       <div className={cx('ui-field', className)}>

@@ -435,6 +435,15 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
 export function navigate(href: string, opts?: { replace?: boolean }): void {
    const replace = opts?.replace ?? false;
 
+   // Keep private receipt URLs out of a public document that may already be running analytics.
+   const target = new URL(href, window.location.href);
+   if (parseLocation(target).route.name === 'researchStatus'
+      && parseLocation(new URL(window.location.href)).route.name !== 'researchStatus') {
+      if (replace) window.location.replace(href);
+      else window.location.assign(href);
+      return;
+   }
+
    if (replace) {
       window.history.replaceState(window.history.state, '', href);
    } else {

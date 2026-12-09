@@ -1474,6 +1474,7 @@ export const en = {
    // ---- Research submissions ----
    'submit.title': 'Send your research',
    'receipt.title': 'Research submission status',
+   'contrib.researchBy': 'Research by {names}',
    'privacy.title': 'Privacy notice',
 
    // ---- research.* (Track T7) ----

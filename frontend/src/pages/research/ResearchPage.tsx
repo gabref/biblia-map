@@ -16,6 +16,7 @@ import { loadArticleBody } from '../../timeline/data/loader';
 import { chapterColor } from '../../timeline/format/colors';
 import { entryHref, entryKindKey } from '../../timeline/format/entries';
 import { txt } from '../../timeline/format/text';
+import { ContributedBy } from '../../timeline/ui/ContributedBy';
 import { ReviewMark } from '../../timeline/ui/ReviewMark';
 import { SourceList } from '../../timeline/ui/SourceList';
 import { TimelineGate } from '../../timeline/ui/TimelineGate';
@@ -117,6 +118,7 @@ function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }
       })}</p>}
       <h2>{txt(article.title, locale)}</h2>
       <p className="research-summary">{txt(article.summary, locale)}</p>
+      <ContributedBy ids={article.contributedBy} />
       {body.error && <ErrorState title={t('timeline.error.title')} error={body.error} onRetry={() => setAttempt(n => n + 1)} />}
       {body.isLoading && <div aria-busy="true"><Skeleton lines={4} /></div>}
       {body.data && <ArticleBody blocks={body.data.blocks} lang={body.data.lang} params={params} />}

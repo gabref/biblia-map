@@ -38,7 +38,7 @@ vi.mock('./routing/pageRegistry', () => {
             </h1>
          );
       };
-   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'about', 'styleguide' ];
+   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'about', 'styleguide' ];
 
    return {
       pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
@@ -124,6 +124,13 @@ describe('App routing', () => {
       expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('href', '/research');
       expect(nav.getByRole('link', { name: 'Regions and people' })).toHaveAttribute('href', '/timeline/regions');
       expect(document.title).toBe('Regions and people · BibliaMap');
+   });
+
+   it.each([ '/research/submit', `/research/status/${'a'.repeat(43)}`, '/research/privacy' ])('marks Research current on %s', async (path) => {
+      await renderAt(path);
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('aria-current', 'page');
+      expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
    });
 
    it('keeps the review page out of navigation', async () => {
@@ -260,6 +267,14 @@ describe('App on a phone', () => {
 
       expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
       expect(nav.queryByRole('link', { name: 'Research' })).toBeNull();
+      expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+   });
+
+   it.each([ '/research/submit', `/research/status/${'a'.repeat(43)}`, '/research/privacy' ])('marks the timeline tab current on %s', async (path) => {
+      await renderAt(path);
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
       expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
    });
 

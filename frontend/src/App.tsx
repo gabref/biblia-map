@@ -391,9 +391,11 @@ export function App(): React.ReactElement {
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
          || route.name === 'research' || (route.name === 'timeline' && route.view !== 'review'))
          ? route.name
-         : route.name === 'book' && !isStyleguide
-            ? 'insights'
-            : null;
+         : !isStyleguide && (route.name === 'researchSubmit' || route.name === 'researchStatus' || route.name === 'researchPrivacy')
+            ? 'research'
+            : route.name === 'book' && !isStyleguide
+               ? 'insights'
+               : null;
    // On a phone Research has no tab: it is a part of the Timeline section (design 2.2).
    const activeNav: NavId | null = phone && routeNav === 'research' ? 'timeline' : routeNav;
    const tabItems = phone ? navItems.filter((item) => item.id !== 'research') : navItems;

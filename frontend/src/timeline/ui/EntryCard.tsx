@@ -10,6 +10,7 @@ import { formatDated, whenAlternatives } from '../format/dates';
 import { entryHref, entryKindKey, entryName } from '../format/entries';
 import { txt } from '../format/text';
 import { verseRangeHref, verseRangeLabel } from '../format/verses';
+import { ContributedBy } from './ContributedBy';
 import { ReviewMark } from './ReviewMark';
 import { SourceList } from './SourceList';
 import { UnverifiedLinksNote } from './UnverifiedLinksNote';
@@ -113,6 +114,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
       <strong>{t('timeline.entry.sources')}</strong><SourceList sources={row.sources} params={params} />
       <UnverifiedLinksNote count={row.unverifiedLinks} />
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
+      <ContributedBy ids={row.contributedBy} />
       {children}
    </article>;
 }

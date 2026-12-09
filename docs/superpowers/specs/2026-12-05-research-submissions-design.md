@@ -180,6 +180,15 @@ only, idempotency key = event id. Sender e.g. `BibliaMap <bibliamap@gabudev.clou
 Failed sends are retried by a background task (rows `email_pending`); the global daily cap of
 the study §4.2 applies to all mail.
 
+**Superseded in part by the owner decision of 2026-12-09.** Mail is now HTML plus a plain-text
+part. The owner's new-submission notice carries the whole submission (title, claim, sources,
+reasoning, credit name, contributor email, spam check), the contributor's private link and the
+admin link; "Contributor answered" carries the answer. Contributor mail ("Question for you" with
+the question, "Published") carries the private receipt link. The link is derived from
+`CHALLENGE_SECRET`, the id, a generation and a per-row nonce, so only its hash is stored and the
+outbox rebuilds it at send time; when it cannot (the secret changed), the mail goes out without
+it. Details: `.superpowers/sdd/2026-12-05-research-submissions/emails-brief.md`.
+
 ### 5.7 Contributors and credit
 
 - **One credit per submission** (my call; see §8): on submit with credit = yes, the service

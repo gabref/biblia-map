@@ -5,15 +5,15 @@ New research · RS-2026-0007
 Ioiachim: inizio del regno nel 628 a.E.V.
 =========================================
 
-Reference: RS-2026-0007
 Kind: Event
 Language: Italian
+Spam check: Not flagged
 
-Open in admin:
-https://bibliamap.example.test/api/admin/submissions/7
+Claim:
+Ioiachim iniziò a regnare nel 628 a.E.V.: il suo quarto anno coincide con il primo di Nabucodonosor (Ger 25:1).
 
 Existing entry: https://bibliamap.gabudev.cloud/timeline?entry=jehoiakim-reign
-Claim: Ioiachim iniziò a regnare nel 628 a.E.V.: il suo quarto anno coincide con il primo di Nabucodonosor (Ger 25:1).
+
 Sources:
 1. [Scripture] Geremia 25:1; 2 Re 23:36
 2. [Publication] Perspicacia nello studio delle Scritture, vol. 1, p. 460
@@ -25,10 +25,16 @@ Reasoning:
 Il quarto anno di Ioiachim è il primo di Nabucodonosor (Ger 25:1).
 Contando a ritroso dalla caduta di Gerusalemme nel 607 si arriva al 628.
 
-Credit: Requested, as “Anna Rossi” (needs your approval)
-Contributor email: anna.rossi@example.org
+Contributor
+
+Name for credit: Anna Rossi (needs approval)
+Email: anna.rossi@example.org
+Contributor’s private link (do not share or forward):
+https://bibliamap.example.test/research/status/wMa1uRivJuADJsr9FEdra8mOAPDYY-nLUY9_Gdy4Rsg
 Spam check: Not flagged, score 1, signals: unknown host wol.jw.org
-Contributor’s private link (do not share): https://bibliamap.example.test/research/status/wMa1uRivJuADJsr9FEdra8mOAPDYY-nLUY9_Gdy4Rsg
+
+Open in admin:
+https://bibliamap.example.test/api/admin/submissions/7
 
 -- 
 BibliaMap

@@ -12,6 +12,8 @@
       grid-template-columns: minmax(0, var(--measure)) minmax(220px, 300px);
       gap: var(--space-10);
       align-items: start;
+      /* The aside's right edge meets the header button at every width. */
+      justify-content: space-between;
    }
 
    .contribute-main,
@@ -244,9 +246,15 @@
    }
 
    @media (max-width: 1100px) {
+      /* One column as wide as the header, so every hairline ends where the header's does;
+         the text keeps its reading width. */
       .contribute-layout {
-         grid-template-columns: minmax(0, var(--measure));
+         grid-template-columns: minmax(0, 1fr);
          gap: var(--space-8);
+      }
+
+      .contribute-main :is(dd, p, li) {
+         max-inline-size: var(--measure);
       }
 
       .contribute-aside {

@@ -14,7 +14,7 @@ hairlines, no boxes around running text. Files: `frontend/src/pages/submissions/
 
 | Part | What it is | Why |
 | --- | --- | --- |
-| Header | Eyebrow, title, one-sentence lead, the primary button "Send research" | The one action of the page is visible without scrolling at every width |
+| Header | Eyebrow, title, one-sentence lead, the primary button "Send your research" | The one action of the page is visible without scrolling at every width |
 | What you can send | Three rows, term + explanation (research, a correction, a source) | A scan list; one column on phones |
 | How it works | Four numbered steps on a rail | It is a real sequence, so it is numbered; nothing else on the page is |
 | What makes a good submission | Four lines with the site's diamond mark | Same mark as the eyebrow; no new icon |
@@ -22,7 +22,9 @@ hairlines, no boxes around running text. Files: `frontend/src/pages/submissions/
 | Related pages | "Privacy", "Read published research" as two rows, 44px | Secondary actions, kept away from the primary button |
 | Closing row | A question and the primary button again | On a phone the header button is five screens up by then |
 
-From 1101px the note and the links sit in a sticky right column; under that they follow the text.
+From 1101px the note and the links sit in a sticky right column whose right edge meets the header
+button; under that they follow the text in one column as wide as the header, so every hairline ends
+where the header's does, and the running text keeps its reading width (`--measure`).
 The closing row is as wide as the text column.
 
 Colours: tokens only. The primary button is `--accent`, the note edge `--gilt`, the marks `--select`.
@@ -41,6 +43,10 @@ Every sentence repeats something the form or the privacy notice already says
 - the private link is shown right after sending, and is in the emails only if an address was given.
 
 Not said, on purpose: how long a review takes, and that a reply will come.
+The button says "Send your research", the same words as the Research header and the form's title.
+This page says "linea del tempo" (the nav name); the form's `submit.instructions.next` and
+`submit.notice` still say "cronologia" and should follow when the form is next touched (the notice
+is versioned wording, so it was not changed here).
 If the form's rules change, change this page with them.
 
 ## Ways in
@@ -53,6 +59,12 @@ If the form's rules change, change this page with them.
 | Research list header | "How to contribute" (quiet button) beside "Send your research" | all |
 | About page | A "Contribute" section, last before the technical details, and in its contents list | all |
 | Timeline entry card | "Suggest a correction", a quiet last line | all, except the owner's review page |
+
+The "Chapter in focus" panel on `/timeline` has no "Suggest a correction" yet. It lives in
+`pages/timeline/main/`, which was being reworked when this page was built: add the same `.tl-suggest`
+last line there once that work lands.
+
+The nav item uses the same `--select` accent as Timeline and Research (it belongs to that family).
 
 ## Decisions
 

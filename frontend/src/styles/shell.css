@@ -212,11 +212,11 @@
       translate: 0 -50%;
    }
 
-   .nav-link:is([data-nav="timeline"], [data-nav="research"]).active svg {
+   .nav-link:is([data-nav="timeline"], [data-nav="research"], [data-nav="contribute"]).active svg {
       color: var(--select);
    }
 
-   .nav-link:is([data-nav="timeline"], [data-nav="research"])::before {
+   .nav-link:is([data-nav="timeline"], [data-nav="research"], [data-nav="contribute"])::before {
       background: var(--select);
    }
 
@@ -666,6 +666,14 @@
          > .route-view > .ins-page > .ins-panel:not([hidden]) > .ins-skeleton
       ) + .mobile-credit {
          visibility: hidden;
+      }
+   }
+
+   /* Footer links on tablets: 24px for a mouse; touch gets 44px from the coarse-pointer rule below. */
+   @media (760px < width <= 1100px) {
+      .mobile-credit a,
+      .mobile-credit .sidebar-links__button {
+         min-height: 24px;
       }
    }
 

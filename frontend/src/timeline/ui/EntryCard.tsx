@@ -117,7 +117,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, sug
       <UnverifiedLinksNote count={row.unverifiedLinks} />
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
       <ContributedBy ids={row.contributedBy} />
-      {suggest && <AppLink className="tl-suggest" href={contributeHref(params)}>{t('contribute.suggest')}</AppLink>}
       {children}
+      {suggest && <AppLink className="tl-suggest" href={contributeHref(params)}>{t('contribute.suggest')}</AppLink>}
    </article>;
 }

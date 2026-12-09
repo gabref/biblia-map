@@ -1474,6 +1474,8 @@ export const it: Messages = {
    'receipt.state.published': 'Pubblicata',
    'receipt.state.rejected': 'Non utilizzata',
    'receipt.rejectReason': 'Motivo',
+   'receipt.closedNoAnswer': 'Chiusa: nessuna risposta entro 60 giorni',
+   'receipt.closedExpired': 'Chiusa: nessuna risposta al promemoria annuale',
    'receipt.state.withdrawn': 'Ritirata',
    'receipt.loading': 'Caricamento della ricevuta…',
    'receipt.deadLink': 'Questo link non funziona. L’invio potrebbe essere stato ritirato o eliminato.',

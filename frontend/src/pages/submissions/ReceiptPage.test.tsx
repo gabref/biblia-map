@@ -83,6 +83,14 @@ it('shows a rejection reason immediately below the state as plain text', async (
    expect(reasonLine.querySelector('b')).toBeNull();
 });
 
+it('shows system closures as translated text, not the internal reason', async () => {
+   open({ ...receipt, state: 'rejected', rejectReason: 'no answer' });
+   expect(await screen.findByText('Closed: no answer within 60 days')).toBeVisible();
+   expect(screen.queryByText(/no answer$/)).toBeNull();
+   act(() => setLocale('it'));
+   expect(await screen.findByText('Chiusa: nessuna risposta entro 60 giorni')).toBeVisible();
+});
+
 it('answers a question and keeps the conversation in order as text', async () => {
    const text = 'Jer 52:31';
    const question = { ...receipt.questions[0], text: 'Which verse?\n  <b>Please cite it.</b>' };

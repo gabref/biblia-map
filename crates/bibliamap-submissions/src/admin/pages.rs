@@ -435,7 +435,7 @@ fn render_detail(d: &Detail, csrf: &str, flash: Option<&str>) -> String {
       let action = format!("{base}/move");
       if to == Stage::Rejected {
          out.push_str(&format!(
-            "<form method=\"post\" action=\"{}\">{}<label>Reason <input type=\"text\" name=\"reason\" maxlength=\"{REASON_MAX}\"></label> <button type=\"submit\" name=\"to\" value=\"rejected\">{}</button></form>\n",
+            "<form method=\"post\" action=\"{}\">{}<label>Reason <input type=\"text\" name=\"reason\" maxlength=\"{REASON_MAX}\"></label> <small>The contributor sees this text on their receipt.</small> <button type=\"submit\" name=\"to\" value=\"rejected\">{}</button></form>\n",
             escape(&action),
             csrf_field(csrf),
             escape(&label)

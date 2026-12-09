@@ -149,7 +149,7 @@ fn has_real_host(link: &str) -> bool {
 
 pub fn check_email(raw: &str) -> Result<String, &'static str> {
    let email = clean_text(raw, EMAIL_MAX, false)?;
-   if raw.contains(char::is_whitespace) || email.contains(['<', '>', ',', ';', '"', '(', ')']) {
+   if email.contains(char::is_whitespace) || email.contains(['<', '>', ',', ';', '"', '(', ')']) {
       return Err("email");
    }
    let mut parts = email.split('@');
@@ -669,7 +669,8 @@ mod tests {
          assert_eq!(check_email(&format!("a{c}@b.it")), Err("email"));
          assert_eq!(check_email(&format!("a@b{c}.it")), Err("email"));
       }
-      assert_eq!(check_email(" a@b.it "), Err("email"));
+      assert_eq!(check_email(" me@example.com ").unwrap(), "me@example.com");
+      assert_eq!(check_email("me @example.com"), Err("email"));
       for bad in ["a", "a@b", "@b.it", "a@@b.it", "a b@c.it", "a@b .it"] {
          assert_eq!(check_email(bad), Err("email"), "{bad}");
       }

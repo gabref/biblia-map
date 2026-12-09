@@ -1480,6 +1480,8 @@ export const en = {
    'receipt.state.published': 'Published',
    'receipt.state.rejected': 'Not used',
    'receipt.rejectReason': 'Reason',
+   'receipt.closedNoAnswer': 'Closed: no answer within 60 days',
+   'receipt.closedExpired': 'Closed: no reply to the yearly reminder',
    'receipt.state.withdrawn': 'Withdrawn',
    'receipt.loading': 'Loading your receipt…',
    'receipt.deadLink': 'This link does not work. It may have been withdrawn or deleted.',

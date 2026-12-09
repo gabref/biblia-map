@@ -17,6 +17,10 @@ import './receipt.css';
 const ENTRY_FILES: readonly SetFile[] = [
    'core.json', 'chapters.json', 'people.json', 'events.json', 'prophecies.json', 'territories.json', 'journeys.json',
 ];
+const SYSTEM_REASONS: Readonly<Record<string, MessageKey>> = {
+   'no answer': 'receipt.closedNoAnswer',
+   expired: 'receipt.closedExpired',
+};
 const LIMITS = { answer: 10_000, name: 80, email: 254 };
 
 type Props = Pick<ReceiptPageProps, 'token' | 'params'>;
@@ -157,7 +161,7 @@ function ReceiptView({ token, params }: Props) {
    function submitEdit(event: FormEvent<HTMLFormElement>) {
       event.preventDefault();
       if (edit === 'name') void update('name', () => changeCredit(token, { credited: true, name: draft }), draft);
-      if (edit === 'email') void update('email', () => changeEmail(token, draft), draft);
+      if (edit === 'email') void update('email', () => changeEmail(token, draft.trim()), draft.trim());
    }
 
    function problemFor(action: Action) {
@@ -200,7 +204,9 @@ function ReceiptView({ token, params }: Props) {
                <p><ReceiptDate date={receipt.createdAt} /></p>
                <p role="status"><strong>{t(`receipt.state.${receipt.state}`)}</strong></p>
                {receipt.state === 'rejected' && receipt.rejectReason &&
-                  <p><strong>{t('receipt.rejectReason')}</strong> {receipt.rejectReason}</p>}
+                  <p>{Object.hasOwn(SYSTEM_REASONS, receipt.rejectReason)
+                     ? t(SYSTEM_REASONS[receipt.rejectReason]!)
+                     : <><strong>{t('receipt.rejectReason')}</strong> {receipt.rejectReason}</>}</p>}
             </Card>
             {(receipt.questions.length > 0 || receipt.state === 'needs_info') && (
                <Card as="section" className="receipt-card">

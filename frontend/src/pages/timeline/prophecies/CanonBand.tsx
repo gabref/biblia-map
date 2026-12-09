@@ -9,7 +9,7 @@ import { whenBounds } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
-import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { createTimeScale, type NotableYear } from '../../../timeline/scale/timeScale';
 import { ChartScroll, laneLabelStyle, useChartScroll, type ChartScrollScale } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
@@ -21,7 +21,7 @@ import { WindowTrack } from '../../../timeline/ui/WindowTrack';
 import { usePinchWindow, useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
-import { BAND, bandDateWindow, bandLayout, type ChartWindow } from './fanLayout';
+import { BAND, bandDateWindow, bandGutterLabels, bandLayout, landingYear, type ChartWindow } from './fanLayout';
 import { axisYear, dateText } from './prophecyText';
 
 function WriterName({ id, store }: { id: string; store: TimelineStore }) {
@@ -40,8 +40,10 @@ export function bandScale(start: number, end: number): ChartScrollScale {
    };
 }
 
-export function CanonBand({ store, selected, onSelect }: {
+export function CanonBand({ store, selected, onSelect, notable }: {
    store: TimelineStore; selected: string | null; onSelect(p: Prophecy): void;
+   /** Years many prophecies land on (memoised): after the selected years and era boundaries in the gutter. */
+   notable?: readonly NotableYear[];
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
@@ -90,11 +92,17 @@ export function CanonBand({ store, selected, onSelect }: {
       const mainScale = createTimeScale({ axis: domain ? { ...axis, start: domain[0], end: domain[1] } : axis,
          eras, x0: 0, width: BAND.FHT, window: null, widths: { gap: 0, future: 0, modern: 0 } });
       const main = (y: number) => Math.min(1, Math.max(0, (mainScale.x(y) ?? BAND.FHT) / BAND.FHT));
-      const ticks = mainScale.ticks(40, locale);
-      const dateLabels = domain ? [{ year: domain[0], x: 0 }, ...ticks.filter(tick => tick.x >= 40 && tick.x <= BAND.FHT - 40),
-         { year: domain[1], x: BAND.FHT }] : ticks;
+      // The gutter's years (P-1, item 7): spaced by line height, the selected prophecy's landing years exact and first.
+      const [ lo, hi ] = domain ?? [ axis.start, axis.end ];
+      const entry = selected ? store.get(selected) : null;
+      const landings = entry?.kind === 'prophecy' ? entry.row.fulfilments.flatMap(f => {
+         const year = f.future ? null : landingYear(f);
+         return year === null ? [] : [ year ];
+      }) : [];
+      const dateLabels = bandGutterLabels({ lo, hi, y: year => mainScale.x(year), selected: landings, notable,
+         eras: eras.flatMap(era => [ era.lo, era.hi ]) }).map(label => ({ ...label, x: label.y }));
       return { visible, dateLabels, ...bandLayout(visible, [start, end], main) };
-   }, [chapters, start, end, store, full, locale]);
+   }, [chapters, start, end, store, full, selected, notable]);
    const summary = t('timeline.prophecies.bandAlt', { count: visible.length });
    const firstChapter = visible[0], last = visible.at(-1);
    const label = full || !firstChapter || !last ? t('timeline.prophecies.bandAll') :
@@ -168,8 +176,9 @@ export function CanonBand({ store, selected, onSelect }: {
          <svg viewBox={`0 0 ${BAND.W} ${BAND.H}`} role="img" aria-label={summary}>
             <g pointerEvents="none">
          {dateLabels.map(tick => <g key={tick.year}>
-            <text className="pf-band-date" x={BAND.GUTTER - 10} y={BAND.FY + tick.x + 4} textAnchor="end">{axisYear(tick.year, locale)}</text>
-            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke="var(--line)" /></g>)}
+            <text className="pf-band-date" x={BAND.GUTTER - 10} y={BAND.FY + tick.x + 4} textAnchor="end"
+               fontWeight={tick.kind === 'selected' ? 700 : undefined}>{axisYear(tick.year, locale)}</text>
+            <path d={`M${BAND.GUTTER} ${BAND.FY + tick.x}h${BAND.BW}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--line)'} /></g>)}
             </g>
             <WindowTrack width={BAND.W} start={BAND.GUTTER} end={BAND.GUTTER + BAND.BW}>
                {staticLayer}

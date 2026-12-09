@@ -49,9 +49,19 @@ it('labels round years on the fan axis with gridlines and puts the selected land
    // A gridline for each labelled tick, behind the curves.
    expect(chart.querySelectorAll('path[stroke="var(--line)"][opacity="0.5"]').length).toBeGreaterThanOrEqual(years.length);
    const landing = [ ...chart.querySelectorAll('[data-landing-year] text') ];
-   expect(landing.map(text => text.textContent)).toEqual(expect.arrayContaining([ '607 B.C.E.', '539 B.C.E.' ]));
+   // Exact years (owner rule 2026-12-09), never blanked; the era stays on the first B.C.E. label only.
+   expect(landing.map(text => text.textContent!.replace(' B.C.E.', ''))).toEqual(expect.arrayContaining([ '607', '539' ]));
    for (const text of landing) expect(text).toHaveAttribute('font-weight', '700');
    expect(chart.querySelector('[data-landing-year] path')).toHaveAttribute('stroke', 'var(--select)');
+});
+
+it('spaces the canon band\'s years by line height, the selected prophecy\'s landing years in bold (P-1, item 7)', async () => {
+   renderView('?sel=seventy-years');
+   const band = await screen.findByRole('img', { name: /chapters/i });
+   const dates = [ ...band.querySelectorAll('.pf-band-date') ];
+   expect(dates.length).toBeGreaterThanOrEqual(6);
+   const bold = dates.filter(text => text.getAttribute('font-weight') === '700').map(text => text.textContent);
+   expect(bold).toEqual(expect.arrayContaining([ '607 B.C.E.', '539 B.C.E.' ]));
 });
 
 it('folds the future zone without changing the list filter', async () => {

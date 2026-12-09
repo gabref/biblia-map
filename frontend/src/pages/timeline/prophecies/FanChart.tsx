@@ -5,14 +5,15 @@ import { chapterHref, type RouteParams } from '../../../routing/routes';
 import type { Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { whenBounds, whenMid } from '../../../timeline/format/dates';
+import { formatRange, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { chapterColor } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { createTimeScale, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
+import { tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -29,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
-import { FAN, FAN_TICK_MIN_PX, fanAxisLabels, fanHeight, fanMarks, fanWidths, fulfilmentStyle, LANDING_ROW_H, landingYear, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
+import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -65,6 +66,8 @@ interface Props {
    filters: ProphecyFilters; onFilters(next: ProphecyFilters): void;
    /** The "Show" toggles when they sit in the toolbar (from 900px); nothing when they are in the filters sheet. */
    controls?: React.ReactNode;
+   /** Years many prophecies land on (`notableFromCounts(landingCounts(…))`): labelled first on the axis. Memoised. */
+   notable?: readonly NotableYear[];
 }
 
 function FanPeriodStrip({ sink, segments, window, onWindow }: {
@@ -79,7 +82,7 @@ function FanPeriodStrip({ sink, segments, window, onWindow }: {
    return <PeriodStrip {...{ segments, window, onWindow, visible }} />;
 }
 
-export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls }: Props): React.ReactElement {
+export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls, notable }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
    const axis = store.core().axis;
@@ -102,7 +105,17 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const lo = win?.[0] ?? null, hi = win?.[1] ?? null;
    const scale = useMemo(() => createTimeScale({ axis, x0: FAN.X0, width: FAN.AW, widths: fanWidths(modern, future),
       window: lo === null || hi === null ? null : [lo, hi], eras, futureSlots }), [axis, modern, future, lo, hi, eras, futureSlots]);
-   const height = fanHeight(mode, hits.length);
+   // The axis (P-1, P-2, owner rule 2026-12-09): the selected prophecy's landing years exact, on rows when they
+   // collide; years many prophecies land on next; round years fill the gaps. Computed once per render.
+   const selection = useMemo(() => fanAxisSelection(mode === 'fan' && prophecy ? hits : [], scale, { modern: modern > 0, future: future > 0 }),
+      [mode, prophecy, hits, scale, modern, future]);
+   const eraOnEvery = narrow || coarse;
+   const axisMarks = useMemo(() => {
+      const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
+      return fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
+   }, [scale, locale, selection, notable, eraOnEvery]);
+   const rowsExtra = axisRowsExtra(axisMarks.ticks.filter(tick => tick.kind === 'selected'), TICK_ROW_PX);
+   const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
       const segments = buildPeriodSegments(store.eras(), locale, bounds);
       if (!segments.length) {
@@ -111,7 +124,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       }
       return segments;
    }, [store, locale, bounds, t, axis]);
-   const marks = useMemo(() => fanMarks(hits, mode, scale, { ...widths, modern, future }), [hits, mode, scale, widths, modern, future]);
+   const marks = useMemo(() => fanMarks(hits, mode, scale, { ...widths, modern, future }, rowsExtra), [hits, mode, scale, widths, modern, future, rowsExtra]);
    const byId = useMemo(() => new Map(marks.map(m => [m.fulfilment.id, m])), [marks]);
    const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
    const chart = useChartScroll();
@@ -179,34 +192,35 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const today = scale.x(new Date().getFullYear());
    const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(zoomWindow(win, 1.5, undefined, bounds))}
       onZoomOut={() => changeWindow(zoomWindow(win, 1 / 1.5, undefined, bounds))} hint={t('timeline.prophecies.zoomHint')} />;
-   const axisTicks = useMemo(() => scale.ticks(FAN_TICK_MIN_PX, locale), [scale, locale]);
-   // P-2: the selected prophecy's landing years on the axis, the isolated fulfilment first.
    const futureText = t('timeline.year.future');
-   const axisLabels = useMemo(() => {
-      const landings = mode !== 'fan' || !prophecy ? [] : [...marks]
-         .sort((a, b) => Number(b.fulfilment.id === isolated) - Number(a.fulfilment.id === isolated)).flatMap(m => {
-            const f = m.fulfilment, year = landingYear(f);
-            if (m.x === null || m.folded || (f.zoneEnd ?? f.zone) === 'gap') return [];
-            const text = f.future ? futureText : year === null ? null : axisYear(year, locale);
-            return text ? [{ x: m.x, text }] : [];
-         });
-      return fanAxisLabels(axisTicks, landings, scale.mainStart, scale.end);
-   }, [axisTicks, marks, mode, prophecy, isolated, futureText, locale, scale]);
-   /** Gridlines at the labelled ticks (P-1, as M-3), the ticks, their labels and the selected landing years of one zone. */
+   /**
+    * Gridlines at the labelled ticks (P-1, as M-3; review m-6), the ticks and their labels of one side of the gap: the
+    * selected years bold on their rows with a `--select` mark, a span's bar and range, "In the future" once.
+    */
    function axisLayer(main: boolean) {
-      // The modern zone's own ticks only when it is open wide enough for a label (its landing years whenever open).
-      const inZone = (x: number) => main === x <= scale.mainEnd;
-      const ticksShown = main || modern > 40;
+      // The modern zone's own ticks only when it is open wide enough for a label; selected years (also in the gap) always.
+      const show = (x: number, selected: boolean) => main ? x <= scale.mainEnd : x > scale.mainEnd && (selected || modern > 40);
+      const ticks = axisMarks.ticks.filter(tick => !tick.minor && show(tick.x, tick.kind === 'selected'));
+      const future = selection.future;
+      const futureWidth = textWidth(futureText, TICK_FONT) * 1.08;
       return <g pointerEvents="none">
-         {ticksShown && axisTicks.filter(tick => tick.label && !tick.minor && inZone(tick.x)).map(tick =>
+         {ticks.filter(tick => tick.label).map(tick =>
             <path key={tick.year} d={`M${tick.x} 28V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
-         {ticksShown && axisLabels.ticks.filter(tick => inZone(tick.x)).map(tick => <g key={tick.year} data-tick={tick.year}>
+         {main && selection.spans.map(span => <path key={span.lo} className="pf-axis-span" d={`M${span.a} ${FAN.Y_LAND}H${span.b}`}
+            stroke="var(--select)" strokeWidth={3} />)}
+         {ticks.map(tick => tick.kind === 'selected' ? <g key={tick.year} data-tick={tick.year} data-landing-year="">
+            <path d={`M${tick.x} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
+            {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19 + (tick.row ?? 0) * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
+               fontWeight={700}>{tick.label}</text>}</g>
+            : <g key={tick.year} data-tick={tick.year}>
             <path d={`M${tick.x} ${FAN.Y_LAND}v5`} stroke="var(--ink-2)" />
             {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>}</g>)}
-         {axisLabels.labels.filter(label => inZone(label.x)).map(label => <g key={label.x + label.text} data-landing-year="">
-            <path d={`M${label.x} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
-            <text x={label.x} y={FAN.Y_LAND + 19 + label.row * LANDING_ROW_H} textAnchor={label.anchor} fontWeight={700}>{label.text}</text>
-         </g>)}
+         {main && axisMarks.ranges.map(range => <text key={range.text} data-landing-year="" className="pf-axis-range" x={range.x}
+            y={FAN.Y_LAND + 19 + range.row * TICK_ROW_PX} textAnchor={range.anchor} fontWeight={700}>{range.text}</text>)}
+         {!main && future !== null && <g data-landing-year="">
+            <path d={`M${future} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
+            <text x={future} y={FAN.Y_LAND + 19} textAnchor={tickAnchor(future, futureWidth, scale.mainStart, scale.end)} fontWeight={700}>{futureText}</text>
+         </g>}
       </g>;
    }
    const actions = useCommittedRef({ enter, leave: hover.leave, selectOrigin(p: Prophecy) {

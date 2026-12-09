@@ -1468,6 +1468,7 @@ export const it: Messages = {
    // ---- Research submissions ----
    'submit.title': 'Invia la tua ricerca',
    'receipt.title': 'Stato della ricerca inviata',
+   'contrib.researchBy': 'Ricerca di {names}',
    'privacy.title': 'Informativa sulla privacy',
 
    // ---- research.* (Track T7) ----

@@ -65,15 +65,28 @@ export function createHitGrid<T>(cell: number) {
 /** Modern years labelled on the spiral besides the ticks of the main axis (prototype). */
 export const SPIRAL_MODERN_YEARS = [ 1914, 2000 ] as const;
 /**
- * Year labels on the spine, in order: round tick years (S-1), then 1914 and 2000. `place` draws a label if it has room
+ * Year labels on the spine, in order (`spiralTickYears`: round tick years, S-1, then 1914 and 2000). `place` draws a label if it has room
  * and says whether it did. The first B.C.E. label that is drawn carries the era ("3000 B.C.E."), the later B.C.E. ones
  * are the bare number; C.E. labels always carry it (as the time axes, X-1).
  */
-export function spiralYearLabels(tickYears: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
+export function spiralYearLabels(years: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
    let era = true;
-   for (const year of [ ...tickYears, ...SPIRAL_MODERN_YEARS ]) {
+   for (const year of years) {
       if (place(year, tickLabel(year, locale, era)) && year <= 0) era = false;
    }
+}
+
+/** Short ticks across the spine (prototype `seg(t, −4, 4)`), one per year label, as one path. */
+export function spineTicks(times: readonly number[], half = 4): string {
+   const f = (n: number) => n.toFixed(1);
+   return times.map(t => {
+      const [ x1, y1 ] = spiralPoint(t, -half), [ x2, y2 ] = spiralPoint(t, half);
+      return `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`;
+   }).join('');
+}
+/** The year ticks of the spiral: the labelled ticks of the main axis, then 1914 and 2000. */
+export function spiralTickYears(ticks: ReadonlyArray<{ year: number; label: string }>): number[] {
+   return [ ...ticks.filter(tick => tick.label).map(tick => tick.year), ...SPIRAL_MODERN_YEARS ];
 }
 
 export interface SpiralEra {

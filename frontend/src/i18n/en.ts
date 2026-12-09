@@ -1342,6 +1342,7 @@ export const en = {
    // ---- end timeline.genealogy.* ----
 
    // ---- timeline.spiral.* (Track T5) ----
+   'timeline.spiral.gapYears': '⋯ 1,770 years ⋯',
    'timeline.spiral.title': 'Time spiral',
    'timeline.spiral.labels': 'Labels on the spiral',
    'timeline.spiral.label.books': 'Books',

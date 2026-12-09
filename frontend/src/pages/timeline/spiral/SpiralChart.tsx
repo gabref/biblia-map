@@ -19,7 +19,7 @@ import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
-import { SPIRAL, chapterFulfilments, referenceChords, spiralArc, spiralPoint, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
+import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
 export type Label = typeof LABELS[number];
@@ -45,6 +45,8 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
       }
       return false;
    }
+   // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
+   place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
    if (labels.has('books')) for (const { book, t } of layout.books) place(t, 35, bookName(book, locale) ?? String(book), chapterColor(book));
    if (labels.has('events')) for (const { event, year } of layout.events) {
       if (event.importance === 'major') place(layout.time(year), -12, txt(event.short ?? event.title, locale));
@@ -53,10 +55,9 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
       place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
    }
    if (labels.has('years')) {
-      const years = layout.scale.ticks(12, locale).filter(tick => tick.label).map(tick => tick.year);
-      spiralYearLabels(years, locale, (year, text) => place(layout.time(year), -9, text));
+      spiralYearLabels(spiralTickYears(layout.scale.ticks(12, locale)), locale, (year, text) => place(layout.time(year), -9, text));
    }
-   place(1.015, 28, translate(locale, 'timeline.zone.gap'));
+   place(1.015, 28, translate(locale, 'timeline.spiral.gapYears'));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));
    place(1.15, 30, translate(locale, 'timeline.zone.future'));
    return placed;
@@ -160,6 +161,10 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    // sizes them from the measured drawing so they reach 11px by LABELS_AT, whatever the height cap left.
    const font = !box.w ? 12 : phone ? Math.max(12, Math.ceil(11 * SPIRAL.W / (box.w * LABELS_AT)))
       : narrow ? Math.max(12, Math.ceil(11 * SPIRAL.W / box.w)) : 12;
+   // Ticks across the spine at the year labels (prototype), and today's in the selection colour.
+   const yearTicks = useMemo(() => labels.has('years') ? spineTicks(spiralTickYears(layout.scale.ticks(12, locale)).map(layout.time)) : '',
+      [layout, labels, locale]);
+   const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
    const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords, font), [layout, labels, locale, chords, font]);
    const bands = useMemo(() => layout.eras.map(e => spiralArc(layout.time(e.lo), layout.time(e.hi), 4)), [layout]);
    const position = chapter && layout.positions.get(chapter.id);
@@ -294,6 +299,8 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                   {eraLayer}
                   {peopleLayer}
                   <g pointerEvents="none">
+                     {yearTicks && <path className="spiral-year-ticks" d={yearTicks} stroke="var(--ink-2)" strokeWidth={1.2} />}
+                     <path className="spiral-today" d={todayTick} stroke="var(--select)" strokeWidth={1.6} />
                      {eventLayer}
                      {[...fulfilments].map(time => <path key={time} data-fulfilment-mark="" d={`M${spiralPoint(time, -6)}L${spiralPoint(time, 6)}`} stroke="var(--gilt)" strokeWidth={3} />)}
                      {chapterLayer}

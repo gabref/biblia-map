@@ -196,6 +196,11 @@ it('places round year labels where the main spiral has room, the era on the firs
    // Round years (and era boundaries), never the old "1201", "901".
    expect(years).toContain('1500');
    expect(years.filter(text => /^\d+01$/.test(text))).toEqual([]);
+   // A tick across the spine at each year label, today in the selection colour with its label, the gap's length.
+   expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBeGreaterThanOrEqual(years.length);
+   expect(svg.querySelector('.spiral-today')).toHaveAttribute('stroke', 'var(--select)');
+   expect(within(svg).getByText('Today')).toHaveAttribute('fill', 'var(--select)');
+   expect(within(svg).getByText('⋯ 1,770 years ⋯')).toBeInTheDocument();
 });
 
 it('keeps reference numbers distinct when several rows land on the same future slot', async () => {

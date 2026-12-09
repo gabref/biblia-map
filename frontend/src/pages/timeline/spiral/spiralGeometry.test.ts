@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createHitGrid, spiralArc, spiralFutureT, spiralPoint, spiralT, spiralYearLabels } from './spiralGeometry';
+import { createHitGrid, spineTicks, spiralArc, spiralFutureT, spiralPoint, spiralT, spiralTickYears, spiralYearLabels } from './spiralGeometry';
 
 it('starts near the centre and ends the main axis at the top', () => {
    expect(spiralPoint(0).map(Math.round)).toEqual([ 430, 470 ]);
@@ -43,13 +43,19 @@ it('finds the nearest mark across cell boundaries within the hit circle', () => 
 it('labels round years: the first B.C.E. label drawn carries the era, the later ones are bare (S-1)', () => {
    const drawn: string[] = [];
    // The first tick has no room: the era moves to the next label that is drawn.
-   spiralYearLabels([ -4025, -2999, -1999, -599, 1, 100 ], 'en', (year, text) => {
+   spiralYearLabels([ -4025, -2999, -1999, -599, 1, 100, 1914, 2000 ], 'en', (year, text) => {
       if (year === -4025) return false;
       drawn.push(text);
       return true;
    });
    expect(drawn).toEqual([ '3000 B.C.E.', '2000', '600', '1 C.E.', '100 C.E.', '1914 C.E.', '2000 C.E.' ]);
    const italian: string[] = [];
-   spiralYearLabels([ -599, -549 ], 'it', (_, text) => { italian.push(text); return true; });
+   spiralYearLabels([ -599, -549, 1914, 2000 ], 'it', (_, text) => { italian.push(text); return true; });
    expect(italian).toEqual([ '600 a.E.V.', '550', '1914 E.V.', '2000 E.V.' ]);
+});
+
+it('draws a short tick across the spine at each year, and lists the labelled ticks then 1914 and 2000', () => {
+   expect(spineTicks([ 1 ])).toBe('M430.0 114.0L430.0 106.0');
+   expect(spineTicks([ 0, 1 ]).match(/M/g)).toHaveLength(2);
+   expect(spiralTickYears([ { year: -599, label: '600' }, { year: -549, label: '' }, { year: 1, label: '1 C.E.' } ])).toEqual([ -599, 1, 1914, 2000 ]);
 });

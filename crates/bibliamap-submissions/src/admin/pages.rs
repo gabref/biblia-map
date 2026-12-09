@@ -1211,6 +1211,16 @@ fn site_flash(code: Option<&str>) -> String {
          "alert",
          "Not added: type only the site’s address, e.g. biblearchaeology.org: letters a–z, digits, dots and hyphens, with at least one dot. For an address with accents, use it as the browser bar shows it (xn--…).",
       ),
+      Some("shared_host") => (
+         "banner--error",
+         "alert",
+         "Not added: that address is shared by many unrelated sites (a country domain such as co.uk, or a hosting service such as github.io or blogspot.com), so trusting it would trust all of them. Add the full address of the one site, e.g. name.github.io.",
+      ),
+      Some("ip_host") => (
+         "banner--error",
+         "alert",
+         "Not added: that is a numeric address, not a site name. Add the site’s name, e.g. biblearchaeology.org.",
+      ),
       Some("not_found") => (
          "banner--error",
          "alert",
@@ -1313,8 +1323,9 @@ pub async fn trusted_site_add(
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
-   let Ok(host) = crate::trust::normalize_host(&form.host) else {
-      return to_sites("bad_host");
+   let host = match crate::trust::normalize_host(&form.host) {
+      Ok(host) => host,
+      Err(code) => return to_sites(code),
    };
    let now = state.clock.now();
    let base = state.cfg.public_base_url.clone();
@@ -1346,7 +1357,8 @@ pub async fn trusted_site_remove(
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
-   let Ok(host) = crate::trust::normalize_host(&form.host) else {
+   // The spelling only, so a host stored before a rule was added can still be removed.
+   let Ok(host) = crate::trust::host_syntax(&form.host) else {
       return to_sites("not_found");
    };
    let now = state.clock.now();

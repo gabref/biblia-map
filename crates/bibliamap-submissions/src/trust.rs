@@ -194,9 +194,11 @@ pub const GOOGLE_LABEL: &str = "Check with Google Safe Browsing";
 pub const VIRUSTOTAL_LABEL: &str = "Check with VirusTotal";
 
 /// The host the owner typed, normalised: trimmed and lowercased, without a scheme, path, query,
-/// fragment or port. `www.` is kept. Refused unless it is ASCII `[a-z0-9.-]`, has a dot, no empty
-/// label, no label starting or ending with a hyphen, and at most 253 characters.
-pub fn normalize_host(raw: &str) -> Result<String, &'static str> {
+/// fragment or port. `www.` is kept. Refused (`bad_host`) unless it is ASCII `[a-z0-9.-]`, has a
+/// dot, no empty label, no label starting or ending with a hyphen, and at most 253 characters. An
+/// IP literal is `ip_host`. Only the spelling is checked: `normalize_host` also checks what the
+/// host would trust.
+pub fn host_syntax(raw: &str) -> Result<String, &'static str> {
    let mut s = raw.trim().to_ascii_lowercase();
    for scheme in ["https://", "http://"] {
       if let Some(rest) = s.strip_prefix(scheme) {
@@ -206,6 +208,9 @@ pub fn normalize_host(raw: &str) -> Result<String, &'static str> {
    }
    let end = s.find(['/', '?', '#']).unwrap_or(s.len());
    s.truncate(end);
+   if s.starts_with('[') {
+      return Err("ip_host"); // an IPv6 literal
+   }
    if let Some((host, port)) = s.split_once(':') {
       if port.is_empty() || !port.bytes().all(|b| b.is_ascii_digit()) {
          return Err("bad_host");
@@ -222,6 +227,89 @@ pub fn normalize_host(raw: &str) -> Result<String, &'static str> {
          .split('.')
          .all(|l| !l.is_empty() && !l.starts_with('-') && !l.ends_with('-'));
    if ok { Ok(s) } else { Err("bad_host") }
+}
+
+/// Second-level labels under a country code that are registries, not sites: `co.uk`, `com.br`,
+/// `gov.it` and the like.
+const SHARED_SECOND_LEVEL: &[&str] = &[
+   "ac", "co", "com", "edu", "gob", "go", "gov", "gv", "ltd", "mil", "ne", "net", "nom", "or",
+   "org", "plc", "sch",
+];
+
+/// Domains where anyone can get a subdomain or a page of their own: trusting one would trust all
+/// of their users.
+const SHARED_PLATFORMS: &[&str] = &[
+   "altervista.org",
+   "amazonaws.com",
+   "appspot.com",
+   "azurestaticapps.net",
+   "azurewebsites.net",
+   "blogspot.com",
+   "blogspot.it",
+   "cloudapp.net",
+   "cloudfront.net",
+   "core.windows.net",
+   "duckdns.org",
+   "firebaseapp.com",
+   "fly.dev",
+   "github.io",
+   "githubusercontent.com",
+   "gitlab.io",
+   "glitch.me",
+   "googleapis.com",
+   "googleusercontent.com",
+   "herokuapp.com",
+   "jimdofree.com",
+   "jimdosite.com",
+   "medium.com",
+   "myshopify.com",
+   "neocities.org",
+   "netlify.app",
+   "ngrok-free.app",
+   "ngrok.io",
+   "onrender.com",
+   "pages.dev",
+   "r2.dev",
+   "s3.amazonaws.com",
+   "squarespace.com",
+   "substack.com",
+   "tumblr.com",
+   "vercel.app",
+   "web.app",
+   "webflow.io",
+   "weebly.com",
+   "wixsite.com",
+   "wordpress.com",
+   "workers.dev",
+];
+
+/// Whether trusting `host` would trust a whole namespace of unrelated sites: a country registry
+/// such as `co.uk`, or a hosting platform such as `github.io` (or a parent of one, such as
+/// `amazonaws.com`). A site under one of them, such as `someone.github.io`, is fine.
+fn is_shared_namespace(host: &str) -> bool {
+   let shared_country = match host.split_once('.') {
+      Some((label, cc)) => {
+         cc.len() == 2
+            && cc.bytes().all(|b| b.is_ascii_lowercase())
+            && SHARED_SECOND_LEVEL.contains(&label)
+      }
+      None => false,
+   };
+   shared_country || SHARED_PLATFORMS.iter().any(|p| is_or_under(p, host))
+}
+
+/// `host_syntax`, then refuses a host that would trust a shared namespace (`shared_host`) or that
+/// is a numeric address (`ip_host`): every label, or the last one, all digits.
+pub fn normalize_host(raw: &str) -> Result<String, &'static str> {
+   let host = host_syntax(raw)?;
+   let numeric = |l: &str| l.bytes().all(|b| b.is_ascii_digit());
+   if host.rsplit('.').next().is_some_and(numeric) {
+      return Err("ip_host");
+   }
+   if is_shared_namespace(&host) {
+      return Err("shared_host");
+   }
+   Ok(host)
 }
 
 /// The owner's sites with the time each was added, oldest first.
@@ -439,6 +527,84 @@ mod tests {
       ] {
          assert_eq!(normalize_host(raw), Err("bad_host"), "{raw}");
       }
+   }
+
+   #[test]
+   fn shared_namespaces_and_numeric_hosts_are_refused() {
+      for raw in [
+         "co.uk",
+         "https://CO.uk/x",
+         "org.uk",
+         "ac.uk",
+         "gov.uk",
+         "com.br",
+         "com.au",
+         "net.au",
+         "org.au",
+         "co.jp",
+         "co.nz",
+         "co.za",
+         "com.mx",
+         "com.ar",
+         "com.tr",
+         "co.in",
+         "gov.it",
+         "edu.au",
+         "github.io",
+         "GitHub.IO",
+         "gitlab.io",
+         "blogspot.com",
+         "wordpress.com",
+         "pages.dev",
+         "netlify.app",
+         "vercel.app",
+         "herokuapp.com",
+         "web.app",
+         "firebaseapp.com",
+         "appspot.com",
+         "azurewebsites.net",
+         "cloudfront.net",
+         "s3.amazonaws.com",
+         "amazonaws.com",
+         "wixsite.com",
+         "weebly.com",
+         "medium.com",
+         "substack.com",
+         "tumblr.com",
+         "neocities.org",
+         "altervista.org",
+      ] {
+         assert_eq!(normalize_host(raw), Err("shared_host"), "{raw}");
+      }
+      for raw in [
+         "1.2.3.4",
+         "0.1",
+         "http://192.168.0.1:8080/x",
+         "example.123",
+         "[::1]",
+         "[2001:db8::1]:443",
+      ] {
+         assert_eq!(normalize_host(raw), Err("ip_host"), "{raw}");
+      }
+      // One site under a shared namespace is fine, and so is a name with digits.
+      for (raw, host) in [
+         ("someone.github.io", "someone.github.io"),
+         (
+            "https://someone.blogspot.com/2024/x.html",
+            "someone.blogspot.com",
+         ),
+         ("bbc.co.uk", "bbc.co.uk"),
+         ("www.museum.gov.it", "www.museum.gov.it"),
+         ("example.medium.com", "example.medium.com"),
+         ("nic.it", "nic.it"),
+         ("123.example.org", "123.example.org"),
+         ("4ever.org", "4ever.org"),
+      ] {
+         assert_eq!(normalize_host(raw).as_deref(), Ok(host), "{raw}");
+      }
+      // A host stored before can still be removed by its spelling.
+      assert_eq!(host_syntax("github.io").as_deref(), Ok("github.io"));
+      assert_eq!(host_syntax("exämple.org"), Err("bad_host"));
    }
 
    #[test]

@@ -1218,6 +1218,43 @@ async fn trusted_sites_are_added_and_removed() {
    .await;
    assert_eq!(location(&res), "/api/admin/trusted-sites?flash=already");
 
+   // a shared namespace or a numeric address: refused with its own reason
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "github.io")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=shared_host");
+   let html = page(&app, &s, "/api/admin/trusted-sites?flash=shared_host")
+      .await
+      .text();
+   assert!(html.contains("banner--error"));
+   assert!(html.contains("shared by many unrelated sites"));
+   assert!(html.contains("name.github.io"));
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "203.0.113.9")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=ip_host");
+   let html = page(&app, &s, "/api/admin/trusted-sites?flash=ip_host")
+      .await
+      .text();
+   assert!(html.contains("banner--error"));
+   assert!(html.contains("numeric address"));
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "someone.github.io")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=added");
+
    // remove
    let res = post(
       &app,
@@ -1235,6 +1272,22 @@ async fn trusted_sites_are_added_and_removed() {
    )
    .await;
    assert_eq!(location(&res), "/api/admin/trusted-sites?flash=not_found");
+   // a shared namespace stored before the rule can still be removed
+   app.state.db.with(|c| {
+      c.execute(
+         "INSERT INTO trusted_site (host, added_at) VALUES ('github.io', 0)",
+         [],
+      )
+      .unwrap()
+   });
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/remove",
+      &[("host", "github.io")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=removed");
    let events: Vec<String> = app.state.db.with(|c| {
       c.prepare("SELECT action || ' ' || detail FROM admin_event ORDER BY id")
          .unwrap()
@@ -1247,7 +1300,9 @@ async fn trusted_sites_are_added_and_removed() {
       events,
       [
          "trusted_site_add biblearchaeology.org",
-         "trusted_site_remove biblearchaeology.org"
+         "trusted_site_add someone.github.io",
+         "trusted_site_remove biblearchaeology.org",
+         "trusted_site_remove github.io"
       ]
    );
 }

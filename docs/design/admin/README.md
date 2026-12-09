@@ -667,7 +667,11 @@ outside sites, against the list of the moment.
 "Your sites" (each with a `POST …/trusted-sites/remove` form, `host` hidden; removing is
 harmless, so no "I understand" box) or an `.empty` block, then "Built in" with
 `chip chip--plain` labels. Banners: `added`, `removed` (ok), `already` (warn), `bad_host`,
-`not_found` (error). Each change writes an `admin_event` row and an info log line.
+`shared_host`, `ip_host`, `not_found` (error). Each change writes an `admin_event` row and an info
+log line. `shared_host` refuses a host that would trust a whole namespace of unrelated sites: a
+country registry such as `co.uk` or `gov.it`, or a hosting service such as `github.io` (or a parent
+of one, such as `amazonaws.com`); one site under it, such as `name.github.io`, can be added.
+`ip_host` refuses numeric addresses. Removing checks the spelling only.
 
 ```html
 <ul class="sites">

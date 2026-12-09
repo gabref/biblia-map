@@ -127,15 +127,16 @@ fn joins_two_emoji(chars: &[char], at: usize) -> bool {
    before > 0 && is_emoji(chars[before - 1]) && chars.get(at + 1).is_some_and(|&c| is_emoji(c))
 }
 
-/// NFC, `\r\n` to `\n`, drop the harmless invisible characters, trim; then reject control and
+/// Drop the harmless invisible characters, NFC, `\r\n` to `\n`, trim; then reject control and
 /// other format characters and over-long text. Length counts Unicode scalar values after that.
 pub fn clean_text(raw: &str, max: usize, multiline: bool) -> Result<String, &'static str> {
-   let normal: String = raw.nfc().collect();
-   let chars: Vec<char> = normal
-      .replace("\r\n", "\n")
+   // Drop the harmless invisible characters before NFC so the letters around them compose.
+   let kept: String = raw
       .chars()
       .filter(|&c| !is_dropped_format_char(c))
       .collect();
+   let normal: String = kept.nfc().collect();
+   let chars: Vec<char> = normal.replace("\r\n", "\n").chars().collect();
    // Check before trimming so Unicode separators at the edges are refused too.
    for (i, &c) in chars.iter().enumerate() {
       let joiner_ok = c == '\u{200D}' && joins_two_emoji(&chars, i);
@@ -1064,5 +1065,13 @@ mod tests {
       };
       assert!(has(&errors_of(form), "privacy", "notice_changed"));
       assert_eq!(NOTICE_VERSION, "2026-12-09");
+   }
+   #[test]
+   fn letters_split_by_a_dropped_invisible_character_still_compose() {
+      // "e", zero-width space, combining acute accent: the accent must join the "e".
+      assert_eq!(
+         clean_text("caff e\u{200B}\u{301}", 50, false).unwrap(),
+         "caff \u{e9}"
+      );
    }
 }

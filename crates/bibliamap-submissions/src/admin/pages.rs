@@ -1290,7 +1290,7 @@ pub async fn trusted_sites(
        <section class=\"card\" aria-labelledby=\"add-h\">\n<h2 id=\"add-h\">Add a site</h2>\n\
        <form method=\"post\" action=\"{SITES}/add\">{csrf}\n<div class=\"field\">\n<label for=\"host\">Site address</label>\n\
        <input type=\"text\" id=\"host\" name=\"host\" maxlength=\"300\" required autocapitalize=\"none\" autocomplete=\"off\" spellcheck=\"false\" inputmode=\"url\" aria-describedby=\"host-hint\">\n\
-       <p class=\"hint\" id=\"host-hint\">The address only, e.g. <span class=\"mono\">biblearchaeology.org</span>. Its subdomains count too: <span class=\"mono\">www.biblearchaeology.org</span> is then trusted as well.</p>\n</div>\n\
+       <p class=\"hint\" id=\"host-hint\">The address only, e.g. <span class=\"mono\">biblearchaeology.org</span>. Its subdomains count too: <span class=\"mono\">www.biblearchaeology.org</span> is then trusted as well. Trust only sites whose pages the site itself writes, not platforms where anyone can publish a page (Google Sites, GitHub, blogs).</p>\n</div>\n\
        <button type=\"submit\" class=\"btn btn--primary\">Add site</button>\n</form>\n</section>\n\
        <h2 class=\"section-title\">Your sites <span class=\"count\">{}</span></h2>\n{own_html}\
        <h2 class=\"section-title\">Built in <span class=\"count\">{}</span></h2>\n<ul class=\"sites\">\n{built_html}</ul>\n</main>",

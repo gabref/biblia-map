@@ -24,8 +24,9 @@ function useRetryableData<T>(load: () => Promise<T>, dependencies: React.Depende
    return { ...state, retry: () => setAttempt(n => n + 1) };
 }
 
-export function useTimeline(first: readonly SetFile[], options?: { idle?: readonly SetFile[] }): TimelineState {
-   const set = useTimelineSet();
+export function useTimeline(first: readonly SetFile[], options?: { idle?: readonly SetFile[]; set?: SetId }): TimelineState {
+   const selectedSet = useTimelineSet();
+   const set = options?.set ?? selectedSet;
    const { data: store, error, retry } = useRetryableData(async () => {
       const store = getTimelineStore(set, await loadTimelineManifest());
       await store.load(first);

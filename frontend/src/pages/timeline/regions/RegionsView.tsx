@@ -92,6 +92,7 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, ye
    const captionWidth = textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
+   const ticks = useMemo(() => hasLanes ? regionTicks(scale, locale).filter(tick => tick.label) : [], [hasLanes, scale, locale]);
    const unit = chartWidth / VIEW_WIDTH;
    const color = yearMarkColors(pinned).mark;
    return <div className="regions-cursor" aria-hidden="true">
@@ -99,7 +100,7 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, ye
          background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} 32`}>
          <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
-            {hasLanes && regionTicks(scale, locale).filter(tick => tick.label).map(tick => {
+            {ticks.map(tick => {
                const [ from, to ] = labelBox(tick);
                return (!showFlag || to < avoidStart || from > avoidEnd) &&
                   <text key={tick.year} x={tick.x} y={22} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>;

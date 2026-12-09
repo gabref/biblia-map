@@ -3,6 +3,7 @@ import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
+import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, stripIntensity, LANE_TYPES } from './regionsLayout';
@@ -200,8 +201,34 @@ describe('names of bars that run past the window (R-2)', () => {
          expect(p.labelY).toBeLessThan(p.y);
       }
       const row = crossing[0].row;
-      const ys = [ ...new Set(row.periods.map(p => p.y)) ].sort((a, b) => a - b);
-      if (ys.length > 1) expect(ys[1] - ys[0]).toBe(20);
+      for (const p of crossing) expect(p.labelY).toBe(p.y - 7);
+      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 20);
+   });
+
+   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 20)', () => {
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
+      const [ first ] = jeremiah.periods;
+      const later = { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first;
+      jeremiah.periods = [ first, later ];
+      const { periods } = marks([ -625, -610 ]);
+      const own = periods.filter(p => p.person.id === 'jeremiah');
+      expect(own).toHaveLength(2);
+      expect(own[0].y).not.toBe(own[1].y);
+   });
+
+   it('never draws two bars on top of each other in a 100-year window', () => {
+      for (const window of [ [ -660, -560 ], [ -625, -610 ], [ -700, -500 ] ] as Array<[ number, number ]>) {
+         const { periods } = marks(window);
+         for (const [ i, a ] of periods.entries()) for (const b of periods.slice(i + 1)) {
+            if (a.row !== b.row || a.y !== b.y) continue;
+            expect(a.x2 <= b.x1 || b.x2 <= a.x1, `${a.person.id} and ${b.person.id} share y ${a.y}`).toBe(true);
+         }
+      }
+   });
+
+   it('keeps a start-anchored name inside the window', () => {
+      const { scale, periods } = marks([ -625, -610 ]);
+      for (const p of periods.filter(p => p.label && p.labelX === p.x1 + 4)) expect(p.labelX + textWidth(p.label)).toBeLessThanOrEqual(scale.mainEnd);
    });
 
    it('keeps 13-unit rows and the name after the bar when nothing runs past the window', () => {

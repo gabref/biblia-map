@@ -262,8 +262,10 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
          let mark: PeriodMark | null = null;
          if (![ full, name ].some(label => after + textWidth(label) <= scale.mainEnd)) wrapped = true;
          for (const { label, labelX, atStart } of [ ...candidates, { label: '', labelX: after, atStart: false } ]) {
-            const right = (atStart ? labelX : Math.max(labelX, x2)) + textWidth(label);
-            if (label && !atStart && labelX + textWidth(label) > scale.mainEnd) continue;
+            const end = labelX + textWidth(label);
+            // The name of a start-anchored bar sits over the bar: the row holds the bar as well as the name.
+            const right = atStart ? Math.max(x2, end) : Math.max(labelX, x2) + textWidth(label);
+            if (label && end > scale.mainEnd) continue;
             const slot = peopleRows.place(atStart ? Math.min(left, x1) : left, label ? right : labelX, 10, 2);
             if (slot < 0) continue;
             mark = { ...item, x1, x2, y: y + off + slot * pitch, label, labelX,

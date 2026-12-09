@@ -138,11 +138,23 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
       if (id) onSelect(id);
    }
    // A tap names the chapter in the sheet; the writer is one row away. A mouse click keeps selecting the writer.
+   function chapterAt(e: MouseEvent, chapter: Chapter): Chapter {
+      if (!e.detail) return chapter;
+      const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
+      const sx = (box.width || VIEW_WIDTH) / VIEW_WIDTH, sy = (box.height || height) / height;
+      let best = chapter, bestD = Infinity;
+      for (const { chapter: c, x, y } of rows.flatMap(row => row.chapters)) {
+         const d = Math.hypot(box.left + x * sx - e.clientX, box.top + y * sy - e.clientY);
+         if (d <= TAP_RADIUS && d < bestD) { best = c; bestD = d; }
+      }
+      return best;
+   }
    function tapChapter(e: MouseEvent, chapter: Chapter) {
-      if (narrow || touch) { e.stopPropagation(); hover.click(); onChapter(chapter.id); }
+      if (narrow || touch) { e.stopPropagation(); hover.click(); onChapter(chapterAt(e, chapter).id); }
       else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0]);
    }
    const actions = useCommittedRef({ pick, tapChapter, show, onToggle, click: hover.click, leave: hover.leave });
+   const ticks = useMemo(() => regionTicks(scale, locale).filter(tick => tick.label), [scale, locale]);
    const drawing = useMemo(() =>
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
@@ -162,7 +174,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
             </g>;
          })}
          <WindowTrack width={VIEW_WIDTH} start={GUTTER} end={scale.mainEnd}>
-         {regionTicks(scale, locale).filter(tick => tick.label).map(tick => <g key={tick.year} pointerEvents="none">
+         {ticks.map(tick => <g key={tick.year} pointerEvents="none">
             <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : 28} y2={height} stroke="var(--viz-grid)" />
          </g>)}
          {rows.map(row => {
@@ -191,7 +203,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                {row.chapters.map(({ chapter, x, y }) => <g key={chapter.id} className="regions-hit"
                   onClick={e => actions.current.tapChapter(e, chapter)}
                   onPointerEnter={e => actions.current.show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={() => actions.current.leave()}>
-                  <circle cx={x} cy={y} r={Math.max(4, dots.r + 2)} fill="transparent" />
+                  <circle cx={x} cy={y} r={narrow || touch ? TAP_RADIUS * family.eventRowHeight / 13 : Math.max(4, dots.r + 2)} fill="transparent" />
                   <circle cx={x} cy={y} r={dots.r} fill={chapterColor(chapter.book)}
                      stroke={chapter.writers.includes(selected ?? '') ? 'var(--select)' : undefined} strokeWidth={2} />
                   {dots.numbered && <text className="regions-number" x={x} y={y + 3} textAnchor="middle">{chapter.chapter}</text>}
@@ -225,7 +237,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                fill="none" pointerEvents="none" stroke={c.person.id === selected ? 'var(--select)' : paletteVar(c.person.color)} strokeDasharray="2 2" />;
          })}
          </WindowTrack>
-      </svg>, [family, scale, store, span, selected, locale, t, actions]);
+      </svg>, [family, scale, store, span, selected, locale, t, actions, ticks, narrow, touch]);
    return <div ref={ref} onPointerLeave={hover.leave} onClickCapture={hover.click}>
       {drawing}
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {

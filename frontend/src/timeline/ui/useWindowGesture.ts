@@ -250,5 +250,5 @@ export function useWindowGesture(
          onPinchEnd?.();
       },
    });
-   return { dragged: () => pan.dragged() || pinch.pinched() };
+   return { dragged: () => pan.dragged() || pinch.pinched(), dragging: () => pan.dragging() || pinch.pinched() };
 }

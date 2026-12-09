@@ -182,7 +182,7 @@ it('draws a continuous viewport gesture and commits only when it ends', () => {
    expect(result.current.view).toBe(initial);
    act(() => { pointer('pointerup', window, { id: 1, x: 140, kind: 'touch' }); });
    expect(result.current.view).toEqual({ x: -60, y: 0, k: 2 });
-   expect(result.current.dragged()).toBe(true);
+   expect(result.current.dragged()).toBe(false); // a touch gesture has no release click to drop
 });
 
 it('previews time chart pan and pinch without committing intermediate windows', async () => {
@@ -275,20 +275,22 @@ it('clamps a pinch at the gesture floor without dropping midpoint motion', () =>
 });
 
 // The click the browser fires after a drag release is dropped once, however late it arrives.
-function dragSetup() {
+const click = (el: Element, detail = 1) => el.dispatchEvent(new MouseEvent('click', { bubbles: true, detail }));
+function dragSetup(kind = 'mouse', release = 'pointerup') {
    const el = document.createElement('div');
    document.body.append(el);
    vi.spyOn(el, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 400));
-   const { result } = renderHook(() => usePanZoom({ min: 0.1, max: 8, initial: { x: 0, y: 0, k: 1 } }));
+   const hook = renderHook(() => usePanZoom({ min: 0.1, max: 8, initial: { x: 0, y: 0, k: 1 } }));
+   const { result } = hook;
    act(() => { result.current.bind(el); });
    const seen: boolean[] = [];
    el.addEventListener('click', () => seen.push(result.current.dragged()));
    const drag = () => act(() => {
-      pointer('pointerdown', el, { id: 1, x: 100 });
-      pointer('pointermove', window, { id: 1, x: 160 });
-      pointer('pointerup', window, { id: 1, x: 160 });
+      pointer('pointerdown', el, { id: 1, x: 100, kind });
+      pointer('pointermove', window, { id: 1, x: 160, kind });
+      pointer(release, window, { id: 1, x: 160, kind });
    });
-   return { el, seen, drag, result };
+   return { el, seen, drag, result, hook };
 }
 afterEach(() => { vi.useRealTimers(); document.body.innerHTML = ''; });
 it('ignores the click that follows a drag even when it arrives after 400 ms', () => {
@@ -296,7 +298,7 @@ it('ignores the click that follows a drag even when it arrives after 400 ms', ()
    const { el, seen, drag, result } = dragSetup();
    drag();
    vi.advanceTimersByTime(400);
-   el.click();
+   click(el);
    expect(seen).toEqual([ true ]);
    vi.runOnlyPendingTimers();
    expect(result.current.dragged()).toBe(false);
@@ -305,7 +307,7 @@ it('still selects on a tap that is not a drag', () => {
    vi.useFakeTimers();
    const { el, seen } = dragSetup();
    act(() => { pointer('pointerdown', el, { id: 1, x: 100 }); pointer('pointerup', window, { id: 1, x: 100 }); });
-   el.click();
+   click(el);
    expect(seen).toEqual([ false ]);
 });
 it('does not swallow a tap after a drag whose click never came', () => {
@@ -313,7 +315,7 @@ it('does not swallow a tap after a drag whose click never came', () => {
    const { el, seen, drag } = dragSetup();
    drag();
    act(() => { pointer('pointerdown', el, { id: 2, x: 100 }); pointer('pointerup', window, { id: 2, x: 100 }); });
-   el.click();
+   click(el);
    expect(seen).toEqual([ false ]);
 });
 it('lets go of an unclaimed drag click after a second', () => {
@@ -321,15 +323,62 @@ it('lets go of an unclaimed drag click after a second', () => {
    const { el, seen, drag } = dragSetup();
    drag();
    vi.advanceTimersByTime(1001);
-   el.click();
+   click(el);
    expect(seen).toEqual([ false ]);
 });
-it('drops exactly one click after a drag', () => {
+it('the first click consumes the guard: the next one passes before the expiry', () => {
    vi.useFakeTimers();
    const { el, seen, drag } = dragSetup();
    drag();
-   el.click();
-   vi.runOnlyPendingTimers();
-   el.click();
+   click(el);
+   vi.advanceTimersByTime(0);
+   click(el);
    expect(seen).toEqual([ true, false ]);
+});
+it('never blocks or consumes on keyboard activation after a clickless release', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   drag();
+   click(el, 0);
+   vi.advanceTimersByTime(0);
+   expect(seen).toEqual([ false ]);
+   click(el); // the real release click still arrives and is dropped
+   expect(seen).toEqual([ false, true ]);
+});
+it('a click elsewhere neither matches nor consumes the guard', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   const other = document.createElement('button');
+   document.body.append(other);
+   drag();
+   click(other);
+   vi.advanceTimersByTime(0);
+   click(el);
+   expect(seen).toEqual([ true ]);
+});
+it('does not arm after a canceled or touch gesture', () => {
+   vi.useFakeTimers();
+   for (const [ kind, release ] of [ [ 'mouse', 'pointercancel' ], [ 'touch', 'pointerup' ] ]) {
+      document.body.innerHTML = '';
+      const { el, seen, drag } = dragSetup(kind, release);
+      drag();
+      click(el);
+      expect(seen).toEqual([ false ]);
+   }
+});
+it('hover works again right after a drag that produced no click', () => {
+   vi.useFakeTimers();
+   const { drag, result } = dragSetup();
+   drag();
+   expect(result.current.dragged()).toBe(true);
+   expect(result.current.dragging()).toBe(false);
+});
+it('drops its listeners when unmounted while armed', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag, hook } = dragSetup();
+   drag();
+   hook.unmount();
+   expect(vi.getTimerCount()).toBe(0);
+   click(el);
+   expect(seen).toEqual([ false ]);
 });

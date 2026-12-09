@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { bindDrag, useClickGuard } from './wheel';
+import { bindDrag, clickFollows, useClickGuard } from './wheel';
 
 export interface PanZoomView { x: number; y: number; k: number }
 export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = min }: {
@@ -84,18 +84,14 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
          const next = measure(), rect = el!.getBoundingClientRect();
          pinchBy(next.x - pinch.x, next.y - pinch.y, pinch.d > 0 && next.d > 0 ? next.d / pinch.d : 1, [ next.x - rect.left, next.y - rect.top ]);
          pinch = next;
-         guard.arm();
       }
       function up(e: PointerEvent) {
          if (!pointers.delete(e.pointerId)) return;
-         if (pinch || (pending.current && pointers.size === 0)) {
-            guard.arm();
-            commit();
-         }
+         if (pinch || (pending.current && pointers.size === 0)) commit();
          pinch = null;
       }
-      const unbind = bindDrag(el, (dx, dy) => pan(dx, dy, true), (interrupted) => {
-         guard.arm();
+      const unbind = bindDrag(el, (dx, dy) => pan(dx, dy, true), (interrupted, release) => {
+         if (!interrupted && clickFollows(release)) guard.arm(el);
          // The second pointer extends the same gesture into a pinch.
          if (!interrupted) commit();
       });
@@ -115,5 +111,5 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
          el.removeEventListener('keydown', key);
       };
    }, [ el ]);
-   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || guard.active() };
+   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || guard.active(), dragging: () => pending.current };
 }

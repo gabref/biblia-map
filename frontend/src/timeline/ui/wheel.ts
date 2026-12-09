@@ -37,7 +37,7 @@ export interface DragOptions {
  * Report incremental movement after crossing the threshold, including the first three pixels.
  * A second pointer going down ends the drag, so a pinch never pans as well.
  */
-export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMove: boolean) => void, end: (interrupted: boolean) => void,
+export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMove: boolean) => void, end: (interrupted: boolean, release?: PointerEvent) => void,
    options: DragOptions = {}): () => void {
    let start: { x: number; y: number; id: number } | null = null;
    let moving = false;
@@ -63,7 +63,7 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
    }
    function up(e: PointerEvent) {
       if (start?.id !== e.pointerId) return;
-      if (moving) end(false);
+      if (moving) end(false, e);
       start = null;
    }
    el.addEventListener('pointerdown', down);
@@ -78,38 +78,51 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
    };
 }
 const CLICK_GUARD_EXPIRY = 1000;
+/** Only a released mouse or pen produces the click to drop: a canceled gesture or a touch drag has none. */
+export function clickFollows(release?: PointerEvent): boolean {
+   return !!release && release.type === 'pointerup' && release.pointerType !== 'touch';
+}
 /**
- * Swallows exactly the click the browser fires after a drag or pinch is released. Armed on release, it stays
- * armed through that click's dispatch (so `active()` is true for every handler of it) and then lets go. A fresh
- * pointerdown or a 1 s expiry disarms it, so a later, real click is never dropped, however slow the release's
- * rerender was.
+ * Swallows exactly the pointer click the browser fires after a drag release on `el`. Armed on release, it is
+ * consumed by the first pointer click (detail > 0) whose target is the chart or an ancestor of it, and stays
+ * active through that click's dispatch. Keyboard and assistive clicks (detail 0) and clicks elsewhere never
+ * match and never consume it. A fresh pointerdown or a 1 s expiry disarms it, so a later click is never dropped.
  */
-export function useClickGuard(): { arm(): void; active(): boolean } {
-   const guard = useRef<{ arm(): void; active(): boolean; stop(): void } | null>(null);
+export function useClickGuard(): { arm(el: Element): void; active(): boolean } {
+   const guard = useRef<{ arm(el: Element): void; active(): boolean; stop(): void } | null>(null);
    if (!guard.current) {
-      let armed = false;
-      let timer: ReturnType<typeof setTimeout> | undefined;
+      let armed: Element | null = null;
+      let inDispatch = false, matched = false;
+      let timer: ReturnType<typeof setTimeout> | undefined, settle: ReturnType<typeof setTimeout> | undefined;
       const stop = () => {
-         armed = false;
+         armed = null;
+         inDispatch = matched = false;
          clearTimeout(timer);
+         clearTimeout(settle);
          window.removeEventListener('click', onClick, true);
          window.removeEventListener('pointerdown', stop, true);
       };
       // Capture phase, before the handlers read active(); the guard lets go once the dispatch is over.
-      function onClick() {
-         window.removeEventListener('click', onClick, true);
-         clearTimeout(timer);
-         timer = setTimeout(stop, 0);
+      function onClick(e: MouseEvent) {
+         if (!armed) return;
+         const t = e.target instanceof Node ? e.target : null;
+         const hit = e.detail !== 0 && !!t && (armed.contains(t) || t.contains(armed));
+         // Handlers of this dispatch see the verdict for this click only; a miss leaves the guard armed.
+         inDispatch = true;
+         matched = hit;
+         clearTimeout(settle);
+         settle = setTimeout(hit ? stop : () => { inDispatch = matched = false; }, 0);
       }
       guard.current = {
-         arm() {
+         arm(el) {
             stop();
-            armed = true;
+            armed = el;
             window.addEventListener('click', onClick, true);
             window.addEventListener('pointerdown', stop, true);
             timer = setTimeout(stop, CLICK_GUARD_EXPIRY);
          },
-         active: () => armed,
+         // Before the click arrives the release still counts as a drag; during a click only a match does.
+         active: () => !!armed && (!inDispatch || matched),
          stop,
       };
    }
@@ -119,6 +132,7 @@ export function useClickGuard(): { arm(): void; active(): boolean } {
 /** Mouse drag pans the window. `touch: false` leaves touch to the native scroll (time charts when narrow). */
 export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; touch?: boolean; onPan(dxFraction: number, firstMove: boolean): void; onEnd?(): void }) {
    const guard = useClickGuard();
+   const moving = useRef(false);
    const pan = useEffectEvent(options.onPan);
    const end = useEffectEvent(() => options.onEnd?.());
    const touch = useRef(options.touch);
@@ -127,14 +141,15 @@ export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enable
       let width = 1;
       return bindDrag(el,
          (dx, _dy, firstMove) => {
+            moving.current = true;
             if (firstMove) width = el.getBoundingClientRect().width || 1;
             pan(dx / width, firstMove);
          },
-         () => { guard.arm(); end(); },
+         (interrupted, release) => { moving.current = false; if (!interrupted && clickFollows(release)) guard.arm(el); end(); },
          { get touch() { return touch.current; } },
       );
    });
-   return { dragged: guard.active };
+   return { dragged: guard.active, dragging: () => moving.current };
 }
 
 export interface PinchHandlers {
@@ -154,7 +169,6 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
    const zoom = useEffectEvent(handlers.onZoom);
    const stop = useEffectEvent(handlers.onEnd);
    const active = useRef(false);
-   const guard = useClickGuard();
    useElementBinding(ref, enabled, el => {
       let distance = 0;
       let ignored = false;
@@ -164,7 +178,6 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
       }
       function finish() {
          active.current = false;
-         guard.arm();
          stop();
       }
       function touchstart(e: TouchEvent) {
@@ -206,5 +219,5 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
          el.removeEventListener('touchcancel', touchend);
       };
    });
-   return { pinched: () => active.current || guard.active() };
+   return { pinched: () => active.current };
 }

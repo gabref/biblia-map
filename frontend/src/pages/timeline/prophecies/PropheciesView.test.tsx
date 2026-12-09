@@ -247,7 +247,7 @@ it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
    fireEvent.pointerDown(mark, { button: 0, pointerId: 1, clientX: 450 });
    fireEvent.pointerMove(mark, { pointerId: 1, clientX: 519 });
    fireEvent.pointerUp(mark, { pointerId: 1, clientX: 519 });
-   fireEvent.click(mark);
+   fireEvent.click(mark, { detail: 1 });
    expect(new URLSearchParams(location.search).get('win')).toBe('-660..-560');
    expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'false');
 });

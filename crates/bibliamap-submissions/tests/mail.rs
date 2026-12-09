@@ -526,17 +526,23 @@ async fn a_row_reusing_an_id_is_not_marked_by_an_in_flight_send() {
    }
 }
 
+const NONCE: [u8; 16] = [9; 16];
+
 /// Submission 1 with a derived receipt token at `generation` (or a random one), and its token.
 fn insert_with_receipt(app: &TestApp, generation: Option<i64>) -> String {
    insert_submission(app, Some("c@example.org"));
    let token = match generation {
-      Some(g) => app.state.cfg.receipt_key().token(1, g),
+      Some(g) => app.state.cfg.receipt_key().token(1, g, &NONCE),
       None => bibliamap_submissions::crypto::random_token(),
    };
    app.state.db.with(|c| {
       c.execute(
-         "UPDATE submission SET receipt_hash = ?1, receipt_generation = ?2 WHERE id = 1",
-         rusqlite::params![sha256_hex(token.as_bytes()), generation.unwrap_or(0)],
+         "UPDATE submission SET receipt_hash = ?1, receipt_generation = ?2, receipt_nonce = ?3 WHERE id = 1",
+         rusqlite::params![
+            sha256_hex(token.as_bytes()),
+            generation.unwrap_or(0),
+            generation.map(|_| NONCE.to_vec())
+         ],
       )
       .unwrap();
    });
@@ -615,7 +621,7 @@ async fn a_new_receipt_link_made_after_queueing_is_the_one_sent() {
          .unwrap();
    });
    outbox::deliver_due(&app.state).await;
-   let fresh = app.state.cfg.receipt_key().token(1, 1);
+   let fresh = app.state.cfg.receipt_key().token(1, 1, &NONCE);
    assert!(app.mailer.sent()[0].text.contains(&fresh));
 }
 

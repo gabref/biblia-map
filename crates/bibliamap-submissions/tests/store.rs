@@ -385,8 +385,10 @@ fn free_text_reasons_go_with_the_content_but_fixed_ones_stay() {
 fn the_receipt_token_is_derived_and_only_its_hash_is_stored() {
    db().with(|c| {
       let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
-      assert_eq!(created.token, key().token(created.id, 0));
       let s = load(c, created.id).unwrap().unwrap();
+      let nonce = s.receipt_nonce.clone().expect("a nonce");
+      assert_eq!(nonce.len(), 16);
+      assert_eq!(created.token, key().token(created.id, 0, &nonce));
       assert_eq!(s.receipt_generation, 0);
       assert_eq!(
          s.receipt_hash.as_deref(),
@@ -407,7 +409,8 @@ fn a_new_receipt_link_moves_to_the_next_generation() {
    db().with(|c| {
       let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
       let token = reissue_receipt(c, &key(), created.id, T0).unwrap().unwrap();
-      assert_eq!(token, key().token(created.id, 1));
+      let nonce = load(c, created.id).unwrap().unwrap().receipt_nonce.unwrap();
+      assert_eq!(token, key().token(created.id, 1, &nonce));
       assert_eq!(load(c, created.id).unwrap().unwrap().receipt_generation, 1);
       assert_eq!(find_by_receipt(c, &token).unwrap(), Some(created.id));
       assert_eq!(find_by_receipt(c, &created.token).unwrap(), None);
@@ -424,7 +427,7 @@ fn a_row_with_an_old_random_token_has_no_rebuildable_link_until_it_is_reissued()
       let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
       let random = bibliamap_submissions::crypto::random_token();
       c.execute(
-         "UPDATE submission SET receipt_hash = ?2 WHERE id = ?1",
+         "UPDATE submission SET receipt_hash = ?2, receipt_nonce = NULL WHERE id = ?1",
          rusqlite::params![created.id, sha256_hex(random.as_bytes())],
       )
       .unwrap();
@@ -446,5 +449,18 @@ fn an_erased_submission_has_no_receipt_link() {
       assert_eq!(receipt_token(c, &key(), created.id).unwrap(), None);
       assert_eq!(reissue_receipt(c, &key(), created.id, T0).unwrap(), None);
       assert_eq!(receipt_token(c, &key(), 999).unwrap(), None);
+   });
+}
+
+#[test]
+fn a_recreated_database_never_maps_an_old_link_to_a_new_row() {
+   // a restore or a new database hands out the same id again, with the same key
+   let old = db().with(|c| insert_submission(c, &key(), &new(State::Received, None), T0).unwrap());
+   let fresh = db();
+   fresh.with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      assert_eq!(created.id, old.id);
+      assert_ne!(created.token, old.token);
+      assert_eq!(find_by_receipt(c, &old.token).unwrap(), None);
    });
 }

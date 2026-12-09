@@ -31,7 +31,10 @@ fn dir() -> PathBuf {
 fn samples() -> Vec<Sample> {
    let cfg = Config::for_tests();
    let base = &cfg.public_base_url;
-   let receipt = format!("{base}/research/status/{}", cfg.receipt_key().token(7, 0));
+   let receipt = format!(
+      "{base}/research/status/{}",
+      cfg.receipt_key().token(7, 0, &[7; 16])
+   );
    let admin = format!("{base}/api/admin/submissions/7");
    let sources = vec![
       SourceRow {
@@ -119,7 +122,7 @@ fn samples() -> Vec<Sample> {
          note: "Forgot password.",
          mail: templates::password_reset(&format!(
             "{base}/api/admin/reset/{}",
-            cfg.receipt_key().token(0, 0)
+            cfg.receipt_key().token(0, 0, &[0; 16])
          )),
       },
       Sample {

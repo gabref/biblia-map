@@ -54,6 +54,14 @@ fn a_version_1_database_gains_receipt_generations_and_html_mail() {
          )
          .unwrap();
       assert_eq!(generation, 0);
+      let nonce: Option<Vec<u8>> = conn
+         .query_row(
+            "SELECT receipt_nonce FROM submission WHERE id = 1",
+            [],
+            |r| r.get(0),
+         )
+         .unwrap();
+      assert_eq!(nonce, None);
       let html: Option<String> = conn
          .query_row("SELECT html FROM email_outbox", [], |r| r.get(0))
          .ok();

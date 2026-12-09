@@ -28,7 +28,7 @@ Contando a ritroso dalla caduta di Gerusalemme nel 607 si arriva al 628.
 Credit: Requested, as “Anna Rossi” (needs your approval)
 Contributor email: anna.rossi@example.org
 Spam check: Not flagged, score 1, signals: unknown host wol.jw.org
-Contributor’s private link (do not share): https://bibliamap.example.test/research/status/MR2SJLX5q43TdSHKXZSi0uIFrCdci0ljAx6f00KJlLY
+Contributor’s private link (do not share): https://bibliamap.example.test/research/status/wMa1uRivJuADJsr9FEdra8mOAPDYY-nLUY9_Gdy4Rsg
 
 -- 
 BibliaMap

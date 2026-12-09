@@ -73,7 +73,8 @@ pub struct CleanSubmission {
 
 /// The format characters (Unicode category Cf, Unicode 15): bidi controls, zero-width spaces and
 /// joiners, the word joiner, the byte order mark, soft hyphen, tags and the like. Invisible, so they
-/// only serve to make text look like something else.
+/// can make text look like something else. `clean_text` drops the harmless ones and keeps a joiner
+/// between two emoji; it refuses the rest.
 fn is_format_char(c: char) -> bool {
    matches!(
       c,
@@ -101,18 +102,48 @@ fn is_format_char(c: char) -> bool {
    )
 }
 
-/// NFC, `\r\n` to `\n`, trim; then reject control and format characters and over-long text.
-/// Length counts Unicode scalar values after normalisation.
+/// Invisible characters that pasted text often carries and that change nothing once removed:
+/// soft hyphen, zero-width space, word joiner and byte order mark.
+fn is_dropped_format_char(c: char) -> bool {
+   matches!(c, '\u{00AD}' | '\u{200B}' | '\u{2060}' | '\u{FEFF}')
+}
+
+/// Emoji that a zero-width joiner may glue together (👨‍👩‍👧, 👩🏽‍💻, ❤️‍🔥): pictographs, dingbats and
+/// symbols, and the skin-tone modifiers (inside the first range).
+fn is_emoji(c: char) -> bool {
+   matches!(
+      c,
+      '\u{1F000}'..='\u{1FAFF}' | '\u{2600}'..='\u{27BF}' | '\u{2300}'..='\u{23FF}' | '\u{2B00}'..='\u{2BFF}'
+   )
+}
+
+/// A joiner may stay only between two emoji; an emoji's presentation selector (U+FE0F) may sit
+/// before it, as in ❤️‍🔥.
+fn joins_two_emoji(chars: &[char], at: usize) -> bool {
+   let mut before = at;
+   while before > 0 && chars[before - 1] == '\u{FE0F}' {
+      before -= 1;
+   }
+   before > 0 && is_emoji(chars[before - 1]) && chars.get(at + 1).is_some_and(|&c| is_emoji(c))
+}
+
+/// NFC, `\r\n` to `\n`, drop the harmless invisible characters, trim; then reject control and
+/// other format characters and over-long text. Length counts Unicode scalar values after that.
 pub fn clean_text(raw: &str, max: usize, multiline: bool) -> Result<String, &'static str> {
    let normal: String = raw.nfc().collect();
-   let text = normal.replace("\r\n", "\n");
-   // Check before trimming so Unicode separators at the edges are refused too.
-   if text
+   let chars: Vec<char> = normal
+      .replace("\r\n", "\n")
       .chars()
-      .any(|c| matches!(c, '\u{2028}' | '\u{2029}') || is_format_char(c))
-   {
-      return Err("control_chars");
+      .filter(|&c| !is_dropped_format_char(c))
+      .collect();
+   // Check before trimming so Unicode separators at the edges are refused too.
+   for (i, &c) in chars.iter().enumerate() {
+      let joiner_ok = c == '\u{200D}' && joins_two_emoji(&chars, i);
+      if matches!(c, '\u{2028}' | '\u{2029}') || (is_format_char(c) && !joiner_ok) {
+         return Err("control_chars");
+      }
    }
+   let text: String = chars.into_iter().collect();
    let text = text.trim();
    for c in text.chars() {
       let allowed = c == '\t' || (c == '\n' && multiline);
@@ -610,17 +641,15 @@ mod tests {
    #[test]
    fn invisible_format_characters_are_refused() {
       for c in [
-         '\u{00AD}',
          '\u{0600}',
          '\u{06DD}',
          '\u{180E}',
-         '\u{200B}',
          '\u{200C}',
          '\u{200D}',
-         '\u{2060}',
+         '\u{200E}',
+         '\u{2061}',
          '\u{2064}',
          '\u{206A}',
-         '\u{FEFF}',
          '\u{FFF9}',
          '\u{1D173}',
          '\u{E0001}',
@@ -635,8 +664,52 @@ mod tests {
             );
          }
       }
-      assert_eq!(check_name("An\u{200B}na"), Err("control_chars"));
       assert!(clean_text("perché è così", 20, false).is_ok());
+   }
+
+   #[test]
+   fn pasted_soft_hyphens_and_zero_width_spaces_are_dropped() {
+      for c in ['\u{00AD}', '\u{200B}', '\u{2060}', '\u{FEFF}'] {
+         for multiline in [false, true] {
+            assert_eq!(
+               clean_text(&format!("{c}Gere{c}mia 25{c}"), 20, multiline).as_deref(),
+               Ok("Geremia 25"),
+               "{:04X}",
+               c as u32
+            );
+         }
+      }
+      assert_eq!(check_name("An\u{200B}na").as_deref(), Ok("Anna"));
+      // The length counts what is kept.
+      assert!(clean_text("ab\u{00AD}\u{00AD}\u{00AD}", 2, false).is_ok());
+      assert_eq!(clean_text("\u{FEFF}\u{200B}", 5, false).as_deref(), Ok(""));
+   }
+
+   #[test]
+   fn a_joiner_is_kept_between_two_emoji_only() {
+      for emoji in [
+         "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}",
+         "\u{1F469}\u{1F3FD}\u{200D}\u{1F4BB}",
+         "\u{2764}\u{FE0F}\u{200D}\u{1F525}",
+         "\u{1F3F3}\u{FE0F}\u{200D}\u{1F308}",
+      ] {
+         let text = format!("Grazie {emoji}!");
+         assert_eq!(clean_text(&text, 40, true).as_deref(), Ok(text.as_str()));
+      }
+      for joined in [
+         "a\u{200D}b",
+         "\u{200D}\u{1F468}",
+         "\u{1F468}\u{200D}",
+         "\u{1F468}\u{200D}b",
+         "a\u{200D}\u{1F468}",
+         "\u{1F468}\u{200D}\u{200D}\u{1F469}",
+      ] {
+         assert_eq!(
+            clean_text(joined, 20, false),
+            Err("control_chars"),
+            "{joined:?}"
+         );
+      }
    }
 
    #[test]

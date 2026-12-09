@@ -193,3 +193,27 @@ test('panning a lane keeps its gutter label and year flag out of the moving draw
    });
    await expect(page).toHaveURL(url => url.searchParams.get('win') !== '-900..-500');
 });
+
+test('a 100-year window has several round year labels (R-1)', async ({ page }) => {
+   await gotoReady(page, '/timeline/regions?win=-660..-560');
+   const labels = page.locator('.regions-cursor text');
+   await expect.poll(() => labels.count()).toBeGreaterThanOrEqual(4);
+   expect((await labels.allTextContents()).filter(label => /^\d+( B\.C\.E\.)?$/.test(label)).length).toBeGreaterThanOrEqual(3);
+});
+
+test('a bar that runs past the window keeps its name (R-2)', async ({ page }) => {
+   await gotoReady(page, '/timeline/regions?win=-625..-610');
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   await expect(lane.locator('.regions-hit text').first()).toBeVisible();
+});
+
+test('on a phone a tap on a chapter dot names the chapter in the sheet, with a writer row (R-3)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-642..-606');
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   await lane.getByText('25', { exact: true }).first().dispatchEvent('click');
+   const sheet = page.getByRole('dialog', { name: 'Chapter' });
+   await expect(sheet.getByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
+   await sheet.getByRole('button', { name: 'Writer: Jeremiah' }).click();
+   await expect(page.getByRole('dialog', { name: 'Person' })).toBeVisible();
+});

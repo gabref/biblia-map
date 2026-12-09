@@ -104,3 +104,4 @@
 .regions-cursor .regions-drawing { position: relative; }
 .regions-event-window { position: absolute; inset: 0; pointer-events: none; }
 .regions-event-window > button { pointer-events: auto; }
+.regions-writers { display: grid; gap: 8px; }

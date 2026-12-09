@@ -1101,6 +1101,7 @@ export const en = {
    'timeline.regions.kingsOf': 'Kings of {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}} in this period',
+   'timeline.regions.writerRow': 'Writer: {name}',
    'timeline.regions.shape.title': 'Shape = what they did',
    'timeline.regions.shape.solid': 'Reigned, governed, judged, led',
    'timeline.regions.shape.hollow': 'Prophesied, served, ministered',

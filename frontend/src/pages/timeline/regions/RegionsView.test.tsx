@@ -426,6 +426,21 @@ it('narrow: a tap on an event opens it in the selection sheet instead of a hover
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
+it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row that selects its writer (R-3)', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?win=-642..-606');
+      const lane = await screen.findByRole('img', { name: /^Judah/ });
+      fireEvent.click(within(lane).getByText('25', { selector: 'text' }));
+      expect(window.location.search).not.toContain('sel=');
+      const sheet = await screen.findByRole('dialog', { name: 'Chapter' });
+      expect(await within(sheet).findByRole('heading', { name: 'Jeremiah 25' })).toBeVisible();
+      fireEvent.click(within(sheet).getByRole('button', { name: 'Writer: Jeremiah' }));
+      expect(window.location.search).toContain('sel=jeremiah');
+      expect(await screen.findByRole('dialog', { name: 'Person' })).toBeVisible();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
 it('narrow: a tap on a person bar selects them and opens the sheet', async () => {
    mockMedia([ NARROW ]);
    try {

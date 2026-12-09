@@ -4,7 +4,8 @@ import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../..
 import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
-import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { spaceTickLabels } from '../../../timeline/scale/ticks';
+import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
@@ -134,6 +135,11 @@ export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
 export const AXIS_WIDTH = 946;
 
+/** The year axis of the lanes and of the cursor strip: the shared ticks, labels spaced so none collide (R-1). */
+export function regionTicks(scale: TimeScale, locale: Locale): Tick[] {
+   return spaceTickLabels(scale.ticks(36, locale));
+}
+
 export function pixelRange(scale: TimeScale, when: When | null) {
    const { lo, hi } = whenBounds(when);
    return {
@@ -234,25 +240,44 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
    if (lane.kings.length) y += 22 + used * 12;
 
-   const peopleRows = createRowPacker();
-   used = 0;
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
-   for (const item of [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1)) {
-      const { x1, x2 } = pixelRange(scale, item.period.when);
-      const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
-      const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
-      const labelX = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
-      for (const label of [ suffix ? name + ' · ' + suffix : name, name, '' ]) {
-         const right = labelX + textWidth(label);
-         if (label && right > VIEW_WIDTH) continue;
-         const slot = peopleRows.place(left, right, 10, 2);
-         if (slot < 0) continue;
-         row.periods.push({ ...item, x1, x2, y: y + 5 + slot * 13, label, labelX, labelY: y + 9 + slot * 13 });
-         used = Math.max(used, slot + 1);
-         break;
+   const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1);
+   // A bar that runs past the window has no room for its name after the end: the name sits on its visible start, above
+   // the bar (R-2). Such a row is 20 units tall instead of 13; the lane takes the taller pitch when any bar needs it.
+   let pitch = 13;
+   for (let pass = 0; pass < 2; pass++) {
+      const peopleRows = createRowPacker();
+      const placed: PeriodMark[] = [];
+      let wrapped = false;
+      used = 0;
+      for (const item of ordered) {
+         const { x1, x2 } = pixelRange(scale, item.period.when);
+         const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
+         const full = suffix ? name + ' · ' + suffix : name;
+         const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
+         const after = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
+         const [ off, above ] = pitch === 20 ? [ 16, true ] : [ 5, false ];
+         const candidates = [ ...[ full, name ].map(label => ({ label, labelX: after, atStart: false })),
+            ...(above ? [ full, name ].map(label => ({ label, labelX: x1 + 4, atStart: true })) : []) ];
+         let mark: PeriodMark | null = null;
+         if (![ full, name ].some(label => after + textWidth(label) <= scale.mainEnd)) wrapped = true;
+         for (const { label, labelX, atStart } of [ ...candidates, { label: '', labelX: after, atStart: false } ]) {
+            const right = (atStart ? labelX : Math.max(labelX, x2)) + textWidth(label);
+            if (label && !atStart && labelX + textWidth(label) > scale.mainEnd) continue;
+            const slot = peopleRows.place(atStart ? Math.min(left, x1) : left, label ? right : labelX, 10, 2);
+            if (slot < 0) continue;
+            mark = { ...item, x1, x2, y: y + off + slot * pitch, label, labelX,
+               labelY: y + off + slot * pitch + (atStart ? -7 : 4) };
+            used = Math.max(used, slot + 1);
+            break;
+         }
+         if (mark) placed.push(mark);
       }
+      if (pass === 0 && wrapped) { pitch = 20; continue; }
+      row.periods.push(...placed);
+      break;
    }
-   if (used) y += 8 + used * 13;
+   if (used) y += 8 + used * pitch;
 
    const eventRows = createRowPacker();
    used = 0;

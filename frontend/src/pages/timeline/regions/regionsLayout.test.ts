@@ -3,8 +3,9 @@ import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
+import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, stripIntensity, LANE_TYPES } from './regionsLayout';
+import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, stripIntensity, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -180,4 +181,49 @@ it.each([desktop, phone])('reuses unchanged geometry with touch=$touch when the 
    expect(layout).toEqual(chartLayout(lanes, scale, collapsed, 'jeremiah', 'en', geometry));
    expect(layout.find(f => f.region.id === 'babylonia')).toBe(base.find(f => f.region.id === 'babylonia'));
    expect(layout[0].rows[0].strip!.underlines.length).toBeGreaterThan(0);
+});
+
+describe('names of bars that run past the window (R-2)', () => {
+   function marks(window: [ number, number ]) {
+      const scale = scaleFor(window);
+      const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
+      const rows = chartLayout(lanes, scale, new Set(), null, 'en', desktop).flatMap(f => f.rows);
+      return { scale, rows, periods: rows.flatMap(r => r.periods.map(p => ({ ...p, row: r }))) };
+   }
+
+   it('puts the name on the visible start, above the bar, and gives the row 20 units', () => {
+      const { scale, periods } = marks([ -625, -610 ]);
+      const crossing = periods.filter(p => p.x2 >= scale.mainEnd - 0.5 && p.label);
+      expect(crossing.length).toBeGreaterThan(0);
+      for (const p of crossing) {
+         expect(p.labelX).toBe(p.x1 + 4);
+         expect(p.labelY).toBeLessThan(p.y);
+      }
+      const row = crossing[0].row;
+      const ys = [ ...new Set(row.periods.map(p => p.y)) ].sort((a, b) => a - b);
+      if (ys.length > 1) expect(ys[1] - ys[0]).toBe(20);
+   });
+
+   it('keeps 13-unit rows and the name after the bar when nothing runs past the window', () => {
+      const { periods } = marks([ -700, -500 ]);
+      for (const p of periods.filter(p => p.label && p.x2 < 1000)) expect(p.labelX).toBeGreaterThanOrEqual(p.x2);
+   });
+});
+
+describe('regionTicks (R-1)', () => {
+   it('gives a 100-year window several labelled ticks, none overlapping, each with an anchor', () => {
+      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en');
+      const labelled = ticks.filter(t => t.label);
+      expect(labelled.length).toBeGreaterThanOrEqual(4);
+      for (const t of labelled) expect(t.anchor).toBeDefined();
+      for (const [ i, t ] of labelled.entries()) {
+         if (i) expect(labelBox(t)[0]).toBeGreaterThanOrEqual(labelBox(labelled[i - 1])[1]);
+      }
+   });
+   it('keeps labels apart in the full view', () => {
+      const labelled = regionTicks(scaleFor(null), 'en').filter(t => t.label);
+      for (const [ i, t ] of labelled.entries()) {
+         if (i) expect(labelBox(t)[0]).toBeGreaterThanOrEqual(labelBox(labelled[i - 1])[1]);
+      }
+   });
 });

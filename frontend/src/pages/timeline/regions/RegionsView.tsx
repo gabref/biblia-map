@@ -10,6 +10,7 @@ import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
+import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale, type TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
@@ -32,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, laneContents, LANE_TYPES, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, laneContents, LANE_TYPES, regionTicks, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -44,7 +45,7 @@ function toggle<T>(set: ReadonlySet<T>, id: T): Set<T> {
 const NONE: ReadonlySet<string> = new Set();
 
 /** What the selection sheet shows (design 4.5): the selected person, or the events under one tap. */
-type Sheet = { kind: 'person' } | { kind: 'events'; ids: string[]; picked: string | null };
+type Sheet = { kind: 'person' } | { kind: 'chapter'; id: string } | { kind: 'events'; ids: string[]; picked: string | null };
 
 /** The strip re-renders on its own as the chart scrolls, so the lanes do not re-render with it. */
 function RegionsStrip({ visible: register, yearSource, yearKey, yearMark, ...props }: {
@@ -62,6 +63,19 @@ function RegionsStrip({ visible: register, yearSource, yearKey, yearMark, ...pro
 
 function EventSelection({ store, id, params }: { store: TimelineStore; id: string; params: RouteParams }): React.ReactElement | null {
    return <EntrySelection store={store} entry={useResolvedEntry(store, id)} params={params} id={id} />;
+}
+
+/** The sheet of a tapped chapter dot: the chapter, then a row per writer that selects the person (R-3). */
+function ChapterSelection({ store, id, params, onWriter }: {
+   store: TimelineStore; id: string; params: RouteParams; onWriter(id: string): void;
+}): React.ReactElement | null {
+   const t = useT(), locale = useLocale();
+   const entry = useResolvedEntry(store, id);
+   const writers = entry.status === 'found' && entry.entry.kind === 'chapter'
+      ? entry.entry.row.writers.flatMap(writer => { const found = store.get(writer); return found?.kind === 'person' ? [ found.row ] : []; }) : [];
+   return <EntrySelection store={store} entry={entry} params={params} id={id} extra={writers.length > 0 &&
+      <div className="regions-writers">{writers.map(person =>
+         <Button key={person.id} onClick={() => onWriter(person.id)}>{t('timeline.regions.writerRow', { name: txt(person.name, locale) })}</Button>)}</div>} />;
 }
 
 /** One cursor spans the lane stack, including placeholders for virtualized lanes. */
@@ -85,9 +99,11 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, ye
          background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} 32`}>
          <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
-            {hasLanes && scale.ticks(36, locale).map(tick =>
-               (!showFlag || tick.x + textWidth(tick.label) / 2 < avoidStart || tick.x - textWidth(tick.label) / 2 > avoidEnd) &&
-               <text key={tick.year} x={tick.x} y={22} textAnchor="middle">{tick.label}</text>)}
+            {hasLanes && regionTicks(scale, locale).filter(tick => tick.label).map(tick => {
+               const [ from, to ] = labelBox(tick);
+               return (!showFlag || to < avoidStart || from > avoidEnd) &&
+                  <text key={tick.year} x={tick.x} y={22} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>;
+            })}
          </WindowTrack>
          {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} />}
       </svg>
@@ -121,12 +137,13 @@ interface DrawingProps {
    onSelect(id: string): void;
    onToggle(id: string): void;
    onEvents(ids: string[]): void;
+   onChapter(id: string): void;
 }
 
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
-   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents }: DrawingProps) {
+   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents, onChapter }: DrawingProps) {
    const t = useT();
    const pinchPreview = usePinchWindow(committed);
    const preview = pinchPreview.window;
@@ -149,9 +166,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
          family.rows.some(row => row.chapters.some(({ chapter }) => chapter.writers.includes(selectedId))
             || row.kings.some(k => k.person.id === selectedId) || row.periods.some(p => p.person.id === selectedId)));
-      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents }}
+      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter }}
          selected={touchesSelection ? selectedId : null} />;
-   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents]);
+   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter]);
    return <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
       onVisible={onVisible} hostProps={{
          className: 'regions-chart',
@@ -351,6 +368,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const onSelect = useCallback((id: string) => actions.current.selectMark(id), [actions]);
    const onToggle = useCallback((id: string) => actions.current.setCollapsed(toggle(actions.current.collapsed, id)), [actions]);
    const onEvents = useCallback((ids: string[]) => setSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), []);
+   const onChapter = useCallback((chapter: string) => setSheet({ kind: 'chapter', id: chapter }), []);
    const zoomProps = { window: win, zoom, pan: (fraction: number) => changeWindow(panWindow(range, fraction, bounds)), reset: () => changeWindow(null) };
    return <>
       <TimelineFilters count={filterCount({ lanes, regions, roots, set: store.set })}>
@@ -365,7 +383,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
             <RegionsStrip visible={visible} segments={segments} window={win} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, span, narrow, touch, chartWidth, year,
-                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents }} />
+                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter }} />
          </div>
          {narrow && <div className="regions-under">
             <RegionsZoomBar {...zoomProps} />
@@ -390,9 +408,11 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       <PersonPanels store={store} params={params} person={selected} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
       <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
-         title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person')
+         title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person') : sheet.kind === 'chapter' ? t('timeline.kind.chapter')
             : sheet.picked ? t('timeline.kind.event') : t('timeline.selection.several', { count: sheet.ids.length })}>
          {sheet?.kind === 'person' && <EntrySelection store={store} entry={selection} params={params} id={id ?? undefined} />}
+         {sheet?.kind === 'chapter' && <ChapterSelection store={store} id={sheet.id} params={params}
+            onWriter={writer => { select(writer); setSheet({ kind: 'person' }); }} />}
          {sheet?.kind === 'events' && (sheet.picked
             ? <>{sheet.ids.length > 1 && <SelectionBack onBack={() => setSheet({ ...sheet, picked: null })} />}
                <EventSelection key={sheet.picked} store={store} id={sheet.picked} params={params} /></>

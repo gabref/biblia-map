@@ -18,7 +18,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
+import { barShape, chapterDotSize, GUTTER, regionTicks, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
@@ -28,6 +28,8 @@ interface Props {
    touch: boolean;
    /** Event marks picked by a tap (narrow, or a touch at any width): one, or every event whose hit area holds the tap. */
    onEvents(ids: string[]): void;
+   /** A chapter dot picked by a tap (narrow, or a touch at any width): the sheet names the chapter and its writers (R-3). */
+   onChapter(id: string): void;
 }
 
 /** Screen px around a tap that count as touching a diamond: half of a 44px target. */
@@ -82,7 +84,7 @@ export const RegionLane = memo(function RegionLane(props: Props): React.ReactEle
    </div>;
 });
 
-function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents }: Props): React.ReactElement {
+function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents, onChapter }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
    const tooltipId = useId();
@@ -135,7 +137,12 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
       hover.click();
       if (id) onSelect(id);
    }
-   const actions = useCommittedRef({ pick, show, onToggle, click: hover.click, leave: hover.leave });
+   // A tap names the chapter in the sheet; the writer is one row away. A mouse click keeps selecting the writer.
+   function tapChapter(e: MouseEvent, chapter: Chapter) {
+      if (narrow || touch) { e.stopPropagation(); hover.click(); onChapter(chapter.id); }
+      else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0]);
+   }
+   const actions = useCommittedRef({ pick, tapChapter, show, onToggle, click: hover.click, leave: hover.leave });
    const drawing = useMemo(() =>
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
@@ -155,7 +162,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
             </g>;
          })}
          <WindowTrack width={VIEW_WIDTH} start={GUTTER} end={scale.mainEnd}>
-         {scale.ticks(36, locale).map(tick => <g key={tick.year} pointerEvents="none">
+         {regionTicks(scale, locale).filter(tick => tick.label).map(tick => <g key={tick.year} pointerEvents="none">
             <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : 28} y2={height} stroke="var(--viz-grid)" />
          </g>)}
          {rows.map(row => {
@@ -182,7 +189,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                })}
                {row.books.map(b => <text key={b.book} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
                {row.chapters.map(({ chapter, x, y }) => <g key={chapter.id} className="regions-hit"
-                  onClick={e => actions.current.pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0])}
+                  onClick={e => actions.current.tapChapter(e, chapter)}
                   onPointerEnter={e => actions.current.show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={() => actions.current.leave()}>
                   <circle cx={x} cy={y} r={Math.max(4, dots.r + 2)} fill="transparent" />
                   <circle cx={x} cy={y} r={dots.r} fill={chapterColor(chapter.book)}

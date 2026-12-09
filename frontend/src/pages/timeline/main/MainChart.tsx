@@ -292,7 +292,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const box = host.current!.getBoundingClientRect();
       return (clientX - box.left) * W / (box.width || W);
    }
-   const dragged = gesture.dragged;
+   const dragged = gesture.dragged, dragging = gesture.dragging;
    function pick(next: Target | null) {
       if (dragged()) return;
       const same = formatTarget(next) === formatTarget(target);
@@ -302,14 +302,14 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    function entryHit(kind: 'event' | 'person' | 'group', key: string, name: string, date: string) {
       return { className: 'main-hit', onPointerEnter(e: React.PointerEvent) {
-         if (e.buttons || dragged()) return;
+         if (e.buttons || dragging()) return;
          const box = host.current!.getBoundingClientRect();
          hover.enter({ name, date }, e.clientX - box.left, e.clientY - box.top, e.pointerType);
       }, onPointerLeave: hover.leave, onClick(e: React.MouseEvent) { e.stopPropagation(); hover.click(); pick({ kind, id: key }); } };
    }
    function chapterHit(key: string, resolve = false) {
       // A touch "hover" would move the focus to the chapter before the tap pins it: only mouse and pen hover.
-      return { className: 'main-hit', onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== 'touch' && !e.buttons && !dragged()) props.onHover(key); },
+      return { className: 'main-hit', onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== 'touch' && !e.buttons && !dragging()) props.onHover(key); },
          onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType !== 'touch' && !e.buttons) props.onHover(null); },
          onClick(e: React.MouseEvent) {
             e.stopPropagation();
@@ -528,7 +528,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             onMouseLeave: () => { hover.leave(); line.onLeave(); } }}>
          <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}
             onMouseMove={e => {
-               if (!options.yearLine || e.buttons || dragged()) return;
+               if (!options.yearLine || e.buttons || dragging()) return;
                const year = pointerYear(e.clientX);
                if (year === null) line.onLeave();
                else line.onMove(year);

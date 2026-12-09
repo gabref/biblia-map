@@ -243,13 +243,11 @@ it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
    vi.spyOn(chart.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1100, 400));
    await waitForNativeListener(listeners, chart.parentElement!, 'pointerdown');
    const mark = chart.querySelector('[data-landing="statue-1914"]')!;
-   // The click that ends a drag is dropped for 250 ms after the release. Hold the clock so the time the
-   // release's rerender takes cannot decide whether it is the same gesture.
-   vi.spyOn(Date, 'now').mockReturnValue(Date.now());
+   // The click that ends a drag is dropped however long the release's rerender takes.
    fireEvent.pointerDown(mark, { button: 0, pointerId: 1, clientX: 450 });
    fireEvent.pointerMove(mark, { pointerId: 1, clientX: 519 });
    fireEvent.pointerUp(mark, { pointerId: 1, clientX: 519 });
-   fireEvent.click(mark);
+   fireEvent.click(mark, { detail: 1 });
    expect(new URLSearchParams(location.search).get('win')).toBe('-660..-560');
    expect(screen.getByRole('button', { name: /major.*Modern fulfilment/i })).toHaveAttribute('aria-pressed', 'false');
 });

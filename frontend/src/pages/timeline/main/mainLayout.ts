@@ -349,9 +349,12 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
 
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
-/** A year printed on an axis for the focus or a pinned chapter. `x2` > `x1` for a span; `ends` prints its two ends. */
+/**
+ * A year printed on an axis for the focus or a pinned chapter. `x2` > `x1` for a span; `ends` prints its two ends.
+ * `year` is set for a single year (not a span, not the future slot): that one becomes a selected tick of the axis.
+ */
 export interface AxisYear {
-   key: string; x1: number; x2: number; text: string; ends: [ string, string ] | null; weight: number; color: string;
+   key: string; x1: number; x2: number; text: string; ends: [ string, string ] | null; weight: number; color: string; year?: number;
 }
 export interface PlacedAxisYear extends AxisYear { row: number; boxes: Array<[ number, number ]> }
 /** A span bar wider than this prints its two ends at its two ends instead of one centred label. */
@@ -377,7 +380,7 @@ export function stackAxisYears(items: readonly AxisYear[], rows = 4): PlacedAxis
 export function blankedTicks(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], gap = 4): Set<number> {
    const boxes = placed.filter(p => p.row === 0).flatMap(p => p.boxes);
    return new Set(ticks.filter(tick => {
-      if (!tick.label) return false;
+      if (!tick.label || tick.kind === 'selected') return false;
       const [ lo, hi ] = labelBox(tick, AXIS_FONT);
       return boxes.some(([ a, b ]) => hi + gap > a && lo - gap < b);
    }).map(tick => tick.year));
@@ -401,6 +404,25 @@ export function axisTickLabels(ticks: readonly Tick[], placed: readonly PlacedAx
    if (others.every(([ a, b ]) => hi + gap <= a || lo - gap >= b)) out[next] = candidate;
    return out;
 }
+/**
+ * The selected years of one axis for `ticks({ selected })`, focus first, and the colour and weight of each (the first
+ * chapter that has the year wins). Spans and the future slot are not years a tick can carry.
+ */
+export function axisSelection(items: readonly AxisYear[]): { years: number[]; style: Map<number, { color: string; weight: number }> } {
+   const style = new Map<number, { color: string; weight: number }>();
+   for (const item of items) if (item.year !== undefined && !style.has(item.year)) style.set(item.year, { color: item.color, weight: item.weight });
+   return { years: [ ...style.keys() ], style };
+}
+/**
+ * Merge the selected ticks with the selected-years layer (owner rule 2026-12-09): a year the axis already labels as a
+ * selected tick is not printed again; spans, the future slot and any year left without a label keep their own text,
+ * and the round labels that text covers are blanked.
+ */
+export function mergeAxisYears(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], locale: Locale): { labels: Tick[]; text: PlacedAxisYear[] } {
+   const ticked = new Set(ticks.filter(tick => tick.kind === 'selected' && tick.label).map(tick => tick.year));
+   const text = placed.filter(item => item.year === undefined || !ticked.has(item.year));
+   return { labels: axisTickLabels(ticks, text, locale), text };
+}
 function landingYear(when: When | null, scale: TimeScale, base: Pick<AxisYear, 'key' | 'weight' | 'color'>, locale: Locale): AxisYear | null {
    if (!when) return null;
    if (isSpan(when)) {
@@ -415,7 +437,7 @@ function landingYear(when: When | null, scale: TimeScale, base: Pick<AxisYear, '
    }
    const mid = whenMid(when);
    const x = mid !== null && scale.visible(mid, mid) ? scale.x(mid) : null;
-   return x === null ? null : { ...base, x1: x, x2: x, text: formatDated(when, locale), ends: null };
+   return x === null || mid === null ? null : { ...base, x1: x, x2: x, text: formatDated(when, locale), ends: null, year: Math.round(mid) };
 }
 /**
  * The selected chapters' years (M-4): the writing year under each lit mark on the upper axis, and on the lower axis
@@ -430,7 +452,9 @@ export function selectedAxisYears({ lit, scale, locale, hideLow, fulfilments, fu
    const low = (c: string) => hideLow && (c === 'low' || c === 'unverified');
    for (const { chapter, mark, color, focus } of lit) {
       const base = { weight: focus ? 700 : 600, color };
-      if (mark && chapter.written) writing.push({ ...base, key: chapter.id, x1: mark.x, x2: mark.x, text: formatDated(chapter.written, locale), ends: null });
+      const written = chapter.written && !isSpan(chapter.written) ? whenMid(chapter.written) : null;
+      if (mark && chapter.written) writing.push({ ...base, key: chapter.id, x1: mark.x, x2: mark.x, text: formatDated(chapter.written, locale), ends: null,
+         ...(written === null ? {} : { year: Math.round(written) }) });
       const future = (key: string, order: number | null) => {
          if (!scale.zoneOpen('future')) return;
          const x = scale.future(order);

@@ -4,7 +4,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter } from '../../../timeline/contract';
-import { axisCounts, axisTickLabels, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, axisTickLabels, mergeAxisYears, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -195,4 +195,20 @@ it('hands the B.C.E. era to the next label when a selected year covers the one t
    const placed = stackAxisYears([{ key: 'w', x1: 104, x2: 104, text: '651 B.C.E.', ends: null, weight: 700, color: 'var(--select)' }]);
    expect(axisTickLabels(ticks, placed, 'en').map(t => t.label)).toEqual(['', '600 B.C.E.', '550']);
    expect(axisTickLabels(ticks, [], 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
+});
+it('turns single selected years into selected ticks, focus first, and prints only what the ticks do not', () => {
+   const item = (key: string, x: number, text: string, year: number | undefined, color = 'var(--select)', weight = 700) =>
+      ({ key, x1: x, x2: x, text, ends: null, weight, color, ...(year === undefined ? {} : { year }) });
+   const items = [item('a', 100, '601 B.C.E.', -600), item('b', 300, 'future', undefined), item('c', 100, '601 B.C.E.', -600, 'pin', 600)];
+   const picked = axisSelection(items);
+   expect(picked.years).toEqual([-600]);
+   expect(picked.style.get(-600)).toEqual({ color: 'var(--select)', weight: 700 });
+   const ticks = [
+      { x: 100, year: -600, label: '601', zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const },
+      { x: 300, year: -549, label: '550 B.C.E.', zone: 'main' as const, kind: 'round' as const, anchor: 'middle' as const },
+   ];
+   const merged = mergeAxisYears(ticks, stackAxisYears(items), 'en');
+   expect(merged.text.map(p => p.key)).toEqual(['b']);
+   // The round label under the future text gives way; the selected one never does.
+   expect(merged.labels.map(t => t.label)).toEqual(['601', '']);
 });

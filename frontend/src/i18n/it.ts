@@ -25,6 +25,8 @@ export const it: Messages = {
    'shell.nav.search': 'Cerca',
    'shell.nav.more': 'Altro',
    'shell.nav.styleguide': 'Guida di stile',
+   'shell.nav.collapse': 'Riduci il menu a icone',
+   'shell.nav.expand': 'Espandi il menu',
    'shell.tab.home': 'Home',
    'shell.tab.verse': 'Studio',
    'shell.tab.read': 'Leggi',

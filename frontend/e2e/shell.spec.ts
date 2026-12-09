@@ -203,3 +203,28 @@ test.describe('app shell', () => {
       await expect(nav).toBeVisible();
    });
 });
+
+test.describe('collapsible left menu', () => {
+   test('folds to a 64px rail, keeps names, and the choice survives a reload', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/research');
+      const sidebar = page.locator('.sidebar');
+      expect((await sidebar.boundingBox())?.width).toBe(248);
+
+      const toggle = page.getByRole('button', { name: 'Collapse the menu to icons' });
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await toggle.click();
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toHaveAttribute('aria-expanded', 'false');
+      await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(64);
+
+      const research = page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name: 'Research' });
+      await expect(research).toHaveAttribute('title', 'Research');
+      await expect(research).toHaveAttribute('aria-current', 'page');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+      await page.reload();
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toBeVisible();
+      await page.getByRole('button', { name: 'Expand the menu' }).click();
+      await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(248);
+   });
+});

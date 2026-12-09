@@ -1,4 +1,4 @@
-import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, PenLine, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, PanelLeftClose, PanelLeftOpen, PenLine, SlidersHorizontal } from 'lucide-react';
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
@@ -13,6 +13,7 @@ import { useAsyncData } from './hooks/useAsyncData';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useStudySummary } from './hooks/useStudySummary';
 import { useMediaQuery } from './hooks/useMediaQuery';
+import { NavRailProvider, useNavRailState } from './hooks/useNavRail';
 import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { useTheme } from './hooks/useTheme';
 import { bookName, useLocale, useT, type Locale, type MessageKey, type TranslateFn } from './i18n';
@@ -205,6 +206,10 @@ export function App(): React.ReactElement {
    const { lastVisited, savedCount } = study;
    const theme = useTheme();
    const phone = useMediaQuery('(max-width: 760px)');
+   const rail = useNavRailState();
+   // The rail exists only where the menu is a left column; below 1101 px it is a top bar + tab bar.
+   const sidebarWide = useMediaQuery('(min-width: 1101px)');
+   const railOn = sidebarWide && rail.collapsed;
    const [ settingsOpen, setSettingsOpen ] = useState(false);
    // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
    useEffect(preloadPagesWhenIdle, []);
@@ -425,7 +430,7 @@ export function App(): React.ReactElement {
    }
 
    return (
-      <div className="app-shell">
+      <div className={railOn ? 'app-shell is-rail' : 'app-shell'}>
          <a
             className="skip-link"
             href="#main-content"
@@ -446,6 +451,19 @@ export function App(): React.ReactElement {
                   <span className="brand-subtitle">{t('shell.brand.subtitle')}</span>
                </span>
             </AppLink>
+
+            {sidebarWide ? (
+               <button
+                  type="button"
+                  className="nav-rail-toggle"
+                  aria-expanded={!rail.collapsed}
+                  aria-label={t(rail.collapsed ? 'shell.nav.expand' : 'shell.nav.collapse')}
+                  title={t(rail.collapsed ? 'shell.nav.expand' : 'shell.nav.collapse')}
+                  onClick={() => rail.setCollapsed(!rail.collapsed)}
+               >
+                  {rail.collapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+               </button>
+            ) : null}
 
             <div className="shell-search">
                <VerseSearchTrigger onOpen={() => setPaletteOpen(true)} onIntent={() => void loadPalette()} />
@@ -473,6 +491,7 @@ export function App(): React.ReactElement {
                            className={active ? 'nav-link active' : 'nav-link'}
                            aria-current={active ? 'page' : undefined}
                            aria-label={phone ? navLabel(item, t, savedCount) : undefined}
+                           title={railOn ? navLabel(item, t, savedCount) : undefined}
                            data-active={active}
                            onPointerEnter={(event) => {
                               if (event.pointerType !== 'touch') preloadPageHref(item.href, datasetId);
@@ -516,11 +535,13 @@ export function App(): React.ReactElement {
          </aside>
 
          <main ref={mainRef} id="main-content" className="main-surface" tabIndex={-1}>
-            <div key={`${pageName}:${datasetId}`} className="route-view">
-               <Suspense fallback={<LoadingShimmer rows={6} />}>
-                  {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
-               </Suspense>
-            </div>
+            <NavRailProvider value={rail}>
+               <div key={`${pageName}:${datasetId}`} className="route-view">
+                  <Suspense fallback={<LoadingShimmer rows={6} />}>
+                     {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
+                  </Suspense>
+               </div>
+            </NavRailProvider>
          </main>
          <CreditLinks className="mobile-credit">
             <AppLink href={routeHref({ name: 'about' }, linkParams)}>{t('shell.nav.about')}</AppLink>

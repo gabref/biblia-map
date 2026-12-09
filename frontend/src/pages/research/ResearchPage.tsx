@@ -1,7 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ErrorState } from '../../components/ErrorState';
-import { Button } from '../../components/ui/Button';
+import { Button, buttonClassName } from '../../components/ui/Button';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -169,7 +169,7 @@ export function ResearchPage({ articleId, params }: ResearchPageProps): React.Re
    const state = useTimeline(FIRST_FILES.research);
    // Load a fresh document for the analytics-free submission flow.
    return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}
-      actions={!articleId && <a className="ui-button ui-button--secondary ui-button--md" href={researchSubmitHref(params)}>
+      actions={!articleId && <a className={buttonClassName()} href={researchSubmitHref(params)}>
          {t('submit.title')}
       </a>}>
       <TimelineFilters count={params.set === 'checked' ? 1 : 0} />

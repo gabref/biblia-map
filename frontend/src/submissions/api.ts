@@ -51,8 +51,8 @@ function receiptPath(token: string): string {
    return `/api/receipt/${encodeURIComponent(token)}`;
 }
 
-export function fetchChallenge(): Promise<Challenge> {
-   return requestJson('/api/submissions/challenge', { cache: 'no-store' });
+export function fetchChallenge(signal?: AbortSignal): Promise<Challenge> {
+   return requestJson('/api/submissions/challenge', { cache: 'no-store', signal });
 }
 
 export function submitResearch(body: SubmissionBody): Promise<SubmitResult> {

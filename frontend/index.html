@@ -45,16 +45,31 @@
          // Keep the existing tracker on the public production site, not local previews.
          (function () {
             if (location.origin !== 'https://bibliamap.gabudev.cloud') return;
-            let path;
-            try {
-               path = location.pathname.split('/').filter(Boolean).map(decodeURIComponent);
-            } catch {
-               return;
+            function privatePath(pathname) {
+               const [section, page] = decodeURIComponent(pathname).split('/').filter(Boolean);
+               return section === 'research' && ['submit', 'privacy', 'status'].includes(page);
             }
-            const [section, page] = path;
-            if (section === 'research' && ['submit', 'privacy', 'status'].includes(page)) return;
+            function privateRoute(url) {
+               if (!url) return false;
+               try {
+                  // Umami supplies both path-only and absolute URLs. In particular, do not
+                  // interpret a path starting with repeated slashes only as a hostname.
+                  return privatePath(new URL(url, location.origin).pathname)
+                     || (url.startsWith('//') && privatePath(url.split(/[?#]/, 1)[0]));
+               } catch {
+                  return true;
+               }
+            }
+            if (privateRoute(location.href)) return;
+            // Umami can retain the previous SPA URL as a referrer after navigation.
+            window.bibliamapAnalyticsBeforeSend = function (_type, payload) {
+               if (privateRoute(location.href) || privateRoute(payload.url)) return false;
+               if (privateRoute(payload.referrer)) return { ...payload, referrer: '' };
+               return payload;
+            };
             const script = document.createElement('script');
             script.src = 'https://umami.gabudev.cloud/getinfo';
+            script.dataset.beforeSend = 'bibliamapAnalyticsBeforeSend';
             script.dataset.websiteId = 'a397311f-1bad-4372-a701-967b6cf84713';
             document.head.appendChild(script);
          })();

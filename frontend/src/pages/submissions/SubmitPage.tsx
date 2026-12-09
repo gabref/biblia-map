@@ -16,6 +16,8 @@ const kinds: SubmissionKind[] = ['person', 'event', 'place', 'prophecy', 'writin
 const bases: Basis[] = ['scripture', 'publication', 'historical'];
 const consents = ['privacy', 'licence', 'age16'] as const;
 const maxSources = 8;
+const minChallengeAgeMs = 6_000;
+const refreshChallengeAgeMs = 7_200_000 * 0.9;
 const limits = { title: 120, existingEntry: 300, claim: 600, citation: 200, link: 500, reasoning: 10_000, name: 80, email: 254 };
 
 const localFields = ['kind', 'title', 'existingEntry', 'claim', 'sources', 'reasoning', 'name', 'email', ...consents] as const;
@@ -28,7 +30,35 @@ const knownCodes: ReadonlySet<string> = new Set(codes);
 const countChars = (value: string) => Array.from(value.trim().normalize('NFC')).length;
 const controlId = (field: string) => 'submit-' + field.replace(/\[(\d+)\]\./, '-$1-');
 const errorId = (field: string) => controlId(field) + '-errors';
-type ChallengeOutcome = { solution: PowSolution } | { error: unknown };
+type ChallengeOutcome = { solution: PowSolution; fetchedTick: number } | { error: unknown };
+interface ChallengeAttempt {
+   controller: AbortController;
+   startedAt: number;
+   startedTick: number;
+   ready: Promise<ChallengeOutcome>;
+}
+
+function needsRefresh(attempt: ChallengeAttempt): boolean {
+   const elapsed = Date.now() - attempt.startedAt;
+   return elapsed < 0 || elapsed >= refreshChallengeAgeMs
+      || performance.now() - attempt.startedTick >= refreshChallengeAgeMs;
+}
+
+async function waitUntilMature(fetchedTick: number, signal: AbortSignal): Promise<void> {
+   // Use elapsed time, not the wall clock, so a clock change cannot shorten the wait.
+   let remaining: number;
+   while (!signal.aborted && (remaining = minChallengeAgeMs - (performance.now() - fetchedTick)) > 0) {
+      await new Promise<void>(resolve => {
+         const timer = window.setTimeout(done, Math.ceil(remaining));
+         function done() {
+            window.clearTimeout(timer);
+            signal.removeEventListener('abort', done);
+            resolve();
+         }
+         signal.addEventListener('abort', done, { once: true });
+      });
+   }
+}
 type FormBody = Omit<SubmissionBody, 'pow'>;
 
 function validate(body: FormBody): FieldError[] {
@@ -127,26 +157,40 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
    const [errors, setErrors] = useState<FieldError[]>([]);
    const [failure, setFailure] = useState<{ key: MessageKey; minutes?: number } | null>(null);
    const inFlight = useRef(false);
-   const attempt = useRef<{ controller: AbortController; ready: Promise<ChallengeOutcome> } | null>(null);
+   const attempt = useRef<ChallengeAttempt | null>(null);
    const summary = useRef<HTMLDivElement>(null);
 
    const prepare = useCallback(() => {
       attempt.current?.controller.abort();
       const controller = new AbortController();
-      const ready = fetchChallenge()
-         .then(challenge => solveChallenge(challenge, controller.signal))
-         .then(solution => ({ solution }), (error: unknown) => ({ error }));
-      attempt.current = { controller, ready };
+      // Request start bounds the challenge's maximum age. Response time bounds its minimum age.
+      const startedAt = Date.now(), startedTick = performance.now();
+      const ready = fetchChallenge(controller.signal)
+         .then(async challenge => {
+            const fetchedTick = performance.now();
+            const solution = await solveChallenge(challenge, controller.signal);
+            return { solution, fetchedTick };
+         })
+         .catch((error: unknown) => ({ error }));
+      attempt.current = { controller, startedAt, startedTick, ready };
       return attempt.current;
    }, []);
 
    useEffect(() => {
+      if (result) return;
       prepare();
+      const refreshOnReturn = () => {
+         if (!document.hidden && !inFlight.current && attempt.current && needsRefresh(attempt.current)) prepare();
+      };
+      window.addEventListener('focus', refreshOnReturn);
+      document.addEventListener('visibilitychange', refreshOnReturn);
       return () => {
+         window.removeEventListener('focus', refreshOnReturn);
+         document.removeEventListener('visibilitychange', refreshOnReturn);
          attempt.current?.controller.abort();
          attempt.current = null;
       };
-   }, [prepare]);
+   }, [prepare, result]);
 
    useEffect(() => {
       if (errors.length || failure) summary.current?.focus();
@@ -163,18 +207,32 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
 
       inFlight.current = true;
       setBusy(true);
-      const current = attempt.current ?? prepare();
+      let current = attempt.current && !needsRefresh(attempt.current) ? attempt.current : prepare();
       try {
-         const outcome = await current.ready;
-         if (current.controller.signal.aborted) return;
-         if ('error' in outcome) {
-            attempt.current = null;
-            throw outcome.error;
+         for (;;) {
+            const outcome = await current.ready;
+            const signal = current.controller.signal;
+            if (signal.aborted) return;
+            if ('error' in outcome) {
+               attempt.current = null;
+               throw outcome.error;
+            }
+            await waitUntilMature(outcome.fetchedTick, signal);
+            if (signal.aborted) return;
+            // A sleeping tab can resume after the TTL even if the wait began while fresh.
+            if (needsRefresh(current)) {
+               current = prepare();
+               continue;
+            }
+            const response = await submitResearch({ ...body, pow: outcome.solution });
+            if (!signal.aborted) setResult(response);
+            break;
          }
-         const response = await submitResearch({ ...body, pow: outcome.solution });
-         if (!current.controller.signal.aborted) setResult(response);
       } catch (error) {
          if (current.controller.signal.aborted) return;
+         // An interrupted or failed POST may have consumed its challenge. Never retry
+         // automatically, and give the next user-initiated retry a fresh challenge.
+         if (!(error instanceof ApiError) || error.status === 0 || error.status >= 500) attempt.current = null;
          if (error instanceof ApiError && error.status === 413) {
             setFailure({ key: 'submit.error.status413' });
          } else if (error instanceof ApiError && error.status === 429) {
@@ -196,7 +254,6 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
    }
 
    function errorText(error: FieldError): string {
-      if (error.code === 'too_long' && error.max === undefined) return t('submit.error.status413');
       const code = knownCodes.has(error.code) ? error.code as ErrorCode : 'invalid';
       return t(`submit.error.${code}`, error.max === undefined ? undefined : { max: error.max });
    }
@@ -208,20 +265,19 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
          {issues.map((error, i) => <p key={i}>{errorText(error)}</p>)}
       </div>;
    };
-   const control = (field: string, hint?: string, id = controlId(field)) => {
+   const control = (field: string, hintId?: string, id = controlId(field)) => {
       const invalid = errorsFor(field).length > 0;
       return {
          id, name: field, 'aria-invalid': invalid || undefined,
-         'aria-describedby': [hint && id + '-hint', invalid && errorId(field)].filter(Boolean).join(' ') || undefined,
+         'aria-describedby': [hintId, invalid && errorId(field)].filter(Boolean).join(' ') || undefined,
       };
    };
 
    function field(
       name: string, label: MessageKey, render: (props: ReturnType<typeof control>) => ReactNode, hint?: string, extra?: ReactNode,
    ) {
-      return <Field id={controlId(name)} label={t(label)}>{id => <>
-         {render(control(name, hint, id))}
-         {hint && <p className="ui-field__hint" id={id + '-hint'}>{hint}</p>}
+      return <Field id={controlId(name)} label={t(label)} hint={hint}>{(id, hintId) => <>
+         {render(control(name, hintId, id))}
          {extra}
          {fieldErrors(name)}
       </>}</Field>;

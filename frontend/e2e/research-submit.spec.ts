@@ -48,16 +48,24 @@ test.afterEach(({ page }) => {
    expect(log.unexpected).toEqual([]);
 });
 
-test('opens the form from research and sends one submission', async ({ page, baseURL }) => {
+test('opens the form from research and sends one submission', async ({ page, baseURL }, testInfo) => {
    await gotoReady(page, '/research');
    await page.getByRole('link', { name: 'Send your research' }).click();
    await page.getByLabel('Kind', { exact: true }).selectOption('event');
    await page.getByLabel('Title', { exact: true }).fill('Jehoiakim: start of reign');
    await page.getByLabel('Claim', { exact: true }).fill('The proposed date follows from Jeremiah 25:1.');
    await page.getByLabel('Citation', { exact: true }).fill('Jer 25:1');
-   for (const checkbox of await page.getByRole('checkbox').all()) await checkbox.check();
+   const consentLabels = page.locator('label.submissions-choice').filter({ has: page.getByRole('checkbox') });
+   await expect(consentLabels).toHaveCount(3);
+   for (const label of await consentLabels.all()) {
+      // Center the full tap target above the fixed phone nav instead of clicking the small box.
+      await label.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      if (isMobileProject(testInfo)) await label.tap();
+      else await label.click();
+      await expect(label.getByRole('checkbox')).toBeChecked();
+   }
    await page.getByRole('button', { name: 'Send', exact: true }).click();
-   await expect(page.getByText('RS-2026-0001')).toBeVisible();
+   await expect(page.getByText('RS-2026-0001')).toBeVisible({ timeout: 15_000 });
    await expect(page.getByLabel('Private receipt link')).toHaveValue(new URL('/research/status/' + token, baseURL).href);
    expect(requestLog.get(page)!.posts).toEqual([expect.objectContaining({ pow: expect.objectContaining({ number: 3 }) })]);
 });
@@ -71,7 +79,10 @@ for (const path of ['/research/submit', '/research/privacy']) {
 
       for (const theme of isMobileProject(testInfo) ? ['dark'] : ['dark', 'light']) {
          await page.evaluate(value => document.documentElement.setAttribute('data-theme', value), theme);
-         await page.waitForTimeout(600);
+         await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
+         await page.waitForFunction(() => document.fonts.status === 'loaded' &&
+            document.getAnimations().every(animation => animation.playState !== 'running'
+               || animation.effect?.getComputedTiming().endTime === Infinity));
          const { violations } = await new AxeBuilder({ page })
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
             .disableRules(['label-content-name-mismatch'])
@@ -83,9 +94,14 @@ for (const path of ['/research/submit', '/research/privacy']) {
       if (isMobileProject(testInfo)) {
          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
          if (path.endsWith('submit')) {
-            await expect(page.getByLabel('Title', { exact: true })).toHaveCSS('font-size', '16px');
-            const send = page.getByRole('button', { name: 'Send', exact: true });
-            expect((await send.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+            const form = page.getByRole('form', { name: 'Send your research' });
+            const controls = form.locator('.ui-input, .ui-select, .ui-textarea');
+            for (const control of await controls.all()) await expect(control).toHaveCSS('font-size', '16px');
+            const targets = controls.or(form.locator('button, a, .submissions-choice'));
+            for (const target of await targets.all()) {
+               const box = await target.boundingBox();
+               expect(box?.height).toBeGreaterThanOrEqual(44);
+            }
          }
       }
    });

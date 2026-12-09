@@ -3,6 +3,10 @@ import { cx } from '../../lib/cx';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
+export function buttonClassName(variant: ButtonVariant = 'secondary', size: ButtonSize = 'md', block = false): string {
+   return cx('ui-button', `ui-button--${variant}`, `ui-button--${size}`, block && 'ui-button--block');
+}
+
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
    variant?: ButtonVariant;
    size?: ButtonSize;
@@ -33,7 +37,7 @@ export function Button({
    return (
       <button
          type={type}
-         className={cx('ui-button', `ui-button--${variant}`, `ui-button--${size}`, block && 'ui-button--block', className)}
+         className={cx(buttonClassName(variant, size, block), className)}
          disabled={disabled || loading}
          aria-busy={loading || undefined}
          {...rest}
@@ -67,7 +71,7 @@ export function IconButton({
    return (
       <button
          type={type}
-         className={cx('ui-button', 'ui-button--icon', `ui-button--${variant}`, `ui-button--${size}`, className)}
+         className={cx(buttonClassName(variant, size), 'ui-button--icon', className)}
          aria-label={label}
          title={title ?? label}
          disabled={disabled || loading}

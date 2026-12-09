@@ -1,5 +1,5 @@
-import { createHash, webcrypto } from 'node:crypto';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { createHash } from 'node:crypto';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
 import { loadLocale } from '../../i18n';
@@ -16,7 +16,7 @@ const fetchMock = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(
 
 function mockSubmit(respond: () => Response | Promise<Response> = () => Response.json(receipt, { status: 202 })) {
    fetchMock.mockImplementation(async (url, init) => {
-      if (url === '/api/submissions/challenge') return Response.json(challenge);
+      if (url === '/api/submissions/challenge') return Response.json({ ...challenge, signature: 'sig-' + challenges().length });
       if (url === '/api/submissions' && init?.method === 'POST') return respond();
       throw new Error('Unexpected request');
    });
@@ -26,14 +26,24 @@ beforeAll(() => loadLocale('en'));
 beforeEach(() => {
    fetchMock.mockReset();
    vi.stubGlobal('fetch', fetchMock);
-   vi.stubGlobal('crypto', webcrypto);
+   vi.useFakeTimers({ toFake: ['Date', 'performance', 'setTimeout', 'clearTimeout'] });
+   vi.stubGlobal('crypto', { subtle: { digest: async (_algorithm: string, data: Uint8Array) => {
+      const hex = createHash('sha256').update(new TextDecoder().decode(data)).digest('hex');
+      return Uint8Array.from(hex.match(/../g)!, byte => Number.parseInt(byte, 16)).buffer;
+   } } });
    mockSubmit();
 });
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+   vi.useRealTimers();
+   vi.unstubAllGlobals();
+});
 
 const open = () => render(<SubmitPage datasetId="nwt" params={{}} />);
 const send = () => screen.getByRole('button', { name: /^Send$/ });
 const posts = () => fetchMock.mock.calls.filter(([url, init]) => url === '/api/submissions' && init?.method === 'POST');
+const challenges = () => fetchMock.mock.calls.filter(([url]) => url.endsWith('/challenge'));
+const advance = async (ms: number) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
+const postedSignature = () => JSON.parse(String(posts().at(-1)?.[1]?.body)).pow.signature;
 const consents = () => [
    screen.getByRole('checkbox', { name: /read the privacy notice/i }),
    screen.getByRole('checkbox', { name: /permanent licence/i }),
@@ -97,7 +107,8 @@ it('sends once and shows the reference and the receipt link', async () => {
       fireEvent.click(button);
       fireEvent.click(button);
    });
-   expect(await screen.findByText(receipt.reference)).toBeInTheDocument();
+   await advance(6_000);
+   expect(screen.getByText(receipt.reference)).toBeInTheDocument();
    expect(posts()).toHaveLength(1);
    expect(JSON.parse(String(posts()[0][1]?.body))).toMatchObject({
       pow: { number: 3 }, credit: false, age16: true, privacy: true, licence: true,
@@ -118,12 +129,17 @@ it('disables send while waiting for the challenge and while posting', async () =
    fill();
    fireEvent.click(send());
    expect(send()).toBeDisabled();
+   await advance(8_000);
    expect(posts()).toHaveLength(0);
    issue(Response.json(challenge));
-   await waitFor(() => expect(posts()).toHaveLength(1));
+   await advance(5_999);
+   expect(posts()).toHaveLength(0);
    expect(send()).toBeDisabled();
-   finish(Response.json(receipt));
-   await screen.findByText(receipt.reference);
+   await advance(1);
+   expect(posts()).toHaveLength(1);
+   expect(send()).toBeDisabled();
+   await act(async () => finish(Response.json(receipt)));
+   expect(screen.getByText(receipt.reference)).toBeInTheDocument();
 });
 
 it('shows field errors next to their fields and links there from the summary', async () => {
@@ -134,7 +150,8 @@ it('shows field errors next to their fields and links there from the summary', a
    const row = screen.getByRole('group', { name: 'Source 2' });
    fireEvent.change(within(row).getByLabelText('Citation'), { target: { value: 'Jer 25:2' } });
    fireEvent.click(send());
-   const error = await within(row).findByText(/use an https link/i);
+   await advance(6_000);
+   const error = within(row).getByText(/use an https link/i);
    const link = within(row).getByLabelText('Link');
    expect(link).toHaveAttribute('aria-invalid', 'true');
    expect(link.getAttribute('aria-describedby')?.split(' ')).toContain(error.parentElement?.id);
@@ -149,7 +166,8 @@ it('shows a too long message on a non-JSON 413', async () => {
    open();
    fill();
    fireEvent.click(send());
-   expect(await screen.findByText(/submission is too long/i)).toBeVisible();
+   await advance(6_000);
+   expect(screen.getByText(/submission is too long/i)).toBeVisible();
 });
 
 it('shows how long to wait on 429', async () => {
@@ -157,16 +175,106 @@ it('shows how long to wait on 429', async () => {
    open();
    fill();
    fireEvent.click(send());
-   expect(await screen.findByText(/30 minutes/i)).toBeVisible();
+   await advance(6_000);
+   expect(screen.getByText(/30 minutes/i)).toBeVisible();
 });
 
-it('refreshes an expired challenge without resending or clearing fields', async () => {
-   mockSubmit(() => Response.json({ errors: [{ field: 'pow', code: 'reload' }] }, { status: 422 }));
+it.each([
+   ['reload', /fresh security check/i],
+   ['pow', /security check did not pass/i],
+] as const)('refreshes after 422 %s and delays an immediate retry for six seconds', async (code, message) => {
+   mockSubmit(() => posts().length === 1
+      ? Response.json({ errors: [{ field: 'pow', code }] }, { status: 422 })
+      : Response.json(receipt));
+   open();
+   fill();
+   await advance(0);
+   fireEvent.click(send());
+   await advance(6_000);
+   expect(screen.getByText(message)).toBeVisible();
+   expect(challenges()).toHaveLength(2);
+   expect(posts()).toHaveLength(1);
+   expect(screen.getByLabelText('Claim')).toHaveValue('The reign began after that event.');
+
+   fireEvent.click(send());
+   await advance(5_999);
+   expect(send()).toBeDisabled();
+   expect(posts()).toHaveLength(1);
+   await advance(1);
+   expect(posts()).toHaveLength(2);
+   expect(postedSignature()).toBe('sig-2');
+});
+
+it('refreshes an expired challenge before posting', async () => {
+   open();
+   fill();
+   await advance(0);
+   await advance(7_201_000);
+   fireEvent.click(send());
+   await advance(0);
+   expect(challenges()).toHaveLength(2);
+   await advance(5_999);
+   expect(posts()).toHaveLength(0);
+   expect(send()).toBeDisabled();
+   await advance(1);
+   expect(posts()).toHaveLength(1);
+   expect(postedSignature()).toBe('sig-2');
+});
+
+it('refreshes a nearly expired challenge on focus before clicking Send', async () => {
+   open();
+   await advance(6_480_000);
+   fireEvent(window, new Event('focus'));
+   await advance(0);
+   expect(challenges()).toHaveLength(2);
+   expect(posts()).toHaveLength(0);
+});
+
+it.each(['network', 'server'])('uses a fresh challenge after an ambiguous %s failure', async failure => {
+   mockSubmit(() => {
+      if (posts().length > 1) return Response.json(receipt);
+      if (failure === 'network') throw new TypeError('Connection lost');
+      return new Response(null, { status: 503 });
+   });
    open();
    fill();
    fireEvent.click(send());
-   await screen.findByText(/fresh security check/i);
-   expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/challenge'))).toHaveLength(2);
+   await advance(6_000);
+   expect(screen.getByRole('alert')).toBeVisible();
+   fireEvent.click(send());
+   await advance(5_999);
    expect(posts()).toHaveLength(1);
-   expect(screen.getByLabelText('Claim')).toHaveValue('The reign began after that event.');
+   await advance(1);
+   expect(posts()).toHaveLength(2);
+   expect(postedSignature()).toBe('sig-2');
+});
+
+it('aborts the challenge request on unmount', () => {
+   fetchMock.mockImplementation(() => new Promise(() => {}));
+   const { unmount } = open();
+   const signal = challenges()[0][1]?.signal;
+   expect(signal?.aborted).toBe(false);
+   unmount();
+   expect(signal?.aborted).toBe(true);
+});
+
+it.each([true, false])('copies the receipt link or selects it if copy fails (clipboard works: %s)', async works => {
+   const writeText = vi.fn(async () => { if (!works) throw new DOMException('Denied'); });
+   vi.stubGlobal('navigator', { language: 'en-US', clipboard: { writeText } });
+   open();
+   fill();
+   fireEvent.click(send());
+   await advance(6_000);
+   const url = location.origin + '/research/status/' + token;
+   const field = screen.getByDisplayValue<HTMLInputElement>(url);
+   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
+   expect(writeText).toHaveBeenCalledWith(url);
+   if (works) {
+      expect(screen.getByRole('status')).toHaveTextContent('Link copied.');
+   } else {
+      expect(screen.getByRole('status')).toHaveTextContent('Could not copy the link.');
+      expect(field).toHaveFocus();
+      expect(field.selectionStart).toBe(0);
+      expect(field.selectionEnd).toBe(url.length);
+   }
 });

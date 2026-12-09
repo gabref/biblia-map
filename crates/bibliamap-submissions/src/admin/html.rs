@@ -129,16 +129,17 @@ pub fn csrf_field(csrf: &str) -> String {
    )
 }
 
-/// The two sections of the admin; the bar marks the current one.
+/// The sections of the admin; the bar marks the current one.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Section {
    Submissions,
    Credits,
+   TrustedSites,
 }
 
-/// The skip link and the bar at the top of every signed-in page: the brand, the two sections and
-/// the logout button.
-pub fn admin_bar(csrf: &str, current: Section) -> String {
+/// The skip link and the bar at the top of every signed-in page: the brand, the sections, who is
+/// signed in and the logout button.
+pub fn admin_bar(csrf: &str, email: &str, current: Section) -> String {
    let link = |section: Section, href: &str, text: &str| {
       let here = if section == current {
          " aria-current=\"page\""
@@ -151,11 +152,18 @@ pub fn admin_bar(csrf: &str, current: Section) -> String {
       "<a class=\"skip\" href=\"#main\">Skip to content</a>\n\
        <header class=\"bar\">\n\
        <a class=\"brand\" href=\"/api/admin/\">{BRAND_MARK}<span class=\"brand-name\">BibliaMap</span> <span class=\"brand-tag\">admin</span></a>\n\
-       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}</nav>\n\
+       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}{}</nav>\n\
+       <p class=\"bar-user\"><span class=\"bar-user-label\">Signed in as</span> <span class=\"bar-email\">{}</span></p>\n\
        <form class=\"bar-out\" method=\"post\" action=\"/api/admin/logout\">{}<button type=\"submit\" class=\"btn btn--ghost\">Log out</button></form>\n\
        </header>",
       link(Section::Submissions, "/api/admin/", "Submissions"),
       link(Section::Credits, "/api/admin/credits", "Credits"),
+      link(
+         Section::TrustedSites,
+         "/api/admin/trusted-sites",
+         "Trusted sites"
+      ),
+      escape(email),
       csrf_field(csrf)
    )
 }
@@ -240,9 +248,20 @@ mod tests {
 
    #[test]
    fn the_bar_marks_the_current_section_and_carries_no_inline_style() {
-      let bar = admin_bar("tok", Section::Credits);
+      let bar = admin_bar("tok", "o'<b>@example.test", Section::Credits);
       assert!(bar.contains("<a href=\"/api/admin/credits\" aria-current=\"page\">Credits</a>"));
       assert!(bar.contains("<a href=\"/api/admin/\">Submissions</a>"));
+      assert!(bar.contains("<a href=\"/api/admin/trusted-sites\">Trusted sites</a>"));
+      assert!(bar.contains(
+         "Signed in as</span> <span class=\"bar-email\">o&#39;&lt;b&gt;@example.test</span>"
+      ));
+      assert!(!bar.contains("<b>@"));
+      let bar = admin_bar("tok", "a@b.c", Section::TrustedSites);
+      assert!(
+         bar.contains(
+            "<a href=\"/api/admin/trusted-sites\" aria-current=\"page\">Trusted sites</a>"
+         )
+      );
       assert!(bar.contains("name=\"csrf\" value=\"tok\""));
       assert!(!bar.contains("style="));
    }

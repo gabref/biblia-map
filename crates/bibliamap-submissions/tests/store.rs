@@ -1,6 +1,7 @@
 mod common;
 
-use bibliamap_submissions::crypto::{is_credit_id, sha256_hex};
+use bibliamap_submissions::config::Config;
+use bibliamap_submissions::crypto::{ReceiptKey, is_credit_id, sha256_hex};
 use bibliamap_submissions::db::Db;
 use bibliamap_submissions::model::{Actor, Basis, Kind, Lang, State};
 use bibliamap_submissions::store::*;
@@ -38,6 +39,10 @@ fn new(state: State, credit: Option<&str>) -> NewSubmission {
    }
 }
 
+fn key() -> ReceiptKey {
+   Config::for_tests().receipt_key()
+}
+
 fn count(conn: &Connection, sql: &str) -> i64 {
    conn.query_row(sql, [], |r| r.get(0)).unwrap()
 }
@@ -57,9 +62,9 @@ fn references_count_per_year() {
    assert_eq!(reference(2026, 42), "RS-2026-0042");
    assert_eq!(reference(2026, 10000), "RS-2026-10000");
    db().with(|c| {
-      let a = insert_submission(c, &new(State::Received, None), T0).unwrap();
-      let b = insert_submission(c, &new(State::Received, None), T0).unwrap();
-      let n = insert_submission(c, &new(State::Received, None), NEW_YEAR_2027).unwrap();
+      let a = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      let b = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      let n = insert_submission(c, &key(), &new(State::Received, None), NEW_YEAR_2027).unwrap();
       assert_eq!(a.reference, "RS-2026-0001");
       assert_eq!(b.reference, "RS-2026-0002");
       assert_eq!(n.reference, "RS-2027-0001");
@@ -69,7 +74,7 @@ fn references_count_per_year() {
 #[test]
 fn insert_stores_only_the_receipt_hash_and_one_credit() {
    db().with(|c| {
-      let created = insert_submission(c, &new(State::Received, Some("Anna")), T0).unwrap();
+      let created = insert_submission(c, &key(), &new(State::Received, Some("Anna")), T0).unwrap();
       let s = load(c, created.id).unwrap().unwrap();
       assert_eq!(
          s.receipt_hash.as_deref(),
@@ -124,7 +129,7 @@ fn insert_stores_only_the_receipt_hash_and_one_credit() {
       );
       assert_eq!(count(c, "SELECT COUNT(*) FROM event"), 1);
 
-      let spam = insert_submission(c, &new(State::Spam, None), T0).unwrap();
+      let spam = insert_submission(c, &key(), &new(State::Spam, None), T0).unwrap();
       assert_eq!(load(c, spam.id).unwrap().unwrap().decided_at, Some(T0));
       assert!(credit_for(c, spam.id).unwrap().is_some());
    });
@@ -133,7 +138,7 @@ fn insert_stores_only_the_receipt_hash_and_one_credit() {
 #[test]
 fn an_owner_question_restarts_the_clock() {
    db().with(|c| {
-      let id = insert_submission(c, &new(State::Received, None), T0)
+      let id = insert_submission(c, &key(), &new(State::Received, None), T0)
          .unwrap()
          .id;
       move_state(c, id, State::InReview, Actor::Owner, T0).unwrap();
@@ -153,7 +158,7 @@ fn an_owner_question_restarts_the_clock() {
 #[test]
 fn a_bad_move_is_refused_and_logs_nothing() {
    db().with(|c| {
-      let id = insert_submission(c, &new(State::Received, None), T0)
+      let id = insert_submission(c, &key(), &new(State::Received, None), T0)
          .unwrap()
          .id;
       let before = count(c, "SELECT COUNT(*) FROM event");
@@ -177,7 +182,7 @@ fn a_bad_move_is_refused_and_logs_nothing() {
 #[test]
 fn a_move_sets_decided_at_and_clears_the_reminder() {
    db().with(|c| {
-      let id = insert_submission(c, &new(State::Received, None), T0)
+      let id = insert_submission(c, &key(), &new(State::Received, None), T0)
          .unwrap()
          .id;
       move_state(c, id, State::InReview, Actor::Owner, T0 + 1).unwrap();
@@ -206,7 +211,7 @@ fn events(conn: &Connection, id: i64) -> Vec<(String, String, Option<String>, Op
 #[test]
 fn withdraw_wipes_personal_data_and_keeps_a_tombstone() {
    db().with(|c| {
-      let created = insert_submission(c, &new(State::Received, Some("Anna")), T0).unwrap();
+      let created = insert_submission(c, &key(), &new(State::Received, Some("Anna")), T0).unwrap();
       let id = created.id;
       move_state(c, id, State::InReview, Actor::Owner, T0 + 1).unwrap();
       move_state(c, id, State::NeedsInfo, Actor::Owner, T0 + 2).unwrap();
@@ -298,10 +303,10 @@ fn withdraw_wipes_personal_data_and_keeps_a_tombstone() {
 #[test]
 fn the_owner_can_erase_from_any_state() {
    db().with(|c| {
-      let received = insert_submission(c, &new(State::Received, None), T0)
+      let received = insert_submission(c, &key(), &new(State::Received, None), T0)
          .unwrap()
          .id;
-      let accepted = insert_submission(c, &new(State::Accepted, Some("Bo")), T0)
+      let accepted = insert_submission(c, &key(), &new(State::Accepted, Some("Bo")), T0)
          .unwrap()
          .id;
       for id in [received, accepted] {
@@ -324,7 +329,7 @@ fn the_owner_can_erase_from_any_state() {
 #[test]
 fn withdrawing_spam_wipes_it_but_keeps_spam() {
    db().with(|c| {
-      let created = insert_submission(c, &new(State::Spam, None), T0).unwrap();
+      let created = insert_submission(c, &key(), &new(State::Spam, None), T0).unwrap();
       withdraw(c, created.id, Actor::Owner, T0 + 9).unwrap();
       let s = load(c, created.id).unwrap().unwrap();
       assert_eq!(s.state, State::Spam);
@@ -344,9 +349,9 @@ fn withdrawing_spam_wipes_it_but_keeps_spam() {
 fn free_text_reasons_go_with_the_content_but_fixed_ones_stay() {
    let db = db();
    db.with(|c| {
-      let a = insert_submission(c, &new(State::Received, Some("Anna")), 1_000).unwrap();
-      let b = insert_submission(c, &new(State::Received, Some("Bo")), 1_000).unwrap();
-      let d = insert_submission(c, &new(State::Received, Some("Cy")), 1_000).unwrap();
+      let a = insert_submission(c, &key(), &new(State::Received, Some("Anna")), 1_000).unwrap();
+      let b = insert_submission(c, &key(), &new(State::Received, Some("Bo")), 1_000).unwrap();
+      let d = insert_submission(c, &key(), &new(State::Received, Some("Cy")), 1_000).unwrap();
       for (id, reason) in [
          (a.id, "Anna Rossi wrote from anna@x.test"),
          (b.id, "no answer"),
@@ -373,5 +378,89 @@ fn free_text_reasons_go_with_the_content_but_fixed_ones_stay() {
       .unwrap();
       withdraw(c, d.id, Actor::Owner, 3_000).unwrap();
       assert_eq!(opt_text(c, "reject_reason", d.id), None);
+   });
+}
+
+#[test]
+fn the_receipt_token_is_derived_and_only_its_hash_is_stored() {
+   db().with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      let s = load(c, created.id).unwrap().unwrap();
+      let nonce = s.receipt_nonce.clone().expect("a nonce");
+      assert_eq!(nonce.len(), 16);
+      assert_eq!(created.token, key().token(created.id, 0, &nonce));
+      assert_eq!(s.receipt_generation, 0);
+      assert_eq!(
+         s.receipt_hash.as_deref(),
+         Some(sha256_hex(created.token.as_bytes()).as_str())
+      );
+      // rebuilt from the key alone, as after a restart
+      assert_eq!(
+         receipt_token(c, &key(), created.id).unwrap().as_deref(),
+         Some(created.token.as_str())
+      );
+      let other = ReceiptKey::from_secret(b"a-rotated-challenge-secret-xxxxxxxxxx");
+      assert_eq!(receipt_token(c, &other, created.id).unwrap(), None);
+   });
+}
+
+#[test]
+fn a_new_receipt_link_moves_to_the_next_generation() {
+   db().with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      let token = reissue_receipt(c, &key(), created.id, T0).unwrap().unwrap();
+      let nonce = load(c, created.id).unwrap().unwrap().receipt_nonce.unwrap();
+      assert_eq!(token, key().token(created.id, 1, &nonce));
+      assert_eq!(load(c, created.id).unwrap().unwrap().receipt_generation, 1);
+      assert_eq!(find_by_receipt(c, &token).unwrap(), Some(created.id));
+      assert_eq!(find_by_receipt(c, &created.token).unwrap(), None);
+      assert_eq!(
+         receipt_token(c, &key(), created.id).unwrap().as_deref(),
+         Some(token.as_str())
+      );
+   });
+}
+
+#[test]
+fn a_row_with_an_old_random_token_has_no_rebuildable_link_until_it_is_reissued() {
+   db().with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      let random = bibliamap_submissions::crypto::random_token();
+      c.execute(
+         "UPDATE submission SET receipt_hash = ?2, receipt_nonce = NULL WHERE id = ?1",
+         rusqlite::params![created.id, sha256_hex(random.as_bytes())],
+      )
+      .unwrap();
+      assert_eq!(receipt_token(c, &key(), created.id).unwrap(), None);
+      assert_eq!(find_by_receipt(c, &random).unwrap(), Some(created.id));
+      let token = reissue_receipt(c, &key(), created.id, T0).unwrap().unwrap();
+      assert_eq!(
+         receipt_token(c, &key(), created.id).unwrap().as_deref(),
+         Some(token.as_str())
+      );
+   });
+}
+
+#[test]
+fn an_erased_submission_has_no_receipt_link() {
+   db().with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      withdraw(c, created.id, Actor::Owner, T0).unwrap();
+      assert_eq!(receipt_token(c, &key(), created.id).unwrap(), None);
+      assert_eq!(reissue_receipt(c, &key(), created.id, T0).unwrap(), None);
+      assert_eq!(receipt_token(c, &key(), 999).unwrap(), None);
+   });
+}
+
+#[test]
+fn a_recreated_database_never_maps_an_old_link_to_a_new_row() {
+   // a restore or a new database hands out the same id again, with the same key
+   let old = db().with(|c| insert_submission(c, &key(), &new(State::Received, None), T0).unwrap());
+   let fresh = db();
+   fresh.with(|c| {
+      let created = insert_submission(c, &key(), &new(State::Received, None), T0).unwrap();
+      assert_eq!(created.id, old.id);
+      assert_ne!(created.token, old.token);
+      assert_eq!(find_by_receipt(c, &old.token).unwrap(), None);
    });
 }

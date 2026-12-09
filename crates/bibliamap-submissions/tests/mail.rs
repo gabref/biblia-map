@@ -8,8 +8,12 @@ use axum::http::{HeaderMap, StatusCode};
 use axum::routing::post;
 use bibliamap_submissions::clock::Clock;
 use bibliamap_submissions::config::{Config, Secret};
+use bibliamap_submissions::crypto::sha256_hex;
 use bibliamap_submissions::mail::outbox::{self, Recipient};
+use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice, ReceiptLink};
 use bibliamap_submissions::mail::{Email, MailError, Mailer, ResendMailer};
+use bibliamap_submissions::model::{Kind, Lang};
+use bibliamap_submissions::trust::Trust;
 use common::TestApp;
 use serde_json::{Value, json};
 
@@ -97,6 +101,7 @@ fn email() -> Email {
       to: "owner@example.test".into(),
       subject: "S".into(),
       text: "T".into(),
+      html: None,
       idempotency_key: "event-7".into(),
    }
 }
@@ -129,6 +134,21 @@ async fn resend_gets_bearer_idempotency_key_and_text_only() {
    assert_eq!(
       *body,
       json!({"from": "BibliaMap <bibliamap@example.test>", "to": ["owner@example.test"], "subject": "S", "text": "T"})
+   );
+}
+
+#[tokio::test]
+async fn resend_gets_the_html_part_next_to_the_text() {
+   let (url, seen) = serve(200).await;
+   let email = Email {
+      html: Some("<p>T</p>".into()),
+      ..email()
+   };
+   mailer(url).send(&email).await.unwrap();
+   let seen = seen.lock().unwrap();
+   assert_eq!(
+      seen[0].2,
+      json!({"from": "BibliaMap <bibliamap@example.test>", "to": ["owner@example.test"], "subject": "S", "text": "T", "html": "<p>T</p>"})
    );
 }
 
@@ -266,8 +286,11 @@ async fn a_reset_mail_counts_against_the_same_cap() {
       &app.state,
       Recipient::Owner,
       "reset-abc",
-      "Reset",
-      "https://secret/link",
+      &Mail {
+         subject: "Reset".into(),
+         text: "https://secret/link".into(),
+         html: "<a href=\"https://secret/link\">x</a>".into(),
+      },
    )
    .await
    .unwrap();
@@ -284,10 +307,26 @@ async fn a_reset_mail_counts_against_the_same_cap() {
       .unwrap()
    });
    assert_eq!((subject.as_str(), text.as_str()), ("Reset", "[reset link]"));
-   // the real mail carried the link
+   // the real mail carried the link, in both parts; the row keeps neither
    assert_eq!(app.mailer.sent()[0].text, "https://secret/link");
+   assert_eq!(
+      app.mailer.sent()[0].html.as_deref(),
+      Some("<a href=\"https://secret/link\">x</a>")
+   );
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE html IS NOT NULL OR text LIKE '%secret%'"
+      ),
+      0
+   );
    // the cap is now reached for send_now too
-   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-def", "Reset", "x").await;
+   let mail = Mail {
+      subject: "Reset".into(),
+      text: "x".into(),
+      html: "x".into(),
+   };
+   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-def", &mail).await;
    assert!(matches!(err, Err(MailError::Retry(_))));
 }
 
@@ -487,4 +526,333 @@ async fn a_row_reusing_an_id_is_not_marked_by_an_in_flight_send() {
       });
       assert_eq!((sent, failed), (None, None));
    }
+}
+
+const NONCE: [u8; 16] = [9; 16];
+
+/// Submission 1 with a derived receipt token at `generation` (or a random one), and its token.
+fn insert_with_receipt(app: &TestApp, generation: Option<i64>) -> String {
+   insert_submission(app, Some("c@example.org"));
+   let token = match generation {
+      Some(g) => app.state.cfg.receipt_key().token(1, g, &NONCE),
+      None => bibliamap_submissions::crypto::random_token(),
+   };
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET receipt_hash = ?1, receipt_generation = ?2, receipt_nonce = ?3 WHERE id = 1",
+         rusqlite::params![
+            sha256_hex(token.as_bytes()),
+            generation.unwrap_or(0),
+            generation.map(|_| NONCE.to_vec())
+         ],
+      )
+      .unwrap();
+   });
+   token
+}
+
+fn mail_with_link() -> Mail {
+   Mail {
+      subject: "Your link".into(),
+      text: format!("Open {}\n", outbox::RECEIPT_LINK),
+      html: format!("<a href=\"{0}\">{0}</a>", outbox::RECEIPT_LINK),
+   }
+}
+
+#[tokio::test]
+async fn the_receipt_link_is_filled_in_at_send_time_and_never_stored() {
+   let app = TestApp::with_config(Config {
+      public_base_url: "https://x.example/a&b".into(),
+      ..Config::for_tests()
+   });
+   let token = insert_with_receipt(&app, Some(2));
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(
+         c,
+         "event-1",
+         Some(1),
+         Recipient::Contributor,
+         &mail_with_link(),
+         now,
+      )
+      .unwrap();
+   });
+   let stored = "SELECT count(*) FROM email_outbox WHERE text LIKE '%research/status%' OR html LIKE '%research/status%'";
+   assert_eq!(rows(&app, stored), 0);
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   let url = format!("https://x.example/a&b/research/status/{token}");
+   assert_eq!(sent.text, format!("Open {url}\n"));
+   let escaped = url.replace('&', "&amp;");
+   assert_eq!(
+      sent.html.as_deref(),
+      Some(format!("<a href=\"{escaped}\">{escaped}</a>").as_str())
+   );
+   assert!(!sent.subject.contains('\u{1}'));
+   // the sent row still holds the placeholder only
+   assert_eq!(rows(&app, stored), 0);
+   assert_eq!(
+      rows(
+         &app,
+         &format!(
+            "SELECT count(*) FROM email_outbox WHERE text LIKE '%{token}%' OR html LIKE '%{token}%'"
+         )
+      ),
+      0
+   );
+}
+
+#[tokio::test]
+async fn a_new_receipt_link_made_after_queueing_is_the_one_sent() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, Some(0));
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(
+         c,
+         "event-1",
+         Some(1),
+         Recipient::Contributor,
+         &mail_with_link(),
+         now,
+      )
+      .unwrap();
+      bibliamap_submissions::store::reissue_receipt(c, &app.state.cfg.receipt_key(), 1, now)
+         .unwrap()
+         .unwrap();
+   });
+   outbox::deliver_due(&app.state).await;
+   let fresh = app.state.cfg.receipt_key().token(1, 1, &NONCE);
+   assert!(app.mailer.sent()[0].text.contains(&fresh));
+}
+
+/// A contributor mail as the notices queue it: both variants, the link as the placeholder.
+fn queued_question() -> Mail {
+   templates::question_for_you("RS-2026-0001", Lang::En, "Which page?", ReceiptLink::Queued)
+}
+
+fn enqueue_mail(app: &TestApp, mail: &Mail) {
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(c, "event-1", Some(1), Recipient::Contributor, mail, now).unwrap();
+   });
+}
+
+#[tokio::test]
+async fn a_queued_mail_goes_out_with_the_link_when_it_can_be_rebuilt() {
+   let app = TestApp::new();
+   let token = insert_with_receipt(&app, Some(0));
+   enqueue_mail(&app, &queued_question());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains(&token));
+      assert!(!part.contains("the private link you kept"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn a_mail_whose_link_cannot_be_rebuilt_goes_out_without_it() {
+   // the server key changed since the link was made: the hash no longer matches
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   enqueue_mail(&app, &queued_question());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains("Open the private link you kept"));
+      assert!(part.contains("Which page?"));
+      assert!(!part.contains("/research/status/"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn the_owner_notice_says_when_the_link_cannot_be_rebuilt() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   let sources = [];
+   let mail = templates::new_submission(&OwnerNotice {
+      reference: "RS-2026-0001",
+      kind: Kind::Event,
+      lang: Lang::En,
+      title: "T",
+      existing_entry: None,
+      claim: "C",
+      sources: &sources,
+      reasoning: None,
+      credit_name: None,
+      email: None,
+      spam_score: 0,
+      spam_reasons: &[],
+      receipt: ReceiptLink::Queued,
+      admin_url: "https://x.example/api/admin/submissions/1",
+      trust: &Trust::default(),
+   });
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(c, "event-1", Some(1), Recipient::Owner, &mail, now).unwrap();
+   });
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains("Private link unavailable (server key changed)"));
+      assert!(!part.contains("/research/status/"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn a_mail_with_only_the_placeholder_is_not_sent_without_a_link() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   enqueue_mail(&app, &mail_with_link());
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.skipped), (0, 1));
+   let err: String = app.state.db.with(|c| {
+      c.query_row("SELECT last_error FROM email_outbox", [], |r| r.get(0))
+         .unwrap()
+   });
+   assert_eq!(err, "no link");
+}
+
+#[tokio::test]
+async fn a_retried_mail_rebuilds_the_link_on_the_next_pass() {
+   let app = TestApp::new();
+   let token = insert_with_receipt(&app, Some(0));
+   enqueue_mail(&app, &queued_question());
+   app.mailer.fail_next(MailError::Retry("timeout".into()));
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.retried), (0, 1));
+   // the row still holds the placeholder, not the link
+   assert_eq!(
+      rows(
+         &app,
+         &format!(
+            "SELECT count(*) FROM email_outbox WHERE text LIKE '%{token}%' OR html LIKE '%{token}%'"
+         )
+      ),
+      0
+   );
+   app.clock.advance(60);
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   assert!(app.mailer.sent()[0].text.contains(&token));
+}
+
+#[tokio::test]
+async fn plain_queued_mail_goes_out_as_text_only() {
+   let app = TestApp::new();
+   enqueue(&app, "event-1", Recipient::Owner, None);
+   outbox::deliver_due(&app.state).await;
+   assert_eq!(app.mailer.sent()[0].html, None);
+}
+
+#[tokio::test]
+async fn erasing_blanks_the_html_part_of_sent_mail() {
+   let app = TestApp::new();
+   insert_titled_submission(&app);
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      let mail = Mail {
+         subject: "New: Secret title".into(),
+         text: "Secret title".into(),
+         html: "<h1>Secret title</h1>".into(),
+      };
+      outbox::enqueue_mail(c, "sent-1", Some(1), Recipient::Owner, &mail, now).unwrap();
+   });
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   app.state.db.with(|c| {
+      bibliamap_submissions::store::withdraw(c, 1, bibliamap_submissions::model::Actor::Owner, now)
+         .unwrap();
+   });
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE html LIKE '%Secret%'"
+      ),
+      0
+   );
+}
+
+#[tokio::test]
+async fn a_mail_with_a_marker_left_is_never_handed_over() {
+   let app = TestApp::new();
+   insert_submission(&app, Some("c@example.test"));
+   let now = app.state.clock.now();
+   let broken = [
+      // a link variant that was never closed
+      format!("Hello {}with the link", outbox::LINK_ON),
+      // a stray end of a variant
+      format!("Hello{}", outbox::LINK_END),
+      // a stand-in that was not rendered
+      format!(
+         "Hello {}",
+         bibliamap_submissions::mail::notices::OWNER_NOTICE
+      ),
+      // a marker in the subject
+      "Hello".to_owned(),
+   ];
+   for (i, text) in broken.iter().enumerate() {
+      let mail = Mail {
+         subject: if i == 3 {
+            format!("S{}", outbox::LINK_END)
+         } else {
+            "S".into()
+         },
+         text: text.clone(),
+         html: "<p>fine</p>".into(),
+      };
+      app.state.db.with(|c| {
+         outbox::enqueue_mail(
+            c,
+            &format!("k{i}"),
+            Some(1),
+            Recipient::Contributor,
+            &mail,
+            now,
+         )
+         .unwrap()
+      });
+   }
+   let mail = Mail {
+      subject: "S".into(),
+      text: "fine".into(),
+      html: format!("<p>{}</p>", outbox::LINK_OFF),
+   };
+   app.state
+      .db
+      .with(|c| outbox::enqueue_mail(c, "html", Some(1), Recipient::Owner, &mail, now).unwrap());
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!(d.sent, 0);
+   assert!(app.mailer.sent().is_empty());
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE failed_at IS NOT NULL AND last_error = 'template marker left'"
+      ),
+      5
+   );
+
+   // Text a person typed, even "[reset link]", is not a marker.
+   let mail = Mail {
+      subject: "S".into(),
+      text: "I wrote [reset link] here".into(),
+      html: "<p>[reset link]</p>".into(),
+   };
+   app.state
+      .db
+      .with(|c| outbox::enqueue_mail(c, "typed", Some(1), Recipient::Owner, &mail, now).unwrap());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+
+   // send_now refuses too
+   let mail = Mail {
+      subject: "Reset".into(),
+      text: format!("Open {}", outbox::RECEIPT_LINK),
+      html: "<p>x</p>".into(),
+   };
+   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-x", &mail).await;
+   assert!(matches!(err, Err(MailError::Permanent(ref m)) if m == "template marker left"));
+   assert_eq!(app.mailer.sent().len(), 1);
 }

@@ -265,8 +265,9 @@ time,
 
 .bar {
    display: flex;
+   flex-wrap: wrap;
    align-items: stretch;
-   gap: var(--space-2);
+   gap: 0 var(--space-2);
    min-height: 3.5rem;
    padding: 0 var(--adm-gutter);
    background: var(--surface);
@@ -352,6 +353,51 @@ time,
    display: flex;
    align-items: center;
    margin: 0 calc(var(--space-2) * -1) 0 0;
+}
+
+/* Who is signed in: one line, cut with an ellipsis when it does not fit. */
+.bar-user {
+   display: flex;
+   flex: 1 1 0;
+   align-items: center;
+   justify-content: flex-end;
+   gap: 0.3em;
+   min-width: 0;
+   min-height: 3.5rem;
+   margin: 0;
+   color: var(--ink-3);
+   font-size: var(--text-xs);
+   white-space: nowrap;
+}
+
+.bar-email {
+   min-width: 0;
+   overflow: hidden;
+   color: var(--ink-2);
+   font-weight: 550;
+   text-overflow: ellipsis;
+}
+
+/* Phones and narrow windows: the sections get their own row under the brand and the account. */
+@media (max-width: 47.99rem) {
+   .bar-nav {
+      order: 3;
+      flex: 1 0 100%;
+      margin: 0 calc(var(--adm-gutter) * -1);
+      padding: 0 calc(var(--adm-gutter) - var(--space-3));
+      border-top: 1px solid var(--line);
+      overflow-x: auto;
+   }
+
+   .bar-nav a {
+      flex-shrink: 0;
+   }
+}
+
+@media (min-width: 48rem) {
+   .bar-user {
+      flex: 0 1 auto;
+   }
 }
 
 .page {
@@ -1221,6 +1267,69 @@ a .url {
    line-height: 1.6;
 }
 
+/* A link outside the trusted list: never a link. Host and chip, the address to copy, two checks. */
+.outside {
+   display: grid;
+   gap: var(--space-2);
+   min-width: 0;
+   padding: var(--space-3);
+   background: var(--gilt-soft);
+   border-radius: var(--radius-sm);
+}
+
+.outside-head {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--space-1) var(--space-2);
+}
+
+.copyline {
+   font-family: var(--font-mono);
+   background: var(--surface-raised);
+   text-overflow: ellipsis;
+}
+
+.check-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0 var(--space-4);
+   font-size: var(--text-sm);
+   font-weight: 550;
+}
+
+.check-links a {
+   display: inline-flex;
+   align-items: center;
+   min-height: var(--tap-min);
+}
+
+.check-links a::after {
+   content: " ↗";
+   white-space: pre;
+}
+
+.facts dd .outside {
+   margin-top: var(--space-1);
+}
+
+.links-sum {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--space-2);
+   font-weight: 550;
+}
+
+.card h3.label {
+   margin: var(--space-4) 0 var(--space-2);
+}
+
+.outside-list {
+   display: grid;
+   gap: var(--space-3);
+}
+
 /* Questions and answers. */
 .talk {
    display: grid;
@@ -1567,6 +1676,49 @@ a .url {
 .section-title .count {
    color: var(--ink-3);
    font-weight: 500;
+}
+
+/* Trusted sites. */
+.card + .section-title {
+   margin-top: var(--space-6);
+}
+
+.sites {
+   display: grid;
+   gap: var(--space-2);
+}
+
+.site {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--space-2) var(--space-3);
+   min-height: var(--tap-min);
+   padding: var(--space-2) var(--space-4);
+   background: var(--surface);
+   border: 1px solid var(--line);
+   border-radius: var(--radius-md);
+}
+
+.site-info {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: var(--space-1) var(--space-3);
+   min-width: 0;
+}
+
+.site-host {
+   font-family: var(--font-mono);
+   font-size: var(--text-md);
+   font-weight: 600;
+   overflow-wrap: anywhere;
+}
+
+.site-meta {
+   color: var(--ink-3);
+   font-size: var(--text-sm);
 }
 
 .lede {

@@ -6,7 +6,7 @@ use chrono::{DateTime, Datelike};
 use rusqlite::{Connection, OptionalExtension, Row, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
-use crate::crypto::{new_credit_id, random_token, sha256_hex};
+use crate::crypto::{ReceiptKey, ct_eq, new_credit_id, receipt_nonce, sha256_hex};
 use crate::model::{Actor, Basis, Kind, Lang, State, can_move};
 
 #[derive(Debug, thiserror::Error)]
@@ -50,7 +50,8 @@ pub struct NewSubmission {
 pub struct Created {
    pub id: i64,
    pub reference: String,
-   /// The receipt token, shown once; only its hash is stored.
+   /// The receipt token, shown once; only its hash is stored (it can be derived again, see
+   /// `receipt_token`).
    pub token: String,
    pub event_id: i64,
 }
@@ -83,6 +84,9 @@ pub struct Submission {
    pub notice_version: String,
    pub licence_version: String,
    pub receipt_hash: Option<String>,
+   pub receipt_generation: i64,
+   /// Mixed into the derived receipt token; `None` for rows from before derived tokens.
+   pub receipt_nonce: Option<Vec<u8>>,
    pub contributor_id: Option<String>,
    pub published_entries: Option<String>,
    pub reject_reason: Option<String>,
@@ -167,6 +171,8 @@ fn submission_from_row(row: &Row) -> rusqlite::Result<Submission> {
       notice_version: row.get("notice_version")?,
       licence_version: row.get("licence_version")?,
       receipt_hash: row.get("receipt_hash")?,
+      receipt_generation: row.get("receipt_generation")?,
+      receipt_nonce: row.get("receipt_nonce")?,
       contributor_id: row.get("contributor_id")?,
       published_entries: row.get("published_entries")?,
       reject_reason: row.get("reject_reason")?,
@@ -204,11 +210,12 @@ pub fn log_event(
 
 pub fn insert_submission(
    conn: &mut Connection,
+   key: &ReceiptKey,
    new: &NewSubmission,
    now: i64,
 ) -> Result<Created, StoreError> {
    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-   let created = insert_submission_in(&tx, new, now)?;
+   let created = insert_submission_in(&tx, key, new, now)?;
    tx.commit()?;
    Ok(created)
 }
@@ -216,6 +223,7 @@ pub fn insert_submission(
 /// Inserts inside the caller's transaction, which should be `Immediate` and which the caller commits.
 pub fn insert_submission_in(
    tx: &rusqlite::Transaction,
+   key: &ReceiptKey,
    new: &NewSubmission,
    now: i64,
 ) -> Result<Created, StoreError> {
@@ -226,15 +234,14 @@ pub fn insert_submission_in(
       |r| r.get(0),
    )?;
    let reference = reference(year, seq);
-   let token = random_token();
    let credit_id = new_credit_id();
    let sources = serde_json::to_string(&new.sources).map_err(|e| conversion_error(0, e))?;
    let reasons = serde_json::to_string(&new.spam_reasons).map_err(|e| conversion_error(0, e))?;
    tx.execute(
       "INSERT INTO submission (ref_year, ref_seq, reference, created_at, updated_at, decided_at, state, kind, lang,
           title, existing_entry, claim, sources, body, body_hash, email, ip_hash, spam_score, spam_reasons,
-          notice_version, licence_version, receipt_hash, contributor_id)
-       VALUES (?1, ?2, ?3, ?4, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22)",
+          notice_version, licence_version, contributor_id)
+       VALUES (?1, ?2, ?3, ?4, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21)",
       params![
          year,
          seq,
@@ -256,11 +263,17 @@ pub fn insert_submission_in(
          reasons,
          new.notice_version,
          new.licence_version,
-         sha256_hex(token.as_bytes()),
          credit_id,
       ],
    )?;
    let id = tx.last_insert_rowid();
+   // The token needs the id, so the hash is set in a second statement of the same transaction.
+   let nonce = receipt_nonce();
+   let token = key.token(id, 0, &nonce);
+   tx.execute(
+      "UPDATE submission SET receipt_hash = ?2, receipt_nonce = ?3 WHERE id = ?1",
+      params![id, sha256_hex(token.as_bytes()), nonce],
+   )?;
    tx.execute(
       "INSERT INTO credit (id, submission_id, name, proposed_name, credited) VALUES (?1, ?2, ?3, NULL, ?4)",
       params![credit_id, id, new.credit_name, new.credit_name.is_some()],
@@ -411,24 +424,58 @@ pub fn credit_for(conn: &Connection, submission_id: i64) -> Result<Option<Credit
       .optional()?)
 }
 
-/// The owner's "New receipt link" (spec §5.4): a new token replaces the stored hash, so the old link
-/// stops working, and a `receipt` event is logged. The token is returned once and never stored.
-/// `None` when there is no receipt hash (withdrawn, erased or aged out): a link never comes back.
+/// The receipt token of submission `id`, derived again from `key` and its generation. `None` when
+/// there is no receipt hash (withdrawn, erased or aged out) or no nonce, or the derived token does
+/// not match the hash: a row from before tokens were derived, or a `CHALLENGE_SECRET` rotated since.
+pub fn receipt_token(
+   conn: &Connection,
+   key: &ReceiptKey,
+   id: i64,
+) -> rusqlite::Result<Option<String>> {
+   type Row = (Option<String>, i64, Option<Vec<u8>>);
+   let row: Option<Row> = conn
+      .query_row(
+         "SELECT receipt_hash, receipt_generation, receipt_nonce FROM submission WHERE id = ?1",
+         [id],
+         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+      )
+      .optional()?;
+   let Some((Some(hash), generation, Some(nonce))) = row else {
+      return Ok(None);
+   };
+   let token = key.token(id, generation, &nonce);
+   Ok(ct_eq(sha256_hex(token.as_bytes()).as_bytes(), hash.as_bytes()).then_some(token))
+}
+
+/// The owner's "New receipt link" (spec §5.4): the next generation's token replaces the stored
+/// hash, so the old link stops working, and a `receipt` event is logged. A row from before derived
+/// tokens gets its nonce here. The token is returned once and only its hash is stored. `None` when there is no receipt hash (withdrawn, erased or aged
+/// out): a link never comes back.
 pub fn reissue_receipt(
    conn: &mut Connection,
+   key: &ReceiptKey,
    id: i64,
    now: i64,
 ) -> Result<Option<String>, StoreError> {
    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
-   let token = random_token();
-   let changed = tx.execute(
-      "UPDATE submission SET receipt_hash = ?2 WHERE id = ?1 AND receipt_hash IS NOT NULL",
-      params![id, sha256_hex(token.as_bytes())],
-   )?;
-   if changed == 0 {
+   let bumped: Option<(i64, Vec<u8>)> = tx
+      .query_row(
+         "UPDATE submission SET receipt_generation = receipt_generation + 1,
+             receipt_nonce = COALESCE(receipt_nonce, ?2)
+          WHERE id = ?1 AND receipt_hash IS NOT NULL RETURNING receipt_generation, receipt_nonce",
+         params![id, receipt_nonce()],
+         |r| Ok((r.get(0)?, r.get(1)?)),
+      )
+      .optional()?;
+   let Some((generation, nonce)) = bumped else {
       state_of(&tx, id)?;
       return Ok(None);
-   }
+   };
+   let token = key.token(id, generation, &nonce);
+   tx.execute(
+      "UPDATE submission SET receipt_hash = ?2 WHERE id = ?1",
+      params![id, sha256_hex(token.as_bytes())],
+   )?;
    log_event(&tx, id, Actor::Owner, "receipt", now)?;
    tx.commit()?;
    Ok(Some(token))
@@ -468,7 +515,7 @@ fn purge_in(conn: &Connection, id: i64, now: i64) -> Result<(), StoreError> {
       [id],
    )?;
    conn.execute(
-      "UPDATE email_outbox SET subject = '', text = '' WHERE submission_id = ?1",
+      "UPDATE email_outbox SET subject = '', text = '', html = NULL WHERE submission_id = ?1",
       [id],
    )?;
    Ok(())

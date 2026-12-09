@@ -25,7 +25,7 @@ const bareHost = new RegExp(`^${hostLabel}(?:\\.${hostLabel})+\\.?(?::[0-9]+)?$`
 
 const localFields = ['kind', 'title', 'existingEntry', 'claim', 'sources', 'reasoning', 'name', 'email', ...consents] as const;
 const codes = [
-   'required', 'too_long', 'invalid', 'control_chars', 'no_links', 'html', 'https_only', 'sources_count',
+   'required', 'too_long', 'invalid', 'control_chars', 'no_links', 'html', 'https_only', 'host_chars', 'sources_count',
    'email', 'name', 'must_accept', 'notice_changed', 'pow', 'reload', 'rate_limited', 'not_found', 'server',
 ] as const;
 type ErrorCode = typeof codes[number];

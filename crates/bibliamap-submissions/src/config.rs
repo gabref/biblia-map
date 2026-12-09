@@ -153,6 +153,11 @@ impl Config {
       })
    }
 
+   /// The key receipt tokens are derived with, from `CHALLENGE_SECRET`.
+   pub fn receipt_key(&self) -> crate::crypto::ReceiptKey {
+      crate::crypto::ReceiptKey::from_secret(self.challenge_secret.expose().as_bytes())
+   }
+
    pub fn for_tests() -> Config {
       Config {
          resend_api_key: Secret::new("test-resend-key-that-is-long-enough-xx"),

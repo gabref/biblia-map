@@ -57,13 +57,16 @@ impl ResendMailer {
 impl Mailer for ResendMailer {
    fn send<'a>(&'a self, email: &'a Email) -> BoxFuture<'a, Result<(), MailError>> {
       Box::pin(async move {
-         let body = json!({
+         let mut body = json!({
             "from": self.from,
             "to": [email.to],
             "subject": email.subject,
             "text": email.text,
-         })
-         .to_string();
+         });
+         if let Some(html) = &email.html {
+            body["html"] = json!(html);
+         }
+         let body = body.to_string();
          let res = self
             .client
             .post(format!("{}/emails", self.base_url))
@@ -109,6 +112,11 @@ impl Mailer for ResendMailer {
                Some(c) => format!("HTTP 409 {c}"),
                None => "HTTP 409".to_owned(),
             };
+            // Any other 409 is final. One known case: an attempt reached Resend but timed out,
+            // then the owner made a new receipt link before the retry, so the retry carries a
+            // different body under the same Idempotency-Key. The first mail was delivered (with
+            // the link that no longer works) and the row is marked failed. Rare, and the owner
+            // has just made a new link to pass on anyway.
             if code.as_deref() == Some("concurrent_idempotent_requests") {
                Err(MailError::Retry(msg))
             } else {

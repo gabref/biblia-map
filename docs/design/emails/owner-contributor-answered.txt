@@ -1,0 +1,17 @@
+Subject: [BibliaMap] Answer on RS-2026-0007
+
+Answer · RS-2026-0007
+
+The contributor answered
+========================
+
+The contributor answered your question on RS-2026-0007. The submission is back in review. Their answer:
+
+The 2015 printing, vol. 1, p. 460. The 1988 printing has the same text on p. 462.
+
+Open in admin:
+https://bibliamap.example.test/api/admin/submissions/7
+
+-- 
+BibliaMap
+Sent to the owner by the BibliaMap research service.

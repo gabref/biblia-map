@@ -2,6 +2,7 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { useT } from '../../i18n';
 import type { BasePageProps } from '../../routing/pageRegistry';
 import { fetchPrivacyContact } from '../../submissions/api';
+import { NOTICE_VERSION } from '../../submissions/versions';
 
 import './submissions.css';
 
@@ -12,7 +13,12 @@ export function PrivacyPage(_props: BasePageProps): React.ReactElement {
    const { data, error } = useAsyncData(fetchPrivacyContact, []);
 
    return <div className="page-stack submissions-page">
-      <header className="page-header"><h1>{t('privacy.title')}</h1></header>
+      <header className="page-header">
+         <div>
+            <h1>{t('privacy.title')}</h1>
+            <p className="page-description">{t('privacy.version', { version: NOTICE_VERSION })}</p>
+         </div>
+      </header>
       <section className="panel submissions-box">
          <h2>{t('privacy.controller.title')}</h2>
          {data ? <dl className="submissions-contact">
@@ -34,6 +40,9 @@ export function PrivacyPage(_props: BasePageProps): React.ReactElement {
          <h2>{t('privacy.recipients.title')}</h2>
          <p>{t('privacy.recipients.host')}</p>
          <p>{t('privacy.recipients.resend')}</p>
+         <p>{t('privacy.recipients.answers')}</p>
+         <p>{t('privacy.recipients.link')}</p>
+         <p>{t('privacy.recipients.linkcheck')}</p>
          <p>{t('privacy.recipients.transfer')}</p>
       </section>
       <section className="panel submissions-box">

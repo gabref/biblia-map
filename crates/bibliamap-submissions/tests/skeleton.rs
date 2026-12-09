@@ -26,6 +26,54 @@ fn migrations_are_idempotent() {
    });
 }
 
+#[test]
+fn a_version_1_database_gains_receipt_generations_and_html_mail() {
+   let dir = tempfile::tempdir().unwrap();
+   let path = dir.path().join("s.db");
+   {
+      let conn = rusqlite::Connection::open(&path).unwrap();
+      conn
+         .execute_batch(include_str!("../src/migrations/001_init.sql"))
+         .unwrap();
+      conn
+         .execute_batch(
+            "PRAGMA user_version = 1;
+             INSERT INTO submission (id, ref_year, ref_seq, reference, created_at, updated_at, state, kind, lang,
+                notice_version, licence_version, receipt_hash)
+             VALUES (1, 2026, 1, 'RS-2026-0001', 0, 0, 'received', 'event', 'en', 'n', 'l', 'old-random-hash');",
+         )
+         .unwrap();
+   }
+   let db = Db::open(&path).unwrap();
+   db.with(|conn| {
+      let generation: i64 = conn
+         .query_row(
+            "SELECT receipt_generation FROM submission WHERE id = 1",
+            [],
+            |r| r.get(0),
+         )
+         .unwrap();
+      assert_eq!(generation, 0);
+      let nonce: Option<Vec<u8>> = conn
+         .query_row(
+            "SELECT receipt_nonce FROM submission WHERE id = 1",
+            [],
+            |r| r.get(0),
+         )
+         .unwrap();
+      assert_eq!(nonce, None);
+      let html: Option<String> = conn
+         .query_row("SELECT html FROM email_outbox", [], |r| r.get(0))
+         .ok();
+      assert_eq!(html, None);
+      let key = bibliamap_submissions::config::Config::for_tests().receipt_key();
+      assert_eq!(
+         bibliamap_submissions::store::receipt_token(conn, &key, 1).unwrap(),
+         None
+      );
+   });
+}
+
 #[tokio::test]
 async fn health_answers_with_security_headers() {
    let app = TestApp::new();

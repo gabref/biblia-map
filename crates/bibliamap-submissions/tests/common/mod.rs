@@ -330,7 +330,7 @@ pub fn valid_form() -> Value {
       "age16": true,
       "licence": true,
       "privacy": true,
-      "noticeVersion": "2026-12-05",
+      "noticeVersion": "2026-12-09",
       "licenceVersion": "2026-12-05",
       "lang": "en",
       "website": null

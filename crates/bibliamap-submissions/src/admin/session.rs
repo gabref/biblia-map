@@ -29,6 +29,8 @@ pub(crate) const CLEARED_COOKIE: &str =
 pub struct AdminSession {
    pub id_hash: String,
    pub csrf: String,
+   /// The signed-in account's address, shown in the bar.
+   pub email: String,
 }
 
 /// The session id from the `__Host-bm_admin` cookie, if it has the shape of one.
@@ -126,11 +128,22 @@ impl AdminSession {
       let csrf = csrf_for(&state.cfg, id);
       let now = state.clock.now();
       let key = id_hash.clone();
-      let alive = state
+      let email = state
          .db
-         .call(move |conn| touch_session(conn, &key, now))
+         .call(move |conn| -> rusqlite::Result<Option<String>> {
+            if !touch_session(conn, &key, now)? {
+               return Ok(None);
+            }
+            conn
+               .query_row("SELECT email FROM admin WHERE id = 1", [], |r| r.get(0))
+               .optional()
+         })
          .await?;
-      Ok(alive.then_some(AdminSession { id_hash, csrf }))
+      Ok(email.map(|email| AdminSession {
+         id_hash,
+         csrf,
+         email,
+      }))
    }
 
    /// Starts a session (32 random bytes) and returns its `Set-Cookie` value. Expired rows go first.

@@ -36,7 +36,58 @@ async fn a_valid_submission_is_stored_and_the_owner_notified() {
    let sent = app.mailer.sent();
    assert_eq!(sent.len(), 1);
    assert_eq!(sent[0].to, "owner@example.test");
-   assert!(!sent[0].text.contains("anna@example.test") && !sent[0].text.contains("Anna"));
+   assert_eq!(sent[0].subject, "New research: Abraham (RS-2026-0001)");
+}
+
+#[tokio::test]
+async fn the_owner_notice_has_the_whole_submission_and_the_private_link() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["existingEntry"] = json!("https://bibliamap.example.test/timeline?entry=abraham");
+   form["sources"] = json!([
+      {"basis": "scripture", "citation": "Genesis 11:26", "link": null},
+      {"basis": "publication", "citation": "Insight, vol. 1", "link": "https://www.example.org/insight"}
+   ]);
+   let res = app.submit(form.clone()).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().expect("an HTML part");
+   let link = format!("https://bibliamap.example.test/research/status/{token}");
+   for part in [mail.text.as_str(), html] {
+      for needle in [
+         "RS-2026-0001",
+         "Person",
+         "Abraham",
+         "timeline?entry=abraham",
+         form["claim"].as_str().unwrap(),
+         "Genesis 11:26",
+         "Insight, vol. 1",
+         "www.example.org",
+         "Counting back from the exodus.",
+         "Anna",
+         "anna@example.test",
+         "English",
+         "Not flagged",
+         "Contributor’s private link",
+         &link,
+      ] {
+         assert!(part.contains(needle), "{needle} missing in\n{part}");
+      }
+   }
+   assert!(!mail.text.contains("unavailable") && !html.contains("unavailable"));
+   assert!(!mail.text.contains('\u{1}') && !html.contains('\u{1}'));
+   // the outbox row holds a placeholder, never the link
+   let leaked: i64 = app.state.db.with(|c| {
+      c.query_row(
+         "SELECT count(*) FROM email_outbox WHERE text LIKE ?1 OR html LIKE ?1",
+         [format!("%{token}%")],
+         |r| r.get(0),
+      )
+      .unwrap()
+   });
+   assert_eq!(leaked, 0);
 }
 
 #[tokio::test]
@@ -385,7 +436,15 @@ fn frontend_versions_match_the_service() {
       "/../../frontend/src/submissions/versions.ts"
    );
    let text = std::fs::read_to_string(path).unwrap();
-   assert_eq!(text.matches("'2026-12-05'").count(), 2, "{text}");
+   use bibliamap_submissions::validate::{LICENCE_VERSION, NOTICE_VERSION};
+   assert!(
+      text.contains(&format!("NOTICE_VERSION = '{NOTICE_VERSION}';")),
+      "{text}"
+   );
+   assert!(
+      text.contains(&format!("LICENCE_VERSION = '{LICENCE_VERSION}';")),
+      "{text}"
+   );
 }
 
 #[tokio::test]
@@ -399,4 +458,199 @@ async fn the_challenge_is_never_cached() {
          .and_then(|v| v.to_str().ok()),
       Some("no-store")
    );
+}
+
+#[tokio::test]
+async fn the_owner_notice_uses_the_trusted_list_of_the_moment_it_is_sent() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/abc"}
+   ]);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   // queued: a stand-in only
+   let queued: String = app.state.db.with(|c| {
+      c.query_row("SELECT text FROM email_outbox", [], |r| r.get(0))
+         .unwrap()
+   });
+   assert!(!queued.contains("livius"));
+   // the owner trusts the site before the mail goes out
+   app.state.db.with(|c| {
+      let trust =
+         bibliamap_submissions::trust::Trust::load(c, &app.state.cfg.public_base_url).unwrap();
+      bibliamap_submissions::trust::add_site(c, &trust, "livius.org", 1).unwrap();
+   });
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(html.contains("href=\"https://www.livius.org/abc\""));
+   assert!(
+      mail
+         .text
+         .contains("No links to sites outside the trusted list")
+   );
+   // the row now keeps the rendered notice, with the placeholder only
+   let (text, kept): (String, String) = app.state.db.with(|c| {
+      c.query_row("SELECT text, html FROM email_outbox", [], |r| {
+         Ok((r.get(0)?, r.get(1)?))
+      })
+      .unwrap()
+   });
+   assert!(text.contains("livius") && kept.contains("livius"));
+   assert!(!text.contains("/research/status/") && !kept.contains("/research/status/"));
+}
+
+#[tokio::test]
+async fn an_outside_link_in_the_owner_notice_is_text_with_two_checks() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/a?b=1&c=2"}
+   ]);
+   assert_eq!(app.submit(form).await.status, 202);
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(!html.contains("href=\"https://www.livius.org"));
+   assert!(html.contains("href=\"https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.livius.org%2Fa%3Fb%3D1%26c%3D2\""));
+   assert!(html.contains("href=\"https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.livius.org%2Fa%3Fb%3D1%26c%3D2\""));
+   assert!(
+      mail
+         .text
+         .contains("1 link to 1 site outside the trusted list (jw.org, Wikipedia)")
+   );
+   assert!(mail.text.contains("[Unknown site, not linked]"));
+}
+
+#[tokio::test]
+async fn many_outside_links_are_not_spam() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   let sources: Vec<_> = (0..8)
+      .map(|i| json!({"basis": "historical", "citation": format!("c{i}"), "link": format!("https://site{i}.example/x")}))
+      .collect();
+   form["sources"] = json!(sources);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   let reference = reference_of(&res);
+   assert_eq!(column_of(&app, "state", &reference), "received");
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   assert!(
+      mail
+         .text
+         .contains("8 links to 8 sites outside the trusted list")
+   );
+   assert!(
+      mail
+         .html
+         .as_deref()
+         .unwrap()
+         .contains(">More than 5 outside sites</span>")
+   );
+}
+
+fn outbox_row(
+   app: &TestApp,
+) -> (
+   String,
+   Option<String>,
+   Option<i64>,
+   Option<i64>,
+   Option<String>,
+) {
+   app.state.db.with(|c| {
+      c.query_row(
+         "SELECT text, html, sent_at, failed_at, last_error FROM email_outbox",
+         [],
+         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)),
+      )
+      .unwrap()
+   })
+}
+
+#[tokio::test]
+async fn the_marker_guard_checks_the_rendered_notice_not_the_stand_in() {
+   let app = TestApp::new();
+   let res = app.submit(valid_form()).await;
+   assert_eq!(res.status, 202);
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   // queued: the stand-in, itself a U+0001 marker
+   let (queued, ..) = outbox_row(&app);
+   assert_eq!(queued, bibliamap_submissions::mail::notices::OWNER_NOTICE);
+   let d = deliver_due(&app.state).await;
+   assert_eq!(d.sent, 1);
+   // sent after the render and the link: no marker, and the row is not failed
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(
+      !mail.subject.contains('\u{1}') && !mail.text.contains('\u{1}') && !html.contains('\u{1}')
+   );
+   assert!(mail.text.contains(&format!("/research/status/{token}")));
+   let (_, _, sent_at, failed_at, last_error) = outbox_row(&app);
+   assert!(sent_at.is_some());
+   assert_eq!((failed_at, last_error), (None, None));
+}
+
+#[tokio::test]
+async fn a_retried_owner_notice_sends_the_first_rendering() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/abc"}
+   ]);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202);
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   app.mailer
+      .fail_next(bibliamap_submissions::mail::MailError::Retry(
+         "HTTP 503".into(),
+      ));
+   let d = deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.retried), (0, 1));
+   assert!(app.mailer.sent().is_empty());
+   // the first pass rendered the notice into the row, with the placeholder only
+   let (first_text, first_html, sent_at, failed_at, _) = outbox_row(&app);
+   assert_eq!((sent_at, failed_at), (None, None));
+   assert!(first_text.contains("livius") && !first_text.contains("/research/status/"));
+   assert!(first_text.contains(bibliamap_submissions::mail::outbox::RECEIPT_LINK));
+
+   // The owner trusts the site before the retry: the retry still sends the first rendering, under
+   // the same idempotency key, and the link is filled in again.
+   app.state.db.with(|c| {
+      let trust =
+         bibliamap_submissions::trust::Trust::load(c, &app.state.cfg.public_base_url).unwrap();
+      bibliamap_submissions::trust::add_site(c, &trust, "livius.org", 1).unwrap();
+   });
+   app.clock.advance(60);
+   let d = deliver_due(&app.state).await;
+   assert_eq!(d.sent, 1);
+   let sent = app.mailer.sent();
+   assert_eq!(sent.len(), 1);
+   let mail = &sent[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(
+      !html.contains("href=\"https://www.livius.org"),
+      "rendered again"
+   );
+   assert!(mail.text.contains("[Unknown site, not linked]"));
+   let link = format!("https://bibliamap.example.test/research/status/{token}");
+   // the same body as the stored rendering, with the link variant kept and filled in
+   let with_link = |stored: &str| {
+      let on = bibliamap_submissions::mail::outbox::LINK_ON;
+      let off = bibliamap_submissions::mail::outbox::LINK_OFF;
+      let end = bibliamap_submissions::mail::outbox::LINK_END;
+      let (head, rest) = stored.split_once(on).unwrap();
+      let (kept, rest) = rest.split_once(off).unwrap();
+      let (_, tail) = rest.split_once(end).unwrap();
+      format!("{head}{kept}{tail}")
+         .replace(bibliamap_submissions::mail::outbox::RECEIPT_LINK, &link)
+   };
+   assert_eq!(mail.text, with_link(&first_text));
+   assert!(!mail.text.contains("unavailable"));
+   assert!(!mail.text.contains('\u{1}') && !html.contains('\u{1}'));
+   let (text, kept, sent_at, ..) = outbox_row(&app);
+   assert!(sent_at.is_some());
+   assert_eq!((text, kept), (first_text, first_html));
 }

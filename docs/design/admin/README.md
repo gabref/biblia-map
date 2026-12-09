@@ -621,6 +621,72 @@ and one `<p>`, and an `auth-foot` link. It has no session, so it cannot print th
 "← Back to sign in" (`/api/admin/login`) on Check your mail, Too many attempts and Link not
 valid, and "← Back to the admin" (`/api/admin/`) on the others.
 
+### 3.13 Links outside the trusted list (added 2026-12-09)
+
+Trusted = `spam::KNOWN_HOSTS`, the site itself and the owner's own sites (§3.14), each with its
+subdomains (`trust::Trust`). A link is an `<a>` only when it goes to a trusted site and passes
+`validate::safe_link_authority`. Every other link (source, existing entry, or written in the
+text) is never a link: its host, an "Unknown site" chip, the address in a read-only field to copy,
+and two check links that open in a new tab. No script and no new `form-action`: plain links.
+
+```html
+<div class="outside">
+<p class="outside-head"><span class="host host--unknown">www.livius.org</span> <span class="chip chip--warn">Unknown site</span></p>
+<label class="visually-hidden" for="link-s3">Address of the link</label>
+<input type="text" id="link-s3" class="copyline" readonly value="https://www.livius.org/a" autocomplete="off" spellcheck="false">
+<p class="check-links"><a href="https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.livius.org%2Fa" target="_blank" rel="noopener noreferrer">Check with Google Safe Browsing</a> <a href="https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.livius.org%2Fa" target="_blank" rel="noopener noreferrer">Check with VirusTotal</a></p>
+</div>
+```
+
+The whole address is percent-encoded as one component (`trust::encode_component`). An `http://`
+link adds `<span class="chip chip--warn">Not https</span>`; a trusted host whose link could
+mislead shows "Not linked" instead of "Unknown site".
+
+The **Links** card follows Reasoning when the submission has any link: the count, a warning chip
+(gilt, not red) past 5 outside sites, the outside links written in the claim, citations and
+reasoning, and the help line.
+
+```html
+<section class="card" aria-labelledby="links-h">
+<h2 id="links-h">Links</h2>
+<p class="links-sum">7 links to 7 sites outside the trusted list (jw.org, Wikipedia) <span class="chip chip--warn">More than 5 outside sites</span></p>
+<h3 class="label">Written in the text</h3>
+<ul class="outside-list"><li><div class="outside">…</div></li></ul>
+<p class="card-note">Links outside the trusted list are not clickable. Copy them, or check them first with one of the buttons; the link is sent to that service only when you press it. <a href="/api/admin/trusted-sites">Trusted sites</a></p>
+</section>
+```
+
+Outside links never count towards the spam score. The `unknown host` reasons are still stored,
+but the spam card (and the owner email's spam row) leaves them out: the Links card reports
+outside sites, against the list of the moment.
+
+### 3.14 Trusted sites page and the signed-in account (added 2026-12-09)
+
+`GET /api/admin/trusted-sites` (`Section::TrustedSites`, third item of the bar):
+`page page--list`, a lede, an "Add a site" card (one field `host`, `POST …/trusted-sites/add`),
+"Your sites" (each with a `POST …/trusted-sites/remove` form, `host` hidden; removing is
+harmless, so no "I understand" box) or an `.empty` block, then "Built in" with
+`chip chip--plain` labels. Banners: `added`, `removed` (ok), `already` (warn), `bad_host`,
+`shared_host`, `ip_host`, `not_found` (error). Each change writes an `admin_event` row and an info
+log line. `shared_host` refuses a host that would trust a whole namespace of unrelated sites: a
+country registry such as `co.uk` or `gov.it`, or a hosting service such as `github.io` (or a parent
+of one, such as `amazonaws.com`); one site under it, such as `name.github.io`, can be added.
+`ip_host` refuses numeric addresses. Removing checks the spelling only.
+
+```html
+<ul class="sites">
+<li class="site">
+<p class="site-info"><span class="site-host">biblearchaeology.org</span> <span class="site-meta">added <time datetime="2026-12-09">9 Dec 2026</time></span></p>
+<form method="post" action="/api/admin/trusted-sites/remove"><input type="hidden" name="csrf" value="…"><input type="hidden" name="host" value="biblearchaeology.org"><button type="submit" class="btn">Remove<span class="visually-hidden"> biblearchaeology.org</span></button></form>
+</li>
+</ul>
+```
+
+The bar names the account between the sections and Log out:
+`<p class="bar-user"><span class="bar-user-label">Signed in as</span> <span class="bar-email">owner@example.org</span></p>`.
+The address is cut with an ellipsis by CSS when it does not fit. Under 48rem the sections move to
+their own row under the brand, the account and Log out.
+
 ## 4. Route and page map
 
 | Route | Handler | New markup |

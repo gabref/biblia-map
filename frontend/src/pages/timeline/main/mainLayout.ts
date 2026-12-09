@@ -1,8 +1,9 @@
 import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, formatDated, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
 import type { Locale } from '../../../i18n';
@@ -354,9 +355,28 @@ export function blankedTicks(ticks: readonly Tick[], placed: readonly PlacedAxis
    const boxes = placed.filter(p => p.row === 0).flatMap(p => p.boxes);
    return new Set(ticks.filter(tick => {
       if (!tick.label) return false;
-      const half = textWidth(tick.label, AXIS_FONT) / 2;
-      return boxes.some(([ a, b ]) => tick.x + half + gap > a && tick.x - half - gap < b);
+      const [ lo, hi ] = labelBox(tick, AXIS_FONT);
+      return boxes.some(([ a, b ]) => hi + gap > a && lo - gap < b);
    }).map(tick => tick.year));
+}
+/**
+ * One axis's tick labels with the selected years on it: labels they cover are blanked. Only the first B.C.E. label
+ * carries the era (bare numbers follow it); when that one is blanked the next B.C.E. label takes the era, if it fits.
+ */
+export function axisTickLabels(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], locale: Locale, gap = 4): Tick[] {
+   const blanked = blankedTicks(ticks, placed, gap);
+   if (!blanked.size) return [ ...ticks ];
+   const out = ticks.map(tick => blanked.has(tick.year) && tick.label ? { ...tick, label: '', anchor: undefined } : tick);
+   const carrier = ticks.find(tick => tick.zone === 'main' && tick.year <= 0 && tick.label === formatYear(tick.year, locale));
+   if (!carrier || !blanked.has(carrier.year)) return out;
+   const next = out.findIndex(tick => tick.zone === 'main' && tick.year <= 0 && tick.label && tick.x > carrier.x);
+   if (next < 0) return out;
+   const label = formatYear(out[next].year, locale), candidate = { ...out[next], label };
+   const [ lo, hi ] = labelBox(candidate, AXIS_FONT);
+   const others = [ ...out.filter((tick, i) => i !== next && tick.label).map(tick => labelBox(tick, AXIS_FONT)),
+      ...placed.filter(p => p.row === 0).flatMap(p => p.boxes) ];
+   if (others.every(([ a, b ]) => hi + gap <= a || lo - gap >= b)) out[next] = candidate;
+   return out;
 }
 function landingYear(when: When | null, scale: TimeScale, base: Pick<AxisYear, 'key' | 'weight' | 'color'>, locale: Locale): AxisYear | null {
    if (!when) return null;

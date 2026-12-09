@@ -502,3 +502,33 @@ it('stops a lit curve that lands outside the window at the edge, dashed, and say
    const edge = mainScale(props.store, props.window, props.widths).mainStart;
    for (const path of container.querySelectorAll('[data-main-curve]')) expect(path.getAttribute('d')).not.toMatch(new RegExp(`,${edge},[-\\d.]+$`));
 });
+
+it('touch: the year line starts on the focus chapter, shows a sticky readout, and its flag can be dragged', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      expect(container.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
+      expect(container.querySelector('.tl-year-readout')).toHaveTextContent('Year · 625 B.C.E.');
+      const handle = container.querySelector('.tl-year-flag-hit')!;
+      fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 500 });
+      fireEvent.pointerMove(handle, { pointerId: 1, clientX: 300 });
+      fireEvent.pointerUp(handle, { pointerId: 1 });
+      expect(container.querySelector('.tl-year-flag')).not.toHaveTextContent('625 B.C.E.');
+      expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('draws minor ticks as short unlabelled marks with no gridline, and keeps labels inside the chart', async () => {
+   const { container } = await renderChart({ window: [-660, -560] });
+   const marks = [...container.querySelectorAll('[data-window-track] path')].map(p => p.getAttribute('d') ?? '');
+   expect(marks.some(d => /^M[\d.]+ 234\.5v3$/.test(d))).toBe(true);
+   for (const tick of container.querySelectorAll<SVGTextElement>('.main-tick')) {
+      const anchor = tick.getAttribute('text-anchor'), x = Number(tick.getAttribute('x')), w = textWidth(tick.textContent ?? '', 11);
+      const [lo, hi] = anchor === 'start' ? [x, x + w] : anchor === 'end' ? [x - w, x] : [x - w / 2, x + w / 2];
+      expect(lo).toBeGreaterThanOrEqual(0);
+      expect(hi).toBeLessThanOrEqual(1128);
+   }
+});

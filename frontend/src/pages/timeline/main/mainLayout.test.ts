@@ -4,7 +4,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter } from '../../../timeline/contract';
-import { bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+import { axisTickLabels, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -180,4 +180,11 @@ it('puts a book name above every mark in its columns, also another book’s mark
    const labels = bookLabels(marks, true, 236, store, 'en');
    const top = Math.min(...marks.map(m => 236 - 8 - (m.row + 1) * m.cell));
    for (const label of labels) expect(label.y).toBeLessThanOrEqual(top);
+});
+it('hands the B.C.E. era to the next label when a selected year covers the one that carried it', () => {
+   const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const });
+   const ticks = [tick(100, -649, '650 B.C.E.'), tick(200, -599, '600'), tick(300, -549, '550')];
+   const placed = stackAxisYears([{ key: 'w', x1: 104, x2: 104, text: '651 B.C.E.', ends: null, weight: 700, color: 'var(--select)' }]);
+   expect(axisTickLabels(ticks, placed, 'en').map(t => t.label)).toEqual(['', '600 B.C.E.', '550']);
+   expect(axisTickLabels(ticks, [], 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
 });

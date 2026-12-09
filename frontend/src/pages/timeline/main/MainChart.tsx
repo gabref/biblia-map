@@ -12,6 +12,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
+import { spaceTickLabels, tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -20,7 +21,7 @@ import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
-import { YearFlag, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
+import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -28,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, bandNames, blankedTicks, bookLabels, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisTickLabels, bandNames, bookLabels, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    stackAxisYears, visible, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -74,35 +75,20 @@ function curve(x1: number, y1: number, x2: number, y2: number) {
 function diamond(x: number, y: number, r: number) {
    return `M${x} ${y-r}l${r} ${r}l${-r} ${r}l${-r} ${-r}Z`;
 }
-/** Axis labels are 11px (design 1.3); a label is kept only where its box clears the boxes already kept. */
-const TICK_FONT = 11, TICK_GAP = 4;
-function roundness(year: number, notable: boolean) {
-   if (notable) return 10;
-   let n = 0;
-   for (let y = Math.abs(Math.round(year)); y && y % 10 === 0 && n < 9; y /= 10) n++;
-   return n;
-}
-/**
- * The tick marks stay as dense as before (a 30px minimum); labels that would collide at 11px are blanked, rounder
- * years first (1000 before 500 before 100), so the axis keeps the base density wherever the labels fit.
- */
-export function spaceTickLabels(ticks: readonly Tick[], notable: ReadonlySet<number> = new Set()): Tick[] {
-   const order = ticks.map((tick, i) => i).filter(i => ticks[i].label)
-      .sort((a, b) => roundness(ticks[b].year, notable.has(ticks[b].year)) - roundness(ticks[a].year, notable.has(ticks[a].year)) || ticks[a].x - ticks[b].x);
-   const kept: Array<[number, number]> = [], keep = new Set<number>();
-   for (const i of order) {
-      const half = textWidth(ticks[i].label, TICK_FONT) / 2, a = ticks[i].x - half, b = ticks[i].x + half;
-      if (kept.every(([lo, hi]) => b + TICK_GAP <= lo || a >= hi + TICK_GAP)) { kept.push([a, b]); keep.add(i); }
-   }
-   return ticks.map((tick, i) => keep.has(i) || !tick.label ? tick : { ...tick, label: '' });
-}
 const MODERN = [1914, 1945, 2000];
+/**
+ * The shared round-year ticks (X-1) with minor ticks, and in the modern era the three notable years. Labels that would
+ * collide are blanked by the shared spacing (X-2), notable years first.
+ */
 function ticksFor(scale: TimeScale, locale: Locale): Tick[] {
-   const ticks = scale.ticks(30, locale);
+   const ticks = scale.ticks(30, locale, { minor: true });
    if (!scale.zoneOpen('modern')) return spaceTickLabels(ticks);
-   const modern: Tick[] = MODERN.map(year => ({ x: scale.x(year)!, year, zone: 'modern', label: formatYear(year, locale) }));
-   return spaceTickLabels([...ticks.filter(tick => tick.zone !== 'modern' || modern.every(m => Math.abs(m.x - tick.x) >= 30)), ...modern],
-      new Set(MODERN));
+   const modern: Tick[] = MODERN.map(year => {
+      const x = scale.x(year)!, label = formatYear(year, locale);
+      return { x, year, zone: 'modern', label, anchor: tickAnchor(x, textWidth(label, TICK_FONT), scale.gapEnd, scale.modernEnd) };
+   });
+   return spaceTickLabels([...ticks.filter(tick => tick.zone !== 'modern' || modern.every(m => Math.abs(m.x - tick.x) >= (tick.minor ? 6 : 30))), ...modern]
+      .sort((a, b) => a.x - b.x), new Set(MODERN));
 }
 function axisTarget(x: number, scale: TimeScale, notable: number[]): Target | null {
    if (x > scale.modernEnd && scale.zoneOpen('future')) return { kind: 'future' };
@@ -132,14 +118,15 @@ function Zigzag({ x, y }: { x: number; y: number }): React.ReactElement {
 /**
  * Era bands, zone bands, the two axes with their ticks and gridlines. The main-zone copy (`fixed` false) moves with a
  * drag; the fixed copy holds the gap, modern and future zones. `names` are placed once for both copies (M-8);
- * `hidden` lists the keys under the year flag and `blanked` the `axis:year` tick labels a selected year covers (M-4).
+ * `hidden` lists the keys under the year flag; `labels` holds each axis's ticks with the labels a selected year
+ * covers blanked (M-4). Minor ticks are 3px marks without a label or gridline.
  */
-const Backdrop = memo(function Backdrop({ store, scale, offsets, ticks, widths, names, hidden, blanked, fixed = false }: {
-   fixed?: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; ticks: Tick[]; widths: ZoneWidths;
-   names: readonly BandName[]; hidden: string; blanked: string;
+const Backdrop = memo(function Backdrop({ store, scale, offsets, ticks, labels, widths, names, hidden, fixed = false }: {
+   fixed?: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; ticks: Tick[]; labels: readonly [Tick[], Tick[]];
+   widths: ZoneWidths; names: readonly BandName[]; hidden: string;
 }): React.ReactElement {
    const locale = useLocale(), t = useT();
-   const off = new Set(hidden.split(',')), blank = new Set(blanked.split(','));
+   const off = new Set(hidden.split(','));
    const { writingAxis, referredAxis, height } = offsets;
    const today = fixed && widths.modern ? scale.x(new Date().getFullYear()) : null;
    const gap = fixed && widths.gap >= 40 ? gapYears(store, locale).split(' ') : null;
@@ -154,7 +141,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, ticks, widths, 
       {fixed && [1, 2, 3, 4, 5, 6, 7].filter(n => widths.future && (widths.future >= 110 || (widths.future >= 64 ? n % 2 : n === 1 || n === 7)))
          .map(n => <text key={n} x={scale.future(n)} y={35} textAnchor="middle">{n}°</text>)}
       {/* Gridlines at the labelled ticks, behind curves and marks (M-3). */}
-      {ticks.filter(tick => (tick.zone !== 'main') === fixed && tick.label).map(tick =>
+      {ticks.filter(tick => (tick.zone !== 'main') === fixed && tick.label && !tick.minor).map(tick =>
          <path key={'grid' + tick.year} className="main-grid" d={`M${tick.x} ${writingAxis}V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
       {today !== null && <g className="main-today">
          <path d={`M${today} 26V${height - 8}`} stroke="var(--select)" strokeDasharray="4 3" />
@@ -169,8 +156,9 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, ticks, widths, 
             {widths.future > 0 && <><path d={`M${scale.modernEnd} ${y}H${scale.end - 6}`} stroke="var(--line-strong)" strokeDasharray="2 3" />
                <path d={`M${scale.end} ${y}l-6 -3.5v7Z`} fill="var(--line-strong)" /></>}
          </>}
-         {ticks.filter(tick => (tick.zone !== 'main') === fixed).map(tick => <g key={tick.year}><path d={`M${tick.x} ${y-3}v6`} stroke="var(--line-strong)" />
-            {tick.label && !blank.has(axis + ':' + tick.year) && <text className="main-tick" x={tick.x} y={axis === 0 ? y + 15 : y - 6} textAnchor="middle">{tick.label}</text>}</g>)}
+         {labels[axis].filter(tick => (tick.zone !== 'main') === fixed).map(tick => <g key={tick.year}>
+            <path d={tick.minor ? `M${tick.x} ${y-1.5}v3` : `M${tick.x} ${y-3}v6`} stroke="var(--line-strong)" />
+            {tick.label && <text className="main-tick" x={tick.x} y={axis === 0 ? y + 15 : y - 6} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>}</g>)}
       </g>)}
    </g>;
 });
@@ -480,8 +468,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                color: id === focus ? 'var(--select)' : pinColors[pins.indexOf(id)] }];
          }) });
       const writing = stackAxisYears(years.writing), referred = stackAxisYears(years.referred);
-      const blanked = [...[...blankedTicks(ticks, writing)].map(y => '0:' + y), ...[...blankedTicks(ticks, referred)].map(y => '1:' + y)].join(',');
-      return { writing, referred, blanked };
+      const labels = [axisTickLabels(ticks, writing, locale), axisTickLabels(ticks, referred, locale)] as const;
+      return { writing, referred, labels };
    }, [store, store.version, scale, locale, options.hideLow, focus, pins, lanes, markById, ticks]);
    function selectAxis(x: number) {
       const notable = ticks.map(tick => tick.year);
@@ -650,7 +638,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       <VisibleStrip sink={visibleSink} segments={segments} window={window} onWindow={props.onWindow} yearMark={year} />
       <ChartScroll ref={chart.api} width={W} label={t('timeline.view.main.title')} scale={scale} window={drawn}
          onVisible={range => visibleSink.current?.(range)} hostProps={{ className: 'main-drawing',
-            onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
+            // A zone handle or the year flag's handle drags itself, not the window.
+            onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle, .' + YEAR_FLAG_HIT_CLASS); },
             onMouseLeave: () => { hover.leave(); line.onLeave(); } }}>
          <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}
             onMouseMove={e => {
@@ -676,9 +665,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <defs><marker id={id} viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto">
                <path d="M0 0L8 4L0 8Z" fill="context-stroke" /></marker></defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>
-               <Backdrop {...{ store, scale, offsets, ticks, widths, names }} hidden={hiddenNames} blanked={axisYears.blanked} />
+               <Backdrop {...{ store, scale, offsets, ticks, widths, names }} hidden={hiddenNames} labels={axisYears.labels} />
             </WindowTrack>
-            <Backdrop {...{ store, scale, offsets, ticks, widths, names }} hidden={hiddenNames} blanked={axisYears.blanked} fixed />
+            <Backdrop {...{ store, scale, offsets, ticks, widths, names }} hidden={hiddenNames} labels={axisYears.labels} fixed />
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
                {curveLayer}
                {litCurves.map(i => {
@@ -791,7 +780,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             {lanes.has('prophecies') && <Pill y={58}>{t('timeline.main.pill.prophecies')}</Pill>}
             {(['events','people','world','fulfilments'] as const).map(lane => offsets[lane] !== null &&
                <Pill key={lane} y={offsets[lane]+4}>{t(`timeline.main.pill.${lane}`)}</Pill>)}
-            {yearX !== null && year !== null && <YearFlag x={yearX} year={year} pinned={line.pinned} height={height} viewWidth={W} />}
+            {yearX !== null && year !== null && <YearFlag x={yearX} year={year} pinned={line.pinned} height={height} viewWidth={W}
+               onDrag={touch ? clientX => { const value = pointerYear(clientX); if (value !== null) line.onClick(value); } : undefined} />}
             <g onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
                <ZoneHandles handles={[
                   ...(widths.modern ? [{ zone: 'gap' as const, x: scale.mainEnd, width: widths.gap, min: 20, max: 96, def: 52, snap: 12 }] : []),
@@ -800,7 +790,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                ]} viewWidth={W} top={writingAxis === 30 ? 27 : writingAxis + 10} bottom={referredAxis - 16} height={height} onChange={props.onZone} />
             </g>
          </svg>
-         <div className="tl-lane-labels">{pills.map(({ lane, y }) =>
+         <div className="tl-lane-labels">
+            {/* Touch: the year stays readable at the left edge while the drawing scrolls sideways (M-2). */}
+            {touch && <YearReadout year={yearX === null ? null : year} pinned={line.pinned} style={laneLabelStyle(2, W)} />}
+            {pills.map(({ lane, y }) =>
             <span key={lane} className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y - 10, W)}>{t(`timeline.main.pill.${lane}`)}</span>)}</div>
          {hover.card && <HoverCard {...hover.card} viewWidth={host.current?.clientWidth || W} viewHeight={host.current?.clientHeight || height}>
             <strong>{hover.card.item.name}</strong><span>{hover.card.item.date}</span>

@@ -1,11 +1,18 @@
 import { ChevronRight } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import { useT } from '../i18n';
 import { AppLink } from '../routing/AppLink';
 import { preloadPageHref } from '../routing/pageRegistry';
 import { timelineHref, type RouteParams } from '../routing/routes';
 import { TIMELINE_VIEWS, type TimelineViewId } from '../timeline/views';
+
+const EDGE = 8;
+
+/** Top edge for a panel of `height` that wants to start at `top`: fully inside the viewport (it scrolls inside when taller). */
+export function clampPanelTop(top: number, height: number, viewport: number, edge = EDGE): number {
+   return Math.max(edge, Math.min(top, viewport - height - edge));
+}
 
 /**
  * The Timeline view list for the folded left menu (the sub-list is hidden there). A native disclosure button
@@ -31,6 +38,26 @@ export function RailViewsFlyout({ active, params }: { active: TimelineViewId | n
       document.addEventListener('pointerdown', onPointerDown);
 
       return () => document.removeEventListener('pointerdown', onPointerDown);
+   }, [ open ]);
+
+   useLayoutEffect(() => {
+      if (open && panel.current) setTop((current) => clampPanelTop(current, panel.current?.offsetHeight ?? 0, window.innerHeight));
+   }, [ open ]);
+
+   // A moved sidebar or a resized window would leave the panel stranded.
+   useEffect(() => {
+      if (!open) return undefined;
+
+      const close = (): void => setOpen(false);
+      const sidebar = wrap.current?.closest('.sidebar');
+
+      window.addEventListener('resize', close);
+      sidebar?.addEventListener('scroll', close);
+
+      return () => {
+         window.removeEventListener('resize', close);
+         sidebar?.removeEventListener('scroll', close);
+      };
    }, [ open ]);
 
    useEffect(() => {

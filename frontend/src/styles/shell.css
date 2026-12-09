@@ -893,6 +893,8 @@
       z-index: var(--z-nav);
       display: grid;
       min-width: 12rem;
+      max-height: calc(100dvh - 16px);
+      overflow-y: auto;
       padding: var(--space-2);
       color: var(--ink-2);
       background: var(--surface-raised);

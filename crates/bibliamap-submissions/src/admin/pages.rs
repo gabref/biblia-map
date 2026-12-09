@@ -16,8 +16,8 @@ use super::session::{AdminSession, check_post};
 use crate::http::AppState;
 use crate::mail::notices;
 use crate::model::{Actor, State as Stage};
-use crate::spam;
 use crate::store::{self, Credit, StoreError, Submission};
+use crate::trust::Trust;
 use crate::validate::{check_name, clean_text};
 
 /// States shown when no `?state=` is given: the ones that wait for the owner.
@@ -97,8 +97,8 @@ fn not_found() -> Response {
    )
 }
 
-fn nav(csrf: &str, current: Section) -> String {
-   html::admin_bar(csrf, current)
+fn nav(session: &AdminSession, current: Section) -> String {
+   html::admin_bar(&session.csrf, &session.email, current)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -218,7 +218,7 @@ pub async fn list(
    let body = format!(
       "{}\n<main id=\"main\" class=\"page page--list\">\n<header class=\"page-head\">\n<h1>Submissions</h1>\n</header>\n{}{tabs}\
        <div class=\"list-head\">\n<h2>{heading}</h2>\n<p>{line}</p>\n</div>\n{cards}</main>",
-      nav(&session.csrf, Section::Submissions),
+      nav(&session, Section::Submissions),
       flash_html(query.flash.as_deref())
    );
    html::page("Submissions", &body)
@@ -367,9 +367,11 @@ pub(super) struct Detail {
    pub credit: Option<Credit>,
    pub questions: Vec<store::Question>,
    pub events: Vec<Event>,
+   /// The trusted list now: decides which links are clickable.
+   pub trust: Trust,
 }
 
-fn load_detail(conn: &Connection, id: i64) -> Result<Option<Detail>, StoreError> {
+fn load_detail(conn: &Connection, id: i64, base_url: &str) -> Result<Option<Detail>, StoreError> {
    let Some(sub) = store::load(conn, id)? else {
       return Ok(None);
    };
@@ -394,6 +396,7 @@ fn load_detail(conn: &Connection, id: i64) -> Result<Option<Detail>, StoreError>
       credit,
       questions,
       events,
+      trust: Trust::load(conn, base_url)?,
    }))
 }
 
@@ -404,13 +407,17 @@ pub async fn detail(
    Path(id): Path<i64>,
    Query(query): Query<FlashQuery>,
 ) -> Response {
-   match state.db.call(move |conn| load_detail(conn, id)).await {
+   let base = state.cfg.public_base_url.clone();
+   match state
+      .db
+      .call(move |conn| load_detail(conn, id, &base))
+      .await
+   {
       Ok(Some(d)) => {
-         let site_host = spam::host_of(&state.cfg.public_base_url).unwrap_or_default();
          let body = format!(
             "{}\n{}",
-            nav(&session.csrf, Section::Submissions),
-            detail::render(&d, &session.csrf, query.flash.as_deref(), &site_host)
+            nav(&session, Section::Submissions),
+            detail::render(&d, &session.csrf, query.flash.as_deref())
          );
          html::page(&d.sub.reference, &body)
       }
@@ -767,7 +774,7 @@ pub async fn erase_page(
        <label class=\"check\"><input type=\"checkbox\" name=\"understood\" value=\"1\" required> <span>I understand that this is permanent.</span></label>\n\
        <div class=\"btn-row\">\n<button type=\"submit\" class=\"btn btn--danger-solid btn--needs-check\" name=\"confirm\" value=\"1\">Delete personal data</button>\n\
        <a class=\"btn\" href=\"{back}\">Cancel</a>\n</div>\n</form>\n</section>\n</main>",
-      nav(&session.csrf, Section::Submissions),
+      nav(&session, Section::Submissions),
       escape(&sub.reference),
       csrf_field(&session.csrf)
    );
@@ -819,7 +826,7 @@ pub async fn receipt_link(
          let url = format!("{}/research/status/{token}", state.cfg.public_base_url);
          let body = format!(
             "{}\n{}",
-            nav(&session.csrf, Section::Submissions),
+            nav(&session, Section::Submissions),
             receipt_link_main(id, &url)
          );
          html::page("New receipt link", &body)
@@ -901,7 +908,7 @@ pub async fn credits(
    let body = format!(
       "{}\n<main id=\"main\" class=\"page page--list\">\n<header class=\"page-head\">\n<h1>Credits</h1>\n</header>\n\
        <p class=\"lede\">The names shown as “Research by …” on timeline entries. A name appears only when its submission is published and the contributor asked to be named.</p>\n{}{lists}</main>",
-      nav(csrf, Section::Credits),
+      nav(&session, Section::Credits),
       flash_html(query.flash.as_deref())
    );
    html::page("Credits", &body)
@@ -1174,6 +1181,188 @@ pub async fn credit_clear(
       return to_credits(Some("confirm"));
    }
    change_credit(state, cid, CreditChange::Clear, None).await
+}
+
+// ---------------------------------------------------------------------------------------------
+// Trusted sites
+
+const SITES: &str = "/api/admin/trusted-sites";
+
+/// The banner of the Trusted sites page: `(class, role, text)`.
+fn site_flash(code: Option<&str>) -> String {
+   let (class, role, text) = match code {
+      Some("added") => (
+         "banner--ok",
+         "status",
+         "Added. Links to that site and its subdomains are now clickable.",
+      ),
+      Some("removed") => (
+         "banner--ok",
+         "status",
+         "Removed. Links to that site are shown as text again.",
+      ),
+      Some("already") => (
+         "banner--warn",
+         "status",
+         "Nothing was added: that site is already trusted (built in, on your list, or under a site that is).",
+      ),
+      Some("bad_host") => (
+         "banner--error",
+         "alert",
+         "Not added: type only the site’s address, e.g. biblearchaeology.org: letters a–z, digits, dots and hyphens, with at least one dot. For an address with accents, use it as the browser bar shows it (xn--…).",
+      ),
+      Some("not_found") => (
+         "banner--error",
+         "alert",
+         "Nothing was removed: that site is not on your list. Built-in sites cannot be removed.",
+      ),
+      _ => return String::new(),
+   };
+   format!(
+      "<p class=\"banner {class}\" role=\"{role}\">{}</p>\n",
+      escape(text)
+   )
+}
+
+/// `GET /api/admin/trusted-sites`: the built-in list, the owner's sites, and a form to add one.
+pub async fn trusted_sites(
+   State(state): State<AppState>,
+   session: AdminSession,
+   Query(query): Query<FlashQuery>,
+) -> Response {
+   let base = state.cfg.public_base_url.clone();
+   let loaded = state
+      .db
+      .call(move |conn| -> rusqlite::Result<_> {
+         Ok((crate::trust::own_sites(conn)?, Trust::load(conn, &base)?))
+      })
+      .await;
+   let (own, trust) = match loaded {
+      Ok(v) => v,
+      Err(err) => return db_failed(err.into()),
+   };
+   let csrf = csrf_field(&session.csrf);
+   let own_html = if own.is_empty() {
+      "<div class=\"empty\">\n<p class=\"empty-title\">No sites of your own</p>\n<p>Only the built-in sites below are trusted.</p>\n</div>\n".to_owned()
+   } else {
+      let items: String = own
+         .iter()
+         .map(|(host, at)| {
+            let host = escape(host);
+            format!(
+               "<li class=\"site\">\n<p class=\"site-info\"><span class=\"site-host\">{host}</span> <span class=\"site-meta\">added {}</span></p>\n\
+                <form method=\"post\" action=\"{SITES}/remove\">{csrf}<input type=\"hidden\" name=\"host\" value=\"{host}\"><button type=\"submit\" class=\"btn\">Remove<span class=\"visually-hidden\"> {host}</span></button></form>\n</li>\n",
+               day_tag(*at, "")
+            )
+         })
+         .collect();
+      format!("<ul class=\"sites\">\n{items}</ul>\n")
+   };
+   let mut built: Vec<(String, &str)> = crate::trust::built_in()
+      .iter()
+      .map(|h| ((*h).to_owned(), "Built in"))
+      .collect();
+   if !trust.site_host().is_empty() {
+      built.push((trust.site_host().to_owned(), "This site"));
+   }
+   let built_html: String = built
+      .iter()
+      .map(|(host, chip)| {
+         format!(
+            "<li class=\"site\">\n<p class=\"site-info\"><span class=\"site-host\">{}</span> <span class=\"chip chip--plain\">{chip}</span></p>\n</li>\n",
+            escape(host)
+         )
+      })
+      .collect();
+   let body = format!(
+      "{}\n<main id=\"main\" class=\"page page--list\">\n<header class=\"page-head\">\n<h1>Trusted sites</h1>\n</header>\n{}\
+       <p class=\"lede\">Links to these sites, and to their subdomains, are clickable in the admin pages and in your emails. Links to any other site are shown as text to copy, with buttons to check them first. The list never changes the spam check.</p>\n\
+       <section class=\"card\" aria-labelledby=\"add-h\">\n<h2 id=\"add-h\">Add a site</h2>\n\
+       <form method=\"post\" action=\"{SITES}/add\">{csrf}\n<div class=\"field\">\n<label for=\"host\">Site address</label>\n\
+       <input type=\"text\" id=\"host\" name=\"host\" maxlength=\"300\" required autocapitalize=\"none\" autocomplete=\"off\" spellcheck=\"false\" inputmode=\"url\" aria-describedby=\"host-hint\">\n\
+       <p class=\"hint\" id=\"host-hint\">The address only, e.g. <span class=\"mono\">biblearchaeology.org</span>. Its subdomains count too: <span class=\"mono\">www.biblearchaeology.org</span> is then trusted as well.</p>\n</div>\n\
+       <button type=\"submit\" class=\"btn btn--primary\">Add site</button>\n</form>\n</section>\n\
+       <h2 class=\"section-title\">Your sites <span class=\"count\">{}</span></h2>\n{own_html}\
+       <h2 class=\"section-title\">Built in <span class=\"count\">{}</span></h2>\n<ul class=\"sites\">\n{built_html}</ul>\n</main>",
+      nav(&session, Section::TrustedSites),
+      site_flash(query.flash.as_deref()),
+      own.len(),
+      built.len()
+   );
+   html::page("Trusted sites", &body)
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+pub struct SiteForm {
+   csrf: String,
+   host: String,
+}
+
+fn to_sites(code: &str) -> Response {
+   see_other(&format!("{SITES}?flash={code}"))
+}
+
+/// `POST /api/admin/trusted-sites/add`
+pub async fn trusted_site_add(
+   State(state): State<AppState>,
+   session: AdminSession,
+   headers: HeaderMap,
+   Form(form): Form<SiteForm>,
+) -> Response {
+   if !post_ok(&state, &headers, &session, &form.csrf) {
+      return forbidden();
+   }
+   let Ok(host) = crate::trust::normalize_host(&form.host) else {
+      return to_sites("bad_host");
+   };
+   let now = state.clock.now();
+   let base = state.cfg.public_base_url.clone();
+   let logged = host.clone();
+   let done = state
+      .db
+      .call(move |conn| {
+         let trust = Trust::load(conn, &base)?;
+         crate::trust::add_site(conn, &trust, &host, now)
+      })
+      .await;
+   match done {
+      Ok(crate::trust::Added::Added) => {
+         tracing::info!("admin: trusted site added: {logged}");
+         to_sites("added")
+      }
+      Ok(crate::trust::Added::AlreadyTrusted) => to_sites("already"),
+      Err(err) => db_failed(err.into()),
+   }
+}
+
+/// `POST /api/admin/trusted-sites/remove`
+pub async fn trusted_site_remove(
+   State(state): State<AppState>,
+   session: AdminSession,
+   headers: HeaderMap,
+   Form(form): Form<SiteForm>,
+) -> Response {
+   if !post_ok(&state, &headers, &session, &form.csrf) {
+      return forbidden();
+   }
+   let Ok(host) = crate::trust::normalize_host(&form.host) else {
+      return to_sites("not_found");
+   };
+   let now = state.clock.now();
+   let logged = host.clone();
+   let done = state
+      .db
+      .call(move |conn| crate::trust::remove_site(conn, &host, now))
+      .await;
+   match done {
+      Ok(true) => {
+         tracing::info!("admin: trusted site removed: {logged}");
+         to_sites("removed")
+      }
+      Ok(false) => to_sites("not_found"),
+      Err(err) => db_failed(err.into()),
+   }
 }
 
 #[cfg(test)]

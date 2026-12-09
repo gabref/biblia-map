@@ -839,15 +839,23 @@ async fn detail_pages_follow_the_design_markup() {
    assert!(html.contains("<section class=\"next next--received\""));
    assert!(html.contains("The contributor sees: <b>“Sent”</b>."));
    assert!(html.contains("<dd><a href=\"https://bibliamap.example.test/timeline/people/abraham\" rel=\"noreferrer noopener\">"));
-   // sources: known hosts plain, unknown ones flagged, http never linked
-   assert!(html.contains("<span class=\"host\">wol.jw.org</span>"));
-   assert!(html.contains("<span class=\"host host--unknown\">www.livius.org</span>"));
-   assert!(html.contains("<a href=\"https://www.livius.org/a\" rel=\"noreferrer noopener\">"));
+   // sources: trusted hosts linked, outside ones never: text to copy and two check links
+   assert!(html.contains("<a href=\"https://wol.jw.org/en/x\" rel=\"noreferrer noopener\"><span class=\"host\">wol.jw.org</span>"));
+   assert!(html.contains("<span class=\"host host--unknown\">www.livius.org</span> <span class=\"chip chip--warn\">Unknown site</span>"));
+   assert!(!html.contains("href=\"https://www.livius.org"));
+   assert!(html.contains("<input type=\"text\" id=\"link-s3\" class=\"copyline\" readonly value=\"https://www.livius.org/a\""));
+   assert!(html.contains("<a href=\"https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.livius.org%2Fa\" target=\"_blank\" rel=\"noopener noreferrer\">Check with Google Safe Browsing</a>"));
+   assert!(html.contains("<a href=\"https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.livius.org%2Fa\" target=\"_blank\" rel=\"noopener noreferrer\">Check with VirusTotal</a>"));
    assert!(!html.contains("href=\"http://odd.example.biz"));
-   assert!(html.contains("Not https, not linked"));
+   assert!(html.contains("<span class=\"chip chip--warn\">Not https</span>"));
    assert!(html.contains("<p class=\"source-link muted\">No link given</p>"));
    assert!(html.contains("<h2 id=\"sources-h\">Sources <span class=\"count\">4</span></h2>"));
-   assert!(html.contains("Unknown site</b> means"));
+   // the links summary and the help line
+   assert!(html.contains(
+      "<p class=\"links-sum\">2 links to 2 sites outside the trusted list (jw.org, Wikipedia)</p>"
+   ));
+   assert!(!html.contains("More than 5 outside sites"));
+   assert!(html.contains("Links outside the trusted list are not clickable. Copy them, or check them first with one of the buttons; the link is sent to that service only when you press it."));
    // text is shown with .text, never in <pre>
    assert!(html.contains("<p class=\"reasoning text\">Counting back from the exodus.</p>"));
    assert!(!html.contains("<pre"));
@@ -921,7 +929,8 @@ async fn a_conversation_and_a_spam_check_are_told_in_plain_words() {
       .text();
    assert!(html.contains("<h2 id=\"spam-h\">Why the spam check stopped it</h2>"));
    assert!(html.contains("<li><span>honeypot</span></li>"));
-   assert!(html.contains("<span class=\"host host--unknown\">spam.example.biz</span>"));
+   // outside sites are no spam signal: the Links card has them
+   assert!(!html.contains("Link to a site that is not on the known list"));
    assert!(html.contains("1 link uses http, not https"));
    assert!(html.contains("<b>Automatic check</b> marked it as Spam when it arrived"));
    assert!(html.contains(">Not spam</button>"));
@@ -1087,4 +1096,210 @@ async fn spam_texts_tell_the_truth_and_closed_credits_are_not_promised() {
    assert!(html.contains("The contributor sees: <b>“Not used”</b>.</p>"));
    let credits = page(&app, &s, "/api/admin/credits").await.text();
    assert!(credits.contains("Not shown: submission closed"));
+}
+
+#[tokio::test]
+async fn many_outside_sites_get_a_warning_and_links_in_the_text_are_listed() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let mut form = valid_form();
+   form["claim"] =
+      json!("See https://a.example/1 and https://b.example/2?x=1&y=#z and https://wol.jw.org/w");
+   form["reasoning"] =
+      json!("Also https://c.example/ https://d.example/ https://e.example/ https://f.example/");
+   let row = make(&app, form).await;
+   assert_eq!(
+      state_of(&app, row.id),
+      "received",
+      "outside links are not spam"
+   );
+   let html = page(&app, &s, &format!("/api/admin/submissions/{}", row.id))
+      .await
+      .text();
+   assert!(html.contains("6 links to 6 sites outside the trusted list (jw.org, Wikipedia) <span class=\"chip chip--warn\">More than 5 outside sites</span>"));
+   assert!(html.contains("<h3 class=\"label\">Written in the text</h3>"));
+   assert!(html.contains("value=\"https://b.example/2?x=1&amp;y=#z\""));
+   assert!(html.contains("search?url=https%3A%2F%2Fb.example%2F2%3Fx%3D1%26y%3D%23z\""));
+   assert!(!html.contains("href=\"https://a.example"));
+   // a trusted link in the text is not listed
+   assert!(!html.contains("value=\"https://wol.jw.org/w\""));
+   assert!(!html.contains("style=") && !html.contains("<script"));
+}
+
+#[tokio::test]
+async fn the_owner_list_makes_links_clickable() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/a"}
+   ]);
+   let row = make(&app, form).await;
+   let uri = format!("/api/admin/submissions/{}", row.id);
+   assert!(
+      !page(&app, &s, &uri)
+         .await
+         .text()
+         .contains("href=\"https://www.livius.org/a\"")
+   );
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "livius.org")],
+   )
+   .await;
+   assert_eq!(res.status, 303);
+   let html = page(&app, &s, &uri).await.text();
+   assert!(html.contains("<a href=\"https://www.livius.org/a\" rel=\"noreferrer noopener\"><span class=\"host\">www.livius.org</span>"));
+   assert!(html.contains(
+      "No links to sites outside the trusted list (jw.org, Wikipedia and your trusted sites)"
+   ));
+}
+
+#[tokio::test]
+async fn trusted_sites_are_added_and_removed() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let html = page(&app, &s, "/api/admin/trusted-sites").await.text();
+   assert!(
+      html.contains("<a href=\"/api/admin/trusted-sites\" aria-current=\"page\">Trusted sites</a>")
+   );
+   for host in [
+      "jw.org",
+      "www.jw.org",
+      "wol.jw.org",
+      "wikipedia.org",
+      "bibliamap.example.test",
+   ] {
+      assert!(
+         html.contains(&format!("<span class=\"site-host\">{host}</span>")),
+         "{host}"
+      );
+   }
+   assert!(html.contains("<span class=\"chip chip--plain\">Built in</span>"));
+   assert!(!html.contains("style=") && !html.contains("<script"));
+
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", " https://BibleArchaeology.org/x ")],
+   )
+   .await;
+   assert_eq!(res.status, 303);
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=added");
+   let html = page(&app, &s, "/api/admin/trusted-sites?flash=added")
+      .await
+      .text();
+   assert!(html.contains("<span class=\"site-host\">biblearchaeology.org</span>"));
+   assert!(html.contains("banner--ok"));
+   assert!(html.contains("<input type=\"hidden\" name=\"host\" value=\"biblearchaeology.org\">"));
+
+   // refused and already trusted
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "exämple.org")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=bad_host");
+   let html = page(&app, &s, "/api/admin/trusted-sites?flash=bad_host")
+      .await
+      .text();
+   assert!(html.contains("banner--error"));
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/add",
+      &[("host", "www.biblearchaeology.org")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=already");
+
+   // remove
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/remove",
+      &[("host", "biblearchaeology.org")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=removed");
+   let res = post(
+      &app,
+      &s,
+      "/api/admin/trusted-sites/remove",
+      &[("host", "jw.org")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/trusted-sites?flash=not_found");
+   let events: Vec<String> = app.state.db.with(|c| {
+      c.prepare("SELECT action || ' ' || detail FROM admin_event ORDER BY id")
+         .unwrap()
+         .query_map([], |r| r.get(0))
+         .unwrap()
+         .collect::<Result<_, _>>()
+         .unwrap()
+   });
+   assert_eq!(
+      events,
+      [
+         "trusted_site_add biblearchaeology.org",
+         "trusted_site_remove biblearchaeology.org"
+      ]
+   );
+}
+
+#[tokio::test]
+async fn trusted_site_changes_need_the_csrf_token_and_the_origin() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let origin = app.state.cfg.public_base_url.clone();
+   for path in [
+      "/api/admin/trusted-sites/add",
+      "/api/admin/trusted-sites/remove",
+   ] {
+      let res = app
+         .post_form_as(
+            path,
+            &[("csrf", "wrong"), ("host", "example.org")],
+            Some(&s.0),
+            Some(&origin),
+            "203.0.113.9",
+         )
+         .await;
+      assert_eq!(res.status, 403, "{path} without the CSRF token");
+      let res = app
+         .post_form_as(
+            path,
+            &[("csrf", s.1.as_str()), ("host", "example.org")],
+            Some(&s.0),
+            Some("https://evil.example"),
+            "203.0.113.9",
+         )
+         .await;
+      assert_eq!(res.status, 403, "{path} from another origin");
+   }
+   let n: i64 = app.state.db.with(|c| {
+      c.query_row("SELECT count(*) FROM trusted_site", [], |r| r.get(0))
+         .unwrap()
+   });
+   assert_eq!(n, 0);
+}
+
+#[tokio::test]
+async fn the_bar_shows_who_is_signed_in() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE admin SET email = 'o<b>wner@example.test' WHERE id = 1",
+         [],
+      )
+      .unwrap()
+   });
+   let html = page(&app, &s, "/api/admin/").await.text();
+   assert!(html.contains("<span class=\"bar-user-label\">Signed in as</span> <span class=\"bar-email\">o&lt;b&gt;wner@example.test</span>"));
 }

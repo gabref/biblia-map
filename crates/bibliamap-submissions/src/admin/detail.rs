@@ -9,14 +9,15 @@ use super::labels::{
 };
 use super::pages::{Detail, flash_html, ingest_notes};
 use crate::model::{Actor, State as Stage, can_move};
-use crate::spam::{host_of, known_host};
+use crate::spam::host_of;
 use crate::store::{Credit, Submission};
+use crate::trust::{self, Trust};
 
 const REASON_MAX: usize = 600;
 const QUESTION_MAX: usize = 10_000;
 
 /// The whole `<main>` of the page (the bar is added by the caller).
-pub(super) fn render(d: &Detail, csrf: &str, flash: Option<&str>, site_host: &str) -> String {
+pub(super) fn render(d: &Detail, csrf: &str, flash: Option<&str>) -> String {
    let s = &d.sub;
    let mut out = String::from("<main id=\"main\" class=\"page\">\n");
    out.push_str("<p class=\"crumb\"><a href=\"/api/admin/\">← Submissions</a></p>\n");
@@ -31,9 +32,10 @@ pub(super) fn render(d: &Detail, csrf: &str, flash: Option<&str>, site_host: &st
    out.push_str(&next_box(s));
    out.push_str("<div class=\"detail\">\n<div class=\"detail-main\">\n");
    out.push_str(&spam_card(s));
-   out.push_str(&claim_card(s));
-   out.push_str(&sources_card(s, site_host));
+   out.push_str(&claim_card(s, &d.trust));
+   out.push_str(&sources_card(s, &d.trust));
    out.push_str(&reasoning_card(s));
+   out.push_str(&links_card(s, &d.trust));
    out.push_str(&talk_card(d));
    out.push_str(&contributor_card(s, d.credit.as_ref()));
    out.push_str(&notes_block(d));
@@ -124,7 +126,14 @@ fn next_box(s: &Submission) -> String {
 }
 
 fn spam_card(s: &Submission) -> String {
-   if s.spam_reasons.is_empty() {
+   // Outside sites are not spam signals: the Links card reports them, with the current list.
+   let reasons: Vec<String> = s
+      .spam_reasons
+      .iter()
+      .filter(|r| !r.starts_with("unknown host "))
+      .cloned()
+      .collect();
+   if reasons.is_empty() {
       return String::new();
    }
    let title = if s.state == Stage::Spam {
@@ -134,23 +143,25 @@ fn spam_card(s: &Submission) -> String {
    };
    format!(
       "<section class=\"card\" aria-labelledby=\"spam-h\">\n<h2 id=\"spam-h\">{title}</h2>\n<ul class=\"signals\">\n{}</ul>\n\
-       <p class=\"card-note\">Spam score {}. Known sites are jw.org, wol.jw.org, wikipedia.org and BibliaMap itself.</p>\n</section>\n",
-      spam_signals_html(&s.spam_reasons),
+       <p class=\"card-note\">Spam score {}. Links to sites outside the trusted list never count: see Links.</p>\n</section>\n",
+      spam_signals_html(&reasons),
       s.spam_score
    )
 }
 
-fn claim_card(s: &Submission) -> String {
+fn claim_card(s: &Submission, trust: &Trust) -> String {
    let claim = match s.claim.as_deref() {
       Some(c) if !c.is_empty() => format!("<p class=\"claim text\">{}</p>\n", escape(c)),
       _ => "<p class=\"muted\">Content erased</p>\n".to_owned(),
    };
    let existing = match s.existing_entry.as_deref() {
-      Some(url) if url.starts_with("https://") => format!(
-         "<a href=\"{0}\" rel=\"noreferrer noopener\">{0}</a>",
-         escape(url)
-      ),
-      Some(url) if !url.is_empty() => escape(url),
+      Some(url) if !url.is_empty() => match trust.clickable(url) {
+         Some(_) => format!(
+            "<a href=\"{0}\" rel=\"noreferrer noopener\">{0}</a>",
+            escape(url)
+         ),
+         None => outside_link(url, "link-entry", trust),
+      },
       _ => "<span class=\"muted\">None: this would be a new entry</span>".to_owned(),
    };
    format!(
@@ -159,7 +170,39 @@ fn claim_card(s: &Submission) -> String {
    )
 }
 
-fn sources_card(s: &Submission, site_host: &str) -> String {
+/// A link to a site outside the trusted list (or one that could mislead): never a link. Its host
+/// with an "Unknown site" chip, the address in a read-only field to copy, and two links that send
+/// it to a checking service only when pressed. `id` names the field. A link to a trusted site
+/// lands here only when it could mislead; it is marked "Not linked" instead of "Unknown site".
+pub(super) fn outside_link(url: &str, id: &str, trust: &Trust) -> String {
+   let known = trust.trusts_link(url);
+   let (host_class, chip) = if known {
+      ("host", "Not linked")
+   } else {
+      ("host host--unknown", "Unknown site")
+   };
+   let host = host_of(url).map_or_else(String::new, |h| {
+      format!("<span class=\"{host_class}\">{}</span> ", escape(&h))
+   });
+   let http = if url.starts_with("http://") {
+      " <span class=\"chip chip--warn\">Not https</span>"
+   } else {
+      ""
+   };
+   format!(
+      "<div class=\"outside\">\n<p class=\"outside-head\">{host}<span class=\"chip chip--warn\">{chip}</span>{http}</p>\n\
+       <label class=\"visually-hidden\" for=\"{id}\">Address of the link</label>\n\
+       <input type=\"text\" id=\"{id}\" class=\"copyline\" readonly value=\"{url}\" autocomplete=\"off\" spellcheck=\"false\">\n\
+       <p class=\"check-links\"><a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">{}</a> <a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\">{}</a></p>\n</div>",
+      escape(&trust::google_check(url)),
+      trust::GOOGLE_LABEL,
+      escape(&trust::virustotal_check(url)),
+      trust::VIRUSTOTAL_LABEL,
+      url = escape(url),
+   )
+}
+
+fn sources_card(s: &Submission, trust: &Trust) -> String {
    let mut out = format!(
       "<section class=\"card\" aria-labelledby=\"sources-h\">\n<h2 id=\"sources-h\">Sources <span class=\"count\">{}</span></h2>\n",
       s.sources.len()
@@ -168,42 +211,23 @@ fn sources_card(s: &Submission, site_host: &str) -> String {
       out.push_str("<p class=\"muted\">None</p>\n</section>\n");
       return out;
    }
-   let mut any_unknown = false;
    out.push_str("<ol class=\"sources\">\n");
-   for src in &s.sources {
+   for (i, src) in s.sources.iter().enumerate() {
       let link = src.link.as_deref().filter(|l| !l.is_empty());
       let link_html = match link {
          None => "<p class=\"source-link muted\">No link given</p>".to_owned(),
-         Some(l) => {
-            let host = host_of(l);
-            let unknown = host.as_deref().is_some_and(|h| !known_host(h, site_host));
-            any_unknown |= unknown;
-            let host_html = host.as_deref().map_or_else(String::new, |h| {
-               let class = if unknown {
-                  "host host--unknown"
-               } else {
-                  "host"
-               };
-               format!("<span class=\"{class}\">{}</span> ", escape(h))
-            });
-            // The warning sits right after the host, so the two never part.
-            let warn = if unknown {
-               "<span class=\"chip chip--warn\">Unknown site</span> "
-            } else {
-               ""
-            };
-            let url = format!("<span class=\"url\">{}</span>", escape(l));
-            if l.starts_with("https://") {
+         Some(l) => match trust.clickable(l) {
+            Some(_) => {
+               let host = host_of(l).map_or_else(String::new, |h| {
+                  format!("<span class=\"host\">{}</span> ", escape(&h))
+               });
                format!(
-                  "<p class=\"source-link\"><a href=\"{}\" rel=\"noreferrer noopener\">{host_html}{warn}{url}</a></p>",
+                  "<p class=\"source-link\"><a href=\"{0}\" rel=\"noreferrer noopener\">{host}<span class=\"url\">{0}</span></a></p>",
                   escape(l)
                )
-            } else {
-               format!(
-                  "<p class=\"source-link\">{host_html}{warn}{url} <span class=\"chip chip--warn\">Not https, not linked</span></p>"
-               )
             }
-         }
+            None => outside_link(l, &format!("link-s{}", i + 1), trust),
+         },
       };
       out.push_str(&format!(
          "<li class=\"source\">\n<p><span class=\"chip chip--plain\">{}</span></p>\n<p class=\"source-cite\">{}</p>\n{link_html}\n</li>\n",
@@ -211,12 +235,49 @@ fn sources_card(s: &Submission, site_host: &str) -> String {
          escape(&src.citation)
       ));
    }
-   out.push_str("</ol>\n");
-   if any_unknown {
-      out.push_str("<p class=\"card-note\"><b>Unknown site</b> means: not jw.org, wol.jw.org, wikipedia.org or BibliaMap. Read the address before you open it.</p>\n");
-   }
-   out.push_str("</section>\n");
+   out.push_str("</ol>\n</section>\n");
    out
+}
+
+/// The help line under the links: what "not clickable" means and when a link leaves the admin.
+pub(super) const LINKS_HELP: &str = "Links outside the trusted list are not clickable. Copy them, or check them first with one of the buttons; the link is sent to that service only when you press it.";
+
+/// How many links go outside the trusted list, a warning past 5 sites, the outside links written
+/// in the text (the others sit with their source or the claim), and the help line.
+fn links_card(s: &Submission, trust: &Trust) -> String {
+   let all = trust::submission_links(s);
+   if all.is_empty() {
+      return String::new();
+   }
+   let outside = trust.outside(all.iter().map(String::as_str));
+   let chip = if outside.many() {
+      " <span class=\"chip chip--warn\">More than 5 outside sites</span>"
+   } else {
+      ""
+   };
+   let mut seen = std::collections::BTreeSet::new();
+   let in_text: Vec<String> = trust::text_links(s)
+      .into_iter()
+      .filter(|l| !trust.trusts_link(l))
+      .filter(|l| seen.insert(l.clone()))
+      .collect();
+   let mut list = String::new();
+   if !in_text.is_empty() {
+      list.push_str("<h3 class=\"label\">Written in the text</h3>\n<ul class=\"outside-list\">\n");
+      for (i, l) in in_text.iter().enumerate() {
+         list.push_str(&format!(
+            "<li>{}</li>\n",
+            outside_link(l, &format!("link-t{}", i + 1), trust)
+         ));
+      }
+      list.push_str("</ul>\n");
+   }
+   format!(
+      "<section class=\"card\" aria-labelledby=\"links-h\">\n<h2 id=\"links-h\">Links</h2>\n\
+       <p class=\"links-sum\">{}{chip}</p>\n{list}\
+       <p class=\"card-note\">{LINKS_HELP} <a href=\"/api/admin/trusted-sites\">Trusted sites</a></p>\n</section>\n",
+      escape(&outside.sentence(trust))
+   )
 }
 
 fn reasoning_card(s: &Submission) -> String {

@@ -423,14 +423,30 @@ fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite
    let Some((text, html)) = fill_receipt_link(&tx, cfg, submission_id, text, html)? else {
       return give_up(tx, "no link");
    };
-   tx.commit()?;
-   Ok(Step::Send(Email {
+   let email = Email {
       to,
       subject,
       text,
       html,
       idempotency_key: key.to_owned(),
-   }))
+   };
+   if has_leftover_marker(&email) {
+      tracing::error!("outbox: mail {id} still has a template marker; not sent");
+      return give_up(tx, MARKER_LEFT);
+   }
+   tx.commit()?;
+   Ok(Step::Send(email))
+}
+
+const MARKER_LEFT: &str = "template marker left";
+
+/// Whether a marker or placeholder (`RECEIPT_LINK`, the variant markers, the owner-notice stand-in)
+/// is still in the mail. All are built on U+0001, which no typed text can hold, so a hit is a
+/// template bug and the mail is never handed to the provider. (`RESET_PLACEHOLDER` is only written
+/// to the row after the reset mail went out, and is plain text a contributor could type.)
+fn has_leftover_marker(email: &Email) -> bool {
+   let left = |s: &str| s.contains('\u{1}');
+   left(&email.subject) || left(&email.text) || email.html.as_deref().is_some_and(left)
 }
 
 /// One pass over the mail that is due: sends until the queue is empty or the daily cap is hit.
@@ -535,6 +551,10 @@ pub async fn send_now(
       html: Some(mail.html.clone()),
       idempotency_key: key.to_owned(),
    };
+   if has_leftover_marker(&email) {
+      tracing::error!("outbox: a mail sent at once still has a template marker; not sent");
+      return Err(MailError::Permanent(MARKER_LEFT.into()));
+   }
    state.mailer.send(&email).await?;
    let (key, subject) = (key.to_owned(), mail.subject.clone());
    let now = state.clock.now();

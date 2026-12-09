@@ -775,3 +775,84 @@ async fn erasing_blanks_the_html_part_of_sent_mail() {
       0
    );
 }
+
+#[tokio::test]
+async fn a_mail_with_a_marker_left_is_never_handed_over() {
+   let app = TestApp::new();
+   insert_submission(&app, Some("c@example.test"));
+   let now = app.state.clock.now();
+   let broken = [
+      // a link variant that was never closed
+      format!("Hello {}with the link", outbox::LINK_ON),
+      // a stray end of a variant
+      format!("Hello{}", outbox::LINK_END),
+      // a stand-in that was not rendered
+      format!(
+         "Hello {}",
+         bibliamap_submissions::mail::notices::OWNER_NOTICE
+      ),
+      // a marker in the subject
+      "Hello".to_owned(),
+   ];
+   for (i, text) in broken.iter().enumerate() {
+      let mail = Mail {
+         subject: if i == 3 {
+            format!("S{}", outbox::LINK_END)
+         } else {
+            "S".into()
+         },
+         text: text.clone(),
+         html: "<p>fine</p>".into(),
+      };
+      app.state.db.with(|c| {
+         outbox::enqueue_mail(
+            c,
+            &format!("k{i}"),
+            Some(1),
+            Recipient::Contributor,
+            &mail,
+            now,
+         )
+         .unwrap()
+      });
+   }
+   let mail = Mail {
+      subject: "S".into(),
+      text: "fine".into(),
+      html: format!("<p>{}</p>", outbox::LINK_OFF),
+   };
+   app.state
+      .db
+      .with(|c| outbox::enqueue_mail(c, "html", Some(1), Recipient::Owner, &mail, now).unwrap());
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!(d.sent, 0);
+   assert!(app.mailer.sent().is_empty());
+   assert_eq!(
+      rows(
+         &app,
+         "SELECT count(*) FROM email_outbox WHERE failed_at IS NOT NULL AND last_error = 'template marker left'"
+      ),
+      5
+   );
+
+   // Text a person typed, even "[reset link]", is not a marker.
+   let mail = Mail {
+      subject: "S".into(),
+      text: "I wrote [reset link] here".into(),
+      html: "<p>[reset link]</p>".into(),
+   };
+   app.state
+      .db
+      .with(|c| outbox::enqueue_mail(c, "typed", Some(1), Recipient::Owner, &mail, now).unwrap());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+
+   // send_now refuses too
+   let mail = Mail {
+      subject: "Reset".into(),
+      text: format!("Open {}", outbox::RECEIPT_LINK),
+      html: "<p>x</p>".into(),
+   };
+   let err = outbox::send_now(&app.state, Recipient::Owner, "reset-x", &mail).await;
+   assert!(matches!(err, Err(MailError::Permanent(ref m)) if m == "template marker left"));
+   assert_eq!(app.mailer.sent().len(), 1);
+}

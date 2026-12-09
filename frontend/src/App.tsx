@@ -210,6 +210,30 @@ export function App(): React.ReactElement {
    // The rail exists only where the menu is a left column; below 1101 px it is a top bar + tab bar.
    const sidebarWide = useMediaQuery('(min-width: 1101px)');
    const railOn = sidebarWide && rail.collapsed;
+   // Keep keyboard focus when the control that has it disappears (a cross-tab collapse, or the 1101 px breakpoint).
+   const sidebarHadFocus = useRef(false);
+   useEffect(() => {
+      const track = (event: Event): void => {
+         sidebarHadFocus.current = event.target instanceof Element && event.target.closest('.sidebar') !== null;
+      };
+
+      document.addEventListener('focusin', track);
+      document.addEventListener('pointerdown', track);
+
+      return () => {
+         document.removeEventListener('focusin', track);
+         document.removeEventListener('pointerdown', track);
+      };
+   }, []);
+   useEffect(() => {
+      const active = document.activeElement;
+
+      const lost = !active || active === document.body || (active instanceof HTMLElement && active.getClientRects().length === 0);
+
+      if (sidebarHadFocus.current && lost) {
+         (document.querySelector<HTMLElement>('.sidebar .nav-rail-toggle') ?? document.querySelector<HTMLElement>('.sidebar .brand'))?.focus({ preventScroll: true });
+      }
+   }, [ railOn, sidebarWide ]);
    const [ settingsOpen, setSettingsOpen ] = useState(false);
    // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
    useEffect(preloadPagesWhenIdle, []);
@@ -466,7 +490,11 @@ export function App(): React.ReactElement {
             ) : null}
 
             <div className="shell-search">
-               <VerseSearchTrigger onOpen={() => setPaletteOpen(true)} onIntent={() => void loadPalette()} />
+               <VerseSearchTrigger
+                  onOpen={() => setPaletteOpen(true)}
+                  onIntent={() => void loadPalette()}
+                  title={railOn ? t('home.search.trigger') : undefined}
+               />
             </div>
 
             <button

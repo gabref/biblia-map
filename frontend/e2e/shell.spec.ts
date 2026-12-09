@@ -228,3 +228,19 @@ test.describe('collapsible left menu', () => {
       await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(248);
    });
 });
+
+test.describe('collapsible left menu: focus', () => {
+   test('focus moves to the toggle when another tab folds the menu under it', async ({ page, context }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/research');
+      await page.locator('.sidebar .language-switcher button').first().focus();
+      const other = await context.newPage();
+      await other.goto('/research');
+      await other.evaluate(() => localStorage.setItem('biblia-map:navRail', '1'));
+      await expect(page.locator('.app-shell')).toHaveClass(/is-rail/);
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toBeFocused();
+      await other.close();
+      await page.bringToFront();
+   });
+
+});

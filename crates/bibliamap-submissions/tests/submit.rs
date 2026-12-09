@@ -459,3 +459,94 @@ async fn the_challenge_is_never_cached() {
       Some("no-store")
    );
 }
+
+#[tokio::test]
+async fn the_owner_notice_uses_the_trusted_list_of_the_moment_it_is_sent() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/abc"}
+   ]);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   // queued: a stand-in only
+   let queued: String = app.state.db.with(|c| {
+      c.query_row("SELECT text FROM email_outbox", [], |r| r.get(0))
+         .unwrap()
+   });
+   assert!(!queued.contains("livius"));
+   // the owner trusts the site before the mail goes out
+   app.state.db.with(|c| {
+      let trust =
+         bibliamap_submissions::trust::Trust::load(c, &app.state.cfg.public_base_url).unwrap();
+      bibliamap_submissions::trust::add_site(c, &trust, "livius.org", 1).unwrap();
+   });
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(html.contains("href=\"https://www.livius.org/abc\""));
+   assert!(
+      mail
+         .text
+         .contains("No links to sites outside the trusted list")
+   );
+   // the row now keeps the rendered notice, with the placeholder only
+   let (text, kept): (String, String) = app.state.db.with(|c| {
+      c.query_row("SELECT text, html FROM email_outbox", [], |r| {
+         Ok((r.get(0)?, r.get(1)?))
+      })
+      .unwrap()
+   });
+   assert!(text.contains("livius") && kept.contains("livius"));
+   assert!(!text.contains("/research/status/") && !kept.contains("/research/status/"));
+}
+
+#[tokio::test]
+async fn an_outside_link_in_the_owner_notice_is_text_with_two_checks() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["sources"] = json!([
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/a?b=1&c=2"}
+   ]);
+   assert_eq!(app.submit(form).await.status, 202);
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().unwrap();
+   assert!(!html.contains("href=\"https://www.livius.org"));
+   assert!(html.contains("href=\"https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.livius.org%2Fa%3Fb%3D1%26c%3D2\""));
+   assert!(html.contains("href=\"https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.livius.org%2Fa%3Fb%3D1%26c%3D2\""));
+   assert!(
+      mail
+         .text
+         .contains("1 link to 1 site outside the trusted list (jw.org, Wikipedia)")
+   );
+   assert!(mail.text.contains("[Unknown site, not linked]"));
+}
+
+#[tokio::test]
+async fn many_outside_links_are_not_spam() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   let sources: Vec<_> = (0..8)
+      .map(|i| json!({"basis": "historical", "citation": format!("c{i}"), "link": format!("https://site{i}.example/x")}))
+      .collect();
+   form["sources"] = json!(sources);
+   let res = app.submit(form).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   let reference = reference_of(&res);
+   assert_eq!(column_of(&app, "state", &reference), "received");
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   assert!(
+      mail
+         .text
+         .contains("8 links to 8 sites outside the trusted list")
+   );
+   assert!(
+      mail
+         .html
+         .as_deref()
+         .unwrap()
+         .contains(">More than 5 outside sites</span>")
+   );
+}

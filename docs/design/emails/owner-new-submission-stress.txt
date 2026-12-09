@@ -12,7 +12,10 @@ Spam check: Not flagged
 Claim:
 See https://www.example.org/a-very-long-path-without-any-spaces-at-all/that-keeps-going-and-going/for-ever
 
-Existing entry: https://evil.example\wol.jw.org/timeline?entry=jehoiakim-reign
+Existing entry:
+https://evil.example\wol.jw.org/timeline?entry=jehoiakim-reign
+[Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fevil.example%5Cwol.jw.org%2Ftimeline%3Fentry%3Djehoiakim-reign
+Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fevil.example%5Cwol.jw.org%2Ftimeline%3Fentry%3Djehoiakim-reign
 
 Sources:
 1. [Scripture] Geremia 25:1; 2 Re 23:36
@@ -20,9 +23,30 @@ Sources:
    https://wol.jw.org/it/wol/d/r6/lp-i/1200002212
 3. [Historical] Babylonian Chronicle ABC 5, obverse lines 1–8
    https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/
+   [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.livius.org%2Fsources%2Fcontent%2Fmesopotamian-chronicles-content%2Fabc-5-jerusalem-chronicle%2F
+   Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.livius.org%2Fsources%2Fcontent%2Fmesopotamian-chronicles-content%2Fabc-5-jerusalem-chronicle%2F
 
 Reasoning:
-Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongwordwithoutspaces.
+Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongwordwithoutspaces. Compare https://a.example/1, https://b.example/2, https://c.example/3 and https://d.example/4.
+
+Links:
+7 links to 7 sites outside the trusted list (jw.org, Wikipedia) (more than 5 outside sites)
+Written in the text:
+- https://www.example.org/a-very-long-path-without-any-spaces-at-all/that-keeps-going-and-going/for-ever
+  [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.example.org%2Fa-very-long-path-without-any-spaces-at-all%2Fthat-keeps-going-and-going%2Ffor-ever
+  Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.example.org%2Fa-very-long-path-without-any-spaces-at-all%2Fthat-keeps-going-and-going%2Ffor-ever
+- https://a.example/1
+  [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fa.example%2F1
+  Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fa.example%2F1
+- https://b.example/2
+  [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fb.example%2F2
+  Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fb.example%2F2
+- https://c.example/3
+  [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fc.example%2F3
+  Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fc.example%2F3
+- https://d.example/4
+  [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fd.example%2F4
+  Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fd.example%2F4
 
 Contributor
 
@@ -30,7 +54,7 @@ Name for credit: Anna Rossi (needs approval)
 Email: anna.rossi@example.org
 Contributor’s private link (do not share or forward):
 https://bibliamap.example.test/research/status/wMa1uRivJuADJsr9FEdra8mOAPDYY-nLUY9_Gdy4Rsg
-Spam check: Not flagged, score 1, signals: unknown host wol.jw.org
+Spam check: Not flagged, score 1, no signals
 
 Open in admin:
 https://bibliamap.example.test/api/admin/submissions/7

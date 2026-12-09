@@ -13,6 +13,7 @@ use bibliamap_submissions::mail::outbox::{self, Recipient};
 use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice, ReceiptLink};
 use bibliamap_submissions::mail::{Email, MailError, Mailer, ResendMailer};
 use bibliamap_submissions::model::{Kind, Lang};
+use bibliamap_submissions::trust::Trust;
 use common::TestApp;
 use serde_json::{Value, json};
 
@@ -688,6 +689,7 @@ async fn the_owner_notice_says_when_the_link_cannot_be_rebuilt() {
       spam_reasons: &[],
       receipt: ReceiptLink::Queued,
       admin_url: "https://x.example/api/admin/submissions/1",
+      trust: &Trust::default(),
    });
    let now = app.clock.now();
    app.state.db.with(|c| {

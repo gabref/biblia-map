@@ -16,6 +16,7 @@ use bibliamap_submissions::config::Config;
 use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice, ReceiptLink};
 use bibliamap_submissions::model::{Basis, Kind, Lang};
 use bibliamap_submissions::store::SourceRow;
+use bibliamap_submissions::trust::Trust;
 
 struct Sample {
    name: &'static str,
@@ -36,6 +37,7 @@ fn samples() -> Vec<Sample> {
       cfg.receipt_key().token(7, 0, &[7; 16])
    );
    let admin = format!("{base}/api/admin/submissions/7");
+   let trust = Trust::new(base, vec![]);
    let sources = vec![
       SourceRow {
          basis: Basis::Scripture,
@@ -71,6 +73,7 @@ fn samples() -> Vec<Sample> {
       spam_reasons: &reasons,
       receipt: ReceiptLink::Url(&receipt),
       admin_url: &admin,
+      trust: &trust,
    };
    let bare = OwnerNotice {
       reference: "RS-2026-0008",
@@ -87,6 +90,7 @@ fn samples() -> Vec<Sample> {
       spam_reasons: &[],
       receipt: ReceiptLink::Missing,
       admin_url: &admin,
+      trust: &trust,
    };
    let long_title = "Ioiachim".repeat(13);
    let stress = OwnerNotice {
@@ -95,7 +99,7 @@ fn samples() -> Vec<Sample> {
       existing_entry: Some(r"https://evil.example\wol.jw.org/timeline?entry=jehoiakim-reign"),
       claim: "See https://www.example.org/a-very-long-path-without-any-spaces-at-all/that-keeps-going-and-going/for-ever",
       reasoning: Some(
-         "Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongwordwithoutspaces.",
+         "Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongwordwithoutspaces. Compare https://a.example/1, https://b.example/2, https://c.example/3 and https://d.example/4.",
       ),
       ..full.clone()
    };
@@ -118,7 +122,7 @@ fn samples() -> Vec<Sample> {
       Sample {
          name: "owner-new-submission-stress",
          to: "Owner",
-         note: "Stress test: a 100-character unbroken title, URLs in the text, a spoofed existing-entry link (shown as text).",
+         note: "Stress test: a 100-character unbroken title, URLs in the text, a spoofed existing-entry link, more than 5 outside sites (warning chip); outside links are text with two check links.",
          mail: templates::new_submission(&stress),
       },
       Sample {

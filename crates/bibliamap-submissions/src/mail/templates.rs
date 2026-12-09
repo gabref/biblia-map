@@ -11,7 +11,7 @@ use super::outbox::{LINK_END, LINK_OFF, LINK_ON, RECEIPT_LINK};
 use crate::admin::html::escape;
 use crate::model::{Basis, Kind, Lang};
 use crate::store::SourceRow;
-use crate::validate::safe_link_authority;
+use crate::trust::{self, Trust};
 
 const SUBJECT_TITLE_MAX: usize = 80;
 
@@ -398,20 +398,59 @@ fn cut(s: &str, max: usize) -> String {
 }
 
 /// A link someone typed (a source, the existing entry). Clickable, with its host in bold so the
-/// reader sees where it goes, only when `validate::safe_link_authority` allows it: lowercase
-/// `https://`, an ASCII host of `[A-Za-z0-9.-]` with an optional port, no `\`, `@` or `%`.
-/// Anything else is shown as defanged text.
-fn typed_link(link: &str) -> String {
-   let Some(authority) = safe_link_authority(link) else {
-      return defanged(link);
+/// reader sees where it goes, only when it goes to a trusted site and cannot mislead
+/// (`Trust::clickable`: lowercase `https://`, an ASCII host of `[A-Za-z0-9.-]` with an optional
+/// port, no `\`, `@` or `%`). Anything else is defanged text with an "Unknown site" label and two
+/// links that check it first. Returns the text part (lines after the link) and the HTML.
+fn typed_link(link: &str, trust: &Trust) -> (String, String) {
+   if let Some(authority) = trust.clickable(link) {
+      let path = &link["https://".len() + authority.len()..];
+      return (
+         String::new(),
+         format!(
+            "<a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>{}</strong>{}</a>",
+            escape(link),
+            escape(authority),
+            escape(path)
+         ),
+      );
+   }
+   let label = if trust.trusts_link(link) {
+      "Not linked"
+   } else {
+      "Unknown site"
    };
-   let path = &link["https://".len() + authority.len()..];
-   format!(
-      "<a href=\"{}\" target=\"_blank\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>{}</strong>{}</a>",
-      escape(link),
-      escape(authority),
-      escape(path)
+   let google = trust::google_check(link);
+   let virustotal = trust::virustotal_check(link);
+   let check = |url: &str, text: &str| {
+      format!(
+         "<a href=\"{}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:{ACCENT};font-size:13px;line-height:22px;font-weight:600;\">{text}</a>",
+         escape(url)
+      )
+   };
+   (
+      format!(
+         "[{label}, not linked] {}: {google}\n{}: {virustotal}",
+         trust::GOOGLE_LABEL,
+         trust::VIRUSTOTAL_LABEL
+      ),
+      format!(
+         "<span style=\"font-family:{MONO};font-size:13px;line-height:20px;color:{INK};word-break:break-all;\">{}</span> {}<br>{} &middot; {}",
+         defanged(link),
+         pill(label, GILT_SOFT, GILT_INK),
+         check(&google, trust::GOOGLE_LABEL),
+         check(&virustotal, trust::VIRUSTOTAL_LABEL)
+      ),
    )
+}
+
+/// `link`, then the lines `typed_link` gives for the text part, indented by `indent`.
+fn typed_link_text(link: &str, extra: &str, indent: &str) -> String {
+   let mut out = link.to_owned();
+   for line in extra.lines() {
+      out.push_str(&format!("\n{indent}{line}"));
+   }
+   out
 }
 
 /// An email address as a `mailto:` link when it is plain ASCII without URL syntax, else as text.
@@ -446,6 +485,58 @@ pub struct OwnerNotice<'a> {
    pub spam_reasons: &'a [String],
    pub receipt: ReceiptLink<'a>,
    pub admin_url: &'a str,
+   /// The trusted list when the mail is sent: decides which links are clickable.
+   pub trust: &'a Trust,
+}
+
+/// How many links go outside the trusted list, a warning past 5 sites, and the outside links
+/// written in the text (the others sit with their source or the existing entry).
+fn links_row(doc: &mut Doc, n: &OwnerNotice) {
+   let mut all: Vec<String> = Vec::new();
+   all.extend(n.existing_entry.map(str::to_owned));
+   all.extend(n.sources.iter().filter_map(|s| s.link.clone()));
+   let mut in_text = crate::validate::links(n.claim);
+   for s in n.sources {
+      in_text.extend(crate::validate::links(&s.citation));
+   }
+   if let Some(r) = n.reasoning {
+      in_text.extend(crate::validate::links(r));
+   }
+   all.extend(in_text.iter().cloned());
+   if all.is_empty() {
+      return;
+   }
+   let outside = n.trust.outside(all.iter().map(String::as_str));
+   let sentence = outside.sentence(n.trust);
+   let mut text = sentence.clone();
+   let mut html = escape(&sentence);
+   if outside.many() {
+      text.push_str(" (more than 5 outside sites)");
+      html.push_str(&format!(
+         " {}",
+         pill("More than 5 outside sites", GILT_SOFT, GILT_INK)
+      ));
+   }
+   let mut seen = std::collections::BTreeSet::new();
+   let listed: Vec<&String> = in_text
+      .iter()
+      .filter(|l| !n.trust.trusts_link(l))
+      .filter(|l| seen.insert(l.as_str()))
+      .collect();
+   if !listed.is_empty() {
+      text.push_str("\nWritten in the text:");
+      html.push_str(&format!(
+         "<div style=\"margin-top:8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{INK_3};\">Written in the text</div>"
+      ));
+      for l in listed {
+         let (extra, link_html) = typed_link(l, n.trust);
+         text.push_str(&format!("\n- {}", typed_link_text(l, &extra, "  ")));
+         html.push_str(&format!(
+            "<div style=\"margin-top:6px;font-size:14px;line-height:22px;\">{link_html}</div>"
+         ));
+      }
+   }
+   doc.row("Links", &text, &html, true, VALUE);
 }
 
 /// What the owner notice shows when the contributor's link cannot be rebuilt.
@@ -468,7 +559,10 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
 
    doc.row("Claim", n.claim, &multiline(n.claim), true, (16, 25));
    match n.existing_entry {
-      Some(entry) => doc.field("Existing entry", entry, &typed_link(entry)),
+      Some(entry) => {
+         let (extra, html) = typed_link(entry, n.trust);
+         doc.field("Existing entry", &typed_link_text(entry, &extra, ""), &html);
+      }
       None => doc.field("Existing entry", "New entry", &muted("New entry")),
    }
 
@@ -484,10 +578,10 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
          multiline(&source.citation)
       ));
       if let Some(link) = &source.link {
-         text.push_str(&format!("\n   {link}"));
+         let (extra, link_html) = typed_link(link, n.trust);
+         text.push_str(&format!("\n   {}", typed_link_text(link, &extra, "   ")));
          html.push_str(&format!(
-            "<div style=\"margin-top:4px;font-size:14px;line-height:22px;\">{}</div>",
-            typed_link(link)
+            "<div style=\"margin-top:4px;font-size:14px;line-height:22px;\">{link_html}</div>"
          ));
       }
       text.push('\n');
@@ -498,6 +592,7 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
       Some(r) => doc.row("Reasoning", r, &multiline(r), true, VALUE),
       None => doc.field("Reasoning", "None", &muted("None")),
    }
+   links_row(&mut doc, n);
 
    doc.group("Contributor");
    match n.credit_name {
@@ -543,10 +638,17 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
       },
       |doc| doc.field("Contributor’s private link", OWNER_NO_LINK, &muted(OWNER_NO_LINK)),
    );
-   let signals = if n.spam_reasons.is_empty() {
+   // Outside sites are not spam signals: the Links row reports them.
+   let reasons: Vec<&str> = n
+      .spam_reasons
+      .iter()
+      .map(String::as_str)
+      .filter(|r| !r.starts_with("unknown host "))
+      .collect();
+   let signals = if reasons.is_empty() {
       "no signals".to_owned()
    } else {
-      format!("signals: {}", n.spam_reasons.join("; "))
+      format!("signals: {}", reasons.join("; "))
    };
    doc.field(
       "Spam check",
@@ -770,6 +872,9 @@ mod tests {
    use crate::store::SourceRow;
 
    const LINK: &str = "https://x.example/research/status/TOKEN";
+
+   static TRUST: std::sync::LazyLock<Trust> =
+      std::sync::LazyLock::new(|| Trust::new("https://x.example", vec![]));
    const URL: ReceiptLink = ReceiptLink::Url(LINK);
 
    fn sources() -> Vec<SourceRow> {
@@ -782,7 +887,12 @@ mod tests {
          SourceRow {
             basis: Basis::Publication,
             citation: "Insight, vol. 1, p. 460".into(),
-            link: Some("https://www.example.org/path?a=1&b=2".into()),
+            link: Some("https://wol.jw.org/path?a=1&b=2".into()),
+         },
+         SourceRow {
+            basis: Basis::Historical,
+            citation: "Chronicle".into(),
+            link: Some("https://www.example.org/p?q=1&r=#f".into()),
          },
       ]
    }
@@ -803,6 +913,7 @@ mod tests {
          spam_reasons: reasons,
          receipt: URL,
          admin_url: "https://x.example/api/admin/submissions/7",
+         trust: &TRUST,
       }
    }
 
@@ -841,13 +952,16 @@ mod tests {
       assert!(mail.html.contains("Needs approval"));
       assert!(mail.html.contains("href=\"mailto:anna@example.org\""));
       assert!(mail.text.contains("(do not share or forward):\n"));
-      assert!(mail.text.contains("unknown host example.org"));
+      // outside sites are not spam signals here: the Links row has them
+      assert!(!mail.text.contains("unknown host example.org"));
+      assert!(mail.text.contains("Not flagged, score 2, no signals"));
       for needle in [
          "Jehoiakim <b>& co</b>",
          "Jer 25:1 <i>",
          "Line one\nLine <two>",
          "Anna \"A\" Rossi (needs approval)",
-         "https://www.example.org/path?a=1&b=2",
+         "https://wol.jw.org/path?a=1&b=2",
+         "https://www.example.org/p?q=1&r=#f\n   [Unknown site, not linked] Check with Google Safe Browsing: https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.example.org%2Fp%3Fq%3D1%26r%3D%23f\n   Check with VirusTotal: https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.example.org%2Fp%3Fq%3D1%26r%3D%23f",
          "Sources:\n1. [Scripture]",
          "Reasoning:\nLine one",
          "Claim:\nReign",
@@ -876,13 +990,17 @@ mod tests {
       assert!(!mail.html.contains("href=\"https://evil.example"));
       assert!(!mail.html.contains("https://evil.example"));
       assert!(mail.html.contains("https:&#8203;//evil&#8203;.example/x"));
-      // source links and the existing entry are, with the host shown
+      // links to trusted sites are, with the host shown; others are text with two checks
       assert!(
          mail
             .html
-            .contains("href=\"https://www.example.org/path?a=1&amp;b=2\"")
+            .contains("href=\"https://wol.jw.org/path?a=1&amp;b=2\"")
       );
-      assert!(mail.html.contains("www.example.org</strong>"));
+      assert!(mail.html.contains("wol.jw.org</strong>"));
+      assert!(!mail.html.contains("href=\"https://www.example.org"));
+      assert!(mail.html.contains("href=\"https://transparencyreport.google.com/safe-browsing/search?url=https%3A%2F%2Fwww.example.org%2Fp%3Fq%3D1%26r%3D%23f\""));
+      assert!(mail.html.contains("href=\"https://www.virustotal.com/gui/search/https%3A%2F%2Fwww.example.org%2Fp%3Fq%3D1%26r%3D%23f\""));
+      assert!(mail.html.contains(">Unknown site</span>"));
       assert!(
          mail
             .html
@@ -903,15 +1021,34 @@ mod tests {
          "http://wol.jw.org/x",
          "javascript:alert(1)",
       ] {
-         let html = typed_link(link);
-         assert!(!html.contains("href"), "{link}: {html}");
+         let html = typed_link(link, &TRUST).1;
+         assert!(
+            !html.contains(&format!("href=\"{}\"", escape(link))),
+            "{link}: {html}"
+         );
+         assert!(html.contains("Check with VirusTotal</a>"), "{link}");
          assert!(!html.contains("<strong>"), "{link}");
       }
       assert_eq!(
-         typed_link("https://wol.jw.org:8443/a?b=1&c#d"),
-         format!(
-            "<a href=\"https://wol.jw.org:8443/a?b=1&amp;c#d\" target=\"_blank\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>wol.jw.org:8443</strong>/a?b=1&amp;c#d</a>"
+         typed_link("https://wol.jw.org:8443/a?b=1&c#d", &TRUST),
+         (
+            String::new(),
+            format!(
+               "<a href=\"https://wol.jw.org:8443/a?b=1&amp;c#d\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>wol.jw.org:8443</strong>/a?b=1&amp;c#d</a>"
+            )
          )
+      );
+      // an outside site, or a trusted one the owner added
+      assert!(
+         !typed_link("https://sefaria.org/x", &TRUST)
+            .1
+            .contains("href=\"https://sefaria")
+      );
+      let own = Trust::new("https://x.example", vec!["sefaria.org".into()]);
+      assert!(
+         typed_link("https://www.sefaria.org/x", &own)
+            .1
+            .contains("href=\"https://www.sefaria.org/x\"")
       );
       let sources = vec![SourceRow {
          basis: Basis::Publication,
@@ -1145,5 +1282,31 @@ mod tests {
          assert!(html.contains("max-width:600px"));
          assert!(html.contains("bibliamap"));
       }
+   }
+
+   #[test]
+   fn the_owner_notice_counts_outside_links_and_warns_past_five_sites() {
+      let few = sources();
+      let mail = new_submission(&notice(&few, &[]));
+      // the claim's https://evil.example/x and the source's www.example.org
+      assert!(mail.text.contains("Links:\n2 links to 2 sites outside the trusted list (jw.org, Wikipedia)\nWritten in the text:\n- https://evil.example/x"));
+      assert!(!mail.html.contains("More than 5 outside sites"));
+      assert!(!mail.html.contains("href=\"https://evil.example"));
+      let many: Vec<SourceRow> = (0..6)
+         .map(|i| SourceRow {
+            basis: Basis::Historical,
+            citation: format!("c{i}"),
+            link: Some(format!("https://s{i}.example/")),
+         })
+         .collect();
+      let mail = new_submission(&OwnerNotice {
+         claim: "C",
+         existing_entry: None,
+         reasoning: None,
+         ..notice(&many, &[])
+      });
+      assert!(mail.text.contains("6 links to 6 sites outside the trusted list (jw.org, Wikipedia) (more than 5 outside sites)"));
+      assert!(mail.html.contains(">More than 5 outside sites</span>"));
+      assert!(!mail.text.contains("Written in the text"));
    }
 }

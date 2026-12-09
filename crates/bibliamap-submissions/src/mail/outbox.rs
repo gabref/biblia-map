@@ -398,6 +398,28 @@ fn confirm(conn: &mut Connection, cfg: &Config, key: &str, now: i64) -> rusqlite
    let Some(to) = address else {
       return give_up(tx, "no address");
    };
+   // The owner's new-submission notice is rendered now, with the trusted list of this moment, and
+   // kept in the row (with the link placeholder only) like any other mail.
+   let (subject, text, html) = if text == super::notices::OWNER_NOTICE {
+      let rendered = match submission_id {
+         None => None,
+         Some(sid) => match super::notices::render_new_submission(&tx, cfg, sid) {
+            Ok(mail) => mail,
+            Err(crate::store::StoreError::Db(err)) => return Err(err),
+            Err(_) => None,
+         },
+      };
+      let Some(mail) = rendered else {
+         return give_up(tx, "gone");
+      };
+      tx.execute(
+         "UPDATE email_outbox SET subject = ?2, text = ?3, html = ?4 WHERE id = ?1",
+         params![id, mail.subject, mail.text, mail.html],
+      )?;
+      (mail.subject, mail.text, Some(mail.html))
+   } else {
+      (subject, text, html)
+   };
    let Some((text, html)) = fill_receipt_link(&tx, cfg, submission_id, text, html)? else {
       return give_up(tx, "no link");
    };

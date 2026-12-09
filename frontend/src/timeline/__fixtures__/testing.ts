@@ -1,4 +1,5 @@
-import { vi } from 'vitest';
+import { waitFor } from '@testing-library/react';
+import { expect, vi } from 'vitest';
 import type { SetId } from '../contract';
 import { loadTimelineManifest } from '../data/loader';
 import { getTimelineStore, type TimelineStore } from '../data/store';
@@ -38,6 +39,21 @@ export function controlTimelineIdle() {
          for (const callback of callbacks) callback({ didTimeout: false, timeRemaining: () => 10 });
       },
    };
+}
+
+/** Record native listener registrations. Start it before rendering. */
+export function watchNativeListeners() {
+   return vi.spyOn(HTMLElement.prototype, 'addEventListener');
+}
+
+/**
+ * Wait until `host` has a native `type` listener. Charts bind gestures in passive effects. A findBy can return
+ * after the commit but before those effects run: it drains with a timer, while React runs them in a later
+ * scheduler task, and on a busy machine the timer is due first.
+ */
+export function waitForNativeListener(listeners: ReturnType<typeof watchNativeListeners>, host: Element, type: string) {
+   return waitFor(() => expect(listeners.mock.calls.some(([event], index) =>
+      event === type && listeners.mock.contexts[index] === host)).toBe(true));
 }
 
 export async function readyStore(set: SetId, files: readonly SetFile[]): Promise<TimelineStore> {

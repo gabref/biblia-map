@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
 import { TreeCanvas } from './TreeCanvas';
@@ -199,11 +199,13 @@ it('culls distant generations at normal zoom and draws them after panning', asyn
       children: i < 239 ? [{ ...parent, person: 'p' + (i + 1) }] : [], descendants: [],
    }));
    mockTimelineFetch({ override: { 'all/people.json': { people: chain }, 'all/people-minor.json': { people: [] } } });
+   const listeners = watchNativeListeners();
    renderView('sel=p0');
    const chart = await screen.findByRole('img', { name: /Family tree for Person 0/ });
    expect(chart.querySelectorAll('.gen-person').length).toBeLessThan(60);
    expect(within(chart).queryByText('Person 239')).toBeNull();
    const canvas = screen.getByRole('region', { name: 'Family tree' });
+   await waitForNativeListener(listeners, canvas, 'keydown');
    act(() => { for (let i = 0; i < 145; i++) fireEvent.keyDown(canvas, { key: 'ArrowUp' }); });
    expect(within(chart).getByText('Person 239', { selector: 'text' })).toBeVisible();
    expect(within(chart).queryByText('Person 0')).toBeNull();

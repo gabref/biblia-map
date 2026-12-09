@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { year } from '../../../timeline/__fixtures__/all/core';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
-import { mockTimelineFetch, readyStore } from '../../../timeline/__fixtures__/testing';
+import { mockTimelineFetch, readyStore, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { PropheciesView } from './PropheciesView';
 import { DEFAULT_FILTERS, filterCount } from './prophecyFilters';
@@ -237,10 +237,15 @@ it.each([
 });
 
 it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
+   const listeners = watchNativeListeners();
    renderView('?sel=statue-dream&win=-650..-550');
    const chart = await screen.findByRole('img', { name: /The statue dream/ });
    vi.spyOn(chart.parentElement!, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1100, 400));
+   await waitForNativeListener(listeners, chart.parentElement!, 'pointerdown');
    const mark = chart.querySelector('[data-landing="statue-1914"]')!;
+   // The click that ends a drag is dropped for 250 ms after the release. Hold the clock so the time the
+   // release's rerender takes cannot decide whether it is the same gesture.
+   vi.spyOn(Date, 'now').mockReturnValue(Date.now());
    fireEvent.pointerDown(mark, { button: 0, pointerId: 1, clientX: 450 });
    fireEvent.pointerMove(mark, { pointerId: 1, clientX: 519 });
    fireEvent.pointerUp(mark, { pointerId: 1, clientX: 519 });
@@ -339,12 +344,11 @@ it('on a wide touch screen, the band and fan notes use touch wording', async () 
 });
 
 it('band pinch: a pinch out at all chapters stores nothing, so the next pinch in zooms at once', async () => {
-   const listeners = vi.spyOn(HTMLElement.prototype, 'addEventListener');
+   const listeners = watchNativeListeners();
    renderView();
    const band = await screen.findByRole('region', { name: 'When each chapter was written' });
    const host = band.querySelector<HTMLElement>('.pf-band')!;
-   await waitFor(() => expect(listeners.mock.calls.some(([event], index) =>
-      event === 'touchmove' && listeners.mock.contexts[index] === host)).toBe(true));
+   await waitForNativeListener(listeners, host, 'touchmove');
    const shown = () => band.querySelectorAll('[data-chapter]').length;
    const all = shown();
    function touch(type: string, xs: number[]) {

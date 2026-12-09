@@ -123,7 +123,11 @@ async fn only_allowed_moves_have_buttons_and_succeed() {
    assert_eq!(res.status, 303);
    assert_eq!(state_of(&app, row.id), "received");
    let followed = page(&app, &s, res.headers["location"].to_str().unwrap()).await;
-   assert!(followed.text().contains("not allowed"));
+   assert!(
+      followed
+         .text()
+         .contains("That is not possible from this state")
+   );
 
    let res = post(&app, &s, &move_uri, &[("to", "in_review")]).await;
    assert_eq!(res.status, 303);
@@ -132,7 +136,7 @@ async fn only_allowed_moves_have_buttons_and_succeed() {
    let mut to = buttons(&html, "to");
    to.sort();
    assert_eq!(to, ["accepted", "rejected", "spam"]);
-   assert!(html.contains("class=\"danger\""));
+   assert!(html.contains(">Reject submission</button>") && html.contains(">Mark as spam</button>"));
    post(&app, &s, &move_uri, &[("to", "needs_info")]).await;
    assert_eq!(state_of(&app, row.id), "in_review");
 
@@ -213,7 +217,7 @@ async fn the_receipt_shows_the_owners_reason_until_content_purge() {
       &app,
       &s,
       &format!("/api/admin/submissions/{}/move", row.id),
-      &[("to", "rejected"), ("reason", reason)],
+      &[("to", "rejected"), ("reason", reason), ("understood", "1")],
    )
    .await;
    assert_eq!(res.status, 303);
@@ -379,10 +383,10 @@ async fn delete_personal_data_leaves_a_tombstone() {
       .db
       .with(|c| store::credit_for(c, row.id).unwrap().unwrap().id);
    let erase = format!("/api/admin/submissions/{}/erase", row.id);
-   let res = post(&app, &s, &erase, &[]).await;
+   let res = post(&app, &s, &erase, &[("understood", "1")]).await;
    assert_eq!(res.status, 303);
    let list = page(&app, &s, "/api/admin/?state=withdrawn").await.text();
-   assert!(list.contains("content erased") && list.contains("withdrawn"));
+   assert!(list.contains("Content erased") && list.contains("chip--withdrawn"));
    assert_eq!(state_of(&app, row.id), "withdrawn");
    let names = app.get(&format!("/api/contributors?ids={cid}")).await;
    assert_eq!(names.json(), json!({}));
@@ -401,7 +405,13 @@ async fn a_new_receipt_link_replaces_the_old_one() {
          .contains("New receipt link")
    );
 
-   let res = post(&app, &s, &format!("{uri}/receipt-link"), &[]).await;
+   let res = post(
+      &app,
+      &s,
+      &format!("{uri}/receipt-link"),
+      &[("understood", "1")],
+   )
+   .await;
    assert_eq!(res.status, 200);
    assert_eq!(res.headers["cache-control"], "no-store");
    let html = res.text();
@@ -449,14 +459,20 @@ async fn a_new_receipt_link_replaces_the_old_one() {
    assert_eq!(receipt_hash(&app, row.id), hash);
 
    // after erase: no button, no new link
-   post(&app, &s, &format!("{uri}/erase"), &[]).await;
+   post(&app, &s, &format!("{uri}/erase"), &[("understood", "1")]).await;
    assert!(
       !page(&app, &s, &uri)
          .await
          .text()
          .contains("New receipt link")
    );
-   let res = post(&app, &s, &format!("{uri}/receipt-link"), &[]).await;
+   let res = post(
+      &app,
+      &s,
+      &format!("{uri}/receipt-link"),
+      &[("understood", "1")],
+   )
+   .await;
    assert_eq!(res.status, 303);
    assert_eq!(receipt_hash(&app, row.id), None);
 }
@@ -558,7 +574,7 @@ async fn credits_can_be_refused_edited_and_cleared() {
       credit_of(&app, row.id),
       (Some("Anna Rossi".into()), None, true)
    );
-   post(&app, &s, &uri("clear"), &[]).await;
+   post(&app, &s, &uri("clear"), &[("understood", "1")]).await;
    assert_eq!(credit_of(&app, row.id), (None, None, false));
    let events: i64 = app.state.db.with(|c| {
       c.query_row(
@@ -626,7 +642,7 @@ async fn a_question_in_the_wrong_stage_or_after_erase_is_not_allowed() {
    assert!(location(&res).contains("not_allowed"));
    assert_eq!(state_of(&app, row.id), "received");
    let erase = format!("/api/admin/submissions/{}/erase", row.id);
-   post(&app, &s, &erase, &[]).await;
+   post(&app, &s, &erase, &[("understood", "1")]).await;
    let res = post(&app, &s, &q, &[("text", "Why?")]).await;
    assert!(location(&res).contains("not_allowed"));
    assert_eq!(app.count("question"), 0);
@@ -641,4 +657,311 @@ async fn a_bad_reason_does_not_block_other_moves() {
    let long = "x".repeat(601);
    post(&app, &s, &uri, &[("to", "in_review"), ("reason", &long)]).await;
    assert_eq!(state_of(&app, row.id), "in_review");
+}
+
+// ---------------------------------------------------------------------------------------------
+// The redesigned pages
+
+#[tokio::test]
+async fn irreversible_actions_need_the_i_understand_box_on_the_server_too() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   go(&app, row.id, State::InReview);
+   let base = format!("/api/admin/submissions/{}", row.id);
+   let cid = app
+      .state
+      .db
+      .with(|c| store::credit_for(c, row.id).unwrap().unwrap().id);
+   let hash = receipt_hash(&app, row.id);
+
+   let res = post(&app, &s, &format!("{base}/move"), &[("to", "rejected")]).await;
+   assert_eq!(location(&res), format!("{base}?flash=confirm"));
+   let res = post(
+      &app,
+      &s,
+      &format!("{base}/receipt-link"),
+      &[("confirm", "1")],
+   )
+   .await;
+   assert_eq!(location(&res), format!("{base}?flash=confirm"));
+   let res = post(&app, &s, &format!("{base}/erase"), &[("confirm", "1")]).await;
+   assert_eq!(location(&res), format!("{base}?flash=confirm"));
+   let res = post(
+      &app,
+      &s,
+      &format!("/api/admin/credits/{cid}/clear"),
+      &[("confirm", "1"), ("understood", "0")],
+   )
+   .await;
+   assert_eq!(location(&res), "/api/admin/credits?flash=confirm");
+
+   assert_eq!(state_of(&app, row.id), "in_review");
+   assert_eq!(receipt_hash(&app, row.id), hash);
+   assert_eq!(credit_of(&app, row.id).0, Some("Anna".into()));
+   assert_eq!(
+      app.count("event WHERE action IN ('receipt', 'erase', 'credit')"),
+      0
+   );
+
+   let shown = page(&app, &s, &format!("{base}?flash=confirm"))
+      .await
+      .text();
+   assert!(shown.contains("class=\"banner banner--error\" role=\"alert\""));
+   assert!(shown.contains("tick the &quot;I understand&quot; box first"));
+   let done = page(&app, &s, &format!("{base}?flash=done")).await.text();
+   assert!(done.contains("class=\"banner banner--ok\" role=\"status\""));
+}
+
+#[tokio::test]
+async fn the_erase_page_asks_first_and_posts_to_the_erase_action() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let uri = format!("/api/admin/submissions/{}/erase", row.id);
+   let res = page(&app, &s, &uri).await;
+   assert_eq!(res.status, 200);
+   assert_eq!(res.headers["content-security-policy"], CSP);
+   let html = res.text();
+   assert!(html.contains("<h1 id=\"confirm-h\">Delete personal data?</h1>"));
+   assert!(html.contains("<b>Abraham</b>"));
+   assert!(html.contains(&format!("<form method=\"post\" action=\"{uri}\">")));
+   assert!(html.contains("name=\"understood\" value=\"1\" required"));
+   assert!(html.contains("The submission moves to <b>Withdrawn</b>"));
+   assert_eq!(state_of(&app, row.id), "received");
+   assert_eq!(
+      page(&app, &s, "/api/admin/submissions/999/erase")
+         .await
+         .status,
+      404
+   );
+   // signed out: the gate refuses it like any admin page
+   assert_ne!(app.get(&uri).await.status, 200);
+
+   let mut spam = valid_form();
+   spam["website"] = json!("x");
+   let row = make(&app, spam).await;
+   let html = page(
+      &app,
+      &s,
+      &format!("/api/admin/submissions/{}/erase", row.id),
+   )
+   .await
+   .text();
+   assert!(html.contains("The submission stays in <b>Spam</b>"));
+}
+
+#[tokio::test]
+async fn detail_pages_follow_the_design_markup() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let mut form = valid_form();
+   form["existingEntry"] = json!("https://bibliamap.example.test/timeline/people/abraham");
+   form["sources"] = json!([
+      {"basis": "scripture", "citation": "Genesis 11:26", "link": null},
+      {"basis": "publication", "citation": "it-1 p. 1", "link": "https://wol.jw.org/en/x"},
+      {"basis": "historical", "citation": "Chronicle", "link": "https://www.livius.org/a"},
+      {"basis": "historical", "citation": "Odd", "link": "https://odd.example.biz/p"}
+   ]);
+   let row = make(&app, form).await;
+   // the form only takes https; an older row may hold anything
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET sources = replace(sources, 'https://odd.example.biz', 'http://odd.example.biz') WHERE id = ?1",
+         [row.id],
+      )
+      .unwrap()
+   });
+   let uri = format!("/api/admin/submissions/{}", row.id);
+   let html = page(&app, &s, &uri).await.text();
+
+   assert!(html.contains("<a class=\"skip\" href=\"#main\">"));
+   assert!(html.contains("<a href=\"/api/admin/\" aria-current=\"page\">Submissions</a>"));
+   assert!(html.contains("<main id=\"main\" class=\"page\">"));
+   assert!(html.contains("<span class=\"chip chip--received\">New</span>"));
+   assert!(html.contains("<h1>Abraham</h1>"));
+   assert!(html.contains("Person · written in English · received <time datetime=\"2026-12-05T12:00Z\">5 Dec 2026, 12:00 UTC</time>"));
+   assert!(html.contains("<section class=\"next next--received\""));
+   assert!(html.contains("The contributor sees: <b>“Sent”</b>."));
+   assert!(html.contains("<dd><a href=\"https://bibliamap.example.test/timeline/people/abraham\" rel=\"noreferrer noopener\">"));
+   // sources: known hosts plain, unknown ones flagged, http never linked
+   assert!(html.contains("<span class=\"host\">wol.jw.org</span>"));
+   assert!(html.contains("<span class=\"host host--unknown\">www.livius.org</span>"));
+   assert!(html.contains("<a href=\"https://www.livius.org/a\" rel=\"noreferrer noopener\">"));
+   assert!(!html.contains("href=\"http://odd.example.biz"));
+   assert!(html.contains("Not https, not linked"));
+   assert!(html.contains("<p class=\"source-link muted\">No link given</p>"));
+   assert!(html.contains("<h2 id=\"sources-h\">Sources <span class=\"count\">4</span></h2>"));
+   assert!(html.contains("Unknown site</b> means"));
+   // text is shown with .text, never in <pre>
+   assert!(html.contains("<p class=\"reasoning text\">Counting back from the exodus.</p>"));
+   assert!(!html.contains("<pre"));
+   // the contributor block and the folded blocks
+   assert!(html.contains("Wants to be named as <b>Anna</b>"));
+   assert!(html.contains("<details class=\"fold\" open>\n<summary>History</summary>"));
+   assert!(html.contains("<b>Contributor</b> sent it → New"));
+   assert!(html.contains("<summary>Record<small>"));
+   assert!(html.contains("<summary>Ingest notes<small>"));
+   // actions: one main step, the rest folded, the danger zone links to the confirm page
+   assert!(
+      html.contains("btn btn--primary btn--block\" name=\"to\" value=\"in_review\">Start review")
+   );
+   assert!(html.contains("<summary>New receipt link<small>"));
+   assert!(html.contains(&format!(
+      "<a class=\"btn btn--danger btn--block\" href=\"{uri}/erase\">"
+   )));
+   assert!(
+      !html.contains("style=")
+         && !html.contains("<script")
+         && !html.contains("<form method=\"post\" action=\"/api/admin/submissions/1/erase\"")
+   );
+
+   go(&app, row.id, State::InReview);
+   let html = page(&app, &s, &uri).await.text();
+   assert!(html.contains("<details class=\"more\" id=\"ask\">"));
+   assert!(html.contains("name=\"understood\" value=\"1\" required"));
+   assert!(html.contains("<b>Waiting for answer</b>. The contributor sees your question on their receipt page and gets a short email"));
+   assert!(html.contains("<b>You</b> moved it: New → In review"));
+}
+
+#[tokio::test]
+async fn a_conversation_and_a_spam_check_are_told_in_plain_words() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   go(&app, row.id, State::InReview);
+   let uri = format!("/api/admin/submissions/{}", row.id);
+   post(
+      &app,
+      &s,
+      &format!("{uri}/question"),
+      &[("text", "Which <edition>?")],
+   )
+   .await;
+   let html = page(&app, &s, &uri).await.text();
+   assert!(html.contains("<li class=\"msg msg--owner\">"));
+   assert!(html.contains("<b>You asked</b>"));
+   assert!(html.contains("<p class=\"text\">Which &lt;edition&gt;?</p>"));
+   assert!(html.contains("<p class=\"talk-wait\">"));
+   assert!(html.contains("<details class=\"more\" id=\"ask\" open>"));
+   assert!(html.contains("Stop waiting"));
+   assert!(html.contains("<b>You</b> moved it: In review → Waiting for answer"));
+   assert!(html.contains("<p class=\"act-none\">Waiting for the contributor."));
+
+   let mut spam = valid_form();
+   spam["website"] = json!("x");
+   let spam = make(&app, spam).await;
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET spam_score = 4, spam_reasons = ?2 WHERE id = ?1",
+         rusqlite::params![
+            spam.id,
+            r#"["honeypot","unknown host spam.example.biz","plain http link"]"#
+         ],
+      )
+      .unwrap()
+   });
+   let html = page(&app, &s, &format!("/api/admin/submissions/{}", spam.id))
+      .await
+      .text();
+   assert!(html.contains("<h2 id=\"spam-h\">Why the spam check stopped it</h2>"));
+   assert!(html.contains("<li><span>honeypot</span></li>"));
+   assert!(html.contains("<span class=\"host host--unknown\">spam.example.biz</span>"));
+   assert!(html.contains("1 link uses http, not https"));
+   assert!(html.contains("<b>Automatic check</b> marked it as Spam when it arrived"));
+   assert!(html.contains(">Not spam</button>"));
+   assert!(html.contains("They are never told it was marked as spam."));
+}
+
+#[tokio::test]
+async fn the_list_has_state_tabs_with_counts_cards_and_an_empty_state() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let a = make(&app, valid_form()).await;
+   let b = make(&app, valid_form()).await;
+   go(&app, b.id, State::InReview);
+   let html = page(&app, &s, "/api/admin/").await.text();
+   assert!(html.contains("<a class=\"state-tab\" href=\"/api/admin/\" aria-current=\"page\"><span class=\"state-tab-n\">2</span> <span class=\"state-tab-l\">All open</span></a>"));
+   assert!(html.contains("href=\"/api/admin/?state=received\"><span class=\"state-tab-n\">1</span> <span class=\"state-tab-l\">New</span>"));
+   assert!(html.contains("<span class=\"state-tab-n state-tab-n--zero\">0</span> <span class=\"state-tab-l\">Waiting</span>"));
+   assert!(html.contains("<ul class=\"states-row states-row--closed\">"));
+   assert!(html.contains("<h2>All open</h2>"));
+   assert!(html.contains(&format!(
+      "<a class=\"sub-title\" href=\"/api/admin/submissions/{}\">Abraham</a>",
+      a.id
+   )));
+   assert!(html.contains("<p class=\"sub-next\"><b>Next:</b> read it and start the review</p>"));
+   assert!(
+      html.contains("<p class=\"sub-next\"><b>Next:</b> accept, ask a question or reject</p>")
+   );
+   assert!(html.contains("<time class=\"sub-date\" datetime=\"2026-12-05\">5 Dec 2026</time>"));
+
+   let html = page(&app, &s, "/api/admin/?state=needs_info").await.text();
+   assert!(html.contains("<h2>Waiting for answer</h2>"));
+   assert!(html.contains("<p class=\"empty-title\">No questions waiting</p>"));
+   assert!(html.contains("See all open submissions"));
+   assert!(
+      !page(&app, &s, "/api/admin/?state=nonsense")
+         .await
+         .text()
+         .contains("class=\"empty\"")
+   );
+}
+
+#[tokio::test]
+async fn credits_list_proposed_names_first_with_the_design_forms() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let first = make(&app, valid_form()).await;
+   let second = make(&app, valid_form()).await;
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE credit SET proposed_name = 'Anna B.' WHERE submission_id = ?1",
+         [second.id],
+      )
+      .unwrap()
+   });
+   let html = page(&app, &s, "/api/admin/credits").await.text();
+   assert!(html.contains("<a href=\"/api/admin/credits\" aria-current=\"page\">Credits</a>"));
+   let proposed = html.find("Names to approve").unwrap();
+   let others = html.find("All other credits").unwrap();
+   let proposed_ref = html
+      .find(&format!("/api/admin/submissions/{}\"", second.id))
+      .unwrap();
+   let other_ref = html
+      .find(&format!("/api/admin/submissions/{}\"", first.id))
+      .unwrap();
+   assert!(proposed < proposed_ref && proposed_ref < others && others < other_ref);
+   assert!(html.contains("<li class=\"credit credit--proposed\">"));
+   assert!(html.contains("<span class=\"proposal-name\">Anna B.</span>"));
+   assert!(html.contains("<label for=\"name-"));
+   assert!(html.contains("<summary>Remove this credit<small>"));
+   assert!(html.contains("<span class=\"chip chip--in_review\">Shown after publishing</span>"));
+   app.state
+      .db
+      .with(|c| c.execute("DELETE FROM credit", []).unwrap());
+   assert!(
+      page(&app, &s, "/api/admin/credits")
+         .await
+         .text()
+         .contains("No credits yet")
+   );
+}
+
+#[tokio::test]
+async fn the_receipt_link_page_uses_a_copy_box_and_warns_it_is_shown_once() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let res = post(
+      &app,
+      &s,
+      &format!("/api/admin/submissions/{}/receipt-link", row.id),
+      &[("understood", "1")],
+   )
+   .await;
+   let html = res.text();
+   assert!(html.contains("<textarea id=\"link\" class=\"copybox\" readonly rows=\"4\""));
+   assert!(html.contains("This page shows the link only once."));
+   assert!(html.contains("<a href=\"/api/admin/\" aria-current=\"page\">Submissions</a>"));
 }

@@ -277,15 +277,37 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
    return { fit, min: Math.max(0.08, fit * 0.35), max: 3 };
 }
 
+/** Room above the topmost person when the tree opens: a pill or a gap marker can sit above a name. */
+export const OPEN_TOP = 48;
+/** Screen width of a name beside its dot, for `openView`'s band. */
+const OPEN_LABEL = 140;
+/**
+ * The view the tree opens on: the selected person centred. When the people in that vertical band would then start
+ * lower than `OPEN_TOP` (a short family in a tall box leaves the top half empty), the view moves up until they start
+ * there; the person stays in view because they are part of the band.
+ */
+export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
+   k: number): { x: number; y: number; k: number } {
+   const x = size.w / 2 - target.x * k;
+   // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
+   const band = nodes.filter(node => node.x * k + x >= -OPEN_LABEL && node.x * k + x <= size.w);
+   const top = Math.min(target.y, ...band.map(node => node.y));
+   const y = Math.min(size.h / 2 - target.y * k, OPEN_TOP - top * k);
+   return { x, y, k };
+}
+
 /**
  * Offset of the tree on one axis. A tree smaller than the viewport is centred. A larger one may
  * move until its edge reaches the middle of the viewport, so a person at the edge of the tree can
- * still be centred (design §5.11).
+ * still be centred (design §5.11). `reach` lets its far edge come closer than the middle: the tree's
+ * last generation can rise to the top of a tall box when the generations above it lie off to the side.
  */
-export function limitOffset(value: number, available: number, scaled: number): number {
+export function limitOffset(value: number, available: number, scaled: number, reach = available / 2): number {
    const extra = available - scaled;
-   return extra >= 0 ? extra / 2 : Math.max(extra - available / 2, Math.min(available / 2, value));
+   return extra >= 0 ? extra / 2 : Math.max(Math.min(reach, available / 2) - scaled, Math.min(available / 2, value));
 }
+/** Vertical `reach` of `limitOffset`: the last generation may rise to this far from the top of the box. */
+export const OPEN_REACH = 2 * OPEN_TOP;
 
 /**
  * Filters that differ from the view's defaults (design §4.1.1): Show ≠ "Main and secondary",

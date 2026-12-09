@@ -13,7 +13,7 @@ import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { usePanZoom, type PanZoomView } from '../../../timeline/ui/panZoom';
-import { fitZoom, limitOffset, type TreeLayout, type TreePill } from './treeLayout';
+import { fitZoom, limitOffset, OPEN_REACH, openView, type TreeLayout, type TreePill } from './treeLayout';
 
 interface TreeCoverage { left: number; right: number; top: number; bottom: number }
 function treeCoverage({ x, y, k }: PanZoomView, { w, h }: { w: number; h: number }, margin: number): TreeCoverage {
@@ -102,13 +102,15 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef }:
    function centred(k: number): PanZoomView {
       return { k, x: size.w / 2 - target.x * k, y: size.h / 2 - target.y * k };
    }
+   /** Opening a person: centred across, the generations above them from the top of the box (not its middle). */
+   function opened(k: number): PanZoomView { return openView(layout.nodes, target, size, k); }
    function clamp({ x, y, k }: PanZoomView): PanZoomView {
-      return { k, x: limitOffset(x, size.w, layout.width * k), y: limitOffset(y, size.h, layout.height * k) };
+      return { k, x: limitOffset(x, size.w, layout.width * k), y: limitOffset(y, size.h, layout.height * k, OPEN_REACH) };
    }
    const layer = useRef<SVGGElement>(null);
    const [expanded, setExpanded] = useState<{ from: PanZoomView; coverage: TreeCoverage } | null>(null);
    const coverageRef = useRef<TreeCoverage>(treeCoverage(centred(1), size, 1));
-   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial: clamp(centred(1)), clamp,
+   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial: clamp(opened(1)), clamp,
       draw(v) {
          const next = treeCoverage(v, size, 0), current = coverageRef.current;
          if (next.left < current.left || next.right > current.right || next.top < current.top || next.bottom > current.bottom) {
@@ -129,7 +131,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef }:
       pan.bind(el);
    }, [pan.bind, viewportRef]);
    useLayoutEffect(() => {
-      pan.setView(centred(pan.view.k));
+      pan.setView(opened(pan.view.k));
    }, [selected, target.x, target.y, layout.width, layout.height, size]);
    const { x, y, k } = pan.view;
    function inView(left: number, top: number, w: number, h: number) {

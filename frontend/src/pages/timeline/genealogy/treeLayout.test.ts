@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, treeLayout } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, OPEN_TOP, openView, treeLayout } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -127,6 +127,9 @@ it('lets the edge of a larger tree come in as far as the middle of the viewport,
    expect(limitOffset(-2000, 400, 1000)).toBe(-800);
    expect(limitOffset(-300, 400, 1000)).toBe(-300);
    expect(limitOffset(-300, 400, 300)).toBe(50);
+   // The far edge may come up to `reach` from the near side, never past the middle the other way.
+   expect(limitOffset(-2000, 400, 1000, 96)).toBe(-904);
+   expect(limitOffset(500, 400, 1000, 96)).toBe(200);
 });
 
 it('counts the filters that differ from their defaults', () => {
@@ -138,4 +141,15 @@ it('counts the filters that differ from their defaults', () => {
    expect(filterCount({ ...defaults, open: new Set([ 'a', 'b' ]) })).toBe(1);
    expect(filterCount({ ...defaults, checked: true })).toBe(1);
    expect(filterCount({ level: 0, highlight: 'desc', open: new Set([ 'a' ]), checked: true })).toBe(4);
+});
+
+it('opens with the people above the selected person near the top of the box, not in its middle', () => {
+   const nodes = [ { x: 100, y: 300 }, { x: 200, y: 340 }, { x: 260, y: 380 }, { x: 5000, y: 0 } ];
+   const target = nodes[2], size = { w: 700, h: 960 };
+   // Across: the person in the middle. Down: the topmost person in that band (y 300) at OPEN_TOP; the far node is ignored.
+   expect(openView(nodes, target, size, 1)).toEqual({ x: 90, y: OPEN_TOP - 300, k: 1 });
+   // A tall family already fills the top: the person stays centred.
+   const deep = [ { x: 0, y: 0 }, { x: 10, y: 2000 } ];
+   expect(openView(deep, deep[1], size, 1).y).toBe(480 - 2000);
+   expect(openView(nodes, target, size, 2)).toEqual({ x: 350 - 520, y: OPEN_TOP - 600, k: 2 });
 });

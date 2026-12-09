@@ -1,6 +1,8 @@
 import type { Locale } from '../../i18n';
 import type { Axis, ZoneId } from '../contract';
-import { formatYear } from '../format/dates';
+import { buildTicks, MAIN_STEPS, MODERN_STEPS, type Tick, type TickOptions } from './ticks';
+
+export type { Tick, TickAnchor, TickOptions } from './ticks';
 
 export const MAIN_BOUNDS = [ -4025, 100 ] as const;
 export interface ZoneWidths { gap: number; modern: number; future: number }
@@ -9,7 +11,6 @@ export interface TimeScaleOptions {
    axis: Axis; x0: number; width: number; widths: ZoneWidths; window: [ number, number ] | null;
    eras: readonly EraSpan[]; futureSlots?: number; extended?: boolean;
 }
-export interface Tick { x: number; year: number; label: string; zone: ZoneId }
 export interface TimeScale {
    readonly mainStart: number; readonly mainEnd: number; readonly gapEnd: number; readonly modernEnd: number; readonly end: number;
    x(year: number): number | null;
@@ -18,7 +19,11 @@ export interface TimeScale {
    inMain(x: number): boolean;
    visible(lo: number | null, hi: number | null): boolean;
    zoneOpen(zone: ZoneId): boolean;
-   ticks(minPx: number, locale: Locale): Tick[];
+   /**
+    * Year ticks on round years (600, 550… counted in B.C.E. numbers) with room for their labels, at least `minPx`
+    * apart. The full era-weighted view starts from the era boundaries. Minor ticks (no label) only with `{ minor: true }`.
+    */
+   ticks(minPx: number, locale: Locale, options?: TickOptions): Tick[];
 }
 
 export function createTimeScale({ axis, x0, width, widths, window, eras, extended, futureSlots = 7 }: TimeScaleOptions): TimeScale {
@@ -68,38 +73,20 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
          (widths.gap > 0 && b > axis.end && a < modernLo) || (widths.modern > 0 && b >= modernLo)
       ));
    }
-   function ticks(minPx: number, locale: Locale): Tick[] {
-      const result: Tick[] = [];
-      function add(zone: ZoneId, a: number, b: number, steps: number[]) {
-         const capacity = Math.max(1, Math.ceil(width / Math.max(1, minPx)));
-         for (const baseStep of steps) {
-            const estimatedCount = Math.floor((b - a) / baseStep);
-            const coarsest = baseStep === steps.at(-1);
-            if (estimatedCount > capacity + 1 && !coarsest) continue;
-            const step = baseStep * Math.max(1, Math.ceil(estimatedCount / (capacity + 1)));
-            const candidates: Tick[] = [];
-            for (let year = Math.ceil(a / step) * step; year <= b; year += step) {
-               const pixel = x(year);
-               if (pixel !== null) candidates.push({ x: pixel, year, zone, label: formatYear(year, locale) });
-            }
-            if (candidates.every((tick, i) => !i || tick.x - candidates[i - 1].x >= minPx)) {
-               result.push(...candidates);
-               return;
-            }
-            // Even the coarsest grid can crowd a narrow zone. Keep only labels with room.
-            if (coarsest) {
-               let previous = -Infinity;
-               for (const tick of candidates) {
-                  if (tick.x - previous < minPx) continue;
-                  result.push(tick);
-                  previous = tick.x;
-               }
-            }
-         }
+   const tickCache = new Map<string, Tick[]>();
+   function ticks(minPx: number, locale: Locale, options: TickOptions = {}): Tick[] {
+      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}`;
+      let cached = tickCache.get(key);
+      if (!cached) {
+         const weighted = !window && !extended && years.length > 2;
+         cached = buildTicks([
+            { zone: 'main', a: lo, b: extended ? hi : Math.min(axis.end, hi), start: x0, end, steps: MAIN_STEPS,
+               anchors: weighted ? years : undefined },
+            ...(!extended && widths.modern ? [{ zone: 'modern' as const, a: modernLo, b: modernHi, start: mainEnd, end, steps: MODERN_STEPS }] : []),
+         ], x, minPx, locale, options);
+         tickCache.set(key, cached);
       }
-      add('main', lo, extended ? hi : Math.min(axis.end, hi), [ 100, 200, 500, 1000 ]);
-      if (!extended && widths.modern) add('modern', modernLo, modernHi, [ 10, 20, 50 ]);
-      return result;
+      return cached.slice();
    }
    return { mainStart: x0, mainEnd, gapEnd, modernEnd, end, x, invert, visible, ticks,
       inMain: pixel => pixel >= x0 && pixel <= mainEnd,

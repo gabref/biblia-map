@@ -863,6 +863,7 @@ export const en = {
    'timeline.yearLine.pinned': 'year pinned · click to release',
    'timeline.yearLine.followTouch': 'tap = pin',
    'timeline.yearLine.pinnedTouch': 'year pinned',
+   'timeline.yearLine.readout': 'Year · {year}',
    'timeline.table.show': 'Show as a table',
    'timeline.table.caption': 'What the chart shows in {window}',
    'timeline.legend.lands': 'Events and world history · colour = land where it happens',

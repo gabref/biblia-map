@@ -6,7 +6,7 @@ import { Disclosure } from './Disclosure';
 import { ZoneHandles, useZoneWidths } from './ZoneHandles';
 import { useHoverCard } from './HoverCard';
 import { useYearLine } from './yearLine';
-import { YearFlag } from './YearFlag';
+import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout } from './YearFlag';
 import { ChartTable } from './ChartTable';
 import { fixtureEras } from '../__fixtures__';
 import { buildPeriodSegments, segmentWindow } from '../scale/periods';
@@ -383,6 +383,42 @@ it('draws a pinned year with the selection colour and a passing year with the ac
    expect(container.querySelector('rect')).toHaveAttribute('fill', 'var(--select)');
    rerender(<svg><YearFlag x={100} year={-600} pinned={false} viewWidth={1000} height={200} /></svg>);
    expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--accent)');
+});
+
+it('gives the flag a 44 px drag handle only when it can be dragged, and reports clientX while dragging', () => {
+   const { container, rerender } = render(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} /></svg>);
+   expect(container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)).toBeNull();
+   const onDrag = vi.fn(), onClick = vi.fn();
+   rerender(<svg onClick={onClick}><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={onDrag} /></svg>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   expect(Number(hit.getAttribute('width'))).toBeGreaterThanOrEqual(44);
+   expect(hit).toHaveAttribute('height', '44');
+   expect(Number(hit.getAttribute('x')) + Number(hit.getAttribute('width')) / 2).toBeCloseTo(300);
+   expect(hit).toHaveAttribute('pointer-events', 'all');
+   expect((hit as SVGElement).style.touchAction).toBe('none');
+   fireEvent.pointerMove(hit, { clientX: 310 });
+   expect(onDrag).not.toHaveBeenCalled();
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 320, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 340, pointerId: 1 });
+   fireEvent.pointerUp(hit, { clientX: 340, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 360, pointerId: 1 });
+   expect(onDrag.mock.calls).toEqual([ [ 320 ], [ 340 ] ]);
+   fireEvent.click(hit);
+   expect(onClick).not.toHaveBeenCalled();
+});
+
+it('shows the year readout chip with the selection border when pinned', () => {
+   const { container, rerender } = render(<YearReadout year={-606} />);
+   const chip = container.querySelector('.tl-year-readout')!;
+   expect(chip).toHaveTextContent('Year · 607 B.C.E.');
+   expect(chip).toHaveClass('tl-lane-label');
+   expect(chip).not.toHaveAttribute('data-pinned');
+   rerender(<YearReadout year={-606} pinned style={{ marginTop: '2%' }} />);
+   expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+   expect(container.querySelector<HTMLElement>('.tl-year-readout')!.style.marginTop).toBe('2%');
+   rerender(<YearReadout year={null} />);
+   expect(container.querySelector('.tl-year-readout')).toBeNull();
 });
 
 it('marks the full-width window as "All" so the stylesheet can let hits through to the segments (e2e: elementFromPoint)', () => {

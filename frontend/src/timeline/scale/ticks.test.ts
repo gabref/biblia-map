@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+import { fixtureAxis } from '../__fixtures__';
+import { createTimeScale, type Tick } from './timeScale';
+import { labelBox, roundYears, spaceTickLabels, TICK_LABEL_GAP } from './ticks';
+
+const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
+/** The era boundaries of data/timeline/events/00-eras.toml (4026, 2370, 1728, 1513, 1117, 997, 607, 537, 443, 2 B.C.E., 100 C.E.). */
+const realEras = [ [ -4025, -2369 ], [ -2369, -1727 ], [ -1727, -1512 ], [ -1512, -1116 ], [ -1116, -996 ], [ -996, -606 ],
+   [ -606, -536 ], [ -536, -442 ], [ -1, 100 ] ].map(([ lo, hi ]) => ({ lo, hi }));
+const main = (ticks: Tick[]) => ticks.filter(t => t.zone === 'main');
+const labelled = (ticks: Tick[]) => ticks.filter(t => t.label);
+const step = (ticks: Tick[]) => new Set(ticks.slice(1).map((t, i) => t.year - ticks[i].year));
+
+function expectRoom(ticks: Tick[], minPx: number) {
+   const shown = labelled(ticks);
+   shown.forEach((tick, i) => {
+      if (!i) return;
+      expect(tick.x - shown[i - 1].x).toBeGreaterThanOrEqual(minPx - 1e-9);
+      expect(labelBox(tick)[0] - labelBox(shown[i - 1])[1]).toBeGreaterThanOrEqual(TICK_LABEL_GAP - 1e-9);
+   });
+}
+
+describe('roundYears', () => {
+   it('counts B.C.E. years as people read them and skips year 0', () => {
+      expect(roundYears(-660, -560, 10)).toEqual([ -659, -649, -639, -629, -619, -609, -599, -589, -579, -569 ]);
+      expect(roundYears(-5, 12, 5)).toEqual([ -4, 1, 5, 10 ]);
+      expect(roundYears(-3, 5, 2)).toEqual([ -3, -1, 1, 4 ]);
+      expect(roundYears(-2, 3, 1)).toEqual([ -2, -1, 0, 1, 2, 3 ]);
+   });
+});
+
+describe('ticks', () => {
+   it('puts a tick every 10 years in a 100-year window, minors every 2, labels round', () => {
+      const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
+      const ticks = main(s.ticks(30, 'en'));
+      expect(ticks.every(t => !t.minor)).toBe(true);
+      // The era label is wider: its neighbour gives way instead of the whole axis going to 20 years.
+      expect(ticks.map(t => t.label)).toEqual([ '660 B.C.E.', '', '640', '630', '620', '610', '600', '590', '580', '570' ]);
+      expect(step(ticks)).toEqual(new Set([ 10 ]));
+      const withMinor = main(s.ticks(30, 'en', { minor: true }));
+      const minors = withMinor.filter(t => t.minor).map(t => t.year).sort((a, b) => a - b);
+      expect(minors.slice(0, 4)).toEqual([ -657, -655, -653, -651 ]);
+      expect(withMinor.filter(t => t.minor).every(t => t.label === '' && t.anchor === undefined)).toBe(true);
+   });
+   it('goes down to every 5 or 2 years in a 30-year window', () => {
+      const marks = main(createTimeScale({ ...zones, window: [ -630, -600 ] }).ticks(30, 'en')), ticks = labelled(marks);
+      expect([ ...step(marks) ].every(s => s === 5 || s === 2)).toBe(true);
+      expect(ticks.length).toBeGreaterThanOrEqual(5);
+      expect(ticks[0].label).toMatch(/B\.C\.E\.$/);
+      expect(ticks.slice(1).every(t => /^\d+$/.test(t.label))).toBe(true);
+   });
+   it('starts the full view from the era boundaries and fills round years between them', () => {
+      const s = createTimeScale({ ...zones, window: null, eras: realEras });
+      const ticks = main(s.ticks(30, 'en', { minor: true }));
+      const years = labelled(ticks).map(t => t.year);
+      for (const year of [ -4025, -2369, -1512, -606, 100 ]) expect(years).toContain(year);
+      expect(years).toContain(-2999);   // 3000 B.C.E. between 4026 and 2370
+      expect(labelled(ticks)[0]).toMatchObject({ label: '4026 B.C.E.', anchor: 'start' });
+      expect(labelled(ticks).at(-1)!.label).toBe('100 C.E.');
+      expect(ticks.some(t => t.minor)).toBe(true);
+      expectRoom(ticks, 30);
+   });
+   it('keeps labels apart and inside the chart at any zoom', () => {
+      for (const window of [ null, [ -4025, 100 ], [ -1100, -500 ], [ -660, -560 ], [ -630, -600 ], [ -620, -600 ], [ -40, 60 ] ] as const) {
+         for (const minPx of [ 30, 36, 88 ]) {
+            const s = createTimeScale({ ...zones, window: window && [ window[0], window[1] ], eras: realEras });
+            const ticks = s.ticks(minPx, 'en');
+            expectRoom(main(ticks), minPx);
+            for (const tick of labelled(ticks)) {
+               const [ a, b ] = labelBox(tick);
+               expect(a).toBeGreaterThanOrEqual(s.mainStart - 1e-9);
+               expect(b).toBeLessThanOrEqual(s.end + 1e-9);
+            }
+            if (minPx === 30) expect(labelled(main(ticks)).length).toBeGreaterThanOrEqual(5);
+         }
+      }
+   });
+   it('gives about 12–16 labels on the 1440 px desktop axis', () => {
+      // Main at 1440: the drawing is 1092 viewBox units scaled up, the main zone 740 of them.
+      for (const window of [ [ -1100, -500 ], [ -660, -560 ], [ -630, -600 ] ] as const) {
+         const count = labelled(main(createTimeScale({ ...zones, window: [ window[0], window[1] ] }).ticks(30, 'en'))).length;
+         expect(count).toBeGreaterThanOrEqual(6);
+         expect(count).toBeLessThanOrEqual(16);
+      }
+   });
+   it('anchors a label that would leave the chart', () => {
+      const s = createTimeScale({ ...zones, window: [ -1000, -500 ] });
+      const first = labelled(s.ticks(30, 'en'))[0];
+      expect(first.year).toBe(-999);
+      expect(first.anchor).toBe('start');
+      const extended = createTimeScale({ ...zones, extended: true, window: [ -100, 2000 ] });
+      expect(labelled(extended.ticks(30, 'en')).at(-1)).toMatchObject({ year: 2000, anchor: 'end' });
+   });
+   it('writes the era in Italian on the first B.C.E. label only and keeps it on C.E. labels', () => {
+      const ticks = labelled(main(createTimeScale({ ...zones, window: [ -60, 60 ] }).ticks(30, 'it')));
+      expect(ticks[0].label).toMatch(/^\d+ a\.E\.V\.$/);
+      expect(ticks.filter(t => t.year <= 0).slice(1).every(t => /^\d+$/.test(t.label))).toBe(true);
+      expect(ticks.filter(t => t.year > 0).every(t => /E\.V\.$/.test(t.label))).toBe(true);
+      expect(ticks.map(t => t.year)).toContain(1);
+      expect(ticks.map(t => t.year)).not.toContain(0);
+   });
+   it('puts the modern zone on round C.E. years', () => {
+      const ticks = createTimeScale({ ...zones, widths: { gap: 52, modern: 340, future: 140 }, window: [ -660, -560 ] })
+         .ticks(30, 'en').filter(t => t.zone === 'modern');
+      expect(labelled(ticks).length).toBeGreaterThanOrEqual(3);
+      expect(ticks.every(t => t.year % 5 === 0)).toBe(true);
+      expect(labelled(ticks).every(t => t.label.endsWith('C.E.'))).toBe(true);
+   });
+   it('does not add minor ticks unless asked', () => {
+      const s = createTimeScale({ ...zones, window: null, eras: realEras });
+      expect(s.ticks(30, 'en').some(t => t.minor)).toBe(false);
+   });
+});
+
+describe('spaceTickLabels', () => {
+   const tick = (x: number, year: number, label: string): Tick => ({ x, year, label, zone: 'main', anchor: 'middle' });
+   it('keeps the era label and rounder years, blanks the rest, keeps every mark', () => {
+      const out = spaceTickLabels([ tick(10, -609, '610 B.C.E.'), tick(60, -599, '600'), tick(72, -589, '590'), tick(90, -579, '580') ]);
+      expect(out.map(t => t.label)).toEqual([ '610 B.C.E.', '600', '', '580' ]);
+      expect(out).toHaveLength(4);
+      // Roundness of the number people read: 600 B.C.E. (−599) beats its neighbours.
+      const bce = spaceTickLabels([ tick(0, -699, '700 B.C.E.'), tick(200, -609, '610'), tick(215, -599, '600'), tick(230, -589, '590') ]);
+      expect(bce.map(t => t.label)).toEqual([ '700 B.C.E.', '', '600', '' ]);
+      const ce = spaceTickLabels([ tick(100, 1390, '1390'), tick(115, 1400, '1400'), tick(130, 1410, '1410') ]);
+      expect(ce.map(t => t.label)).toEqual([ '', '1400', '' ]);
+   });
+   it('measures a label with its anchor', () => {
+      const out = spaceTickLabels([ { ...tick(0, -999, '1000 B.C.E.'), anchor: 'start' }, tick(70, -899, '900') ]);
+      expect(out[1].label).toBe('');
+   });
+});

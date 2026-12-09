@@ -95,7 +95,7 @@ amraphel,Amraphel,Amrafel,,man,Gen 14:1,Gen 14:9,king of Shinar,,amraphel
 arioch-king-of-ellasar,Arioch,Arioc,,man,Gen 14:1,Gen 14:9,king of Ellasar,,arioch-king-of-ellasar
 chedorlaomer,Chedorlaomer,Chedorlaomer,,man,Gen 14:1,Gen 14:4; Gen 14:5,king of Elam,,chedorlaomer
 tidal,Tidal,Tidal,,man,Gen 14:1,Gen 14:9,king of Goiim,,tidal
-bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,bela-king-of-zoar
+bela-king-of-zoar,Bela,Bela,,man,Gen 14:2,Gen 14:8,"king of Zoar, king of Bela, or Zoar",,king-of-zoar
 bera,Bera,Bera,,man,Gen 14:2,,king of Sodom,,bera
 birsha,Birsha,Birsa,,man,Gen 14:2,,king of Gomorrah,,birsha
 shemeber,Shemeber,Semeber,,man,Gen 14:2,,king of Zeboiim,,shemeber
@@ -688,7 +688,7 @@ jaare-oregim,Jaare-oregim,Iaare-Oreghim,,man,2 Sam 21:19,,father of Elhanan,,jaa
 jonathan-nephew-of-david,Jonathan,Gionatan,,man,2 Sam 21:21,1 Chr 20:7,"nephew of David, son of Shimei, killed a Philistine giant",yes,jonathan-nephew-of-david
 josheb-basshebeth,Josheb-basshebeth,Ioseb-Bassebet,,man,2 Sam 23:8,1 Chr 11:11; 1 Chr 27:2,"Tahchemonite, chief of David's three, also called Jashobeam",yes,josheb-basshebeth
 ahohi,Ahohi,Aoi,,man,2 Sam 23:9,,ancestor of Eleazar,yes,ahohi
-dodo-the-ahohite,Dodo,Dodo,,man,2 Sam 23:9,1 Chr 11:12,"Ahohite, father of Eleazar",yes,dodo-the-ahohite
+dodo-the-ahohite,Dodo,Dodo,,man,2 Sam 23:9,1 Chr 11:12,"Ahohite, father of Eleazar",yes,dodai
 eleazar-son-of-dodo,Eleazar,Eleazaro,,man,2 Sam 23:9,1 Chr 11:12,"son of Dodo, among David's three",,eleazar-son-of-dodo
 agee,Agee,Aghee,,man,2 Sam 23:11,,father of Shammah,,agee
 shammah-son-of-agee,Shammah,Samma,,man,2 Sam 23:11,,"son of Agee, Hararite, one of David's three",,shammah-son-of-agee
@@ -729,9 +729,9 @@ ira-the-ithrite,Ira,Ira,,man,2 Sam 23:38,1 Chr 11:40,one of David's thirty,,ira-
 araunah,Araunah,Arauna,,man,2 Sam 24:16,2 Sam 24:24,Jebusite who sold his threshing floor to David,,araunah
 abishag,Abishag,Abisag,,woman,1 Ki 1:3,1 Ki 2:17; 1 Ki 2:22,Shunammite who attended David,,abishag
 rei,Rei,Rei,,man,1 Ki 1:8,,supporter of Solomon,yes,rei
-shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,shimei-supporter-of-solomon
-achish-son-of-maacah,Achish,Achis,,man,1 Ki 2:39,,"son of Maacah, king of Gath in Solomon's day",yes,achish-son-of-maacah
-maacah-father-of-achish,Maacah,Maaca,,man,1 Ki 2:39,,"father of Achish, king of Gath",yes,maacah-father-of-achish
+shimei-supporter-of-solomon,Shimei,Simei,,man,1 Ki 1:8,,supporter of Solomon,yes,shimei-named-with-rei
+achish-son-of-maacah,Achish,Achis,,man,1 Ki 2:39,,"son of Maacah, king of Gath in Solomon's day",yes,achish-son-of-maoch
+maacah-father-of-achish,Maacah,Maaca,,man,1 Ki 2:39,,"father of Achish, king of Gath",yes,maoch
 azariah-son-of-zadok,Azariah,Azaria,,man,1 Ki 4:2,,"son of Zadok, priest under Solomon",yes,azariah-son-of-zadok
 ahijah-son-of-shisha,Ahijah,Ahia,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,ahijah-son-of-shisha
 elihoreph,Elihoreph,Elioref,,man,1 Ki 4:3,,"son of Shisha, secretary of Solomon",,elihoreph
@@ -776,7 +776,7 @@ josiah,Josiah,Giosia,,man,1 Ki 13:2,1 Chr 3:14; Jer 1:2; Matt 1:10,"king of Juda
 abijah-son-of-jeroboam,Abijah,Abia,,man,1 Ki 14:1,,son of Jeroboam who fell ill,,abijah-son-of-jeroboam
 nadab-son-of-jeroboam,Nadab,Nadab,,man,1 Ki 14:20,1 Ki 15:25; 1 Ki 15:31,"son of Jeroboam, king of Israel",,nadab-son-of-jeroboam
 abijah-son-of-rehoboam,Abijah,Abia,,man,1 Ki 14:31,1 Ki 15:1; 1 Chr 3:10; Matt 1:7,"son of Rehoboam, king of Judah, also called Abijam",,abijah-son-of-rehoboam
-abishalom,Abishalom,Abisalom,,man,1 Ki 15:2,,grandfather of Maacah,yes,abishalom
+abishalom,Abishalom,Abisalom,,man,1 Ki 15:2,,grandfather of Maacah,yes,absalom
 maacah-mother-of-abijam,Maacah,Maaca,,woman,1 Ki 15:2,1 Ki 15:10; 1 Ki 15:13; 2 Chr 11:20,"wife of Rehoboam, mother of Abijah, also called Micaiah",yes,maacah-mother-of-abijam
 asa-king-of-judah,Asa,Asa,,man,1 Ki 15:8,1 Chr 3:10; Jer 41:9; Matt 1:7,"king of Judah, built defences at Mizpah",,asa-king-of-judah
 baasha,Baasha,Baasa,,man,1 Ki 15:16,1 Ki 16:1; 2 Chr 16:1; Jer 41:9,"king of Israel, son of Ahijah",,baasha
@@ -956,7 +956,7 @@ ephrath,Ephrath,Efrat,,woman,1 Chr 2:19,1 Chr 2:50,"wife of Caleb, mother of Hur
 segub-son-of-hezron,Segub,Segub,,man,1 Chr 2:21,,"son of Hezron, father of Jair",,segub-son-of-hezron
 abijah-wife-of-hezron,Abijah,Abia,,woman,1 Chr 2:24,,wife of Hezron,yes,abijah-wife-of-hezron
 ashhur,Ashhur,Asur,,man,1 Chr 2:24,1 Chr 4:5,"son of Hezron, father of Tekoa",,ashhur
-tekoa,Tekoa,Tecoa,,man,1 Chr 2:24,1 Chr 4:5,"son of Ashhur, of Judah",yes,tekoa-son-of-ashhur
+tekoa,Tekoa,Tecoa,,man,1 Chr 2:24,1 Chr 4:5,"son of Ashhur, of Judah",yes,
 ahijah-son-of-jerahmeel,Ahijah,Ahia,,man,1 Chr 2:25,,son of Jerahmeel,,ahijah-son-of-jerahmeel
 bunah,Bunah,Buna,,man,1 Chr 2:25,,son of Jerahmeel,,bunah
 oren,Oren,Oren,,man,1 Chr 2:25,,son of Jerahmeel,,oren
@@ -999,7 +999,7 @@ jekamiah-son-of-shallum,Jekamiah,Iecamia,,man,1 Chr 2:41,,"son of Shallum, of Ju
 hebron-son-of-mareshah,Hebron,Ebron,,man,1 Chr 2:42,1 Chr 2:43,"son of Mareshah, of Judah",yes,hebron-son-of-mareshah
 mareshah,Mareshah,Maresa,,man,1 Chr 2:42,,"firstborn of Caleb, father of Hebron",yes,mareshah
 mesha-brother-of-jerahmeel,Mesha,Mesa,,man,1 Chr 2:42,,"firstborn of Caleb, brother of Jerahmeel",,mesha-son-of-caleb
-ziph-son-of-mareshah,Ziph,Zif,,man,1 Chr 2:42,,"son of Mareshah, of Judah",yes,ziph-son-of-mesha
+ziph-son-of-mareshah,Ziph,Zif,,man,1 Chr 2:42,,"son of Mareshah, of Judah",yes,
 korah-son-of-hebron,Korah,Cora,,man,1 Chr 2:43,,"son of Hebron, of Judah",,korah-son-of-hebron
 rekem-son-of-hebron,Rekem,Rechem,,man,1 Chr 2:43,1 Chr 2:44,"son of Hebron, of Judah",,rekem-son-of-hebron
 shema-son-of-hebron,Shema,Sema,,man,1 Chr 2:43,,"son of Hebron, of Judah",,shema-son-of-hebron
@@ -1023,21 +1023,21 @@ sheber,Sheber,Seber,,man,1 Chr 2:48,,son of Caleb and Maacah,,sheber
 tirhanah,Tirhanah,Tirana,,man,1 Chr 2:48,,son of Caleb and Maacah,,tirhanah
 gibea,Gibea,Ghibea,,man,1 Chr 2:49,,"son of Sheva, of Judah",yes,gibea
 machbenah,Machbenah,Macbena,,man,1 Chr 2:49,,"son of Sheva, of Judah",yes,machbenah
-madmannah,Madmannah,Madmanna,,man,1 Chr 2:49,,"son of Shaaph, of Judah",yes,madmannah
+madmannah,Madmannah,Madmanna,,man,1 Chr 2:49,,"son of Shaaph, of Judah",yes,
 shaaph-son-of-caleb,Shaaph,Saaf,,man,1 Chr 2:49,,son of Caleb's concubine Maacah,,shaaph-son-of-caleb
 sheva,Sheva,Seva,,man,1 Chr 2:49,,"son of Shaaph, father of Machbenah, of Judah",yes,sheva
 shobal-son-of-hur,Shobal,Sobal,,man,1 Chr 2:50,1 Chr 4:1,"son of Hur, father of Kiriath-jearim",,shobal-son-of-hur
 hareph,Hareph,Aref,,man,1 Chr 2:51,,"son of Hur, father of Beth-gader",yes,hareph
 salma,Salma,Salma,,man,1 Chr 2:51,,"son of Hur, father of Bethlehem",yes,salma
 haroeh,Haroeh,Haroe,,man,1 Chr 2:52,,"son of Shobal, of Judah",yes,haroeh
-menuhoth,Menuhoth,Menuot,,man,1 Chr 2:52,,"descendant of Shobal, of Judah",yes,menuhoth
+menuhoth,Menuhoth,Menuot,,man,1 Chr 2:52,,"descendant of Shobal, of Judah",yes,
 hammath,Hammath,Ammat,,man,1 Chr 2:55,,ancestor of the house of Rechab,yes,hammath
-rechab-ancestor-house-rechab,Rechab,Recab,,man,1 Chr 2:55,,ancestor of the house of Rechab,yes,rechab-ancestor-house-rechab
-daniel-son-of-david,Daniel,Daniele,,man,1 Chr 3:1,,son of David by Abigail,,daniel-son-of-david
+rechab-ancestor-house-rechab,Rechab,Recab,,man,1 Chr 2:55,,ancestor of the house of Rechab,yes,
+daniel-son-of-david,Daniel,Daniele,,man,1 Chr 3:1,,son of David by Abigail,,chileab
 eliphelet-also-called-elpelet,Eliphelet,Elifelet,,man,1 Chr 3:6,1 Chr 14:5,"son of David, also called Elpelet",yes,eliphelet-first-of-two-sons-of-david
 nogah,Nogah,Noga,,man,1 Chr 3:7,1 Chr 14:6,son of David,,nogah
 johanan-son-of-josiah,Johanan,Ioanan,,man,1 Chr 3:15,,firstborn son of Josiah,,johanan-son-of-josiah
-zedekiah-son-of-jeconiah,Zedekiah,Sedechia,,man,1 Chr 3:16,,son of Jeconiah or Jehoiakim,yes,zedekiah-son-of-jehoiakim
+zedekiah-son-of-jeconiah,Zedekiah,Sedechia,,man,1 Chr 3:16,,son of Jeconiah or Jehoiakim,yes,zedekiah-son-of-jeconiah
 shealtiel,Shealtiel,Sealtiel,,man,1 Chr 3:17,Ezra 3:2; Hag 1:1; Matt 1:12,"son of Jeconiah, father of Zerubbabel",,shealtiel
 hoshama,Hoshama,Osama,,man,1 Chr 3:18,,son of Jeconiah the prisoner,,hoshama
 jekamiah-son-of-jeconiah,Jekamiah,Iecamia,,man,1 Chr 3:18,,son of Jeconiah the prisoner,,jekamiah-son-of-jeconiah
@@ -1138,7 +1138,7 @@ gedor-son-of-jered,Gedor,Ghedor,,man,1 Chr 4:18,,"son of Jered, of Judah",yes,ge
 heber-father-of-soco,Heber,Heber,,man,1 Chr 4:18,,"father of Soco, of Judah",,heber-father-of-soco
 jekuthiel,Jekuthiel,Iecutiel,,man,1 Chr 4:18,,son of Mered's Jewish wife,,jekuthiel
 jered,Jered,Iered,,man,1 Chr 4:18,,son of Mered's Jewish wife,,jered
-hodiah-husband-of-naham,Hodiah,Odia,,man,1 Chr 4:19,,husband of Naham's sister,yes,hodiah-husband-of-naham
+hodiah-husband-of-naham,Hodiah,Odia,,man,1 Chr 4:19,,husband of Naham's sister,yes,hodiah-husband-of-nahams-sister
 naham,Naham,Naam,,man,1 Chr 4:19,,brother of Hodiah's wife,,naham
 amnon-son-of-shimon,Amnon,Amnon,,man,1 Chr 4:20,,"son of Shimon, of Judah",,amnon-son-of-shimon
 ben-hanan,Ben-hanan,Ben-Hanan,,man,1 Chr 4:20,,son of Shimon,,ben-hanan
@@ -1253,19 +1253,19 @@ joah-gershonite-levite,Joah,Ioa,,man,1 Chr 6:21,2 Chr 29:12,Gershonite Levite,ye
 zerah-son-of-iddo,Zerah,Zera,,man,1 Chr 6:21,,"son of Iddo, Gershonite Levite",,zerah-son-of-iddo
 amminadab-son-of-kohath,Amminadab,Amminadab,,man,1 Chr 6:22,,"son of Kohath, Levite (Izhar)",yes,amminadab-son-of-kohath
 assir-son-of-ebiasaph,Assir,Assir,,man,1 Chr 6:23,1 Chr 6:37,"son of Ebiasaph, Levite",,assir-son-of-ebiasaph
-ebiasaph,Ebiasaph,Ebiasaf,,man,1 Chr 6:23,1 Chr 6:37; 1 Chr 9:19,"son of Elkanah, Korahite Levite",yes,ebiasaph
+ebiasaph,Ebiasaph,Ebiasaf,,man,1 Chr 6:23,1 Chr 6:37; 1 Chr 9:19,"son of Elkanah, Korahite Levite",yes,abiasaph
 shaul-kohathite-levite,Shaul,Saul,,man,1 Chr 6:24,,Kohathite Levite,,shaul-kohathite-levite
 tahath-son-of-assir,Tahath,Taat,,man,1 Chr 6:24,1 Chr 6:37,"son of Assir, Kohathite Levite",,tahath-son-of-assir
 uriel-kohathite-levite,Uriel,Uriel,,man,1 Chr 6:24,,Kohathite Levite,,uriel-kohathite-levite
 uzziah-kohathite-levite,Uzziah,Uzzia,,man,1 Chr 6:24,,Kohathite Levite,,uzziah-kohathite-levite
 ahimoth,Ahimoth,Aimot,,man,1 Chr 6:25,,"son of Elkanah, Kohathite",,ahimoth
 amasai-son-of-elkanah,Amasai,Amasai,,man,1 Chr 6:25,1 Chr 6:35; 2 Chr 29:12,"son of Elkanah, Kohathite",,amasai-son-of-elkanah
-nahath-son-of-zophai,Nahath,Naat,,man,1 Chr 6:26,,"Kohathite Levite, son of Zophai",,nahath-son-of-zophai
+nahath-son-of-zophai,Nahath,Naat,,man,1 Chr 6:26,,"Kohathite Levite, son of Zophai",,tohu
 zophai,Zophai,Zofai,,man,1 Chr 6:26,,"son of Elkanah, Kohathite",yes,zuph
 libni-son-of-mahli,Libni,Libni,,man,1 Chr 6:29,,"son of Mahli, Merarite",,libni-son-of-mahli
 shimei-son-of-libni,Shimei,Simei,,man,1 Chr 6:29,,"son of Libni, Merarite",yes,shimei-son-of-libni
 uzzah-son-of-shimei,Uzzah,Uzza,,man,1 Chr 6:29,,"son of Shimei, Merarite",,uzzah-son-of-shimei
-asaiah-merarite-levite-chief,Asaiah,Asaia,,man,1 Chr 6:30,1 Chr 15:6; 1 Chr 15:11,Merarite Levite chief,,asaiah-merarite-levite-chief
+asaiah-merarite-levite-chief,Asaiah,Asaia,,man,1 Chr 6:30,1 Chr 15:6; 1 Chr 15:11,Merarite Levite chief,,asaiah-son-of-haggiah
 haggiah,Haggiah,Agghia,,man,1 Chr 6:30,,"son of Shimea, Merarite",,haggiah
 shimea-son-of-uzzah,Shimea,Simea,,man,1 Chr 6:30,,"son of Uzzah, Merarite Levite",,shimea-son-of-uzzah
 toah,Toah,Toa,,man,1 Chr 6:34,,"Kohathite, son of Zuph",,tohu
@@ -1279,14 +1279,14 @@ asaph,Asaph,Asaf,,man,1 Chr 6:39,1 Chr 15:17; 1 Chr 25:1,"Levite singer, son of 
 berechiah-father-of-asaph,Berechiah,Berechia,,man,1 Chr 6:39,1 Chr 15:17,father of Asaph the singer,,berechiah-father-of-asaph
 shimea-son-of-michael,Shimea,Simea,,man,1 Chr 6:39,,"son of Michael, Gershonite Levite",,shimea-son-of-michael
 baaseiah,Baaseiah,Baaseia,,man,1 Chr 6:40,,"Gershonite, father of Michael",,baaseiah
-malchijah-father-of-michael,Malchijah,Malchia,,man,1 Chr 6:40,,"Gershonite Levite, father of Michael",,malchijah-father-of-michael
-michael-father-of-baaseiah,Michael,Michele,,man,1 Chr 6:40,,"Gershonite Levite, father of Baaseiah",,michael-father-of-baaseiah
-adaiah-father-of-ethni,Adaiah,Adaia,,man,1 Chr 6:41,,"Gershonite Levite, father of Ethni",,adaiah-father-of-ethni
+malchijah-father-of-michael,Malchijah,Malchia,,man,1 Chr 6:40,,"Gershonite Levite, father of Michael",,malchijah-father-of-baaseiah
+michael-father-of-baaseiah,Michael,Michele,,man,1 Chr 6:40,,"Gershonite Levite, father of Baaseiah",,michael-son-of-baaseiah
+adaiah-father-of-ethni,Adaiah,Adaia,,man,1 Chr 6:41,,"Gershonite Levite, father of Ethni",,adaiah-father-of-zerah
 ethni,Ethni,Etni,,man,1 Chr 6:41,,"Gershonite, father of Zerah",,ethni
 zerah-son-of-adaiah,Zerah,Zera,,man,1 Chr 6:41,,"son of Adaiah, Gershonite Levite",,zerah-son-of-adaiah
 ethan-son-of-zimmah,Ethan,Etan,,man,1 Chr 6:42,,"son of Zimmah, Gershonite Levite",yes,ethan-son-of-zimmah
 shimei-gershonite-ancestor-asaph,Shimei,Simei,,man,1 Chr 6:42,,Gershonite ancestor of Asaph,yes,shimei-gershonite-ancestor-asaph
-abdi-father-of-kish,Abdi,Abdi,,man,1 Chr 6:44,2 Chr 29:12,"Merarite Levite, father of Kish",,abdi-father-of-kish
+abdi-father-of-kish,Abdi,Abdi,,man,1 Chr 6:44,2 Chr 29:12,"Merarite Levite, father of Kish",,abdi-father-of-kishi
 kishi,Kishi,Chisi,,man,1 Chr 6:44,,"Merarite, father of Abdi",,kishi
 malluch-merarite-levite,Malluch,Malluc,,man,1 Chr 6:44,,Merarite Levite,,malluch-merarite-levite
 amaziah-father-of-hashabiah,Amaziah,Amazia,,man,1 Chr 6:45,,"Merarite Levite, father of Hashabiah",,amaziah-father-of-hashabiah
@@ -1329,12 +1329,12 @@ jeush-son-of-bilhan,Jeush,Ieus,,man,1 Chr 7:10,,"son of Bilhan, of Benjamin",,je
 tarshish-son-of-bilhan,Tarshish,Tarsis,,man,1 Chr 7:10,,"son of Bilhan, of Benjamin",,tarshish-son-of-bilhan
 zethan,Zethan,Zetan,,man,1 Chr 7:10,,"son of Bilhan, of Benjamin",,zethan
 aher,Aher,Aher,,man,1 Chr 7:12,,father of Hushim,,aher
-hushim-descendant-aher-benjamin,Hushim,Usim,,man,1 Chr 7:12,,"descendant of Aher, of Benjamin",yes,hushim-sons-of-aher
+hushim-descendant-aher-benjamin,Hushim,Usim,,man,1 Chr 7:12,,"descendant of Aher, of Benjamin",yes,
 ir,Ir,Ir,,man,1 Chr 7:12,,father of Shuppim and Huppim,,ir
 maacah-wife-of-machir,Maacah,Maaca,,woman,1 Chr 7:15,1 Chr 7:16,"wife of Machir, of Manasseh",,maacah-wife-of-machir
 peresh,Peresh,Peres,,man,1 Chr 7:16,,"son of Maacah, of Manasseh",,peresh
 sheresh,Sheresh,Seres,,man,1 Chr 7:16,,"son of Maacah, of Manasseh",,sheresh
-ulam-son-of-sheresh,Ulam,Ulam,,man,1 Chr 7:16,1 Chr 7:17,"son of Sheresh, of Manasseh",,ulam-son-of-sheresh
+ulam-son-of-sheresh,Ulam,Ulam,,man,1 Chr 7:16,1 Chr 7:17,"son of Sheresh, of Manasseh",,ulam-father-of-bedan
 bedan-son-of-ulam,Bedan,Bedan,,man,1 Chr 7:17,,"son of Ulam, of Manasseh",,bedan-son-of-ulam
 hammolecheth,Hammolecheth,Ammolechet,,woman,1 Chr 7:18,,"sister of Gilead, of Manasseh",,hammolecheth
 ishhod,Ishhod,Isod,,man,1 Chr 7:18,,son of Hammolecheth,,ishhod
@@ -1369,7 +1369,7 @@ ahi-son-of-shemer,Ahi,Ahi,,man,1 Chr 7:34,,"son of Shemer, of Asher",,ahi-son-of
 aram-son-of-shemer,Aram,Aram,,man,1 Chr 7:34,,"son of Shemer, of Asher",,aram-son-of-shemer
 jehubbah,Jehubbah,Ieubba,,man,1 Chr 7:34,,"son of Shemer, of Asher",,jehubbah
 rohgah,Rohgah,Roga,,man,1 Chr 7:34,,"son of Shemer, of Asher",,rohgah
-shemer-father-of-ahi,Shemer,Semer,,man,1 Chr 7:34,,"of Asher, father of Ahi",,shemer-father-of-ahi
+shemer-father-of-ahi,Shemer,Semer,,man,1 Chr 7:34,,"of Asher, father of Ahi",,shomer-son-of-heber
 amal,Amal,Amal,,man,1 Chr 7:35,,"son of Helem, of Asher",,amal
 helem,Helem,Elem,,man,1 Chr 7:35,,"brother of Shemer, of Asher",,helem
 imna,Imna,Imna,,man,1 Chr 7:35,,"son of Helem, of Asher",,imna
@@ -1399,7 +1399,7 @@ abihud,Abihud,Abiud,,man,1 Chr 8:3,,"son of Bela, of Benjamin",,abihud
 ahoah,Ahoah,Aoa,,man,1 Chr 8:4,,"son of Bela, of Benjamin",,ahoah
 gera-son-bela-led,Gera,Ghera,,man,1 Chr 8:5,1 Chr 8:7,"son of Bela, led them into exile",yes,gera-son-of-bela
 huram,Huram,Uram,,man,1 Chr 8:5,,"son of Bela, of Benjamin",,huram
-shephuphan,Shephuphan,Sefufan,,man,1 Chr 8:5,,"son of Bela, of Benjamin",,shephuphan
+shephuphan,Shephuphan,Sefufan,,man,1 Chr 8:5,,"son of Bela, of Benjamin",,muppim
 ahihud-son-of-gera,Ahihud,Aiud,,man,1 Chr 8:7,,"son of Gera, of Benjamin",,ahihud-son-of-gera
 ahijah-son-of-bela,Ahijah,Ahia,,man,1 Chr 8:7,,son of Bela? of Benjamin,yes,ahijah-son-of-ehud
 uzza-son-of-gera,Uzza,Uzza,,man,1 Chr 8:7,,"son of Gera, of Benjamin",,uzza-son-of-gera
@@ -1522,7 +1522,7 @@ uzzi-father-of-elah,Uzzi,Uzzi,,man,1 Chr 9:8,,"Benjamite, father of Elah",yes,uz
 jachin-priest-head-st,Jachin,Iachin,,man,1 Chr 9:10,1 Chr 24:17; Neh 11:10,"priest, head of the 21st priestly division",,jachin-priest-of-1-chr-9
 jedaiah-priest,Jedaiah,Iedaia,,man,1 Chr 9:10,1 Chr 24:7; Neh 11:10,priest,,jedaiah-priest
 jehoiarib,Jehoiarib,Ieoiarib,,man,1 Chr 9:10,1 Chr 24:7,"priest, head of the 1st priestly division",,jehoiarib
-meshullam-son-of-zadok,Meshullam,Mesullam,,man,1 Chr 9:11,Neh 11:11,"son of Zadok, priest",yes,meshullam-son-of-zadok
+meshullam-son-of-zadok,Meshullam,Mesullam,,man,1 Chr 9:11,Neh 11:11,"son of Zadok, priest",yes,shallum-son-of-zadok
 adaiah-son-of-jeroham,Adaiah,Adaia,,man,1 Chr 9:12,Neh 11:12,"priest, son of Jeroham",,adaiah-son-of-jeroham
 adiel-father-of-maasai,Adiel,Adiel,,man,1 Chr 9:12,,"father of Maasai, priest",,adiel-father-of-maasai
 immer-priest-head-th,Immer,Immer,,man,1 Chr 9:12,1 Chr 24:14; Ezra 2:37; Jer 20:1,"priest, head of the 16th priestly division",yes,immer-priest-of-1-chr-9
@@ -1635,7 +1635,7 @@ jediael-manassite-chief-joined,Jediael,Iediael,,man,1 Chr 12:20,,Manassite chief
 jozabad-manassite-chief-joined,Jozabad,Iozabad,,man,1 Chr 12:20,,Manassite chief who joined David,,jozabad-manassite-chief-joined
 michael-manassite-chief-joined,Michael,Michele,,man,1 Chr 12:20,,Manassite chief who joined David,,michael-manassite-chief-joined
 zillethai-manassite-chief-joined,Zillethai,Zilletai,,man,1 Chr 12:20,,Manassite chief who joined David,,zillethai-manassite-chief-joined
-beeliada,Beeliada,Beeliada,,man,1 Chr 14:7,,son of David,,beeliada
+beeliada,Beeliada,Beeliada,,man,1 Chr 14:7,,son of David,,eliada-son-of-david
 uriel-chief-of-kohathites,Uriel,Uriel,,man,1 Chr 15:5,1 Chr 15:11,chief of the Kohathites,yes,uriel-chief-of-kohathites
 joel-gershonite-levite-chief,Joel,Gioele,,man,1 Chr 15:7,1 Chr 15:11,Gershonite Levite chief,yes,joel-gershonite-levite-chief
 shemaiah-chief-sons-elizaphan,Shemaiah,Semaia,,man,1 Chr 15:8,1 Chr 15:11,"chief of the sons of Elizaphan, Levite",yes,shemaiah-chief-sons-elizaphan
@@ -1671,9 +1671,9 @@ zechariah-priest-blew-trumpets,Zechariah,Zaccaria,,man,1 Chr 15:24,,priest who b
 jahaziel-priest-blew-trumpets,Jahaziel,Iahaziel,,man,1 Chr 16:6,,priest who blew trumpets before the ark,,jahaziel-priest-blew-trumpets
 hosah,Hosah,Osa,,man,1 Chr 16:38,1 Chr 26:10; 1 Chr 26:16,Merarite gatekeeper,,hosah
 tou,Tou,Tou,,man,1 Chr 18:9,1 Chr 18:10,king of Hamath,,toi
-shophach,Shophach,Sofac,,man,1 Chr 19:16,1 Chr 19:18,army chief of Hadadezer,,shophach
+shophach,Shophach,Sofac,,man,1 Chr 19:16,1 Chr 19:18,army chief of Hadadezer,,shobach
 sippai,Sippai,Sippai,,man,1 Chr 20:4,,Philistine giant killed by Sibbecai,,saph
-jair-father-of-elhanan,Jair,Iair,,man,1 Chr 20:5,,father of Elhanan,,jair-father-of-elhanan
+jair-father-of-elhanan,Jair,Iair,,man,1 Chr 20:5,,father of Elhanan,,jaare-oregim
 lahmi,Lahmi,Lami,,man,1 Chr 20:5,,"brother of Goliath, killed by Elhanan",,lahmi
 satan,Satan,Satana,,angel,1 Chr 21:1,Job 1:6; Job 1:7; Matt 4:10,"adversary of God, the Devil",yes,
 gad,Gad,Gad,,man,1 Chr 21:9,1 Chr 29:29,prophet and seer of David,,gad
@@ -1761,9 +1761,9 @@ mattaniah-son-of-heman,Mattaniah,Mattania,,man,1 Chr 25:4,1 Chr 25:16,"son of He
 romamti-ezer,Romamti-ezer,Romamti-Ezer,,man,1 Chr 25:4,1 Chr 25:31,"son of Heman, singer",,romamti-ezer
 shebuel-son-of-heman,Shebuel,Sebuel,,man,1 Chr 25:4,1 Chr 25:20,"son of Heman, singer",,shebuel-son-of-heman
 uzziel-son-of-heman,Uzziel,Uzziel,,man,1 Chr 25:4,,"son of Heman, singer",,uzziel-son-of-heman
-izri,Izri,Izri,,man,1 Chr 25:11,,"singer, head of the 4th lot",yes,izri
+izri,Izri,Izri,,man,1 Chr 25:11,,"singer, head of the 4th lot",yes,zeri
 jesharelah,Jesharelah,Iesarela,,man,1 Chr 25:14,,"singer, head of the 7th lot",yes,jesharelah
-azarel-son-of-heman,Azarel,Azarel,,man,1 Chr 25:18,,"son of Heman, singer",,azarel-lot-holder
+azarel-son-of-heman,Azarel,Azarel,,man,1 Chr 25:18,,"son of Heman, singer",,uzziel-son-of-heman
 jathniel,Jathniel,Iatniel,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,jathniel
 jediael-son-of-meshelemiah,Jediael,Iediael,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,jediael-son-of-meshelemiah
 zebadiah-son-of-meshelemiah,Zebadiah,Zebadia,,man,1 Chr 26:2,,"son of Meshelemiah, gatekeeper",,zebadiah-son-of-meshelemiah
@@ -1844,7 +1844,7 @@ jehiel-son-of-hachmoni,Jehiel,Iehiel,,man,1 Chr 27:32,,"son of Hachmoni, tutor o
 jonathan-davids-uncle-counselor,Jonathan,Gionatan,,man,1 Chr 27:32,,"David's uncle, counselor",yes,jonathan-nephew-of-david
 benaiah-father-of-jehoiada,Benaiah,Benaia,,man,1 Chr 27:34,,"father of Jehoiada, adviser",yes,benaiah-father-of-jehoiada
 jehoiada-son-of-benaiah,Jehoiada,Ieoiada,,man,1 Chr 27:34,,"son of Benaiah, David's adviser",yes,jehoiada-son-of-benaiah
-hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-abi
+hiram-abi,Hiram-abi,Hiram-Abi,,man,2 Chr 2:13,2 Chr 4:11; 2 Chr 4:16,skilled craftsman sent by Hiram of Tyre,yes,hiram-craftsman
 iddo-visionary-wrote-about,Iddo,Iddo,,man,2 Chr 9:29,2 Chr 12:15; 2 Chr 13:22,visionary who wrote about Solomon and Rehoboam,,iddo-visionary-wrote-about
 abihail-daughter-of-eliab,Abihail,Abiail,,woman,2 Chr 11:18,,"daughter of Eliab, wife of Rehoboam",,abihail-daughter-of-eliab
 jerimoth-son-of-david,Jerimoth,Davide,,man,2 Chr 11:18,,"son of David, father of Mahalath",,jerimoth-son-of-david
@@ -1951,7 +1951,7 @@ ismachiah,Ismachiah,Ismachia,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,i
 jehiel-levite-overseer-hezekiah,Jehiel,Iehiel,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jehiel-commissioner-hezekiah
 jerimoth-levite-overseer-hezekiah,Jerimoth,Ierimot,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jerimoth-commissioner-hezekiah
 jozabad-levite-overseer-hezekiah,Jozabad,Iozabad,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,jozabad-commissioner-hezekiah
-mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-commissioner-hezekiah
+mahath-levite-overseer-hezekiah,Mahath,Maat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,mahath-son-of-amasai-hezekiah
 nahath-levite-overseer-hezekiah,Nahath,Naat,,man,2 Chr 31:13,,Levite overseer under Hezekiah,,nahath-commissioner-hezekiah
 imnah-father-of-kore,Imnah,Imna,,man,2 Chr 31:14,,"Levite, father of Kore",,imnah-father-of-kore
 kore-son-of-imnah,Kore,Core,,man,2 Chr 31:14,,"son of Imnah, Levite gatekeeper of the east",,kore-son-of-imnah
@@ -2090,7 +2090,7 @@ azariah-son-of-meraioth,Azariah,Azaria,,man,Ezra 7:3,,"son of Meraioth, priest a
 daniel-sons-ithamar-returned,Daniel,Daniele,,man,Ezra 8:2,Neh 10:6,"of the sons of Ithamar, returned with Ezra",yes,daniel-sons-ithamar-returned
 gershom-sons-phinehas-returned,Gershom,Ghersom,,man,Ezra 8:2,,"of the sons of Phinehas, returned with Ezra",yes,gershom-sons-phinehas-returned
 shecaniah-ancestor-returning-family,Shecaniah,Secania,,man,Ezra 8:3,,ancestor of a returning family,yes,
-zechariah-son-of-shecaniah,Zechariah,Zaccaria,,man,Ezra 8:3,,"son of Shecaniah, of Parosh, returned with Ezra",yes,zechariah-son-of-shecaniah
+zechariah-son-of-shecaniah,Zechariah,Zaccaria,,man,Ezra 8:3,,"son of Shecaniah, of Parosh, returned with Ezra",yes,zechariah-of-parosh
 elieho-enai-son-of-zerahiah,Elieho-enai,Elieo-Enai,,man,Ezra 8:4,,"son of Zerahiah, returned with Ezra",,elieho-enai-son-of-zerahiah
 zerahiah-father-of-elioenai,Zerahiah,Zeraia,,man,Ezra 8:4,,"father of Elioenai, returned with Ezra",yes,
 jahaziel-father-of-shecaniah,Jahaziel,Iahaziel,,man,Ezra 8:5,,father of Shecaniah,,
@@ -2111,7 +2111,7 @@ johanan-son-of-hakkatan,Johanan,Ioanan,,man,Ezra 8:12,,"son of Hakkatan, returne
 eliphelet-returned-ezra,Eliphelet,Elifelet,,man,Ezra 8:13,,returned with Ezra,,eliphelet-returned-ezra
 jeiel-returned-ezra,Jeiel,Ieiel,,man,Ezra 8:13,,returned with Ezra,,jeiel-returned-ezra
 shemaiah-son-of-adonikam,Shemaiah,Semaia,,man,Ezra 8:13,,"son of Adonikam, returned with Ezra",yes,shemaiah-of-adonikam
-uthai-son-of-bigvai,Uthai,Utai,,man,Ezra 8:14,,"son of Bigvai, returned with Ezra",,uthai-son-of-bigvai
+uthai-son-of-bigvai,Uthai,Utai,,man,Ezra 8:14,,"son of Bigvai, returned with Ezra",,uthai-of-bigvai
 zabbud,Zabbud,Zabbud,,man,Ezra 8:14,,"son of Bigvai, returned with Ezra",,zabbud
 ariel-leader-sent-iddo,Ariel,Ariel,,man,Ezra 8:16,,leader sent to Iddo,,ariel-leader-sent-iddo
 eliezer-leader-sent-iddo,Eliezer,Eliezer,,man,Ezra 8:16,,leader sent to Iddo,,eliezer-leader-sent-iddo
@@ -2145,20 +2145,20 @@ jonathan-son-of-asahel,Jonathan,Gionatan,,man,Ezra 10:15,,son of Asahel,,jonatha
 meshullam-levite-supported-plan,Meshullam,Mesullam,,man,Ezra 10:15,,Levite who supported the plan about wives,,meshullam-levite-of-ezra-10
 shabbethai,Shabbethai,Sabbetai,,man,Ezra 10:15,Neh 8:7; Neh 11:16,Levite,yes,shabbethai
 tikvah-father-of-jahzeiah,Tikvah,Ticva,,man,Ezra 10:15,,father of Jahzeiah,,
-eliezer-son-of-jeshua,Eliezer,Eliezer,,man,Ezra 10:18,,"son of Jeshua, priest, foreign wife",,eliezer-son-of-jeshua
+eliezer-son-of-jeshua,Eliezer,Eliezer,,man,Ezra 10:18,,"son of Jeshua, priest, foreign wife",,eliezer-of-jeshua
 gedaliah-priest-married-foreign,Gedaliah,Ghedalia,,man,Ezra 10:18,,priest who married a foreign wife,,gedaliah-priest-married-foreign
 jarib-priest-married-foreign,Jarib,Iarib,,man,Ezra 10:18,,priest who married a foreign wife,yes,jarib-priest-married-foreign
-maaseiah-son-of-jeshua,Maaseiah,Maaseia,,man,Ezra 10:18,,"son of Jeshua, priest, foreign wife",,maaseiah-son-of-jeshua
-hanani-son-of-immer,Hanani,Hanani,,man,Ezra 10:20,,"son of Immer, priest, foreign wife",,hanani-son-of-immer
-elijah-son-of-harim,Elijah,Elia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,elijah-son-of-harim
-jehiel-son-of-harim,Jehiel,Iehiel,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,jehiel-son-of-harim
-maaseiah-son-of-harim,Maaseiah,Maaseia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,maaseiah-son-of-harim
-shemaiah-priest-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:21,,"son of Harim, priest, married a foreign wife",,shemaiah-son-of-harim-10-21
-uzziah-son-of-harim,Uzziah,Uzzia,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,uzziah-son-of-harim
-elioenai-son-of-pashhur,Elioenai,Elioenai,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,elioenai-son-of-pashhur
-jozabad-priest-married-foreign,Jozabad,Iozabad,,man,Ezra 10:22,,priest who married a foreign wife,,jozabad-son-of-pashhur
-maaseiah-son-of-pashhur,Maaseiah,Maaseia,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,maaseiah-son-of-pashhur
-nethanel-son-of-pashhur,Nethanel,Netanel,,man,Ezra 10:22,,"son of Pashhur, married a foreign wife",,nethanel-son-of-pashhur
+maaseiah-son-of-jeshua,Maaseiah,Maaseia,,man,Ezra 10:18,,"son of Jeshua, priest, foreign wife",,maaseiah-of-jeshua
+hanani-son-of-immer,Hanani,Hanani,,man,Ezra 10:20,,"son of Immer, priest, foreign wife",,hanani-of-immer
+elijah-son-of-harim,Elijah,Elia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,elijah-of-harim
+jehiel-son-of-harim,Jehiel,Iehiel,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,jehiel-of-harim
+maaseiah-son-of-harim,Maaseiah,Maaseia,,man,Ezra 10:21,,"son of Harim, priest, foreign wife",,maaseiah-of-harim
+shemaiah-priest-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:21,,"son of Harim, priest, married a foreign wife",,shemaiah-of-harim-10-21
+uzziah-son-of-harim,Uzziah,Uzzia,,man,Ezra 10:21,,"son of Harim, married a foreign wife",,uzziah-of-harim
+elioenai-son-of-pashhur,Elioenai,Elioenai,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,elioenai-of-pashhur
+jozabad-priest-married-foreign,Jozabad,Iozabad,,man,Ezra 10:22,,priest who married a foreign wife,,jozabad-of-pashhur
+maaseiah-son-of-pashhur,Maaseiah,Maaseia,,man,Ezra 10:22,,"son of Pashhur, priest, foreign wife",,maaseiah-of-pashhur
+nethanel-son-of-pashhur,Nethanel,Netanel,,man,Ezra 10:22,,"son of Pashhur, married a foreign wife",,nethanel-of-pashhur
 eliezer-levite-married-foreign,Eliezer,Eliezer,,man,Ezra 10:23,,Levite who married a foreign wife,,eliezer-levite-married-foreign
 jozabad-levite-married-foreign,Jozabad,Iozabad,,man,Ezra 10:23,,Levite who married a foreign wife,yes,jozabad-levite-married-foreign
 kelita,Kelita,Chelita,,man,Ezra 10:23,Neh 8:7; Neh 10:10,"Levite, also called Kelaiah",,kelita
@@ -2168,73 +2168,73 @@ eliashib-singer-married-foreign,Eliashib,Eliasib,,man,Ezra 10:24,,singer who mar
 shallum-gatekeeper-married-foreign,Shallum,Sallum,,man,Ezra 10:24,,gatekeeper who married a foreign wife,,shallum-gatekeeper-married-foreign
 telem,Telem,Telem,,man,Ezra 10:24,,gatekeeper who married a foreign wife,,telem
 uri-gatekeeper-married-foreign,Uri,Uri,,man,Ezra 10:24,,gatekeeper who married a foreign wife,,uri-gatekeeper-married-foreign
-benaiah-son-of-parosh,Benaiah,Benaia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,benaiah-son-of-parosh
-eleazar-son-of-parosh,Eleazar,Eleazaro,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,eleazar-son-of-parosh
+benaiah-son-of-parosh,Benaiah,Benaia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,benaiah-of-parosh
+eleazar-son-of-parosh,Eleazar,Eleazaro,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,eleazar-of-parosh
 izziah,Izziah,Izzia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,izziah
-malchijah-another-son-parosh,Malchijah,Malchia,,man,Ezra 10:25,,another son of Parosh of that name,yes,malchijah-another-son-parosh
-malchijah-son-parosh-married,Malchijah,Malchia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,malchijah-son-parosh-married
-mijamin-son-of-parosh,Mijamin,Miamin,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,mijamin-son-of-parosh
+malchijah-another-son-parosh,Malchijah,Malchia,,man,Ezra 10:25,,another son of Parosh of that name,yes,malchijah-another-of-parosh
+malchijah-son-parosh-married,Malchijah,Malchia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,malchijah-of-parosh-married
+mijamin-son-of-parosh,Mijamin,Miamin,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,mijamin-of-parosh
 ramiah,Ramiah,Ramia,,man,Ezra 10:25,,"son of Parosh, married a foreign wife",,ramiah
-abdi-son-of-elam,Abdi,Abdi,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,abdi-son-of-elam
-elijah-son-of-elam,Elijah,Elia,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,elijah-son-of-elam
-jehiel-son-of-elam,Jehiel,Iehiel,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,jehiel-son-of-elam
-jeremoth-son-of-elam,Jeremoth,Ieremot,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,jeremoth-son-of-elam
-mattaniah-son-of-elam,Mattaniah,Mattania,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,mattaniah-son-of-elam
-zechariah-son-of-elam,Zechariah,Zaccaria,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,zechariah-son-of-elam
+abdi-son-of-elam,Abdi,Abdi,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,abdi-of-elam
+elijah-son-of-elam,Elijah,Elia,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,elijah-of-elam
+jehiel-son-of-elam,Jehiel,Iehiel,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,jehiel-of-elam
+jeremoth-son-of-elam,Jeremoth,Ieremot,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,jeremoth-of-elam
+mattaniah-son-of-elam,Mattaniah,Mattania,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,mattaniah-of-elam
+zechariah-son-of-elam,Zechariah,Zaccaria,,man,Ezra 10:26,,"son of Elam, married a foreign wife",,zechariah-of-elam
 aziza,Aziza,Aziza,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,aziza
-eliashib-son-of-zattu,Eliashib,Eliasib,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,eliashib-son-of-zattu
-elioenai-son-of-zattu,Elioenai,Elioenai,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,elioenai-son-of-zattu
-jeremoth-son-of-zattu,Jeremoth,Ieremot,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,jeremoth-son-of-zattu
-mattaniah-son-of-zattu,Mattaniah,Mattania,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,mattaniah-son-of-zattu
-zabad-son-of-zattu,Zabad,Zabad,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,zabad-son-of-zattu
+eliashib-son-of-zattu,Eliashib,Eliasib,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,eliashib-of-zattu
+elioenai-son-of-zattu,Elioenai,Elioenai,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,elioenai-of-zattu
+jeremoth-son-of-zattu,Jeremoth,Ieremot,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,jeremoth-of-zattu
+mattaniah-son-of-zattu,Mattaniah,Mattania,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,mattaniah-of-zattu
+zabad-son-of-zattu,Zabad,Zabad,,man,Ezra 10:27,,"son of Zattu, married a foreign wife",,zabad-of-zattu
 athlai,Athlai,Atlai,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,athlai
-hananiah-son-of-bebai,Hananiah,Hanania,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,hananiah-son-of-bebai
-jehohanan-son-of-bebai,Jehohanan,Ieoanan,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,jehohanan-son-of-bebai
-zabbai-son-of-bebai,Zabbai,Zabbai,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,zabbai-son-of-bebai
-adaiah-son-of-bani,Adaiah,Adaia,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,adaiah-son-of-bani
-jashub-son-of-bani,Jashub,Iasub,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,jashub-son-of-bani
-jeremoth-son-of-bani,Jeremoth,Ieremot,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,jeremoth-son-of-bani
-malluch-son-of-bani,Malluch,Malluc,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,malluch-son-of-bani
-meshullam-son-of-bani,Meshullam,Mesullam,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,meshullam-son-of-bani
+hananiah-son-of-bebai,Hananiah,Hanania,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,hananiah-of-bebai
+jehohanan-son-of-bebai,Jehohanan,Ieoanan,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,jehohanan-of-bebai
+zabbai-son-of-bebai,Zabbai,Zabbai,,man,Ezra 10:28,,"son of Bebai, married a foreign wife",,zabbai-of-bebai
+adaiah-son-of-bani,Adaiah,Adaia,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,adaiah-of-bani
+jashub-son-of-bani,Jashub,Iasub,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,jashub-of-bani
+jeremoth-son-of-bani,Jeremoth,Ieremot,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,jeremoth-of-bani
+malluch-son-of-bani,Malluch,Malluc,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,malluch-of-bani
+meshullam-son-of-bani,Meshullam,Mesullam,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,meshullam-of-bani
 sheal,Sheal,Seal,,man,Ezra 10:29,,"son of Bani, married a foreign wife",,sheal
-adna-son-of-pahath-moab,Adna,Adna,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,adna-son-of-pahath-moab
-benaiah-son-of-pahath-moab,Benaiah,Benaia,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,benaiah-son-of-pahath-moab
-bezalel-son-of-pahath-moab,Bezalel,Bezalel,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,bezalel-son-of-pahath-moab
-binnui-son-of-pahath-moab,Binnui,Binnui,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,binnui-son-of-pahath-moab
+adna-son-of-pahath-moab,Adna,Adna,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,adna-of-pahath-moab
+benaiah-son-of-pahath-moab,Benaiah,Benaia,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,benaiah-of-pahath-moab
+bezalel-son-of-pahath-moab,Bezalel,Bezalel,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,bezalel-of-pahath-moab
+binnui-son-of-pahath-moab,Binnui,Binnui,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,binnui-of-pahath-moab
 chelal,Chelal,Chelal,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,chelal
-maaseiah-son-of-pahath-moab,Maaseiah,Maaseia,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,maaseiah-son-of-pahath-moab
-manasseh-son-of-pahath-moab,Manasseh,Manasse,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,manasseh-son-of-pahath-moab
-mattaniah-son-of-pahath-moab,Mattaniah,Mattania,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,mattaniah-son-of-pahath-moab
-eliezer-son-of-harim,Eliezer,Eliezer,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,eliezer-son-of-harim
+maaseiah-son-of-pahath-moab,Maaseiah,Maaseia,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,maaseiah-of-pahath-moab
+manasseh-son-of-pahath-moab,Manasseh,Manasse,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,manasseh-of-pahath-moab
+mattaniah-son-of-pahath-moab,Mattaniah,Mattania,,man,Ezra 10:30,,"son of Pahath-moab, married a foreign wife",,mattaniah-of-pahath-moab
+eliezer-son-of-harim,Eliezer,Eliezer,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,eliezer-of-harim
 isshijah,Isshijah,Issia,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,isshijah
-malchijah-son-harim-married,Malchijah,Malchia,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,malchijah-son-harim-married
-shemaiah-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:31,,"son of Harim, married a foreign wife",yes,shemaiah-son-of-harim
+malchijah-son-harim-married,Malchijah,Malchia,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,malchijah-of-harim-married
+shemaiah-son-of-harim,Shemaiah,Semaia,,man,Ezra 10:31,,"son of Harim, married a foreign wife",yes,shemaiah-of-harim
 shimeon,Shimeon,Simeone,,man,Ezra 10:31,,"son of Harim, married a foreign wife",,shimeon
 malluch-married-foreign-wife,Malluch,Malluc,,man,Ezra 10:32,,married a foreign wife,yes,malluch-married-foreign-wife
-shemariah-son-of-harim,Shemariah,Semaria,,man,Ezra 10:32,,"son of Harim, married a foreign wife",,shemariah-son-of-harim
-eliphelet-son-of-hashum,Eliphelet,Elifelet,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,eliphelet-son-of-hashum
+shemariah-son-of-harim,Shemariah,Semaria,,man,Ezra 10:32,,"son of Harim, married a foreign wife",,shemariah-of-harim
+eliphelet-son-of-hashum,Eliphelet,Elifelet,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,eliphelet-of-hashum
 jeremai,Jeremai,Ieremai,,man,Ezra 10:33,,"son of Bani, married a foreign wife",,jeremai
-manasseh-son-of-hashum,Manasseh,Manasse,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",yes,manasseh-son-of-hashum
+manasseh-son-of-hashum,Manasseh,Manasse,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",yes,manasseh-of-hashum
 mattattah,Mattattah,Mattatta,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,mattattah
-mattenai-son-of-hashum,Mattenai,Mattenai,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,mattenai-son-of-hashum
-shimei-son-of-hashum,Shimei,Simei,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,shimei-son-of-hashum
-zabad-son-of-hashum,Zabad,Zabad,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,zabad-son-of-hashum
-amram-son-of-bani,Amram,Amram,,man,Ezra 10:34,,"son of Bani, married a foreign wife",,amram-son-of-bani
+mattenai-son-of-hashum,Mattenai,Mattenai,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,mattenai-of-hashum
+shimei-son-of-hashum,Shimei,Simei,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,shimei-of-hashum
+zabad-son-of-hashum,Zabad,Zabad,,man,Ezra 10:33,,"son of Hashum, married a foreign wife",,zabad-of-hashum
+amram-son-of-bani,Amram,Amram,,man,Ezra 10:34,,"son of Bani, married a foreign wife",,amram-of-bani
 maadai,Maadai,Maadai,,man,Ezra 10:34,,"son of Bani, married a foreign wife",,maadai
 uel,Uel,Uel,,man,Ezra 10:34,,"son of Bani, married a foreign wife",,uel
 bedeiah,Bedeiah,Bedeia,,man,Ezra 10:35,,"son of Bani, married a foreign wife",,bedeiah
-benaiah-son-of-bani,Benaiah,Benaia,,man,Ezra 10:35,,"son of Bani, married a foreign wife",,benaiah-son-of-bani
+benaiah-son-of-bani,Benaiah,Benaia,,man,Ezra 10:35,,"son of Bani, married a foreign wife",,benaiah-of-bani
 cheluhi,Cheluhi,Chelui,,man,Ezra 10:35,,"son of Bani, married a foreign wife",,cheluhi
-eliashib-son-of-bani,Eliashib,Eliasib,,man,Ezra 10:36,,"son of Bani, married a foreign wife",,eliashib-son-of-bani
-meremoth-son-of-bani,Meremoth,Meremot,,man,Ezra 10:36,,"son of Bani, married a foreign wife",,meremoth-son-of-bani
+eliashib-son-of-bani,Eliashib,Eliasib,,man,Ezra 10:36,,"son of Bani, married a foreign wife",,eliashib-of-bani
+meremoth-son-of-bani,Meremoth,Meremot,,man,Ezra 10:36,,"son of Bani, married a foreign wife",,meremoth-of-bani
 vaniah,Vaniah,Vania,,man,Ezra 10:36,,"son of Bani, married a foreign wife",,vaniah
 jaasu,Jaasu,Iaasu,,man,Ezra 10:37,,"son of Bani, married a foreign wife",,jaasu
-mattaniah-son-of-bani,Mattaniah,Mattania,,man,Ezra 10:37,,"son of Bani, married a foreign wife",,mattaniah-son-of-bani
-mattenai-son-of-bani,Mattenai,Mattenai,,man,Ezra 10:37,,"son of Bani, married a foreign wife",,mattenai-son-of-bani
+mattaniah-son-of-bani,Mattaniah,Mattania,,man,Ezra 10:37,,"son of Bani, married a foreign wife",,mattaniah-of-bani
+mattenai-son-of-bani,Mattenai,Mattenai,,man,Ezra 10:37,,"son of Bani, married a foreign wife",,mattenai-of-bani
 binnui-ancestor-family,Binnui,Binnui,,man,Ezra 10:38,Neh 7:15,ancestor of a family,yes,
-shimei-son-of-binnui,Shimei,Simei,,man,Ezra 10:38,,"son of Binnui, married a foreign wife",,shimei-son-of-binnui
+shimei-son-of-binnui,Shimei,Simei,,man,Ezra 10:38,,"son of Binnui, married a foreign wife",,shimei-of-binnui
 adaiah-married-foreign-wife,Adaiah,Adaia,,man,Ezra 10:39,,married a foreign wife,yes,adaiah-married-foreign-wife
-shelemiah-son-of-binnui,Shelemiah,Selemia,,man,Ezra 10:39,,"son of Binnui, married a foreign wife",,shelemiah-son-of-binnui
+shelemiah-son-of-binnui,Shelemiah,Selemia,,man,Ezra 10:39,,"son of Binnui, married a foreign wife",,shelemiah-of-binnui
 machnadebai,Machnadebai,Macnadebai,,man,Ezra 10:40,,"son of Binnui, married a foreign wife",,machnadebai
 sharai,Sharai,Sarai,,man,Ezra 10:40,,"son of Binnui, married a foreign wife",,sharai
 shashai,Shashai,Sasai,,man,Ezra 10:40,,"son of Binnui, married a foreign wife",,shashai
@@ -2244,12 +2244,12 @@ shemariah-son-of-bani,Shemariah,Semaria,,man,Ezra 10:41,,"son of Bani, married a
 amariah-married-foreign-wife,Amariah,Amaria,,man,Ezra 10:42,,married a foreign wife,,amariah-married-foreign-wife
 joseph-son-of-bani,Joseph,Giuseppe,,man,Ezra 10:42,,son of Bani? married a foreign wife,yes,joseph-house-of-binnui
 shallum-married-foreign-wife,Shallum,Sallum,,man,Ezra 10:42,,married a foreign wife,,shallum-married-foreign-wife
-benaiah-son-of-nebo,Benaiah,Benaia,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,benaiah-son-of-nebo
+benaiah-son-of-nebo,Benaiah,Benaia,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,benaiah-of-nebo
 jaddai,Jaddai,Iaddai,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,jaddai
-jeiel-son-of-nebo,Jeiel,Ieiel,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,jeiel-son-of-nebo
-joel-son-of-nebo,Joel,Gioele,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,joel-son-of-nebo
-mattithiah-son-of-nebo,Mattithiah,Mattitia,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,mattithiah-son-of-nebo
-zabad-son-of-nebo,Zabad,Zabad,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,zabad-son-of-nebo
+jeiel-son-of-nebo,Jeiel,Ieiel,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,jeiel-of-nebo
+joel-son-of-nebo,Joel,Gioele,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,joel-of-nebo
+mattithiah-son-of-nebo,Mattithiah,Mattitia,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,mattithiah-of-nebo
+zabad-son-of-nebo,Zabad,Zabad,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,zabad-of-nebo
 zebina,Zebina,Zebina,,man,Ezra 10:43,,"son of Nebo, married a foreign wife",,zebina
 hacaliah,Hacaliah,Acalia,,man,Neh 1:1,Neh 10:1,father of Nehemiah,,
 nehemiah,Nehemiah,Neemia,,man,Neh 1:1,Neh 8:9; Neh 12:26,"son of Hacaliah, governor of Jerusalem",,nehemiah
@@ -2320,11 +2320,11 @@ noadiah-prophetess-tried-frighten,Noadiah,Noadia,,woman,Neh 6:14,,prophetess who
 jehohanan-son-of-tobiah,Jehohanan,Ieoanan,,man,Neh 6:18,,"son of Tobiah, married a daughter of Meshullam",,jehohanan-son-of-tobiah
 shecaniah-son-of-arah,Shecaniah,Secania,,man,Neh 6:18,,"son of Arah, father-in-law of Tobiah",,shecaniah-son-of-arah
 hananiah-commander-fortress,Hananiah,Hanania,,man,Neh 7:2,,commander of the fortress,yes,hananiah-commander-fortress
-azariah-returned-zerubbabel,Azariah,Azaria,,man,Neh 7:7,,returned with Zerubbabel,yes,azariah-returned-zerubbabel
-mispereth,Mispereth,Misperet,,man,Neh 7:7,,returned with Zerubbabel,,mispereth
+azariah-returned-zerubbabel,Azariah,Azaria,,man,Neh 7:7,,returned with Zerubbabel,yes,seraiah-returned-zerubbabel
+mispereth,Mispereth,Misperet,,man,Neh 7:7,,returned with Zerubbabel,,mispar
 nahamani,Nahamani,Naamani,,man,Neh 7:7,,returned with Zerubbabel,,nahamani
-nehum,Nehum,Neum,,man,Neh 7:7,,returned with Zerubbabel,,nehum
-raamiah,Raamiah,Raamia,,man,Neh 7:7,,returned with Zerubbabel,,raamiah
+nehum,Nehum,Neum,,man,Neh 7:7,,returned with Zerubbabel,,rehum-returned-zerubbabel
+raamiah,Raamiah,Raamia,,man,Neh 7:7,,returned with Zerubbabel,,reelaiah
 hariph,Hariph,Arif,,man,Neh 7:24,Neh 10:19,ancestor of a returning family,yes,
 hodevah,Hodevah,Odeva,,man,Neh 7:43,,ancestor of a Levite family,yes,
 sia,Sia,Sia,,man,Neh 7:47,,ancestor of a temple servant family,yes,
@@ -2437,7 +2437,7 @@ azarel-father-of-amashsai,Azarel,Azarel,,man,Neh 11:13,,"priest, father of Amash
 meshillemoth-father-of-ahzai,Meshillemoth,Mesillemot,,man,Neh 11:13,,"priest, father of Ahzai",,
 zabdiel-overseer-priests-jerusalem,Zabdiel,Zabdiel,,man,Neh 11:14,,overseer of the priests in Jerusalem,,zabdiel-overseer-of-the-128
 bunni-father-of-hashabiah,Bunni,Bunni,,man,Neh 11:15,,"father of Hashabiah, Levite",,
-abda-father-of-shammua,Abda,Abda,,man,Neh 11:17,,"Levite, father of Shammua",,abda-son-of-shammua
+abda-father-of-shammua,Abda,Abda,,man,Neh 11:17,,"Levite, father of Shammua",,obadiah-son-of-shemaiah
 bakbukiah,Bakbukiah,Bacbuchia,,man,Neh 11:17,Neh 12:9; Neh 12:25,"Levite, second among those leading the praise",yes,bakbukiah
 shammua-son-of-galal,Shammua,Sammua,,man,Neh 11:17,,"son of Galal, father of Abda, Levite",,
 zabdi-father-of-mica,Zabdi,Zabdi,,man,Neh 11:17,,"father of Mica, Levite",,
@@ -2642,7 +2642,7 @@ jonathan-son-of-kareah,Jonathan,Gionatan,,man,Jer 40:8,,"son of Kareah, army chi
 baalis,Baalis,Baalis,,man,Jer 40:14,,king of the Ammonites,,baalis
 elishama-grandfather-ishmael-royal,Elishama,Elisama,,man,Jer 41:1,,"grandfather of Ishmael, of royal line",yes,elishama-grandfather-ishmael-royal
 hoshaiah-father-of-jezaniah,Hoshaiah,Osaia,,man,Jer 42:1,Jer 43:2,father of Jezaniah or Azariah,yes,hoshaiah-father-of-jezaniah
-azariah-son-of-hoshaiah,Azariah,Azaria,,man,Jer 43:2,,"son of Hoshaiah, accused Jeremiah of lying",yes,azariah-son-of-hoshaiah
+azariah-son-of-hoshaiah,Azariah,Azaria,,man,Jer 43:2,,"son of Hoshaiah, accused Jeremiah of lying",yes,jaazaniah-son-of-maacathite
 hophra,Hophra,Hofra,,man,Jer 44:30,,Pharaoh of Egypt,,hophra
 ben-hadad-name-syrian-kings,Ben-hadad,Ben-Adad,,man,Jer 49:27,Amos 1:4,"name of Syrian kings, in Damascus",yes,
 seraiah-son-of-neriah,Seraiah,Seraia,,man,Jer 51:59,,"son of Neriah, quartermaster of Zedekiah",,seraiah-son-of-neriah
@@ -2687,7 +2687,7 @@ cushi-father-prophet-zephaniah,Cushi,Cusi,,man,Zeph 1:1,,father of the prophet Z
 gedaliah-ancestor-prophet-zephaniah,Gedaliah,Ghedalia,,man,Zeph 1:1,,ancestor of the prophet Zephaniah,yes,gedaliah-ancestor-prophet-zephaniah
 hezekiah-ancestor-zephaniah-perhaps,Hezekiah,Ezechia,,man,Zeph 1:1,,"ancestor of Zephaniah, perhaps the king",yes,hezekiah-ancestor-zephaniah-perhaps
 zephaniah,Zephaniah,Sofonia,,man,Zeph 1:1,,"prophet, son of Cushi",,zephaniah
-jehozadak-father-high-priest,Jehozadak,Iozadac,,man,Hag 1:1,,father of the high priest Joshua,,jehozadak-father-high-priest
+jehozadak-father-high-priest,Jehozadak,Iozadac,,man,Hag 1:1,,father of the high priest Joshua,,jehozadak-son-of-seraiah
 berechiah-father-prophet-zechariah,Berechiah,Berechia,,man,Zech 1:1,Zech 1:7,father of the prophet Zechariah,,berechiah-father-prophet-zechariah
 heldai-exile-brought-gifts,Heldai,Eldai,,man,Zech 6:10,Zech 6:14,"exile who brought gifts, also called Helem",yes,heldai-exile-brought-gifts
 jedaiah-exile-babylon-given,Jedaiah,Iedaia,,man,Zech 6:10,Zech 6:14,"exile from Babylon, given a crown memorial",,jedaiah-exile-babylon-given
@@ -2748,7 +2748,7 @@ bartimaeus,Bartimaeus,Bartimeo,,man,Mark 10:46,,blind beggar of Jericho,,bartima
 timaeus,Timaeus,Timeo,,man,Mark 10:46,,father of Bartimaeus,,timaeus
 alexander-son-of-simon,Alexander,Alessandro,,man,Mark 15:21,,son of Simon of Cyrene,,alexander-son-of-simon
 rufus,Rufus,Rufo,,man,Mark 15:21,Rom 16:13,son of Simon of Cyrene,yes,rufus
-james-the-less,James the Less,Giacomo il minore,,man,Mark 15:40,Luke 24:10,"son of Mary, called the Less",yes,james-the-less
+james-the-less,James the Less,Giacomo il minore,,man,Mark 15:40,Luke 24:10,"son of Mary, called the Less",yes,james-son-of-alphaeus
 salome,Salome,Salome,,woman,Mark 15:40,Mark 16:1,woman at the stake and tomb,,salome
 theophilus,Theophilus,Teofilo,,man,Luke 1:3,Acts 1:1,addressee of Luke and Acts,,theophilus
 elizabeth,Elizabeth,Elisabetta,,woman,Luke 1:5,Luke 1:24; Luke 1:57,"wife of Zechariah, mother of John",,elizabeth
@@ -2813,7 +2813,7 @@ simon-father-of-judas-iscariot,Simon,Simone,,man,John 6:71,John 13:2,father of J
 lazarus-of-bethany,Lazarus,Lazzaro,,man,John 11:1,John 12:1,"brother of Mary and Martha, raised",,lazarus-of-bethany
 malchus,Malchus,Malco,,man,John 18:10,,"high priest's slave, ear cut off",,malchus
 clopas,Clopas,Clopa,,man,John 19:25,,husband of a Mary at the stake,yes,clopas
-mary-wife-of-clopas,Mary,Maria,,woman,John 19:25,,"wife of Clopas, stood by the torture stake",yes,mary-wife-of-clopas
+mary-wife-of-clopas,Mary,Maria,,woman,John 19:25,,"wife of Clopas, stood by the torture stake",yes,mary-mother-of-james-and-joses
 joseph-barsabbas,Joseph Barsabbas,Giuseppe Barsabba,,man,Acts 1:23,,"candidate to replace Judas Iscariot, also called Justus",,joseph-barsabbas
 matthias,Matthias,Mattia,,man,Acts 1:23,Acts 1:26,chosen to replace Judas,,matthias
 alexander-high-priestly-family,Alexander,Alessandro,,man,Acts 4:6,,related to the chief priest,,alexander-high-priestly-family

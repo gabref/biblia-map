@@ -1,20 +1,46 @@
 import { useLocale, useT } from '../../../i18n';
-import type { Region } from '../../../timeline/contract';
+import type { Region, SetId } from '../../../timeline/contract';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { windowLabel } from '../../../timeline/scale/windows';
-import { DotLegend, roleLegend } from '../../../timeline/ui/DotLegend';
+import { DotLegend, LegendDisclosure, roleLegend } from '../../../timeline/ui/DotLegend';
+import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { LANE_TYPES, type LaneType } from './regionsLayout';
 
-interface Props {
+/**
+ * Active filters for the "Filters" button (design 4.1.1): each lane kind switched off, each region switched off,
+ * and "Verified only". Collapsing lanes is not a filter.
+ */
+export function filterCount({ lanes, regions, roots, set }: {
+   lanes: ReadonlySet<LaneType>; regions: ReadonlySet<string> | null; roots: readonly Region[]; set: SetId;
+}): number {
+   return LANE_TYPES.filter(type => !lanes.has(type)).length + (regions ? roots.filter(r => !regions.has(r.id)).length : 0)
+      + (set === 'checked' ? 1 : 0);
+}
+
+export interface RegionsZoomProps {
+   window: [number, number] | null; zoom(factor: number): void; pan(fraction: number): void; reset(): void;
+}
+export function RegionsZoomBar(props: RegionsZoomProps): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   return <ZoomBar label={windowLabel(props.window, locale)} onZoomIn={() => props.zoom(1.5)} onZoomOut={() => props.zoom(1 / 1.5)}
+      onBack={() => props.pan(-0.25)} onForward={() => props.pan(0.25)} onAll={props.reset} allPressed={!props.window} hint={t('timeline.regions.zoomHint')} />;
+}
+
+interface Props extends RegionsZoomProps {
    lanes: ReadonlySet<LaneType>; toggleLane(type: LaneType): void;
    regions: Region[]; selectedRegions: ReadonlySet<string> | null; toggleRegion(id: string): void;
-   collapse(all: boolean): void; window: [number, number] | null;
-   zoom(factor: number): void; pan(fraction: number): void; reset(): void;
+   collapse(all: boolean): void;
 }
+/** Lanes and regions. When narrow they sit in the filters sheet and the zoom bar is under the chart (design 5.9). */
 export function RegionsControls(props: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const narrow = useTimelineNarrow();
+   const collapse = <>
+      <button type="button" onClick={() => props.collapse(true)}>{t('timeline.regions.collapseAll')}</button>
+      <button type="button" onClick={() => props.collapse(false)}>{t('timeline.regions.expandAll')}</button>
+   </>;
    return <div className="regions-controls">
       <div className="tl-seg" role="group" aria-label={t('timeline.regions.lanes')}>
          <span className="eyebrow">{t('timeline.regions.lanes')}</span>
@@ -26,19 +52,17 @@ export function RegionsControls(props: Props): React.ReactElement {
          {props.regions.map(r => <button key={r.id} type="button" aria-pressed={!props.selectedRegions || props.selectedRegions.has(r.id)}
             disabled={(props.selectedRegions?.size ?? props.regions.length) === 1 && (!props.selectedRegions || props.selectedRegions.has(r.id))}
             onClick={() => props.toggleRegion(r.id)}>{txt(r.name, locale)}</button>)}
-         <button type="button" onClick={() => props.collapse(true)}>{t('timeline.regions.collapseAll')}</button>
-         <button type="button" onClick={() => props.collapse(false)}>{t('timeline.regions.expandAll')}</button>
+         {!narrow && collapse}
       </div>
-      <div className="regions-zoom"><span className="eyebrow">{t('timeline.regions.zoom')}</span>
-         <ZoomBar label={windowLabel(props.window, locale)} onZoomIn={() => props.zoom(1.5)} onZoomOut={() => props.zoom(1 / 1.5)}
-            onBack={() => props.pan(-0.25)} onForward={() => props.pan(0.25)} onAll={props.reset} allPressed={!props.window} hint={t('timeline.regions.zoomHint')} />
-      </div>
+      {narrow ? <div className="tl-seg">{collapse}</div> : <div className="regions-zoom"><span className="eyebrow">{t('timeline.regions.zoom')}</span>
+         <RegionsZoomBar {...props} />
+      </div>}
    </div>;
 }
 
 export function RegionsLegends(): React.ReactElement {
    const t = useT();
-   return <div className="regions-legends">
+   return <LegendDisclosure><div className="regions-legends">
       <DotLegend title={t('timeline.legend.roles')} items={[ ...roleLegend(t), { label: t('timeline.legend.selected'), color: 'var(--select)', shape: 'bar' } ]} />
       <div className="tl-legend"><strong>{t('timeline.regions.shape.title')}</strong>
          {([ 'solid', 'hollow', 'line', 'uncertain', 'move', 'chapter', 'event', 'intensity' ] as const).map(shape => <span key={shape}>
@@ -46,5 +70,5 @@ export function RegionsLegends(): React.ReactElement {
             {t(shape === 'uncertain' ? 'timeline.legend.uncertain' : `timeline.regions.shape.${shape}`)}
          </span>)}
       </div>
-   </div>;
+   </div></LegendDisclosure>;
 }

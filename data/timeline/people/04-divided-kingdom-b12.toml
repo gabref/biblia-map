@@ -101,10 +101,10 @@ importance = "minor"
 tags = ["builder"]
 confidence = "high"
 sources = ["1 Ki 16:34"]
-notes = "Hiel of Bethel rebuilt Jericho in Ahab’s days; his firstborn Abiram and youngest Segub died as he laid its foundation and set up its doors (1 Ki 16:34)."
+notes = "Hiel of Bethel (his origin) rebuilt Jericho in Ahab’s days; his firstborn Abiram and youngest Segub died as he laid its foundation and set up its doors (1 Ki 16:34)."
 
 [[people.periods]]
-region = "samaria"
+place = "jericho"
 when = { between = ["940 BCE", "920 BCE"] }
 role = "lived"
 label = { en = "Rebuilt Jericho in the days of Ahab", it = "Ricostruì Gerico ai giorni di Acab" }
@@ -125,7 +125,7 @@ sources = ["1 Ki 16:34"]
 notes = "Hiel’s firstborn, at whose cost (his life) the foundation of Jericho was laid (1 Ki 16:34). Not the Abiram of Num 16 (entry abiram-son-of-eliab)."
 
 [[people.periods]]
-region = "samaria"
+place = "jericho"
 when = { between = ["940 BCE", "920 BCE"] }
 role = "lived"
 label = { en = "Died when Hiel laid the foundation of Jericho", it = "Morto quando Hiel gettò le fondamenta di Gerico" }
@@ -146,7 +146,7 @@ sources = ["1 Ki 16:34"]
 notes = "Hiel’s youngest son, at whose cost (his life) the doors of Jericho were put up (1 Ki 16:34)."
 
 [[people.periods]]
-region = "samaria"
+place = "jericho"
 when = { between = ["940 BCE", "920 BCE"] }
 role = "lived"
 label = { en = "Died when Hiel set up the doors of Jericho", it = "Morto quando Hiel eresse le porte di Gerico" }
@@ -298,14 +298,15 @@ notes = "Derived: the overthrow of Athaliah took place in the seventh year (2 Ki
 id = "jozacar"
 name = { en = "Jozacar", it = "Iozacar" }
 sex = "male"
+aliases = ["Zabad"]
 parents = ["shimeath"]
 region = "judah"
-refs = ["2 Ki 12:21"]
+refs = ["2 Ki 12:21", "2 Chr 24:26"]
 importance = "minor"
 tags = ["servant-of-king"]
 confidence = "high"
-sources = ["2 Ki 12:20-21"]
-notes = "Servant of Jehoash, son of Shimeath; one of the two who struck the king down at the house of the Mound (2 Ki 12:20-21). 2 Chr 24:26 gives Zabad, son of Shimeath the Ammonitess, which is probably the same man in another spelling (not stated). No parent link: Shimeath is left out (relation only)."
+sources = ["2 Ki 12:20-21", "2 Chr 24:26", { cite = "it-2 “Iozacar”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002533" }]
+notes = "Servant of Jehoash, son of Shimeath the Ammonitess; one of the two who struck the king down at the house of the Mound (2 Ki 12:20-21). 2 Chr 24:26 gives Zabad, son of Shimeath, in the same plot; Insight (it-2 “Iozacar”) says he is also called Zabad, so the two entries are merged (Zabad is kept as an alias). Not Zabad son of Ahlai (1 Chr 11:41)."
 
 [[people.periods]]
 region = "judah"
@@ -320,14 +321,15 @@ notes = "Window: the end of the reign of Jehoash, 898-859 BCE, and the accession
 id = "jehozabad-son-of-shomer"
 name = { en = "Jehozabad (son of Shomer)", it = "Iozabad (figlio di Somer)" }
 sex = "male"
-parents = ["shomer-father-of-jehozabad"]
+aliases = ["Iozabad"]
+parents = ["shomer-father-of-jehozabad", "shimrith"]
 region = "judah"
-refs = ["2 Ki 12:21"]
+refs = ["2 Ki 12:21", "2 Chr 24:26"]
 importance = "minor"
 tags = ["servant-of-king"]
 confidence = "high"
-sources = ["2 Ki 12:20-21"]
-notes = "Servant of Jehoash, son of Shomer; one of the two who struck the king down (2 Ki 12:20-21). 2 Chr 24:26 gives Jehozabad son of Shimrith the Moabitess; the parent’s name differs between the two books. No parent link: Shomer is left out (relation only)."
+sources = ["2 Ki 12:20-21", "2 Chr 24:26", { cite = "it-2 “Iozabad”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200002399" }]
+notes = "Servant of Jehoash who, with Jozacar, struck the king down (2 Ki 12:20-21). 2 Ki 12:21 calls him the son of Shomer; 2 Chr 24:26 the son of Shimrith the Moabitess, in the same plot. Insight (it-2 “Iozabad”) says he was the son of a Moabite woman Shimrith and of Shomer, so the two entries are merged and both are his parents."
 
 [[people.periods]]
 region = "judah"
@@ -347,13 +349,13 @@ refs = ["2 Ki 15:25"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Ki 15:25"]
-notes = "Killed with Argob in the fortified tower of the king’s house at Samaria, when Pekah conspired against Pekahiah (2 Ki 15:25). The verse does not say whose side he was on."
+notes = "Named with Argob in the attack on Pekahiah in the fortified tower of the king’s house at Samaria, when Pekah conspired against him (2 Ki 15:25). The wording does not settle his role or whether he was killed with Pekahiah."
 
 [[people.periods]]
 region = "samaria"
 when = { between = ["779 BCE", "778 BCE"] }
 role = "lived"
-label = { en = "Killed at Samaria with King Pekahiah", it = "Ucciso a Samaria con il re Pecachia" }
+label = { en = "Named in the attack on King Pekahiah at Samaria", it = "Nominato nell’attacco al re Pecachia a Samaria" }
 confidence = "low"
 sources = ["2 Ki 15:25"]
 notes = "Window: the end of the reign of Pekahiah, c. 780 - c. 779 BCE, and the start of Pekah’s, c. 778 (entries pekahiah, pekah): Pekah killed him and became king in his place (2 Ki 15:25). No year is given in the verse."
@@ -362,14 +364,15 @@ notes = "Window: the end of the reign of Pekahiah, c. 780 - c. 779 BCE, and the 
 id = "urijah-priest-built-altar"
 name = { en = "Urijah (priest under Ahaz)", it = "Uria (sacerdote sotto Acaz)" }
 sex = "male"
+aliases = ["Uriah", "Uria"]
 roles = ["priest"]
 region = "judah"
-refs = ["2 Ki 16:10-16"]
+refs = ["2 Ki 16:10-16", "Isa 8:2"]
 importance = "minor"
 tags = ["priest"]
 confidence = "high"
-sources = ["2 Ki 16:10-16"]
-notes = "Priest who built in Jerusalem, from a plan Ahaz sent from Damascus, an altar like the one at Damascus, and made offerings on it at the king’s command (2 Ki 16:10-16). Isa 8:2 names an Uriah the priest as a witness; the text does not say they are the same, so the two are not joined here. Not Urijah son of Shemaiah (entry urijah-son-of-shemaiah)."
+sources = ["2 Ki 16:10-16", "Isa 8:2", { cite = "it-2 “Urija”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200004523" }]
+notes = "Priest who built in Jerusalem, from a plan Ahaz sent from Damascus, an altar like the one at Damascus, and made offerings on it at the king’s command (2 Ki 16:10-16). Isa 8:2 names Uriah the priest as a witness for Isaiah; Insight (it-2 “Urija”) treats this witness under the same entry, so he is taken as the same priest (not stated in the verses). Not Urijah son of Shemaiah (entry urijah-son-of-shemaiah)."
 
 [[people.periods]]
 region = "judah"
@@ -391,7 +394,7 @@ importance = "minor"
 tags = ["officer"]
 confidence = "high"
 sources = ["2 Ki 18:18", "2 Ki 19:2"]
-notes = "In charge of the household under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). No parent link: Hilkiah is left out (relation only)."
+notes = "In charge of the household under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). Son of Hilkiah (2 Ki 18:18)."
 
 [[people.periods]]
 region = "judah"
@@ -406,13 +409,14 @@ notes = "Derived: 2 Ki 18:13 dates Sennacherib’s campaign to Hezekiah’s 14th
 id = "shebnah"
 name = { en = "Shebnah", it = "Sebna" }
 sex = "male"
+aliases = ["Shebna"]
 region = "judah"
-refs = ["2 Ki 18:18", "2 Ki 19:2"]
+refs = ["2 Ki 18:18", "2 Ki 19:2", "Isa 22:15"]
 importance = "minor"
 tags = ["scribe"]
 confidence = "high"
-sources = ["2 Ki 18:18", "2 Ki 19:2"]
-notes = "Secretary under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). Isa 22:15 speaks of a Shebna as steward; this entry rests on 2 Ki only."
+sources = ["2 Ki 18:18", "2 Ki 19:2", "Isa 22:15", { cite = "it-2 “Sebna”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200003975" }]
+notes = "Secretary under Hezekiah; went out to the Assyrian envoys and was sent to Isaiah (2 Ki 18:18, 19:2). Isa 22:15 speaks of Shebna as the steward “in charge of the house”; Insight (it-2 “Sebna”) treats the steward and the secretary as one man, so he is taken as the same person (the verses do not say so)."
 
 [[people.periods]]
 region = "judah"
@@ -434,7 +438,7 @@ importance = "minor"
 tags = ["officer"]
 confidence = "high"
 sources = ["2 Ki 18:18"]
-notes = "Recorder under Hezekiah; went out to the Assyrian envoys (2 Ki 18:18). No parent link: Asaph, his father, is left out (relation only)."
+notes = "Recorder under Hezekiah; went out to the Assyrian envoys (2 Ki 18:18). Son of Asaph (2 Ki 18:18)."
 
 [[people.periods]]
 region = "judah"
@@ -545,7 +549,7 @@ importance = "minor"
 tags = ["officer"]
 confidence = "high"
 sources = ["2 Ki 22:14"]
-notes = "Son of Tikvah, son of Harhas, caretaker of the wardrobe; his wife was the prophetess Huldah (2 Ki 22:14). Not Shallum king of Israel (entry shallum-son-of-jabesh). Tikvah and Harhas are left out (relation only)."
+notes = "Son of Tikvah, son of Harhas, caretaker of the wardrobe; his wife was the prophetess Huldah (2 Ki 22:14). Not Shallum king of Israel (entry shallum-son-of-jabesh). His father Tikvah (entry tikvah-father-of-shallum) and grandfather Harhas are linked there."
 
 [[people.periods]]
 region = "judah"

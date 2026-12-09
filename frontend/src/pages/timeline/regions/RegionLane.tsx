@@ -1,18 +1,20 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { WindowTrack, windowClip } from '../../../timeline/ui/WindowTrack';
+import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cx } from '../../../lib/cx';
 import { useLocale, useT } from '../../../i18n';
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { edgeKnown, formatYear } from '../../../timeline/format/dates';
+import { edgeKnown } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
+import { laneLabelStyle } from '../../../timeline/ui/ChartScroll';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
-import { YearFlag } from '../../../timeline/ui/YearFlag';
+import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
@@ -20,8 +22,16 @@ import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type Fami
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
-   year: number; pinned: boolean; selected: string | null; onSelect(id: string): void; onToggle(id: string): void;
+   selected: string | null; onSelect(id: string): void; onToggle(id: string): void;
+   /** Scroll mode (under 900px): lane names and their toggles are sticky HTML labels, event taps open the sheet. */
+   narrow: boolean;
+   touch: boolean;
+   /** Event marks picked by a tap (narrow, or a touch at any width): one, or every event whose hit area holds the tap. */
+   onEvents(ids: string[]): void;
 }
+
+/** Screen px around a tap that count as touching a diamond: half of a 44px target. */
+const TAP_RADIUS = 22;
 
 // The shared entrance-animation hook stops observing at the first intersection.
 // Lanes must also unmount when they leave the margin and retain their measured height.
@@ -61,15 +71,18 @@ function ChapterHint({ chapter, store }: { chapter: Chapter; store: TimelineStor
    </>;
 }
 
-export function RegionLane(props: Props): React.ReactElement {
+export const RegionLane = memo(function RegionLane(props: Props): React.ReactElement {
    const { family } = props;
    const { ref, visible, lastHeight } = useLaneVisibility();
-   return <div ref={ref} className="regions-lane" style={visible ? undefined : { height: lastHeight.current || (family.rows[0].strip ? 36 : 120) }}>
+   // The narrow scroller uses the natural SVG width, so its height is known
+   // before IntersectionObserver mounts the drawing.
+   const placeholderHeight = props.narrow ? family.height : lastHeight.current || (family.rows[0].strip ? (props.touch ? 44 : 36) : 120);
+   return <div ref={ref} className="regions-lane" style={visible ? undefined : { height: placeholderHeight }}>
       {visible && <LaneDrawing {...props} />}
    </div>;
-}
+});
 
-function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSelect, onToggle }: Props): React.ReactElement {
+function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle, narrow, touch, onEvents }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const ref = useRef<HTMLDivElement>(null);
    const tooltipId = useId();
@@ -78,22 +91,35 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
    const { height, rows } = family;
    const region = txt(family.region.name, locale);
    const dots = chapterDotSize(span);
-   const cursor = scale.x(year)!;
-   const cursorVisible = scale.inMain(cursor);
-   const flagWidth = textWidth(formatYear(year, locale), 12) + (pinned ? 27 : 14);
-   const flagLeft = Math.max(0, Math.min(VIEW_WIDTH - flagWidth, cursor - flagWidth / 2));
-   const captionWidth = textWidth(t(pinned ? 'timeline.yearLine.pinned' : 'timeline.yearLine.follow'));
-   const captionRight = flagLeft + flagWidth + 5 + captionWidth < VIEW_WIDTH;
-   const avoidStart = flagLeft - (captionRight ? 0 : captionWidth + 5);
-   const avoidEnd = flagLeft + flagWidth + (captionRight ? captionWidth + 5 : 0);
    function show(e: PointerEvent<SVGElement>, body: React.ReactNode) {
+      if (e.buttons) return;
       const rect = ref.current!.getBoundingClientRect();
-      hover.enter({ body }, e.clientX - rect.left, e.clientY - rect.top);
+      hover.enter({ body }, e.clientX - rect.left, e.clientY - rect.top, e.pointerType);
    }
-   function showEvent(event: TimelineEvent, x: number, y: number) {
+   function showEvent(event: TimelineEvent, x: number, y: number, pointerType?: string) {
       const body = <><strong>{txt(event.title, locale)}</strong><div>{regionDate(event.when, locale)}</div>
          <ReviewMark review={event.review} /><UnverifiedLinksNote count={event.unverifiedLinks} /></>;
-      hover.enter({ body, eventId: event.id }, x / VIEW_WIDTH * ref.current!.clientWidth, y / height * ref.current!.clientHeight);
+      hover.enter({ body, eventId: event.id }, x / VIEW_WIDTH * ref.current!.clientWidth, y / height * ref.current!.clientHeight, pointerType);
+   }
+   // The pointer that pressed an event mark: a touch must not open the card through focus or click (1.6).
+   const pressed = useRef<string | null>(null);
+   /**
+    * The events a tap touches, by distance to their diamonds (design 1.2): every event whose hit area holds the tap or
+    * whose diamond is within TAP_RADIUS px. Two or more diamonds that close open the list; otherwise the nearest wins.
+    */
+   function eventsAt(e: MouseEvent, id: string): string[] {
+      if (!e.detail) return [ id ];
+      const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
+      const sx = (box.width || VIEW_WIDTH) / VIEW_WIDTH, sy = (box.height || height) / height;
+      const held = new Set([...ref.current!.querySelectorAll<HTMLElement>('.regions-event-hit')].filter(el => {
+         const r = el.getBoundingClientRect();
+         return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      }).map(el => el.dataset.event!)).add(id);
+      const ranked = rows.flatMap(row => row.events).map(({ event, x, y }) => ({ id: event.id,
+         d: Math.hypot(box.left + x * sx - e.clientX, box.top + y * sy - e.clientY) }))
+         .filter(m => held.has(m.id) || m.d <= TAP_RADIUS).sort((a, b) => a.d - b.d);
+      const close = ranked.filter(m => m.d <= TAP_RADIUS);
+      return close.length > 1 ? close.map(m => m.id) : [ ranked[0].id ];
    }
    function kingsLabel(row: FamilyLayout['rows'][number]) {
       const offices = [...new Set(row.kings.map(king => king.period.of!))];
@@ -109,31 +135,42 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
       hover.click();
       if (id) onSelect(id);
    }
-   return <div ref={ref} onPointerLeave={hover.leave} onClickCapture={hover.click}>
+   const actions = useCommittedRef({ pick, show, onToggle, click: hover.click, leave: hover.leave });
+   const drawing = useMemo(() =>
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${height}`} role="img"
          aria-label={t('timeline.regions.laneLabel', { region, people: family.people, events: family.events })}>
          {rows.map(row => <rect key={row.lane.region.id} x={0} y={row.y} width={VIEW_WIDTH} height={row.height - 1} fill="var(--surface-hover)" />)}
+         {rows.map(row => {
+            const { lane, strip, y, kings } = row;
+            const left = lane.region.parent ? 34 : 22;
+            return <g key={lane.region.id}>
+               <text className="regions-lane-name" x={left} y={y + 16} fontWeight={lane.region.parent ? 500 : 700}>{txt(lane.region.name, locale)}</text>
+               {strip && <text x={left} y={y + 30} className="regions-hit"
+                  onClick={e => { e.stopPropagation(); actions.current.click(); actions.current.onToggle(lane.region.id); }}>
+                  {t('timeline.regions.stripSummary', { people: strip.people, events: strip.events })}
+               </text>}
+               {!!kings.length && <text x={GUTTER - 8} y={kings[0].y + 4} textAnchor="end">
+                  {kingsLabel(row)}
+               </text>}
+            </g>;
+         })}
+         <WindowTrack width={VIEW_WIDTH} start={GUTTER} end={scale.mainEnd}>
          {scale.ticks(36, locale).map(tick => <g key={tick.year} pointerEvents="none">
             <line x1={tick.x} x2={tick.x} y1={family.top ? 0 : 28} y2={height} stroke="var(--viz-grid)" />
-            {!family.top && (!cursorVisible || tick.x + textWidth(tick.label) / 2 < avoidStart || tick.x - textWidth(tick.label) / 2 > avoidEnd) &&
-               <text x={tick.x} y={22} textAnchor="middle">{tick.label}</text>}
          </g>)}
          {rows.map(row => {
-            const { lane, strip } = row, child = !!lane.region.parent, name = txt(lane.region.name, locale);
-            const left = child ? 34 : 22;
+            const { lane, strip } = row, name = txt(lane.region.name, locale);
             return <g key={lane.region.id}>
-               <text x={left} y={row.y + 16} fontWeight={child ? 500 : 700}>{name}</text>
-               {strip && <g onClick={e => { e.stopPropagation(); hover.click(); onToggle(lane.region.id); }} className="regions-hit">
-                  <text x={left} y={row.y + 30}>{t('timeline.regions.stripSummary', { people: strip.people, events: strip.events })}</text>
+               {strip && <g onClick={e => { e.stopPropagation(); actions.current.click(); actions.current.onToggle(lane.region.id); }} className="regions-hit">
                   <rect x={GUTTER} y={row.y + 6} width={scale.mainEnd - GUTTER} height={22} fill="transparent" />
                   {strip.cells.map(cell => {
                      const intensity = stripIntensity(cell.people.length, cell.events.length, cell.chapters);
                      return intensity !== null && <rect key={cell.x} x={cell.x} y={row.y + 6} height={22}
                         width={Math.min(8, scale.mainEnd - cell.x) - 0.5} fill="var(--accent)" fillOpacity={intensity}
-                        onPointerEnter={e => show(e, <><strong>{name}</strong><div>{t('timeline.regions.stripSummary', { people: cell.people.length, events: cell.events.length })}</div>
+                        onPointerEnter={e => actions.current.show(e, <><strong>{name}</strong><div>{t('timeline.regions.stripSummary', { people: cell.people.length, events: cell.events.length })}</div>
                            {cell.chapters > 0 && <div>{t('timeline.regions.chaptersWritten')} · {cell.chapters}</div>}
                            {cell.people.map(p => txt(p.name, locale)).concat(cell.events.map(ev => txt(ev.title, locale))).join(', ')}</>)}
-                        onPointerLeave={hover.leave} />;
+                        onPointerLeave={() => actions.current.leave()} />;
                   })}
                   {strip.underlines.map(({ x1, x2 }, i) => <rect key={i} x={x1} y={row.y + 25} width={Math.max(2, x2 - x1)} height={3} fill="var(--select)" pointerEvents="none" />)}
                </g>}
@@ -145,17 +182,14 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
                })}
                {row.books.map(b => <text key={b.book} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
                {row.chapters.map(({ chapter, x, y }) => <g key={chapter.id} className="regions-hit"
-                  onClick={e => pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0])}
-                  onPointerEnter={e => show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={hover.leave}>
+                  onClick={e => actions.current.pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0])}
+                  onPointerEnter={e => actions.current.show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={() => actions.current.leave()}>
                   <circle cx={x} cy={y} r={Math.max(4, dots.r + 2)} fill="transparent" />
                   <circle cx={x} cy={y} r={dots.r} fill={chapterColor(chapter.book)}
                      stroke={chapter.writers.includes(selected ?? '') ? 'var(--select)' : undefined} strokeWidth={2} />
                   {dots.numbered && <text className="regions-number" x={x} y={y + 3} textAnchor="middle">{chapter.chapter}</text>}
                </g>)}
-               {!!row.kings.length && <text x={GUTTER - 8} y={row.kings[0].y + 4} textAnchor="end">
-                  {kingsLabel(row)}
-               </text>}
-               {row.kings.map((king, i) => <g key={king.person.id + ':' + king.index} className="regions-hit" onClick={e => pick(e, king.person.id)}>
+               {row.kings.map((king, i) => <g key={king.person.id + ':' + king.index} className="regions-hit" onClick={e => actions.current.pick(e, king.person.id)}>
                   <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>
                   <rect x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
                      fill={selected === king.person.id ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'} />
@@ -164,7 +198,7 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
                {row.periods.map(p => {
                   const active = selected === p.person.id, shape = barShape(p.period.role);
                   const color = active ? 'var(--select)' : paletteVar(p.person.color);
-                  return <g key={p.person.id + ':' + p.index} onClick={e => pick(e, p.person.id)} className="regions-hit">
+                  return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id)} className="regions-hit">
                      <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>
                      <LifeBar x1={p.x1} x2={Math.max(p.x1 + 3, p.x2)} y={p.y} height={shape === 'solid' ? (active ? 7 : 6) : shape === 'hollow' ? 4.8 : 1.8}
                         color={color} hollow={shape === 'hollow'} bornKnown={!p.first || edgeKnown(p.person.born)} diedKnown={!p.last || edgeKnown(p.person.died)} />
@@ -183,25 +217,53 @@ function LaneDrawing({ family, scale, store, span, year, pinned, selected, onSel
             return <path key={i} d={`M${c.fromX} ${c.fromY} C${mid} ${c.fromY} ${mid} ${c.toY} ${c.toX} ${c.toY}`}
                fill="none" pointerEvents="none" stroke={c.person.id === selected ? 'var(--select)' : paletteVar(c.person.color)} strokeDasharray="2 2" />;
          })}
-         {cursorVisible && (family.top === 0 ? <YearFlag x={cursor} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={height} /> :
-            <line pointerEvents="none" x1={cursor} x2={cursor} y1={0} y2={height} stroke="var(--accent)" strokeWidth={pinned ? 1.8 : 1.2} strokeDasharray={pinned ? undefined : '4 3'} />)}
-      </svg>
-      {rows.map(({ lane, strip, y }) => {
+         </WindowTrack>
+      </svg>, [family, scale, store, span, selected, locale, t, actions]);
+   return <div ref={ref} onPointerLeave={hover.leave} onClickCapture={hover.click}>
+      {drawing}
+      {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
+         const name = txt(lane.region.name, locale);
+         // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
+         return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
+            // The hit area is the row's own band (44px, or the whole of a shorter row): it never reaches a neighbour (1.2).
+            style={{ ...laneLabelStyle(y + 1, VIEW_WIDTH), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
+            <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
+               onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
+               <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{name}</span>
+            </button>
+         </div>;
+      })}</div> : rows.map(({ lane, strip, y, height: rowHeight }) => {
          const name = txt(lane.region.name, locale);
          return <button type="button" className="regions-chevron" key={lane.region.id} aria-expanded={!strip}
             aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
-            style={{ left: (lane.region.parent ? 14 : 2) / VIEW_WIDTH * 100 + '%', top: (y + 11) / height * 100 + '%' }}
+            style={{ left: (lane.region.parent ? 14 : 2) / VIEW_WIDTH * 100 + '%', top: (y + (touch && strip ? rowHeight / 2 : 11)) / height * 100 + '%' }}
             onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}><ChevronRight aria-hidden="true" size={14} /></button>;
       })}
+      <div className="regions-event-window" data-window-clip="" style={windowClip(VIEW_WIDTH, GUTTER, scale.mainEnd)}>
+      <div className="regions-event-window" data-window-track="">
       {rows.flatMap(row => row.events.map(({ event, x, y, label }) => {
-         const open = () => showEvent(event, x, y);
-         return <button type="button" className="regions-event-hit" key={event.id} aria-label={txt(event.title, locale)}
+         const open = (pointerType?: string) => showEvent(event, x, y, pointerType);
+         // On touch an unlabelled diamond sits in the middle of its (44px minimum) target.
+         const centred = touch && !label;
+         return <button type="button" className={cx('regions-event-hit', centred && 'regions-event-hit--centred')} key={event.id}
+            data-event={event.id} aria-label={txt(event.title, locale)}
             aria-describedby={card?.item.eventId === event.id ? tooltipId : undefined}
-            style={{ left: (x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%',
+            style={{ left: (centred ? x : x - 4) / VIEW_WIDTH * 100 + '%', top: y / height * 100 + '%',
                width: (11 + textWidth(label)) / VIEW_WIDTH * 100 + '%', height: family.eventRowHeight / height * 100 + '%' }}
-            onPointerEnter={open} onPointerLeave={hover.leave} onFocus={open} onBlur={hover.leave}
-            onClick={e => { e.stopPropagation(); open(); }} onKeyDown={e => { if (e.key === 'Escape') hover.leave(); }} />;
+            onPointerDown={e => { pressed.current = e.pointerType; }}
+            onPointerEnter={e => { if (!e.buttons) open(e.pointerType); }} onPointerLeave={hover.leave}
+            onFocus={() => { if (pressed.current !== 'touch') open(); }}
+            onBlur={() => { pressed.current = null; hover.leave(); }}
+            onClick={e => {
+               e.stopPropagation();
+               const touch = pressed.current === 'touch';
+               pressed.current = null;
+               // A tap selects (4.5): the sheet, with a list when the tap holds several events. A mouse click keeps the card.
+               if (narrow || touch) { hover.leave(); onEvents(eventsAt(e, event.id)); }
+               else open();
+            }} onKeyDown={e => { if (e.key === 'Escape') hover.leave(); }} />;
       }))}
+      </div></div>
       {card && <HoverCard x={card.x} y={card.y} viewWidth={ref.current!.clientWidth} viewHeight={ref.current!.clientHeight}><div id={tooltipId}>{card.item.body}</div></HoverCard>}
    </div>;
 }

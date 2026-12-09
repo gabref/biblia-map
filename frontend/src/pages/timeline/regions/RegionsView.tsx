@@ -1,27 +1,38 @@
-import { useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type RefObject } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
+import { Button } from '../../../components/ui/Button';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
+import type { RouteParams } from '../../../routing/routes';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
-import { formatDated, formatRange, isSpan } from '../../../timeline/format/dates';
+import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
-import { buildPeriodSegments } from '../../../timeline/scale/periods';
-import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { textWidth } from '../../../timeline/scale/packing';
+import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
+import { createTimeScale, type TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
+import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
+import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
+import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { YearFlag } from '../../../timeline/ui/YearFlag';
-import { snapYear } from '../../../timeline/ui/yearLine';
-import { useDragPan, useTimeChartWheel } from '../../../timeline/ui/wheel';
+import { useYearFlagCaption, YearFlag } from '../../../timeline/ui/YearFlag';
+import { snapYear, yearMarkColors } from '../../../timeline/ui/yearLine';
+import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
+import { WindowTrack } from '../../../timeline/ui/WindowTrack';
+import { usePinchWindow, useWindowGesture } from '../../../timeline/ui/useWindowGesture';
+import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { formatWindow, parseWindow, parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
-import { alternativeDates } from './regionDates';
+import { createRegionYearSource, useRegionYear, type RegionYearSource } from './regionYear';
+import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
-import { RegionsControls, RegionsLegends } from './RegionsControls';
-import { AXIS_WIDTH, chartLayout, emptyLanes, GUTTER, laneContents, LANE_TYPES, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
+import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, laneContents, LANE_TYPES, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -30,9 +41,158 @@ function toggle<T>(set: ReadonlySet<T>, id: T): Set<T> {
    if (!next.delete(id)) next.add(id);
    return next;
 }
+const NONE: ReadonlySet<string> = new Set();
+
+/** What the selection sheet shows (design 4.5): the selected person, or the events under one tap. */
+type Sheet = { kind: 'person' } | { kind: 'events'; ids: string[]; picked: string | null };
+
+/** The strip re-renders on its own as the chart scrolls, so the lanes do not re-render with it. */
+function RegionsStrip({ visible: register, yearSource, yearKey, yearMark, ...props }: {
+   visible: RefObject<((range: WindowRange | null) => void) | null>;
+   segments: PeriodSegment[]; window: WindowRange | null; onWindow(next: WindowRange | null): void; yearMark: number; yearSource: RegionYearSource; yearKey: string;
+}): React.ReactElement {
+   const [ visible, setVisible ] = useState<WindowRange | null>(null);
+   useLayoutEffect(() => {
+      register.current = setVisible;
+      return () => { register.current = null; };
+   }, [register]);
+   const liveYear = useRegionYear(yearSource, yearKey, yearMark);
+   return <PeriodStrip {...props} yearMark={liveYear} visible={visible} />;
+}
+
+function EventSelection({ store, id, params }: { store: TimelineStore; id: string; params: RouteParams }): React.ReactElement | null {
+   return <EntrySelection store={store} entry={useResolvedEntry(store, id)} params={params} id={id} />;
+}
+
+/** One cursor spans the lane stack, including placeholders for virtualized lanes. */
+function RegionsCursor({ scale, year: fallback, pinned, chartWidth, hasLanes, yearSource, yearKey }: {
+   scale: TimeScale; year: number; pinned: boolean; chartWidth: number; hasLanes: boolean; yearSource: RegionYearSource; yearKey: string;
+}) {
+   const locale = useLocale();
+   const caption = useYearFlagCaption(pinned);
+   const year = useRegionYear(yearSource, yearKey, fallback);
+   const x = scale.x(year);
+   const showFlag = x !== null && scale.inMain(x);
+   const flagWidth = textWidth(formatYear(year, locale), 12) + (pinned ? 27 : 14);
+   const left = Math.max(0, Math.min(VIEW_WIDTH - flagWidth, (x ?? 0) - flagWidth / 2));
+   const captionWidth = textWidth(caption) + 5;
+   const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
+   const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
+   const unit = chartWidth / VIEW_WIDTH;
+   const color = yearMarkColors(pinned).mark;
+   return <div className="regions-cursor" aria-hidden="true">
+      {showFlag && <div className="regions-cursor-line" style={{ left: `${100 * x / VIEW_WIDTH}%`, width: (pinned ? 1.8 : 1.2) * unit,
+         background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
+      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} 32`}>
+         <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
+            {hasLanes && scale.ticks(36, locale).map(tick =>
+               (!showFlag || tick.x + textWidth(tick.label) / 2 < avoidStart || tick.x - textWidth(tick.label) / 2 > avoidEnd) &&
+               <text key={tick.year} x={tick.x} y={22} textAnchor="middle">{tick.label}</text>)}
+         </WindowTrack>
+         {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} />}
+      </svg>
+   </div>;
+}
+
+interface DrawingProps {
+   chart: ReturnType<typeof useChartScroll>;
+   window: WindowRange | null;
+   bounds: WindowRange;
+   scale: TimeScale;
+   makeScale(window: WindowRange | null): TimeScale;
+   layoutPreview(scale: TimeScale): FamilyLayout[];
+   families: FamilyLayout[];
+   store: TimelineStore;
+   selectedId: string | null;
+   span: number;
+   narrow: boolean;
+   touch: boolean;
+   chartWidth: number;
+   year: number;
+   pinned: boolean;
+   yearSource: RegionYearSource;
+   yearKey: string;
+   changeWindow(window: WindowRange | null): void;
+   zoomRange(from: WindowRange | null, factor: number, at: number): WindowRange | null;
+   queueYear(year: number): void;
+   commitYear(year?: number): void;
+   setPinned(pinned: boolean): void;
+   onVisible(range: WindowRange | null): void;
+   onSelect(id: string): void;
+   onToggle(id: string): void;
+   onEvents(ids: string[]): void;
+}
+
+/** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
+function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
+   families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
+   selectedId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect, onToggle, onEvents }: DrawingProps) {
+   const t = useT();
+   const pinchPreview = usePinchWindow(committed);
+   const preview = pinchPreview.window;
+   const scale = useMemo(() => preview === committed ? committedScale : makeScale(preview),
+      [preview, committed, committedScale, makeScale]);
+   const drawn = useMemo<WindowRange>(() => [scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)!], [scale]);
+   const families = useMemo(() => scale === committedScale ? committedFamilies : layoutPreview(scale),
+      [scale, committedScale, committedFamilies, layoutPreview]);
+   const canPan = useRef(false);
+   const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
+      onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
+   const pointerType = useRef<string | null>(null);
+   function pointerYear(e: MouseEvent) {
+      const rect = chart.host.current!.getBoundingClientRect();
+      if (!rect.width) return null;
+      const at = scale.invert((e.clientX - rect.left) / rect.width * VIEW_WIDTH);
+      return at === null ? null : Math.max(drawn[0], Math.min(drawn[1], snapYear(at, span / AXIS_WIDTH)));
+   }
+   const lanesToDraw = useMemo(() => families.map(family => {
+      const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
+         family.rows.some(row => row.chapters.some(({ chapter }) => chapter.writers.includes(selectedId))
+            || row.kings.some(k => k.person.id === selectedId) || row.periods.some(p => p.person.id === selectedId)));
+      return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents }}
+         selected={touchesSelection ? selectedId : null} />;
+   }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents]);
+   return <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
+      onVisible={onVisible} hostProps={{
+         className: 'regions-chart',
+         onPointerDownCapture: e => {
+            pointerType.current = e.pointerType;
+            canPan.current = !(e.target as Element).closest('button');
+         },
+         onPointerMove: e => {
+            if (pinned || e.buttons || e.pointerType === 'touch') return;
+            const value = pointerYear(e);
+            if (value !== null) queueYear(value);
+         },
+         onPointerLeave: () => commitYear(),
+         onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
+         onClick: e => {
+            const value = pointerYear(e);
+            if (value === null) return;
+            // There is no pointer to follow on touch: a tap pins the year where it lands (5.9).
+            if (pointerType.current === 'touch') {
+               commitYear(value);
+               setPinned(true);
+               return;
+            }
+            if (!pinned) commitYear(value);
+            setPinned(!pinned);
+         },
+      }}>
+      <div className="regions-layers">
+         {lanesToDraw}
+         {!families.length && <svg className="regions-drawing" viewBox="0 0 1110 72" role="img" aria-label={t('timeline.regions.empty')}>
+            <text x={GUTTER} y={52}>{t('timeline.regions.empty')}</text>
+         </svg>}
+         <RegionsCursor {...{ scale, year, pinned, chartWidth, yearSource, yearKey }} hasLanes={families.length > 0} />
+      </div>
+   </ChartScroll>;
+}
 
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const narrow = useTimelineNarrow();
+   const touch = useMediaQuery('(max-width: 760px), (pointer: coarse)');
    const core = store.core();
    const bounds: WindowRange = [ core.axis.start, core.axis.zones.find(z => z.id === 'modern')!.to! ];
    const full: WindowRange = [core.axis.start, core.axis.end];
@@ -45,7 +205,32 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const range = win ?? full;
    const span = range[1] - range[0];
    const clampYear = (value: number, [lo, hi]: WindowRange) => Math.max(lo, Math.min(hi, value));
-   const year = clampYear(parseYear(useViewParam('year')) ?? -1000, range);
+   const routeYear = parseYear(useViewParam('year'));
+   const routeYearInView = clampYear(routeYear ?? -1000, range);
+   const yearKey = `${routeYear}/${rawWindow}`;
+   const [yearSource] = useState(createRegionYearSource);
+   const hoverYear = useRef<{ key: string; year: number } | null>(null);
+   const yearFrame = useRef(0);
+   useEffect(() => () => cancelAnimationFrame(yearFrame.current), []);
+   const year = routeYearInView;
+   const currentYear = () => hoverYear.current?.key === yearKey ? hoverYear.current.year : year;
+   function queueYear(value: number) {
+      if (currentYear() === value) return;
+      hoverYear.current = { key: yearKey, year: value };
+      if (!yearFrame.current) yearFrame.current = requestAnimationFrame(() => {
+         yearFrame.current = 0;
+         yearSource.publish(hoverYear.current);
+      });
+   }
+   function commitYear(value?: number) {
+      const queued = hoverYear.current;
+      const next = value ?? (queued?.key === yearKey ? queued.year : null);
+      cancelAnimationFrame(yearFrame.current);
+      yearFrame.current = 0;
+      hoverYear.current = null;
+      if (next !== null && next !== routeYear) setViewParams({ year: String(next) });
+      if (queued) yearSource.publish(null);
+   }
    const id = useViewParam('sel');
    const selection = useResolvedEntry(store, id);
    const selected = selection.entry?.kind === 'person' ? selection.entry.row : null;
@@ -54,13 +239,31 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const minorEvents = useEnsureMinor(store, 'events', minor);
    const [lanes, setLanes] = useState<Set<LaneType>>(() => new Set(LANE_TYPES));
    const [regions, setRegions] = useState<Set<string> | null>(null);
-   const [collapsed, setCollapsed] = useState(new Set<string>());
    const [pinned, setPinned] = useState(false);
-   const scale = useMemo(() => createTimeScale({ axis: core.axis, extended: true, x0: GUTTER, width: AXIS_WIDTH,
-      widths: { gap: 0, modern: 0, future: 0 }, eras: [], window: win }), [core, win]);
-   const contents = useMemo(() => laneContents(store, scale, { lanes, regions }), [store, store.version, lanes, regions, scale]);
-   const drawing = useRef<HTMLDivElement>(null), well = useRef<HTMLDivElement>(null);
+   const [sheet, setSheet] = useState<Sheet | null>(null);
+   const makeScale = useCallback((window: WindowRange | null) => createTimeScale({ axis: core.axis,
+      extended: true, x0: GUTTER, width: AXIS_WIDTH, widths: { gap: 0, modern: 0, future: 0 }, eras: [], window }), [core]);
+   const committedScale = useMemo(() => makeScale(win), [makeScale, win]);
+   const committedContents = useMemo(() => laneContents(store, committedScale, { lanes, regions }),
+      [store, store.version, lanes, regions, committedScale]);
+
+   // Collapsed lanes stay local (5.9). When narrow they follow the window until a lane is toggled by hand;
+   // a new window derives them again. From 900px only the hand-made set counts, as before.
+   const [manual, setManual] = useState<ReadonlySet<string> | null>(null);
+   const windowKey = formatWindow(win) ?? '';
+   const [manualKey, setManualKey] = useState(windowKey);
+   if (manualKey !== windowKey) {
+      setManualKey(windowKey);
+      if (narrow) setManual(null);
+   }
+
+   const chart = useChartScroll();
+   const drawing = chart.host, well = useRef<HTMLDivElement>(null);
    const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
+   const geometry = useMemo(() => ({ chartWidth, touch }), [chartWidth, touch]);
+   // Phones open the busiest lanes within a height budget; recomputed only when the window, the data or the filters change.
+   const derived = useMemo(() => narrow ? budgetCollapsed(committedContents, committedScale, locale, geometry) : NONE, [narrow, committedContents, committedScale, locale, geometry]);
+   const collapsed = manual ?? derived;
    useLayoutEffect(() => {
       const el = drawing.current!;
       const measure = () => setChartWidth(el.clientWidth || VIEW_WIDTH);
@@ -69,10 +272,19 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       const observer = new ResizeObserver(measure);
       observer.observe(el);
       return () => observer.disconnect();
-   }, []);
-   const families = useMemo(() => chartLayout(contents, scale, collapsed, selected?.id ?? null, locale, chartWidth),
-      [contents, scale, collapsed, selected, locale, chartWidth]);
-   const hidden = emptyLanes(contents);
+   }, [drawing]);
+   const base = useMemo(() => chartLayout(committedContents, committedScale, collapsed, null, locale, geometry),
+      [committedContents, committedScale, collapsed, locale, geometry]);
+   const selectedId = selected?.id ?? null;
+   const families = useMemo(() => !selectedId ? base :
+      chartLayout(committedContents, committedScale, collapsed, selectedId, locale, { ...geometry, base }),
+      [committedContents, committedScale, collapsed, selectedId, locale, geometry, base]);
+   const layoutPreview = useCallback((scale: TimeScale) =>
+      chartLayout(laneContents(store, scale, { lanes, regions }), scale, collapsed, selectedId, locale, geometry),
+      [store, store.version, lanes, regions, collapsed, selectedId, locale, geometry]);
+   const hidden = useMemo(() => emptyLanes(committedContents), [committedContents]);
+   const anyCollapsed = families.some(f => f.rows.some(row => row.strip));
+   const noneInWindow = narrow && !manual && families.length > 0 && families.every(f => f.rows.every(row => row.strip));
    const extendedStrip = win !== null;
    const segments = useMemo(() => {
       const segments = buildPeriodSegments(store.eras(), locale, [core.axis.start, core.axis.end]);
@@ -90,7 +302,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       return segments;
    }, [store, store.version, core, locale, t, extendedStrip]);
    const roots = core.regions.filter(r => !r.parent);
-   const rows = useMemo(() => contents.flatMap(l => [ ...l.kings, ...l.periods ].map(({ person, period }) => {
+   const rows = useMemo(() => committedContents.flatMap(l => [ ...l.kings, ...l.periods ].map(({ person, period }) => {
       const when = period.when;
       function endpoint(side: 'from' | 'to') {
          if (isSpan(when)) {
@@ -102,90 +314,102 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       }
       return { person: txt(person.name, locale), role: t(`timeline.periodRole.${period.role}`), region: txt(l.region.name, locale),
          from: endpoint('from'), to: endpoint('to'), alternatives: alternativeDates(when, locale) };
-   })), [contents, locale, t]);
+   })), [committedContents, locale, t]);
    function changeWindow(next: WindowRange | null) {
-      const nextYear = clampYear(year, next ?? full);
-      setViewParams({ win: formatWindow(next), ...(nextYear === year ? {} : { year: String(nextYear) }) });
+      const nextYear = clampYear(currentYear(), next ?? full);
+      setViewParams({ win: formatWindow(next), ...(nextYear === routeYearInView ? {} : { year: String(nextYear) }) });
    }
-   function zoom(factor: number, at = year) {
+   function zoom(factor: number, at = currentYear()) {
       if (!win && factor < 1) return;
       const next = zoomWindow(range, factor, clampYear(at, range), bounds);
       changeWindow(next ?? bounds);
    }
    function step(delta: number) {
-      const next = clampYear(year + delta, bounds);
+      const next = clampYear(currentYear() + delta, bounds);
       const shift = next - clampYear(next, range);
       setPinned(true);
       setViewParams({ year: String(next), ...(shift ? { win: formatWindow(clampWindow(range[0] + shift, range[1] + shift, bounds)) } : {}) });
    }
-   useTimeChartWheel(well, (factor, fraction) => zoom(factor, scale.invert(Math.max(GUTTER, Math.min(scale.mainEnd, fraction * VIEW_WIDTH)))!));
-   const dragStart = useRef<{ win: WindowRange; fraction: number } | null>(null);
-   const pan = useDragPan(drawing, { enabled: !!win, onPan(dx) {
-      if (!dragStart.current) return;
-      dragStart.current.fraction -= dx * VIEW_WIDTH / AXIS_WIDTH;
-      changeWindow(panWindow(dragStart.current.win, dragStart.current.fraction, bounds));
-   } });
-   function pointerYear(e: MouseEvent) {
-      const rect = drawing.current!.getBoundingClientRect();
-      if (!rect.width) return null;
-      const at = scale.invert((e.clientX - rect.left) / rect.width * VIEW_WIDTH);
-      return at === null ? null : clampYear(snapYear(at, span / AXIS_WIDTH), range);
-   }
+   // Ctrl + wheel: on the well (strip + chart) from 900px, as before; on the chart's host when narrow (4.2).
+   const wheelTarget = useMemo<RefObject<HTMLElement | null>>(() => ({
+      get current() { return narrow ? drawing.current : well.current; },
+   }), [narrow, drawing]);
+   useTimeChartWheel(wheelTarget, (factor, fraction) => zoom(factor,
+      committedScale.invert(Math.max(GUTTER, Math.min(committedScale.mainEnd, fraction * VIEW_WIDTH)))!));
+   const zoomRange: DrawingProps['zoomRange'] = (from, factor, value) =>
+      zoomWindow(from ?? full, factor, clampYear(value, range), bounds);
    function select(id: string | null) { setViewParams({ sel: id }); }
+   // A mark in the chart: the inline panel fills in; when narrow the selection sheet opens over the chart (4.5).
+   function selectMark(id: string) {
+      select(id);
+      if (narrow) setSheet({ kind: 'person' });
+   }
+   const visible = useRef<((range: WindowRange | null) => void) | null>(null);
+   const returnFocus = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return chart.api.current?.scroller ?? null; } }), [chart.api]);
+   const setCollapsed = (next: ReadonlySet<string>) => { setManual(next); setManualKey(windowKey); };
+   const actions = useCommittedRef({ selectMark, setCollapsed, collapsed });
+   const onSelect = useCallback((id: string) => actions.current.selectMark(id), [actions]);
+   const onToggle = useCallback((id: string) => actions.current.setCollapsed(toggle(actions.current.collapsed, id)), [actions]);
+   const onEvents = useCallback((ids: string[]) => setSheet({ kind: 'events', ids, picked: ids.length === 1 ? ids[0] : null }), []);
+   const zoomProps = { window: win, zoom, pan: (fraction: number) => changeWindow(panWindow(range, fraction, bounds)), reset: () => changeWindow(null) };
    return <>
-      <RegionsControls lanes={lanes} toggleLane={type => setLanes(toggle(lanes, type))} regions={roots} selectedRegions={regions}
-         toggleRegion={id => setRegions(toggle(regions ?? new Set(roots.map(r => r.id)), id))}
-         collapse={all => setCollapsed(new Set(all ? core.regions.map(r => r.id) : []))}
-         window={win} zoom={zoom} pan={fraction => changeWindow(panWindow(range, fraction, bounds))} reset={() => changeWindow(null)} />
+      <TimelineFilters count={filterCount({ lanes, regions, roots, set: store.set })}>
+         <RegionsControls lanes={lanes} toggleLane={type => setLanes(toggle(lanes, type))} regions={roots} selectedRegions={regions}
+            toggleRegion={id => setRegions(toggle(regions ?? new Set(roots.map(r => r.id)), id))}
+            collapse={all => setCollapsed(all ? new Set(core.regions.map(r => r.id)) : NONE)} {...zoomProps} />
+      </TimelineFilters>
       {[minorPeople, minorEvents, selection].map((state, i) => state.status === 'error' &&
          <ErrorState key={i} title={t('timeline.error.title')} error={state.error} onRetry={state.retry} />)}
       <section className="regions-well" aria-label={t('timeline.regions.title')}>
          <div ref={well}>
-            <PeriodStrip segments={segments} window={win} onWindow={changeWindow} yearMark={year} />
-            <div className="regions-chart" ref={drawing}
-               onPointerDownCapture={e => { dragStart.current = win && !(e.target as Element).closest('button') ? { win, fraction: 0 } : null; }}
-               onPointerMove={e => {
-                  if (pinned || e.buttons || e.pointerType === 'touch') return;
-                  const value = pointerYear(e);
-                  if (value !== null && value !== year) setViewParams({ year: String(value) });
-               }}
-               onClickCapture={e => { if (pan.dragged()) e.stopPropagation(); }}
-               onClick={e => {
-                  const value = pointerYear(e);
-                  if (value === null) return;
-                  if (!pinned) setViewParams({ year: String(value) });
-                  setPinned(!pinned);
-               }}>
-               {families.map(family => <RegionLane key={family.region.id} family={family} store={store} scale={scale} span={span} year={year}
-                  pinned={pinned} selected={selected?.id ?? null} onSelect={select} onToggle={id => setCollapsed(old => toggle(old, id))} />)}
-               {!families.length && <svg className="regions-drawing" viewBox="0 0 1110 72" role="img" aria-label={t('timeline.regions.empty')}>
-                  <YearFlag x={scale.x(year)!} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={72} />
-                  <text x={GUTTER} y={52}>{t('timeline.regions.empty')}</text>
-               </svg>}
-            </div>
+            <RegionsStrip visible={visible} segments={segments} window={win} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
+            <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
+               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, span, narrow, touch, chartWidth, year,
+                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents }} />
          </div>
+         {narrow && <div className="regions-under">
+            <RegionsZoomBar {...zoomProps} />
+            {anyCollapsed && <div className="regions-show-all">
+               {noneInWindow && <p>{t('timeline.regions.noneInWindow')}</p>}
+               <Button onClick={() => setCollapsed(NONE)}>{t('timeline.regions.showAll')}</Button>
+            </div>}
+         </div>}
          {!!hidden.length && <p className="caption">{t('timeline.regions.hiddenEmpty', {
             names: roots.filter(r => hidden.includes(r.id)).map(r => txt(r.name, locale)).join(', '),
          })}</p>}
-         <div className="tl-seg"><button type="button" aria-pressed={pinned} onClick={() => setPinned(!pinned)}>
+         <div className="tl-seg"><button type="button" aria-pressed={pinned} onClick={() => { commitYear(); setPinned(!pinned); }}>
             {t(pinned ? 'timeline.regions.releaseYear' : 'timeline.regions.pinYear')}</button>
             <button type="button" aria-pressed={!!win && win[1] > 150}
-               onClick={() => setViewParams({ win: '80..2050', year: String(Math.max(year, 325)) })}>{t('timeline.regions.after100')}</button></div>
+               onClick={() => setViewParams({ win: '80..2050', year: String(Math.max(currentYear(), 325)) })}>{t('timeline.regions.after100')}</button></div>
          <RegionsLegends />
          <ChartTable caption={t('timeline.table.caption', { window: windowLabel(win, locale) })} rows={rows}
             columns={[ { key: 'person', label: t('timeline.regions.person') }, { key: 'role', label: t('timeline.regions.role') },
                { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
                { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
-      <PersonPanels store={store} params={params} person={selected} minor={minor} year={year} pinned={pinned} select={select} step={step}
+      <PersonPanels store={store} params={params} person={selected} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
+      <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
+         title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person')
+            : sheet.picked ? t('timeline.kind.event') : t('timeline.selection.several', { count: sheet.ids.length })}>
+         {sheet?.kind === 'person' && <EntrySelection store={store} entry={selection} params={params} id={id ?? undefined} />}
+         {sheet?.kind === 'events' && (sheet.picked
+            ? <>{sheet.ids.length > 1 && <SelectionBack onBack={() => setSheet({ ...sheet, picked: null })} />}
+               <EventSelection key={sheet.picked} store={store} id={sheet.picked} params={params} /></>
+            : <SelectionList onPick={picked => setSheet({ ...sheet, picked })} items={sheet.ids.flatMap(id => {
+               const entry = store.get(id);
+               return entry?.kind === 'event' ? [ { id, title: txt(entry.row.title, locale), meta: regionDate(entry.row.when, locale) } ] : [];
+            })} />)}
+      </SelectionSheet>
    </>;
 }
 
 export function RegionsView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
+   const coarse = useMediaQuery('(pointer: coarse)');
    const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json' ] });
-   return <TimelineLayout view="regions" title={t('timeline.view.regions.title')} description={t('timeline.view.regions.description')}>
+   return <TimelineLayout view="regions" title={t('timeline.view.regions.title')} description={t(coarse ? 'timeline.view.regions.descriptionTouch' : 'timeline.view.regions.description')}
+      about={coarse ? <><p>{t('timeline.zoom.hintTouch')}</p><p>{t('timeline.regions.pinTouch')}</p></> : t('timeline.regions.zoomHint')}>
       <TimelineGate state={state} isEmpty={s => !s.people().length && !s.events().length &&
          !s.core().minor.people.length && !s.core().minor.events.length && !s.chapters().some(c => c.written) && !s.core().groups.some(g => g.when)}>
          {store => <Regions key={store.set} store={store} params={params} />}

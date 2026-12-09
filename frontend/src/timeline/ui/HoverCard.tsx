@@ -1,14 +1,53 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+/**
+ * `enter` takes the event's `pointerType` as a fourth argument: a touch "hover" would leave the card stuck open
+ * (design 1.6 and 4.5), so touch pointers are ignored and a tap selects the mark instead.
+ */
 export function useHoverCard<T>() {
    const [ card, setCard ] = useState<{ item: T; x: number; y: number } | null>(null);
    const close = () => setCard(null);
-   return { card, enter: (item: T, x: number, y: number) => setCard({ item, x, y }), leave: close, click: close };
+   return {
+      card, leave: close, click: close,
+      enter: (item: T, x: number, y: number, pointerType?: string) => {
+         if (pointerType === 'touch') return;
+         setCard({ item, x, y });
+      },
+   };
 }
+
+/**
+ * x and y are relative to the host (the nearest positioned ancestor). The card is `position: fixed`, placed from the
+ * host's viewport rect, so a scroll container around the chart (ChartScroll) cannot clip it.
+ */
 export function HoverCard({ x, y, viewWidth, viewHeight, children }: {
    x: number; y: number; viewWidth: number; viewHeight: number; children: React.ReactNode;
 }): React.ReactElement {
-   const flip = x > 0.72 * viewWidth;
-   return <div role="tooltip" className="tl-pop" style={{
-      left: flip ? undefined : x + 8, right: flip ? viewWidth - x + 8 : undefined, top: Math.min(y + 8, viewHeight),
-   }}>{children}</div>;
+   const anchor = useRef<HTMLSpanElement>(null);
+   const [ origin, setOrigin ] = useState({ left: 0, top: 0 });
+   const measure = useCallback(() => {
+      const host = anchor.current?.offsetParent?.getBoundingClientRect();
+      if (host) setOrigin(o => o.left === host.left && o.top === host.top ? o : { left: host.left, top: host.top });
+   }, []);
+   useLayoutEffect(measure);
+   // A card opened from the keyboard stays while the page or a scroller moves: follow the host (capture catches scrollers).
+   useEffect(() => {
+      window.addEventListener('scroll', measure, { capture: true, passive: true });
+      window.addEventListener('resize', measure, { passive: true });
+      return () => {
+         window.removeEventListener('scroll', measure, { capture: true });
+         window.removeEventListener('resize', measure);
+      };
+   }, [ measure ]);
+   const viewport = document.documentElement.clientWidth;
+   const pointer = Math.min(Math.max(origin.left + x, 0), viewport);
+   const flip = pointer > 0.72 * viewport;
+   return <>
+      <span ref={anchor} className="tl-pop-anchor" aria-hidden="true" />
+      <div role="tooltip" className="tl-pop" style={{
+         left: flip ? pointer - 8 : pointer + 8,
+         transform: flip ? 'translateX(-100%)' : undefined,
+         top: origin.top + Math.min(y + 8, viewHeight),
+      }}>{children}</div>
+   </>;
 }

@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import type { Person } from '../../../timeline/contract';
-import { fitZoom, treeLayout } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, treeLayout } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -119,4 +119,23 @@ it('draws spouse rings on a shared row, arching over an intervening person', () 
    const { spouses } = treeLayout(family, options);
    expect(spouses).toHaveLength(1);
    expect(spouses[0].d).toContain('Q');
+});
+
+it('lets the edge of a larger tree come in as far as the middle of the viewport, and centres a smaller one', () => {
+   // Tree 1000 wide in a 400 viewport: offsets from 400 - 1000 - 200 to 200.
+   expect(limitOffset(500, 400, 1000)).toBe(200);
+   expect(limitOffset(-2000, 400, 1000)).toBe(-800);
+   expect(limitOffset(-300, 400, 1000)).toBe(-300);
+   expect(limitOffset(-300, 400, 300)).toBe(50);
+});
+
+it('counts the filters that differ from their defaults', () => {
+   const defaults = { level: 1, highlight: 'anc', open: new Set<string>(), checked: false } as const;
+   expect(filterCount(defaults)).toBe(0);
+   expect(filterCount({ ...defaults, level: 0 })).toBe(1);
+   expect(filterCount({ ...defaults, level: 2 })).toBe(1);
+   expect(filterCount({ ...defaults, highlight: 'both' })).toBe(1);
+   expect(filterCount({ ...defaults, open: new Set([ 'a', 'b' ]) })).toBe(1);
+   expect(filterCount({ ...defaults, checked: true })).toBe(1);
+   expect(filterCount({ level: 0, highlight: 'desc', open: new Set([ 'a' ]), checked: true })).toBe(4);
 });

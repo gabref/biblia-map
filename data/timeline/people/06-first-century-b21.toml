@@ -6,19 +6,11 @@
 id = "narcissus"
 name = { en = "Narcissus", it = "Narcisso" }
 sex = "male"
+notes = "No period is written: the verse greets his household at Rome (c. 56 CE, when Romans was written), not him, so it does not show where or whether he lived then."
 importance = "minor"
 refs = ["Rom 16:11"]
 confidence = "high"
 sources = ["Rom 16:11", "Rom 1:7"]
-
-[[people.periods]]
-place = "rome"
-when = "c. 56 CE"
-role = "lived"
-label = { en = "Household greeted at Rome", it = "Casa salutata a Roma" }
-confidence = "low"
-sources = ["Rom 16:11", "Rom 1:7"]
-notes = "Window: Romans was written c. 56 CE (writing entry romans, written = c. 56 CE); Rom 16 sends the greeting to people at Rome, so they are placed there at that date. The verse gives no other time. The verse greets those of his household, not Narcissus himself; whether he lived at Rome or was a believer is not stated."
 
 [[people]]
 id = "persis"
@@ -260,10 +252,10 @@ id = "gaius-of-corinth"
 name = { en = "Gaius (host of the congregation)", it = "Gaio (ospita la congregazione)" }
 sex = "male"
 importance = "minor"
-refs = ["Rom 16:23"]
+refs = ["Rom 16:23", "1 Cor 1:14"]
 confidence = "high"
-sources = ["Rom 16:23"]
-notes = "Rom 16:23: host to Paul and to all the congregation. The “Corinth” in the id comes from the checklist row and from the place where Romans was written, not from the verse. The Gaius baptized by Paul (1 Cor 1:14) is not said to be the same man, and neither are the Gaius of Acts 19:29, Acts 20:4 or 3 John 1; no merger is made."
+sources = ["Rom 16:23", "1 Cor 1:14", { cite = "it-1 “Gaius”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001592" }]
+notes = "Rom 16:23: host to Paul and to all the congregation. The “Corinth” in the id comes from the checklist row and from the place where Romans was written, not from the verse. 1 Cor 1:14 has Paul baptize “Crispus and Gaius” at Corinth. it-1 “Gaius” (opened), entry 3, says Paul baptized this Corinthian Gaius and that he was “apparently” the host of Rom 16:23, so the two are taken as one man on that qualified basis. Not said to be the same man are the Gaius of Acts 19:29, Acts 20:4 or 3 John 1; no merger is made."
 
 [[people.periods]]
 place = "corinth"
@@ -612,12 +604,12 @@ notes = "Handed over to Satan with Alexander (1 Tim 1:20) and named again among 
 
 [[people.periods]]
 region = "greco-roman-world"
-when = { between = ["61 CE", "64 CE"] }
+when = { to = "64 CE" }
 role = "lived"
 label = { en = "Handed over to Satan", it = "Consegnato a Satana" }
 confidence = "low"
 sources = ["1 Tim 1:20"]
-notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy). The verse states no place."
+notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy), and 1 Tim 1:20 says “I have handed them over”, so the action is before the letter: the writing is the upper bound (64 CE at the latest) and the start is open. The verse states no place."
 
 [[people.periods]]
 region = "greco-roman-world"
@@ -640,12 +632,12 @@ notes = "Named with Hymenaeus in 1 Tim 1:20. The verse does not say he is the Al
 
 [[people.periods]]
 region = "greco-roman-world"
-when = { between = ["61 CE", "64 CE"] }
+when = { to = "64 CE" }
 role = "lived"
 label = { en = "Handed over to Satan", it = "Consegnato a Satana" }
 confidence = "low"
 sources = ["1 Tim 1:20"]
-notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy). The verse states no place."
+notes = "Window: 1 Timothy was written between 61 and 64 CE (writing entry 1-timothy), and 1 Tim 1:20 says “I have handed them over”, so the action is before the letter: the writing is the upper bound (64 CE at the latest) and the start is open. The verse states no place."
 
 [[people]]
 id = "eunice"
@@ -655,7 +647,7 @@ importance = "minor"
 refs = ["2 Tim 1:5"]
 confidence = "high"
 sources = ["2 Tim 1:5"]
-notes = "2 Tim 1:5: Timothy’s mother, with a faith that dwelled first in her and in his grandmother Lois. The family link belongs on the entry timothy (parents); the link is not written here."
+notes = "2 Tim 1:5: Timothy’s mother, with a faith, like that of his grandmother Lois, already present before Timothy. The family link belongs on the entry timothy (parents); the link is not written here."
 
 [[people.periods]]
 place = "lystra"
@@ -674,16 +666,16 @@ importance = "minor"
 refs = ["2 Tim 1:5"]
 confidence = "high"
 sources = ["2 Tim 1:5"]
-notes = "2 Tim 1:5: Timothy’s grandmother, in whom faith dwelled first. The verse does not say whether she is the mother of Eunice or of Timothy’s father."
+notes = "2 Tim 1:5: Timothy’s grandmother, whose faith, with that of Timothy’s mother Eunice, was already present before Timothy (2 Tim 1:5). The verse does not put her faith before Eunice’s, and does not say whether she is the mother of Eunice or of Timothy’s father."
 
 [[people.periods]]
 region = "greco-roman-world"
 when = { to = "c. 65 CE" }
 role = "lived"
-label = { en = "Grandmother of Timothy, first to hold the faith", it = "Nonna di Timoteo, la prima ad avere la fede" }
+label = { en = "Grandmother of Timothy, with faith already before him", it = "Nonna di Timoteo, con una fede già presente prima di lui" }
 confidence = "low"
 sources = ["2 Tim 1:5"]
-notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy) and speaks of her faith as earlier than Eunice’s. Open start: the verse gives no date for her life."
+notes = "Window: 2 Timothy was written c. 65 CE (writing entry 2-timothy) and speaks of the faith already present in her and in Eunice before Timothy. Open start: the verse gives no date for her life."
 
 [[people]]
 id = "hermogenes"
@@ -726,19 +718,19 @@ id = "onesiphorus"
 name = { en = "Onesiphorus", it = "Onesiforo" }
 sex = "male"
 importance = "minor"
-refs = ["2 Tim 1:16"]
+refs = ["2 Tim 1:16-18"]
 confidence = "high"
-sources = ["2 Tim 1:16"]
-notes = "2 Tim 1:16 names the household of Onesiphorus; whether he was alive when the letter was written is not stated."
+sources = ["2 Tim 1:16-18"]
+notes = "2 Tim 1:16-18: Paul asks mercy for the household of Onesiphorus and for Onesiphorus himself, because he often refreshed Paul, was not ashamed of his chains, diligently looked for him and found him when he was in Rome, and rendered many services at Ephesus. Whether he was alive when the letter was written is not stated."
 
 [[people.periods]]
 region = "greco-roman-world"
 when = { to = "c. 65 CE" }
 role = "lived"
-label = { en = "His household refreshed Paul", it = "La sua casa ha confortato Paolo" }
+label = { en = "Refreshes Paul in Rome and serves at Ephesus", it = "Conforta Paolo a Roma e rende servizi a Efeso" }
 confidence = "low"
-sources = ["2 Tim 1:16"]
-notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:16 asks mercy for his household for having often refreshed Paul; the help is earlier than the letter, so the end only is given."
+sources = ["2 Tim 1:16-18"]
+notes = "Window: 2 Timothy was written at Rome c. 65 CE (writing entry 2-timothy). 2 Tim 1:16-18 says Onesiphorus himself often refreshed Paul, looked for him in Rome and served at Ephesus, and asks mercy for his household; the help is earlier than the letter, so the end only is given."
 
 [[people]]
 id = "philetus"

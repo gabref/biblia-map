@@ -10,12 +10,13 @@ import { Card, IconButton } from '../components/ui';
 import { VerseCard } from '../components/ui/VerseCard';
 import { VerseLink } from '../components/VerseLink';
 import { VerseSearchPanel } from '../components/VerseSearch';
+import { useIdleReady } from '../hooks/useIdleReady';
 import { useInView } from '../hooks/useInView';
 import { useT, type MessageKey } from '../i18n';
 import { cx } from '../lib/cx';
 import { AppLink } from '../routing/AppLink';
 import { datasetDescriptionKey, datasetName } from '../routing/datasetNames';
-import { insightsHref, type RouteParams, type VerseLocation } from '../routing/routes';
+import { insightsHref, researchHref, type RouteParams, type VerseLocation } from '../routing/routes';
 import { bookDisplayName, resultHref, searchCitations, useSearchData, useVersePreview, type SearchData } from '../search';
 import { parseVerseKey, useHistory } from '../study/store';
 import type { DatasetRegistryEntry } from '../types/generated';
@@ -97,6 +98,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
    const data = useSearchData(datasetId);
    const history = useHistory();
    const [ examplesRef, examplesInView ] = useInView<HTMLElement>('0px 0px 200px 0px');
+   const loadExamples = useIdleReady(examplesInView);
    const [ hintDismissed, setHintDismissed ] = useState(() => readStoredValue(HINT_KEY) === '1');
    const recent = history.entries
       .map((entry) => parseVerseKey(entry.key))
@@ -194,7 +196,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                      data={data}
                      params={params}
                      lang={lang}
-                     load={examplesInView}
+                     load={loadExamples}
                   />
                ))}
             </ul>
@@ -241,6 +243,9 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                <AppLink href={insightsHref(undefined, params)} className="ui-button ui-button--secondary ui-button--md home-insights__cta">
                   {t('home.insights.cta')}
                   <ArrowRight size={16} aria-hidden="true" />
+               </AppLink>
+               <AppLink href={researchHref(undefined, params)} className="home-insights__research">
+                  {t('timeline.layout.researchLink')}
                </AppLink>
             </Card>
          </div>

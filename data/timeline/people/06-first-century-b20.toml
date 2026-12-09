@@ -164,7 +164,7 @@ roles = ["prophet"]
 refs = ["Acts 11:27-28", "Acts 21:10-11"]
 importance = "minor"
 sources = ["Acts 11:27-28", "Acts 21:10-11", { cite = "it-1 “Agabus”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000129" }]
-notes = "A prophet from Jerusalem/Judea; the page opened (it-1 “Agabus”) states nothing of his origin, family or death."
+notes = "A prophet who came down from Jerusalem to Antioch (Acts 11:27) and, later, from Judea to Caesarea (Acts 21:10). The verses describe where he traveled from; the page opened (it-1 “Agabus”) states nothing of his origin, family or death."
 confidence = "high"
 
 [[people.periods]]
@@ -228,14 +228,14 @@ name = { en = "Blastus", it = "Blasto" }
 refs = ["Acts 12:20"]
 importance = "minor"
 sources = ["Acts 12:20"]
-notes = "Man in charge of the king’s household affairs (Acts 12:20); the king is Herod Agrippa I. Caesarea is where Acts 12:19 puts Herod."
+notes = "Man in charge of the king’s household affairs (Acts 12:20); the king is Herod Agrippa I. The delegation of Tyre and Sidon, after persuading Blastus, asks for peace (Acts 12:20); Blastus is not the one who sues for peace. Caesarea is where Acts 12:19 puts Herod."
 confidence = "high"
 
 [[people.periods]]
 place = "caesarea"
 when = "44 CE"
 role = "lived"
-label = { en = "Chamberlain persuaded by Tyre and Sidon to seek peace", it = "Amministratore della casa del re, persuaso da Tiro e Sidone" }
+label = { en = "Chamberlain won over by Tyre and Sidon, who then ask for peace", it = "Amministratore della casa del re, convinto da Tiro e Sidone, che poi chiedono la pace" }
 confidence = "low"
 sources = ["Acts 12:19-23"]
 notes = "Window: Acts 12:20-23 leads straight to the death of Herod Agrippa I in 44 CE (entry herod-agrippa-i, died 44 CE, high). The verses give no year for the delegation."
@@ -305,8 +305,8 @@ aliases = ["Elymas", "Elima"]
 sex = "male"
 refs = ["Acts 13:6-12"]
 importance = "minor"
-sources = ["Acts 13:6-12"]
-notes = "A Jewish sorcerer and false prophet; Acts 13:8 gives Elymas as the translation of his name; struck blind."
+sources = ["Acts 13:6-12", { cite = "it-1 “Elima”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200001345" }]
+notes = "A Jewish sorcerer and false prophet; Acts 13:8 gives “Elymas the sorcerer” and says that is how his name is translated; it-1 “Elima” (opened) treats Elymas (Elima) as a byname or title meaning sorcerer, not the translation of the name Bar-Jesus; struck blind."
 confidence = "high"
 
 [[people.periods]]
@@ -320,9 +320,9 @@ notes = "Window: same visit as the proconsul Sergius Paulus (entry sergius-paulu
 
 [[people]]
 id = "judas-barsabbas"
-name = { en = "Judas Barsabbas", it = "Giuda Barsabba" }
-aliases = ["Judas called Barsabbas", "Giuda chiamato Barsabba"]
+name = { en = "Judas (called Barsabbas)", it = "Giuda (chiamato Barsabba)" }
 sex = "male"
+aliases = ["Judas Barsabbas", "Giuda Barsabba"]
 roles = ["prophet"]
 refs = ["Acts 15:22", "Acts 15:27", "Acts 15:32"]
 importance = "minor"
@@ -418,7 +418,7 @@ name = { en = "Crispus", it = "Crispo" }
 refs = ["Acts 18:8", "1 Cor 1:14"]
 importance = "minor"
 sources = ["Acts 18:8"]
-notes = "Acts 18:8; Paul says he baptized Crispus (1 Cor 1:14, verse not opened for this entry beyond the reference)."
+notes = "Acts 18:8: presiding officer of the synagogue at Corinth, who believed with his household. Paul says he baptized Crispus (1 Cor 1:14)."
 confidence = "high"
 
 [[people.periods]]
@@ -617,31 +617,31 @@ notes = "Named in the list of Paul’s companions (Acts 20:4). From the province
 confidence = "high"
 
 [[people.periods]]
-region = "asia-minor"
+region = ["greece", "asia-minor"]
 when = { between = ["55 CE", "56 CE"] }
 role = "travelled"
 label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
 confidence = "low"
-sources = ["Acts 20:4"]
-notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+sources = ["Acts 20:2-6", "Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated. Region: Acts 20:2-6 has him with Paul in Greece and waiting at Troas in Asia Minor; both regions are drawn."
 
 [[people]]
 id = "tychicus"
 name = { en = "Tychicus", it = "Tichico" }
-refs = ["Acts 20:4"]
+refs = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
 importance = "minor"
-sources = ["Acts 20:4"]
+sources = ["Acts 20:4", "Eph 6:21", "Col 4:7", "Titus 3:12", "2 Tim 4:12"]
 notes = "Named in the list of Paul’s companions (Acts 20:4). From the province of Asia; also named in Eph 6:21, Col 4:7, Titus 3:12, 2 Tim 4:12 (not dated here)."
 confidence = "high"
 
 [[people.periods]]
-region = "asia-minor"
+region = ["greece", "asia-minor"]
 when = { between = ["55 CE", "56 CE"] }
 role = "travelled"
 label = { en = "Accompanies Paul from Greece toward Jerusalem", it = "Accompagna Paolo dalla Grecia verso Gerusalemme" }
 confidence = "low"
-sources = ["Acts 20:4"]
-notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated."
+sources = ["Acts 20:2-6", "Acts 20:4"]
+notes = "Window: Acts 20:3-6 puts the three months in Greece and the departure after the Days of Unleavened Bread, with Paul hurrying to reach Jerusalem for Pentecost (Acts 20:16); the arrest there is dated c. 56 CE (event paul-arrested-in-temple, medium). So the departure falls c. 55-c. 56 CE. This is derived from the verses; no year is stated. Region: Acts 20:2-6 has him with Paul in Greece and waiting at Troas in Asia Minor; both regions are drawn."
 
 [[people]]
 id = "eutychus"
@@ -745,7 +745,7 @@ spouses = ["felix"]
 relations = [{ person = "agrippa-ii", kind = "sibling", label = { en = "sister", it = "sorella" } }]
 refs = ["Acts 24:24"]
 sources = ["Acts 24:24", { cite = "it-1 “Drusilla”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200001227" }]
-notes = "it-1 “Drusilla”: daughter of Herod Agrippa I; first married to Azizus of Emesa, then to Felix about 54 CE; sister of Agrippa II and Bernice. The reverse link on felix is not in this file."
+notes = "it-1 “Drusilla”: daughter of Herod Agrippa I; first married to Azizus of Emesa, then to Felix about 54 CE; sister of Agrippa II and Bernice. The reverse link on felix is not in this file. Her parentage (daughter of Herod Agrippa I) and the marriage to Azizus come from it-1 “Drusilla” (opened), not from Acts 24:24, which names only “Drusilla his wife” beside Felix; the parent link rests on that article."
 confidence = "high"
 
 [[people.periods]]
@@ -765,8 +765,8 @@ born = { year = "c. 28 CE", confidence = "medium", sources = [{ cite = "it-1 “
 parents = ["herod-agrippa-i"]
 relations = [{ person = "agrippa-ii", kind = "sibling", label = { en = "sister", it = "sorella" } }]
 refs = ["Acts 25:13", "Acts 25:23", "Acts 26:30"]
-sources = ["Acts 25:13", { cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }]
-notes = "it-1 “Bernice”: daughter of Herod Agrippa I and Cypros; married Marcus, then her uncle Herod of Chalcis (d. 48 CE), then Polemo of Cilicia; lived with her brother Agrippa II."
+sources = ["Acts 25:13", { cite = "it-1 “Bernice”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000655" }, { cite = "it-1 “Berenice”", url = "https://wol.jw.org/it/wol/d/r6/lp-i/1200000655" }]
+notes = "it-1 “Bernice”: daughter of Herod Agrippa I and Cypros; married Marcus, then her uncle Herod of Chalcis (d. 48 CE), then Polemo of Cilicia; lived with her brother Agrippa II. Her parentage (daughter of Herod Agrippa I) is from it-1 “Bernice” and the Italian “Berenice” (opened), not from Acts 25:13, which only names her with Agrippa; the parent link rests on that article."
 confidence = "high"
 
 [[people.periods]]

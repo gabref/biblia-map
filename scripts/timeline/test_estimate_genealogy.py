@@ -374,6 +374,35 @@ class Windows(unittest.TestCase):
         self.assertEqual(e.region, "egypt")  # the person's own region wins
         self.assertIn("2 generations above dated (reference year 700 BCE, from its first period)", e.notes)
 
+    def test_relative_scene_region_only_when_it_overlaps_the_window(self):
+        tree = """
+            [[people]]
+            id = "mid"
+            name = "Mid"
+
+            [[people]]
+            id = "kid"
+            name = "Kid"
+            parents = ["mid"]
+            born = "700 BCE"
+
+            [[people]]
+            id = "grandkid"
+            name = "Grandkid"
+            parents = ["kid"]
+
+            [[people.periods]]
+            region = "canaan"
+            when = "{scene}"
+            """
+        # mid is one generation above kid (born 700 BCE): the window is 740-720 BCE, and kid has
+        # no region, so the region would come from grandkid's scene, if the scene overlaps it
+        far = est_for(self.load(tree.format(scene="c. 600 BCE - 560 BCE")), "mid")
+        self.assertEqual(far.target, "born")  # the scene starts long after the window: no region
+        self.assertIsNone(far.region)
+        near = est_for(self.load(tree.format(scene="c. 735 BCE - 560 BCE")), "mid")
+        self.assertEqual(near.region, "canaan")  # the scene runs through the window
+
     def test_intersection(self):
         data = self.load(FAMILY + """
             [[people]]
@@ -563,6 +592,7 @@ class Windows(unittest.TestCase):
         [[people]]
         id = "open-kid"
         name = "Kid"
+        region = "egypt"
         parents = ["open"]
         """
 
@@ -821,7 +851,7 @@ class Regions(unittest.TestCase):
             [[people]]
             id = "king"
             name = "King"
-            periods = [{ region = "judah", when = "900 BCE" }]
+            periods = [{ region = "judah", when = "900 BCE - 850 BCE" }]
 
             [[people]]
             id = "prince"
@@ -976,6 +1006,7 @@ born = "1000 BCE"
 [[people]]
 id = "izhar"
 name = "Izhar"
+region = "sinai"
 parents = ["levi"]
 
 [[people]]
@@ -995,6 +1026,93 @@ name = "Son seen too early"
 parents = ["early"]
 periods = [{ region = "sinai", when = "1010 BCE" }]
 """
+
+
+class Removal(unittest.TestCase):
+    """A refresh that finds no region removes the older Estimated: period, and only that one."""
+
+    TWO = """[[people]]
+id = "a"
+name = "A"
+
+[[people.periods]]
+region = "egypt"
+when = "c. 800 BCE"
+notes = "Written by hand."
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["740 BCE", "720 BCE"] }
+notes = "Estimated: test. Not a date stated by any source."
+
+[[people]]
+id = "b"
+name = "B"
+
+[[people.periods]]
+region = "sinai"
+when = { between = ["740 BCE", "720 BCE"] }
+notes = "Estimated: test. Not a date stated by any source."
+"""
+
+    def test_empty_block_removes_only_the_estimate(self):
+        for index in (0, 1):  # the second entry is the last in the file
+            new = eg.edit_text(self.TWO, [(index, [])])
+            doc = tomllib.loads(new)
+            periods = doc["people"][index].get("periods", [])
+            self.assertFalse(any(eg.is_estimate(x) for x in periods))
+            self.assertEqual(len(doc["people"]), 2)
+        kept = tomllib.loads(eg.edit_text(self.TWO, [(0, [])]))["people"][0]["periods"]
+        self.assertEqual([x["notes"] for x in kept], ["Written by hand."])
+        self.assertEqual(len(tomllib.loads(eg.edit_text(self.TWO, [(0, []), (1, [])]))["people"]), 2)
+        doubled = '[[people]]\nid = "d"\nname = "D"\n\n[[people.periods]]\nregion = "sinai"\nwhen = { between = ["740 BCE", "720 BCE"] }\nnotes = "Estimated: test."\n\n[[people.periods]]\nregion = "sinai"\nwhen = { between = ["740 BCE", "720 BCE"] }\nnotes = "Estimated: test."\n'
+        doc = tomllib.loads(eg.edit_text(doubled, [(0, [])]))
+        self.assertFalse(any(eg.is_estimate(x) for x in doc["people"][0].get("periods", [])))
+
+    def test_empty_block_with_an_estimated_birth_in_the_same_entry(self):
+        text = ('[[people]]\nid = "c"\nname = "C"\nborn = { between = ["740 BCE", "720 BCE"], '
+                'notes = "Estimated: test." }\n\n[[people.periods]]\nregion = "sinai"\n'
+                'when = "c. 700 BCE"\nnotes = "Written by hand."\n')
+        doc = tomllib.loads(eg.edit_text(text, [(0, [])]))
+        self.assertEqual(len(doc["people"][0]["periods"]), 1)
+
+    def test_refresh_drops_an_older_period_when_no_region_fits(self):
+        fx = Fixture({"a.toml": """
+            [[people]]
+            id = "mid"
+            name = "Mid"
+            born = "before 710 BCE"
+
+            [[people.periods]]
+            region = "canaan"
+            when = { between = ["740 BCE", "720 BCE"] }
+            role = "lived"
+            notes = "Estimated: old."
+
+            [[people]]
+            id = "kid"
+            name = "Kid"
+            parents = ["mid"]
+            born = "700 BCE"
+
+            [[people]]
+            id = "grandkid"
+            name = "Grandkid"
+            parents = ["kid"]
+
+            [[people.periods]]
+            region = "canaan"
+            when = "c. 600 BCE - 560 BCE"
+            """, "m.toml": MEASURE})
+        try:
+            out = fx.run("--write", "--refresh")
+            self.assertIn("removed 1 older estimate", out)
+            doc = tomllib.loads(fx.text("a.toml"))
+            mid = next(x for x in doc["people"] if x["id"] == "mid")
+            self.assertEqual(mid.get("periods", []), [])
+            self.assertEqual(fx.run("--write", "--refresh").count("removed"), 0)  # a fixed point
+        finally:
+            fx.close()
 
 
 class Scenes(unittest.TestCase):
@@ -1038,7 +1156,7 @@ class Scenes(unittest.TestCase):
             fx.close()
 
     def test_birth_window_written_as_born_when_mixed(self):
-        fx = Fixture({"s.toml": SCENES.replace('region = "sinai", ', 'place = "nowhere", ')})
+        fx = Fixture({"s.toml": SCENES.replace('region = "sinai"\n', '').replace('region = "sinai", ', 'place = "nowhere", ')})
         try:
             e = est_for(fx.data(), "izhar")
             self.assertEqual((e.status, e.target), ("estimated", "born"))
@@ -1505,7 +1623,7 @@ class StatedBounds(unittest.TestCase):
 
             [[people.periods]]
             region = "galilee"
-            when = "c. 20 CE"
+            when = "c. 20 CE - c. 60 CE"
 
             [[people]]
             id = "joses"

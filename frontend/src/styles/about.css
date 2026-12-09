@@ -76,6 +76,20 @@
       margin-top: var(--space-2);
    }
 
+   .about-section,
+   .about-section code,
+   .about-section a {
+      overflow-wrap: anywhere;
+   }
+
+   /* No keyboard on touch-only devices: the shortcuts table and its contents link go away. */
+   @media (hover: none) and (pointer: coarse) {
+      .about-section--keyboard,
+      .about-toc__keyboard {
+         display: none;
+      }
+   }
+
    .about-section p {
       color: var(--ink-2);
    }

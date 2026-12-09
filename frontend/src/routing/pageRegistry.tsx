@@ -1,6 +1,6 @@
 /**
  * Route → page registry (owner: E-A). Every page is code-split with React.lazy (boot preloads
- * the current one in parallel with datasets.json, see main.tsx / pages/lazyPages.ts);
+ * the current one in parallel with datasets.json, see main.tsx);
  * `App.tsx` renders `pages[route.name]` inside <Suspense>.
  *
  * ┌──────────────────────────────────────────────────────────────────────────────────────┐
@@ -17,11 +17,14 @@
  */
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
-import { loadBookMatrix, loadBooks, loadChapters, loadManifest, loadStatsSummary } from '../data/generated';
-import { loadTimelineManifest } from '../timeline/data/loader';
-import type { TimelinePageId } from '../timeline/views';
+import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
+import { loadChecklists, loadSetFile } from '../timeline/data/loader';
+import { parseSet } from '../timeline/data/sets';
+import { preloadTimelineView } from '../timeline/viewLoaders';
+import { FIRST_FILES, type TimelinePageId } from '../timeline/views';
 import type { HomePageProps } from '../pages/HomePage';
 import type { NotFoundPageProps } from './NotFoundPage';
+import { resolveDatasetId } from './datasets';
 import { parseLocation, type AppRoute, type RouteParams } from './routes';
 
 interface BasePageProps {
@@ -135,10 +138,7 @@ export type ShellPageName = AppRoute['name'] | 'styleguide';
  * Pages load the same files through `data/generated` (shared promise cache), so a prefetch
  * is never wasted. Keep heavy files (edges, adjacency) out of here.
  */
-const dataPrefetchers: Record<ShellPageName, (datasetId: string, route?: AppRoute) => Array<Promise<unknown>>> = {
-   // The view requests its set files after the URL selects a set.
-   timeline: () => [ loadTimelineManifest() ],
-   research: () => [ loadTimelineManifest() ],
+const dataPrefetchers: Record<Exclude<ShellPageName, 'timeline' | 'research'>, (datasetId: string, route?: AppRoute) => Array<Promise<unknown>>> = {
    // Home / not found: search data (search-index.json, when present, is fetched by the search itself).
    home: (datasetId) => [ loadManifest(datasetId), loadBooks(datasetId) ],
    notFound: (datasetId) => [ loadManifest(datasetId), loadBooks(datasetId) ],
@@ -168,19 +168,62 @@ function prefersReducedData(): boolean {
 }
 
 /**
- * Warm a page's chunk and, when `datasetId` is given, the JSON it reads on mount.
- * Call on boot and on nav hover/focus. Failures surface when the page itself loads.
+ * A destination warms its code and first-render data. Idle calls pass no destination
+ * and warm only the top-level page chunk. Failures surface when the page itself loads.
  */
-export function preloadPage(name: ShellPageName, datasetId?: string | null, route?: AppRoute): void {
+function preloadPage(
+   name: ShellPageName,
+   datasetId?: string | null | Promise<string | undefined>,
+   location?: ReturnType<typeof parseLocation>,
+): void {
    if (isRegisteredPage(name)) {
       void pageLoaders[name]().catch(() => undefined);
    }
 
-   if (datasetId && !prefersReducedData()) {
-      for (const request of dataPrefetchers[name](datasetId, route)) {
-         request.catch(() => undefined);
-      }
+   const { route, params } = location ?? {};
+   const view = route?.name === 'timeline' ? route.view : undefined;
+   if (view) preloadTimelineView(view);
+   if (!location || prefersReducedData()) return;
+
+   if (name === 'timeline' || name === 'research') {
+      // loadSetFile starts the shared manifest request and uses its versioned URL. Warm
+      // the JSON cache, not the live store, so hover can't change the current view's data.
+      const set = parseSet(params?.set);
+      const requests = view === 'review'
+         ? [ loadChecklists() ]
+         : FIRST_FILES[view ?? 'research'].map((file) => loadSetFile(set, file));
+      for (const request of requests) void request.catch(() => undefined);
+      return;
    }
+
+   const warmBibleData = (id: string | undefined): void => {
+      if (!id) return;
+      for (const request of dataPrefetchers[name](id, route)) void request.catch(() => undefined);
+   };
+   if (typeof datasetId === 'string') warmBibleData(datasetId);
+   else if (datasetId) void datasetId.then(warmBibleData);
+}
+
+function parsePageHref(href: string) {
+   const url = new URL(href, 'https://bibliamap.invalid');
+   const location = parseLocation(url);
+   const name: ShellPageName = /^\/styleguide\/?$/.test(url.pathname) ? 'styleguide' : location.route.name;
+   return { name, location };
+}
+
+/** Warm exactly the destination's route chunk, view chunk and first-render data. */
+export function preloadPageHref(href: string, fallbackDatasetId?: string | null): void {
+   const { name, location } = parsePageHref(href);
+   preloadPage(name, location.params.ds ?? fallbackDatasetId, location);
+}
+
+/** Start boot preloads immediately, validating the edition before warming Bible data. */
+export function preloadInitialPage(href: string, storedDatasetId: string | null): void {
+   const { name, location } = parsePageHref(href);
+   const datasetId = loadDatasets()
+      .then(available => available.length ? resolveDatasetId(location.params.ds, storedDatasetId, available).datasetId : undefined)
+      .catch(() => undefined);
+   preloadPage(name, datasetId, location);
 }
 
 /** Page name for a URL path (`/styleguide` included), for boot-time preloading. */

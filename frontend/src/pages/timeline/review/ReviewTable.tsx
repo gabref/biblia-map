@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../components/ui/Button';
 import { Tabs } from '../../../components/ui/Tabs';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { useOverflowEdges } from '../../../hooks/useOverflowEdges';
 import { hasMessage, useLocale, useT } from '../../../i18n';
 import { AppLink } from '../../../routing/AppLink';
 import { navigate, useRoute, type RouteParams } from '../../../routing/routes';
@@ -11,7 +13,7 @@ import { useVirtualRows } from '../../../timeline/ui/VirtualList';
 import { effectiveStatus, type Marks } from './marks';
 
 const statuses = [ 'all', 'todo', 'pending', 'checked' ] as const;
-const rowHeight = 40;
+const rowHeightWide = 40, rowHeightTouch = 44;
 const reviewCommand = 'bibliamap-timeline mark-checked';
 
 function setFilter(key: 'list' | 'status' | 'check' | 'q', value: string): void {
@@ -46,6 +48,7 @@ interface TableProps {
 
 function Rows({ items, marks, params, onToggle, onOpen }: TableProps & { items: ChecklistItem[] }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const rowHeight = useMediaQuery('(max-width: 760px), (pointer: coarse)') ? rowHeightTouch : rowHeightWide;
    const [ scrollTop, setScrollTop ] = useState(0);
    const [ viewport, setViewport ] = useState(() => window.innerHeight * 0.7);
    useEffect(() => {
@@ -77,9 +80,9 @@ function Rows({ items, marks, params, onToggle, onOpen }: TableProps & { items: 
                   <div role="cell" title={what}>{what}</div>
                   <div role="cell">{item.needsCheck && <span className="review-flag">{t('timeline.review.filter.needsCheck')}</span>}</div>
                   <div role="cell"><span className="review-status" data-status={status}>{t(`timeline.review.status.${status}`)}</span></div>
-                  <div role="cell"><input type="checkbox" checked={checked} disabled={item.status === 'todo'}
+                  <div role="cell"><label className="review-tick"><input type="checkbox" checked={checked} disabled={item.status === 'todo'}
                      title={item.status === 'todo' ? t('timeline.review.todoTitle') : undefined}
-                     aria-label={t('timeline.review.tick', { name })} onChange={() => onToggle(item)} /></div>
+                     aria-label={t('timeline.review.tick', { name })} onChange={() => onToggle(item)} /></label></div>
                   <div role="cell">{item.entry && <Button size="sm" onClick={() => onOpen(item)}>{t('timeline.review.open')}</Button>}</div>
                </div>;
             })}
@@ -95,6 +98,9 @@ export function ReviewTable({ file, ...props }: TableProps & { file: ChecklistsF
    const list = file.lists.find(list => list.list === query.get('list')) ?? file.lists[0];
    const status = statuses.find(value => value === query.get('status')) ?? 'all';
    const check = query.get('check') === '1', search = query.get('q') ?? '';
+   // The status chips scroll sideways on a phone: fade only an edge with chips behind it.
+   const chips = useRef<HTMLDivElement>(null);
+   useOverflowEdges(chips, (list?.list ?? '') + locale);
    const items = useMemo(() => {
       const term = search.trim().toLocaleLowerCase(locale);
       return list?.items.filter(item => (status === 'all' || item.status === status) && (!check || item.needsCheck)
@@ -114,9 +120,11 @@ export function ReviewTable({ file, ...props }: TableProps & { file: ChecklistsF
             onChange={value => setFilter('list', value)} />
          <div className="review-filters">
             <label>{t('timeline.review.search')} <input type="search" value={search} onChange={e => setFilter('q', e.target.value)} /></label>
-            {statuses.map(value => <Button size="sm" key={value} aria-pressed={status === value}
-               onClick={() => setFilter('status', value === 'all' ? '' : value)}>{t(`timeline.review.filter.${value}`)}</Button>)}
-            <Button size="sm" aria-pressed={check} onClick={() => setFilter('check', check ? '' : '1')}>{t('timeline.review.filter.needsCheck')}</Button>
+            <div className="review-chips" ref={chips}>
+               {statuses.map(value => <Button size="sm" key={value} aria-pressed={status === value}
+                  onClick={() => setFilter('status', value === 'all' ? '' : value)}>{t(`timeline.review.filter.${value}`)}</Button>)}
+               <Button size="sm" aria-pressed={check} onClick={() => setFilter('check', check ? '' : '1')}>{t('timeline.review.filter.needsCheck')}</Button>
+            </div>
             <span role="status">{t('timeline.review.shown', { shown: items.length, total: list.counts.total })}</span>
          </div>
          <Rows key={JSON.stringify([ list.list, search, status, check ])} items={items} {...props} />

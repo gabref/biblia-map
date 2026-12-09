@@ -1,5 +1,7 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
+import { chapterHref, type RouteParams } from '../../../routing/routes';
 import type { Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
@@ -9,67 +11,116 @@ import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { chapterColor } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
-import { buildPeriodSegments } from '../../../timeline/scale/periods';
+import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { clampWindow, panWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
+import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
+import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
+import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
-import { useDragPan, useTimeChartWheel } from '../../../timeline/ui/wheel';
+import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
+import { WindowTrack } from '../../../timeline/ui/WindowTrack';
+import { usePinchWindow, useWindowGesture } from '../../../timeline/ui/useWindowGesture';
+import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FAN, fanHeight, fanMarks, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
+import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
 
 type HoverItem = Hit | { prophecy: Prophecy; fulfilment: null };
+/** Screen px around a tap that count as touching a landing glyph: half of a 44px target (design 1.2). */
+const TAP_RADIUS = 22;
 
-interface Props {
-   store: TimelineStore; prophecy: Prophecy | null; mode: Mode; year: number | null; years: number[];
-   hits: Hit[]; isolated: string | null; onHit(hit: Hit): void; onSelect(prophecy: Prophecy): void;
+/** "Show: Modern era, Future": in the fan's toolbar from 900px, in the filters sheet when narrow. */
+export function ZoneToggles({ filters, onFilters }: { filters: ProphecyFilters; onFilters(next: ProphecyFilters): void }): React.ReactElement {
+   const t = useT();
+   return <div className="pf-controls" role="group" aria-label={t('timeline.prophecies.showZones')}>
+      <span>{t('timeline.prophecies.showZones')}</span>
+      <button aria-pressed={!!filters.modern} onClick={() => onFilters({ ...filters, modern: filters.modern ? 0 : FAN.MODERN })}>
+         {t('timeline.prophecies.zoneModern')}</button>
+      <button aria-pressed={!!filters.future} onClick={() => onFilters({ ...filters, future: filters.future ? 0 : FAN.FUTURE })}>
+         {t('timeline.prophecies.zoneFuture')}</button>
+   </div>;
 }
 
-export function FanChart({ store, prophecy, mode, year, years, hits, isolated, onHit, onSelect }: Props): React.ReactElement {
+/** The selection sheet's footer: open the prophecy's chapter in BibliaMap. */
+function ChapterFooter({ store, prophecy, params }: { store: TimelineStore; prophecy: Prophecy; params: RouteParams }): React.ReactElement | null {
    const t = useT(), locale = useLocale();
+   const ch = store.get(prophecy.chapters[0]);
+   if (ch?.kind !== 'chapter') return null;
+   return <SheetOpenLink reference={chapterName(ch.row.id, store, locale)}
+      href={chapterHref({ bookNumber: ch.row.book, chapterNumber: ch.row.chapter }, params)} />;
+}
+
+interface Props {
+   store: TimelineStore; params: RouteParams; prophecy: Prophecy | null; mode: Mode; year: number | null; years: number[];
+   hits: Hit[]; isolated: string | null; onHit(hit: Hit): void; onSelect(prophecy: Prophecy): void;
+   filters: ProphecyFilters; onFilters(next: ProphecyFilters): void;
+   /** The "Show" toggles when they sit in the toolbar (from 900px); nothing when they are in the filters sheet. */
+   controls?: React.ReactNode;
+}
+
+function FanPeriodStrip({ sink, segments, window, onWindow }: {
+   sink: RefObject<((range: ChartWindow | null) => void) | null>;
+   segments: PeriodSegment[]; window: ChartWindow | null; onWindow(next: ChartWindow | null): void;
+}) {
+   const [visible, setVisible] = useState<ChartWindow | null>(null);
+   useLayoutEffect(() => {
+      sink.current = setVisible;
+      return () => { sink.current = null; };
+   }, [sink]);
+   return <PeriodStrip {...{ segments, window, onWindow, visible }} />;
+}
+
+export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls }: Props): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
    const axis = store.core().axis;
-   const bounds: ChartWindow = [axis.start, axis.end];
-   const raw = parseWindow(useViewParam('win'));
-   const win = raw && clampWindow(...raw, bounds);
+   const bounds = useMemo<ChartWindow>(() => [axis.start, axis.end], [axis]);
+   const rawWindow = useViewParam('win');
+   const committed = useMemo(() => {
+      const raw = parseWindow(rawWindow);
+      return raw && clampWindow(...raw, bounds);
+   }, [rawWindow, bounds]);
+   const pinchPreview = usePinchWindow(committed), win = pinchPreview.window;
    const changeWindow = (w: ChartWindow | null) => setViewParams({ win: formatWindow(w && clampWindow(...w, bounds)) });
-   const [modern, setModern] = useState<number>(FAN.MODERN), [future, setFuture] = useState<number>(FAN.FUTURE);
-   const widths = fanWidths(modern, future);
-   const eras = store.eras().flatMap(era => {
+   const { modern, future } = filters;
+   const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
+   const eras = useMemo(() => store.eras().flatMap(era => {
       const { lo, hi } = whenBounds(era.when);
       return lo !== null && hi !== null ? [{ lo, hi, title: txt(era.short ?? era.title, locale) }] : [];
-   });
-   const scale = createTimeScale({ axis, x0: FAN.X0, width: FAN.AW, widths, window: win, eras,
-      futureSlots: Math.max(1, ...hits.map(h => h.fulfilment.order ?? 0)) });
+   }), [store, locale]);
+   const futureSlots = Math.max(1, ...hits.map(h => h.fulfilment.order ?? 0));
+   // One scale per drawn window: ChartScroll and the pinch anchor key their effects on it.
+   const lo = win?.[0] ?? null, hi = win?.[1] ?? null;
+   const scale = useMemo(() => createTimeScale({ axis, x0: FAN.X0, width: FAN.AW, widths: fanWidths(modern, future),
+      window: lo === null || hi === null ? null : [lo, hi], eras, futureSlots }), [axis, modern, future, lo, hi, eras, futureSlots]);
    const height = fanHeight(mode, hits.length);
-   const segments = buildPeriodSegments(store.eras(), locale, bounds);
-   if (!segments.length) {
-      const label = t('timeline.prophecies.zone.bible');
-      segments.push({ lo: axis.start, hi: axis.end, title: label, label, gap: false });
-   }
-   const marks = fanMarks(hits, mode, scale, { ...widths, modern, future });
-   const byId = new Map(marks.map(m => [m.fulfilment.id, m]));
-   const origins = new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy));
-   const drawing = useRef<HTMLDivElement>(null);
+   const segments = useMemo(() => {
+      const segments = buildPeriodSegments(store.eras(), locale, bounds);
+      if (!segments.length) {
+         const label = t('timeline.prophecies.zone.bible');
+         segments.push({ lo: axis.start, hi: axis.end, title: label, label, gap: false });
+      }
+      return segments;
+   }, [store, locale, bounds, t, axis]);
+   const marks = useMemo(() => fanMarks(hits, mode, scale, { ...widths, modern, future }), [hits, mode, scale, widths, modern, future]);
+   const byId = useMemo(() => new Map(marks.map(m => [m.fulfilment.id, m])), [marks]);
+   const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
+   const chart = useChartScroll();
+   const drawing = chart.host;
+   const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
    const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
-   const drag = useRef<{ origin: ChartWindow; fraction: number } | null>(null);
-   const pan = useDragPan(drawing, { enabled: !!win, onPan(fraction, firstMove) {
-      if (!win || resizing.current) return;
-      if (firstMove || !drag.current) {
-         hover.leave();
-         drag.current = { origin: win, fraction: 0 };
-      }
-      drag.current.fraction -= fraction * FAN.W / (scale.mainEnd - scale.mainStart);
-      const next = panWindow(drag.current.origin, drag.current.fraction, bounds);
-      if (next[0] !== win[0]) changeWindow(next);
-   } });
+   const gesture = useWindowGesture(chart, { scale, width: FAN.W, window: committed, bounds,
+      pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current, onStart: hover.leave }, narrow);
    useTimeChartWheel(drawing, (factor, fraction) => {
       hover.leave();
       const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * FAN.W));
@@ -77,9 +128,43 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
    });
    function enter(e: React.PointerEvent<SVGElement>, hit: HoverItem) {
       if (e.buttons) return;
-      const bounds = drawing.current!.getBoundingClientRect();
-      hover.enter(hit, e.clientX - bounds.left, e.clientY - bounds.top);
+      const box = drawing.current!.getBoundingClientRect();
+      hover.enter(hit, e.clientX - box.left, e.clientY - box.top, e.pointerType);
    }
+   // Narrow: a tap on a mark also opens the selection sheet (design 4.5); coincident landings open a list first.
+   const [sheet, setSheet] = useState<{ ids: string[]; picked: string | null } | null>(null);
+   const picked = useResolvedEntry(store, sheet?.picked ?? null);
+   const pickedProphecy = picked.status !== 'found' ? null
+      : picked.entry.kind === 'fulfilment' ? picked.entry.prophecy : picked.entry.kind === 'prophecy' ? picked.entry.row : null;
+   function pick(id: string) { if (narrow) setSheet({ ids: [ id ], picked: id }); }
+   /**
+    * Narrow: the landings a tap touches, by distance to their glyphs. Two or more glyphs within TAP_RADIUS px are
+    * offered as a list; otherwise the nearest glyph wins (the 44px circles of close marks overlap).
+    */
+   function landingsNear(e: React.MouseEvent, own: typeof marks[number]): Array<typeof marks[number]> {
+      if (!narrow || !e.detail) return [ own ];
+      const box = drawing.current!.getBoundingClientRect(), unit = (box.width || FAN.W) / FAN.W;
+      const ranked = marks.flatMap(m => {
+         if (m.glyphX === null) return [];
+         const d = Math.hypot(box.left + m.glyphX * unit - e.clientX, box.top + m.y * unit - e.clientY);
+         return d <= TAP_RADIUS || m === own ? [ { m, d } ] : [];
+      }).sort((a, b) => a.d - b.d);
+      const close = ranked.filter(r => r.d <= TAP_RADIUS);
+      return close.length > 1 ? close.map(r => r.m) : [ ranked[0].m ];
+   }
+   function pickLanding(m: typeof marks[number]) {
+      onHit(m);
+      pick(m.fulfilment.id);
+   }
+
+   // Bring the selected prophecy's origin (or the convergence year) into view.
+   const originYear = mode === 'fan' && prophecy ? whenMid(prophecy.spoken) : null;
+   const revealX = useRef<number | null>(null);
+   revealX.current = originYear !== null ? scale.x(originYear) : mode === 'conv' ? marks.find(m => m.x !== null)?.x ?? null : null;
+   useEffect(() => {
+      if (revealX.current !== null) chart.api.current?.reveal(revealX.current);
+   }, [prophecy?.id, mode, year, chart.api]);
+
    const arrow = useId();
    const counts = { main: 0, modern: 0, future: 0, gap: 0 };
    hits.forEach(({ fulfilment: f }) => counts[f.zoneEnd ?? f.zone]++);
@@ -90,21 +175,60 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
    const hovered = hover.card?.item;
    const hoveredFulfilment = hovered?.fulfilment;
    const event = useResolvedEntry(store, hoveredFulfilment?.event ?? null).entry;
-   const originLabels = createLabelBoxes();
    const targetX = mode === 'conv' ? marks.find(m => m.x !== null)?.x : null;
    const today = scale.x(new Date().getFullYear());
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(zoomWindow(win, 1.5, undefined, bounds))}
+      onZoomOut={() => changeWindow(zoomWindow(win, 1 / 1.5, undefined, bounds))} hint={t('timeline.prophecies.zoomHint')} />;
+   const actions = useCommittedRef({ enter, leave: hover.leave, selectOrigin(p: Prophecy) {
+      hover.click(); onSelect(p); pick(p.id);
+   } });
+   const staticLayer = useMemo(() => {
+      const originLabels = createLabelBoxes();
+      return <g>
+         {scale.ticks(88, locale).filter(tick => tick.zone === 'main').map(tick => <g key={tick.year}>
+            <path d={`M${tick.x} ${FAN.Y_LAND}v5`} stroke="var(--ink-2)" />
+            <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor="middle">{axisYear(tick.year, locale)}</text></g>)}
+         {[...origins].map(p => {
+            const y = whenMid(p.spoken), x = y === null ? null : scale.x(y);
+            if (x === null || !scale.inMain(x)) return null;
+            const label = chapterName(p.chapters[0], store, locale);
+            return <g key={p.id} data-origin={p.id} transform={`translate(${x} ${FAN.Y_ORIGIN})`}
+               onPointerEnter={e => actions.current.enter(e, { prophecy: p, fulfilment: null })} onPointerLeave={() => actions.current.leave()}
+               onClick={() => { actions.current.selectOrigin(p); }}>
+               {narrow && <circle r="22" fill="transparent" />}
+               <path d="M0 -7L7 0 0 7 -7 0Z" fill="var(--gilt)" />
+               {label && originLabels.fits(x + 9, FAN.Y_ORIGIN - 16, textWidth(label), 14) &&
+                  <text x={9} y={-7}>{label}</text>}
+               </g>;
+            })}
+      </g>;
+   }, [origins, scale, locale, narrow, store, actions]);
+   const fixedLayer = <g pointerEvents="none">
+         {([
+            ['gap', scale.mainEnd, scale.gapEnd, 'var(--zone-gap)', '⋯'],
+            ['modern', scale.gapEnd, scale.modernEnd, 'var(--zone-modern)', t('timeline.prophecies.zoneModern')],
+            ['future', scale.modernEnd, scale.end, 'var(--gilt-soft)', t('timeline.prophecies.zoneFuture')],
+         ] as const).map(([z, a, b, fill, label]) => <g key={z}>
+            <rect x={a} width={b - a} height={height} fill={fill} />
+            {b - a > label.length * 6 && <text x={(a + b) / 2} y={22} textAnchor="middle">{label}</text>}</g>)}
+         {modern > 0 && today !== null && <g>
+            <line x1={today} x2={today} y1={28} y2={height - 4} stroke="var(--line-strong)" strokeDasharray="3 3" />
+            {modern >= 70 && <text x={today - 4} y={38} textAnchor="end">{t('timeline.entry.today')}</text>}
+         </g>}
+         <path d={`M${FAN.X0} ${FAN.Y_LAND}H${scale.end}`} stroke="var(--line-strong)" />
+      {modern > 40 && scale.ticks(88, locale).filter(tick => tick.zone === 'modern').map(tick => <g key={tick.year}>
+         <path d={`M${tick.x} ${FAN.Y_LAND}v5`} stroke="var(--ink-2)" />
+         <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor="middle">{axisYear(tick.year, locale)}</text>
+      </g>)}
+   </g>;
    return <section className="pf-well pf-fan" aria-label={t('timeline.prophecies.modeFan')}>
       <div className="pf-toolbar">
-         <div className="tl-seg">
+         <div className="tl-seg pf-mode">
             {(['fan', 'conv'] as const).map(m => <button key={m} aria-pressed={mode === m}
                onClick={() => setViewParams({ mode: m === 'conv' ? m : null, year: m === 'conv' && year !== null ? String(year) : null })}>
                {t(m === 'fan' ? 'timeline.prophecies.modeFan' : 'timeline.prophecies.modeConv')}</button>)}
          </div>
-         <div className="pf-controls" role="group" aria-label={t('timeline.prophecies.showZones')}>
-            <span>{t('timeline.prophecies.showZones')}</span>
-            <button aria-pressed={!!modern} onClick={() => setModern(modern ? 0 : FAN.MODERN)}>{t('timeline.prophecies.zoneModern')}</button>
-            <button aria-pressed={!!future} onClick={() => setFuture(future ? 0 : FAN.FUTURE)}>{t('timeline.prophecies.zoneFuture')}</button>
-         </div>
+         {controls}
       </div>
       {mode === 'fan' && prophecy ? <header>
          <p className="eyebrow">{prophecy.refs.map(r => verseRangeLabel(r, locale)).join(', ')} · {prophecy.spoken
@@ -114,89 +238,76 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
       </header> : mode === 'conv' && <div className="pf-controls"><span>{t('timeline.prophecies.convergesOn')}</span>
          {years.map(y => <button key={y} aria-pressed={y === year} onClick={() => setViewParams({ year: String(y) })}>
             {axisYear(y, locale)}</button>)}<small>{t('timeline.prophecies.convNote')}</small></div>}
-      <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(zoomWindow(win, 1.5, undefined, bounds))}
-         onZoomOut={() => changeWindow(zoomWindow(win, 1 / 1.5, undefined, bounds))} hint={t('timeline.prophecies.zoomHint')} />
-      <small>{t('timeline.prophecies.hovNote')}</small>
-      <PeriodStrip segments={segments} window={win} onWindow={changeWindow} />
-      <div className="pf-drawing" ref={drawing} onPointerLeave={hover.leave}
-         onPointerDownCapture={e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); }}
-         onClickCapture={e => { if (pan.dragged()) e.stopPropagation(); }}>
+      {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
+      <FanPeriodStrip sink={visible} segments={segments} window={win} onWindow={changeWindow} />
+      <ChartScroll ref={chart.api} width={FAN.W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
+         className: 'pf-drawing', onPointerLeave: hover.leave,
+         onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
+         onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
+      }}>
          <svg viewBox={`0 0 ${FAN.W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
-            {eras.map((era, i) => {
-               const a = Math.max(scale.mainStart, scale.x(era.lo)!), b = Math.min(scale.mainEnd, scale.x(era.hi)!);
-               return b > a && <g key={i}><rect x={a} width={b - a} height={height} fill={i % 2 ? 'var(--surface)' : 'var(--surface-hover)'} />
-                  {b - a > era.title.length * 6 && <text x={(a + b) / 2} y={22} textAnchor="middle">{era.title}</text>}</g>;
-            })}
-            {([
-               ['gap', scale.mainEnd, scale.gapEnd, 'var(--zone-gap)', '⋯'],
-               ['modern', scale.gapEnd, scale.modernEnd, 'var(--zone-modern)', t('timeline.prophecies.zoneModern')],
-               ['future', scale.modernEnd, scale.end, 'var(--gilt-soft)', t('timeline.prophecies.zoneFuture')],
-            ] as const).map(([z, a, b, fill, label]) => <g key={z}>
-               <rect x={a} width={b - a} height={height} fill={fill} />
-               {b - a > label.length * 6 && <text x={(a + b) / 2} y={22} textAnchor="middle">{label}</text>}</g>)}
-            {modern > 0 && today !== null && <g>
-               <line x1={today} x2={today} y1={28} y2={height - 4} stroke="var(--line-strong)" strokeDasharray="3 3" />
-               {modern >= 70 && <text x={today - 4} y={38} textAnchor="end">{t('timeline.entry.today')}</text>}
-            </g>}
-            <path d={`M${FAN.X0} ${FAN.Y_LAND}H${scale.end}`} stroke="var(--line-strong)" />
-            {scale.ticks(88, locale).filter(tick => tick.zone !== 'modern' || modern > 40).map(tick => <g key={tick.year}>
-               <path d={`M${tick.x} ${FAN.Y_LAND}v5`} stroke="var(--ink-2)" />
-               <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor="middle">{axisYear(tick.year, locale)}</text></g>)}
-            {[...origins].map(p => {
-               const y = whenMid(p.spoken), x = y === null ? null : scale.x(y);
-               if (x === null || !scale.inMain(x)) return null;
-               const label = chapterName(p.chapters[0], store, locale);
-               return <g key={p.id} data-origin={p.id} transform={`translate(${x} ${FAN.Y_ORIGIN})`}
-                  onPointerEnter={e => enter(e, { prophecy: p, fulfilment: null })} onPointerLeave={hover.leave}
-                  onClick={() => { hover.click(); onSelect(p); }}>
-                  <path d="M0 -7L7 0 0 7 -7 0Z" fill="var(--gilt)" />
-                  {label && originLabels.fits(x + 9, FAN.Y_ORIGIN - 16, textWidth(label), 14) &&
-                     <text x={9} y={-7}>{label}</text>}
-               </g>;
-            })}
-            {marks.map(m => {
-               const f = m.fulfilment, style = fulfilmentStyle(f.kind), ch = store.get(m.prophecy.chapters[0]);
-               const color = isolated === f.id ? 'var(--select)' : ch?.kind === 'chapter' ? chapterColor(ch.row.book) : 'var(--ink-2)';
-               const parent = f.extends ? byId.get(f.extends) : null;
-               return <g key={f.id} color={color} opacity={isolated && isolated !== f.id ? 0.15 : 1}>
-                  {m.path && <path d={m.path} fill="none" stroke="currentColor" strokeWidth={style.width} strokeDasharray={style.dash} />}
-                  {m.folded && mode === 'fan' && m.x !== null && <Glyph kind={f.kind} x={m.x} y={m.y} />}
-                  {m.glyphX !== null && <g data-landing={f.id} onPointerEnter={e => enter(e, m)} onPointerLeave={hover.leave}
-                     onClick={() => { hover.click(); onHit(m); }}>
-                     <circle cx={m.glyphX} cy={m.y} r="9" fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
-                     {f.beforeWriting && mode === 'fan' && <text x={m.glyphX} y={m.y - 12} textAnchor={m.glyphX < 140 ? 'start' : 'end'}>{t('timeline.prophecies.beforeWriting')}</text>}
-                     {mode === 'fan' && (f.zoneEnd ?? f.zone) === 'gap' && <text x={m.glyphX} y={m.y - 10} textAnchor="middle">{fulfilmentDate(f, locale)}</text>}
-                  </g>}
-                  {mode === 'fan' && <g>
-                     {spanPieces(f, scale, { ...widths, modern, future }).map((part, i) => <line key={i} x1={part.a} x2={part.b}
-                        y1={m.rowY} y2={m.rowY} stroke="currentColor" strokeWidth={part.gap ? 1.6 : 4} strokeDasharray={part.gap ? '2 3' : undefined} />)}
-                     {m.x !== null && <>
-                        {parent?.x != null && <path d={`M${parent.x} ${parent.rowY + 5}V${m.rowY}H${m.x + (parent.x < m.x ? -7 : 7)}`}
-                           stroke="var(--ink-2)" fill="none" markerEnd={`url(#${arrow})`} />}
-                        <Glyph kind={f.kind} x={m.x} y={m.rowY} />
-                     </>}
-                     <text x={m.x !== null && m.x < FAN.W / 2 ? FAN.W - 14 : 14} y={m.rowY + 4}
-                        textAnchor={m.x !== null && m.x < FAN.W / 2 ? 'end' : 'start'}>
-                        {fulfilmentName(f, store, locale)} · {t(`timeline.fulfilment.${f.kind}`)} · {fulfilmentDate(f, locale)}</text>
-                  </g>}
-               </g>;
-            })}
-            {targetX != null && <g>
-               <circle cx={targetX} cy={FAN.Y_LAND} r="6" fill="var(--bg-sunken)" stroke="var(--select)" strokeWidth="2" />
-               <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > FAN.W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
-            </g>}
-            {(['modern', 'future'] as const).map((zone, i) => {
-               if ((zone === 'modern' ? modern : future) || !counts[zone]) return null;
-               return <text key={zone} x={(zone === 'modern' ? scale.gapEnd : scale.modernEnd) - 5}
-                  y={FAN.Y_LAND - 44 - i * 16} textAnchor="end">
-                  {t('timeline.prophecies.foldedHits', { zone: t(`timeline.prophecies.zone.${zone}`), count: counts[zone] })} →</text>;
-            })}
+            <WindowTrack width={FAN.W} start={scale.mainStart} end={scale.mainEnd}>
+               {eras.map((era, i) => {
+                  const a = Math.max(scale.mainStart, scale.x(era.lo)!), b = Math.min(scale.mainEnd, scale.x(era.hi)!);
+                  return b > a && <g key={i}><rect x={a} width={b - a} height={height} fill={i % 2 ? 'var(--surface)' : 'var(--surface-hover)'} />
+                     {b - a > era.title.length * 6 && <text x={(a + b) / 2} y={22} textAnchor="middle">{era.title}</text>}</g>;
+               })}
+            </WindowTrack>
+            {fixedLayer}
+            <WindowTrack width={FAN.W} start={scale.mainStart} end={scale.mainEnd} keepRight>
+               {staticLayer}
+               {marks.map(m => {
+                  const f = m.fulfilment, style = fulfilmentStyle(f.kind), ch = store.get(m.prophecy.chapters[0]);
+                  const color = isolated === f.id ? 'var(--select)' : ch?.kind === 'chapter' ? chapterColor(ch.row.book) : 'var(--ink-2)';
+                  const parent = f.extends ? byId.get(f.extends) : null;
+                  return <g key={f.id} color={color} opacity={isolated && isolated !== f.id ? 0.15 : 1}>
+                     {m.path && <path data-window-connector={m.x != null && m.x > scale.mainEnd ? "" : undefined} d={m.path} fill="none" stroke="currentColor" strokeWidth={style.width} strokeDasharray={style.dash} />}
+                     {m.folded && mode === 'fan' && m.x !== null && <Glyph kind={f.kind} x={m.x} y={m.y} />}
+                     {m.glyphX !== null && <g data-landing={f.id} onPointerEnter={e => enter(e, m)} onPointerLeave={hover.leave}
+                        onClick={e => {
+                           hover.click();
+                           const near = landingsNear(e, m);
+                           if (near.length === 1) pickLanding(near[0]);
+                           else setSheet({ ids: near.map(n => n.fulfilment.id), picked: null });
+                        }}>
+                        <circle cx={m.glyphX} cy={m.y} r={narrow ? 22 : 9} fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
+                        {f.beforeWriting && mode === 'fan' && <text x={m.glyphX} y={m.y - 12} textAnchor={m.glyphX < 140 ? 'start' : 'end'}>{t('timeline.prophecies.beforeWriting')}</text>}
+                        {mode === 'fan' && (f.zoneEnd ?? f.zone) === 'gap' && <text x={m.glyphX} y={m.y - 10} textAnchor="middle">{fulfilmentDate(f, locale)}</text>}
+                     </g>}
+                     {mode === 'fan' && <g>
+                        {spanPieces(f, scale, { ...widths, modern, future }).map((part, i) => <line key={i} data-window-connector={part.b > scale.mainEnd ? "" : undefined} x1={part.a} x2={part.b}
+                           y1={m.rowY} y2={m.rowY} stroke="currentColor" strokeWidth={part.gap ? 1.6 : 4} strokeDasharray={part.gap ? '2 3' : undefined} />)}
+                        {m.x !== null && <>
+                           {parent?.x != null && <path data-window-connector={Math.max(parent.x,m.x) > scale.mainEnd ? "" : undefined} d={`M${parent.x} ${parent.rowY + 5}V${m.rowY}H${m.x + (parent.x < m.x ? -7 : 7)}`}
+                              stroke="var(--ink-2)" fill="none" markerEnd={`url(#${arrow})`} />}
+                           <Glyph kind={f.kind} x={m.x} y={m.rowY} />
+                        </>}
+                     </g>}
+                  </g>;
+               })}
+               {targetX != null && <g>
+                  <circle cx={targetX} cy={FAN.Y_LAND} r="6" fill="var(--bg-sunken)" stroke="var(--select)" strokeWidth="2" />
+                  <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > FAN.W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
+               </g>}
+            </WindowTrack>
+            {mode === 'fan' && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) =>
+               <text key={f.id} x={x !== null && x < FAN.W / 2 ? FAN.W - 14 : 14} y={rowY + 4}
+                  opacity={isolated && isolated !== f.id ? 0.15 : 1}
+                  textAnchor={x !== null && x < FAN.W / 2 ? 'end' : 'start'}>
+                  {fulfilmentName(f, store, locale)} · {t(`timeline.fulfilment.${f.kind}`)} · {fulfilmentDate(f, locale)}
+               </text>)}</g>}
+               {(['modern', 'future'] as const).map((zone, i) => {
+                  if ((zone === 'modern' ? modern : future) || !counts[zone]) return null;
+                  return <text key={zone} x={(zone === 'modern' ? scale.gapEnd : scale.modernEnd) - 5}
+                     y={FAN.Y_LAND - 44 - i * 16} textAnchor="end">
+                     {t('timeline.prophecies.foldedHits', { zone: t(`timeline.prophecies.zone.${zone}`), count: counts[zone] })} →</text>;
+               })}
             <ZoneHandles viewWidth={FAN.W} height={height} top={32} bottom={FAN.Y_LAND - 16}
                handles={[{ zone: 'modern', x: scale.gapEnd, width: modern, min: 0, max: 340, def: FAN.MODERN, snap: 26 },
                   { zone: 'future', x: scale.modernEnd, width: future, min: 0, max: 260, def: FAN.FUTURE, snap: 26 }]}
-               onChange={(zone, n) => zone === 'modern' ? setModern(n) : setFuture(n)} />
+               onChange={(zone, n) => onFilters({ ...filters, [zone]: n })} />
          </svg>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             {hoveredFulfilment ? <>
@@ -205,7 +316,8 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
             </> : <><strong>{txt(hovered.prophecy.title, locale)}</strong><span>{dateText(hovered.prophecy.spoken, locale)}</span></>}
             <small>{t('timeline.prophecies.hovNote')}</small>
          </HoverCard>}
-      </div>
+      </ChartScroll>
+      {narrow && zoomBar}
       <ChartTable caption={summary} columns={[
          { key: 'kind', label: t('timeline.prophecies.kind') }, { key: 'label', label: t('timeline.prophecies.label') },
          { key: 'when', label: t('timeline.entry.when') }, { key: 'zone', label: t('timeline.prophecies.fulfilledIn') },
@@ -215,5 +327,23 @@ export function FanChart({ store, prophecy, mode, year, years, hits, isolated, o
          return { kind: t(`timeline.fulfilment.${f.kind}`), label: fulfilmentName(f, store, locale), when: fulfilmentDate(f, locale),
             zone: zoneName(f, locale), extends: parent && parent.kind === 'fulfilment' ? fulfilmentName(parent.row, store, locale) : '—' };
       })} />
+      <SelectionSheet open={narrow && sheet !== null} onClose={() => setSheet(null)}
+         title={sheet && !sheet.picked ? t('timeline.selection.several', { count: sheet.ids.length })
+            : picked.status === 'found' && picked.entry.kind === 'fulfilment' ? txt(picked.entry.prophecy.title, locale)
+            : t('timeline.kind.prophecy')}
+         returnFocus={chart.api.current?.scroller ?? null}
+         footer={sheet?.picked && pickedProphecy && <ChapterFooter store={store} prophecy={pickedProphecy} params={params} />}>
+         {sheet?.picked ? <>{sheet.ids.length > 1 && <SelectionBack onBack={() => setSheet({ ...sheet, picked: null })} />}
+            <EntrySelection key={sheet.picked} store={store} entry={picked} params={params} id={sheet.picked} /></>
+            : sheet && <SelectionList onPick={id => {
+               const m = marks.find(mark => mark.fulfilment.id === id);
+               if (m) onHit(m);
+               setSheet({ ...sheet, picked: id });
+            }} items={sheet.ids.flatMap(id => {
+               const m = marks.find(mark => mark.fulfilment.id === id);
+               return m ? [ { id, title: fulfilmentName(m.fulfilment, store, locale) + ' · ' + txt(m.prophecy.title, locale),
+                  meta: fulfilmentDate(m.fulfilment, locale) } ] : [];
+            })} />}
+      </SelectionSheet>
    </section>;
 }

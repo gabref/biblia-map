@@ -89,12 +89,13 @@ id = "eliada-son-of-david"
 name = { en = "Eliada", it = "Eliada" }
 sex = "male"
 parents = ["david"]
-refs = ["2 Sam 5:13-16"]
+refs = ["2 Sam 5:13-16", "1 Chr 14:7", "1 Chr 14:3-7"]
 tags = ["king-family"]
 importance = "minor"
 confidence = "high"
-sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
-notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+sources = ["2 Sam 5:13-16", "1 Chr 3:5-9", "1 Chr 14:7", "1 Chr 14:3-7"]
+aliases = ["Beeliada"]
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given. 1 Chr 14:7 gives Beeliada in the place where 2 Sam 5:16 and 1 Chr 3:8 give Eliada; it-1 “Beeliada” (opened) says he is called Eliada elsewhere. Merged from beeliada."
 
 [[people.periods]]
 place = "jerusalem"
@@ -115,7 +116,7 @@ tags = ["king-family"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 5:13-16", "1 Chr 3:5-9"]
-notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given."
+notes = "2 Sam 5:14-16 lists the sons born to David in Jerusalem; 1 Chr 3:9 says all these were David’s sons. No age or year of birth is given. This is the last of the sons born in Jerusalem (2 Sam 5:16; 1 Chr 3:8; 14:7); the earlier Eliphelet (1 Chr 3:6; also Elpelet, 14:5) is the entry eliphelet-first-of-two-sons-of-david."
 
 [[people.periods]]
 place = "jerusalem"
@@ -156,10 +157,10 @@ refs = ["2 Sam 6:3-4", "1 Chr 13:7-10"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 6:3-4", { cite = "it-1 “Ahio”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000162" }]
-notes = "Walked ahead of the Ark when it was moved from his father Abinadab’s house on the hill (2 Sam 6:3-4). Insight places the house at Kiriath-jearim and names Uzzah as his brother. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date."
+notes = "Walked ahead of the Ark when it was moved from his father Abinadab’s house on the hill (2 Sam 6:3-4). Insight places the house at Kiriath-jearim and names Uzzah as his brother. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date. The departure of the Ark was from Abinadab’s house at Kiriath-jearim (1 Chr 13:5-7), not from Jerusalem."
 
 [[people.periods]]
-place = "jerusalem"
+place = "kiriath-jearim"
 when = { between = ["1070 BCE", "1037 BCE"] }
 role = "lived"
 label = { en = "Leads the new wagon carrying the Ark", it = "Guida il carro nuovo con l’Arca" }
@@ -177,10 +178,10 @@ refs = ["2 Sam 6:3-8", "1 Chr 13:7-11"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 6:3-8", { cite = "it-2 “Uzzah”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004531" }]
-notes = "Led the new wagon with Ahio; struck down when he grabbed the Ark at the threshing floor of Nacon (2 Sam 6:6-7). Insight calls him a Levite by inference. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date."
+notes = "Led the new wagon with Ahio; struck down when he grabbed the Ark at the threshing floor of Nacon (2 Sam 6:6-7). Insight calls him a Levite by inference. 2 Sam 6:3 calls both “the sons of Abinadab” and the house is “the house of Abinadab, which was on the hill”, the house of 1 Sam 7:1 (entry abinadab-of-kiriath-jearim). No date. He died at the threshing floor of Nacon (2 Sam 6:6-7), on the way; the verses do not say where it was, so only the region is given."
 
 [[people.periods]]
-place = "jerusalem"
+region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
 role = "lived"
 label = { en = "Struck down at the threshing floor of Nacon", it = "Abbattuto all’aia di Nacon" }
@@ -196,10 +197,10 @@ refs = ["2 Sam 6:10-12", "1 Chr 13:13-14"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 6:10-11", { cite = "it-2 “Obed-edom”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200003291" }]
-notes = "The Ark stayed three months in his house (2 Sam 6:11). Insight lists several men of this name and says it cannot decide whether No. 1 is the same as Nos. 2 or 3; this entry is only the man of 2 Sam 6."
+notes = "The Ark stayed three months in his house (2 Sam 6:11). Insight lists several men of this name and says it cannot decide whether No. 1 is the same as Nos. 2 or 3; this entry is only the man of 2 Sam 6. The Ark was taken “instead” to his house (2 Sam 6:10-12) and not to the City of David; the verses do not say where his house was."
 
 [[people.periods]]
-place = "jerusalem"
+region = "judah"
 when = { between = ["1070 BCE", "1037 BCE"] }
 role = "lived"
 label = { en = "Keeps the Ark in his house for three months", it = "Tiene l’Arca in casa per tre mesi" }
@@ -233,11 +234,12 @@ id = "joram-son-of-toi"
 name = { en = "Joram (son of Toi)", it = "Ioram (figlio di Toi)" }
 sex = "male"
 parents = ["toi"]
-refs = ["2 Sam 8:9-10"]
+refs = ["2 Sam 8:9-10", "1 Chr 18:9-10"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 8:9-10", "1 Chr 18:9-10", { cite = "it-2 “Joram”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002510" }]
-notes = "Sent by his father Toi, king of Hamath, to congratulate David after the defeat of Hadadezer (2 Sam 8:10); 1 Chr 18:10 spells the name Hadoram. Toi is not in the data, so no parent link."
+aliases = ["Hadoram", "Adoram"]
+notes = "Sent by his father Toi, king of Hamath, to congratulate David after the defeat of Hadadezer (2 Sam 8:10); 1 Chr 18:10 spells the name Hadoram. Toi is linked as his father (entry toi)."
 
 [[people.periods]]
 place = "jerusalem"
@@ -297,7 +299,7 @@ refs = ["2 Sam 8:17"]
 importance = "minor"
 confidence = "high"
 sources = ["2 Sam 8:17"]
-notes = "Secretary in David’s list of officials (2 Sam 8:17). 2 Sam 20:25 gives the secretary as Sheva; whether this is one man under two spellings is not stated and is not assumed. Not the Seraiah of Jeremiah’s time."
+notes = "Secretary in David’s list of officials (2 Sam 8:17). 2 Sam 20:25 gives the secretary as Sheva; whether this is one man under two spellings is not stated and is not assumed. Not the Seraiah of Jeremiah’s time. 1 Ki 4:3 names Shisha, father of Solomon’s secretaries (entry shisha); “Shisha” may be a form of Sheva/Shavsha (2 Sam 20:25; 1 Chr 18:16), possibly this secretary, but no verse says so."
 
 [[people.periods]]
 place = "jerusalem"
@@ -415,11 +417,12 @@ id = "shobach"
 name = { en = "Shobach", it = "Sobac" }
 sex = "male"
 died = { between = ["1070 BCE", "1037 BCE"], confidence = "low", sources = ["2 Sam 10:18"], notes = "Window: struck down at Helam in the war with the Syrians in David’s reign at Jerusalem, 1070-1037 BCE. No source gives the year." }
-refs = ["2 Sam 10:16-18"]
+refs = ["2 Sam 10:16-18", "1 Chr 19:16"]
 importance = "minor"
 confidence = "medium"
-sources = ["2 Sam 10:16-18", { cite = "it-2 “Shobach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004075" }]
-notes = "Chief of Hadadezer’s army; killed by David at Helam (2 Sam 10:18). Insight gives the other spelling Shophach (1 Chr 19:16)."
+sources = ["2 Sam 10:16-18", { cite = "it-2 “Shobach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004075" }, "1 Chr 19:16"]
+aliases = ["Shophach", "Sofac"]
+notes = "Chief of Hadadezer’s army; killed by David at Helam (2 Sam 10:18). Insight gives the other spelling Shophach (1 Chr 19:16). 1 Chr 19:16 spells the name Shophach (it-2 “Shophach”, an alternate form of Shobach). Merged from shophach."
 
 [[people.periods]]
 region = "aram"
@@ -459,7 +462,8 @@ refs = ["2 Sam 13:3-5", "2 Sam 13:32-35"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 13:3", "2 Sam 13:32-35", { cite = "it-1 “Jehonadab”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200002379" }]
-notes = "Friend of Amnon, son of Shimeah, David’s brother (2 Sam 13:3); advised Amnon’s scheme and spoke to David after Amnon’s death (13:32-35). Shimeah is not in the data. Insight says he is possibly the Jonathan of 2 Sam 21:21; not assumed."
+parents = ["shammah-brother-of-david"]
+notes = "Friend of Amnon, son of Shimeah, David’s brother (2 Sam 13:3); advised Amnon’s scheme and spoke to David after Amnon’s death (13:32-35). Shimeah is David’s brother Shammah (2 Sam 13:3; 1 Chr 2:13 “Shimea the third”; it-2 “Samma”, not opened here), entry shammah-brother-of-david, linked as his father; not the Benjamite shimeah. Insight says he is possibly the Jonathan of 2 Sam 21:21; not assumed."
 
 [[people.periods]]
 place = "jerusalem"
@@ -553,7 +557,7 @@ notes = "Window: David’s reign over all Israel from Jerusalem, 1070-1037 BCE (
 id = "shimei-son-of-gera"
 name = { en = "Shimei (son of Gera)", it = "Simei (figlio di Ghera)" }
 sex = "male"
-died = { between = ["1037 BCE", "998 BCE"], confidence = "medium", sources = ["1 Ki 2:36-46"], notes = "Derived: executed by Solomon’s command (1 Ki 2:46), after three years in Jerusalem (1 Ki 2:39); Solomon reigned 1037-998 BCE (entry solomon). The exact year is not stated." }
+died = { between = ["1034 BCE", "998 BCE"], confidence = "medium", sources = ["1 Ki 2:36-46"], notes = "Derived: executed by Solomon’s command (1 Ki 2:46), after three years in Jerusalem (1 Ki 2:36-39), so no earlier than three years after Solomon’s accession, 1037 − 3 = 1034 BCE; Solomon reigned 1037-998 BCE (entry solomon). The exact year is not stated." }
 refs = ["2 Sam 16:5-13", "2 Sam 19:16-23", "1 Ki 2:8-9", "1 Ki 2:36-46"]
 importance = "minor"
 confidence = "medium"
@@ -589,7 +593,7 @@ tags = ["army-chief"]
 importance = "minor"
 confidence = "medium"
 sources = ["2 Sam 17:25", "2 Sam 20:4-12", "1 Ki 2:5", "1 Chr 2:17", { cite = "it-1 “Amasa”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200000220" }]
-notes = "Put over Absalom’s army in Joab’s place (2 Sam 17:25), later named by David to lead Judah’s army (2 Sam 19:13) and killed by Joab (2 Sam 20:10). His mother is Abigail, a sister of Zeruiah (1 Chr 2:16-17) and his father Ithra (Jether, 1 Chr 2:17); neither is entered, so no parent link. Insight gives no dates; says some identify him with Amasai."
+notes = "Put over Absalom’s army in Joab’s place (2 Sam 17:25), later named by David to lead Judah’s army (2 Sam 19:13) and killed by Joab (2 Sam 20:10). His mother is Abigail, a sister of Zeruiah (1 Chr 2:16-17) and his father Ithra (Jether, 1 Chr 2:17); both are linked (entries abigail-sister-of-zeruiah and ithra). Insight gives no dates; says some identify him with Amasai."
 
 [[people.periods]]
 region = "judah"

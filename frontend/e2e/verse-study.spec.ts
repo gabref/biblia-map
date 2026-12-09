@@ -39,6 +39,27 @@ function graph(page: Page) {
 }
 
 test.describe('verse study', () => {
+   test('the closed note and open editor follow the visual keyboard order', async ({ page, isMobile }) => {
+      if (isMobile) await page.setViewportSize({ width: 360, height: 800 });
+      await gotoReady(page, JOHN_3_16);
+      const bar = page.locator('.vs-studied__bar');
+      const note = bar.getByRole('button', { name: 'Add a note' });
+      await note.focus();
+      await page.keyboard.press('Shift+Tab');
+      await expect(bar.locator('a[href^="https://www.jw.org/finder"]')).toBeFocused();
+      if (isMobile) await expect(bar).toHaveCSS('column-gap', '4px');
+      await note.click();
+      const editor = bar.getByRole('textbox');
+      await expect(editor).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      const larger = bar.getByRole('button', { name: 'Larger text' });
+      await expect(larger).toBeFocused();
+      const [editorBox, largerBox] = await Promise.all([editor.boundingBox(), larger.boundingBox()]);
+      expect(editorBox!.y).toBeGreaterThan(largerBox!.y);
+      await page.keyboard.press('Tab');
+      await expect(editor).toBeFocused();
+   });
+
    test('John 3:16 renders its text and the connections list', async ({ page }) => {
       await gotoReady(page, JOHN_3_16);
 

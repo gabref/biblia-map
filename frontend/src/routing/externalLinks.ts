@@ -15,6 +15,9 @@ const WT_LOCALES: Readonly<Record<string, string>> = {
    de: 'X',
 };
 
+/** The project's source repository. */
+export const SOURCE_REPO_URL = 'https://github.com/gabref/biblia-map';
+
 const FINDER_BASE = 'https://www.jw.org/finder';
 
 export interface JwFinderOptions {

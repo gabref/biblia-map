@@ -1,5 +1,12 @@
 import { useState } from 'react';
 
+/**
+ * Colour of a year mark. A year the user set (pinned year, year line, the map's current year) is a selection;
+ * a year that only follows the mouse stays the accent, so "pinned" and "just passing" look different.
+ */
+export function yearMarkColors(pinned: boolean): { mark: string; on: string } {
+   return pinned ? { mark: 'var(--select)', on: 'var(--on-select)' } : { mark: 'var(--accent)', on: 'var(--on-accent)' };
+}
 export function snapYear(year: number, yearsPerPx: number): number {
    const step = yearsPerPx >= 4 ? 5 : yearsPerPx >= 1.5 ? 2 : 1;
    return Math.round(year / step) * step;

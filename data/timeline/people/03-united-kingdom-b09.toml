@@ -15,7 +15,7 @@ tags = ["manasseh", "warrior"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 12:19-20"]
-notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20). Jozabad is listed twice in the verse (it may be two men); one entry covers the name."
+notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20). Jozabad is named twice in 1 Chr 12:20 (it-2 “Jozabad” nos. 2-3 lists two men); this is the first of the two, and the second is entry jozabad-manassite-chief-second."
 
 [[people.periods]]
 place = "ziklag"
@@ -24,7 +24,28 @@ role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
 sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all seven Manasseh chiefs of this scene."
+
+[[people]]
+id = "jozabad-manassite-chief-second"
+name = { en = "Jozabad (head of a thousand of Manasseh)", it = "Iozabad (capo di mille di Manasse)" }
+sex = "male"
+region = "judah"
+refs = ["1 Chr 12:19-20"]
+tags = ["manasseh", "warrior"]
+importance = "minor"
+confidence = "high"
+sources = ["1 Chr 12:19-20"]
+notes = "One of the men of Manasseh who deserted to David when he went to Ziklag, named among the heads of the thousands of Manasseh (1 Chr 12:19-20). Jozabad is named twice in 1 Chr 12:20; this is the second of the two, and the first is entry jozabad-manassite-chief-joined."
+
+[[people.periods]]
+place = "ziklag"
+when = "1078 BCE"
+role = "lived"
+label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
+confidence = "low"
+sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all seven Manasseh chiefs of this scene."
 
 [[people]]
 id = "michael-manassite-chief-joined"
@@ -45,7 +66,7 @@ role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
 sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all seven Manasseh chiefs of this scene."
 
 [[people]]
 id = "zillethai-manassite-chief-joined"
@@ -66,29 +87,7 @@ role = "lived"
 label = { en = "Deserted to David at Ziklag", it = "Disertò e si schierò con Davide a Ziclag" }
 confidence = "low"
 sources = ["1 Chr 12:1", "1 Chr 12:19-20", "1 Sam 27:6", "1 Sam 29:1-11", "1 Sam 31:6"]
-notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all six Manasseh chiefs of this scene."
-
-[[people]]
-id = "beeliada"
-name = { en = "Beeliada", it = "Beeliada" }
-sex = "male"
-parents = ["david"]
-region = "judah"
-refs = ["1 Chr 14:3-7"]
-tags = ["son-of-david"]
-importance = "minor"
-confidence = "high"
-sources = ["1 Chr 14:3-7"]
-notes = "A son of David born in Jerusalem (1 Chr 14:3-7)."
-
-[[people.periods]]
-place = "jerusalem"
-when = { between = ["1070 BCE", "1037 BCE"] }
-role = "lived"
-label = { en = "Son of David, born at Jerusalem", it = "Figlio di Davide, nato a Gerusalemme" }
-confidence = "low"
-sources = ["1 Chr 14:1-7"]
-notes = "Window: born in Jerusalem (1 Chr 14:3-7), so after David’s move there (1070 BCE, entry jerusalem-becomes-capital) and within his reign (ends 1037 BCE, entry david). The verses give no year of birth."
+notes = "Window: 1 Chr 12:19-20 sets the desertion as David went back to Ziklag from the Philistine muster at Aphek (1 Sam 29:1-11; 30:1), days before Saul’s death (1 Sam 31:6), which is 1078 BCE in the data (entry saul). The verses give no earlier bound, so the same window serves all seven Manasseh chiefs of this scene."
 
 [[people]]
 id = "uriel-chief-of-kohathites"
@@ -772,27 +771,6 @@ sources = ["1 Chr 16:37-38", { cite = "it-1 “Hosah”", url = "https://wol.jw.
 notes = "Window: 1 Chr 16:1, 37-38 place David’s arrangements for the service before the ark of the covenant after it was brought to Jerusalem, in the window of the entry ark-brought-to-jerusalem (1070-1037 BCE). it-1 “Hosah” gives no date."
 
 [[people]]
-id = "shophach"
-name = { en = "Shophach", it = "Sofac" }
-sex = "male"
-region = "aram"
-refs = ["1 Chr 19:16"]
-tags = ["army-commander"]
-importance = "minor"
-confidence = "high"
-sources = ["1 Chr 19:16", { cite = "it-2 “Shophach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004082" }]
-notes = "The chief of the army of Hadadezer who led the Syrians called from the region of the River against Israel (1 Chr 19:16). it-2 “Shophach” gives only that the name is an alternate form of Shobach."
-
-[[people.periods]]
-region = "aram"
-when = { between = ["1070 BCE", "1037 BCE"] }
-role = "served"
-label = { en = "Chief of Hadadezer’s army against Israel", it = "Capo dell’esercito di Adadezer contro Israele" }
-confidence = "low"
-sources = ["1 Chr 19:1", "1 Chr 19:16", { cite = "it-2 “Shophach”", url = "https://wol.jw.org/en/wol/d/r1/lp-e/1200004082" }]
-notes = "Window: the war with Ammon and the Syrians (1 Chr 19:1-19) is told in David’s reign at Jerusalem, 1070-1037 BCE (entries jerusalem-becomes-capital and david). The verses and it-2 “Shophach” give no year."
-
-[[people]]
 id = "lahmi"
 name = { en = "Lahmi (brother of Goliath)", it = "Lami (fratello di Golia)" }
 sex = "male"
@@ -824,7 +802,7 @@ tags = ["levite", "musician"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2). 1 Chr 25:14 gives a Jesharelah in the seventh lot (entry jesharelah), probably the same man in another spelling (the 24 lots follow the 24 names in order); not stated, so not merged."
 
 [[people.periods]]
 place = "jerusalem"
@@ -890,7 +868,7 @@ tags = ["levite", "musician"]
 importance = "minor"
 confidence = "high"
 sources = ["1 Chr 25:1", "1 Chr 25:2"]
-notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2)."
+notes = "Levite, a son of Asaph, among those David and the chiefs of the service set apart to serve by prophesying with harps, stringed instruments and cymbals (1 Chr 25:1-2). it-2 “Mica”, no. 3 says Zaccur is another name of Zicri, father of Mica (1 Chr 9:15; Neh 11:17: Zabdi); see entry zichri-ancestor-mica-levite, which keeps the generations to Mica open."
 
 [[people.periods]]
 place = "jerusalem"

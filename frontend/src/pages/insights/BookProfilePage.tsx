@@ -6,6 +6,7 @@ import { Card, CardHeader, EmptyState, Select, Skeleton, Tabs, type TabItem } fr
 import { loadBookMatrix, loadBooks, loadManifest } from '../../data/generated';
 import { bookTotals, partnerBooks, type PartnerBook } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import { datasetLang } from '../../routing/datasets';
 import { jwFinderDocHref } from '../../routing/externalLinks';
@@ -14,7 +15,7 @@ import type { Book, BookMatrix, EdgeKindFilter } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { canonColor, canonSection } from './canon';
 import { loadChapterMatrix, loadChapterStats, loadVerseDegrees, loadVerseLocator } from './data';
-import type { ChapterStat } from './heatmap';
+import { nearestBarIndex, type ChapterStat } from './heatmap';
 import { rankHubs, type HubMetric } from './hubs';
 import './insights.css';
 import {
@@ -432,11 +433,16 @@ function TestamentSplit({
    );
 }
 
-/** Per-chapter reference density: one stacked bar per chapter, each a link to Read mode. */
+/**
+ * Per-chapter reference density: one stacked bar per chapter, each a link to Read mode. Under
+ * 761px the bars leave the tab order and a tap picks the nearest one into the "Connections of one
+ * chapter" select, which is the real control there.
+ */
 function ChapterDensity({ context }: { context: ProfileContext }): React.ReactElement {
    const t = useT();
    const { datasetId, book, books, carry, kind } = context;
    const tooltip = useVizTooltip();
+   const phone = useMediaQuery('(max-width: 760px)');
    const [ chapterChoice, setChapterChoice ] = useState<number | null>(null);
    const { data: stats, error } = useAsyncData(
       async () => (await loadChapterStats(datasetId)).filter((stat) => stat.bookNumber === book.bookNumber),
@@ -481,15 +487,36 @@ function ChapterDensity({ context }: { context: ProfileContext }): React.ReactEl
             title={<span id="ins-book-chapters">{t('insights.book.chapters.title')}</span>}
             description={
                densest
-                  ? t('insights.book.chapters.finding', {
+                  ? t(phone ? 'insights.book.chapters.findingTouch' : 'insights.book.chapters.finding', {
                      chapter: densest.label,
                      count: formatNumber(densest.incoming + densest.outgoing),
                   })
                   : undefined
             }
          />
-         <div className="ins-spark-scroll">
-            <div className="ins-spark" style={{ '--ins-chapters': stats.length } as React.CSSProperties}>
+         <div className="ins-spark-scroll" aria-hidden={phone ? true : undefined}>
+            <div
+               className="ins-spark"
+               style={{ '--ins-chapters': stats.length } as React.CSSProperties}
+               onClick={
+                  phone
+                     ? (event) => {
+                        const bars = event.currentTarget.querySelectorAll<HTMLElement>('.ins-spark__bars > li');
+                        const centres = Array.from(bars, (bar) => {
+                           const box = bar.getBoundingClientRect();
+
+                           return box.left + box.width / 2;
+                        });
+                        const index = nearestBarIndex(centres, event.clientX);
+                        const stat = stats[index];
+
+                        if (stat) {
+                           setChapterChoice(stat.chapterNumber);
+                        }
+                     }
+                     : undefined
+               }
+            >
                <span className="ins-spark__max tabular" aria-hidden="true">{formatNumber(max)}</span>
                <ol className="ins-spark__bars">
                   {stats.map((stat) => {
@@ -503,13 +530,24 @@ function ChapterDensity({ context }: { context: ProfileContext }): React.ReactEl
                               params={carry}
                               className={stat.chapterNumber === chapter ? 'ins-spark__bar is-current' : 'ins-spark__bar'}
                               aria-label={label}
+                              tabIndex={phone ? -1 : undefined}
+                              onClick={(event) => {
+                                 // On a phone the tap selects the nearest chapter (handled on the chart).
+                                 if (phone) {
+                                    event.preventDefault();
+                                 }
+                              }}
                               onPointerMove={(event) => {
                                  if (event.pointerType !== 'touch') {
                                     tooltip.showAt(event.clientX, event.clientY, label);
                                  }
                               }}
                               onPointerLeave={tooltip.hide}
-                              onFocus={(event) => tooltip.showFor(event.currentTarget, label)}
+                              onFocus={(event) => {
+                                 if (!phone) {
+                                    tooltip.showFor(event.currentTarget, label);
+                                 }
+                              }}
                               onBlur={tooltip.hide}
                            >
                               <span style={{ height: `${(stat.outgoing / max) * 100}%`, background: 'var(--outgoing)' }} />
@@ -618,6 +656,7 @@ function BookHubs({ context, hasStudyNotes }: { context: ProfileContext; hasStud
    return (
       <Card as="section" aria-labelledby="ins-book-hubs">
          <CardHeader
+            className="ins-book-hubs__head"
             title={<span id="ins-book-hubs">{t('insights.book.hubs.title', { book: book.name })}</span>}
             description={t('insights.book.hubs.description')}
             action={

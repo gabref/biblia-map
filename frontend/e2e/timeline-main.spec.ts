@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady, isMobileProject } from './support';
+import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => serveTimelineFixture(page));
@@ -42,9 +43,13 @@ test('the chart has a table alternative', async ({ page }) => {
    await expect(page.getByRole('table')).toContainText('Jeremiah 25');
 });
 
-test('positions, pins and releases a year with the keyboard', async ({ page }) => {
+test('positions, pins and releases a year with the keyboard', async ({ page }, testInfo) => {
    await gotoReady(page, '/timeline?win=-1925..-1905');
+   // On a phone the option is in the filters sheet.
+   const sheet = isMobileProject(testInfo);
+   if (sheet) await page.getByRole('button', { name: /^Filters/ }).click();
    await page.getByRole('button', { name: 'Year line', exact: true }).press('Enter');
+   if (sheet) await page.getByRole('button', { name: 'Done' }).click();
    const slider = page.getByRole('slider', { name: 'Year line' });
    const flag = page.locator('.tl-year-flag');
    const isaac = page.locator('.main-drawing').getByText('Isaac', { exact: true });
@@ -61,4 +66,158 @@ test('positions, pins and releases a year with the keyboard', async ({ page }) =
    await page.keyboard.press('Space');
    await expect(flag).toHaveCount(0);
    await expect(isaac).toHaveCSS('font-weight', '500');
+});
+
+test('phone: the chart scrolls sideways at its natural width, with the zoom bar under it', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   const size = await region.evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth }));
+   expect(size.scroll).toBeGreaterThan(size.client * 2);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+   const chart = await region.boundingBox(), zoom = await page.getByRole('button', { name: 'Zoom in' }).boundingBox();
+   expect(zoom!.y).toBeGreaterThan(chart!.y + chart!.height - 1);
+   // The period strip starts within the first screen.
+   expect((await page.getByRole('group', { name: /Period shown/ }).boundingBox())!.y).toBeLessThan(400);
+
+   // A real touch swipe: sideways it scrolls the chart (not the page), up and down it scrolls the page (not the chart).
+   const cdp = await page.context().newCDPSession(page);
+   const strip = page.getByRole('group', { name: /Period shown/ });
+   const swipe = async (dx: number, dy: number) => {
+      const box = (await region.boundingBox())!;
+      const stripBox = (await strip.boundingBox())!;
+      // After scrolling the page, the sticky strip can cover the first 100 CSS px.
+      const x = Math.round(box.x + box.width / 2);
+      const y = Math.round(Math.max(box.y + 100, stripBox.y + stripBox.height + 24));
+      expect(await region.evaluate((el, point) => el.contains(document.elementFromPoint(point.x, point.y)), { x, y })).toBe(true);
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x, y } ] });
+      for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: x + dx * i / 10, y: y + dy * i / 10 } ] });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      // Do not attribute the previous gesture's final inertial pixels to the next swipe.
+      await expect.poll(async () => {
+         const before = await scrolls();
+         await page.waitForTimeout(150);
+         const after = await scrolls();
+         return before[0] === after[0] && before[1] === after[1];
+      }).toBe(true);
+   };
+   const scrolls = () => Promise.all([ region.evaluate(el => el.scrollLeft), page.evaluate(() => window.scrollY) ]);
+   // Let the opening reveal (a smooth scroll to the selected chapter) finish first.
+   await expect.poll(async () => { const a = await region.evaluate(el => el.scrollLeft); await page.waitForTimeout(150); return a === await region.evaluate(el => el.scrollLeft); }).toBe(true);
+   const [ left0, page0 ] = await scrolls();
+   await swipe(-250, 0);
+   const [ left1, page1 ] = await scrolls();
+   expect(left1).toBeGreaterThan(left0 + 100);
+   expect(page1).toBe(page0);
+   await swipe(0, -250);
+   const [ left2, page2 ] = await scrolls();
+   expect(page2).toBeGreaterThan(page1 + 100);
+   expect(left2).toBe(left1);
+   await swipe(200, 0);
+   expect(await region.evaluate(el => el.scrollLeft)).toBeLessThan(left2 - 100);
+});
+test('phone: filters live in a sheet with a count, and a tap on a mark opens the selection sheet', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   await page.getByRole('button', { name: 'Filters', exact: true }).click();
+   const filters = page.getByRole('dialog', { name: 'Filters' });
+   await filters.getByRole('button', { name: 'Future', exact: true }).click();
+   await filters.getByRole('button', { name: 'Done' }).click();
+   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
+
+   const mark = page.locator('.main-drawing .main-hit', { hasText: /^Fall of Jerusalem$/ }).first();
+   await mark.scrollIntoViewIfNeeded();
+   await mark.tap();
+   const sheet = page.getByRole('dialog', { name: 'Fall of Jerusalem' });
+   await expect(sheet).toBeVisible();
+   await expect(page).toHaveURL(/sel=fall-of-jerusalem/);
+   await sheet.getByRole('button', { name: 'Close' }).click();
+   await expect(sheet).toBeHidden();
+   await expect(page.getByRole('region', { name: /scroll sideways/ })).toBeFocused();
+});
+
+test('mouse pan clips moving marks, keeps lane pills fixed and writes the window on release', async ({ page }) => {
+   const initialWindow = '-900..-500';
+   await gotoReady(page, '/timeline?win=' + initialWindow);
+   const host = page.locator('.main-drawing');
+   await checkTimelineDrag(page, host, host.locator('.main-pill-mark').first(), 185, 110);
+   await expect(page).toHaveURL(url => url.searchParams.get('win') !== initialWindow);
+});
+
+test('a live pinch moves dates without stretching glyphs and lays out once on release', async ({ page }) => {
+   const initialWindow = '-900..-500';
+   await gotoReady(page, '/timeline?win=' + initialWindow);
+   const host = page.locator('.main-drawing');
+   const geometry = await host.evaluate(async el => {
+      const pill = el.querySelector('.main-pill-mark')!;
+      const canvas = el.querySelector('canvas')!;
+      const ctx = canvas.getContext('2d')!;
+      const points: { x: number; y: number; diameter: number; round: boolean }[] = [];
+      const arc = ctx.arc.bind(ctx), square = ctx.strokeRect.bind(ctx);
+      ctx.arc = (x, y, r, start, end, reverse) => {
+         points.push({ x, y, diameter: 2 * r, round: true });
+         arc(x, y, r, start, end, reverse);
+      };
+      ctx.strokeRect = (x, y, w, h) => {
+         points.push({ x: x + w / 2, y: y + h / 2, diameter: w, round: false });
+         square(x, y, w, h);
+      };
+      const marks = el.querySelector('[data-main-pinch-marks]')!;
+      const track = marks.closest('[data-window-track]')!;
+      const tick = el.querySelector('[data-window-track] .main-tick')!;
+      const svgRect = el.getBoundingClientRect();
+      const x = svgRect.left + svgRect.width * 0.3;
+      const snapshot = () => ({
+         tick: getComputedStyle(tick).visibility,
+         pill: pill.getBoundingClientRect().x,
+         transform: getComputedStyle(track).transform,
+         markCount: marks.querySelectorAll('g[data-chapter]').length,
+         sameNode: el.contains(marks),
+         canvasActive: el.hasAttribute('data-main-canvas-pinch'),
+         canvasArea: canvas.width * canvas.height,
+         svgVisible: getComputedStyle(marks).display !== 'none',
+         window: new URLSearchParams(location.search).get('win'),
+      });
+      const dots = Array.from(marks.querySelectorAll<SVGGraphicsElement>('[data-main-pinch-dot]')).map(dot => {
+         const box = dot.getBBox();
+         return { x: box.x + box.width / 2, y: box.y + box.height / 2, diameter: box.width, round: dot.localName === 'circle' };
+      });
+      const touch = (type: string, xs: number[]) => el.dispatchEvent(new TouchEvent(type, {
+         bubbles: true, cancelable: true, touches: xs.map((clientX, identifier) =>
+            new Touch({ target: el, clientX, clientY: svgRect.top + 180, identifier })),
+      }));
+      const start = snapshot();
+      touch('touchstart', [x - 30, x + 30]);
+      touch('touchmove', [x - 60, x + 60]);
+      // A settled preview must still be the original drawing, even past the old redraw gap.
+      await new Promise(resolve => setTimeout(resolve, 350));
+      const during = snapshot();
+      const transform = new DOMMatrix(during.transform);
+      const near = (a: number, b: number) => Math.abs(a - b) < 0.01;
+      const unchangedGlyphedPoints = dots.filter(dot => {
+         const x = dot.x * transform.a + transform.e;
+         return Math.abs(x - dot.x) > 2 && points.some(p => near(p.x, x) && near(p.y, dot.y)
+            && near(p.diameter, dot.diameter) && p.round === dot.round);
+      }).length;
+      touch('touchend', []);
+      return { start, during, unchangedGlyphedPoints, releasedCanvas: [canvas.width, canvas.height] };
+   });
+   expect(geometry.during.transform).not.toBe(geometry.start.transform);
+   expect(geometry.during.canvasActive).toBe(true);
+   expect(geometry.during.canvasArea).toBeGreaterThan(0);
+   expect(geometry.releasedCanvas).toEqual([0, 0]);
+   expect(geometry.start.svgVisible).toBe(true);
+   expect(geometry.during.svgVisible).toBe(false);
+   expect(geometry.unchangedGlyphedPoints).toBeGreaterThan(0);
+   expect(geometry.start.tick).toBe('visible');
+   expect(geometry.during.tick).toBe('hidden');
+   expect(geometry.during.pill).toBeCloseTo(geometry.start.pill, 2);
+   expect(geometry.during.sameNode).toBe(true);
+   expect(geometry.during.markCount).toBe(geometry.start.markCount);
+   expect(geometry.during.window).toBe(initialWindow);
+   await expect(host).not.toHaveAttribute('data-window-pinch');
+   await expect(host).not.toHaveAttribute('data-main-canvas-pinch');
+   await expect(page).toHaveURL(url => url.searchParams.get('win') !== initialWindow);
+   await expect(host.locator('[data-main-pinch-marks]')).toBeVisible();
+   await expect(host.locator('[data-window-track] .main-tick').first()).toHaveCSS('visibility', 'visible');
 });

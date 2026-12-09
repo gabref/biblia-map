@@ -92,11 +92,11 @@ notes = "Gen 4:20: Adah gave birth to Jabal; Adah is Lamech's wife (Gen 4:19), s
 id = "jubal"
 name = { en = "Jubal", it = "Iubal" }
 sex = "male"
-parents = ["lamech-son-of-methushael"]
+parents = ["lamech-son-of-methushael", "adah-wife-of-lamech"]
 relations = [{ person = "jabal", kind = "sibling", label = { en = "brother", it = "fratello" } }]
-refs = ["Gen 4:21"]
+refs = ["Gen 4:21", "Gen 4:19-20"]
 importance = "minor"
-notes = "Gen 4:21: “His brother”, after Jabal, son of Lamech and Adah. The verse does not say which wife was his mother, so only Lamech is linked as parent."
+notes = "Gen 4:21: “His brother”, after Jabal, son of Lamech and Adah. Gen 4:19-21: Adah bore Jabal, and the account next names Jubal as “his brother”, so Adah is linked as his mother together with Lamech."
 
 [[people]]
 id = "tubal-cain"
@@ -111,11 +111,11 @@ notes = "Gen 4:22: Zillah gave birth to Tubal-cain; Zillah is Lamech's wife (Gen
 id = "naamah-sister-of-tubal-cain"
 name = { en = "Naamah", it = "Naama" }
 sex = "female"
-parents = ["lamech-son-of-methushael"]
+parents = ["lamech-son-of-methushael", "zillah"]
 relations = [{ person = "tubal-cain", kind = "sibling", label = { en = "sister", it = "sorella" } }]
-refs = ["Gen 4:22"]
+refs = ["Gen 4:22", "Gen 4:19"]
 importance = "minor"
-notes = "Gen 4:22: “the sister of Tubal-cain”, son of Lamech and Zillah. The verse does not say Zillah was her mother, so only Lamech is linked as parent. Not Naamah wife of Solomon."
+notes = "Gen 4:22: “the sister of Tubal-cain”, son of Lamech and Zillah. Gen 4:19, 22: Zillah bore Tubal-cain and the account then names his sister Naamah, so Zillah is linked as her mother together with Lamech. Not Naamah wife of Solomon."
 
 [[people]]
 id = "gomer-son-of-japheth"
@@ -395,7 +395,7 @@ parents = ["canaan-son-of-ham"]
 region = "canaan"
 refs = ["Gen 10:15"]
 importance = "minor"
-notes = "Gen 10:15: Canaan became father to Sidon, his firstborn, and Heth. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`)."
+notes = "Gen 10:15: Canaan became father to Sidon, his firstborn, and Heth. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`). The region `canaan` is the land of the Canaanite families that descended from him; the verses do not say where he himself lived."
 
 [[people.periods]]
 region = "canaan"
@@ -414,7 +414,7 @@ parents = ["canaan-son-of-ham"]
 region = "canaan"
 refs = ["Gen 10:15"]
 importance = "minor"
-notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is the city. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`)."
+notes = "Gen 10:15: Canaan's firstborn. Id has a qualifier because `sidon` is the city. Gen 10:18-19: the families of the Canaanites spread out, and their boundary ran from Sidon to Gerar near Gaza and to Sodom and Gomorrah (region `canaan`). The region `canaan` is the land of the Canaanite families that descended from him; the verses do not say where he himself lived."
 
 [[people.periods]]
 region = "canaan"

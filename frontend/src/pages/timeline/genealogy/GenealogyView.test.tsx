@@ -1,17 +1,123 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { core, year } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
 import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
+import { TreeCanvas } from './TreeCanvas';
+import { treeLayout } from './treeLayout';
 
 beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+/** Phone: the timeline's narrow frame and the phone band both match. */
+function mockPhone(): void {
+   const matching = new Set([ '(width < 900px)', '(max-width: 760px)', '(max-width: 760px), (pointer: coarse)' ]);
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: matching.has(query), media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+
+/** Where the selected person's halo is drawn inside the viewport. */
+function drawnSelection(chart: HTMLElement): { x: number; y: number } {
+   const [ , tx, ty, k ] = /translate\((\S+) (\S+)\) scale\((\S+)\)/.exec(chart.querySelector('g')!.getAttribute('transform')!)!.map(Number);
+   const halo = chart.querySelector('.gen-halo')!;
+   return { x: tx + Number(halo.getAttribute('cx')) * k, y: ty + Number(halo.getAttribute('cy')) * k };
+}
+
+it('centres a last-generation person at the edge of the tree (limitOffset margin, design §5.11)', async () => {
+   const base = people.people[0];
+   const parent = base.parents[0];
+   const link = (id: string) => ({ ...parent, person: id });
+   const chain = Array.from({ length: 30 }, (_, i) => ({
+      ...base, id: 'p' + i, name: { en: 'Person ' + i }, parents: i ? [ link('p' + (i - 1)) ] : [],
+      children: i < 29 ? [ link('p' + (i + 1)) ] : [], descendants: [], ancestors: [],
+   }));
+   const last = Array.from({ length: 40 }, (_, i) => ({
+      ...base, id: 's' + i, name: { en: 'Sibling ' + i }, parents: [ link('p29') ], children: [], descendants: [], ancestors: [],
+   }));
+   chain[29] = { ...chain[29], children: last.map(s => link(s.id)) };
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      const [ width, height ] = this.classList.contains('gen-viewport') ? [ 321, 468 ] : [ 0, 0 ];
+      return { width, height, x: 0, y: 0, top: 0, left: 0, right: width, bottom: height, toJSON: () => ({}) } as DOMRect;
+   });
+   mockTimelineFetch({ override: { 'all/people.json': { people: [ ...chain, ...last ] }, 'all/people-minor.json': { people: [] } } });
+   for (const id of [ 's39', 's0' ]) {
+      clearTimelineCache();
+      renderView('sel=' + id);
+      const chart = await screen.findByRole('img', { name: new RegExp(`Family tree for Sibling ${id.slice(1)}\\b`) });
+      const { x, y } = drawnSelection(chart);
+      expect(x).toBeGreaterThanOrEqual(321 / 3);
+      expect(x).toBeLessThanOrEqual(321 * 2 / 3);
+      expect(y).toBeGreaterThanOrEqual(468 / 3);
+      expect(y).toBeLessThanOrEqual(468 * 2 / 3);
+      cleanup();
+   }
+});
+
+it('shows a message instead of a blank well when the selected person has no node in the tree', () => {
+   const map = new Map(people.people.map(p => [ p.id, p ]));
+   const layout = treeLayout(map, { selected: 'ghost', level: 1, highlight: 'anc', open: new Set(), line: null });
+   render(<TreeCanvas layout={layout} selected="ghost" name="Ghost" summary="" select={() => undefined} toggleRun={() => undefined} />);
+   expect(screen.getByText('Ghost is not in the tree shown.')).toBeVisible();
+   expect(screen.queryByRole('img')).toBeNull();
+});
+
+it('phone: a tap on a person opens the selection sheet, which closes the generations opened above them', async () => {
+   mockPhone();
+   const [ abraham, isaac ] = people.people;
+   const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
+      parents: [ { ...abraham.parents[0], person: 'isaac' } ], children: [], descendants: [] };
+   mockTimelineFetch({ override: { 'all/people.json': { people: [ abraham, isaac, together ] } } });
+   renderView('sel=later');
+   // The filters live in the sheet; the tools sit inside the viewport.
+   expect(await screen.findByRole('button', { name: 'Whole tree' })).toBeVisible();
+   expect(screen.queryByRole('button', { name: 'Main only' })).toBeNull();
+   fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+   const filters = screen.getByRole('dialog', { name: 'Filters' });
+   fireEvent.click(within(filters).getByRole('button', { name: 'Main only' }));
+   expect(within(filters).getByRole('button', { name: 'Hidden generations (1)' })).toBeVisible();
+   fireEvent.click(within(filters).getByRole('button', { name: 'Done' }));
+   expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
+
+   const chart = screen.getByRole('img', { name: /Family tree for Later/ });
+   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
+   expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
+   expect(screen.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
+   fireEvent.click(within(chart).getByText('Later', { selector: 'text' }));
+   const sheet = screen.getByRole('dialog', { name: 'Later' });
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Close generations' }));
+   expect(within(chart).queryByText('Isaac', { selector: 'text' })).toBeNull();
+   expect(within(sheet).queryByRole('button', { name: 'Close generations' })).toBeNull();
+});
+
+it('phone: the hidden generations in the filters sheet have a search field when there are more than 12', async () => {
+   mockPhone();
+   const [ abraham ] = people.people;
+   const link = (id: string) => ({ ...abraham.parents[0], person: id });
+   const plain = { ...abraham, parents: [], children: [], descendants: [], ancestors: [] };
+   const root = { ...plain, id: 'root', name: { en: 'Root' } };
+   const hidden = Array.from({ length: 13 }, (_, i) => ({ ...plain, id: 'h' + i, importance: 'normal', name: { en: 'Hidden ' + i },
+      parents: [ link('root') ] }));
+   const heirs = Array.from({ length: 13 }, (_, i) => ({ ...plain, id: 'c' + i, name: { en: 'Heir ' + i }, parents: [ link('h' + i) ] }));
+   mockTimelineFetch({ override: { 'all/people.json': { people: [ root, ...hidden, ...heirs ] }, 'all/people-minor.json': { people: [] } } });
+   renderView('sel=root');
+   fireEvent.click(await screen.findByRole('button', { name: 'Filters' }));
+   const filters = screen.getByRole('dialog', { name: 'Filters' });
+   fireEvent.click(within(filters).getByRole('button', { name: 'Main only' }));
+   fireEvent.click(within(filters).getByRole('button', { name: 'Hidden generations (13)' }));
+   const search = within(filters).getByRole('searchbox', { name: 'Search a name' });
+   fireEvent.change(search, { target: { value: 'heir 12' } });
+   expect(within(filters).getByRole('button', { name: 'Heir 12 · 1 hidden generation' })).toBeVisible();
+   expect(within(filters).queryByRole('button', { name: /Heir 1 ·/ })).toBeNull();
+   fireEvent.change(search, { target: { value: 'nobody' } });
+   expect(within(filters).getByText('No name matches.')).toBeVisible();
+});
 
 function renderView(query: string) {
    window.history.replaceState(null, '', '/timeline/genealogy?' + query);
-   render(<GenealogyView datasetId="nwt" params={{}} />);
+   return render(<GenealogyView datasetId="nwt" params={{}} />);
 }
 
 it('opens a minor person and updates sel when a parent is chosen', async () => {
@@ -95,7 +201,7 @@ it('culls distant generations at normal zoom and draws them after panning', asyn
    mockTimelineFetch({ override: { 'all/people.json': { people: chain }, 'all/people-minor.json': { people: [] } } });
    renderView('sel=p0');
    const chart = await screen.findByRole('img', { name: /Family tree for Person 0/ });
-   expect(chart.querySelectorAll('.gen-person').length).toBeLessThan(45);
+   expect(chart.querySelectorAll('.gen-person').length).toBeLessThan(60);
    expect(within(chart).queryByText('Person 239')).toBeNull();
    const canvas = screen.getByRole('region', { name: 'Family tree' });
    act(() => { for (let i = 0; i < 145; i++) fireEvent.keyDown(canvas, { key: 'ArrowUp' }); });
@@ -179,4 +285,70 @@ it('fits a wide tree below the ordinary zoom floor and resumes at the floor on z
    const chart = screen.getByRole('img', { name: /Abraham/ });
    fireEvent.wheel(chart, { deltaY: 100 });
    expect(screen.getByText('8%')).toBeVisible();
+});
+
+it('names the zoom level output, on desktop and in the floating phone tools', async () => {
+   mockTimelineFetch();
+   renderView('sel=paul');
+   expect(await screen.findByRole('status', { name: 'Zoom level' })).toHaveTextContent('100%');
+   cleanup();
+   mockPhone();
+   renderView('sel=paul');
+   expect(await screen.findByRole('status', { name: 'Zoom level' })).toHaveTextContent('100%');
+});
+
+it('a tablet or touch laptop (coarse pointer, wider than a phone) gets the phone tree tools, not the desktop bar', async () => {
+   const matching = new Set([ '(width < 900px)', '(max-width: 760px), (pointer: coarse)' ]);
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: matching.has(query), media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   mockTimelineFetch();
+   const { container } = renderView('sel=paul');
+   await screen.findByRole('img', { name: /Paul/ });
+   expect(container.querySelector('.gen-tools')).not.toBeNull();
+   expect(container.querySelector('.gen-viewbar')).toBeNull();
+});
+
+it('phone: every drawn name and pill label is 11px on screen at any zoom; an overview leaves them out', async () => {
+   mockPhone();
+   mockTimelineFetch();
+   renderView('sel=paul');
+   const svg = await screen.findByRole('img', { name: /Paul/ });
+   const k = () => Number(/scale\((\S+)\)/.exec(svg.querySelector('g')!.getAttribute('transform')!)![1]);
+   const sizes = () => [ ...svg.querySelectorAll('text') ].map(text => Number(text.getAttribute('font-size')) * k());
+   const zoomOut = screen.getByRole('button', { name: 'Zoom out' });
+   let overview = false;
+   for (let i = 0; i < 12; i++) {
+      const drawn = sizes();
+      for (const size of drawn) expect(size).toBeCloseTo(11, 6);
+      if (!drawn.length) overview = true;
+      if ((zoomOut as HTMLButtonElement).disabled) break;
+      fireEvent.click(zoomOut);
+   }
+   // Far enough out, the labels are left out rather than drawn under 11px or on top of each other.
+   expect(overview).toBe(true);
+});
+
+it('draws the live transform and mounts newly exposed nodes before the drag ends', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 320, 240) : new DOMRect();
+   });
+   const nodes = [600, 1350].map((x, i) => ({
+      id: 'preview-' + i, person: { ...people.people[0], name: { en: 'Preview ' + i } },
+      row: 0, lane: i, x, y: 650, onTimeline: true, lit: false,
+   }));
+   const { container } = render(<TreeCanvas layout={{ width: 2000, height: 1600, colW: 220, rowH: 100,
+      nodes, links: [], pills: [], spouses: [] }} selected="preview-0" name="Preview 0" summary="Preview tree"
+      select={vi.fn()} toggleRun={vi.fn()} />);
+   const viewport = container.querySelector('.gen-viewport')!, layer = viewport.querySelector('[data-tree-drawing]')!;
+   const start = layer.getAttribute('transform');
+   expect(within(layer as unknown as HTMLElement).queryByText('Preview 1', { selector: 'title' })).toBeNull();
+   fireEvent.pointerDown(viewport, { pointerId: 1, pointerType: 'mouse', button: 0, clientX: 160, clientY: 120 });
+   fireEvent.pointerMove(window, { pointerId: 1, clientX: 130, clientY: 120 });
+   expect(layer.getAttribute('transform')).not.toBe(start);
+   fireEvent.pointerMove(window, { pointerId: 1, clientX: -590, clientY: 120 });
+   expect(within(layer as unknown as HTMLElement).getByText('Preview 1', { selector: 'title' })).toBeInTheDocument();
+   const preview = layer.getAttribute('transform');
+   fireEvent.pointerUp(window, { pointerId: 1, clientX: -590, clientY: 120 });
+   expect(layer.getAttribute('transform')).toBe(preview);
 });

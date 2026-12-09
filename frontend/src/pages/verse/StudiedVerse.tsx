@@ -5,6 +5,7 @@ import type { NoteEditorProps } from '../../components/NoteEditor';
 import { SaveVerseButton } from '../../components/SaveVerseButton';
 import { Button, IconButton, VerseCard } from '../../components/ui';
 import { VerseLink } from '../../components/VerseLink';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
 import type { RouteParams, VerseLocation } from '../../routing/routes';
@@ -91,61 +92,48 @@ function ContextLines({
    );
 }
 
-/** The student's own note (E-C `NoteEditor`), folded away until there is one or it is asked for. */
-function VerseNote({ verse, compact }: { verse: VerseRef; compact: boolean }): React.ReactElement {
-   const t = useT();
-   const [ note ] = useNote(verseKey(verse));
-   const [ open, setOpen ] = useState(false);
-
-   if (!open && note.length === 0) {
-      return (
-         compact ? (
-            <IconButton label={t('verse.note.add')} size="sm" onClick={() => setOpen(true)}>
-               <NotebookPen size={15} />
-            </IconButton>
-         ) : (
-            <Button size="sm" variant="ghost" leading={<NotebookPen size={15} />} onClick={() => setOpen(true)}>
-               {t('verse.note.add')}
-            </Button>
-         )
-      );
-   }
-
-   return (
-      <Suspense fallback={null}>
-         <NoteEditor verse={verse} rows={3} autoFocus={open && note.length === 0} className="anim-fade-in" />
-      </Suspense>
-   );
-}
-
 /**
  * The verse on the desk: large, set as scripture, with the two verses either side for
  * context, and the actions a student takes on it (step, read the chapter, save, note).
  */
-export function StudiedVerse({
-   verse,
-   text,
-   meta,
-   before,
-   after,
-   previous,
-   next,
-   params,
-   chapterHref,
-   jwLibraryHref,
-   lang,
-   compact,
-   showContext,
-   onToggleContext,
-   textScale,
-   canShrink,
-   canGrow,
-   onScale,
-   transitionName,
-   onStudy,
-   onCopy,
-   onOpenChapter,
+export function StudiedVerse(props: StudiedVerseProps): React.ReactElement {
+   const { verse, text, meta, before, after, params, lang, showContext, textScale, transitionName, onStudy } = props;
+   const t = useT();
+   return (
+      <section
+         className={cx('vs-studied', !showContext && 'vs-studied--bare')}
+         aria-label={t('verse.studied.label', { verse: verse.label })}
+         style={{ '--vs-scale': textScale } as React.CSSProperties}
+      >
+         <div className="vs-studied__scripture" lang={lang}>
+            {showContext ? <ContextLines verses={before} params={params} onStudy={onStudy} /> : null}
+            <VerseCard
+               reference={verse.label}
+               text={text}
+               tone="selected"
+               meta={meta}
+               transitionName={transitionName}
+               className="vs-studied__card"
+            />
+            {showContext ? <ContextLines verses={after} params={params} onStudy={onStudy} /> : null}
+         </div>
+         <VerseActions {...props} />
+      </section>
+   );
+}
+
+function VerseActions({
+   verse, previous, next, params, chapterHref, jwLibraryHref, compact, showContext,
+   onToggleContext, canShrink, canGrow, onScale, onStudy, onCopy, onOpenChapter,
 }: StudiedVerseProps): React.ReactElement {
+   const [note] = useNote(verseKey(verse));
+   const verseId = verse.canonicalVerseId;
+   const [editor, setEditor] = useState({ verseId, open: false });
+   // Reset the editor on a verse change without remounting the step links and losing keyboard focus.
+   if (editor.verseId !== verseId) setEditor({ verseId, open: false });
+   const open = editor.verseId === verseId && editor.open;
+   const editing = open || note.length > 0;
+   const openNote = () => setEditor({ verseId, open: true });
    const t = useT();
    const stepLink = (target: VerseRef | undefined, direction: 'previous' | 'next'): React.ReactElement => {
       const icon = direction === 'previous' ? <ChevronLeft size={16} /> : <ChevronRight size={16} />;
@@ -178,70 +166,88 @@ export function StudiedVerse({
       );
    };
 
-   return (
-      <section
-         className={cx('vs-studied', !showContext && 'vs-studied--bare')}
-         aria-label={t('verse.studied.label', { verse: verse.label })}
-         style={{ '--vs-scale': textScale } as React.CSSProperties}
+   // Narrow layout: Save sits beside the step links and "Read in context" below it. The DOM
+   // follows that visual order (no CSS `order`), so Tab goes the way the eye does.
+   const phone = useMediaQuery('(max-width: 760px)');
+   const readInContext = (
+      <a key="read" className="ui-button ui-button--ghost ui-button--sm" href={chapterHref} onClick={onOpenChapter}>
+         <BookOpen size={15} aria-hidden="true" />
+         <span className="ui-button__label">{t('verse.action.readInContext')}</span>
+      </a>
+   );
+   const save = <SaveVerseButton key="save" verse={verse} label={verse.label} size="sm" appearance={compact ? 'icon' : 'button'} />;
+   const jwLink = jwLibraryHref ? (
+      <a
+         key="jw"
+         className={cx('ui-button ui-button--ghost ui-button--sm', compact && 'ui-button--icon')}
+         href={jwLibraryHref}
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label={compact ? t('verse.action.openInJwLibraryHint', { verse: verse.label }) : undefined}
+         title={t('verse.action.openInJwLibraryHint', { verse: verse.label })}
       >
-         <div className="vs-studied__scripture" lang={lang}>
-            {showContext ? <ContextLines verses={before} params={params} onStudy={onStudy} /> : null}
-            <VerseCard
-               reference={verse.label}
-               text={text}
-               tone="selected"
-               meta={meta}
-               transitionName={transitionName}
-               className="vs-studied__card"
-            />
-            {showContext ? <ContextLines verses={after} params={params} onStudy={onStudy} /> : null}
-         </div>
+         <ExternalLink size={15} aria-hidden="true" />
+         {compact ? null : <span className="ui-button__label">{t('verse.action.openInJwLibrary')}</span>}
+      </a>
+   ) : null;
+   const noteTrigger = compact ? (
+      <IconButton label={t('verse.note.add')} size="sm" onClick={openNote}>
+         <NotebookPen size={15} />
+      </IconButton>
+   ) : (
+      <Button size="sm" variant="ghost" leading={<NotebookPen size={15} />} onClick={openNote}>
+         {t('verse.note.add')}
+      </Button>
+   );
+   const copyButton = (
+      <IconButton key="copy" label={t('verse.action.copy', { verse: verse.label })} size="sm" onClick={onCopy}>
+         <Copy size={15} />
+      </IconButton>
+   );
+   const contextButton = (
+      <IconButton
+         key="ctx"
+         label={showContext ? t('verse.context.hide') : t('verse.context.show')}
+         size="sm"
+         aria-pressed={showContext}
+         onClick={onToggleContext}
+      >
+         <Rows3 size={15} />
+      </IconButton>
+   );
+   const smallerButton = (
+      <IconButton key="sm" label={t('verse.text.smaller')} size="sm" disabled={!canShrink} onClick={() => onScale(-1)}>
+         <AArrowDown size={16} />
+      </IconButton>
+   );
+   const largerButton = (
+      <IconButton key="lg" label={t('verse.text.larger')} size="sm" disabled={!canGrow} onClick={() => onScale(1)}>
+         <AArrowUp size={16} />
+      </IconButton>
+   );
 
-         <div className="vs-studied__bar">
-            <div className="vs-studied__steps">
-               {stepLink(previous, 'previous')}
-               {stepLink(next, 'next')}
-            </div>
-            <a className="ui-button ui-button--ghost ui-button--sm" href={chapterHref} onClick={onOpenChapter}>
-               <BookOpen size={15} aria-hidden="true" />
-               <span className="ui-button__label">{t('verse.action.readInContext')}</span>
-            </a>
-            <SaveVerseButton verse={verse} label={verse.label} size="sm" appearance={compact ? 'icon' : 'button'} />
-            {jwLibraryHref ? (
-               <a
-                  className={cx('ui-button ui-button--ghost ui-button--sm', compact && 'ui-button--icon')}
-                  href={jwLibraryHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={compact ? t('verse.action.openInJwLibraryHint', { verse: verse.label }) : undefined}
-                  title={t('verse.action.openInJwLibraryHint', { verse: verse.label })}
-               >
-                  <ExternalLink size={15} aria-hidden="true" />
-                  {compact ? null : <span className="ui-button__label">{t('verse.action.openInJwLibrary')}</span>}
-               </a>
-            ) : null}
-            <div className="vs-studied__note">
-               <VerseNote key={verse.canonicalVerseId} verse={verse} compact={compact} />
-            </div>
-            <span className="vs-studied__spacer" />
-            <IconButton label={t('verse.action.copy', { verse: verse.label })} size="sm" onClick={onCopy}>
-               <Copy size={15} />
-            </IconButton>
-            <IconButton
-               label={showContext ? t('verse.context.hide') : t('verse.context.show')}
-               size="sm"
-               aria-pressed={showContext}
-               onClick={onToggleContext}
-            >
-               <Rows3 size={15} />
-            </IconButton>
-            <IconButton label={t('verse.text.smaller')} size="sm" disabled={!canShrink} onClick={() => onScale(-1)}>
-               <AArrowDown size={16} />
-            </IconButton>
-            <IconButton label={t('verse.text.larger')} size="sm" disabled={!canGrow} onClick={() => onScale(1)}>
-               <AArrowUp size={16} />
-            </IconButton>
+   return (
+      <div className="vs-studied__bar">
+         <div className="vs-studied__steps">
+            {stepLink(previous, 'previous')}
+            {stepLink(next, 'next')}
          </div>
-      </section>
+         {phone ? save : readInContext}
+         {phone ? readInContext : save}
+         {jwLink}
+         {!editing && noteTrigger}
+         {!phone && <span className="vs-studied__spacer" />}
+         {copyButton}
+         {contextButton}
+         {smallerButton}
+         {largerButton}
+         {editing && (
+            <div className="vs-studied__note">
+               <Suspense fallback={null}>
+                  <NoteEditor key={verseId} verse={verse} rows={3} autoFocus={open && note.length === 0} className="anim-fade-in" />
+               </Suspense>
+            </div>
+         )}
+      </div>
    );
 }

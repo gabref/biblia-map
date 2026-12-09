@@ -67,3 +67,37 @@ test('Tab reaches a verified checkbox and Space toggles it', async ({ page }) =>
    await expect(checkbox).toBeChecked();
    await expect(page.getByText('1 mark not exported')).toBeVisible();
 });
+
+test('on a phone the marks bar sits above the tab bar, the targets are 44px and the keyboard hides the bar', async ({ page }) => {
+   await page.setViewportSize({ width: 390, height: 844 });
+   const bar = page.locator('.review-marks');
+   const tabs = page.locator('.nav-list');
+   await expect(bar).toBeVisible();
+   const [ barBox, tabsBox ] = [ await bar.boundingBox(), await tabs.boundingBox() ];
+   expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(tabsBox!.y + 1);
+   expect(barBox!.x).toBeLessThanOrEqual(1);
+   expect(barBox!.width).toBeGreaterThanOrEqual(await page.evaluate(() => { const m = document.querySelector('.main-surface')!; return m.getBoundingClientRect().width - (m.scrollWidth > m.clientWidth ? 0 : m.offsetWidth - m.clientWidth); }) - 1);
+   const open = page.getByRole('table').getByRole('button', { name: 'Open' }).first();
+   expect((await open.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+   const tick = page.getByRole('checkbox', { name: 'Verified: Abraham' }).locator('..');
+   expect((await tick.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+   const search = page.getByRole('searchbox');
+   expect(await search.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+   expect((await search.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+   await search.focus();
+   await expect(bar).toBeHidden();
+   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('on a phone the status chips fade only an edge with chips behind it', async ({ page, isMobile }) => {
+   test.skip(!isMobile, 'phone layout');
+   const chips = page.locator('.review-chips');
+   const edges = () => chips.evaluate(el => [ el.dataset.overflowStart, el.dataset.overflowEnd, getComputedStyle(el).maskImage !== 'none' ]);
+   const [ start, end, masked ] = await edges();
+   expect(start).toBe('false');
+   // When everything fits nothing fades; when chips hide past the end, only that edge fades.
+   expect(masked).toBe(end === 'true');
+   if (end !== 'true') return;
+   await chips.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+   await expect.poll(edges).toEqual([ 'true', 'false', true ]);
+});

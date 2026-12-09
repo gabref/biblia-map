@@ -425,9 +425,24 @@ function getHref(): string {
    return window.location.href;
 }
 
+/** Subscribe to one query value without invalidating consumers on unrelated navigation. */
+export function useQueryParam(name: string): string | null {
+   const read = () => new URLSearchParams(window.location.search).get(name);
+   return useSyncExternalStore(subscribe, read, read);
+}
+
+function shellHref(): string {
+   const href = getHref();
+   if (!/^\/+timeline(?:[/?#]|$)/.test(window.location.pathname)) return href;
+   const url = new URL(href);
+   // Timeline view state has its own subscriptions. The outer route only uses the shared params.
+   return url.origin + withQuery(url.pathname, parseParams(url.searchParams)) + url.hash;
+}
+
 /** Current parsed location; re-renders on `navigate()` and browser back/forward. */
-export function useRoute(): ParsedLocation {
-   const href = useSyncExternalStore(subscribe, getHref, getHref);
+export function useRoute(scope: 'full' | 'shell' = 'full'): ParsedLocation {
+   const snapshot = scope === 'shell' ? shellHref : getHref;
+   const href = useSyncExternalStore(subscribe, snapshot, snapshot);
 
    return useMemo(() => parseLocation(new URL(href)), [ href ]);
 }

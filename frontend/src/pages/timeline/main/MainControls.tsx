@@ -1,3 +1,4 @@
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
@@ -5,6 +6,7 @@ import { panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/wind
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import type { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
+import type { ZoneWidths } from '../../../timeline/scale/timeScale';
 import { mainLanes, type MainLane, type MainWindow } from './mainLayout';
 
 export interface MainOptions { allCurves: boolean; hideLow: boolean; arrowLabels: boolean; yearLine: boolean }
@@ -25,25 +27,36 @@ export function MainActions({ books, book, onBook, options, onOptions }: OptionP
    </div>;
 }
 
-export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote }: OptionProps & {
-   lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
-   window: MainWindow; onWindow(window: MainWindow): void; yearNote: string;
-}): React.ReactElement {
+/** The zoom bar of the main chart: inside the controls from 900px, under the chart when narrow (design 4.6). */
+export function MainZoomBar({ window, onWindow }: { window: MainWindow; onWindow(window: MainWindow): void }): React.ReactElement {
    const t = useT(), locale = useLocale();
+   return <ZoomBar label={windowLabel(window, locale)} hint={t('timeline.zoom.hint')}
+      onZoomIn={() => onWindow(zoomWindow(window, 1.5))} onZoomOut={() => onWindow(zoomWindow(window, 1 / 1.5))}
+      onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))}
+      onAll={() => onWindow(null)} allPressed={!window} />;
+}
+
+/**
+ * Lanes, zoom bar and "Show" chips. Narrow (`inSheet`), inside the filters sheet: the lanes group is open in place
+ * (no nested disclosure) and the zoom bar is left out (the view draws it under the chart).
+ */
+export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, inSheet = false }: OptionProps & {
+   lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
+   window: MainWindow; onWindow(window: MainWindow): void; yearNote: string; inSheet?: boolean;
+}): React.ReactElement {
+   const t = useT(), coarse = useMediaQuery('(pointer: coarse)');
    const onlyBible = !zones.widths.modern && !zones.widths.future;
-   return <section className="panel main-controls">
-      <Disclosure label={t('timeline.main.filters')} summary={<small>{t('timeline.main.filtersSummary',
+   const laneRow = <div className="main-row"><span className="eyebrow">{t('timeline.main.lanes')}</span>
+      {mainLanes.map(lane => <button key={lane} type="button" className="main-chip" aria-pressed={lanes.has(lane)}
+         onClick={() => { const next = new Set(lanes); if (!next.delete(lane)) next.add(lane); if (next.size) onLanes(next); }}>
+         {t(`timeline.main.lane.${lane}`)}</button>)}
+   </div>;
+   return <section className={'main-controls' + (inSheet ? ' main-controls--sheet' : ' panel')}>
+      {inSheet ? laneRow : <Disclosure label={t('timeline.main.filters')} summary={<small>{t('timeline.main.filtersSummary',
          { lanes: mainLanes.filter(lane => lanes.has(lane)).map(lane => t(`timeline.main.lane.${lane}`)).join(', ') })}</small>}>
-         <div className="main-row"><span className="eyebrow">{t('timeline.main.lanes')}</span>
-            {mainLanes.map(lane => <button key={lane} type="button" className="main-chip" aria-pressed={lanes.has(lane)}
-               onClick={() => { const next = new Set(lanes); if (!next.delete(lane)) next.add(lane); if (next.size) onLanes(next); }}>
-               {t(`timeline.main.lane.${lane}`)}</button>)}
-         </div>
-      </Disclosure>
-      <ZoomBar label={windowLabel(window, locale)} hint={t('timeline.zoom.hint')}
-         onZoomIn={() => onWindow(zoomWindow(window, 1.5))} onZoomOut={() => onWindow(zoomWindow(window, 1 / 1.5))}
-         onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))}
-         onAll={() => onWindow(null)} allPressed={!window} />
+         {laneRow}
+      </Disclosure>}
+      {!inSheet && <MainZoomBar window={window} onWindow={onWindow} />}
       <div className="main-row"><span className="eyebrow">{t('timeline.main.show')}</span>
          {(['modern', 'future', 'gap'] as const).map(zone => <button type="button" className="main-chip" key={zone}
             aria-pressed={!!zones.widths[zone]} disabled={zone === 'gap' && !zones.widths.modern} onClick={() => zones.toggle(zone)}>
@@ -54,7 +67,24 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
             {t('timeline.yearLine.label')}</button>
          <button type="button" className="main-mini" onClick={onlyBible ? zones.showAll : zones.onlyBible}>
             {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
-         {options.yearLine && <small>{yearNote || t('timeline.main.yearLineHint')}</small>}
+         {options.yearLine && <small>{yearNote || t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</small>}
       </div>
    </section>;
+}
+
+export const defaultOptions: MainOptions = { allCurves: false, hideLow: false, arrowLabels: true, yearLine: false };
+/**
+ * Controls that differ from their default (design 4.1.1): the set, each lane switched off, each "Show" option, a chosen
+ * book, "All curves", "Hide uncertain". Modern era and Future both closed is the state "Bible times only": it counts
+ * once, not once per zone. The gap counts only while the modern era is open (closing the modern era closes the gap).
+ */
+export function filterCount({ set, lanes, widths, options, book }: {
+   set: string; lanes: ReadonlySet<MainLane>; widths: ZoneWidths; options: MainOptions; book: number | null;
+}): number {
+   const bibleOnly = !widths.modern && !widths.future;
+   return Number(set === 'checked') + mainLanes.filter(lane => !lanes.has(lane)).length
+      + (bibleOnly ? 1 : Number(!widths.modern) + Number(!widths.future))
+      + Number(!!widths.modern && !widths.gap)
+      + (Object.keys(defaultOptions) as (keyof MainOptions)[]).filter(key => options[key] !== defaultOptions[key]).length
+      + Number(book !== null);
 }

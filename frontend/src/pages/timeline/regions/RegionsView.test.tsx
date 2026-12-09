@@ -1,15 +1,47 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { formatYear } from '../../../timeline/format/dates';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { span, verified } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
 import { minorPeople, people } from '../../../timeline/__fixtures__/all/people';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { controlTimelineIdle, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { RegionsView } from './RegionsView';
+import { filterCount } from './RegionsControls';
+import { LANE_TYPES } from './regionsLayout';
 
-beforeEach(clearTimelineCache);
-afterEach(() => vi.restoreAllMocks());
+// The fixture lanes are short: a test can shrink the phone height budget to see it cut lanes.
+const budget = vi.hoisted(() => ({ value: undefined as number | undefined }));
+const regionShellRender = vi.hoisted(() => vi.fn());
+vi.mock('./RegionsControls', async importOriginal => {
+   const controls = await importOriginal<typeof import('./RegionsControls')>();
+   return { ...controls, filterCount: (...args: Parameters<typeof controls.filterCount>) => {
+      regionShellRender();
+      return controls.filterCount(...args);
+   } };
+});
+vi.mock('./regionsLayout', async importOriginal => {
+   const layout = await importOriginal<typeof import('./regionsLayout')>();
+   return { ...layout, budgetCollapsed: (...args: Parameters<typeof layout.budgetCollapsed>) => {
+      const [ contents, scale, locale, geometry ] = args;
+      return layout.budgetCollapsed(contents, scale, locale, { ...geometry, budget: budget.value ?? geometry.budget });
+   } };
+});
+
+let idle: ReturnType<typeof controlTimelineIdle>;
+beforeEach(() => {
+   clearTimelineCache();
+   regionShellRender.mockClear();
+   idle = controlTimelineIdle();
+});
+afterEach(() => {
+   cleanup();
+   vi.useRealTimers();
+   vi.restoreAllMocks();
+   vi.unstubAllGlobals();
+   budget.value = undefined;
+});
 
 function renderView(query = '', fail?: string[], override?: Record<string, unknown>) {
    const { requests } = mockTimelineFetch({ fail, override });
@@ -89,13 +121,18 @@ it('keeps only lanes inside the observation margin mounted', async () => {
       expect(within(el as HTMLElement).getByRole('img')).toBeInTheDocument();
       intersect(false);
       expect(within(el as HTMLElement).queryByRole('img')).toBeNull();
-   } finally { vi.unstubAllGlobals(); }
+   } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
 it.each([ 'core.json', 'research/index.json' ])('recovers the Regions chart after retrying %s', async file => {
    const path = 'all/' + file, fail = [path];
    const requests = renderView('', fail);
-   expect(await screen.findByRole('alert', {}, { timeout: 5000 })).toHaveTextContent(path);
+   if (file === 'research/index.json') {
+      await screen.findByRole('img', { name: /^Judah/ });
+      await waitFor(() => expect(idle.scheduled).toBe(true));
+      await act(async () => { idle.flush(); });
+   }
+   expect(await screen.findByRole('alert')).toHaveTextContent(path);
    fail.pop();
    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
    await screen.findByRole('img', { name: /^Judah/ });
@@ -150,7 +187,7 @@ it('resolves former and minor selections, and clears stale details on set change
 it('keeps the extended year window adjustable on the period strip in the checked set', async () => {
    renderView('?set=checked');
    fireEvent.click(await screen.findByRole('button', { name: 'After 100 C.E. →' }));
-   const end = screen.getByRole('slider', { name: 'End of the window' });
+   const end = await screen.findByRole('slider', { name: 'End of the window', value: { now: 2050 } });
    expect(end).toHaveAttribute('aria-valuenow', '2050');
    expect(end).toHaveAttribute('aria-valuemax', '2050');
    fireEvent.keyDown(end, { key: 'ArrowLeft' });
@@ -163,24 +200,35 @@ it('opens a link covering the entire extended axis and retains its modern year',
    expect(screen.getByRole('slider', { name: 'End of the window' })).toHaveAttribute('aria-valuenow', '2050');
 });
 
+const watchNativeListeners = () => vi.spyOn(HTMLElement.prototype, 'addEventListener');
+
+function waitForNativeListener(listeners: ReturnType<typeof watchNativeListeners>, host: Element, type: string) {
+   // The SVG can commit before the host's native listener is attached by a passive effect.
+   return waitFor(() => expect(listeners.mock.calls.some(([event], index) =>
+      event === type && listeners.mock.contexts[index] === host)).toBe(true));
+}
+
 it('allows a plain wheel and zooms at the pointer on Ctrl or Command wheel', async () => {
+   const listeners = watchNativeListeners();
    renderView();
-   await screen.findByRole('img', { name: /^Judah/ });
-   const wheel = (opts: WheelEventInit) => {
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   // Desktop listens on the well. Zoom can replace the lane SVGs, but not this host.
+   const well = lane.closest('.regions-well')!.firstElementChild!;
+   await waitForNativeListener(listeners, well, 'wheel');
+   const wheel = async (opts: WheelEventInit) => {
       const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: -120, ...opts });
-      const lane = screen.getAllByRole('img')[0];
-      act(() => { lane.dispatchEvent(event); });
+      await act(async () => { well.dispatchEvent(event); });
       return event;
    };
-   expect(wheel({}).defaultPrevented).toBe(false);
+   expect((await wheel({})).defaultPrevented).toBe(false);
    expect(location.search).toBe('');
-   expect(wheel({ ctrlKey: true }).defaultPrevented).toBe(true);
+   expect((await wheel({ ctrlKey: true })).defaultPrevented).toBe(true);
    const getSpan = () => {
       const [lo, hi] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
       return hi - lo;
    };
    expect(getSpan()).toBe(2750);
-   expect(wheel({ metaKey: true }).defaultPrevented).toBe(true);
+   expect((await wheel({ metaKey: true })).defaultPrevented).toBe(true);
    expect(getSpan()).toBeCloseTo(2750 / 1.5, 0);
 });
 
@@ -231,7 +279,7 @@ it('keeps the modern year when resizing the grip to the full axis until All is p
    const strip = start.closest('[role="group"]') as HTMLElement;
    fireEvent.click(within(strip).getByRole('button', { name: 'All' }));
    expect(new URLSearchParams(location.search).has('win')).toBe(false);
-   expect(screen.getByRole('heading', { name: 'Contemporaries in 100 C.E.' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Contemporaries in 100 C.E.' })).toBeVisible();
 });
 
 it('shows unknown and approximate life dates alongside the activity sparkline', async () => {
@@ -262,4 +310,272 @@ it('shows the pending mark and removed-link count in All people and keyboard-acc
    expect(detail).toHaveTextContent('to be verified');
    expect(detail).toHaveTextContent('1 link not yet verified');
    expect(marker).toHaveAccessibleDescription(/1 link not yet verified/);
+});
+
+// ---------- Phones (design 5.9) ----------
+
+function mockMedia(queries: string[]): void {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: queries.includes(query), media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+const NARROW = '(width < 900px)';
+
+it('counts the filters that differ from their defaults', () => {
+   const roots = checkedCore.regions.filter(r => !r.parent);
+   const lanes = new Set(LANE_TYPES);
+   expect(filterCount({ lanes, regions: null, roots, set: 'all' })).toBe(0);
+   expect(filterCount({ lanes, regions: new Set(roots.map(r => r.id)), roots, set: 'all' })).toBe(0);
+   expect(filterCount({ lanes, regions: null, roots, set: 'checked' })).toBe(1);
+   lanes.delete('world');
+   lanes.delete('events');
+   expect(filterCount({ lanes, regions: null, roots, set: 'all' })).toBe(2);
+   expect(filterCount({ lanes, regions: new Set([ roots[0].id ]), roots, set: 'checked' })).toBe(2 + roots.length - 1 + 1);
+});
+
+it('narrow: the controls move to the filters sheet and the zoom bar sits under the chart', async () => {
+   mockMedia([ NARROW ]);
+   try {
+      renderView('?win=-700..-500');
+      await screen.findByRole('img', { name: /^Judah/ });
+      expect(screen.queryByRole('group', { name: 'Lanes' })).toBeNull();
+      const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
+      const chart = screen.getByRole('region', { name: /^Regions and people: scroll sideways/ });
+      expect(chart.compareDocumentPosition(zoomIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+      const lanes = await screen.findByRole('group', { name: 'Lanes' });
+      fireEvent.click(within(lanes).getByRole('button', { name: 'World history' }));
+      expect(screen.getByRole('button', { name: 'Filters, 1 active', hidden: true })).toBeInTheDocument();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: lanes with people but no event or chapter in the window start collapsed, until a lane is toggled by hand', async () => {
+   mockMedia([ NARROW ]);
+   try {
+      renderView('?win=-625..-610');
+      expect(await screen.findByRole('button', { name: 'Expand Babylonia' })).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Expand Babylonia' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Collapse Judah' }));
+      expect(screen.getByRole('button', { name: 'Collapse Babylonia' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Expand Judah' })).toBeInTheDocument();
+      // A new window derives them again.
+      fireEvent.click(screen.getByRole('button', { name: 'Move back' }));
+      expect(new URLSearchParams(location.search).get('win')).not.toBe('-625..-610');
+      expect(screen.getByRole('button', { name: 'Expand Babylonia' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Show all regions' }));
+      expect(screen.getByRole('button', { name: 'Collapse Babylonia' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Show all regions' })).toBeNull();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: opens the busiest lane first within the height budget; a hand toggle wins until the window changes', async () => {
+   mockMedia([ NARROW ]);
+   budget.value = 1;
+   try {
+      renderView('?win=-700..-500');
+      // Judah has the most events and chapters: it opens even past the budget, Babylonia does not fit.
+      expect(await screen.findByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByRole('button', { name: 'Expand Babylonia' })).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(screen.getByRole('button', { name: 'Expand Babylonia' }));
+      expect(screen.getByRole('button', { name: 'Collapse Babylonia' })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Move forward' }));
+      expect(screen.getByRole('button', { name: 'Expand Babylonia' })).toBeInTheDocument();
+      budget.value = undefined;
+      fireEvent.click(screen.getByRole('button', { name: 'Move back' }));
+      expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Collapse Babylonia' })).toBeInTheDocument();
+   } finally { budget.value = undefined; cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: says so when every lane is collapsed because nothing is in the window', async () => {
+   mockMedia([ NARROW ]);
+   try {
+      renderView('?win=-1000..-700');
+      expect(await screen.findByText('No region has entries in this period.')).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Show all regions' }));
+      expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
+      expect(screen.queryByText('No region has entries in this period.')).toBeNull();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('desktop keeps every lane open and the zoom bar in the controls', async () => {
+   renderView('?win=-625..-610');
+   expect(await screen.findByRole('button', { name: 'Collapse Babylonia' })).toBeInTheDocument();
+   expect(screen.queryByRole('button', { name: 'Show all regions' })).toBeNull();
+   expect(screen.getByRole('button', { name: 'Zoom in' }).closest('.regions-controls')).not.toBeNull();
+});
+
+it('lays the chart out at the host width, which is the natural 1110 in scroll mode', async () => {
+   const width = Object.getOwnPropertyDescriptor(Element.prototype, 'clientWidth')!;
+   Object.defineProperty(Element.prototype, 'clientWidth', { configurable: true,
+      get(this: Element) { return this.classList.contains('tl-chart-host') ? 1110 : 313; } });
+   try {
+      renderView('?win=-700..-500');
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      const height = Number(lane.getAttribute('viewBox')!.split(' ')[3]);
+      const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
+      expect(parseFloat(hit.style.height)).toBeCloseTo(13 / height * 100, 3);
+   } finally { Object.defineProperty(Element.prototype, 'clientWidth', width); }
+});
+
+it('narrow: a tap on an event opens it in the selection sheet instead of a hover card', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?win=-700..-500');
+      const marker = await screen.findByRole('button', { name: 'Fall of Babylon' });
+      fireEvent.pointerDown(marker, { pointerType: 'touch' });
+      act(() => marker.focus());
+      fireEvent.click(marker);
+      expect(screen.queryByRole('tooltip')).toBeNull();
+      const sheet = await screen.findByRole('dialog', { name: 'Event' });
+      expect(await within(sheet).findByRole('heading', { name: /Fall of Babylon/ })).toBeVisible();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: a tap on a person bar selects them and opens the sheet', async () => {
+   mockMedia([ NARROW ]);
+   try {
+      renderView('?win=-700..-500');
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      fireEvent.click(within(lane).getByText(/^Daniel ·/, { selector: 'title' }).parentElement!);
+      expect(window.location.search).toContain('sel=daniel');
+      const sheet = await screen.findByRole('dialog', { name: 'Person' });
+      expect(await within(sheet).findByRole('heading', { name: 'Daniel' })).toBeVisible();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow on touch: "About this view" uses touch wording, not the mouse', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?win=-700..-500');
+      fireEvent.click(await screen.findByRole('button', { name: 'About this view' }));
+      expect(screen.getByText(/Tap any bar or name to open the card/)).toBeVisible();
+      expect(screen.queryByText(/follows the mouse/)).toBeNull();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: each lane label’s hit area stays inside its own row, so neighbours never overlap', async () => {
+   mockMedia([ NARROW, '(max-width: 760px), (pointer: coarse)' ]);
+   try {
+      renderView('?win=-625..-610');
+      await screen.findByRole('img', { name: /^Babylonia/ });
+      for (const family of document.querySelectorAll('.tl-lane-labels')) {
+         const labels = [ ...family.querySelectorAll<HTMLElement>('.regions-lane-label') ].map(el => ({
+            top: parseFloat(el.style.marginTop) / 100 * 1110 - 1,
+            rowHeight: parseFloat(el.style.getPropertyValue('--lane-row-h')),
+            collapsed: el.querySelector('button')?.getAttribute('aria-expanded') === 'false',
+         })).sort((a, b) => a.top - b.top);
+         for (const [ i, label ] of labels.entries()) {
+            const hit = Math.min(44, label.rowHeight);
+            expect(hit).toBeGreaterThan(0);
+            if (label.collapsed) expect(label.rowHeight).toBe(44);
+            if (labels[i + 1]) expect(label.top + hit).toBeLessThanOrEqual(labels[i + 1].top + 0.01);
+         }
+      }
+      expect(document.querySelectorAll('.regions-lane-label').length).toBeGreaterThan(1);
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('narrow: a tap resolves by distance to the diamonds; coincident diamonds open the list, a lone one opens itself', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      const first = events.events.find(event => event.id === 'fall-of-babylon')!;
+      const second = { ...first, id: 'second-event', title: { en: 'Second event', it: 'Secondo evento' } };
+      renderView('?win=-700..-500', undefined, { 'all/events.json': { events: [ ...events.events, second ] } });
+      const lane = await screen.findByRole('img', { name: /^Babylonia/ });
+      // jsdom lays the lane out at 0×0, so the drawing maps 1:1 to client px.
+      const [ x, y ] = /^M([\d.]+) ([\d.]+)/.exec(within(lane).getAllByText('Fall of Babylon')[0].parentElement!.querySelector('path')!.getAttribute('d')!)!
+         .slice(1).map(Number);
+      const hit = screen.getByRole('button', { name: 'Fall of Babylon' });
+      // Unlabelled on touch: centred on its diamond.
+      fireEvent.click(hit, { detail: 1, clientX: x + 4, clientY: y + 3.4 });
+      expect(await screen.findByRole('dialog', { name: '2 entries here' })).toBeVisible();
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      // The same button, tapped far from both diamonds: only its own event.
+      fireEvent.click(hit, { detail: 1, clientX: x + 60, clientY: y + 3.4 });
+      expect(await screen.findByRole('dialog', { name: 'Event' })).toBeVisible();
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
+it('shows a live pointer year and persists it once on leaving the chart', async () => {
+   renderView('?year=-600&win=-800..-400');
+   const svg = await screen.findByRole('img', { name: /^Judah/ });
+   const host = svg.closest('.regions-chart')!;
+   vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
+   fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 623 });
+   expect(window.location.search).toContain('year=-600');
+   fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 860 });
+   await waitFor(() => expect(host.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
+   expect(window.location.search).toContain('year=-600');
+   fireEvent.pointerLeave(host, { pointerType: 'mouse' });
+   expect(window.location.search).toContain('year=-500');
+});
+
+function touch(host: Element, type: string, xs: number[]) {
+   const event = new Event(type, { bubbles: true, cancelable: true });
+   Object.defineProperty(event, 'touches', { value: xs.map(clientX => ({ clientX, clientY: 150 })) });
+   host.dispatchEvent(event);
+   return event;
+}
+
+async function pinchHost(listeners: ReturnType<typeof watchNativeListeners>) {
+   const chart = await screen.findByRole('img', { name: /^Judah/ });
+   const host = chart.closest('.regions-chart')!;
+   vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 400));
+   await waitForNativeListener(listeners, host, 'touchmove');
+   return host;
+}
+
+async function previewPinch(host: Element) {
+   vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+   await act(async () => {
+      touch(host, 'touchstart', [270, 370]);
+      expect(touch(host, 'touchmove', [220, 420]).defaultPrevented).toBe(true);
+      vi.advanceTimersToNextFrame();
+   });
+}
+
+it('previews a pinch in the drawing without rerendering controls or changing the table window', async () => {
+   const listeners = watchNativeListeners();
+   renderView('?win=-1050..80');
+   const host = await pinchHost(listeners);
+   // Flush startup data-hook updates before counting renders caused by the gesture.
+   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Show as a table' })); });
+   const rows = () => [...screen.getByRole('table').querySelectorAll('tr')].map(row => row.textContent);
+   const originalRows = rows();
+   const renders = regionShellRender.mock.calls.length;
+   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   const before = drawing();
+
+   await previewPinch(host);
+   expect(drawing()).not.toBe(before);
+   expect(regionShellRender).toHaveBeenCalledTimes(renders);
+   expect(rows()).toEqual(originalRows);
+   expect(window.location.search).toContain('win=-1050..80');
+   await act(async () => { touch(host, 'touchend', []); });
+   expect(window.location.search).not.toContain('win=-1050..80');
+});
+
+it('keeps collapsed touch lanes 44px tall through a sampled pinch preview', async () => {
+   mockMedia([NARROW, '(pointer: coarse)', '(max-width: 760px), (pointer: coarse)']);
+   const listeners = watchNativeListeners();
+   const initialWindow = 'win=-1050..80';
+   renderView('?' + initialWindow);
+   const host = await pinchHost(listeners);
+   const open = screen.queryByRole('button', { name: 'Collapse Judah' });
+   if (open) await act(async () => { fireEvent.click(open); });
+   const rowHeight = () => screen.getByRole('button', { name: 'Expand Judah' }).parentElement!.style.getPropertyValue('--lane-row-h');
+   const drawing = () => screen.getByRole('img', { name: /^Judah/ }).querySelector('[data-window-track]')!.innerHTML;
+   expect(rowHeight()).toBe('44px');
+   const before = drawing();
+
+   await previewPinch(host);
+   // A matrix on the old track is not enough. The sampled geometry must have changed.
+   expect(drawing()).not.toBe(before);
+   expect(window.location.search).toContain(initialWindow);
+   expect(rowHeight()).toBe('44px');
+   await act(async () => { touch(host, 'touchend', []); });
+   expect(window.location.search).not.toContain(initialWindow);
 });

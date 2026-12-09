@@ -1,14 +1,18 @@
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
-import type { RouteParams } from '../../../routing/routes';
+import { chapterHref, type RouteParams } from '../../../routing/routes';
+import type { Book } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
-import { whenMid } from '../../../timeline/format/dates';
+import { formatDated, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName } from '../../../timeline/format/entries';
 import { clampWindow, WINDOW_BOUNDS } from '../../../timeline/scale/windows';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { SelectionPanel } from '../../../timeline/ui/SelectionPanel';
+import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
+import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
@@ -17,7 +21,7 @@ import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { ChapterDetail } from './ChapterDetail';
 import { MainChart } from './MainChart';
-import { MainActions, MainControls, type MainOptions } from './MainControls';
+import { defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, type MainOptions } from './MainControls';
 import { defaultWidths, mainLanes, mainScale, visible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
@@ -44,34 +48,73 @@ function Picker({ store, onPin, onTarget, minor }: {
    </div>;
 }
 
-function MainContent({ store, params, datasetId, book, onBook, options, onOptions }: {
+/** What the selection sheet shows (design 4.5): one entry, or the chapters under one tap until one is picked. */
+type Sheet = { ids: string[]; picked: string | null };
+const single = (id: string): Sheet => ({ ids: [ id ], picked: id });
+
+/** A mark picked on a phone (design 4.5): the entry in a bottom sheet; "Open in BibliaMap" for a chapter. */
+function MainSelectionSheet({ store, sheet, params, onClose, onPick, onBack, onShowInChart, returnFocus }: {
+   store: TimelineStore; sheet: Sheet | null; params: RouteParams; onClose(): void; onPick(id: string): void; onBack(): void;
+   onShowInChart(chapterId: string): void; returnFocus: React.RefObject<HTMLElement | null>;
+}): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const id = sheet?.picked ?? null;
+   const state = useResolvedEntry(store, id);
+   const found = state.status === 'found' ? state.entry : null;
+   const footer = found?.kind === 'chapter' && <SheetOpenLink reference={chapterName(found.row.id, store, locale)}
+      href={chapterHref({ bookNumber: found.row.book, chapterNumber: found.row.chapter }, params)} />;
+   const list = !!sheet && sheet.ids.length > 1;
+   return <SelectionSheet open={sheet !== null} onClose={onClose} returnFocus={returnFocus} footer={footer || undefined}
+      title={found ? entryName(found, store, locale) : id ?? (sheet ? t('timeline.selection.several', { count: sheet.ids.length }) : '')}>
+      {id !== null ? <>{list && <SelectionBack onBack={onBack} />}
+         <EntrySelection store={store} entry={state} id={id} params={params} onShowInChart={onShowInChart} /></>
+         : sheet && <SelectionList onPick={onPick} items={sheet.ids.flatMap(chapter => {
+            const entry = store.get(chapter);
+            return entry?.kind === 'chapter' ? [ { id: chapter, title: chapterName(chapter, store, locale),
+               meta: entry.row.written ? formatDated(entry.row.written, locale) : t('timeline.main.dateNotVerified') } ] : [];
+         })} />}
+   </SelectionSheet>;
+}
+
+function MainContent({ store, params, datasetId, book, onBook, books, options, onOptions }: {
    store: TimelineStore; params: RouteParams; datasetId: string; book: number | null; onBook(book: number | null): void;
-   options: MainOptions; onOptions(value: MainOptions): void;
+   books: Book[]; options: MainOptions; onOptions(value: MainOptions): void;
 }): React.ReactElement {
    const t = useT();
-   const rawPins = [...new Set((useViewParam('pin') ?? '').split(',').filter(Boolean))].slice(-4);
+   const narrow = useTimelineNarrow();
+   const [ sheet, setSheet ] = useState<Sheet | null>(null);
+   const region = useRef<HTMLElement | null>(null);
+   const pinParam = useViewParam('pin');
+   const rawPins = useMemo(() => [...new Set((pinParam ?? '').split(',').filter(Boolean))].slice(-4), [pinParam]);
    const pinEntry = useResolvedEntry(store, rawPins.at(-1) ?? null);
-   const pins = rawPins.flatMap(id => {
+   const pins = useMemo(() => rawPins.flatMap(id => {
       const entry = store.get(id);
       return entry?.kind === 'chapter' ? [entry.row.id] : [];
-   }).filter((id, i, all) => all.indexOf(id) === i);
-   const rawSel = useViewParam('sel'), selection = parseTarget(rawSel, store);
+   }).filter((id, i, all) => all.indexOf(id) === i), [store, store.version, rawPins]);
+   const rawSel = useViewParam('sel');
+   const selection = useMemo(() => parseTarget(rawSel, store), [rawSel, store, store.version]);
    const targetId = selection && 'id' in selection ? selection.id : null;
    const selected = useResolvedEntry(store, targetId);
    // Former Main links used pin for a person. Keep resolving those links through the same store.
    const legacy = !rawSel && pinEntry.status === 'found' && pinEntry.entry.kind !== 'chapter';
    const candidate = legacy ? pinEntry.entry : selected.entry;
    const entry = candidate && (candidate.kind === 'person' || candidate.kind === 'event' || candidate.kind === 'group') ? candidate : null;
-   const target: Target | null = entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection;
-   const rawWindow = parseWindow(useViewParam('win'));
-   const window: MainWindow = rawWindow ? clampWindow(...rawWindow) ?? [...WINDOW_BOUNDS] : null;
+   const target = useMemo<Target | null>(() =>
+      entry ? { kind: entry.kind, id: entry.row.id } : targetId ? null : selection, [entry, targetId, selection]);
+   const rawWindow = useViewParam('win');
+   const window = useMemo<MainWindow>(() => {
+      const parsed = parseWindow(rawWindow);
+      return parsed ? clampWindow(...parsed) ?? [...WINDOW_BOUNDS] : null;
+   }, [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
    const [yearNote, setYearNote] = useState('');
    const zones = useZoneWidths(defaultWidths, { total: 1092, mainMin: 520 });
-   const scale = mainScale(store, window, zones.widths);
-   const chapters = store.chapters().filter(c => !book || c.book === book);
-   const drawable = chapters.filter(c => visible(c.written, scale));
+   const { gap, modern, future } = zones.widths;
+   const widths = useMemo(() => ({ gap, modern, future }), [gap, modern, future]);
+   const scale = useMemo(() => mainScale(store, window, widths), [store, window, widths]);
+   const chapters = useMemo(() => store.chapters().filter(c => !book || c.book === book), [store, book]);
+   const drawable = useMemo(() => chapters.filter(c => visible(c.written, scale)), [chapters, scale]);
    const focus = chapters.find(c => c.id === (hover ?? pins.at(-1))) ?? drawable.find(c => c.id === 'jeremiah-25')
       ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
 
@@ -83,6 +126,11 @@ function MainContent({ store, params, datasetId, book, onBook, options, onOption
       if (!pins.includes(id) && item?.kind === 'chapter' && book && item.row.book !== book) onBook(null);
       setHover(null);
       setViewParams({ pin: writePins(pins.includes(id) ? pins.filter(p => p !== id) : [...pins, id]) });
+   }
+   /** Narrow: show a chapter in the sheet and pin it if it is not pinned yet (`ids`: the list it was picked from). */
+   function pickChapter(id: string, ids: string[] = [ id ]) {
+      setSheet({ ids, picked: id });
+      if (!pins.includes(id)) togglePin(id);
    }
    function focusChapter(id: string) {
       const entry = store.get(id);
@@ -104,45 +152,74 @@ function MainContent({ store, params, datasetId, book, onBook, options, onOption
       pinEntry.status === 'notShown' || (legacy && !entry) ? rawPins.at(-1) : null;
    const error = selected.status === 'error' ? selected : pinEntry.status === 'error' ? pinEntry : null;
    const index = chapters.indexOf(focus);
+   const prev = index > 0 ? () => focusChapter(chapters[index-1].id) : undefined;
+   const next = index+1 < chapters.length ? () => focusChapter(chapters[index+1].id) : undefined;
    if (!focus) return <p>{t('timeline.notShown')}</p>;
    const prophecies = focus.prophecies.flatMap(id => {
       const entry = store.get(id);
       return entry?.kind === 'prophecy' ? [entry.row] : [];
    });
+   const count = filterCount({ set: store.set, lanes, widths: zones.widths, options, book });
    return <>
-      <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, yearNote }} />
+      <TimelineFilters count={count}>
+         {narrow && <MainActions {...{ books, book, onBook, options, onOptions }} />}
+         <MainControls {...{ lanes, onLanes: setLanes, options, onOptions, zones, window, onWindow, yearNote }} inSheet={narrow} />
+      </TimelineFilters>
       {error && <ErrorState title={t('timeline.error.title')} error={error.error} onRetry={error.retry} />}
       {missing && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: missing })}</p>}
       <section className="well main-well">
-         <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} />
+         <ChapterHeader store={store} chapter={focus} {...{ prophecies, params, pins }} onUnpin={togglePin} onPrev={prev} onNext={next} />
          {target ? <WhoSpeaksBar key={formatTarget(target)} {...{ store, target, scale, book }} windowed={!!window}
-            onClear={() => changeTarget(null)} onChapter={focusChapter} /> : <p className="caption">{t('timeline.main.hint')}</p>}
-         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={zones.widths} focus={focus.id}
-            onYearNote={setYearNote} onHover={setHover} onPin={togglePin} onTarget={changeTarget} onZone={zones.set}
+            onClear={() => changeTarget(null)} onChapter={focusChapter} /> : !narrow && <p className="caption">{t('timeline.main.hint')}</p>}
+         <MainChart {...{ store, lanes, window, options, pins, target, book, onWindow }} widths={widths} focus={focus.id}
+            below={narrow && <MainZoomBar window={window} onWindow={onWindow} />} regionRef={region}
+            onYearNote={setYearNote} onHover={setHover} onZone={zones.set}
+            onPin={id => {
+               // Narrow, a tap on a mark opens its selection sheet (4.5): a pinned chapter's sheet opens again and
+               // only the pin chip (or the sheet) unpins it.
+               if (!narrow) togglePin(id);
+               else pickChapter(id);
+            }}
+            onChapters={narrow ? ids => ids.length === 1 ? pickChapter(ids[0]) : setSheet({ ids, picked: null }) : undefined}
+            onTarget={next => {
+               if (narrow && next && 'id' in next && formatTarget(next) !== formatTarget(target)) setSheet(single(next.id));
+               changeTarget(next);
+            }}
+            onReselect={narrow ? id => setSheet(single(id)) : undefined}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
          <Disclosure label={t('timeline.main.pick')}>
             <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
          </Disclosure>
       </section>
       {entry && <SelectionPanel store={store} entry={entry} params={params} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />}
-      <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={index > 0 ? () => focusChapter(chapters[index-1].id) : undefined}
-         onNext={index+1 < chapters.length ? () => focusChapter(chapters[index+1].id) : undefined} />
+      <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} />
+      {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
+         onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}
+         onShowInChart={id => { setSheet(null); focusChapter(id); }} />}
    </>;
 }
 
 export function MainView({ params, datasetId }: TimelineViewProps): React.ReactElement {
    const t = useT();
+   const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
    const state = useTimeline(FIRST_FILES.main, { idle: ['research/index.json'] });
    const [book, setBook] = useState<number | null>(null);
-   const [options, onOptions] = useState<MainOptions>({ allCurves: false, hideLow: false, arrowLabels: true, yearLine: false });
+   const [options, onOptions] = useState<MainOptions>(defaultOptions);
    const store = state.status === 'ready' ? state.store : null;
    const written = new Set(store?.chapters().filter(c => c.written).map(c => c.book));
    const books = store?.core().books.filter(b => written.has(b.book)) ?? [];
    const activeBook = book && written.has(book) ? book : null;
-   return <div className="main-timeline"><TimelineLayout view="main" title={t('timeline.view.main.title')} description={t('timeline.view.main.description')}
-      actions={store && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
+   // Narrow: the hints sit in "About this view", in touch wording on a touch screen (4.1, 1.6).
+   const about = narrow && <>
+      <p>{t(coarse ? 'timeline.main.hintTouch' : 'timeline.main.hint')}</p>
+      <p>{t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}</p>
+      <p>{t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</p>
+   </>;
+   return <div className="main-timeline"><TimelineLayout view="main" title={t('timeline.view.main.title')} description={t(coarse ? 'timeline.view.main.descriptionTouch' : 'timeline.view.main.description')}
+      about={about || undefined}
+      actions={store && !narrow && <MainActions {...{ books, options, onOptions }} book={activeBook} onBook={setBook} />}>
       <TimelineGate state={state} isEmpty={s => !s.chapters().some(c => c.written)}>
-         {s => <MainContent key={s.set} store={s} {...{ params, datasetId, options, onOptions }} book={activeBook} onBook={setBook} />}
+         {s => <MainContent key={s.set} store={s} {...{ params, datasetId, options, onOptions, books }} book={activeBook} onBook={setBook} />}
       </TimelineGate>
    </TimelineLayout></div>;
 }

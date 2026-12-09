@@ -1,9 +1,8 @@
-import { useRoute, navigate } from '../routing/routes';
+import { useQueryParam, navigate } from '../routing/routes';
 
 export type ViewParam = 'pin' | 'sel' | 'win' | 'year' | 'era' | 'line' | 'mode' | 'body' | 'pick' | 'journey';
 export function useViewParam(name: ViewParam): string | null {
-   useRoute();
-   return new URLSearchParams(window.location.search).get(name);
+   return useQueryParam(name);
 }
 export function setViewParams(patch: Partial<Record<ViewParam, string | null>>): void {
    const url = new URL(window.location.href);

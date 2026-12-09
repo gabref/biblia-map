@@ -1,28 +1,57 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { flushSync } from 'react-dom';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../i18n';
+import { prefersReducedMotion } from '../../lib/motion';
 import { formatRange, formatYear } from '../format/dates';
 import { layoutSegments, segmentWindow, type PeriodSegment } from '../scale/periods';
 import { clampWindow, MIN_WINDOW, panWindow, WINDOW_BOUNDS, windowLabel } from '../scale/windows';
+import './periodStrip.css';
 
 type WindowRange = [ number, number ];
 type Part = 'start' | 'end' | 'window';
 export interface PeriodStripProps {
    segments: readonly PeriodSegment[]; window: WindowRange | null;
    onWindow(window: WindowRange | null): void; yearMark?: number | null; label?: string;
+   /** The part of the window the chart shows (ChartScroll's visible range); drawn as a band when narrower than the window. */
+   visible?: WindowRange | null;
 }
 
-export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label }: PeriodStripProps): React.ReactElement {
+/** How far a grip's touch hit area reaches into the window: 27px, cut so the middle 16px always moves the window. */
+export function gripReach(windowPx: number): number {
+   return Math.max(0, Math.min(27, (windowPx - 16) / 2));
+}
+
+export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label, visible }: PeriodStripProps): React.ReactElement {
    const t = useT(), locale = useLocale();
+   const coarse = useMediaQuery('(pointer: coarse)');
    const box = useRef<HTMLDivElement>(null);
    const trackRef = useRef<HTMLDivElement>(null);
    const [ boxWidth, resize ] = useState(0);
    const [ scroll, setScroll ] = useState(0);
+   const scrollPosition = useRef(0);
    useLayoutEffect(() => {
-      const el = box.current!;
-      const measure = () => resize(el.clientWidth);
-      measure();
-      if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(measure);
+      const el = box.current;
+      if (!el) return;
+      if (typeof ResizeObserver === 'undefined') {
+         // Let the browser lay out the initial strip before the legacy read.
+         let frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => resize(el.clientWidth));
+         });
+         return () => cancelAnimationFrame(frame);
+      }
+      // The box has a border but no inline padding. Round like clientWidth,
+      // without querying layout while the chart is mounting.
+      let measured = false;
+      const observer = new ResizeObserver(([ entry ]) => {
+         const width = Math.round(entry.contentRect.width);
+         if (measured) resize(width);
+         else if (width > 0) {
+            // Commit the initial usable width before the observer's paint.
+            measured = true;
+            flushSync(() => resize(width));
+         }
+      });
       observer.observe(el);
       return () => observer.disconnect();
    }, []);
@@ -52,17 +81,42 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
    }
    const a = fraction(range[0]), b = fraction(range[1]);
    const movedEdge = useRef<'start' | 'end' | null>(null);
-   useLayoutEffect(() => {
+   function scrollBox(left: number, smooth = false) {
       const el = box.current;
       if (!el) return;
+      const target = Math.max(0, Math.min(left, track - boxWidth));
+      // Reading or writing scrollLeft can itself flush layout. The native
+      // scroll event keeps our position current, and we skip no-op writes.
+      if (target === scrollPosition.current) return;
+      if (smooth && !prefersReducedMotion() && typeof el.scrollTo === 'function') el.scrollTo({ left: target, behavior: 'smooth' });
+      else {
+         scrollPosition.current = target;
+         el.scrollLeft = target;
+      }
+   }
+   useLayoutEffect(() => {
+      if (!boxWidth) return;
       const left = a * track, right = b * track;
       const edge = movedEdge.current;
       movedEdge.current = null;
-      if (!selected && !edge) el.scrollLeft = 0;
-      else if (right - left >= boxWidth) el.scrollLeft = edge === 'end' ? right - boxWidth : left;
-      else if (left < el.scrollLeft) el.scrollLeft = left;
-      else if (right > el.scrollLeft + boxWidth) el.scrollLeft = right - boxWidth;
+      if (!selected && !edge) scrollBox(0);
+      else if (right - left >= boxWidth) scrollBox(edge === 'end' ? right - boxWidth : left);
+      else if (left < scrollPosition.current) scrollBox(left);
+      else if (right > scrollPosition.current + boxWidth) scrollBox(right - boxWidth);
    }, [ a, b, track, boxWidth, !!selected ]);
+
+   // The chart's visible part, inside the window. Kept in view as the chart scrolls.
+   const band = visible ? [ Math.max(a, fraction(visible[0])) * track, Math.min(b, fraction(visible[1])) * track ] as const : null;
+   const showBand = !!band && segments.length > 0 && band[1] > band[0] && band[1] - band[0] < (b - a) * track - 1;
+   const bandKey = showBand ? Math.round(band[0]) + ':' + Math.round(band[1]) : '';
+   useLayoutEffect(() => {
+      if (!boxWidth || !band || !showBand) return;
+      const [ left, right ] = band;
+      let target: number | null = null;
+      if (right - left >= boxWidth || left < scrollPosition.current) target = left - 8;
+      else if (right > scrollPosition.current + boxWidth) target = right - boxWidth + 8;
+      if (target !== null) scrollBox(target, true);
+   }, [ bandKey, boxWidth ]);
 
    function selectRange(next: WindowRange | null) {
       onWindow(next ?? bounds);
@@ -117,19 +171,27 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
          onLostPointerCapture: () => { drag.current = null; }, onKeyDown: (e: KeyboardEvent) => key(e, part) };
    }
    const scrollStep = Math.max(86, 2 * track / (segments.length || 1));
-   return <div className="tl-period" role="group" aria-label={t('timeline.period.aria', { window: windowLabel(selected, locale) })}>
+   // The window is drawn at least 14px wide (CSS); the touch hit areas follow the drawn window.
+   const px = (n: number) => Math.round(n * 100) / 100 + 'px';
+   const shown = Math.max(14, (b - a) * track), reach = px(gripReach(shown)), shift = px(shown - (b - a) * track);
+   let aria = t('timeline.period.aria', { window: windowLabel(selected, locale).replace(/\.$/, '') }); // the template adds its own full stop ("B.C.E." would double it)
+   if (showBand) aria += ' ' + t('timeline.period.visible', { range: formatRange(Math.round(visible![0]), Math.round(visible![1]), locale) });
+   return <div className="tl-period" role="group" aria-label={aria}>
       <span className="eyebrow">{label ?? t('timeline.period.label')}</span>
-      <button type="button" disabled={scroll <= 0} aria-label={t('timeline.period.prev')}
-         onClick={() => { box.current!.scrollLeft -= scrollStep; }}>‹</button>
-      <div className="tl-period-box" ref={box} onScroll={e => setScroll(e.currentTarget.scrollLeft)}>
+      {!coarse && <button type="button" disabled={scroll <= 0} aria-label={t('timeline.period.prev')}
+         onClick={() => { box.current!.scrollLeft -= scrollStep; }}>‹</button>}
+      <div className="tl-period-box" ref={box} onScroll={e => {
+         scrollPosition.current = e.currentTarget.scrollLeft;
+         setScroll(scrollPosition.current);
+      }}>
          <div ref={trackRef} className="tl-period-track" style={{ width: track }}>
             {segments.map((s, i) => <button type="button" key={s.lo + ':' + i} className="tl-period-segment"
                data-visible={s.hi > range[0] && s.lo < range[1]} style={{ width: (spans[i].b - spans[i].a) * track }}
-               title={t('timeline.period.snap', { name: s.title, range: formatRange(s.lo, s.hi, locale) })}
+               title={t(coarse ? 'timeline.period.snapTouch' : 'timeline.period.snap', { name: s.title, range: formatRange(s.lo, s.hi, locale) })}
                onClick={() => selectRange(segmentWindow(s, bounds))}>{s.label}<small>{formatYear(s.lo, locale)}</small></button>)}
             {segments.length > 0 && <>
                <button type="button" className="tl-period-window" style={{ left: a * track, width: (b - a) * track }}
-                  aria-label={t('timeline.period.window')} {...handlers('window')} onClick={e => {
+                  data-all={!selected} aria-label={t('timeline.period.window')} {...handlers('window')} onClick={e => {
                      if (skipClick.current && e.detail) return;
                      const f = e.detail ? (e.clientX - trackRef.current!.getBoundingClientRect().left) / track : (a + b) / 2;
                      selectRange(segmentWindow(segments[indexAt(f)], bounds));
@@ -137,20 +199,22 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
                {([ 'start', 'end' ] as const).map(part => {
                   const left = part === 'start';
                   const value = range[left ? 0 : 1];
-                  return <span key={part} className="tl-period-grip" role="slider" tabIndex={0}
+                  return <span key={part} className="tl-period-grip" data-edge={part} role="slider" tabIndex={0}
                      aria-label={t(`timeline.period.${part}`)} aria-valuemin={left ? bounds[0] : range[0] + MIN_WINDOW}
                      aria-valuemax={left ? range[1] - MIN_WINDOW : bounds[1]} aria-valuenow={value}
-                     aria-valuetext={formatYear(value, locale)} style={{ left: (left ? a : b) * track - (left ? 0 : 10) }}
+                     aria-valuetext={formatYear(value, locale)} style={{ left: (left ? a : b) * track - (left ? 0 : 10), '--grip-reach': reach, ...(left ? {} : { '--grip-shift': shift }) } as React.CSSProperties}
                      {...handlers(part)} />;
                })}
+               {showBand && <i className="tl-period-visible" aria-hidden="true" style={{ left: band![0], width: band![1] - band![0] }} />}
                {yearMark != null && yearMark >= first && yearMark <= last && <i className="tl-period-year" style={{ left: fraction(yearMark) * track }} />}
             </>}
          </div>
       </div>
-      <button type="button" disabled={scroll + boxWidth >= track - 1} aria-label={t('timeline.period.next')}
-         onClick={() => { box.current!.scrollLeft += scrollStep; }}>›</button>
-      <button type="button" aria-pressed={!selected} onClick={() => {
+      {!coarse && <button type="button" disabled={scroll + boxWidth >= track - 1} aria-label={t('timeline.period.next')}
+         onClick={() => { box.current!.scrollLeft += scrollStep; }}>›</button>}
+      <button type="button" className="tl-period-all" aria-pressed={!selected} onClick={() => {
          movedEdge.current = null;
+         scrollPosition.current = 0;
          box.current!.scrollLeft = 0;
          onWindow(null);
       }}>{t('timeline.period.all')}</button>

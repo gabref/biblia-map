@@ -154,7 +154,7 @@
    .ui-chip__count {
       color: var(--chip-fg);
       font-weight: 500;
-      font-size: 0.9em;
+      font-size: max(var(--text-2xs), 0.9em);
       font-variant-numeric: tabular-nums;
    }
 
@@ -345,7 +345,34 @@
       display: inline-flex;
       max-width: 100%;
       overflow-x: auto;
+      overscroll-behavior-x: contain;
       scrollbar-width: none;
+      --fade-start: 0px;
+      --fade-end: 0px;
+   }
+
+   /* The fade mask only exists while the list overflows, so it never clips focus rings otherwise. */
+   .ui-tabs:is([data-overflow-start="true"], [data-overflow-end="true"]) {
+      mask-image: linear-gradient(
+         to right,
+         transparent 0,
+         #000 var(--fade-start),
+         #000 calc(100% - var(--fade-end)),
+         transparent 100%
+      );
+   }
+
+   /* The list clips its overflow, so the ring is drawn inside the tab. */
+   .ui-tabs__tab:focus-visible {
+      outline-offset: -2px;
+   }
+
+   .ui-tabs[data-overflow-start="true"] {
+      --fade-start: var(--space-6);
+   }
+
+   .ui-tabs[data-overflow-end="true"] {
+      --fade-end: var(--space-6);
    }
 
    .ui-tabs--block {
@@ -686,6 +713,14 @@
       border-top: 1px solid var(--line);
    }
 
+   @media (max-width: 760px), (pointer: coarse) {
+      .ui-sheet__close {
+         min-width: var(--tap-min);
+         min-height: var(--tap-min);
+         margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+      }
+   }
+
    @media (max-width: 760px) {
       .ui-sheet--responsive {
          align-items: flex-end;
@@ -701,13 +736,6 @@
          border-bottom: 0;
          border-radius: var(--radius-xl) var(--radius-xl) 0 0;
          animation-name: slide-in-bottom;
-      }
-
-      /* One-handed use: 44px close target and full-width footer actions in the thumb zone. */
-      .ui-sheet__close {
-         min-width: var(--tap-min);
-         min-height: var(--tap-min);
-         margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
       }
 
       .ui-sheet__footer {
@@ -815,6 +843,13 @@
       gap: var(--space-2);
       width: min(360px, calc(100vw - 2rem));
       pointer-events: none;
+   }
+
+   /* Under 1101px the tab bar is fixed to the bottom: toasts sit above it, not behind it. */
+   @media (max-width: 1100px) {
+      .ui-toast-region {
+         bottom: calc(var(--tabbar-h, 4.25rem) + env(safe-area-inset-bottom) + var(--space-3));
+      }
    }
 
    .ui-toast {
@@ -947,6 +982,20 @@
    .ui-select--sm {
       min-height: var(--control-h-sm);
       font-size: var(--text-xs);
+   }
+
+   /* Phones and touch: 16px text (iOS zooms the page on focus below that) and a 44px control. */
+   @media (max-width: 760px), (pointer: coarse) {
+      input.ui-input,
+      select.ui-select,
+      textarea.ui-textarea {
+         font-size: var(--text-md);
+      }
+
+      input.ui-input,
+      select.ui-select {
+         min-height: var(--tap-min);
+      }
    }
 
    /* ================= Verse card ================= */
@@ -1163,8 +1212,9 @@
    /* ================= Touch targets (phones) =================
     * Spec §9: 44×44px minimum under 760px. Default-size buttons grow to 44px; dense controls
     * (sm buttons, chips, chip remove, tabs) keep their look but get an invisible 44px hit area.
+    * Written as phone-or-touch so a touch tablet or laptop gets the same targets.
     */
-   @media (max-width: 760px) {
+   @media (max-width: 760px), (pointer: coarse) {
       .ui-button:not(.ui-button--sm) {
          --btn-h: var(--tap-min);
       }

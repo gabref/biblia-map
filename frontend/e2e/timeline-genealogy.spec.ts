@@ -38,6 +38,37 @@ test('both horizontal arrow keys pan the focused canvas', async ({ page }) => {
    await expect(layer).toHaveAttribute('transform', start!);
 });
 
+test('phone: the tree fits the screen, opens on the selected person, and a tap opens the selection sheet', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/genealogy?sel=paul');
+   const canvas = page.getByRole('region', { name: 'Family tree', exact: true });
+   await canvas.scrollIntoViewIfNeeded();
+   const box = (await canvas.boundingBox())!;
+   const screen = page.viewportSize()!;
+   // min(60dvh, 520px), full bleed: no scroll trap, and the whole viewport fits between the bars.
+   expect(box.height).toBeLessThanOrEqual(Math.min(screen.height * 0.6, 520) + 1);
+   expect(box.width).toBe(screen.width);
+   const halo = (await page.locator('.gen-halo').boundingBox())!;
+   const [ x, y ] = [ halo.x + halo.width / 2 - box.x, halo.y + halo.height / 2 - box.y ];
+   expect(x).toBeGreaterThan(box.width / 3);
+   expect(x).toBeLessThan(box.width * 2 / 3);
+   expect(y).toBeGreaterThan(box.height / 3);
+   expect(y).toBeLessThan(box.height * 2 / 3);
+   // The tools are inside the viewport, 44px each.
+   const whole = (await page.getByRole('button', { name: 'Whole tree' }).boundingBox())!;
+   expect(whole.width).toBeGreaterThanOrEqual(44);
+   expect(whole.y + whole.height).toBeLessThanOrEqual(box.y + box.height);
+
+   await page.locator('.gen-person text', { hasText: 'Abraham' }).tap();
+   const sheet = page.getByRole('dialog', { name: 'Abraham' });
+   await expect(sheet).toBeVisible();
+   await expect(page).toHaveURL(url => url.searchParams.get('sel') === 'abraham');
+   await sheet.getByRole('button', { name: /close/i }).first().click();
+   await expect(sheet).toBeHidden();
+   await expect(canvas).toBeFocused();
+   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
 test('choosing a parent in the side list changes the URL and the family panel', async ({ page }) => {
    await gotoReady(page, '/timeline/genealogy?sel=obed');
    const panel = page.getByRole('region', { name: 'Selected', exact: true });

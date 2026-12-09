@@ -276,3 +276,23 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
    const fit = Math.min(1, viewport.w / layout.width, viewport.h / layout.height);
    return { fit, min: Math.max(0.08, fit * 0.35), max: 3 };
 }
+
+/**
+ * Offset of the tree on one axis. A tree smaller than the viewport is centred. A larger one may
+ * move until its edge reaches the middle of the viewport, so a person at the edge of the tree can
+ * still be centred (design §5.11).
+ */
+export function limitOffset(value: number, available: number, scaled: number): number {
+   const extra = available - scaled;
+   return extra >= 0 ? extra / 2 : Math.max(extra - available / 2, Math.min(available / 2, value));
+}
+
+/**
+ * Filters that differ from the view's defaults (design §4.1.1): Show ≠ "Main and secondary",
+ * Light up ≠ "Ancestors", any opened hidden generations (1), and the "Verified only" set (1).
+ */
+export function filterCount({ level, highlight, open, checked }: {
+   level: Level; highlight: Highlight; open: ReadonlySet<string>; checked: boolean;
+}): number {
+   return Number(level !== 1) + Number(highlight !== 'anc') + Number(open.size > 0) + Number(checked);
+}

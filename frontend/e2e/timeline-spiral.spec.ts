@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test';
 import { gotoReady, isMobileProject } from './support';
 import { serveTimelineFixture } from './timelineFixture';
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+   if (testInfo.tags.includes('@full-data')) return;
    await serveTimelineFixture(page);
    await gotoReady(page, '/timeline/spiral');
 });
@@ -16,16 +17,102 @@ test('plain wheel over the spiral scrolls the page', async ({ page }, testInfo) 
    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before);
 });
 
-test('the era list is reachable by Tab and Enter selects an era', async ({ page }) => {
-   await page.getByRole('button', { name: 'Years', exact: true }).focus();
+test('the era list is reachable by Tab and Enter selects an era', async ({ page }, testInfo) => {
+   // On a phone the labels live in the filters sheet: the legend toggle comes right before the eras.
+   await (isMobileProject(testInfo)
+      ? page.getByRole('button', { name: 'Legend' })
+      : page.getByRole('button', { name: 'Years', exact: true })).focus();
    await page.keyboard.press('Tab');
    await expect(page.getByRole('button', { name: /^Patriarchs/ })).toBeFocused();
    await page.keyboard.press('Enter');
    await expect(page).toHaveURL(url => url.searchParams.get('era') === 'era-patriarchs');
-   await expect(page.getByRole('heading', { name: 'Patriarchs' })).toBeVisible();
+   await expect(page.getByText(/^Era 1 of \d+$/)).toBeVisible();
 });
 
 test('opens the chapter table', async ({ page }) => {
    await page.getByRole('button', { name: 'Show as a table' }).click();
    await expect(page.getByRole('table')).toContainText('Jeremiah 25');
+});
+
+test('on a phone, the spiral zooms with its tools, shows labels from 2x and keeps the page narrow', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   const chart = page.getByRole('img', { name: /Time spiral/ });
+   const drawing = page.getByRole('region', { name: 'Time spiral' });
+   await expect(drawing).toHaveCSS('touch-action', 'pan-y');
+   await expect(chart.locator('text')).toHaveCount(0);
+   const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+   for (let i = 0; i < 4; i++) await zoomIn.click();
+   await expect(drawing).toHaveCSS('touch-action', 'none');
+   await expect.poll(() => chart.locator('text').count()).toBeGreaterThan(0);
+   await page.getByRole('button', { name: 'Reset the view' }).click();
+   await expect(chart.locator('text')).toHaveCount(0);
+   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+});
+
+test('on a phone, the labels are in the filters sheet with a count', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.getByRole('button', { name: 'Filters' }).click();
+   const sheet = page.getByRole('dialog', { name: 'Filters' });
+   await sheet.getByRole('button', { name: 'People' }).click();
+   await sheet.getByRole('button', { name: 'Done' }).click();
+   await expect(page.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
+});
+
+test('a short desktop window (1280x600) keeps the spiral at its column width', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1280, height: 600 });
+   const drawing = page.locator('.spiral-drawing');
+   const well = page.locator('.spiral-well');
+   await expect.poll(async () => {
+      const [ d, w ] = await Promise.all([ drawing.boundingBox(), well.boundingBox() ]);
+      return Math.round(w!.width - d!.width);
+   }).toBeLessThanOrEqual(2 * 8 + 2);
+});
+
+test('on a phone held sideways, the labels reach 11px on screen by 2.5x and never show smaller', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 844, height: 390 });
+   const chart = page.getByRole('img', { name: /Time spiral/ });
+   await chart.scrollIntoViewIfNeeded();
+   const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+   for (let i = 0; i < 6; i++) {
+      const size = await chart.evaluate(svg => {
+         const text = svg.querySelector('text');
+         const k = Number(/scale\((\S+)\)/.exec(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')!)![1]);
+         return { k, px: text ? parseFloat(getComputedStyle(text).fontSize) * svg.getBoundingClientRect().width / 860 * k : null };
+      });
+      if (size.px !== null) expect(size.px).toBeGreaterThanOrEqual(10.95);
+      if (size.k >= 2.5) expect(size.px).not.toBeNull();
+      if (await zoomIn.isDisabled()) break;
+      await zoomIn.click();
+   }
+});
+
+test('on a touch tablet (768px), the spiral has its zoom tools and pinch layer', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.setViewportSize({ width: 768, height: 1024 });
+   const drawing = page.locator('.spiral-drawing');
+   await expect(drawing).toHaveCSS('touch-action', 'pan-y');
+   await page.getByRole('button', { name: 'Zoom in' }).click();
+   await expect(drawing).toHaveCSS('touch-action', 'none');
+});
+
+test('the landscape spiral keeps the overview short and era details reachable', { tag: '@full-data' }, async ({ page, isMobile }) => {
+   test.skip(!isMobile, 'coarse pointer');
+   await page.setViewportSize({ width: 844, height: 390 });
+   await gotoReady(page, '/timeline/spiral');
+   const eras = page.locator('.spiral-eras');
+   await expect(eras.getByRole('button').first()).toBeVisible();
+   await expect(eras.locator('button[aria-expanded="true"]')).toHaveCount(0);
+   // Use real published data, as in the audit. Four viewports is the scroll distance, not page height.
+   const { distance, viewport } = await page.evaluate(() => ({
+      distance: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+      viewport: document.documentElement.clientHeight,
+   }));
+   expect(viewport).toBe(390);
+   expect(distance).toBeLessThanOrEqual(4 * viewport);
+   const button = eras.getByRole('button').first();
+   await button.tap();
+   await expect(button).toHaveAttribute('aria-expanded', 'true');
+   await expect(eras.getByRole('heading', { name: 'Who was alive' })).toBeVisible();
 });

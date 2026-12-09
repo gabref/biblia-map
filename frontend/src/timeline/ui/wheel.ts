@@ -29,12 +29,26 @@ export function useTimeChartWheel(ref: RefObject<HTMLElement | null>, onZoom: (f
    });
 }
 
-/** Report incremental movement after crossing the threshold, including the first three pixels. */
-export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMove: boolean) => void, end: () => void): () => void {
+export interface DragOptions {
+   /** false: ignore touch pointers (the native scroll pans there). Read on every pointerdown. */
+   touch?: boolean;
+}
+/**
+ * Report incremental movement after crossing the threshold, including the first three pixels.
+ * A second pointer going down ends the drag, so a pinch never pans as well.
+ */
+export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMove: boolean) => void, end: (interrupted: boolean) => void,
+   options: DragOptions = {}): () => void {
    let start: { x: number; y: number; id: number } | null = null;
    let moving = false;
    function down(e: PointerEvent) {
-      if (e.button !== 0 || start) return;
+      if (start) {
+         if (e.pointerId === start.id) return;
+         if (moving) end(true);
+         start = null;
+         return;
+      }
+      if (e.button !== 0 || (options.touch === false && e.pointerType === 'touch')) return;
       start = { x: e.clientX, y: e.clientY, id: e.pointerId };
       moving = false;
    }
@@ -49,7 +63,7 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
    }
    function up(e: PointerEvent) {
       if (start?.id !== e.pointerId) return;
-      if (moving) end();
+      if (moving) end(false);
       start = null;
    }
    el.addEventListener('pointerdown', down);
@@ -63,12 +77,95 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
       window.removeEventListener('pointercancel', up);
    };
 }
-export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; onPan(dxFraction: number, firstMove: boolean): void }) {
+/** Mouse drag pans the window. `touch: false` leaves touch to the native scroll (time charts when narrow). */
+export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; touch?: boolean; onPan(dxFraction: number, firstMove: boolean): void; onEnd?(): void }) {
    const until = useRef(0);
    const pan = useEffectEvent(options.onPan);
-   useElementBinding(ref, options.enabled, el => bindDrag(el,
-      (dx, _dy, firstMove) => pan(dx / (el.getBoundingClientRect().width || 1), firstMove),
-      () => { until.current = Date.now() + 250; },
-   ));
+   const end = useEffectEvent(() => options.onEnd?.());
+   const touch = useRef(options.touch);
+   useEffect(() => { touch.current = options.touch; });
+   useElementBinding(ref, options.enabled, el => {
+      let width = 1;
+      return bindDrag(el,
+         (dx, _dy, firstMove) => {
+            if (firstMove) width = el.getBoundingClientRect().width || 1;
+            pan(dx / width, firstMove);
+         },
+         () => { until.current = Date.now() + 250; end(); },
+         { get touch() { return touch.current; } },
+      );
+   });
    return { dragged: () => Date.now() < until.current };
+}
+
+export interface PinchHandlers {
+   /** A second finger went down: the midpoint in client coordinates. */
+   onStart(midClientX: number, midClientY: number): void;
+   /** Distance ratio since the last report (> 1: fingers apart, zoom in). Reported past a 2% change. */
+   onZoom(factor: number): void;
+   onEnd(): void;
+}
+/**
+ * Two-finger pinch from touch events on the element (time charts: the inner host of ChartScroll).
+ * The page keeps one-finger scrolling: preventDefault only while two touches are down and only when the
+ * event is cancelable. A pinch the browser already owns (not cancelable) is ignored until every finger lifts.
+ */
+export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: PinchHandlers, enabled = true): { pinched(): boolean } {
+   const start = useEffectEvent(handlers.onStart);
+   const zoom = useEffectEvent(handlers.onZoom);
+   const stop = useEffectEvent(handlers.onEnd);
+   const active = useRef(false);
+   const until = useRef(0);
+   useElementBinding(ref, enabled, el => {
+      let distance = 0;
+      let ignored = false;
+      function pair(e: TouchEvent) {
+         const [ a, b ] = [ e.touches[0], e.touches[1] ];
+         return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+      }
+      function finish() {
+         active.current = false;
+         until.current = Date.now() + 250;
+         stop();
+      }
+      function touchstart(e: TouchEvent) {
+         if (e.touches.length !== 2 || active.current || ignored) return;
+         const p = pair(e);
+         distance = p.d;
+         active.current = true;
+         start(p.x, p.y);
+      }
+      function touchmove(e: TouchEvent) {
+         if (!active.current || e.touches.length < 2) return;
+         if (!e.cancelable) {
+            ignored = true;
+            finish();
+            return;
+         }
+         e.preventDefault();
+         const p = pair(e);
+         if (!distance) { distance = p.d; return; }
+         const factor = p.d / distance;
+         if (Math.abs(factor - 1) <= 0.02) return;
+         distance = p.d;
+         zoom(factor);
+      }
+      function touchend(e: TouchEvent) {
+         if (active.current && e.touches.length < 2) finish();
+         if (!e.touches.length) ignored = false;
+      }
+      const opts = { passive: false } as const;
+      el.addEventListener('touchstart', touchstart, opts);
+      el.addEventListener('touchmove', touchmove, opts);
+      el.addEventListener('touchend', touchend, opts);
+      el.addEventListener('touchcancel', touchend, opts);
+      return () => {
+         active.current = false;
+         el.removeEventListener('touchstart', touchstart);
+         el.removeEventListener('touchmove', touchmove);
+         el.removeEventListener('touchend', touchend);
+         el.removeEventListener('touchcancel', touchend);
+      };
+   });
+   return { pinched: () => active.current || Date.now() < until.current };
 }

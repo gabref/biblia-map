@@ -19,10 +19,13 @@ import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { parseYear, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
+import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { CanonBand } from './CanonBand';
-import { FanChart } from './FanChart';
+import { FanChart, ZoneToggles } from './FanChart';
 import { convergenceYears, landingYear, type Hit } from './fanLayout';
-import { KindIcon, ProphecyList } from './ProphecyList';
+import { DEFAULT_FILTERS, filterCount, type ProphecyFilters } from './prophecyFilters';
+import { KindIcon, ListFilterChips, ProphecyList } from './ProphecyList';
 import { alternativeDates, axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
 import './prophecies.css';
 
@@ -113,21 +116,33 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
       return shared.sort((a, b) => a - b);
    }, [rows, all]);
    const year = parseYear(useViewParam('year')) ?? years[0] ?? null;
-   const hits = mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
-      : all.filter(h => year !== null && landingYear(h.fulfilment) === year);
+   const hits = useMemo(() => mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
+      : all.filter(h => year !== null && landingYear(h.fulfilment) === year), [all, mode, prophecy, year]);
    const [isolated, setIsolated] = useState<string | null>(null);
+   const [filters, setFilters] = useState<ProphecyFilters>(DEFAULT_FILTERS);
+   const narrow = useTimelineNarrow();
    const active = mode === 'fan' && prophecy?.fulfilments.some(f => f.id === isolated) ? isolated : null;
    function select(p: Prophecy) {
       setIsolated(null);
       setViewParams({ sel: p.id, mode: null, year: null });
    }
    function toggle(id: string) { setIsolated(active === id ? null : id); }
+   // Narrow: a tap on a fulfilment selects it and opens the sheet, so it isolates rather than toggles.
+   function hit(h: Hit) {
+      if (mode === 'conv') select(h.prophecy);
+      else if (narrow) setIsolated(h.fulfilment.id);
+      else toggle(h.fulfilment.id);
+   }
+   const zoneToggles = <ZoneToggles filters={filters} onFilters={setFilters} />;
+   const listChips = <ListFilterChips filters={filters} onFilters={setFilters} />;
    return <div className="pf-page">
+      {narrow && <TimelineFilters count={filterCount(filters, store.set)}>{zoneToggles}{listChips}</TimelineFilters>}
       {id && !prophecy && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: id })}</p>}
-      <FanChart store={store} prophecy={prophecy} mode={mode} year={year} years={years} hits={hits} isolated={active}
-         onSelect={select} onHit={h => mode === 'conv' ? select(h.prophecy) : toggle(h.fulfilment.id)} />
+      <FanChart store={store} params={params} prophecy={prophecy} mode={mode} year={year} years={years} hits={hits} isolated={active}
+         onSelect={select} onHit={hit} filters={filters} onFilters={setFilters} controls={!narrow && zoneToggles} />
       <div className="pf-panels">
-         <ProphecyList store={store} selected={prophecy?.id ?? null} onSelect={select} />
+         <ProphecyList store={store} selected={prophecy?.id ?? null} onSelect={select} filters={filters}
+            controls={!narrow && listChips} cards={narrow} />
          {mode === 'conv' ? <ConvergencePanel hits={hits} store={store} year={year} select={select} /> :
             prophecy && <ChainPanel store={store} prophecy={prophecy} params={params} isolated={active} onToggle={toggle} />}
       </div>
@@ -137,10 +152,22 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
 
 export function PropheciesView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
+   const narrow = useTimelineNarrow();
+   const coarse = useMediaQuery('(pointer: coarse)');
    const state = useTimeline(FIRST_FILES.prophecies, { idle: ['research/index.json', 'people.json'] });
    const rows = state.status === 'ready' ? state.store.prophecies() : null;
+   const stat = rows && t('timeline.prophecies.stat', { count: rows.length, fulfilments: rows.reduce((n, p) => n + p.fulfilments.length, 0) });
+   // The chart hints leave the page when narrow; touch gets the touch wording, without "hover" (design 1.6, 4.1).
+   const about = coarse ? <>
+      <p>{t('timeline.zoom.hintTouch')} {t('timeline.prophecies.hovNoteTouch')}</p>
+      <p>{t('timeline.prophecies.bandNoteTouch')}</p>
+   </> : <>
+      <p>{t('timeline.prophecies.zoomHint')} {t('timeline.prophecies.hovNote')}</p>
+      <p>{t('timeline.prophecies.bandHint')} {t('timeline.prophecies.bandNote')}</p>
+   </>;
    return <TimelineLayout view="prophecies" title={t('timeline.view.prophecies.title')} description={t('timeline.view.prophecies.description')}
-      actions={rows && <span>{t('timeline.prophecies.stat', { count: rows.length, fulfilments: rows.reduce((n, p) => n + p.fulfilments.length, 0) })}</span>}>
+      about={about} actions={!narrow && stat && <span>{stat}</span>}>
+      {narrow && stat && <p className="pf-stat">{stat}</p>}
       <TimelineGate state={state} isEmpty={s => !s.prophecies().length}>
          {store => <Prophecies key={store.set} store={store} params={params} />}
       </TimelineGate>

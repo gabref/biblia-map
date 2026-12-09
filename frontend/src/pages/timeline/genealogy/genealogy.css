@@ -50,3 +50,60 @@
 .gen-card .tl-passages { margin-top: 0; }
 .gen-card .tl-vrow { grid-template-columns: minmax(0, 1fr); }
 .gen-run-controls { margin-top: 8px; }
+.gen-well { position: relative; }
+.gen-pill-hit { fill: transparent; cursor: pointer; }
+.gen-empty { display: grid; place-items: center; min-height: 240px; }
+
+/* ---------- Filters sheet (narrow, design §5.11): portalled, so not under .gen-page ---------- */
+.gen-filter-group { display: grid; gap: var(--space-2); min-width: 0; }
+.gen-filter-group h3, .gen-cases h3 { margin: 0; font-size: var(--text-sm); font-weight: 650; color: var(--ink-2); }
+.gen-runs { display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.gen-run-search {
+   width: 100%; box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong);
+   border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
+}
+.gen-run-list { display: grid; gap: var(--space-1); }
+.gen-run-list button {
+   min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm);
+   background: var(--surface); color: var(--ink); font: inherit; font-size: var(--text-sm); text-align: start; cursor: pointer;
+}
+.gen-run-list button:hover { background: var(--bg-sunken); }
+.gen-run-empty { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.tl-filters-body .gen-cases { display: grid; gap: var(--space-3); }
+.tl-filters-body .gen-count { justify-self: start; margin: 0; font-size: var(--text-sm); }
+
+/* ---------- Phones (design §5.11) ---------- */
+@media (max-width: 760px) {
+   .gen-strip { gap: var(--space-2) var(--space-3); padding: var(--space-3); }
+   .gen-strip select {
+      flex: 1 1 0; min-width: 0; min-height: var(--tap-min); padding-inline: var(--space-2);
+      border-radius: var(--radius-sm); font-size: var(--text-xl);
+   }
+   .gen-strip > span { flex-basis: 100%; }
+   /* Full bleed; the viewport is short enough to leave page to scroll by above and below it. */
+   .gen-well {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding: 0; border-radius: 0; border-inline: 0;
+   }
+}
+/* The phone tree (TreeCanvas `PHONE`): phones and every touch screen, so a tablet's page still scrolls past it. */
+@media (max-width: 760px), (pointer: coarse) {
+   .gen-viewport { height: min(60dvh, 520px); }
+   .gen-zoom-float {
+      position: absolute; top: var(--space-2); inset-inline-end: var(--space-2); min-width: 0; padding: 2px var(--space-2);
+      border-radius: var(--radius-full); background: var(--surface); color: var(--ink-2); font-size: var(--text-xs);
+      pointer-events: none;
+   }
+   .gen-tools {
+      position: absolute; bottom: var(--space-2); inset-inline-end: var(--gutter-end);
+      display: grid; gap: var(--space-2);
+   }
+   .gen-tools .ui-button { --btn-h: var(--tap-min); box-shadow: var(--shadow-1); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+   .gen-viewport { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+}
+@media (max-width: 760px), (pointer: coarse) {
+   .gen-kin-row { min-height: var(--tap-min); }
+   .gen-strip select { min-height: var(--tap-min); }
+}

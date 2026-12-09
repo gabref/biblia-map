@@ -156,7 +156,7 @@ function NoteEditorField({
          </div>
          <textarea
             id={id}
-            className="study-input study-note__input"
+            className="ui-textarea study-input study-note__input"
             value={draft}
             rows={rows}
             maxLength={NOTE_MAX_LENGTH}

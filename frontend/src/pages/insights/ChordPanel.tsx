@@ -30,6 +30,7 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT, type TranslateFn } from '../../i18n';
 import { cx } from '../../lib/cx';
+import { prefersReducedMotion } from '../../lib/motion';
 import { bookNumberFromSlug, bookSlug, navigate } from '../../routing/routes';
 import type { Book, BookMatrix } from '../../types/generated';
 import { formatNumber } from '../../utils/format';
@@ -53,6 +54,12 @@ import {
 } from './shared';
 
 type ChordView = 'chord' | 'matrix';
+
+/** One cell of the book matrix: `row` cites `column` (0-based book indexes). */
+interface MatrixCell {
+   row: number;
+   column: number;
+}
 
 const SIZE = 770;
 const INNER_RADIUS = 262;
@@ -101,6 +108,10 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
    const [ scope, setScope ] = useState<ChordScope>('all');
    const [ minWeightChoice, setMinWeightChoice ] = useState<number | null>(null);
    const [ showSelfLinks, setShowSelfLinks ] = useState(false);
+   // A matrix cell picked by touch: there is no hover read-out, so the pair is shown in the side card.
+   const [ pickedPair, setPickedPair ] = useState<MatrixCell | null>(null);
+   const pickedRef = useRef<HTMLElement | null>(null);
+   const revealPicked = useRef(false);
    const tooltip = useVizTooltip();
    const { data: matrix, error, showLoading, isStale } = useAsyncData(
       () => loadBookMatrix(datasetId, kind),
@@ -133,6 +144,21 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
       );
    };
    const toggleBook = (index: number): void => selectBook(index === selectedIndex ? null : index);
+   const pickPair = (cell: MatrixCell): void => {
+      revealPicked.current = true;
+      setPickedPair(cell);
+   };
+   const pickedShown = pickedPair !== null && (filtered[pickedPair.row]?.[pickedPair.column] ?? 0) > 0 ? pickedPair : null;
+
+   // Bring the read-out into view after a tap: below the matrix on a phone, beside it on a tablet.
+   useEffect(() => {
+      if (!pickedShown || !revealPicked.current) {
+         return;
+      }
+
+      revealPicked.current = false;
+      pickedRef.current?.scrollIntoView?.({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+   }, [ pickedShown ]);
 
    if (error) {
       return <PanelError error={error} />;
@@ -249,7 +275,9 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
                      books={books}
                      matrix={filtered}
                      selectedIndex={selectedIndex}
+                     picked={pickedShown}
                      tooltip={tooltip}
+                     onPickPair={pickPair}
                      onOpenPair={(source, target) => navigate(pairUrl(source + 1, target + 1, location))}
                   />
                )}
@@ -292,6 +320,17 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
                      ...books.map((book, index) => ({ value: String(index), label: book.name })),
                   ]}
                />
+               {pickedShown && view === 'matrix' ? (
+                  <PickedPair
+                     key={`${pickedShown.row}-${pickedShown.column}`}
+                     ref={pickedRef}
+                     cell={pickedShown}
+                     books={books}
+                     matrix={filtered}
+                     location={location}
+                     onClear={() => setPickedPair(null)}
+                  />
+               ) : null}
                {selectedBook && selectedIndex !== null ? (
                   <SelectionSummary
                      key={selectedBook.bookNumber}
@@ -334,6 +373,44 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
             </Card>
          </div>
       </div>
+   );
+}
+
+interface PickedPairProps {
+   ref: React.Ref<HTMLElement>;
+   cell: MatrixCell;
+   books: Book[];
+   matrix: BookMatrix;
+   location: InsightsPanelProps['location'];
+   onClear: () => void;
+}
+
+/** The read-out of a matrix cell picked by touch, with the way on to its verse pairs. */
+function PickedPair({ ref, cell, books, matrix, location, onClear }: PickedPairProps): React.ReactElement {
+   const t = useT();
+   const source = books[cell.row]?.name ?? '';
+   const target = books[cell.column]?.name ?? '';
+
+   return (
+      <section ref={ref} className="ins-chord-side__body ins-chord-picked anim-fade-in" aria-labelledby="ins-chord-picked-title">
+         <div className="ins-chord-side__title">
+            <h2 id="ins-chord-picked-title" className="t-title">
+               {cell.row === cell.column ? source : t('insights.pair.label', { source, target })}
+            </h2>
+            <Button variant="ghost" size="sm" leading={<X size={14} />} onClick={onClear}>
+               {t('insights.chord.clear')}
+            </Button>
+         </div>
+         <p className="t-caption tabular">{pairSummary(t, books, matrix, cell.row, cell.column)}</p>
+         <RouteLink
+            className="ins-more"
+            href={pairUrl(cell.row + 1, cell.column + 1, location)}
+            aria-label={t('insights.pair.open', { source, target })}
+         >
+            {t('insights.pair.verses')}
+            <ArrowRight size={14} aria-hidden="true" />
+         </RouteLink>
+      </section>
    );
 }
 
@@ -698,10 +775,15 @@ interface BookMatrixGridProps {
    books: Book[];
    matrix: BookMatrix;
    selectedIndex: number | null;
+   /** The cell picked by touch, drawn with the cursor's outline. */
+   picked: MatrixCell | null;
    tooltip: VizTooltipApi;
    onOpenPair: (sourceIndex: number, targetIndex: number) => void;
+   /** A touch tap on a cell with references: show its read-out instead of opening it. */
+   onPickPair: (cell: MatrixCell) => void;
 }
 
+/** Cell size in viewBox units, and the size it is drawn at on a phone (the matrix scrolls instead of shrinking). */
 const CELL = 10;
 const MATRIX_MARGIN = 26;
 const MATRIX_STEPS = 5;
@@ -709,17 +791,25 @@ const MATRIX_STEPS = 5;
 /**
  * The same 66×66 data as a heatmap: rows cite, columns are cited. One tab stop; arrow keys move
  * a cell cursor and Enter opens the verse pairs, so it is the keyboard and phone-friendly form.
+ * On a phone it is drawn at its natural size (10px cells) inside a region that scrolls both ways;
+ * a tap picks a cell (`onPickPair`), a mouse click opens it.
  */
 const BookMatrixGrid = memo(function BookMatrixGrid({
    books,
    matrix,
    selectedIndex,
+   picked,
    tooltip,
    onOpenPair,
+   onPickPair,
 }: BookMatrixGridProps): React.ReactElement {
    const t = useT();
+   const phone = useMediaQuery('(max-width: 760px)');
    const svgRef = useRef<SVGSVGElement | null>(null);
-   const [ cursor, setCursor ] = useState<{ row: number; column: number } | null>(null);
+   const scrollRef = useRef<HTMLDivElement | null>(null);
+   // Pointer type of the press under way (set on pointerdown, cleared on blur and on arrow keys).
+   const pressRef = useRef<string | null>(null);
+   const [ cursor, setCursor ] = useState<MatrixCell | null>(null);
    const size = books.length * CELL;
    const { cells, thresholds } = useMemo(() => {
       const values: number[] = [];
@@ -737,7 +827,7 @@ const BookMatrixGrid = memo(function BookMatrixGrid({
       return { cells: list, thresholds: quantileThresholds(values, MATRIX_STEPS) };
    }, [ matrix ]);
    const describe = (row: number, column: number): string => pairSummary(t, books, matrix, row, column);
-   const cellFromEvent = (event: React.PointerEvent | React.MouseEvent): { row: number; column: number } | null => {
+   const cellFromEvent = (event: React.PointerEvent | React.MouseEvent): MatrixCell | null => {
       const svg = svgRef.current;
 
       if (!svg) {
@@ -751,7 +841,42 @@ const BookMatrixGrid = memo(function BookMatrixGrid({
 
       return row >= 0 && column >= 0 && row < books.length && column < books.length ? { row, column } : null;
    };
-   const showCursorTooltip = (next: { row: number; column: number }): void => {
+   /** Scroll the phone's matrix region so the keyboard cursor stays in view. */
+   const revealCell = (next: MatrixCell): void => {
+      const svg = svgRef.current;
+      const scroller = scrollRef.current;
+
+      if (!svg || !scroller || (scroller.scrollWidth <= scroller.clientWidth && scroller.scrollHeight <= scroller.clientHeight)) {
+         return;
+      }
+
+      const box = svg.getBoundingClientRect();
+      const frame = scroller.getBoundingClientRect();
+      const scale = box.width / (size + MATRIX_MARGIN);
+      const left = box.left + (MATRIX_MARGIN + next.column * CELL) * scale - frame.left;
+      const top = box.top + (MATRIX_MARGIN + next.row * CELL) * scale - frame.top;
+      const cell = CELL * scale;
+      const margin = MATRIX_MARGIN * scale;
+      let dx = 0;
+      let dy = 0;
+
+      if (left < margin) {
+         dx = left - margin;
+      } else if (left + cell > scroller.clientWidth) {
+         dx = left + cell - scroller.clientWidth;
+      }
+
+      if (top < margin) {
+         dy = top - margin;
+      } else if (top + cell > scroller.clientHeight) {
+         dy = top + cell - scroller.clientHeight;
+      }
+
+      if (dx !== 0 || dy !== 0) {
+         scroller.scrollBy({ left: dx, top: dy, behavior: 'auto' });
+      }
+   };
+   const showCursorTooltip = (next: MatrixCell): void => {
       const svg = svgRef.current;
 
       if (!svg) {
@@ -770,120 +895,154 @@ const BookMatrixGrid = memo(function BookMatrixGrid({
    const sectionEdges = CANON_SECTIONS.slice(1).map((section) => (section.first - 1) * CELL);
 
    return (
-      <div className="ins-matrix-scroll">
-         <svg
-            ref={svgRef}
-            className="ins-matrix"
-            viewBox={`0 0 ${size + MATRIX_MARGIN} ${size + MATRIX_MARGIN}`}
-            role="application"
-            tabIndex={0}
-            aria-label={t('insights.matrix.label')}
-            aria-describedby="ins-matrix-live"
-            onPointerMove={(event) => {
-               const cell = cellFromEvent(event);
+      <div className="ins-matrix-wrap">
+         <div
+            ref={scrollRef}
+            className="ins-matrix-scroll"
+            {...(phone ? { tabIndex: 0, role: 'region', 'aria-label': t('insights.matrix.scrollRegion') } : {})}
+         >
+            <svg
+               ref={svgRef}
+               className="ins-matrix"
+               style={{ '--ins-matrix-size': `${size + MATRIX_MARGIN}px` } as React.CSSProperties}
+               viewBox={`0 0 ${size + MATRIX_MARGIN} ${size + MATRIX_MARGIN}`}
+               role="application"
+               tabIndex={0}
+               aria-label={t('insights.matrix.label')}
+               aria-describedby="ins-matrix-live"
+               onPointerDown={(event) => {
+                  pressRef.current = event.pointerType;
+               }}
+               onPointerMove={(event) => {
+                  const cell = cellFromEvent(event);
 
-               if (cell && event.pointerType !== 'touch') {
-                  tooltip.showAt(event.clientX, event.clientY, describe(cell.row, cell.column));
-               } else {
-                  tooltip.hide();
-               }
-            }}
-            onPointerLeave={tooltip.hide}
-            onClick={(event) => {
-               const cell = cellFromEvent(event);
+                  if (cell && event.pointerType !== 'touch') {
+                     tooltip.showAt(event.clientX, event.clientY, describe(cell.row, cell.column));
+                  } else {
+                     tooltip.hide();
+                  }
+               }}
+               onPointerLeave={tooltip.hide}
+               onClick={(event) => {
+                  const cell = cellFromEvent(event);
 
-               if (cell && (matrix[cell.row]?.[cell.column] ?? 0) > 0) {
-                  onOpenPair(cell.row, cell.column);
-               }
-            }}
-            onFocus={() => {
-               const next = cursor ?? { row: selectedIndex ?? 0, column: selectedIndex ?? 0 };
+                  if (!cell || (matrix[cell.row]?.[cell.column] ?? 0) === 0) {
+                     return;
+                  }
 
-               setCursor(next);
-               showCursorTooltip(next);
-            }}
-            onBlur={() => {
-               setCursor(null);
-               tooltip.hide();
-            }}
-            onKeyDown={(event) => {
-               const current = cursor ?? { row: 0, column: 0 };
-               const moves: Record<string, [ number, number ]> = {
-                  ArrowUp: [ -1, 0 ],
-                  ArrowDown: [ 1, 0 ],
-                  ArrowLeft: [ 0, -1 ],
-                  ArrowRight: [ 0, 1 ],
-               };
-               const move = moves[event.key];
+                  // Touch and pen have no hover read-out: a tap picks the pair, the side card opens it.
+                  if (pressRef.current === 'touch' || pressRef.current === 'pen') {
+                     onPickPair(cell);
+                  } else {
+                     onOpenPair(cell.row, cell.column);
+                  }
+               }}
+               onFocus={() => {
+                  // A tap focuses the SVG too; the keyboard cursor and its tooltip are for keys only.
+                  if (pressRef.current === 'touch' || pressRef.current === 'pen') {
+                     return;
+                  }
 
-               if (move) {
-                  event.preventDefault();
-
-                  const next = {
-                     row: Math.max(0, Math.min(books.length - 1, current.row + move[0])),
-                     column: Math.max(0, Math.min(books.length - 1, current.column + move[1])),
-                  };
+                  const next = cursor ?? { row: selectedIndex ?? 0, column: selectedIndex ?? 0 };
 
                   setCursor(next);
                   showCursorTooltip(next);
-               } else if (event.key === 'Enter' && (matrix[current.row]?.[current.column] ?? 0) > 0) {
-                  event.preventDefault();
-                  onOpenPair(current.row, current.column);
-               }
-            }}
-         >
-            <text className="ins-matrix__axis" x={MATRIX_MARGIN} y={8}>
-               {t('insights.matrix.columns')}
-            </text>
-            <text className="ins-matrix__axis" transform={`translate(8 ${MATRIX_MARGIN}) rotate(90)`}>
-               {t('insights.matrix.rows')}
-            </text>
-            <g transform={`translate(${MATRIX_MARGIN} ${MATRIX_MARGIN})`}>
-               <rect className="ins-matrix__bg" width={size} height={size} />
-               {CANON_SECTIONS.map((section) => {
-                  const start = (section.first - 1) * CELL;
-                  const length = (section.last - section.first + 1) * CELL;
+               }}
+               onBlur={() => {
+                  pressRef.current = null;
+                  setCursor(null);
+                  tooltip.hide();
+               }}
+               onKeyDown={(event) => {
+                  const current = cursor ?? { row: 0, column: 0 };
+                  const moves: Record<string, [ number, number ]> = {
+                     ArrowUp: [ -1, 0 ],
+                     ArrowDown: [ 1, 0 ],
+                     ArrowLeft: [ 0, -1 ],
+                     ArrowRight: [ 0, 1 ],
+                  };
+                  const move = moves[event.key];
 
-                  return (
-                     <g key={section.id}>
-                        <rect x={start} y={-9} width={length} height={5} fill={section.color} />
-                        <rect x={-9} y={start} width={5} height={length} fill={section.color} />
+                  if (move) {
+                     event.preventDefault();
+
+                     const next = {
+                        row: Math.max(0, Math.min(books.length - 1, current.row + move[0])),
+                        column: Math.max(0, Math.min(books.length - 1, current.column + move[1])),
+                     };
+
+                     pressRef.current = null;
+                     setCursor(next);
+                     revealCell(next);
+                     showCursorTooltip(next);
+                  } else if (event.key === 'Enter' && (matrix[current.row]?.[current.column] ?? 0) > 0) {
+                     event.preventDefault();
+                     onOpenPair(current.row, current.column);
+                  }
+               }}
+            >
+               <text className="ins-matrix__axis" x={MATRIX_MARGIN} y={11}>
+                  {t('insights.matrix.columns')}
+               </text>
+               <text className="ins-matrix__axis" transform={`translate(4 ${MATRIX_MARGIN}) rotate(90)`}>
+                  {t('insights.matrix.rows')}
+               </text>
+               <g transform={`translate(${MATRIX_MARGIN} ${MATRIX_MARGIN})`}>
+                  <rect className="ins-matrix__bg" width={size} height={size} />
+                  {CANON_SECTIONS.map((section) => {
+                     const start = (section.first - 1) * CELL;
+                     const length = (section.last - section.first + 1) * CELL;
+
+                     return (
+                        <g key={section.id}>
+                           <rect x={start} y={-9} width={length} height={5} fill={section.color} />
+                           <rect x={-9} y={start} width={5} height={length} fill={section.color} />
+                        </g>
+                     );
+                  })}
+                  {selectedIndex !== null ? (
+                     <>
+                        <rect className="ins-matrix__band" x={0} y={selectedIndex * CELL} width={size} height={CELL} />
+                        <rect className="ins-matrix__band" x={selectedIndex * CELL} y={0} width={CELL} height={size} />
+                     </>
+                  ) : null}
+                  {cells.map((cell) => (
+                     <rect
+                        key={`${cell.row}-${cell.column}`}
+                        className={`ins-heat ins-heat--${bucketOf(cell.weight, thresholds)}`}
+                        x={cell.column * CELL + 0.5}
+                        y={cell.row * CELL + 0.5}
+                        width={CELL - 1}
+                        height={CELL - 1}
+                     />
+                  ))}
+                  {sectionEdges.map((edge) => (
+                     <g key={edge} className="ins-matrix__divider">
+                        <line x1={edge} y1={0} x2={edge} y2={size} />
+                        <line x1={0} y1={edge} x2={size} y2={edge} />
                      </g>
-                  );
-               })}
-               {selectedIndex !== null ? (
-                  <>
-                     <rect className="ins-matrix__band" x={0} y={selectedIndex * CELL} width={size} height={CELL} />
-                     <rect className="ins-matrix__band" x={selectedIndex * CELL} y={0} width={CELL} height={size} />
-                  </>
-               ) : null}
-               {cells.map((cell) => (
-                  <rect
-                     key={`${cell.row}-${cell.column}`}
-                     className={`ins-heat ins-heat--${bucketOf(cell.weight, thresholds)}`}
-                     x={cell.column * CELL + 0.5}
-                     y={cell.row * CELL + 0.5}
-                     width={CELL - 1}
-                     height={CELL - 1}
-                  />
-               ))}
-               {sectionEdges.map((edge) => (
-                  <g key={edge} className="ins-matrix__divider">
-                     <line x1={edge} y1={0} x2={edge} y2={size} />
-                     <line x1={0} y1={edge} x2={size} y2={edge} />
-                  </g>
-               ))}
-               {cursor ? (
-                  <rect
-                     className="ins-matrix__cursor"
-                     x={cursor.column * CELL}
-                     y={cursor.row * CELL}
-                     width={CELL}
-                     height={CELL}
-                  />
-               ) : null}
-            </g>
-         </svg>
+                  ))}
+                  {picked && (!cursor || cursor.row !== picked.row || cursor.column !== picked.column) ? (
+                     <rect
+                        className="ins-matrix__cursor"
+                        x={picked.column * CELL}
+                        y={picked.row * CELL}
+                        width={CELL}
+                        height={CELL}
+                     />
+                  ) : null}
+                  {cursor ? (
+                     <rect
+                        className="ins-matrix__cursor"
+                        x={cursor.column * CELL}
+                        y={cursor.row * CELL}
+                        width={CELL}
+                        height={CELL}
+                     />
+                  ) : null}
+               </g>
+            </svg>
+         </div>
          <p id="ins-matrix-live" className="visually-hidden" aria-live="polite">
             {cursor ? describe(cursor.row, cursor.column) : t('insights.matrix.help')}
          </p>

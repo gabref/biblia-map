@@ -1,20 +1,26 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { clearTimelineCache } from '../../../timeline/data/cache';
-import { mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
+import { controlTimelineIdle, mockTimelineFetch } from '../../../timeline/__fixtures__/testing';
 import { core, span } from '../../../timeline/__fixtures__/all/core';
 import { people } from '../../../timeline/__fixtures__/all/people';
 import { setLocale } from '../../../i18n';
 import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
 import { journeys } from '../../../timeline/__fixtures__/all/journeys';
-import { MapView } from './MapView';
+import type { MapLayer } from './mapData';
+import { mapFilterCount, MapView } from './MapView';
+import { levelChoice } from './PeoplePicker';
 import landUrl from 'world-atlas/land-50m.json?url';
+import overviewUrl from 'world-atlas/land-110m.json?url';
 
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
-const atlas = { [new URL(landUrl, location.href).pathname]: JSON.parse(readFileSync('node_modules/world-atlas/land-50m.json', 'utf8')) };
+const atlas = {
+   [new URL(landUrl, location.href).pathname]: JSON.parse(readFileSync('node_modules/world-atlas/land-50m.json', 'utf8')),
+   [new URL(overviewUrl, location.href).pathname]: JSON.parse(readFileSync('node_modules/world-atlas/land-110m.json', 'utf8')),
+};
 
 beforeEach(() => { clearTimelineCache(); localStorage.clear(); });
-afterEach(() => { cleanup(); setLocale('en'); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); setLocale('en'); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 function renderView(query = '', override?: Record<string, unknown>) {
    window.history.replaceState(null, '', '/timeline/map' + query);
    const { requests } = mockTimelineFetch({ override: { ...atlas, ...override } });
@@ -25,23 +31,23 @@ it('moves the URL year with the step buttons, keyboard and wheel', async () => {
    renderView('?year=-600');
    fireEvent.click(await screen.findByRole('button', { name: 'Forward 5 years' }));
    expect(location.search).toContain('year=-595');
-   const slider = screen.getByRole('slider', { name: 'Year' });
-   fireEvent.keyDown(slider, { key: 'PageDown' });
-   expect(slider).toHaveAttribute('aria-valuenow', '-645');
+   const stepped = await screen.findByRole('slider', { name: 'Year', value: { now: -595 } });
+   await act(async () => { fireEvent.keyDown(stepped, { key: 'PageDown' }); });
+   const slider = await screen.findByRole('slider', { name: 'Year', value: { now: -645 } });
    const wheel = new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true });
-   fireEvent(slider, wheel);
+   await act(async () => { fireEvent(slider, wheel); });
    expect(wheel.defaultPrevented).toBe(true);
    expect(Number(new URLSearchParams(location.search).get('year'))).toBeGreaterThan(-645);
 });
 it('selects a person on the scene, opens a journey and shows its legs', async () => {
    const requests = renderView('?year=55');
    fireEvent.click(await screen.findByRole('button', { name: /^Paul/ }));
-   expect(screen.getByText('Route of')).toBeVisible();
+   expect(await screen.findByText('Route of')).toBeVisible();
    expect(location.search).toContain('sel=paul');
    fireEvent.click(screen.getByRole('button', { name: /^From Caesarea to Ephesus/ }));
    expect(location.search).toContain('journey=paul-to-ephesus');
-   fireEvent.click(screen.getByRole('button', { name: /Jerusalem → Ephesus/ }));
-   expect(screen.getByText('1,022 km', { selector: 'dd' })).toBeVisible();
+   fireEvent.click(await screen.findByRole('button', { name: /Jerusalem → Ephesus/ }));
+   expect(await screen.findByText('1,022 km', { selector: 'dd' })).toBeVisible();
    await waitFor(() => expect(requests.some(r => r.includes('passages/'))).toBe(true));
 });
 it.each([
@@ -49,11 +55,14 @@ it.each([
 ])('scrubs with the dominant wheel delta (%i, %i) and stops playback', async (deltaX, deltaY, direction) => {
    renderView('?year=-600');
    const play = await screen.findByRole('button', { name: 'Play' });
+   // Test stopping playback, not how far a wall-clock tick happened to advance the year.
+   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+   await act(async () => { fireEvent.click(play); });
+   expect(play).toHaveAccessibleName('Pause');
    const slider = screen.getByRole('slider');
-   fireEvent.click(play);
    const before = Number(slider.getAttribute('aria-valuenow'));
    const event = new WheelEvent('wheel', { deltaX, deltaY, bubbles: true, cancelable: true });
-   fireEvent(slider, event);
+   await act(async () => { fireEvent(slider, event); });
    expect(event.defaultPrevented).toBe(true);
    expect(Math.sign(Number(slider.getAttribute('aria-valuenow')) - before)).toBe(direction);
    expect(play).toHaveAccessibleName('Play');
@@ -74,7 +83,7 @@ it.each([
       expect(circle).toHaveAttribute('stroke', 'var(--ink)');
    }
    fireEvent.click(marker);
-   expect(screen.getByRole('heading', { name })).toBeVisible();
+   expect(await screen.findByRole('heading', { name })).toBeVisible();
    expect(screen.getByText(notice)).toBeVisible();
 });
 const ruler = people.people.find(p => p.id === 'nebuchadnezzar')!;
@@ -151,7 +160,7 @@ it('loads minor people on All and minor events at the detailed map zoom', async 
    await waitFor(() => expect(requests).toContain('all/people-minor.json'));
    const zoom = screen.getByRole('button', { name: 'Zoom in' });
    expect(requests).not.toContain('all/events-minor.json');
-   for (let i = 0; i < 4; i++) fireEvent.click(zoom);
+   for (let i = 0; i < 4; i++) await act(async () => { fireEvent.click(zoom); });
    await waitFor(() => expect(requests).toContain('all/events-minor.json'));
 });
 it('opens deep links, shows only the selected divisions, and restores the map', async () => {
@@ -177,14 +186,17 @@ it('can pick a minor place visible only in the lens with the keyboard-accessible
    renderView('', { 'all/core.json': { ...core, places: [place] } });
    fireEvent.click(await screen.findByRole('button', { name: 'Choose a place' }));
    fireEvent.click(screen.getByRole('button', { name: 'Jerusalem' }));
-   expect(screen.getByRole('heading', { name: 'Jerusalem' })).toBeVisible();
+   expect(await screen.findByRole('heading', { name: 'Jerusalem' })).toBeVisible();
 });
 it('loads the selected person’s passages immediately and the research index at idle', async () => {
+   const idle = controlTimelineIdle();
    const requests = renderView('?sel=jeremias');
    await screen.findByRole('heading', { name: 'Jeremiah' });
    await waitFor(() => expect(requests.some(r => r.includes('passages/'))).toBe(true));
    expect(requests).not.toContain('all/research/index.json');
-   await waitFor(() => expect(requests).toContain('all/research/index.json'), { timeout: 3500 });
+   await waitFor(() => expect(idle.scheduled).toBe(true));
+   await act(async () => { idle.flush(); });
+   await waitFor(() => expect(requests).toContain('all/research/index.json'));
 });
 it('restores a linked journey, saves its colour and renders the choice after reopening', async () => {
    renderView('?journey=paul-to-ephesus');
@@ -218,4 +230,79 @@ it('opens a checked journey after its unverified travellers have been removed', 
    });
    expect(await screen.findByRole('button', { name: /Jerusalem → Ephesus/ })).toBeVisible();
    expect(document.querySelector('path[marker-end]')).toBeInTheDocument();
+});
+
+it('mapFilterCount is 0 by default and counts each changed control', () => {
+   const layers = new Set<MapLayer>([ 'terr', 'places', 'people' ]);
+   const base = { set: 'all' as const, choice: levelChoice(1), layers, pick: null };
+   expect(mapFilterCount(base)).toBe(0);
+   expect(mapFilterCount({ ...base, set: 'checked' })).toBe(1);
+   expect(mapFilterCount({ ...base, choice: levelChoice(0) })).toBe(1);
+   expect(mapFilterCount({ ...base, choice: { ...levelChoice(1), extra: new Set([ 'obed' ]), hidden: new Set([ 'paul' ]) } })).toBe(1);
+   expect(mapFilterCount({ ...base, layers: new Set<MapLayer>([ 'terr', 'gone', 'mcity' ]) })).toBe(4);
+   expect(mapFilterCount({ ...base, pick: { kind: 'place', id: 'jerusalem' } })).toBe(1);
+   expect(mapFilterCount({ ...base, pick: { kind: 'territory', id: 'judah-territory' } })).toBe(0);
+});
+
+function mockNarrow() {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+}
+it('narrow: the people and layer controls move into the filters sheet, with the count on its button', async () => {
+   mockNarrow();
+   renderView('?year=-600');
+   const button = await screen.findByRole('button', { name: 'Filters' });
+   expect(screen.queryByRole('heading', { name: 'People to show' })).toBeNull();
+   fireEvent.click(button);
+   const sheet = screen.getByRole('dialog', { name: 'Filters' });
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Cities that no longer exist' }));
+   expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeInTheDocument();
+   // The time bar's hint moved to "About this view"; its key is in the "Legend" disclosure.
+   expect(screen.queryByText(/Scroll or drag below/)).toBeNull();
+   expect(screen.getByRole('button', { name: 'Legend' })).toBeInTheDocument();
+});
+it('narrow: a tap on a person opens the selection sheet with the route summary', async () => {
+   mockNarrow();
+   renderView('?year=-600');
+   fireEvent.click(await screen.findByRole('button', { name: /^Daniel/ }));
+   const sheet = screen.getByRole('dialog', { name: 'Route of Daniel' });
+   expect(within(sheet).getByRole('heading', { name: 'Daniel' })).toBeVisible();
+   expect(within(sheet).getByText(/^In 601 B\.C\.E\.:/)).toBeVisible();
+   expect(location.search).toContain('sel=daniel');
+   // A second tap keeps the person selected and reopens the sheet instead of clearing.
+   fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
+   expect(screen.queryByRole('dialog', { name: 'Route of Daniel' })).toBeNull();
+   fireEvent.click(screen.getByRole('button', { name: /^Daniel/ }));
+   expect(location.search).toContain('sel=daniel');
+   expect(within(screen.getByRole('dialog', { name: 'Route of Daniel' })).getByRole('heading', { name: 'Daniel' })).toBeVisible();
+});
+it('narrow: an empty scene says so and offers to show everyone', async () => {
+   mockNarrow();
+   renderView('?year=-3000');
+   expect(await screen.findByText('Nobody is recorded here in this year.')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+   expect(JSON.parse(localStorage.getItem('bibliamap-map-people')!).level).toBe(2);
+});
+it('narrow: with the People layer off, "Show all" turns it back on and the scene fills', async () => {
+   mockNarrow();
+   localStorage.setItem('bibliamap-map-people', JSON.stringify({ level: 2, extra: [], hidden: [] }));
+   renderView('?year=-600');
+   expect(await screen.findByRole('button', { name: /^Daniel/ })).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
+   const filters = screen.getByRole('dialog', { name: 'Filters' });
+   fireEvent.click(within(filters).getByRole('button', { name: 'People' }));
+   fireEvent.click(within(filters).getByRole('button', { name: 'Done' }));
+   expect(screen.getByText('Nobody is recorded here in this year.')).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Show all' }));
+   expect(await screen.findByRole('button', { name: /^Daniel/ })).toBeVisible();
+   expect(screen.queryByText('Nobody is recorded here in this year.')).toBeNull();
+});
+it('narrow on touch: "About this view" uses touch wording, not the mouse wheel and clicks', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)' || query === '(pointer: coarse)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   renderView('?year=-600');
+   fireEvent.click(await screen.findByRole('button', { name: 'About this view' }));
+   expect(screen.getByText(/Tap a person to see their route/)).toBeVisible();
+   expect(screen.queryByText(/mouse wheel/)).toBeNull();
+   vi.unstubAllGlobals();
 });

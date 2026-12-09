@@ -72,3 +72,52 @@
    .research-list, .research-aside { max-width: none; }
    .research-article { padding: 20px; }
 }
+.research-empty { padding-block: var(--space-4); }
+.research-back { display: none; }
+
+/* Phone (design 5.7): list and article are two states of one column. */
+@media (max-width: 760px) {
+   .research-steps { display: none; }
+   .research-columns { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-4); }
+   .research-columns > * { flex: 0 0 auto; max-width: none; width: 100%; }
+   .research-list { padding: var(--space-3); gap: var(--space-3); }
+   .research-list .research-controls {
+      flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+      margin-inline: calc(var(--space-3) * -1); padding-inline: var(--space-3);
+   }
+   .research-list .research-controls button { flex: none; }
+   .research-rows { max-height: none; overflow: visible; }
+   .research-list .research-row { min-height: 64px; align-items: center; padding: var(--space-2) var(--space-3); }
+   .research-row-text strong { font-size: var(--text-md); }
+   .research-row-text small { font-size: var(--text-sm); }
+   .research-back {
+      display: inline-flex; align-items: center; gap: var(--space-1); align-self: flex-start;
+      min-height: var(--tap-min); color: var(--ink); text-decoration: none; font-size: var(--text-md);
+   }
+   .research-article { padding: var(--space-4); }
+   .research-article > h2 { font-size: var(--text-xl); }
+   .research-article .md { max-width: none; font-size: var(--text-md); line-height: var(--leading-normal); }
+   .research-article .md :is(h2,h3,h4) { font-size: var(--text-xl); }
+   .research-article .md :is(ul,ol) { padding-inline-start: var(--space-5); }
+   .research-language { flex-direction: column; align-items: flex-start; }
+   .research-aside { gap: var(--space-4); }
+   .research-aside section { padding: var(--space-4); }
+   .research-aside dd { font-size: var(--text-sm); }
+   .research-aside dd.mono, .research-aside .tl-sources { font-size: var(--text-sm); overflow-wrap: anywhere; }
+   .research-aside .mono { font-family: var(--font-mono); }
+}
+/* Tap sizes (design 1.2) for phones and touch screens. */
+@media (max-width: 760px), (pointer: coarse) {
+   .research-list input { height: var(--tap-min); font-size: var(--text-md); }
+   .research-columns button, .research-aside a:not(.tl-sources a) {
+      display: flex; align-items: center; min-height: var(--tap-min); font-size: var(--text-sm);
+   }
+   .research-list .research-row { font-size: inherit; }
+   .research-list .research-bar { align-self: stretch; }
+   .research-controls button { gap: var(--space-2); justify-content: center; }
+   .research-controls button { min-height: var(--tap-min); font-size: var(--text-sm); padding-inline: var(--space-3); }
+   .research-language .research-controls button[aria-pressed="true"] {
+      background: var(--select-soft); border-color: var(--select);
+   }
+   .research-empty button { min-height: var(--tap-min); }
+}

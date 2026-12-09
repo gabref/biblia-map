@@ -42,7 +42,8 @@ vi.mock('./routing/pageRegistry', () => {
 
    return {
       pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
-      preloadPage: () => undefined,
+      preloadPageHref: () => undefined,
+      preloadPagesWhenIdle: () => undefined,
    };
 });
 
@@ -73,6 +74,46 @@ describe('App routing', () => {
 
    afterEach(() => {
       window.history.replaceState({}, '', '/');
+   });
+
+   it('publishes the height when the top bar mounts after startup and clears it on unmount', async () => {
+      vi.stubGlobal('matchMedia', (media: string) => ({
+         media, matches: media === '(max-width: 1100px)',
+         addEventListener: () => undefined, removeEventListener: () => undefined,
+      }));
+      let height = 68;
+      const measure = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, 768, height));
+      const callbacks = new Map<Element, () => void>();
+      class Observer {
+         private element: Element | undefined;
+         constructor(private readonly callback: () => void) {}
+         observe(element: Element) {
+            this.element = element;
+            callbacks.set(element, this.callback);
+         }
+         disconnect() {
+            if (this.element) callbacks.delete(this.element);
+         }
+      }
+      vi.stubGlobal('ResizeObserver', Observer);
+      const style = document.documentElement.style;
+      const view = render(<ToastProvider><App /></ToastProvider>);
+      try {
+         expect(style.getPropertyValue('--topbar-h')).toBe('');
+         await screen.findByTestId('page');
+         const bar = view.container.querySelector('.sidebar')!;
+         expect(style.getPropertyValue('--topbar-h')).toBe('68px');
+         height = 102;
+         callbacks.get(bar)!();
+         expect(style.getPropertyValue('--topbar-h')).toBe('102px');
+         view.unmount();
+         expect(style.getPropertyValue('--topbar-h')).toBe('');
+         expect(callbacks.has(bar)).toBe(false);
+      } finally {
+         view.unmount();
+         measure.mockRestore();
+         vi.unstubAllGlobals();
+      }
    });
 
    it('shows Timeline and Research with links to the six public views', async () => {
@@ -181,5 +222,61 @@ describe('App routing', () => {
          toggleBookmark({ bookNumber: 19, chapterNumber: 23, verseNumber: 1 });
       });
       await waitFor(() => expect(screen.getByLabelText('2 saved verses')).toHaveTextContent('2'));
+   });
+});
+
+describe('App on a phone', () => {
+   beforeEach(() => {
+      window.localStorage.clear();
+      __resetStudyStoreForTests();
+      window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(max-width: 760px)',
+         media: query,
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+   });
+
+   afterEach(() => {
+      vi.unstubAllGlobals();
+      window.history.replaceState({}, '', '/');
+   });
+
+   it('shows six tabs with short labels and the full name as aria-label', async () => {
+      await renderAt('/');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+
+      expect(nav.getAllByRole('link')).toHaveLength(6);
+      expect(nav.queryByRole('link', { name: 'Research' })).toBeNull();
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveTextContent('Timeline');
+      expect(nav.getByRole('link', { name: 'Study' })).toHaveAttribute('data-nav', 'verse');
+      expect(nav.getByRole('link', { name: 'My study' })).toHaveTextContent('My study');
+   });
+
+   it('marks the timeline tab current on a research route', async () => {
+      await renderAt('/research');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
+      expect(nav.queryByRole('link', { name: 'Research' })).toBeNull();
+      expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+   });
+
+   it('opens the settings sheet from the top bar with edition, language and theme', async () => {
+      await renderAt('/');
+
+      const button = screen.getByRole('button', { name: 'Edition and display' });
+
+      expect(button).toHaveAttribute('aria-haspopup', 'dialog');
+      expect(screen.queryByRole('radiogroup')).toBeNull();
+      act(() => button.click());
+
+      const group = await screen.findByRole('radiogroup', { name: 'Edition' });
+
+      expect(within(group).getAllByRole('radio')).toHaveLength(2);
+      expect(within(group).getByRole('radio', { name: /Study Bible \(EN\)/ })).toBeChecked();
+      expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
+      expect(screen.getAllByRole('button', { name: 'Italiano' }).length).toBeGreaterThan(0);
    });
 });

@@ -1,16 +1,99 @@
 import { useState } from 'react';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
-import { PeriodStrip } from './PeriodStrip';
+import { gripReach, PeriodStrip } from './PeriodStrip';
 import { Disclosure } from './Disclosure';
 import { ZoneHandles, useZoneWidths } from './ZoneHandles';
 import { useHoverCard } from './HoverCard';
 import { useYearLine } from './yearLine';
+import { YearFlag } from './YearFlag';
 import { ChartTable } from './ChartTable';
 import { fixtureEras } from '../__fixtures__';
 import { buildPeriodSegments, segmentWindow } from '../scale/periods';
 
 const segs = buildPeriodSegments(fixtureEras, 'en');
+
+function observePeriodBox() {
+   let callback: ResizeObserverCallback;
+   const observer = {
+      observe: vi.fn<(target: Element) => void>(),
+      disconnect: vi.fn(),
+      unobserve: vi.fn(),
+   };
+   vi.stubGlobal('ResizeObserver', class {
+      constructor(notify: ResizeObserverCallback) {
+         callback = notify;
+         return observer;
+      }
+   });
+   return {
+      observer,
+      resize: (width: number, afterDelivery?: () => void) => act(() => {
+         callback([ {
+            target: observer.observe.mock.calls[0][0],
+            contentRect: { width },
+         } as ResizeObserverEntry ], observer);
+         afterDelivery?.();
+      }),
+   };
+}
+
+it('sizes the track from observer entries without reading or scrolling the box on mount', () => {
+   const { observer, resize } = observePeriodBox();
+   const clientWidth = vi.spyOn(Element.prototype, 'clientWidth', 'get');
+   const scrollRead = vi.spyOn(Element.prototype, 'scrollLeft', 'get');
+   const scrollWrite = vi.spyOn(Element.prototype, 'scrollLeft', 'set');
+   try {
+      const { container, unmount } = render(
+         <PeriodStrip segments={segs} window={null} onWindow={vi.fn()} visible={[ segs[0].lo, segs[0].hi ]} />,
+      );
+      expect(observer.observe).toHaveBeenCalledWith(container.querySelector('.tl-period-box'));
+      const track = container.querySelector<HTMLElement>('.tl-period-track')!;
+      resize(0);
+      resize(600, () => {
+         // The initial usable width is committed before the callback returns.
+         expect(parseFloat(track.style.width)).toBeCloseTo(600);
+      });
+      resize(740.4);
+      expect(parseFloat(track.style.width)).toBeCloseTo(740);
+      expect(clientWidth).not.toHaveBeenCalled();
+      expect(scrollRead).not.toHaveBeenCalled();
+      expect(scrollWrite).not.toHaveBeenCalled();
+      unmount();
+      expect(observer.disconnect).toHaveBeenCalledOnce();
+   } finally {
+      clientWidth.mockRestore();
+      scrollRead.mockRestore();
+      scrollWrite.mockRestore();
+   }
+});
+
+it.each([ true, false ])('corrects the initial scroll once the width is known (observer: %s)', withObserver => {
+   const resize = withObserver ? observePeriodBox().resize : undefined;
+   vi.useFakeTimers();
+   if (!withObserver) vi.stubGlobal('ResizeObserver', undefined);
+   const clientWidth = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(40);
+   const scrollWrite = vi.spyOn(Element.prototype, 'scrollLeft', 'set');
+   const segments = [ { lo: -1000, hi: 0, title: 'Era', label: 'Era', gap: false } ];
+   try {
+      render(<PeriodStrip segments={segments} window={[ -100, 0 ]} onWindow={vi.fn()} />);
+      expect(clientWidth).not.toHaveBeenCalled();
+      expect(scrollWrite).not.toHaveBeenCalled();
+      if (resize) {
+         resize(40);
+      } else {
+         act(() => vi.advanceTimersToNextFrame());
+         expect(clientWidth).not.toHaveBeenCalled();
+         act(() => vi.advanceTimersToNextFrame());
+      }
+      expect(clientWidth).toHaveBeenCalledTimes(withObserver ? 0 : 1);
+      expect(scrollWrite).toHaveBeenCalledExactlyOnceWith(46);
+   } finally {
+      clientWidth.mockRestore();
+      scrollWrite.mockRestore();
+      vi.useRealTimers();
+   }
+});
 
 it('snaps the window to a clicked period and resets with All', async () => {
    const onWindow = vi.fn();
@@ -94,6 +177,20 @@ it('restores zone widths and reserves the main minimum', () => {
    act(() => result.current.showAll());
    expect(result.current.widths).toEqual({ modern: 208, gap: 52, future: 140 });
 });
+
+it('only formats factory rows while the chart table is open', () => {
+   const columns = [{ key: 'name', label: 'Name' }];
+   const initial = vi.fn(() => [{ name: 'Before zoom' }]);
+   const zoomed = vi.fn(() => [{ name: 'After zoom' }]);
+   const { rerender } = render(<ChartTable caption="Years" rows={initial} columns={columns} />);
+   rerender(<ChartTable caption="Years" rows={zoomed} columns={columns} />);
+   expect(initial).not.toHaveBeenCalled();
+   expect(zoomed).not.toHaveBeenCalled();
+   fireEvent.click(screen.getByRole('button', { name: 'Show as a table' }));
+   expect(screen.getByRole('table')).toHaveTextContent('After zoom');
+   expect(zoomed).toHaveBeenCalledTimes(1);
+});
+
 it('windows large tables inside the disclosure', () => {
    const rows = Array.from({ length: 300 }, (_, i) => ({ name: String(i) }));
    render(<ChartTable rows={rows} columns={[ { key: 'name', label: 'Name' } ]} caption="Years" />);
@@ -147,18 +244,20 @@ it.each([ 'segment', 'overlay' ])('snaps a modern period through the %s button',
 
 it.each([ 'pointer', 'keyboard' ])('keeps the moved grip of a wide window visible for %s resizing', (input) => {
    const width = 120;
-   const measure = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(width);
+   const { resize } = observePeriodBox();
    function Strip() {
       const [range, setRange] = useState<[number, number] | null>([ -3800, -600 ]);
       return <PeriodStrip segments={segs} window={range} onWindow={setRange} />;
    }
    try {
       render(<Strip />);
+      resize(width);
       const [start, end] = screen.getAllByRole('slider');
       const box = end.parentElement!.parentElement!;
       for (const [grip, delta] of [[end, 8], [start, -8]] as const) {
          const before = grip.getAttribute('aria-valuenow');
          box.scrollLeft = Math.max(0, parseFloat(grip.style.left) - width / 2);
+         fireEvent.scroll(box);
          if (input === 'keyboard') fireEvent.keyDown(grip, { key: delta > 0 ? 'ArrowRight' : 'ArrowLeft' });
          else {
             Object.defineProperty(grip, 'setPointerCapture', { value: vi.fn() });
@@ -172,18 +271,19 @@ it.each([ 'pointer', 'keyboard' ])('keeps the moved grip of a wide window visibl
          expect(offset + 10).toBeLessThanOrEqual(width);
       }
    } finally {
-      measure.mockRestore();
+      vi.unstubAllGlobals();
    }
 });
 
 it('keeps the end visible when resizing to the full extent, then resets scrolling with All', () => {
-   const measure = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(120);
+   const { resize } = observePeriodBox();
    function Strip() {
       const [range, setRange] = useState<[number, number] | null>([ -4025, 2000 ]);
       return <PeriodStrip segments={[ ...segs, modern ]} window={range} onWindow={setRange} />;
    }
    try {
       render(<Strip />);
+      resize(120);
       const end = screen.getByRole('slider', { name: 'End of the window' });
       const box = end.parentElement!.parentElement!;
       fireEvent.keyDown(end, { key: 'ArrowRight' });
@@ -192,6 +292,104 @@ it('keeps the end visible when resizing to the full extent, then resets scrollin
       fireEvent.click(screen.getByRole('button', { name: 'All' }));
       expect(box.scrollLeft).toBe(0);
    } finally {
-      measure.mockRestore();
+      vi.unstubAllGlobals();
    }
+});
+
+function pointerQuery(coarse: boolean) {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)' ? coarse : false, media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+}
+afterEach(() => vi.unstubAllGlobals());
+
+it('has no arrow buttons for coarse pointers, and touch wording on the periods', () => {
+   pointerQuery(true);
+   render(<PeriodStrip segments={segs} window={null} onWindow={vi.fn()} />);
+   expect(screen.queryByRole('button', { name: 'Earlier periods' })).toBeNull();
+   expect(screen.queryByRole('button', { name: 'Later periods' })).toBeNull();
+   expect(screen.getByRole('button', { name: /Divided kingdom/ }).title).toMatch(/tap to show only this/);
+   expect(screen.getByRole('button', { name: 'All' })).toBeVisible();
+});
+it('keeps the arrow buttons for a mouse', () => {
+   pointerQuery(false);
+   render(<PeriodStrip segments={segs} window={null} onWindow={vi.fn()} />);
+   expect(screen.getByRole('button', { name: 'Earlier periods' })).toBeVisible();
+});
+
+it('gives the middle 16px of a 60px window to the window: the grips stop short of it, and it moves the window', () => {
+   pointerQuery(true);
+   expect(gripReach(200)).toBe(27);
+   expect(gripReach(60)).toBe(22);
+   expect(60 - 2 * gripReach(60)).toBe(16);
+   expect(gripReach(10)).toBe(0);
+   // One period over a 600px track: a 100-year window is 60px wide.
+   const { resize } = observePeriodBox();
+   try {
+      const onWindow = vi.fn();
+      const era = { lo: -1000, hi: 0, title: 'Era', label: 'Era', gap: false };
+      render(<PeriodStrip segments={[ era ]} window={[ -600, -500 ]} onWindow={onWindow} />);
+      resize(600);
+      const body = screen.getByRole('button', { name: /Window: drag/ });
+      expect(parseFloat(body.style.width)).toBeCloseTo(60);
+      for (const grip of screen.getAllByRole('slider')) expect(grip.style.getPropertyValue('--grip-reach')).toBe('22px');
+      Object.defineProperty(body, 'setPointerCapture', { value: vi.fn() });
+      const centre = parseFloat(body.style.left) + 30;
+      fireEvent.pointerDown(body, { clientX: centre, pointerId: 1, button: 0 });
+      fireEvent.pointerMove(body, { clientX: centre + 30, pointerId: 1 });
+      expect(onWindow).toHaveBeenLastCalledWith([ -550, -450 ]);
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+
+it('draws the chart\'s visible range inside the window and names it', () => {
+   const { resize } = observePeriodBox();
+   try {
+      const era = { lo: -1000, hi: 0, title: 'Era', label: 'Era', gap: false };
+      const { rerender } = render(<PeriodStrip segments={[ era ]} window={[ -800, -200 ]} onWindow={vi.fn()} visible={[ -700, -500 ]} />);
+      resize(600);
+      const band = document.querySelector<HTMLElement>('.tl-period-visible')!;
+      expect(band).toHaveAttribute('aria-hidden', 'true');
+      expect(parseFloat(band.style.left)).toBeCloseTo(180);
+      expect(parseFloat(band.style.width)).toBeCloseTo(120);
+      expect(screen.getByRole('group').getAttribute('aria-label')).toMatch(/In view: /);
+      rerender(<PeriodStrip segments={[ era ]} window={[ -800, -200 ]} onWindow={vi.fn()} visible={[ -800, -200 ]} />);
+      expect(document.querySelector('.tl-period-visible')).toBeNull();
+      expect(screen.getByRole('group').getAttribute('aria-label')).not.toMatch(/In view/);
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+
+it('widens the zone handle hit rect only for coarse pointers', () => {
+   const spec = { zone: 'modern' as const, x: 764, width: 160, min: 44, max: 340, def: 160, snap: 26 };
+   const handles = <svg><ZoneHandles handles={[ spec ]} viewWidth={1128} top={0} bottom={100} height={100} onChange={vi.fn()} /></svg>;
+   pointerQuery(false);
+   const { unmount } = render(handles);
+   expect(screen.getByRole('separator').querySelector('rect')).toHaveAttribute('width', '14');
+   unmount();
+   pointerQuery(true);
+   render(handles);
+   const hit = screen.getByRole('separator').querySelector('rect')!;
+   expect(hit).toHaveAttribute('width', '44');
+   expect(hit).toHaveAttribute('x', String(764 - 22));
+});
+
+it('draws a pinned year with the selection colour and a passing year with the accent', () => {
+   const { container, rerender } = render(<svg><YearFlag x={100} year={-600} pinned viewWidth={1000} height={200} /></svg>);
+   expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--select)');
+   expect(container.querySelector('rect')).toHaveAttribute('fill', 'var(--select)');
+   rerender(<svg><YearFlag x={100} year={-600} pinned={false} viewWidth={1000} height={200} /></svg>);
+   expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--accent)');
+});
+
+it('marks the full-width window as "All" so the stylesheet can let hits through to the segments (e2e: elementFromPoint)', () => {
+   pointerQuery(true);
+   const { rerender } = render(<PeriodStrip segments={segs} window={null} onWindow={vi.fn()} />);
+   const win = () => screen.getByRole('button', { name: /^Window: / });
+   expect(win()).toHaveAttribute('data-all', 'true');
+   rerender(<PeriodStrip segments={segs} window={[ -1000, -600 ]} onWindow={vi.fn()} />);
+   expect(win()).toHaveAttribute('data-all', 'false');
 });

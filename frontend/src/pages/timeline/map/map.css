@@ -1,6 +1,6 @@
 .map-well, .map-panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .map-well { padding: 8px; }
-.map-well-head, .map-lens-head, .map-tools, .map-route-legend, .map-route-legend span { display: flex; align-items: center; gap: 6px; }
+.map-well-head, .map-lens-head, .map-lens-actions, .map-tools, .map-route-legend, .map-route-legend span { display: flex; align-items: center; gap: 6px; }
 .map-well-head { justify-content: space-between; padding: 0 0 6px 4px; }
 .map-stage { position: relative; }
 .map-interaction, .map-lens { background: var(--sea); border-radius: 8px; }
@@ -8,7 +8,7 @@
 .map-interaction:active { cursor: grabbing; }
 .map-interaction svg, .map-lens svg { display: block; width: 100%; }
 .map-interaction > svg { border-radius: inherit; }
-.map-label { font-size: 11px; paint-order: stroke; stroke: var(--land); stroke-width: 2.5px; stroke-linejoin: round; }
+.map-label { font-size: calc(var(--text-2xs) * var(--map-label-scale, 1)); paint-order: stroke; stroke: var(--land); stroke-width: 2.5px; stroke-linejoin: round; }
 .map-moving-person { transition: transform 300ms ease; }
 @media (prefers-reduced-motion: reduce) { .map-moving-person { transition: none; } }
 .map-tools, .map-lens, .map-lens-show, .map-route-legend { position: absolute; }
@@ -17,7 +17,7 @@
 .map-lens, .map-lens-show { top: 1.8%; right: 1.1%; }
 .map-lens { overflow: hidden; border: 1.2px solid var(--ink-2); }
 .map-lens-head { position: absolute; inset: 0 0 auto; padding: 3px; background: var(--surface); color: var(--ink); font-size: 11px; }
-.map-lens-head span { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-lens-title { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-lens-head button { padding: 2px; }
 .map-route-legend { right: 8px; bottom: 8px; padding: 3px 6px; font-size: 11px; }
 .map-route-legend i { width: 16px; border-top: 2px solid; }
@@ -44,8 +44,11 @@
 .map-page .map-time { padding: 12px 14px 8px; }
 .map-controls button { display: inline-flex; height: 34px; align-items: center; gap: 6px; }
 .map-year { font-family: var(--font-serif); font-size: 26px; }
-.map-slider { display: block; width: 100%; touch-action: none; user-select: none; cursor: ew-resize; }
+/* pan-y: a touch scrubs only after a horizontal move (TimeScrubber); vertical drags scroll the page. */
+.map-slider { display: block; width: 100%; touch-action: pan-y; user-select: none; cursor: ew-resize; }
 .map-slider text { font-size: 10px; }
+/* The year on its flag needs no halo: the flag is its background. */
+.tl-layout .map-slider .map-flag-text { stroke: none; }
 .map-panel small { color: var(--ink-2); }
 .map-dot, .map-swatch { display: inline-block; flex: none; margin-inline-end: 5px; }
 .map-dot { width: 8px; height: 8px; border-radius: 50%; }
@@ -75,11 +78,89 @@
 .map-picker input[type=checkbox] { accent-color: var(--select); }
 .map-page .map-lens-head button { padding: 1px 3px; }
 @media (max-width: 600px) {
-   .map-side { max-width: 100%; }
-   .map-tools { top: 3px; left: 3px; gap: 2px; }
-   .map-tools button { padding: 2px 4px; font-size: .72rem; }
-   .map-lens-head { flex-wrap: wrap; gap: 2px; }
-   .map-lens-head span { flex-basis: 100%; }
    .map-picker .ui-sheet__footer { flex-wrap: wrap; }
+   .map-picker .ui-sheet__footer > .caption { flex-basis: 100%; }
+   .map-picker .ui-sheet__footer > button { flex: 1 1 0; }
 }
 .map-picker.ui-sheet--center .ui-sheet__surface { width: min(900px, 100%); }
+
+/* ---- Phones (design 5.10) ---- */
+/* The stage: full bleed, drawn at its measured size (MapCanvas `MAP_PHONE`), tools over it. */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
+   .map-well {
+      margin-inline: calc(var(--gutter-start) * -1) calc(var(--gutter-end) * -1);
+      padding: 0; border-inline: 0; border-radius: 0;
+   }
+   .map-well-head { padding: var(--space-2) var(--gutter-end) var(--space-2) var(--gutter-start); }
+   .map-well > :not(.map-well-head, .map-stage) { margin-inline: var(--gutter-start) var(--gutter-end); }
+   .map-interaction { height: min(62dvh, 520px); border-radius: 0; }
+   .map-interaction > svg { height: 100%; border-radius: 0; }
+   /* The tool groups are placed on the stage one by one. */
+   .map-tools { display: contents; }
+   .map-tools .tl-seg { position: absolute; background: none; }
+   .map-base-tools { top: var(--space-2); left: var(--gutter-start); }
+   .map-zoom-tools { right: var(--gutter-end); bottom: var(--space-2); flex-direction: column; flex-wrap: nowrap; }
+   .map-page .map-tools button { background: var(--surface); border-radius: var(--radius-sm); }
+   .map-page .map-zoom-tools button {
+      display: grid; place-items: center; width: var(--tap-min); height: var(--tap-min); padding: 0; font-size: var(--text-lg);
+   }
+   .map-crumb {
+      position: absolute; top: calc(var(--space-2) * 2 + var(--tap-min)); left: var(--gutter-start);
+      right: calc(var(--gutter-end) + var(--tap-min) + var(--space-2)); padding: var(--space-1) var(--space-2); font-size: var(--text-sm);
+   }
+   .map-lens, .map-lens-show { top: var(--space-2); right: var(--gutter-end); }
+   .map-route-legend { right: auto; left: var(--gutter-start); bottom: var(--space-2); font-size: var(--text-2xs); }
+   /* The tool groups lie over the lens (a maximised lens is wider than half the stage); the lens's own controls are at
+      its top right, clear of them. */
+   .map-lens { z-index: 1; }
+   .map-tools .tl-seg, .map-crumb { z-index: 2; }
+}
+/* Year controls (TimeScrubber: MAP_PHONE or narrow): the year and its period, then Play and the steps, then the bar at 1:1. */
+@media (width < 900px), (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
+   .map-year-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+   .map-year { font-size: var(--text-2xl); line-height: var(--leading-tight); }
+   .map-slider { height: 64px; }
+   .map-slider text { font-size: var(--text-2xs); }
+}
+/* A phone held sideways: leave a strip of page to scroll by (design 1.8). Not a short desktop window. */
+@media (orientation: landscape) and (max-height: 500px) and (width < 1100px) {
+   .map-interaction { height: min(62dvh, calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 4rem)); }
+   /* The stage is too short for a column of four: the zoom tools make a row at the bottom right. */
+   .map-zoom-tools { flex-direction: row; }
+   .map-crumb { right: auto; }
+}
+@media (max-width: 760px) {
+   .map-side { max-width: 100%; }
+   .map-empty { display: grid; justify-items: start; gap: var(--space-2); color: var(--ink-2); font-size: var(--text-sm); }
+   .map-empty p { margin: 0; }
+   /* In the filters sheet the people and layer controls are not a card of their own. */
+   .tl-filters-sheet .map-filters { padding: 0; border: 0; background: none; }
+   .tl-filters-sheet .map-filters h2 { font-size: var(--text-lg); }
+}
+/* Tap targets (design 1.2): phones and coarse pointers. */
+@media (max-width: 760px), (pointer: coarse) {
+   .map-page button, .map-picker button { min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+   .map-page .map-tools button { min-width: var(--tap-min); }
+   .map-controls { gap: var(--space-2); }
+   .map-controls button { height: var(--tap-min); min-width: var(--tap-min); justify-content: center; }
+   .map-page .map-region-name { min-height: var(--tap-min); min-width: var(--tap-min); padding-inline: 0; }
+   .map-chips { gap: var(--space-2); }
+   /* Short labels ("All", "Tutti") in the filters sheet and the picker: still 44px wide. */
+   .map-chips button { min-width: var(--tap-min); justify-content: center; }
+   .map-lens { min-inline-size: calc(2 * var(--tap-min) + var(--space-8) + var(--space-4)); }
+   /* Keep both targets together at the right, clear of the base tools at the left. */
+   .map-lens-actions { gap: var(--space-2); }
+   .map-lens-head { justify-content: space-between; gap: var(--space-1); }
+   /* Stack the caption and magnification in one column, leaving the buttons on the same row. */
+   .map-lens-title {
+      display: flex; flex: 1; flex-direction: column; min-width: 0;
+      line-height: var(--leading-tight); white-space: normal; overflow-wrap: anywhere;
+   }
+   .map-lens-zoom { white-space: nowrap; }
+   .map-page .map-lens-head button {
+      display: grid; place-items: center; flex: none;
+      min-width: var(--tap-min); min-height: var(--tap-min); padding: 0;
+   }
+   .map-picker input[type=search] { min-height: var(--tap-min); font-size: var(--text-md); }
+   .map-picker-grid label { min-height: var(--tap-min); }
+}

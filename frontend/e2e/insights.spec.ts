@@ -70,6 +70,87 @@ test.describe('insights', () => {
       await expect(page.getByRole('tablist', { name: 'Chart type' }).getByRole('tab', { name: 'Matrix' })).toHaveAttribute('aria-selected', 'true');
    });
 
+   test('on phones the matrix scrolls at 10px a cell and a tap shows the pair', async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo), 'phone layout');
+
+      await gotoReady(page, '/insights?tab=chord');
+
+      const region = page.getByRole('region', { name: 'Books matrix: scroll in both directions' });
+      const matrix = region.locator('svg.ins-matrix');
+
+      await expect(region).toBeVisible();
+      await expect(region).toHaveAttribute('tabindex', '0');
+
+      const box = await matrix.boundingBox();
+
+      expect(box?.width).toBeGreaterThanOrEqual(66 * 10);
+      expect(await region.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+
+      // Luke (row 42) cites Matthew (column 40): the strongest link, never filtered out.
+      await region.evaluate((element) => element.scrollTo(300, 300));
+
+      const cell = await matrix.evaluate((svg) => {
+         const rect = svg.getBoundingClientRect();
+         const scale = rect.width / svg.viewBox.baseVal.width;
+
+         return { x: (26 + 39 * 10 + 5) * scale, y: (26 + 41 * 10 + 5) * scale };
+      });
+
+      await matrix.tap({ position: cell });
+      await expect(page).toHaveURL(/[?&]tab=chord(&|$)/);
+
+      const picked = page.getByRole('region', { name: 'Luke → Matthew' });
+
+      await expect(picked).toBeInViewport();
+      await expect(picked.getByRole('link', { name: 'Verse pairs: Luke cites Matthew' })).toHaveAttribute('href', /pair=42-40/);
+   });
+
+   test('on phones a tap on the chapter chart picks the chapter in the select', async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo), 'phone layout');
+
+      await gotoReady(page, '/book/genesis');
+
+      const chart = page.locator('.ins-spark');
+
+      await expect(page.locator('.ins-spark-scroll')).toHaveAttribute('aria-hidden', 'true');
+      await expect(chart.locator('.ins-spark__bar').first()).toHaveAttribute('tabindex', '-1');
+
+      const target = await chart.evaluate((element) => {
+         const bars = element.querySelectorAll('.ins-spark__bars > li');
+         const bar = bars[2]!.getBoundingClientRect();
+         const own = element.getBoundingClientRect();
+
+         // Below the bars, in the axis labels: still the third chapter's column.
+         return { x: bar.left - own.left + bar.width / 2, y: own.height - 4 };
+      });
+
+      await chart.tap({ position: target });
+      await expect(page).toHaveURL(/\/book\/genesis/);
+      await expect(page.getByRole('combobox', { name: 'Chapter' })).toHaveValue('3');
+   });
+
+   test('chapter chart keeps wide touch targets inside its own scroller', async ({ page, isMobile }) => {
+      if (isMobile) await page.setViewportSize({ width: 768, height: 1024 });
+      await gotoReady(page, '/book/john');
+      const chart = page.locator('.ins-spark');
+      await expect(chart.locator('.ins-spark__bar').first()).toBeVisible();
+      const sizes = await chart.evaluate(el => ({
+         gap: getComputedStyle(el.querySelector('.ins-spark__bars')!).columnGap,
+         widths: [...el.querySelectorAll('.ins-spark__bar')].map(bar => bar.getBoundingClientRect().width),
+         scrollsInside: el.parentElement!.scrollWidth > el.parentElement!.clientWidth,
+         pageFits: document.documentElement.scrollWidth === document.documentElement.clientWidth,
+      }));
+      if (isMobile) {
+         expect(sizes.pageFits).toBe(true);
+         expect(sizes.gap).toBe('0px');
+         expect(Math.min(...sizes.widths)).toBeGreaterThanOrEqual(44);
+         expect(sizes.scrollsInside).toBe(true);
+      } else {
+         expect(sizes.gap).toBe('2px');
+         expect(Math.max(...sizes.widths)).toBeLessThanOrEqual(28);
+      }
+   });
+
    test('/book/psalms renders the book profile', async ({ page }) => {
       await gotoReady(page, '/book/psalms');
       await expect(page.locator('.ins-book-nav a[href*="jw.org/finder"][href*="docid="]').first()).toBeVisible();

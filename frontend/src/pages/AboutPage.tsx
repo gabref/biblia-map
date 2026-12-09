@@ -118,7 +118,7 @@ export function AboutPage({ datasetId }: AboutPageProps): React.ReactElement {
                </h2>
                <ul>
                   {SECTIONS.map((section) => (
-                     <li key={section.id}>
+                     <li key={section.id} className={section.id === 'shortcuts' ? 'about-toc__keyboard' : undefined}>
                         <a href={`#about-${section.id}`}>{t(section.key)}</a>
                      </li>
                   ))}
@@ -227,7 +227,7 @@ export function AboutPage({ datasetId }: AboutPageProps): React.ReactElement {
                   </dl>
                </section>
 
-               <section id="about-shortcuts" className="about-section" aria-labelledby="about-shortcuts-title">
+               <section id="about-shortcuts" className="about-section about-section--keyboard" aria-labelledby="about-shortcuts-title">
                   <h2 id="about-shortcuts-title">{t('about.shortcuts.title')}</h2>
                   <table className="about-shortcuts">
                      <thead>

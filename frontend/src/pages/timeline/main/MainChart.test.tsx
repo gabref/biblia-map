@@ -5,7 +5,8 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
-import { MainChart, type MainChartProps } from './MainChart';
+import { textWidth } from '../../../timeline/scale/packing';
+import { chapterNumberFont, MainChart, TAP_RADIUS, type MainChartProps } from './MainChart';
 import { defaultWidths, mainLanes, mainScale } from './mainLayout';
 
 beforeEach(clearTimelineCache);
@@ -25,11 +26,29 @@ it('draws seven dated chapters and sends independent pin and hover actions', asy
    const marks = container.querySelectorAll('[data-chapter]');
    expect(marks).toHaveLength(7);
    expect(container.querySelector('[data-chapter="jeremiah-25"]')).toHaveAttribute('data-level', 'focus');
-   fireEvent.mouseEnter(marks[0]);
+   fireEvent.pointerEnter(marks[0]);
    expect(props.onHover).toHaveBeenLastCalledWith('genesis-12');
    Array.from(marks).slice(0, 5).forEach(mark => fireEvent.click(mark));
    expect(props.onPin).toHaveBeenCalledTimes(5);
    expect(props.onTarget).not.toHaveBeenCalled();
+});
+it('keeps the book label typography and halo on the source used by the fixed-zone copy', async () => {
+   const { container, props } = await renderChart({ window: [-900, -500] }, store => {
+      const chapters = store.chapters();
+      vi.spyOn(store, 'chapters').mockReturnValue([...chapters, {
+         ...chapters[0], id: 'modern-writing', written: year(1914),
+      }]);
+   });
+   const rightEdge = mainScale(props.store, props.window, props.widths).mainEnd;
+   const labels = [...container.querySelectorAll<SVGTextElement>('[data-window-fixed-source] .main-book-label')];
+   expect(labels.some(label => Number(label.getAttribute('x')) > rightEdge)).toBe(true);
+   for (const { style } of labels) {
+      expect(style.fontSize).toBe('var(--text-2xs)');
+      expect(style.paintOrder).toBe('stroke');
+      expect(style.stroke).toBe('var(--bg-sunken)');
+      expect(style.strokeWidth).toBe('3');
+      expect(style.strokeLinejoin).toBe('round');
+   }
 });
 it('selects and deselects an event and picks years or future on the axis', async () => {
    const { container, props, rerender } = await renderChart();
@@ -47,13 +66,20 @@ it('selects and deselects an event and picks years or future on the axis', async
 it('shows a dated hover card only until leave or click', async () => {
    await renderChart();
    const event = screen.getByText('Fall of Jerusalem');
-   fireEvent.mouseEnter(event);
+   fireEvent.pointerEnter(event);
    expect(screen.getByRole('tooltip')).toHaveTextContent('607 B.C.E.');
-   fireEvent.mouseLeave(event);
+   fireEvent.pointerLeave(event);
    expect(screen.queryByRole('tooltip')).toBeNull();
-   fireEvent.mouseEnter(event);
+   fireEvent.pointerEnter(event);
    fireEvent.click(event);
    expect(screen.queryByRole('tooltip')).toBeNull();
+});
+it('ignores a touch "hover": no card and no chapter focus before the tap', async () => {
+   const { container, props } = await renderChart();
+   fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'), { pointerType: 'touch' });
+   expect(screen.queryByRole('tooltip')).toBeNull();
+   fireEvent.pointerEnter(container.querySelector('[data-chapter]')!, { pointerType: 'touch' });
+   expect(props.onHover).not.toHaveBeenCalled();
 });
 it('labels a focused curve ending in a closed zone', async () => {
    await renderChart({ focus: 'daniel-2', widths: { ...defaultWidths, future: 0 } });
@@ -92,6 +118,32 @@ it('does not overlap tick labels in a narrowed modern zone', async () => {
    for (let i = 1; i < modernLabels.length; i++) expect(modernLabels[i]-modernLabels[i-1]).toBeGreaterThanOrEqual(30);
 });
 
+it('spaces the axis labels by their 11px width at the overview and when zoomed (desktop and phones share the viewBox)', async () => {
+   for (const window of [null, [-2000, -400], [-1100, -900]] as const) {
+      const { container, unmount } = await renderChart({ window: window && [...window] });
+      const rows = new Map<string, Array<[number, number, string]>>();
+      for (const el of container.querySelectorAll('.main-tick')) {
+         const x = Number(el.getAttribute('x')), half = textWidth(el.textContent ?? '', 11) / 2;
+         const row = rows.get(el.getAttribute('y')!) ?? [];
+         row.push([x - half, x + half, el.textContent ?? '']);
+         rows.set(el.getAttribute('y')!, row);
+      }
+      expect(rows.size).toBe(2);
+      for (const row of rows.values()) {
+         expect(row.length).toBeGreaterThanOrEqual(4);
+         row.sort((a, b) => a[0] - b[0]);
+         for (let i = 1; i < row.length; i++) expect(row[i][0], `${row[i-1][2]} | ${row[i][2]}`).toBeGreaterThanOrEqual(row[i-1][1] + 4);
+      }
+      unmount();
+   }
+});
+it('sizes the lane pills to their 11px uppercase labels', async () => {
+   const { container } = await renderChart();
+   for (const pill of container.querySelectorAll('.main-pill-mark')) {
+      const label = pill.textContent!.toUpperCase();
+      expect(Number(pill.querySelector('rect')!.getAttribute('width'))).toBeGreaterThanOrEqual(label.length * 11 * 0.75 + 8);
+   }
+});
 it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until released', async () => {
    const onClear = vi.fn();
    const { props } = await renderChart({ onClear, options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
@@ -112,7 +164,7 @@ it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until rel
 
 it('dismisses the hover card when zooming its mark out of the chart', async () => {
    const { props, rerender } = await renderChart();
-   fireEvent.mouseEnter(screen.getByText('Fall of Jerusalem'));
+   fireEvent.pointerEnter(screen.getByText('Fall of Jerusalem'));
    expect(screen.getByRole('tooltip')).toBeVisible();
    rerender(<MainChart {...props} window={[20, 45]} />);
    expect(screen.queryByRole('tooltip')).toBeNull();
@@ -270,4 +322,99 @@ it('names a focused landing under the axis when only the event diamond fits', as
    expect(container.querySelector('.main-drawing')).toHaveTextContent('Fall of Jerusalem');
    const label = screen.getByText('Fall of Jerusalem');
    expect(label.closest('.main-hit')).toBeNull();
+});
+
+it('draws chapter numbers at 11px or more, and only where they fit inside the mark', async () => {
+   expect(chapterNumberFont(13, 5, false)).toBeNull();
+   expect(chapterNumberFont(16, 5, false)).toBe(11);
+   expect(chapterNumberFont(16, 25, false)).toBeNull();
+   expect(chapterNumberFont(20, 25, false)).toBe(11.6);
+   expect(chapterNumberFont(24, 150, false)).toBeNull();
+   for (const window of [[-700, -500], [-620, -560], [-610, -600]] as const) {
+      const { container, unmount } = await renderChart({ window: [...window] });
+      for (const n of container.querySelectorAll<SVGTextElement>('.main-number')) expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(11);
+      unmount();
+   }
+});
+
+/** A mark's centre in the viewBox; jsdom lays the host out at 0×0, so the chart maps 1:1 to client px. */
+function markCentre(container: HTMLElement, id: string): [number, number] {
+   const rect = container.querySelector(`[data-chapter="${id}"] > rect`)!;
+   const size = Number(rect.getAttribute('width'));
+   return [Number(rect.getAttribute('x')) + size / 2, Number(rect.getAttribute('y')) + size / 2];
+}
+it('narrow: a tap near a chapter mark resolves to the marks within 22px, nearest first', async () => {
+   const onChapters = vi.fn(), onClear = vi.fn();
+   const { container, props } = await renderChart({ onChapters, onClear });
+   const svg = screen.getByRole('img', { name: /written/ });
+   const [x, y] = markCentre(container, 'genesis-12');
+   // A slight miss beside an isolated mark still reaches it (instead of clearing the pins).
+   fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
+   expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
+   expect(onClear).not.toHaveBeenCalled();
+   // A tap right on a mark goes through the same resolution.
+   fireEvent.click(container.querySelector('[data-chapter="genesis-12"]')!, { detail: 1, clientX: x, clientY: y });
+   expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
+   expect(props.onPin).not.toHaveBeenCalled();
+   // Far from every mark the tap clears, as before.
+   fireEvent.click(svg, { detail: 1, clientX: x, clientY: y + 120 });
+   expect(onClear).toHaveBeenCalledTimes(1);
+   // Keyboard activation (no position) pins the mark itself.
+   fireEvent.click(container.querySelector('[data-chapter="genesis-12"]')!);
+   expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
+});
+it('maps a chapter tap through a scaled and offset drawing host', async () => {
+   const onChapters = vi.fn(), onClear = vi.fn();
+   const { container } = await renderChart({ onChapters, onClear });
+   const svg = screen.getByRole('img', { name: /written/ });
+   const [, , width, height] = svg.getAttribute('viewBox')!.split(' ').map(Number);
+   const scale = 0.6, left = 73, top = 41;
+   const box = { width: width * scale, height: height * scale, left, top } as DOMRect;
+   vi.spyOn(container.querySelector('.main-drawing')!, 'getBoundingClientRect').mockReturnValue(box);
+
+   const [x, y] = markCentre(container, 'genesis-12');
+   fireEvent.click(svg, { detail: 1, clientX: left + x * scale, clientY: top + y * scale - 18 });
+   expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
+   fireEvent.click(svg, { detail: 1, clientX: left + x * scale, clientY: top + y * scale - 32 });
+   expect(onChapters).toHaveBeenCalledTimes(1);
+   expect(onClear).toHaveBeenCalledTimes(1);
+});
+
+it('narrow: a tap between marks within 22px offers each of them, nearest first', async () => {
+   const onChapters = vi.fn();
+   const { container } = await renderChart({ onChapters });
+   const centres = [...container.querySelectorAll('[data-chapter]')].map(el => {
+      const id = el.getAttribute('data-chapter')!;
+      return { id, at: markCentre(container, id) };
+   });
+   // The fixture's overview stacks two chapters of the same years: find the closest pair.
+   let best: [typeof centres[number], typeof centres[number]] | null = null;
+   for (const a of centres) for (const b of centres) {
+      if (a !== b && (!best || Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1]) < Math.hypot(best[0].at[0] - best[1].at[0], best[0].at[1] - best[1].at[1]))) best = [a, b];
+   }
+   const [a, b] = best!;
+   expect(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])).toBeLessThan(TAP_RADIUS);
+   fireEvent.click(screen.getByRole('img', { name: /written/ }), { detail: 1, clientX: a.at[0] * 0.75 + b.at[0] * 0.25, clientY: a.at[1] * 0.75 + b.at[1] * 0.25 });
+   const ids: string[] = onChapters.mock.lastCall![0];
+   expect(ids.slice(0, 2)).toEqual([a.id, b.id]);
+   // Every other mark offered is within the radius too.
+   for (const id of ids.slice(2)) {
+      const [x, y] = markCentre(container, id);
+      expect(Math.hypot(x - (a.at[0] * 0.75 + b.at[0] * 0.25), y - (a.at[1] * 0.75 + b.at[1] * 0.25))).toBeLessThan(TAP_RADIUS + 5);
+   }
+});
+
+it('updates the focus overlay and leaves unrelated chapter marks untouched', async () => {
+   const { container, props, rerender } = await renderChart();
+   const focused = container.querySelector('[data-chapter="jeremiah-25"]')!;
+   const next = container.querySelector('[data-chapter="genesis-12"]')!;
+   const untouched = container.querySelector('[data-chapter="daniel-2"]')!;
+   const observer = new MutationObserver(() => {});
+   observer.observe(untouched, { subtree: true, attributes: true, childList: true });
+   rerender(<MainChart {...props} focus="genesis-12" />);
+   expect(focused).toHaveAttribute('data-level', 'normal');
+   expect(next).toHaveAttribute('data-level', 'focus');
+   expect(container.querySelector('[data-chapter="daniel-2"]')).toBe(untouched);
+   expect(observer.takeRecords()).toEqual([]);
+   observer.disconnect();
 });

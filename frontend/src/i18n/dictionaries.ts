@@ -120,19 +120,10 @@ export function subscribeRenderedLocale(listener: () => void): () => void {
    };
 }
 
-function whenIdle(callback: () => void): void {
-   if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      window.requestIdleCallback(callback, { timeout: 5000 });
-   } else {
-      setTimeout(callback, 2000);
-   }
-}
-
 /**
  * Loads the active locale's dictionary; call (and await) before the first render. Never
- * rejects: if the chunk cannot be fetched the app still renders (with English if that loaded,
- * else keys). For a non-English locale English is fetched later, when idle, as the fallback
- * for keys a translation may lack.
+ * rejects: if the chunk cannot be fetched the app falls back to English, then to keys.
+ * A successful boot does not fetch another dictionary until the locale changes.
  */
 export async function initI18n(): Promise<Locale> {
    ensureStore();
@@ -145,12 +136,6 @@ export async function initI18n(): Promise<Locale> {
    }
 
    syncRendered();
-
-   if (locale !== DEFAULT_LOCALE) {
-      whenIdle(() => {
-         loadLocale(DEFAULT_LOCALE).catch(() => undefined);
-      });
-   }
 
    return getRenderedLocale();
 }

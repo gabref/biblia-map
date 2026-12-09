@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { core } from '../src/timeline/__fixtures__/all/core';
 import { events } from '../src/timeline/__fixtures__/all/events';
 import { gotoReady, isMobileProject } from './support';
+import { checkTimelineDrag } from './timelineDrag';
 import { serveTimelineFixture } from './timelineFixture';
 
 test.beforeEach(async ({ page }) => {
@@ -19,7 +21,8 @@ test('plain wheel over a lane scrolls the page and keeps the full window', async
    await expect(page).toHaveURL(url => !url.searchParams.has('win'));
 });
 
-test('clicking the chart background pins and releases the year', async ({ page }) => {
+test('clicking the chart background pins and releases the year', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
    const lane = page.getByRole('img', { name: /^Judah ·/ });
    await expect(lane).toBeVisible();
    const box = (await lane.boundingBox())!;
@@ -31,6 +34,24 @@ test('clicking the chart background pins and releases the year', async ({ page }
    await expect(page.getByRole('button', { name: 'Pin the year' })).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('a tap on the chart pins the year where it lands; "Release the year" lets it go', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   await lane.evaluate(svg => svg.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   const box = (await lane.boundingBox())!;
+   // The flag's caption has touch wording: nothing follows a finger, and there is no click.
+   await expect(page.getByText('tap = pin', { exact: true })).toBeVisible();
+   await page.touchscreen.tap(box.x + 300, box.y + 4);
+   await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
+   await expect(page.getByText('year pinned', { exact: true })).toBeVisible();
+   const first = new URL(page.url()).searchParams.get('year');
+   await page.touchscreen.tap(box.x + 200, box.y + 4);
+   await expect(page).toHaveURL(url => url.searchParams.get('year') !== first);
+   await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
+   await page.getByRole('button', { name: 'Release the year' }).click();
+   await expect(page.getByRole('button', { name: 'Pin the year' })).toHaveAttribute('aria-pressed', 'false');
+});
+
 test('opens the extended window after 100 C.E.', async ({ page }) => {
    const after = page.getByRole('button', { name: 'After 100 C.E. →' });
    await after.click();
@@ -38,10 +59,12 @@ test('opens the extended window after 100 C.E.', async ({ page }) => {
    await expect(after).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('the period strip sits immediately above the first lane and starts at its left edge', async ({ page }) => {
+test('the period strip sits immediately above the first lane and starts at its left edge', async ({ page }, testInfo) => {
    const strip = page.getByRole('group', { name: /Period shown/ });
    const lane = page.getByRole('img', { name: /^Judah ·/ });
-   await expect(strip.getByRole('button', { name: 'Earlier periods' })).toBeDisabled();
+   // Coarse pointers scroll the strip under the finger: no arrow buttons there.
+   if (isMobileProject(testInfo)) await expect(strip.getByRole('button', { name: 'Earlier periods' })).toHaveCount(0);
+   else await expect(strip.getByRole('button', { name: 'Earlier periods' })).toBeDisabled();
    await expect(lane).toBeVisible();
    const stripBox = (await strip.boundingBox())!;
    const laneBox = (await lane.boundingBox())!;
@@ -50,30 +73,123 @@ test('the period strip sits immediately above the first lane and starts at its l
    expect(gap).toBeLessThan(16);
 });
 
-test('tapping each of two same-date diamonds opens its own details at a 375px chart width', async ({ page }, testInfo) => {
+test('the chart scrolls sideways at its natural width without scrolling the page', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
-   await page.setViewportSize({ width: 440, height: 844 });
+   const scroller = page.getByRole('region', { name: /^Regions and people: scroll sideways/ });
+   await expect(scroller).toBeVisible();
+   expect(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth)).toBe(true);
+   const widths = await scroller.evaluate(el => [ el.clientWidth, el.scrollWidth ]);
+   expect(widths[1]).toBe(1110);
+   expect(widths[0]).toBeLessThan(widths[1]);
+});
+
+test('phone: controls below the chart stay put when the lane drawings mount', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.addInitScript(() => {
+      const NativeObserver = window.IntersectionObserver;
+      window.IntersectionObserver = class extends NativeObserver {
+         observe(target: Element): void {
+            if (target.classList.contains('regions-lane')) {
+               document.addEventListener('show-region-lanes', () => super.observe(target), { once: true });
+            } else {
+               super.observe(target);
+            }
+         }
+      };
+   });
+   await gotoReady(page, '/timeline/regions');
+   await page.evaluate(async () => { await document.fonts.ready; });
+   const lane = page.getByRole('img', { name: /^Judah ·/ });
+   const controls = page.locator('.regions-under');
+   await expect(lane).toHaveCount(0);
+   const before = (await controls.boundingBox())!.y;
+
+   await page.evaluate(() => document.dispatchEvent(new Event('show-region-lanes')));
+   await expect(lane).toBeVisible();
+   const after = (await controls.boundingBox())!.y;
+   expect(Math.abs(after - before)).toBeLessThan(1);
+});
+
+test('on a phone a lane with people but no event or chapter in the window starts collapsed', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-625..-610');
+   const toggle = page.getByRole('button', { name: 'Expand Babylonia' });
+   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+   expect(await toggle.evaluate(el => getComputedStyle(el, '::after').height)).toBe('44px');
+   await expect(page.getByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
+   await page.getByRole('button', { name: 'Show all regions' }).click();
+   await expect(page.getByRole('button', { name: 'Collapse Babylonia' })).toHaveAttribute('aria-expanded', 'true');
+   await expect(page.getByRole('button', { name: 'Show all regions' })).toHaveCount(0);
+});
+
+test('on a phone the busiest lane opens first and lanes past the 1,200px budget start collapsed', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   // Seventy overlapping world powers make Judah, the lane with the most events and chapters, taller than the budget alone.
+   const judah = core.groups.find(group => group.id === 'kingdom-of-judah')!;
+   const groups = [ ...core.groups, ...Array.from({ length: 70 }, (_, i) => ({ ...judah, id: `judah-power-${i}` })) ];
+   await page.route(url => url.pathname.endsWith('/all/core.json'), route => route.fulfill({ json: { ...core, groups } }));
+   await gotoReady(page, '/timeline/regions?win=-700..-500');
+   await expect(page.getByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
+   // Lanes far from the screen are not mounted: Babylonia is the last lane, just above the zoom bar.
+   await page.getByRole('button', { name: 'Zoom in' }).scrollIntoViewIfNeeded();
+   await expect(page.getByRole('button', { name: 'Expand Babylonia' })).toHaveAttribute('aria-expanded', 'false');
+   await page.getByRole('button', { name: 'Show all regions' }).click();
+   await expect(page.getByRole('button', { name: 'Collapse Babylonia' })).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('tapping two same-date diamonds lists both, and each opens its own details', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
    const first = events.events.find(event => event.id === 'fall-of-jerusalem')!;
    const second = { ...first, id: 'second-event', title: { en: 'Second event', it: 'Secondo evento' } };
    await page.route(url => url.pathname.endsWith('/all/events.json'), route => route.fulfill({ json: { events: [first, second] } }));
    await gotoReady(page, '/timeline/regions?win=-700..-500');
-   await page.addStyleTag({ content: '.regions-chart { width: 375px; }' });
 
    const lane = page.getByRole('img', { name: /^Judah ·/ });
-   await lane.evaluate(svg => svg.scrollIntoView({ block: 'center', behavior: 'instant' }));
-   expect((await lane.boundingBox())!.width).toBe(375);
-   await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeVisible();
-   for (const name of [first.title.en, second.title.en]) {
-      const diamond = lane.getByText(name, { exact: true }).locator('..').locator('path');
-      const center = await diamond.evaluate(path => {
-         const box = path.getBoundingClientRect();
-         return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-      });
-      expect(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.closest('button')?.ariaLabel, center)).toBe(name);
-      await page.touchscreen.tap(center.x, center.y);
-      await expect(page.getByRole('tooltip').getByText(name, { exact: true })).toBeVisible();
+   // Every event target is at least 44px wide and high in the touch band (1.2), labelled or not.
+   for (const hit of await page.locator('.regions-event-hit').all()) {
+      const box = (await hit.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
    }
+   const diamond = lane.getByText(first.title.en, { exact: true }).locator('..').locator('path');
+   await diamond.evaluate(path => path.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' }));
+   const center = await diamond.evaluate(path => {
+      const box = path.getBoundingClientRect();
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+   });
+   await page.touchscreen.tap(center.x, center.y);
+   const sheet = page.getByRole('dialog', { name: '2 entries here' });
+   await expect(sheet).toBeVisible();
+   await expect(page.getByRole('tooltip')).toHaveCount(0);
+   for (const name of [first.title.en, second.title.en]) {
+      await sheet.getByRole('button', { name: new RegExp('^' + name) }).click();
+      await expect(page.getByRole('dialog').getByRole('heading', { name })).toBeVisible();
+      await page.getByRole('button', { name: 'Back to the list' }).click();
+   }
+   await page.keyboard.press('Escape');
+   await expect(page.getByRole('dialog')).toHaveCount(0);
    await page.getByRole('button', { name: first.title.en, exact: true }).focus();
    await page.keyboard.press('Tab');
    await expect(page.getByRole('button', { name: second.title.en, exact: true })).toBeFocused();
+});
+
+test('a mouse click on a diamond keeps the details card on desktop', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-700..-500');
+   const name = events.events.find(event => event.id === 'fall-of-jerusalem')!.title.en;
+   await page.getByRole('button', { name, exact: true }).click();
+   await expect(page.getByRole('tooltip').getByText(name, { exact: true })).toBeVisible();
+   await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('panning a lane keeps its gutter label and year flag out of the moving drawing', async ({ page }) => {
+   await gotoReady(page, '/timeline/regions?win=-900..-500&year=-600');
+   const host = page.locator('.regions-chart');
+   const flag = host.locator('.tl-year-flag');
+   await expect(flag.locator('xpath=ancestor::*[@data-window-track]')).toHaveCount(0);
+   await checkTimelineDrag(page, host, host.locator('.regions-lane-name').first(), 210, 75, async transform => {
+      const ticks = host.locator('.regions-cursor [data-window-track]');
+      await expect(ticks.locator('text').first()).toHaveCount(1);
+      await expect(ticks).toHaveCSS('transform', transform);
+   });
+   await expect(page).toHaveURL(url => url.searchParams.get('win') !== '-900..-500');
 });

@@ -4,7 +4,7 @@ import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../..
 import type { Chapter, Group, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
+import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
@@ -176,6 +176,18 @@ export function yearCounts(contents: readonly LaneContent[]): Map<number, number
 
 export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
    return notableFromCounts(yearCounts(contents));
+}
+
+/**
+ * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
+ * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
+ */
+export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null): { labels: Tick[]; clash: boolean } {
+   const labelled = ticks.filter(tick => tick.label && !tick.minor);
+   if (!avoid) return { labels: labelled, clash: false };
+   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick); return !(to < avoid.start || from > avoid.end); };
+   return { labels: labelled.filter(tick => tick.kind === 'selected' || !under(tick)),
+      clash: labelled.some(tick => tick.kind === 'selected' && under(tick)) };
 }
 
 export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[]; eraOnEvery: boolean }

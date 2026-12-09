@@ -10,7 +10,7 @@ import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { labelBox, TICK_ROW_PX } from '../../../timeline/scale/ticks';
+import { TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import { createTimeScale, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionTicks, selectedYears, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionTicks, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -92,21 +92,21 @@ function RegionsCursor({ scale, ticks: axisTicks, header, year: fallback, pinned
    const captionWidth = textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   const ticks = useMemo(() => hasLanes ? axisTicks.filter(tick => tick.label && !tick.minor) : [], [hasLanes, axisTicks]);
+   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null),
+      [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd]);
    const unit = chartWidth / VIEW_WIDTH;
    const color = yearMarkColors(pinned).mark;
-   return <div className="regions-cursor" aria-hidden="true">
+   return <div className="regions-cursor" aria-hidden="true" data-caption-clash={clash || undefined}>
       {showFlag && <div className="regions-cursor-line" style={{ left: `${100 * x / VIEW_WIDTH}%`, width: (pinned ? 1.8 : 1.2) * unit,
          background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
       <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
          <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
-            {ticks.map(tick => {
-               const [ from, to ] = labelBox(tick);
-               // Selected years are bold in the selection colour; their later rows sit TICK_ROW_PX further from the axis .
+            {labels.map(tick => {
+               // Selected years are bold in the selection colour and never hidden; their later rows sit TICK_ROW_PX further
+               // from the axis. When one lies under the flag's caption, the caption gives way (CSS, data-caption-clash).
                const selected = tick.kind === 'selected', row = tick.row ?? 0;
-               return (!showFlag || to < avoidStart || from > avoidEnd) &&
-                  <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
-                     fontWeight={selected ? 700 : undefined} fill={selected ? 'var(--select)' : undefined}>{tick.label}</text>;
+               return <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
+                  className={selected ? 'regions-axis-selected' : undefined}>{tick.label}</text>;
             })}
          </WindowTrack>
          {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} />}

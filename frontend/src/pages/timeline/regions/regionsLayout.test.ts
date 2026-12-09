@@ -6,7 +6,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -278,5 +278,20 @@ describe('axis years (round 2)', () => {
       const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [], eraOnEvery: false });
       const mark = ticks.find(t => t.year === -600)!;
       expect(mark).toMatchObject({ kind: 'selected', label: '601' });
+   });
+});
+
+describe('stripLabels (selected years are never hidden)', () => {
+   const tick = (year: number, x: number, kind?: 'selected' | 'round') => ({ x, year, label: String(1 - year), zone: 'main' as const, kind, anchor: 'middle' as const });
+   it('hides a round label under the flag but keeps the selected one, and reports the clash', () => {
+      const ticks = [ tick(-646, 100, 'selected'), tick(-640, 140, 'round'), tick(-620, 600, 'round') ];
+      const { labels, clash } = stripLabels(ticks, { start: 60, end: 300 });
+      expect(labels.map(t => t.year)).toEqual([ -646, -620 ]);
+      expect(labels[0].label).toBe('647');
+      expect(clash).toBe(true);
+   });
+   it('has no clash when the selected year is clear of the flag', () => {
+      expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
+      expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
    });
 });

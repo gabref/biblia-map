@@ -222,5 +222,6 @@ test('selecting a person puts their exact years on the axis (round 2)', async ({
    await gotoReady(page, '/timeline/regions?win=-660..-560&sel=jeremiah');
    const exact = page.locator('.regions-cursor text', { hasText: /^581/ });
    await expect(exact).toBeVisible();
-   await expect(exact).toHaveAttribute('font-weight', '700');
+   await expect(exact).toHaveClass(/regions-axis-selected/);
+   await expect(page.locator('.regions-cursor text', { hasText: /^647/ })).toBeVisible();
 });

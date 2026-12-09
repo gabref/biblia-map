@@ -117,6 +117,15 @@ export function routeTitle(route: AppRoute, styleguide: boolean, locale: Locale,
          case 'research':
             title = t('research.title');
             break;
+         case 'researchSubmit':
+            title = t('submit.title');
+            break;
+         case 'researchStatus':
+            title = t('receipt.title');
+            break;
+         case 'researchPrivacy':
+            title = t('privacy.title');
+            break;
          case 'study':
             title = t('shell.nav.study');
             break;
@@ -581,6 +590,12 @@ function renderPage({ route, pageName, datasetId, params, lang, datasets, onData
          return <pages.timeline datasetId={datasetId} params={params} view={route.view} />;
       case 'research':
          return <pages.research datasetId={datasetId} params={params} articleId={route.articleId} />;
+      case 'researchSubmit':
+         return <pages.researchSubmit datasetId={datasetId} params={params} />;
+      case 'researchStatus':
+         return <pages.researchStatus datasetId={datasetId} params={params} token={route.token} />;
+      case 'researchPrivacy':
+         return <pages.researchPrivacy datasetId={datasetId} params={params} />;
       case 'study':
          return <pages.study datasetId={datasetId} params={params} collectionId={route.collectionId} print={route.print} />;
       case 'about':

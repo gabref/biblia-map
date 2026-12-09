@@ -1,0 +1,74 @@
+import { afterEach, expect, it, vi } from 'vitest';
+
+import { loadContributorNames, resetContributorCache } from './contributors';
+
+afterEach(() => {
+   resetContributorCache();
+   vi.useRealTimers();
+   vi.unstubAllGlobals();
+});
+
+it('merges contributor lookups into one request and caches them', async () => {
+   const fetchMock = vi.fn(async () => Response.json({ c_aaaaaaaaaa: 'Anna' }));
+   vi.stubGlobal('fetch', fetchMock);
+
+   const a = loadContributorNames([ 'c_bbbbbbbbbb', 'c_aaaaaaaaaa' ]);
+   const b = loadContributorNames([ 'c_aaaaaaaaaa', 'bad' ]);
+   expect(await a).toEqual({ c_aaaaaaaaaa: 'Anna' });
+   expect(await b).toEqual({ c_aaaaaaaaaa: 'Anna' });
+   expect(await loadContributorNames([ 'c_bbbbbbbbbb', 'bad' ])).toEqual({});
+   expect(fetchMock).toHaveBeenCalledTimes(1);
+   expect(fetchMock).toHaveBeenCalledWith('/api/contributors?ids=c_aaaaaaaaaa,c_bbbbbbbbbb', { credentials: 'omit' });
+});
+
+it('resolves {} on HTTP and network failures without caching the failure', async () => {
+   const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce(Response.json({ c_aaaaaaaaaa: 'Anna' }));
+   vi.stubGlobal('fetch', fetchMock);
+   const ids = [ 'c_aaaaaaaaaa' ];
+
+   await expect(loadContributorNames(ids)).resolves.toEqual({});
+   await expect(loadContributorNames(ids)).resolves.toEqual({});
+   await expect(loadContributorNames(ids)).resolves.toEqual({ c_aaaaaaaaaa: 'Anna' });
+});
+
+it('sorts the union in chunks of 100 and returns only the names each caller asked for', async () => {
+   const ids = Array.from({ length: 101 }, (_, i) => `c_${String(i).padStart(10, '0')}`);
+   const fetchMock = vi.fn(async (url: string) => {
+      const requested = url.split('=')[1].split(',');
+      return Response.json(Object.fromEntries(requested.map((id) => [ id, 'Anna' ])));
+   });
+   vi.stubGlobal('fetch', fetchMock);
+
+   const a = loadContributorNames([ ...ids ].reverse());
+   const b = loadContributorNames([ ids[100] ]);
+   expect(Object.keys(await a).sort()).toEqual(ids);
+   expect(await b).toEqual({ [ids[100]]: 'Anna' });
+   expect(fetchMock.mock.calls.map(([ url ]) => url)).toEqual([
+      `/api/contributors?ids=${ids.slice(0, 100).join(',')}`,
+      `/api/contributors?ids=${ids[100]}`,
+   ]);
+});
+
+it('expires known and absent names after 600 seconds', async () => {
+   vi.useFakeTimers();
+   vi.setSystemTime(0);
+   const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({ c_aaaaaaaaaa: 'Anna' }))
+      .mockResolvedValueOnce(Response.json({ c_bbbbbbbbbb: 'Bruno' }));
+   vi.stubGlobal('fetch', fetchMock);
+   const ids = [ 'c_aaaaaaaaaa', 'c_bbbbbbbbbb' ];
+
+   const first = loadContributorNames(ids);
+   await vi.runAllTimersAsync();
+   expect(await first).toEqual({ c_aaaaaaaaaa: 'Anna' });
+   vi.setSystemTime(Date.now() + 599_999);
+   expect(await loadContributorNames(ids)).toEqual({ c_aaaaaaaaaa: 'Anna' });
+   expect(fetchMock).toHaveBeenCalledTimes(1);
+   vi.setSystemTime(Date.now() + 1);
+   const refreshed = loadContributorNames(ids);
+   await vi.runAllTimersAsync();
+   expect(await refreshed).toEqual({ c_bbbbbbbbbb: 'Bruno' });
+});

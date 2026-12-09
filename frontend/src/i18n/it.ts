@@ -1465,6 +1465,11 @@ export const it: Messages = {
    'timeline.review.articleLink': 'Apri la ricerca',
    // ---- end timeline.review.* ----
 
+   // ---- Research submissions ----
+   'submit.title': 'Invia la tua ricerca',
+   'receipt.title': 'Stato della ricerca inviata',
+   'privacy.title': 'Informativa sulla privacy',
+
    // ---- research.* (Track T7) ----
    'research.title': 'Ricerche',
    'research.eyebrow': 'Ricerche',

@@ -1,0 +1,85 @@
+const ID_PATTERN = /^c_[a-z0-9]{10}$/;
+const CHUNK_SIZE = 100;
+const CACHE_MS = 600_000;
+
+type Names = Record<string, string>;
+type Cache = Map<string, { name: string | undefined; expiresAt: number }>;
+type Lookup = { ids: string[]; resolve: (names: Names) => void };
+
+let cache: Cache = new Map();
+let queue: Lookup[] = [];
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+function namesFor(ids: string[], entries: Cache): Names {
+   const names: Names = {};
+   for (const id of ids) {
+      const name = entries.get(id)?.name;
+      if (name !== undefined) names[id] = name;
+   }
+   return names;
+}
+
+function isFresh(entries: Cache, id: string, now: number): boolean {
+   return (entries.get(id)?.expiresAt ?? -Infinity) > now;
+}
+
+async function fetchNames(ids: string[]): Promise<Names> {
+   const response = await fetch(`/api/contributors?ids=${ids.join(',')}`, { credentials: 'omit' });
+   if (!response.ok) throw new Error('Contributor lookup failed');
+   const data: unknown = await response.json();
+   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Invalid contributor response');
+
+   const names: Names = {};
+   for (const id of ids) {
+      if (!Object.hasOwn(data, id)) continue;
+      const name = (data as Record<string, unknown>)[id];
+      if (typeof name !== 'string') throw new Error('Invalid contributor name');
+      names[id] = name;
+   }
+   return names;
+}
+
+async function flushQueue(): Promise<void> {
+   const batch = queue;
+   const entries = cache;
+   queue = [];
+   timer = undefined;
+
+   const now = Date.now();
+   const ids = [ ...new Set(batch.flatMap(({ ids }) => ids)) ].filter(id => !isFresh(entries, id, now)).sort();
+   const requests: Promise<Names>[] = [];
+
+   try {
+      for (let i = 0; i < ids.length; i += CHUNK_SIZE) {
+         requests.push(fetchNames(ids.slice(i, i + CHUNK_SIZE)));
+      }
+      const names = Object.assign({}, ...await Promise.all(requests)) as Names;
+      const expiresAt = Date.now() + CACHE_MS;
+      // A successful response may omit an ID. Cache that miss for the same time as a name.
+      for (const id of ids) entries.set(id, { name: names[id], expiresAt });
+      for (const lookup of batch) lookup.resolve(namesFor(lookup.ids, entries));
+   } catch {
+      for (const lookup of batch) lookup.resolve({});
+   }
+}
+
+export function loadContributorNames(ids: readonly string[]): Promise<Names> {
+   const valid = [ ...new Set(ids.filter(id => ID_PATTERN.test(id))) ];
+   const now = Date.now();
+   if (valid.every(id => isFresh(cache, id, now))) return Promise.resolve(namesFor(valid, cache));
+
+   return new Promise(resolve => {
+      queue.push({ ids: valid, resolve });
+      // Flush on a timer so calls from promise continuations in this turn can join the batch.
+      timer ??= setTimeout(() => void flushQueue(), 0);
+   });
+}
+
+export function resetContributorCache(): void {
+   clearTimeout(timer);
+   timer = undefined;
+   for (const lookup of queue) lookup.resolve({});
+   queue = [];
+   // In-flight requests can finish, but they cannot populate the replacement cache.
+   cache = new Map();
+}

@@ -27,7 +27,7 @@ import type { NotFoundPageProps } from './NotFoundPage';
 import { resolveDatasetId } from './datasets';
 import { parseLocation, type AppRoute, type RouteParams } from './routes';
 
-interface BasePageProps {
+export interface BasePageProps {
    datasetId: string;
    /** Validated query params (`ds`, `kind`, `dir`, `depth`, `lang`, `set`). */
    params: RouteParams;
@@ -73,6 +73,10 @@ export interface ResearchPageProps extends BasePageProps {
    articleId?: string;
 }
 
+export interface ReceiptPageProps extends BasePageProps {
+   token: string;
+}
+
 export interface PagePropsByRoute {
    home: HomePageProps;
    notFound: NotFoundPageProps;
@@ -83,6 +87,9 @@ export interface PagePropsByRoute {
    study: StudyPageProps;
    timeline: TimelinePageProps;
    research: ResearchPageProps;
+   researchSubmit: BasePageProps;
+   researchStatus: ReceiptPageProps;
+   researchPrivacy: BasePageProps;
    about: AboutPageProps;
    styleguide: Record<string, never>;
 }
@@ -106,6 +113,9 @@ export const pageLoaders: Loaders = {
    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })),
    timeline: () => import('../pages/timeline/TimelinePage').then((m) => ({ default: m.TimelinePage })),
    research: () => import('../pages/research/ResearchPage').then((m) => ({ default: m.ResearchPage })),
+   researchSubmit: () => import('../pages/submissions/SubmitPage').then((m) => ({ default: m.SubmitPage })),
+   researchStatus: () => import('../pages/submissions/ReceiptPage').then((m) => ({ default: m.ReceiptPage })),
+   researchPrivacy: () => import('../pages/submissions/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
    about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
@@ -122,6 +132,9 @@ export const pages: LazyPages = {
    study: lazy(pageLoaders.study),
    timeline: lazy(pageLoaders.timeline),
    research: lazy(pageLoaders.research),
+   researchSubmit: lazy(pageLoaders.researchSubmit),
+   researchStatus: lazy(pageLoaders.researchStatus),
+   researchPrivacy: lazy(pageLoaders.researchPrivacy),
    about: lazy(pageLoaders.about),
    styleguide: lazy(pageLoaders.styleguide),
 };
@@ -156,6 +169,9 @@ const dataPrefetchers: Record<Exclude<ShellPageName, 'timeline' | 'research'>, (
       return [ ...shell, loadStatsSummary(datasetId), loadBookMatrix(datasetId, 'combined') ];
    },
    book: (datasetId) => [ loadManifest(datasetId), loadBooks(datasetId), loadBookMatrix(datasetId, 'combined') ],
+   researchSubmit: () => [],
+   researchStatus: () => [],
+   researchPrivacy: () => [],
    study: () => [],
    about: (datasetId) => [ loadManifest(datasetId), loadStatsSummary(datasetId) ],
    styleguide: () => [],

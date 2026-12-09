@@ -342,7 +342,6 @@ async fn a_challenge_exactly_7200_seconds_old_is_accepted() {
 }
 
 #[test]
-#[ignore = "versions.ts arrives in Task 12"]
 fn frontend_versions_match_the_service() {
    let path = concat!(
       env!("CARGO_MANIFEST_DIR"),

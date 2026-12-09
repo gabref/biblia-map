@@ -35,6 +35,19 @@ it('parses the timeline routes', () => {
    expect(parse('/research/why-607').route).toEqual({ name: 'research', articleId: 'why-607' });
    expect(parse('/research/Why_607').route).toEqual({ name: 'notFound' });
 });
+it('parses the research pages before article ids', () => {
+   const token = 'A'.repeat(43);
+   expect(parse('/research/submit').route).toEqual({ name: 'researchSubmit' });
+   expect(parse(`/research/status/${token}`).route).toEqual({ name: 'researchStatus', token });
+   expect(parse('/research/status/short').route).toEqual({ name: 'notFound' });
+   expect(parse('/research/status').route).toEqual({ name: 'notFound' });
+   expect(parse(`/research/status/${'A'.repeat(42)}+`).route).toEqual({ name: 'notFound' });
+   expect(parse('/research/privacy').route).toEqual({ name: 'researchPrivacy' });
+   expect(parse('/research/why-607').route).toEqual({ name: 'research', articleId: 'why-607' });
+   expect(routeHref({ name: 'researchSubmit' }, { lang: 'it' })).toBe('/research/submit?lang=it');
+   expect(routeHref({ name: 'researchStatus', token }, {})).toBe(`/research/status/${token}`);
+   expect(routeHref({ name: 'researchPrivacy' }, {})).toBe('/research/privacy');
+});
 it('keeps set=checked and drops any other value', () => {
    expect(parse('/timeline?set=checked').params.set).toBe('checked');
    expect(parse('/timeline?set=all').params.set).toBeUndefined();

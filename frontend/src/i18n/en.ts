@@ -1471,6 +1471,11 @@ export const en = {
    'timeline.review.articleLink': 'Open the research',
    // ---- end timeline.review.* ----
 
+   // ---- Research submissions ----
+   'submit.title': 'Send your research',
+   'receipt.title': 'Research submission status',
+   'privacy.title': 'Privacy notice',
+
    // ---- research.* (Track T7) ----
    'research.title': 'Research',
    'research.eyebrow': 'Research',

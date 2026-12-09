@@ -13,10 +13,13 @@ import { verseRangeHref, verseRangeLabel } from '../format/verses';
 import { ContributedBy } from './ContributedBy';
 import { ReviewMark } from './ReviewMark';
 import { SourceList } from './SourceList';
+import { SuggestCorrection } from './SuggestCorrection';
 import { UnverifiedLinksNote } from './UnverifiedLinksNote';
 
 interface Props {
    entry: EntryRef; store: TimelineStore; params: RouteParams; onClose?(): void; headingLevel?: 2 | 3; children?: React.ReactNode;
+   /** The closing "Suggest a correction" link. Off in the owner's review tool, and where a view shows more under the card. */
+   suggest?: boolean;
 }
 function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { id: string }): React.ReactElement {
    const locale = useLocale(), t = useT();
@@ -27,7 +30,7 @@ function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { 
    return <AppLink href={entryHref(entry.row.id, entry.kind, params, store)}>{entryName(entry, store, locale)}</AppLink>;
 }
 
-export function EntryCard({ entry, store, params, headingLevel = 2, onClose, children }: Props): React.ReactElement {
+export function EntryCard({ entry, store, params, headingLevel = 2, onClose, suggest = true, children }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const { row } = entry;
    const Heading = headingLevel === 2 ? 'h2' : 'h3';
@@ -116,5 +119,6 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
       <ContributedBy ids={row.contributedBy} />
       {children}
+      {suggest && <SuggestCorrection params={params} />}
    </article>;
 }

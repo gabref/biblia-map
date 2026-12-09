@@ -1,4 +1,4 @@
-import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, PenLine, SlidersHorizontal } from 'lucide-react';
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
@@ -26,6 +26,7 @@ import {
    NAVIGATE_EVENT,
    bookByNumber,
    chapterHref,
+   contributeHref,
    insightsHref,
    navigate,
    researchHref,
@@ -51,7 +52,7 @@ const VerseSearchPalette = lazy(loadPalette);
 const ErrorState = lazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
 const ShortcutsSheet = lazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
-type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'study';
+type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'contribute' | 'study';
 
 interface NavItem {
    id: NavId;
@@ -125,6 +126,9 @@ export function routeTitle(route: AppRoute, styleguide: boolean, locale: Locale,
             break;
          case 'researchPrivacy':
             title = t('privacy.title');
+            break;
+         case 'contribute':
+            title = t('contribute.nav');
             break;
          case 'study':
             title = t('shell.nav.study');
@@ -382,6 +386,7 @@ export function App(): React.ReactElement {
          { id: 'insights', href: insightsHref(undefined, linkParams), label: 'shell.nav.insights', tab: 'shell.tab.insights', icon: <BarChart3 size={18} /> },
          { id: 'timeline', href: timelineHref('main', linkParams), label: 'timeline.nav.group', tab: 'shell.tab.timeline', icon: <History size={18} /> },
          { id: 'research', href: researchHref(undefined, linkParams), label: 'timeline.nav.research', icon: <FileText size={18} /> },
+         { id: 'contribute', href: contributeHref(linkParams), label: 'contribute.nav', icon: <PenLine size={18} /> },
          { id: 'study', href: studyHref(undefined, undefined, linkParams), label: 'shell.nav.study', tab: 'shell.tab.study', icon: <Bookmark size={18} /> },
       ];
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -389,16 +394,16 @@ export function App(): React.ReactElement {
 
    const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
-         || route.name === 'research' || (route.name === 'timeline' && route.view !== 'review'))
+         || route.name === 'research' || route.name === 'contribute' || (route.name === 'timeline' && route.view !== 'review'))
          ? route.name
          : !isStyleguide && (route.name === 'researchSubmit' || route.name === 'researchStatus' || route.name === 'researchPrivacy')
             ? 'research'
             : route.name === 'book' && !isStyleguide
                ? 'insights'
                : null;
-   // On a phone Research has no tab: it is a part of the Timeline section (design 2.2).
-   const activeNav: NavId | null = phone && routeNav === 'research' ? 'timeline' : routeNav;
-   const tabItems = phone ? navItems.filter((item) => item.id !== 'research') : navItems;
+   // On a phone Research and Contribute have no tab: they are parts of the Timeline section (design 2.2).
+   const activeNav: NavId | null = phone && (routeNav === 'research' || routeNav === 'contribute') ? 'timeline' : routeNav;
+   const tabItems = phone ? navItems.filter((item) => item.id !== 'research' && item.id !== 'contribute') : navItems;
    const navRef = useSlidingIndicator<HTMLElement>(activeNav ?? 'none');
 
    if (datasetsState.error) {
@@ -519,6 +524,7 @@ export function App(): React.ReactElement {
          </main>
          <CreditLinks className="mobile-credit">
             <AppLink href={routeHref({ name: 'about' }, linkParams)}>{t('shell.nav.about')}</AppLink>
+            <AppLink href={contributeHref(linkParams)}>{t('contribute.nav')}</AppLink>
             <button type="button" className="sidebar-links__button" onClick={() => setHelpOpen(true)}>
                {t('home.shortcuts.title')}
             </button>
@@ -533,6 +539,7 @@ export function App(): React.ReactElement {
                onDatasetChange={handleDatasetChange}
                theme={theme}
                aboutHref={routeHref({ name: 'about' }, linkParams)}
+               contributeHref={contributeHref(linkParams)}
             />
          ) : null}
 
@@ -598,6 +605,8 @@ function renderPage({ route, pageName, datasetId, params, lang, datasets, onData
          return <pages.researchStatus datasetId={datasetId} params={params} token={route.token} />;
       case 'researchPrivacy':
          return <pages.researchPrivacy datasetId={datasetId} params={params} />;
+      case 'contribute':
+         return <pages.contribute datasetId={datasetId} params={params} />;
       case 'study':
          return <pages.study datasetId={datasetId} params={params} collectionId={route.collectionId} print={route.print} />;
       case 'about':

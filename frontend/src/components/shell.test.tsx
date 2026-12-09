@@ -100,6 +100,7 @@ describe('ShellSettingsSheet', () => {
             onDatasetChange={onDatasetChange}
             theme={theme}
             aboutHref="/about"
+            contributeHref="/contribute"
          />,
       );
 
@@ -113,6 +114,7 @@ describe('ShellSettingsSheet', () => {
       expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+      expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');
    });
 });

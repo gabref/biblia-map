@@ -1,4 +1,4 @@
-import { ArrowUpRight, CircleHelp } from 'lucide-react';
+import { ArrowUpRight, CircleHelp, PenLine } from 'lucide-react';
 
 import type { ThemeState } from '../hooks/useTheme';
 import { useT } from '../i18n';
@@ -19,6 +19,8 @@ export interface ShellSettingsSheetProps {
    onDatasetChange: (datasetId: string) => void;
    theme: ThemeState;
    aboutHref: string;
+   /** The Contribute page: it has no phone tab, so this sheet is its way in from every page. */
+   contributeHref: string;
 }
 
 /** Phone replacement for the inline edition, language and theme controls of the top bar. */
@@ -30,6 +32,7 @@ export function ShellSettingsSheet({
    onDatasetChange,
    theme,
    aboutHref,
+   contributeHref,
 }: ShellSettingsSheetProps): React.ReactElement {
    const t = useT();
 
@@ -83,6 +86,10 @@ export function ShellSettingsSheet({
             <AppLink href={aboutHref} onClick={onClose}>
                <CircleHelp size={16} aria-hidden="true" />
                {t('shell.nav.about')}
+            </AppLink>
+            <AppLink href={contributeHref} onClick={onClose}>
+               <PenLine size={16} aria-hidden="true" />
+               {t('contribute.nav')}
             </AppLink>
             <a href={SOURCE_REPO_URL} target="_blank" rel="noreferrer">
                {t('shell.credit.source')}

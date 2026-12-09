@@ -9,6 +9,7 @@ import {
    bookNumberFromSlug,
    bookSlug,
    chapterHref,
+   contributeHref,
    insightsHref,
    navigate,
    parseLocation,
@@ -47,6 +48,15 @@ it('parses the research pages before article ids', () => {
    expect(routeHref({ name: 'researchSubmit' }, { lang: 'it' })).toBe('/research/submit?lang=it');
    expect(routeHref({ name: 'researchStatus', token }, {})).toBe(`/research/status/${token}`);
    expect(routeHref({ name: 'researchPrivacy' }, {})).toBe('/research/privacy');
+});
+it('parses the contribute page and builds its href', () => {
+   expect(parse('/contribute').route).toEqual({ name: 'contribute' });
+   expect(parse('/contribute/').route).toEqual({ name: 'contribute' });
+   expect(parse('/contribute/more').route).toEqual({ name: 'notFound' });
+   expect(parse('/contribute?lang=it&set=checked').params).toEqual({ lang: 'it', set: 'checked' });
+   expect(contributeHref()).toBe('/contribute');
+   expect(contributeHref({ ds: 'nwt', lang: 'it' })).toBe('/contribute?ds=nwt&lang=it');
+   expect(routeHref({ name: 'contribute' }, { lang: 'it' })).toBe('/contribute?lang=it');
 });
 it('keeps set=checked and drops any other value', () => {
    expect(parse('/timeline?set=checked').params.set).toBe('checked');

@@ -29,6 +29,16 @@ it('shows unverified links in the checked set', async () => {
    expect(screen.getByText('2 links not yet verified')).toBeInTheDocument();
    expect(screen.queryByText('to be verified')).toBeNull();
 });
+it('ends with a link to suggest a correction', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   const { container } = render(<EntryCard entry={{ kind: 'group', row: store.core().groups[0] }} store={store} params={{ set: 'checked' }}>
+      <p>Passages</p>
+   </EntryCard>);
+   const link = screen.getByRole('link', { name: 'Suggest a correction' });
+   expect(link).toHaveAttribute('href', '/contribute?set=checked');
+   // The last line of the card, after what a view adds to it (passages).
+   expect(container.querySelector('article')!.lastElementChild).toBe(link);
+});
 it('labels a secular main date', async () => {
    const store = await readyStore('all', [ 'core.json' ]);
    const row = { ...store.core().groups[0], when: { ...year(18), chronology: 'secular' as const } };

@@ -27,6 +27,8 @@ export const ROUTES: ReadonlyArray<{ name: string; path: string }> = [
    { name: 'timeline prophecies checked', path: '/timeline/prophecies?set=checked' },
    { name: 'timeline review', path: '/timeline/review' },
    { name: 'research', path: '/research' },
+   { name: 'contribute', path: '/contribute' },
+   { name: 'contribute (it)', path: '/contribute?lang=it' },
    { name: 'research article', path: '/research/seventy-years' },
    { name: 'about', path: '/about' },
    { name: 'not found', path: '/no-such-page' },

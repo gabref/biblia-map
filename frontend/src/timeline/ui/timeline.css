@@ -72,6 +72,12 @@
 .tl-entry dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 .tl-entry dd, .tl-entry dl, .tl-entry p, .tl-entry h2, .tl-entry h3 { margin: 0; }
 .tl-entry dt { color: var(--ink-2); }
+/* "Suggest a correction": a quiet last line of the entry, not an action of the card. */
+.tl-suggest {
+   justify-self: start; display: inline-flex; align-items: center; color: var(--ink-2); font-size: var(--text-sm);
+   text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+}
+.tl-suggest:hover { color: var(--ink); text-decoration-color: currentColor; }
 .tl-sources { margin: 0; padding-inline-start: 18px; font-family: var(--font-mono); }
 .tl-badge { display: inline-block; justify-self: start; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; }
 .tl-passage-list { list-style: none; margin: 0; padding: 0; }
@@ -145,6 +151,7 @@
       min-height: var(--tap-min); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-sm);
    }
    .tl-zoom button { min-width: var(--tap-min); min-height: var(--tap-min); }
+   .tl-suggest { min-height: var(--tap-min); }
    .tl-view-switch { min-height: var(--tap-min); font-size: var(--text-md); }
    .tl-disclosure > button { width: 100%; min-height: var(--tap-min); }
    .tl-table :is(td, th) { height: var(--tap-min); }

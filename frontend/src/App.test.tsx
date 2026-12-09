@@ -38,7 +38,7 @@ vi.mock('./routing/pageRegistry', () => {
             </h1>
          );
       };
-   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'about', 'styleguide' ];
+   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'contribute', 'about', 'styleguide' ];
 
    return {
       pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
@@ -131,6 +131,17 @@ describe('App routing', () => {
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
       expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('aria-current', 'page');
       expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+   });
+
+   it('has a Contribute item that is current on /contribute', async () => {
+      await renderAt('/contribute?set=checked');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      const link = nav.getByRole('link', { name: 'Contribute' });
+      expect(link).toHaveAttribute('href', '/contribute?set=checked');
+      expect(link).toHaveAttribute('aria-current', 'page');
+      expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+      expect(screen.getByTestId('page')).toHaveTextContent('contribute');
+      expect(document.title).toBe('Contribute · BibliaMap');
    });
 
    it('keeps the review page out of navigation', async () => {
@@ -259,6 +270,16 @@ describe('App on a phone', () => {
       expect(nav.getByRole('link', { name: 'Timeline' })).toHaveTextContent('Timeline');
       expect(nav.getByRole('link', { name: 'Study' })).toHaveAttribute('data-nav', 'verse');
       expect(nav.getByRole('link', { name: 'My study' })).toHaveTextContent('My study');
+   });
+
+   it('has no Contribute tab on a phone: the page marks Timeline and is linked from the footer', async () => {
+      await renderAt('/contribute');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+
+      expect(nav.getAllByRole('link')).toHaveLength(6);
+      expect(nav.queryByRole('link', { name: 'Contribute' })).toBeNull();
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
+      expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
    });
 
    it('marks the timeline tab current on a research route', async () => {

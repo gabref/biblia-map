@@ -90,6 +90,7 @@ export interface PagePropsByRoute {
    researchSubmit: BasePageProps;
    researchStatus: ReceiptPageProps;
    researchPrivacy: BasePageProps;
+   contribute: BasePageProps;
    about: AboutPageProps;
    styleguide: Record<string, never>;
 }
@@ -116,6 +117,7 @@ export const pageLoaders: Loaders = {
    researchSubmit: () => import('../pages/submissions/SubmitPage').then((m) => ({ default: m.SubmitPage })),
    researchStatus: () => import('../pages/submissions/ReceiptPage').then((m) => ({ default: m.ReceiptPage })),
    researchPrivacy: () => import('../pages/submissions/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+   contribute: () => import('../pages/submissions/ContributePage').then((m) => ({ default: m.ContributePage })),
    about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
@@ -135,6 +137,7 @@ export const pages: LazyPages = {
    researchSubmit: lazy(pageLoaders.researchSubmit),
    researchStatus: lazy(pageLoaders.researchStatus),
    researchPrivacy: lazy(pageLoaders.researchPrivacy),
+   contribute: lazy(pageLoaders.contribute),
    about: lazy(pageLoaders.about),
    styleguide: lazy(pageLoaders.styleguide),
 };
@@ -172,6 +175,7 @@ const dataPrefetchers: Record<Exclude<ShellPageName, 'timeline' | 'research'>, (
    researchSubmit: () => [],
    researchStatus: () => [],
    researchPrivacy: () => [],
+   contribute: () => [],
    study: () => [],
    about: (datasetId) => [ loadManifest(datasetId), loadStatsSummary(datasetId) ],
    styleguide: () => [],

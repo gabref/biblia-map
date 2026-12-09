@@ -66,7 +66,7 @@ function EntrySheet({ item, store, params, onClose }: {
       {isLoading ? <LoadingShimmer rows={3} label={t('timeline.loading')} />
          : error ? <ErrorState title={t('timeline.error.title')} error={error} onRetry={() => setAttempt(n => n + 1)} />
          : !data ? <p>{t('timeline.notShown')}</p>
-         : data.kind === 'entry' ? <EntryCard entry={data.entry} store={store} params={params} headingLevel={3} />
+         : data.kind === 'entry' ? <EntryCard entry={data.entry} store={store} params={params} headingLevel={3} suggest={false} />
          : <ArticleDetail article={data.article} params={params} />}
    </Sheet>;
 }

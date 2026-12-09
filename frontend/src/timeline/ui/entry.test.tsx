@@ -29,6 +29,11 @@ it('shows unverified links in the checked set', async () => {
    expect(screen.getByText('2 links not yet verified')).toBeInTheDocument();
    expect(screen.queryByText('to be verified')).toBeNull();
 });
+it('ends with a link to suggest a correction', async () => {
+   const store = await readyStore('all', [ 'core.json' ]);
+   render(<EntryCard entry={{ kind: 'group', row: store.core().groups[0] }} store={store} params={{ set: 'checked' }} />);
+   expect(screen.getByRole('link', { name: 'Suggest a correction' })).toHaveAttribute('href', '/contribute?set=checked');
+});
 it('labels a secular main date', async () => {
    const store = await readyStore('all', [ 'core.json' ]);
    const row = { ...store.core().groups[0], when: { ...year(18), chronology: 'secular' as const } };

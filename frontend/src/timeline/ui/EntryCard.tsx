@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { ErrorState } from '../../components/ErrorState';
 import { useLocale, useT, type MessageKey } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
-import type { RouteParams } from '../../routing/routes';
+import { contributeHref, type RouteParams } from '../../routing/routes';
 import type { When } from '../contract';
 import { useResolvedEntry } from '../data/hooks';
 import type { EntryRef, TimelineStore } from '../data/store';
@@ -17,6 +17,8 @@ import { UnverifiedLinksNote } from './UnverifiedLinksNote';
 
 interface Props {
    entry: EntryRef; store: TimelineStore; params: RouteParams; onClose?(): void; headingLevel?: 2 | 3; children?: React.ReactNode;
+   /** The "Suggest a correction" link to the Contribute page; off in the owner's review tool. */
+   suggest?: boolean;
 }
 function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { id: string }): React.ReactElement {
    const locale = useLocale(), t = useT();
@@ -27,7 +29,7 @@ function LinkedEntry({ id, store, params }: Pick<Props, 'store' | 'params'> & { 
    return <AppLink href={entryHref(entry.row.id, entry.kind, params, store)}>{entryName(entry, store, locale)}</AppLink>;
 }
 
-export function EntryCard({ entry, store, params, headingLevel = 2, onClose, children }: Props): React.ReactElement {
+export function EntryCard({ entry, store, params, headingLevel = 2, onClose, suggest = true, children }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const { row } = entry;
    const Heading = headingLevel === 2 ? 'h2' : 'h3';
@@ -115,6 +117,7 @@ export function EntryCard({ entry, store, params, headingLevel = 2, onClose, chi
       <UnverifiedLinksNote count={row.unverifiedLinks} />
       {row.reviewedBy && <p className="caption">{t('timeline.entry.reviewedBy', { name: row.reviewedBy })}</p>}
       <ContributedBy ids={row.contributedBy} />
+      {suggest && <AppLink className="tl-suggest" href={contributeHref(params)}>{t('contribute.suggest')}</AppLink>}
       {children}
    </article>;
 }

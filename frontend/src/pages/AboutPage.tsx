@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, ChevronRight, Crosshair, MousePointerClick } from 'lucide-react';
+import { ArrowDownLeft, ArrowLeftRight, ArrowRight, ArrowUpRight, ChevronRight, Crosshair, MousePointerClick } from 'lucide-react';
 
 import { datasetDisplayName } from '../components/DatasetBadge';
 import { ErrorState } from '../components/ErrorState';
@@ -8,11 +8,14 @@ import { Kbd } from '../components/ui/Kbd';
 import { loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
 import { useAsyncData } from '../hooks/useAsyncData';
 import { datasetLocale, useFormat, useT, type MessageKey } from '../i18n';
+import { AppLink } from '../routing/AppLink';
+import { contributeHref, type RouteParams } from '../routing/routes';
 import type { DatasetRegistryEntry, StatsSummary } from '../types/generated';
 import '../styles/about.css';
 
 interface AboutPageProps {
    datasetId: string;
+   params?: RouteParams;
 }
 
 interface EditionFacts {
@@ -34,13 +37,14 @@ const SECTIONS = [
    { id: 'pages', key: 'about.pages.title' },
    { id: 'shortcuts', key: 'about.shortcuts.title' },
    { id: 'source', key: 'about.source.title' },
+   { id: 'contribute', key: 'about.contribute.title' },
 ] as const satisfies ReadonlyArray<{ id: string; key: MessageKey }>;
 
 function isMac(): boolean {
    return typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 }
 
-export function AboutPage({ datasetId }: AboutPageProps): React.ReactElement {
+export function AboutPage({ datasetId, params }: AboutPageProps): React.ReactElement {
    const t = useT();
    const { locale, formatNumber, formatDateTime } = useFormat();
    const { data, error, showLoading } = useAsyncData(
@@ -251,6 +255,17 @@ export function AboutPage({ datasetId }: AboutPageProps): React.ReactElement {
                   <h2 id="about-source-title">{t('about.source.title')}</h2>
                   <p>{t('about.source.body')}</p>
                   {skipped > 0 ? <p>{t('about.source.gaps', { count: formatNumber(skipped) })}</p> : null}
+               </section>
+
+               <section id="about-contribute" className="about-section" aria-labelledby="about-contribute-title">
+                  <h2 id="about-contribute-title">{t('about.contribute.title')}</h2>
+                  <p>{t('about.contribute.body')}</p>
+                  <p>
+                     <AppLink className="about-more" href={contributeHref(params)}>
+                        {t('about.contribute.link')}
+                        <ArrowRight size={16} aria-hidden="true" />
+                     </AppLink>
+                  </p>
                </section>
 
                <details className="about-technical">

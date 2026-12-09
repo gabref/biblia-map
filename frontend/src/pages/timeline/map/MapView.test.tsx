@@ -10,6 +10,7 @@ import { journeys } from '../../../timeline/__fixtures__/all/journeys';
 import type { MapLayer } from './mapData';
 import { mapFilterCount, MapView } from './MapView';
 import { levelChoice } from './PeoplePicker';
+import { NavRailProvider } from '../../../hooks/useNavRail';
 import landUrl from 'world-atlas/land-50m.json?url';
 import overviewUrl from 'world-atlas/land-110m.json?url';
 
@@ -305,4 +306,18 @@ it('narrow on touch: "About this view" uses touch wording, not the mouse wheel a
    expect(screen.getByText(/Tap a person to see their route/)).toBeVisible();
    expect(screen.queryByText(/mouse wheel/)).toBeNull();
    vi.unstubAllGlobals();
+});
+it('folds the left menu to its rail while the map is enlarged, and gives it back on reduce (MAP-2)', async () => {
+   const release = vi.fn(), pushRail = vi.fn(() => release);
+   window.history.replaceState(null, '', '/timeline/map?year=-600');
+   mockTimelineFetch({ override: atlas });
+   const { unmount } = render(<NavRailProvider value={{ collapsed: false, setCollapsed: vi.fn(), pushRail }}>
+      <MapView datasetId="nwt" params={{}} /></NavRailProvider>);
+   fireEvent.click(await screen.findByRole('button', { name: 'Enlarge the map' }));
+   expect(pushRail).toHaveBeenCalledTimes(1);
+   fireEvent.click(screen.getByRole('button', { name: 'Reduce the map' }));
+   expect(release).toHaveBeenCalledTimes(1);
+   fireEvent.click(screen.getByRole('button', { name: 'Enlarge the map' }));
+   unmount();
+   expect(release).toHaveBeenCalledTimes(2);
 });

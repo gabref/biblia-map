@@ -1,6 +1,7 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
+import { useNavRail } from '../../../hooks/useNavRail';
 import { useLocale, useT } from '../../../i18n';
 import type { Journey, Position, SetId, Territory } from '../../../timeline/contract';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
@@ -20,7 +21,7 @@ import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { readStoredValue, writeStoredValue } from '../../../utils/storage';
 import { useBaseMap } from './baseMap';
 import { MAP_PHONE, MapCanvas } from './MapCanvas';
-import { covers, LENS_CENTRE, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { combineContent, covers, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
 import { journeyColor, journeyColors, JourneyRow, PickPanel, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
@@ -96,6 +97,9 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const [ sheet, setSheet ] = useState<{ kind: 'person' | 'pick'; fromMap: boolean } | null>(null);
    const mapSurface = useRef<HTMLElement | null>(null);
    const [ enlarged, setEnlarged ] = useState(false), [ choosing, setChoosing ] = useState(false);
+   // "Enlarge the map" also folds the left menu to its rail while enlarged (MAP-2); reducing or leaving gives it back.
+   const { pushRail } = useNavRail();
+   useEffect(() => enlarged ? pushRail() : undefined, [ enlarged, pushRail ]);
    const [ choice, setChoice ] = useState(readPeopleChoice), [ colors, setColors ] = useState(readColors);
    const [ subdivision, setSubdivision ] = useState<{ parent: Territory; previous: View } | null>(null);
    const [ leg, setLeg ] = useState<number | null>(null), [ all, setAll ] = useState(false), [ stops, setStops ] = useState(false);
@@ -118,8 +122,12 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
    const eras = useMemo(() => store.eras(), [ store, store.version ]);
    const visible = useMemo(() => new Set(people.filter(p => isVisible(p, choice)).map(p => p.id)), [ people, choice ]);
    const divisions = subdivision?.parent ?? null, context = { year, store, params };
-   const content = useMemo(() => mapContent({ store, year, view, base, layers, divisions, lens, lensCentre, visiblePeople: visible, size: stage }),
-      [ store, store.version, year, view, base, layers, divisions, lens, lensCentre, visible, stage ]);
+   // Moving the lens recomputes only the lens (review m-3).
+   const mainContent = useMemo(() => mapMain({ store, year, view, base, layers, divisions, visiblePeople: visible, size: stage }),
+      [ store, store.version, year, view, base, layers, divisions, visible, stage ]);
+   const lensContent = useMemo(() => mapLens({ store, year, view, base, layers, divisions, lens, lensCentre }),
+      [ store, store.version, year, view, base, layers, divisions, lens, lensCentre ]);
+   const content = useMemo(() => combineContent(mainContent, lensContent), [ mainContent, lensContent ]);
    function onStage(next: MapSize | undefined) {
       if (next?.w === stage?.w && next?.h === stage?.h) return;
       // The start view (and a journey link's opening fit) belong to the stage size; any other view is kept and clamped.

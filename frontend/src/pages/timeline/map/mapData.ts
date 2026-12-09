@@ -109,6 +109,24 @@ export function clampLensCentre([ lon, lat ]: Position, lens: Lens): Position {
    return [ round(Math.max(-180 + halfLon, Math.min(180 - halfLon, lon))), round(Math.max(LAT_MIN + halfLat, Math.min(LAT_MAX - halfLat, lat))) ];
 }
 export function sameCentre(a: Position, b: Position): boolean { return a[0] === b[0] && a[1] === b[1]; }
+/** The lens still looks where it opens: within a quarter of a degree of `LENS_CENTRE` (a jittery click is not a move). */
+export function lensAtHome(centre: Position): boolean {
+   return Math.abs(centre[0] - LENS_CENTRE[0]) <= 0.25 && Math.abs(centre[1] - LENS_CENTRE[1]) <= 0.25;
+}
+/** Stage units of the frame that always stay on the stage when it is dragged or moved with the arrow keys. */
+export const FRAME_KEEP = 44;
+/**
+ * A lens centre moved by its frame: kept so at least `FRAME_KEEP` units of the frame (or all of a smaller frame) stay on
+ * the main map, so the frame never slips off the stage in the middle of a drag or under the keyboard; then on the world.
+ */
+export function keepFrameOnStage([ lon, lat ]: Position, lens: Lens, view: MapView, size: MapSize): Position {
+   const { width, height } = lensSize(lens), scale = lensScale(lens);
+   const halfLon = width / scale.x / 2, halfLat = height / scale.y / 2;
+   const [ w, s, e, n ] = viewBounds(view, size.w, size.h);
+   const keepLon = Math.min(2 * halfLon, FRAME_KEEP / pxPerDegree(view)), keepLat = Math.min(2 * halfLat, FRAME_KEEP / (KYW * view.zoom));
+   return clampLensCentre([ Math.max(w - halfLon + keepLon, Math.min(e + halfLon - keepLon, lon)),
+      Math.max(s - halfLat + keepLat, Math.min(n + halfLat - keepLat, lat)) ], lens);
+}
 
 /** The lens: fixed magnification, its centre `centre` (moved by dragging its frame or inside it, MAP-1). */
 export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_CENTRE) {
@@ -132,11 +150,11 @@ export function lensConnector(frame: Box, lens: Box): string | null {
    return `M${f(x1)} ${f(frame.top)}L${f(x2)} ${f(lens.bottom)}`;
 }
 /**
- * The lens title: "Bible lands" where it opens; once moved, the nearest region with a position within about 4° (the
+ * The lens title: "Bible lands" where it opens (`lensAtHome`); once moved, the nearest region with a position within about 4° (the
  * prototype's rule, longitude weighted 0.8); otherwise `null` (the page says "Lens").
  */
 export function lensRegion(centre: Position, regions: readonly Region[]): Region | 'home' | null {
-   if (sameCentre(centre, LENS_CENTRE)) return 'home';
+   if (lensAtHome(centre)) return 'home';
    let best = 16, found: Region | null = null;
    for (const region of regions) {
       if (region.lon === null || region.lat === null) continue;
@@ -161,17 +179,29 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
    return { territories, places };
 }
 
-/** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
-export function mapContent(props: FeatureOptions & {
+type ContentOptions = FeatureOptions & {
    view: MapView; lens: Lens; lensCentre?: Position; visiblePeople: ReadonlySet<string>; size?: MapSize;
-}) {
+};
+/** The main map's places, territories and people: does not depend on the lens, so moving the lens leaves it alone. */
+export function mapMain(props: Omit<ContentOptions, 'lens' | 'lensCentre'>) {
    const { view, store, year, visiblePeople, size = { w: MAP_W, h: MAP_H } } = props;
-   const inset = lensGeometry(view, props.lens, props.lensCentre);
    const main = mapFeatures(props, view, size.w, size.h);
+   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople, viewBounds(view, size.w, size.h)) : [];
+   return { main, scene };
+}
+/** The lens: its geometry and, when shown, its own places and territories. */
+export function mapLens(props: Omit<ContentOptions, 'visiblePeople' | 'size'>) {
+   const inset = lensGeometry(props.view, props.lens, props.lensCentre);
    const detail = inset.shown ? mapFeatures(props, inset.view, inset.width, inset.height) : null;
-   // Count a place or territory once even when both the map and its inset show it.
+   return { inset, detail };
+}
+/** Both, with each place and territory counted once even when the map and its lens both show it. */
+export function combineContent({ main, scene }: ReturnType<typeof mapMain>, { inset, detail }: ReturnType<typeof mapLens>) {
    const places = new Map([...main.places, ...(detail?.places ?? [])].map(mark => [ mark.place.id, mark ]));
    const territoryIds = new Set([...main.territories, ...(detail?.territories ?? [])].map(mark => mark.territory.id));
-   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople, viewBounds(view, size.w, size.h)) : [];
    return { main, detail, inset, scene, places: Array.from(places.values()), territoryCount: territoryIds.size };
+}
+/** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
+export function mapContent(props: ContentOptions) {
+   return combineContent(mapMain(props), mapLens(props));
 }

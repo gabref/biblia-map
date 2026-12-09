@@ -1,13 +1,21 @@
 import type { Locale } from '../../i18n';
 import type { Axis, ZoneId } from '../contract';
-import { buildTicks, MAIN_STEPS, MODERN_STEPS, type Tick, type TickOptions } from './ticks';
+import { buildTicks, MAIN_STEPS, MODERN_STEPS, type NotableYear, type Tick, type TickOptions } from './ticks';
 
 export type { NotableYear, Tick, TickAnchor, TickKind, TickOptions } from './ticks';
 export { SELECTED_ROWS, TICK_ROW_PX } from './ticks';
 
-/** Cache key of the `selected` / `notable` options: by content, so a new array with the same years hits the cache. */
+/**
+ * Cache key of the `selected` / `notable` options, by content: a new array with the same years hits the cache.
+ * `selected` is a few years and is read on every call, so changing it in place is safe. The key of a `notable` array (it
+ * can hold hundreds of years) is computed once per array: give a new array rather than changing one in place.
+ */
+const notableKeys = new WeakMap<readonly NotableYear[], string>();
 function yearsKey(options: TickOptions): string {
-   return `${options.selected?.join(',') ?? ''}|${options.notable?.map(n => `${n.year}:${n.weight}`).join(',') ?? ''}`;
+   const notable = options.notable;
+   let key = notable ? notableKeys.get(notable) : '';
+   if (key === undefined) notableKeys.set(notable!, key = notable!.map(n => `${n.year}:${n.weight}`).join(','));
+   return `${options.selected?.join(',') ?? ''}|${key}`;
 }
 
 export const MAIN_BOUNDS = [ -4025, 100 ] as const;

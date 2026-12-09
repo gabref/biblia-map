@@ -38,13 +38,14 @@ export interface TickOptions {
    eraOnEvery?: boolean;
    /**
     * Years of what is selected (astronomical): each gets a labelled tick with its exact year ("601", not "600"), is never
-    * blanked, and round labels that collide with it give way (their mark stays). Memoise the array: it is the cache key.
+    * blanked, and round labels that collide with it give way (their mark stays). Cached by content.
     */
    selected?: readonly number[];
    /**
     * Data-driven years, placed after the selected ones in descending weight while their labels keep the spacing rule at
     * this zoom (zooming in shows more of them). A notable year within half a step of a round tick replaces it.
-    * Memoise the array: it is the cache key. See `notableFromCounts`.
+    * The cache key is the content, computed once per array: pass a new array instead of changing one in place.
+    * See `notableFromCounts`.
     */
    notable?: readonly NotableYear[];
 }
@@ -355,23 +356,34 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       if (ticks.some(tick => tick.label && tick.year <= 0)) eraShown = true;
       result.push(...ticks);
    }
-   // Labels of two zones that meet at a narrow gap: the one that is not selected gives way (the later one when neither
-   // is); two selected labels go to different rows.
+   // Labels of two zones that meet at a narrow gap. Every label already on a row counts, whatever its zone: a label that
+   // is not selected gives way to one placed before it; a selected one takes the first row where no selected label is in
+   // the way (ordinary labels there give way to it), and past the last row joins its neighbour as a range.
    const out = result.sort((p, q) => p.x - q.x);
-   const lastInRow: number[] = Array.from({ length: SELECTED_ROWS }, () => -1);
+   const rows: number[][] = Array.from({ length: SELECTED_ROWS }, () => []);
+   const ranges = new Map<number, [ number, number ]>();
+   const hits = (i: number, row: number) => rows[row].filter(k => out[k].label && overlaps(labelBox(out[k]), labelBox(out[i])));
    out.forEach((tick, i) => {
       if (!tick.label) return;
-      let row = tick.row ?? 0;
-      const j = lastInRow[row], previous = j >= 0 ? out[j] : null;
-      if (previous && previous.zone !== tick.zone && !clear(previous, tick)) {
-         if (tick.kind !== 'selected') { out[i] = blank(tick); return; }
-         if (previous.kind !== 'selected') out[j] = blank(previous);
-         else {
-            const open = lastInRow.findIndex((k, r) => r > row && (k < 0 || clear(out[k], tick)));
-            if (open >= 0) { row = open; out[i] = { ...tick, row }; }
-         }
+      const own = tick.row ?? 0;
+      if (tick.kind !== 'selected') {
+         if (hits(i, own).length) out[i] = blank(tick);
+         else rows[own].push(i);
+         return;
       }
-      lastInRow[row] = i;
+      const row = [ own, ...rows.keys() ].find(r => hits(i, r).every(k => out[k].kind !== 'selected'));
+      if (row !== undefined) {
+         for (const k of hits(i, row)) out[k] = blank(out[k]);
+         if (row !== own) out[i] = { ...tick, row };
+         rows[row].push(i);
+         return;
+      }
+      const last = SELECTED_ROWS - 1, into = hits(i, last).filter(k => out[k].kind === 'selected').pop()!;
+      const [ lo, hi ] = ranges.get(into) ?? [ out[into].year, out[into].year ];
+      const range: [ number, number ] = [ Math.min(lo, tick.year), Math.max(hi, tick.year) ];
+      ranges.set(into, range);
+      out[into] = { ...out[into], label: rangeLabel(range[0], range[1], every || !/^[\d–]+$/.test(out[into].label)) };
+      out[i] = { ...blank(tick), row: last };
    });
    return out;
 }

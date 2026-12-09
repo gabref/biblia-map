@@ -214,6 +214,22 @@ describe('selected and notable years', () => {
       expect(both.map(t => t.label)).toEqual([ '100 C.E.', '1875 C.E.' ]);
       expect(both[0].row ?? 0).not.toBe(both[1].row ?? 0);
    });
+   it('keeps crowded selected years at the main / modern boundary readable, every row checked', () => {
+      const s = createTimeScale({ ...zones, widths: { gap: 0, modern: 160, future: 140 }, window: [ -200, 100 ] });
+      for (const selected of [ [ 99, 100, 1870 ], [ 98, 99, 100, 1870, 1871 ], [ 97, 98, 99, 100, 1870, 1871, 1872 ] ]) {
+         const ticks = s.ticks(30, 'en', { selected });
+         const picked = ticks.filter(t => t.kind === 'selected');
+         expect(picked.map(t => t.year)).toEqual(selected);
+         expect(picked.every(t => (t.row ?? 0) < SELECTED_ROWS)).toBe(true);
+         expectRowsClear(ticks);
+         // Every selected year is still read: on its own label or inside a range label.
+         const text = picked.map(t => t.label).join(' ');
+         for (const year of selected) {
+            const shown = picked.find(t => t.year === year)!.label;
+            expect(shown !== '' || /–/.test(text)).toBe(true);
+         }
+      }
+   });
    it('shows a selected year in the gap while the gap is open', () => {
       const open = createTimeScale({ ...zones, window: [ -660, -560 ] });
       expect(open.ticks(30, 'en', { selected: [ 1260 ] }).find(t => t.year === 1260))
@@ -259,9 +275,8 @@ describe('selected and notable years', () => {
       expect(s.ticks(30, 'en', { selected: [ -600 ] })[0]).toBe(first[0]);
       a[0] = -620;
       expect(main(s.ticks(30, 'en', { selected: a })).find(t => t.kind === 'selected')!.year).toBe(-620);
-      const notable = [ { year: -606, weight: 3 } ];
-      const withNotable = s.ticks(30, 'en', { notable });
-      notable[0].weight = 4;
-      expect(s.ticks(30, 'en', { notable })[0]).not.toBe(withNotable[0]);
+      const withNotable = s.ticks(30, 'en', { notable: [ { year: -606, weight: 3 } ] });
+      expect(s.ticks(30, 'en', { notable: [ { year: -606, weight: 3 } ] })[0]).toBe(withNotable[0]);
+      expect(s.ticks(30, 'en', { notable: [ { year: -606, weight: 4 } ] })[0]).not.toBe(withNotable[0]);
    });
 });

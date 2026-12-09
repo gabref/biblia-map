@@ -162,7 +162,8 @@ fn index(samples: &[Sample]) -> String {
          "<section>\n<h2>{name}</h2>\n<p class=\"meta\"><b>To:</b> {to} · <b>Subject:</b> {subject}</p>\n<p>{note}</p>\n\
           <p class=\"links\"><a href=\"{name}.html\">Open the HTML</a> · <a href=\"{name}.txt\">Plain text</a></p>\n\
           <div class=\"shots\"><figure><img src=\"screenshots/{name}-375.png\" alt=\"{name} at 375 px\" loading=\"lazy\"><figcaption>375 px</figcaption></figure>\
-          <figure><img src=\"screenshots/{name}-700.png\" alt=\"{name} at 700 px\" loading=\"lazy\"><figcaption>700 px</figcaption></figure></div>\n</section>\n",
+          <figure><img src=\"screenshots/{name}-700.png\" alt=\"{name} at 700 px\" loading=\"lazy\"><figcaption>700 px</figcaption></figure>\
+          <figure><img src=\"screenshots/{name}-375-dark.png\" alt=\"{name} at 375 px, forced dark\" loading=\"lazy\"><figcaption>375 px, forced dark (Chromium)</figcaption></figure></div>\n</section>\n",
          name = s.name,
          to = escape(s.to),
          subject = escape(&s.mail.subject),
@@ -178,7 +179,7 @@ fn index(samples: &[Sample]) -> String {
        h2 {{ margin: 0 0 4px; font-size: 18px; }}\n.meta {{ margin: 0; color: #454c59; }}\n\
        .shots {{ display: flex; gap: 16px; align-items: flex-start; overflow-x: auto; }}\n\
        figure {{ margin: 0; }}\nfigure img {{ display: block; border: 1px solid #dcdedb; }}\n\
-       figure:first-child img {{ width: 300px; }}\nfigure:last-child img {{ width: 560px; }}\n\
+       figure img {{ width: 300px; }}\nfigure:nth-child(2) img {{ width: 560px; }}\n\
        figcaption {{ font-size: 13px; color: #626978; }}\n</style>\n</head>\n<body>\n\
        <h1>BibliaMap emails</h1>\n<p>Rendered from the real templates in <code>crates/bibliamap-submissions/src/mail/templates.rs</code> by <code>tests/email_samples.rs</code>. Screenshots: <code>docs/design/emails/screenshots.js</code>. Links in the samples point to a test host.</p>\n\
        {items}</body>\n</html>\n"

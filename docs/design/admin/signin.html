@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · BibliaMap admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<main id="main" class="page page--auth">
+<p class="auth-brand"><svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg><span class="brand-name">BibliaMap</span> <span class="brand-tag">admin</span></p>
+<section class="auth-card" aria-labelledby="auth-h">
+<h1 id="auth-h">Sign in</h1>
+<p class="banner banner--error" role="alert">Wrong email or password.</p>
+<form method="post" action="/api/admin/login">
+<input type="hidden" name="next" value="/api/admin/">
+<div class="field">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="username" required>
+</div>
+<div class="field">
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required>
+</div>
+<button type="submit" class="btn btn--primary btn--block">Sign in</button>
+</form>
+</section>
+<p class="auth-foot"><a href="/api/admin/forgot">Forgot the password?</a></p>
+</main>
+</body>
+</html>

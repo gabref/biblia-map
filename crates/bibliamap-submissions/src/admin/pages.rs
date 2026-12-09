@@ -9,11 +9,14 @@ use chrono::DateTime;
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params, params_from_iter};
 use serde::Deserialize;
 
-use super::html::{self, csrf_field, escape, forbidden, see_other, server_error};
+use super::detail;
+use super::html::{self, Section, csrf_field, escape, forbidden, see_other, server_error};
+use super::labels::{day_tag, kind_label, state_label, tab_label};
 use super::session::{AdminSession, check_post};
 use crate::http::AppState;
 use crate::mail::notices;
-use crate::model::{Actor, State as Stage, can_move};
+use crate::model::{Actor, State as Stage};
+use crate::spam;
 use crate::store::{self, Credit, StoreError, Submission};
 use crate::validate::{check_name, clean_text};
 
@@ -41,30 +44,38 @@ const ENTRIES_MAX: usize = 50;
 /// Fixed texts a redirect can ask the next page to show (`?flash=<code>`); never user input.
 fn flash_text(code: &str) -> Option<&'static str> {
    Some(match code {
-      "done" => "Done.",
-      "not_allowed" => "That is not allowed.",
-      "bad_text" => "The text is empty, too long or has control characters.",
-      "bad_reason" => "The reason is too long or has control characters.",
-      "bad_entries" => {
-         "Entry ids: 1 to 50, each lowercase letters and digits with single hyphens, separated by commas or spaces."
+      "done" => "Done. The change is saved.",
+      "not_allowed" => "That is not possible from this state. Nothing was changed.",
+      "bad_text" => "Not sent: the question is empty, too long or has control characters.",
+      "bad_reason" => {
+         "Not rejected: the reason is too long (600 characters at most) or has control characters."
       }
-      "bad_name" => "That name cannot be shown as a credit.",
-      "changed" => "The proposed name changed while you were looking. Review it again.",
+      "bad_entries" => {
+         "Not published: type 1 to 50 entry ids, each lowercase letters and digits with single hyphens, separated by commas or spaces."
+      }
+      "bad_name" => "Not saved: that name cannot be shown as a credit.",
+      "changed" => {
+         "Nothing was changed: the contributor proposed a different name while you were looking. Check it and try again."
+      }
+      "confirm" => "Nothing was changed: tick the \"I understand\" box first.",
       _ => return None,
    })
 }
 
-fn flash_html(code: Option<&str>) -> String {
-   code
-      .and_then(flash_text)
-      .map(|t| format!("<p class=\"notice\" role=\"alert\">{}</p>\n", escape(t)))
-      .unwrap_or_default()
-}
-
-fn time(ts: i64) -> String {
-   DateTime::from_timestamp(ts, 0)
-      .map(|t| t.format("%Y-%m-%d %H:%M UTC").to_string())
-      .unwrap_or_default()
+/// `done` is the only success: a status banner; every other code is an alert.
+pub(super) fn flash_html(code: Option<&str>) -> String {
+   let Some((code, text)) = code.and_then(|c| flash_text(c).map(|t| (c, t))) else {
+      return String::new();
+   };
+   let (class, role) = if code == "done" {
+      ("banner--ok", "status")
+   } else {
+      ("banner--error", "alert")
+   };
+   format!(
+      "<p class=\"banner {class}\" role=\"{role}\">{}</p>\n",
+      escape(text)
+   )
 }
 
 fn date(ts: i64) -> String {
@@ -86,11 +97,8 @@ fn not_found() -> Response {
    )
 }
 
-fn nav(csrf: &str) -> String {
-   format!(
-      "{}\n<nav class=\"tabs\"><a href=\"/api/admin/\">Submissions</a> <a href=\"/api/admin/credits\">Credits</a></nav>",
-      html::admin_bar(csrf)
-   )
+fn nav(csrf: &str, current: Section) -> String {
+   html::admin_bar(csrf, current)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -156,49 +164,185 @@ pub async fn list(
       Ok(v) => v,
       Err(err) => return db_failed(err),
    };
-   let mut links = String::from("<p class=\"filters\">");
-   links.push_str("<a href=\"/api/admin/\">Open</a>");
-   for s in ALL_STATES {
-      let n = counts
+   let count_of = |s: Stage| {
+      counts
          .iter()
          .find(|(name, _)| name == s.as_str())
-         .map_or(0, |(_, n)| *n);
-      links.push_str(&format!(
-         " <a href=\"/api/admin/?state={0}\">{0} ({n})</a>",
-         s.as_str()
-      ));
-   }
-   links.push_str("</p>\n");
-   let mut table = String::from(
-      "<table>\n<thead><tr><th>Reference</th><th>Received</th><th>Kind</th><th>Title</th><th>State</th><th></th></tr></thead>\n<tbody>\n",
+         .map_or(0, |(_, n)| *n)
+   };
+   let tab = |label: String, href: &str, n: i64, here: bool| {
+      let current = if here { " aria-current=\"page\"" } else { "" };
+      let zero = if n == 0 { " state-tab-n--zero" } else { "" };
+      format!(
+         "<li><a class=\"state-tab\" href=\"{href}\"{current}><span class=\"state-tab-n{zero}\">{n}</span> <span class=\"state-tab-l\">{label}</span></a></li>\n"
+      )
+   };
+   let mut tabs = String::from(
+      "<nav class=\"states\" aria-label=\"Filter by state\">\n<ul class=\"states-row\">\n",
    );
-   for row in &rows {
-      let title = row.title.as_deref().map_or_else(
-         || "<span class=\"muted\">content erased</span>".to_owned(),
-         escape,
-      );
-      let failed = if row.mail_failed { "mail failed" } else { "" };
-      table.push_str(&format!(
-         "<tr><td><a href=\"/api/admin/submissions/{}\">{}</a></td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>\n",
-         row.id,
-         escape(&row.reference),
-         escape(&date(row.created_at)),
-         escape(&row.kind),
-         title,
-         escape(&row.state),
-         failed
+   tabs.push_str(&tab(
+      "All open".to_owned(),
+      "/api/admin/",
+      OPEN_STATES.iter().map(|s| count_of(*s)).sum(),
+      wanted.is_none(),
+   ));
+   for (i, s) in ALL_STATES.into_iter().enumerate() {
+      if i == OPEN_STATES.len() {
+         tabs.push_str("</ul>\n<ul class=\"states-row states-row--closed\">\n");
+      }
+      tabs.push_str(&tab(
+         tab_label(s).to_owned(),
+         &format!("/api/admin/?state={}", s.as_str()),
+         count_of(s),
+         wanted == Some(s),
       ));
    }
-   if rows.is_empty() {
-      table.push_str("<tr><td colspan=\"6\" class=\"muted\">Nothing here.</td></tr>\n");
+   tabs.push_str("</ul>\n</nav>\n");
+   let (heading, line, empty_title, empty_text) = list_texts(wanted);
+   let mut cards = String::new();
+   for row in &rows {
+      cards.push_str(&list_card(row));
    }
-   table.push_str("</tbody>\n</table>");
+   let cards = if rows.is_empty() {
+      let all = if wanted.is_some() {
+         "<p><a href=\"/api/admin/\">See all open submissions</a></p>\n"
+      } else {
+         ""
+      };
+      format!(
+         "<div class=\"empty\">\n<p class=\"empty-title\">{empty_title}</p>\n<p>{empty_text}</p>\n{all}</div>\n"
+      )
+   } else {
+      format!("<ul class=\"subs\">\n{cards}</ul>\n")
+   };
    let body = format!(
-      "{}\n<main>\n<h1>Submissions</h1>\n{}{links}{table}\n</main>",
-      nav(&session.csrf),
+      "{}\n<main id=\"main\" class=\"page page--list\">\n<header class=\"page-head\">\n<h1>Submissions</h1>\n</header>\n{}{tabs}\
+       <div class=\"list-head\">\n<h2>{heading}</h2>\n<p>{line}</p>\n</div>\n{cards}</main>",
+      nav(&session.csrf, Section::Submissions),
       flash_html(query.flash.as_deref())
    );
    html::page("Submissions", &body)
+}
+
+/// Heading, line under it, empty title and empty text of a tab (`None` is "All open").
+fn list_texts(tab: Option<Stage>) -> (&'static str, &'static str, &'static str, &'static str) {
+   const NEW_MAIL: &str = "New submissions appear here. You also get an email for each one.";
+   match tab {
+      None => (
+         "All open",
+         "Everything that is not closed yet, newest first.",
+         "Nothing is waiting",
+         NEW_MAIL,
+      ),
+      Some(Stage::Received) => (
+         "New",
+         "Nobody has looked at these yet.",
+         "No new submissions",
+         NEW_MAIL,
+      ),
+      Some(Stage::InReview) => (
+         "In review",
+         "You are working on these: accept, ask a question or reject.",
+         "Nothing in review",
+         "Open a new submission and press Start review to bring it here.",
+      ),
+      Some(Stage::NeedsInfo) => (
+         "Waiting for answer",
+         "You asked a question. Nothing to do until the contributor answers.",
+         "No questions waiting",
+         "A submission comes here when you ask its contributor a question.",
+      ),
+      Some(Stage::Accepted) => (
+         "Accepted",
+         "Accepted, not on the timeline yet.",
+         "Nothing to publish",
+         "Accepted submissions wait here until you add them to the timeline.",
+      ),
+      Some(Stage::Published) => (
+         "Published",
+         "On the timeline. Finished.",
+         "Nothing published yet",
+         "Submissions you mark as published are listed here.",
+      ),
+      Some(Stage::Rejected) => (
+         "Rejected",
+         "Not used. Closed for good.",
+         "Nothing rejected",
+         "Rejected submissions are listed here.",
+      ),
+      Some(Stage::Withdrawn) => (
+         "Withdrawn",
+         "Withdrawn by the contributor, or personal data deleted by you.",
+         "Nothing withdrawn",
+         "A submission comes here when its contributor withdraws it, or when you delete its personal data.",
+      ),
+      Some(Stage::Spam) => (
+         "Spam",
+         "Stopped by the spam check or marked by you. The sender is never told.",
+         "No spam",
+         "Submissions that the spam check stops are listed here. The sender is never told.",
+      ),
+   }
+}
+
+/// What the owner does next, for the four open states.
+fn next_step(state: Stage) -> Option<&'static str> {
+   Some(match state {
+      Stage::Received => "<b>Next:</b> read it and start the review",
+      Stage::InReview => "<b>Next:</b> accept, ask a question or reject",
+      Stage::NeedsInfo => "Waiting for the contributor’s answer",
+      Stage::Accepted => "<b>Next:</b> add it to the timeline, then mark it published",
+      _ => return None,
+   })
+}
+
+fn list_card(row: &ListRow) -> String {
+   let state: Option<Stage> = row.state.parse().ok();
+   let title = match row.title.as_deref() {
+      Some(t) if !t.is_empty() => format!(
+         "<a class=\"sub-title\" href=\"/api/admin/submissions/{}\">{}</a>",
+         row.id,
+         escape(t)
+      ),
+      _ => format!(
+         "<a class=\"sub-title sub-title--erased\" href=\"/api/admin/submissions/{}\">Content erased</a>",
+         row.id
+      ),
+   };
+   let chip = state.map_or_else(
+      || {
+         format!(
+            "<span class=\"chip chip--plain\">{}</span>",
+            escape(&row.state)
+         )
+      },
+      |s| {
+         format!(
+            "<span class=\"chip chip--{}\">{}</span>",
+            s.as_str(),
+            state_label(s)
+         )
+      },
+   );
+   let failed = if row.mail_failed {
+      " <span class=\"chip chip--error\">Mail failed</span>"
+   } else {
+      ""
+   };
+   let kind = row
+      .kind
+      .parse()
+      .map_or_else(|_| escape(&row.kind), |k| kind_label(k).to_owned());
+   let next = state
+      .and_then(next_step)
+      .map(|t| format!("\n<p class=\"sub-next\">{t}</p>"))
+      .unwrap_or_default();
+   format!(
+      "<li class=\"sub\">\n{title}\n<p class=\"sub-tags\">{chip}{failed}</p>\n{}\n\
+       <p class=\"sub-meta\"><span class=\"ref\">{}</span> · {kind}</p>{next}\n</li>\n",
+      day_tag(row.created_at, "sub-date"),
+      escape(&row.reference)
+   )
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -210,19 +354,19 @@ pub struct FlashQuery {
    flash: Option<String>,
 }
 
-struct Event {
-   at: i64,
-   actor: String,
-   action: String,
-   from: Option<String>,
-   to: Option<String>,
+pub(super) struct Event {
+   pub at: i64,
+   pub actor: String,
+   pub action: String,
+   pub from: Option<String>,
+   pub to: Option<String>,
 }
 
-struct Detail {
-   sub: Submission,
-   credit: Option<Credit>,
-   questions: Vec<store::Question>,
-   events: Vec<Event>,
+pub(super) struct Detail {
+   pub sub: Submission,
+   pub credit: Option<Credit>,
+   pub questions: Vec<store::Question>,
+   pub events: Vec<Event>,
 }
 
 fn load_detail(conn: &Connection, id: i64) -> Result<Option<Detail>, StoreError> {
@@ -253,42 +397,6 @@ fn load_detail(conn: &Connection, id: i64) -> Result<Option<Detail>, StoreError>
    }))
 }
 
-fn field(label: &str, value: &str) -> String {
-   format!(
-      "<dt>{}</dt><dd>{}</dd>\n",
-      escape(label),
-      if value.is_empty() {
-         "<span class=\"muted\">none</span>".to_owned()
-      } else {
-         escape(value)
-      }
-   )
-}
-
-fn opt(value: Option<&str>) -> String {
-   value.unwrap_or_default().to_owned()
-}
-
-/// A form with one button that posts `name=value`.
-fn button_form(
-   csrf: &str,
-   action: &str,
-   label: &str,
-   name: &str,
-   value: &str,
-   danger: bool,
-) -> String {
-   let class = if danger { " class=\"danger\"" } else { "" };
-   format!(
-      "<form method=\"post\" action=\"{}\">{}<button type=\"submit\"{class} name=\"{}\" value=\"{}\">{}</button></form>\n",
-      escape(action),
-      csrf_field(csrf),
-      escape(name),
-      escape(value),
-      escape(label)
-   )
-}
-
 /// `GET /api/admin/submissions/{id}`
 pub async fn detail(
    State(state): State<AppState>,
@@ -298,200 +406,17 @@ pub async fn detail(
 ) -> Response {
    match state.db.call(move |conn| load_detail(conn, id)).await {
       Ok(Some(d)) => {
-         let body = render_detail(&d, &session.csrf, query.flash.as_deref());
+         let site_host = spam::host_of(&state.cfg.public_base_url).unwrap_or_default();
+         let body = format!(
+            "{}\n{}",
+            nav(&session.csrf, Section::Submissions),
+            detail::render(&d, &session.csrf, query.flash.as_deref(), &site_host)
+         );
          html::page(&d.sub.reference, &body)
       }
       Ok(None) => not_found(),
       Err(err) => db_failed(err),
    }
-}
-
-fn render_detail(d: &Detail, csrf: &str, flash: Option<&str>) -> String {
-   let s = &d.sub;
-   let base = format!("/api/admin/submissions/{}", s.id);
-   let mut out = format!(
-      "{}\n<main>\n<h1>{}</h1>\n{}",
-      nav(csrf),
-      escape(&s.reference),
-      flash_html(flash)
-   );
-
-   out.push_str("<dl>\n");
-   out.push_str(&field("State", s.state.as_str()));
-   out.push_str(&field("Kind", s.kind.as_str()));
-   out.push_str(&field("Language", s.lang.as_str()));
-   out.push_str(&field("Received", &time(s.created_at)));
-   out.push_str(&field("Updated", &time(s.updated_at)));
-   out.push_str(&field(
-      "Decided",
-      &s.decided_at.map(time).unwrap_or_default(),
-   ));
-   out.push_str(&field(
-      "Reminded",
-      &s.reminded_at.map(time).unwrap_or_default(),
-   ));
-   out.push_str(&field(
-      "Content erased",
-      &s.content_purged_at.map(time).unwrap_or_default(),
-   ));
-   out.push_str(&field("Title", &opt(s.title.as_deref())));
-   out.push_str(&field("Existing entry", &opt(s.existing_entry.as_deref())));
-   out.push_str(&field("Claim", &opt(s.claim.as_deref())));
-   out.push_str(&field("Email", &opt(s.email.as_deref())));
-   out.push_str(&field("Spam score", &s.spam_score.to_string()));
-   out.push_str(&field("Spam reasons", &s.spam_reasons.join(", ")));
-   out.push_str(&field("Notice version", &s.notice_version));
-   out.push_str(&field("Licence version", &s.licence_version));
-   out.push_str(&field("Contributor id", &opt(s.contributor_id.as_deref())));
-   out.push_str(&field(
-      "Published entries",
-      &opt(s.published_entries.as_deref()),
-   ));
-   out.push_str(&field("Reject reason", &opt(s.reject_reason.as_deref())));
-   out.push_str("</dl>\n");
-
-   out.push_str("<h2>Sources</h2>\n");
-   if s.sources.is_empty() {
-      out.push_str("<p class=\"muted\">none</p>\n");
-   } else {
-      out.push_str(
-         "<table>\n<thead><tr><th>Basis</th><th>Citation</th><th>Link</th></tr></thead>\n<tbody>\n",
-      );
-      for src in &s.sources {
-         let link = match src.link.as_deref() {
-            Some(l) if l.starts_with("https://") => format!(
-               "<a href=\"{0}\" rel=\"noreferrer noopener\">{0}</a>",
-               escape(l)
-            ),
-            Some(l) => escape(l),
-            None => String::new(),
-         };
-         out.push_str(&format!(
-            "<tr><td>{}</td><td>{}</td><td>{link}</td></tr>\n",
-            src.basis.as_str(),
-            escape(&src.citation)
-         ));
-      }
-      out.push_str("</tbody>\n</table>\n");
-   }
-
-   out.push_str("<h2>Reasoning</h2>\n");
-   match s.body.as_deref() {
-      Some(b) if !b.is_empty() => out.push_str(&format!("<pre>{}</pre>\n", escape(b))),
-      _ => out.push_str("<p class=\"muted\">none</p>\n"),
-   }
-
-   out.push_str("<h2>Credit</h2>\n");
-   match &d.credit {
-      Some(c) => out.push_str(&format!(
-         "<p>Id {} · name {} · proposed name {} · credited: {} · <a href=\"/api/admin/credits\">Credits page</a></p>\n",
-         escape(&c.id),
-         escape(c.name.as_deref().unwrap_or("none")),
-         escape(c.proposed_name.as_deref().unwrap_or("none")),
-         if c.credited { "yes" } else { "no" }
-      )),
-      None => out.push_str("<p class=\"muted\">No credit row.</p>\n"),
-   }
-
-   out.push_str("<h2>Questions</h2>\n");
-   if d.questions.is_empty() {
-      out.push_str("<p class=\"muted\">none</p>\n");
-   }
-   for q in &d.questions {
-      out.push_str(&format!(
-         "<p class=\"muted\">{} · {}</p>\n<pre>{}</pre>\n",
-         escape(q.author.as_str()),
-         escape(&time(q.at)),
-         escape(&q.text)
-      ));
-   }
-
-   out.push_str("<h2>History</h2>\n<ul>\n");
-   for e in &d.events {
-      let change = match (&e.from, &e.to) {
-         (Some(f), Some(t)) => format!(" {} → {}", escape(f), escape(t)),
-         (None, Some(t)) => format!(" → {}", escape(t)),
-         _ => String::new(),
-      };
-      out.push_str(&format!(
-         "<li>{} · {} · {}{change}</li>\n",
-         escape(&time(e.at)),
-         escape(&e.actor),
-         escape(&e.action)
-      ));
-   }
-   out.push_str("</ul>\n");
-
-   out.push_str("<h2>Actions</h2>\n");
-   for to in ALL_STATES {
-      if matches!(to, Stage::NeedsInfo | Stage::Published) || !can_move(s.state, to, Actor::Owner) {
-         continue;
-      }
-      let label = if s.state == Stage::Spam && to == Stage::InReview {
-         "Not spam".to_owned()
-      } else {
-         format!("Move to {}", to.as_str().replace('_', " "))
-      };
-      let action = format!("{base}/move");
-      if to == Stage::Rejected {
-         out.push_str(&format!(
-            "<form method=\"post\" action=\"{}\">{}<label>Reason <input type=\"text\" name=\"reason\" maxlength=\"{REASON_MAX}\"></label> <small>The contributor sees this text on their receipt.</small> <button type=\"submit\" name=\"to\" value=\"rejected\">{}</button></form>\n",
-            escape(&action),
-            csrf_field(csrf),
-            escape(&label)
-         ));
-      } else {
-         out.push_str(&button_form(
-            csrf,
-            &action,
-            &label,
-            "to",
-            to.as_str(),
-            to == Stage::Spam,
-         ));
-      }
-   }
-   if matches!(s.state, Stage::InReview | Stage::NeedsInfo) {
-      out.push_str(&format!(
-         "<form method=\"post\" action=\"{}/question\">{}<label>Ask a question<br><textarea name=\"text\" rows=\"4\" cols=\"60\" maxlength=\"{QUESTION_MAX}\" required></textarea></label><br><button type=\"submit\">Ask a question</button></form>\n",
-         escape(&base),
-         csrf_field(csrf)
-      ));
-   }
-   if s.state == Stage::Accepted {
-      out.push_str(&format!(
-         "<form method=\"post\" action=\"{}/publish\">{}<label>Entry ids<br><input type=\"text\" name=\"entries\" size=\"60\" required></label><br><button type=\"submit\">Mark published</button></form>\n",
-         escape(&base),
-         csrf_field(csrf)
-      ));
-   }
-   if s.receipt_hash.is_some() {
-      out.push_str(&button_form(
-         csrf,
-         &format!("{base}/receipt-link"),
-         "New receipt link",
-         "confirm",
-         "1",
-         false,
-      ));
-   }
-   out.push_str(&button_form(
-      csrf,
-      &format!("{base}/erase"),
-      "Delete personal data",
-      "confirm",
-      "1",
-      true,
-   ));
-
-   if s.content_purged_at.is_none() {
-      out.push_str(&format!(
-         "<h2>Ingest notes</h2>\n<textarea readonly rows=\"16\" cols=\"80\">{}</textarea>\n",
-         escape(&ingest_notes(s, d.credit.as_ref()))
-      ));
-   }
-   out.push_str("</main>");
-   out
 }
 
 /// The text the owner pastes into the timeline-ingest skill. It carries the credit id, never a name.
@@ -545,6 +470,7 @@ pub struct MoveForm {
    csrf: String,
    to: String,
    reason: String,
+   understood: String,
 }
 
 #[derive(Deserialize, Default)]
@@ -565,6 +491,13 @@ pub struct PublishForm {
 #[serde(default)]
 pub struct PlainForm {
    csrf: String,
+   understood: String,
+}
+
+/// The "I understand" box of a form that cannot be undone, ticked: the browser enforces `required`,
+/// this is the server's own check.
+fn understood(value: &str) -> bool {
+   value == "1"
 }
 
 /// What a change did: `None` is success.
@@ -602,6 +535,9 @@ pub async fn move_to(
    };
    if matches!(to, Stage::NeedsInfo | Stage::Published) {
       return back(id, Some("not_allowed"));
+   }
+   if to == Stage::Rejected && !understood(&form.understood) {
+      return back(id, Some("confirm"));
    }
    let reason = if to == Stage::Rejected {
       match clean_text(&form.reason, REASON_MAX, true) {
@@ -782,6 +718,9 @@ pub async fn erase(
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
+   if !understood(&form.understood) {
+      return back(id, Some("confirm"));
+   }
    let now = state.clock.now();
    let done = state
       .db
@@ -791,6 +730,70 @@ pub async fn erase(
       })
       .await;
    finish(done, id)
+}
+
+/// `GET /api/admin/submissions/{id}/erase`: what "Delete personal data" does, and the form that does it.
+pub async fn erase_page(
+   State(state): State<AppState>,
+   session: AdminSession,
+   Path(id): Path<i64>,
+) -> Response {
+   let sub = match state.db.call(move |conn| store::load(conn, id)).await {
+      Ok(Some(sub)) => sub,
+      Ok(None) => return not_found(),
+      Err(err) => return db_failed(err),
+   };
+   let title = match sub.title.as_deref() {
+      Some(t) if !t.is_empty() => escape(t),
+      _ => "Content erased".to_owned(),
+   };
+   let outcome = if sub.state == Stage::Spam {
+      "The submission stays in <b>Spam</b>. Only its reference, dates and history remain."
+   } else {
+      "The submission moves to <b>Withdrawn</b>. Only its reference, dates and history remain."
+   };
+   let back = format!("/api/admin/submissions/{id}");
+   let body = format!(
+      "{}\n<main id=\"main\" class=\"page page--narrow\">\n\
+       <p class=\"crumb\"><a href=\"{back}\">← Back to the submission (nothing is deleted)</a></p>\n\
+       <section class=\"confirm\" aria-labelledby=\"confirm-h\">\n<h1 id=\"confirm-h\">Delete personal data?</h1>\n\
+       <p class=\"confirm-target\"><span class=\"ref\">{}</span> <b>{title}</b></p>\n\
+       <h2>What happens</h2>\n<ul class=\"plain-list\">\n\
+       <li>The title, claim, sources, reasoning, questions and answers are erased.</li>\n\
+       <li>The email address and the credit name are deleted.</li>\n\
+       <li>The contributor’s receipt link stops working. They are not told.</li>\n\
+       <li>{outcome}</li>\n\
+       <li>Entries already on the timeline stay there, without the name.</li>\n</ul>\n\
+       <p class=\"confirm-final\">This cannot be undone.</p>\n\
+       <form method=\"post\" action=\"{back}/erase\">{}\n\
+       <label class=\"check\"><input type=\"checkbox\" name=\"understood\" value=\"1\" required> <span>I understand that this is permanent.</span></label>\n\
+       <div class=\"btn-row\">\n<button type=\"submit\" class=\"btn btn--danger-solid btn--needs-check\" name=\"confirm\" value=\"1\">Delete personal data</button>\n\
+       <a class=\"btn\" href=\"{back}\">Cancel</a>\n</div>\n</form>\n</section>\n</main>",
+      nav(&session.csrf, Section::Submissions),
+      escape(&sub.reference),
+      csrf_field(&session.csrf)
+   );
+   html::page("Delete personal data", &body)
+}
+
+/// The `<main>` of the page that shows a new receipt link, once.
+fn receipt_link_main(id: i64, url: &str) -> String {
+   format!(
+      "<main id=\"main\" class=\"page page--narrow\">\n\
+       <p class=\"crumb\"><a href=\"/api/admin/submissions/{id}\">← Back to the submission</a></p>\n\
+       <h1>New receipt link</h1>\n\
+       <p class=\"banner banner--ok\" role=\"status\">The new link is ready. The old link no longer works.</p>\n\
+       <p class=\"banner banner--warn\" role=\"alert\">This page shows the link only once. Copy it before you leave.</p>\n\
+       <section class=\"panel\" aria-labelledby=\"link-h\">\n<div class=\"field\">\n\
+       <label for=\"link\" id=\"link-h\">The contributor’s new link</label>\n\
+       <textarea id=\"link\" class=\"copybox\" readonly rows=\"4\" aria-describedby=\"link-hint\">{}</textarea>\n\
+       <p class=\"hint\" id=\"link-hint\">Press and hold inside the box (or click and press Ctrl+A), choose Select all, then Copy.</p>\n</div>\n\
+       <h2>What to do now</h2>\n<ol class=\"steps\">\n<li>Copy the link.</li>\n\
+       <li>Send it to the contributor yourself, by answering their message to the privacy contact. No email was sent by this page. If they gave an email address, later emails from you (a question, the publication) carry the new link.</li>\n\
+       <li>If you leave without copying it, go back to the submission and make another new link.</li>\n</ol>\n\
+       <p><a class=\"btn\" href=\"/api/admin/submissions/{id}\">Back to the submission</a></p>\n</section>\n</main>",
+      escape(url)
+   )
 }
 
 /// `POST /api/admin/submissions/{id}/receipt-link`: answers 200 with the new link, once.
@@ -804,6 +807,9 @@ pub async fn receipt_link(
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
    }
+   if !understood(&form.understood) {
+      return back(id, Some("confirm"));
+   }
    let now = state.clock.now();
    let key = state.cfg.receipt_key();
    let done = state
@@ -814,9 +820,9 @@ pub async fn receipt_link(
       Ok(Some(token)) => {
          let url = format!("{}/research/status/{token}", state.cfg.public_base_url);
          let body = format!(
-            "{}\n<main class=\"narrow\">\n<h1>New receipt link</h1>\n<p>The old link no longer works. This one is shown only now: pass it on through the privacy contact.</p>\n<p><input type=\"text\" readonly size=\"70\" value=\"{}\"></p>\n<p><a href=\"/api/admin/submissions/{id}\">Back to the submission</a></p>\n</main>",
-            nav(&session.csrf),
-            escape(&url)
+            "{}\n{}",
+            nav(&session.csrf, Section::Submissions),
+            receipt_link_main(id, &url)
          );
          html::page("New receipt link", &body)
       }
@@ -841,7 +847,8 @@ pub async fn credits(
       .call(|conn| -> Result<Vec<Row>, StoreError> {
          let mut st = conn.prepare(
             "SELECT c.id, c.submission_id, c.name, c.proposed_name, c.credited, s.reference, s.state
-             FROM credit c JOIN submission s ON s.id = c.submission_id ORDER BY c.rowid",
+             FROM credit c JOIN submission s ON s.id = c.submission_id
+             ORDER BY c.proposed_name IS NULL, c.rowid",
          )?;
          let rows = st
             .query_map([], |r| {
@@ -866,60 +873,146 @@ pub async fn credits(
       Err(err) => return db_failed(err),
    };
    let csrf = &session.csrf;
-   let mut table = String::from(
-      "<table>\n<thead><tr><th>Id</th><th>Name</th><th>Proposed name</th><th>Credited</th><th>Submission</th><th>State</th><th>Actions</th></tr></thead>\n<tbody>\n",
-   );
-   for (c, reference, st) in &rows {
-      let base = format!("/api/admin/credits/{}", c.id);
-      let mut actions = String::new();
-      let seen = format!(
-         "<input type=\"hidden\" name=\"seen\" value=\"{}\">",
-         escape(c.proposed_name.as_deref().unwrap_or_default())
-      );
-      if c.proposed_name.is_some() {
-         for (verb, label) in [("approve", "Approve"), ("refuse", "Refuse")] {
-            actions.push_str(&format!(
-               "<form method=\"post\" action=\"{}/{verb}\">{}{seen}<button type=\"submit\" name=\"confirm\" value=\"1\">{label}</button></form>\n",
-               escape(&base),
-               csrf_field(csrf)
-            ));
-         }
+   let (proposed, others): (Vec<_>, Vec<_>) =
+      rows.iter().partition(|(c, _, _)| c.proposed_name.is_some());
+   let group = |title: &str, group: &[&(Credit, String, String)]| {
+      if group.is_empty() {
+         return String::new();
       }
-      actions.push_str(&format!(
-         "<form method=\"post\" action=\"{}/edit\">{}{seen}<input type=\"text\" name=\"name\" maxlength=\"80\" aria-label=\"Name\" value=\"{}\"> <button type=\"submit\">Save name</button></form>\n",
-         escape(&base),
-         csrf_field(csrf),
-         escape(c.name.as_deref().unwrap_or_default())
-      ));
-      actions.push_str(&button_form(
-         csrf,
-         &format!("{base}/clear"),
-         "Clear",
-         "confirm",
-         "1",
-         true,
-      ));
-      table.push_str(&format!(
-         "<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td><a href=\"/api/admin/submissions/{}\">{}</a></td><td>{}</td><td>{actions}</td></tr>\n",
-         escape(&c.id),
-         escape(c.name.as_deref().unwrap_or_default()),
-         escape(c.proposed_name.as_deref().unwrap_or_default()),
-         if c.credited { "yes" } else { "no" },
-         c.submission_id,
-         escape(reference),
-         escape(st)
-      ));
-   }
+      let items: String = group
+         .iter()
+         .map(|(c, reference, st)| credit_item(c, reference, st, csrf))
+         .collect();
+      format!(
+         "<h2 class=\"section-title\">{title} <span class=\"count\">{}</span></h2>\n<ul class=\"credits\">\n{items}</ul>\n",
+         group.len()
+      )
+   };
+   let mut lists = group("Names to approve", &proposed);
+   lists.push_str(&group(
+      if proposed.is_empty() {
+         "Credits"
+      } else {
+         "All other credits"
+      },
+      &others,
+   ));
    if rows.is_empty() {
-      table.push_str("<tr><td colspan=\"7\" class=\"muted\">No credits.</td></tr>\n");
+      lists = "<div class=\"empty\">\n<p class=\"empty-title\">No credits yet</p>\n<p>A credit appears here when a contributor asks to be named.</p>\n</div>\n".to_owned();
    }
-   table.push_str("</tbody>\n</table>");
    let body = format!(
-      "{}\n<main>\n<h1>Credits</h1>\n{}<p class=\"muted\">A name saved on a row that is not credited stays hidden from contributors; only the contributor's own consent credits it.</p>\n{table}\n</main>",
-      nav(csrf),
+      "{}\n<main id=\"main\" class=\"page page--list\">\n<header class=\"page-head\">\n<h1>Credits</h1>\n</header>\n\
+       <p class=\"lede\">The names shown as “Research by …” on timeline entries. A name appears only when its submission is published and the contributor asked to be named.</p>\n{}{lists}</main>",
+      nav(csrf, Section::Credits),
       flash_html(query.flash.as_deref())
    );
    html::page("Credits", &body)
+}
+
+/// One credit: who, where it stands, and the forms to approve, refuse, correct or remove it.
+fn credit_item(c: &Credit, reference: &str, submission_state: &str, csrf: &str) -> String {
+   let base = format!("/api/admin/credits/{}", escape(&c.id));
+   let name = c.name.as_deref().filter(|n| !n.is_empty());
+   let published = submission_state == Stage::Published.as_str();
+   let seen = format!(
+      "<input type=\"hidden\" name=\"seen\" value=\"{}\">",
+      escape(c.proposed_name.as_deref().unwrap_or_default())
+   );
+   let closed = matches!(
+      submission_state.parse::<Stage>(),
+      Ok(Stage::Rejected | Stage::Withdrawn)
+   );
+   let (name_html, status) = match (c.credited, name) {
+      (false, _) => (
+         name.map_or_else(
+            || "<span class=\"credit-name credit-name--none\">No name</span>".to_owned(),
+            |n| format!("<span class=\"credit-name\">{}</span>", escape(n)),
+         ),
+         "<span class=\"chip chip--rejected\">Not credited</span>",
+      ),
+      (true, n) => (
+         n.map_or_else(
+            || "<span class=\"credit-name credit-name--none\">No name</span>".to_owned(),
+            |n| format!("<span class=\"credit-name\">{}</span>", escape(n)),
+         ),
+         if closed {
+            "<span class=\"chip chip--rejected\">Not shown: submission closed</span>"
+         } else if n.is_some() && published {
+            "<span class=\"chip chip--published\">Shown on the site</span>"
+         } else {
+            "<span class=\"chip chip--in_review\">Shown after publishing</span>"
+         },
+      ),
+   };
+   let state = submission_state
+      .parse::<Stage>()
+      .map_or_else(|_| escape(submission_state), |s| state_label(s).to_owned());
+   let mut actions = String::new();
+   if let Some(proposed) = c.proposed_name.as_deref() {
+      let (replaces, stays) = match name {
+         Some(n) => (
+            format!("replaces “{}”", escape(n)),
+            format!("“{}” stays", escape(n)),
+         ),
+         None => (
+            "replaces the empty name".to_owned(),
+            "no name is shown".to_owned(),
+         ),
+      };
+      let when = if published {
+         "on the site within 10 minutes"
+      } else if closed {
+         "in the record, but the submission is closed, so no name is ever shown"
+      } else {
+         "on the site once the submission is published"
+      };
+      actions.push_str(&format!(
+         "<div class=\"proposal\">\n<p><span class=\"eyebrow\">Proposed new name</span><br><span class=\"proposal-name\">{0}</span></p>\n<div class=\"btn-row\">\n\
+          <form method=\"post\" action=\"{base}/approve\">{csrf}{seen}<button type=\"submit\" class=\"btn btn--primary btn--block\" name=\"confirm\" value=\"1\">Approve</button></form>\n\
+          <form method=\"post\" action=\"{base}/refuse\">{csrf}{seen}<button type=\"submit\" class=\"btn btn--block\" name=\"confirm\" value=\"1\">Refuse</button></form>\n</div>\n\
+          <p class=\"act-note\"><b>Approve</b>: “{0}” {replaces} {when}. <b>Refuse</b>: the proposal is dropped and {stays}. The contributor sees the result on their receipt page; no email is sent.</p>\n</div>\n",
+         escape(proposed),
+         csrf = csrf_field(csrf)
+      ));
+   }
+   let label = if name.is_some() {
+      "Correct the name"
+   } else {
+      "Set a name"
+   };
+   actions.push_str(&format!(
+      "<form class=\"inline-form\" method=\"post\" action=\"{base}/edit\">{}{seen}\n<div class=\"field\">\n\
+       <label for=\"name-{id}\">{label}</label>\n\
+       <input type=\"text\" id=\"name-{id}\" name=\"name\" maxlength=\"80\" value=\"{}\" autocomplete=\"off\">\n</div>\n\
+       <button type=\"submit\" class=\"btn\">Save</button>\n</form>\n",
+      csrf_field(csrf),
+      escape(c.name.as_deref().unwrap_or_default()),
+      id = escape(&c.id)
+   ));
+   if !c.credited {
+      actions.push_str("<p class=\"act-note\">Not credited: a name saved here stays hidden. Only the contributor’s own consent credits it.</p>\n");
+   }
+   actions.push_str(&format!(
+      "<details class=\"more more--danger\">\n<summary>Remove this credit<small>No name, not credited</small></summary>\n<div class=\"more-body\">\n\
+       <form method=\"post\" action=\"{base}/clear\">{}\n\
+       <label class=\"check\"><input type=\"checkbox\" name=\"understood\" value=\"1\" required> <span>I understand that the name is deleted and cannot be restored.</span></label>\n\
+       <button type=\"submit\" class=\"btn btn--danger-solid btn--block btn--needs-check\" name=\"confirm\" value=\"1\">Remove the credit</button>\n</form>\n\
+       <p class=\"act-note\">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>\n</div>\n</details>\n",
+      csrf_field(csrf)
+   ));
+   let class = if c.proposed_name.is_some() {
+      "credit credit--proposed"
+   } else {
+      "credit"
+   };
+   format!(
+      "<li class=\"{class}\">\n<div class=\"credit-info\">\n<p class=\"credit-head\">{name_html} {status}</p>\n\
+       <p class=\"credit-meta\"><a href=\"/api/admin/submissions/{}\">{}</a> · {state} · id <span class=\"mono\">{}</span></p>\n</div>\n\
+       <div class=\"credit-actions\">\n{actions}</div>\n</li>\n",
+      c.submission_id,
+      escape(reference),
+      escape(&c.id)
+   )
 }
 
 #[derive(Deserialize, Default)]
@@ -1078,6 +1171,9 @@ pub async fn credit_clear(
 ) -> Response {
    if !post_ok(&state, &headers, &session, &form.csrf) {
       return forbidden();
+   }
+   if !understood(&form.understood) {
+      return to_credits(Some("confirm"));
    }
    change_credit(state, cid, CreditChange::Clear, None).await
 }

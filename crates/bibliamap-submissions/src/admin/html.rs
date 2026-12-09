@@ -50,14 +50,53 @@ pub(crate) fn page_with_head(title: &str, head: &str, body: &str) -> Response {
    res
 }
 
-/// A page with a status, a heading and one paragraph of text.
-pub fn message(status: StatusCode, title: &str, text: &str) -> Response {
-   let body = format!(
-      "<main class=\"narrow\">\n<h1>{}</h1>\n<p>{}</p>\n</main>",
-      escape(title),
-      escape(text)
-   );
+/// The BibliaMap mark as inline markup (no `style` attribute, no loaded resource).
+const BRAND_MARK: &str = r##"<svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg>"##;
+
+/// The frame of the signed-out pages: the brand, a card with the heading and `inner` (HTML the
+/// caller has escaped), and a link under it (`foot` is `(href, text)`).
+pub(crate) fn auth_main(title: &str, inner: &str, foot: Option<(&str, &str)>) -> String {
+   let foot = foot
+      .map(|(href, text)| {
+         format!(
+            "<p class=\"auth-foot\"><a href=\"{}\">{}</a></p>\n",
+            escape(href),
+            escape(text)
+         )
+      })
+      .unwrap_or_default();
+   format!(
+      "<main id=\"main\" class=\"page page--auth\">\n\
+       <p class=\"auth-brand\">{BRAND_MARK}<span class=\"brand-name\">BibliaMap</span> <span class=\"brand-tag\">admin</span></p>\n\
+       <section class=\"auth-card\" aria-labelledby=\"auth-h\">\n<h1 id=\"auth-h\">{}</h1>\n{inner}</section>\n{foot}</main>",
+      escape(title)
+   )
+}
+
+/// A page with a status, a heading and one paragraph of text, and a way back.
+pub fn message_with_foot(
+   status: StatusCode,
+   title: &str,
+   text: &str,
+   foot: (&str, &str),
+) -> Response {
+   let body = auth_main(title, &format!("<p>{}</p>\n", escape(text)), Some(foot));
    (status, page(title, &body)).into_response()
+}
+
+/// A page with a status, a heading and one paragraph of text; the link goes back to the admin.
+pub fn message(status: StatusCode, title: &str, text: &str) -> Response {
+   message_with_foot(status, title, text, ("/api/admin/", "← Back to the admin"))
+}
+
+/// Like `message`, for the pages a signed-out visitor meets: the link goes back to sign in.
+pub fn sign_in_message(status: StatusCode, title: &str, text: &str) -> Response {
+   message_with_foot(
+      status,
+      title,
+      text,
+      ("/api/admin/login", "← Back to sign in"),
+   )
 }
 
 /// A 303 to a path of ours; one that is not a valid header value goes to the admin home.
@@ -90,11 +129,33 @@ pub fn csrf_field(csrf: &str) -> String {
    )
 }
 
-/// The bar at the top of every signed-in page, with the logout button.
-pub fn admin_bar(csrf: &str) -> String {
+/// The two sections of the admin; the bar marks the current one.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Section {
+   Submissions,
+   Credits,
+}
+
+/// The skip link and the bar at the top of every signed-in page: the brand, the two sections and
+/// the logout button.
+pub fn admin_bar(csrf: &str, current: Section) -> String {
+   let link = |section: Section, href: &str, text: &str| {
+      let here = if section == current {
+         " aria-current=\"page\""
+      } else {
+         ""
+      };
+      format!("<a href=\"{href}\"{here}>{text}</a>")
+   };
    format!(
-      "<header class=\"bar\">\n<a href=\"/api/admin/\">BibliaMap admin</a>\n\
-       <form method=\"post\" action=\"/api/admin/logout\">{}<button type=\"submit\">Log out</button></form>\n</header>",
+      "<a class=\"skip\" href=\"#main\">Skip to content</a>\n\
+       <header class=\"bar\">\n\
+       <a class=\"brand\" href=\"/api/admin/\">{BRAND_MARK}<span class=\"brand-name\">BibliaMap</span> <span class=\"brand-tag\">admin</span></a>\n\
+       <nav class=\"bar-nav\" aria-label=\"Sections\">{}{}</nav>\n\
+       <form class=\"bar-out\" method=\"post\" action=\"/api/admin/logout\">{}<button type=\"submit\" class=\"btn btn--ghost\">Log out</button></form>\n\
+       </header>",
+      link(Section::Submissions, "/api/admin/", "Submissions"),
+      link(Section::Credits, "/api/admin/credits", "Credits"),
       csrf_field(csrf)
    )
 }
@@ -175,6 +236,15 @@ mod tests {
       }
       assert!(ADMIN_CSS.contains("color-scheme: light dark;"));
       assert!(!ADMIN_CSS.contains("@font-face") && !ADMIN_CSS.contains("url("));
+   }
+
+   #[test]
+   fn the_bar_marks_the_current_section_and_carries_no_inline_style() {
+      let bar = admin_bar("tok", Section::Credits);
+      assert!(bar.contains("<a href=\"/api/admin/credits\" aria-current=\"page\">Credits</a>"));
+      assert!(bar.contains("<a href=\"/api/admin/\">Submissions</a>"));
+      assert!(bar.contains("name=\"csrf\" value=\"tok\""));
+      assert!(!bar.contains("style="));
    }
 
    #[test]

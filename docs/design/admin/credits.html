@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Credits · BibliaMap admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/api/admin/"><svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg><span class="brand-name">BibliaMap</span> <span class="brand-tag">admin</span></a>
+<nav class="bar-nav" aria-label="Sections"><a href="/api/admin/">Submissions</a><a href="/api/admin/credits" aria-current="page">Credits</a></nav>
+<form class="bar-out" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><button type="submit" class="btn btn--ghost">Log out</button></form>
+</header>
+<main id="main" class="page page--list">
+<header class="page-head">
+<h1>Credits</h1>
+</header>
+<p class="lede">The names shown as “Research by …” on timeline entries. A name appears only when its submission is published and the contributor asked to be named.</p>
+<p class="banner banner--error" role="alert">Nothing was changed: the contributor proposed a different name while you were looking. Check it and try again.</p>
+<h2 class="section-title">Names to approve <span class="count">1</span></h2>
+<ul class="credits">
+<li class="credit credit--proposed">
+<div class="credit-info">
+<p class="credit-head"><span class="credit-name">D. Okafor</span> <span class="chip chip--in_review">Shown after publishing</span></p>
+<p class="credit-meta"><a href="/api/admin/submissions/39">RS-2026-0039</a> · Waiting for answer · id <span class="mono">c_m4q0z7hr2e</span></p>
+</div>
+<div class="credit-actions">
+<div class="proposal">
+<p><span class="eyebrow">Proposed new name</span><br><span class="proposal-name">Daniel Okafor</span></p>
+<div class="btn-row">
+<form method="post" action="/api/admin/credits/c_m4q0z7hr2e/approve"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="Daniel Okafor"><button type="submit" class="btn btn--primary btn--block" name="confirm" value="1">Approve</button></form>
+<form method="post" action="/api/admin/credits/c_m4q0z7hr2e/refuse"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="Daniel Okafor"><button type="submit" class="btn btn--block" name="confirm" value="1">Refuse</button></form>
+</div>
+<p class="act-note"><b>Approve</b>: “Daniel Okafor” replaces “D. Okafor” on the site within 10 minutes. <b>Refuse</b>: the proposal is dropped and “D. Okafor” stays. The contributor sees the result on their receipt page; no email is sent.</p>
+</div>
+<form class="inline-form" method="post" action="/api/admin/credits/c_m4q0z7hr2e/edit"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="Daniel Okafor">
+<div class="field">
+<label for="name-c_m4q0z7hr2e">Correct the name</label>
+<input type="text" id="name-c_m4q0z7hr2e" name="name" maxlength="80" value="D. Okafor" autocomplete="off">
+</div>
+<button type="submit" class="btn">Save</button>
+</form>
+<details class="more more--danger">
+<summary>Remove this credit<small>No name, not credited</small></summary>
+<div class="more-body">
+<form method="post" action="/api/admin/credits/c_m4q0z7hr2e/clear"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that the name is deleted and cannot be restored.</span></label>
+<button type="submit" class="btn btn--danger-solid btn--block btn--needs-check" name="confirm" value="1">Remove the credit</button>
+</form>
+<p class="act-note">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>
+</div>
+</details>
+</div>
+</li>
+</ul>
+<h2 class="section-title">All other credits <span class="count">4</span></h2>
+<ul class="credits">
+<li class="credit">
+<div class="credit-info">
+<p class="credit-head"><span class="credit-name">Tove Lindqvist</span> <span class="chip chip--in_review">Shown after publishing</span></p>
+<p class="credit-meta"><a href="/api/admin/submissions/35">RS-2026-0035</a> · Accepted · id <span class="mono">c_9d5vb2k8ys</span></p>
+</div>
+<div class="credit-actions">
+<form class="inline-form" method="post" action="/api/admin/credits/c_9d5vb2k8ys/edit"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="">
+<div class="field">
+<label for="name-c_9d5vb2k8ys">Correct the name</label>
+<input type="text" id="name-c_9d5vb2k8ys" name="name" maxlength="80" value="Tove Lindqvist" autocomplete="off">
+</div>
+<button type="submit" class="btn">Save</button>
+</form>
+<details class="more more--danger">
+<summary>Remove this credit<small>No name, not credited</small></summary>
+<div class="more-body">
+<form method="post" action="/api/admin/credits/c_9d5vb2k8ys/clear"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that the name is deleted and cannot be restored.</span></label>
+<button type="submit" class="btn btn--danger-solid btn--block btn--needs-check" name="confirm" value="1">Remove the credit</button>
+</form>
+<p class="act-note">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>
+</div>
+</details>
+</div>
+</li>
+<li class="credit">
+<div class="credit-info">
+<p class="credit-head"><span class="credit-name">Maria R.</span> <span class="chip chip--in_review">Shown after publishing</span></p>
+<p class="credit-meta"><a href="/api/admin/submissions/42">RS-2026-0042</a> · New · id <span class="mono">c_7k2m9x4pqa</span></p>
+</div>
+<div class="credit-actions">
+<form class="inline-form" method="post" action="/api/admin/credits/c_7k2m9x4pqa/edit"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="">
+<div class="field">
+<label for="name-c_7k2m9x4pqa">Correct the name</label>
+<input type="text" id="name-c_7k2m9x4pqa" name="name" maxlength="80" value="Maria R." autocomplete="off">
+</div>
+<button type="submit" class="btn">Save</button>
+</form>
+<details class="more more--danger">
+<summary>Remove this credit<small>No name, not credited</small></summary>
+<div class="more-body">
+<form method="post" action="/api/admin/credits/c_7k2m9x4pqa/clear"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that the name is deleted and cannot be restored.</span></label>
+<button type="submit" class="btn btn--danger-solid btn--block btn--needs-check" name="confirm" value="1">Remove the credit</button>
+</form>
+<p class="act-note">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>
+</div>
+</details>
+</div>
+</li>
+<li class="credit">
+<div class="credit-info">
+<p class="credit-head"><span class="credit-name">Giovanni Bellini</span> <span class="chip chip--published">Shown on the site</span></p>
+<p class="credit-meta"><a href="/api/admin/submissions/28">RS-2026-0028</a> · Published · id <span class="mono">c_h6t1r0c3wz</span></p>
+</div>
+<div class="credit-actions">
+<form class="inline-form" method="post" action="/api/admin/credits/c_h6t1r0c3wz/edit"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="">
+<div class="field">
+<label for="name-c_h6t1r0c3wz">Correct the name</label>
+<input type="text" id="name-c_h6t1r0c3wz" name="name" maxlength="80" value="Giovanni Bellini" autocomplete="off">
+</div>
+<button type="submit" class="btn">Save</button>
+</form>
+<details class="more more--danger">
+<summary>Remove this credit<small>No name, not credited</small></summary>
+<div class="more-body">
+<form method="post" action="/api/admin/credits/c_h6t1r0c3wz/clear"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that the name is deleted and cannot be restored.</span></label>
+<button type="submit" class="btn btn--danger-solid btn--block btn--needs-check" name="confirm" value="1">Remove the credit</button>
+</form>
+<p class="act-note">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>
+</div>
+</details>
+</div>
+</li>
+<li class="credit">
+<div class="credit-info">
+<p class="credit-head"><span class="credit-name credit-name--none">No name</span> <span class="chip chip--rejected">Not credited</span></p>
+<p class="credit-meta"><a href="/api/admin/submissions/37">RS-2026-0037</a> · In review · id <span class="mono">c_p3x8w1nd5t</span></p>
+</div>
+<div class="credit-actions">
+<form class="inline-form" method="post" action="/api/admin/credits/c_p3x8w1nd5t/edit"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><input type="hidden" name="seen" value="">
+<div class="field">
+<label for="name-c_p3x8w1nd5t">Set a name</label>
+<input type="text" id="name-c_p3x8w1nd5t" name="name" maxlength="80" value="" autocomplete="off">
+</div>
+<button type="submit" class="btn">Save</button>
+</form>
+<p class="act-note">Not credited: a name saved here stays hidden. Only the contributor’s own consent credits it.</p>
+<details class="more more--danger">
+<summary>Remove this credit<small>No name, not credited</small></summary>
+<div class="more-body">
+<form method="post" action="/api/admin/credits/c_p3x8w1nd5t/clear"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that the name is deleted and cannot be restored.</span></label>
+<button type="submit" class="btn btn--danger-solid btn--block btn--needs-check" name="confirm" value="1">Remove the credit</button>
+</form>
+<p class="act-note">Deletes the name and any proposed name and stops the credit. The name leaves the site within 10 minutes. Only the contributor can ask for credit again, from their receipt page.</p>
+</div>
+</details>
+</div>
+</li>
+</ul>
+</main>
+</body>
+</html>

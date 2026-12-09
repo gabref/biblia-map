@@ -324,6 +324,29 @@ export function splitCurve(x1: number, y1: number, x2: number, y2: number, tail:
    return [ `M${pt(p[0])}C${pt(a)},${pt(d)},${pt(f)}`, `M${pt(f)}C${pt(e)},${pt(c)},${pt(p[3])}` ];
 }
 
+// ---------- Busy years on the axes (owner rule 2026-12-09) ----------
+/**
+ * How many things sit on each year of the two axes: on the writing axis the chapters written that year, on the referred
+ * axis the references and fulfilments landing that year (a span counts at both ends). Years are whole (astronomical).
+ */
+export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly Fulfilment[]): { writing: Map<number, number>; referred: Map<number, number> } {
+   const writing = new Map<number, number>(), referred = new Map<number, number>();
+   const add = (map: Map<number, number>, year: number | null) => {
+      if (year !== null && Number.isFinite(year)) map.set(Math.round(year), (map.get(Math.round(year)) ?? 0) + 1);
+   };
+   const landing = (when: When | null) => {
+      if (!when) return;
+      if (isSpan(when)) { const { lo, hi } = whenBounds(when); add(referred, lo); if (hi !== lo) add(referred, hi); }
+      else add(referred, whenMid(when));
+   };
+   for (const chapter of chapters) {
+      add(writing, whenMid(chapter.written));
+      for (const item of chapter.refersTo ?? []) if (item.target !== 'future') landing(item.at);
+   }
+   for (const f of fulfilments) if (!f.future) landing(f.when);
+   return { writing, referred };
+}
+
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
 /** A year printed on an axis for the focus or a pinned chapter. `x2` > `x1` for a span; `ends` prints its two ends. */

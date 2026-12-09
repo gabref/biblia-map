@@ -4,7 +4,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter } from '../../../timeline/contract';
-import { axisTickLabels, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisTickLabels, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -180,6 +180,14 @@ it('puts a book name above every mark in its columns, also another book’s mark
    const labels = bookLabels(marks, true, 236, store, 'en');
    const top = Math.min(...marks.map(m => 236 - 8 - (m.row + 1) * m.cell));
    for (const label of labels) expect(label.y).toBeLessThanOrEqual(top);
+});
+it('counts the chapters written and the landings on each year of the two axes', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const counts = axisCounts(store.chapters(), store.prophecies().flatMap(p => p.fulfilments));
+   expect(counts.writing.get(-624)).toBe(1);
+   // Jeremiah 25 and 52 refer to 607 B.C.E., and two fulfilments land there.
+   expect(counts.referred.get(-606)).toBe(4);
+   expect(counts.referred.get(70)).toBe(1);
 });
 it('hands the B.C.E. era to the next label when a selected year covers the one that carried it', () => {
    const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const });

@@ -78,6 +78,39 @@ test('the lens moves by its frame on the map and with the arrow keys, and comes 
    await expect(page.getByText('Bible lands')).toHaveCount(0);
 });
 
+test('a click under the lens frame still picks the place or person there (review C-1)', async ({ page, isMobile }) => {
+   test.skip(isMobile, 'the lens is closed on a phone until asked for');
+   await gotoReady(page, '/timeline/map?year=-600');
+   const frame = (await page.getByRole('group', { name: /Lens frame/ }).boundingBox())!;
+   const inside = (b: { x: number; y: number; width: number; height: number }) => {
+      const x = b.x + b.width / 2, y = b.y + b.height / 2;
+      return x > frame.x && x < frame.x + frame.width && y > frame.y && y < frame.y + frame.height;
+   };
+   const people = await page.locator('[data-person] circle').evaluateAll(marks => marks.map(mark => {
+      const r = mark.getBoundingClientRect();
+      return [ r.x + r.width / 2, r.y + r.height / 2 ];
+   }));
+   // A mark under the frame, its dot clear of every person's (a person drawn on a place takes that click).
+   async function under(selector: string) {
+      for (const mark of await page.locator(selector).all()) {
+         const box = await mark.locator('circle').last().boundingBox();
+         if (!box || !inside(box)) continue;
+         const x = box.x + box.width / 2, y = box.y + box.height / 2;
+         if (selector === '[data-place]' && people.some(([ px, py ]) => Math.hypot(px - x, py - y) < 12)) continue;
+         return { mark, id: (await mark.getAttribute(selector.slice(1, -1)))! };
+      }
+      return null;
+   }
+   const person = await under('[data-person]');
+   expect(person, 'a person is drawn under the frame at 601 B.C.E.').not.toBeNull();
+   await person!.mark.locator('circle').last().click();
+   await expect(page).toHaveURL(new RegExp('sel=' + person!.id));
+   const place = await under('[data-place]');
+   expect(place).not.toBeNull();
+   await place!.mark.locator('circle').last().click({ force: true });
+   await expect(page).toHaveURL(new RegExp('pick=place(%3A|:)' + place!.id));
+});
+
 test('touch tablet: main and lens labels stay at least 11px and lens buttons have full targets', async ({ page, isMobile }) => {
    test.skip(!isMobile, 'coarse pointer');
    await page.setViewportSize({ width: 768, height: 1024 });

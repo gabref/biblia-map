@@ -434,7 +434,15 @@ fn frontend_versions_match_the_service() {
       "/../../frontend/src/submissions/versions.ts"
    );
    let text = std::fs::read_to_string(path).unwrap();
-   assert_eq!(text.matches("'2026-12-05'").count(), 2, "{text}");
+   use bibliamap_submissions::validate::{LICENCE_VERSION, NOTICE_VERSION};
+   assert!(
+      text.contains(&format!("NOTICE_VERSION = '{NOTICE_VERSION}';")),
+      "{text}"
+   );
+   assert!(
+      text.contains(&format!("LICENCE_VERSION = '{LICENCE_VERSION}';")),
+      "{text}"
+   );
 }
 
 #[tokio::test]

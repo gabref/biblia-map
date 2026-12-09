@@ -8,7 +8,7 @@ use unicode_normalization::char::is_combining_mark;
 use crate::model::{Basis, Kind, Lang};
 use crate::store::SourceRow;
 
-pub const NOTICE_VERSION: &str = "2026-12-05";
+pub const NOTICE_VERSION: &str = "2026-12-09";
 pub const LICENCE_VERSION: &str = "2026-12-05";
 
 const TITLE_MAX: usize = 120;
@@ -799,5 +799,12 @@ mod tests {
          ..good_form()
       };
       assert!(has(&errors_of(form), "privacy", "notice_changed"));
+      // the notice before private links went into mail
+      let form = SubmissionForm {
+         notice_version: "2026-12-05".into(),
+         ..good_form()
+      };
+      assert!(has(&errors_of(form), "privacy", "notice_changed"));
+      assert_eq!(NOTICE_VERSION, "2026-12-09");
    }
 }

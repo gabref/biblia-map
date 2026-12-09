@@ -1,2 +1,2 @@
-export const NOTICE_VERSION = '2026-12-05';
+export const NOTICE_VERSION = '2026-12-09';
 export const LICENCE_VERSION = '2026-12-05';

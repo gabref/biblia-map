@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 
 import { loadLocale } from '../../i18n';
+import { NOTICE_VERSION } from '../../submissions/versions';
 import { PrivacyPage } from './PrivacyPage';
 
 beforeAll(() => loadLocale('en'));
@@ -23,4 +24,16 @@ it('still shows the notice when the contact cannot be loaded', async () => {
    expect(screen.getByText(/daily backups on the same server for 7 days/i)).toBeVisible();
    expect(screen.getByText(/60 days closes the submission/i)).toBeVisible();
    expect(screen.getByText(/complain to the Garante/i)).toBeVisible();
+});
+
+it('says where the private link travels and how it is rebuilt, in the current version', async () => {
+   vi.stubGlobal('fetch', vi.fn(async () => Response.json({ controller: 'C', contact: 'c@example.test' })));
+   render(<PrivacyPage datasetId="nwt" params={{}} />);
+   expect(NOTICE_VERSION).toBe('2026-12-09');
+   expect(await screen.findByText(`Version of ${NOTICE_VERSION}.`)).toBeVisible();
+   expect(screen.getByText(/contains the whole submission/i)).toBeVisible();
+   expect(screen.getByText(/these emails contain your private link/i)).toBeVisible();
+   expect(screen.getByText(/rebuilds it from a server key/i)).toBeVisible();
+   expect(screen.getByText(/the link stops working, also in emails already sent/i)).toBeVisible();
+   expect(screen.queryByText(/do not contain the question text or your private link/i)).toBeNull();
 });

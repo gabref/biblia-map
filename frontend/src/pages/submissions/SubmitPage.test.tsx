@@ -193,10 +193,10 @@ it('sends once and shows the reference and the receipt link', async () => {
    expect(posts()).toHaveLength(1);
    expect(JSON.parse(String(posts()[0][1]?.body))).toMatchObject({
       pow: { number: 3 }, credit: false, age16: true, privacy: true, licence: true,
-      noticeVersion: '2026-12-05', licenceVersion: '2026-12-05', lang: 'en',
+      noticeVersion: '2026-12-09', licenceVersion: '2026-12-05', lang: 'en',
    });
    expect(screen.getByDisplayValue(location.origin + '/research/status/' + token)).toHaveAttribute('readonly');
-   expect(screen.getByText('Keep this link: it is the only way to follow or withdraw your submission.')).toBeVisible();
+   expect(screen.getByText('Keep this link: you need it to follow, change or withdraw your submission. If you gave an email address, the emails we send you include it too.')).toBeVisible();
    expect(screen.queryByLabelText('Claim')).not.toBeInTheDocument();
 });
 

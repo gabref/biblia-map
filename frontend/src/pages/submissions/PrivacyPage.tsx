@@ -41,6 +41,7 @@ export function PrivacyPage(_props: BasePageProps): React.ReactElement {
          <p>{t('privacy.recipients.host')}</p>
          <p>{t('privacy.recipients.resend')}</p>
          <p>{t('privacy.recipients.link')}</p>
+         <p>{t('privacy.recipients.linkcheck')}</p>
          <p>{t('privacy.recipients.transfer')}</p>
       </section>
       <section className="panel submissions-box">

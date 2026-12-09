@@ -37,3 +37,9 @@ it('says where the private link travels and how it is rebuilt, in the current ve
    expect(screen.getByText(/the link stops working, also in emails already sent/i)).toBeVisible();
    expect(screen.queryByText(/do not contain the question text or your private link/i)).toBeNull();
 });
+
+it('says that the owner may check a link with a link-safety service', async () => {
+   vi.stubGlobal('fetch', vi.fn(async () => Response.json({ controller: 'C', contact: 'c@example.test' })));
+   render(<PrivacyPage datasetId="nwt" params={{}} />);
+   expect(await screen.findByText(/Google Safe Browsing or VirusTotal, to check it/i)).toBeVisible();
+});

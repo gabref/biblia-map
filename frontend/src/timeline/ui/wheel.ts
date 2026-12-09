@@ -77,9 +77,48 @@ export function bindDrag(el: HTMLElement, move: (dx: number, dy: number, firstMo
       window.removeEventListener('pointercancel', up);
    };
 }
+const CLICK_GUARD_EXPIRY = 1000;
+/**
+ * Swallows exactly the click the browser fires after a drag or pinch is released. Armed on release, it stays
+ * armed through that click's dispatch (so `active()` is true for every handler of it) and then lets go. A fresh
+ * pointerdown or a 1 s expiry disarms it, so a later, real click is never dropped, however slow the release's
+ * rerender was.
+ */
+export function useClickGuard(): { arm(): void; active(): boolean } {
+   const guard = useRef<{ arm(): void; active(): boolean; stop(): void } | null>(null);
+   if (!guard.current) {
+      let armed = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const stop = () => {
+         armed = false;
+         clearTimeout(timer);
+         window.removeEventListener('click', onClick, true);
+         window.removeEventListener('pointerdown', stop, true);
+      };
+      // Capture phase, before the handlers read active(); the guard lets go once the dispatch is over.
+      function onClick() {
+         window.removeEventListener('click', onClick, true);
+         clearTimeout(timer);
+         timer = setTimeout(stop, 0);
+      }
+      guard.current = {
+         arm() {
+            stop();
+            armed = true;
+            window.addEventListener('click', onClick, true);
+            window.addEventListener('pointerdown', stop, true);
+            timer = setTimeout(stop, CLICK_GUARD_EXPIRY);
+         },
+         active: () => armed,
+         stop,
+      };
+   }
+   useEffect(() => guard.current!.stop, []);
+   return guard.current;
+}
 /** Mouse drag pans the window. `touch: false` leaves touch to the native scroll (time charts when narrow). */
 export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enabled: boolean; touch?: boolean; onPan(dxFraction: number, firstMove: boolean): void; onEnd?(): void }) {
-   const until = useRef(0);
+   const guard = useClickGuard();
    const pan = useEffectEvent(options.onPan);
    const end = useEffectEvent(() => options.onEnd?.());
    const touch = useRef(options.touch);
@@ -91,11 +130,11 @@ export function useDragPan(ref: RefObject<HTMLElement | null>, options: { enable
             if (firstMove) width = el.getBoundingClientRect().width || 1;
             pan(dx / width, firstMove);
          },
-         () => { until.current = Date.now() + 250; end(); },
+         () => { guard.arm(); end(); },
          { get touch() { return touch.current; } },
       );
    });
-   return { dragged: () => Date.now() < until.current };
+   return { dragged: guard.active };
 }
 
 export interface PinchHandlers {
@@ -115,7 +154,7 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
    const zoom = useEffectEvent(handlers.onZoom);
    const stop = useEffectEvent(handlers.onEnd);
    const active = useRef(false);
-   const until = useRef(0);
+   const guard = useClickGuard();
    useElementBinding(ref, enabled, el => {
       let distance = 0;
       let ignored = false;
@@ -125,7 +164,7 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
       }
       function finish() {
          active.current = false;
-         until.current = Date.now() + 250;
+         guard.arm();
          stop();
       }
       function touchstart(e: TouchEvent) {
@@ -167,5 +206,5 @@ export function usePinchZoom(ref: RefObject<HTMLElement | null>, handlers: Pinch
          el.removeEventListener('touchcancel', touchend);
       };
    });
-   return { pinched: () => active.current || Date.now() < until.current };
+   return { pinched: () => active.current || guard.active() };
 }

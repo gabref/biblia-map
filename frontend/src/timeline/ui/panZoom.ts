@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { bindDrag } from './wheel';
+import { bindDrag, useClickGuard } from './wheel';
 
 export interface PanZoomView { x: number; y: number; k: number }
 export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = min }: {
@@ -13,7 +13,7 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
    const live = useRef(view);
    const pending = useRef(false);
    const [ el, bind ] = useState<HTMLElement | null>(null);
-   const until = useRef(0);
+   const guard = useClickGuard();
    const constrain = (v: PanZoomView) => clamp?.(v) ?? v;
    function apply(v: PanZoomView, preview = false) {
       live.current = constrain(v);
@@ -84,18 +84,18 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
          const next = measure(), rect = el!.getBoundingClientRect();
          pinchBy(next.x - pinch.x, next.y - pinch.y, pinch.d > 0 && next.d > 0 ? next.d / pinch.d : 1, [ next.x - rect.left, next.y - rect.top ]);
          pinch = next;
-         until.current = Date.now() + 250;
+         guard.arm();
       }
       function up(e: PointerEvent) {
          if (!pointers.delete(e.pointerId)) return;
          if (pinch || (pending.current && pointers.size === 0)) {
-            until.current = Date.now() + 250;
+            guard.arm();
             commit();
          }
          pinch = null;
       }
       const unbind = bindDrag(el, (dx, dy) => pan(dx, dy, true), (interrupted) => {
-         until.current = Date.now() + 250;
+         guard.arm();
          // The second pointer extends the same gesture into a pinch.
          if (!interrupted) commit();
       });
@@ -115,5 +115,5 @@ export function usePanZoom({ min, max, initial, clamp, draw, programmaticMin = m
          el.removeEventListener('keydown', key);
       };
    }, [ el ]);
-   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || Date.now() < until.current };
+   return { view, live, setView, zoomBy, bind, dragged: () => pending.current || guard.active() };
 }

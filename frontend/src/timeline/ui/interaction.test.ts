@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { bindDrag, usePinchZoom, useTimeChartWheel } from './wheel';
 import type { ChartScrollApi } from './ChartScroll';
@@ -272,4 +272,64 @@ it('clamps a pinch at the gesture floor without dropping midpoint motion', () =>
    expect(draw).toHaveBeenLastCalledWith({ x: 30, y: 0, k: 0.5 });
    act(() => { pointer('pointermove', window, { id: 2, x: 140, kind: 'touch' }); });
    expect(draw).toHaveBeenLastCalledWith({ x: 20, y: 0, k: 0.5 });
+});
+
+// The click the browser fires after a drag release is dropped once, however late it arrives.
+function dragSetup() {
+   const el = document.createElement('div');
+   document.body.append(el);
+   vi.spyOn(el, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 400));
+   const { result } = renderHook(() => usePanZoom({ min: 0.1, max: 8, initial: { x: 0, y: 0, k: 1 } }));
+   act(() => { result.current.bind(el); });
+   const seen: boolean[] = [];
+   el.addEventListener('click', () => seen.push(result.current.dragged()));
+   const drag = () => act(() => {
+      pointer('pointerdown', el, { id: 1, x: 100 });
+      pointer('pointermove', window, { id: 1, x: 160 });
+      pointer('pointerup', window, { id: 1, x: 160 });
+   });
+   return { el, seen, drag, result };
+}
+afterEach(() => { vi.useRealTimers(); document.body.innerHTML = ''; });
+it('ignores the click that follows a drag even when it arrives after 400 ms', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag, result } = dragSetup();
+   drag();
+   vi.advanceTimersByTime(400);
+   el.click();
+   expect(seen).toEqual([ true ]);
+   vi.runOnlyPendingTimers();
+   expect(result.current.dragged()).toBe(false);
+});
+it('still selects on a tap that is not a drag', () => {
+   vi.useFakeTimers();
+   const { el, seen } = dragSetup();
+   act(() => { pointer('pointerdown', el, { id: 1, x: 100 }); pointer('pointerup', window, { id: 1, x: 100 }); });
+   el.click();
+   expect(seen).toEqual([ false ]);
+});
+it('does not swallow a tap after a drag whose click never came', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   drag();
+   act(() => { pointer('pointerdown', el, { id: 2, x: 100 }); pointer('pointerup', window, { id: 2, x: 100 }); });
+   el.click();
+   expect(seen).toEqual([ false ]);
+});
+it('lets go of an unclaimed drag click after a second', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   drag();
+   vi.advanceTimersByTime(1001);
+   el.click();
+   expect(seen).toEqual([ false ]);
+});
+it('drops exactly one click after a drag', () => {
+   vi.useFakeTimers();
+   const { el, seen, drag } = dragSetup();
+   drag();
+   el.click();
+   vi.runOnlyPendingTimers();
+   el.click();
+   expect(seen).toEqual([ true, false ]);
 });

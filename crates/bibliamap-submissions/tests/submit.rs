@@ -70,12 +70,14 @@ async fn the_owner_notice_has_the_whole_submission_and_the_private_link() {
          "anna@example.test",
          "English",
          "Not flagged",
-         "Contributor’s private link (do not share)",
+         "Contributor’s private link",
          &link,
       ] {
          assert!(part.contains(needle), "{needle} missing in\n{part}");
       }
    }
+   assert!(!mail.text.contains("unavailable") && !html.contains("unavailable"));
+   assert!(!mail.text.contains('\u{1}') && !html.contains('\u{1}'));
    // the outbox row holds a placeholder, never the link
    let leaked: i64 = app.state.db.with(|c| {
       c.query_row(

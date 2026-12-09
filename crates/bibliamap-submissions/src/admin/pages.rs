@@ -606,7 +606,6 @@ pub async fn question(
       _ => return back(id, Some("bad_text")),
    };
    let now = state.clock.now();
-   let cfg = state.cfg.clone();
    let done = state
       .db
       .call(move |conn| -> Result<Flash, StoreError> {
@@ -624,7 +623,7 @@ pub async fn question(
             store::log_event(&tx, id, Actor::Owner, "question", now)?
          };
          if has_email(&tx, id)? {
-            notices::question(&tx, &cfg, &sub, &text, &format!("event-{event}"), now)?;
+            notices::question(&tx, &sub, &text, &format!("event-{event}"), now)?;
          }
          tx.commit()?;
          Ok(None)
@@ -677,7 +676,6 @@ pub async fn publish(
       return server_error();
    };
    let now = state.clock.now();
-   let cfg = state.cfg.clone();
    let done = state
       .db
       .call(move |conn| -> Result<Flash, StoreError> {
@@ -695,7 +693,7 @@ pub async fn publish(
             params![id, json],
          )?;
          if has_email(&tx, id)? {
-            notices::published(&tx, &cfg, &sub, &format!("event-{event}"), now)?;
+            notices::published(&tx, &sub, &format!("event-{event}"), now)?;
          }
          tx.commit()?;
          Ok(None)

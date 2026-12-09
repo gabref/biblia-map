@@ -139,7 +139,7 @@ pub async fn answer(
          }
          store::add_question_in(&tx, id, Actor::Contributor, &text, now)?;
          let event = store::move_state_in(&tx, id, Phase::InReview, Actor::Contributor, now)?;
-         notices::contributor_answered(&tx, &cfg, &sub, &format!("event-{event}"), now)?;
+         notices::contributor_answered(&tx, &cfg, &sub, &text, &format!("event-{event}"), now)?;
          let receipt = receipt_json(&tx, id)?;
          tx.commit()?;
          Ok(receipt)

@@ -2,13 +2,16 @@
 //!
 //! The HTML is table-based with inline styles (many mail clients drop `<style>`), uses the light
 //! theme of `frontend/src/styles/tokens.css` and loads nothing remote: no images, web fonts or
-//! tracking. Everything a person typed is escaped, and links they typed are shown, not linked.
-//! Contributor mail carries the private receipt link; callers queue it as
-//! `outbox::RECEIPT_LINK` so the outbox can fill it in at send time.
+//! tracking. Everything a person typed is escaped; links they typed in free text are shown, not
+//! linked, and broken up with zero-width spaces so clients do not link them either. Contributor
+//! mail carries the private receipt link; queued mail holds `outbox::RECEIPT_LINK` and a variant
+//! without the link, and the outbox picks one at send time.
 
+use super::outbox::{LINK_END, LINK_OFF, LINK_ON, RECEIPT_LINK};
 use crate::admin::html::escape;
 use crate::model::{Basis, Kind, Lang};
 use crate::store::SourceRow;
+use crate::validate::safe_link_authority;
 
 const SUBJECT_TITLE_MAX: usize = 80;
 
@@ -25,12 +28,16 @@ const ACCENT_SOFT: &str = "#e3e9f7";
 const ON_ACCENT: &str = "#ffffff";
 const GILT: &str = "#a06e0a";
 const GILT_WASH: &str = "#fbf6e6";
+const GILT_SOFT: &str = "#f6ecce";
+const GILT_INK: &str = "#7a5608";
 const SUCCESS: &str = "#2a7550";
 const SUCCESS_SOFT: &str = "#e0f1e7";
 
 const SANS: &str = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const SERIF: &str = "'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif";
 const MONO: &str = "ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+/// Lets a long unbroken word (a URL, a run of letters) wrap instead of widening the mail.
+const WRAP: &str = "overflow-wrap:anywhere;word-break:break-word;";
 
 /// A rendered mail: the subject, the plain-text part and the HTML part.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -40,14 +47,48 @@ pub struct Mail {
    pub html: String,
 }
 
-/// Escaped, with line breaks kept.
-fn multiline(s: &str) -> String {
-   escape(s).replace('\n', "<br>")
+/// The contributor's private receipt link, as a mail gets it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReceiptLink<'a> {
+   /// The address itself (samples and tests).
+   Url(&'a str),
+   /// Queued mail: both variants, the link as `RECEIPT_LINK`; the outbox keeps one at send time.
+   Queued,
+   /// No link: the mail points to the link the contributor kept.
+   Missing,
 }
 
-/// Escaped, with every reference (`RS-2026-0007`) kept on one line.
-fn prose(s: &str) -> String {
+/// Escaped, with zero-width spaces in anything that looks like a URL, so mail clients do not
+/// make it a link. Only for the HTML part.
+fn defanged(s: &str) -> String {
    let html = escape(s);
+   let mut out = String::with_capacity(html.len());
+   for (i, word) in html.split(' ').enumerate() {
+      if i > 0 {
+         out.push(' ');
+      }
+      let lower = word.to_ascii_lowercase();
+      if lower.contains("://") || lower.contains("www.") {
+         out.push_str(
+            &word
+               .replacen("://", ":&#8203;//", 1)
+               .replace('.', "&#8203;."),
+         );
+      } else {
+         out.push_str(word);
+      }
+   }
+   out
+}
+
+/// Escaped and defanged, with line breaks kept.
+fn multiline(s: &str) -> String {
+   s.split('\n').map(defanged).collect::<Vec<_>>().join("<br>")
+}
+
+/// Escaped and defanged, with every reference (`RS-2026-0007`) kept on one line.
+fn prose(s: &str) -> String {
+   let html = defanged(s);
    let mut out = String::with_capacity(html.len());
    let mut rest = html.as_str();
    while let Some(i) = rest.find("RS-") {
@@ -73,6 +114,14 @@ fn prose(s: &str) -> String {
    out
 }
 
+/// A small rounded label.
+fn pill(text: &str, background: &str, color: &str) -> String {
+   format!(
+      "<span style=\"display:inline-block;padding:0 8px;border-radius:999px;background-color:{background};color:{color};font-family:{SANS};font-size:12px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap;\">{}</span>",
+      escape(text)
+   )
+}
+
 /// The body of one mail, built block by block in both formats at once.
 struct Doc {
    lang: Lang,
@@ -80,121 +129,195 @@ struct Doc {
    html: String,
 }
 
+const LABEL_STYLE: &str = "margin:0 0 4px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;";
+const VALUE: (u32, u32) = (15, 23);
+
 impl Doc {
    fn new(lang: Lang, eyebrow: &str, heading: &str) -> Doc {
+      Doc::with_eyebrow(lang, eyebrow, &escape(eyebrow), heading)
+   }
+
+   /// `eyebrow_html` is the eyebrow already escaped, possibly with markup.
+   fn with_eyebrow(lang: Lang, eyebrow: &str, eyebrow_html: &str, heading: &str) -> Doc {
       let rule = "=".repeat(heading.chars().count().min(72));
       Doc {
          lang,
          text: format!("{eyebrow}\n\n{heading}\n{rule}\n\n"),
          html: format!(
-            "<p style=\"margin:0 0 8px;font-family:{SANS};font-size:12px;line-height:16px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:{INK_3};\">{}</p>\n\
-             <h1 style=\"margin:0 0 16px;font-family:{SERIF};font-size:24px;line-height:31px;font-weight:600;letter-spacing:-0.2px;color:{INK};\">{}</h1>\n",
-            escape(eyebrow),
-            escape(heading)
+            "<p style=\"margin:0 0 8px;font-family:{SANS};font-size:12px;line-height:20px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:{INK_3};\">{eyebrow_html}</p>\n\
+             <h1 style=\"margin:0 0 16px;font-family:{SERIF};font-size:22px;line-height:29px;font-weight:600;letter-spacing:-0.4px;color:{INK};{WRAP}\">{}</h1>\n",
+            prose(heading)
          ),
       }
    }
 
+   /// Starts or ends one variant of a queued mail (see `ReceiptLink::Queued`).
+   fn mark(&mut self, marker: &str) {
+      self.text.push_str(marker);
+      self.html.push_str(marker);
+   }
+
+   /// `with(link)` for a known link, `without()` for none, or both, marked, for queued mail.
+   fn link_variants(
+      &mut self,
+      link: ReceiptLink,
+      with: impl Fn(&mut Doc, &str),
+      without: impl Fn(&mut Doc),
+   ) {
+      match link {
+         ReceiptLink::Url(url) => with(self, url),
+         ReceiptLink::Missing => without(self),
+         ReceiptLink::Queued => {
+            self.mark(LINK_ON);
+            with(self, RECEIPT_LINK);
+            self.mark(LINK_OFF);
+            without(self);
+            self.mark(LINK_END);
+         }
+      }
+   }
+
    fn para(&mut self, s: &str) {
-      self.text.push_str(&format!("{s}\n\n"));
+      self.para_html(s, &prose(s));
+   }
+
+   /// A paragraph whose HTML (`html`, already escaped) carries emphasis.
+   fn para_html(&mut self, text: &str, html: &str) {
+      self.text.push_str(&format!("{text}\n\n"));
       self.html.push_str(&format!(
-         "<p style=\"margin:0 0 16px;font-family:{SANS};font-size:16px;line-height:24px;color:{INK};\">{}</p>\n",
-         prose(s)
+         "<p style=\"margin:0 0 16px;font-family:{SANS};font-size:16px;line-height:24px;color:{INK};{WRAP}\">{html}</p>\n"
       ));
    }
 
    fn small(&mut self, s: &str) {
-      self.text.push_str(&format!("{s}\n\n"));
+      self.small_html(s, &prose(s));
+   }
+
+   fn small_html(&mut self, text: &str, html: &str) {
+      self.text.push_str(&format!("{text}\n\n"));
       self.html.push_str(&format!(
-         "<p style=\"margin:0 0 16px;font-family:{SANS};font-size:14px;line-height:21px;color:{INK_2};\">{}</p>\n",
-         prose(s)
+         "<p style=\"margin:0 0 14px;font-family:{SANS};font-size:14px;line-height:21px;color:{INK_2};{WRAP}\">{html}</p>\n"
       ));
    }
 
-   /// Text someone wrote for the reader (the owner's question), set apart.
+   /// Text someone wrote for the reader (a question, an answer), set apart.
    fn quote(&mut self, s: &str) {
       self.text.push_str(&format!("{s}\n\n"));
       self.html.push_str(&format!(
          "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:0 0 20px;\"><tr>\
-          <td bgcolor=\"{GILT_WASH}\" style=\"border-left:3px solid {GILT};background-color:{GILT_WASH};padding:14px 16px;font-family:{SERIF};font-size:17px;line-height:26px;color:{INK};\">{}</td>\
+          <td bgcolor=\"{GILT_WASH}\" style=\"border-left:3px solid {GILT};background-color:{GILT_WASH};padding:14px 16px;font-family:{SERIF};font-size:17px;line-height:26px;color:{INK};{WRAP}\">{}</td>\
           </tr></table>\n",
          multiline(s)
       ));
    }
 
-   /// The main action, with the address written out under it for clients that hide buttons.
-   fn button(&mut self, label: &str, url: &str, fallback: &str) {
-      self.text.push_str(&format!("{label}:\n{url}\n\n"));
+   /// The button alone, HTML only.
+   fn button_html(&mut self, label: &str, url: &str, margin: &str) {
       let url = escape(url);
       self.html.push_str(&format!(
-         "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:4px 0 14px;\"><tr>\
+         "<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin:{margin};\"><tr>\
           <td bgcolor=\"{ACCENT}\" style=\"border-radius:6px;background-color:{ACCENT};\">\
-          <a href=\"{url}\" target=\"_blank\" style=\"display:inline-block;padding:13px 22px;font-family:{SANS};font-size:16px;line-height:20px;font-weight:600;color:{ON_ACCENT};text-decoration:none;border-radius:6px;\">{}</a>\
-          </td></tr></table>\n\
-          <p style=\"margin:0 0 20px;font-family:{SANS};font-size:13px;line-height:20px;color:{INK_3};\">{}<br>\
+          <a href=\"{url}\" target=\"_blank\" style=\"display:inline-block;padding:12px 21px;font-family:{SANS};font-size:16px;line-height:20px;font-weight:600;color:{ON_ACCENT};text-decoration:none;border-radius:6px;background-color:{ACCENT};border:1px solid {ACCENT};\">{}</a>\
+          </td></tr></table>\n",
+         escape(label)
+      ));
+   }
+
+   /// The main action: the button, and in the text part the label and the address.
+   fn button_only(&mut self, label: &str, url: &str) {
+      self.text.push_str(&format!("{label}:\n{url}\n\n"));
+      self.button_html(label, url, "4px 0 16px");
+   }
+
+   /// The address written out, for clients that hide buttons. HTML only: the text part has it.
+   fn fallback(&mut self, fallback: &str, url: &str) {
+      let url = escape(url);
+      self.html.push_str(&format!(
+         "<p style=\"margin:0 0 16px;font-family:{SANS};font-size:13px;line-height:20px;color:{INK_3};\">{}<br>\
           <a href=\"{url}\" target=\"_blank\" style=\"font-family:{MONO};font-size:12px;line-height:18px;color:{ACCENT};word-break:break-all;\">{url}</a></p>\n",
-         escape(label),
          escape(fallback)
       ));
    }
 
-   /// Short labelled values side by side, wrapping on narrow screens.
-   fn facts(&mut self, items: &[(&str, &str)]) {
-      self.html.push_str("<div style=\"margin:0 0 12px;\">");
-      for (label, value) in items {
-         self.text.push_str(&format!("{label}: {value}\n"));
+   fn button(&mut self, label: &str, url: &str, fallback: &str) {
+      self.button_only(label, url);
+      self.fallback(fallback, url);
+   }
+
+   /// Short labelled values side by side, wrapping on narrow screens: `(label, text, html)`.
+   fn facts(&mut self, items: &[(&str, &str, &str)]) {
+      self.html.push_str("<div style=\"margin:0 0 8px;\">");
+      for (label, text, html) in items {
+         self.text.push_str(&format!("{label}: {text}\n"));
          self.html.push_str(&format!(
             "<div style=\"display:inline-block;vertical-align:top;margin:0 28px 10px 0;\">\
-             <p style=\"margin:0 0 2px;font-family:{SANS};font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{INK_3};\">{}</p>\
-             <p style=\"margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};white-space:nowrap;\">{}</p></div>",
-            escape(label),
-            escape(value)
+             <p style=\"{LABEL_STYLE}font-family:{SANS};color:{INK_3};\">{}</p>\
+             <p style=\"margin:0;font-family:{SANS};font-size:15px;line-height:22px;color:{INK};white-space:nowrap;\">{html}</p></div>",
+            escape(label)
          ));
       }
       self.text.push('\n');
       self.html.push_str("</div>\n");
    }
 
-   /// One labelled value of a list: `text` for the plain part, `html` already escaped.
-   fn field(&mut self, label: &str, text: &str, html: &str) {
-      if text.contains('\n') {
+   /// One labelled value: `text` for the plain part, `html` already escaped. A `block` value
+   /// starts on the line under its label in the text part; `size` is font size and line height.
+   fn row(&mut self, label: &str, text: &str, html: &str, block: bool, size: (u32, u32)) {
+      if block || text.contains('\n') {
+         if !self.text.ends_with("\n\n") {
+            self.text.push('\n');
+         }
          self.text.push_str(&format!("{label}:\n{text}\n\n"));
       } else {
          self.text.push_str(&format!("{label}: {text}\n"));
       }
+      let (font, line) = size;
       self.html.push_str(&format!(
          "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
-          <td style=\"border-top:1px solid {RULE};padding:12px 0;\">\
-          <p style=\"margin:0 0 4px;font-family:{SANS};font-size:12px;line-height:16px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:{INK_3};\">{}</p>\
-          <div style=\"font-family:{SANS};font-size:15px;line-height:23px;color:{INK};\">{html}</div>\
+          <td style=\"border-top:1px solid {RULE};padding:10px 0;\">\
+          <p style=\"{LABEL_STYLE}font-family:{SANS};color:{INK_3};\">{}</p>\
+          <div style=\"font-family:{SANS};font-size:{font}px;line-height:{line}px;color:{INK};{WRAP}\">{html}</div>\
           </td></tr></table>\n",
          escape(label)
       ));
    }
 
-   /// A field whose value is plain typed text.
-   fn text_field(&mut self, label: &str, value: &str) {
-      self.field(label, value, &multiline(value));
+   fn field(&mut self, label: &str, text: &str, html: &str) {
+      self.row(label, text, html, false, VALUE);
    }
 
-   /// A field with `value`, or with `missing` set in a muted colour.
-   fn optional_field(&mut self, label: &str, value: Option<&str>, missing: &str) {
-      match value {
-         Some(value) => self.text_field(label, value),
-         None => self.field(
-            label,
-            missing,
-            &format!("<span style=\"color:{INK_3};\">{}</span>", escape(missing)),
-         ),
+   /// A heading that groups the rows under it.
+   fn group(&mut self, title: &str) {
+      if !self.text.ends_with("\n\n") {
+         self.text.push('\n');
       }
+      self.text.push_str(&format!("{title}\n\n"));
+      self.html.push_str(&format!(
+         "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
+          <td style=\"border-top:2px solid {BORDER};padding:16px 0 4px;font-family:{SERIF};font-size:17px;line-height:24px;font-weight:600;color:{INK};\">{}</td>\
+          </tr></table>\n",
+         escape(title)
+      ));
    }
 
    fn finish(mut self, subject: String, preheader: &str, footer: &str) -> Mail {
-      if !self.text.ends_with("\n\n") {
+      let body = self.text.strip_suffix(LINK_END).unwrap_or(&self.text);
+      if !body.ends_with("\n\n") {
          self.text.push('\n');
       }
       let text = format!("{}-- \nBibliaMap\n{footer}\n", self.text);
       let lang = self.lang.as_str();
+      let notch = |color: &str, height: u32| {
+         format!(
+            "<tr><td width=\"4\" height=\"{height}\" bgcolor=\"{color}\" style=\"width:4px;height:{height}px;background-color:{color};font-size:0;line-height:0;\">&nbsp;</td></tr>"
+         )
+      };
+      let rule = format!(
+         "<table role=\"presentation\" width=\"4\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">{}{}{}</table>",
+         notch(INK, 9),
+         notch(GILT, 8),
+         notch(INK, 9)
+      );
       let html = format!(
          "<!doctype html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n\
           <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
@@ -209,15 +332,15 @@ impl Doc {
           <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:600px;\">\n\
           <tr><td style=\"padding:0 4px 14px;\">\
           <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
-          <td width=\"4\" bgcolor=\"{GILT}\" style=\"width:4px;background-color:{GILT};border-radius:2px;font-size:0;line-height:0;\">&nbsp;</td>\
-          <td style=\"padding-left:10px;font-family:{SERIF};font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.3px;color:{INK};\">BibliaMap</td>\
+          <td width=\"4\" style=\"width:4px;\">{rule}</td>\
+          <td style=\"padding-left:10px;font-family:{SERIF};font-size:20px;line-height:26px;font-weight:600;letter-spacing:-0.36px;color:{INK};\">BibliaMap</td>\
           </tr></table></td></tr>\n\
           <tr><td bgcolor=\"{SURFACE}\" style=\"background-color:{SURFACE};border:1px solid {BORDER};border-radius:10px;padding:28px 24px 12px;text-align:left;\">\n\
           {body}</td></tr>\n\
           <tr><td style=\"padding:16px 4px 0;font-family:{SANS};font-size:13px;line-height:20px;color:{INK_3};text-align:left;\">{footer}</td></tr>\n\
           </table>\n<!--[if mso]></td></tr></table><![endif]-->\n</td></tr></table>\n</body>\n</html>\n",
          title = escape(&subject),
-         preheader = escape(preheader),
+         preheader = defanged(preheader),
          body = self.html,
          footer = escape(footer),
       );
@@ -227,6 +350,10 @@ impl Doc {
          html,
       }
    }
+}
+
+fn muted(s: &str) -> String {
+   format!("<span style=\"color:{INK_3};\">{}</span>", escape(s))
 }
 
 const OWNER_FOOTER: &str = "Sent to the owner by the BibliaMap research service.";
@@ -270,19 +397,34 @@ fn cut(s: &str, max: usize) -> String {
    out
 }
 
-/// A source link, clickable, with its host in bold so the reader sees where it goes. Validation
-/// only lets `https://` links through; anything else is shown as text.
-fn source_link(link: &str) -> String {
-   let Some(rest) = link.strip_prefix("https://") else {
-      return escape(link);
+/// A link someone typed (a source, the existing entry). Clickable, with its host in bold so the
+/// reader sees where it goes, only when `validate::safe_link_authority` allows it: lowercase
+/// `https://`, an ASCII host of `[A-Za-z0-9.-]` with an optional port, no `\`, `@` or `%`.
+/// Anything else is shown as defanged text.
+fn typed_link(link: &str) -> String {
+   let Some(authority) = safe_link_authority(link) else {
+      return defanged(link);
    };
-   let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
-   let (host, path) = rest.split_at(end);
+   let path = &link["https://".len() + authority.len()..];
    format!(
-      "<a href=\"{}\" target=\"_blank\" style=\"font-size:13px;color:{ACCENT};word-break:break-all;\">https://<strong>{}</strong>{}</a>",
+      "<a href=\"{}\" target=\"_blank\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>{}</strong>{}</a>",
       escape(link),
-      escape(host),
+      escape(authority),
       escape(path)
+   )
+}
+
+/// An email address as a `mailto:` link when it is plain ASCII without URL syntax, else as text.
+fn mail_link(address: &str) -> String {
+   let plain = address
+      .bytes()
+      .all(|b| b.is_ascii_graphic() && !matches!(b, b'?' | b'%' | b'&' | b'/' | b':' | b'#'));
+   if !plain {
+      return defanged(address);
+   }
+   format!(
+      "<a href=\"mailto:{0}\" style=\"color:{ACCENT};word-break:break-all;\">{0}</a>",
+      escape(address)
    )
 }
 
@@ -302,25 +444,33 @@ pub struct OwnerNotice<'a> {
    pub email: Option<&'a str>,
    pub spam_score: u32,
    pub spam_reasons: &'a [String],
-   /// `None` when the link cannot be rebuilt.
-   pub receipt_url: Option<&'a str>,
+   pub receipt: ReceiptLink<'a>,
    pub admin_url: &'a str,
 }
+
+/// What the owner notice shows when the contributor's link cannot be rebuilt.
+pub const OWNER_NO_LINK: &str = "Private link unavailable (server key changed)";
 
 /// The owner's notice of a new submission: every field, the contributor's private link and the
 /// admin link.
 pub fn new_submission(n: &OwnerNotice) -> Mail {
    let reference = n.reference;
    let kind = kind_label(n.kind);
+   let language = lang_label(n.lang);
+   let not_flagged = pill("Not flagged", SUCCESS_SOFT, SUCCESS);
    let mut doc = Doc::new(Lang::En, &format!("New research · {reference}"), n.title);
    doc.facts(&[
-      ("Reference", reference),
-      ("Kind", kind),
-      ("Language", lang_label(n.lang)),
+      ("Kind", kind, kind),
+      ("Language", language, language),
+      ("Spam check", "Not flagged", &not_flagged),
    ]);
-   doc.button(OPEN_ADMIN, n.admin_url, OWNER_FALLBACK);
-   doc.optional_field("Existing entry", n.existing_entry, "New entry");
-   doc.text_field("Claim", n.claim);
+   doc.button_html(OPEN_ADMIN, n.admin_url, "4px 0 20px");
+
+   doc.row("Claim", n.claim, &multiline(n.claim), true, (16, 25));
+   match n.existing_entry {
+      Some(entry) => doc.field("Existing entry", entry, &typed_link(entry)),
+      None => doc.field("Existing entry", "New entry", &muted("New entry")),
+   }
 
    let mut text = String::new();
    let mut html = String::new();
@@ -328,62 +478,93 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
       let basis = basis_label(source.basis);
       text.push_str(&format!("{}. [{basis}] {}", i + 1, source.citation));
       html.push_str(&format!(
-         "<div style=\"margin:{};\"><span style=\"display:inline-block;padding:0 8px;border-radius:999px;background-color:{ACCENT_SOFT};color:{ACCENT};font-size:12px;line-height:20px;font-weight:600;\">{basis}</span> {}",
-         if i == 0 { "0" } else { "10px 0 0" },
+         "<div style=\"margin:{};\">{} {}",
+         if i == 0 { "0" } else { "14px 0 0" },
+         pill(basis, ACCENT_SOFT, ACCENT),
          multiline(&source.citation)
       ));
       if let Some(link) = &source.link {
          text.push_str(&format!("\n   {link}"));
          html.push_str(&format!(
-            "<div style=\"margin-top:2px;font-size:13px;line-height:19px;\">{}</div>",
-            source_link(link)
+            "<div style=\"margin-top:4px;font-size:14px;line-height:22px;\">{}</div>",
+            typed_link(link)
          ));
       }
       text.push('\n');
       html.push_str("</div>");
    }
-   doc.field("Sources", text.trim_end(), &html);
+   doc.row("Sources", text.trim_end(), &html, true, VALUE);
+   match n.reasoning {
+      Some(r) => doc.row("Reasoning", r, &multiline(r), true, VALUE),
+      None => doc.field("Reasoning", "None", &muted("None")),
+   }
 
-   doc.optional_field("Reasoning", n.reasoning, "None");
-   let credit = n
-      .credit_name
-      .map(|name| format!("Requested, as “{name}” (needs your approval)"));
-   doc.optional_field("Credit", credit.as_deref(), "No credit requested");
-   doc.optional_field(
-      "Contributor email",
-      n.email,
-      "Not given: no mail can reach the contributor",
+   doc.group("Contributor");
+   match n.credit_name {
+      Some(name) => doc.field(
+         "Name for credit",
+         &format!("{name} (needs approval)"),
+         &format!(
+            "{} {}",
+            defanged(name),
+            pill("Needs approval", GILT_SOFT, GILT_INK)
+         ),
+      ),
+      None => doc.field(
+         "Name for credit",
+         "No credit requested",
+         &muted("No credit requested"),
+      ),
+   }
+   match n.email {
+      Some(email) => doc.field("Email", email, &mail_link(email)),
+      None => doc.field(
+         "Email",
+         "Not given: no mail can reach the contributor",
+         &muted("Not given: no mail can reach the contributor"),
+      ),
+   }
+   doc.link_variants(
+      n.receipt,
+      |doc, url| {
+         doc.text
+            .push_str(&format!("Contributor’s private link (do not share or forward):\n{url}\n"));
+         let url = escape(url);
+         doc.html.push_str(&format!(
+            "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
+             <td style=\"border-top:1px solid {RULE};padding:10px 0;\">\
+             <p style=\"{LABEL_STYLE}font-family:{SANS};color:{INK_3};\">Contributor’s private link</p>\
+             <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr>\
+             <td bgcolor=\"{GILT_WASH}\" style=\"background-color:{GILT_WASH};border-left:3px solid {GILT};padding:12px 14px;\">\
+             <p style=\"margin:0 0 6px;font-family:{SANS};font-size:14px;line-height:21px;color:{INK};\"><strong>Do not share or forward.</strong> Anyone with this link can change or withdraw the submission.</p>\
+             <a href=\"{url}\" target=\"_blank\" style=\"font-family:{MONO};font-size:12px;line-height:18px;color:{ACCENT};word-break:break-all;\">{url}</a>\
+             </td></tr></table></td></tr></table>\n"
+         ));
+      },
+      |doc| doc.field("Contributor’s private link", OWNER_NO_LINK, &muted(OWNER_NO_LINK)),
    );
-
    let signals = if n.spam_reasons.is_empty() {
       "no signals".to_owned()
    } else {
       format!("signals: {}", n.spam_reasons.join("; "))
    };
-   let spam_text = format!("Not flagged, score {}, {signals}", n.spam_score);
-   let spam_html = format!(
-      "<span style=\"display:inline-block;padding:0 8px;border-radius:999px;background-color:{SUCCESS_SOFT};color:{SUCCESS};font-size:12px;line-height:20px;font-weight:600;\">Not flagged</span> score {}, {}",
-      n.spam_score,
-      escape(&signals)
+   doc.field(
+      "Spam check",
+      &format!("Not flagged, score {}, {signals}", n.spam_score),
+      &format!(
+         "{not_flagged} score {}, {}",
+         n.spam_score,
+         defanged(&signals)
+      ),
    );
-   doc.field("Spam check", &spam_text, &spam_html);
 
-   const LINK_LABEL: &str = "Contributor’s private link (do not share)";
-   match n.receipt_url {
-      Some(url) => doc.field(
-         LINK_LABEL,
-         url,
-         &format!(
-            "<a href=\"{0}\" target=\"_blank\" style=\"font-family:{MONO};font-size:12px;line-height:18px;color:{ACCENT};word-break:break-all;\">{0}</a>",
-            escape(url)
-         ),
-      ),
-      None => doc.optional_field(
-         LINK_LABEL,
-         None,
-         "Not available: this link was made before links could be rebuilt. Use “New receipt link” in admin if the contributor needs one.",
-      ),
-   }
+   doc.text.push('\n');
+   doc.html.push_str(&format!(
+      "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td style=\"border-top:1px solid {RULE};padding:16px 0 0;\">\n"
+   ));
+   doc.button(OPEN_ADMIN, n.admin_url, OWNER_FALLBACK);
+   doc.html.push_str("</td></tr></table>\n");
+
    let subject = format!(
       "New research: {} ({reference})",
       cut(n.title, SUBJECT_TITLE_MAX)
@@ -392,19 +573,21 @@ pub fn new_submission(n: &OwnerNotice) -> Mail {
    doc.finish(subject, &preheader, OWNER_FOOTER)
 }
 
-pub fn contributor_answered(reference: &str, admin_url: &str) -> Mail {
+/// The owner's notice that the contributor answered, with the answer.
+pub fn contributor_answered(reference: &str, answer: &str, admin_url: &str) -> Mail {
    let mut doc = Doc::new(
       Lang::En,
       &format!("Answer · {reference}"),
       "The contributor answered",
    );
    doc.para(&format!(
-      "The contributor answered your question on {reference}. The submission is back in review."
+      "The contributor answered your question on {reference}. The submission is back in review. Their answer:"
    ));
+   doc.quote(answer);
    doc.button(OPEN_ADMIN, admin_url, OWNER_FALLBACK);
    doc.finish(
       format!("[BibliaMap] Answer on {reference}"),
-      &format!("{reference} is back in review."),
+      &format!("{reference} is back in review. {}", cut(answer, 90)),
       OWNER_FOOTER,
    )
 }
@@ -427,8 +610,13 @@ pub fn reminder(reference: &str, admin_url: &str) -> Mail {
 }
 
 pub fn password_reset(reset_url: &str) -> Mail {
-   let mut doc = Doc::new(Lang::En, "Admin", "Reset your admin password");
-   doc.para("Open this link within 30 minutes to choose a new password. It works once.");
+   let mut doc = Doc::new(Lang::En, "Admin · password", "Reset your admin password");
+   doc.para_html(
+      "Open this link within 30 minutes to choose a new password. It works once.",
+      &format!(
+         "Open this link <strong style=\"color:{INK};\">within 30 minutes</strong> to choose a new password. It works once."
+      ),
+   );
    doc.button("Choose a new password", reset_url, OWNER_FALLBACK);
    doc.small("If you did not ask for this, ignore this message.");
    doc.finish(
@@ -443,21 +631,24 @@ struct Words {
    lang: Lang,
    footer: &'static str,
    fallback: &'static str,
+   private_lead: &'static str,
    private: &'static str,
 }
 
 const EN: Words = Words {
    lang: Lang::En,
-   footer: "You receive this because you gave this address on the BibliaMap research form. It is deleted 90 days after our decision.",
+   footer: "You receive this because you gave this address on the BibliaMap research form. We delete your address 90 days after our decision.",
    fallback: "If the button does not work, open this link:",
-   private: "This link is private: anyone who has it can read, change or withdraw your submission. Do not forward this email.",
+   private_lead: "Keep this link private.",
+   private: "Anyone who has it can read, change or withdraw your submission. Do not forward this email.",
 };
 
 const IT: Words = Words {
    lang: Lang::It,
-   footer: "Ricevi questo messaggio perché hai indicato questo indirizzo nel modulo di ricerca di BibliaMap. Viene cancellato 90 giorni dopo la nostra decisione.",
+   footer: "Ricevi questo messaggio perché hai indicato questo indirizzo nel modulo di ricerca di BibliaMap. Cancelliamo il tuo indirizzo 90 giorni dopo la nostra decisione.",
    fallback: "Se il pulsante non funziona, apri questo link:",
-   private: "Il link è privato: chi lo ha può leggere, modificare o ritirare la tua proposta. Non inoltrare questa email.",
+   private_lead: "Tieni privato questo link.",
+   private: "Chi lo ha può leggere, modificare o ritirare la tua ricerca. Non inoltrare questa email.",
 };
 
 fn words(lang: Lang) -> &'static Words {
@@ -467,73 +658,78 @@ fn words(lang: Lang) -> &'static Words {
    }
 }
 
-/// The receipt link as the main button, or, without one, a pointer to the link the contributor kept.
+/// The receipt link as the main button, then the warning, then the address written out; or,
+/// without a link, a pointer to the link the contributor kept.
 fn link_or_kept(
    doc: &mut Doc,
-   w: &Words,
-   receipt_url: Option<&str>,
+   w: &'static Words,
+   link: ReceiptLink,
    with: &str,
    button: &str,
    without: &str,
 ) {
-   match receipt_url {
-      Some(url) => {
+   doc.link_variants(
+      link,
+      |doc, url| {
          doc.para(with);
-         doc.button(button, url, w.fallback);
-         doc.small(w.private);
-      }
-      None => doc.para(without),
-   }
+         doc.button_only(button, url);
+         doc.small_html(
+            &format!("{} {}", w.private_lead, w.private),
+            &format!(
+               "<strong style=\"color:{INK};\">{}</strong> {}",
+               escape(w.private_lead),
+               escape(w.private)
+            ),
+         );
+         doc.fallback(w.fallback, url);
+      },
+      |doc| doc.para(without),
+   );
 }
 
 /// The owner's question, for the contributor, with their receipt link to answer it.
-pub fn question_for_you(
-   reference: &str,
-   lang: Lang,
-   question: &str,
-   receipt_url: Option<&str>,
-) -> Mail {
+pub fn question_for_you(reference: &str, lang: Lang, question: &str, link: ReceiptLink) -> Mail {
    let w = words(lang);
    let (subject, preheader, eyebrow, heading, intro, with, button, without) = match lang {
       Lang::En => (
-         format!("A question about your submission {reference}"),
+         format!("A question about your research {reference}"),
          format!("We have a question about your research {reference}."),
          format!("Question · {reference}"),
          "A question about your research",
-         format!("While reviewing your submission {reference}, we have a question for you:"),
+         format!("While reviewing your research {reference}, we have a question for you:"),
          "Answer it from your private link. If there is no answer within 60 days, the submission is closed.",
          "Read and answer",
-         "Open the private link you kept when you sent your research to read it and answer. If there is no answer within 60 days, the submission is closed.",
+         "Open the private link you kept when you sent your research to read the question and answer it. If there is no answer within 60 days, the submission is closed.",
       ),
       Lang::It => (
-         format!("Una domanda sulla tua proposta {reference}"),
+         format!("Una domanda sulla tua ricerca {reference}"),
          format!("Abbiamo una domanda sulla tua ricerca {reference}."),
          format!("Domanda · {reference}"),
          "Una domanda sulla tua ricerca",
-         format!("Esaminando la tua proposta {reference} abbiamo una domanda per te:"),
-         "Rispondi dal tuo link privato. Se non arriva una risposta entro 60 giorni, la proposta viene chiusa.",
+         format!("Esaminando la tua ricerca {reference} abbiamo una domanda per te:"),
+         "Rispondi dal tuo link privato. Se non arriva una risposta entro 60 giorni, la ricerca viene chiusa.",
          "Leggi e rispondi",
-         "Apri il link privato che hai conservato quando hai inviato la ricerca per leggerla e rispondere. Se non arriva una risposta entro 60 giorni, la proposta viene chiusa.",
+         "Apri il link privato che hai conservato quando hai inviato la ricerca per leggere la domanda e rispondere. Se non arriva una risposta entro 60 giorni, la ricerca viene chiusa.",
       ),
    };
    let mut doc = Doc::new(w.lang, &eyebrow, heading);
    doc.para(&intro);
    doc.quote(question);
-   link_or_kept(&mut doc, w, receipt_url, with, button, without);
+   link_or_kept(&mut doc, w, link, with, button, without);
    doc.finish(subject, &preheader, w.footer)
 }
 
-pub fn published(reference: &str, lang: Lang, receipt_url: Option<&str>) -> Mail {
+pub fn published(reference: &str, lang: Lang, link: ReceiptLink) -> Mail {
    let w = words(lang);
-   let (subject, preheader, eyebrow, heading, intro, with, button, without) = match lang {
+   let (subject, preheader, status, heading, intro, with, button, without) = match lang {
       Lang::En => (
          format!("Your research {reference} is on the timeline"),
          format!("Thank you! Your research {reference} is now part of the BibliaMap timeline."),
-         format!("Published · {reference}"),
+         "Published",
          "Your research is on the timeline",
          format!("Thank you! Your research {reference} has been added to the BibliaMap timeline."),
          "Your private link shows the entries it became and lets you manage your credit.",
-         "See your submission",
+         "See your research",
          "Open the private link you kept to see the entries it became.",
       ),
       Lang::It => (
@@ -541,19 +737,29 @@ pub fn published(reference: &str, lang: Lang, receipt_url: Option<&str>) -> Mail
          format!(
             "Grazie! La tua ricerca {reference} fa ora parte della linea del tempo di BibliaMap."
          ),
-         format!("Pubblicata · {reference}"),
+         "Pubblicata",
          "La tua ricerca è nella linea del tempo",
          format!(
             "Grazie! La tua ricerca {reference} è stata aggiunta alla linea del tempo di BibliaMap."
          ),
          "Dal tuo link privato vedi le voci in cui è stata inserita e puoi gestire il riconoscimento del tuo nome.",
-         "Vedi la tua proposta",
+         "Vedi la tua ricerca",
          "Apri il link privato che hai conservato per vedere le voci in cui è stata inserita.",
       ),
    };
-   let mut doc = Doc::new(w.lang, &eyebrow, heading);
+   let eyebrow_html = format!(
+      "{} <span style=\"white-space:nowrap;\">{}</span>",
+      pill(status, SUCCESS_SOFT, SUCCESS),
+      escape(reference)
+   );
+   let mut doc = Doc::with_eyebrow(
+      w.lang,
+      &format!("{status} · {reference}"),
+      &eyebrow_html,
+      heading,
+   );
    doc.para(&intro);
-   link_or_kept(&mut doc, w, receipt_url, with, button, without);
+   link_or_kept(&mut doc, w, link, with, button, without);
    doc.finish(subject, &preheader, w.footer)
 }
 
@@ -564,6 +770,7 @@ mod tests {
    use crate::store::SourceRow;
 
    const LINK: &str = "https://x.example/research/status/TOKEN";
+   const URL: ReceiptLink = ReceiptLink::Url(LINK);
 
    fn sources() -> Vec<SourceRow> {
       vec![
@@ -594,7 +801,7 @@ mod tests {
          email: Some("anna@example.org"),
          spam_score: 2,
          spam_reasons: reasons,
-         receipt_url: Some(LINK),
+         receipt: URL,
          admin_url: "https://x.example/api/admin/submissions/7",
       }
    }
@@ -619,24 +826,41 @@ mod tests {
             "Insight, vol. 1, p. 460",
             "anna@example.org",
             "Italian",
+            "Not flagged",
             "score 2",
-            "unknown host example.org",
-            "Contributor’s private link (do not share)",
+            "Contributor",
+            "Name for credit",
+            "Contributor’s private link",
             LINK,
             "https://x.example/api/admin/submissions/7",
          ] {
             assert!(part.contains(needle), "{needle} missing in\n{part}");
          }
       }
+      assert!(mail.html.contains("Do not share or forward."));
+      assert!(mail.html.contains("Needs approval"));
+      assert!(mail.html.contains("href=\"mailto:anna@example.org\""));
+      assert!(mail.text.contains("(do not share or forward):\n"));
+      assert!(mail.text.contains("unknown host example.org"));
       for needle in [
          "Jehoiakim <b>& co</b>",
          "Jer 25:1 <i>",
          "Line one\nLine <two>",
-         "Anna \"A\" Rossi",
+         "Anna \"A\" Rossi (needs approval)",
          "https://www.example.org/path?a=1&b=2",
+         "Sources:\n1. [Scripture]",
+         "Reasoning:\nLine one",
+         "Claim:\nReign",
       ] {
          assert!(mail.text.contains(needle), "{needle} missing in the text");
       }
+      // the claim comes first; the admin button is at the top and again at the end
+      let claim = mail.html.find("Reign starts").unwrap();
+      assert!(claim < mail.html.find("jehoiakim-reign").unwrap());
+      assert_eq!(mail.html.matches(">Open in admin</a>").count(), 2);
+      assert!(
+         mail.html.rfind(">Open in admin</a>").unwrap() > mail.html.find("Spam check").unwrap()
+      );
    }
 
    #[test]
@@ -648,15 +872,72 @@ mod tests {
       assert!(mail.html.contains("Line one<br>Line &lt;two&gt;"));
       assert!(mail.html.contains("Anna &quot;A&quot; Rossi"));
       assert!(!mail.html.contains("<b>&") && !mail.html.contains("<two>"));
-      // links typed in the text are not made clickable; source links are, with the host shown
+      // links typed in free text are neither linked nor left for clients to link
       assert!(!mail.html.contains("href=\"https://evil.example"));
+      assert!(!mail.html.contains("https://evil.example"));
+      assert!(mail.html.contains("https:&#8203;//evil&#8203;.example/x"));
+      // source links and the existing entry are, with the host shown
       assert!(
          mail
             .html
             .contains("href=\"https://www.example.org/path?a=1&amp;b=2\"")
       );
       assert!(mail.html.contains("www.example.org</strong>"));
+      assert!(
+         mail
+            .html
+            .contains("href=\"https://x.example/timeline?entry=jehoiakim-reign\"")
+      );
       assert!(mail.html.contains("no signals"));
+   }
+
+   #[test]
+   fn typed_links_are_clickable_only_when_the_host_cannot_mislead() {
+      for link in [
+         r"https://evil.example\wol.jw.org/x",
+         "https://wol.jw.org@evil.example/x",
+         "https://wol.jw.org%2eevil.example/x",
+         "https://w\u{043E}l.jw.org/x",
+         "https://wol.jw.org\u{200B}.evil.example/x",
+         "https://wol_jw.org/x",
+         "http://wol.jw.org/x",
+         "javascript:alert(1)",
+      ] {
+         let html = typed_link(link);
+         assert!(!html.contains("href"), "{link}: {html}");
+         assert!(!html.contains("<strong>"), "{link}");
+      }
+      assert_eq!(
+         typed_link("https://wol.jw.org:8443/a?b=1&c#d"),
+         format!(
+            "<a href=\"https://wol.jw.org:8443/a?b=1&amp;c#d\" target=\"_blank\" style=\"color:{ACCENT};word-break:break-all;\">https://<strong>wol.jw.org:8443</strong>/a?b=1&amp;c#d</a>"
+         )
+      );
+      let sources = vec![SourceRow {
+         basis: Basis::Publication,
+         citation: "c".into(),
+         link: Some(r"https://evil.example\wol.jw.org/x".into()),
+      }];
+      let mail = new_submission(&OwnerNotice {
+         existing_entry: Some("https://u@x.example/timeline"),
+         ..notice(&sources, &[])
+      });
+      assert!(!mail.html.contains("href=\"https://evil.example"));
+      assert!(!mail.html.contains("href=\"https://u@"));
+      assert!(mail.text.contains(r"https://evil.example\wol.jw.org/x"));
+   }
+
+   #[test]
+   fn only_plain_addresses_become_mailto_links() {
+      assert!(mail_link("a.b@example.org").contains("href=\"mailto:a.b@example.org\""));
+      for odd in [
+         "a?cc=x@example.org",
+         "a%40@example.org",
+         "a@b.example/x",
+         "à@example.org",
+      ] {
+         assert!(!mail_link(odd).contains("href"), "{odd}");
+      }
    }
 
    #[test]
@@ -667,7 +948,7 @@ mod tests {
          reasoning: None,
          credit_name: None,
          email: None,
-         receipt_url: None,
+         receipt: ReceiptLink::Missing,
          lang: Lang::En,
          ..notice(&sources, &[])
       });
@@ -676,7 +957,27 @@ mod tests {
          assert!(part.contains("No credit"));
          assert!(part.contains("Not given"));
          assert!(part.contains("English"));
-         assert!(part.contains("Not available"));
+         assert!(part.contains("Private link unavailable (server key changed)"));
+         assert!(!part.contains("/research/status/"));
+      }
+   }
+
+   #[test]
+   fn queued_mail_holds_both_variants_and_no_link() {
+      let sources = sources();
+      let owner = new_submission(&OwnerNotice {
+         receipt: ReceiptLink::Queued,
+         ..notice(&sources, &[])
+      });
+      let question = question_for_you("R", Lang::En, "Q", ReceiptLink::Queued);
+      let published = published("R", Lang::It, ReceiptLink::Queued);
+      for mail in [owner, question, published] {
+         for part in [&mail.text, &mail.html] {
+            for marker in [RECEIPT_LINK, LINK_ON, LINK_OFF, LINK_END] {
+               assert!(part.contains(marker));
+            }
+            assert!(!part.contains("/research/status/"));
+         }
       }
    }
 
@@ -705,66 +1006,94 @@ mod tests {
    }
 
    #[test]
+   fn long_words_wrap_instead_of_widening_the_mail() {
+      let sources = sources();
+      let mail = new_submission(&notice(&sources, &[]));
+      let h1 = &mail.html[mail.html.find("<h1").unwrap()..];
+      assert!(h1[..h1.find('>').unwrap()].contains(WRAP));
+      let question = question_for_you("R", Lang::En, "Q", URL);
+      assert!(question.html.matches(WRAP).count() >= 4);
+   }
+
+   #[test]
    fn the_question_mail_carries_the_question_and_the_link() {
-      let mail = question_for_you(
-         "RS-2026-0001",
-         Lang::En,
-         "Which <edition>?\nPage?",
-         Some(LINK),
-      );
-      assert_eq!(
-         mail.subject,
-         "A question about your submission RS-2026-0001"
-      );
+      let mail = question_for_you("RS-2026-0001", Lang::En, "Which <edition>?\nPage?", URL);
+      assert_eq!(mail.subject, "A question about your research RS-2026-0001");
       assert!(mail.text.contains("Which <edition>?\nPage?"));
       assert!(mail.html.contains("Which &lt;edition&gt;?<br>Page?"));
       assert!(mail.text.contains(LINK));
       assert!(mail.html.contains(&format!("href=\"{LINK}\"")));
+      // the warning comes before the address is written out
+      let warning = mail.html.find("Keep this link private.").unwrap();
+      assert!(warning < mail.html.rfind(LINK).unwrap());
+      assert!(warning > mail.html.find(">Read and answer<").unwrap());
       assert!(
          mail
             .text
-            .ends_with("It is deleted 90 days after our decision.\n")
+            .ends_with("We delete your address 90 days after our decision.\n")
       );
-      let it = question_for_you("RS-2026-0001", Lang::It, "Quale?", Some(LINK));
-      assert_eq!(it.subject, "Una domanda sulla tua proposta RS-2026-0001");
+      let it = question_for_you("RS-2026-0001", Lang::It, "Quale?", URL);
+      assert_eq!(it.subject, "Una domanda sulla tua ricerca RS-2026-0001");
       assert!(it.text.contains("Quale?") && it.html.contains(LINK));
+      assert!(!it.text.contains("proposta"));
       assert!(
          it.text
-            .contains("Viene cancellato 90 giorni dopo la nostra decisione.")
+            .contains("Cancelliamo il tuo indirizzo 90 giorni dopo la nostra decisione.")
       );
    }
 
    #[test]
    fn contributor_mail_without_a_link_points_to_the_link_they_kept() {
-      let mail = question_for_you("R", Lang::En, "Q", None);
+      let mail = question_for_you("R", Lang::En, "Q", ReceiptLink::Missing);
       assert!(!mail.text.contains("http") && !mail.html.contains("href"));
-      assert!(mail.text.contains("the private link you kept"));
-      let mail = published("R", Lang::It, None);
+      assert!(mail.text.contains("Open the private link you kept"));
+      let mail = published("R", Lang::It, ReceiptLink::Missing);
       assert!(!mail.text.contains("http") && !mail.html.contains("href"));
       assert!(mail.text.contains("link privato che hai conservato"));
    }
 
    #[test]
    fn the_published_mail_carries_the_link() {
-      let mail = published("RS-2026-0001", Lang::En, Some(LINK));
+      let mail = published("RS-2026-0001", Lang::En, URL);
       assert_eq!(
          mail.subject,
          "Your research RS-2026-0001 is on the timeline"
       );
       assert!(mail.text.contains(LINK) && mail.html.contains(LINK));
-      let it = published("RS-2026-0001", Lang::It, Some(LINK));
+      assert!(mail.text.starts_with("Published · RS-2026-0001\n"));
+      assert!(
+         mail
+            .html
+            .contains(&format!("background-color:{SUCCESS_SOFT};color:{SUCCESS}"))
+      );
+      let it = published("RS-2026-0001", Lang::It, URL);
       assert_eq!(
          it.subject,
          "La tua ricerca RS-2026-0001 è nella linea del tempo"
       );
       assert!(it.html.contains("lang=\"it\""));
+      assert!(it.html.contains("Vedi la tua ricerca"));
    }
 
    #[test]
    fn owner_and_admin_mail() {
-      let mail = contributor_answered("R", "https://a/1");
+      let mail = contributor_answered(
+         "R",
+         "See <i>p. 4</i>\nand https://a.example/x",
+         "https://a/1",
+      );
       assert_eq!(mail.subject, "[BibliaMap] Answer on R");
       assert!(mail.html.contains("href=\"https://a/1\""));
+      assert!(
+         mail
+            .text
+            .contains("See <i>p. 4</i>\nand https://a.example/x")
+      );
+      assert!(
+         mail
+            .html
+            .contains("See &lt;i&gt;p. 4&lt;/i&gt;<br>and https:&#8203;//a&#8203;.example/x")
+      );
       let mail = reminder("R", "https://a/1");
       assert!(mail.text.contains(
          "R has not moved for 12 months. It will be rejected as expired in 3 months unless you act."
@@ -773,6 +1102,7 @@ mod tests {
       assert_eq!(mail.subject, "[BibliaMap] Reset your admin password");
       assert!(mail.text.contains("https://a/reset/T"));
       assert!(mail.html.contains("href=\"https://a/reset/T\""));
+      assert!(mail.html.contains("within 30 minutes</strong>"));
       assert!(
          mail
             .text
@@ -789,12 +1119,21 @@ mod tests {
    }
 
    #[test]
+   fn urls_in_free_text_are_broken_up_for_mail_clients() {
+      assert_eq!(
+         defanged("see https://evil.example/x and www.a.it, not a.b"),
+         "see https:&#8203;//evil&#8203;.example/x and www&#8203;.a&#8203;.it, not a.b"
+      );
+      assert_eq!(multiline("a\nhttp://b.c"), "a<br>http:&#8203;//b&#8203;.c");
+   }
+
+   #[test]
    fn the_layout_loads_nothing_remote() {
       let sources = sources();
       let mails = [
          new_submission(&notice(&sources, &[])),
-         question_for_you("R", Lang::It, "Q", Some(LINK)),
-         published("R", Lang::En, Some(LINK)),
+         question_for_you("R", Lang::It, "Q", URL),
+         published("R", Lang::En, URL),
          password_reset(LINK),
       ];
       for mail in mails {

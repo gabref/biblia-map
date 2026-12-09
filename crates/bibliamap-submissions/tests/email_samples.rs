@@ -13,7 +13,7 @@ use std::path::{Path, PathBuf};
 
 use bibliamap_submissions::admin::html::escape;
 use bibliamap_submissions::config::Config;
-use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice};
+use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice, ReceiptLink};
 use bibliamap_submissions::model::{Basis, Kind, Lang};
 use bibliamap_submissions::store::SourceRow;
 
@@ -69,7 +69,7 @@ fn samples() -> Vec<Sample> {
       email: Some("anna.rossi@example.org"),
       spam_score: 1,
       spam_reasons: &reasons,
-      receipt_url: Some(&receipt),
+      receipt: ReceiptLink::Url(&receipt),
       admin_url: &admin,
    };
    let bare = OwnerNotice {
@@ -85,8 +85,19 @@ fn samples() -> Vec<Sample> {
       email: None,
       spam_score: 0,
       spam_reasons: &[],
-      receipt_url: None,
+      receipt: ReceiptLink::Missing,
       admin_url: &admin,
+   };
+   let long_title = "Ioiachim".repeat(13);
+   let stress = OwnerNotice {
+      reference: "RS-2026-0009",
+      title: &long_title[..100],
+      existing_entry: Some(r"https://evil.example\wol.jw.org/timeline?entry=jehoiakim-reign"),
+      claim: "See https://www.example.org/a-very-long-path-without-any-spaces-at-all/that-keeps-going-and-going/for-ever",
+      reasoning: Some(
+         "Averyveryveryveryveryveryveryveryveryveryveryveryveryveryverylongwordwithoutspaces.",
+      ),
+      ..full.clone()
    };
    let question_en = "Which edition of Insight did you use? The page numbers differ between the 1988 and 2015 printings.";
    let question_it =
@@ -101,14 +112,24 @@ fn samples() -> Vec<Sample> {
       Sample {
          name: "owner-new-submission-minimal",
          to: "Owner",
-         note: "No existing entry, reasoning, credit or email; a link that cannot be rebuilt.",
+         note: "No existing entry, reasoning, credit or email; a link that cannot be rebuilt (the server key changed).",
          mail: templates::new_submission(&bare),
+      },
+      Sample {
+         name: "owner-new-submission-stress",
+         to: "Owner",
+         note: "Stress test: a 100-character unbroken title, URLs in the text, a spoofed existing-entry link (shown as text).",
+         mail: templates::new_submission(&stress),
       },
       Sample {
          name: "owner-contributor-answered",
          to: "Owner",
-         note: "The contributor answered a question.",
-         mail: templates::contributor_answered("RS-2026-0007", &admin),
+         note: "The contributor answered a question: the answer, escaped.",
+         mail: templates::contributor_answered(
+            "RS-2026-0007",
+            "The 2015 printing, vol. 1, p. 460. The 1988 printing has the same text on p. 462.",
+            &admin,
+         ),
       },
       Sample {
          name: "owner-reminder",
@@ -129,31 +150,57 @@ fn samples() -> Vec<Sample> {
          name: "contributor-question-en",
          to: "Contributor (EN)",
          note: "The owner’s question, with the private link.",
-         mail: templates::question_for_you("RS-2026-0007", Lang::En, question_en, Some(&receipt)),
+         mail: templates::question_for_you(
+            "RS-2026-0007",
+            Lang::En,
+            question_en,
+            ReceiptLink::Url(&receipt),
+         ),
       },
       Sample {
          name: "contributor-question-it",
          to: "Contributor (IT)",
          note: "La domanda del titolare, con il link privato.",
-         mail: templates::question_for_you("RS-2026-0007", Lang::It, question_it, Some(&receipt)),
+         mail: templates::question_for_you(
+            "RS-2026-0007",
+            Lang::It,
+            question_it,
+            ReceiptLink::Url(&receipt),
+         ),
       },
       Sample {
          name: "contributor-question-en-no-link",
          to: "Contributor (EN)",
-         note: "A submission from before links could be rebuilt: no button.",
-         mail: templates::question_for_you("RS-2026-0007", Lang::En, question_en, None),
+         note: "The link cannot be rebuilt (the server key changed): no button, a pointer to the link they kept.",
+         mail: templates::question_for_you(
+            "RS-2026-0007",
+            Lang::En,
+            question_en,
+            ReceiptLink::Missing,
+         ),
+      },
+      Sample {
+         name: "contributor-question-en-stress",
+         to: "Contributor (EN)",
+         note: "Stress test: a URL and a long word in the question.",
+         mail: templates::question_for_you(
+            "RS-2026-0007",
+            Lang::En,
+            "Did you mean https://wol.jw.org/en/wol/d/r1/lp-e/1200002212/a-very-long-path-that-keeps-going or Averyveryveryveryveryveryveryveryveryverylongword?",
+            ReceiptLink::Url(&receipt),
+         ),
       },
       Sample {
          name: "contributor-published-en",
          to: "Contributor (EN)",
          note: "The research is on the timeline.",
-         mail: templates::published("RS-2026-0007", Lang::En, Some(&receipt)),
+         mail: templates::published("RS-2026-0007", Lang::En, ReceiptLink::Url(&receipt)),
       },
       Sample {
          name: "contributor-published-it",
          to: "Contributor (IT)",
          note: "La ricerca è nella linea del tempo.",
-         mail: templates::published("RS-2026-0007", Lang::It, Some(&receipt)),
+         mail: templates::published("RS-2026-0007", Lang::It, ReceiptLink::Url(&receipt)),
       },
    ]
 }

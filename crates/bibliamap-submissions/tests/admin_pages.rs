@@ -256,7 +256,7 @@ async fn a_question_reaches_the_receipt_and_the_contributor_mail() {
    assert_eq!(mails.len(), 1);
    assert_eq!(
       mails[0].subject,
-      "A question about your submission RS-2026-0001"
+      "A question about your research RS-2026-0001"
    );
    let link = format!(
       "https://bibliamap.example.test/research/status/{}",

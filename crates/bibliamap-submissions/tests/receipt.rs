@@ -134,7 +134,9 @@ async fn an_answer_moves_back_to_review_and_tells_the_owner() {
    assert_eq!(sent.len(), 2);
    assert_eq!(sent[1].to, "owner@example.test");
    assert_eq!(sent[1].subject, "[BibliaMap] Answer on RS-2026-0001");
-   assert!(!sent[1].text.contains("Jer 52:31"));
+   // the owner gets the answer itself
+   assert!(sent[1].text.contains("Jer 52:31"));
+   assert!(sent[1].html.as_deref().unwrap().contains("Jer 52:31"));
    let again = app
       .post_json(&url(&row, "/answer"), &json!({"text": "More"}))
       .await;

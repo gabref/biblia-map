@@ -1,22 +1,13 @@
-//! Queues the mail about a submission: loads what the template needs and decides whether the
-//! contributor's receipt link can go in. The link itself is never queued, only
-//! `outbox::RECEIPT_LINK`, which the outbox replaces at send time.
+//! Queues the mail about a submission: loads what the template needs. The contributor's receipt
+//! link is never queued: mail that may carry it is queued as `ReceiptLink::Queued`, and the outbox
+//! fills in the link, or keeps the variant without it, at send time.
 
 use rusqlite::Connection;
 
-use super::outbox::{self, RECEIPT_LINK, Recipient};
-use super::templates::{self, OwnerNotice};
+use super::outbox::{self, Recipient};
+use super::templates::{self, OwnerNotice, ReceiptLink};
 use crate::config::Config;
 use crate::store::{self, StoreError, Submission};
-
-/// The placeholder when the link of `id` can be rebuilt now, else `None`.
-fn receipt_placeholder(
-   conn: &Connection,
-   cfg: &Config,
-   id: i64,
-) -> Result<Option<&'static str>, StoreError> {
-   Ok(store::receipt_token(conn, &cfg.receipt_key(), id)?.map(|_| RECEIPT_LINK))
-}
 
 fn admin_url(cfg: &Config, id: i64) -> String {
    format!("{}/api/admin/submissions/{id}", cfg.public_base_url)
@@ -50,7 +41,7 @@ pub fn new_submission(
       email: sub.email.as_deref(),
       spam_score: sub.spam_score,
       spam_reasons: &sub.spam_reasons,
-      receipt_url: receipt_placeholder(conn, cfg, id)?,
+      receipt: ReceiptLink::Queued,
       admin_url: &admin_url,
    });
    outbox::enqueue_mail(conn, key, Some(id), Recipient::Owner, &mail, now)?;
@@ -60,14 +51,12 @@ pub fn new_submission(
 /// The owner's question, for the contributor.
 pub fn question(
    conn: &Connection,
-   cfg: &Config,
    sub: &Submission,
    question: &str,
    key: &str,
    now: i64,
 ) -> Result<(), StoreError> {
-   let link = receipt_placeholder(conn, cfg, sub.id)?;
-   let mail = templates::question_for_you(&sub.reference, sub.lang, question, link);
+   let mail = templates::question_for_you(&sub.reference, sub.lang, question, ReceiptLink::Queued);
    outbox::enqueue_mail(conn, key, Some(sub.id), Recipient::Contributor, &mail, now)?;
    Ok(())
 }
@@ -75,26 +64,25 @@ pub fn question(
 /// "Your research is on the timeline", for the contributor.
 pub fn published(
    conn: &Connection,
-   cfg: &Config,
    sub: &Submission,
    key: &str,
    now: i64,
 ) -> Result<(), StoreError> {
-   let link = receipt_placeholder(conn, cfg, sub.id)?;
-   let mail = templates::published(&sub.reference, sub.lang, link);
+   let mail = templates::published(&sub.reference, sub.lang, ReceiptLink::Queued);
    outbox::enqueue_mail(conn, key, Some(sub.id), Recipient::Contributor, &mail, now)?;
    Ok(())
 }
 
-/// The owner's notice that the contributor answered.
+/// The owner's notice that the contributor answered, with the answer.
 pub fn contributor_answered(
    conn: &Connection,
    cfg: &Config,
    sub: &Submission,
+   answer: &str,
    key: &str,
    now: i64,
 ) -> Result<(), StoreError> {
-   let mail = templates::contributor_answered(&sub.reference, &admin_url(cfg, sub.id));
+   let mail = templates::contributor_answered(&sub.reference, answer, &admin_url(cfg, sub.id));
    outbox::enqueue_mail(conn, key, Some(sub.id), Recipient::Owner, &mail, now)?;
    Ok(())
 }

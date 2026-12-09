@@ -3,8 +3,10 @@
 //! purged contributor address is never mailed.
 //!
 //! Rows never hold a private link: mail that carries the contributor's receipt link is queued with
-//! `RECEIPT_LINK` in its place, and the link is rebuilt from `CHALLENGE_SECRET` just before the
-//! hand-off to the mailer. A sent row keeps the placeholder.
+//! `RECEIPT_LINK` in its place, next to a variant without the link (between `LINK_ON`, `LINK_OFF`
+//! and `LINK_END`). Just before the hand-off to the mailer the link is rebuilt from
+//! `CHALLENGE_SECRET`; when it cannot be (the secret changed), the mail goes out without it. A sent
+//! row keeps the placeholder.
 
 use std::time::Duration;
 
@@ -25,6 +27,37 @@ const RESET_PLACEHOLDER: &str = "[reset link]";
 /// Stands for the contributor's receipt link in a queued mail (subject excepted). Validation refuses
 /// control characters in anything a person types, so submitted text can never contain it.
 pub const RECEIPT_LINK: &str = "\u{1}receipt-link\u{1}";
+/// Start the part of a queued mail that carries `RECEIPT_LINK`.
+pub const LINK_ON: &str = "\u{1}link-on\u{1}";
+/// Ends that part and starts the one sent when the link cannot be rebuilt.
+pub const LINK_OFF: &str = "\u{1}link-off\u{1}";
+/// Ends the part without the link.
+pub const LINK_END: &str = "\u{1}link-end\u{1}";
+
+/// Keeps, of each `LINK_ON` … `LINK_OFF` … `LINK_END` group, the part with the link (`with_link`)
+/// or the part without it, and drops the markers.
+fn pick_variant(s: &str, with_link: bool) -> String {
+   let mut out = String::with_capacity(s.len());
+   let mut rest = s;
+   while let Some(on) = rest.find(LINK_ON) {
+      let after = &rest[on + LINK_ON.len()..];
+      let (Some(off), Some(end)) = (after.find(LINK_OFF), after.find(LINK_END)) else {
+         break;
+      };
+      if end < off {
+         break;
+      }
+      out.push_str(&rest[..on]);
+      out.push_str(if with_link {
+         &after[..off]
+      } else {
+         &after[off + LINK_OFF.len()..end]
+      });
+      rest = &after[end + LINK_END.len()..];
+   }
+   out.push_str(rest);
+   out
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Recipient {
@@ -279,8 +312,9 @@ fn next_step(conn: &Connection, cfg: &Config, now: i64) -> rusqlite::Result<Step
    }))
 }
 
-/// Puts the receipt link of `submission_id` in place of `RECEIPT_LINK`, escaped in the HTML part.
-/// `None` when the mail needs a link that cannot be rebuilt (see `store::receipt_token`).
+/// Puts the receipt link of `submission_id` in place of `RECEIPT_LINK`, escaped in the HTML part,
+/// or, when it cannot be rebuilt (see `store::receipt_token`), keeps the variant without it. `None`
+/// only for a mail that has the placeholder but no variant without it.
 fn fill_receipt_link(
    conn: &Connection,
    cfg: &Config,
@@ -288,17 +322,20 @@ fn fill_receipt_link(
    text: String,
    html: Option<String>,
 ) -> rusqlite::Result<Option<(String, Option<String>)>> {
-   let needed =
-      text.contains(RECEIPT_LINK) || html.as_ref().is_some_and(|h| h.contains(RECEIPT_LINK));
-   if !needed {
+   let marked = |s: &str| s.contains(RECEIPT_LINK) || s.contains(LINK_ON);
+   if !marked(&text) && !html.as_deref().is_some_and(marked) {
       return Ok(Some((text, html)));
    }
    let token = match submission_id {
       None => None,
       Some(id) => crate::store::receipt_token(conn, &cfg.receipt_key(), id)?,
    };
+   let text = pick_variant(&text, token.is_some());
+   let html = html.map(|h| pick_variant(&h, token.is_some()));
    let Some(token) = token else {
-      return Ok(None);
+      let left =
+         text.contains(RECEIPT_LINK) || html.as_ref().is_some_and(|h| h.contains(RECEIPT_LINK));
+      return Ok((!left).then_some((text, html)));
    };
    let url = format!("{}/research/status/{token}", cfg.public_base_url);
    let html = html.map(|h| h.replace(RECEIPT_LINK, &escape(&url)));
@@ -527,6 +564,17 @@ pub fn spawn_worker(state: AppState) {
 #[cfg(test)]
 mod tests {
    use super::*;
+
+   #[test]
+   fn a_variant_is_picked_and_the_markers_dropped() {
+      let s = format!(
+         "a{LINK_ON}with {RECEIPT_LINK}{LINK_OFF}without{LINK_END}b{LINK_ON}1{LINK_OFF}2{LINK_END}"
+      );
+      assert_eq!(pick_variant(&s, true), format!("awith {RECEIPT_LINK}b1"));
+      assert_eq!(pick_variant(&s, false), "awithoutb2");
+      assert_eq!(pick_variant("plain", false), "plain");
+   }
+
    use crate::db::Db;
 
    fn setup() -> (Db, Config) {

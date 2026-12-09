@@ -10,8 +10,9 @@ use bibliamap_submissions::clock::Clock;
 use bibliamap_submissions::config::{Config, Secret};
 use bibliamap_submissions::crypto::sha256_hex;
 use bibliamap_submissions::mail::outbox::{self, Recipient};
-use bibliamap_submissions::mail::templates::Mail;
+use bibliamap_submissions::mail::templates::{self, Mail, OwnerNotice, ReceiptLink};
 use bibliamap_submissions::mail::{Email, MailError, Mailer, ResendMailer};
+use bibliamap_submissions::model::{Kind, Lang};
 use common::TestApp;
 use serde_json::{Value, json};
 
@@ -625,22 +626,87 @@ async fn a_new_receipt_link_made_after_queueing_is_the_one_sent() {
    assert!(app.mailer.sent()[0].text.contains(&fresh));
 }
 
-#[tokio::test]
-async fn a_mail_whose_link_cannot_be_rebuilt_is_not_sent() {
-   let app = TestApp::new();
-   insert_with_receipt(&app, None);
+/// A contributor mail as the notices queue it: both variants, the link as the placeholder.
+fn queued_question() -> Mail {
+   templates::question_for_you("RS-2026-0001", Lang::En, "Which page?", ReceiptLink::Queued)
+}
+
+fn enqueue_mail(app: &TestApp, mail: &Mail) {
    let now = app.clock.now();
    app.state.db.with(|c| {
-      outbox::enqueue_mail(
-         c,
-         "event-1",
-         Some(1),
-         Recipient::Contributor,
-         &mail_with_link(),
-         now,
-      )
-      .unwrap();
+      outbox::enqueue_mail(c, "event-1", Some(1), Recipient::Contributor, mail, now).unwrap();
    });
+}
+
+#[tokio::test]
+async fn a_queued_mail_goes_out_with_the_link_when_it_can_be_rebuilt() {
+   let app = TestApp::new();
+   let token = insert_with_receipt(&app, Some(0));
+   enqueue_mail(&app, &queued_question());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains(&token));
+      assert!(!part.contains("the private link you kept"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn a_mail_whose_link_cannot_be_rebuilt_goes_out_without_it() {
+   // the server key changed since the link was made: the hash no longer matches
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   enqueue_mail(&app, &queued_question());
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains("Open the private link you kept"));
+      assert!(part.contains("Which page?"));
+      assert!(!part.contains("/research/status/"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn the_owner_notice_says_when_the_link_cannot_be_rebuilt() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   let sources = [];
+   let mail = templates::new_submission(&OwnerNotice {
+      reference: "RS-2026-0001",
+      kind: Kind::Event,
+      lang: Lang::En,
+      title: "T",
+      existing_entry: None,
+      claim: "C",
+      sources: &sources,
+      reasoning: None,
+      credit_name: None,
+      email: None,
+      spam_score: 0,
+      spam_reasons: &[],
+      receipt: ReceiptLink::Queued,
+      admin_url: "https://x.example/api/admin/submissions/1",
+   });
+   let now = app.clock.now();
+   app.state.db.with(|c| {
+      outbox::enqueue_mail(c, "event-1", Some(1), Recipient::Owner, &mail, now).unwrap();
+   });
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   let sent = &app.mailer.sent()[0];
+   for part in [&sent.text, sent.html.as_ref().unwrap()] {
+      assert!(part.contains("Private link unavailable (server key changed)"));
+      assert!(!part.contains("/research/status/"));
+      assert!(!part.contains('\u{1}'));
+   }
+}
+
+#[tokio::test]
+async fn a_mail_with_only_the_placeholder_is_not_sent_without_a_link() {
+   let app = TestApp::new();
+   insert_with_receipt(&app, None);
+   enqueue_mail(&app, &mail_with_link());
    let d = outbox::deliver_due(&app.state).await;
    assert_eq!((d.sent, d.skipped), (0, 1));
    let err: String = app.state.db.with(|c| {
@@ -648,6 +714,29 @@ async fn a_mail_whose_link_cannot_be_rebuilt_is_not_sent() {
          .unwrap()
    });
    assert_eq!(err, "no link");
+}
+
+#[tokio::test]
+async fn a_retried_mail_rebuilds_the_link_on_the_next_pass() {
+   let app = TestApp::new();
+   let token = insert_with_receipt(&app, Some(0));
+   enqueue_mail(&app, &queued_question());
+   app.mailer.fail_next(MailError::Retry("timeout".into()));
+   let d = outbox::deliver_due(&app.state).await;
+   assert_eq!((d.sent, d.retried), (0, 1));
+   // the row still holds the placeholder, not the link
+   assert_eq!(
+      rows(
+         &app,
+         &format!(
+            "SELECT count(*) FROM email_outbox WHERE text LIKE '%{token}%' OR html LIKE '%{token}%'"
+         )
+      ),
+      0
+   );
+   app.clock.advance(60);
+   assert_eq!(outbox::deliver_due(&app.state).await.sent, 1);
+   assert!(app.mailer.sent()[0].text.contains(&token));
 }
 
 #[tokio::test]

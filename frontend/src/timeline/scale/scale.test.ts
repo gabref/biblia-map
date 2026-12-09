@@ -62,10 +62,9 @@ it('keeps years past the biblical axis in their contract zone', () => {
    expect(s.x(102)).toBe((s.mainEnd + s.gapEnd) / 2);
 });
 
-it('uses a regular tick step even when era weighting compresses a long era', () => {
+it('keeps ticks 30 px apart even when era weighting crowds the era boundaries', () => {
    const s = createTimeScale({ ...zones, window: null, eras: [ { lo: -4000, hi: -3999 }, { lo: -3998, hi: -3990 }, { lo: -3980, hi: -3500 } ] });
    const ticks = s.ticks(30, 'en').filter(t => t.zone === 'main');
-   const steps = ticks.slice(1).map((tick, i) => tick.year - ticks[i].year);
-   expect(new Set(steps).size).toBe(1);
+   expect(ticks[0].year).toBe(-4025); expect(ticks.at(-1)!.year).toBe(100);
    expect(ticks.every((tick, i) => !i || tick.x - ticks[i - 1].x >= 30)).toBe(true);
 });

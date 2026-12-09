@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { chapters } from '../__fixtures__/all/chapters';
 import { span, year } from '../__fixtures__/all/core';
-import { formatDated, formatYear, formatRange, formatWhen, whenAlternatives } from './dates';
+import { formatDated, formatYear, formatYearNumber, formatRange, formatWhen, whenAlternatives } from './dates';
 import { verseRangeLabel, verseRangeHref } from './verses';
 import { chapterColor, paletteVar } from './colors';
 import { refersState, entryHref } from './entries';
@@ -75,4 +75,11 @@ it('honours an explicit null section reference list', () => {
 });
 it('honours an explicit empty section reference list', () => {
    expect(refersState(jeremiah, 'all', 0, { verses: [ 1, 2 ], refersTo: [] })).toBe('selfAnchored');
+});
+
+it('formats the bare number people read', () => {
+   expect(formatYearNumber(-599)).toBe('600');
+   expect(formatYearNumber(0)).toBe('1');
+   expect(formatYearNumber(33)).toBe('33');
+   expect(formatYearNumber(-606.4)).toBe('607');
 });

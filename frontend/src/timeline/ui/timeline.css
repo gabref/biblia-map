@@ -84,7 +84,10 @@
 .tl-passage-list { list-style: none; margin: 0; padding: 0; }
 .tl-vrow { display: grid; grid-template-columns: minmax(0, 158px) minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-block: 6px; border-bottom: 1px solid var(--line); }
 .tl-row-links > span { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-@media (max-width: 650px) { .tl-vrow { grid-template-columns: 1fr; } }
+/* A passage with several ranges: one more line per range, its reference under the first and its links on the right. */
+.tl-vrow > .tl-vrow-ref { grid-column: 1; }
+.tl-vrow > .tl-vrow-links { grid-column: 3; }
+@media (max-width: 650px) { .tl-vrow { grid-template-columns: 1fr; } .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; } }
 .tl-no-research, .tl-research-card { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
 .tl-no-research { border-style: dashed; }
 .tl-read { display: table; margin-top: 8px; padding: 5px 9px; border-radius: 6px; color: var(--on-select); background: var(--select); }

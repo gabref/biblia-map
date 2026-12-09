@@ -6,7 +6,7 @@ import { Disclosure } from './Disclosure';
 import { ZoneHandles, useZoneWidths } from './ZoneHandles';
 import { useHoverCard } from './HoverCard';
 import { useYearLine } from './yearLine';
-import { YearFlag } from './YearFlag';
+import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout } from './YearFlag';
 import { ChartTable } from './ChartTable';
 import { fixtureEras } from '../__fixtures__';
 import { buildPeriodSegments, segmentWindow } from '../scale/periods';
@@ -383,6 +383,67 @@ it('draws a pinned year with the selection colour and a passing year with the ac
    expect(container.querySelector('rect')).toHaveAttribute('fill', 'var(--select)');
    rerender(<svg><YearFlag x={100} year={-600} pinned={false} viewWidth={1000} height={200} /></svg>);
    expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--accent)');
+});
+
+it('gives the flag a 44 px drag handle only when it can be dragged', () => {
+   const { container, rerender } = render(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} /></svg>);
+   expect(container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)).toBeNull();
+   rerender(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={vi.fn()} /></svg>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   expect(Number(hit.getAttribute('width'))).toBeGreaterThanOrEqual(44);
+   expect(hit).toHaveAttribute('height', '44');
+   expect(Number(hit.getAttribute('x')) + Number(hit.getAttribute('width')) / 2).toBeCloseTo(300);
+   expect(hit).toHaveAttribute('pointer-events', 'all');
+});
+
+it('drags the flag with one pointer, keeps the pan and the page scroll out of it, and lets a tap through', () => {
+   const onDrag = vi.fn(), onClick = vi.fn(), hostDown = vi.fn();
+   const { container } = render(<div ref={el => { el?.addEventListener('pointerdown', hostDown); }}>
+      <svg onClick={onClick}><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={onDrag} /></svg></div>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   fireEvent.pointerMove(hit, { clientX: 310, pointerId: 1 });
+   expect(onDrag).not.toHaveBeenCalled();
+   // A tap: no drag, the click reaches the chart (pin / release).
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.pointerUp(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.click(hit);
+   expect(onDrag).not.toHaveBeenCalled();
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(hostDown).not.toHaveBeenCalled();
+   // A drag: touchmove is cancelled (no scroll), a second finger is ignored, the closing click is swallowed.
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 2 });
+   expect(fireEvent.touchMove(hit)).toBe(false);
+   fireEvent.pointerMove(hit, { clientX: 320, pointerId: 2 });
+   fireEvent.pointerDown(hit, { clientX: 500, button: 0, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerUp(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerUp(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerMove(hit, { clientX: 360, pointerId: 2 });
+   expect(onDrag.mock.calls).toEqual([ [ 320 ], [ 340 ] ]);
+   fireEvent.click(hit);
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(fireEvent.touchMove(hit)).toBe(true);
+});
+
+it('pins the year line at a dragged year', () => {
+   const { result } = renderHook(() => useYearLine({ enabled: true, yearAt: x => x }));
+   act(() => result.current.pin(-606));
+   expect(result.current).toMatchObject({ year: -606, pinned: true });
+});
+
+it('shows the year readout chip with the selection border when pinned', () => {
+   const { container, rerender } = render(<YearReadout year={-606} />);
+   const chip = container.querySelector('.tl-year-readout')!;
+   expect(chip).toHaveTextContent('Year · 607 B.C.E.');
+   expect(chip).toHaveClass('tl-lane-label');
+   expect(chip).not.toHaveAttribute('data-pinned');
+   rerender(<YearReadout year={-606} pinned style={{ marginTop: '2%' }} />);
+   expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+   expect(container.querySelector<HTMLElement>('.tl-year-readout')!.style.marginTop).toBe('2%');
+   rerender(<YearReadout year={null} />);
+   expect(container.querySelector('.tl-year-readout')).toBeNull();
 });
 
 it('marks the full-width window as "All" so the stylesheet can let hits through to the segments (e2e: elementFromPoint)', () => {

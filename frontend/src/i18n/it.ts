@@ -862,6 +862,7 @@ export const it: Messages = {
    'timeline.yearLine.pinned': 'anno fissato · clic per sbloccare',
    'timeline.yearLine.followTouch': 'tocca = fissa',
    'timeline.yearLine.pinnedTouch': 'anno fissato',
+   'timeline.yearLine.readout': 'Anno · {year}',
    'timeline.table.show': 'Mostra come tabella',
    'timeline.table.caption': 'Che cosa mostra il grafico in {window}',
    'timeline.legend.lands': 'Eventi e storia del mondo · colore = terra in cui accade',

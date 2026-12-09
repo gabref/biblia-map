@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { ErrorState } from '../../components/ErrorState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useLocale, useT } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
 import type { RouteParams } from '../../routing/routes';
-import type { PassageMode } from '../contract';
+import type { PassageMode, VerseRange } from '../contract';
 import { usePassages } from '../data/hooks';
 import type { TimelineStore } from '../data/store';
 import { txt } from '../format/text';
@@ -34,24 +34,35 @@ function Passages({ store, id, isPerson, params, onShowInChart, cap = 10 }: Prop
                   onClick={() => { setMode(kind); setMore(false); }}>{t(`timeline.passages.${kind}`, { count })}</button>;
             })}
          </div>
-         <ul className="tl-passage-list">{(more ? filtered : filtered.slice(0, cap)).map((p, i) => <li className="tl-vrow" key={i}>
-            <strong>{p.refs.map(ref => verseRangeLabel(ref, locale)).join(', ')}</strong>
-            <span><span className="tl-badge">{t(`timeline.passages.${p.mode}`, { count: '' }).trim()}</span> {txt(p.label, locale)}</span>
-            <div className="tl-row-links">
-               {p.chapter && onShowInChart && <button type="button" onClick={() => onShowInChart(p.chapter!)}>{t('timeline.passages.inChart')}</button>}
-               {p.refs.map((ref, j) => {
-                  const reference = verseRangeLabel(ref, locale);
-                  const jw = verseRangeJwHref(ref, params.lang ?? locale);
-                  return <span key={j}>
-                     <AppLink href={verseRangeHref(ref, params)} title={t('timeline.entry.openBibliaMap', { ref: reference })}>{t('timeline.passages.bibliamap')}</AppLink>
-                     {jw && <a href={jw} target="_blank" rel="noreferrer" title={t('timeline.entry.openJw', { ref: reference })}>{t('timeline.passages.jw')}</a>}
-                  </span>;
-               })}
-            </div>
-         </li>)}</ul>
+         {/* One row per range: the reference, then its two links (prototype vrow: ref · what · links). */}
+         <ul className="tl-passage-list">{(more ? filtered : filtered.slice(0, cap)).map((p, i) => {
+            const [ first, ...rest ] = p.refs;
+            return <li className="tl-vrow" key={i}>
+               <strong>{first && verseRangeLabel(first, locale)}</strong>
+               <span><span className="tl-badge">{t(`timeline.passages.${p.mode}`, { count: '' }).trim()}</span> {txt(p.label, locale)}</span>
+               <div className="tl-row-links">
+                  {p.chapter && onShowInChart && <button type="button" onClick={() => onShowInChart(p.chapter!)}>{t('timeline.passages.inChart')}</button>}
+                  {first && <RangeLinks range={first} params={params} />}
+               </div>
+               {rest.map((range, j) => <Fragment key={j}>
+                  <strong className="tl-vrow-ref">{verseRangeLabel(range, locale)}</strong>
+                  <div className="tl-row-links tl-vrow-links"><RangeLinks range={range} params={params} /></div>
+               </Fragment>)}
+            </li>;
+         })}</ul>
          {filtered.length > cap && <button type="button" aria-expanded={more} onClick={() => setMore(!more)}>
             {t(more ? 'timeline.passages.less' : 'timeline.passages.more', { count: filtered.length })}
          </button>}
       </>}
    </section>;
+}
+
+function RangeLinks({ range, params }: { range: VerseRange; params: RouteParams }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   const reference = verseRangeLabel(range, locale);
+   const jw = verseRangeJwHref(range, params.lang ?? locale);
+   return <span>
+      <AppLink href={verseRangeHref(range, params)} title={t('timeline.entry.openBibliaMap', { ref: reference })}>{t('timeline.passages.bibliamap')}</AppLink>
+      {jw && <a href={jw} target="_blank" rel="noreferrer" title={t('timeline.entry.openJw', { ref: reference })}>{t('timeline.passages.jw')}</a>}
+   </span>;
 }

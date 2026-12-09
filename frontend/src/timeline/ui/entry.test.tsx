@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { clearTimelineCache } from '../data/loader';
 import { mockTimelineFetch, readyStore } from '../__fixtures__/testing';
 import { ReviewMark } from './ReviewMark';
@@ -80,6 +80,22 @@ it('filters passages by mode and links them', async () => {
    fireEvent.click(screen.getByRole('button', { name: /Narrates 1/ }));
    fireEvent.click(screen.getByRole('button', { name: 'In the chart' }));
    expect(onShow).toHaveBeenCalledWith('jeremiah-52');
+});
+
+it('gives every range of a passage its own reference and links', async () => {
+   const store = await readyStore('all', [ 'core.json', 'people.json' ]);
+   render(<PassagesPanel store={store} id="jeremiah" isPerson params={{}} />);
+   fireEvent.click(await screen.findByRole('button', { name: /Written by 1/ }));
+   const row = screen.getByRole('listitem');
+   const refs = [ ...row.querySelectorAll('strong') ].map(el => el.textContent);
+   expect(refs).toHaveLength(2);
+   expect(refs.every(Boolean)).toBe(true);
+   expect(new Set(refs).size).toBe(2);
+   const links = within(row).getAllByRole('link', { name: 'BibliaMap' });
+   expect(links).toHaveLength(2);
+   expect(links[0].getAttribute('title')).toContain(refs[0]!);
+   expect(links[1].getAttribute('title')).toContain(refs[1]!);
+   expect(row.querySelector('.tl-vrow-links')).toContainElement(links[1]);
 });
 
 it('loads the checked research note by entry and preserves the set', async () => {

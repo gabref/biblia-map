@@ -12,7 +12,7 @@ use serde::Deserialize;
 use super::html::{self, csrf_field, escape, forbidden, see_other, server_error};
 use super::session::{AdminSession, check_post};
 use crate::http::AppState;
-use crate::mail::{Recipient, outbox, templates};
+use crate::mail::notices;
 use crate::model::{Actor, State as Stage, can_move};
 use crate::store::{self, Credit, StoreError, Submission};
 use crate::validate::{check_name, clean_text};
@@ -670,6 +670,7 @@ pub async fn question(
       _ => return back(id, Some("bad_text")),
    };
    let now = state.clock.now();
+   let cfg = state.cfg.clone();
    let done = state
       .db
       .call(move |conn| -> Result<Flash, StoreError> {
@@ -687,16 +688,7 @@ pub async fn question(
             store::log_event(&tx, id, Actor::Owner, "question", now)?
          };
          if has_email(&tx, id)? {
-            let (subject, body) = templates::question_for_you(&sub.reference, sub.lang);
-            outbox::enqueue(
-               &tx,
-               &format!("event-{event}"),
-               Some(id),
-               Recipient::Contributor,
-               &subject,
-               &body,
-               now,
-            )?;
+            notices::question(&tx, &cfg, &sub, &text, &format!("event-{event}"), now)?;
          }
          tx.commit()?;
          Ok(None)
@@ -749,6 +741,7 @@ pub async fn publish(
       return server_error();
    };
    let now = state.clock.now();
+   let cfg = state.cfg.clone();
    let done = state
       .db
       .call(move |conn| -> Result<Flash, StoreError> {
@@ -766,16 +759,7 @@ pub async fn publish(
             params![id, json],
          )?;
          if has_email(&tx, id)? {
-            let (subject, body) = templates::published(&sub.reference, sub.lang);
-            outbox::enqueue(
-               &tx,
-               &format!("event-{event}"),
-               Some(id),
-               Recipient::Contributor,
-               &subject,
-               &body,
-               now,
-            )?;
+            notices::published(&tx, &cfg, &sub, &format!("event-{event}"), now)?;
          }
          tx.commit()?;
          Ok(None)

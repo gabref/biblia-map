@@ -1,6 +1,7 @@
 //! Outgoing mail behind a trait: Resend client, fixed templates (HTML and plain text) and the
 //! retrying outbox.
 
+pub mod notices;
 pub mod outbox;
 pub mod resend;
 pub mod templates;

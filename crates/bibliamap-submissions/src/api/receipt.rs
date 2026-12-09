@@ -17,8 +17,7 @@ use serde_json::{Value, json};
 
 use crate::crypto::new_credit_id;
 use crate::http::{ApiError, AppState};
-use crate::mail::outbox::{self, Recipient};
-use crate::mail::templates;
+use crate::mail::notices;
 use crate::model::{Actor, State as Phase};
 use crate::ratelimit::{RECEIPT, client_key};
 use crate::store::{self, StoreError};
@@ -128,7 +127,7 @@ pub async fn answer(
       return Err(ApiError::field("text", "required"));
    }
    let now = state.clock.now();
-   let base = state.cfg.public_base_url.clone();
+   let cfg = state.cfg.clone();
    let receipt = state
       .db
       .call(move |conn| -> Result<Value, ApiError> {
@@ -140,17 +139,7 @@ pub async fn answer(
          }
          store::add_question_in(&tx, id, Actor::Contributor, &text, now)?;
          let event = store::move_state_in(&tx, id, Phase::InReview, Actor::Contributor, now)?;
-         let admin_url = format!("{base}/api/admin/submissions/{id}");
-         let (subject, mail) = templates::contributor_answered(&sub.reference, &admin_url);
-         outbox::enqueue(
-            &tx,
-            &format!("event-{event}"),
-            Some(id),
-            Recipient::Owner,
-            &subject,
-            &mail,
-            now,
-         )?;
+         notices::contributor_answered(&tx, &cfg, &sub, &format!("event-{event}"), now)?;
          let receipt = receipt_json(&tx, id)?;
          tx.commit()?;
          Ok(receipt)

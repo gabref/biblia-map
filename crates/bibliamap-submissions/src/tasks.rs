@@ -10,8 +10,7 @@ use rusqlite::{Connection, TransactionBehavior, params};
 use crate::admin::session::{ABSOLUTE, IDLE};
 use crate::config::Config;
 use crate::http::AppState;
-use crate::mail::outbox::{self, Recipient};
-use crate::mail::templates;
+use crate::mail::notices;
 use crate::model::{Actor, State};
 use crate::store::{self, StoreError};
 
@@ -133,15 +132,12 @@ pub fn run_maintenance(
          [id],
          |r| r.get(0),
       )?;
-      let url = format!("{}/api/admin/submissions/{id}", cfg.public_base_url);
-      let (subject, text) = templates::reminder(&reference, &url);
-      outbox::enqueue(
+      notices::reminder(
          &tx,
+         cfg,
+         id,
+         &reference,
          &format!("reminder-{id}-{now}"),
-         Some(id),
-         Recipient::Owner,
-         &subject,
-         &text,
          now,
       )?;
       out.reminded += 1;

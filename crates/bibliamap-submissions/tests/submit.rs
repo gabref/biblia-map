@@ -36,7 +36,56 @@ async fn a_valid_submission_is_stored_and_the_owner_notified() {
    let sent = app.mailer.sent();
    assert_eq!(sent.len(), 1);
    assert_eq!(sent[0].to, "owner@example.test");
-   assert!(!sent[0].text.contains("anna@example.test") && !sent[0].text.contains("Anna"));
+   assert_eq!(sent[0].subject, "New research: Abraham (RS-2026-0001)");
+}
+
+#[tokio::test]
+async fn the_owner_notice_has_the_whole_submission_and_the_private_link() {
+   let app = TestApp::new();
+   let mut form = valid_form();
+   form["existingEntry"] = json!("https://bibliamap.example.test/timeline?entry=abraham");
+   form["sources"] = json!([
+      {"basis": "scripture", "citation": "Genesis 11:26", "link": null},
+      {"basis": "publication", "citation": "Insight, vol. 1", "link": "https://www.example.org/insight"}
+   ]);
+   let res = app.submit(form.clone()).await;
+   assert_eq!(res.status, 202, "{}", res.text());
+   let token = res.json()["token"].as_str().unwrap().to_owned();
+   deliver_due(&app.state).await;
+   let mail = &app.mailer.sent()[0];
+   let html = mail.html.as_deref().expect("an HTML part");
+   let link = format!("https://bibliamap.example.test/research/status/{token}");
+   for part in [mail.text.as_str(), html] {
+      for needle in [
+         "RS-2026-0001",
+         "Person",
+         "Abraham",
+         "timeline?entry=abraham",
+         form["claim"].as_str().unwrap(),
+         "Genesis 11:26",
+         "Insight, vol. 1",
+         "www.example.org",
+         "Counting back from the exodus.",
+         "Anna",
+         "anna@example.test",
+         "English",
+         "Not flagged",
+         "Contributor’s private link (do not share)",
+         &link,
+      ] {
+         assert!(part.contains(needle), "{needle} missing in\n{part}");
+      }
+   }
+   // the outbox row holds a placeholder, never the link
+   let leaked: i64 = app.state.db.with(|c| {
+      c.query_row(
+         "SELECT count(*) FROM email_outbox WHERE text LIKE ?1 OR html LIKE ?1",
+         [format!("%{token}%")],
+         |r| r.get(0),
+      )
+      .unwrap()
+   });
+   assert_eq!(leaked, 0);
 }
 
 #[tokio::test]

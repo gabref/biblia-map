@@ -15,8 +15,7 @@ use serde::{Deserialize, Serialize};
 use crate::challenge::{self, Challenge, PowCheck, PowSolution};
 use crate::crypto::hmac_hex;
 use crate::http::{ApiError, AppState};
-use crate::mail::outbox::{self, Recipient};
-use crate::mail::templates;
+use crate::mail::notices;
 use crate::model::State as Phase;
 use crate::ratelimit::{CHALLENGE, SUBMIT_DAY, SUBMIT_HOUR, client_key};
 use crate::spam;
@@ -191,19 +190,11 @@ fn record(
    let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
    let created = store::insert_submission_in(&tx, &cfg.receipt_key(), &new, now)?;
    if state != Phase::Spam {
-      let admin_url = format!(
-         "{}/api/admin/submissions/{}",
-         cfg.public_base_url, created.id
-      );
-      let (subject, text) =
-         templates::new_submission(&created.reference, new.kind, &clean.title, &admin_url);
-      outbox::enqueue(
+      notices::new_submission(
          &tx,
+         cfg,
+         created.id,
          &format!("event-{}", created.event_id),
-         Some(created.id),
-         Recipient::Owner,
-         &subject,
-         &text,
          now,
       )?;
    }

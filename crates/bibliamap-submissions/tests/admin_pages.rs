@@ -230,7 +230,7 @@ async fn the_receipt_shows_the_owners_reason_until_content_purge() {
 }
 
 #[tokio::test]
-async fn a_question_reaches_the_receipt_and_mails_no_text() {
+async fn a_question_reaches_the_receipt_and_the_contributor_mail() {
    let app = TestApp::new();
    let s = app.login().await;
    let row = make(&app, valid_form()).await;
@@ -254,7 +254,14 @@ async fn a_question_reaches_the_receipt_and_mails_no_text() {
       mails[0].subject,
       "A question about your submission RS-2026-0001"
    );
-   assert!(!mails[0].text.contains("Which edition?"));
+   let link = format!(
+      "https://bibliamap.example.test/research/status/{}",
+      row.token
+   );
+   for part in [mails[0].text.as_str(), mails[0].html.as_deref().unwrap()] {
+      assert!(part.contains("Which edition?"), "{part}");
+      assert!(part.contains(&link), "{part}");
+   }
 
    app.clock.advance(100);
    let now = app.clock.now();
@@ -298,12 +305,48 @@ async fn publishing_records_entries_and_tells_the_contributor() {
    );
    assert_eq!(receipt["state"], "published");
    deliver_due(&app.state).await;
+   let sent = app.mailer.sent();
+   let mail = sent
+      .iter()
+      .find(|m| m.subject == "Your research RS-2026-0001 is on the timeline")
+      .expect("the published mail");
    assert!(
-      app.mailer
-         .sent()
-         .iter()
-         .any(|m| m.subject == "Your research RS-2026-0001 is on the timeline")
+      mail
+         .text
+         .contains(&format!("/research/status/{}", row.token))
    );
+}
+
+#[tokio::test]
+async fn a_submission_with_an_old_random_link_is_mailed_without_one() {
+   let app = TestApp::new();
+   let s = app.login().await;
+   let row = make(&app, valid_form()).await;
+   let old = bibliamap_submissions::crypto::random_token();
+   app.state.db.with(|c| {
+      c.execute(
+         "UPDATE submission SET receipt_hash = ?2 WHERE id = ?1",
+         rusqlite::params![row.id, sha256_hex(old.as_bytes())],
+      )
+      .unwrap();
+   });
+   go(&app, row.id, State::InReview);
+   let q = format!("/api/admin/submissions/{}/question", row.id);
+   assert_eq!(
+      post(&app, &s, &q, &[("text", "Which edition?")])
+         .await
+         .status,
+      303
+   );
+   deliver_due(&app.state).await;
+   let sent = app.mailer.sent();
+   let mail = sent
+      .iter()
+      .find(|m| m.to == "anna@example.test")
+      .expect("the question mail");
+   assert!(mail.text.contains("Which edition?"));
+   assert!(mail.text.contains("the private link you kept"));
+   assert!(!mail.text.contains("/research/status/"));
 }
 
 #[tokio::test]

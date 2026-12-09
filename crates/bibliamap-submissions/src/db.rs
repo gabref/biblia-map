@@ -5,12 +5,13 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use rusqlite::Connection;
 
-pub const SCHEMA_VERSION: i32 = 3;
+pub const SCHEMA_VERSION: i32 = 4;
 
-const MIGRATIONS: [&str; 3] = [
+const MIGRATIONS: [&str; 4] = [
    include_str!("migrations/001_init.sql"),
    include_str!("migrations/002_mail.sql"),
    include_str!("migrations/003_receipt_nonce.sql"),
+   include_str!("migrations/004_trusted_sites.sql"),
 ];
 
 #[derive(Clone)]

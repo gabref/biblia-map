@@ -6,9 +6,7 @@ use crate::crypto::sha256_hex;
 use crate::validate::{CleanSubmission, links};
 
 const THRESHOLD: u32 = 3;
-const UNKNOWN_HOST_THRESHOLD: usize = 5;
 pub const KNOWN_HOSTS: &[&str] = &["wol.jw.org", "www.jw.org", "jw.org", "wikipedia.org"];
-const MAX_LINKS: usize = 10;
 
 #[derive(Debug)]
 pub struct Verdict {
@@ -35,17 +33,25 @@ pub(crate) fn host_of(link: &str) -> Option<String> {
 /// Whether a host is on the known list or is the site itself (or a subdomain of either).
 pub(crate) fn known_host(host: &str, site_host: &str) -> bool {
    // Only plain host names can be known: anything else (backslash, percent, brackets, ...) is not.
-   if host.is_empty()
-      || !host
-         .bytes()
-         .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
-   {
+   if !is_plain_host(host) {
       return false;
    }
    KNOWN_HOSTS.iter().any(|k| is_or_under(host, k)) || is_or_under(host, site_host)
 }
 
-fn is_or_under(host: &str, base: &str) -> bool {
+/// Lowercase ASCII letters, digits, dots and hyphens only, and not empty.
+pub(crate) fn is_plain_host(host: &str) -> bool {
+   !host.is_empty()
+      && host
+         .bytes()
+         .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
+}
+
+/// `host` is `base` or a subdomain of it. Never true for an empty `base`.
+pub(crate) fn is_or_under(host: &str, base: &str) -> bool {
+   if base.is_empty() {
+      return false;
+   }
    host == base
       || host
          .strip_suffix(base)
@@ -67,6 +73,8 @@ fn all_links(clean: &CleanSubmission) -> Vec<String> {
    found
 }
 
+/// The spam score. Links to sites outside the known list never count, whatever their number: they
+/// are recorded in the reasons (`unknown host <h>`) for display only.
 pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> Verdict {
    let all = all_links(clean);
    let site_host = site_host.to_ascii_lowercase();
@@ -78,7 +86,6 @@ pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> 
       .filter_map(|l| host_of(l))
       .filter(|h| !known_host(h, &site_host))
       .collect();
-   let unknown_hosts = unknown.len();
    for host in unknown {
       reasons.push(format!("unknown host {host}"));
    }
@@ -86,21 +93,14 @@ pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> 
       score += 1;
       reasons.push("plain http link".to_owned());
    }
-   if all.len() > MAX_LINKS {
-      score += 3;
-      reasons.push("too many links".to_owned());
-   }
    if duplicate_body {
       score += 3;
       reasons.push("duplicate body".to_owned());
    }
-   // Links to distinct outside hosts alone need a higher bar. Keep the existing
-   // combined threshold when another spam signal is present.
-   let total = score + unknown_hosts as u32;
    Verdict {
-      score: total,
+      score,
       reasons,
-      spam: unknown_hosts >= UNKNOWN_HOST_THRESHOLD || (score > 0 && total >= THRESHOLD),
+      spam: score >= THRESHOLD,
    }
 }
 
@@ -202,54 +202,51 @@ mod tests {
 
    const OWN: &str = "bibliamap.gabudev.cloud";
 
+   fn unknown(v: &Verdict) -> Vec<&str> {
+      v.reasons
+         .iter()
+         .filter_map(|r| r.strip_prefix("unknown host "))
+         .collect()
+   }
+
    #[test]
    fn scores_add_up_to_spam() {
-      assert_eq!(
-         score(
-            &with_links(&["https://wol.jw.org/x", "https://en.wikipedia.org/y"]),
-            OWN,
-            false
-         )
-         .score,
-         0
+      let trusted = score(
+         &with_links(&["https://wol.jw.org/x", "https://en.wikipedia.org/y"]),
+         OWN,
+         false,
       );
+      assert_eq!((trusted.score, trusted.spam), (0, false));
       let v = score(
          &with_links(&[
-            "https://a.example/1",
-            "https://b.example/2",
+            "http://a.example/1",
+            "http://b.example/2",
             "http://c.example/3",
          ]),
          OWN,
          false,
       );
-      assert_eq!(v.score, 4);
+      assert_eq!(v.score, 3);
       assert!(v.spam);
       assert!(score(&plain(), OWN, true).spam);
-      assert_eq!(
-         score(&with_links(&["https://wol.jw.org/x"; 11]), OWN, false).score,
-         3
-      );
    }
 
    #[test]
-   fn five_distinct_outside_hosts_flag_spam_on_their_own() {
-      let hosts = [
-         "https://a.example/one",
-         "https://b.example/two",
-         "https://c.example/three",
-         "https://d.example/four",
-         "https://a.example/other",
-         "https://jw.org/x",
-         "https://wol.jw.org/x",
-         "https://en.wikipedia.org/y",
-         "https://e.example/five",
-      ];
-      let four = score(&with_links(&hosts[..8]), OWN, false);
-      assert_eq!(four.score, 4);
-      assert!(!four.spam);
-      let five = score(&with_links(&hosts), OWN, false);
-      assert_eq!(five.score, 5);
-      assert!(five.spam);
+   fn outside_links_never_make_spam_whatever_their_number() {
+      let many: Vec<String> = (0..12)
+         .map(|i| format!("https://site{i}.example/page"))
+         .collect();
+      let many: Vec<&str> = many.iter().map(String::as_str).collect();
+      let v = score(&with_links(&many), OWN, false);
+      assert_eq!((v.score, v.spam), (0, false));
+      // still recorded, for display
+      assert_eq!(unknown(&v).len(), 12);
+      assert!(!v.reasons.iter().any(|r| r == "too many links"));
+      // one http link and many outside hosts: still not spam
+      let mut mixed = many.clone();
+      mixed.push("http://plain.example/x");
+      let v = score(&with_links(&mixed), OWN, false);
+      assert_eq!((v.score, v.spam), (1, false));
    }
 
    #[test]
@@ -258,11 +255,14 @@ mod tests {
          "https://evilwikipedia.org/x",
          "https://wikipedia.org.evil.io/",
       ]);
-      assert_eq!(score(&tricks, OWN, false).score, 2);
+      assert_eq!(
+         unknown(&score(&tricks, OWN, false)),
+         ["evilwikipedia.org", "wikipedia.org.evil.io"]
+      );
       let own = with_links(&["https://sub.bibliamap.gabudev.cloud:8443/a"]);
-      assert_eq!(score(&own, OWN, false).score, 0);
+      assert!(unknown(&score(&own, OWN, false)).is_empty());
       let odd = with_links(&["https://user@WOL.jw.org./a"]);
-      assert_eq!(score(&odd, OWN, false).score, 0);
+      assert!(unknown(&score(&odd, OWN, false)).is_empty());
    }
 
    #[test]

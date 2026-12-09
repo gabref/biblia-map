@@ -286,8 +286,10 @@ fn hop_page(url: &str) -> Response {
    html::page_with_head(
       "Opening",
       &format!("<meta http-equiv=\"refresh\" content=\"0;url={url}\">\n"),
-      &format!(
-         "<main class=\"narrow\">\n<h1>Opening the admin page</h1>\n<p><a href=\"{url}\">Continue</a></p>\n</main>"
+      &html::auth_main(
+         "Opening the admin page",
+         &format!("<p><a href=\"{url}\">Continue</a></p>\n"),
+         None,
       ),
    )
 }

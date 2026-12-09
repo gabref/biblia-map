@@ -129,6 +129,8 @@ it.each([
    ['http://wol.jw.org/it/wol', 'http://wol.jw.org/it/wol'],
    ['ftp://wol.jw.org/it/wol', 'ftp://wol.jw.org/it/wol'],
    ['/relative/path', '/relative/path'],
+   // never made to look like a host: the server refuses a backslash with `invalid`
+   ['evil.example\\.wol.jw.org/x', 'evil.example\\.wol.jw.org/x'],
 ])('normalizes %s in both link fields before sending', async (value, normalized) => {
    open();
    fill();

@@ -113,7 +113,7 @@ fn safe_next(next: &str) -> &str {
 }
 
 fn too_many(secs: u64, text: &str) -> Response {
-   let mut res = html::message(StatusCode::TOO_MANY_REQUESTS, "Too many attempts", text);
+   let mut res = html::sign_in_message(StatusCode::TOO_MANY_REQUESTS, "Too many attempts", text);
    res.headers_mut()
       .insert(header::RETRY_AFTER, HeaderValue::from(secs));
    res
@@ -126,7 +126,12 @@ fn ip_key(headers: &HeaderMap, peer: &Peer) -> String {
 
 fn notice(text: Option<&str>) -> String {
    text
-      .map(|t| format!("<p class=\"notice\" role=\"alert\">{}</p>\n", escape(t)))
+      .map(|t| {
+         format!(
+            "<p class=\"banner banner--error\" role=\"alert\">{}</p>\n",
+            escape(t)
+         )
+      })
       .unwrap_or_default()
 }
 
@@ -145,18 +150,21 @@ pub struct LoginForm {
 }
 
 fn login_form(status: StatusCode, next: &str, error: Option<&str>) -> Response {
-   let body = format!(
-      "<main class=\"narrow\">\n<h1>Sign in</h1>\n{}\
-       <form method=\"post\" action=\"/api/admin/login\">\n\
+   let inner = format!(
+      "{}<form method=\"post\" action=\"/api/admin/login\">\n\
        <input type=\"hidden\" name=\"next\" value=\"{}\">\n\
-       <label for=\"email\">Email</label>\n\
-       <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" required>\n\
-       <label for=\"password\">Password</label>\n\
-       <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required>\n\
-       <button type=\"submit\">Sign in</button>\n</form>\n\
-       <p class=\"muted\"><a href=\"/api/admin/forgot\">Forgot the password?</a></p>\n</main>",
+       <div class=\"field\">\n<label for=\"email\">Email</label>\n\
+       <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" required>\n</div>\n\
+       <div class=\"field\">\n<label for=\"password\">Password</label>\n\
+       <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"current-password\" required>\n</div>\n\
+       <button type=\"submit\" class=\"btn btn--primary btn--block\">Sign in</button>\n</form>\n",
       notice(error),
       escape(safe_next(next))
+   );
+   let body = html::auth_main(
+      "Sign in",
+      &inner,
+      Some(("/api/admin/forgot", "Forgot the password?")),
    );
    (status, html::page("Sign in", &body)).into_response()
 }
@@ -288,14 +296,17 @@ pub struct ForgotForm {
 
 /// `GET /api/admin/forgot`
 pub async fn forgot_page() -> Response {
-   let body = "<main class=\"narrow\">\n<h1>Forgot the password</h1>\n\
-      <p>Enter the admin address. If it matches, a link to choose a new password arrives by mail; it works once, for 30 minutes.</p>\n\
+   let inner = "<p>Enter the admin address. If it matches, a link to choose a new password arrives by email. The link works once, for 30 minutes.</p>\n\
       <form method=\"post\" action=\"/api/admin/forgot\">\n\
-      <label for=\"email\">Email</label>\n\
-      <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" required>\n\
-      <button type=\"submit\">Send the link</button>\n</form>\n\
-      <p class=\"muted\"><a href=\"/api/admin/login\">Back to sign in</a></p>\n</main>";
-   html::page("Forgot the password", body)
+      <div class=\"field\">\n<label for=\"email\">Email</label>\n\
+      <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"username\" required>\n</div>\n\
+      <button type=\"submit\" class=\"btn btn--primary btn--block\">Send the link</button>\n</form>\n";
+   let body = html::auth_main(
+      "Forgot the password",
+      inner,
+      Some(("/api/admin/login", "← Back to sign in")),
+   );
+   html::page("Forgot the password", &body)
 }
 
 /// `POST /api/admin/forgot`: the same answer whether or not the address matches.
@@ -337,7 +348,7 @@ pub async fn forgot_submit(
       let state = state.clone();
       tokio::spawn(async move { send_reset_link(&state, now).await });
    }
-   html::message(
+   html::sign_in_message(
       StatusCode::OK,
       "Check your mail",
       "If this is the admin address, a link is on its way.",
@@ -384,7 +395,7 @@ fn reset_alive(conn: &Connection, hash: &str, now: i64) -> rusqlite::Result<bool
 }
 
 fn link_gone() -> Response {
-   html::message(
+   html::sign_in_message(
       StatusCode::NOT_FOUND,
       "Link not valid",
       "This link has expired or was already used. Ask for a new one on the sign-in page.",
@@ -392,18 +403,19 @@ fn link_gone() -> Response {
 }
 
 fn reset_form(token: &str, error: Option<&str>) -> Response {
-   let body = format!(
-      "<main class=\"narrow\">\n<h1>Choose a new password</h1>\n{}\
-       <form method=\"post\" action=\"/api/admin/reset/{}\">\n\
-       <label for=\"password\">New password</label>\n\
-       <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>\n\
-       <label for=\"password2\">The same again</label>\n\
-       <input id=\"password2\" name=\"password2\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>\n\
-       <p class=\"muted\">Use 12 characters or more. Every signed-in session ends.</p>\n\
-       <button type=\"submit\">Set the password</button>\n</form>\n</main>",
+   let inner = format!(
+      "{}<form method=\"post\" action=\"/api/admin/reset/{}\">\n\
+       <div class=\"field\">\n<label for=\"password\">New password</label>\n\
+       <input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required aria-describedby=\"password-hint\">\n\
+       <p class=\"hint\" id=\"password-hint\">12 characters or more.</p>\n</div>\n\
+       <div class=\"field\">\n<label for=\"password2\">The same again</label>\n\
+       <input id=\"password2\" name=\"password2\" type=\"password\" autocomplete=\"new-password\" minlength=\"12\" required>\n</div>\n\
+       <button type=\"submit\" class=\"btn btn--primary btn--block\">Set the password</button>\n</form>\n\
+       <p class=\"hint\">After this, every signed-in session ends and you sign in again with the new password.</p>\n",
       notice(error),
       escape(token)
    );
+   let body = html::auth_main("Choose a new password", &inner, None);
    html::page("Choose a new password", &body)
 }
 

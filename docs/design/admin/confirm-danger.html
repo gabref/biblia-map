@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Delete personal data · BibliaMap admin</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<a class="brand" href="/api/admin/"><svg class="brand-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0d1015"/><rect x="8" y="8" width="496" height="496" rx="104" stroke="#e9ebef" stroke-opacity=".16" stroke-width="16"/><path d="M168 92A150 74 0 0 1 168 240A186 90 0 0 1 168 420" stroke="#8faef5" stroke-width="56" stroke-linejoin="round"/><path d="M160 64V448" stroke="#e9ebef" stroke-width="64"/><rect x="96" y="208" width="128" height="64" rx="8" fill="#e2b44c"/></svg><span class="brand-name">BibliaMap</span> <span class="brand-tag">admin</span></a>
+<nav class="bar-nav" aria-label="Sections"><a href="/api/admin/" aria-current="page">Submissions</a><a href="/api/admin/credits">Credits</a></nav>
+<form class="bar-out" method="post" action="/api/admin/logout"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm"><button type="submit" class="btn btn--ghost">Log out</button></form>
+</header>
+<main id="main" class="page page--narrow">
+<p class="crumb"><a href="/api/admin/submissions/42">← Back to the submission (nothing is deleted)</a></p>
+<section class="confirm" aria-labelledby="confirm-h">
+<h1 id="confirm-h">Delete personal data?</h1>
+<p class="confirm-target"><span class="ref">RS-2026-0042</span> <b>Ioiachim: inizio del regno nel 628 a.E.V.</b></p>
+<h2>What happens</h2>
+<ul class="plain-list">
+<li>The title, claim, sources, reasoning, questions and answers are erased.</li>
+<li>The email address and the credit name are deleted.</li>
+<li>The contributor’s receipt link stops working. They are not told.</li>
+<li>The submission moves to <b>Withdrawn</b>. Only its reference, dates and history remain.</li>
+<li>Entries already on the timeline stay there, without the name.</li>
+</ul>
+<p class="confirm-final">This cannot be undone.</p>
+<form method="post" action="/api/admin/submissions/42/erase"><input type="hidden" name="csrf" value="c3J2LXNhbXBsZS1jc3Jm">
+<label class="check"><input type="checkbox" name="understood" value="1" required> <span>I understand that this is permanent.</span></label>
+<div class="btn-row">
+<button type="submit" class="btn btn--danger-solid btn--needs-check" name="confirm" value="1">Delete personal data</button>
+<a class="btn" href="/api/admin/submissions/42">Cancel</a>
+</div>
+</form>
+</section>
+</main>
+</body>
+</html>

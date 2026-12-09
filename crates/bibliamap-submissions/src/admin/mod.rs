@@ -1,7 +1,9 @@
 //! The admin area: server-rendered pages under `/api/admin/`, behind one account.
 
 pub mod auth;
+mod detail;
 pub mod html;
+mod labels;
 pub mod pages;
 pub mod session;
 
@@ -26,7 +28,10 @@ pub fn router(state: AppState) -> Router<AppState> {
       .route("/submissions/{id}/move", post(pages::move_to))
       .route("/submissions/{id}/question", post(pages::question))
       .route("/submissions/{id}/publish", post(pages::publish))
-      .route("/submissions/{id}/erase", post(pages::erase))
+      .route(
+         "/submissions/{id}/erase",
+         get(pages::erase_page).post(pages::erase),
+      )
       .route("/submissions/{id}/receipt-link", post(pages::receipt_link))
       .route("/credits", get(pages::credits))
       .route("/credits/{cid}/approve", post(pages::credit_approve))

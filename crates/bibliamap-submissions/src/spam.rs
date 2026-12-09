@@ -18,11 +18,11 @@ pub struct Verdict {
 }
 
 /// Lowercased host of an `http(s)` link, without credentials or port.
-fn host_of(link: &str) -> Option<String> {
+pub(crate) fn host_of(link: &str) -> Option<String> {
    let rest = link
       .strip_prefix("https://")
       .or_else(|| link.strip_prefix("http://"))?;
-   let authority = rest.split(['/', '?', '#']).next()?;
+   let authority = rest.split(['/', '?', '#', '\\']).next()?;
    let host_port = authority.rsplit('@').next()?;
    let host = match host_port.strip_prefix('[') {
       Some(v6) => v6.split(']').next()?,
@@ -30,6 +30,19 @@ fn host_of(link: &str) -> Option<String> {
    };
    let host = host.trim_end_matches('.').to_ascii_lowercase();
    (!host.is_empty()).then_some(host)
+}
+
+/// Whether a host is on the known list or is the site itself (or a subdomain of either).
+pub(crate) fn known_host(host: &str, site_host: &str) -> bool {
+   // Only plain host names can be known: anything else (backslash, percent, brackets, ...) is not.
+   if host.is_empty()
+      || !host
+         .bytes()
+         .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'.' || b == b'-')
+   {
+      return false;
+   }
+   KNOWN_HOSTS.iter().any(|k| is_or_under(host, k)) || is_or_under(host, site_host)
 }
 
 fn is_or_under(host: &str, base: &str) -> bool {
@@ -63,7 +76,7 @@ pub fn score(clean: &CleanSubmission, site_host: &str, duplicate_body: bool) -> 
    let unknown: BTreeSet<String> = all
       .iter()
       .filter_map(|l| host_of(l))
-      .filter(|h| !KNOWN_HOSTS.iter().any(|k| is_or_under(h, k)) && !is_or_under(h, &site_host))
+      .filter(|h| !known_host(h, &site_host))
       .collect();
    let unknown_hosts = unknown.len();
    for host in unknown {
@@ -102,6 +115,27 @@ mod tests {
    use super::*;
    use crate::model::{Basis, Kind, Lang};
    use crate::store::SourceRow;
+
+   #[test]
+   fn known_hosts_include_subdomains_and_the_site() {
+      let site = "bibliamap.example.test";
+      for host in [
+         "jw.org",
+         "wol.jw.org",
+         "en.wikipedia.org",
+         site,
+         "www.bibliamap.example.test",
+      ] {
+         assert!(known_host(host, site), "{host}");
+      }
+      for host in ["notjw.org", "jw.org.evil.example", "example.test"] {
+         assert!(!known_host(host, site), "{host}");
+      }
+      assert_eq!(
+         host_of("https://User@Wol.JW.org:8080/x").as_deref(),
+         Some("wol.jw.org")
+      );
+   }
 
    fn clean(links: &[&str]) -> CleanSubmission {
       CleanSubmission {

@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
-import { isMobileProject } from './support';
+import { ROUTES as SWEEP_ROUTES, isMobileProject } from './support';
 
 /**
  * The dictionaries ship as a core part plus on-demand parts (src/i18n/parts.ts). On a slow network no page may
@@ -56,19 +56,27 @@ async function rawKeys(page: Page): Promise<string[]> {
    return page.evaluate(() => (window as unknown as KeyWindow).rawKeys);
 }
 
+/** The part a route renders with (src/i18n/parts.ts and the page loaders), without the locale. */
+function partOf(path: string): string | undefined {
+   if (/^\/(verse|read|study)\b/.test(path)) return 'bible';
+   if (/^\/(insights|book)\b/.test(path)) return 'insights';
+   if (/^\/about\b/.test(path)) return 'about';
+   if (/^\/research\/(submit|privacy|status)\b|^\/contribute\b/.test(path)) return 'submissions';
+   if (/^\/(timeline|research)\b/.test(path)) return 'timeline';
+
+   return undefined;
+}
+
+// Every route of the a11y sweep, plus the submission pages.
 const ROUTES: ReadonlyArray<{ path: string; part?: string }> = [
-   { path: '/' },
-   { path: '/verse/john/3/16' },
-   { path: '/timeline', part: 'en-timeline' },
-   { path: '/timeline/map', part: 'en-timeline' },
-   { path: '/timeline/review', part: 'en-timeline' },
-   { path: '/research', part: 'en-timeline' },
-   { path: '/research/seventy-years', part: 'en-timeline' },
-   { path: '/research/submit', part: 'en-submissions' },
-   { path: '/research/privacy', part: 'en-submissions' },
-   { path: '/contribute?lang=it', part: 'it-submissions' },
-   { path: '/about' },
-];
+   ...SWEEP_ROUTES.map(({ path }) => path),
+   '/research/submit',
+   '/research/privacy',
+].map((path) => {
+   const part = partOf(path);
+
+   return { path, part: part && `${/[?&]lang=it\b/.test(path) ? 'it' : 'en'}-${part}` };
+});
 
 test.describe('dictionary parts on a slow network', () => {
    for (const { path, part } of ROUTES) {

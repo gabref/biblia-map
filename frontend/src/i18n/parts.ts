@@ -2,18 +2,23 @@
  * How each dictionary is split into lazily loaded parts. `en.ts` and `it.ts` stay the single files people
  * edit; the build (`scripts/vite-plugin-i18n-parts.mjs`) cuts each into one chunk per part:
  *
- *  - `core`: everything the shell and the Bible pages use. `initI18n()` loads only this before the first render.
+ *  - `core`: the shell and the Home page (`shell.*`, `home.*`), plus `CORE_KEEP`. `initI18n()` loads only this
+ *    before the first render.
+ *  - `bible`: the Verse, Read and My study pages (`verse.*`, `read.*`, `study.*`).
+ *  - `insights`: the Insights and Book pages (`insights.*`).
+ *  - `about`: the About page (`about.*`).
  *  - `timeline`: `timeline.*` and `research.*`, fetched together with the Timeline and Research pages.
  *  - `submissions`: the research submissions pages (`submit.*`, `receipt.*`, `privacy.*`, `contribute.*`).
  *
  * A page that needs a part waits for it before it renders (`pageLoaders` in `routing/pageRegistry.tsx`), and a
  * language switch loads every part already in use before the UI changes language (`dictionaries.ts`).
  *
- * Code that can render without the part (the shell, shared components, the Bible pages) may only use core keys.
+ * Code that can render without a part (the shell, components shared by pages with different parts) may only use
+ * core keys.
  * `parts.test.ts` checks that from the import graph: when it fails, either load the part in that page or add the
  * key to `CORE_KEEP`.
  */
-export const MESSAGE_PARTS = [ 'core', 'timeline', 'submissions' ] as const;
+export const MESSAGE_PARTS = [ 'core', 'bible', 'insights', 'about', 'timeline', 'submissions' ] as const;
 
 export type MessagePart = (typeof MESSAGE_PARTS)[number];
 /** A part that loads on demand (core always loads first). */
@@ -21,6 +26,9 @@ export type LazyMessagePart = Exclude<MessagePart, 'core'>;
 
 /** Key prefixes of each on-demand part. Everything else is core. */
 export const PART_PREFIXES: Readonly<Record<LazyMessagePart, readonly string[]>> = {
+   bible: [ 'verse.', 'read.', 'study.' ],
+   insights: [ 'insights.' ],
+   about: [ 'about.' ],
    timeline: [ 'timeline.', 'research.' ],
    submissions: [ 'submit.', 'receipt.', 'contribute.', 'privacy.' ],
 };
@@ -54,6 +62,18 @@ export const CORE_KEEP: readonly string[] = [
    // Submissions links inside the Timeline and Research pages.
    'contribute.howLink',
    'contribute.suggest',
+   // Home page: "continue where you left off".
+   'study.history.continue',
+   // Canon colour legend, shared by Insights and the Timeline.
+   'insights.canon.',
+   // Bible-page words the Timeline views reuse.
+   'verse.graph.zoomIn',
+   'verse.graph.zoomOut',
+   'study.common.save',
+   'study.common.cancel',
+   'read.nav.prev',
+   'read.nav.next',
+   'insights.overview.stat.references',
 ];
 
 /** The part a key ships in. */

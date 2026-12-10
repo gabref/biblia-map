@@ -10,7 +10,7 @@ const budgetsKb = {
    // raised from 90 on 2026-12-10 together with firstRenderJs, which now counts the awaited dictionary.
    initialJs: 95,
    // What the first paint really waits for: initialJs + the larger core dictionary (main.tsx awaits initI18n()).
-   firstRenderJs: 105,
+   firstRenderJs: 100, // 105 until the per-route dictionary split (2026-12-10) brought it to ~95
    initialCss: 20, // design system (tokens, ui, shell, pages) as of Sprint 1
    routeChunk: 25, // any single lazily loaded chunk (page or vendor such as d3)
    // Raised for the Timeline (7 views, research, review), then 400 -> 425 for its design pass (~414 once merged):

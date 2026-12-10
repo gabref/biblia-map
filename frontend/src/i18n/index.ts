@@ -200,7 +200,8 @@ function getServerVersion(): number {
 
 /**
  * `t` bound to the current locale; a new function identity per locale (safe in deps), and when a part in use
- * arrives late (a retried or English stand-in part), so the texts it covers replace their keys.
+ * arrives late (a retried or English stand-in part), so the texts it covers replace their keys. Text rendered
+ * with the module-level `t()`, or memoised on `locale` alone, misses that late refresh: use `useT` in render.
  */
 export function useT(): TranslateFn {
    const locale = useLocale();

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 /** Fresh i18n + registry modules with nothing loaded (setup.ts preloads the shared copy). */
 async function fresh(): Promise<{ i18n: typeof import('../i18n'); registry: typeof import('./pageRegistry') }> {
@@ -37,6 +37,37 @@ describe('page dictionary parts', () => {
       fail = false;
       await registry.loadPageMessages('researchPrivacy');
       expect(i18n.isPartLoaded('en', 'submissions')).toBe(true);
+   });
+
+   it.each([
+      [ 'warms every part', false ],
+      [ 'skips the parts with Save-Data', true ],
+   ])('idle page warming %s', async (_, saveData) => {
+      vi.stubGlobal('requestIdleCallback', (callback: IdleRequestCallback) => {
+         callback({ didTimeout: false, timeRemaining: () => 10 });
+
+         return 1;
+      });
+      // jsdom has no Network Information API.
+      Object.defineProperty(window.navigator, 'connection', { value: { saveData }, configurable: true });
+      onTestFinished(() => {
+         delete (window.navigator as Navigator & { connection?: unknown }).connection;
+      });
+      const { i18n, registry } = await fresh();
+      const parts = [ 'bible', 'insights', 'about', 'timeline', 'submissions' ] as const;
+
+      try {
+         registry.preloadPagesWhenIdle();
+         if (saveData) {
+            // Give any part request time to land.
+            await new Promise((resolve) => setTimeout(resolve, 300));
+            parts.forEach((part) => expect(i18n.isPartLoaded('en', part), part).toBe(false));
+         } else {
+            await vi.waitFor(() => parts.forEach((part) => expect(i18n.isPartLoaded('en', part), part).toBe(true)), { timeout: 15_000 });
+         }
+      } finally {
+         vi.unstubAllGlobals();
+      }
    });
 
    it('warming a page fetches its part without putting it in use; rendering it does', async () => {

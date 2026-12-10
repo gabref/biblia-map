@@ -172,11 +172,11 @@ and fails the build when one is over budget.
 
 | Budget | Limit | Current |
 | --- | --- | --- |
-| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.3 KB (2026-12-10) |
-| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 105 KB** (new 2026-12-10) | 104.0 KB (Italian core 12.7 KB) |
-| Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 6.4–12.7 KB (2026-12-10) |
-| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 395.2 KB (2026-12-10, before the design-pass tracks merge) |
-| Initial CSS, gz | **≤ 20 KB** | 18.2 KB (2026-12-10) |
+| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.6 KB (2026-12-10, after the per-route split) |
+| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 100 KB** (new 2026-12-10 at 105, lowered to 100 after the per-route split) | 94.8 KB (Italian core 3.2 KB) |
+| Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 2.1–10.6 KB (2026-12-10) |
+| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 401.2 KB (2026-12-10, part of the design-pass tracks merged) |
+| Initial CSS, gz | **≤ 20 KB** | 17.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
 | Mobile LCP, Verse | **≤ 3.0 s** | 2.7 s |
@@ -194,9 +194,10 @@ Rules for page streams:
 - Never fetch `edges/*.compact.json` (about 325 KB br, about 3 MB parsed) for a view that needs one
   book or one verse.
 - New routes go through `lazyPages.ts`.
-- Keys of `timeline.*`, `research.*`, `submit.*`, `receipt.*`, `privacy.*` and `contribute.*` ship in
-  on-demand dictionary parts. Use them only inside their pages, or add the key to `CORE_KEEP` in
-  `src/i18n/parts.ts`; `src/i18n/parts.test.ts` fails otherwise.
+- Only `shell.*` and `home.*` keys ship in the core dictionary. Every other namespace is in an
+  on-demand part (`src/i18n/parts.ts`) that its pages load. Use those keys only inside their pages, or
+  add the key to `CORE_KEEP` in `src/i18n/parts.ts`; `src/i18n/parts.test.ts` fails otherwise. A new
+  page whose namespace is in a part loads it with `withMessages` in `pageRegistry.tsx`.
 
 ### Budget change of 2026-12-10: dictionary split and lazy shell extras
 
@@ -222,13 +223,13 @@ What changed:
    pages). `npm run i18n:check` still reads the two source files.
    - A page waits for its part together with its own chunk (`withMessages` in `pageRegistry.tsx`), so it
      shows no raw keys. A part that cannot be fetched never blocks the page: it renders with English (at
-     worst keys) and every navigation retries the part; the texts update when it arrives.
+     worst keys) and each time the page is entered again the part is retried; the texts update when it arrives.
    - A language switch keeps the old language until the parts of the pages rendered so far have loaded
      (warming a page on hover or idle does not count). If one of them keeps failing, the English part
      stands in for it and the switch goes ahead.
 3. **Budgets.** `initialJs` 90 → 95 KB: React 19 alone is 65.7 KB and fixed, and the shell grew with
    owner-requested features (folding menu, Contribute and Research links). The raise comes with a new
-   `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary), so the dictionary on the
+   `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary; 100 KB since the per-route split below), so the dictionary on the
    critical path can no longer grow unseen. `routeChunk` stays 25 KB. `totalJs` 400 → 425 KB: the
    Timeline design pass adds about 19 KB of view code, all in lazy view chunks that a reader loads only
    for the views opened, never on the first render.
@@ -248,6 +249,32 @@ totalJs grows by about 5 KB because three smaller chunks compress less well than
 shell extras became chunks of their own. A reader downloads at most one language's parts, which is
 about the old single dictionary plus 1 KB, and the Timeline parts only on the pages that use them (or
 during idle page warming).
+
+### Per-route dictionary split (2026-12-10, second step)
+
+Once the Timeline tracks merged, `firstRenderJs` reached 104.4 of 105 KB: the Italian core (12.9 KB)
+still held the Bible, Insights and About pages' strings, and it grows with every key they add. The core
+now keeps only `shell.*`, `home.*` and the `CORE_KEEP` allowlist, and three more parts load with their
+pages, through the same `withMessages` path (waiting, English stand-in, retry):
+
+- `bible`: `verse.*`, `read.*`, `study.*`, for the Verse, Read and My study pages (4.6 / 5.0 KB);
+- `insights`: `insights.*`, for the Insights and Book pages (3.8 / 4.0 KB);
+- `about`: `about.*`, for the About page (2.1 / 2.3 KB).
+
+A few of their keys stay in core because the shell, the Home page or the Timeline views use them (the
+canon legend, "continue where you left off", zoom and previous/next buttons).
+
+| KB gz | Before the second step | After |
+| --- | --- | --- |
+| core dictionary (en / it) | 12.0 / 12.9 | **3.0 / 3.2** |
+| initialJs | 91.4 | 91.6 |
+| firstRenderJs (en / it) | 103.4 / 104.3 | **94.6 / 94.8** |
+| totalJs | 397.9 | 401.2 |
+
+A page of these groups now fetches its part in parallel with its own chunk; the Home page needs only core.
+The `firstRenderJs` budget went down from 105 to **100 KB** with this step. Idle page warming fetches the
+other pages' parts in the current language, except when the reader saves data (Save-Data): then a part
+loads only when its page is opened or a link to it is hovered or focused.
 
 ## Recommendations for Sprint 2 page streams
 

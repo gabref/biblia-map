@@ -43,7 +43,7 @@ test.describe('insights', () => {
    test('names the edition in plain words and marks verse text with its language', async ({ page }) => {
       await gotoReady(page, '/insights');
       await expect(page.locator('.ins-header .eyebrow')).toHaveText(/^References in the Study Bible \(English/);
-      await expect(page.locator('.ins-verse-grid')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('.ins-verse-grid .ui-verse__text').first()).toHaveAttribute('lang', 'en');
 
       await gotoReady(page, '/insights?tab=hubs');
       await expect(page.locator('.ins-verse-preview').first()).toHaveAttribute('lang', 'en');

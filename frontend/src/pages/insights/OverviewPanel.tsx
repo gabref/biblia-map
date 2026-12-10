@@ -6,7 +6,7 @@ import { Button, Card, CardHeader, Tabs, VerseCard } from '../../components/ui';
 import { loadBookMatrix, loadStatsSummary } from '../../data/generated';
 import { rankBookPairs, testamentFlows, type TestamentFlowKey } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
-import { useLocale, useT } from '../../i18n';
+import { useT } from '../../i18n';
 import type { Book, VerseStat } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
 import { canonColor } from './canon';
@@ -54,8 +54,6 @@ function bookStatValue(stat: BookStat, side: RankingSide, kind: InsightsPanelPro
 
 export function OverviewPanel({ datasetId, books, kind, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
-   // Verse cards are set in the edition language; their count line stays in the UI language.
-   const locale = useLocale();
    const [ side, setSide ] = useState<RankingSide>('cited');
    const [ showAllBooks, setShowAllBooks ] = useState(false);
    const { data, error, showLoading } = useAsyncData(
@@ -157,7 +155,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                   <ArrowRight size={14} aria-hidden="true" />
                </RouteLink>
             </div>
-            <div className="ins-verse-grid stagger" lang={lang}>
+            <div className="ins-verse-grid stagger">
                {startVerses.map((verse) => (
                   <VerseLink
                      key={verse.verseId}
@@ -169,8 +167,9 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                      <VerseCard
                         reference={verse.label}
                         text={verseText(verse.verseId, verse.bookNumber)}
+                        textLang={lang}
                         density="compact"
-                        meta={<span lang={locale}>{t('insights.count.citedBy', { count: formatNumber(verse.count) })}</span>}
+                        meta={t('insights.count.citedBy', { count: formatNumber(verse.count) })}
                      />
                   </VerseLink>
                ))}

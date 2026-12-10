@@ -108,7 +108,9 @@ describe('time bar years (owner rule 2026-12-09)', () => {
       const counts = entryYearCounts([ { when: y(-606) }, { when: y(-606) }, { when: null } ],
          [ { born: y(-650), died: y(-570) }, { born: null, died: y(-606) } ] as never);
       expect([ ...counts ]).toEqual([ [ -606, 3 ], [ -650, 1 ], [ -570, 1 ] ]);
-      expect(barSelectedYears(-600, null)).toEqual([ -600 ]);
-      expect(barSelectedYears(-600, { born: y(-650), died: y(-570) } as never)).toEqual([ -650, -600, -570 ]);
+      expect(barSelectedYears(null)).toEqual([]);
+      expect(barSelectedYears({ born: y(-650), died: y(-570) } as never)).toEqual([ -650, -570 ]);
+      // A "between" date is never an exact year; circa is.
+      expect(barSelectedYears({ born: { ...y(-660, -640), q: 'between' }, died: { ...y(-570), q: 'circa' } } as never)).toEqual([ -570 ]);
    });
 });

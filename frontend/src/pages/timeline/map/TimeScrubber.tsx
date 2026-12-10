@@ -105,9 +105,10 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    }
    const activeEra = eras.filter(era => covers(era.when, year)).at(-1);
    const life = selected?.born?.lo != null && selected.died?.hi != null && range({ from: selected.born, to: selected.died });
-   // The axis (owner rule 2026-12-09): the current year and the selected person's birth and death exact, on rows
-   // when they collide; years many entries share next; round years fill the gaps. Every label has its era in scroll mode.
-   const selectedYears = useMemo(() => barSelectedYears(year, selected), [ year, selected ]);
+   // The axis (owner rule 2026-12-09): the selected person's birth and death exact when each is one year, on rows when
+   // they collide (the flag shows the current year); years many entries share next; round years fill the gaps. Every
+   // label has its era in scroll mode.
+   const selectedYears = useMemo(() => barSelectedYears(selected), [ selected ]);
    const ticks = useMemo(() => scale.ticks(TICK_MIN_PX, locale, { selected: selectedYears, notable, eraOnEvery: phone || coarse }),
       [ scale, locale, selectedYears, notable, phone, coarse ]);
    const extra = Math.max(0, ...ticks.map(tick => tick.row ?? 0)) * TICK_ROW_PX;

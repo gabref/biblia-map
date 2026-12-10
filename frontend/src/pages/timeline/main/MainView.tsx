@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
@@ -19,11 +19,13 @@ import { useZoneWidths } from '../../../timeline/ui/ZoneHandles';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
 import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
-import { ChapterDetail } from './ChapterDetail';
 import { MainChart } from './MainChart';
 import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
 import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
+
+/** The panels under the chart load after it (route chunk budget, design pass round 5). */
+const ChapterDetail = lazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })));
 
 function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
 function Picker({ store, onPin, onTarget, minor }: {
@@ -194,7 +196,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          </Disclosure>
       </section>
       {entry && <SelectionPanel store={store} entry={entry} params={params} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />}
-      <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} />
+      <Suspense fallback={null}><ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} /></Suspense>
       {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
          onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}
          onShowInChart={id => { setSheet(null); focusChapter(id); }} />}

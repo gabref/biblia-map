@@ -34,7 +34,7 @@ import { AXIS_FONT, axisCounts, axisFill, axisSelection, layoutAxis, plateBox, P
    visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
-import { mainPinchDrawing } from './mainPinch';
+import type { mainPinchDrawing } from './mainPinch';
 import './main.css';
 
 export interface MainChartProps {
@@ -391,13 +391,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
    const pinchDrawing = useRef<ReturnType<typeof mainPinchDrawing>>(null);
+   // The pinch drawing loads right after the chart (route chunk budget); a pinch comes later than that.
+   const pinchModule = useRef<typeof import('./mainPinch') | null>(null);
+   useEffect(() => { void import('./mainPinch').then(m => { pinchModule.current = m; }); }, []);
    // Keep the laid-out chart in place during the pinch. Only release builds the exact window.
    const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS,
       onStart: () => { pinchDrawing.current = null; },
       onPinchFrame(ratio, shift) {
          const canvas = pinchCanvas.current, root = markRoot.current, el = host.current;
          if (!el) return;
-         pinchDrawing.current ??= mainPinchDrawing(el, canvas, root, W, referredAxis + 5, scale.mainStart, scale.mainEnd);
+         pinchDrawing.current ??= pinchModule.current?.mainPinchDrawing(el, canvas, root, W, referredAxis + 5, scale.mainStart, scale.mainEnd) ?? null;
          pinchDrawing.current?.draw(ratio, shift);
       },
       onPinchEnd() {

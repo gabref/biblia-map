@@ -26,11 +26,13 @@ test('clicking the chart background pins and releases the year', async ({ page }
    const lane = page.getByRole('img', { name: /^Judah ·/ });
    await expect(lane).toBeVisible();
    const box = (await lane.boundingBox())!;
-   const position = { x: box.width * 0.53, y: 2 };
-   await lane.click({ position });
+   // The sticky axis lies over the lane's top strip; once pinned, the flag's drag handle is under the pointer, and a
+   // click on it still acts on the chart.
+   const x = box.x + box.width * 0.53, y = box.y + 2;
+   await page.mouse.click(x, y);
    await expect(page.getByText('year pinned · click to release', { exact: true })).toBeVisible();
    await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
-   await lane.click({ position });
+   await page.mouse.click(x, y);
    await expect(page.getByRole('button', { name: 'Pin the year' })).toHaveAttribute('aria-pressed', 'false');
 });
 
@@ -39,11 +41,12 @@ test('a tap on the chart pins the year where it lands; "Release the year" lets i
    const lane = page.getByRole('img', { name: /^Judah ·/ });
    await lane.evaluate(svg => svg.scrollIntoView({ block: 'center', behavior: 'instant' }));
    const box = (await lane.boundingBox())!;
-   // The flag's caption has touch wording: nothing follows a finger, and there is no click.
-   await expect(page.getByText('tap = pin', { exact: true })).toBeVisible();
+   // On touch the flag has no caption (R2-4: the wording is in "About this view"); the year is read at the left edge.
+   await expect(page.getByText('tap = pin', { exact: true })).toBeHidden();
+   await expect(page.locator('.regions-axis .tl-year-readout')).toBeVisible();
    await page.touchscreen.tap(box.x + 300, box.y + 4);
    await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
-   await expect(page.getByText('year pinned', { exact: true })).toBeVisible();
+   await expect(page.locator('.regions-axis .tl-year-readout')).toHaveAttribute('data-pinned', '');
    const first = new URL(page.url()).searchParams.get('year');
    await page.touchscreen.tap(box.x + 200, box.y + 4);
    await expect(page).toHaveURL(url => url.searchParams.get('year') !== first);
@@ -184,10 +187,11 @@ test('a mouse click on a diamond keeps the details card on desktop', async ({ pa
 test('panning a lane keeps its gutter label and year flag out of the moving drawing', async ({ page }) => {
    await gotoReady(page, '/timeline/regions?win=-900..-500&year=-600');
    const host = page.locator('.regions-chart');
-   const flag = host.locator('.tl-year-flag');
+   // The year axis sits outside the drawing (sticky, R2-3) and mirrors the pan of the drawing.
+   const flag = page.locator('.regions-axis .tl-year-flag');
    await expect(flag.locator('xpath=ancestor::*[@data-window-track]')).toHaveCount(0);
    await checkTimelineDrag(page, host, host.locator('.regions-lane-name').first(), 210, 75, async transform => {
-      const ticks = host.locator('.regions-cursor [data-window-track]');
+      const ticks = page.locator('.regions-axis [data-window-track]');
       await expect(ticks.locator('text').first()).toHaveCount(1);
       await expect(ticks).toHaveCSS('transform', transform);
    });
@@ -196,7 +200,7 @@ test('panning a lane keeps its gutter label and year flag out of the moving draw
 
 test('a 100-year window has several round year labels (R-1)', async ({ page }) => {
    await gotoReady(page, '/timeline/regions?win=-660..-560');
-   const labels = page.locator('.regions-cursor text');
+   const labels = page.locator('.regions-axis text');
    await expect.poll(() => labels.count()).toBeGreaterThanOrEqual(4);
    expect((await labels.allTextContents()).filter(label => /^\d+( B\.C\.E\.)?$/.test(label)).length).toBeGreaterThanOrEqual(3);
 });
@@ -220,7 +224,50 @@ test('on a phone a tap on a chapter dot names the chapter in the sheet, with a w
 
 test('selecting a person puts their exact years on the axis (round 2)', async ({ page }) => {
    await gotoReady(page, '/timeline/regions?win=-660..-560&sel=jeremiah');
-   const exact = page.locator('.regions-cursor text', { hasText: /^581/ });
+   const exact = page.locator('.regions-axis text', { hasText: /^581/ });
    await expect(exact).toBeVisible();
    await expect(exact).toHaveClass(/regions-axis-selected/);
+});
+
+test('the year axis stays in view when the page scrolls past the first lanes (R2-3)', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1440, height: 500 });
+   await gotoReady(page, '/timeline/regions?win=-700..-500&year=-600');
+   // The fixture has two lanes: room under the chart lets the page scroll the first lane out of view.
+   await page.evaluate(() => { document.body.style.paddingBottom = '1500px'; });
+   const last = page.getByRole('img', { name: /^Babylonia ·/ });
+   await last.evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
+   const axis = page.locator('.regions-axis');
+   await expect.poll(async () => (await axis.boundingBox())!.y).toBeLessThan(80);
+   const firstLane = (await page.getByRole('img', { name: /^Judah ·/ }).boundingBox())!;
+   expect(firstLane.y).toBeLessThan(0);
+   const inView = await axis.locator('text.regions-tick').evaluateAll(nodes => nodes.filter(node => {
+      const r = node.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
+   }).length);
+   expect(inView).toBeGreaterThanOrEqual(3);
+   await expect(axis.locator('.tl-year-flag')).toBeInViewport();
+});
+
+test('on a phone the flag has no caption, tick labels stay readable and dragging the flag moves the year (R2-4)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-700..-500&year=-640');
+   const axis = page.locator('.regions-axis');
+   await expect(axis).toHaveAttribute('data-bare');
+   await expect(axis.locator('.tl-year-flag .tl-chart-label')).toBeHidden();
+   await expect(axis.locator('.tl-year-readout')).toHaveText(/Year · 641 B\.C\.E\./);
+   await expect.poll(() => axis.locator('text.regions-tick').evaluateAll(nodes => nodes.filter(node => {
+      const r = node.getBoundingClientRect();
+      return r.width > 0 && r.left >= 0 && r.right <= window.innerWidth;
+   }).length)).toBeGreaterThanOrEqual(2);
+   const hit = axis.locator('.tl-year-flag-hit');
+   const box = (await hit.boundingBox())!;
+   const x = box.x + box.width / 2, y = box.y + box.height / 2;
+   await hit.dispatchEvent('pointerdown', { pointerId: 7, pointerType: 'touch', button: 0, clientX: x, clientY: y, isPrimary: true });
+   for (const dx of [ 20, 40, 60 ]) {
+      await hit.dispatchEvent('pointermove', { pointerId: 7, pointerType: 'touch', clientX: x + dx, clientY: y, isPrimary: true });
+   }
+   await hit.dispatchEvent('pointerup', { pointerId: 7, pointerType: 'touch', clientX: x + 60, clientY: y, isPrimary: true });
+   await expect(page).toHaveURL(url => Number(url.searchParams.get('year')) > -640);
+   await expect(page.getByRole('button', { name: 'Release the year' })).toBeVisible();
 });

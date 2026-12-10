@@ -99,10 +99,12 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, yearSource, 
  * follows the scroller sideways; a pan or a pinch of the drawing is mirrored onto it.
  * On phones and touch screens the flag has no caption and can be dragged; the year is also read at the left edge (R2-4).
  */
-function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag }: {
+function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag, events }: {
    scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; hasLanes: boolean;
    yearSource: RegionYearSource; yearKey: string; narrow: boolean; touch: boolean; chart: ReturnType<typeof useChartScroll>;
    onDrag?(clientX: number): void;
+   /** A tap or click on the flag's handle, which lies over the first lane, acts as one on the chart. */
+   events: Pick<React.HTMLAttributes<HTMLDivElement>, 'onPointerDownCapture' | 'onClick'>;
 }) {
    const locale = useLocale();
    const caption = useYearFlagCaption(pinned);
@@ -136,7 +138,7 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
       return () => { scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
    }, [chart, narrow]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
-   return <div ref={ref} className="regions-axis" aria-hidden="true" style={style}
+   return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events}
       data-caption-clash={clash || undefined} data-bare={bare || undefined}>
       <div ref={track} className="regions-axis-track" style={narrow ? { width: VIEW_WIDTH } : undefined}>
          <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
@@ -240,16 +242,29 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       window.clearTimeout(dragCommit.current);
       dragCommit.current = window.setTimeout(() => commitYear(), 200);
    };
-   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart };
+   const onPointerDownCapture = (e: React.PointerEvent) => {
+      pointerType.current = e.pointerType;
+      canPan.current = !(e.target as Element).closest('button');
+   };
+   const onClick = (e: React.MouseEvent) => {
+      const value = pointerYear(e);
+      if (value === null) return;
+      // There is no pointer to follow on touch: a tap pins the year where it lands (5.9).
+      if (pointerType.current === 'touch') {
+         commitYear(value);
+         setPinned(true);
+         return;
+      }
+      if (!pinned) commitYear(value);
+      setPinned(!pinned);
+   };
+   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart, events: { onPointerDownCapture, onClick } };
    return <>
    <RegionsAxis {...axisProps} hasLanes={families.length > 0} onDrag={narrow || touch || pinned ? dragYear : undefined} />
    <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
       onVisible={onVisible} hostProps={{
          className: 'regions-chart',
-         onPointerDownCapture: e => {
-            pointerType.current = e.pointerType;
-            canPan.current = !(e.target as Element).closest('button');
-         },
+         onPointerDownCapture,
          onPointerMove: e => {
             if (pinned || e.buttons || e.pointerType === 'touch') return;
             const value = pointerYear(e);
@@ -257,18 +272,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
          },
          onPointerLeave: () => commitYear(),
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
-         onClick: e => {
-            const value = pointerYear(e);
-            if (value === null) return;
-            // There is no pointer to follow on touch: a tap pins the year where it lands (5.9).
-            if (pointerType.current === 'touch') {
-               commitYear(value);
-               setPinned(true);
-               return;
-            }
-            if (!pinned) commitYear(value);
-            setPinned(!pinned);
-         },
+         onClick,
       }}>
       <div className="regions-layers">
          {lanesToDraw}

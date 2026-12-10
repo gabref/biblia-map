@@ -169,12 +169,14 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
 function useArticleTitle(title: string | null): void {
    const t = useT();
    const page = t('research.title');
+   // A new location object on every href change (language chip, `?set=`, filters): the shell resets the title each time.
+   const location = useRoute();
    useEffect(() => {
       if (!title) return undefined;
       let live = true;
       queueMicrotask(() => { if (live) document.title = t('shell.title.page', { page: `${title} · ${page}` }); });
       return () => { live = false; };
-   }, [ title, page, t ]);
+   }, [ title, page, t, location ]);
 }
 
 export function ResearchPage({ articleId, params }: ResearchPageProps): React.ReactElement {

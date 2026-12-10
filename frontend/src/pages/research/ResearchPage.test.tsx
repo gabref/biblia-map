@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useRoute } from '../../routing/routes';
@@ -168,5 +169,25 @@ it('on a phone, /research is the list alone and an article has a back link and n
 it('names the open article in the tab title', async () => {
    renderPage('/research/seventy-years');
    await screen.findByText('<b>not html</b>');
+   await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
+});
+
+it('keeps the article in the tab title when the language chip changes the URL', async () => {
+   function Shell(): React.ReactElement {
+      const location = useRoute();
+      // Like the shell's own title effect: it runs again, after the page's, on every href change.
+      useEffect(() => { document.title = 'Research · BibliaMap'; }, [location]);
+      return <RoutedResearch />;
+   }
+   const { requests } = mockTimelineFetch();
+   void requests;
+   window.history.replaceState(null, '', '/research/seventy-years');
+   render(<Shell />);
+   await screen.findByText('<b>not html</b>');
+   await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
+   const chips = screen.getAllByRole('button', { pressed: false }).filter(b => /Italian|Portuguese/.test(b.textContent ?? ''));
+   expect(chips.length).toBeGreaterThan(0);
+   fireEvent.click(chips[0]);
+   await vi.waitFor(() => expect(window.location.search).toContain('body='));
    await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
 });

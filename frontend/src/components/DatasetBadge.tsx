@@ -1,7 +1,7 @@
 import { Database } from 'lucide-react';
 import { useEffect } from 'react';
 
-import { INTL_TAGS, hasMessage, normalizeLocale, setDatasetLocaleHint, translate, useLocale, type Locale } from '../i18n';
+import { hasMessage, normalizeLocale, setDatasetLocaleHint, translate, useLocale, type Locale } from '../i18n';
 import type { DatasetRegistryEntry } from '../types/generated';
 
 interface DatasetBadgeProps {
@@ -10,41 +10,23 @@ interface DatasetBadgeProps {
    onChange: (datasetId: string) => void;
 }
 
-const displayNames = new Map<Locale, Intl.DisplayNames | null>();
-
-/** "Italian" in the registry → "Italian" / "italiano", via Intl.DisplayNames when available. */
-function languageName(language: string, locale: Locale): string {
-   const code = normalizeLocale(language);
-
-   if (!code) {
-      return language;
-   }
-
-   if (!displayNames.has(locale)) {
-      try {
-         displayNames.set(locale, new Intl.DisplayNames([ INTL_TAGS[locale] ], { type: 'language' }));
-      } catch {
-         displayNames.set(locale, null);
-      }
-   }
-
-   const name = displayNames.get(locale)?.of(code) ?? language;
-
-   return name.charAt(0).toLocaleUpperCase(INTL_TAGS[locale]) + name.slice(1);
+/** "Italian" in the registry → "IT"; a language we do not know keeps its registry name. */
+function languageCode(language: string): string {
+   return normalizeLocale(language)?.toUpperCase() ?? language;
 }
 
 /**
- * Plain-language edition name, e.g. "Study Bible (English, 2026)". Unknown editions fall back
- * to their publication symbol.
+ * Short edition name, e.g. "Study Bible (EN) 2026", as Home and the settings sheet show it, so
+ * it fits the sidebar and the tablet bar. Unknown editions fall back to their publication symbol.
  */
 export function datasetDisplayName(dataset: DatasetRegistryEntry, locale: Locale): string {
    const key = `shell.dataset.name.${dataset.publicationSymbol.toLowerCase()}`;
    const name = hasMessage(key) ? translate(locale, key) : dataset.publicationSymbol;
-   const language = languageName(dataset.language, locale);
+   const code = languageCode(dataset.language);
 
    return dataset.publicationYear
-      ? translate(locale, 'shell.dataset.option', { name, language, year: dataset.publicationYear })
-      : translate(locale, 'shell.dataset.optionNoYear', { name, language });
+      ? translate(locale, 'shell.dataset.option', { name, code, year: dataset.publicationYear })
+      : translate(locale, 'shell.dataset.optionNoYear', { name, code });
 }
 
 /**

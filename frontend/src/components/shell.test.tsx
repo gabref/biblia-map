@@ -8,6 +8,7 @@ import { DatasetBadge, datasetDisplayName } from './DatasetBadge';
 import { ErrorState } from './ErrorState';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LoadingShimmer } from './LoadingShimmer';
+import { orderNavItems, type NavOrderId } from './navOrder';
 import { ShellSettingsSheet } from './ShellSettingsSheet';
 
 afterEach(() => {
@@ -44,10 +45,11 @@ describe('LanguageSwitcher', () => {
 });
 
 describe('DatasetBadge', () => {
-   it('shows plain edition names without trailing spaces', () => {
-      expect(datasetDisplayName(datasets[0], 'en')).toBe('Study Bible (English, 2026)');
-      expect(datasetDisplayName(datasets[1], 'it')).toBe('Edizione per lo studio (Italiano, 2026)');
-      expect(datasetDisplayName(datasets[2], 'en')).toBe('Xyz (English)');
+   it('shows short edition names that fit the sidebar, without trailing spaces', () => {
+      expect(datasetDisplayName(datasets[0], 'en')).toBe('Study Bible (EN) 2026');
+      expect(datasetDisplayName(datasets[1], 'it')).toBe('Bibbia per lo studio (IT) 2026');
+      expect(datasetDisplayName(datasets[2], 'en')).toBe('Xyz (EN)');
+      expect(datasetDisplayName({ ...datasets[2], language: 'Klingon' }, 'en')).toBe('Xyz (Klingon)');
 
       render(<DatasetBadge datasets={datasets} selectedDatasetId="nwtsty" onChange={() => undefined} />);
       expect(screen.getByLabelText('Bible edition')).toHaveValue('nwtsty');
@@ -116,5 +118,19 @@ describe('ShellSettingsSheet', () => {
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
       expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');
+   });
+});
+
+describe('orderNavItems', () => {
+   const items = ([ 'home', 'verse', 'read', 'insights', 'timeline', 'research', 'contribute', 'study' ] as NavOrderId[]).map((id) => ({ id }));
+   const ids = (layout: Parameters<typeof orderNavItems>[1]): string[] => orderNavItems(items, layout).map((item) => item.id);
+
+   it('puts the study pages first in the sidebar, then the Timeline section', () => {
+      expect(ids('sidebar')).toEqual([ 'home', 'verse', 'read', 'insights', 'study', 'timeline', 'research', 'contribute' ]);
+   });
+
+   it('keeps the bar order on tablets and drops Research and Contribute on phones', () => {
+      expect(ids('tablet')).toEqual([ 'home', 'verse', 'read', 'insights', 'timeline', 'research', 'contribute', 'study' ]);
+      expect(ids('phone')).toEqual([ 'home', 'verse', 'read', 'insights', 'timeline', 'study' ]);
    });
 });

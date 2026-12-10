@@ -9,6 +9,7 @@ import { ShellSettingsSheet } from './components/ShellSettingsSheet';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
+import { orderNavItems, SIDEBAR_SECTION_START } from './components/navOrder';
 import { loadDatasets } from './data/generated';
 import { useAsyncData } from './hooks/useAsyncData';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -433,7 +434,7 @@ export function App(): React.ReactElement {
                : null;
    // On a phone Research and Contribute have no tab: they are parts of the Timeline section (design 2.2).
    const activeNav: NavId | null = phone && (routeNav === 'research' || routeNav === 'contribute') ? 'timeline' : routeNav;
-   const tabItems = phone ? navItems.filter((item) => item.id !== 'research' && item.id !== 'contribute') : navItems;
+   const tabItems = orderNavItems(navItems, phone ? 'phone' : sidebarWide ? 'sidebar' : 'tablet');
    const navRef = useSlidingIndicator<HTMLElement>(activeNav ?? 'none');
 
    if (datasetsState.error) {
@@ -514,6 +515,7 @@ export function App(): React.ReactElement {
 
                   return (
                      <Fragment key={item.id}>
+                        {sidebarWide && item.id === SIDEBAR_SECTION_START ? <span className="nav-sep" aria-hidden="true" /> : null}
                         <AppLink
                            data-nav={item.id}
                            href={item.href}

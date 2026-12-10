@@ -107,7 +107,7 @@
    .brand-title {
       display: block;
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: var(--text-xl);
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.015em;
@@ -218,6 +218,20 @@
 
    .nav-link:is([data-nav="timeline"], [data-nav="research"], [data-nav="contribute"])::before {
       background: var(--select);
+   }
+
+   /* Sidebar only: the study pages above, the Timeline section below (rendered above 1100px). */
+   .nav-sep {
+      display: block;
+      height: 1px;
+      margin-block: var(--space-2);
+      background: var(--line);
+   }
+
+   @media (max-width: 1100px) {
+      .nav-sep {
+         display: none;
+      }
    }
 
    /* The top bar's settings button (edition, language, theme) exists on phones only. */
@@ -567,7 +581,7 @@
       }
 
       .brand-title {
-         font-size: 1.125rem;
+         font-size: var(--text-lg);
       }
 
       .brand-subtitle,
@@ -850,7 +864,7 @@
       min-width: 1rem;
       margin: 0;
       padding: 0 3px;
-      font-size: 0.625rem;
+      font-size: var(--text-2xs);
    }
 
    .is-rail .nav-sublist,

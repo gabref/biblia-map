@@ -31,6 +31,18 @@ describe('StudyPage', () => {
       expect(screen.getByText('No notes yet')).toBeInTheDocument();
    });
 
+   it('words the empty collections hint for touch without the B key', () => {
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query.includes('pointer: coarse'),
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+      renderAt('/study');
+
+      expect(screen.getByText(/tap Save to keep it here/)).toBeInTheDocument();
+      expect(screen.queryByText(/B key/)).toBeNull();
+   });
+
    it('lists history and creates a collection inline', () => {
       recordVisit({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }, { datasetId: 'nwtsty' });
       addBookmark('43.3.16');

@@ -12,11 +12,12 @@ import { VerseLink } from '../components/VerseLink';
 import { VerseSearchPanel } from '../components/VerseSearch';
 import { useIdleReady } from '../hooks/useIdleReady';
 import { useInView } from '../hooks/useInView';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useT, type MessageKey } from '../i18n';
 import { cx } from '../lib/cx';
 import { AppLink } from '../routing/AppLink';
 import { datasetDescriptionKey, datasetName } from '../routing/datasetNames';
-import { insightsHref, researchHref, type RouteParams, type VerseLocation } from '../routing/routes';
+import { contributeHref, insightsHref, researchHref, type RouteParams, type VerseLocation } from '../routing/routes';
 import { bookDisplayName, resultHref, searchCitations, useSearchData, useVersePreview, type SearchData } from '../search';
 import { parseVerseKey, useHistory } from '../study/store';
 import type { DatasetRegistryEntry } from '../types/generated';
@@ -46,7 +47,7 @@ export const HOME_EXAMPLES: readonly Example[] = [
    { ref: { bookNumber: 1, chapterNumber: 3, verseNumber: 15 }, meta: 'home.examples.gen315' },
 ];
 
-const TRY_QUERIES = [ 'Gv 3:16', 'Ps 23', '1 Cor 13', 'Rivelazione 21:4' ];
+const TRY_KEYS: readonly MessageKey[] = [ 'home.try.1', 'home.try.2', 'home.try.3', 'home.try.4' ];
 const HINT_KEY = 'bibliamap-home-hint-dismissed';
 
 function labelFor(data: SearchData, ref: VerseLocation): string {
@@ -97,6 +98,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
    const t = useT();
    const data = useSearchData(datasetId);
    const history = useHistory();
+   const touch = useMediaQuery('(hover: none) and (pointer: coarse)');
    const [ examplesRef, examplesInView ] = useInView<HTMLElement>('0px 0px 200px 0px');
    const loadExamples = useIdleReady(examplesInView);
    const [ hintDismissed, setHintDismissed ] = useState(() => readStoredValue(HINT_KEY) === '1');
@@ -123,7 +125,8 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
             </div>
             <p className="home-hero__try">
                <span>{t('home.hero.try')}</span>
-               {TRY_QUERIES.map((query) => {
+               {TRY_KEYS.map((key) => {
+                  const query = t(key);
                   const result = searchCitations(query, data)[0];
 
                   return result ? (
@@ -149,7 +152,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                   <li>
                      <Search size={18} aria-hidden="true" />
                      <span>
-                        <strong>{t('home.steps.searchTitle')}</strong> {t('home.steps.searchBody')}
+                        <strong>{t('home.steps.searchTitle')}</strong> {t(touch ? 'home.steps.searchBodyTouch' : 'home.steps.searchBody')}
                      </span>
                   </li>
                   <li>
@@ -161,7 +164,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                   <li>
                      <BookmarkPlus size={18} aria-hidden="true" />
                      <span>
-                        <strong>{t('home.steps.saveTitle')}</strong> {t('home.steps.saveBody')}
+                        <strong>{t('home.steps.saveTitle')}</strong> {t(touch ? 'home.steps.saveBodyTouch' : 'home.steps.saveBody')}
                      </span>
                   </li>
                </ol>
@@ -246,6 +249,9 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                </AppLink>
                <AppLink href={researchHref(undefined, params)} className="home-insights__research">
                   {t('timeline.layout.researchLink')}
+               </AppLink>
+               <AppLink href={contributeHref(params)} className="home-insights__research">
+                  {t('contribute.nav')}
                </AppLink>
             </Card>
          </div>

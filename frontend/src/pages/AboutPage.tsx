@@ -105,6 +105,14 @@ export function AboutPage({ datasetId, params }: AboutPageProps): React.ReactEle
          ),
          action: 'about.shortcuts.zoom',
       },
+      {
+         keys: (
+            <>
+               <Kbd>g</Kbd> <Kbd>h</Kbd> <Kbd>s</Kbd> <Kbd>r</Kbd> <Kbd>i</Kbd> <Kbd>t</Kbd> <Kbd>m</Kbd>
+            </>
+         ),
+         action: 'about.shortcuts.goto',
+      },
       { keys: <Kbd>Esc</Kbd>, action: 'about.shortcuts.close' },
       { keys: <Kbd>?</Kbd>, action: 'about.shortcuts.help' },
    ];

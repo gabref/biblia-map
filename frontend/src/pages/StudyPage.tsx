@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { Button, Card, CardHeader, EmptyState, IconButton, useToast } from '../components/ui';
 import { VerseLink, fallbackVerseLabel } from '../components/VerseLink';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useT } from '../i18n';
 import { cx } from '../lib/cx';
 import { DEFAULT_VERSE, navigate, studyHref, useRoute, verseHref, type RouteParams } from '../routing/routes';
@@ -109,6 +110,7 @@ function StudyOverview({ params }: { params: RouteParams }): React.ReactElement 
 function CollectionsPanel({ params }: { params: RouteParams }): React.ReactElement {
    const t = useT();
    const { collections, bookmarks } = useBookmarks();
+   const touch = useMediaQuery('(hover: none) and (pointer: coarse)');
    const [ name, setName ] = useState('');
    const [ creating, setCreating ] = useState(false);
    const drag = useDragReorder((id, toIndex) => moveCollection(id, toIndex));
@@ -210,7 +212,7 @@ function CollectionsPanel({ params }: { params: RouteParams }): React.ReactEleme
             <EmptyState
                icon={<BookOpen size={20} />}
                title={t('study.collections.emptyTitle')}
-               description={t('study.collections.emptyBody')}
+               description={t(touch ? 'study.collections.emptyBodyTouch' : 'study.collections.emptyBody')}
                action={(
                   <Button variant="primary" size="sm" onClick={() => navigate(verseHref(DEFAULT_VERSE, params))}>
                      {t('study.collections.emptyAction')}

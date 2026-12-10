@@ -1849,6 +1849,26 @@
       inset-inline: min(-4px, calc((100% - var(--tap-min)) / 2));
       content: "";
    }
+
+   /* A cluster's books sit in one caption line: a hit area around each would cover its neighbours and the verse
+      chips below, so each book is a 44px target of its own and the line wraps between them. */
+   .ins-cluster__books {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+   }
+
+   .ins-cluster__books .ins-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--tap-min);
+      min-height: var(--tap-min);
+   }
+
+   .ins-cluster__books .ins-link::after {
+      content: none;
+   }
 }
 
 @media (prefers-reduced-motion: reduce) {

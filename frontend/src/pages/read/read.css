@@ -840,5 +840,10 @@
       .read-cc__chapters a {
          min-width: var(--tap-min);
       }
+
+      /* The small Heatmap chip has an 11px hit-area margin: a row gap that wide keeps it off the filter tabs. */
+      .read-toolbar {
+         row-gap: var(--space-3);
+      }
    }
 }

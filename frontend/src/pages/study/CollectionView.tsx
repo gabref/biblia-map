@@ -169,7 +169,7 @@ export function CollectionView({ collectionId, datasetId, params }: CollectionVi
                      title={t('study.collection.emptyTitle')}
                      description={t('study.collection.emptyBody')}
                      action={(
-                        <Button variant="primary" size="sm" onClick={() => navigate(verseHref(DEFAULT_VERSE, params))}>
+                        <Button variant="primary" onClick={() => navigate(verseHref(DEFAULT_VERSE, params))}>
                            {t('study.collections.emptyAction')}
                         </Button>
                      )}

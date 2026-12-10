@@ -1028,7 +1028,7 @@ export const it: Messages = {
    'timeline.main.releaseYear': 'Sblocca anno',
    'timeline.main.yearOutsideWindow': '{year} (fuori dalla finestra visibile)',
    'timeline.main.yearLineHint': 'Passa col mouse sul grafico. Un clic sullo sfondo fissa la riga dell’anno, un altro la sblocca.',
-   'timeline.main.yearLineTouch': 'Con “Linea dell’anno” attiva, tocca il grafico per fissare l’anno.',
+   'timeline.main.yearLineTouch': 'Con “Riga dell’anno” attiva, tocca il grafico per fissare l’anno.',
    'timeline.main.selectedChapter': 'Capitolo selezionato',
    'timeline.main.writtenOn': 'scritto {date}',
    'timeline.main.pinned': 'Fissati',
@@ -1078,6 +1078,15 @@ export const it: Messages = {
    'timeline.main.sections': 'Sezioni del capitolo',
    'timeline.main.verses': 'Versetti {range}',
    'timeline.main.axisYear': 'Anno (0 = 1 a.E.V.)',
+   'timeline.main.chapterHint': 'Clicca per fissare il capitolo',
+   'timeline.main.outside': '(fuori dal periodo)',
+   'timeline.main.until': 'fino al {date}',
+   'timeline.main.from': 'dal {date}',
+   'timeline.main.zoomNumbered': 'Zoom: quadrati dei capitoli ingranditi, con il numero del capitolo.',
+   'timeline.main.zoomEnlarged': 'Zoom: quadrati dei capitoli ingranditi.',
+   'timeline.main.gapYears': '{years} anni',
+   'timeline.main.future': 'futuro',
+   'timeline.main.writtenRefers': 'scritto {date} → {refers}',
    // ---- end timeline.main.* ----
 
    // ---- timeline.regions.* (Track T2) ----

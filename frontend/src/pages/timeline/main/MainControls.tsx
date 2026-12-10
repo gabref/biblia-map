@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Book } from '../../../timeline/contract';
@@ -40,9 +41,26 @@ export function MainZoomBar({ window, onWindow }: { window: MainWindow; onWindow
  * Lanes, zoom bar and "Show" chips. Narrow (`inSheet`), inside the filters sheet: the lanes group is open in place
  * (no nested disclosure) and the zoom bar is left out (the view draws it under the chart).
  */
-export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, inSheet = false }: OptionProps & {
+/** The year line's note, written by the chart on every year step without re-rendering the view (I-5). */
+export interface NoteSink { set: ((note: string) => void) | null; last: string }
+export function createNoteSink(): NoteSink { return { set: null, last: '' }; }
+export function useNoteSink(sink: NoteSink): (note: string) => void {
+   return useCallback((note: string) => { sink.last = note; sink.set?.(note); }, [sink]);
+}
+function SinkNote({ sink, fallback }: { sink: NoteSink; fallback: string }): React.ReactElement {
+   const [note, setNote] = useState(sink.last);
+   useEffect(() => {
+      sink.set = setNote;
+      setNote(sink.last);
+      return () => { if (sink.set === setNote) sink.set = null; };
+   }, [sink]);
+   return <small>{note || fallback}</small>;
+}
+export function MainControls({ lanes, onLanes, options, onOptions, zones, window, onWindow, yearNote, marksNote = null, inSheet = false }: OptionProps & {
    lanes: ReadonlySet<MainLane>; onLanes(lanes: Set<MainLane>): void; zones: ReturnType<typeof useZoneWidths>;
-   window: MainWindow; onWindow(window: MainWindow): void; yearNote: string; inSheet?: boolean;
+   window: MainWindow; onWindow(window: MainWindow): void; yearNote: NoteSink; inSheet?: boolean;
+   /** The chapter squares are enlarged by the zoom (M-6): 'numbered' when they carry the chapter number. */
+   marksNote?: 'enlarged' | 'numbered' | null;
 }): React.ReactElement {
    const t = useT(), coarse = useMediaQuery('(pointer: coarse)');
    const onlyBible = !zones.widths.modern && !zones.widths.future;
@@ -67,12 +85,13 @@ export function MainControls({ lanes, onLanes, options, onOptions, zones, window
             {t('timeline.yearLine.label')}</button>
          <button type="button" className="main-mini" onClick={onlyBible ? zones.showAll : zones.onlyBible}>
             {t(onlyBible ? 'timeline.zone.showAll' : 'timeline.zone.onlyBible')}</button>
-         {options.yearLine && <small>{yearNote || t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')}</small>}
+         {options.yearLine && <SinkNote sink={yearNote} fallback={t(coarse ? 'timeline.main.yearLineTouch' : 'timeline.main.yearLineHint')} />}
+         {marksNote && <small>{t(marksNote === 'numbered' ? 'timeline.main.zoomNumbered' : 'timeline.main.zoomEnlarged')}</small>}
       </div>
    </section>;
 }
 
-export const defaultOptions: MainOptions = { allCurves: false, hideLow: false, arrowLabels: true, yearLine: false };
+export const defaultOptions: MainOptions = { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true };
 /**
  * Controls that differ from their default (design 4.1.1): the set, each lane switched off, each "Show" option, a chosen
  * book, "All curves", "Hide uncertain". Modern era and Future both closed is the state "Bible times only": it counts

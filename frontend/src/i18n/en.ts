@@ -1084,6 +1084,15 @@ export const en = {
    'timeline.main.sections': 'Chapter sections',
    'timeline.main.verses': 'Verses {range}',
    'timeline.main.axisYear': 'Year (0 = 1 B.C.E.)',
+   'timeline.main.chapterHint': 'Click to pin this chapter',
+   'timeline.main.outside': '(outside the period)',
+   'timeline.main.until': 'until {date}',
+   'timeline.main.from': 'from {date}',
+   'timeline.main.zoomNumbered': 'Zoom: chapter squares enlarged, with the chapter number.',
+   'timeline.main.zoomEnlarged': 'Zoom: chapter squares enlarged.',
+   'timeline.main.gapYears': '{years} years',
+   'timeline.main.future': 'future',
+   'timeline.main.writtenRefers': 'written {date} → {refers}',
    // ---- end timeline.main.* ----
 
    // ---- timeline.regions.* (Track T2) ----

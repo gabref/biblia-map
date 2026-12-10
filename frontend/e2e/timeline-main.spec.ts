@@ -43,22 +43,33 @@ test('the chart has a table alternative', async ({ page }) => {
    await expect(page.getByRole('table')).toContainText('Jeremiah 25');
 });
 
-test('positions, pins and releases a year with the keyboard', async ({ page }, testInfo) => {
+test('positions, pins and releases a year with the keyboard (the year line is on by default)', async ({ page }, testInfo) => {
    await gotoReady(page, '/timeline?win=-1925..-1905');
-   // On a phone the option is in the filters sheet.
-   const sheet = isMobileProject(testInfo);
-   if (sheet) await page.getByRole('button', { name: /^Filters/ }).click();
-   await page.getByRole('button', { name: 'Year line', exact: true }).press('Enter');
-   if (sheet) await page.getByRole('button', { name: 'Done' }).click();
+   const phone = isMobileProject(testInfo);
+   await expect(page.getByRole('button', { name: /^Filters/ })).toBeVisible();
    const slider = page.getByRole('slider', { name: 'Year line' });
    const flag = page.locator('.tl-year-flag');
+   const pinned = page.locator('.tl-year-flag', { hasText: 'year pinned' });
    const isaac = page.locator('.main-drawing').getByText('Isaac', { exact: true });
+   // On a touch screen focusing the slider does not set the year: move it away and back.
+   await slider.press('End');
    await slider.press('Home');
    await expect(flag).toContainText('1926 B.C.E.');
    await expect(isaac).toHaveCSS('font-weight', '500');
    for (let i = 0; i < 8; i++) await slider.press('ArrowRight');
    await expect(flag).toContainText('1918 B.C.E.');
    await expect(isaac).toHaveCSS('font-weight', '700');
+   if (phone) {
+      // Touch: the slider sets the year by hand; "Release year" gives the line back to the selected chapter.
+      await expect(pinned).toHaveCount(1);
+      await slider.press('Tab');
+      await expect(page.getByRole('button', { name: 'Release year' })).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(pinned).toHaveCount(0);
+      return;
+   }
+   // From 900px with a mouse the slider row is there for the keyboard: it shows while it holds the focus.
+   await expect(slider).toBeVisible();
    await slider.press('Tab');
    await expect(page.getByRole('button', { name: 'Pin year' })).toBeFocused();
    await page.keyboard.press('Enter');
@@ -66,6 +77,135 @@ test('positions, pins and releases a year with the keyboard', async ({ page }, t
    await page.keyboard.press('Space');
    await expect(flag).toHaveCount(0);
    await expect(isaac).toHaveCSS('font-weight', '500');
+});
+
+test('desktop: hovering a chapter names it, and its years appear on both axes', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const mark = page.locator('[data-main-pinch-marks] [data-chapter="daniel-2"]');
+   await mark.scrollIntoViewIfNeeded();
+   const box = (await mark.boundingBox())!;
+   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   const card = page.getByRole('tooltip');
+   await expect(card).toContainText('Daniel 2');
+   await expect(card).toContainText('Click to pin');
+   await expect(page.locator('[data-chapter-label="daniel-2"]').first()).toHaveText('Dan 2');
+   // Its exact writing year is a selected tick of the writing axis.
+   await expect(page.locator('.main-axis-plate', { hasText: /^604( B\.C\.E\.)?$/ }).first()).toBeVisible();
+   await page.mouse.move(5, 5);
+   await expect(card).toHaveCount(0);
+});
+for (const [id, name, url] of [['daniel-2', 'Daniel 2', '/timeline'], ['jeremiah-52', 'Jeremiah 52', '/timeline?win=-620..-560']] as const) {
+test(`desktop: ${name} hovered for 1.5 s keeps its card and does not move (no flicker, I-1)`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, url);
+   const mark = page.locator(`[data-main-pinch-marks] [data-chapter="${id}"]`);
+   await mark.scrollIntoViewIfNeeded();
+   const header = page.locator('.main-chapter-header'), chart = page.locator('.main-drawing svg').first();
+   const before = { header: (await header.boundingBox())!.height, chart: (await chart.boundingBox())!.height };
+   const box = (await mark.boundingBox())!;
+   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   const card = page.getByRole('tooltip');
+   await expect(card).toContainText(name);
+   // Neither the header above the chart nor the chart itself changes height with the focus.
+   expect((await header.boundingBox())!.height).toBe(before.header);
+   expect((await chart.boundingBox())!.height).toBe(before.chart);
+   const ys: number[] = [];
+   for (let i = 0; i < 6; i++) {
+      ys.push((await mark.boundingBox())!.y);
+      await expect(card).toHaveCount(1);
+      await page.waitForTimeout(250);
+   }
+   expect(new Set(ys.map(y => Math.round(y))).size).toBe(1);
+   expect(Math.abs(ys[0] - box.y)).toBeLessThan(1);
+});
+}
+
+test('phone: the year readout stays on screen with the lower axis in view, and a drag on it moves the year (I-4)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const readout = page.locator('[data-main-year-chip] .tl-year-readout');
+   await expect(readout).toContainText('625 B.C.E.');
+   const svg = page.getByRole('img', { name: /written/ });
+   const top = (await svg.boundingBox())!;
+   // The referred axis is about 45% down the chart: bring it to the middle of the screen.
+   await page.evaluate(y => window.scrollBy(0, y), top.y + top.height * 0.45 - 300);
+   const box = (await readout.boundingBox())!;
+   expect(box.y).toBeGreaterThanOrEqual(0);
+   expect(box.y + box.height).toBeLessThan(page.viewportSize()!.height);
+   expect(await readout.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(13);
+   // Not under the app's top bar: once the bar has settled after the scroll, the chip is what a finger at its centre touches.
+   await expect.poll(async () => {
+      const now = (await readout.boundingBox())!;
+      return page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-main-year-chip]'), [now.x + now.width / 2, now.y + now.height / 2]);
+   }).toBe(true);
+   const chip = (await readout.boundingBox())!;
+   await page.mouse.move(chip.x + chip.width / 2, chip.y + chip.height / 2);
+   await page.mouse.down();
+   await page.mouse.move(chip.x + chip.width / 2 + 60, chip.y + chip.height / 2, { steps: 5 });
+   await page.mouse.up();
+   await expect(readout).not.toContainText('625 B.C.E.');
+});
+test('phone: the year line is set on load at the selected chapter, and a tap on empty chart moves it', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const flag = page.locator('.tl-year-flag');
+   await expect(flag).toContainText('625 B.C.E.');
+   await expect(page.locator('.main-chapter-written')).toContainText('written 625 B.C.E. →');
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   await expect.poll(async () => { const a = await region.evaluate(el => el.scrollLeft); await page.waitForTimeout(150); return a === await region.evaluate(el => el.scrollLeft); }).toBe(true);
+   // Low in the chart (the world lane), away from every chapter mark: scroll that part into view first.
+   const svg = page.getByRole('img', { name: /written/ });
+   const top = (await svg.boundingBox())!;
+   await page.evaluate(y => window.scrollBy(0, y), top.y + top.height - 400);
+   // A tap during a (smooth) scroll only stops the scroll: wait until the page is still.
+   await expect.poll(async () => { const a = await page.evaluate(() => window.scrollY); await page.waitForTimeout(150); return a === await page.evaluate(() => window.scrollY); }).toBe(true);
+   const box = (await svg.boundingBox())!, scroller = (await region.boundingBox())!;
+   await page.touchscreen.tap(scroller.x + 40, box.y + box.height - 20);
+   await expect(page.locator('.tl-year-flag', { hasText: 'year pinned' })).toHaveCount(1);
+   await expect(flag).not.toContainText('625 B.C.E.');
+});
+
+test('phone: dragging the year flag moves the year and does not scroll the chart', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const flag = page.locator('.tl-year-flag');
+   await expect(flag).toContainText('625 B.C.E.');
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   const still = async () => {
+      await expect.poll(async () => {
+         const a = [await region.evaluate(el => el.scrollLeft), await page.evaluate(() => window.scrollY)];
+         await page.waitForTimeout(150);
+         const b = [await region.evaluate(el => el.scrollLeft), await page.evaluate(() => window.scrollY)];
+         return a[0] === b[0] && a[1] === b[1];
+      }).toBe(true);
+   };
+   await still();
+   // Bring the flag (top of the drawing) below the sticky period strip.
+   const handle = page.locator('.tl-year-flag-hit');
+   await handle.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
+   await still();
+   const box = (await handle.boundingBox())!;
+   const x = Math.round(box.x + box.width / 2), y = Math.round(box.y + Math.min(box.height, 30) / 2);
+   expect(await handle.evaluate((el, point) => document.elementFromPoint(point.x, point.y) === el, { x, y })).toBe(true);
+   const left = await region.evaluate(el => el.scrollLeft), top = await page.evaluate(() => window.scrollY);
+   const cdp = await page.context().newCDPSession(page);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x, y } ] });
+   for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: x - i * 8, y } ] });
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   await expect(flag).not.toContainText('625 B.C.E.');
+   await expect(page.locator('.tl-year-flag', { hasText: 'year pinned' })).toHaveCount(1);
+   await expect(page.locator('.tl-year-readout')).toHaveAttribute('data-pinned', '');
+   await still();
+   expect(await region.evaluate(el => el.scrollLeft)).toBe(left);
+   expect(await page.evaluate(() => window.scrollY)).toBe(top);   // Near the right edge of the screen the hint turns left instead of being cut (design m-8).
+   const width = page.viewportSize()!.width;
+   const at = (await handle.boundingBox())!, hx = Math.round(at.x + at.width / 2);
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [ { x: hx, y } ] });
+   for (let i = 1; i <= 10; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [ { x: hx + (width - 40 - hx) * i / 10, y } ] });
+   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+   const hint = (await page.locator('.tl-year-flag .tl-chart-label').boundingBox())!;
+   expect(hint.x + hint.width).toBeLessThanOrEqual(width);
 });
 
 test('phone: the chart scrolls sideways at its natural width, with the zoom bar under it', async ({ page }, testInfo) => {

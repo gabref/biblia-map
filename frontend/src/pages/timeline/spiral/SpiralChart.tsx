@@ -19,9 +19,8 @@ import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
-import { whenMid } from '../../../timeline/format/dates';
 import type { Tick } from '../../../timeline/scale/ticks';
-import { SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
+import { singleYear, SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
 export const LABELS = ['books', 'events', 'people', 'eras', 'years'] as const;
 export type Label = typeof LABELS[number];
@@ -32,16 +31,22 @@ const zones = [
    { start: 1.03, end: 1.11, band: '--zone-modern' }, { start: 1.11, end: 1.17, band: '--zone-gap', dash: '1 4' },
 ].map(z => ({ ...z, guide: spiralArc(z.start, z.end), path: z.band && spiralArc(z.start, z.end, 4) }));
 
+/** Where the gap's length may go, nearest the prototype's spot (t 1.015, 28 out) first. */
+const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 1.025, 1.005 ]
+   .flatMap(t => [ 28, 40, 52, -14, -26 ].map(offset => [ t, offset ] as [ number, number ]));
 /** `font` is the label size in viewBox units: 12, or more where the drawing is scaled down (a tablet, design 1.3). */
-function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12) {
+export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12) {
    const boxes = createLabelBoxes();
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
    const placed: Array<{ text: string; x: number; y: number; fill: string }> = [];
    const em = font / 12;
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)'): boolean {
+   const dots = [ ...layout.positions.values() ];
+   /** `clearOfDots`: the label may not cover a chapter dot either (the gap's length, PM ruling). */
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false): boolean {
       const [x, y] = spiralPoint(t, offset), width = textWidth(text, font);
-      const left = x - width / 2;
-      if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, y - 11 * em, width, 15 * em, 2)) {
+      const left = x - width / 2, top = y - 11 * em, height = 15 * em;
+      if (clearOfDots && dots.some(([ dx, dy ]) => dx > left - 4 && dx < left + width + 4 && dy > top - 4 && dy < top + height + 4)) return false;
+      if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 2)) {
          placed.push({ x, y, text, fill });
          return true;
       }
@@ -50,7 +55,9 @@ function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, c
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
    // The zones after the Bible's time, with the gap's length (prototype): before the other labels, so they always show.
-   place(1.015, 28, translate(locale, 'timeline.spiral.gapYears'));
+   // The gap's length: the prototype's spot, else the nearest free one along the gap, never over chapter dots.
+   const gap = translate(locale, 'timeline.spiral.gapYears');
+   GAP_LABEL_SPOTS.some(([ t, offset ]) => place(t, offset, gap, 'var(--ink-2)', true));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));
    place(1.15, 30, translate(locale, 'timeline.zone.future'));
    if (labels.has('books')) for (const { book, t } of layout.books) place(t, 35, bookName(book, locale) ?? String(book), chapterColor(book));
@@ -167,8 +174,9 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    // Ticks across the spine at the year labels (prototype), and today's in the selection colour.
    // The spine's year ticks, once per render: round years, years with many chapters or events first, the selected
    // chapter's year exact (owner rule 2026-12-09).
-   const chapterYear = chapter ? whenMid(chapter.written) : null;
-   const selectedYears = useMemo(() => chapterYear === null ? undefined : [ Math.round(chapterYear) ], [chapterYear]);
+   // Only a date that names one year (exact or circa) is an exact tick: a range never is (PM ruling).
+   const chapterYear = chapter ? singleYear(chapter.written) : null;
+   const selectedYears = useMemo(() => chapterYear === null ? undefined : [ chapterYear ], [chapterYear]);
    const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }), [layout, locale, selectedYears]);
    const yearTicks = useMemo(() => labels.has('years') ? spineTicks(spiralTickYears(ticks).map(layout.time)) : '', [layout, labels, ticks]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);

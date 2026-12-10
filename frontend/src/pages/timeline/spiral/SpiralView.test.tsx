@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
+import { chartLabels } from './SpiralChart';
+import { spiralPoint } from './spiralGeometry';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
@@ -443,4 +445,18 @@ it('starts with the era folded on a landscape phone, then shows two rows with ac
       fireEvent.click(alive.getByRole('button', { name: 'Show all (11)' }));
       expect(alive.getAllByRole('listitem')).toHaveLength(11);
    } finally { vi.unstubAllGlobals(); }
+});
+
+it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', () => {
+   const gap = '⋯ 1,770 years ⋯';
+   const layout = (dots: Array<[ number, number ]>) => ({ positions: new Map(dots.map((d, i) => [ 'c' + i, d ])),
+      time: () => 0.5, books: [], events: [], eras: [] }) as never;
+   const free = chartLabels(layout([]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   expect([ free.x, free.y ]).toEqual(spiralPoint(1.015, 28));
+   // A dot under the prototype's spot: the label goes elsewhere, clear of it.
+   const dot = spiralPoint(1.015, 28);
+   const moved = chartLabels(layout([ dot ]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   expect([ moved.x, moved.y ]).not.toEqual(dot);
+   const width = gap.length * 12 * 0.54;
+   expect(Math.abs(dot[0] - moved.x) > width / 2 + 4 || dot[1] < moved.y - 15 || dot[1] > moved.y + 8).toBe(true);
 });

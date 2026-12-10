@@ -1,7 +1,7 @@
-import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
+import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
@@ -75,6 +75,12 @@ export function spiralYearLabels(years: readonly number[], locale: Locale, place
       // A one-digit B.C.E. year keeps its era: a bare "2" reads as a chord number (review m-7).
       if (place(year, tickLabel(year, locale, era || (year <= 0 && 1 - year < 10))) && year <= 0) era = false;
    }
+}
+/** The year of a date that names one year (exact or circa), else null: a range is never an exact tick (PM ruling). */
+export function singleYear(when: When | Instant | null | undefined): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
 }
 /** Chapters written and events per year (rounded): the spiral's notable years (owner rule 2026-12-09). */
 export function spiralYearCounts(years: Iterable<number>): Map<number, number> {

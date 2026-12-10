@@ -326,6 +326,17 @@ it('lists every person whatever the window, loading the minor people when idle (
    expect(chip).toHaveAttribute('aria-pressed', 'true');
 });
 
+it('a failed idle load of the minor people shows the inline error above a working chart, with retry', async () => {
+   renderView('', [ 'all/people-minor.json' ]);
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   await waitFor(() => expect(idle.scheduled).toBe(true));
+   await act(async () => { idle.flush(); });
+   expect(await screen.findByRole('button', { name: /retry|try again/i })).toBeVisible();
+   // The chart and its controls are still there.
+   expect(screen.getByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(screen.getByRole('heading', { name: /^All people/ })).toBeVisible();
+});
+
 it('writes the contemporaries header on one row, the year apart, the heading named by the whole sentence (R2-21)', async () => {
    renderView('?year=-600&win=-700..-500');
    const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });

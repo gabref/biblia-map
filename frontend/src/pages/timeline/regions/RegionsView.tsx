@@ -333,7 +333,10 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const selection = useResolvedEntry(store, id);
    const selected = selection.entry?.kind === 'person' ? selection.entry.row : null;
    const minor = span <= 300;
-   const minorPeople = useEnsureMinor(store, 'people', minor);
+   // "All people" lists everyone (R2-12): the minor people also come in once the page is idle. A failure shows the
+   // inline error with its retry above a working chart, never the view's error page.
+   const idle = usePageIdle();
+   const minorPeople = useEnsureMinor(store, 'people', minor || idle);
    const minorEvents = useEnsureMinor(store, 'events', minor);
    const [lanes, setLanes] = useState<Set<LaneType>>(() => new Set(LANE_TYPES));
    const [regions, setRegions] = useState<Set<string> | null>(null);
@@ -529,11 +532,26 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    </>;
 }
 
+/** True once the browser has been idle after the first render (requestIdleCallback, else two seconds). */
+function usePageIdle(): boolean {
+   const [ idle, setIdle ] = useState(false);
+   useEffect(() => {
+      if (idle) return;
+      const done = () => setIdle(true);
+      if (typeof window.requestIdleCallback === 'function') {
+         const handle = window.requestIdleCallback(done, { timeout: 4000 });
+         return () => window.cancelIdleCallback(handle);
+      }
+      const timer = window.setTimeout(done, 2000);
+      return () => window.clearTimeout(timer);
+   }, [idle]);
+   return idle;
+}
+
 export function RegionsView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
    const coarse = useMediaQuery('(pointer: coarse)');
-   // "All people" lists everyone (R2-12): the minor people come in when the page is idle.
-   const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json', 'people-minor.json' ] });
+   const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json' ] });
    return <TimelineLayout view="regions" title={t('timeline.view.regions.title')} description={t(coarse ? 'timeline.view.regions.descriptionTouch' : 'timeline.view.regions.description')}
       about={coarse ? <><p>{t('timeline.zoom.hintTouch')}</p><p>{t('timeline.regions.pinTouch')}</p></> : t('timeline.regions.zoomHint')}>
       <TimelineGate state={state} isEmpty={s => !s.people().length && !s.events().length &&

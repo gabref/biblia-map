@@ -601,17 +601,17 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    }
    const plates = rows.flatMap(row => row.map(r => r.plate));
    const row0 = rows[0].map(r => r.box);
-   const labels = backdropLabels(ticks, row0, spanEnds, locale);
-   if (!fill) return { plates, marks, bars, labels };
+   const labels = backdropLabels(ticks, row0, spanEnds);
    const skip = new Set([ ...spanEnds, ...selectedTick.keys() ]);
    // C.E. labels and plates: a plate counts where its text names C.E. ("2 B.C.E.–33 C.E."), from its left edge.
    const bceWord = tickLabel(0, locale, true).replace(/^1\s*/, ''), ceWord = tickLabel(1, locale, true).replace(/^1\s*/, '');
    const ce = [ ...labels.filter(t => t.zone === 'main' && t.year > 0 && t.label).map(t => t.x),
       ...plates.filter(p => p.text.split(bceWord).join('').includes(ceWord)).map(p => plateBox(p)[0]) ];
+   const bcePlates = plates.filter(p => p.text.includes(bceWord)).map(p => p.x);
+   if (!fill) return { plates, marks, bars, labels: placeEra(labels, { every: false, locale, boxes: row0, ce, bcePlates }) };
    // The zoom's fill and the busy years left over, then the era (it may drop a label next to the change of era), then
    // round years in the holes the plates and the era opened, with the era where a label there must name it.
    const filled = placeFill(labels, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'notable') ], { boxes: row0, skip });
-   const bcePlates = plates.filter(p => p.text.includes(bceWord)).map(p => p.x);
    const dressed = placeEra(filled, { every: fill.every, locale, boxes: row0, ce, bcePlates });
    const carriers = dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label === tickLabel(t.year, locale, true)).map(t => t.x);
    const firstCe = Math.min(...ce), lastBce = Math.max(-Infinity, ...dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label).map(t => t.x));
@@ -621,24 +621,12 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
 }
 /**
  * The ordinary tick labels of an axis under its selected labels: the selected ticks are drawn by the selected layer, a
- * label a row-0 plate covers or on a span's end year is blanked. Only the first B.C.E. label carries the era (bare
- * numbers follow it); when that one is blanked the next B.C.E. label takes the era, if it fits.
+ * label a row-0 plate covers or on a span's end year is blanked. The era is placed after (`placeEra`).
  */
 export function backdropLabels(ticks: readonly Tick[], boxes: ReadonlyArray<[ number, number ]>, spanEnds: ReadonlySet<number>,
-   locale: Locale, gap = 4): Tick[] {
-   const plain = ticks.filter(tick => tick.kind !== 'selected');
-   const blanked = new Set(plain.filter(tick => tick.label && (spanEnds.has(tick.year)
-      || boxes.some(b => overlaps(labelBox(tick, AXIS_FONT), b, gap)))).map(tick => tick.year));
-   const out = plain.map(tick => blanked.has(tick.year) && tick.label ? { ...tick, label: '', anchor: undefined } : tick);
-   const carrier = plain.find(tick => tick.zone === 'main' && tick.year <= 0 && tick.label === formatYear(tick.year, locale));
-   if (!carrier || !blanked.has(carrier.year)) return out;
-   const next = out.findIndex(tick => tick.zone === 'main' && tick.year <= 0 && tick.label && tick.x > carrier.x);
-   if (next < 0) return out;
-   const candidate = { ...out[next], label: formatYear(out[next].year, locale) };
-   const box = labelBox(candidate, AXIS_FONT);
-   const others = [ ...out.filter((tick, i) => i !== next && tick.label).map(tick => labelBox(tick, AXIS_FONT)), ...boxes ];
-   if (others.every(b => !overlaps(box, b, gap))) out[next] = candidate;
-   return out;
+   gap = 4): Tick[] {
+   return ticks.filter(tick => tick.kind !== 'selected').map(tick => tick.label && (spanEnds.has(tick.year)
+      || boxes.some(b => overlaps(labelBox(tick, AXIS_FONT), b, gap))) ? { ...tick, label: '', anchor: undefined } : tick);
 }
 /** Fill labels sit at least this far apart, centre to centre, so the axis does not turn into a ruler. */
 export const FILL_PITCH = 32;

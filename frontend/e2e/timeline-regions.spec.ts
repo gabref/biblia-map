@@ -304,3 +304,14 @@ test('on a phone the selection in the URL, else the year flag, is scrolled into 
    await gotoReady(page, '/timeline/regions?win=-1011..-426&year=-601');
    await expect(page.locator('.regions-axis .tl-year-flag rect').first()).toBeInViewport();
 });
+
+test('the period strip keeps a short window after 100 C.E. whole in view (design M-9)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=300..400');
+   const [ box, win ] = await page.evaluate(() => [ '.tl-period-box', '.tl-period-window' ].map(selector => {
+      const r = document.querySelector(selector)!.getBoundingClientRect();
+      return [ r.left, r.right ];
+   }));
+   expect(win[0]).toBeGreaterThanOrEqual(box[0]);
+   expect(win[1]).toBeLessThanOrEqual(box[1] + 0.5);
+});

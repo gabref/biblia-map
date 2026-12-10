@@ -165,9 +165,11 @@
    border-radius: var(--radius-xs);
 }
 
+/* The title mark is a diamond like the eyebrow's: square corners, or --radius-xs rounds it to a dot. */
 .ins-dot--lg {
    width: 0.42em;
    height: 0.42em;
+   border-radius: 0;
    vertical-align: 0.18em;
    rotate: 45deg;
 }

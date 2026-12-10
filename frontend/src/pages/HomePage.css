@@ -73,6 +73,23 @@
       transition: background-color var(--dur-fast) var(--ease-standard);
    }
 
+   /* Touch: a 44 px hit area around the 28 px chip; rows are spaced so the areas do not overlap. */
+   @media (pointer: coarse) {
+      .home-hero__try {
+         row-gap: var(--space-4);
+      }
+
+      .home-hero__query {
+         position: relative;
+      }
+
+      .home-hero__query::after {
+         content: '';
+         position: absolute;
+         inset: -8px -4px;
+      }
+   }
+
    .home-hero__query:hover {
       color: var(--accent-hover);
       background: var(--surface-hover);

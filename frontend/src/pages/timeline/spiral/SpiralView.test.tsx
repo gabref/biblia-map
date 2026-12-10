@@ -200,7 +200,8 @@ it('places round year labels where the main spiral has room, the era on the firs
    expect(years).toContain('3000');
    expect(years.filter(text => /^\d+01$/.test(text))).toEqual([]);
    // A tick across the spine at each year label, today in the selection colour with its label, the gap's length.
-   expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBeGreaterThanOrEqual(years.length);
+   // Only where a year label is drawn (review n-2).
+   expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBe(years.length);
    expect(svg.querySelector('.spiral-today')).toHaveAttribute('stroke', 'var(--select)');
    expect(within(svg).getByText('Today')).toHaveAttribute('fill', 'var(--select)');
    expect(within(svg).getByText('⋯ 1,770 years ⋯')).toBeInTheDocument();
@@ -458,4 +459,13 @@ it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', ()
    expect([ moved.x, moved.y ]).not.toEqual(dot);
    const width = gap.length * 12 * 0.54;
    expect(Math.abs(dot[0] - moved.x) > width / 2 + 4 || dot[1] < moved.y - 15 || dot[1] > moved.y + 8).toBe(true);
+});
+
+it('labels the selected chapter\'s year first, exact and bold in the selection colour (review I-1)', () => {
+   const layout = { positions: new Map(), time: () => 0.5, books: [ { book: 1, t: 0.5 } ], events: [], eras: [] } as never;
+   const tick = { x: 0, year: -606, label: '607', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
+   const labels = chartLabels(layout, new Set([ 'books', 'years' ]), 'en', [], [ tick ], 12);
+   const selected = labels.find(l => l.bold)!;
+   expect(selected).toMatchObject({ text: '607 B.C.E.', fill: 'var(--select)', year: -606 });
+   expect(labels.indexOf(selected)).toBe(0);
 });

@@ -19,6 +19,7 @@ import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
+import { formatYear } from '../../../timeline/format/dates';
 import type { Tick } from '../../../timeline/scale/ticks';
 import { singleYear, SPIRAL, chapterFulfilments, referenceChords, spineTicks, spiralArc, spiralPoint, spiralTickYears, spiralYearLabels, type SpiralEra, type SpiralLayout } from './spiralGeometry';
 
@@ -38,19 +39,31 @@ const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 
 export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12) {
    const boxes = createLabelBoxes();
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
-   const placed: Array<{ text: string; x: number; y: number; fill: string }> = [];
+   /** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the selected chapter's year. */
+   const placed: Array<{ text: string; x: number; y: number; fill: string; year?: number; bold?: boolean }> = [];
    const em = font / 12;
    const dots = [ ...layout.positions.values() ];
    /** `clearOfDots`: the label may not cover a chapter dot either (the gap's length, PM ruling). */
-   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false): boolean {
-      const [x, y] = spiralPoint(t, offset), width = textWidth(text, font);
+   function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false, extra: { year?: number; bold?: boolean } = {}): boolean {
+      const [x, y] = spiralPoint(t, offset), width = textWidth(text, font) * (extra.bold ? 1.08 : 1);
       const left = x - width / 2, top = y - 11 * em, height = 15 * em;
       if (clearOfDots && dots.some(([ dx, dy ]) => dx > left - 4 && dx < left + width + 4 && dy > top - 4 && dy < top + height + 4)) return false;
       if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 2)) {
-         placed.push({ x, y, text, fill });
+         placed.push({ x, y, text, fill, ...extra });
          return true;
       }
       return false;
+   }
+   // The selected chapter's year (review I-1): first, exact, bold in the selection colour; book and era labels give
+   // way. Inside the spine, else outside, else at its spot whatever it covers: it is always labelled.
+   const selected = ticks.find(tick => tick.kind === 'selected');
+   if (selected) {
+      const t = layout.time(selected.year), text = formatYear(selected.year, locale), extra = { year: selected.year, bold: true };
+      if (!place(t, -9, text, 'var(--select)', false, extra) && !place(t, -22, text, 'var(--select)', false, extra)) {
+         const [ x, y ] = spiralPoint(t, -9);
+         placed.push({ x, y, text, fill: 'var(--select)', ...extra });
+         boxes.fits(x - textWidth(text, font) / 2, y - 11 * em, textWidth(text, font) * 1.08, 15 * em, 0);
+      }
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
@@ -68,7 +81,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       place((layout.time(era.lo) + layout.time(era.hi)) / 2, -32, txt(era.event.short ?? era.event.title, locale));
    }
    if (labels.has('years')) {
-      spiralYearLabels(spiralTickYears(ticks), locale, (year, text) => place(layout.time(year), -9, text));
+      spiralYearLabels(spiralTickYears(ticks).filter(year => year !== selected?.year), locale,
+         (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, { year }));
    }
    return placed;
 }
@@ -178,9 +192,11 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const chapterYear = chapter ? singleYear(chapter.written) : null;
    const selectedYears = useMemo(() => chapterYear === null ? undefined : [ chapterYear ], [chapterYear]);
    const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }), [layout, locale, selectedYears]);
-   const yearTicks = useMemo(() => labels.has('years') ? spineTicks(spiralTickYears(ticks).map(layout.time)) : '', [layout, labels, ticks]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
    const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
+   // A tick across the spine only where a year label is drawn (review n-2); the selected year's in the selection colour.
+   const yearTicks = useMemo(() => spineTicks(labelsToDraw.filter(l => l.year !== undefined && !l.bold).map(l => layout.time(l.year!))), [labelsToDraw, layout]);
+   const selectedTick = useMemo(() => spineTicks(labelsToDraw.filter(l => l.bold).map(l => layout.time(l.year!)), 6), [labelsToDraw, layout]);
    const bands = useMemo(() => layout.eras.map(e => spiralArc(layout.time(e.lo), layout.time(e.hi), 4)), [layout]);
    const position = chapter && layout.positions.get(chapter.id);
    const visiblePerson = labels.has('people') && card && 'born' in card.item ? card.item.id : pinnedPerson;
@@ -315,11 +331,13 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                   {peopleLayer}
                   <g pointerEvents="none">
                      {yearTicks && <path className="spiral-year-ticks" d={yearTicks} stroke="var(--ink-2)" strokeWidth={1.2} />}
+                     {selectedTick && <path className="spiral-selected-year" d={selectedTick} stroke="var(--select)" strokeWidth={2} />}
                      <path className="spiral-today" d={todayTick} stroke="var(--select)" strokeWidth={1.6} />
                      {eventLayer}
                      {[...fulfilments].map(time => <path key={time} data-fulfilment-mark="" d={`M${spiralPoint(time, -6)}L${spiralPoint(time, 6)}`} stroke="var(--gilt)" strokeWidth={3} />)}
                      {chapterLayer}
-                     {showText && labelsToDraw.map(({ x, y, text, fill }, i) => <text key={i} x={x} y={y} textAnchor="middle" fill={fill}>{text}</text>)}
+                     {showText && labelsToDraw.map(({ x, y, text, fill, bold }, i) => <text key={i} x={x} y={y} textAnchor="middle" fill={fill}
+                        fontWeight={bold ? 700 : undefined} data-selected-year={bold ? '' : undefined}>{text}</text>)}
                      {position && <circle cx={position[0]} cy={position[1]} r={6} fill="none" stroke="var(--select)" strokeWidth={2} />}
                      {chords.map(({ n, path, forward, end, label }) => <g key={n}>
                         <path d={path} stroke="var(--ink-2)" strokeWidth={1.8} fill="none" strokeDasharray={forward ? '5 3' : undefined} />

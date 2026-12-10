@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, bookLabels, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -194,7 +194,7 @@ describe('names of bars that run past the window (R-2)', () => {
       return { scale, rows, periods: rows.flatMap(r => r.periods.map(p => ({ ...p, row: r }))) };
    }
 
-   it('puts the name on the visible start, above the bar, and gives the row 20 units', () => {
+   it('puts the name on the visible start, above the bar, and gives the row 24 units (R2-13)', () => {
       const { scale, periods } = marks([ -625, -610 ]);
       const crossing = periods.filter(p => p.x2 >= scale.mainEnd - 0.5 && p.label);
       expect(crossing.length).toBeGreaterThan(0);
@@ -203,11 +203,11 @@ describe('names of bars that run past the window (R-2)', () => {
          expect(p.labelY).toBeLessThan(p.y);
       }
       const row = crossing[0].row;
-      for (const p of crossing) expect(p.labelY).toBe(p.y - 7);
-      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 20);
+      for (const p of crossing) expect(p.labelY).toBe(p.y - 8);
+      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 24);
    });
 
-   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 20)', () => {
+   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 24)', () => {
       const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
       const [ first ] = jeremiah.periods;
       const later = { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first;
@@ -224,6 +224,21 @@ describe('names of bars that run past the window (R-2)', () => {
          for (const [ i, a ] of periods.entries()) for (const b of periods.slice(i + 1)) {
             if (a.row !== b.row || a.y !== b.y) continue;
             expect(a.x2 <= b.x1 || b.x2 <= a.x1, `${a.person.id} and ${b.person.id} share y ${a.y}`).toBe(true);
+         }
+      }
+   });
+
+   it('never lets two name boxes of one lane intersect (R2-13)', () => {
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
+      const [ first ] = jeremiah.periods;
+      jeremiah.periods = [ first, { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first ];
+      for (const window of [ [ -625, -610 ], [ -660, -560 ] ] as Array<[ number, number ]>) {
+         const { periods } = marks(window);
+         const boxes = periods.filter(p => p.label).map(p => ({ p, x1: p.labelX, x2: p.labelX + textWidth(p.label), y1: p.labelY - 9, y2: p.labelY + 2 }));
+         for (const [ i, a ] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+            if (a.p.row !== b.p.row) continue;
+            const apart = a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1;
+            expect(apart, `${a.p.label} / ${b.p.label}`).toBe(true);
          }
       }
    });
@@ -371,5 +386,41 @@ describe('known years only (R2-1)', () => {
       const periods = lanes.flatMap(l => l.periods).filter(p => p.person === person);
       expect(fadesEnd(periods.find(p => p.index === 2)!)).toBe(true);
       expect(fadesStart(periods.find(p => p.index === 1)!)).toBe(false);
+   });
+});
+
+describe('chapter dots and book labels (R2-2, R2-9)', () => {
+   const ch = (book: number, chapter: number) => ({ id: `${book}-${chapter}`, book, chapter }) as unknown as Chapter;
+   const big = chapterDotSize(100), small = chapterDotSize(585);
+
+   it('labels the largest cluster first and counts its overflow', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const points = [ ...Array.from({ length: 52 }, (_, i) => ({ chapter: ch(24, i + 1), x: 600, overflow: i > 20 })),
+         ...Array.from({ length: 3 }, (_, i) => ({ chapter: ch(11, i + 1), x: 602 })) ];
+      const labels = bookLabels(points, scale, small, 0, 'en');
+      expect(labels[0]).toMatchObject({ book: 24, name: 'Jeremiah · 52' });
+      expect(labels.some(l => l.book === 11)).toBe(false);
+   });
+   it('gives a book written in two places two labels, the short form for small clusters of small dots', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const points = [ { chapter: ch(24, 1), x: 300 }, { chapter: ch(24, 2), x: 310 }, { chapter: ch(24, 3), x: 800 } ];
+      const labels = bookLabels(points, scale, small, 0, 'en');
+      expect(labels).toHaveLength(2);
+      expect(labels.every(l => l.name === 'Jer')).toBe(true);
+      expect(bookLabels(points, scale, big, 0, 'en')[0].name).toBe('Jeremiah');
+   });
+   it('keeps a lane of chapters written in one year within 3 columns of it, in chapter order', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const chapters = store.chapters().filter(c => c.regions[0] === 'judah');
+      const written = { lo: -579, hi: -579, q: 'exact', p: 'year' } as unknown as When;
+      const many = Array.from({ length: 104 }, (_, i) => ({ ...chapters[0], id: `x-${i}`, book: 24, chapter: 104 - i, written }));
+      const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: new Set([ 'judah' ]) });
+      lanes[0].chapters = many;
+      const row = chartLayout(lanes, scale, new Set(), null, 'en', desktop)[0].rows[0];
+      const x = scale.x(-579)!;
+      for (const dot of row.chapters) expect(Math.abs(dot.x - x)).toBeLessThanOrEqual(3 * small.cell + small.cell / 2);
+      const placed = row.chapters.filter(d => !d.overflow).map(d => d.chapter.chapter);
+      expect(placed).toEqual([ ...placed ].sort((a, b) => a - b));
+      expect(row.chapters.findIndex(d => !d.overflow)).toBeGreaterThan(row.chapters.findLastIndex(d => d.overflow));
    });
 });

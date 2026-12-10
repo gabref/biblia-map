@@ -202,8 +202,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
                      {label && <text x={x1 + 4} y={y + 11}>{label}</text>}</g>;
                })}
-               {row.books.map(b => <text key={b.book} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
-               {row.chapters.map(({ chapter, x, y }) => <g key={chapter.id} className="regions-hit"
+               {row.books.map(b => <text key={b.book + ':' + b.x} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
+               {row.chapters.map(({ chapter, x, y, overflow }) => <g key={chapter.id} className="regions-hit" opacity={overflow ? 0.5 : undefined}
                   onClick={e => actions.current.tapChapter(e, chapter)}
                   onPointerEnter={e => actions.current.show(e, <ChapterHint chapter={chapter} store={store} />)} onPointerLeave={() => actions.current.leave()}>
                   <circle cx={x} cy={y} r={narrow || touch ? TAP_RADIUS * family.eventRowHeight / 13 : Math.max(4, dots.r + 2)} fill="transparent" />

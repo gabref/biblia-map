@@ -3,7 +3,7 @@ import { fixtureAxis, fixtureEras } from '../__fixtures__';
 import { createTimeScale } from './timeScale';
 import { clampWindow, zoomWindow, panWindow } from './windows';
 import { buildPeriodSegments, layoutSegments } from './periods';
-import { createRowPacker, createLabelBoxes } from './packing';
+import { beeswarm, createRowPacker, createLabelBoxes } from './packing';
 const manySegments = Array.from({ length: 12 }, (_, i) => ({ lo: i, hi: i+1, label: String(i), title: '', gap: false }));
 
 const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
@@ -67,4 +67,17 @@ it('keeps ticks 30 px apart even when era weighting crowds the era boundaries', 
    const ticks = s.ticks(30, 'en').filter(t => t.zone === 'main');
    expect(ticks[0].year).toBe(-4025); expect(ticks.at(-1)!.year).toBe(100);
    expect(ticks.every((tick, i) => !i || tick.x - ticks[i - 1].x >= 30)).toBe(true);
+});
+
+it('stops a beeswarm drifting past maxDrift columns: the rest stack on the last row as overflow', () => {
+   // Within 3 columns of the input's own column: 3 x 5.6 = 17 px, plus at most half a column of snapping.
+   const points = beeswarm(Array.from({ length: 104 }, () => 400), 5.6, 2, 3);
+   for (const p of points) {
+      expect(Math.abs(p.x - 400)).toBeLessThanOrEqual(17 + 2.8);
+      expect(p.row).toBeLessThan(2);
+   }
+   expect(points.filter(p => !p.overflow)).toHaveLength(14);
+   expect(points.filter(p => p.overflow).every(p => p.row === 1)).toBe(true);
+   // Without a bound the search never stops (Main and the spiral rely on that).
+   expect(Math.max(...beeswarm(Array.from({ length: 104 }, () => 400), 5.6, 2).map(p => Math.abs(p.x - 400)))).toBeGreaterThan(100);
 });

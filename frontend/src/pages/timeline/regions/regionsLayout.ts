@@ -1,3 +1,4 @@
+import { BOOK_ALIASES } from '../../../data/bookAliases';
 import { bookName, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
@@ -313,10 +314,10 @@ function compressed(members: LaneContent[], scale: TimeScale, selected: string |
 interface PeriodMark extends LanePeriod {
    x1: number; x2: number; y: number; label: string; labelX: number; labelY: number; inside?: boolean;
 }
-interface Row {
+export interface Row {
    lane: LaneContent; y: number; height: number; strip?: ReturnType<typeof compressed>;
    groups: Array<{ group: Group; x1: number; x2: number; y: number; label: string }>;
-   chapters: Array<{ chapter: Chapter; x: number; y: number }>;
+   chapters: Array<{ chapter: Chapter; x: number; y: number; overflow?: boolean }>;
    books: Array<{ book: number; x: number; y: number; name: string }>;
    periods: PeriodMark[]; kings: PeriodMark[]; events: Array<{ event: TimelineEvent; x: number; y: number; label: string }>;
 }
@@ -326,6 +327,46 @@ export interface FamilyLayout {
    people: number; events: number; eventRowHeight: number;
    /** Strip over the lane's top (the first lane only, else 0), where the year labels sit. */
    header: number;
+}
+
+/** How many columns a chapter dot may move away from the year it was written (R2-2, auditor call). */
+export const CHAPTER_DRIFT = 3;
+/** Dots of one book closer than this (viewBox units) share a label. */
+const CLUSTER_GAP = 30;
+
+/**
+ * Book labels (R2-9, prototype): consecutive dots of one book closer than 30 units form a cluster; the largest clusters
+ * are labelled first, then left to right. The full book name when the cluster has more than 5 chapters or the dots are
+ * big (r > 3), else the short form; " · n" when some of its dots overflowed (stacked on each other). A label that does
+ * not fit is dropped.
+ */
+export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; overflow?: boolean }>, scale: TimeScale,
+   dots: ReturnType<typeof chapterDotSize>, y: number, locale: Locale): Row['books'] {
+   const clusters: Array<{ book: number; left: number; right: number; n: number; overflow: boolean }> = [];
+   const open = new Map<number, typeof clusters[number]>();
+   for (const { chapter, x, overflow } of [ ...points ].sort((a, b) => a.x - b.x)) {
+      const last = open.get(chapter.book);
+      if (last && x - last.right < CLUSTER_GAP) {
+         last.right = x;
+         last.n++;
+         last.overflow ||= !!overflow;
+      } else {
+         const cluster = { book: chapter.book, left: x, right: x, n: 1, overflow: !!overflow };
+         clusters.push(cluster);
+         open.set(chapter.book, cluster);
+      }
+   }
+   const boxes = createLabelBoxes();
+   return clusters.sort((a, b) => b.n - a.n || a.left - b.left).flatMap(c => {
+      const full = bookName(c.book, locale) ?? String(c.book), short = BOOK_ALIASES[c.book - 1]?.[locale][1] ?? full;
+      const count = c.overflow ? ' · ' + c.n : '';
+      for (const name of [ ...new Set(c.n > 5 || dots.r > 3 ? [ full, short ] : [ short ]) ].map(n => n + count)) {
+         const width = textWidth(name);
+         const x = Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (c.left + c.right) / 2));
+         if (boxes.fits(x - width / 2, y, width, 11, 3)) return [ { book: c.book, x, y: y + 10, name } ];
+      }
+      return [];
+   });
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
@@ -344,21 +385,16 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
    y += used * 18;
    if (lane.chapters.length) {
-      const swarm = beeswarm(lane.chapters.map(ch => markX(scale, ch.written)), dots.cell, dots.cap);
-      const bookXs = new Map<number, number[]>();
-      const boxes = createLabelBoxes();
-      lane.chapters.forEach((chapter, i) => {
+      // In date order, then book and chapter, so the numbers read in order (R2-2). A dot drifts at most 3 columns from
+      // the year it was written; the rest stack on the last row (overflow) and are drawn first, under the others.
+      const chapters = [ ...lane.chapters ].sort((a, b) => whenMid(a.written)! - whenMid(b.written)! || a.book - b.book || a.chapter - b.chapter);
+      const swarm = beeswarm(chapters.map(ch => markX(scale, ch.written)), dots.cell, dots.cap, CHAPTER_DRIFT);
+      const dotsOf = chapters.map((chapter, i) => {
          const point = swarm[i], x = Math.max(scale.mainStart + dots.r, Math.min(scale.mainEnd - dots.r, point.x));
-         row.chapters.push({ chapter, x, y: y + 13 + dots.r + point.row * dots.cell });
-         const xs = bookXs.get(chapter.book) ?? [];
-         xs.push(x);
-         bookXs.set(chapter.book, xs);
+         return { chapter, x, y: y + 13 + dots.r + point.row * dots.cell, ...(point.overflow ? { overflow: true } : {}) };
       });
-      for (const [ book, xs ] of bookXs) {
-         const name = bookName(book, locale) ?? String(book), width = textWidth(name);
-         const x = Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (Math.min(...xs) + Math.max(...xs)) / 2));
-         if (boxes.fits(x - width / 2, y, width, 11)) row.books.push({ book, x, y: y + 10, name });
-      }
+      row.chapters.push(...dotsOf.filter(d => d.overflow), ...dotsOf.filter(d => !d.overflow));
+      row.books.push(...bookLabels(dotsOf, scale, dots, y, locale));
       y += 19 + 2 * dots.r + Math.max(...swarm.map(p => p.row)) * dots.cell;
    }
 
@@ -378,8 +414,10 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
    const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || a.bounds.lo - b.bounds.lo);
    // A bar that runs past the window has no room for its name after the end: the name sits on its visible start, above
-   // the bar (R-2). Such a row is 20 units tall instead of 13; the lane takes the taller pitch when any bar needs it.
+   // the bar (R-2). Such a row is 24 units tall instead of 13 (R2-13: 12 units between two baselines); the lane takes
+   // the taller pitch when any bar needs it.
    let pitch = 13;
+   const WRAPPED_PITCH = 24;
    for (let pass = 0; pass < 2; pass++) {
       const peopleRows = createRowPacker();
       const placed: PeriodMark[] = [];
@@ -391,7 +429,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
          const full = suffix ? name + ' · ' + suffix : name;
          const left = x1 - (fadesStart(item) ? 20 : 0);
          const after = Math.max(x2, x1 + 3) + (fadesEnd(item) ? 25 : 5);
-         const [ off, above ] = pitch === 20 ? [ 16, true ] : [ 5, false ];
+         const [ off, above ] = pitch === WRAPPED_PITCH ? [ 18, true ] : [ 5, false ];
          const candidates = [ ...[ full, name ].map(label => ({ label, labelX: after, atStart: false })),
             ...(above ? [ full, name ].map(label => ({ label, labelX: x1 + 4, atStart: true })) : []) ];
          let mark: PeriodMark | null = null;
@@ -404,13 +442,13 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
             const slot = peopleRows.place(atStart ? Math.min(left, x1) : left, label ? right : labelX, 10, 2);
             if (slot < 0) continue;
             mark = { ...item, x1, x2, y: y + off + slot * pitch, label, labelX,
-               labelY: y + off + slot * pitch + (atStart ? -7 : 4) };
+               labelY: y + off + slot * pitch + (atStart ? -8 : 4) };
             used = Math.max(used, slot + 1);
             break;
          }
          if (mark) placed.push(mark);
       }
-      if (pass === 0 && wrapped) { pitch = 20; continue; }
+      if (pass === 0 && wrapped) { pitch = WRAPPED_PITCH; continue; }
       row.periods.push(...placed);
       break;
    }

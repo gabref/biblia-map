@@ -216,7 +216,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                            }
                            value={row.value}
                            max={rankingMax}
-                           color={canonColor(row.stat.bookNumber)}
+                           identity={canonColor(row.stat.bookNumber)}
                            unit={t('insights.unit.references')}
                         />
                      );
@@ -328,7 +328,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                            }
                            value={pair.weight}
                            max={pairs[0]?.weight ?? 0}
-                           color={canonColor(pair.sourceBookNumber)}
+                           identity={canonColor(pair.sourceBookNumber)}
                            unit={t('insights.unit.references')}
                         />
                      ))}

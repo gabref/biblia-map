@@ -341,7 +341,7 @@ function PartnerList({ partners, direction, context, location }: PartnerListProp
                   label={<BookLink book={other} params={location.kind === 'combined' ? location.carry : { ...location.carry, kind: location.kind }} />}
                   value={partner.weight}
                   max={partners[0]?.weight ?? 0}
-                  color={canonColor(partner.bookNumber)}
+                  identity={canonColor(partner.bookNumber)}
                   unit={t('insights.unit.references')}
                   trailing={
                      <RouteLink

@@ -363,7 +363,7 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
                               }
                               value={pair.weight}
                               max={topPairs[0]?.weight ?? 0}
-                              color={canonColor(pair.sourceBookNumber)}
+                              identity={canonColor(pair.sourceBookNumber)}
                               unit={t('insights.unit.references')}
                            />
                         ))}

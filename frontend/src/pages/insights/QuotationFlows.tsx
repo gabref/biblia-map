@@ -170,7 +170,7 @@ export function QuotationFlows({ datasetId, books, kind, location, lang }: Insig
                                  }
                                  value={item.weight}
                                  max={top?.weight ?? 0}
-                                 color={canonColor(item.sourceBookNumber)}
+                                 identity={canonColor(item.sourceBookNumber)}
                                  unit={t('insights.unit.references')}
                               />
                            );

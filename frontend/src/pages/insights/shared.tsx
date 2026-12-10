@@ -189,8 +189,13 @@ export interface BarRowProps {
    value: number;
    /** The value that fills the track. */
    max: number;
-   /** Bar colour (a CSS colour or custom property); defaults to `--viz-bar`. */
+   /**
+    * Bar colour (a CSS colour or custom property); defaults to `--viz-bar`. A measure, never a
+    * book's identity: one list, one hue (spec 3.1, 8.1).
+    */
    color?: string;
+   /** Book identity (a canon section colour): drawn as a dot before the label, not on the bar. */
+   identity?: string;
    /** Second, lighter segment stacked after the main one (same scale). */
    secondary?: { value: number; color: string };
    /** Text after the number, e.g. "references". Read by screen readers. */
@@ -210,6 +215,7 @@ export function BarRow({
    value,
    max,
    color,
+   identity,
    secondary,
    unit,
    trailing,
@@ -223,7 +229,10 @@ export function BarRow({
          {rank !== undefined ? <span className="ins-bar-row__rank tabular">{rank}</span> : null}
          <div className="ins-bar-row__body">
             <div className="ins-bar-row__head">
-               <span className="ins-bar-row__label">{label}</span>
+               <span className="ins-bar-row__label">
+                  {identity ? <span className="ins-dot" style={{ background: identity }} aria-hidden="true" /> : null}
+                  {label}
+               </span>
                <span className="ins-bar-row__value tabular">
                   {formatNumber(value)}
                   {unit ? <span className="visually-hidden"> {unit}</span> : null}

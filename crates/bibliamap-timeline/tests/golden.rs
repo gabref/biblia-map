@@ -17,6 +17,7 @@ const GOLDEN: &[(&str, &str)] = &[
 [[regions]]
 id = "cedar-valley"
 name = { en = "Cedar Valley", it = "Valle dei cedri" }
+short = { en = "Cedars", it = "Cedri" }
 color = "c1"
 "#,
    ),

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { formatYear } from '../../../timeline/format/dates';
 import { clearTimelineCache } from '../../../timeline/data/loader';
-import { span, verified } from '../../../timeline/__fixtures__/all/core';
+import { core, span, verified } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
 import { minorPeople, people } from '../../../timeline/__fixtures__/all/people';
@@ -75,6 +75,21 @@ it('"Collapse all" collapses the top-level lanes only: opening one shows its chi
    fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
    fireEvent.click(screen.getByRole('button', { name: 'Expand Judah' }));
    expect(screen.getByRole('button', { name: 'Collapse Benjamin' })).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('shows a region\'s short name in the gutter, the chips and the contemporaries, the full name in titles and labels (R2-10)', async () => {
+   const regions = core.regions.map(r => r.id === 'judah' ? { ...r, short: { en: 'Jud', it: 'Gd' } } : r);
+   renderView('?year=-600&win=-700..-500', undefined, { 'all/core.json': { ...core, regions } });
+   const container = document.body;
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   const gutter = [ ...container.querySelectorAll('text.regions-lane-name') ].find(node => node.querySelector('title')?.textContent === 'Judah')!;
+   expect(gutter.lastChild!.textContent).toBe('Jud');
+   const chip = screen.getByRole('button', { name: 'Judah', exact: true });
+   expect(chip).toHaveTextContent(/^Jud$/);
+   expect(chip).toHaveAttribute('title', 'Judah');
+   const heading = [ ...container.querySelectorAll('strong') ].find(node => node.textContent === 'Jud')!;
+   expect(heading).toHaveAttribute('title', 'Judah');
+   expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
 });
 
 it('a new window that leaves the year out moves it to the middle, not onto the edge (R2-20)', async () => {

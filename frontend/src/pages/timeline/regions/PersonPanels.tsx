@@ -153,7 +153,7 @@ function ContemporariesPanel(props: Props): React.ReactElement {
          <div className="tl-seg"><button type="button" aria-label={t('timeline.regions.back10')} onClick={() => props.step(-10)}>[ −10</button>
             <button type="button" aria-label={t('timeline.regions.forward10')} onClick={() => props.step(10)}>+10 ]</button>
             <button type="button" aria-pressed={withMinor} onClick={() => setMinor({ minor: props.minor, on: !withMinor })}>{t('timeline.regions.minorToo')}</button></div>
-         {contemporaries(store, year, withMinor).map(group => <div key={group.region.id}><strong>{txt(group.region.name, locale)}</strong>
+         {contemporaries(store, year, withMinor).map(group => <div key={group.region.id}><strong title={group.region.short ? txt(group.region.name, locale) : undefined}>{txt(group.region.short ?? group.region.name, locale)}</strong>
             <div className="tl-seg">{group.people.map(({ person: p, role }) => <button key={p.id} type="button" aria-pressed={person?.id === p.id} onClick={() => select(p.id)}>
                <i className="regions-swatch" style={{ background: paletteVar(p.color) }} />{txt(p.name, locale)} · {t(`timeline.periodRole.${role}`)}
             </button>)}</div></div>)}

@@ -201,8 +201,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
          {rows.map(row => {
             const { lane, strip, y, kings } = row;
             const left = lane.region.parent ? 34 : 22;
-            // Long names are cut at the gutter (R2-10); the full name stays in the title and the lane's aria-label.
-            const name = txt(lane.region.name, locale), shown = fitText(name, GUTTER - left - 6);
+            // The short name, cut at the gutter (R2-10); the full name stays in the title and the lane's aria-label.
+            const name = txt(lane.region.name, locale), shown = fitText(txt(lane.region.short ?? lane.region.name, locale), GUTTER - left - 6);
             return <g key={lane.region.id}>
                <text className={cx('regions-lane-name', lane.region.parent && 'regions-lane-child')} x={left} y={y + 16}
                   fontWeight={lane.region.parent ? 500 : 700}>{shown !== name && <title>{name}</title>}{shown}</text>
@@ -319,14 +319,14 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
    return <div ref={ref} onPointerLeave={hover.leave} onClickCapture={hover.click}>
       {drawing}
       {narrow ? <div className="tl-lane-labels">{rows.map(({ lane, strip, y, height: rowHeight }) => {
-         const name = txt(lane.region.name, locale);
+         const name = txt(lane.region.name, locale), short = txt(lane.region.short ?? lane.region.name, locale);
          // The SVG keeps the name for screen readers; the button is named by its label, the visible name is hidden.
          return <div key={lane.region.id} className={cx('tl-lane-label regions-lane-label', lane.region.parent && 'regions-lane-child')}
             // The hit area is the row's own band (44px, or the whole of a shorter row): it never reaches a neighbour (1.2).
             style={{ ...laneLabelStyle(y + 1, VIEW_WIDTH), '--lane-row-h': `${rowHeight}px` } as React.CSSProperties}>
             <button type="button" aria-expanded={!strip} aria-label={t(strip ? 'timeline.regions.expand' : 'timeline.regions.collapse', { name })}
                onClick={e => { e.stopPropagation(); onToggle(lane.region.id); }}>
-               <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{name}</span>
+               <ChevronRight aria-hidden="true" size={14} /><span aria-hidden="true">{short}</span>
             </button>
          </div>;
       })}</div> : rows.map(({ lane, strip, y, height: rowHeight }) => {

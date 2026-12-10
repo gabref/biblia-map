@@ -50,7 +50,9 @@ export function RegionsControls(props: Props): React.ReactElement {
          <span className="eyebrow">{t('timeline.regions.regions')}</span>
          {props.regions.map(r => <button key={r.id} type="button" aria-pressed={!props.selectedRegions || props.selectedRegions.has(r.id)}
             disabled={(props.selectedRegions?.size ?? props.regions.length) === 1 && (!props.selectedRegions || props.selectedRegions.has(r.id))}
-            onClick={() => props.toggleRegion(r.id)}>{txt(r.name, locale)}</button>)}
+            // The chip shows the short name; its accessible name and tooltip are the full one (R2-10).
+            aria-label={r.short ? txt(r.name, locale) : undefined} title={r.short ? txt(r.name, locale) : undefined}
+            onClick={() => props.toggleRegion(r.id)}>{txt(r.short ?? r.name, locale)}</button>)}
          {!narrow && collapse}
       </div>
       {narrow ? <div className="tl-seg">{collapse}</div> : <div className="regions-zoom"><span className="eyebrow">{t('timeline.regions.zoom')}</span>

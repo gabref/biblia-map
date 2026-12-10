@@ -96,10 +96,23 @@ export function Tooltip({
       const bubble = bubbleRef.current;
 
       if (!open || !anchor || !bubble) {
-         return;
+         return undefined;
       }
 
-      setPosition(place(anchor.getBoundingClientRect(), bubble.getBoundingClientRect(), side));
+      const update = (): void => setPosition(place(anchor.getBoundingClientRect(), bubble.getBoundingClientRect(), side));
+
+      update();
+
+      // Content that loads after opening (a verse preview) changes the bubble's size: place it again.
+      if (typeof ResizeObserver === 'undefined') {
+         return undefined;
+      }
+
+      const observer = new ResizeObserver(update);
+
+      observer.observe(bubble);
+
+      return () => observer.disconnect();
    }, [ open, side, content ]);
 
    useEffect(() => {

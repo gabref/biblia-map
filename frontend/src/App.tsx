@@ -1,5 +1,5 @@
 import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, PanelLeftClose, PanelLeftOpen, PenLine, SlidersHorizontal } from 'lucide-react';
-import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
@@ -23,7 +23,7 @@ import { AppLink } from './routing/AppLink';
 import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
 import { SOURCE_REPO_URL } from './routing/externalLinks';
 import { loadPageMessages, pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
-import { ChunkBoundary } from './components/ChunkBoundary';
+import { ChunkBoundary, retryableLazy } from './components/ChunkBoundary';
 import {
    DEFAULT_VERSE,
    NAVIGATE_EVENT,
@@ -50,10 +50,11 @@ const STYLEGUIDE_PATH = /^\/styleguide\/?$/;
 
 const loadPalette = (): Promise<{ default: typeof import('./components/VerseSearch').VerseSearchPalette }> =>
    import('./components/VerseSearch').then((m) => ({ default: m.VerseSearchPalette }));
-const VerseSearchPalette = lazy(loadPalette);
+// Each behind a ChunkBoundary: a failed download shows a Retry, it does not take the app down.
+const VerseSearchPalette = retryableLazy(loadPalette);
 // Only shown when datasets.json fails: not worth shipping in the initial bundle.
-const ErrorState = lazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
-const ShortcutsSheet = lazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
+const ErrorState = retryableLazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
+const ShortcutsSheet = retryableLazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
 type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'contribute' | 'study';
 
@@ -450,9 +451,11 @@ export function App(): React.ReactElement {
    if (datasetsState.error) {
       return (
          <main className="main-surface">
-            <Suspense fallback={null}>
-               <ErrorState title={t('shell.error.registry')} error={datasetsState.error} />
-            </Suspense>
+            <ChunkBoundary>
+               <Suspense fallback={null}>
+                  <ErrorState title={t('shell.error.registry')} error={datasetsState.error} />
+               </Suspense>
+            </ChunkBoundary>
          </main>
       );
    }
@@ -504,7 +507,7 @@ export function App(): React.ReactElement {
             <div className="shell-search">
                <VerseSearchTrigger
                   onOpen={() => setPaletteOpen(true)}
-                  onIntent={() => void loadPalette()}
+                  onIntent={VerseSearchPalette.preload}
                   title={railOn ? t('home.search.trigger') : undefined}
                />
             </div>
@@ -584,8 +587,9 @@ export function App(): React.ReactElement {
          <main ref={mainRef} id="main-content" className="main-surface" tabIndex={-1}>
             <NavRailProvider value={rail}>
                <div key={`${pageName}:${datasetId}`} className="route-view">
-                  {/* A page chunk that fails to load shows "Couldn't load this part · Try again", not a blank app. */}
-                  <ChunkBoundary>
+                  {/* A page chunk that fails to load shows "Couldn't load this part · Try again", not a blank app; a new
+                      address clears it. */}
+                  <ChunkBoundary resetKey={`${pathname}${window.location.search}`}>
                      <Suspense fallback={<LoadingShimmer rows={6} />}>
                         {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
                      </Suspense>
@@ -616,14 +620,18 @@ export function App(): React.ReactElement {
          ) : null}
 
          {paletteRequested ? (
-            <Suspense fallback={null}>
-               <VerseSearchPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} datasetId={datasetId} lang={lang} params={linkParams} />
-            </Suspense>
+            <ChunkBoundary overlay={{ open: paletteOpen, onClose: () => setPaletteOpen(false) }}>
+               <Suspense fallback={null}>
+                  <VerseSearchPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} datasetId={datasetId} lang={lang} params={linkParams} />
+               </Suspense>
+            </ChunkBoundary>
          ) : null}
          {helpRequested ? (
-            <Suspense fallback={null}>
-               <ShortcutsSheet open={helpOpen} onClose={() => setHelpOpen(false)} />
-            </Suspense>
+            <ChunkBoundary overlay={{ open: helpOpen, onClose: () => setHelpOpen(false) }}>
+               <Suspense fallback={null}>
+                  <ShortcutsSheet open={helpOpen} onClose={() => setHelpOpen(false)} />
+               </Suspense>
+            </ChunkBoundary>
          ) : null}
       </div>
    );

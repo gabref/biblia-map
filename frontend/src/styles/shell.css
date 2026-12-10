@@ -570,6 +570,17 @@
       margin: var(--space-4) 0;
    }
 
+   .chunk-error--floating {
+      position: fixed;
+      z-index: var(--z-toast);
+      inset-inline: var(--space-4);
+      bottom: var(--space-4);
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface-raised);
+      box-shadow: var(--shadow-3);
+   }
+
    .chunk-error > svg {
       flex-shrink: 0;
       color: var(--danger);

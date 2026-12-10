@@ -5,8 +5,9 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
+import { SPAN_ENDS_PX } from '../../../timeline/scale/ticks';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
 beforeEach(clearTimelineCache);

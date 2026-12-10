@@ -1,7 +1,7 @@
 import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
@@ -87,15 +87,6 @@ export function spiralYearLabels(years: readonly number[], locale: Locale, place
       // A one-digit B.C.E. year keeps its era: a bare "2" reads as a chord number (review m-7).
       if (place(year, tickLabel(year, locale, era || (year <= 0 && 1 - year < 10))) && year <= 0) era = false;
    }
-}
-/** Chapters written and events per year (rounded): the spiral's notable years (owner rule 2026-12-09). */
-export function spiralYearCounts(years: Iterable<number>): Map<number, number> {
-   const counts = new Map<number, number>();
-   for (const year of years) {
-      const y = Math.round(year);
-      counts.set(y, (counts.get(y) ?? 0) + 1);
-   }
-   return counts;
 }
 
 /** Short ticks across the spine (prototype `seg(t, −4, 4)`), one per year label, as one path. */
@@ -215,8 +206,8 @@ export function layoutSpiral(store: TimelineStore) {
       }
    }
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
-   // Years with many chapters written or events: labelled before round years on the spine.
-   const notable = notableFromCounts(spiralYearCounts([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
+   // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
+   const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
    return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs, notable };
 }
 

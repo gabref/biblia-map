@@ -5,7 +5,7 @@ import type { Chapter, Prophecy } from '../../../timeline/contract';
 import { useResolvedEntry } from '../../../timeline/data/hooks';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { formatRange, singleYear, whenBounds } from '../../../timeline/format/dates';
+import { countYears, formatRange, singleYear, whenBounds } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -109,9 +109,8 @@ export function CanonBand({ store, selected, onSelect }: {
          return year !== null && year >= lo && year <= hi ? [ year ] : [];
       });
       // Years many chapters were written in come before era boundaries; round years only where the chapters are (m-12).
-      const counts = new Map<number, number>();
       const years = visible.flatMap(ch => { const year = singleYear(ch.written); return year === null ? [] : [ year ]; });
-      for (const year of years) counts.set(year, (counts.get(year) ?? 0) + 1);
+      const counts = countYears(years);
       const content: [ number, number ] | undefined = years.length ? [ Math.min(...years), Math.max(...years) ] : undefined;
       const dateLabels = bandGutterLabels({ lo, hi, y: year => mainScale.x(year), selected: written, ranges,
          notable: notableFromCounts(counts), content, eras: eras.flatMap(era => [ era.lo, era.hi ]) })

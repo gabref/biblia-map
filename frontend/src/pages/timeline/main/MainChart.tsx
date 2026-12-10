@@ -618,12 +618,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    // The era is placed by placeEra (every ERA_EVERY_PX in scroll mode, and next to the change of era), so the labels are
    // bare and more fit.
    const axisTicks = useMemo(() => ([0, 1] as const).map(axis => scale.ticks(30, locale,
-      { minor: true, eraOnEvery: false, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
+      { minor: true, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
    // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10). Worked
    // out once per zoom and data, on the ticks without a selection: a hover only drops those its plates cover (review n-3).
    const fillYears = useMemo(() => {
       const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
-      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, eraOnEvery: false, notable: notable[axis] }),
+      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, notable: notable[axis] }),
          { busy: busy[axis], scale, locale }));
    }, [scale, locale, counts, notable]);
    // Selected years, spans and place labels on plates, on shared rows (I-1/I-3/I-5); the ordinary labels they cover give way.

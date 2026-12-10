@@ -1,5 +1,5 @@
 import type { Locale } from '../../i18n';
-import { labelBox, tickLabel, TICK_FONT, TICK_LABEL_GAP, type Tick } from './ticks';
+import { boxesOverlap, labelBox, tickLabel, TICK_FONT, TICK_LABEL_GAP, type Tick } from './ticks';
 
 /**
  * The era distance on a time axis (screen px), the one value for every view: the era is printed again on the first
@@ -95,8 +95,8 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    function dress(i: number): boolean {
       const dressed = { ...out[i]!, label: full(out[i]!) };
       const box = labelBox(dressed, font);
-      if (obstacles.some(o => overlap(box, o, gap))) return false;
-      const hits = order.filter(j => j !== i && shown(j) && row(out[j]!) === row(dressed) && overlap(box, labelBox(out[j]!, font), gap));
+      if (obstacles.some(o => boxesOverlap(box, o, gap))) return false;
+      const hits = order.filter(j => j !== i && shown(j) && row(out[j]!) === row(dressed) && boxesOverlap(box, labelBox(out[j]!, font), gap));
       if (!hits.every(j => yields(out[j]!, carriers.has(j)))) return false;
       for (const j of hits) leave(j);
       out[i] = dressed;
@@ -156,8 +156,4 @@ export function namedEras(text: string, locale: Locale): { bce: boolean; ce: boo
    const word = (year: number) => tickLabel(year, locale, true).replace(/^1\s*/, '');
    const bce = word(0), ce = word(1);
    return { bce: text.includes(bce), ce: text.split(bce).join('').includes(ce) };
-}
-
-function overlap([ a, b ]: readonly [ number, number ], [ lo, hi ]: readonly [ number, number ], gap: number): boolean {
-   return !(b + gap <= lo || a >= hi + gap);
 }

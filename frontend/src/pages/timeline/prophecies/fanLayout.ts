@@ -1,10 +1,10 @@
 import { linkVertical } from 'd3-shape';
 import type { Axis, Chapter, Fulfilment, FulfilmentKind, Instant, Prophecy, When } from '../../../timeline/contract';
-import { isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { textWidth } from '../../../timeline/scale/packing';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { labelBox, roundYears, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
+import { labelBox, roundYears, SPAN_ENDS_PX, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
 import { namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import type { Locale } from '../../../i18n';
 
@@ -144,8 +144,6 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
 
 /** Fan axis: ticks at least this far apart (P-1, as the prototype's `TL.ticks(ax, 30)`). */
 export const FAN_TICK_MIN_PX = 30;
-/** A span landing's bar wider than this gets its two years at its ends; a shorter one one range label on its middle. */
-export const SPAN_ENDS_PX = 140;
 /** A bold label is a little wider than `textWidth` measures for regular text. */
 const BOLD = 1.08;
 /**
@@ -169,12 +167,7 @@ export function exactLanding(f: Fulfilment): number | null {
  * axis's notable years, which are labelled as exact years).
  */
 export function landingCounts(prophecies: readonly Prophecy[], exact = false): Map<number, number> {
-   const counts = new Map<number, number>();
-   for (const p of prophecies) for (const f of p.fulfilments) {
-      const year = exact ? exactLanding(f) : landingYear(f);
-      if (year !== null && !f.future) counts.set(year, (counts.get(year) ?? 0) + 1);
-   }
-   return counts;
+   return countYears(prophecies.flatMap(p => p.fulfilments.filter(f => !f.future).map(f => exact ? exactLanding(f) : landingYear(f))));
 }
 
 /**

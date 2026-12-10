@@ -64,20 +64,20 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    const selected = ticks.find(tick => tick.kind === 'selected');
    if (selected) {
       const t = layout.time(selected.year), text = formatYear(selected.year, locale), extra = { year: selected.year, bold: true };
-      // A year label that would sit under it inside the spine (607 beside 625): the selected one goes outside first, so
-      // both show (design re-review N-3).
-      const box = (at: number, label: string, bold = false) => {
-         const [ x, y ] = spiralPoint(at, short ? -9 * em : -9), w = textWidth(label, font) * (bold ? 1.08 : 1);
-         return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em, bottom: y + 4 * em };
+      // Year labels that would sit under it inside the spine (607 beside 625): the selected one takes the first spot
+      // clear of them, outside the spine if need be, so both show (design re-review N-3).
+      const box = (at: number, offset: number, label: string, bold = false) => {
+         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font) * (bold ? 1.08 : 1);
+         return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em - 2, bottom: y + 4 * em + 2 };
       };
-      const own = box(t, text, true);
-      const others = short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks);
-      const crowded = labels.has('years') && others.some(year => {
-         if (year === selected.year) return false;
-         const b = box(layout.time(year), tickLabel(year, locale, false));
-         return b.left < own.right && own.left < b.right && b.top < own.bottom && own.top < b.bottom;
-      });
-      const spots = crowded ? [ 9, -9, -22 ] : [ -9, -22 ];
+      const others = !labels.has('years') ? [] : (short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks))
+         .filter(year => year !== selected.year).map(year => box(layout.time(year), -9, tickLabel(year, locale, false)));
+      const clear = (offset: number) => {
+         const own = box(t, offset, text, true);
+         return !others.some(b => b.left < own.right && own.left < b.right && b.top < own.bottom && own.top < b.bottom);
+      };
+      const all = [ -9, 9, 16, 24, -22 ];
+      const spots = [ ...all.filter(clear), ...all.filter(offset => !clear(offset)) ];
       if (!spots.some(offset => place(t, offset, text, 'var(--select)', false, extra))) {
          const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
          placed.push({ x, y, text, fill: 'var(--select)', ...extra });
@@ -99,7 +99,11 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    GAP_LABEL_SPOTS.some(([ t, offset ]) => place(t, offset, gap, 'var(--ink-2)', true));
    place(1.07, 30, translate(locale, 'timeline.zone.modern'));
    place(1.15, 30, translate(locale, 'timeline.zone.future'));
-   if (labels.has('books')) for (const { book, t } of layout.books) place(t, 35, bookName(book, locale) ?? String(book), chapterColor(book));
+   // A book's name beyond its dots, clear of every dot (design re-review m-10); else at its old spot.
+   if (labels.has('books')) for (const { book, t, rim } of layout.books) {
+      const name = bookName(book, locale) ?? String(book), color = chapterColor(book);
+      if (!place(t, Math.max(35, (rim ?? 8) + 14), name, color, true)) place(t, 35, name, color);
+   }
    if (labels.has('events')) for (const { event, year } of layout.events) {
       if (event.importance === 'major') place(layout.time(year), -12, txt(event.short ?? event.title, locale));
    }
@@ -217,7 +221,14 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    // Only a date that names one year (exact or circa) is an exact tick: a range never is (PM ruling).
    const chapterYear = chapter ? singleYear(chapter.written) : null;
    const selectedYears = useMemo(() => chapterYear === null ? undefined : [ chapterYear ], [chapterYear]);
-   const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }), [layout, locale, selectedYears]);
+   // The selected year's tick joins the years the spiral would show anyway: ticks() spaces on its straight scale and
+   // would drop 607 beside 625, while on the spiral they can both fit (design re-review N-3; chartLabels decides).
+   const ticks = useMemo(() => {
+      const plain = layout.scale.ticks(12, locale, { notable: layout.notable });
+      if (!selectedYears) return plain;
+      const chosen = layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }).filter(tick => tick.kind === 'selected');
+      return [ ...chosen, ...plain.filter(tick => !chosen.some(c => c.year === tick.year)) ];
+   }, [layout, locale, selectedYears]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
    const fullLabels = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
    // On a phone below the full labels' zoom: a short set at 11px on screen for this zoom (review I-8).

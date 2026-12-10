@@ -151,10 +151,11 @@ export function layoutSpiral(store: TimelineStore) {
    const grid = createHitGrid<Chapter>(8);
    const positions = new Map<string, [number, number]>();
    const paths = new Map<string, string>();
-   const bookTimes = new Map<number, number[]>();
+   const bookTimes = new Map<number, number[]>(), bookRims = new Map<number, number>();
    chapters.forEach(({ chapter }, i) => {
       const t = tAtLength(swarm[i].x);
       const point = spiralPoint(t, 8 + swarm[i].row * 5.2);
+      bookRims.set(chapter.book, Math.max(bookRims.get(chapter.book) ?? 0, 8 + swarm[i].row * 5.2));
       grid.add(...point, chapter);
       positions.set(chapter.id, point);
       const color = chapterColor(chapter.book);
@@ -165,6 +166,8 @@ export function layoutSpiral(store: TimelineStore) {
    });
    const books = Array.from(bookTimes, ([book, times]) => ({
       book, count: times.length, t: times.sort((a, b) => a - b)[Math.floor(times.length / 2)],
+      /** How far out from the spine the book's dots reach: its name goes beyond them (design re-review m-10). */
+      rim: bookRims.get(book) ?? 8,
    })).sort((a, b) => b.count - a.count);
    const events = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor').flatMap(event => {
       const year = whenMid(event.when);

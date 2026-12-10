@@ -16,11 +16,11 @@ export function span(from: number, to: number): Span {
 }
 
 function region(id: string, label: LangText, color: Region['color'], lat: number, lon: number, parent: string | null = null): Region {
-   return { ...pending, id, name: label, color, aliases: [], lat, lon, parent, top: parent ?? id };
+   return { ...pending, id, name: label, short: null, color, aliases: [], lat, lon, parent, top: parent ?? id };
 }
 
 function group(id: string, label: LangText, kind: Group['kind'], region: string, color: Group['color'], territory: string): Group {
-   return { ...pending, id, name: label, kind, color, aliases: [], scope: 'bible', importance: 'major', parent: null,
+   return { ...pending, id, name: label, short: null, kind, color, aliases: [], scope: 'bible', importance: 'major', parent: null,
       when: null, regions: [ region ], places: [], territories: [ territory ], refs: [], tags: [] };
 }
 
@@ -56,7 +56,8 @@ export const core: TimelineCore = {
       { ...group('kingdom-of-judah', name('Kingdom of Judah', 'Regno di Giuda'), 'kingdom', 'judah', 'c1', 'judah-territory'),
          when: span(-996, -606), places: [ 'jerusalem' ] },
       { ...group('babylonian-empire', name('Babylonian Empire', 'Impero babilonese'), 'empire', 'babylonia', 'c3', 'babylon-605'),
-         scope: 'world', when: span(-644, -538), places: [ 'babylon' ], refs: [ [ 27002037, 27002038 ] ] },
+         short: name('Babylon', 'Babilonia'), scope: 'world', when: span(-644, -538), places: [ 'babylon' ],
+         refs: [ [ 27002037, 27002038 ] ] },
       group('tribe-of-benjamin', name('Tribe of Benjamin', 'Tribù di Beniamino'), 'tribe', 'benjamin', 'c2', 'benjamin-territory'),
    ],
    places: [

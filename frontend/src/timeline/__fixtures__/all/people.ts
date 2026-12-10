@@ -2,7 +2,7 @@ import type { KinLink, LangText, ParentLink, Period, Person, TimelinePeopleFile 
 import { name, pending, span, verified, year } from './core';
 
 function person(id: string, label: LangText): Person {
-   return { ...pending, id, name: label, aliases: [], sex: 'male', scope: 'bible', importance: 'normal', roles: [],
+   return { ...pending, id, name: label, short: null, aliases: [], sex: 'male', scope: 'bible', importance: 'normal', roles: [],
       color: 'neutral', born: null, died: null, region: null, periods: [], parents: [], ancestors: [], children: [],
       descendants: [], spouses: [], relations: [], relatedFrom: [], groups: [], tags: [], refs: [], writings: [], lineages: [] };
 }

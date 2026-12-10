@@ -100,6 +100,10 @@ test('loads, answers, changes credit and confirms withdrawal privately', async (
 
    for (const theme of touch ? ['dark'] : ['dark', 'light']) {
       await page.evaluate(value => document.documentElement.setAttribute('data-theme', value), theme);
+      // Measure contrast at rest, not halfway through the 140 ms colour transitions the switch starts.
+      await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
+      await page.waitForFunction(() => document.getAnimations().every(animation => animation.playState !== 'running'
+         || animation.effect?.getComputedTiming().endTime === Infinity));
       const { violations } = await new AxeBuilder({ page })
          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
          .disableRules(['label-content-name-mismatch'])
@@ -143,4 +147,26 @@ test('shows the rejection reason below the state without rendering markup', asyn
    const reasonLine = page.getByRole('status').filter({ hasText: 'Not used' }).locator('+ p');
    await expect(reasonLine).toHaveText('Reason ' + reason);
    await expect(reasonLine.locator('b')).toHaveCount(0);
+});
+
+test('on a phone, a button where the hidden tab bar comes back still takes the click that leaves the field', async ({ page, baseURL }, testInfo) => {
+   test.skip(testInfo.project.name !== 'mobile-chromium', 'phone layout');
+   await page.setViewportSize({ width: 360, height: 800 });
+   const { calls } = await mockRequests(page, baseURL!, receipt);
+   await page.goto(receiptPath);
+
+   const answer = page.getByRole('textbox', { name: 'Your answer' });
+   const send = page.getByRole('button', { name: 'Send answer' });
+   const tabs = page.locator('nav.nav-list');
+   await answer.fill('Jer 52:31');
+   await expect(tabs).toBeHidden();
+   // The button at the bottom edge, under where the tab bar returns: the press moves the focus out of the field.
+   await send.evaluate(element => element.scrollIntoView({ block: 'end', behavior: 'instant' }));
+   await expect.poll(async () => { const box = (await send.boundingBox())!; return Math.round(box.y + box.height); }).toBe(800);
+   const box = (await send.boundingBox())!;
+   await page.mouse.click(box.x + box.width / 2, box.y + box.height - 8);
+
+   await expect(page.getByText('In review')).toBeVisible();
+   expect(calls).toEqual([`GET ${apiPath}`, `POST ${apiPath}/answer`]);
+   await expect(tabs).toBeVisible();
 });

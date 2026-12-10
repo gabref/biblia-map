@@ -20,6 +20,7 @@
  * | `/research/submit`                      | `{ name: 'researchSubmit' }`              |
  * | `/research/status/<token>`              | `{ name: 'researchStatus', token }`       |
  * | `/research/privacy`                     | `{ name: 'researchPrivacy' }`             |
+ * | `/contribute`                          | `{ name: 'contribute' }`                  |
  * | `/about`                               | `{ name: 'about' }`                       |
  * | anything else / invalid ref            | `{ name: 'notFound' }`                    |
  *
@@ -58,6 +59,7 @@ export type AppRoute =
    | { name: 'researchSubmit' }
    | { name: 'researchStatus'; token: string }
    | { name: 'researchPrivacy' }
+   | { name: 'contribute' }
    | { name: 'about' }
    | { name: 'notFound' };
 
@@ -277,6 +279,8 @@ function parsePath(segments: string[], search: URLSearchParams): Omit<ParsedLoca
 
          return { route: notFound };
       }
+      case 'contribute':
+         return { route: rest.length === 0 ? { name: 'contribute' } : notFound };
       case 'about':
          return { route: rest.length === 0 ? { name: 'about' } : notFound };
       default:
@@ -396,6 +400,11 @@ export function researchPrivacyHref(params?: RouteParams): string {
    return withQuery('/research/privacy', params);
 }
 
+/** `/contribute`: what to send and how a submission is handled; leads to the form. */
+export function contributeHref(params?: RouteParams): string {
+   return withQuery('/contribute', params);
+}
+
 /** Canonical href for any route (inverse of `parseLocation`). `notFound` maps to `/`. */
 export function routeHref(route: AppRoute, params?: RouteParams): string {
    switch (route.name) {
@@ -422,6 +431,8 @@ export function routeHref(route: AppRoute, params?: RouteParams): string {
          return researchPrivacyHref(params);
       case 'study':
          return studyHref(route.collectionId, { print: route.print }, params);
+      case 'contribute':
+         return contributeHref(params);
       case 'about':
          return withQuery('/about', params);
    }

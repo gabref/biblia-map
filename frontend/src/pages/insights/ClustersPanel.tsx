@@ -17,7 +17,7 @@ import { canonColor } from './canon';
 import { loadClusterHeadline, loadClusterSummary, loadVerseLocator } from './data';
 import type { InsightsPanelProps } from './InsightsPage';
 import type { VerseLocator } from './locator';
-import { BookLink, Finding, PanelError, PanelSkeleton, usePagedList, useVerseTexts } from './shared';
+import { BookLink, CanonLegend, Finding, PanelError, PanelSkeleton, usePagedList, useVerseTexts } from './shared';
 
 type ClusterView = 'clusters' | 'isolated';
 type SizeFilter = 'groups' | 'pairs';
@@ -31,7 +31,7 @@ const MEMBER_PREVIEW = 10;
  * summarised; the study material is the small self-contained clusters and the verses that no
  * reference touches. The union-find runs once per dataset per session (see `data.ts`).
  */
-export function ClustersPanel({ datasetId, books, location }: InsightsPanelProps): React.ReactElement {
+export function ClustersPanel({ datasetId, books, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
    const [ view, setView ] = useState<ClusterView>('clusters');
    const { data, error, showLoading } = useAsyncData(
@@ -123,6 +123,7 @@ export function ClustersPanel({ datasetId, books, location }: InsightsPanelProps
                            ) : null;
                         })}
                      </ul>
+                     <CanonLegend />
                   </div>
                ) : null}
             </Card>
@@ -148,7 +149,7 @@ export function ClustersPanel({ datasetId, books, location }: InsightsPanelProps
                ]}
             />
             {view === 'clusters' ? (
-               <SmallClusters datasetId={datasetId} books={books} summary={summary} locator={locator} location={location} />
+               <SmallClusters datasetId={datasetId} books={books} summary={summary} locator={locator} location={location} lang={lang} />
             ) : (
                <IsolatedVerses datasetId={datasetId} books={books} summary={summary} locator={locator} location={location} />
             )}
@@ -235,9 +236,10 @@ interface BrowseProps {
    summary: ClusterSummary;
    locator: VerseLocator;
    location: InsightsPanelProps['location'];
+   lang?: string;
 }
 
-function SmallClusters({ datasetId, books, summary, locator, location }: BrowseProps): React.ReactElement {
+function SmallClusters({ datasetId, books, summary, locator, location, lang }: BrowseProps): React.ReactElement {
    const t = useT();
    const [ filter, setFilter ] = useState<SizeFilter>('groups');
    const groups = useMemo(() => summary.smallClusters.filter((cluster) => cluster.size >= 3), [ summary ]);
@@ -275,6 +277,7 @@ function SmallClusters({ datasetId, books, summary, locator, location }: BrowseP
                   cluster={cluster}
                   locator={locator}
                   location={location}
+                  lang={lang}
                />
             ))}
          </ul>
@@ -293,9 +296,11 @@ interface ClusterCardProps {
    cluster: ReferenceCluster;
    locator: VerseLocator;
    location: InsightsPanelProps['location'];
+   /** Language of the verse text (`lang` on the text, not on the UI around it). */
+   lang?: string;
 }
 
-function ClusterCard({ datasetId, books, cluster, locator, location }: ClusterCardProps): React.ReactElement {
+function ClusterCard({ datasetId, books, cluster, locator, location, lang }: ClusterCardProps): React.ReactElement {
    const t = useT();
    const [ expanded, setExpanded ] = useState(false);
    const members = expanded ? cluster.verseIds : cluster.verseIds.slice(0, MEMBER_PREVIEW);
@@ -312,7 +317,7 @@ function ClusterCard({ datasetId, books, cluster, locator, location }: ClusterCa
             <h3 className="t-label">
                {t('insights.clusters.card.title', { verses: formatNumber(cluster.size), links: formatNumber(cluster.edgeCount) })}
             </h3>
-            <p className="t-caption">
+            <p className="ins-cluster__books t-caption">
                {cluster.books.map((entry, index) => {
                   const book = books[entry.bookNumber - 1];
 
@@ -338,6 +343,8 @@ function ClusterCard({ datasetId, books, cluster, locator, location }: ClusterCa
                      verse={{ ...verse, label: locator.labelOf(verse) }}
                      params={location.carry}
                      className={expanded ? 'ins-link t-ref' : 'ins-verse-chip t-ref'}
+                     // Collapsed chips print only the reference; expanded rows print the text below.
+                     preview={expanded ? undefined : { datasetId }}
                   />
                );
 
@@ -350,7 +357,7 @@ function ClusterCard({ datasetId, books, cluster, locator, location }: ClusterCa
                return (
                   <li key={verseId}>
                      {link}
-                     {text === undefined ? <Skeleton lines={1} /> : text ? <p className="ins-pair-row__text">{text}</p> : null}
+                     {text === undefined ? <Skeleton lines={1} /> : text ? <p className="ins-pair-row__text" lang={lang}>{text}</p> : null}
                   </li>
                );
             })}
@@ -415,6 +422,7 @@ function IsolatedVerses({ datasetId, books, summary, locator, location }: Browse
                      <VerseLink
                         verse={{ ...verse, label: locator.labelOf(verse) }}
                         params={location.carry}
+                        preview={{ datasetId }}
                         className="ins-verse-chip t-ref"
                      />
                   </li>

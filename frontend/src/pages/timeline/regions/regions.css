@@ -14,8 +14,40 @@
 .regions-chart { touch-action: pan-y; user-select: none; }
 .regions-lane { position: relative; }
 .regions-drawing { display: block; width: 100%; height: auto; overflow: hidden; fill: var(--ink); font-size: 11px; }
+/*
+ * Text colours (R2-7): names take their bar's colour mixed with ink; events and ticks are soft; a child lane is ink-2.
+ * Light theme takes more ink so every label reaches 4.5:1 on a parent lane band (design review I-4: worst cases
+ * measured 6.2:1 live, 4.6:1 not live, 6.5:1 soft); dark keeps the prototype's mixes (5.7:1 or better).
+ */
+.regions-drawing { --regions-soft: light-dark(var(--ink-2), var(--ink-3)); }
+.regions-drawing text.regions-soft { fill: var(--regions-soft); }
+.regions-drawing text.regions-lane-child { fill: var(--ink-2); }
+.regions-drawing g.regions-period > text.regions-name {
+   fill: light-dark(color-mix(in oklab, var(--bar) 50%, var(--ink)), color-mix(in oklab, var(--bar) 68%, var(--ink)));
+}
+.regions-drawing g.regions-king > text.regions-name,
+.regions-drawing text.regions-kings-label {
+   fill: light-dark(color-mix(in oklab, var(--canon-history) 50%, var(--ink)), color-mix(in oklab, var(--canon-history) 68%, var(--ink)));
+}
+.regions-drawing g[data-selected] > text.regions-name { fill: var(--select); }
+/* Who is not alive at the cursor year steps back (R2-6, prototype: bars .62 / kings .6, names 46 % colour + ink-3). */
+.regions-drawing g.regions-period:not([data-live]):not([data-selected]) > .regions-bar { opacity: .62; }
+.regions-drawing g.regions-king:not([data-live]):not([data-selected]) > .regions-bar { opacity: .6; }
+.regions-drawing g.regions-period:not([data-live]):not([data-selected]) > text.regions-name {
+   fill: light-dark(color-mix(in oklab, var(--bar) 35%, var(--ink-2)), color-mix(in oklab, var(--bar) 46%, var(--ink-3)));
+}
+.regions-drawing g.regions-king:not([data-live]):not([data-selected]) > text.regions-name {
+   fill: light-dark(color-mix(in oklab, var(--canon-history) 35%, var(--ink-2)), color-mix(in oklab, var(--canon-history) 46%, var(--ink-3)));
+}
+/* Names inside a king's bar (R2-16) and chapter numbers (R2-15): background ink, no halo. */
+.regions-drawing text.regions-in-bar { fill: var(--bg); stroke: none; }
 .regions-drawing text.regions-in-bar.regions-selected-king { fill: var(--on-select); stroke: none; }
-.regions-drawing text.regions-number { font-size: 11px; font-weight: 700; }
+.regions-drawing text.regions-number { font-size: 11px; font-weight: 700; fill: var(--bg); stroke: none; pointer-events: none; }
+.regions-drawing .regions-dot-hover { display: none; pointer-events: none; }
+.regions-drawing g[data-hover] > .regions-dot-hover { display: inline; }
+@media (hover: hover) {
+   .regions-drawing g.regions-period:hover > rect.regions-row-hit { fill: color-mix(in oklab, var(--ink) 10%, transparent); }
+}
 .regions-hit, .regions-person-row { cursor: pointer; }
 .regions-event-hit {
    position: absolute; transform: translateY(-50%); min-width: 8px; padding: 0;
@@ -37,11 +69,30 @@
 .regions-key-event { transform: rotate(45deg); }
 .regions-legends .tl-legend .regions-key-intensity { height: 8px; background: linear-gradient(to right, transparent, var(--accent)); }
 .regions-panels { display: flex; flex-wrap: wrap; align-items: stretch; gap: 18px; }
-.regions-panel { flex: 2 1 300px; padding: 20px; overflow-wrap: anywhere; }
+.regions-panel { flex: 2 1 300px; padding: 20px; overflow-wrap: break-word; }
+/*
+ * The panel can be 320px wide (1440, three panels in a row): a long fact label wraps instead of squeezing its value to
+ * one letter per line, and a passage row stacks its reference, its kind and its links (design review I-3).
+ */
+.regions-panel .tl-entry dl { grid-template-columns: minmax(0, max-content) minmax(45%, 1fr); }
+.regions-panel .tl-vrow { grid-template-columns: minmax(0, 1fr); }
+.regions-panel .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; }
+.regions-panel .tl-badge { white-space: nowrap; }
 .regions-all { flex: 3 1 380px; }
 .regions-panel h2, .regions-panel p { margin: 0; }
 .regions-panel h2 { font-size: 18px; }
-.regions-panel .regions-year { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+.regions-panel .regions-year { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
+/*
+ * Contemporaries (R2-21, design review M-4, N-2): the eyebrow on one line with the pin state on its own line under it,
+ * the year on their right. The eyebrow never breaks; if the year has no room beside it, it goes under, never over it.
+ */
+.regions-contemporaries { container-type: inline-size; }
+.regions-contemporaries-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; }
+.regions-panel .regions-contemporaries-head h2.eyebrow { flex: 1 1 0; flex-wrap: wrap; row-gap: 2px; margin: 0; font-size: var(--text-xs); white-space: nowrap; }
+.regions-contemporaries-head .regions-year { flex: none; }
+/* The 320 px side panel and phones: a smaller year keeps it beside the eyebrow. */
+@container (width < 400px) { .regions-panel .regions-contemporaries-head .regions-year { font-size: 20px; } }
+.regions-pin-state { flex: 1 0 100%; padding-left: calc(6px + var(--space-2)); color: var(--ink-3); font-weight: 500; text-transform: none; letter-spacing: normal; white-space: normal; }
 .regions-panel .tl-badge[data-known="false"] { border-style: dashed; background: linear-gradient(to right, var(--surface-hover), transparent); }
 .regions-periods { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .regions-periods li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 2px 10px; padding: 8px 10px; background: var(--surface-hover); border-radius: 8px; }
@@ -64,14 +115,14 @@
       border-inline: 0; border-radius: 0;
    }
    .regions-well > :not(:first-child), .regions-well .tl-period { padding-inline: var(--gutter-start) var(--gutter-end); }
-   /* Inside the scroller: one finger scrolls the chart sideways or the page up and down (4.4). */
-   .regions-chart { touch-action: pan-x pan-y; }
    .regions-under { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
    .regions-show-all { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
    .regions-show-all p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
    .regions-panel { padding: var(--space-4); border-radius: var(--radius-lg); }
    .regions-all .tl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
+/* Inside the scroller: one finger scrolls the chart sideways or the page up and down (4.4). */
+.tl-chart-scroll[data-scroll] > .regions-chart { touch-action: pan-x pan-y; }
 /* In scroll mode the sticky HTML label shows the name; the SVG copy under it would peek out beside it. */
 .tl-chart-scroll[data-scroll] .regions-lane-name { opacity: 0; }
 /* In the filters sheet the controls are the sheet's content, not a card inside it. */
@@ -101,6 +152,43 @@
 .regions-layers { position: relative; }
 .regions-cursor { position: absolute; inset: 0; pointer-events: none; }
 .regions-cursor-line { position: absolute; inset-block: 0; transform: translateX(-50%); }
-.regions-cursor .regions-drawing { position: relative; }
 .regions-event-window { position: absolute; inset: 0; pointer-events: none; }
 .regions-event-window > button { pointer-events: auto; }
+.regions-writers { display: grid; gap: 8px; }
+.regions-card-hint { color: var(--ink-3); font-size: var(--text-2xs); }
+.regions-drawing text.regions-axis-selected { font-weight: 700; fill: var(--select); paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 3px; }
+
+/*
+ * The year axis (R2-3): sticky under the top bar, and on phones under the sticky period strip (--regions-strip-h, measured
+ * in RegionsView). It lies over the first lane's header strip through a negative margin (inline style). At rest hits pass
+ * through to the chart under it (the strip is the chart's own), except the flag's drag handle; once stuck over the lanes
+ * it takes them and passes hover and clicks on to the chart's handlers (RegionsAxis `events`).
+ */
+.regions-axis {
+   position: sticky; top: var(--topbar-h); z-index: calc(var(--z-sticky) - 1); overflow: hidden; pointer-events: none;
+   background: var(--bg-sunken); border-bottom: 1px solid var(--line);
+}
+.regions-axis[data-stuck] { pointer-events: auto; touch-action: pan-y; }
+/* Phones and touch: the flag's 44 px drag handle reaches below the 33 px axis (design review M-3); only x is clipped. */
+.regions-axis[data-bare] { overflow-x: clip; overflow-y: visible; }
+.regions-axis[data-bare] .regions-drawing { overflow: visible; }
+.regions-axis-track { position: relative; }
+.regions-axis .regions-drawing text.regions-tick { fill: var(--regions-soft); }
+.regions-axis .regions-drawing text.regions-tick[data-under-readout] { visibility: hidden; }
+/* 900-1199 px, unless it scrolls: the scaled-down drawing would print the labels at about 9 px (design review M-10, MID_TICK_FONT). */
+.regions-axis[data-mid] .regions-drawing { font-size: 13px; }
+.regions-axis[data-caption-clash] .tl-year-flag .tl-chart-label,
+.regions-axis[data-bare] .tl-year-flag .tl-chart-label { display: none; }
+/* Phones (R2-4): the year at the left edge, whatever part of the drawing is in view. */
+.regions-axis > .tl-year-readout {
+   position: absolute; top: 2px; left: var(--space-2); font-size: var(--text-xs); font-weight: 700; color: var(--ink);
+   border: 1px solid var(--line); padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--bg-sunken);
+   font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.5;
+}
+.regions-axis > .tl-year-readout[data-pinned] { border-color: var(--select); }
+@media (width < 900px) {
+   .regions-axis { top: calc(var(--topbar-h) + var(--regions-strip-h, 0px)); }
+}
+@media (width < 900px) and (orientation: landscape) and (max-height: 500px) {
+   .regions-axis { top: var(--topbar-h); }
+}

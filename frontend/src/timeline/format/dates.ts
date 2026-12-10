@@ -6,13 +6,42 @@ export function whenBounds(when: When | null): { lo: number | null; hi: number |
    if (!when) return { lo: null, hi: null };
    return isSpan(when) ? { lo: when.from?.lo ?? null, hi: when.to?.hi ?? null } : { lo: when.lo, hi: when.hi };
 }
+/**
+ * The year of a date that names one year (exact or circa), else null: a "between" range, before/after and spans are
+ * never shown as one exact year (owner rule 2026-12-09, PM ruling).
+ */
+export function singleYear(when: When | Instant | null | undefined): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
+}
 export function whenMid(when: When | null): number | null {
    const { lo, hi } = whenBounds(when);
    return lo !== null && hi !== null ? (lo + hi) / 2 : lo ?? hi;
 }
-export function formatYear(year: number, locale: Locale): string {
+/**
+ * Busy years (owner rule 2026-12-09), the one count of every view: how many of these years fall on each whole year
+ * (rounded), unknown ones (null, undefined, not finite) left out. `into`: add to these counts.
+ *
+ * The caller picks the year each date counts at: most views pass the middle of a date (`whenMid`, so a "between 60 and
+ * 65" weighs on 63); a view that labels busy years as exact years passes `singleYear` (Prophecies, the canon band); Main
+ * counts a referred span at both ends and the Map an event period at its start.
+ */
+export function countYears(years: Iterable<number | null | undefined>, into = new Map<number, number>()): Map<number, number> {
+   for (const year of years) {
+      if (year === null || year === undefined || !Number.isFinite(year)) continue;
+      const whole = Math.round(year);
+      into.set(whole, (into.get(whole) ?? 0) + 1);
+   }
+   return into;
+}
+/** The number people read, without the era: 600 for 600 B.C.E. (astronomical −599), 100 for 100 C.E. */
+export function formatYearNumber(year: number): string {
    year = Math.round(year);
-   return translate(locale, year <= 0 ? 'timeline.year.bce' : 'timeline.year.ce', { year: year <= 0 ? 1 - year : year });
+   return String(year <= 0 ? 1 - year : year);
+}
+export function formatYear(year: number, locale: Locale): string {
+   return translate(locale, Math.round(year) <= 0 ? 'timeline.year.bce' : 'timeline.year.ce', { year: formatYearNumber(year) });
 }
 export function formatRange(lo: number | null, hi: number | null, locale: Locale): string {
    const unknown = translate(locale, 'timeline.year.unknown');
@@ -20,7 +49,7 @@ export function formatRange(lo: number | null, hi: number | null, locale: Locale
    const end = hi === null ? unknown : formatYear(hi, locale);
    if (lo === null) return `${unknown}–${end}`;
    const sameEra = hi !== null && (lo <= 0) === (hi <= 0);
-   return `${sameEra ? (lo <= 0 ? 1 - lo : lo) : formatYear(lo, locale)}–${end}`;
+   return `${sameEra ? formatYearNumber(lo) : formatYear(lo, locale)}–${end}`;
 }
 export function formatWhen(when: When | null, locale: Locale): string {
    if (!when) return translate(locale, 'timeline.year.unknown');

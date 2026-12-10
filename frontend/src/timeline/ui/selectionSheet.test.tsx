@@ -47,6 +47,20 @@ it('renders an entry in hand, with the extra slot, in the panel and the sheet al
    expect(screen.getByRole('button', { name: 'Close generations' })).toBeVisible();
 });
 
+it('ends with "Suggest a correction", after the passages', async () => {
+   const store = await readyStore('all', [ 'core.json', 'events.json' ]);
+   const { container } = render(<EntrySelection store={store} entry={store.get('fall-of-jerusalem')!} params={{ set: 'checked' }} />);
+   // The passages load after the card: wait for their block.
+   await screen.findByRole('button', { name: /Foretells 2/ });
+   const links = screen.getAllByRole('link', { name: 'Suggest a correction' });
+   expect(links).toHaveLength(1);
+   expect(links[0]).toHaveAttribute('href', '/contribute?set=checked');
+   const passages = container.querySelector('.tl-passages')!;
+   expect(passages.compareDocumentPosition(links[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   expect(container.querySelector('.tl-entry')!.contains(links[0])).toBe(false);
+   expect(links[0].parentElement!.lastElementChild).toBe(links[0]);
+});
+
 function ListDemo(): React.ReactElement {
    const [ picked, setPicked ] = useState<string | null>(null);
    return <SelectionSheet open onClose={() => {}} title="3 entries here">

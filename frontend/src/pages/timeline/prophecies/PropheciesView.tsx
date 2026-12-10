@@ -23,7 +23,8 @@ import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/Timelin
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { CanonBand } from './CanonBand';
 import { FanChart, ZoneToggles } from './FanChart';
-import { convergenceYears, landingYear, type Hit } from './fanLayout';
+import { convergenceYears, landingCounts, landingYear, type Hit } from './fanLayout';
+import { notableFromCounts } from '../../../timeline/scale/ticks';
 import { DEFAULT_FILTERS, filterCount, type ProphecyFilters } from './prophecyFilters';
 import { KindIcon, ListFilterChips, ProphecyList } from './ProphecyList';
 import { alternativeDates, axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -116,6 +117,8 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
       return shared.sort((a, b) => a - b);
    }, [rows, all]);
    const year = parseYear(useViewParam('year')) ?? years[0] ?? null;
+   // Years many prophecies land on: labelled first on the fan's axis and in the band's gutter (owner rule 2026-12-09).
+   const notable = useMemo(() => notableFromCounts(landingCounts(rows, true)), [rows]);
    const hits = useMemo(() => mode === 'fan' ? all.filter(h => h.prophecy === prophecy)
       : all.filter(h => year !== null && landingYear(h.fulfilment) === year), [all, mode, prophecy, year]);
    const [isolated, setIsolated] = useState<string | null>(null);
@@ -139,7 +142,7 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
       {narrow && <TimelineFilters count={filterCount(filters, store.set)}>{zoneToggles}{listChips}</TimelineFilters>}
       {id && !prophecy && <p role="status">{t(store.set === 'checked' ? 'timeline.set.notInSet' : 'timeline.notShown', { name: id })}</p>}
       <FanChart store={store} params={params} prophecy={prophecy} mode={mode} year={year} years={years} hits={hits} isolated={active}
-         onSelect={select} onHit={hit} filters={filters} onFilters={setFilters} controls={!narrow && zoneToggles} />
+         onSelect={select} onHit={hit} filters={filters} onFilters={setFilters} controls={!narrow && zoneToggles} notable={notable} />
       <div className="pf-panels">
          <ProphecyList store={store} selected={prophecy?.id ?? null} onSelect={select} filters={filters}
             controls={!narrow && listChips} cards={narrow} />

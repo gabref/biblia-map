@@ -6,8 +6,16 @@ import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
-import { chapterNumberFont, MainChart, TAP_RADIUS, type MainChartProps } from './MainChart';
-import { defaultWidths, mainLanes, mainScale } from './mainLayout';
+import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
+import * as layout from './mainLayout';
+import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
+import { defaultWidths, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
+
+// The axis fill is spied on to prove it runs once per zoom, not per hover (review n-3).
+vi.mock('./mainLayout', async original => {
+   const actual = await original<typeof import('./mainLayout')>();
+   return { ...actual, axisFill: vi.fn(actual.axisFill), layoutAxis: vi.fn(actual.layoutAxis) };
+});
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -151,7 +159,7 @@ it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until rel
    expect(fireEvent.wheel(svg, { cancelable: true, deltaY: 400 })).toBe(true);
    expect(props.onWindow).not.toHaveBeenCalled();
    expect(fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 400 })).toBe(false);
-   expect(props.onWindow).toHaveBeenLastCalledWith([expect.any(Number), expect.any(Number)]);
+   expect(props.onWindow).toHaveBeenLastCalledWith([expect.any(Number), expect.any(Number)], 'zoom');
    fireEvent.mouseMove(svg, { clientX: 330 });
    fireEvent.click(svg, { clientX: 330 });
    expect(screen.getByText('year pinned · click to release')).toBeInTheDocument();
@@ -234,7 +242,7 @@ it('accumulates small pointer movements across a slow drag at minimum zoom', asy
    for (let dx = 2; dx <= 100; dx += 2) fireEvent.pointerMove(host, { pointerId: 1, clientX: 450 + dx });
    fireEvent.pointerUp(host, { pointerId: 1 });
    const years = Math.round(-100 * 20 / width);
-   expect(props.onWindow).toHaveBeenLastCalledWith([-620 + years, -600 + years]);
+   expect(props.onWindow).toHaveBeenLastCalledWith([-620 + years, -600 + years], 'pan');
 });
 
 it('moves, pins and releases the same year line from the keyboard', async () => {
@@ -272,8 +280,12 @@ it('keeps the pinned year visible and announces when it leaves the window', asyn
       expect(slider).toBeDisabled();
       expect(slider).toHaveValue('-610');
       expect(slider.getAttribute('aria-valuetext')).toMatch(/611 B\.C\.E\..*outside the visible window/i);
-      expect(screen.getByText(/611 B\.C\.E\..*outside the visible window/i)).toBeVisible();
+      // Visible on screen, not only in jsdom: the row is not the focus-only keyboard row while the year is outside.
+      const notice = screen.getByText(/611 B\.C\.E\..*outside the visible window/i);
+      expect(notice.closest('.main-yearline')).not.toHaveClass('main-yearline--keyboard');
    }
+   rerender(<MainChart {...props} window={[-620, -600]} />);
+   expect(slider.closest('.main-yearline')).toHaveClass('main-yearline--keyboard');
    rerender(<MainChart {...props} />);
    expect(slider).toHaveAttribute('aria-valuetext', '611 B.C.E.');
    expect(screen.queryByText(/outside the visible window/i)).toBeNull();
@@ -285,13 +297,15 @@ it('preserves the flag label and axis tick fills', async () => {
    const chartCss = readFileSync('src/pages/timeline/main/main.css', 'utf8');
    const style = document.createElement('style');
    // jsdom needs the SVG presentation attribute supplied at zero specificity.
-   style.textContent = `:root { --ink: #123; --ink-2: #456; --on-accent: #fff; }
+   style.textContent = `:root { --ink: #123; --ink-2: #456; --ink-3: #789; --on-accent: #fff; }
       :where(text[fill="var(--on-accent)"]) { fill: var(--on-accent); }` + chartCss;
    container.append(style);
    fireEvent.mouseMove(screen.getByRole('img', { name: /written/ }), { clientX: 350 });
    const label = container.querySelector('.tl-year-flag text')!;
    expect(getComputedStyle(label).fill).toBe('rgb(255, 255, 255)');
-   expect(getComputedStyle(container.querySelector('.main-tick')!).fill).toBe('rgb(68, 85, 102)');
+   expect(getComputedStyle(container.querySelector('.main-tick:not(.main-tick--busy)')!).fill).toBe('rgb(119, 136, 153)');
+   const busy = container.querySelector('.main-tick--busy');
+   if (busy) expect(getComputedStyle(busy).fill).toBe('rgb(68, 85, 102)');
 });
 
 it('shows a single chapter’s book label in a zoomed, unnumbered cluster', async () => {
@@ -302,7 +316,8 @@ it('shows a single chapter’s book label in a zoomed, unnumbered cluster', asyn
       vi.spyOn(store, 'chapters').mockReturnValue([first, ...cluster]);
    });
    expect(container.querySelector('[data-chapter="genesis-12"]')).toBeInTheDocument();
-   expect(container.querySelector('.main-number')).toBeNull();
+   // The dense cluster keeps a small unnumbered cell; Genesis 12 alone sizes its own square.
+   expect(container.querySelector('[data-chapter^="cluster-"] .main-number')).toBeNull();
    expect(screen.getByText('Genesis')).toBeInTheDocument();
 });
 
@@ -324,15 +339,25 @@ it('names a focused landing under the axis when only the event diamond fits', as
    expect(label.closest('.main-hit')).toBeNull();
 });
 
-it('draws chapter numbers at 11px or more, and only where they fit inside the mark', async () => {
-   expect(chapterNumberFont(13, 5, false)).toBeNull();
+it('draws chapter numbers at 10px or more (design r4-2), one size per block, and only where they fit inside the mark', async () => {
+   expect(chapterNumberFont(13, 5, false)).toBe(10.5);
    expect(chapterNumberFont(16, 5, false)).toBe(11);
-   expect(chapterNumberFont(16, 25, false)).toBeNull();
+   expect(chapterNumberFont(13, 12, false)).toBeNull();
+   expect(chapterNumberFont(14, 12, false)).toBe(MIN_NUMBER_FONT);
+   // Psalm 137 in a 16px square (design r4-5): no number.
+   expect(chapterNumberFont(16, 137, false)).toBeNull();
    expect(chapterNumberFont(20, 25, false)).toBe(11.6);
-   expect(chapterNumberFont(24, 150, false)).toBeNull();
+   expect(chapterNumberFont(16, 150, false)).toBeNull();
+   // Daniel 1-12 in one 16px block (design n-3): all numbered, at one size; a block with a number that cannot fit has none.
+   const block = (n: number, cell = 16) => Array.from({ length: n }, (_, i) => ({ chapter: { id: 'dan-' + (i + 1), book: 27, chapter: i + 1 }, x: 100 + Math.floor(i / 3) * cell, cell }));
+   const fonts = blockNumberFonts(block(12));
+   expect(new Set(fonts.values()).size).toBe(1);
+   expect([...fonts.values()][0]).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
+   const wide = blockNumberFonts([...block(3, 13), { chapter: { id: 'x', book: 27, chapter: 150 }, x: 113, cell: 13 }]);
+   expect([...wide.values()].every(f => f === null)).toBe(true);
    for (const window of [[-700, -500], [-620, -560], [-610, -600]] as const) {
       const { container, unmount } = await renderChart({ window: [...window] });
-      for (const n of container.querySelectorAll<SVGTextElement>('.main-number')) expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(11);
+      for (const n of container.querySelectorAll<SVGTextElement>('.main-number')) expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
       unmount();
    }
 });
@@ -417,4 +442,376 @@ it('updates the focus overlay and leaves unrelated chapter marks untouched', asy
    expect(container.querySelector('[data-chapter="daniel-2"]')).toBe(untouched);
    expect(observer.takeRecords()).toEqual([]);
    observer.disconnect();
+});
+
+it('names the focus and pinned marks beside them and opens a chapter hover card only while hovering', async () => {
+   const { container } = await renderChart({ pins: ['daniel-2'] });
+   expect(container.querySelector('[data-chapter-label="jeremiah-25"]')).toHaveTextContent('Jer 25');
+   expect(container.querySelector('[data-chapter-label="daniel-2"]')).toHaveTextContent('Dan 2');
+   const mark = container.querySelector('[data-chapter="jeremiah-25"]')!;
+   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
+   const card = screen.getByRole('tooltip');
+   expect(card).toHaveTextContent('Jeremiah 25');
+   expect(card).toHaveTextContent(/written .*B\.C\.E\./);
+   expect(card).toHaveTextContent('Click to pin');
+   expect(card).toHaveTextContent('→');
+   fireEvent.pointerLeave(mark, { pointerType: 'mouse', clientX: 40, clientY: 40 });
+   expect(screen.queryByRole('tooltip')).toBeNull();
+   fireEvent.pointerEnter(mark, { pointerType: 'mouse' });
+   fireEvent.click(mark);
+   expect(screen.queryByRole('tooltip')).toBeNull();
+});
+
+it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chapter (code I-6)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   vi.stubGlobal('innerWidth', 1200);
+   try {
+      const onClear = vi.fn();
+      const { container, props } = await renderChart({ onClear });
+      const svg = screen.getByRole('img', { name: /written/ });
+      const [x, y] = markCentre(container, 'genesis-12');
+      fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
+      expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
+      expect(onClear).not.toHaveBeenCalled();
+      // Far from every mark the tap clears.
+      fireEvent.click(svg, { detail: 1, clientX: x + 300, clientY: y + 150 });
+      expect(onClear).toHaveBeenCalledTimes(1);
+      expect(props.onPin).toHaveBeenCalledTimes(1);
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('starts a fulfilment row’s text after its own span bar (code m-5)', async () => {
+   const window: [number, number] = [-650, -500];
+   const { container, props } = await renderChart({ window }, store => {
+      const prophecies = store.prophecies();
+      vi.spyOn(store, 'prophecies').mockReturnValue(prophecies.map(p => ({ ...p, fulfilments: p.fulfilments.map(f =>
+         f.id === 'seventy-years-desolation' ? { ...f, when: span(-606, -536) } : f) })));
+   });
+   const scale = mainScale(props.store, window, props.widths);
+   const text = container.querySelector('[data-fulfilment-row="seventy-years-desolation"]')!;
+   expect(text).toHaveTextContent('607–537 B.C.E.');
+   expect(Number(text.getAttribute('x'))).toBeGreaterThanOrEqual(scale.x(-536)! + 9);
+});
+it('prints a world power’s short name in its band and keeps the full name for the card (M-10)', async () => {
+   const { container } = await renderChart({ window: [-660, -520] });
+   const band = container.querySelector('[data-group-band="babylonian-empire"]')!;
+   expect(band).toHaveTextContent(/^Babylon$/);
+   fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
+   expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
+});
+it('touch: hides the flag’s hint and head while the year chip covers them, and shows it again once the chart scrolls away (design r4-4)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   const rect = (left: number, right: number, top: number, bottom: number) =>
+      ({ left, right, top, bottom, width: right - left, height: bottom - top, x: left, y: top, toJSON: () => ({}) }) as DOMRect;
+   try {
+      const { container } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      const chip = container.querySelector<HTMLElement>('[data-main-year-chip]')!;
+      const hint = container.querySelector<SVGTextElement>('.tl-year-flag .tl-chart-label')!;
+      vi.spyOn(chip, 'getBoundingClientRect').mockReturnValue(rect(8, 140, 60, 84));
+      const at = vi.spyOn(hint, 'getBoundingClientRect').mockReturnValue(rect(120, 180, 64, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(hint).toHaveAttribute('data-covered'));
+      at.mockReturnValue(rect(220, 280, 64, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(hint).not.toHaveAttribute('data-covered'));
+      // Design r5-2: the flag's head under the chip hides whole (its line stays), not as a sliver beside it.
+      const flag = hint.closest('.tl-year-flag')!, head = flag.querySelector('rect')!;
+      const tab = vi.spyOn(head, 'getBoundingClientRect').mockReturnValue(rect(120, 190, 60, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(flag).toHaveAttribute('data-covered'));
+      tab.mockReturnValue(rect(200, 270, 60, 78));
+      fireEvent.scroll(window);
+      await waitFor(() => expect(flag).not.toHaveAttribute('data-covered'));
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('touch: a tap on the year chip goes to the chapter mark under it, and an unmount mid-drag removes its listeners (code n-2)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container, props, unmount } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      const chip = container.querySelector<HTMLElement>('[data-main-year-chip]')!;
+      const mark = container.querySelector('[data-chapter="genesis-12"]')!;
+      const [x, y] = markCentre(container, 'genesis-12');
+      const under = vi.fn(() => mark);
+      Object.defineProperty(document, 'elementFromPoint', { value: under, configurable: true });
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 3, clientX: x, clientY: y });
+      fireEvent.pointerUp(chip, { pointerId: 3, clientX: x, clientY: y });
+      expect(under).toHaveBeenCalled();
+      expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
+      // A drag does not tap through.
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 4, clientX: x, clientY: y });
+      fireEvent.pointerMove(chip, { pointerId: 4, clientX: x + 40, clientY: y });
+      fireEvent.pointerUp(chip, { pointerId: 4, clientX: x + 40, clientY: y });
+      expect(props.onPin).toHaveBeenCalledTimes(1);
+      // Unmounted mid-drag: the listeners go too.
+      const removed = vi.spyOn(chip, 'removeEventListener');
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 5, clientX: x, clientY: y });
+      unmount();
+      expect(removed.mock.calls.map(c => c[0])).toEqual(expect.arrayContaining(['pointermove', 'pointerup', 'pointercancel']));
+   } finally {
+      delete (document as { elementFromPoint?: unknown }).elementFromPoint;
+      vi.unstubAllGlobals();
+   }
+});
+it('keeps the hovered chapter while the pointer has not moved, even if the stack under it changes (design n-6)', async () => {
+   const { container, props } = await renderChart();
+   const [a, b] = [...container.querySelectorAll('[data-chapter]')];
+   fireEvent.pointerEnter(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(a.getAttribute('data-chapter'));
+   // The marks moved under a still pointer: leave and enter at the same point change nothing.
+   fireEvent.pointerLeave(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenCalledTimes(1);
+   // A real move does.
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 130, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
+});
+it('lets a scroll under a still pointer end the hover: the chart moved under it (review n-4)', async () => {
+   const { container, props } = await renderChart();
+   const [a, b] = [...container.querySelectorAll('[data-chapter]')];
+   const svg = (a as SVGElement).ownerSVGElement!;
+   const rect = (top: number) => ({ left: 0, top, right: 1128, bottom: top + 900, width: 1128, height: 900, x: 0, y: top, toJSON: () => ({}) });
+   const box = vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue(rect(0));
+   fireEvent.pointerEnter(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(a.getAttribute('data-chapter'));
+   // The wheel scrolled the page by 120px: same point on the screen, another place on the chart.
+   box.mockReturnValue(rect(-120));
+   fireEvent.pointerLeave(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(null);
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
+});
+it('works out the axis fill once per zoom: a new focus (a hover) only lays the plates out again (review n-3)', async () => {
+   const { rerender, props } = await renderChart();
+   const fill = vi.mocked(layout.axisFill), axis = vi.mocked(layout.layoutAxis);
+   const before = fill.mock.calls.length, laid = axis.mock.calls.length;
+   expect(before).toBeGreaterThan(0);
+   for (const focus of ['genesis-12', 'daniel-2', 'jeremiah-25']) rerender(<MainChart {...props} focus={focus} />);
+   expect(axis.mock.calls.length).toBeGreaterThan(laid);
+   expect(fill.mock.calls.length).toBe(before);
+   rerender(<MainChart {...props} window={[-900, -500]} />);
+   expect(fill.mock.calls.length).toBeGreaterThan(before);
+});
+it('says the zoom shows chapter numbers only when a square shows one (review n-9)', async () => {
+   const seen = new Set<string>();
+   for (const window of [[-700, -500], [-660, -560], [-620, -560], [-610, -600], [-1100, -500], [-2000, 100]] as const) {
+      const onMarksNote = vi.fn();
+      const { container, unmount } = await renderChart({ window: [...window], onMarksNote });
+      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
+      const numbers = container.querySelectorAll('.main-number').length;
+      seen.add(`${note}/${numbers > 0}`);
+      expect(note === 'numbered', `${window}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
+      unmount();
+   }
+   // A crowd of two-digit chapters in one year: 13px squares, too small for "25" at 10px, so no number and no claim.
+   for (const count of [20, 40, 50, 60, 70, 80, 100]) {
+      const onMarksNote = vi.fn();
+      const { container, unmount } = await renderChart({ window: [-640, -580], onMarksNote }, store => {
+         const chapters = store.chapters(), jer = chapters.find(ch => ch.id === 'jeremiah-25')!;
+         vi.spyOn(store, 'chapters').mockReturnValue([...Array.from({ length: count }, (_, i) =>
+            ({ ...jer, id: 'crowd-' + i, chapter: 10 + i, written: year(-604) }))]);
+      });
+      const note = onMarksNote.mock.calls.at(-1)?.[0] ?? null;
+      const numbers = container.querySelectorAll('.main-number').length;
+      seen.add(`${note}/${numbers > 0}`);
+      expect(note === 'numbered', `${count}: ${note}, ${numbers} numbers`).toBe(numbers > 0);
+      unmount();
+   }
+   expect([...seen].join(" ")).toContain("enlarged/false");
+});
+it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
+   const { props } = await renderChart();
+   const offsets = laneOffsets(props.lanes, 1);
+   // Third row baseline (world + 40 + 2 × 13) plus its descent stays above the name's 15px plate (fulfilments + 4 − 10).
+   expect(offsets.world! + 40 + 2 * 13 + 4).toBeLessThanOrEqual(offsets.fulfilments! - 6);
+});
+it('releases a pinned year with Escape', async () => {
+   await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const svg = screen.getByRole('img', { name: /written/ });
+   fireEvent.mouseMove(svg, { clientX: 330 });
+   fireEvent.click(svg, { clientX: 330 });
+   expect(screen.getByText('year pinned · click to release')).toBeInTheDocument();
+   fireEvent.keyDown(document.body, { key: 'Escape' });
+   expect(screen.queryByText('year pinned · click to release')).toBeNull();
+});
+it('narrow: with the year line on, a tap near a chapter still selects it and any other tap sets the year', async () => {
+   const onChapters = vi.fn(), onClear = vi.fn();
+   const { container } = await renderChart({ onChapters, onClear,
+      options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+   const svg = screen.getByRole('img', { name: /written/ });
+   const [x, y] = markCentre(container, 'genesis-12');
+   fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
+   expect(onChapters).toHaveBeenLastCalledWith(['genesis-12']);
+   fireEvent.click(svg, { detail: 1, clientX: x, clientY: y + 120 });
+   expect(onChapters).toHaveBeenCalledTimes(1);
+   expect(onClear).not.toHaveBeenCalled();
+   expect(container.querySelector('.tl-year-flag')).toBeInTheDocument();
+});
+
+/** Every text on an axis row with its box, as drawn with its anchor. */
+function axisTexts(container: HTMLElement) {
+   return [...container.querySelectorAll<SVGTextElement>('.main-tick, .main-axis-year')].filter(el => el.textContent).map(el => {
+      const x = Number(el.getAttribute('x')), w = textWidth(el.textContent!, 11), anchor = el.getAttribute('text-anchor');
+      return { el, text: el.textContent!, y: Number(el.getAttribute('y')),
+         box: anchor === 'start' ? [x, x + w] : anchor === 'end' ? [x - w, x] : [x - w / 2, x + w / 2] };
+   });
+}
+it('prints the selected chapter’s exact years on both axes, once, on plates, last, and nothing overlaps them', async () => {
+   const { container, props } = await renderChart();
+   const offsets = { writing: 236, referred: 430 };
+   const plates = [...container.querySelectorAll<SVGGElement>('.main-axis-plate')];
+   const at = (year: string) => plates.filter(g => g.textContent?.replace(/ B\.C\.E\.$/, '') === year).map(g => Number(g.querySelector('text')!.getAttribute('y')));
+   expect(at('625')).toEqual([offsets.writing + 15]);
+   expect(at('607–537')).toHaveLength(0);
+   const label = plates.find(g => g.textContent?.startsWith('625'))!;
+   expect(label.querySelector('text')!.style.fontWeight).toBe('700');
+   expect(label.querySelector('rect')).toHaveAttribute('stroke', 'var(--select)');
+   expect(label.querySelector('rect')).toHaveAttribute('fill', 'var(--bg-sunken)');
+   // Drawn last: after the curves and the year line.
+   const layer = container.querySelector('[data-main-axis-years]')!;
+   for (const other of container.querySelectorAll('[data-main-curve], .tl-year-flag')) {
+      expect(other.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   }
+   // Jeremiah 25 in the full view (I-1/I-3): no two texts on the same row overlap, plates or ticks.
+   const texts = axisTexts(container);
+   for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+      if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
+   }
+   // A pinned chapter: its writing year in weight 600, in its pin colour.
+   const { container: pinned } = await renderChart({ ...props, pins: ['genesis-12'] });
+   const genesis = [...pinned.querySelectorAll<SVGGElement>('.main-axis-plate')].find(g => g.textContent?.startsWith('1513'))!;
+   expect(genesis.querySelector('text')!.style.fontWeight).toBe('600');
+   expect(genesis.querySelector('rect')).toHaveAttribute('stroke', 'var(--accent)');
+});
+it('phone (every label with its era): Jeremiah 25 in the full view has no two axis texts overlapping', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container } = await renderChart();
+      const texts = axisTexts(container);
+      expect(texts.filter(t => / B\.C\.E\./.test(t.text)).length).toBeGreaterThan(3);
+      for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+         if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
+      }
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('leaves no empty stretch wider than HOLE_PX between labels on the axes in the full view (design m-4, owner: more years)', async () => {
+   const { container, props } = await renderChart();
+   const scale = mainScale(props.store, null, props.widths);
+   for (const y of [236 + 15, 430 - 6]) {
+      const texts = axisTexts(container).filter(t => t.y === y && t.box[1] <= scale.mainEnd + 20).sort((a, b) => a.box[0] - b.box[0]);
+      const boxes = texts.map(t => t.box);
+      expect(boxes.length).toBeGreaterThan(8);
+      // Next to the change of era a label must carry its era (design r4-1), so a stretch there may stay wider.
+      const ce = axisTexts(container).filter(t => t.y === y && /(^|[^.])C\.E\.$/.test(t.text) && !t.text.includes('B.C.E.')).map(t => t.box[0]);
+      // Text boxes: a plate is 4px wider on each side than its text.
+      for (let i = 1; i < boxes.length; i++) if (!ce.some(x => x - boxes[i][0] < ERA_EVERY_PX && x >= boxes[i][0])) {
+         expect(boxes[i][0] - boxes[i - 1][1], `${texts[i - 1].text} → ${texts[i].text}`).toBeLessThanOrEqual(HOLE_PX + 8);
+      }
+   }
+});
+it('puts the gap’s years away from the tick labels: above the writing axis, below the referred one (I-4)', async () => {
+   const { container } = await renderChart();
+   const gaps = [...container.querySelectorAll('.main-gap-years')].map(el => Number(el.getAttribute('y')));
+   expect(gaps).toEqual([236 - 13, 430 + 12]);
+});
+it('labels exact selected years (601 stays 601) and busy years as the zoom gives room', async () => {
+   const { container } = await renderChart({ window: [-660, -560] });
+   const plates = [...container.querySelectorAll('.main-axis-plate')].map(el => el.textContent ?? '');
+   // Rounded mid of 625 B.C.E.: an exact year, not a round 620/630.
+   expect(plates.some(l => /^625( B\.C\.E\.)?$/.test(l))).toBe(true);
+   // 607 B.C.E. is where several references land: on the referred axis, as the span's start or a busy year.
+   const labels = [...container.querySelectorAll('.main-tick, .main-axis-year')].map(el => el.textContent ?? '');
+   expect(labels.some(l => /^607( B\.C\.E\.)?/.test(l))).toBe(true);
+   const texts = axisTexts(container);
+   for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+      if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
+   }
+});
+it('draws gridlines at the round labelled years of the referred axis, the today line, the gap’s years and a dashed future axis', async () => {
+   const { container } = await renderChart();
+   const referred = [...container.querySelectorAll('[data-window-track] .main-tick')].filter(el => el.getAttribute('y') === String(430 - 6));
+   const grid = [...container.querySelectorAll('.main-grid')];
+   expect(grid.length).toBeGreaterThan(5);
+   const xs = new Set(referred.map(el => el.getAttribute('x')));
+   for (const line of grid) expect(xs.has(/^M([\d.]+)/.exec(line.getAttribute('d')!)![1])).toBe(true);
+   expect(container.querySelector('.main-today path')).toHaveAttribute('stroke', 'var(--select)');
+   expect(container.querySelector('.main-today')).toHaveTextContent('Today');
+   expect(container.querySelector('.main-gap-years')).toHaveTextContent('1,770years');
+   expect(container.querySelector('path[stroke-dasharray="2 3"][stroke="var(--line-strong)"]')).toBeInTheDocument();
+});
+it('stops a lit curve that lands outside the window at the edge, dashed, and says where it went; dim ones are not drawn', async () => {
+   const { container, props } = await renderChart({ focus: 'jeremiah-52', window: [-590, -560] });
+   const outside = container.querySelector('[data-main-outside="left"]')!;
+   expect(outside.querySelectorAll('path')).toHaveLength(2);
+   expect(outside.querySelector('path:last-child')).toHaveAttribute('stroke-dasharray', '2 3');
+   expect(screen.getByText(/^← Fall of Jerusalem · 607 B\.C\.E\. \(outside the period\)$/)).toBeInTheDocument();
+   // The dim layer has no curve running onto the left edge.
+   const edge = mainScale(props.store, props.window, props.widths).mainStart;
+   for (const path of container.querySelectorAll('[data-main-curve]')) expect(path.getAttribute('d')).not.toMatch(new RegExp(`,${edge},[-\\d.]+$`));
+});
+
+it('touch: the year line starts on the focus chapter, shows a sticky readout, and its flag can be dragged', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      expect(container.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
+      expect(container.querySelector('.tl-year-readout')).toHaveTextContent('Year · 625 B.C.E.');
+      const handle = container.querySelector('.tl-year-flag-hit')!;
+      fireEvent.pointerDown(handle, { button: 0, pointerId: 1, clientX: 500 });
+      fireEvent.pointerMove(handle, { pointerId: 1, clientX: 300 });
+      fireEvent.pointerUp(handle, { pointerId: 1 });
+      expect(container.querySelector('.tl-year-flag')).not.toHaveTextContent('625 B.C.E.');
+      expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+      // The readout is a row of its own above the chart (sticky, design I-4), and a sideways drag on it moves the year too.
+      const chip = container.querySelector<HTMLElement>('.main-year-row > [data-main-year-chip]')!;
+      expect(chip.closest('.main-drawing')).toBeNull();
+      const before = chip.textContent;
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 2, clientX: 200 });
+      fireEvent.pointerMove(chip, { pointerId: 2, clientX: 260 });
+      fireEvent.pointerUp(chip, { pointerId: 2 });
+      expect(chip.textContent).not.toBe(before);
+      expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('draws minor ticks as short unlabelled marks with no gridline, and keeps labels inside the chart', async () => {
+   const { container } = await renderChart({ window: [-660, -560] });
+   const marks = [...container.querySelectorAll('[data-window-track] path')].map(p => p.getAttribute('d') ?? '');
+   expect(marks.some(d => /^M[\d.]+ 234\.5v3$/.test(d))).toBe(true);
+   for (const tick of container.querySelectorAll<SVGTextElement>('.main-tick')) {
+      const anchor = tick.getAttribute('text-anchor'), x = Number(tick.getAttribute('x')), w = textWidth(tick.textContent ?? '', 11);
+      const [lo, hi] = anchor === 'start' ? [x, x + w] : anchor === 'end' ? [x - w, x] : [x - w / 2, x + w / 2];
+      expect(lo).toBeGreaterThanOrEqual(0);
+      expect(hi).toBeLessThanOrEqual(1128);
+   }
+});
+it('draws no curve from a chapter that has no mark: nothing starts at the window edge (I-3)', async () => {
+   const { container, props } = await renderChart({ window: [-630, -600] }, store => {
+      const psalm = store.chapters().find(c => c.id === 'psalms-90')!, jeremiah = store.chapters().find(c => c.id === 'jeremiah-25')!;
+      Object.assign(psalm, { refersTo: jeremiah.refersTo });
+   });
+   const scale = mainScale(props.store, props.window, props.widths);
+   expect(container.querySelectorAll('[data-main-curve]').length).toBeGreaterThan(0);
+   // Psalm 90's writing span overlaps the window, its middle does not: no mark, so no curve from the edge.
+   expect(container.querySelector('[data-chapter="psalms-90"]')).toBeNull();
+   for (const path of container.querySelectorAll('[data-main-curve]')) {
+      const start = /^M([-\d.]+)/.exec(path.getAttribute('d') ?? '')?.[1];
+      expect(Number(start)).not.toBeCloseTo(scale.mainStart, 3);
+      expect(Number(start)).not.toBeCloseTo(scale.mainEnd, 3);
+   }
 });

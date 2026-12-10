@@ -1,13 +1,14 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LOCALE_STORAGE_KEY } from '../i18n';
+import { LOCALE_STORAGE_KEY, setLocale } from '../i18n';
 import { resetLocaleForTests } from '../i18n/locale';
 import type { DatasetRegistryEntry } from '../types/generated';
 import { DatasetBadge, datasetDisplayName } from './DatasetBadge';
 import { ErrorState } from './ErrorState';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LoadingShimmer } from './LoadingShimmer';
+import { orderNavItems, type NavOrderId } from './navOrder';
 import { ShellSettingsSheet } from './ShellSettingsSheet';
 
 afterEach(() => {
@@ -44,10 +45,15 @@ describe('LanguageSwitcher', () => {
 });
 
 describe('DatasetBadge', () => {
-   it('shows plain edition names without trailing spaces', () => {
-      expect(datasetDisplayName(datasets[0], 'en')).toBe('Study Bible (English, 2026)');
-      expect(datasetDisplayName(datasets[1], 'it')).toBe('Edizione per lo studio (Italiano, 2026)');
-      expect(datasetDisplayName(datasets[2], 'en')).toBe('Xyz (English)');
+   it('shows short edition names that fit the sidebar, without trailing spaces', () => {
+      expect(datasetDisplayName(datasets[0], 'en')).toBe('Study Bible (EN) 2026');
+      expect(datasetDisplayName(datasets[1], 'it')).toBe('Bibbia per lo studio (IT) 2026');
+      expect(datasetDisplayName(datasets[2], 'en')).toBe('Xyz (EN)');
+      expect(datasetDisplayName({ ...datasets[2], language: 'Klingon' }, 'en')).toBe('Xyz (Klingon)');
+      const nwt = { datasetId: 'nwt', publicationSymbol: 'nwt', publicationTitle: 'NWT', publicationYear: 2013, language: 'English', hasVerseText: true };
+
+      expect(datasetDisplayName(nwt, 'en')).toBe('NWT (EN) 2013');
+      expect(datasetDisplayName(nwt, 'it')).toBe('TNM (EN) 2013');
 
       render(<DatasetBadge datasets={datasets} selectedDatasetId="nwtsty" onChange={() => undefined} />);
       expect(screen.getByLabelText('Bible edition')).toHaveValue('nwtsty');
@@ -100,6 +106,7 @@ describe('ShellSettingsSheet', () => {
             onDatasetChange={onDatasetChange}
             theme={theme}
             aboutHref="/about"
+            contributeHref="/contribute"
          />,
       );
 
@@ -113,6 +120,36 @@ describe('ShellSettingsSheet', () => {
       expect(screen.getByRole('group', { name: 'Language' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Switch to light theme' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
+      expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');
+   });
+});
+
+describe('ShellSettingsSheet edition names', () => {
+   const theme = { preference: 'dark', resolved: 'dark', setPreference: () => undefined, toggle: () => undefined, cycle: () => undefined } as const;
+
+   it('names the editions as the sidebar does, in the UI language', () => {
+      act(() => setLocale('it'));
+      render(
+         <ShellSettingsSheet open onClose={() => undefined} datasets={datasets} selectedDatasetId="nwtsty-i"
+            onDatasetChange={() => undefined} theme={theme} aboutHref="/about" contributeHref="/contribute" />,
+      );
+
+      expect(screen.getByText('Bibbia per lo studio (IT) 2026')).toBeInTheDocument();
+      expect(screen.getByText('Bibbia per lo studio (EN) 2026')).toBeInTheDocument();
+   });
+});
+
+describe('orderNavItems', () => {
+   const items = ([ 'home', 'verse', 'read', 'insights', 'timeline', 'research', 'contribute', 'study' ] as NavOrderId[]).map((id) => ({ id }));
+   const ids = (layout: Parameters<typeof orderNavItems>[1]): string[] => orderNavItems(items, layout).map((item) => item.id);
+
+   it('puts the study pages first in the sidebar, then the Timeline section', () => {
+      expect(ids('sidebar')).toEqual([ 'home', 'verse', 'read', 'insights', 'study', 'timeline', 'research', 'contribute' ]);
+   });
+
+   it('keeps the bar order on tablets and drops Research and Contribute on phones', () => {
+      expect(ids('tablet')).toEqual([ 'home', 'verse', 'read', 'insights', 'timeline', 'research', 'contribute', 'study' ]);
+      expect(ids('phone')).toEqual([ 'home', 'verse', 'read', 'insights', 'timeline', 'study' ]);
    });
 });

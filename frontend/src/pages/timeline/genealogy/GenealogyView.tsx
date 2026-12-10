@@ -50,8 +50,11 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
    const person = sel ? (selectedEntry?.kind === 'person' ? selectedEntry.row : null) :
       people.get(line?.to ?? 'jesus') ?? people.values().next().value;
    const selected = person?.id ?? '';
+   // treeLayout translates its labels: `t` renews when a dictionary part arrives late, so those labels refresh too
+   // (final review m-7).
    const layout = useMemo(() => treeLayout(people, { selected, level, highlight, open, line, locale }),
-      [people, selected, level, highlight, open, line, locale]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- `t` only marks the messages version
+      [people, selected, level, highlight, open, line, locale, t]);
    const counts = useMemo(() => {
       const anc = relatives(people, selected, 'anc'), desc = relatives(people, selected, 'desc');
       return { anc: anc.size, desc: desc.size, shownAnc: layout.nodes.filter(n => anc.has(n.id)).length,
@@ -94,7 +97,8 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
             {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
          </div>
-         <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport} />
+         <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport}
+            highlight={line ? 'both' : highlight} />
       </div>
       <GenealogyPanels store={store} people={people} person={person} params={params} counts={counts} select={select} />
       </div>

@@ -648,6 +648,7 @@ function VerseWorkspace({ datasetId, base }: WorkspaceProps): React.ReactElement
          selectedKey={selectedKey}
          hoveredKey={hoveredKey}
          morphKey={morphKey}
+         lang={lang}
          params={params}
          bookName={(bookNumber) => bookMap.get(bookNumber)?.name ?? ''}
          requestText={texts.request}

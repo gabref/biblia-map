@@ -6,7 +6,7 @@ import { Disclosure } from './Disclosure';
 import { ZoneHandles, useZoneWidths } from './ZoneHandles';
 import { useHoverCard } from './HoverCard';
 import { useYearLine } from './yearLine';
-import { YearFlag } from './YearFlag';
+import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout } from './YearFlag';
 import { ChartTable } from './ChartTable';
 import { fixtureEras } from '../__fixtures__';
 import { buildPeriodSegments, segmentWindow } from '../scale/periods';
@@ -162,6 +162,15 @@ it('keeps secondary lists closed by default', () => {
    expect(screen.getByRole('button', { name: 'Who speaks of it' })).toHaveAttribute('aria-expanded', 'false');
    expect(screen.queryByText('list')).toBeNull();
 });
+it('reports a hover or focus on a disclosure before it opens, to warm up its content', () => {
+   const onIntent = vi.fn();
+   render(<Disclosure label="Pick" onIntent={onIntent}>list</Disclosure>);
+   const toggle = screen.getByRole('button', { name: 'Pick' });
+   fireEvent.pointerEnter(toggle);
+   fireEvent.focus(toggle);
+   expect(onIntent).toHaveBeenCalledTimes(2);
+   expect(screen.queryByText('list')).toBeNull();
+});
 it('closes the hover card on click', () => {
    const { result } = renderHook(() => useHoverCard<string>());
    act(() => result.current.enter('a', 1, 2)); expect(result.current.card).not.toBeNull();
@@ -242,6 +251,19 @@ it.each([ 'segment', 'overlay' ])('snaps a modern period through the %s button',
    expect(onWindow).toHaveBeenLastCalledWith([ 1838, 2050 ]);
 });
 
+it('covers allRange in the "All" state, and every segment without it (R2-14)', () => {
+   const all = [ ...segs, modern ];
+   const visibleNames = () => screen.getAllByRole('button').filter(b => b.classList.contains('tl-period-segment'))
+      .filter(b => b.dataset.visible === 'true').map(b => b.textContent);
+   const { rerender } = render(<PeriodStrip segments={all} window={null} onWindow={vi.fn()} />);
+   expect(visibleNames()).toHaveLength(all.length);
+   rerender(<PeriodStrip segments={all} window={null} onWindow={vi.fn()} allRange={[ segs[0].lo, segs.at(-1)!.hi ]} />);
+   expect(visibleNames()).toHaveLength(segs.length);
+   expect(visibleNames().some(name => /Modern/.test(name ?? ''))).toBe(false);
+   // A chosen window wins over allRange.
+   rerender(<PeriodStrip segments={all} window={[ 1850, 2050 ]} onWindow={vi.fn()} allRange={[ segs[0].lo, segs.at(-1)!.hi ]} />);
+   expect(visibleNames()).toEqual([ expect.stringMatching(/Modern/) ]);
+});
 it.each([ 'pointer', 'keyboard' ])('keeps the moved grip of a wide window visible for %s resizing', (input) => {
    const width = 120;
    const { resize } = observePeriodBox();
@@ -363,7 +385,7 @@ it('draws the chart\'s visible range inside the window and names it', () => {
    }
 });
 
-it('widens the zone handle hit rect only for coarse pointers', () => {
+it('widens the zone handle hit rect only for coarse pointers and phones', () => {
    const spec = { zone: 'modern' as const, x: 764, width: 160, min: 44, max: 340, def: 160, snap: 26 };
    const handles = <svg><ZoneHandles handles={[ spec ]} viewWidth={1128} top={0} bottom={100} height={100} onChange={vi.fn()} /></svg>;
    pointerQuery(false);
@@ -371,10 +393,16 @@ it('widens the zone handle hit rect only for coarse pointers', () => {
    expect(screen.getByRole('separator').querySelector('rect')).toHaveAttribute('width', '14');
    unmount();
    pointerQuery(true);
-   render(handles);
+   const { unmount: unmount2 } = render(handles);
    const hit = screen.getByRole('separator').querySelector('rect')!;
    expect(hit).toHaveAttribute('width', '44');
    expect(hit).toHaveAttribute('x', String(764 - 22));
+   unmount2();
+   // A phone (final phone audit M-2): the drawing is at its natural width, so 44 units are 44px.
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   render(handles);
+   expect(screen.getByRole('separator').querySelector('rect')).toHaveAttribute('width', '44');
 });
 
 it('draws a pinned year with the selection colour and a passing year with the accent', () => {
@@ -383,6 +411,67 @@ it('draws a pinned year with the selection colour and a passing year with the ac
    expect(container.querySelector('rect')).toHaveAttribute('fill', 'var(--select)');
    rerender(<svg><YearFlag x={100} year={-600} pinned={false} viewWidth={1000} height={200} /></svg>);
    expect(container.querySelector('line')).toHaveAttribute('stroke', 'var(--accent)');
+});
+
+it('gives the flag a 44 px drag handle only when it can be dragged', () => {
+   const { container, rerender } = render(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} /></svg>);
+   expect(container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)).toBeNull();
+   rerender(<svg><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={vi.fn()} /></svg>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   expect(Number(hit.getAttribute('width'))).toBeGreaterThanOrEqual(44);
+   expect(hit).toHaveAttribute('height', '44');
+   expect(Number(hit.getAttribute('x')) + Number(hit.getAttribute('width')) / 2).toBeCloseTo(300);
+   expect(hit).toHaveAttribute('pointer-events', 'all');
+});
+
+it('drags the flag with one pointer, keeps the pan and the page scroll out of it, and lets a tap through', () => {
+   const onDrag = vi.fn(), onClick = vi.fn(), hostDown = vi.fn();
+   const { container } = render(<div ref={el => { el?.addEventListener('pointerdown', hostDown); }}>
+      <svg onClick={onClick}><YearFlag x={300} year={-606} pinned viewWidth={1000} height={200} onDrag={onDrag} /></svg></div>);
+   const hit = container.querySelector(`.${YEAR_FLAG_HIT_CLASS}`)!;
+   fireEvent.pointerMove(hit, { clientX: 310, pointerId: 1 });
+   expect(onDrag).not.toHaveBeenCalled();
+   // A tap: no drag, the click reaches the chart (pin / release).
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 1 });
+   fireEvent.pointerMove(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.pointerUp(hit, { clientX: 302, pointerId: 1 });
+   fireEvent.click(hit);
+   expect(onDrag).not.toHaveBeenCalled();
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(hostDown).not.toHaveBeenCalled();
+   // A drag: touchmove is cancelled (no scroll), a second finger is ignored, the closing click is swallowed.
+   fireEvent.pointerDown(hit, { clientX: 300, button: 0, pointerId: 2 });
+   expect(fireEvent.touchMove(hit)).toBe(false);
+   fireEvent.pointerMove(hit, { clientX: 320, pointerId: 2 });
+   fireEvent.pointerDown(hit, { clientX: 500, button: 0, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerUp(hit, { clientX: 520, pointerId: 3 });
+   fireEvent.pointerMove(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerUp(hit, { clientX: 340, pointerId: 2 });
+   fireEvent.pointerMove(hit, { clientX: 360, pointerId: 2 });
+   expect(onDrag.mock.calls).toEqual([ [ 320 ], [ 340 ] ]);
+   fireEvent.click(hit);
+   expect(onClick).toHaveBeenCalledTimes(1);
+   expect(fireEvent.touchMove(hit)).toBe(true);
+});
+
+it('pins the year line at a dragged year', () => {
+   const { result } = renderHook(() => useYearLine({ enabled: true, yearAt: x => x }));
+   act(() => result.current.pin(-606));
+   expect(result.current).toMatchObject({ year: -606, pinned: true });
+});
+
+it('shows the year readout chip with the selection border when pinned', () => {
+   const { container, rerender } = render(<YearReadout year={-606} />);
+   const chip = container.querySelector('.tl-year-readout')!;
+   expect(chip).toHaveTextContent('Year · 607 B.C.E.');
+   expect(chip).toHaveClass('tl-lane-label');
+   expect(chip).not.toHaveAttribute('data-pinned');
+   rerender(<YearReadout year={-606} pinned style={{ marginTop: '2%' }} />);
+   expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+   expect(container.querySelector<HTMLElement>('.tl-year-readout')!.style.marginTop).toBe('2%');
+   rerender(<YearReadout year={null} />);
+   expect(container.querySelector('.tl-year-readout')).toBeNull();
 });
 
 it('marks the full-width window as "All" so the stylesheet can let hits through to the segments (e2e: elementFromPoint)', () => {

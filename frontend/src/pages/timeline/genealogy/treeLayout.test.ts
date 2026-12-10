@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { core } from '../../../timeline/__fixtures__/all/core';
 import { minorPeople, people as majorPeople } from '../../../timeline/__fixtures__/all/people';
 import type { Person } from '../../../timeline/contract';
-import { filterCount, fitZoom, limitOffset, treeLayout } from './treeLayout';
+import { filterCount, fitZoom, limitOffset, MAX_BOX, MIN_BOX, OPEN_TOP, openHeight, openView, packPills, treeLayout, twinRuns } from './treeLayout';
 
 const people = new Map([ ...majorPeople.people, ...minorPeople.people ].map(p => [ p.id, p ]));
 const options = { selected: 'obed', level: 2, highlight: 'anc', line: null, open: new Set<string>() } as const;
@@ -93,7 +93,9 @@ it('collapses, opens and closes two minor generations without losing the kind of
    const opts = { ...options, selected: 'd', level: 0 } as const;
    const collapsed = treeLayout(family, opts);
    const pill = collapsed.pills.find(p => p.kind === 'hidden')!;
-   expect(pill.label).toBe('2 hidden generations');
+   expect(pill.label).toBe('+2');
+   expect(pill.title).toBe('2 hidden generations');
+   expect(pill.parent).toBe('a');
    expect(new Set(pill.run)).toEqual(new Set(['b', 'c']));
    expect(collapsed.links).toMatchObject([{ from: 'a', to: 'd', kind: 'legal' }]);
    const traced = treeLayout(family, { ...opts, line: { ...core.lineages[0], from: 'a', to: 'd', path: ['a', 'b', 'c', 'd'] } });
@@ -127,6 +129,9 @@ it('lets the edge of a larger tree come in as far as the middle of the viewport,
    expect(limitOffset(-2000, 400, 1000)).toBe(-800);
    expect(limitOffset(-300, 400, 1000)).toBe(-300);
    expect(limitOffset(-300, 400, 300)).toBe(50);
+   // The far edge may come up to `reach` from the near side, never past the middle the other way.
+   expect(limitOffset(-2000, 400, 1000, 96)).toBe(-904);
+   expect(limitOffset(500, 400, 1000, 96)).toBe(200);
 });
 
 it('counts the filters that differ from their defaults', () => {
@@ -138,4 +143,61 @@ it('counts the filters that differ from their defaults', () => {
    expect(filterCount({ ...defaults, open: new Set([ 'a', 'b' ]) })).toBe(1);
    expect(filterCount({ ...defaults, checked: true })).toBe(1);
    expect(filterCount({ level: 0, highlight: 'desc', open: new Set([ 'a' ]), checked: true })).toBe(4);
+});
+
+it('opens with the people above the selected person near the top of the box, not in its middle', () => {
+   const nodes = [ { x: 100, y: 300 }, { x: 200, y: 340 }, { x: 260, y: 380 }, { x: 5000, y: 0 } ];
+   const target = nodes[2], size = { w: 700, h: 960 };
+   // Across: the person in the middle. Down: the topmost person in that band (y 300) at OPEN_TOP; the far node is ignored.
+   expect(openView(nodes, target, size, 1)).toEqual({ x: 90, y: OPEN_TOP - 300, k: 1 });
+   // A tall family already fills the top: the person stays centred.
+   const deep = [ { x: 0, y: 0 }, { x: 10, y: 2000 } ];
+   expect(openView(deep, deep[1], size, 1).y).toBe(480 - 2000);
+   expect(openView(nodes, target, size, 2)).toEqual({ x: 350 - 520, y: OPEN_TOP - 600, k: 2 });
+});
+
+it('opens on as many highlighted people as the box holds, the person in it (review I-9)', () => {
+   const size = { w: 700, h: 960 };
+   // A line of ancestors running up and far to the left: the box takes the person and the nearest of them.
+   const line = Array.from({ length: 30 }, (_, i) => ({ x: 4000 - i * 150, y: 2000 - i * 30, lit: true }));
+   const target = line[0];
+   const view = openView([ ...line, { x: 5000, y: 0, lit: false } ], target, size, 1, 'anc');
+   const inBox = (n: { x: number; y: number }) => n.x * view.k + view.x >= 0 && n.x * view.k + view.x <= size.w - 140
+      && n.y * view.k + view.y >= 0 && n.y * view.k + view.y <= size.h;
+   // The person in the middle third, at the right of it, the nearest ancestors up-left of them.
+   expect(target.x + view.x).toBeGreaterThan(440);
+   expect(target.x + view.x).toBeLessThanOrEqual(700 * 2 / 3);
+   expect(target.y + view.y).toBeGreaterThanOrEqual(320);
+   expect(target.y + view.y).toBeLessThanOrEqual(640);
+   expect(line.filter(inBox).length).toBe(4);
+   // A family that fits is framed whole.
+   const small = [ { x: 100, y: 100, lit: true }, { x: 300, y: 160, lit: true }, { x: 500, y: 220, lit: true } ];
+   const framed = openView(small, small[2], size, 1, 'desc');
+   expect(small.every(n => n.x + framed.x >= 0 && n.x + framed.x <= 560 && n.y + framed.y >= 0)).toBe(true);
+});
+
+it('shrinks the box to the people across it when they run across, not down (review I-9)', () => {
+   const line = Array.from({ length: 30 }, (_, i) => ({ x: 4000 - i * 150, y: 2000 - i * 30, lit: true }));
+   expect(openHeight(line, line[0], 700, 'anc')).toBe(MIN_BOX);
+   const tall = Array.from({ length: 60 }, (_, i) => ({ x: 100, y: i * 30, lit: true }));
+   expect(openHeight(tall, tall[59], 700, 'anc')).toBe(MAX_BOX);
+   const mid = Array.from({ length: 20 }, (_, i) => ({ x: 100, y: i * 30, lit: true }));
+   expect(openHeight(mid, mid[19], 700, 'anc')).toBe(19 * 30 + 3 * OPEN_TOP);
+});
+
+it('packs pills of one line 4px apart and clear of the names on it (review I-10)', () => {
+   const names = [ { left: 90, right: 170, top: 95, bottom: 105 } ];
+   const lefts = packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 }, { left: 400, w: 30, y: 100 }, { left: 100, w: 30, y: 200 } ], names, 14);
+   expect(lefts).toEqual([ 174, 208, 400, 100 ]);
+   // Pushed further than the cap: left out, the others as before (code re-review m-3).
+   expect(packPills([ { left: 100, w: 30, y: 100 }, { left: 110, w: 30, y: 100 } ], names, 14, 4, 80)).toEqual([ 174, null ]);
+});
+
+it('tells twin runs between the same two people apart (design re-review m-8)', () => {
+   const run = (id: string, dash: string, hidden: string[]) => ({ id, parent: 'terah', child: 'jacob', dash, run: hidden });
+   expect(twinRuns([ run('a', 'none', [ 'x', 'isaac' ]), run('b', '3 2', [ 'y', 'z', 'isaac' ]) ]))
+      .toEqual(new Map([ [ 'a', { kind: 'blood' } ], [ 'b', { kind: 'legal' } ] ]));
+   expect(twinRuns([ run('a', 'none', [ 'x', 'isaac' ]), run('b', 'none', [ 'y', 'z', 'nahor' ]) ]))
+      .toEqual(new Map([ [ 'a', { via: 'isaac' } ], [ 'b', { via: 'nahor' } ] ]));
+   expect(twinRuns([ run('a', 'none', [ 'x' ]), { ...run('b', 'none', [ 'y' ]), child: 'esau' } ]).size).toBe(0);
 });

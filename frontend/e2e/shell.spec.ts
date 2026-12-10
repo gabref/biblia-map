@@ -203,3 +203,94 @@ test.describe('app shell', () => {
       await expect(nav).toBeVisible();
    });
 });
+
+test.describe('collapsible left menu', () => {
+   test('folds to a 64px rail, keeps names, and the choice survives a reload', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/research');
+      const sidebar = page.locator('.sidebar');
+      expect((await sidebar.boundingBox())?.width).toBe(248);
+
+      const toggle = page.getByRole('button', { name: 'Collapse the menu to icons' });
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await toggle.click();
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toHaveAttribute('aria-expanded', 'false');
+      await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(64);
+
+      const research = page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name: 'Research' });
+      await expect(research).toHaveAttribute('title', 'Research');
+      await expect(research).toHaveAttribute('aria-current', 'page');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+      await page.reload();
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toBeVisible();
+      await page.getByRole('button', { name: 'Expand the menu' }).click();
+      await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(248);
+   });
+});
+
+test.describe('collapsible left menu: focus', () => {
+   test('focus moves to the toggle when another tab folds the menu under it', async ({ page, context }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/research');
+      await page.locator('.sidebar .language-switcher button').first().focus();
+      const other = await context.newPage();
+      await other.goto('/research');
+      await other.evaluate(() => localStorage.setItem('biblia-map:navRail', '1'));
+      await expect(page.locator('.app-shell')).toHaveClass(/is-rail/);
+      await expect(page.getByRole('button', { name: 'Expand the menu' })).toBeFocused();
+      await other.close();
+      await page.bringToFront();
+   });
+
+});
+
+test.describe('rail: timeline views flyout', () => {
+   test('is there on the first paint of a menu stored folded, even when its chunk is slow', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      // Slower than everything else at boot: the first render must wait for it rather than race it.
+      await page.route(/\/assets\/RailViewsFlyout-[^/]+\.js$/, async route => {
+         await new Promise(resolve => setTimeout(resolve, 1000));
+         await route.continue();
+      });
+      await page.addInitScript(() => {
+         localStorage.setItem('biblia-map:navRail', '1');
+         const target = window as Window & { flyoutWithSidebar?: boolean };
+         new MutationObserver((_, observer) => {
+            if (!document.querySelector('.sidebar')) return;
+            target.flyoutWithSidebar = document.querySelector('.sidebar .rail-views__button') !== null;
+            observer.disconnect();
+         }).observe(document, { subtree: true, childList: true });
+      });
+      await gotoReady(page, '/timeline/map');
+      // Recorded once, by the observer, at the commit that first put the menu on the page.
+      await expect.poll(() => page.evaluate(() => (window as Window & { flyoutWithSidebar?: boolean }).flyoutWithSidebar)).toBe(true);
+   });
+
+   test('folding the menu by hand shows the flyout at once', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/timeline/map');
+      await page.getByRole('button', { name: 'Collapse the menu to icons' }).click();
+      await page.getByRole('button', { name: 'Timeline views' }).click();
+      await expect(page.getByRole('group', { name: 'Timeline views' })).toBeVisible();
+   });
+
+   test('reaches another view from the folded menu with the keyboard', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await page.addInitScript(() => localStorage.setItem('biblia-map:navRail', '1'));
+      await gotoReady(page, '/timeline/map');
+      const button = page.getByRole('button', { name: 'Timeline views' });
+      await button.focus();
+      await page.keyboard.press('Enter');
+      const panel = page.getByRole('group', { name: 'Timeline views' });
+      await expect(panel).toBeVisible();
+      await expect(panel.getByRole('link', { name: 'Map in time' })).toHaveAttribute('aria-current', 'page');
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(button).toBeFocused();
+      await page.keyboard.press('Space');
+      await panel.getByRole('link', { name: 'Regions and people' }).press('Enter');
+      await expect(page).toHaveURL(/\/timeline\/regions/);
+      await expect(panel).toBeHidden();
+   });
+});

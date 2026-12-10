@@ -118,3 +118,43 @@ fn committed_compiled_output_is_up_to_date() {
       &output,
    );
 }
+
+/// Era abbreviations end in a period: one that ends a sentence must not get a second ("607 B.C.E.." / "36 C.E..").
+#[test]
+fn research_text_has_no_doubled_era_period() {
+   let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/research");
+   let mut found = Vec::new();
+   let mut files = 0;
+   for article in fs::read_dir(&root).expect("data/research is readable") {
+      let article = article.expect("research entry").path();
+      if !article.is_dir() {
+         continue;
+      }
+      for file in fs::read_dir(&article).expect("article folder is readable") {
+         let path = file.expect("article file").path();
+         if !matches!(
+            path.extension().and_then(|e| e.to_str()),
+            Some("md" | "toml")
+         ) {
+            continue;
+         }
+         files += 1;
+         let text = fs::read_to_string(&path).expect("article file is UTF-8");
+         for (n, line) in text.lines().enumerate() {
+            // "E.." but not an ellipsis ("E...").
+            if line
+               .match_indices("E..")
+               .any(|(i, _)| !line[i + 3..].starts_with('.'))
+            {
+               found.push(format!("{}:{}", path.display(), n + 1));
+            }
+         }
+      }
+   }
+   assert!(files > 0, "no research files under {}", root.display());
+   assert!(
+      found.is_empty(),
+      "doubled period after an era:\n{}",
+      found.join("\n")
+   );
+}

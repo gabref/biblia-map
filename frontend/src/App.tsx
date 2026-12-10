@@ -1,18 +1,20 @@
-import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, SlidersHorizontal } from 'lucide-react';
-import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, BarChart3, BookOpen, Bookmark, CircleHelp, FileText, GitBranch, History, Home, Keyboard, PanelLeftClose, PanelLeftOpen, PenLine, SlidersHorizontal } from 'lucide-react';
+import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { LoadingShimmer } from './components/LoadingShimmer';
-import { ShellSettingsSheet } from './components/ShellSettingsSheet';
+import { WIDE_SIDEBAR, railViewsFlyout, shellSettingsSheet, useDeferred } from './components/shellExtras';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
+import { orderNavItems, SIDEBAR_SECTION_START } from './components/navOrder';
 import { loadDatasets } from './data/generated';
 import { useAsyncData } from './hooks/useAsyncData';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useStudySummary } from './hooks/useStudySummary';
 import { useMediaQuery } from './hooks/useMediaQuery';
+import { NavRailProvider, useNavRailState } from './hooks/useNavRail';
 import { useSlidingIndicator } from './hooks/useSlidingIndicator';
 import { useTheme } from './hooks/useTheme';
 import { bookName, useLocale, useT, type Locale, type MessageKey, type TranslateFn } from './i18n';
@@ -20,12 +22,14 @@ import type { HomePageProps } from './pages/HomePage';
 import { AppLink } from './routing/AppLink';
 import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
 import { SOURCE_REPO_URL } from './routing/externalLinks';
-import { pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
+import { loadPageMessages, pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
+import { ChunkBoundary, retryableLazy } from './components/ChunkBoundary';
 import {
    DEFAULT_VERSE,
    NAVIGATE_EVENT,
    bookByNumber,
    chapterHref,
+   contributeHref,
    insightsHref,
    navigate,
    researchHref,
@@ -46,12 +50,13 @@ const STYLEGUIDE_PATH = /^\/styleguide\/?$/;
 
 const loadPalette = (): Promise<{ default: typeof import('./components/VerseSearch').VerseSearchPalette }> =>
    import('./components/VerseSearch').then((m) => ({ default: m.VerseSearchPalette }));
-const VerseSearchPalette = lazy(loadPalette);
+// Each behind a ChunkBoundary: a failed download shows a Retry, it does not take the app down.
+const VerseSearchPalette = retryableLazy(loadPalette);
 // Only shown when datasets.json fails: not worth shipping in the initial bundle.
-const ErrorState = lazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
-const ShortcutsSheet = lazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
+const ErrorState = retryableLazy(() => import('./components/ErrorState').then((m) => ({ default: m.ErrorState })));
+const ShortcutsSheet = retryableLazy(() => import('./routing/ShortcutsSheet').then((m) => ({ default: m.ShortcutsSheet })));
 
-type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'study';
+type NavId = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'research' | 'contribute' | 'study';
 
 interface NavItem {
    id: NavId;
@@ -125,6 +130,9 @@ export function routeTitle(route: AppRoute, styleguide: boolean, locale: Locale,
             break;
          case 'researchPrivacy':
             title = t('privacy.title');
+            break;
+         case 'contribute':
+            title = t('contribute.nav');
             break;
          case 'study':
             title = t('shell.nav.study');
@@ -201,9 +209,46 @@ export function App(): React.ReactElement {
    const { lastVisited, savedCount } = study;
    const theme = useTheme();
    const phone = useMediaQuery('(max-width: 760px)');
+   const rail = useNavRailState();
+   // The rail exists only where the menu is a left column; below 1101 px it is a top bar + tab bar.
+   const sidebarWide = useMediaQuery(WIDE_SIDEBAR);
+   const railOn = sidebarWide && rail.collapsed;
+   // Fetched as soon as the menu can fold (or the phone sheet can open), well before the first click.
+   const RailViewsFlyout = useDeferred(railViewsFlyout, sidebarWide);
+   // Each tap on the settings button retries a sheet chunk that failed to load.
+   const [ settingsTaps, setSettingsTaps ] = useState(0);
+   const ShellSettingsSheet = useDeferred(shellSettingsSheet, phone, settingsTaps);
+   // Keep keyboard focus when the control that has it disappears (a cross-tab collapse, or the 1101 px breakpoint).
+   const sidebarHadFocus = useRef(false);
+   useEffect(() => {
+      const track = (event: Event): void => {
+         sidebarHadFocus.current = event.target instanceof Element && event.target.closest('.sidebar') !== null;
+      };
+
+      document.addEventListener('focusin', track);
+      document.addEventListener('pointerdown', track);
+
+      return () => {
+         document.removeEventListener('focusin', track);
+         document.removeEventListener('pointerdown', track);
+      };
+   }, []);
+   useEffect(() => {
+      const active = document.activeElement;
+
+      const lost = !active || active === document.body || (active instanceof HTMLElement && active.getClientRects().length === 0);
+
+      if (sidebarHadFocus.current && lost) {
+         (document.querySelector<HTMLElement>('.sidebar .nav-rail-toggle') ?? document.querySelector<HTMLElement>('.sidebar .brand'))?.focus({ preventScroll: true });
+      }
+   }, [ railOn, sidebarWide ]);
    const [ settingsOpen, setSettingsOpen ] = useState(false);
    // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
    useEffect(preloadPagesWhenIdle, []);
+   // Entering a page keeps the page's dictionary parts in use and retries one that failed before.
+   useEffect(() => {
+      void loadPageMessages(pageName);
+   }, [ pageName ]);
    const mainRef = useRef<HTMLElement | null>(null);
    const topbar = useMediaQuery('(max-width: 1100px)');
    // The sidebar mounts after the dataset registry loads, so bind to the element's lifecycle.
@@ -343,23 +388,6 @@ export function App(): React.ReactElement {
       [ verseCounts, datasetId ],
    );
 
-   useKeyboardShortcuts({
-      onOpenSearch: () => {
-         setHelpOpen(false);
-         setPaletteOpen(true);
-      },
-      onOpenHelp: () => {
-         if (!paletteOpen) setHelpOpen(true);
-      },
-      verse: currentVerse,
-      params: linkParams,
-      verseCount,
-      onBookmarkToggled: (verse, saved) => {
-         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
-      },
-      enabled: !paletteOpen,
-   });
-
    const handleDatasetChange = (nextId: string): void => {
       storeDatasetId(nextId);
       setStoredDatasetId(nextId);
@@ -382,31 +410,52 @@ export function App(): React.ReactElement {
          { id: 'insights', href: insightsHref(undefined, linkParams), label: 'shell.nav.insights', tab: 'shell.tab.insights', icon: <BarChart3 size={18} /> },
          { id: 'timeline', href: timelineHref('main', linkParams), label: 'timeline.nav.group', tab: 'shell.tab.timeline', icon: <History size={18} /> },
          { id: 'research', href: researchHref(undefined, linkParams), label: 'timeline.nav.research', icon: <FileText size={18} /> },
+         { id: 'contribute', href: contributeHref(linkParams), label: 'contribute.nav', icon: <PenLine size={18} /> },
          { id: 'study', href: studyHref(undefined, undefined, linkParams), label: 'shell.nav.study', tab: 'shell.tab.study', icon: <Bookmark size={18} /> },
       ];
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [ linkParams, lastVisited, currentVerse?.bookNumber, currentVerse?.chapterNumber, currentVerse?.verseNumber, route ]);
 
+   useKeyboardShortcuts({
+      onOpenSearch: () => {
+         setHelpOpen(false);
+         setPaletteOpen(true);
+      },
+      onOpenHelp: () => {
+         if (!paletteOpen) setHelpOpen(true);
+      },
+      verse: currentVerse,
+      params: linkParams,
+      verseCount,
+      onBookmarkToggled: (verse, saved) => {
+         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
+      },
+      goTo: Object.fromEntries(navItems.map((item) => [ item.id, item.href ])),
+      enabled: !paletteOpen,
+   });
+
    const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
-         || route.name === 'research' || (route.name === 'timeline' && route.view !== 'review'))
+         || route.name === 'research' || route.name === 'contribute' || (route.name === 'timeline' && route.view !== 'review'))
          ? route.name
          : !isStyleguide && (route.name === 'researchSubmit' || route.name === 'researchStatus' || route.name === 'researchPrivacy')
             ? 'research'
             : route.name === 'book' && !isStyleguide
                ? 'insights'
                : null;
-   // On a phone Research has no tab: it is a part of the Timeline section (design 2.2).
-   const activeNav: NavId | null = phone && routeNav === 'research' ? 'timeline' : routeNav;
-   const tabItems = phone ? navItems.filter((item) => item.id !== 'research') : navItems;
+   // On a phone Research and Contribute have no tab: they are parts of the Timeline section (design 2.2).
+   const activeNav: NavId | null = phone && (routeNav === 'research' || routeNav === 'contribute') ? 'timeline' : routeNav;
+   const tabItems = orderNavItems(navItems, phone ? 'phone' : sidebarWide ? 'sidebar' : 'tablet');
    const navRef = useSlidingIndicator<HTMLElement>(activeNav ?? 'none');
 
    if (datasetsState.error) {
       return (
          <main className="main-surface">
-            <Suspense fallback={null}>
-               <ErrorState title={t('shell.error.registry')} error={datasetsState.error} />
-            </Suspense>
+            <ChunkBoundary>
+               <Suspense fallback={null}>
+                  <ErrorState title={t('shell.error.registry')} error={datasetsState.error} />
+               </Suspense>
+            </ChunkBoundary>
          </main>
       );
    }
@@ -420,7 +469,7 @@ export function App(): React.ReactElement {
    }
 
    return (
-      <div className="app-shell">
+      <div className={railOn ? 'app-shell is-rail' : 'app-shell'}>
          <a
             className="skip-link"
             href="#main-content"
@@ -442,8 +491,25 @@ export function App(): React.ReactElement {
                </span>
             </AppLink>
 
+            {sidebarWide ? (
+               <button
+                  type="button"
+                  className="nav-rail-toggle"
+                  aria-expanded={!rail.collapsed}
+                  aria-label={t(rail.collapsed ? 'shell.nav.expand' : 'shell.nav.collapse')}
+                  title={t(rail.collapsed ? 'shell.nav.expand' : 'shell.nav.collapse')}
+                  onClick={() => rail.setCollapsed(!rail.collapsed)}
+               >
+                  {rail.collapsed ? <PanelLeftOpen size={18} aria-hidden="true" /> : <PanelLeftClose size={18} aria-hidden="true" />}
+               </button>
+            ) : null}
+
             <div className="shell-search">
-               <VerseSearchTrigger onOpen={() => setPaletteOpen(true)} onIntent={() => void loadPalette()} />
+               <VerseSearchTrigger
+                  onOpen={() => setPaletteOpen(true)}
+                  onIntent={VerseSearchPalette.preload}
+                  title={railOn ? t('home.search.trigger') : undefined}
+               />
             </div>
 
             <button
@@ -451,7 +517,10 @@ export function App(): React.ReactElement {
                className="shell-settings-button"
                aria-label={t('shell.settings.open')}
                aria-haspopup="dialog"
-               onClick={() => setSettingsOpen(true)}
+               onClick={() => {
+                  setSettingsOpen(true);
+                  setSettingsTaps((taps) => taps + 1);
+               }}
             >
                <SlidersHorizontal size={20} aria-hidden="true" />
             </button>
@@ -462,12 +531,14 @@ export function App(): React.ReactElement {
 
                   return (
                      <Fragment key={item.id}>
+                        {sidebarWide && item.id === SIDEBAR_SECTION_START ? <span className="nav-sep" aria-hidden="true" /> : null}
                         <AppLink
                            data-nav={item.id}
                            href={item.href}
                            className={active ? 'nav-link active' : 'nav-link'}
                            aria-current={active ? 'page' : undefined}
                            aria-label={phone ? navLabel(item, t, savedCount) : undefined}
+                           title={railOn ? navLabel(item, t, savedCount) : undefined}
                            data-active={active}
                            onPointerEnter={(event) => {
                               if (event.pointerType !== 'touch') preloadPageHref(item.href, datasetId);
@@ -483,7 +554,10 @@ export function App(): React.ReactElement {
                            ) : null}
                         </AppLink>
                         {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
-                           <TimelineSubnav active={route.view} params={linkParams} />
+                           <>
+                              <TimelineSubnav active={route.view} params={linkParams} />
+                              {railOn && RailViewsFlyout ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
+                           </>
                         )}
                      </Fragment>
                   );
@@ -511,20 +585,28 @@ export function App(): React.ReactElement {
          </aside>
 
          <main ref={mainRef} id="main-content" className="main-surface" tabIndex={-1}>
-            <div key={`${pageName}:${datasetId}`} className="route-view">
-               <Suspense fallback={<LoadingShimmer rows={6} />}>
-                  {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
-               </Suspense>
-            </div>
+            <NavRailProvider value={rail}>
+               <div key={`${pageName}:${datasetId}`} className="route-view">
+                  {/* A page chunk that fails to load shows "Couldn't load this part · Try again", not a blank app; a new
+                      address clears it. */}
+                  <ChunkBoundary resetKey={`${pathname}${window.location.search}`}>
+                     <Suspense fallback={<LoadingShimmer rows={6} />}>
+                        {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
+                     </Suspense>
+                  </ChunkBoundary>
+               </div>
+            </NavRailProvider>
          </main>
          <CreditLinks className="mobile-credit">
             <AppLink href={routeHref({ name: 'about' }, linkParams)}>{t('shell.nav.about')}</AppLink>
+            <AppLink href={contributeHref(linkParams)}>{t('contribute.nav')}</AppLink>
             <button type="button" className="sidebar-links__button" onClick={() => setHelpOpen(true)}>
                {t('home.shortcuts.title')}
             </button>
          </CreditLinks>
 
-         {phone ? (
+         {/* A tap before the chunk is in keeps `settingsOpen`: the sheet opens as it mounts. */}
+         {phone && ShellSettingsSheet ? (
             <ShellSettingsSheet
                open={settingsOpen}
                onClose={() => setSettingsOpen(false)}
@@ -533,18 +615,23 @@ export function App(): React.ReactElement {
                onDatasetChange={handleDatasetChange}
                theme={theme}
                aboutHref={routeHref({ name: 'about' }, linkParams)}
+               contributeHref={contributeHref(linkParams)}
             />
          ) : null}
 
          {paletteRequested ? (
-            <Suspense fallback={null}>
-               <VerseSearchPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} datasetId={datasetId} lang={lang} params={linkParams} />
-            </Suspense>
+            <ChunkBoundary overlay={{ open: paletteOpen, onClose: () => setPaletteOpen(false) }}>
+               <Suspense fallback={null}>
+                  <VerseSearchPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} datasetId={datasetId} lang={lang} params={linkParams} />
+               </Suspense>
+            </ChunkBoundary>
          ) : null}
          {helpRequested ? (
-            <Suspense fallback={null}>
-               <ShortcutsSheet open={helpOpen} onClose={() => setHelpOpen(false)} />
-            </Suspense>
+            <ChunkBoundary overlay={{ open: helpOpen, onClose: () => setHelpOpen(false) }}>
+               <Suspense fallback={null}>
+                  <ShortcutsSheet open={helpOpen} onClose={() => setHelpOpen(false)} />
+               </Suspense>
+            </ChunkBoundary>
          ) : null}
       </div>
    );
@@ -598,6 +685,8 @@ function renderPage({ route, pageName, datasetId, params, lang, datasets, onData
          return <pages.researchStatus datasetId={datasetId} params={params} token={route.token} />;
       case 'researchPrivacy':
          return <pages.researchPrivacy datasetId={datasetId} params={params} />;
+      case 'contribute':
+         return <pages.contribute datasetId={datasetId} params={params} />;
       case 'study':
          return <pages.study datasetId={datasetId} params={params} collectionId={route.collectionId} print={route.print} />;
       case 'about':

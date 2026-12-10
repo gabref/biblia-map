@@ -9,14 +9,18 @@
  * │    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })), │
  * │ Your component receives the props type named next to the line (extra props are fine │
  * │ to ignore). Don't edit App.tsx; ask E-A if you need a new prop.                      │
+ * │ A page whose keys ship in an on-demand dictionary part (i18n/parts.ts) wraps its     │
+ * │ import: withMessages(import('../pages/X'), 'timeline').then(...)                     │
  * └──────────────────────────────────────────────────────────────────────────────────────┘
  *
  * Shell guarantees for every page: one dataset id that exists in the registry; scroll reset
  * and focus moved to the page's first <h1> after client-side navigation (render one <h1>);
  * a default `document.title` per route (a page may set a more specific one after mount).
  */
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import type { ComponentType } from 'react';
+import { retryableLazy } from '../components/ChunkBoundary';
 
+import { loadMessages, type LazyMessagePart } from '../i18n';
 import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
 import { loadChecklists, loadSetFile } from '../timeline/data/loader';
 import { parseSet } from '../timeline/data/sets';
@@ -90,6 +94,7 @@ export interface PagePropsByRoute {
    researchSubmit: BasePageProps;
    researchStatus: ReceiptPageProps;
    researchPrivacy: BasePageProps;
+   contribute: BasePageProps;
    about: AboutPageProps;
    styleguide: Record<string, never>;
 }
@@ -99,45 +104,92 @@ export type RegisteredPage = keyof PagePropsByRoute;
 type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 type Loaders = { [K in RegisteredPage]: Loader<PagePropsByRoute[K]> };
 
+/** True while a loader runs to render its page (not to warm it): its parts are then in use (`loadMessages`). */
+let loadingToRender = false;
+
+/**
+ * A page module together with the dictionary parts it renders with (see `i18n/parts.ts`). Both downloads start
+ * at once and the page waits for both, so it does not show raw keys. A part that cannot be fetched never blocks
+ * the page: it renders with what is loaded (English, at worst keys) and entering a page with that part again retries it.
+ */
+function withMessages<T>(module: Promise<T>, ...parts: LazyMessagePart[]): Promise<T> {
+   const use = loadingToRender;
+   // Idle warming of pages nobody asked for skips their dictionary parts when the reader saves data.
+   const fetched = warmingWhenIdle && prefersReducedData() ? [] : parts;
+
+   return Promise.all([ module, ...fetched.map((part) => loadMessages(part, { use }).catch(() => undefined)) ]).then(([ loaded ]) => loaded);
+}
+
+/** True while `preloadPagesWhenIdle` warms every page (as opposed to the boot page or a hovered link). */
+let warmingWhenIdle = false;
+
+/** Runs a page loader to render the page: hover, focus and idle warming call `pageLoaders` directly. */
+function toRender<T>(loader: () => Promise<T>): () => Promise<T> {
+   return () => {
+      loadingToRender = true;
+
+      try {
+         return loader();
+      } finally {
+         loadingToRender = false;
+      }
+   };
+}
+
 export const pageLoaders: Loaders = {
    home: () => import('../pages/HomePage').then((m) => ({ default: m.HomePage })),
    notFound: () => import('./NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
    // E-B (reads the verse and filters from useRoute(); listens to the `[` / `]` step event).
-   verse: () => import('../pages/verse/VersePage').then((m) => ({ default: m.VersePage })),
+   verse: () => withMessages(import('../pages/verse/VersePage'), 'bible').then((m) => ({ default: m.VersePage })),
    // E-E (manages its own scroll on chapter change / #vN).
-   read: () => import('../pages/read/ReadPage').then((m) => ({ default: m.ReadPage })),
+   read: () => withMessages(import('../pages/read/ReadPage'), 'bible').then((m) => ({ default: m.ReadPage })),
    // E-D (tab, reference type and selection are read from the URL; each tab is its own chunk).
-   insights: () => import('../pages/insights/InsightsPage').then((m) => ({ default: m.InsightsPage })),
-   book: () => import('../pages/insights/BookProfilePage').then((m) => ({ default: m.BookProfilePage })),
+   insights: () => withMessages(import('../pages/insights/InsightsPage'), 'insights').then((m) => ({ default: m.InsightsPage })),
+   book: () => withMessages(import('../pages/insights/BookProfilePage'), 'insights').then((m) => ({ default: m.BookProfilePage })),
    // E-C (reads collectionId / print from useRoute() itself).
-   study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })),
-   timeline: () => import('../pages/timeline/TimelinePage').then((m) => ({ default: m.TimelinePage })),
-   research: () => import('../pages/research/ResearchPage').then((m) => ({ default: m.ResearchPage })),
-   researchSubmit: () => import('../pages/submissions/SubmitPage').then((m) => ({ default: m.SubmitPage })),
-   researchStatus: () => import('../pages/submissions/ReceiptPage').then((m) => ({ default: m.ReceiptPage })),
-   researchPrivacy: () => import('../pages/submissions/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
-   about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+   study: () => withMessages(import('../pages/StudyPage'), 'bible').then((m) => ({ default: m.StudyPage })),
+   timeline: () => withMessages(import('../pages/timeline/TimelinePage'), 'timeline').then((m) => ({ default: m.TimelinePage })),
+   research: () => withMessages(import('../pages/research/ResearchPage'), 'timeline').then((m) => ({ default: m.ResearchPage })),
+   researchSubmit: () => withMessages(import('../pages/submissions/SubmitPage'), 'submissions').then((m) => ({ default: m.SubmitPage })),
+   researchStatus: () => withMessages(import('../pages/submissions/ReceiptPage'), 'submissions').then((m) => ({ default: m.ReceiptPage })),
+   researchPrivacy: () => withMessages(import('../pages/submissions/PrivacyPage'), 'submissions').then((m) => ({ default: m.PrivacyPage })),
+   contribute: () => withMessages(import('../pages/submissions/ContributePage'), 'submissions').then((m) => ({ default: m.ContributePage })),
+   about: () => withMessages(import('../pages/AboutPage'), 'about').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
 
-type LazyPages = { [K in RegisteredPage]: LazyExoticComponent<ComponentType<PagePropsByRoute[K]>> };
+/** Each page in its own chunk; a failed download loads again on Retry (ChunkBoundary). */
+type LazyPages = { [K in RegisteredPage]: ComponentType<PagePropsByRoute[K]> };
 
 export const pages: LazyPages = {
-   home: lazy(pageLoaders.home),
-   notFound: lazy(pageLoaders.notFound),
-   verse: lazy(pageLoaders.verse),
-   read: lazy(pageLoaders.read),
-   insights: lazy(pageLoaders.insights),
-   book: lazy(pageLoaders.book),
-   study: lazy(pageLoaders.study),
-   timeline: lazy(pageLoaders.timeline),
-   research: lazy(pageLoaders.research),
-   researchSubmit: lazy(pageLoaders.researchSubmit),
-   researchStatus: lazy(pageLoaders.researchStatus),
-   researchPrivacy: lazy(pageLoaders.researchPrivacy),
-   about: lazy(pageLoaders.about),
-   styleguide: lazy(pageLoaders.styleguide),
+   home: retryableLazy(toRender(pageLoaders.home)),
+   notFound: retryableLazy(toRender(pageLoaders.notFound)),
+   verse: retryableLazy(toRender(pageLoaders.verse)),
+   read: retryableLazy(toRender(pageLoaders.read)),
+   insights: retryableLazy(toRender(pageLoaders.insights)),
+   book: retryableLazy(toRender(pageLoaders.book)),
+   study: retryableLazy(toRender(pageLoaders.study)),
+   timeline: retryableLazy(toRender(pageLoaders.timeline)),
+   research: retryableLazy(toRender(pageLoaders.research)),
+   researchSubmit: retryableLazy(toRender(pageLoaders.researchSubmit)),
+   researchStatus: retryableLazy(toRender(pageLoaders.researchStatus)),
+   researchPrivacy: retryableLazy(toRender(pageLoaders.researchPrivacy)),
+   contribute: retryableLazy(toRender(pageLoaders.contribute)),
+   about: retryableLazy(toRender(pageLoaders.about)),
+   styleguide: retryableLazy(toRender(pageLoaders.styleguide)),
 };
+
+/**
+ * Call each time a page is entered (React.lazy runs a loader only once): the page's dictionary parts are in use, and a
+ * part that failed before is fetched again. When it arrives, `useT` re-renders the texts it covers.
+ */
+export function loadPageMessages(name: ShellPageName): Promise<void> {
+   if (!isRegisteredPage(name)) return Promise.resolve();
+
+   const loader: () => Promise<unknown> = pageLoaders[name];
+
+   return toRender(loader)().then(() => undefined, () => undefined);
+}
 
 export function isRegisteredPage(name: AppRoute['name'] | 'styleguide'): name is RegisteredPage {
    return name in pageLoaders;
@@ -172,6 +224,7 @@ const dataPrefetchers: Record<Exclude<ShellPageName, 'timeline' | 'research'>, (
    researchSubmit: () => [],
    researchStatus: () => [],
    researchPrivacy: () => [],
+   contribute: () => [],
    study: () => [],
    about: (datasetId) => [ loadManifest(datasetId), loadStatsSummary(datasetId) ],
    styleguide: () => [],
@@ -251,12 +304,21 @@ export function pageNameFromPath(path: string): ShellPageName {
    return parseLocation(new URL(path, 'https://bibliamap.invalid')).route.name;
 }
 
-/** Fetch the remaining page chunks (JS only) once the main thread is idle. */
+/**
+ * Fetch the remaining page chunks once the main thread is idle, with their dictionary parts in the current
+ * language unless the reader saves data (Save-Data): then a part loads only when its page is opened or hovered.
+ */
 export function preloadPagesWhenIdle(): () => void {
    const run = (): void => {
-      (Object.keys(pageLoaders) as RegisteredPage[])
-         .filter((name) => name !== 'styleguide')
-         .forEach((name) => preloadPage(name));
+      warmingWhenIdle = true;
+
+      try {
+         (Object.keys(pageLoaders) as RegisteredPage[])
+            .filter((name) => name !== 'styleguide')
+            .forEach((name) => preloadPage(name));
+      } finally {
+         warmingWhenIdle = false;
+      }
    };
 
    if (typeof window.requestIdleCallback === 'function') {

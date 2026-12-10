@@ -15,14 +15,19 @@ export interface PeriodStripProps {
    onWindow(window: WindowRange | null): void; yearMark?: number | null; label?: string;
    /** The part of the window the chart shows (ChartScroll's visible range); drawn as a band when narrower than the window. */
    visible?: WindowRange | null;
+   /** The range the window box covers in the "All" state; default: every segment. Regions keeps later segments outside it (R2-14). */
+   allRange?: WindowRange;
 }
+
+/** The window box's CSS min-width (periodStrip.css `.tl-period-window`). */
+const WINDOW_MIN_PX = 14;
 
 /** How far a grip's touch hit area reaches into the window: 27px, cut so the middle 16px always moves the window. */
 export function gripReach(windowPx: number): number {
    return Math.max(0, Math.min(27, (windowPx - 16) / 2));
 }
 
-export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label, visible }: PeriodStripProps): React.ReactElement {
+export function PeriodStrip({ segments, window: selected, onWindow, yearMark, label, visible, allRange }: PeriodStripProps): React.ReactElement {
    const t = useT(), locale = useLocale();
    const coarse = useMediaQuery('(pointer: coarse)');
    const box = useRef<HTMLDivElement>(null);
@@ -57,7 +62,7 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
    }, []);
    const { spans, track } = layoutSegments(segments, boxWidth);
    const first = segments[0]?.lo ?? WINDOW_BOUNDS[0], last = segments.at(-1)?.hi ?? WINDOW_BOUNDS[1];
-   const range: WindowRange = selected ?? [ first, last ];
+   const range: WindowRange = selected ?? allRange ?? [ first, last ];
    const span = range[1] - range[0];
    const bounds: WindowRange = [ Math.min(first, WINDOW_BOUNDS[0]), Math.max(last, WINDOW_BOUNDS[1]) ];
 
@@ -96,7 +101,9 @@ export function PeriodStrip({ segments, window: selected, onWindow, yearMark, la
    }
    useLayoutEffect(() => {
       if (!boxWidth) return;
-      const left = a * track, right = b * track;
+      // The box is drawn at least WINDOW_MIN_PX wide (CSS min-width), so a short window far along the track (300-400 C.E.)
+      // is kept in view by its drawn right edge, not cut by the box's edge.
+      const left = a * track, right = Math.max(b * track, left + WINDOW_MIN_PX);
       const edge = movedEdge.current;
       movedEdge.current = null;
       if (!selected && !edge) scrollBox(0);

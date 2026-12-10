@@ -6,11 +6,12 @@ import type { Axis, Group, Person, TimelineEvent, When } from '../../../timeline
 import { formatYear, whenBounds } from '../../../timeline/format/dates';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
-import { createTimeScale, MAIN_BOUNDS, type Tick } from '../../../timeline/scale/timeScale';
+import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
 import { createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { placeEraLabels } from '../../../timeline/scale/eraLabels';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { MAP_PHONE } from './MapCanvas';
-import { covers } from './mapData';
+import { barSelectedYears, covers, clearOfCursor } from './mapData';
 import { usePlayback, type Speed } from './usePlayback';
 
 /** A touch on the bar scrubs only after this much horizontal movement; less is a tap (or a page scroll). */
@@ -23,6 +24,8 @@ const ROWS = {
       tick: [ 50, 5, 64 ], cursor: [ 16, 38 ] },
 } as const;
 
+/** Year ticks at least this far apart (prototype `TL.ticks(sax, 40)`). */
+const TICK_MIN_PX = 40;
 /** The desktop bar's width: playback runs at its pace on every screen. */
 const REFERENCE_W = 900;
 function barScale(axis: Axis, eras: TimelineEvent[], width: number) {
@@ -50,16 +53,19 @@ function useBarWidth(ref: React.RefObject<SVGSVGElement | null>, on: boolean): n
    }, [ ref, on ]);
    return on && width ? width : REFERENCE_W;
 }
-export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
+export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notable }: {
    year: number; onYear(y: number): void; powers: Group[]; selected: Person | null; eras: TimelineEvent[]; axis: Axis;
+   /** Years many entries share (memoised): labelled before round years. */
+   notable?: readonly NotableYear[];
 }): React.ReactElement {
    const t = useT(), locale = useLocale(), { formatNumber } = useFormat();
    const [ speed, setSpeed ] = useState<Speed>(1);
    const slider = useRef<SVGSVGElement>(null);
    // The 1:1 bar on phones (the map's MAP_PHONE, so a phone held sideways too) and whenever the timeline is narrow:
    // a 900-wide bar scaled to a tablet would draw its labels under 11px (1.3).
-   const narrow = useTimelineNarrow(), phone = useMediaQuery(MAP_PHONE) || narrow;
-   const W = useBarWidth(slider, phone), Y = phone ? ROWS.phone : ROWS.wide;
+   const narrow = useTimelineNarrow(), phone = useMediaQuery(MAP_PHONE) || narrow, coarse = useMediaQuery('(pointer: coarse)');
+   // Drawn at its measured width on every screen, so the labels are 11px on screen (review I-2), not 10 units scaled down.
+   const W = useBarWidth(slider, true), Y = phone ? ROWS.phone : ROWS.wide;
    // A touch waits for a horizontal move (then scrubs) or a lift (a tap); a vertical drag is left to the page.
    const touch = useRef<{ id: number; x: number; scrubbing: boolean } | null>(null);
    // Fingers down on the bar. A second one cancels the pending touch, and nothing scrubs again until all have lifted.
@@ -99,22 +105,21 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
       const left = scale.x(boundYear(lo ?? axis.start))!, right = scale.x(boundYear(hi ?? axis.end))!;
       return { x: left, width: Math.max(1, right - left) };
    }
-   /** Phones: ticks at the period boundaries, labelled where a label has room. */
-   function boundaryTicks(): Tick[] {
-      const years = new Set(eras.map(era => boundYear(whenBounds(era.when).lo ?? axis.start)));
-      let right = -Infinity;
-      return [ ...years ].sort((a, b) => a - b).flatMap(y => {
-         const x = scale.x(y);
-         if (x === null) return [];
-         const label = formatYear(y, locale), half = textWidth(label) / 2;
-         const fits = x - half >= Math.max(0, right + 8) && x + half <= W;
-         if (fits) right = x + half;
-         return [ { x, year: y, zone: 'main' as const, label: fits ? label : '' } ];
-      });
-   }
    const activeEra = eras.filter(era => covers(era.when, year)).at(-1);
    const life = selected?.born?.lo != null && selected.died?.hi != null && range({ from: selected.born, to: selected.died });
+   // The axis (owner rule 2026-12-09): the selected person's birth and death exact when each is one year, on rows when
+   // they collide (the flag shows the current year); years many entries share next; round years fill the gaps. Every
+   // label has its era in scroll mode.
+   const selectedYears = useMemo(() => barSelectedYears(selected), [ selected ]);
+   // Otherwise the one era rule places it: the first label, and the B.C.E. label next to C.E. (final review I-2).
+   const axisTicks = useMemo(() => {
+      const every = phone || coarse, ticks = scale.ticks(TICK_MIN_PX, locale, { selected: selectedYears, notable, eraOnEvery: every });
+      return every ? ticks : placeEraLabels(ticks, { locale });
+   }, [ scale, locale, selectedYears, notable, phone, coarse ]);
+   const extra = Math.max(0, ...axisTicks.map(tick => tick.row ?? 0)) * TICK_ROW_PX;
    const rows = createRowPacker(), x = scale.x(year)!;
+   // The flag is the year at the cursor: an ordinary label beside the cursor line would read as another (N-5).
+   const ticks = clearOfCursor(axisTicks, x);
    const flagW = 76, flagX = Math.max(0, Math.min(W - flagW, x - flagW / 2));
    const yearText = formatYear(year, locale);
    const yearRow = <><strong className="map-year">{yearText}</strong>{activeEra && <span>{txt(activeEra.title, locale)}</span>}</>;
@@ -131,7 +136,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
       </div>
       {/* When narrow the hint is in "About this view". */}
       {!narrow && <p className="caption">{t('timeline.map.timeHint')}</p>}
-      <svg ref={slider} viewBox={`0 0 ${W} ${Y.h}`} className="map-slider" role="slider" tabIndex={0} aria-label={t('timeline.map.year')}
+      <svg ref={slider} viewBox={`0 0 ${W} ${Y.h + extra}`} style={extra && phone ? { height: Y.h + extra } : undefined} className="map-slider" role="slider" tabIndex={0} aria-label={t('timeline.map.year')}
          aria-valuemin={axis.start} aria-valuemax={axis.end} aria-valuenow={year} aria-valuetext={yearText}
          onKeyDown={event => {
             const deltas: Record<string, number> = { ArrowLeft: -5, ArrowRight: 5, PageUp: 50, PageDown: -50 };
@@ -171,7 +176,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
          {eras.map((era, i) => {
             const band = range(era.when), name = txt(era.short ?? era.title, locale);
             return band && <g key={era.id}><rect {...band} y={Y.era[0]} height={Y.era[1]} fill="var(--viz-grid)" opacity={i % 2 ? 0.35 : 0.7} />
-               {!phone && textWidth(name, 10) < band.width && <text x={band.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
+               {!phone && textWidth(name, 11) < band.width && <text x={band.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
          })}
          {powers.map(power => {
             if (power.scope === 'bible' ? power.kind !== 'kingdom' : !['kingdom', 'empire'].includes(power.kind)) return null;
@@ -185,9 +190,11 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis }: {
          {life && selected && <g fill="var(--select)"><rect {...life} y={Y.life[0]} height={Y.life[1]} />
             {!phone && <text x={life.x} y={Y.life[0]}>{txt(selected.name, locale)}</text>}</g>}
          <path d={`M16 ${Y.axis}H${W - 16}`} stroke="var(--ink-2)" />
-         {(phone ? boundaryTicks() : scale.ticks(40, locale)).map(tick => <g key={tick.year}>
-            <path d={`M${tick.x} ${Y.tick[0]}v${Y.tick[1]}`} stroke="var(--ink-2)" />
-            {tick.label && <text x={tick.x} y={Y.tick[2]} textAnchor="middle" fill="var(--ink-2)">{tick.label}</text>}</g>)}
+         {/* Round years from the period boundaries (MAP-3); the end labels are anchored inside the bar. */}
+         {ticks.map(tick => <g key={tick.year} data-tick={tick.year} data-kind={tick.kind}>
+            <path d={`M${tick.x} ${Y.tick[0]}v${Y.tick[1]}`} stroke={tick.kind === 'selected' ? 'var(--select)' : 'var(--ink-2)'} />
+            {tick.label && <text x={tick.x} y={Y.tick[2] + (tick.row ?? 0) * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
+               fill={tick.kind === 'selected' ? 'var(--ink)' : 'var(--ink-2)'} fontWeight={tick.kind === 'selected' ? 700 : undefined}>{tick.label}</text>}</g>)}
          {/* The current year is a year the user set: a selection (design 1.5). */}
          <path d={`M${x} ${Y.cursor[0]}v${Y.cursor[1]}`} stroke="var(--select)" strokeWidth={2} />
          <rect x={flagX} y={Y.flag[0]} width={flagW} height={Y.flag[1]} rx={4} fill="var(--select)" />

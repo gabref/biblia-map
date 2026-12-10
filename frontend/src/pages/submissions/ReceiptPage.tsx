@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
+import { PageHeader } from '../../components/PageHeader';
 import { Button, Card, Field } from '../../components/ui';
 import { useFormat, useLocale, useT, type MessageKey } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
@@ -189,7 +190,7 @@ function ReceiptView({ token, params }: Props) {
 
    return (
       <div className="page-stack receipt-page">
-         <header className="page-header"><h1>{t('receipt.title')}</h1></header>
+         <PageHeader eyebrow={t('receipt.eyebrow')} title={t('receipt.title')} />
          {state.status === 'loading' && <p role="status">{t('receipt.loading')}</p>}
          {state.status === 'dead' && <p role="status">{t('receipt.deadLink')}</p>}
          {state.status === 'withdrawn' && <p role="status">{t('receipt.withdrawn')}</p>}

@@ -13,7 +13,7 @@ import { jwFinderDocHref } from '../../routing/externalLinks';
 import { bookHref, bookSlug, navigate, useRoute, type RouteParams } from '../../routing/routes';
 import type { Book, BookMatrix, EdgeKindFilter } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
-import { canonColor, canonSection } from './canon';
+import { canonSection } from './canon';
 import { loadChapterMatrix, loadChapterStats, loadVerseDegrees, loadVerseLocator } from './data';
 import { nearestBarIndex, type ChapterStat } from './heatmap';
 import { rankHubs, type HubMetric } from './hubs';
@@ -21,6 +21,7 @@ import './insights.css';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    ChapterLink,
    Legend,
    PanelError,
@@ -45,6 +46,8 @@ interface ProfileContext {
    books: Book[];
    kind: EdgeKindFilter;
    carry: RouteParams;
+   /** Language of the edition's text, for `lang` on verse text. */
+   lang: string | undefined;
 }
 
 /**
@@ -91,13 +94,13 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
 
    const { books } = data;
    const matrix = matrixState.data;
-   const context: ProfileContext = { datasetId, book, books, kind, carry };
+   const lang = datasetLang(data.manifest);
+   const context: ProfileContext = { datasetId, book, books, kind, carry, lang };
    const location = { carry, kind };
    const totals = bookTotals(matrix)[bookNumber - 1] ?? { outgoing: 0, incoming: 0, self: 0, total: 0 };
    const section = canonSection(bookNumber);
    const previous = books[bookNumber - 2];
    const next = books[bookNumber];
-   const lang = datasetLang(data.manifest);
    const jwDocs = ([
       [ 'insights.book.jw.intro', book.introDocId ],
       [ 'insights.book.jw.overview', book.overviewDocId ],
@@ -169,18 +172,21 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                         {t(doc.labelKey)}
                      </a>
                   ))}
-                  {previous ? (
-                     <BookLink book={previous} params={kindParams(kind)} className="ins-more">
-                        <ArrowLeft size={14} aria-hidden="true" />
-                        {previous.name}
-                     </BookLink>
-                  ) : null}
-                  {next ? (
-                     <BookLink book={next} params={kindParams(kind)} className="ins-more">
-                        {next.name}
-                        <ArrowRight size={14} aria-hidden="true" />
-                     </BookLink>
-                  ) : null}
+                  {/* Previous / next book: inline on desktop, their own row on phones. */}
+                  <div className="ins-book-nav__steps">
+                     {previous ? (
+                        <BookLink book={previous} params={kindParams(kind)} className="ins-more">
+                           <ArrowLeft size={14} aria-hidden="true" />
+                           {previous.name}
+                        </BookLink>
+                     ) : null}
+                     {next ? (
+                        <BookLink book={next} params={kindParams(kind)} className="ins-more ins-book-nav__next">
+                           {next.name}
+                           <ArrowRight size={14} aria-hidden="true" />
+                        </BookLink>
+                     ) : null}
+                  </div>
                </nav>
             </div>
             {hasStudyNotes ? (
@@ -239,6 +245,8 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                direction="incoming"
                context={context}
             />
+            {/* Under both cards, so the two lists keep the same height side by side. */}
+            <CanonLegend />
          </div>
 
          <ChapterDensity key={`chapters:${bookNumber}`} context={context} />
@@ -336,7 +344,7 @@ function PartnerList({ partners, direction, context, location }: PartnerListProp
                   label={<BookLink book={other} params={location.kind === 'combined' ? location.carry : { ...location.carry, kind: location.kind }} />}
                   value={partner.weight}
                   max={partners[0]?.weight ?? 0}
-                  color={canonColor(partner.bookNumber)}
+                  identityBook={partner.bookNumber}
                   unit={t('insights.unit.references')}
                   trailing={
                      <RouteLink
@@ -613,6 +621,7 @@ function ChapterDensity({ context }: { context: ProfileContext }): React.ReactEl
                                        <BarRow
                                           key={partner.bookNumber}
                                           label={<BookLink book={other} params={carry} />}
+                                          identityBook={partner.bookNumber}
                                           value={partner.weight}
                                           max={partners[0]?.weight ?? 0}
                                           color={side === 'outgoing' ? 'var(--outgoing)' : 'var(--incoming)'}
@@ -635,7 +644,7 @@ function ChapterDensity({ context }: { context: ProfileContext }): React.ReactEl
 
 function BookHubs({ context, hasStudyNotes }: { context: ProfileContext; hasStudyNotes: boolean }): React.ReactElement {
    const t = useT();
-   const { datasetId, book, books, kind, carry } = context;
+   const { datasetId, book, books, kind, carry, lang } = context;
    const [ metricChoice, setMetric ] = useState<HubMetric>('referenced');
    const metric: HubMetric = metricChoice === 'study' && !hasStudyNotes ? 'referenced' : metricChoice;
    const { data, error } = useAsyncData(
@@ -656,7 +665,7 @@ function BookHubs({ context, hasStudyNotes }: { context: ProfileContext; hasStud
    return (
       <Card as="section" aria-labelledby="ins-book-hubs">
          <CardHeader
-            className="ins-book-hubs__head"
+            className="ins-head--tabs"
             title={<span id="ins-book-hubs">{t('insights.book.hubs.title', { book: book.name })}</span>}
             description={t('insights.book.hubs.description')}
             action={
@@ -696,7 +705,7 @@ function BookHubs({ context, hasStudyNotes }: { context: ProfileContext; hasStud
                            text === undefined
                               ? <Skeleton lines={1} />
                               : text
-                                 ? <span className="ins-verse-preview">{text}</span>
+                                 ? <span className="ins-verse-preview" lang={lang}>{text}</span>
                                  : null
                         }
                         value={row.value}

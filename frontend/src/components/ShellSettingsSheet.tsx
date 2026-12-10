@@ -1,12 +1,13 @@
-import { ArrowUpRight, CircleHelp } from 'lucide-react';
+import { ArrowUpRight, CircleHelp, PenLine } from 'lucide-react';
 
 import type { ThemeState } from '../hooks/useTheme';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
 import { cx } from '../lib/cx';
 import { AppLink } from '../routing/AppLink';
-import { datasetDescriptionKey, datasetName } from '../routing/datasetNames';
+import { datasetDescriptionKey } from '../routing/datasetNames';
 import { SOURCE_REPO_URL } from '../routing/externalLinks';
 import type { DatasetRegistryEntry } from '../types/generated';
+import { datasetDisplayName } from './DatasetBadge';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Sheet } from './ui/Sheet';
 import { ThemeToggle } from './ui/ThemeToggle';
@@ -19,6 +20,8 @@ export interface ShellSettingsSheetProps {
    onDatasetChange: (datasetId: string) => void;
    theme: ThemeState;
    aboutHref: string;
+   /** The Contribute page: it has no phone tab, so this sheet is its way in from every page. */
+   contributeHref: string;
 }
 
 /** Phone replacement for the inline edition, language and theme controls of the top bar. */
@@ -30,8 +33,10 @@ export function ShellSettingsSheet({
    onDatasetChange,
    theme,
    aboutHref,
+   contributeHref,
 }: ShellSettingsSheetProps): React.ReactElement {
    const t = useT();
+   const locale = useLocale();
 
    return (
       <Sheet open={open} onClose={onClose} side="bottom" title={t('shell.settings.open')} className="shell-settings">
@@ -54,7 +59,7 @@ export function ShellSettingsSheet({
                            onChange={() => onDatasetChange(dataset.datasetId)}
                         />
                         <span className="shell-settings__edition-body">
-                           <span className="shell-settings__edition-name">{datasetName(dataset)}</span>
+                           <span className="shell-settings__edition-name">{datasetDisplayName(dataset, locale)}</span>
                            <span className="shell-settings__edition-description">
                               {description ? t(description) : dataset.publicationTitle}
                            </span>
@@ -83,6 +88,10 @@ export function ShellSettingsSheet({
             <AppLink href={aboutHref} onClick={onClose}>
                <CircleHelp size={16} aria-hidden="true" />
                {t('shell.nav.about')}
+            </AppLink>
+            <AppLink href={contributeHref} onClick={onClose}>
+               <PenLine size={16} aria-hidden="true" />
+               {t('contribute.nav')}
             </AppLink>
             <a href={SOURCE_REPO_URL} target="_blank" rel="noreferrer">
                {t('shell.credit.source')}

@@ -2,8 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
+import { i18nParts } from './scripts/vite-plugin-i18n-parts.mjs';
+
 export default defineConfig({
-   plugins: [ react(), tailwindcss() ],
+   // i18nParts: the dictionaries ship as core + on-demand parts (src/i18n/parts.ts).
+   plugins: [ react(), tailwindcss(), i18nParts() ],
    server: {
       // Research-submissions service: run it with LISTEN_ADDR=127.0.0.1:8787 (see README).
       proxy: { '/api': 'http://127.0.0.1:8787' },

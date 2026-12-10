@@ -121,6 +121,8 @@ it('opens a place with only the all-set core', async () => {
    openRow('Jerusalem');
    expect(await within(screen.getByRole('dialog')).findByText('Sources')).toBeVisible();
    expect(screen.getByRole('dialog')).toHaveTextContent('Jerusalem');
+   // The owner corrects here: the card does not send them to the Contribute page.
+   expect(screen.queryByRole('link', { name: 'Suggest a correction' })).toBeNull();
    expect(requests).toEqual([ 'manifest.json', 'checklists.json', 'all/core.json' ]);
 });
 

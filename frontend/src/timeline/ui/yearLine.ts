@@ -25,5 +25,7 @@ export function useYearLine({ enabled, yearAt }: { enabled: boolean; yearAt(x: n
          setPinned(!pinned && value !== null);
       },
       release() { setPinned(false); setYear(null); },
+      /** Set and pin the year (a drag of the flag). */
+      pin(value: number) { if (enabled) { setYear(value); setPinned(true); } },
    };
 }

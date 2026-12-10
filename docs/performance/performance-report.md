@@ -172,10 +172,11 @@ and fails the build when one is over budget.
 
 | Budget | Limit | Current |
 | --- | --- | --- |
-| Initial JS (entry + React vendor), gz | **≤ 90 KB** | 85.9 KB (2026-12-05, with the Timeline) |
-| Any single lazy chunk, gz | **≤ 25 KB** | 21.4 KB (Italian strings; 2026-12-05) |
-| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 331.0 KB (2026-12-05) |
-| Initial CSS, gz | **≤ 20 KB** | 16.7 KB |
+| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.6 KB (2026-12-10, after the per-route split) |
+| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 100 KB** (new 2026-12-10 at 105, lowered to 100 after the per-route split) | 94.8 KB (Italian core 3.2 KB) |
+| Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 2.1–10.6 KB (2026-12-10) |
+| Total JS, gz | **≤ 440 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 to 425 KB and, on 2026-12-10 (PM ruling), to 440 KB for the Timeline design pass, about 428 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened, and `initialJs`, `firstRenderJs` and `routeChunk` still guard the downloads) | 428.3 KB (2026-12-10, Main and Regions design-pass tracks merged) |
+| Initial CSS, gz | **≤ 20 KB** | 17.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
 | Mobile LCP, Verse | **≤ 3.0 s** | 2.7 s |
@@ -193,6 +194,89 @@ Rules for page streams:
 - Never fetch `edges/*.compact.json` (about 325 KB br, about 3 MB parsed) for a view that needs one
   book or one verse.
 - New routes go through `lazyPages.ts`.
+- Only `shell.*` and `home.*` keys ship in the core dictionary. Every other namespace is in an
+  on-demand part (`src/i18n/parts.ts`) that its pages load. Use those keys only inside their pages, or
+  add the key to `CORE_KEEP` in `src/i18n/parts.ts`; `src/i18n/parts.test.ts` fails otherwise. A new
+  page whose namespace is in a part loads it with `withMessages` in `pageRegistry.tsx`.
+
+### Budget change of 2026-12-10: dictionary split and lazy shell extras
+
+Before the change, `initialJs` was over its budget (92.0 KB against 90) and both dictionary chunks
+were over the 25 KB chunk budget (en 27.0, it 29.2). `main.tsx` awaits the active dictionary before
+the first render, so the JS that the first paint really waited for was **119.0 KB (en) and 121.2 KB
+(it)**, and the budget did not see the dictionary at all. The initial JS was `react-vendor` 65.7 KB
+(React 19, fixed), the entry 17.4 KB (App.tsx, page registry, the folding-menu extras, icons) and the
+i18n and routing runtime 5.8 KB. The dictionaries were one flat object per language (1,683 keys), of
+which the Timeline namespaces were about 10 KB gz and the submission pages about 6.5 KB gz.
+
+What changed:
+
+1. **Lazy shell extras.** `RailViewsFlyout` (folded-menu Timeline list) and `ShellSettingsSheet`
+   (phone settings) left the entry chunk (`components/shellExtras.ts`). App.tsx starts their download
+   as soon as the control can appear (wide screen, phone). When the menu is stored folded on a wide
+   screen, `main.tsx` fetches the flyout with the boot downloads and the first render waits for it
+   (under 1 KB), so the button is there on the first paint. A settings chunk that failed is tried again
+   on the next tap. The entry went from 17.4 to 16.3 KB gz.
+2. **Dictionary split at build time.** `scripts/vite-plugin-i18n-parts.mjs` cuts the unchanged
+   `en.ts` / `it.ts` into three chunks per language: `core` (what the shell and Bible pages use, awaited
+   before the first render), `timeline` (Timeline and Research pages) and `submissions` (the submission
+   pages). `npm run i18n:check` still reads the two source files.
+   - A page waits for its part together with its own chunk (`withMessages` in `pageRegistry.tsx`), so it
+     shows no raw keys. A part that cannot be fetched never blocks the page: it renders with English (at
+     worst keys) and each time the page is entered again the part is retried; the texts update when it arrives.
+   - A language switch keeps the old language until the parts of the pages rendered so far have loaded
+     (warming a page on hover or idle does not count). If one of them keeps failing, the English part
+     stands in for it and the switch goes ahead.
+3. **Budgets.** `initialJs` 90 → 95 KB: React 19 alone is 65.7 KB and fixed, and the shell grew with
+   owner-requested features (folding menu, Contribute and Research links). The raise comes with a new
+   `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary; 100 KB since the per-route split below), so the dictionary on the
+   critical path can no longer grow unseen. `routeChunk` stays 25 KB. `totalJs` 400 → 425 KB: the
+   Timeline design pass adds about 19 KB of view code, all in lazy view chunks that a reader loads only
+   for the views opened, never on the first render. Then 425 → 440 KB (PM ruling, 2026-12-10): with the
+   Main view's follow-up and the Regions track merged the total is about 428 KB, again only lazy view
+   chunks; `initialJs`, `firstRenderJs` and `routeChunk` still guard what a reader downloads.
+
+| KB gz | Before (2026-12-10) | After |
+| --- | --- | --- |
+| initialJs | 92.0 | **91.3** |
+| entry chunk | 17.4 | 16.3 |
+| core dictionary on the first paint (en / it) | 27.0 / 29.2 (whole dictionary) | **11.8 / 12.7** |
+| firstRenderJs (en / it) | 119.0 / 121.2 | **103.1 / 104.0** |
+| timeline part (en / it) | in the dictionary | 9.7 / 10.6 |
+| submissions part (en / it) | in the dictionary | 6.4 / 7.1 |
+| largest lazy chunk | 29.2 (it dictionary, over) | 17.7 (Main view) |
+| totalJs | 389.7 | 395.2 |
+
+totalJs grows by about 5 KB because three smaller chunks compress less well than one, and the two
+shell extras became chunks of their own. A reader downloads at most one language's parts, which is
+about the old single dictionary plus 1 KB, and the Timeline parts only on the pages that use them (or
+during idle page warming).
+
+### Per-route dictionary split (2026-12-10, second step)
+
+Once the Timeline tracks merged, `firstRenderJs` reached 104.4 of 105 KB: the Italian core (12.9 KB)
+still held the Bible, Insights and About pages' strings, and it grows with every key they add. The core
+now keeps only `shell.*`, `home.*` and the `CORE_KEEP` allowlist, and three more parts load with their
+pages, through the same `withMessages` path (waiting, English stand-in, retry):
+
+- `bible`: `verse.*`, `read.*`, `study.*`, for the Verse, Read and My study pages (4.6 / 5.0 KB);
+- `insights`: `insights.*`, for the Insights and Book pages (3.8 / 4.0 KB);
+- `about`: `about.*`, for the About page (2.1 / 2.3 KB).
+
+A few of their keys stay in core because the shell, the Home page or the Timeline views use them (the
+canon legend, "continue where you left off", zoom and previous/next buttons).
+
+| KB gz | Before the second step | After |
+| --- | --- | --- |
+| core dictionary (en / it) | 12.0 / 12.9 | **3.0 / 3.2** |
+| initialJs | 91.4 | 91.6 |
+| firstRenderJs (en / it) | 103.4 / 104.3 | **94.6 / 94.8** |
+| totalJs | 397.9 | 401.2 |
+
+A page of these groups now fetches its part in parallel with its own chunk; the Home page needs only core.
+The `firstRenderJs` budget went down from 105 to **100 KB** with this step. Idle page warming fetches the
+other pages' parts in the current language, except when the reader saves data (Save-Data): then a part
+loads only when its page is opened or a link to it is hovered or focused.
 
 ## Recommendations for Sprint 2 page streams
 

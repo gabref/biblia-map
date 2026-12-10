@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Skeleton } from '../../../components/ui/Skeleton';
 import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
@@ -16,7 +16,7 @@ import { ResearchCards } from '../../../timeline/ui/ResearchCards';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { setViewParams } from '../../../timeline/urlState';
-import type { Highlight, Level, TreePill } from './treeLayout';
+import { twinRuns, type Highlight, type Level, type TreePill } from './treeLayout';
 
 type People = ReadonlyMap<string, Person>;
 
@@ -31,8 +31,22 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
    const [more, setMore] = useState(false);
    const legal = useMemo(() => [...people.values()].filter(p =>
       [...p.parents, ...p.ancestors].some(link => link.kind === 'legal')), [people]);
-   const runs = pills.filter(p => p.kind !== 'gap').map(p => ({ pill: p, label: `${txt(people.get(p.child)!.name, locale)} · ${p.label}` }));
+   // "Jacob → Achan · 3": the two people a run lies between tell apart runs that start at the same person (review m-8).
+   // Twin rows between the same two people say what differs: the kind of descent, else the first person hidden
+   // (design re-review m-8).
+   const shownRuns = pills.filter(p => p.kind !== 'gap'), twins = twinRuns(shownRuns);
+   const runs = shownRuns.map(p => {
+      const between = `${txt(people.get(p.parent)!.name, locale)} → ${txt(people.get(p.child)!.name, locale)}`, twin = twins.get(p.id);
+      const via = twin && 'via' in twin ? people.get(twin.via) : undefined;
+      const which = !twin ? '' : 'kind' in twin ? ' · ' + t(`timeline.genealogy.kind.${twin.kind}`)
+         : via ? ' · ' + t('timeline.genealogy.via', { name: txt(via.name, locale) }) : '';
+      return { pill: p, text: `${between} · ${p.kind === 'hidden' ? p.run.length : p.label}${which}`, label: `${between} · ${p.title}${which}` };
+   });
    const closeOpened = open.size > 0 && <button type="button" onClick={onCloseOpened}>{t('timeline.genealogy.closeOpened')}</button>;
+   // Closed by default on every screen (G-1): the list grows with the data and would push the tree down the page.
+   const hidden = runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
+      <HiddenRuns runs={runs} toggleRun={toggleRun} />
+   </Disclosure>;
    const levels = <div className="tl-seg">{(['main', 'secondary', 'all'] as const).map((key, i) =>
       <button type="button" key={key} aria-pressed={i === level} onClick={() => onLevel(i as Level)}>
          {t(`timeline.genealogy.level.${key}`)}</button>)}
@@ -58,9 +72,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       <FilterGroup title={t('timeline.genealogy.show')}>
          {levels}
          {closeOpened && <div className="tl-seg gen-close-opened">{closeOpened}</div>}
-         {runs.length > 0 && <Disclosure label={t('timeline.genealogy.hiddenGroup', { count: runs.length })}>
-            <HiddenRuns runs={runs} toggleRun={toggleRun} />
-         </Disclosure>}
+         {hidden}
       </FilterGroup>
       <FilterGroup title={t('timeline.genealogy.lightUp')}>{lightUp}</FilterGroup>
       {cases}
@@ -70,9 +82,7 @@ export function GenealogyFilters({ narrow, people, level, onLevel, open, onClose
       <div className="gen-filter-row">
          <Disclosure label={t('timeline.genealogy.show')} defaultOpen>
             {levels}
-            {runs.length > 0 && <div className="tl-seg gen-run-controls">
-               {runs.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
-            </div>}
+            {hidden && <div className="gen-hidden">{hidden}</div>}
          </Disclosure>
          <Disclosure label={t('timeline.genealogy.lightUp')} defaultOpen>{lightUp}</Disclosure>
          {count}
@@ -91,18 +101,32 @@ function fold(text: string) { return text.normalize('NFD').replace(/\p{M}/gu, ''
 
 /** The buttons that open or close hidden generations, with a search field first when there are more than 12. */
 function HiddenRuns({ runs, toggleRun }: {
-   runs: Array<{ pill: TreePill; label: string }>; toggleRun(pill: TreePill): void;
+   runs: Array<{ pill: TreePill; label: string; text: string }>; toggleRun(pill: TreePill): void;
 }): React.ReactElement {
    const t = useT();
    const [query, setQuery] = useState('');
    const needle = fold(query.trim());
    const shown = needle ? runs.filter(run => fold(run.label).includes(needle)) : runs;
-   return <div className="gen-runs">
-      {runs.length > 12 && <input type="search" className="ui-input gen-run-search" value={query} placeholder={t('timeline.genealogy.hiddenSearch')}
+   // A shown run leaves the list: keep the keyboard where it was, on the next run (or the search, or the list itself).
+   const box = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null), opened = useRef<number | null>(null);
+   useLayoutEffect(() => {
+      const index = opened.current;
+      if (index === null) return;
+      opened.current = null;
+      const buttons = box.current?.querySelectorAll<HTMLButtonElement>('.gen-run-list button');
+      const next = buttons?.length ? buttons[Math.min(index, buttons.length - 1)] : search.current ?? box.current;
+      next?.focus();
+   });
+   return <div className="gen-runs" ref={box} tabIndex={-1}>
+      {runs.length > 12 && <input ref={search} type="search" className="ui-input gen-run-search" value={query} placeholder={t('timeline.genealogy.hiddenSearch')}
          aria-label={t('timeline.genealogy.hiddenSearch')} onChange={event => setQuery(event.target.value)} />}
-      {shown.length ? <div className="gen-run-list">
-         {shown.map(({ pill, label }) => <button key={pill.id} type="button" onClick={() => toggleRun(pill)}>{label}</button>)}
-      </div> : <p className="gen-run-empty" role="status">{t('timeline.genealogy.hiddenNoMatch')}</p>}
+      {/* Always in the page, so screen readers announce what a search found (review m-8). */}
+      <p className={shown.length ? 'visually-hidden' : 'gen-run-empty'} role="status">{!needle ? ''
+         : shown.length ? t('timeline.genealogy.hiddenMatches', { count: shown.length }) : t('timeline.genealogy.hiddenNoMatch')}</p>
+      {shown.length > 0 && <div className="gen-run-list">
+         {shown.map(({ pill, label, text }, i) => <button key={pill.id} type="button" aria-label={label}
+            onClick={() => { opened.current = i; toggleRun(pill); }}>{text}</button>)}
+      </div>}
    </div>;
 }
 interface Props {

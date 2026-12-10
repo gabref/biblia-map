@@ -192,7 +192,7 @@ it('previews time chart pan and pinch without committing intermediate windows', 
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 200));
    const anchor = vi.fn();
    const api: ChartScrollApi = {
-      host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => ({ value: -600, offset: 140 }),
+      host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => ({ value: -600, offset: 140 }), view: () => [ 0, 1128 ], unitPx: () => 1,
    };
    const chart = { host: { current: host }, api: { current: api } };
    const onWindow = vi.fn();
@@ -210,7 +210,7 @@ it('previews time chart pan and pinch without committing intermediate windows', 
    expect(onWindow).not.toHaveBeenCalled();
    pointer('pointerup', window, { id: 1, x: 160 });
    expect(host).not.toHaveAttribute('data-window-drag');
-   expect(onWindow).toHaveBeenLastCalledWith([-840, -440]);
+   expect(onWindow).toHaveBeenLastCalledWith([-840, -440], 'pan');
 
    onWindow.mockClear();
    touch(host, 'touchstart', [[100, 0], [200, 0]]);
@@ -223,13 +223,33 @@ it('previews time chart pan and pinch without committing intermediate windows', 
    expect(track.style.transform).toBe('translateX(-50%) scaleX(2)');
    expect(pinchPreview.show).toHaveBeenLastCalledWith(view, [-700, -500]);
    touch(host, 'touchend', [[50, 0]]);
-   expect(onWindow).toHaveBeenCalledExactlyOnceWith([-700, -500]);
+   expect(onWindow).toHaveBeenCalledExactlyOnceWith([-700, -500], 'zoom');
    expect(host).not.toHaveAttribute('data-window-drag');
    expect(host).not.toHaveAttribute('data-window-pinch');
    expect(track.style.transform).toBe('');
    rerender({ drawn: { ...scale }, window: [-700, -500] });
    expect(anchor).toHaveBeenCalledExactlyOnceWith(-600, 140);
    expect(pinchPreview.clear).toHaveBeenCalledOnce();
+});
+
+it('a zoom button commits its window and keeps its anchor in place on screen once that window renders (final audit I-1)', () => {
+   const host = document.createElement('div');
+   const anchor = vi.fn();
+   const api: ChartScrollApi = { host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => null, view: () => [ 0, 400 ], unitPx: () => 1 };
+   const chart = { host: { current: host }, api: { current: api } };
+   const onWindow = vi.fn();
+   const scale = (lo: number) => ({ mainStart: 0, mainEnd: 400, x: (y: number) => y - lo, invert: (x: number) => x + lo });
+   const { result, rerender } = renderHook(({ window }: { window: [number, number] }) => useWindowGesture(chart, {
+      scale: scale(window[0]), width: 400, window, bounds: [-1000, 0], onWindow,
+   }, true), { initialProps: { window: [-800, -400] as [number, number] } });
+   result.current.zoomTo([-650, -450], { value: -600, offset: 120 });
+   expect(onWindow).toHaveBeenCalledExactlyOnceWith([-650, -450], 'zoom');
+   expect(anchor).not.toHaveBeenCalled();
+   rerender({ window: [-650, -450] });
+   expect(anchor).toHaveBeenCalledExactlyOnceWith(-600, 120);
+   // The same window again (the zoom limit) commits nothing.
+   result.current.zoomTo([-650, -450], { value: -600, offset: 120 });
+   expect(onWindow).toHaveBeenCalledOnce();
 });
 
 it('waits a full gap after a slow redraw paints and discards queued work on release', () => {

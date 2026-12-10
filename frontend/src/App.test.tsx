@@ -1,7 +1,7 @@
 /**
  * Shell routing integration: real router + App, stub pages (no lazy chunks, no JSON).
  */
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TimelineSubnav } from './timeline/ui/TimelineSubnav';
@@ -26,7 +26,8 @@ vi.mock('./search/useSearchData', async (importOriginal) => {
    return { ...actual, useSearchData: () => STATIC_SEARCH_DATA };
 });
 
-vi.mock('./routing/pageRegistry', () => {
+vi.mock('./routing/pageRegistry', async () => {
+   const { retryableLazy } = await import('./components/ChunkBoundary');
    const stub =
       (name: string) =>
       (props: Record<string, unknown>): React.ReactElement => {
@@ -38,12 +39,19 @@ vi.mock('./routing/pageRegistry', () => {
             </h1>
          );
       };
-   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'about', 'styleguide' ];
+   const names = [ 'home', 'notFound', 'verse', 'read', 'insights', 'book', 'study', 'timeline', 'research', 'researchSubmit', 'researchStatus', 'researchPrivacy', 'contribute', 'about', 'styleguide' ];
+
+   // The privacy page's chunk fails once (offline, a new deploy), then arrives: see the route error boundary test.
+   let tries = 0;
+   const flaky = retryableLazy(() => (++tries === 1
+      ? Promise.reject(new Error('Failed to fetch dynamically imported module'))
+      : Promise.resolve({ default: stub('researchPrivacy') })));
 
    return {
-      pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
+      pages: { ...Object.fromEntries(names.map((name) => [ name, stub(name) ])), researchPrivacy: flaky },
       preloadPageHref: () => undefined,
       preloadPagesWhenIdle: () => undefined,
+      loadPageMessages: () => Promise.resolve(),
    };
 });
 
@@ -64,6 +72,24 @@ async function renderAt(path: string): Promise<void> {
 
 const page = (): HTMLElement => screen.getByTestId('page');
 const url = (): string => `${window.location.pathname}${window.location.search}`;
+
+describe('App route error boundary', () => {
+   it('keeps the shell when a page chunk fails, shows “Couldn’t load this part” and loads it again on Try again', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      window.history.replaceState({}, '', '/research/privacy');
+      render(
+         <ToastProvider>
+            <App />
+         </ToastProvider>,
+      );
+      const alert = await screen.findByRole('alert');
+      expect(alert).toHaveTextContent('Couldn’t load this part.');
+      expect(document.querySelector('#main-content')).toContainElement(alert);
+      expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
+      fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }));
+      expect(await screen.findByTestId('page')).toHaveTextContent('researchPrivacy');
+   });
+});
 
 describe('App routing', () => {
    beforeEach(() => {
@@ -131,6 +157,17 @@ describe('App routing', () => {
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
       expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('aria-current', 'page');
       expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+   });
+
+   it('has a Contribute item that is current on /contribute', async () => {
+      await renderAt('/contribute?set=checked');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      const link = nav.getByRole('link', { name: 'Contribute' });
+      expect(link).toHaveAttribute('href', '/contribute?set=checked');
+      expect(link).toHaveAttribute('aria-current', 'page');
+      expect(nav.getAllByRole('link', { current: 'page' })).toHaveLength(1);
+      expect(screen.getByTestId('page')).toHaveTextContent('contribute');
+      expect(document.title).toBe('Contribute · BibliaMap');
    });
 
    it('keeps the review page out of navigation', async () => {
@@ -261,6 +298,16 @@ describe('App on a phone', () => {
       expect(nav.getByRole('link', { name: 'My study' })).toHaveTextContent('My study');
    });
 
+   it('has no Contribute tab on a phone: the page marks Timeline and is linked from the footer', async () => {
+      await renderAt('/contribute');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+
+      expect(nav.getAllByRole('link')).toHaveLength(6);
+      expect(nav.queryByRole('link', { name: 'Contribute' })).toBeNull();
+      expect(nav.getByRole('link', { name: 'Timeline' })).toHaveAttribute('aria-current', 'page');
+      expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
+   });
+
    it('marks the timeline tab current on a research route', async () => {
       await renderAt('/research');
       const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
@@ -293,5 +340,95 @@ describe('App on a phone', () => {
       expect(within(group).getByRole('radio', { name: /Study Bible \(EN\)/ })).toBeChecked();
       expect(screen.getByRole('heading', { name: 'Theme' })).toBeInTheDocument();
       expect(screen.getAllByRole('button', { name: 'Italiano' }).length).toBeGreaterThan(0);
+   });
+});
+
+describe('App left menu rail', () => {
+   beforeEach(() => {
+      window.localStorage.clear();
+      __resetStudyStoreForTests();
+      window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(min-width: 1101px)',
+         media: query,
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+   });
+
+   afterEach(() => {
+      vi.unstubAllGlobals();
+      window.history.replaceState({}, '', '/');
+   });
+
+   it('folds to a rail: toggle state, titles on the icons, choice remembered', async () => {
+      await renderAt('/');
+      const toggle = screen.getByRole('button', { name: 'Collapse the menu to icons' });
+      expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+
+      fireEvent.click(toggle);
+      const open = screen.getByRole('button', { name: 'Expand the menu' });
+      expect(open).toHaveAttribute('aria-expanded', 'false');
+      expect(document.querySelector('.app-shell')).toHaveClass('is-rail');
+      const nav = within(screen.getByRole('navigation', { name: 'Pages' }));
+      expect(nav.getByRole('link', { name: 'Research' })).toHaveAttribute('title', 'Research');
+      expect(window.localStorage.getItem('biblia-map:navRail')).toBe('1');
+
+      fireEvent.click(open);
+      expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+      expect(nav.getByRole('link', { name: 'Research' })).not.toHaveAttribute('title');
+   });
+
+   it('lists the timeline views in a flyout while folded: opens, marks the current view, Escape returns focus, a link closes it', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      await renderAt('/timeline/regions');
+      const button = screen.getByRole('button', { name: 'Timeline views' });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+
+      fireEvent.click(button);
+      expect(button).toHaveAttribute('aria-expanded', 'true');
+      const group = within(screen.getByRole('group', { name: 'Timeline views' }));
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveAttribute('aria-current', 'page');
+      expect(group.getByRole('link', { name: 'Regions and people' })).toHaveFocus();
+      expect(group.getByRole('link', { name: 'Map in time' })).toHaveAttribute('href', '/timeline/map');
+
+      fireEvent.keyDown(group.getByRole('link', { name: 'Map in time' }), { key: 'Escape' });
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+      expect(button).toHaveFocus();
+
+      fireEvent.click(button);
+      fireEvent.click(within(screen.getByRole('group', { name: 'Timeline views' })).getByRole('link', { name: 'Map in time' }));
+      expect(screen.queryByRole('group', { name: 'Timeline views' })).toBeNull();
+   });
+
+   it('has no flyout button when the menu is open', async () => {
+      await renderAt('/timeline/regions');
+      expect(screen.queryByRole('button', { name: 'Timeline views' })).toBeNull();
+   });
+
+   it('starts folded when the choice was stored', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      await renderAt('/');
+      expect(document.querySelector('.app-shell')).toHaveClass('is-rail');
+   });
+});
+
+describe('App left menu on a tablet', () => {
+   it('has no rail toggle below 1101px (the menu is a tab bar there)', async () => {
+      window.localStorage.setItem('biblia-map:navRail', '1');
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(max-width: 1100px)', media: query,
+         addEventListener: () => undefined, removeEventListener: () => undefined,
+      }));
+      try {
+         await renderAt('/');
+         expect(screen.queryByRole('button', { name: /Collapse the menu|Expand the menu/ })).toBeNull();
+         expect(document.querySelector('.app-shell')).not.toHaveClass('is-rail');
+      } finally {
+         vi.unstubAllGlobals();
+         window.localStorage.clear();
+      }
    });
 });

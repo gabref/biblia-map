@@ -7,13 +7,15 @@ import { useVirtualRows } from './VirtualList';
 type Rows = ReadonlyArray<Record<string, string>>;
 interface TableProps {
    caption: string; columns: ReadonlyArray<{ key: string; label: string }>; rows: Rows | (() => Rows);
+   /** The disclosure's label, where one page has two tables (default "Show as a table"). */
+   label?: string;
 }
 /** Rows are 44px in the tap band (timeline.css); the virtual window has to use the same height. */
 const TAP_BAND = '(max-width: 760px), (pointer: coarse)';
 
 export function ChartTable(props: TableProps): React.ReactElement {
    const t = useT();
-   return <Disclosure label={t('timeline.table.show')}><TableContents {...props} /></Disclosure>;
+   return <Disclosure label={props.label ?? t('timeline.table.show')}><TableContents {...props} /></Disclosure>;
 }
 
 function TableContents({ caption, columns, rows: source }: TableProps): React.ReactElement {

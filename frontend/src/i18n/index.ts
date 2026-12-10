@@ -11,9 +11,10 @@
  * Outside React (loaders, utils) call `t()` / `getLocale()` directly; they read the current
  * locale but do not subscribe.
  *
- * Dictionaries are lazy chunks: only the active locale is fetched. `main.tsx` awaits
- * `initI18n()` before rendering; a language switch loads the other chunk, then hooks re-render
- * (see `dictionaries.ts`).
+ * Dictionaries are lazy chunks: only the active locale is fetched, split into a core part and
+ * on-demand parts (`parts.ts`). `main.tsx` awaits `initI18n()` (core) before rendering, pages
+ * that need a part wait for `loadMessages(part)`; a language switch loads the other locale's
+ * parts in use, then hooks re-render (see `dictionaries.ts`).
  *
  * Message syntax:
  *  - `{name}` — replaced by `vars.name` (numbers are NOT auto-formatted: years would get a
@@ -25,14 +26,16 @@
  */
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-import { dictionaryFor, getRenderedLocale, subscribeRenderedLocale } from './dictionaries';
+import { dictionaryFor, getMessagesVersion, getRenderedLocale, subscribeRenderedLocale } from './dictionaries';
 import type { MessageKey } from './en';
 import { formatDateIn, formatDateTimeIn, formatNumberIn, formatPercentIn, pluralRules } from './format';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
 
 // Type-only: the dictionaries themselves are lazy chunks (see dictionaries.ts).
 export type { MessageKey, Messages } from './en';
-export { getRenderedLocale, initI18n, isLocaleLoaded, loadLocale } from './dictionaries';
+export { getRenderedLocale, initI18n, isLocaleLoaded, isPartLoaded, loadLocale, loadMessages, loadPart } from './dictionaries';
+export { MESSAGE_PARTS } from './parts';
+export type { LazyMessagePart, MessagePart } from './parts';
 export {
    DEFAULT_LOCALE,
    LOCALES,
@@ -191,11 +194,21 @@ export function useLocale(): Locale {
    return useSyncExternalStore(subscribeRenderedLocale, getRenderedLocale, getServerLocale);
 }
 
-/** `t` bound to the current locale; a new function identity per locale (safe in deps). */
+function getServerVersion(): number {
+   return 0;
+}
+
+/**
+ * `t` bound to the current locale; a new function identity per locale (safe in deps), and when a part in use
+ * arrives late (a retried or English stand-in part), so the texts it covers replace their keys. Text rendered
+ * with the module-level `t()`, or memoised on `locale` alone, misses that late refresh: use `useT` in render.
+ */
 export function useT(): TranslateFn {
    const locale = useLocale();
+   const version = useSyncExternalStore(subscribeRenderedLocale, getMessagesVersion, getServerVersion);
 
-   return useCallback((key: MessageKey, vars?: TranslateVars) => translate(locale, key, vars), [ locale ]);
+   // `version` is not read in the body: it only renews the identity.
+   return useCallback((key: MessageKey, vars?: TranslateVars) => translate(locale, key, vars), [ locale, version ]);
 }
 
 export interface FormatApi {

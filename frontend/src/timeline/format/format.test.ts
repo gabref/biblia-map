@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
 import { chapters } from '../__fixtures__/all/chapters';
 import { span, year } from '../__fixtures__/all/core';
-import { formatDated, formatYear, formatRange, formatWhen, whenAlternatives } from './dates';
+import { formatDated, formatYear, formatYearNumber, formatRange, formatWhen, singleYear, whenAlternatives } from './dates';
 import { verseRangeLabel, verseRangeHref } from './verses';
 import { chapterColor, paletteVar } from './colors';
+import { CANON_SECTIONS } from '../../pages/insights/canon';
+import { sectionLegend } from '../ui/DotLegend';
 import { refersState, entryHref } from './entries';
 
 const chapterStub = chapters.chapters[0];
@@ -51,6 +53,15 @@ it('maps palette keys and chapter shades', () => {
    expect(chapterColor(1)).toBe('var(--canon-law)');
    expect(chapterColor(2)).toBe('color-mix(in oklab, var(--canon-law) 70%, var(--ink))');
 });
+it('gives each canon section its own chapter colour (Prophets is not the Gospels blue)', () => {
+   const bases = CANON_SECTIONS.map(section => chapterColor(section.first));
+   expect(new Set(bases).size).toBe(CANON_SECTIONS.length);
+   expect(bases).toEqual(CANON_SECTIONS.map(section => section.color));
+   expect(chapterColor(23)).toBe('var(--canon-prophets)');
+   expect(chapterColor(40)).toBe('var(--canon-gospels)');
+   // The legend swatches are the same distinct colours.
+   expect(new Set(sectionLegend((key: string) => key).map(item => item.color)).size).toBe(CANON_SECTIONS.length);
+});
 it('describes refersTo [] with unverified links as not verified', () => {
    expect(refersState({ ...chapterStub, refersTo: [] }, 'all', 0)).toBe('selfAnchored');
    expect(refersState({ ...chapterStub, refersTo: [] }, 'checked', 1)).toBe('notVerified');
@@ -62,7 +73,6 @@ it('links entries to the view that shows them', () => {
 });
 it('recognizes removed references in the compiled checked shape', () => {
    expect(refersState({ ...chapterStub, refersTo: null }, 'checked', 1)).toBe('notVerified');
-   expect(chapterColor(23)).toBe('var(--tl-c4)');
 });
 
 const jeremiah = chapters.chapters.find(ch => ch.id === 'jeremiah-25')!;
@@ -75,4 +85,20 @@ it('honours an explicit null section reference list', () => {
 });
 it('honours an explicit empty section reference list', () => {
    expect(refersState(jeremiah, 'all', 0, { verses: [ 1, 2 ], refersTo: [] })).toBe('selfAnchored');
+});
+
+it('formats the bare number people read', () => {
+   expect(formatYearNumber(-599)).toBe('600');
+   expect(formatYearNumber(0)).toBe('1');
+   expect(formatYearNumber(33)).toBe('33');
+   expect(formatYearNumber(-606.4)).toBe('607');
+});
+
+it('names a single year only for an exact or circa date', () => {
+   expect(singleYear(year(-606))).toBe(-606);
+   expect(singleYear({ ...year(-580), q: 'circa' })).toBe(-580);
+   expect(singleYear({ ...year(-623), hi: -581, q: 'between' })).toBeNull();
+   expect(singleYear({ ...year(-600), q: 'before' })).toBeNull();
+   expect(singleYear(span(-606, -536))).toBeNull();
+   expect(singleYear(null)).toBeNull();
 });

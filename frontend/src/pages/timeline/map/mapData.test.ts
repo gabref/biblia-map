@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { eventsNear, legStyle, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { barSelectedYears, clampLensCentre, clearOfBoxes, clearOfCursor, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -70,4 +70,68 @@ describe('whole world view', () => {
    it('keeps the desktop stage’s whole world as before', () => {
       expect(worldView()).toEqual({ lon: 0, lat: 12, zoom: ZOOM_MIN });
    });
+});
+
+describe('movable lens (MAP-1)', () => {
+   it('looks at its centre and keeps the whole lens on the world', () => {
+      expect(lensGeometry(START_VIEW, 'on').view).toEqual({ lon: 35.3, lat: 32.1, zoom: 6.75 });
+      expect(lensGeometry(START_VIEW, 'on', [ 23.7, 38 ]).view).toMatchObject({ lon: 23.7, lat: 38 });
+      // 176 px at 67.5 px per degree: 1.304° each side; 236 px at 84 px per degree of latitude: 1.405°.
+      expect(clampLensCentre([ 200, 90 ], 'on')).toEqual([ 178.696, 82.595 ]);
+      expect(clampLensCentre([ -200, -90 ], 'on')).toEqual([ -178.696, -58.595 ]);
+      // The maximised lens is larger: it is kept further in.
+      expect(clampLensCentre([ 200, 90 ], 'max')[0]).toBeLessThan(178.696);
+      expect(lensGeometry(START_VIEW, 'on', [ 999, 0 ]).view.lon).toBe(178.696);
+   });
+   it('names the region the moved lens looks at', () => {
+      expect(lensRegion(LENS_CENTRE, core.regions)).toBe('home');
+      const near = core.regions.find(region => region.lon !== null)!;
+      expect(lensRegion([ near.lon! + 0.5, near.lat! ], core.regions)).toBe(near);
+      expect(lensRegion([ -100, 0 ], core.regions)).toBeNull();
+   });
+});
+
+describe('lens connector', () => {
+   const lens = { left: 714, top: 10, right: 890, bottom: 246 };
+   it('joins the frame to the lens only when they are apart', () => {
+      expect(lensConnector({ left: 400, top: 300, right: 450, bottom: 360 }, lens)).toBe('M450 300L714 246');
+      // Under the lens: a line straight up.
+      expect(lensConnector({ left: 760, top: 300, right: 800, bottom: 360 }, lens)).toBe('M800 300L800 246');
+      // Touching or under the lens: nothing.
+      expect(lensConnector({ left: 700, top: 200, right: 760, bottom: 260 }, lens)).toBeNull();
+   });
+});
+
+describe('time bar years (owner rule 2026-12-09)', () => {
+   const y = (lo: number, hi = lo) => ({ lo, hi, q: 'exact' as const, p: 'year' as const });
+   it('counts entries per year and selects the year and the selected life exactly', () => {
+      const counts = entryYearCounts([ { when: y(-606) }, { when: y(-606) }, { when: null } ],
+         [ { born: y(-650), died: y(-570) }, { born: null, died: y(-606) } ] as never);
+      expect([ ...counts ]).toEqual([ [ -606, 3 ], [ -650, 1 ], [ -570, 1 ] ]);
+      expect(barSelectedYears(null)).toEqual([]);
+      expect(barSelectedYears({ born: y(-650), died: y(-570) } as never)).toEqual([ -650, -570 ]);
+      // A "between" date is never an exact year; circa is.
+      expect(barSelectedYears({ born: { ...y(-660, -640), q: 'between' }, died: { ...y(-570), q: 'circa' } } as never)).toEqual([ -570 ]);
+   });
+});
+
+describe('frame clear of the map tools (review m-4)', () => {
+   it('moves the frame the shortest way out that stays on the stage', () => {
+      const tools = { left: 0, top: 0, right: 120, bottom: 30 };
+      expect(clearOfBoxes({ left: 10, top: 10, right: 60, bottom: 60 }, [ tools ])).toEqual([ 0, 24 ]);
+      expect(clearOfBoxes({ left: 100, top: 0, right: 150, bottom: 200 }, [ tools ])).toEqual([ 24, 0 ]);
+      expect(clearOfBoxes({ left: 200, top: 0, right: 250, bottom: 50 }, [ tools ])).toEqual([ 0, 0 ]);
+      // Any way out (code re-review m-1): a phone's zoom stack at the bottom right pushes the frame left or up.
+      const stack = { left: 330, top: 300, right: 380, bottom: 500 }, stage = { left: 0, top: 0, right: 390, bottom: 520 };
+      expect(clearOfBoxes({ left: 340, top: 350, right: 380, bottom: 390 }, [ stack ], 4, stage)).toEqual([ -54, 0 ]);
+      expect(clearOfBoxes({ left: 300, top: 470, right: 340, bottom: 510 }, [ stack ], 4, stage)).toEqual([ -14, 0 ]);
+      // A way that would leave the stage is not taken.
+      expect(clearOfBoxes({ left: 335, top: 290, right: 375, bottom: 330 }, [ stack ], 4, stage)).toEqual([ 0, -34 ]);
+   });
+});
+
+it('blanks an ordinary bar label beside the cursor, keeps selected ones (design re-review N-5)', () => {
+   const tick = (x: number, label: string, kind?: 'selected') => ({ x, label, anchor: 'middle' as const, kind });
+   const out = clearOfCursor([ tick(300, '607'), tick(400, '537'), tick(310, '601', 'selected') ], 303);
+   expect(out.map(t => t.label)).toEqual([ '', '537', '601' ]);
 });

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 
 import { ToastProvider } from '../components/ui';
 import { __resetStudyStoreForTests, addBookmark, getStudyData, recordVisit } from '../study/store';
@@ -31,6 +31,18 @@ describe('StudyPage', () => {
       expect(screen.getByText('No notes yet')).toBeInTheDocument();
    });
 
+   it('words the empty collections hint for touch without the B key', () => {
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query.includes('pointer: coarse'),
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+      renderAt('/study');
+
+      expect(screen.getByText(/tap Save to keep it here/)).toBeInTheDocument();
+      expect(screen.queryByText(/B key/)).toBeNull();
+   });
+
    it('lists history and creates a collection inline', () => {
       recordVisit({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }, { datasetId: 'nwtsty' });
       addBookmark('43.3.16');
@@ -48,6 +60,40 @@ describe('StudyPage', () => {
          fireEvent.click(screen.getByRole('button', { name: 'Move Faith up' }));
       });
       expect(getStudyData().collections.map((item) => item.name)).toEqual([ 'Faith', 'Saved' ]);
+   });
+
+   it('previews the verse text on hover in history and notes rows (they print only the reference)', async () => {
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(hover: hover)',
+         addEventListener: () => undefined,
+         removeEventListener: () => undefined,
+      }));
+      const fetchMock = vi.fn((_url: RequestInfo | URL) => Promise.resolve(new Response(JSON.stringify({
+         26304: { label: 'John 3:16', text: 'For God loved the world so much that he gave his only-begotten Son.' },
+      }), { headers: { 'content-type': 'application/json' } })));
+
+      vi.stubGlobal('fetch', fetchMock);
+      recordVisit({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }, { datasetId: 'nwtsty' });
+      renderAt('/study');
+
+      const link = screen.getByRole('link', { name: 'John 3:16' });
+
+      expect(link).toHaveClass('study-history__link');
+      expect(link.parentElement).toHaveClass('ui-tooltip-anchor');
+      fireEvent.pointerEnter(link.parentElement!, { pointerType: 'mouse' });
+
+      const tooltip = await screen.findByRole('tooltip', {}, { timeout: 3_000 });
+
+      expect(await within(tooltip).findByText(/only-begotten Son/)).toBeInTheDocument();
+      // The edition the verse was read in.
+      expect(fetchMock.mock.calls.some(([ url ]) => String(url).includes('nwtsty'))).toBe(true);
+   });
+
+   it('keeps history rows plain links where the device cannot hover', () => {
+      recordVisit({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }, { datasetId: 'nwtsty' });
+      renderAt('/study');
+
+      expect(screen.getByRole('link', { name: 'John 3:16' }).parentElement).not.toHaveClass('ui-tooltip-anchor');
    });
 
    it('shows a helpful state for an unknown collection', () => {

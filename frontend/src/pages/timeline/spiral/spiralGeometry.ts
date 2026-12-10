@@ -1,9 +1,11 @@
 import type { Chapter, Person, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor } from '../../../timeline/format/colors';
-import { edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { notableFromCounts, tickLabel } from '../../../timeline/scale/ticks';
+import type { Locale } from '../../../i18n';
 
 export const SPIRAL = { W: 860, H: 800, CX: 430, CY: 420, R0: 50, R1: 310, TURNS: 2.5, SLOTS: 7 } as const;
 
@@ -60,6 +62,46 @@ export function createHitGrid<T>(cell: number) {
    };
 }
 
+/** Modern years labelled on the spiral besides the ticks of the main axis (prototype). */
+export const SPIRAL_MODERN_YEARS = [ 1914, 2000 ] as const;
+/**
+ * Year labels on the spine, in order (`spiralTickYears`: round tick years, S-1, then 1914 and 2000). `place` draws a label if it has room
+ * and says whether it did. The era rule of the time axes (X-1, final review I-2): the first B.C.E. label that is drawn
+ * carries the era ("3000 B.C.E."), and so does the B.C.E. label nearest C.E. (design r4-1, review n-7: "986 · 460 · 61 C.E."
+ * read as if 460 could be C.E.); the B.C.E. ones between are the bare number; C.E. labels always carry it. The label
+ * nearest C.E. is placed first: when it has no room with its era it is left out and the one before it takes the era.
+ * Along the spine "near" C.E. is not a screen distance, so only that one label is dressed for it.
+ */
+export function spiralYearLabels(years: readonly number[], locale: Locale, place: (year: number, text: string) => boolean): void {
+   // The years tried for the label nearest C.E.: the one drawn with its era, and the ones after it left out.
+   const done = new Set<number>();
+   if (years.some(year => year > 0)) {
+      for (const year of years.filter(year => year <= 0).sort((a, b) => b - a).slice(0, 8)) {
+         done.add(year);
+         if (place(year, tickLabel(year, locale, true))) break;
+      }
+   }
+   let era = true;
+   for (const year of years) {
+      if (done.has(year)) continue;
+      // A one-digit B.C.E. year keeps its era: a bare "2" reads as a chord number (review m-7).
+      if (place(year, tickLabel(year, locale, era || (year <= 0 && 1 - year < 10))) && year <= 0) era = false;
+   }
+}
+
+/** Short ticks across the spine (prototype `seg(t, −4, 4)`), one per year label, as one path. */
+export function spineTicks(times: readonly number[], half = 4): string {
+   const f = (n: number) => n.toFixed(1);
+   return times.map(t => {
+      const [ x1, y1 ] = spiralPoint(t, -half), [ x2, y2 ] = spiralPoint(t, half);
+      return `M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}`;
+   }).join('');
+}
+/** The year ticks of the spiral: the labelled ticks of the main axis, then 1914 and 2000. */
+export function spiralTickYears(ticks: ReadonlyArray<{ year: number; label: string }>): number[] {
+   return [ ...ticks.filter(tick => tick.label).map(tick => tick.year), ...SPIRAL_MODERN_YEARS ];
+}
+
 export interface SpiralEra {
    event: TimelineEvent; lo: number; hi: number; chapters: Chapter[]; books: Map<number, number>;
 }
@@ -112,10 +154,11 @@ export function layoutSpiral(store: TimelineStore) {
    const grid = createHitGrid<Chapter>(8);
    const positions = new Map<string, [number, number]>();
    const paths = new Map<string, string>();
-   const bookTimes = new Map<number, number[]>();
+   const bookTimes = new Map<number, number[]>(), bookRims = new Map<number, number>();
    chapters.forEach(({ chapter }, i) => {
       const t = tAtLength(swarm[i].x);
       const point = spiralPoint(t, 8 + swarm[i].row * 5.2);
+      bookRims.set(chapter.book, Math.max(bookRims.get(chapter.book) ?? 0, 8 + swarm[i].row * 5.2));
       grid.add(...point, chapter);
       positions.set(chapter.id, point);
       const color = chapterColor(chapter.book);
@@ -126,6 +169,8 @@ export function layoutSpiral(store: TimelineStore) {
    });
    const books = Array.from(bookTimes, ([book, times]) => ({
       book, count: times.length, t: times.sort((a, b) => a - b)[Math.floor(times.length / 2)],
+      /** How far out from the spine the book's dots reach: its name goes beyond them (design re-review m-10). */
+      rim: bookRims.get(book) ?? 8,
    })).sort((a, b) => b.count - a.count);
    const events = store.events().filter(e => e.kind === 'event' && e.importance !== 'minor').flatMap(event => {
       const year = whenMid(event.when);
@@ -161,7 +206,9 @@ export function layoutSpiral(store: TimelineStore) {
       }
    }
    const future = (order: number | null) => spiralFutureT(order, futureSlots);
-   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs };
+   // Busy years (countYears): many chapters written or events, labelled before round years on the spine.
+   const notable = notableFromCounts(countYears([ ...chapters.map(({ chapter }) => whenMid(chapter.written)!), ...events.map(e => e.year) ]));
+   return { eras, eraByChapter, scale, time, future, positions, paths, books, grid, events, people, arcs, notable };
 }
 
 export type SpiralLayout = ReturnType<typeof layoutSpiral>;

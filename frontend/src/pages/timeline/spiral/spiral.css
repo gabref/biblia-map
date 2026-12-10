@@ -5,14 +5,18 @@
    background: var(--bg-sunken);
 }
 .spiral-drawing { position: relative; }
-.spiral-drawing svg { display: block; width: 100%; height: auto; }
+/* The chart only: the zoom tools' icons inside the drawing keep their 20px (final audit I-3). */
+.spiral-drawing > svg { display: block; width: 100%; height: auto; }
 .spiral-drawing svg text { font-size: var(--spiral-font, 12px); }
+/* A page-colour halo: a book name never reads as its own dots (review m-10). */
+.spiral-drawing svg .spiral-label { paint-order: stroke; stroke: var(--bg-sunken); stroke-width: .25em; stroke-linejoin: round; }
 .spiral-drawing :is([data-era], [data-person]) { cursor: pointer; }
 .spiral-legend { padding: 6px 8px; color: var(--ink-2); }
 .spiral-legend i, .spiral-swatch { display: inline-block; background: currentColor; border-radius: 1px; }
 .spiral-legend [data-mark="book"] { border-radius: 50%; }
 .spiral-legend [data-mark="composed"] { background: transparent; border: 1.5px solid currentColor; }
-.spiral-swatch { width: 8px; height: 8px; }
+/* A book chip: the swatch centred on the name's line, not at its top-left (final phone audit M-9). */
+.spiral-swatch { width: 8px; height: 8px; vertical-align: middle; margin-inline-end: 5px; }
 .spiral-side { flex: 1 1 270px; max-width: 330px; min-width: 0; display: grid; gap: 16px; }
 .spiral-panel {
    display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: 18px; border: 1px solid var(--line);
@@ -94,7 +98,7 @@
       width: min(100%, calc(var(--spiral-h) * 860 / 800)); margin-inline: auto; aspect-ratio: 860 / 800;
       user-select: none; -webkit-user-select: none;
    }
-   .spiral-drawing svg { height: 100%; }
+   .spiral-drawing > svg { height: 100%; }
 }
 /* Tap targets (design 1.2): the chapter's ‹ › and × are 44px wide too. */
 @media (max-width: 760px), (pointer: coarse) {

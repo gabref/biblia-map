@@ -4,21 +4,23 @@ import { chapterHref, researchHref, timelineHref } from '../../../routing/routes
 import { jwFinderChapterHref } from '../../../routing/externalLinks';
 import { chapterColor } from '../../../timeline/format/colors';
 import type { When } from '../../../timeline/contract';
-import { formatDated, whenAlternatives } from '../../../timeline/format/dates';
+import { whenAlternatives } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { Disclosure } from '../../../timeline/ui/Disclosure';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { SourceList } from '../../../timeline/ui/SourceList';
+import { SuggestCorrection } from '../../../timeline/ui/SuggestCorrection';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { canonSection } from '../../insights/canon';
 import type { ChapterProps } from './ChapterHeader';
+import { rangeText } from './mainLayout';
 import { referenceText } from './whoSpeaks';
 
 function AlternativeDates({ when }: { when: When | null }): React.ReactElement {
    const t = useT(), locale = useLocale();
    return <>{whenAlternatives(when).map((alt, i) => <span className="tl-badge" key={i}>
-      {' '}{t('timeline.entry.altDating')} · {formatDated(alt, locale)}
+      {' '}{t('timeline.entry.altDating')} · {rangeText(alt, locale)}
       {alt.chronology !== 'secular' && ` · ${t('timeline.entry.jwChronology')}`}
    </span>)}</>;
 }
@@ -31,7 +33,7 @@ function ChapterFacts({ chapter, store, params }: Pick<ChapterProps, 'chapter' |
    const state = refersState(chapter, store.set, chapter.unverifiedLinks);
    return <>
       <dl>
-         <dt>{t('timeline.entry.written')}</dt><dd>{chapter.written ? formatDated(chapter.written, locale) : t('timeline.main.dateNotVerified')}
+         <dt>{t('timeline.entry.written')}</dt><dd>{chapter.written ? rangeText(chapter.written, locale) : t('timeline.main.dateNotVerified')}
             <AlternativeDates when={chapter.written} /></dd>
          <dt>{t('timeline.entry.how')}</dt><dd>{chapter.writtenFrom ? t(`timeline.writtenFrom.${chapter.writtenFrom}`) : '—'}</dd>
          <dt>{t('timeline.entry.writer')}</dt><dd>{txt(chapter.writersLabel, locale) || names(chapter.writers) || '—'}</dd>
@@ -41,7 +43,7 @@ function ChapterFacts({ chapter, store, params }: Pick<ChapterProps, 'chapter' |
       <p className="eyebrow">{t('timeline.main.refersTo')}</p>
       {state !== 'items' ? <p>{t(`timeline.refers.${state}`)}</p> : chapter.refersTo!.map((item, i) => {
          const ref = referenceText(item, store, locale);
-         return <div key={i} className="main-row main-detail-ref"><span>{ref.direction} {ref.mode}</span> <strong>{ref.name}</strong>
+         return <div key={i} className="main-row main-detail-ref"><span>{ref.direction} {ref.mode}</span> {ref.named && <strong>{ref.name}</strong>}
             <span>{ref.date}<AlternativeDates when={item.at} /></span><small className="tl-badge">{t(`timeline.confidence.${item.confidence}`)}</small></div>;
       })}
    </>;
@@ -77,6 +79,7 @@ export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNe
             {jw && <a href={jw} target="_blank" rel="noreferrer">{t('timeline.main.openJw')}</a>}
             {articles.map(id => <AppLink key={id} href={researchHref(id, params)}>{t('timeline.research.read')}</AppLink>)}
          </div>
+         <SuggestCorrection params={params} />
       </section>
       <section className="panel main-detail"><h2>{t('timeline.main.propsTitle')}</h2>
          {prophecies.length === 0 && <p>{t('timeline.main.noProps')}</p>}
@@ -88,7 +91,7 @@ export function ChapterDetail({ chapter, store, params, prophecies, onPrev, onNe
                return <li key={f.id}><strong>{t(`timeline.fulfilment.${f.kind}`)}</strong><div>
                   {txt(f.label, locale) || (entry ? entryName(entry, store, locale) : '—')} <ReviewMark review={f.review} />
                   <UnverifiedLinksNote count={f.unverifiedLinks} /></div>
-                  <span>{f.future ? t('timeline.year.future') : formatDated(f.when, locale)}<AlternativeDates when={f.when} /></span></li>;
+                  <span>{f.future ? t('timeline.year.future') : rangeText(f.when, locale)}<AlternativeDates when={f.when} /></span></li>;
             })}</ol>
             <AppLink href={timelineHref('prophecies', params, [['sel', p.id]])}>{t('timeline.main.openProphecies')}</AppLink></article>)}
          {!prophecies.length && <AppLink href={timelineHref('prophecies', params)}>{t('timeline.main.openProphecies')}</AppLink>}

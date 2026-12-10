@@ -84,6 +84,29 @@ test('the Fan clips the moving time axis and leaves the modern zone label in pla
 test('the Canon Band date gutter stays still during a clipped pan', async ({ page }) => {
    const well = page.locator('.pf-band-well');
    await well.getByRole('button', { name: 'Zoom in', exact: true }).click();
+   // "+" keeps the chapter on screen in place, which can leave the window at the first chapter (a phone shows the
+   // start of the band): step forward so a drag towards the earlier chapters has room to pan.
+   await well.getByRole('button', { name: 'Move forward', exact: true }).click();
    const host = well.locator('.pf-band');
-   await checkTimelineDrag(page, host, host.locator('.pf-band-date').first(), 200);
+   // The band pans by whole chapters: the drag must cross more than half of one (about 110px here).
+   await checkTimelineDrag(page, host, host.locator('.pf-band-date').first(), 200, undefined, undefined, 150);
+});
+
+test('on a phone, "+" keeps the selected prophecy in view (design re-review N-1)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/prophecies?sel=seventy-years');
+   const well = page.getByRole('region', { name: 'Fan of one prophecy' });
+   const scroller = well.getByRole('region', { name: /scroll sideways/ });
+   await expect(scroller).toBeVisible();
+   const inView = () => scroller.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      return [ ...el.querySelectorAll('[data-landing] > circle') ].some(c => {
+         const r = c.getBoundingClientRect(), x = r.left + r.width / 2;
+         return x >= box.left && x <= box.right;
+      });
+   });
+   for (let i = 0; i < 3; i++) {
+      await page.getByRole('button', { name: 'Zoom in' }).first().click();
+      await expect.poll(inView).toBe(true);
+   }
 });

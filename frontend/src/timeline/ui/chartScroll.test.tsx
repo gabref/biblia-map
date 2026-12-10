@@ -44,6 +44,20 @@ it('is a focusable, named scroll region at natural width when narrow, and a plai
    expect(document.querySelector('.tl-chart-host')).not.toHaveAttribute('style');
 });
 
+it('scrolls at natural width on a touch tablet too, where a scaled-down chart would print text under 11px (final audit I-5)', () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse) and (width < 1130px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   const api = createRef<ChartScrollApi>();
+   render(<ChartScroll ref={api} width={W} label="Main chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);
+   expect(screen.getByRole('region', { name: 'Main chart: scroll sideways to see more' })).toHaveAttribute('data-scroll');
+   const scroller = api.current!.scroller!;
+   size(scroller, { client: 300, scroll: 1000 });
+   scroller.scrollLeft = 200;
+   expect(api.current!.view()).toEqual([ 200, 500 ]);
+});
+
 it('anchor(year, offset) puts the year at the offset: scrollLeft = x(year) * hostWidth / W - offset, clamped', () => {
    const api = createRef<ChartScrollApi>();
    render(<ChartScroll ref={api} width={W} label="Chart" scale={linear([ 0, 800 ])} window={[ 0, 800 ]}><svg /></ChartScroll>);

@@ -107,7 +107,7 @@
    .brand-title {
       display: block;
       font-family: var(--font-serif);
-      font-size: 1.25rem;
+      font-size: var(--text-xl);
       font-weight: 600;
       line-height: 1.1;
       letter-spacing: -0.015em;
@@ -212,12 +212,26 @@
       translate: 0 -50%;
    }
 
-   .nav-link:is([data-nav="timeline"], [data-nav="research"]).active svg {
+   .nav-link:is([data-nav="timeline"], [data-nav="research"], [data-nav="contribute"]).active svg {
       color: var(--select);
    }
 
-   .nav-link:is([data-nav="timeline"], [data-nav="research"])::before {
+   .nav-link:is([data-nav="timeline"], [data-nav="research"], [data-nav="contribute"])::before {
       background: var(--select);
+   }
+
+   /* Sidebar only: the study pages above, the Timeline section below (rendered above 1100px). */
+   .nav-sep {
+      display: block;
+      height: 1px;
+      margin-block: var(--space-2);
+      background: var(--line);
+   }
+
+   @media (max-width: 1100px) {
+      .nav-sep {
+         display: none;
+      }
    }
 
    /* The top bar's settings button (edition, language, theme) exists on phones only. */
@@ -536,6 +550,48 @@
       justify-self: start;
    }
 
+   /* A part that failed to load: a quiet note with a retry (the icon alone is --danger). */
+   .chunk-error {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      max-width: 640px;
+      margin: var(--space-8) auto;
+      padding: var(--space-3) var(--space-4);
+      color: var(--ink-2);
+      background: var(--bg-sunken);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+   }
+
+   .chunk-error--inline {
+      max-width: none;
+      margin: var(--space-4) 0;
+   }
+
+   .chunk-error--floating {
+      position: fixed;
+      z-index: var(--z-toast);
+      inset-inline: var(--space-4);
+      bottom: var(--space-4);
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface-raised);
+      box-shadow: var(--shadow-3);
+   }
+
+   .chunk-error > svg {
+      flex-shrink: 0;
+      color: var(--danger);
+   }
+
+   .chunk-error p {
+      flex: 1;
+      margin: 0;
+      font-size: var(--text-sm);
+   }
+
    /* ---------- Narrow layouts: top bar + bottom tab bar ---------- */
    @media (max-width: 1100px) {
       .app-shell {
@@ -543,8 +599,9 @@
          padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
       }
 
+      /* Above every sticky part of a page (--z-sticky): a period strip pushed up by the end of its chart passes under the bar (final audit I-2). */
       .sidebar {
-         z-index: var(--z-sticky);
+         z-index: var(--z-nav);
          flex-direction: row;
          align-items: center;
          justify-content: space-between;
@@ -567,7 +624,7 @@
       }
 
       .brand-title {
-         font-size: 1.125rem;
+         font-size: var(--text-lg);
       }
 
       .brand-subtitle,
@@ -592,7 +649,8 @@
       }
 
       .dataset-badge select {
-         max-width: 9.5rem;
+         /* Room for the short edition name: "Bibbia per lo studio (IT) 2026". */
+         max-width: 15rem;
       }
 
       .nav-sublist {
@@ -605,7 +663,7 @@
          bottom: 0;
          left: 0;
          z-index: var(--z-nav);
-         grid-template-columns: repeat(7, minmax(0, 1fr));
+         grid-template-columns: repeat(8, minmax(0, 1fr));
          gap: 0;
          padding: var(--space-1) max(var(--space-2), env(safe-area-inset-left)) calc(var(--space-1) + env(safe-area-inset-bottom));
          background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -619,7 +677,8 @@
          align-content: center;
          gap: 3px;
          min-height: 3.25rem;
-         padding: var(--space-1) 2px;
+         /* No side padding: the tabs touch anyway, and at 360px "Mio studio" (55px) then fits on one line. */
+         padding: var(--space-1) 0;
          font-size: var(--text-2xs);
          font-weight: 600;
          line-height: 1.15;
@@ -666,6 +725,14 @@
          > .route-view > .ins-page > .ins-panel:not([hidden]) > .ins-skeleton
       ) + .mobile-credit {
          visibility: hidden;
+      }
+   }
+
+   /* Footer links on tablets: 24px for a mouse; touch gets 44px from the coarse-pointer rule below. */
+   @media (760px < width <= 1100px) {
+      .mobile-credit a,
+      .mobile-credit .sidebar-links__button {
+         min-height: 24px;
       }
    }
 
@@ -753,6 +820,167 @@
          0 0 0 1px var(--line);
    }
 
+   /* ---------- Collapsible left menu (desktop, above 1100px; the toggle is not rendered below that) ---------- */
+   .nav-rail-toggle {
+      position: absolute;
+      top: var(--space-5);
+      right: var(--space-3);
+      display: inline-grid;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      place-items: center;
+      color: var(--ink-3);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition:
+         color var(--dur-fast) var(--ease-standard),
+         background-color var(--dur-fast) var(--ease-standard);
+   }
+
+   .nav-rail-toggle:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   /* Rail: 64px of icons. Every control keeps its accessible name; only the visible words go. */
+   .app-shell.is-rail {
+      --sidebar-width: 64px;
+   }
+
+   .is-rail .sidebar {
+      z-index: var(--z-nav);
+      align-items: center;
+      padding-inline: var(--space-2);
+      overflow: hidden auto;
+   }
+
+   .is-rail .nav-rail-toggle {
+      position: static;
+      order: 0;
+   }
+
+   .is-rail .brand {
+      padding: 0;
+   }
+
+   .is-rail .brand > span:not(.brand-mark),
+   .is-rail .search-trigger__label,
+   .is-rail .search-trigger__keys,
+   .is-rail .nav-link__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+      clip-path: inset(50%);
+   }
+
+   .is-rail .shell-search {
+      width: 2.5rem;
+   }
+
+   .is-rail .search-trigger {
+      justify-content: center;
+      width: 2.5rem;
+      padding: 0;
+   }
+
+   .is-rail .nav-list {
+      width: 2.5rem;
+   }
+
+   .is-rail .nav-link {
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+   }
+
+   .is-rail .nav-link::before {
+      left: calc(var(--space-2) * -1);
+   }
+
+   .is-rail .nav-count {
+      position: absolute;
+      top: 0;
+      right: -2px;
+      min-width: 1rem;
+      margin: 0;
+      padding: 0 3px;
+      font-size: var(--text-2xs);
+   }
+
+   .is-rail .nav-sublist,
+   .is-rail .dataset-badge,
+   .is-rail .language-switcher,
+   .is-rail .sidebar-links,
+   .is-rail .sidebar-credit {
+      display: none;
+   }
+
+   .is-rail .sidebar-tools {
+      flex-direction: column;
+      align-items: center;
+   }
+
+   /* Timeline views in the rail: a disclosure button under the icon, a panel to the right of the rail. */
+   .rail-views__button {
+      display: grid;
+      width: 2.5rem;
+      height: 1.5rem;
+      margin-top: 2px;
+      padding: 0;
+      place-items: center;
+      color: var(--ink-3);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+   }
+
+   .rail-views__button:hover,
+   .rail-views__button[aria-expanded="true"] {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel {
+      position: fixed;
+      left: calc(var(--sidebar-width) + var(--space-1));
+      z-index: var(--z-nav);
+      display: grid;
+      min-width: 12rem;
+      max-height: calc(100dvh - 16px);
+      overflow-y: auto;
+      padding: var(--space-2);
+      color: var(--ink-2);
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-2);
+      font-size: var(--text-sm);
+   }
+
+   .rail-views__panel a {
+      padding: var(--space-2) var(--space-3);
+      color: inherit;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+   }
+
+   .rail-views__panel a:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+   }
+
+   .rail-views__panel a[aria-current="page"] {
+      box-shadow: inset 3px 0 var(--select);
+      color: var(--select);
+      font-weight: 650;
+   }
+
    /* Wide sidebar: the edition picker gets its own row; language + theme sit below it. */
    @media (min-width: 1101px) {
       .sidebar:has(.nav-sublist) {
@@ -765,6 +993,12 @@
 
       .sidebar-tools .dataset-badge {
          flex-basis: 100%;
+      }
+
+      /* Quiet footer register, and room for "Bibbia con riferimenti (EN) 1984" in 216px. */
+      .sidebar-tools .dataset-badge select {
+         padding-right: var(--space-6);
+         font-size: var(--text-xs);
       }
 
       .sidebar-tools .language-switcher {
@@ -889,7 +1123,7 @@
          padding-right: max(var(--space-2), env(safe-area-inset-right));
       }
 
-      .nav-link[data-nav="research"] {
+      .nav-link:is([data-nav="research"], [data-nav="contribute"]) {
          display: none;
       }
 
@@ -908,9 +1142,16 @@
          -webkit-line-clamp: 2;
       }
 
-      /* On-screen keyboard: the fixed tab bar would float above it. Selects open a picker, not a keyboard. */
+      /* On-screen keyboard: the fixed tab bar would float above it. Selects open a picker, not a keyboard.
+         It hides at once and comes back a moment after the field loses focus: pressing a button where the bar
+         returns moves the focus on pointerdown, and a bar back at once would take the pointerup and the click. */
+      .nav-list {
+         transition: visibility 0s linear 400ms;
+      }
+
       .app-shell:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible) .nav-list {
-         display: none;
+         visibility: hidden;
+         transition-delay: 0s;
       }
 
       .main-surface {

@@ -3,7 +3,7 @@
  *
  * Priority: `?ds=` in the URL > the last choice in localStorage > `DEFAULT_DATASET_ID`.
  * Values that are not in the registry are ignored (no crash), falling through to the next.
- * Friendly edition names (Home only) are in `datasetNames.ts`, out of the shell bundle.
+ * Edition descriptions (Home, settings sheet) are in `datasetNames.ts`, out of the shell bundle; names come from `datasetDisplayName`.
  */
 import type { DatasetRegistryEntry } from '../types/generated';
 import { datasetStorageKey, readStoredValue, writeStoredValue } from '../utils/storage';

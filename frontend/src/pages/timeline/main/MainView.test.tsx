@@ -50,6 +50,13 @@ it('shows review status on a pending chapter', async () => {
    renderView('/timeline?pin=jeremiah-52');
    expect(within((await screen.findByText('Selected chapter')).parentElement!).getByText('to be verified')).toBeVisible();
 });
+it('ends the chapter panel with “Suggest a correction”, linking to the Contribute page', async () => {
+   renderView('/timeline?pin=jeremiah-52');
+   const panel = (await screen.findByText('Chapter in focus')).parentElement!;
+   const link = within(panel).getByRole('link', { name: 'Suggest a correction' });
+   expect(link.getAttribute('href')).toMatch(/^\/contribute/);
+   expect(panel.lastElementChild).toBe(link);
+});
 it('describes removed checked references without drawing a self-anchor', async () => {
    renderView('/timeline?pin=jeremiah-25&set=checked');
    expect((await screen.findAllByText('References not yet verified.'))[0]).toBeVisible();
@@ -57,12 +64,63 @@ it('describes removed checked references without drawing a self-anchor', async (
    expect(screen.getByText('1 link not yet verified')).toBeVisible();
    expect(screen.getByRole('link', { name: 'Open the chapter in BibliaMap' })).toHaveAttribute('href', '/read/jeremiah/25?set=checked');
 });
+it('moves the window to a chapter whose writing overlaps it but whose middle is outside (no mark there)', async () => {
+   renderView('/timeline?pin=jeremiah-25&win=-630..-600');
+   await screen.findByRole('img', { name: /written/ });
+   fireEvent.click(screen.getByRole('button', { name: 'Previous chapter' }));
+   await waitFor(() => expect(new URLSearchParams(location.search).get('pin')).toBe('psalms-90'));
+   // Psalm 90 is dated 1512–459 B.C.E.: the span overlaps −630..−600, its middle (about 985 B.C.E.) does not.
+   const [lo, hi] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+   expect(lo).toBeLessThan(-985);
+   expect(hi).toBeGreaterThan(-985);
+});
 it('writes the visible period to the URL without adding history', async () => {
    renderView('/timeline');
    const n = history.length;
    fireEvent.click(await screen.findByRole('button', { name: /Divided kingdom/ }));
    expect(location.search).toMatch(/win=-1\d{3}\.\.-\d{3}/);
    expect(history.length).toBe(n);
+});
+const urlWindow = () => new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+it('zooms “+” around the selected chapter, not the middle of the range, and keeps it selected (final audit I-1)', async () => {
+   const { container } = renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   for (let tap = 0; tap < 3; tap++) {
+      await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: 'Zoom in' })[0]); });
+      const [ lo, hi ] = urlWindow();
+      expect(lo).toBeLessThan(-624);
+      expect(hi).toBeGreaterThan(-624);
+      expect(header()).toHaveTextContent('Jeremiah 25');
+   }
+   await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: 'Zoom out' })[0]); });
+   expect(header()).toHaveTextContent('Jeremiah 25');
+});
+it('a zoom keeps the selected chapter even when it leaves the window; a new period moves it (final audit I-1, M-20)', async () => {
+   const { container } = renderView('/timeline?win=-700..-500');
+   const svg = await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   // Ctrl + wheel at the left edge: the window closes in on 700 B.C.E., away from 624.
+   for (let i = 0; i < 6; i++) await act(async () => { fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 0 }); });
+   const [ , hi ] = urlWindow();
+   expect(hi).toBeLessThan(-624);
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Patriarchs/ })); });
+   expect(header()).not.toHaveTextContent('Jeremiah 25');
+});
+it('a new book filter drops the chapter a zoom kept (W2 review m-2)', async () => {
+   const { container } = renderView('/timeline?win=-700..-500');
+   const svg = await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   for (let i = 0; i < 6; i++) await act(async () => { fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 0 }); });
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   const books = await screen.findByRole('combobox', { name: 'Books' });
+   await act(async () => { fireEvent.change(books, { target: { value: '27' } }); });
+   expect(header()).toHaveTextContent('Daniel 2');
+   await act(async () => { fireEvent.change(books, { target: { value: '' } }); });
+   expect(header()).not.toHaveTextContent('Jeremiah 25');
 });
 it('keeps a full-axis grip range selected until All clears it', async () => {
    renderView('/timeline?win=-4025..100');
@@ -94,6 +152,10 @@ it('drops the oldest of five pins, steps canonically, unpins and clears on a bac
    fireEvent.click(remove);
    await waitFor(() => expect(chips()).toHaveLength(3));
    expect(pins()).toHaveLength(3);
+   // The year line is on by default: a background click pins or releases the year and keeps the pins (M-1).
+   fireEvent.click(screen.getByRole('img', { name: /written/ }));
+   expect(chips()).toHaveLength(3);
+   fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
    fireEvent.click(screen.getByRole('img', { name: /written/ }));
    await waitFor(() => expect(chips()).toHaveLength(0));
    expect(pins()).toBeUndefined();
@@ -120,8 +182,8 @@ it('can pin a chapter in another book using the keyboard picker', async () => {
    renderView('/timeline?pin=jeremiah-25');
    fireEvent.change(await screen.findByRole('combobox', { name: 'Books' }), { target: { value: '27' } });
    fireEvent.click(screen.getByRole('button', { name: 'Select in the chart' }));
-   fireEvent.change(screen.getByRole('combobox', { name: 'Chapter' }), { target: { value: 'genesis-12' } });
-   expect(screen.getByText('Selected chapter').parentElement).toHaveTextContent('Genesis 12');
+   fireEvent.change(await screen.findByRole('combobox', { name: 'Chapter' }), { target: { value: 'genesis-12' } });
+   expect((await screen.findByText('Selected chapter')).parentElement).toHaveTextContent('Genesis 12');
 });
 
 it('retries a failed minor file on the same zoomed page', async () => {
@@ -173,6 +235,21 @@ it('labels chapter, reference and fulfilment dates and lists each alternative be
    expect(fulfilment).toHaveTextContent('alternative dating · 538 B.C.E. · secular chronology');
 });
 
+it('prints open fulfilment ranges in the prophecies panel as until and from, not with a question mark (design r4-3)', async () => {
+   history.replaceState(null, '', '/timeline?pin=jeremiah-25');
+   const p = prophecies.prophecies.find(p => p.id === 'seventy-years')!;
+   mockTimelineFetch({ override: {
+      'all/prophecies.json': { prophecies: [{ ...p, fulfilments: [{ ...p.fulfilments[0], id: 'open-end', when: { from: null, to: year(-538) } },
+         { ...p.fulfilments[0], id: 'open-start', when: { from: year(-29), to: null } }] }] },
+   } });
+   const { container } = render(<MainView params={{}} datasetId="nwt" />);
+   await screen.findByText('Selected chapter');
+   const rows = [...container.querySelectorAll('.main-fulfilments li')].map(li => li.textContent ?? '');
+   expect(rows[0]).toContain('until 539 B.C.E.');
+   expect(rows[1]).toContain('from 30 B.C.E.');
+   expect(rows.join(' ')).not.toContain('?');
+});
+
 it('filterCount is 0 for the default state and counts each changed control', () => {
    const base = { set: 'all', lanes: new Set(mainLanes), widths: defaultWidths, options: defaultOptions, book: null };
    expect(filterCount(base)).toBe(0);
@@ -184,7 +261,8 @@ it('filterCount is 0 for the default state and counts each changed control', () 
    expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 140 } })).toBe(1);
    // "Bible times only" is one state, not three.
    expect(filterCount({ ...base, widths: { gap: 0, modern: 0, future: 0 } })).toBe(1);
-   expect(filterCount({ ...base, options: { allCurves: true, hideLow: true, arrowLabels: false, yearLine: true } })).toBe(4);
+   expect(filterCount({ ...base, options: { allCurves: true, hideLow: true, arrowLabels: false, yearLine: false } })).toBe(4);
+   expect(defaultOptions.yearLine).toBe(true);
    expect(filterCount({ ...base, book: 24 })).toBe(1);
 });
 
@@ -195,6 +273,8 @@ it('narrow: the controls move to the filters sheet and the zoom bar sits under t
    // The header actions and the controls are not in the page; the Filters button is, in the control row.
    expect(screen.queryByRole('combobox', { name: 'Books' })).toBeNull();
    expect(container.querySelector('.main-controls')).toBeNull();
+   // The compact strip carries the writing year and the first referred years (M-2).
+   expect(container.querySelector('.main-chapter-written')).toHaveTextContent(/^written 625 B\.C\.E\. → \S.*\d/);
    const zoom = container.querySelector('.tl-zoombar')!;
    const chart = container.querySelector('.tl-chart-scroll')!;
    expect(zoom.parentElement).toBe(chart.parentElement);
@@ -263,16 +343,22 @@ it('narrow: a tap among several chapter marks lists them; a pick opens and pins 
    fireEvent.click(screen.getByRole('button', { name: 'Back to the list' }));
    expect(await screen.findByRole('dialog', { name: /entries here/ })).toBeVisible();
 });
-it('the year line hint uses the touch wording on a touch screen', async () => {
+it('on a touch screen the year line is on and set to the selected chapter until a tap sets it', async () => {
    vi.stubGlobal('matchMedia', (query: string) => ({
       matches: query === '(pointer: coarse)', media: query,
       addEventListener: () => undefined, removeEventListener: () => undefined,
    }));
    renderView('/timeline');
    await screen.findByRole('img', { name: /written/ });
-   fireEvent.click(screen.getByRole('button', { name: /^Filters/ }));
-   fireEvent.click(screen.getByRole('button', { name: 'Year line' }));
-   expect(screen.getByText('With “Year line” on, tap the chart to set the year.')).toBeInTheDocument();
+   expect(screen.getByRole('button', { name: 'Year line' })).toHaveAttribute('aria-pressed', 'true');
+   expect(document.querySelector('.tl-year-flag')).toHaveTextContent('625 B.C.E.');
+   expect(await screen.findByText(/^Year line · 625 B\.C\.E\./)).toBeInTheDocument();
+   expect(screen.getByRole('slider', { name: 'Year line' })).toBeEnabled();
+});
+
+it('says under “Show” when the zoom enlarges the chapter squares', async () => {
+   renderView('/timeline?win=-640..-600');
+   expect(await screen.findByText('Zoom: chapter squares enlarged, with the chapter number.')).toBeInTheDocument();
 });
 
 it('renders one pin chip when an alias and a canonical ID name the same chapter', async () => {
@@ -282,4 +368,16 @@ it('renders one pin chip when an alias and a canonical ID name the same chapter'
    const pin = await screen.findByRole('button', { name: /Remove Jeremiah 25/ });
    expect(pin).toBeVisible();
    expect(screen.getAllByRole('button', { name: /Remove Jeremiah 25/ })).toHaveLength(1);
+});
+it('prints only the dates of a reference with no name in the header chip and the panel (design n-4)', async () => {
+   const { container } = await act(async () => renderView('/timeline?pin=matthew-24'));
+   await waitFor(() => expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Matthew 24'));
+   const chips = [...container.querySelectorAll('.main-chapter-header .main-reference')].map(el => el.textContent ?? '');
+   expect(chips.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
+   expect(chips.join(' ')).not.toMatch(/Period/);
+   // The panel under the chart too.
+   await waitFor(() => expect(container.querySelector('.main-detail-ref')).not.toBeNull());
+   const refs = [...container.querySelectorAll('.main-detail-ref')].map(el => el.textContent ?? '');
+   expect(refs.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
+   expect(refs.join(' ')).not.toMatch(/Period/);
 });

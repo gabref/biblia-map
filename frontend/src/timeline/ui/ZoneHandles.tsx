@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import type { ZoneWidths } from '../scale/timeScale';
+import { useTimelineNarrow } from './TimelineFilters';
 
 export interface ZoneHandleSpec {
    zone: keyof ZoneWidths; x: number; width: number; min: number; max: number; def: number; snap: number;
@@ -43,8 +44,10 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
    onChange(zone: keyof ZoneWidths, width: number): void;
 }): React.ReactElement {
    const t = useT();
-   // A wide hit rect only for touch: on desktop the chart is scaled down and it would catch clicks meant for marks.
-   const hit = useMediaQuery('(pointer: coarse)') ? 44 : 14;
+   // A wide hit rect only for touch and phones (final phone audit M-2), where the drawing is at its natural width: on
+   // desktop the chart is scaled down and it would catch clicks meant for marks.
+   const coarse = useMediaQuery('(pointer: coarse)'), narrow = useTimelineNarrow();
+   const hit = coarse || narrow ? 44 : 14;
    const drag = useRef<{ zone: keyof ZoneWidths; x: number; width: number; ratio: number } | null>(null);
    return <g>{handles.map(h => {
       // Split overlapping hit areas vertically so every closed zone can be reopened.

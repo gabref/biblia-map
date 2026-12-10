@@ -25,7 +25,7 @@ use crate::{
       self, DisplayYear, Instant, Precision, Qualifier, When, check_order, parse_instant,
       parse_when,
    },
-   index::{Index, Lang},
+   index::{Index, Lang, LangText},
    raw::{self, Confidence, Review, ScalarList, Sources, StrOr},
 };
 
@@ -1802,6 +1802,10 @@ fn check_region(checker: &mut Checker, src: Src, region: &raw::Region, defaults:
    let what = format!("region `{id}`");
 
    checker.check_text(&region.name, &format!("{what} name"), at);
+   if let Some(short) = &region.short {
+      checker.check_text(short, &format!("{what} short"), at);
+      check_shorter(checker, short, &region.name, &what, at);
+   }
    checker.check_color(&region.color, at);
    checker.check_meta(
       defaults,
@@ -1868,6 +1872,10 @@ fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Me
    let what = format!("group `{id}`");
 
    checker.check_text(&group.name, &format!("{what} name"), at);
+   if let Some(short) = &group.short {
+      checker.check_text(short, &format!("{what} short"), at);
+      check_shorter(checker, short, &group.name, &what, at);
+   }
    checker.check_color(&group.color, at);
    let meta = checker.check_meta(defaults, group.confidence, &group.sources, true, &what, at);
 
@@ -1892,12 +1900,39 @@ fn check_group(checker: &mut Checker, src: Src, group: &raw::Group, defaults: Me
    checker.check_tags(&group.tags, at);
 }
 
+/// A short name stands in for the name where the name does not fit, so in every language the
+/// reader sees it (`short[lang] ?? short.en` against `name[lang] ?? name.en`) it must be shorter.
+fn check_shorter(checker: &mut Checker, short: &raw::Text, name: &raw::Text, what: &str, at: At) {
+   let (short, name) = (LangText::from_raw(short), LangText::from_raw(name));
+   for lang in [Lang::En, Lang::It, Lang::Pt] {
+      let given = match lang {
+         Lang::En => true,
+         Lang::It => short.it.is_some() || name.it.is_some(),
+         Lang::Pt => short.pt.is_some() || name.pt.is_some(),
+      };
+      let (s, n) = (short.get(lang).trim(), name.get(lang).trim());
+      if given && !s.is_empty() && !n.is_empty() && s.chars().count() >= n.chars().count() {
+         checker.error(
+            at,
+            format!(
+               "{what} short `{s}` ({}) is not shorter than its name `{n}`",
+               lang.as_str()
+            ),
+         );
+      }
+   }
+}
+
 fn check_person(checker: &mut Checker, src: Src, person: &raw::Person, defaults: Meta) {
    let at = src.at(&person.id);
    let id = person.id.get_ref().as_str();
    let what = format!("person `{id}`");
 
    checker.check_text(&person.name, &format!("{what} name"), at);
+   if let Some(short) = &person.short {
+      checker.check_text(short, &format!("{what} short"), at);
+      check_shorter(checker, short, &person.name, &what, at);
+   }
    let mut seen_roles = HashSet::new();
    for role in &person.roles {
       if !seen_roles.insert(role) {
@@ -3892,6 +3927,87 @@ importance = "major"
          &event(""),
          "event `divided-kingdom`: `short` is only for eras"
       ));
+   }
+
+   #[test]
+   fn a_group_short_name_is_shorter_than_its_name() {
+      let group = |short: &str| {
+         let text = format!(
+            "[[groups]]\nid = \"medo-persian-empire\"\nname = {{ en = \"Medo-Persian Empire\", it = \"Impero medo-persiano\" }}\nshort = {short}\nkind = \"empire\"\n"
+         );
+         check(&[("groups/more.toml", FileKind::Groups, &text)])
+      };
+      let (errors, warnings) = group("{ en = \"Medo-Persia\", it = \"Medo-Persia\" }");
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(warnings.is_empty(), "{warnings:?}");
+
+      let (errors, _) = group("{ en = \"Medo-Persian Empire\", it = \"Medo-Persia\" }");
+      assert!(
+         has(
+            &errors,
+            "group `medo-persian-empire` short `Medo-Persian Empire` (en) is not shorter than its name `Medo-Persian Empire`"
+         ),
+         "{errors:?}"
+      );
+
+      // The Italian reader sees `short.it ?? short.en` against `name.it ?? name.en`.
+      let (errors, _) =
+         group("{ en = \"Medo-Persia\", it = \"L’impero dei Medi e dei Persiani\" }");
+      assert!(has(&errors, "(it) is not shorter"), "{errors:?}");
+
+      let (errors, warnings) = group("\"Medo-Persia\"");
+      assert!(errors.is_empty(), "{errors:?}");
+      assert!(
+         has(&warnings, "short `Medo-Persia` has no Italian text"),
+         "{warnings:?}"
+      );
+
+      let (errors, _) = group("{ it = \"Medo-Persia\" }");
+      assert!(
+         has(&errors, "short `Medo-Persia` has no English text"),
+         "{errors:?}"
+      );
+   }
+
+   #[test]
+   fn a_region_short_name_is_shorter_than_its_name() {
+      let region = |short: &str| {
+         let text = format!(
+            "[[regions]]\nid = \"samaria-north\"\nname = {{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria (regno settentrionale d'Israele)\" }}\nshort = {short}\n"
+         );
+         check(&[("regions/more.toml", FileKind::Regions, &text)])
+      };
+      let (errors, _) = region("{ en = \"Samaria\", it = \"Samaria\" }");
+      assert!(errors.is_empty(), "{errors:?}");
+      let (errors, _) =
+         region("{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria\" }");
+      assert!(
+         has(
+            &errors,
+            "region `samaria-north` short `Samaria (northern kingdom of Israel)` (en) is not shorter"
+         ),
+         "{errors:?}"
+      );
+   }
+
+   #[test]
+   fn a_person_short_name_is_shorter_than_its_name() {
+      let person = |short: &str| {
+         let text = format!(
+            "[[people]]\nid = \"uzziah-king-of-judah\"\nname = {{ en = \"Uzziah (king of Judah)\", it = \"Uzzia (re di Giuda)\" }}\nshort = {short}\nborn = \"829 BCE\"\n"
+         );
+         check(&[("people/more.toml", FileKind::People, &text)])
+      };
+      let (errors, _) = person("{ en = \"Uzziah\", it = \"Uzzia\" }");
+      assert!(errors.is_empty(), "{errors:?}");
+      let (errors, _) = person("{ en = \"Uzziah\", it = \"Uzzia (re di Giuda)\" }");
+      assert!(
+         has(
+            &errors,
+            "person `uzziah-king-of-judah` short `Uzzia (re di Giuda)` (it) is not shorter"
+         ),
+         "{errors:?}"
+      );
    }
 
    /// Spec §9: nothing in the validator may tie world history to the main axis (to 100 CE).

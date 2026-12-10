@@ -52,9 +52,12 @@
       position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
    }
    .tl-period-box { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
-   .tl-period-track { height: var(--tap-min); }
    .tl-period .tl-period-segment { font-size: var(--text-xs); }
-   .tl-period > .tl-period-all { min-width: var(--tap-min); min-height: var(--tap-min); border-radius: var(--radius-sm); }
+}
+/* Phones and touch tablets: a 44px track, and "All" and the "‹" "›" arrows as 44px targets (final phone audit M-1, M-12). */
+@media (width < 900px), (pointer: coarse) {
+   .tl-period-track { height: var(--tap-min); }
+   .tl-period > button { min-width: var(--tap-min); min-height: var(--tap-min); border-radius: var(--radius-sm); }
 }
 /* A phone held sideways has no height to spare: the strip scrolls away with the page (1.8). */
 @media (width < 900px) and (orientation: landscape) and (max-height: 500px) {

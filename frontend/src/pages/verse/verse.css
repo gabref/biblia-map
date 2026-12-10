@@ -605,7 +605,7 @@
    stroke-width: 3px;
    stroke-linejoin: round;
    paint-order: stroke;
-   font-size: 11px;
+   font-size: var(--text-2xs);
    font-weight: 500;
    font-variant-numeric: tabular-nums lining-nums;
    transition:
@@ -615,12 +615,12 @@
 
 .vs-node--far .vs-node__label {
    fill: var(--ink-3);
-   font-size: 10px;
+   font-size: var(--text-2xs);
 }
 
 .vs-node--center .vs-node__label {
    fill: var(--ink);
-   font-size: 13px;
+   font-size: var(--text-sm);
    font-weight: 700;
 }
 
@@ -1176,11 +1176,6 @@
    .vs-switch .ui-button,
    .vs-graph__controls .ui-button {
       --btn-h: var(--tap-min);
-   }
-
-   .vs-switch .ui-tabs__tab,
-   .vs-refs__head .ui-tabs__tab {
-      min-height: calc(var(--tap-min) - 8px);
    }
 
    /* Verse actions: row 1 steps left and save right, row 2 "Read in context" full width,

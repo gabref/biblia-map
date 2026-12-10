@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useRoute } from '../../routing/routes';
@@ -37,7 +38,7 @@ it.each(['/research', '/research/seventy-years'])('opens %s and fetches only the
    ]);
    const details = screen.getByRole('complementary');
    expect(within(details).getByText('Verified by owner')).toBeVisible();
-   expect(within(details).getByText('2026-03-02')).toHaveAttribute('datetime', '2026-03-02');
+   expect(within(details).getByText('Mar 2, 2026')).toHaveAttribute('datetime', '2026-03-02');
    expect(within(details).getByRole('link', { name: 'Jeremiah 25' })).toHaveAttribute('href', '/timeline?pin=jeremiah-25');
 });
 
@@ -49,7 +50,7 @@ it('uses the secondary ink for the selected article’s kind and update date', a
    renderPage('/research');
    const row = await screen.findByRole('button', { name: /^Seventy years/, pressed: true });
    expect(within(row).getByText(/Chapter ·/)).toHaveStyle({ color: '#456' });
-   expect(within(row).getByText('2026-03-02')).toHaveStyle({ color: '#456' });
+   expect(within(row).getByText('Mar 2, 2026')).toHaveStyle({ color: '#456' });
 });
 
 it('navigates to a filtered article and shows its fallback language and pending review', async () => {
@@ -112,13 +113,13 @@ it('returns from an unknown article to the empty checked list', async () => {
 it('virtualizes a large result set and switches to the filtered rows', async () => {
    const extra = Array.from({ length: 205 }, (_, i) => ({ ...seventyYears, id: 'note-' + i, title: { en: 'Note ' + i } }));
    renderPage('/research', { override: { 'all/research/index.json': { ...research, articles: [...research.articles, ...extra] } } });
-   expect(await screen.findByRole('button', { name: /^Chapters 206$/ })).toBeVisible();
+   expect(await screen.findByRole('button', { name: /^Chapters\s?206$/ })).toBeVisible();
    const articles = screen.getByRole('region', { name: 'Research articles' });
    expect(within(articles).getByRole('searchbox')).toBeVisible();
    const results = within(articles).getByRole('region', { name: 'Research results' });
    expect(within(results).getByRole('button', { name: /^Seventy years/ })).toBeVisible();
    expect(screen.queryByRole('button', { name: /^Note 204/ })).toBeNull();
-   fireEvent.click(screen.getByRole('button', { name: /^People 1$/ }));
+   fireEvent.click(screen.getByRole('button', { name: /^People\s?1$/ }));
    expect(screen.getByRole('button', { name: /^Dating Abraham/ })).toBeVisible();
    expect(screen.queryByRole('button', { name: /^Seventy years/ })).toBeNull();
 });
@@ -163,4 +164,30 @@ it('on a phone, /research is the list alone and an article has a back link and n
    expect(await screen.findByRole('article')).toBeVisible();
    expect(screen.queryByRole('searchbox')).toBeNull();
    expect(screen.getByRole('link', { name: 'All articles' })).toHaveAttribute('href', '/research');
+});
+
+it('names the open article in the tab title', async () => {
+   renderPage('/research/seventy-years');
+   await screen.findByText('<b>not html</b>');
+   await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
+});
+
+it('keeps the article in the tab title when the language chip changes the URL', async () => {
+   function Shell(): React.ReactElement {
+      const location = useRoute();
+      // Like the shell's own title effect: it runs again, after the page's, on every href change.
+      useEffect(() => { document.title = 'Research · BibliaMap'; }, [location]);
+      return <RoutedResearch />;
+   }
+   const { requests } = mockTimelineFetch();
+   void requests;
+   window.history.replaceState(null, '', '/research/seventy-years');
+   render(<Shell />);
+   await screen.findByText('<b>not html</b>');
+   await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
+   const chips = screen.getAllByRole('button', { pressed: false }).filter(b => /Italian|Portuguese/.test(b.textContent ?? ''));
+   expect(chips.length).toBeGreaterThan(0);
+   fireEvent.click(chips[0]);
+   await vi.waitFor(() => expect(window.location.search).toContain('body='));
+   await vi.waitFor(() => expect(document.title).toBe('Seventy years · Research · BibliaMap'));
 });

@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest';
 import { fixtureAxis, fixtureEras } from '../__fixtures__';
 import { createTimeScale } from './timeScale';
-import { clampWindow, zoomWindow, panWindow } from './windows';
+import { clampWindow, zoomAnchor, zoomWindow, zoomWindowAt, panWindow } from './windows';
 import { buildPeriodSegments, layoutSegments } from './periods';
-import { createRowPacker, createLabelBoxes } from './packing';
+import { beeswarm, createRowPacker, createLabelBoxes } from './packing';
 const manySegments = Array.from({ length: 12 }, (_, i) => ({ lo: i, hi: i+1, label: String(i), title: '', gap: false }));
 
 const zones = { axis: fixtureAxis, x0: 24, width: 1092, widths: { gap: 52, modern: 160, future: 140 }, eras: [] };
@@ -32,6 +32,33 @@ it('clamps, zooms and pans windows', () => {
    expect(clampWindow(-100, -95)).toEqual([ -107, -87 ]);        // widened to MIN_WINDOW around the centre
    expect(zoomWindow(null, 2, -2000)).toEqual([ -3032, -968 ]);   // span 4129 → 2064.5 around −2000, rounded
    expect(panWindow([ -1000, -500 ], 0.3)).toEqual([ -850, -350 ]);
+});
+it('zoom buttons zoom around what is on screen, preferring the year line (final audit I-1)', () => {
+   const full = createTimeScale({ ...zones, window: null, eras: [ { lo: -4025, hi: -2370 }, { lo: -2370, hi: 100 } ] });
+   const x625 = full.x(-625)!;
+   // A phone shows 360 px around 625 B.C.E.: the year line there is the anchor and keeps its place on screen.
+   const view = [ x625 - 200, x625 + 160 ] as const;
+   const at = zoomAnchor(full, view, [ -625, -1500 ])!;
+   expect(at.value).toBe(-625);
+   expect(at.offset).toBeCloseTo(200, 5);
+   const next = zoomWindowAt([ -4025, 100 ], 1.5, at)!;
+   expect(next[0]).toBeLessThan(-625); expect(next[1]).toBeGreaterThan(-625);
+   expect(next[1] - next[0]).toBe(2750);
+   // Same place in the drawing: 625 lies the same fraction of the way across the new (linear) window.
+   const zoomed = createTimeScale({ ...zones, window: next });
+   expect(zoomed.x(-625)!).toBeCloseTo(x625, -1);
+   // Off screen the preferred years are skipped: the middle of the screen is the anchor.
+   const centre = zoomAnchor(full, [ 24, 200 ], [ -625 ])!;
+   expect(centre.value).toBeCloseTo(full.invert(112)!, 5);
+   expect(centre.offset).toBeCloseTo(88, 5);
+   // A second tap still holds 625; zooming out never loses it either.
+   const again = zoomWindowAt(next, 1.5, zoomAnchor(zoomed, [ 0, 1128 ], [ -625 ])!)!;
+   expect(again[0]).toBeLessThan(-625); expect(again[1]).toBeGreaterThan(-625);
+   expect(zoomWindowAt(next, 1 / 1.5, zoomAnchor(zoomed, [ 0, 1128 ], [ -625 ])!)).toEqual([ -4025, 100 ]);
+   // Clamped at the bounds.
+   expect(zoomWindowAt([ -4025, 100 ], 4, { value: -4000, fraction: 0.5 })).toEqual([ -4025, -2994 ]);
+   // The offset is in screen px: a drawing shown at twice its viewBox size puts 625 twice as far from the edge.
+   expect(zoomAnchor(full, view, [ -625 ], 2)!.offset).toBeCloseTo(400, 5);
 });
 it('builds period segments with gaps', () => {
    const segs = buildPeriodSegments(fixtureEras, 'en');
@@ -62,10 +89,22 @@ it('keeps years past the biblical axis in their contract zone', () => {
    expect(s.x(102)).toBe((s.mainEnd + s.gapEnd) / 2);
 });
 
-it('uses a regular tick step even when era weighting compresses a long era', () => {
+it('keeps ticks 30 px apart even when era weighting crowds the era boundaries', () => {
    const s = createTimeScale({ ...zones, window: null, eras: [ { lo: -4000, hi: -3999 }, { lo: -3998, hi: -3990 }, { lo: -3980, hi: -3500 } ] });
    const ticks = s.ticks(30, 'en').filter(t => t.zone === 'main');
-   const steps = ticks.slice(1).map((tick, i) => tick.year - ticks[i].year);
-   expect(new Set(steps).size).toBe(1);
+   expect(ticks[0].year).toBe(-4025); expect(ticks.at(-1)!.year).toBe(100);
    expect(ticks.every((tick, i) => !i || tick.x - ticks[i - 1].x >= 30)).toBe(true);
+});
+
+it('stops a beeswarm drifting past maxDrift columns: the rest stack on the last row as overflow', () => {
+   // Within 3 columns of the input's own column: 3 x 5.6 = 17 px, plus at most half a column of snapping.
+   const points = beeswarm(Array.from({ length: 104 }, () => 400), 5.6, 2, 3);
+   for (const p of points) {
+      expect(Math.abs(p.x - 400)).toBeLessThanOrEqual(17 + 2.8);
+      expect(p.row).toBeLessThan(2);
+   }
+   expect(points.filter(p => !p.overflow)).toHaveLength(14);
+   expect(points.filter(p => p.overflow).every(p => p.row === 1)).toBe(true);
+   // Without a bound the search never stops (Main and the spiral rely on that).
+   expect(Math.max(...beeswarm(Array.from({ length: 104 }, () => 400), 5.6, 2).map(p => Math.abs(p.x - 400)))).toBeGreaterThan(100);
 });

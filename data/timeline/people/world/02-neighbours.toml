@@ -18,6 +18,7 @@ confidence = "medium"
 [[people]]
 id = "hiram-king-of-tyre"
 name = { en = "Hiram (king of Tyre)", it = "Hiram (re di Tiro)" }
+short = { en = "Hiram", it = "Hiram" }
 sex = "male"
 roles = ["ruler"]
 region = "phoenicia"
@@ -201,6 +202,7 @@ notes = "Derived reign: first shown against Judah in the days of Jotham (2 Ki 15
 [[people]]
 id = "mesha-king-of-moab"
 name = { en = "Mesha (king of Moab)", it = "Mesa (re di Moab)" }
+short = { en = "Mesha", it = "Mesa" }
 sex = "male"
 roles = ["ruler"]
 region = "transjordan"

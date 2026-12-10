@@ -119,9 +119,12 @@
       border-radius: 0;
    }
 }
-/* On-screen keyboard: the bar would float above it (design 1.10). */
+/* On-screen keyboard: the bar would float above it (design 1.10). Back a moment after the field
+   loses focus, like the tab bar (shell.css), so it cannot take a click that starts outside it. */
 @media (max-width: 760px) {
+   .review-marks { transition: visibility 0s linear 400ms; }
    .app-shell:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible) .review-marks {
-      display: none;
+      visibility: hidden;
+      transition-delay: 0s;
    }
 }

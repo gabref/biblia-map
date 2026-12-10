@@ -1,7 +1,8 @@
-import type { Confidence, Leg, Period, Person, Place, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
-import { whenBounds } from '../../../timeline/format/dates';
+import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
+import { labelBox, type Tick } from '../../../timeline/scale/ticks';
+import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { KXW, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
+import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
 
 export const importanceRank = { major: 0, normal: 1, minor: 2 } as const;
 export function isUncertain(confidence: Confidence): boolean {
@@ -88,11 +89,116 @@ export type MapLayer = 'terr' | 'places' | 'gone' | 'people' | 'mbord' | 'mcity'
 export type MapPick = { kind: 'place' | 'region' | 'territory'; id: string };
 export type Lens = 'on' | 'max' | 'off';
 
-export function lensGeometry(view: MapView, lens: Lens) {
+/** Where the lens looks when the page opens, and where its reset button brings it back (the Bible lands). */
+export const LENS_CENTRE: Position = [ 35.3, 32.1 ];
+/** Arrow keys on the lens frame move the lens this many degrees (MAP-1). */
+export const LENS_STEP = 0.5;
+function lensSize(lens: Lens) {
    const max = lens === 'max', magnification = max ? 94 : 67.5;
+   return { max, magnification, width: max ? 300 : 176, height: max ? 400 : 236 };
+}
+/** The lens's own scale: SVG units per degree of longitude and of latitude. */
+export function lensScale(lens: Lens): { x: number; y: number } {
+   const { magnification } = lensSize(lens);
+   return { x: magnification, y: KYW * magnification / KXW };
+}
+/** The lens centre kept so the whole lens stays on the world (prototype `clampL`), to a thousandth of a degree. */
+export function clampLensCentre([ lon, lat ]: Position, lens: Lens): Position {
+   const { width, height } = lensSize(lens), scale = lensScale(lens);
+   const halfLon = width / scale.x / 2, halfLat = height / scale.y / 2;
+   const round = (n: number) => Math.round(n * 1000) / 1000;
+   return [ round(Math.max(-180 + halfLon, Math.min(180 - halfLon, lon))), round(Math.max(LAT_MIN + halfLat, Math.min(LAT_MAX - halfLat, lat))) ];
+}
+/** The lens still looks where it opens: within a quarter of a degree of `LENS_CENTRE` (a jittery click is not a move). */
+export function lensAtHome(centre: Position): boolean {
+   return Math.abs(centre[0] - LENS_CENTRE[0]) <= 0.25 && Math.abs(centre[1] - LENS_CENTRE[1]) <= 0.25;
+}
+/** Stage units of the frame that always stay on the stage when it is dragged or moved with the arrow keys. */
+export const FRAME_KEEP = 44;
+/**
+ * A lens centre moved by its frame: kept so at least `FRAME_KEEP` units of the frame (or all of a smaller frame) stay on
+ * the main map, so the frame never slips off the stage in the middle of a drag or under the keyboard; then on the world.
+ */
+export function keepFrameOnStage([ lon, lat ]: Position, lens: Lens, view: MapView, size: MapSize): Position {
+   const { width, height } = lensSize(lens), scale = lensScale(lens);
+   const halfLon = width / scale.x / 2, halfLat = height / scale.y / 2;
+   const [ w, s, e, n ] = viewBounds(view, size.w, size.h);
+   const keepLon = Math.min(2 * halfLon, FRAME_KEEP / pxPerDegree(view)), keepLat = Math.min(2 * halfLat, FRAME_KEEP / (KYW * view.zoom));
+   return clampLensCentre([ Math.max(w - halfLon + keepLon, Math.min(e + halfLon - keepLon, lon)),
+      Math.max(s - halfLat + keepLat, Math.min(n + halfLat - keepLat, lat)) ], lens);
+}
+
+/** The lens: fixed magnification, its centre `centre` (moved by dragging its frame or inside it, MAP-1). */
+export function lensGeometry(view: MapView, lens: Lens, centre: Position = LENS_CENTRE) {
+   const { max, magnification, width, height } = lensSize(lens);
    const fits = pxPerDegree(view) >= 6 && pxPerDegree(view) < 0.75 * magnification;
-   return { magnification, fits, shown: lens !== 'off' && fits, width: max ? 300 : 176, height: max ? 400 : 236,
-      view: { lon: 35.3, lat: 32.1, zoom: magnification / KXW } };
+   const [ lon, lat ] = clampLensCentre(centre, lens);
+   return { magnification, fits, shown: lens !== 'off' && fits, width, height, max,
+      view: { lon, lat, zoom: magnification / KXW } };
+}
+/**
+ * Entries per year for the time bar's notable years (owner rule 2026-12-09, `countYears`): each event at its first year
+ * (a period) or its year (the middle of a "between" date, as on the other views), each person at birth and death. Years
+ * shared by many entries are labelled before round ones.
+ */
+export function entryYearCounts(events: ReadonlyArray<{ when: When | null }>, people: ReadonlyArray<Pick<Person, 'born' | 'died'>>): Map<number, number> {
+   const at = (when: When | null) => when && isSpan(when) ? whenBounds(when).lo : whenMid(when);
+   return countYears([ ...events.map(event => at(event.when)), ...people.flatMap(person => [ whenMid(person.born), whenMid(person.died) ]) ]);
+}
+/**
+ * The time bar's selected years: the selected person's birth and death when each is a single year. The current year
+ * is not one: the flag above the bar already shows it (PM ruling).
+ */
+export function barSelectedYears(person: Pick<Person, 'born' | 'died'> | null): number[] {
+   if (!person) return [];
+   return [ ...new Set([ singleYear(person.born), singleYear(person.died) ].filter((y): y is number => y !== null)) ].sort((a, b) => a - b);
+}
+/** The Bible lands box drawn at world zoom (prototype): west, south, east, north. */
+export const BIBLE_LANDS_BOX: Bounds = [ 8, 22, 56, 46 ];
+export interface Box { left: number; top: number; right: number; bottom: number }
+/**
+ * How far to move a frame so it clears the map's tool groups: the frame never hides under "− +" (review m-4). For each
+ * group it overlaps, the shortest of the four ways out (right, left, down, up, code re-review m-1) that keeps the frame
+ * inside `stage` when one is given; else the shortest. Stage units.
+ */
+export function clearOfBoxes(frame: Box, obstacles: readonly Box[], gap = 4, stage?: Box): [ number, number ] {
+   let dx = 0, dy = 0;
+   for (const o of obstacles) {
+      const f = { left: frame.left + dx, right: frame.right + dx, top: frame.top + dy, bottom: frame.bottom + dy };
+      if (f.right <= o.left || f.left >= o.right || f.bottom <= o.top || f.top >= o.bottom) continue;
+      const ways: Array<[ number, number ]> = [ [ o.right + gap - f.left, 0 ], [ o.left - gap - f.right, 0 ],
+         [ 0, o.bottom + gap - f.top ], [ 0, o.top - gap - f.bottom ] ];
+      ways.sort((a, b) => Math.abs(a[0] + a[1]) - Math.abs(b[0] + b[1]));
+      const inside = ([ x, y ]: [ number, number ]) => !stage || (f.left + x >= stage.left && f.right + x <= stage.right
+         && f.top + y >= stage.top && f.bottom + y <= stage.bottom);
+      const [ x, y ] = ways.find(inside) ?? ways[0];
+      dx += x; dy += y;
+   }
+   return [ dx, dy ];
+}
+/**
+ * The dashed line from the lens frame on the map to the lens (prototype): only when they are apart, from the frame's
+ * top right corner to the lens's bottom left corner, or straight up to the lens's bottom when the frame is under it.
+ */
+export function lensConnector(frame: Box, lens: Box): string | null {
+   if (!(frame.right < lens.left - 8 || frame.top > lens.bottom + 8)) return null;
+   const x1 = Math.min(frame.right, lens.right), x2 = frame.right < lens.left ? lens.left : x1;
+   const f = (n: number) => Math.round(n * 10) / 10;
+   return `M${f(x1)} ${f(frame.top)}L${f(x2)} ${f(lens.bottom)}`;
+}
+/**
+ * The lens title: "Bible lands" where it opens (`lensAtHome`); once moved, the nearest region with a position within about 4° (the
+ * prototype's rule, longitude weighted 0.8); otherwise `null` (the page says "Lens").
+ */
+export function lensRegion(centre: Position, regions: readonly Region[]): Region | 'home' | null {
+   if (lensAtHome(centre)) return 'home';
+   let best = 16, found: Region | null = null;
+   for (const region of regions) {
+      if (region.lon === null || region.lat === null) continue;
+      const d = ((region.lon - centre[0]) * 0.8) ** 2 + (region.lat - centre[1]) ** 2;
+      if (d < best) { best = d; found = region; }
+   }
+   return found;
 }
 
 interface FeatureOptions {
@@ -110,15 +216,42 @@ function mapFeatures(props: FeatureOptions, view: MapView, width = MAP_W, height
    return { territories, places };
 }
 
-/** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
-export function mapContent(props: FeatureOptions & { view: MapView; lens: Lens; visiblePeople: ReadonlySet<string>; size?: MapSize }) {
+type ContentOptions = FeatureOptions & {
+   view: MapView; lens: Lens; lensCentre?: Position; visiblePeople: ReadonlySet<string>; size?: MapSize;
+};
+/** The main map's places, territories and people: does not depend on the lens, so moving the lens leaves it alone. */
+export function mapMain(props: Omit<ContentOptions, 'lens' | 'lensCentre'>) {
    const { view, store, year, visiblePeople, size = { w: MAP_W, h: MAP_H } } = props;
-   const inset = lensGeometry(view, props.lens);
    const main = mapFeatures(props, view, size.w, size.h);
+   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople, viewBounds(view, size.w, size.h)) : [];
+   return { main, scene };
+}
+/** The lens: its geometry and, when shown, its own places and territories. */
+export function mapLens(props: Omit<ContentOptions, 'visiblePeople' | 'size'>) {
+   const inset = lensGeometry(props.view, props.lens, props.lensCentre);
    const detail = inset.shown ? mapFeatures(props, inset.view, inset.width, inset.height) : null;
-   // Count a place or territory once even when both the map and its inset show it.
+   return { inset, detail };
+}
+/** Both, with each place and territory counted once even when the map and its lens both show it. */
+export function combineContent({ main, scene }: ReturnType<typeof mapMain>, { inset, detail }: ReturnType<typeof mapLens>) {
    const places = new Map([...main.places, ...(detail?.places ?? [])].map(mark => [ mark.place.id, mark ]));
    const territoryIds = new Set([...main.territories, ...(detail?.territories ?? [])].map(mark => mark.territory.id));
-   const scene = props.base === 'old' && props.layers.has('people') ? sceneAt(store.people(), year, store.core(), view, visiblePeople, viewBounds(view, size.w, size.h)) : [];
    return { main, detail, inset, scene, places: Array.from(places.values()), territoryCount: territoryIds.size };
+}
+/** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
+export function mapContent(props: ContentOptions) {
+   return combineContent(mapMain(props), mapLens(props));
+}
+
+/**
+ * The time bar's ticks with the ordinary labels near the cursor blanked (design re-review N-5): the flag over the cursor
+ * is the year there, so a tick label "607" 3 px from a "601 B.C.E." flag reads as the wrong year. Selected labels (the
+ * picked person's birth and death) stay. `gap` px either side of the cursor line.
+ */
+export function clearOfCursor<T extends Pick<Tick, 'x' | 'label' | 'anchor' | 'kind' | 'row'>>(ticks: readonly T[], cursor: number, gap = 12): T[] {
+   return ticks.map(tick => {
+      if (!tick.label || tick.kind === 'selected' || (tick.row ?? 0) !== 0) return tick;
+      const [ left, right ] = labelBox(tick);
+      return left - gap < cursor && right + gap > cursor ? { ...tick, label: '' } : tick;
+   });
 }

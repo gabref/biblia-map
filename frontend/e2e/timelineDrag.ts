@@ -1,7 +1,9 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
 /** Check paint attributes and real screen positions during a drag, before committing any layout. */
-export async function checkTimelineDrag(page: Page, host: Locator, fixed: Locator, offsetX = 180, offsetY = 75, checkDuring?: (transform: string) => Promise<void>) {
+export async function checkTimelineDrag(page: Page, host: Locator, fixed: Locator, offsetX = 180, offsetY = 75, checkDuring?: (transform: string) => Promise<void>,
+   /** How far the pointer moves; a chart that snaps to whole items (the canon band's chapters) needs more than half of one. */
+   dragX = 70) {
    await host.scrollIntoViewIfNeeded();
    const bounds = (await host.boundingBox())!;
    const x = Math.max(bounds.x, 0) + offsetX;
@@ -23,7 +25,7 @@ export async function checkTimelineDrag(page: Page, host: Locator, fixed: Locato
    await page.mouse.move(x, y);
    await page.mouse.down();
    try {
-      await page.mouse.move(x + 70, y, { steps: 5 });
+      await page.mouse.move(x + dragX, y, { steps: 5 });
       await expect(track).toHaveCSS('transform', /^matrix\(1, 0, 0, 1, [1-9]/);
       await expect(clip).toHaveCSS('clip-path', /inset\(/);
       if (checkDuring) await checkDuring(await track.evaluate(el => getComputedStyle(el).transform));

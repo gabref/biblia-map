@@ -60,7 +60,8 @@
    --canon-law: light-dark(#8f5410, #d9a05b);
    --canon-history: light-dark(#b98314, #e9c46a);
    --canon-poetry: light-dark(#75731a, #bdbb5c);
-   --canon-prophets: light-dark(#a8452e, #e98a6b);
+   /* Prophets is rose-plum, never red: red is for danger only. */
+   --canon-prophets: light-dark(#9c3d78, #e08cc0);
    --canon-gospels: light-dark(#2f5fc4, #7fa6f8);
    --canon-letters: light-dark(#1f7a72, #56c2b4);
    --canon-revelation: light-dark(#6b4bb0, #b095f0);
@@ -74,7 +75,8 @@
    --tl-c4: var(--canon-gospels);
    --tl-c5: var(--canon-letters);
    --tl-c6: var(--canon-poetry);
-   --tl-c7: light-dark(#8a3f8f, #d08ad4);
+   /* Orchid: apart from --canon-prophets (ΔE OKLab 0.087 dark) and --canon-revelation (0.089), both on the Main chart; floor 0.08 in timeline/tokens.test.ts. */
+   --tl-c7: light-dark(#a23db8, #e68afa);
    --tl-c8: light-dark(#4f6475, #9fb3c4);
    --tl-c9: light-dark(#3d7a2a, #8fcf72);
    --tl-c10: light-dark(#3c3f9e, #9ea2f0);
@@ -162,20 +164,6 @@
    --z-overlay: 60;
    --z-tooltip: 80;
    --z-toast: 90;
-
-   /* ---------- Legacy aliases (pre-Sprint-1 names; do not use in new code) ---------- */
-   --surface-2: var(--surface-raised);
-   --panel: var(--surface);
-   --panel-2: var(--bg-sunken);
-   --paper-ink: var(--ink);
-   --muted: var(--ink-3);
-   --paper-muted: var(--ink-3);
-   --paper-line: var(--line);
-   --brass: var(--gilt);
-   --sage: var(--both);
-   --teal: var(--both);
-   --blue: var(--incoming);
-   --clay: var(--select);
 }
 
 :root[data-theme="light"] {

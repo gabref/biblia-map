@@ -80,6 +80,8 @@ function ChapterSelection({ store, id, params, onWriter }: {
 
 /** Width changes smaller than this (CSS px) keep the lanes' layout (final review m-13). */
 const CHART_WIDTH_STEP = 8;
+/** After a resize has been still this long (ms), the exact width is committed. */
+const SETTLE_MS = 150;
 /** The year line spans the lane stack, including placeholders for virtualized lanes. The flag is in the axis above. */
 function RegionsCursor({ scale, year: fallback, pinned, chartWidth, yearSource, yearKey }: {
    scale: TimeScale; year: number; pinned: boolean; chartWidth: number; yearSource: RegionYearSource; yearKey: string;
@@ -317,8 +319,11 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
     * that year keeps its place (on a phone, its place on screen, so the flag does not scroll away).
     */
    const zoomBy = (factor: number, flagYear: number) => gesture.zoomButton(factor, [ flagYear ]);
-   useLayoutEffect(() => { zoomSink.zoom = zoomBy; });
-   useEffect(() => () => { zoomSink.zoom = null; }, [zoomSink]);
+   // Set and cleared by one effect; the cleanup clears only its own function (StrictMode remount, W2 review m-3).
+   useLayoutEffect(() => {
+      zoomSink.zoom = zoomBy;
+      return () => { if (zoomSink.zoom === zoomBy) zoomSink.zoom = null; };
+   });
    const pointerType = useRef<string | null>(null);
    function pointerYear({ clientX }: { clientX: number }) {
       const rect = chart.host.current!.getBoundingClientRect();
@@ -508,9 +513,12 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       setChartWidth(width());
       if (typeof ResizeObserver === 'undefined') return;
       // A window resize: once per frame, and only past CHART_WIDTH_STEP, since a new width lays out every lane again
-      // (final review m-13); a few pixels change no row height or label size that matters.
-      let frame = 0;
+      // (final review m-13); a few pixels change no row height or label size that matters. Once the size has been still
+      // for SETTLE_MS the exact width is committed, so a slow drag never leaves the axis spacing a few pixels stale (W2 m-1).
+      let frame = 0, settle = 0;
       const observer = new ResizeObserver(() => {
+         clearTimeout(settle);
+         settle = window.setTimeout(() => setChartWidth(width()), SETTLE_MS);
          if (frame) return;
          frame = requestAnimationFrame(() => {
             frame = 0;
@@ -519,7 +527,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          });
       });
       observer.observe(el);
-      return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+      return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(settle); };
    }, [drawing]);
    // The sticky axis sits under the period strip, which is sticky on phones (R2-3): publish the strip's height.
    useLayoutEffect(() => {

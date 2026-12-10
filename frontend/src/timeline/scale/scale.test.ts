@@ -57,6 +57,8 @@ it('zoom buttons zoom around what is on screen, preferring the year line (final 
    expect(zoomWindowAt(next, 1 / 1.5, zoomAnchor(zoomed, [ 0, 1128 ], [ -625 ])!)).toEqual([ -4025, 100 ]);
    // Clamped at the bounds.
    expect(zoomWindowAt([ -4025, 100 ], 4, { value: -4000, fraction: 0.5 })).toEqual([ -4025, -2994 ]);
+   // The offset is in screen px: a drawing shown at twice its viewBox size puts 625 twice as far from the edge.
+   expect(zoomAnchor(full, view, [ -625 ], 2)!.offset).toBeCloseTo(400, 5);
 });
 it('builds period segments with gaps', () => {
    const segs = buildPeriodSegments(fixtureEras, 'en');

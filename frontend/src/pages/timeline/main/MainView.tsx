@@ -114,10 +114,14 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const drawable = useMemo(() => chapters.filter(c => markVisible(c, scale)), [chapters, scale]);
    /**
     * The chapter a zoom kept (final audit I-1): an unpinned selection follows the window to its first chapter when the
-    * period changes, but a zoom never changes it, even when it leaves the window.
+    * period changes, but a zoom never changes it, even when it leaves the window. It holds only for the window that
+    * zoom made: a window from elsewhere (the URL, history) does not keep it, and a new book filter drops it (W2 review m-2).
     */
-   const [ kept, setKept ] = useState<string | null>(null);
-   const resting = chapters.find(c => c.id === pins.at(-1)) ?? chapters.find(c => c.id === kept)
+   const [ kept, setKept ] = useState<{ id: string; win: string | null } | null>(null);
+   const [ keptBook, setKeptBook ] = useState(book);
+   if (keptBook !== book) { setKeptBook(book); setKept(null); }
+   const keptId = kept && kept.win === rawWindow ? kept.id : null;
+   const resting = chapters.find(c => c.id === pins.at(-1)) ?? chapters.find(c => c.id === keptId)
       ?? drawable.find(c => c.id === 'jeremiah-25') ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
    const focus = (hover !== null && chapters.find(c => c.id === hover)) || resting;
    const [ zoomSink ] = useState<ZoomSink>(() => ({ zoom: null }));
@@ -155,8 +159,9 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    }
    function onWindow(value: MainWindow, kind?: 'pan' | 'zoom') {
       setHover(null);
-      setKept(kind === 'zoom' && !pins.length ? resting?.id ?? null : null);
-      setViewParams({ win: formatWindow(value) });
+      const win = formatWindow(value);
+      setKept(kind === 'zoom' && !pins.length && resting ? { id: resting.id, win } : null);
+      setViewParams({ win });
    }
    const onZoom = (factor: number) => zoomSink.zoom ? zoomSink.zoom(factor) : onWindow(zoomWindow(window, factor), 'zoom');
    const missing = (targetId && (selected.status === 'notShown' || (selected.status === 'found' && !entry))) ? targetId :

@@ -214,7 +214,8 @@ export function useWindowGesture(
     */
    function zoomButton(factor: number, prefer: ReadonlyArray<number | null>) {
       if (!window && !zoomFromFull && factor < 1) return;
-      const at = zoomAnchor(scale as AnchorScale, chart.api.current?.view() ?? [ 0, width ], prefer);
+      const api = chart.api.current;
+      const at = zoomAnchor(scale as AnchorScale, api?.view() ?? [ 0, width ], prefer, api?.unitPx() ?? 1);
       if (at) zoomTo(zoomWindowAt(drawn, factor, at, bounds) ?? fullWindow ?? null, at);
    }
    useLayoutEffect(() => {

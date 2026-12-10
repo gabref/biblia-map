@@ -149,7 +149,7 @@ function ContemporariesPanel(props: Props): React.ReactElement {
    return <section className="regions-panel regions-contemporaries">
          <div className="regions-contemporaries-head">
             <h2 className="eyebrow" aria-label={t('timeline.regions.contemporaries', { year: label })}>
-               {t('timeline.regions.contemporariesIn')} <span className="regions-pin-state">· {t(state)}</span>
+               {t('timeline.regions.contemporariesIn')} <span className="regions-pin-state">{t(state)}</span>
             </h2>
             <span className="regions-year" aria-hidden="true">{label}</span>
          </div>

@@ -359,7 +359,7 @@ it('a failed idle load of the minor people shows the inline error above a workin
 it('writes the contemporaries header on one row, the year apart, the heading named by the whole sentence (R2-21)', async () => {
    renderView('?year=-600&win=-700..-500');
    const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
-   expect(heading).toHaveTextContent('Contemporaries in · Year follows the pointer');
+   expect(heading).toHaveTextContent('Contemporaries in Year follows the pointer');
    expect(heading.parentElement!.querySelector('.regions-year')).toHaveTextContent('601 B.C.E.');
    // A window of 300 years or less shows the minor people too, by default.
    expect(screen.getByRole('button', { name: 'Minor people too' })).toHaveAttribute('aria-pressed', 'true');
@@ -443,7 +443,7 @@ it('on touch the contemporaries header says how to set the year, not that it fol
    try {
       renderView('?year=-600&win=-700..-500');
       const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
-      expect(heading).toHaveTextContent('Contemporaries in · Tap the chart to set the year');
+      expect(heading).toHaveTextContent('Contemporaries in Tap the chart to set the year');
    } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 

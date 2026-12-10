@@ -1113,6 +1113,7 @@ export const it: Messages = {
    'timeline.regions.after100': 'Oltre il 100 E.V. →',
    'timeline.regions.kingsOfJudah': 'Re di Giuda',
    'timeline.regions.kingsOfIsrael': 'Re d’Israele',
+   'timeline.regions.kingsOfUnitedIsrael': 'Re d’Israele unito',
    'timeline.regions.kingsOf': 'Re di {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}} in questo periodo',
@@ -1132,6 +1133,7 @@ export const it: Messages = {
    'timeline.regions.contemporaries': 'Contemporanei nel {year}',
    'timeline.regions.yearPinned': 'Anno fissato',
    'timeline.regions.yearFollows': 'L’anno segue il mouse',
+   'timeline.regions.yearTap': 'Tocca il grafico per scegliere l’anno',
    'timeline.regions.back10': 'Indietro di 10 anni',
    'timeline.regions.forward10': 'Avanti di 10 anni',
    'timeline.regions.allPeople': 'Tutti i personaggi ({count})',
@@ -1145,6 +1147,12 @@ export const it: Messages = {
    'timeline.regions.to': 'A',
    'timeline.regions.role': 'Ruolo',
    'timeline.regions.empty': 'Nessun dato registrato per questo periodo.',
+   'timeline.regions.emptyHint': 'La linea si riempie man mano che aggiungiamo ricerche: sposta o allarga la finestra.',
+   'timeline.regions.stripCell': '{people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}} · {chapters, plural, one {# capitolo scritto} other {# capitoli scritti}}',
+   'timeline.regions.stripExpand': 'clic = espandi',
+   'timeline.regions.minorToo': 'Anche i minori',
+   'timeline.regions.contemporariesIn': 'Contemporanei nel',
+   'timeline.regions.writtenBy': 'scritto {date} · {writer}',
    // ---- end timeline.regions.* ----
 
    // ---- timeline.map.* (Track T3) ----

@@ -361,6 +361,8 @@ pub struct Region {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub name: Text,
+   /// Shorter name for the chart's gutter and chips, e.g. "Samaria" for the northern kingdom's region.
+   pub short: Option<Text>,
    pub parent: Option<String>,
    /// Map colour from the shared palette.
    pub color: Option<String>,
@@ -749,6 +751,9 @@ pub struct Person {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub name: Text,
+   /// Shorter name where the context already says what the name's parenthesis adds, e.g. "Uzziah" in the
+   /// "Kings of Judah" row for "Uzziah (king of Judah)".
+   pub short: Option<Text>,
    #[serde(default)]
    pub aliases: ScalarList,
    pub sex: Option<Sex>,

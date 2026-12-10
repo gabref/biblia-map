@@ -1119,6 +1119,7 @@ export const en = {
    'timeline.regions.after100': 'After 100 C.E. →',
    'timeline.regions.kingsOfJudah': 'Kings of Judah',
    'timeline.regions.kingsOfIsrael': 'Kings of Israel',
+   'timeline.regions.kingsOfUnitedIsrael': 'Kings of United Israel',
    'timeline.regions.kingsOf': 'Kings of {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}} in this period',
@@ -1138,6 +1139,7 @@ export const en = {
    'timeline.regions.contemporaries': 'Contemporaries in {year}',
    'timeline.regions.yearPinned': 'Year pinned',
    'timeline.regions.yearFollows': 'Year follows the pointer',
+   'timeline.regions.yearTap': 'Tap the chart to set the year',
    'timeline.regions.back10': 'Back 10 years',
    'timeline.regions.forward10': 'Forward 10 years',
    'timeline.regions.allPeople': 'All people ({count})',
@@ -1151,6 +1153,12 @@ export const en = {
    'timeline.regions.to': 'To',
    'timeline.regions.role': 'Role',
    'timeline.regions.empty': 'No data recorded for this period.',
+   'timeline.regions.emptyHint': 'The chart fills in as we add research: move or widen the window.',
+   'timeline.regions.stripCell': '{people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}} · {chapters, plural, one {# chapter written} other {# chapters written}}',
+   'timeline.regions.stripExpand': 'click = expand',
+   'timeline.regions.minorToo': 'Minor people too',
+   'timeline.regions.contemporariesIn': 'Contemporaries in',
+   'timeline.regions.writtenBy': 'written {date} · {writer}',
    // ---- end timeline.regions.* ----
 
    // ---- timeline.map.* (Track T3) ----

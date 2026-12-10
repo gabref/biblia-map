@@ -16,7 +16,7 @@ export function span(from: number, to: number): Span {
 }
 
 function region(id: string, label: LangText, color: Region['color'], lat: number, lon: number, parent: string | null = null): Region {
-   return { ...pending, id, name: label, color, aliases: [], lat, lon, parent, top: parent ?? id };
+   return { ...pending, id, name: label, short: null, color, aliases: [], lat, lon, parent, top: parent ?? id };
 }
 
 function group(id: string, label: LangText, kind: Group['kind'], region: string, color: Group['color'], territory: string): Group {

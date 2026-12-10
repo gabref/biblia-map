@@ -115,6 +115,7 @@ fn person(ctx: &Context, p: &raw::Person, defaults: &raw::Defaults) -> Person {
    Person {
       id: p.id.get_ref().clone(),
       name: ctx.text(&p.name),
+      short: p.short.as_ref().map(|text| ctx.text(text)),
       aliases: p.aliases.0.clone(),
       sex: p.sex,
       scope: p.scope.or(defaults.scope).unwrap_or_default(),

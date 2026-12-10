@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { formatYear } from '../../../timeline/format/dates';
 import { clearTimelineCache } from '../../../timeline/data/loader';
-import { span, verified } from '../../../timeline/__fixtures__/all/core';
+import { core, span, verified } from '../../../timeline/__fixtures__/all/core';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { core as checkedCore } from '../../../timeline/__fixtures__/checked/core';
 import { minorPeople, people } from '../../../timeline/__fixtures__/all/people';
@@ -64,6 +64,41 @@ it('collapses and expands a lane', async () => {
    expect(screen.getByRole('button', { name: 'Expand Judah' })).toHaveAttribute('aria-expanded', 'false');
    fireEvent.click(screen.getByRole('button', { name: 'Expand all' }));
    expect(screen.getByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('"Collapse all" collapses the top-level lanes only: opening one shows its child lanes open (R2-19)', async () => {
+   const daniel = people.people.find(p => p.id === 'daniel')!;
+   // A period in Benjamin, so the child lane is drawn.
+   renderView('?win=-700..-500', undefined, { 'all/people.json': { people: [ ...people.people.filter(p => p !== daniel),
+      { ...daniel, periods: [ ...daniel.periods, { ...daniel.periods[0], regions: [ 'benjamin' ] } ] } ] } });
+   await screen.findByRole('button', { name: 'Collapse Judah' });
+   fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+   fireEvent.click(screen.getByRole('button', { name: 'Expand Judah' }));
+   expect(screen.getByRole('button', { name: 'Collapse Benjamin' })).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('shows a region\'s short name in the gutter, the chips and the contemporaries, the full name in titles and labels (R2-10)', async () => {
+   const regions = core.regions.map(r => r.id === 'judah' ? { ...r, short: { en: 'Jud', it: 'Gd' } } : r);
+   renderView('?year=-600&win=-700..-500', undefined, { 'all/core.json': { ...core, regions } });
+   const container = document.body;
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   const gutter = [ ...container.querySelectorAll('text.regions-lane-name') ].find(node => node.querySelector('title')?.textContent === 'Judah')!;
+   expect(gutter.lastChild!.textContent).toBe('Jud');
+   const chip = screen.getByRole('button', { name: 'Judah' });
+   expect(chip).toHaveTextContent(/^Jud$/);
+   expect(chip).toHaveAttribute('title', 'Judah');
+   const heading = [ ...container.querySelectorAll('strong') ].find(node => node.textContent === 'Jud')!;
+   expect(heading).toHaveAttribute('title', 'Judah');
+   expect(screen.getByRole('button', { name: 'Collapse Judah' })).toBeInTheDocument();
+});
+
+it('a new window that leaves the year out moves it to the middle, not onto the edge (R2-20)', async () => {
+   renderView('?year=-1000');
+   const exile = await screen.findByRole('button', { name: /^Exile/ });
+   fireEvent.click(exile);
+   const params = new URLSearchParams(window.location.search);
+   const [ lo, hi ] = params.get('win')!.split('..').map(Number);
+   expect(Number(params.get('year'))).toBe(Math.round((lo + hi) / 2));
 });
 
 it('selects a person from the list and shows their passages and writings link', async () => {
@@ -231,6 +266,25 @@ it('names the succession row for the kingdom a person reigned over, including in
    expect(await screen.findByText('Kings of Judah')).toBeInTheDocument();
 });
 
+it('writes a king’s short name in his kingdom’s row, the full name in the title (design M-11)', async () => {
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const period = { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah' };
+   renderView('', undefined, { 'all/people.json': { people: [ { ...king, short: { en: 'Nebby', it: 'Nebby' }, scope: 'bible', periods: [period] } ] } });
+   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
+   const mark = lane.querySelector('g.regions-king')!;
+   expect(mark.querySelector('text')).toHaveTextContent(/^Nebby$/);
+   expect(mark.querySelector('title')).toHaveTextContent(/^Nebuchadnezzar/);
+});
+
+it('names the united kingdom’s kings row with its own fixed label (design M-8)', async () => {
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const period = { ...king.periods[0], regions: [ 'judah' ], of: 'united-kingdom-of-israel' };
+   const united = { ...core.groups[0], id: 'united-kingdom-of-israel', name: { en: 'United kingdom of Israel', it: 'Regno unito d’Israele' } };
+   renderView('', undefined, { 'all/people.json': { people: [ { ...king, scope: 'bible', periods: [period] } ] },
+      'all/core.json': { ...core, groups: [ ...core.groups, united ] } });
+   expect(await screen.findByText('Kings of United Israel')).toBeInTheDocument();
+});
+
 it('labels a secular reign and its alternative in the king tooltip, period list and table', async () => {
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const when = { ...span(-624, -581), chronology: 'secular', alt: [span(-625, -582)] };
@@ -271,7 +325,61 @@ it('keeps the modern year when resizing the grip to the full axis until All is p
    const strip = start.closest('[role="group"]') as HTMLElement;
    fireEvent.click(within(strip).getByRole('button', { name: 'All' }));
    expect(new URLSearchParams(location.search).has('win')).toBe(false);
-   expect(await screen.findByRole('heading', { name: 'Contemporaries in 100 C.E.' })).toBeVisible();
+   // 1914 is outside the biblical overview (4026 B.C.E.–100 C.E.): the year moves to its middle (R2-20).
+   expect(await screen.findByRole('heading', { name: 'Contemporaries in 1963 B.C.E.' })).toBeVisible();
+});
+
+it('lists every person whatever the window, loading the minor people when idle (R2-12)', async () => {
+   const requests = renderView();
+   expect(await screen.findByRole('heading', { name: 'All people (6)' })).toBeVisible();
+   await waitFor(() => expect(idle.scheduled).toBe(true));
+   await act(async () => { idle.flush(); });
+   expect(await screen.findByRole('heading', { name: 'All people (10)' })).toBeVisible();
+   expect(requests.some(url => url.includes('people-minor.json'))).toBe(true);
+   const list = screen.getByRole('list', { name: /All people/ });
+   expect(within(list).getByRole('button', { name: /^Boaz/ })).toBeInTheDocument();
+   // The contemporaries keep to the main people in a wide window; the chip adds the minor ones.
+   const chip = screen.getByRole('button', { name: 'Minor people too' });
+   expect(chip).toHaveAttribute('aria-pressed', 'false');
+   fireEvent.click(chip);
+   expect(chip).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('a failed idle load of the minor people shows the inline error above a working chart, with retry', async () => {
+   renderView('', [ 'all/people-minor.json' ]);
+   expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   await waitFor(() => expect(idle.scheduled).toBe(true));
+   await act(async () => { idle.flush(); });
+   expect(await screen.findByRole('button', { name: /retry|try again/i })).toBeVisible();
+   // The chart and its controls are still there.
+   expect(screen.getByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
+   expect(screen.getByRole('heading', { name: /^All people/ })).toBeVisible();
+});
+
+it('writes the contemporaries header on one row, the year apart, the heading named by the whole sentence (R2-21)', async () => {
+   renderView('?year=-600&win=-700..-500');
+   const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
+   expect(heading).toHaveTextContent('Contemporaries in Year follows the pointer');
+   expect(heading.parentElement!.querySelector('.regions-year')).toHaveTextContent('601 B.C.E.');
+   // A window of 300 years or less shows the minor people too, by default.
+   expect(screen.getByRole('button', { name: 'Minor people too' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('gives each person row two roles at most, "World history" for a world figure, and regions in period order (R2-22)', async () => {
+   renderView();
+   const list = await screen.findByRole('list', { name: /All people/ });
+   expect(within(list).getByRole('button', { name: /^Nebuchadnezzar/ })).toHaveTextContent('Nebuchadnezzar World history');
+   expect(within(list).getByRole('button', { name: /^Paul/ })).toHaveTextContent(/· Judah$/);
+});
+
+it('desktop: a click on an event selects it and opens its passages in the first panel, with Close (R2-24)', async () => {
+   renderView('?win=-700..-500');
+   const marker = await screen.findByRole('button', { name: 'Fall of Babylon' });
+   fireEvent.click(marker);
+   expect(window.location.search).toContain('sel=fall-of-babylon');
+   expect(await screen.findByRole('heading', { name: /Fall of Babylon/, level: 2 })).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   expect(window.location.search).not.toContain('sel=');
 });
 
 it('shows unknown and approximate life dates alongside the activity sparkline', async () => {
@@ -312,6 +420,32 @@ function mockMedia(queries: string[]): void {
    }));
 }
 const NARROW = '(width < 900px)';
+
+it('a bar whose name did not fit opens the card on hover, without a native title (design M-6)', async () => {
+   // Six short reigns in a row: their names cannot all fit under the bars.
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const kings = [ 0, 1, 2, 3, 4, 5 ].map(i => ({ ...king, id: `king-${i}`, name: { en: `King Number ${i}`, it: `Re numero ${i}` }, scope: 'bible',
+      periods: [ { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah', when: span(-700 + i * 4, -697 + i * 4) } ] }));
+   renderView('', undefined, { 'all/people.json': { people: kings } });
+   await screen.findByRole('img', { name: /^Judah ·/ });
+   const bars = [ ...document.querySelectorAll('g.regions-period, g.regions-king') ];
+   const bare = bars.find(bar => !bar.querySelector(':scope > text'))!;
+   expect(bare).toBeTruthy();
+   expect(bare.querySelector(':scope > title')).toBeNull();
+   fireEvent.pointerEnter(bare, { pointerType: 'mouse' });
+   const card = await screen.findByRole('tooltip');
+   expect(card.querySelector('strong')!.textContent).not.toBe('');
+   expect(card).toHaveTextContent(/B\.C\.E\.|C\.E\./);
+});
+
+it('on touch the contemporaries header says how to set the year, not that it follows the pointer (design M-5)', async () => {
+   mockMedia([ '(max-width: 760px), (pointer: coarse)' ]);
+   try {
+      renderView('?year=-600&win=-700..-500');
+      const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
+      expect(heading).toHaveTextContent('Contemporaries in Tap the chart to set the year');
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
 
 it('counts the filters that differ from their defaults', () => {
    const roots = checkedCore.regions.filter(r => !r.parent);
@@ -444,11 +578,12 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
 it('puts the selected person’s exact year on the axis and lets the flag caption give way when they clash', async () => {
    renderView('?win=-660..-560&sel=jeremiah&year=-585');
    const strip = await waitFor(() => {
-      const el = document.querySelector('.regions-cursor');
+      const el = document.querySelector('.regions-axis');
       expect(el?.querySelector('text.regions-axis-selected')).toBeTruthy();
       return el!;
    });
-   expect(strip.querySelector('text.regions-axis-selected')).toHaveTextContent(/^581/);
+   // Death 581 B.C.E., and the exact start of his work as a prophet, 647.
+   expect([ ...strip.querySelectorAll('text.regions-axis-selected') ].map(node => node.textContent)).toEqual([ '647', '581' ]);
    expect(strip).toHaveAttribute('data-caption-clash');
 });
 
@@ -525,10 +660,43 @@ it('shows a live pointer year and persists it once on leaving the chart', async 
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 623 });
    expect(window.location.search).toContain('year=-600');
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 860 });
-   await waitFor(() => expect(host.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
+   await waitFor(() => expect(document.querySelector('.regions-axis .tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
    expect(window.location.search).toContain('year=-600');
    fireEvent.pointerLeave(host, { pointerType: 'mouse' });
    expect(window.location.search).toContain('year=-500');
+});
+
+it('a compressed lane answers anywhere on its strip with the cell’s years, short counts and "click = expand" (R2-11)', async () => {
+   renderView('?win=-700..-500');
+   fireEvent.click(await screen.findByRole('button', { name: 'Collapse Judah' }));
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 40));
+   const strip = lane.querySelector('g.regions-hit > rect[fill="transparent"]')!;
+   fireEvent.pointerMove(strip, { pointerType: 'mouse', clientX: 152, clientY: 20 });
+   const card = await screen.findByRole('tooltip');
+   expect(card).toHaveTextContent(/^Judah · 701–699 B\.C\.E\./);
+   expect(card).toHaveTextContent(/\d+ (person|people) · \d+ events? · \d+ chapters? written/);
+   expect(card).toHaveTextContent('click = expand');
+});
+
+it('narrow: the flag has no caption, the year is read at the left edge, and dragging the flag pins a new year (R2-4)', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?year=-600&win=-800..-400');
+      const svg = await screen.findByRole('img', { name: /^Judah/ });
+      const host = svg.closest('.regions-chart')!;
+      vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
+      const axis = document.querySelector('.regions-axis')!;
+      expect(axis).toHaveAttribute('data-bare');
+      expect(axis.querySelector('.tl-year-readout')).toHaveTextContent(`Year · ${formatYear(-600, 'en')}`);
+      const hit = axis.querySelector('.tl-year-flag-hit')!;
+      fireEvent.pointerDown(hit, { clientX: 623, button: 0, pointerId: 1 });
+      fireEvent.pointerMove(hit, { clientX: 860, pointerId: 1 });
+      fireEvent.pointerUp(hit, { clientX: 860, pointerId: 1 });
+      await waitFor(() => expect(axis.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')), { timeout: 4000 });
+      expect(screen.getByRole('button', { name: 'Release the year' })).toBeInTheDocument();
+      await waitFor(() => expect(window.location.search).toContain('year=-500'), { timeout: 4000 });
+   } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
 function touch(host: Element, type: string, xs: number[]) {

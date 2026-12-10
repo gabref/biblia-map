@@ -6,11 +6,13 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
-import type { Chapter, Person, TimelineEvent, When } from '../../../timeline/contract';
+import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, type LaneContent, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
+// Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
+// so the tests below that rewrite a person or a chapter in place change only their own copy (review M-8).
 beforeEach(async () => {
    clearTimelineCache();
    store = await readyStore('all', FIRST_FILES.regions);
@@ -194,7 +196,7 @@ describe('names of bars that run past the window (R-2)', () => {
       return { scale, rows, periods: rows.flatMap(r => r.periods.map(p => ({ ...p, row: r }))) };
    }
 
-   it('puts the name on the visible start, above the bar, and gives the row 20 units', () => {
+   it('puts the name on the visible start, above the bar, and gives the row 24 units (R2-13)', () => {
       const { scale, periods } = marks([ -625, -610 ]);
       const crossing = periods.filter(p => p.x2 >= scale.mainEnd - 0.5 && p.label);
       expect(crossing.length).toBeGreaterThan(0);
@@ -203,11 +205,11 @@ describe('names of bars that run past the window (R-2)', () => {
          expect(p.labelY).toBeLessThan(p.y);
       }
       const row = crossing[0].row;
-      for (const p of crossing) expect(p.labelY).toBe(p.y - 7);
-      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 20);
+      for (const p of crossing) expect(p.labelY).toBe(p.y - 8);
+      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 24);
    });
 
-   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 20)', () => {
+   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 24)', () => {
       const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
       const [ first ] = jeremiah.periods;
       const later = { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first;
@@ -224,6 +226,21 @@ describe('names of bars that run past the window (R-2)', () => {
          for (const [ i, a ] of periods.entries()) for (const b of periods.slice(i + 1)) {
             if (a.row !== b.row || a.y !== b.y) continue;
             expect(a.x2 <= b.x1 || b.x2 <= a.x1, `${a.person.id} and ${b.person.id} share y ${a.y}`).toBe(true);
+         }
+      }
+   });
+
+   it('never lets two name boxes of one lane intersect (R2-13)', () => {
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
+      const [ first ] = jeremiah.periods;
+      jeremiah.periods = [ first, { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first ];
+      for (const window of [ [ -625, -610 ], [ -660, -560 ] ] as Array<[ number, number ]>) {
+         const { periods } = marks(window);
+         const boxes = periods.filter(p => p.label).map(p => ({ p, x1: p.labelX, x2: p.labelX + textWidth(p.label), y1: p.labelY - 9, y2: p.labelY + 2 }));
+         for (const [ i, a ] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+            if (a.p.row !== b.p.row) continue;
+            const apart = a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1;
+            expect(apart, `${a.p.label} / ${b.p.label}`).toBe(true);
          }
       }
    });
@@ -257,6 +274,46 @@ describe('regionTicks (R-1)', () => {
    });
 });
 
+describe('regionTicks: the era by the Main view’s rule at every width (design review N-1, M-2)', () => {
+   const era = (t: { label: string; year: number }) => t.year > 0 || /B\.C\.E\./.test(t.label);
+   const phone = (window: [ number, number ]) => regionTicks(regionScale(store.core().axis, [], window), 'en',
+      { selected: [], notable: [] }, { scroll: true }).filter(t => t.label);
+   const slices = (ticks: ReturnType<typeof phone>) => {
+      const out: Array<typeof ticks> = [];
+      // From the end of the lane-name gutter (150 units, one px each on a phone) to the right edge.
+      for (let left = 150; left + 390 <= VIEW_WIDTH; left += 15) out.push(ticks.filter(t => t.x >= left && t.x <= left + 390));
+      return out;
+   };
+   it('phone, 301 B.C.E. to 100 C.E.: a B.C.E. label within 180 px of a C.E. one carries the era', () => {
+      const ticks = phone([ -300, 100 ]);
+      const ce = ticks.filter(t => t.year > 0).map(t => t.x);
+      expect(ce.length).toBeGreaterThan(0);
+      for (const t of ticks.filter(t => t.year <= 0 && ce.some(x => Math.abs(x - t.x) < 180))) expect(t.label).toMatch(/B\.C\.E\./);
+      const lastBce = ticks.filter(t => t.year <= 0).at(-1)!;
+      expect(lastBce.label).toMatch(/B\.C\.E\./);
+   });
+   it('phone, 1012 to 427 B.C.E.: every 390 px slice has a label with the era and four or more labels', () => {
+      for (const slice of slices(phone([ -1011, -426 ]))) {
+         expect(slice.some(era)).toBe(true);
+         expect(slice.length).toBeGreaterThanOrEqual(4);
+      }
+   });
+   it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
+      for (const [ font, scroll ] of [ [ 11, true ], [ 11, false ], [ 13, false ] ] as const) {
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll });
+         const shown = ticks.filter(t => t.label);
+         expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
+         shown.forEach((t, i) => { if (i) expect(labelBox(t, font)[0] - labelBox(shown[i - 1], font)[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
+      }
+   });
+   it('a wider drawing than the screen asks the era more often in drawing units', () => {
+      const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
+      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx })
+         .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
+      expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
+   });
+});
+
 describe('axis years (round 2)', () => {
    const lane = (over: Partial<LaneContent>): LaneContent => ({ region: { id: 'r' } as LaneContent['region'], children: [], periods: [], kings: [],
       events: [], chapters: [], groups: [], ...over });
@@ -282,11 +339,19 @@ describe('axis years (round 2)', () => {
       const span = { kind: 'event', row: { when: { from: instant(-600), to: instant(-590) } } } as unknown as EntryRef;
       expect(selectedYears(span)).toEqual([]);
       expect(selectedYears({ kind: 'event', row: { when: instant(-587) } } as unknown as EntryRef)).toEqual([ -587 ]);
+      // A king: no birth or death, the reign's exact start and end (Josiah, 659-629 B.C.E.). An open side or a vague bound adds nothing.
+      const josiah = { kind: 'person', row: { born: null, died: null, periods: [
+         { when: { from: instant(-658), to: instant(-628) } },
+         { when: { from: instant(-620, 'circa'), to: null } },
+         { when: { from: instant(-610, 'between'), to: instant(-600, 'after') } },
+         { when: instant(-605) },
+      ] } } as unknown as EntryRef;
+      expect(selectedYears(josiah)).toEqual([ -658, -628, -620, -605 ]);
       expect(selectedYears({ kind: 'chapter', row: { written: instant(-580, 'circa') } } as unknown as EntryRef)).toEqual([ -580 ]);
       expect(selectedYears(null)).toEqual([]);
    });
    it('a selected year is labelled exactly on the axis, a round one gives way', () => {
-      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [], eraOnEvery: false });
+      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [] });
       const mark = ticks.find(t => t.year === -600)!;
       expect(mark).toMatchObject({ kind: 'selected', label: '601' });
    });
@@ -305,4 +370,148 @@ describe('stripLabels (selected years are never hidden)', () => {
       expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
       expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
    });
+});
+
+describe('known years only (R2-1)', () => {
+   const at = (lo: number | null, hi: number | null = lo, q = 'exact') => ({ lo, hi, q, p: 'year' }) as unknown as Instant;
+   const span = (from: Instant | null, to: Instant | null) => ({ from, to }) as unknown as When;
+   function joseph(): Person {
+      const person = store.people().find(p => p.id === 'jeremiah')!;
+      const [ original ] = person.periods;
+      // Like Joseph: three periods, the last "governed 1737 B.C.E.–?", his death (1657 B.C.E.) in the data.
+      person.born = at(-1766, -1766, 'circa');
+      person.died = at(-1656);
+      person.periods = [ { ...original, when: span(at(-1766), at(-1749)) }, { ...original, when: span(at(-1749), at(-1736)) },
+         { ...original, role: 'governed', when: span(at(-1736), null) } ];
+      return person;
+   }
+
+   it('ends an open period at the known death', () => {
+      expect(periodBounds(joseph(), 2)).toEqual({ lo: -1736, hi: -1656, openStart: false, openEnd: false });
+   });
+   it('falls back to the next period, then to the known bound itself (a zero-length bar that fades)', () => {
+      const person = joseph();
+      person.died = null;
+      person.periods[1] = { ...person.periods[1], when: span(at(-1749), null) };
+      expect(periodBounds(person, 1)).toMatchObject({ lo: -1749, hi: -1736, openEnd: false });
+      expect(periodBounds(person, 2)).toEqual({ lo: -1736, hi: -1736, openStart: false, openEnd: true });
+   });
+   it('starts an open period at the birth, else the end of the previous one, else its own end', () => {
+      const person = joseph();
+      person.periods[0] = { ...person.periods[0], when: span(null, at(-1749)) };
+      expect(periodBounds(person, 0)).toMatchObject({ lo: -1766, openStart: false });
+      person.periods[1] = { ...person.periods[1], when: span(null, at(-1736)) };
+      expect(periodBounds(person, 1)).toMatchObject({ lo: -1749, openStart: false });
+      person.born = null;
+      expect(periodBounds(person, 0)).toEqual({ lo: -1749, hi: -1749, openStart: true, openEnd: false });
+   });
+   it('uses the one bound of an "after" or "before" edge for its side, and draws nothing when both sides are unknown', () => {
+      const person = joseph();
+      person.periods[2] = { ...person.periods[2], when: span(at(-1736), at(-1013, null, 'after')) };
+      expect(periodBounds(person, 2)).toMatchObject({ lo: -1736, hi: -1013 });
+      person.periods[2] = { ...person.periods[2], when: at(-1014, null, 'after') as unknown as When };
+      expect(periodBounds(person, 2)).toMatchObject({ lo: -1014, hi: -1014 });
+      person.periods[2] = { ...person.periods[2], when: span(null, null) };
+      expect(periodBounds(person, 2)).toBeNull();
+   });
+   it('leaves a person out of a later window and out of the contemporaries once the known years are over', () => {
+      const person = joseph();
+      const lanes = laneContents(store, scaleFor([ -630, -590 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(lanes.flatMap(l => l.periods).some(p => p.person === person)).toBe(false);
+      expect(contemporaries(store, -620).flatMap(g => g.people).some(p => p.person === person)).toBe(false);
+      expect(contemporaries(store, -1700).flatMap(g => g.people).some(p => p.person === person)).toBe(true);
+   });
+   it('keeps a chapter dated "after" a year out of a window that does not hold that year (no clamp to the edge)', () => {
+      const chapter = store.chapters().find(c => c.id === 'jeremiah-25')!;
+      chapter.written = at(-732, null, 'after') as unknown as When;
+      const lanes = laneContents(store, scaleFor([ -660, -560 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(lanes.flatMap(l => l.chapters)).not.toContain(chapter);
+      const wide = laneContents(store, scaleFor([ -760, -560 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(wide.flatMap(l => l.chapters)).toContain(chapter);
+   });
+   it('draws the fade on the side that fell back', () => {
+      const person = joseph();
+      person.died = null;
+      const lanes = laneContents(store, scaleFor([ -1800, -1700 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      const periods = lanes.flatMap(l => l.periods).filter(p => p.person === person);
+      expect(fadesEnd(periods.find(p => p.index === 2)!)).toBe(true);
+      expect(fadesStart(periods.find(p => p.index === 1)!)).toBe(false);
+   });
+});
+
+describe('era-weighted full view (R2-5)', () => {
+   it('gives the first century room in the full view and stays linear inside a window', () => {
+      const full = regionScale(store.core().axis, regionEras(store), null);
+      // The fixture's first-century era (2 B.C.E.–100 C.E.): 23 units on a linear axis, about 63 weighted.
+      expect(full.x(100)! - full.x(-1)!).toBeGreaterThan(60);
+      expect(full.mainStart).toBe(150);
+      expect(full.mainEnd).toBe(1096);
+      // Past 100 C.E. the full view has no x: yearX clamps to the drawn window.
+      expect(yearX(full, 500)).toBe(full.mainEnd);
+      const window = regionScale(store.core().axis, regionEras(store), [ -700, -500 ]);
+      expect(window.x(-600)! - window.x(-700)!).toBeCloseTo(window.x(-500)! - window.x(-600)!);
+      expect(yearsPerUnit(window, 400)).toBeCloseTo(200 / 946);
+      expect(yearsPerUnit(full, 1000)).toBeLessThan(yearsPerUnit(full, 200));
+   });
+   it('lets a window run past 100 C.E.', () => {
+      const late = regionScale(store.core().axis, regionEras(store), [ 80, 2050 ]);
+      expect(late.x(2000)).toBeLessThanOrEqual(late.mainEnd);
+      expect(late.visible(300, 400)).toBe(true);
+   });
+});
+
+describe('chapter dots and book labels (R2-2, R2-9)', () => {
+   const ch = (book: number, chapter: number) => ({ id: `${book}-${chapter}`, book, chapter }) as unknown as Chapter;
+   const big = chapterDotSize(100), small = chapterDotSize(585);
+
+   it('labels the largest cluster first and counts its overflow', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const points = [ ...Array.from({ length: 52 }, (_, i) => ({ chapter: ch(24, i + 1), x: 600, overflow: i > 20 })),
+         ...Array.from({ length: 3 }, (_, i) => ({ chapter: ch(11, i + 1), x: 602 })) ];
+      const labels = bookLabels(points, scale, small, 0, 'en');
+      expect(labels[0]).toMatchObject({ book: 24, name: 'Jeremiah · 52' });
+      expect(labels.some(l => l.book === 11)).toBe(false);
+   });
+   it('gives a book written in two places two labels, the short form for small clusters of small dots', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const points = [ { chapter: ch(24, 1), x: 300 }, { chapter: ch(24, 2), x: 310 }, { chapter: ch(24, 3), x: 800 } ];
+      const labels = bookLabels(points, scale, small, 0, 'en');
+      expect(labels).toHaveLength(2);
+      expect(labels.every(l => l.name === 'Jer')).toBe(true);
+      expect(bookLabels(points, scale, big, 0, 'en')[0].name).toBe('Jeremiah');
+   });
+   it('keeps a lane of chapters written in one year within 3 columns of it, in chapter order', () => {
+      const scale = scaleFor([ -1011, -426 ]);
+      const chapters = store.chapters().filter(c => c.regions[0] === 'judah');
+      const written = { lo: -579, hi: -579, q: 'exact', p: 'year' } as unknown as When;
+      const many = Array.from({ length: 104 }, (_, i) => ({ ...chapters[0], id: `x-${i}`, book: 24, chapter: 104 - i, written }));
+      const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: new Set([ 'judah' ]) });
+      lanes[0].chapters = many;
+      const row = chartLayout(lanes, scale, new Set(), null, 'en', desktop)[0].rows[0];
+      const x = scale.x(-579)!;
+      for (const dot of row.chapters) expect(Math.abs(dot.x - x)).toBeLessThanOrEqual(3 * small.cell + small.cell / 2);
+      const placed = row.chapters.filter(d => !d.overflow).map(d => d.chapter.chapter);
+      expect(placed).toEqual([ ...placed ].sort((a, b) => a - b));
+      const firstPlaced = row.chapters.findIndex(d => !d.overflow);
+      expect(row.chapters.slice(firstPlaced).some(d => d.overflow)).toBe(false);
+   });
+});
+
+it('labels a narrow kingdom box with its short name when the full name does not fit (design M-7)', () => {
+   const scale = scaleFor([ -1900, -230 ]);
+   const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
+   const groups = chartLayout(lanes, scale, new Set(), null, 'en', desktop).flatMap(f => f.rows.flatMap(r => r.groups));
+   const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
+   expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
+   expect(babylon.label).toBe('Babylon');
+});
+
+it('places the labels again for a larger font: selected kept, the rest blanked when they collide (design M-10)', () => {
+   const tick = (year: number, x: number, kind: 'selected' | 'round' | 'notable') =>
+      ({ x, year, label: String(1 - year), zone: 'main' as const, kind, anchor: 'middle' as const });
+   // 30 units apart: clear at 11 px, too close at 13 px for three-digit labels.
+   const ticks = [ tick(-600, 100, 'round'), tick(-580, 128, 'selected'), tick(-560, 300, 'notable'), tick(-540, 326, 'round') ];
+   const spaced = respaceTicks(ticks, 13);
+   expect(spaced.map(t => t.label)).toEqual([ '', '581', '561', '' ]);
+   expect(respaceTicks(ticks, 4).map(t => t.label)).toEqual(ticks.map(t => t.label));
 });

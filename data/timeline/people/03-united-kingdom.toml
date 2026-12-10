@@ -9,6 +9,7 @@ confidence = "medium"
 [[people]]
 id = "saul"
 name = { en = "Saul (king)", it = "Saul (re)" }
+short = { en = "Saul", it = "Saul" }
 sex = "male"
 roles = ["king"]
 died = { year = "1078 BCE", confidence = "medium", notes = "Stored value kept. 1117 + 40 years of reign (Acts 13:21), counted inclusively: 1117 - 40 + 1 = 1078 BCE." }

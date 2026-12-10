@@ -375,6 +375,7 @@ pub struct Manifest {
 pub struct Region {
    pub id: String,
    pub name: LangText,
+   pub short: Option<LangText>,
    pub aliases: Vec<String>,
    pub parent: Option<String>,
    pub top: String,
@@ -574,6 +575,7 @@ pub struct RelatedFrom {
 pub struct Person {
    pub id: String,
    pub name: LangText,
+   pub short: Option<LangText>,
    pub aliases: Vec<String>,
    pub sex: Option<Sex>,
    pub scope: Scope,

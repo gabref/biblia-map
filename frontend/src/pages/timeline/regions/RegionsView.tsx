@@ -42,6 +42,7 @@ function toggle<T>(set: ReadonlySet<T>, id: T): Set<T> {
    return next;
 }
 const NONE: ReadonlySet<string> = new Set();
+const FLAG_TOP = 4;
 
 /** What the selection sheet shows (design 4.5): the selected person, or the events under one tap. */
 type Sheet = { kind: 'person' } | { kind: 'chapter'; id: string } | { kind: 'events'; ids: string[]; picked: string | null };
@@ -214,7 +215,8 @@ function RegionsAxis({ scale, ticks, header, year: fallback, pinned, hasLanes, y
                      className={selected ? 'regions-axis-selected' : 'regions-tick'}>{tick.label}</text>;
                })}
             </WindowTrack>
-            {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={viewWidth} height={0} onDrag={onDrag} />}
+            {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={viewWidth} height={0}
+               top={bare ? undefined : FLAG_TOP} onDrag={onDrag} />}
          </svg>
       </div>
       {narrow && <YearReadout year={year} pinned={pinned} />}
@@ -482,7 +484,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    // edge instead of hanging over the lane under it (code review N-3).
    // On mouse screens reserve a separate row for the flag and caption, even while the cursor moves.
    const header = Math.max(HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0)
-      + (narrow || touch ? 0 : 8), narrow || touch ? YEAR_FLAG_HIT : 0);
+      + (narrow || touch ? 0 : 8 + FLAG_TOP), narrow || touch ? YEAR_FLAG_HIT : 0);
 
    // Collapsed lanes stay local (5.9). When narrow they follow the window until a lane is toggled by hand;
    // a new window derives them again. From 900px only the hand-made set counts, as before.

@@ -50,6 +50,9 @@ it('orders a family top to bottom and leaves unknown edges open', async () => {
    const rows = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(), maxRows: 6 });
    expect(rows.find(r => r.person.id === 'abraham')!.row).toBeLessThan(rows.find(r => r.person.id === 'isaac')!.row);
    expect(rows.find(r => r.person.id === 'jeremiah')).toMatchObject({ bornKnown: false, diedKnown: true });
+   const compact = packPeople(store.people(), mainScale(store, null, widths), { hot: new Set(['jeremiah']), maxRows: 3, compact: true });
+   expect(compact.every(row => row.row < 3)).toBe(true);
+   expect(compact.find(r => r.person.id === 'jeremiah')?.row).toBe(0);
 });
 it('matches only explicit targets, dates and future fulfilments', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
@@ -329,4 +332,14 @@ it('counts the chapters written and the landings on each year of the two axes', 
    if (low.length) expect(total(axisCounts(store.chapters(), [], { hideLow: true }).referred)).toBeLessThan(all);
    if (prophetic.length) expect(total(axisCounts(store.chapters(), [], { prophecyLane: true }).referred)).toBeLessThan(all);
    expect(low.length + prophetic.length).toBeGreaterThan(0);
+});
+
+it('fits the compact drawing using shorter lanes and chapter stacks, not smaller text', () => {
+   const lanes = new Set(['writing', 'events', 'people', 'world', 'prophecies'] as const);
+   const compact = laneOffsets(lanes, 5, true);
+   expect(compact).toMatchObject({ writingAxis: 156, referredAxis: 250, height: 665 });
+   expect(laneOffsets(lanes, 5, true, true).referredAxis - compact.referredAxis).toBe(52);
+   const cell = chapterCell(Array(130).fill(400), false, 24, undefined, undefined, 80);
+   expect(Math.max(...cell.rows.map(r => r.row))).toBe(15);
+   expect(cell.cell).toBe(5);
 });

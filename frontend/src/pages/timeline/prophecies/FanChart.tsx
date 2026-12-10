@@ -98,11 +98,12 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const changeWindow = (w: ChartWindow | null) => setViewParams({ win: formatWindow(w && clampWindow(...w, bounds)) });
    const chart = useChartScroll();
    const drawing = chart.host;
+   const svg = useRef<SVGSVGElement>(null);
    /**
     * The drawing's width in viewBox units: FAN.W, or the box's own width where that is narrower (font-aware layout), so
     * the 11-unit text prints at 11 px or more and the labels are packed at that size. The zones keep their share of it.
     */
-   const { width: W, box } = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W);
+   const { width: W, box } = useDrawnWidth(() => svg.current, FAN.W, true);
    const { modern: modernWidth, future: futureWidth } = filters;
    const modern = modernWidth * W / FAN.W, future = futureWidth * W / FAN.W;
    const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
@@ -325,7 +326,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
       }}>
-         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
+         <svg ref={svg} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>

@@ -168,3 +168,22 @@ it('moves the compact axis suffix earlier without blanking a busy year near C.E.
    expect(out.map(t => t.label)).toEqual(['4026 B.C.E.', '1728 B.C.E.', '1117', '997', '100 C.E.']);
    expectClear(out);
 });
+
+it('uses the closest fitting compact Main carrier, but not the endpoint’s neighbour or one beside a named plate', () => {
+   const ticks = [tick(-4025, 0), tick(-2999, 100, 'notable'), tick(-1116, 200, 'notable'),
+      tick(-459, 290, 'notable'), tick(100, 370)];
+   const options = { locale: 'en', preserveNotable: true, preferLate: true } as const;
+   expect(placeEraLabels(ticks, options).map(t => t.label))
+      .toEqual(['4026 B.C.E.', '3000', '1117', '460 B.C.E.', '100 C.E.']);
+   expect(placeEraLabels(ticks, { ...options, bceAt: [310] }).map(t => t.label))
+      .toEqual(['4026 B.C.E.', '3000', '1117', '460', '100 C.E.']);
+   expect(placeEraLabels(ticks, { ...options, obstacles: [[225, 245], [315, 335]] }).map(t => t.label))
+      .toEqual(['4026 B.C.E.', '3000', '1117', '460', '100 C.E.']);
+});
+
+it('guarantees a B.C.E. carrier even when every compact candidate is blocked by a protected tick', () => {
+   const ticks = [tick(-899, 0, 'notable'), tick(-799, 36, 'notable'), tick(100, 74)];
+   const out = placeEraLabels(ticks, { locale: 'en', preserveNotable: true });
+   expect(out.map(t => t.label)).toEqual(['900 B.C.E.', '', '100 C.E.']);
+   expectClear(out);
+});

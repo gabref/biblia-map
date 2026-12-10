@@ -199,7 +199,7 @@ export function drawnWidth(box: number, natural: number, scroll: boolean): numbe
    // Fixed gutters still need space in a very small embedded box.
    return Math.max(Math.ceil(natural * 0.6 / DRAWN_STEP), Math.floor(box / DRAWN_STEP)) * DRAWN_STEP;
 }
-export function useDrawnWidth(measure: () => HTMLElement | null, natural: number) {
+export function useDrawnWidth(measure: () => Element | null, natural: number, exact = false) {
    const scroll = useTimelineScroll();
    const [ box, setBox ] = useState(0);
    const latest = useRef(measure);
@@ -207,7 +207,7 @@ export function useDrawnWidth(measure: () => HTMLElement | null, natural: number
    useLayoutEffect(() => {
       const el = latest.current();
       if (!el) return;
-      const read = () => el.clientWidth;
+      const read = () => (exact && el.getBoundingClientRect().width) || el.clientWidth;
       setBox(read());
       if (scroll || typeof ResizeObserver === 'undefined') return;
       let frame = 0, settle = 0;
@@ -223,7 +223,7 @@ export function useDrawnWidth(measure: () => HTMLElement | null, natural: number
       });
       observer.observe(el);
       return () => { observer.disconnect(); cancelAnimationFrame(frame); clearTimeout(settle); };
-   }, [ scroll ]);
+   }, [ scroll, exact ]);
    return { width: drawnWidth(box, natural, scroll), box: box || natural };
 }
 

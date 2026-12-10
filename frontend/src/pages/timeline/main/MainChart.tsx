@@ -371,6 +371,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const coarse = useMediaQuery('(pointer: coarse)');
    /** Touch or narrow (M-2): nothing to hover, so the year line is always set. */
    const touch = narrow || coarse;
+   const shortScreen = useMediaQuery('(max-height: 800px)');
+   const compact = !touch && shortScreen;
+   const laneRows = compact ? 3 : 6;
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -528,9 +531,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
       return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
    }, [store]);
-   const offsets = useMemo(() => laneOffsets(lanes, detailRows), [lanes, detailRows]);
+   const pinned = pins.length > 0;
+   const offsets = useMemo(() => laneOffsets(lanes, detailRows, compact, pinned), [lanes, detailRows, compact, pinned]);
    const { height, writingAxis, referredAxis } = offsets;
-   const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, !!window), [chapters, scale, !!window]);
+   const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, !!window, compact ? 80 : undefined), [chapters, scale, !!window, compact]);
    const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
    // 'numbered' only when a square really shows its number: with the 10px floor a 13px block may have none (review n-9).
    const anyNumber = numbered && [...numberFonts.values()].some(font => font !== null);
@@ -580,16 +584,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const { bible, world, people, powers } = useMemo(() => {
       const events = store.events().filter(e => e.kind === 'event' && (minor || e.importance !== 'minor'));
       return {
-         bible: lanes.has('events') ? eventRows(events.filter(e => e.scope === 'bible'), scale, locale, hot, selected, 6) : [],
+         bible: lanes.has('events') ? eventRows(events.filter(e => e.scope === 'bible'), scale, locale, hot, selected, laneRows) : [],
          world: lanes.has('world') ? eventRows(events.filter(e => e.scope === 'world'), scale, locale, hot, selected, 3) : [],
-         people: lanes.has('people') ? packPeople(store.people().filter(p => minor || p.importance !== 'minor'), scale, { hot: peopleHot, maxRows: 6, locale }) : [],
+         people: lanes.has('people') ? packPeople(store.people().filter(p => minor || p.importance !== 'minor'), scale, { hot: peopleHot, maxRows: laneRows, locale, compact }) : [],
          powers: lanes.has('world') ? store.core().groups.flatMap(group => {
             const span = group.scope === 'world' && pixels(group.when, scale);
             return span ? [{ group, ...span }] : [];
          }) : [],
       };
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
-   }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, peopleFile.status, eventsFile.status]);
+   }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, laneRows, compact, peopleFile.status, eventsFile.status]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
    // Measured again only when the flag or the chip can have moved, not on every render (final review m-12): the year,
    // the scale, and the focus and lanes, which move the lane rows the flag head sits over (W2 review n-5). Scrolls and

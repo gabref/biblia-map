@@ -204,12 +204,10 @@ describe('names of bars that run past the window (R-2)', () => {
          expect(p.labelX).toBe(p.x1 + 4);
          expect(p.labelY).toBeLessThan(p.y);
       }
-      const row = crossing[0].row;
       for (const p of crossing) expect(p.labelY).toBe(p.y - 8);
-      expect(row.height).toBeGreaterThanOrEqual(row.periods.length * 24);
    });
 
-   it('keeps a later bar of the same lane off the row of a crossing bar (pitch 24)', () => {
+   it('keeps a later bar of the same lane off the row of a crossing bar', () => {
       const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
       const [ first ] = jeremiah.periods;
       const later = { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first;
@@ -218,6 +216,25 @@ describe('names of bars that run past the window (R-2)', () => {
       const own = periods.filter(p => p.person.id === 'jeremiah');
       expect(own).toHaveLength(2);
       expect(own[0].y).not.toBe(own[1].y);
+   });
+
+   it('tries the short name beside the bar before making only the wrapped row taller', () => {
+      const jeremiah = store.people().find(p => p.id === 'jeremiah')!;
+      const [ first ] = jeremiah.periods;
+      jeremiah.name = { en: 'Jeremiah with a long descriptive label' };
+      const scale = scaleFor([-700, -500]);
+      const nearEnd = Math.round(scale.invert(scale.mainEnd - 48)!);
+      jeremiah.periods = [-620, nearEnd, -500].map(end => ({ ...first,
+         when: { from: { lo: -650, hi: -650, q: 'exact', p: 'year' }, to: { lo: end, hi: end, q: 'exact', p: 'year' } } }));
+      jeremiah.short = { en: 'Jer' };
+      const own = marks([-700, -500]).periods.filter(p => p.person === jeremiah);
+      expect(own).toHaveLength(3);
+      expect(own.map(p => p.labelY - p.y)).toEqual([4, 4, -8]);
+      expect(own[1].label).toBe('Jer');
+      expect(own[1].y - own[0].y).toBe(13);
+      jeremiah.periods.pop();
+      const withoutWrap = marks([-700, -500]).periods.find(p => p.person === jeremiah)!;
+      expect(own[2].row.height - withoutWrap.row.height).toBeCloseTo(24);
    });
 
    it('never draws two bars on top of each other in a 100-year window', () => {

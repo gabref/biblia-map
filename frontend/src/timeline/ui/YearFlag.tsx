@@ -27,8 +27,8 @@ export const YEAR_FLAG_SLOP = 4;
  * phone can move the year without hovering (X-3). Pass `onDrag` for touch or narrow layouts, or when the year is pinned:
  * the handle covers 44 px under the top of the line, which on desktop in follow mode would sit under the cursor.
  */
-export function YearFlag({ x, year, pinned, viewWidth, height, onDrag }: {
-   x: number; year: number; pinned: boolean; viewWidth: number; height: number; onDrag?(clientX: number): void;
+export function YearFlag({ x, year, pinned, viewWidth, height, top, onDrag }: {
+   x: number; year: number; pinned: boolean; viewWidth: number; height: number; top?: number; onDrag?(clientX: number): void;
 }): React.ReactElement {
    const label = formatYear(year, useLocale());
    const caption = useYearFlagCaption(pinned);
@@ -38,7 +38,7 @@ export function YearFlag({ x, year, pinned, viewWidth, height, onDrag }: {
    const fits = right + textWidth(caption) < viewWidth;
    const { mark, on } = yearMarkColors(pinned);
    const hitWidth = Math.max(YEAR_FLAG_HIT, width);
-   return <g className="tl-year-flag" pointerEvents="none">
+   return <g className="tl-year-flag" pointerEvents="none" transform={top === undefined ? undefined : `translate(0 ${top})`}>
       <line x1={x} x2={x} y1={0} y2={height} stroke={mark} strokeWidth={pinned ? 1.8 : 1.2} strokeDasharray={pinned ? undefined : '4 3'} />
       <rect x={left} y={0} width={width} height={18} rx={4} fill={mark} />
       {pinned && <Pin x={left + 4} y={3} size={12} color={on} />}

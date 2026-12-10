@@ -28,6 +28,10 @@ export interface EraOptions<T extends Tick = Tick> {
    selectedEra?: boolean;
    /** Compact non-scrolling axes: keep notable years and era boundaries and try a different carrier if a suffix will not fit. */
    preserveNotable?: boolean;
+   /** Main's mouse axis picks one additional carrier nearest C.E., unless a selected plate already says B.C.E. */
+   preferLate?: boolean;
+   /** Fan range labels need more clearance than two ordinary ticks. */
+   obstacleGap?: number;
    /**
     * Labels drawn elsewhere on the label row (the Main view's plates): an era label may not touch one, and they never
     * carry the era for the plain labels.
@@ -82,7 +86,7 @@ function blank<T extends Tick>(tick: T): T { return { ...tick, label: '', anchor
  */
 export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: EraOptions<T>): T[] {
    const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, preserveNotable = false, font = TICK_FONT, gap = TICK_LABEL_GAP, selectedEra = false,
-      obstacles = [], ceAt = [], bceAt = [], host = {} } = options;
+      obstacles = [], obstacleGap = gap, ceAt = [], bceAt = [], preferLate = false, host = {} } = options;
    const { scope = () => true, giveWay = blank } = host;
    const bare = (tick: Tick) => tickLabel(tick.year, locale, false), full = (tick: Tick) => tickLabel(tick.year, locale, true);
    /** A plain B.C.E. label: in scope, not selected, its text the year bare or with the era (not a range or a word). */
@@ -105,12 +109,12 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    const row = (tick: Tick) => tick.row ?? 0;
    const leave = (i: number) => { out[i] = giveWay(out[i]!); };
    /** Put the era on label i if its wider text has room; the labels in the way that may give way do. */
-   function dress(i: number): boolean {
+   function dress(i: number, fallback = false): boolean {
       const dressed = { ...out[i]!, label: full(out[i]!) };
       const box = labelBox(dressed, font);
-      if (obstacles.some(o => boxesOverlap(box, o, gap))) return false;
+      if (obstacles.some(o => boxesOverlap(box, o, obstacleGap))) return false;
       const hits = order.filter(j => j !== i && shown(j) && row(out[j]!) === row(dressed) && boxesOverlap(box, labelBox(out[j]!, font), gap));
-      if (!hits.every(j => !protectedYear(j) && yields(out[j]!, carriers.has(j)))) return false;
+      if (!hits.every(j => fallback ? plain(j) && !carriers.has(j) : !protectedYear(j) && yields(out[j]!, carriers.has(j)))) return false;
       for (const j of hits) leave(j);
       out[i] = dressed;
       return true;
@@ -127,7 +131,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
          continue;
       }
       const first = lastEra === -Infinity;
-      if (!first && !forced && out[i]!.x - lastEra < repeat) {
+      if (!first && (preferLate || (!forced && out[i]!.x - lastEra < repeat))) {
          if (named(i)) out[i] = { ...out[i]!, label: bare(out[i]!) };
          continue;
       }
@@ -138,16 +142,24 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the one before it
    // takes it, and so on (review n-7). A selected label or an obstacle between it and C.E. that names B.C.E. says it for
    // them.
-   let before = firstCe;
-   for (let guard = 0; ce.length && guard < 8; guard++) {
-      const i = order.filter(j => plain(j) && out[j]!.x < before).at(-1);
-      if (i === undefined || named(i)) break;
-      const x = out[i]!.x;
-      if (bceAt.some(at => at > x && at < firstCe)) break;
-      if (order.some(j => selected(j) && named(j) && out[j]!.x > x && out[j]!.x < firstCe)) break;
-      if (dress(i)) { carriers.add(i); break; }
-      if (protectedYear(i)) before = x;
-      else leave(i);
+   const beforeCe = order.filter(i => plain(i) && out[i]!.x < firstCe);
+   const covered = (x: number) => bceAt.some(at => at > x && at < firstCe)
+      || order.some(j => selected(j) && named(j) && out[j]!.x > x && out[j]!.x < firstCe);
+   if (ce.length && (!preferLate || !covered(out[beforeCe[0]]?.x ?? -Infinity))) {
+      for (let k = beforeCe.length - 1; k >= 0; k--) {
+         const i = beforeCe[k];
+         if (named(i) || covered(out[i]!.x)) break;
+         // An extra suffix on the immediate neighbour of the opening carrier adds no context.
+         if (preferLate && k === 1 && named(beforeCe[0])) break;
+         if (dress(i)) { carriers.add(i); break; }
+         if (!protectedYear(i)) leave(i);
+      }
+   }
+   // Compact packing can leave every potential carrier hemmed in by busy years. Ambiguity is worse than losing
+   // a busy label: allow those in the way to yield as a last resort, but never a selected label or a C.E. label.
+   if (preserveNotable && !order.some(i => (plain(i) || selected(i)) && named(i)) && !bceAt.length) {
+      const remaining = order.filter(plain);
+      if (!remaining.reverse().some(i => dress(i, true))) for (const i of remaining) leave(i);
    }
    return out.filter((tick): tick is T => tick !== null);
 }
@@ -157,13 +169,15 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
  * first B.C.E. label that has it, within `nearCe` of C.E., and between the last B.C.E. label and the first C.E. one.
  * `labels`: the labels as placed (only the B.C.E. ones count); `ce`: where C.E. is named.
  */
-export function eraNeeded(labels: readonly Tick[], { locale, ce, nearCe = ERA_EVERY_PX }: {
-   locale: Locale; ce: readonly number[]; nearCe?: number;
+export function eraNeeded(labels: readonly Tick[], { locale, ce, bceAt = [], nearCe = ERA_EVERY_PX }: {
+   locale: Locale; ce: readonly number[]; bceAt?: readonly number[]; nearCe?: number;
 }): (x: number) => boolean {
    const bce = labels.filter(tick => tick.year <= 0 && tick.label);
    const carriers = bce.filter(tick => tick.label === tickLabel(tick.year, locale, true)).map(tick => tick.x);
    const firstCe = Math.min(...ce), lastBce = Math.max(-Infinity, ...bce.map(tick => tick.x));
-   return x => x < Math.min(...carriers) || ce.some(c => Math.abs(c - x) < nearCe) || (ce.length > 0 && x > lastBce && x < firstCe);
+   const firstBce = Math.min(...carriers), plateBeforeCe = bceAt.some(x => x > firstBce && x < firstCe);
+   return x => x < firstBce || (!plateBeforeCe
+      && (ce.some(c => Math.abs(c - x) < nearCe) || (ce.length > 0 && x > lastBce && x < firstCe)));
 }
 
 /** Which eras a label's text names ("607–537 B.C.E.", "2 B.C.E.–33 C.E."); Italian "a.E.V." is not read as "E.V.". */

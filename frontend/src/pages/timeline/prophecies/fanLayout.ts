@@ -4,7 +4,7 @@ import { countYears, isSpan, singleYear, whenBounds, whenMid } from '../../../ti
 import { textWidth } from '../../../timeline/scale/packing';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { labelBox, roundYears, SPAN_ENDS_PX, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
+import { boxesOverlap, labelBox, roundYears, SPAN_ENDS_PX, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
 import { ERA_EVERY_PX, namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import type { Locale } from '../../../i18n';
 
@@ -156,6 +156,8 @@ export interface AxisSpan { lo: number; hi: number; a: number; b: number; wide: 
 export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: number; uncertain?: boolean }
 /** Label rows under the axis (as Track A's `SELECTED_ROWS`). */
 const RANGE_ROWS = 4;
+// Leave extra room for the bold range. Its rendered width can exceed the text-width estimate.
+const RANGE_GAP = 12;
 
 /** The exact year a fulfilment lands on: its single-year date, a period's single-year start (its end across zones). */
 export function exactLanding(f: Fulfilment): number | null {
@@ -220,10 +222,14 @@ export function fanAxisSelection(hits: readonly Hit[], scale: TimeScale, shown: 
  */
 export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[], range: (lo: number, hi: number) => string,
    start: number, end: number): { ticks: Tick[]; ranges: RangeLabel[] } {
-   const out = [ ...ticks ], ranges: RangeLabel[] = [], boxes: Array<{ row: number; lo: number; hi: number }> = [];
+   const ranges: RangeLabel[] = [];
+   const covered = new Set<number>();
+   const rangeBoxes: Array<[number, number]> = [];
+   const boxes: Array<{ row: number; lo: number; hi: number; year?: number }> = [];
    for (const tick of ticks) if (tick.kind === 'selected' && tick.label) {
       const [ lo, hi ] = labelBox(tick);
-      boxes.push({ row: tick.row ?? 0, lo: lo - 4, hi: hi + 4 });
+      // A merged selected label still names other years, not just the range's start.
+      boxes.push({ row: tick.row ?? 0, lo, hi, year: tick.label.includes('–') ? undefined : tick.year });
    }
    for (const span of spans) {
       if (span.wide) continue;
@@ -231,17 +237,24 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
       const width = textWidth(text, TICK_FONT) * BOLD, anchor = tickAnchor(x, width, start, end);
       const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2, right = left + width;
       let row = 0;
-      while (row < RANGE_ROWS && boxes.some(box => box.row === row && box.hi > left && box.lo < right)) row++;
+      // An exact boundary named by the range need not occupy its own tick label. An uncertain range does not replace
+      // an exact selected year, even when it has the same number at its edge.
+      const duplicate = (year?: number) => !span.uncertain && (year === span.lo || year === span.hi);
+      while (row < RANGE_ROWS && boxes.some(box => box.row === row && !duplicate(box.year)
+         && box.hi + RANGE_GAP > left && box.lo < right + RANGE_GAP)) row++;
       if (row === RANGE_ROWS) continue;
-      boxes.push({ row, lo: left - 4, hi: right + 4 });
+      if (!span.uncertain) {
+         covered.add(span.lo);
+         covered.add(span.hi);
+         for (let i = boxes.length - 1; i >= 0; i--) if (duplicate(boxes[i].year)) boxes.splice(i, 1);
+      }
+      boxes.push({ row, lo: left, hi: right });
+      if (row === 0) rangeBoxes.push([left, right]);
       ranges.push({ x, text, anchor, row, ...span.uncertain ? { uncertain: true } : {} });
-      if (row) continue;
-      out.forEach((tick, j) => {
-         if (!tick.label || tick.kind === 'selected' || (tick.row ?? 0) !== 0) return;
-         const [ p, q ] = labelBox(tick);
-         if (q + 4 > left && p < right + 4) out[j] = { ...tick, label: '' };
-      });
    }
+   const out = ticks.filter(tick => !covered.has(tick.year) || tick.label.includes('–')).map(tick =>
+      tick.label && tick.kind !== 'selected' && (tick.row ?? 0) === 0
+         && rangeBoxes.some(box => boxesOverlap(labelBox(tick), box, RANGE_GAP)) ? { ...tick, label: '' } : tick);
    return { ticks: out, ranges };
 }
 
@@ -257,7 +270,7 @@ export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges
       const width = textWidth(text, TICK_FONT) * BOLD, left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
       return [ left, left + width ];
    };
-   return placeEraLabels(ticks, { locale, preserveNotable, nearCe: ERA_EVERY_PX * unitsPerPx, obstacles: ranges.filter(r => r.row === 0).map(box),
+   return placeEraLabels(ticks, { locale, preserveNotable, nearCe: ERA_EVERY_PX * unitsPerPx, obstacleGap: RANGE_GAP, obstacles: ranges.filter(r => r.row === 0).map(box),
       ceAt: ranges.filter(r => namedEras(r.text, locale).ce).map(r => box(r)[0]),
       bceAt: ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x) });
 }

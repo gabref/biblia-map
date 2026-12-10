@@ -2,7 +2,7 @@ import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, labelBox, roundYears, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type NotableYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
@@ -19,9 +19,12 @@ export interface LaneOffsets {
    people: number | null; world: number | null; fulfilments: number | null; height: number;
 }
 /** World history is 84px: its third row of events stays clear of the Fulfilments lane name below (design n-8). */
-export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number): LaneOffsets {
+export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, compact = false, pinned = false): LaneOffsets {
    const top = lanes.has('writing') || lanes.has('prophecies');
-   const referredAxis = top ? 430 : 64;
+   const writingAxis = top ? compact ? 156 : 236 : 30;
+   // One writing plate needs less clearance than a stack of up to four pinned plates. Keep enough room for all
+   // four landing rows either way, so changing the hovered chapter never moves the chart.
+   const referredAxis = top ? compact ? writingAxis + (pinned ? 146 : 94) : 430 : 64;
    let y = referredAxis + 54;
    function lane(id: MainLane, height: number) {
       if (!lanes.has(id)) return null;
@@ -29,8 +32,8 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       y += height;
       return start;
    }
-   return { writingAxis: top ? 236 : 30, referredAxis, names: referredAxis + 17, events: lane('events', 112),
-      people: lane('people', 166), world: lane('world', 84), fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
+   return { writingAxis, referredAxis, names: referredAxis + 17, events: lane('events', compact ? 67 : 112),
+      people: lane('people', compact ? 97 : 166), world: lane('world', 84), fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
       height: Math.max(Math.round(y + 12), 480) };
 }
 /**
@@ -70,45 +73,22 @@ export const BASE_CELL = 5;
 export const GROUP_GAP = 4, BLOCK_GAP = 6;
 /** How far a square may sit from its year: 5 cells (design m-6), at most 72px for the large cells (3 cells of 24px). */
 function maxShift(cell: number): number { return Math.min(5 * cell, Math.max(3 * cell, 72)); }
-type Placed = Array<{ x: number; row: number }>;
 /**
- * One beeswarm at `cell`; a numbered cell with several books stacks one block per book side by side (`BLOCK_GAP` apart,
- * ordered by their years, then centred on the group), so a number always sits under its own book's name (design I-6).
- */
-function swarm(xs: readonly number[], books: readonly number[], cell: number, maxRows: number): Placed {
-   const kinds = [...new Set(books)];
-   if (cell < 13 || kinds.length < 2) return beeswarm(xs, cell, maxRows);
-   const blocks = kinds.map(book => {
-      const indices = xs.map((_, i) => i).filter(i => books[i] === book);
-      return { indices, mean: indices.reduce((sum, i) => sum + xs[i], 0) / indices.length };
-   }).sort((a, b) => a.mean - b.mean);
-   const out: Placed = new Array(xs.length);
-   let right = -Infinity;
-   for (const { indices } of blocks) {
-      const rows = beeswarm(indices.map(i => xs[i]), cell, maxRows);
-      const left = Math.min(...rows.map(r => r.x)) - cell / 2;
-      const shift = Math.max(0, right + BLOCK_GAP - left);
-      rows.forEach((r, j) => { out[indices[j]] = { x: r.x + shift, row: r.row }; });
-      right = Math.max(...rows.map(r => r.x)) + shift + cell / 2;
-   }
-   const centre = (xs.reduce((sum, x) => sum + x, 0) - out.reduce((sum, r) => sum + r.x, 0)) / xs.length;
-   return out.map(r => ({ x: r.x + centre, row: r.row }));
-}
-/**
- * The largest cell whose layout fits 132px of height, keeps every mark within `maxShift` of its year and inside `room`
+ * The largest cell whose layout fits the reserved height, keeps every mark within `maxShift` of its year and inside `room`
  * (`[left, right]` edges the squares may not cross). Not zoomed, or when nothing fits: the 5px overview cell, whose
  * layout ignores `room` (the caller merges it with its neighbour when it crosses one).
  */
 export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number, room: readonly [number, number] = [-Infinity, Infinity],
-   books: readonly number[] = xs.map(() => 0)) {
+   books: readonly number[] = xs.map(() => 0), field = 132) {
    if (zoomed) for (const cell of CELL_LADDER) {
-      const rows = swarm(xs, books, cell, Math.floor(132 / cell));
+      const maxRows = Math.floor(field / cell);
+      const rows = cell < 13 ? beeswarm(xs, cell, maxRows) : groupedBeeswarm(xs, books, cell, maxRows, BLOCK_GAP);
       if (rows.every(({ x }, i) => Math.abs(x - xs[i]) <= maxShift(cell) && x >= minX + cell / 2 - 1
          && x - cell / 2 >= room[0] && x + cell / 2 <= room[1])) {
          return { cell, numbered: cell >= 13, rows };
       }
    }
-   return { cell: BASE_CELL, numbered: false, rows: beeswarm(xs, BASE_CELL, 24) };
+   return { cell: BASE_CELL, numbered: false, rows: beeswarm(xs, BASE_CELL, Math.min(24, Math.floor(field / BASE_CELL))) };
 }
 /**
  * Groups of mark indices that share one layout: the marks of one book within 36px form a cluster, and clusters whose
@@ -188,7 +168,7 @@ export function lifeExtent(person: Person) {
    });
    return years.length ? { lo: Math.min(...years), hi: Math.max(...years) } : null;
 }
-export function packPeople(people: readonly Person[], scale: TimeScale, options: { hot: ReadonlySet<string>; maxRows: number; locale?: Locale }): PeopleRow[] {
+export function packPeople(people: readonly Person[], scale: TimeScale, options: { hot: ReadonlySet<string>; maxRows: number; locale?: Locale; compact?: boolean }): PeopleRow[] {
    const candidates = people.flatMap(person => {
       const life = lifeExtent(person);
       if (person.scope === 'world' || !life || !scale.visible(life.lo, life.hi)) return [];
@@ -200,13 +180,14 @@ export function packPeople(people: readonly Person[], scale: TimeScale, options:
          priority: options.hot.has(person.id) ? 0 : person.importance === 'major' ? 1 : 2 }];
    });
    const first = createRowPacker(), second = createRowPacker();
-   return candidates.sort((a, b) => a.priority - b.priority || a.birth - b.birth)
-      .filter(p => first.place(p.left, p.right, options.maxRows, 7) >= 0)
-      .sort((a, b) => a.birth - b.birth || a.priority - b.priority)
-      .flatMap(p => {
-         const row = second.place(p.left, p.right, Math.min(8, options.maxRows + 2), 7);
-         return row < 0 ? [] : [{ person: p.person, x1: p.x1, x2: p.x2, bornKnown: p.bornKnown, diedKnown: p.diedKnown, row }];
-      });
+   const ordered = candidates.sort((a, b) => a.priority - b.priority || a.birth - b.birth)
+      .filter(p => first.place(p.left, p.right, options.maxRows, 7) >= 0);
+   // A chronological repack can need spare rows. Short screens keep the priority order in the reserved lanes.
+   if (!options.compact) ordered.sort((a, b) => a.birth - b.birth || a.priority - b.priority);
+   return ordered.flatMap(p => {
+      const row = second.place(p.left, p.right, options.compact ? options.maxRows : Math.min(8, options.maxRows + 2), 7);
+      return row < 0 ? [] : [{ person: p.person, x1: p.x1, x2: p.x2, bornKnown: p.bornKnown, diedKnown: p.diedKnown, row }];
+   });
 }
 
 export interface ChapterMark { chapter: Chapter; x: number; row: number; cell: number }
@@ -217,7 +198,7 @@ export interface ChapterMark { chapter: Chapter; x: number; row: number; cell: n
  * room to the next group; a group that only fits the 5px cell and would cross its left neighbour is merged with it and
  * laid out again, so no two squares ever overlap (C-1).
  */
-export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean): { marks: ChapterMark[]; numbered: boolean; enlarged: boolean } {
+export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean, field?: number): { marks: ChapterMark[]; numbered: boolean; enlarged: boolean } {
    const drawn = chapters.flatMap(chapter => {
       if (!markVisible(chapter, scale)) return [];
       return [{ chapter, x: scale.x(whenMid(chapter.written)!)!, book: chapter.book }];
@@ -234,7 +215,7 @@ export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: bool
          const left = previous ? previous.right + GROUP_GAP : -Infinity;
          const right = k + 1 < groups.length ? (hi(indices) + lo(groups[k + 1])) / 2 - GROUP_GAP / 2 : Infinity;
          const { cell, numbered, rows } = chapterCell(indices.map(i => drawn[i].x), zoomed, scale.mainStart, [left, right],
-            indices.map(i => drawn[i].book));
+            indices.map(i => drawn[i].book), field);
          if (previous && Math.min(...rows.map(r => r.x)) - cell / 2 < left) {
             placed.pop();
             indices = [...previous.indices, ...indices];
@@ -625,7 +606,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    const backdrop = fill.preserveNotable ? labels.map(t => yieldsToBusy(t) ? { ...t, label: '' } : t) : labels;
    const filled = placeFill(backdrop, fill.preserveNotable ? busy.filter(y => y.kind === 'notable') : busy, { boxes: row0, skip });
    const dressed = placeEra(filled, { every: fill.every, preserveNotable: fill.preserveNotable, locale, boxes: row0, ce, bcePlates });
-   const era = eraNeeded(dressed.filter(t => t.zone === 'main'), { locale, ce });
+   const era = eraNeeded(dressed.filter(t => t.zone === 'main'), { locale, ce, bceAt: fill.every ? undefined : bcePlates });
    return { plates, marks, bars, labels: placeFill(dressed, [...fill.years, ...fill.spare.filter(y => y.kind === 'round')],
       { boxes: row0, skip, hole: fill.bounds, era, locale }) };
 }
@@ -765,7 +746,7 @@ export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   return placeEraLabels(sorted, { locale, preserveNotable, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
+   return placeEraLabels(sorted, { locale, preserveNotable, preferLate: preserveNotable || (!every && bcePlates.length > 0), font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
       obstacles: boxes, ceAt: ce, bceAt: bcePlates, host: MAIN_ERA_HOST });
 }
 /** Main's hooks on the shared era rule: only main-zone ticks, only the years the fill added give way, ticks() kept the era. */

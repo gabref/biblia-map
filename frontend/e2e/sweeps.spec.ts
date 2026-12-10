@@ -228,3 +228,110 @@ for (const route of ROUTES) {
       expect(issues.requests, 'failed requests (after checks)').toEqual([]);
    });
 }
+
+for (const [width, height] of [[1130, 720], [1280, 720], [1366, 768]]) {
+   test(`Main fits the Period strip and both axes on one screen at ${width}×${height}`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height });
+      await gotoReady(page, '/timeline');
+      const chart = page.locator('.main-drawing > svg');
+      const period = page.locator('.main-well .tl-period');
+      await expect(chart.locator('.main-axis-year')).toHaveCount(2);
+      await period.evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await expect.poll(async () => chart.evaluate(svg => svg.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
+      const text = await smallChartText(page, '.main-drawing text:not(.main-number)', 11);
+      expect(text.small).toEqual([]);
+      // Keep the taller layout on the same laptop when the window has room.
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(900);
+   });
+}
+
+test('Main does not repeat B.C.E. beside a named plate or on the opening tick’s neighbour', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   for (const width of [900, 1130, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline');
+      const chart = page.locator('.main-drawing > svg');
+      await expect(chart.locator('.main-axis-plate[data-axis="1"]')).toHaveText('607–537 B.C.E.');
+      const rows = await chart.locator('.main-tick').evaluateAll(ticks => {
+         const ys = [...new Set(ticks.map(tick => Number(tick.getAttribute('y'))))].sort((a, b) => a - b);
+         return ys.map(y => ticks.filter(tick => Number(tick.getAttribute('y')) === y)
+            .sort((a, b) => Number(a.getAttribute('x')) - Number(b.getAttribute('x'))).map(t => t.textContent!));
+      });
+      const [writing, landing] = rows;
+      expect(writing[0]).toBe('4026 B.C.E.');
+      expect(writing[1]).not.toContain('B.C.E.');
+      expect(landing.filter(text => text.endsWith('B.C.E.'))).toEqual(['4026 B.C.E.']);
+   }
+});
+
+test('Fan fits selected ranges without reprinting their start years', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   for (const width of [900, 1130]) {
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline/prophecies?sel=image-of-world-powers');
+      const fan = page.locator('.pf-fan .pf-drawing');
+      await expect(fan.locator('.pf-axis-range')).toHaveText(['539–331 B.C.E.', '331–30 B.C.E.']);
+      await expect(fan.locator('[data-tick="-538"], [data-tick="-29"]')).toHaveCount(0);
+   }
+});
+
+test('Fan leaves a readable gap between ticks and the selected range at 900px', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 900, height: 900 });
+   await gotoReady(page, '/timeline/prophecies');
+   await page.evaluate(() => document.fonts.ready);
+   const fan = page.locator('.pf-fan .pf-drawing');
+   await expect(fan.locator('.pf-axis-range')).toHaveText('624–582 B.C.E.');
+   await expect(fan.locator('[data-tick="-996"] path')).toBeAttached();
+   await expect(fan.locator('[data-tick="-996"] text')).toHaveCount(0);
+   const gap = await fan.locator('.pf-axis-range').evaluate(range => {
+      const r = range.getBoundingClientRect();
+      return Math.min(...[...range.closest('svg')!.querySelectorAll('[data-tick] text')]
+         .filter(tick => tick.getAttribute('y') === range.getAttribute('y')).map(tick => {
+            const t = tick.getBoundingClientRect();
+            return Math.max(t.left - r.right, r.left - t.right);
+         }));
+   });
+   expect(gap).toBeGreaterThanOrEqual(10);
+});
+
+test('Fan lays out at the SVG drawing width even when the scroller has padding', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1280, height: 900 });
+   await gotoReady(page, '/timeline/prophecies');
+   await page.addStyleTag({ content: '.pf-fan .tl-chart-scroll { padding-inline: 24px; border: 2px solid transparent; }' });
+   const drawing = page.locator('.pf-fan .pf-drawing > svg');
+   await expect.poll(() => drawing.evaluate(svg => {
+      const width = svg.getBoundingClientRect().width;
+      return (svg as SVGSVGElement).viewBox.baseVal.width === Math.floor(width / 8) * 8;
+   })).toBe(true);
+});
+
+test('Regions separates the mouse flag row from the Period strip', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.setViewportSize({ width: 1130, height: 900 });
+   await gotoReady(page, '/timeline/regions');
+   const gap = await page.locator('.regions-axis .tl-year-flag rect').first().evaluate(flag => {
+      const period = flag.closest('.regions-well')!.querySelector('.tl-period')!;
+      return flag.getBoundingClientRect().top - period.getBoundingClientRect().bottom;
+   });
+   expect(gap).toBeGreaterThanOrEqual(4);
+});
+
+test('Regions keeps Egypt compact with the full wrapped name available', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1130, height: 900 });
+   await gotoReady(page, '/timeline/regions');
+   await page.locator('.regions-axis').scrollIntoViewIfNeeded();
+   const egypt = page.getByRole('img', { name: /^Egypt ·/ });
+   await expect(egypt.locator('.regions-period title').filter({ hasText: 'Johanan (son of Kareah)' })).toHaveCount(1);
+   const familyHeight = await egypt.evaluate(svg => Number(svg.getAttribute('viewBox')!.split(' ')[3]));
+   expect(familyHeight).toBeLessThan(300);
+});

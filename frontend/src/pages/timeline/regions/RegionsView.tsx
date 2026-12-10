@@ -11,7 +11,7 @@ import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { TICK_ROW_PX } from '../../../timeline/scale/ticks';
-import { createTimeScale, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
+import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { AXIS_WIDTH, budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionTicks, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -174,8 +174,10 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    function pointerYear(e: MouseEvent) {
       const rect = chart.host.current!.getBoundingClientRect();
       if (!rect.width) return null;
-      const at = scale.invert((e.clientX - rect.left) / rect.width * VIEW_WIDTH);
-      return at === null ? null : Math.max(drawn[0], Math.min(drawn[1], snapYear(at, span / AXIS_WIDTH)));
+      const x = (e.clientX - rect.left) / rect.width * VIEW_WIDTH;
+      const at = scale.invert(x);
+      // The snap follows the local years per unit: the full view is era-weighted.
+      return at === null ? null : Math.max(drawn[0], Math.min(drawn[1], snapYear(at, yearsPerUnit(scale, x))));
    }
    const lanesToDraw = useMemo(() => families.map(family => {
       const touchesSelection = selectedId && (family.connections.some(c => c.person.id === selectedId) ||
@@ -273,8 +275,9 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const [regions, setRegions] = useState<Set<string> | null>(null);
    const [pinned, setPinned] = useState(false);
    const [sheet, setSheet] = useState<Sheet | null>(null);
-   const makeScale = useCallback((window: WindowRange | null) => createTimeScale({ axis: core.axis,
-      extended: true, x0: GUTTER, width: AXIS_WIDTH, widths: { gap: 0, modern: 0, future: 0 }, eras: [], window }), [core]);
+   // Era-weighted in the full view, linear inside a window (R2-5, Decision 5).
+   const eras = useMemo(() => regionEras(store), [store, store.version]);
+   const makeScale = useCallback((window: WindowRange | null) => regionScale(core.axis, eras, window), [core, eras]);
    const committedScale = useMemo(() => makeScale(win), [makeScale, win]);
    const committedContents = useMemo(() => laneContents(store, committedScale, { lanes, regions }),
       [store, store.version, lanes, regions, committedScale]);

@@ -2,11 +2,11 @@ import { BOOK_ALIASES } from '../../../data/bookAliases';
 import { bookName, type Locale } from '../../../i18n';
 import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import type { Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
+import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import { MAIN_BOUNDS, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
+import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
@@ -205,6 +205,29 @@ export const GUTTER = 150;
 export const AXIS_WIDTH = 946;
 /** Height of the year strip over the first lane; selected years' extra label rows add to it. */
 export const HEADER = 32;
+
+/** The eras with both bounds, for the era-weighted full view. */
+export function regionEras(store: TimelineStore): EraSpan[] {
+   return store.eras().flatMap(era => {
+      const { lo, hi } = whenBounds(era.when);
+      return lo === null || hi === null ? [] : [ { lo, hi } ];
+   });
+}
+
+/**
+ * The Regions time scale (R2-5, Decision 5): era-weighted (width ∝ √years) in the full view, linear inside a zoom window,
+ * which may run past 100 C.E. (extended). No gap, modern or future zones.
+ */
+export function regionScale(axis: Axis, eras: readonly EraSpan[], window: [ number, number ] | null, x0 = GUTTER, width = AXIS_WIDTH): TimeScale {
+   return createTimeScale({ axis, x0, width, widths: { gap: 0, modern: 0, future: 0 }, extended: window !== null,
+      eras: window ? [] : eras, window });
+}
+
+/** Years per viewBox unit at x: the local scale, which varies in the era-weighted full view. */
+export function yearsPerUnit(scale: TimeScale, x: number): number {
+   const a = scale.invert(Math.max(scale.mainStart, Math.min(scale.mainEnd - 1, x)))!;
+   return scale.invert(Math.max(scale.mainStart, Math.min(scale.mainEnd - 1, x)) + 1)! - a;
+}
 
 /** The year of a date that names a single year (exact or circa), else null: ranges, before/after and spans are not ticks. */
 function singleYear(when: When | Instant | null): number | null {

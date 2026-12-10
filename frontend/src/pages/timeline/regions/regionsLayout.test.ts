@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, bookLabels, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -389,6 +389,27 @@ describe('known years only (R2-1)', () => {
    });
 });
 
+describe('era-weighted full view (R2-5)', () => {
+   it('gives the first century room in the full view and stays linear inside a window', () => {
+      const full = regionScale(store.core().axis, regionEras(store), null);
+      // The fixture's first-century era (2 B.C.E.–100 C.E.): 23 units on a linear axis, about 63 weighted.
+      expect(full.x(100)! - full.x(-1)!).toBeGreaterThan(60);
+      expect(full.mainStart).toBe(150);
+      expect(full.mainEnd).toBe(1096);
+      // Past 100 C.E. the full view has no x: yearX clamps to the drawn window.
+      expect(yearX(full, 500)).toBe(full.mainEnd);
+      const window = regionScale(store.core().axis, regionEras(store), [ -700, -500 ]);
+      expect(window.x(-600)! - window.x(-700)!).toBeCloseTo(window.x(-500)! - window.x(-600)!);
+      expect(yearsPerUnit(window, 400)).toBeCloseTo(200 / 946);
+      expect(yearsPerUnit(full, 1000)).toBeLessThan(yearsPerUnit(full, 200));
+   });
+   it('lets a window run past 100 C.E.', () => {
+      const late = regionScale(store.core().axis, regionEras(store), [ 80, 2050 ]);
+      expect(late.x(2000)).toBeLessThanOrEqual(late.mainEnd);
+      expect(late.visible(300, 400)).toBe(true);
+   });
+});
+
 describe('chapter dots and book labels (R2-2, R2-9)', () => {
    const ch = (book: number, chapter: number) => ({ id: `${book}-${chapter}`, book, chapter }) as unknown as Chapter;
    const big = chapterDotSize(100), small = chapterDotSize(585);
@@ -421,6 +442,7 @@ describe('chapter dots and book labels (R2-2, R2-9)', () => {
       for (const dot of row.chapters) expect(Math.abs(dot.x - x)).toBeLessThanOrEqual(3 * small.cell + small.cell / 2);
       const placed = row.chapters.filter(d => !d.overflow).map(d => d.chapter.chapter);
       expect(placed).toEqual([ ...placed ].sort((a, b) => a - b));
-      expect(row.chapters.findIndex(d => !d.overflow)).toBeGreaterThan(row.chapters.findLastIndex(d => d.overflow));
+      const firstPlaced = row.chapters.findIndex(d => !d.overflow);
+      expect(row.chapters.slice(firstPlaced).some(d => d.overflow)).toBe(false);
    });
 });

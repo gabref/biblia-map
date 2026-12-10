@@ -50,7 +50,7 @@ export interface ConnectionListProps {
    /** Row that is morphing into the studied-verse header (View Transition). */
    morphKey: string | null;
    params: RouteParams;
-   /** Language tag of the dataset, set on the list so scripture text is read in its language. */
+   /** Language tag of the dataset, set on each verse text so scripture is read in its language. */
    lang: string;
    bookName: (bookNumber: number) => string;
    requestText: (bookNumber: number) => void;
@@ -73,6 +73,7 @@ interface RowProps {
    linked: boolean;
    morphing: boolean;
    params: RouteParams;
+   lang: string;
    t: TranslateFn;
    onSelect: (key: string | null) => void;
    onHover: (key: string | null) => void;
@@ -87,6 +88,7 @@ const ConnectionRow = memo(function ConnectionRow({
    linked,
    morphing,
    params,
+   lang,
    t,
    onSelect,
    onHover,
@@ -134,6 +136,7 @@ const ConnectionRow = memo(function ConnectionRow({
          <VerseCard
             reference={label}
             text={item.text}
+            textLang={lang}
             tone={node.direction === 'both' ? 'default' : node.direction}
             density="compact"
             meta={meta}
@@ -325,6 +328,7 @@ export function ConnectionList({
          linked={item.key === hoveredKey}
          morphing={item.key === morphKey}
          params={params}
+         lang={lang}
          t={t}
          onSelect={onSelect}
          onHover={onHover}
@@ -394,7 +398,7 @@ export function ConnectionList({
             </label>
          </header>
 
-         <div ref={listRef} lang={lang} className={cx('vs-refs__body', stale && 'is-stale')} aria-busy={loading || stale}>
+         <div ref={listRef} className={cx('vs-refs__body', stale && 'is-stale')} aria-busy={loading || stale}>
             {loading ? (
                <div className="vs-refs__skeleton" aria-hidden="true">
                   {Array.from({ length: 6 }, (_, index) => (

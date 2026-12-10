@@ -7,6 +7,8 @@ export interface VerseCardProps {
    reference: string;
    /** Verse text. `undefined` = still loading (skeleton); `null` = not available in this dataset. */
    text?: string | null;
+   /** Language tag of the verse text, when it differs from the interface language. */
+   textLang?: string;
    /**
     * default  — a verse in a list.
     * selected — the verse being studied (select rule, gilt wash).
@@ -33,6 +35,7 @@ export interface VerseCardProps {
 export function VerseCard({
    reference,
    text,
+   textLang,
    tone = 'default',
    density = 'comfortable',
    meta,
@@ -61,7 +64,7 @@ export function VerseCard({
          ) : text === null ? (
             <span className="ui-verse__missing">{t('shell.verse.missingText')}</span>
          ) : (
-            <span className="ui-verse__text">{text}</span>
+            <span className="ui-verse__text" lang={textLang}>{text}</span>
          )}
       </>
    );

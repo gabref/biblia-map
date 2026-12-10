@@ -13,6 +13,9 @@ test('marks survive reload and export with the reviewer and local date', async (
    const jeremiah = page.getByRole('checkbox', { name: 'Verified: Jeremiah' });
    await abraham.check();
    await jeremiah.uncheck();
+   // The page shows a toggle at once and writes it to storage once the marks lock is granted, so reload only after the write.
+   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('bibliamap-review-marks') ?? '{}')))
+      .toEqual({ checked: [ 'abraham' ], unchecked: [ 'jeremiah' ] });
    await page.reload();
    await expect(abraham).toBeChecked();
    await expect(jeremiah).not.toBeChecked();

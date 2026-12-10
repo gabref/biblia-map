@@ -361,6 +361,25 @@ test('the period strip keeps a short window after 100 C.E. whole in view (design
    expect(win[1]).toBeLessThanOrEqual(box[1] + 0.5);
 });
 
+test('phone: near the end of the chart the period strip passes under the top bar, not over it (final audit I-2)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   // Scroll so the end of the strip's sticky container pushes the strip up through the bar, a step at a time.
+   const covered = await page.evaluate(async () => {
+      const strip = document.querySelector('.tl-period')!, box = strip.parentElement!;
+      const bar = document.querySelector('.sidebar')!.getBoundingClientRect();
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const steps: number[] = [];
+      for (let push = 0; push <= strip.getBoundingClientRect().height + bar.height; push += 8) {
+         const end = box.getBoundingClientRect().bottom + window.scrollY;
+         window.scrollTo({ top: end - bar.bottom - strip.getBoundingClientRect().height + push, behavior: 'instant' });
+         await frame();
+         if (document.elementFromPoint(bar.width / 2, bar.bottom - 8)?.closest('.tl-period')) steps.push(push);
+      }
+      return steps;
+   });
+   expect(covered).toEqual([]);
+});
+
 test('“+” zooms around the year flag, which stays on screen at its year (final audit I-1)', async ({ page }, testInfo) => {
    const phone = isMobileProject(testInfo);
    const region = page.getByRole('region', { name: /scroll sideways/ });

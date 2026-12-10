@@ -17,6 +17,7 @@ export interface LaneOffsets {
    writingAxis: number; referredAxis: number; names: number; events: number | null;
    people: number | null; world: number | null; fulfilments: number | null; height: number;
 }
+/** World history is 84px: its third row of events stays clear of the Fulfilments lane name below (design n-8). */
 export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number): LaneOffsets {
    const top = lanes.has('writing') || lanes.has('prophecies');
    const referredAxis = top ? 430 : 64;
@@ -28,7 +29,7 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       return start;
    }
    return { writingAxis: top ? 236 : 30, referredAxis, names: referredAxis + 17, events: lane('events', 112),
-      people: lane('people', 166), world: lane('world', 72), fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
+      people: lane('people', 166), world: lane('world', 84), fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
       height: Math.max(Math.round(y + 12), 480) };
 }
 /**

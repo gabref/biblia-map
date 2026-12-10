@@ -7,7 +7,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
-import { defaultWidths, mainLanes, mainScale } from './mainLayout';
+import { defaultWidths, laneOffsets, mainLanes, mainScale } from './mainLayout';
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -533,6 +533,12 @@ it('keeps the hovered chapter while the pointer has not moved, even if the stack
    // A real move does.
    fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 130, clientY: 200 });
    expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
+});
+it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
+   const { props } = await renderChart();
+   const offsets = laneOffsets(props.lanes, 1);
+   // Third row baseline (world + 40 + 2 × 13) plus its descent stays above the name's 15px plate (fulfilments + 4 − 10).
+   expect(offsets.world! + 40 + 2 * 13 + 4).toBeLessThanOrEqual(offsets.fulfilments! - 6);
 });
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });

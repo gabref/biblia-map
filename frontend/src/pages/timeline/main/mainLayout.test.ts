@@ -14,7 +14,7 @@ afterEach(() => vi.restoreAllMocks());
 const widths = { gap: 52, modern: 160, future: 140 };
 it('stacks only enabled lanes at the prototype offsets', () => {
    expect(laneOffsets(new Set([ 'writing', 'events', 'people', 'world', 'prophecies' ]), 2)).toEqual({
-      writingAxis: 236, referredAxis: 430, names: 447, events: 484, people: 596, world: 762, fulfilments: 834, height: 902 });
+      writingAxis: 236, referredAxis: 430, names: 447, events: 484, people: 596, world: 762, fulfilments: 846, height: 914 });
    expect(laneOffsets(new Set([ 'people' ]), 0)).toMatchObject({ writingAxis: 30, referredAxis: 64, events: null, people: 118 });
 });
 it('reserves the Prophecies detail rows of the chapter that needs the most, whatever the focus', async () => {

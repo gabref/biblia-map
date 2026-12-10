@@ -83,7 +83,6 @@ test('desktop: hovering a chapter names it, and its years appear on both axes', 
    test.skip(isMobileProject(testInfo));
    await gotoReady(page, '/timeline');
    const mark = page.locator('[data-main-pinch-marks] [data-chapter="daniel-2"]');
-   // Move the mouse as a person does (hover() retries with scrolling when the focus change resizes the chart).
    await mark.scrollIntoViewIfNeeded();
    const box = (await mark.boundingBox())!;
    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -92,10 +91,35 @@ test('desktop: hovering a chapter names it, and its years appear on both axes', 
    await expect(card).toContainText('Click to pin');
    await expect(page.locator('[data-chapter-label="daniel-2"]').first()).toHaveText('Dan 2');
    // Its exact writing year is a selected tick of the writing axis.
-   await expect(page.locator('.main-tick--selected', { hasText: /^604( B\.C\.E\.)?$/ }).first()).toBeVisible();
+   await expect(page.locator('.main-axis-plate', { hasText: /^604( B\.C\.E\.)?$/ }).first()).toBeVisible();
    await page.mouse.move(5, 5);
    await expect(card).toHaveCount(0);
 });
+for (const [id, name, url] of [['daniel-2', 'Daniel 2', '/timeline'], ['jeremiah-52', 'Jeremiah 52', '/timeline?win=-620..-560']] as const) {
+test(`desktop: ${name} hovered for 1.5 s keeps its card and does not move (no flicker, I-1)`, async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, url);
+   const mark = page.locator(`[data-main-pinch-marks] [data-chapter="${id}"]`);
+   await mark.scrollIntoViewIfNeeded();
+   const header = page.locator('.main-chapter-header'), chart = page.locator('.main-drawing svg').first();
+   const before = { header: (await header.boundingBox())!.height, chart: (await chart.boundingBox())!.height };
+   const box = (await mark.boundingBox())!;
+   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   const card = page.getByRole('tooltip');
+   await expect(card).toContainText(name);
+   // Neither the header above the chart nor the chart itself changes height with the focus.
+   expect((await header.boundingBox())!.height).toBe(before.header);
+   expect((await chart.boundingBox())!.height).toBe(before.chart);
+   const ys: number[] = [];
+   for (let i = 0; i < 6; i++) {
+      ys.push((await mark.boundingBox())!.y);
+      await expect(card).toHaveCount(1);
+      await page.waitForTimeout(250);
+   }
+   expect(new Set(ys.map(y => Math.round(y))).size).toBe(1);
+   expect(Math.abs(ys[0] - box.y)).toBeLessThan(1);
+});
+}
 
 test('phone: the year line is set on load at the selected chapter, and a tap on empty chart moves it', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));

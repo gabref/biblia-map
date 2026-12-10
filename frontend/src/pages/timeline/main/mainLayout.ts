@@ -31,6 +31,13 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       people: lane('people', 166), world: lane('world', 72), fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
       height: Math.max(Math.round(y + 12), 480) };
 }
+/**
+ * Rows the Prophecies lane keeps for the focus chapter's fulfilments: the most any chapter needs, so the chart's height
+ * never depends on the chapter under the pointer (design I-1).
+ */
+export function reservedDetailRows(chapters: readonly Chapter[], fulfilments: (id: string) => number): number {
+   return chapters.reduce((most, c) => Math.max(most, (c.prophecies ?? []).reduce((n, id) => n + fulfilments(id), 0)), 0);
+}
 export function mainScale(store: TimelineStore, window: MainWindow, widths: ZoneWidths): TimeScale {
    const eras = store.eras().flatMap(era => {
       const { lo, hi } = whenBounds(era.when);

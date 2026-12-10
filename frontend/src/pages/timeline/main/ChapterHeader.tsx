@@ -4,19 +4,19 @@ import { AppLink } from '../../../routing/AppLink';
 import { timelineHref, type RouteParams } from '../../../routing/routes';
 import type { Chapter, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { formatRange, formatDated } from '../../../timeline/format/dates';
+import { formatRange } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
-import { markVisible, pinColors } from './mainLayout';
+import { markVisible, pinColors, rangeText } from './mainLayout';
 import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
 
 export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
 /** Compact strip (M-2): "written 625 B.C.E. → 607–537 B.C.E." with the first reference, "+n" for the others. */
 export function compactDates(chapter: Chapter, store: TimelineStore, locale: Locale, t: ReturnType<typeof useT>): string {
-   const date = formatDated(chapter.written, locale), refs = chapter.refersTo ?? [];
+   const date = rangeText(chapter.written, locale), refs = chapter.refersTo ?? [];
    if (!refs.length) return t('timeline.main.writtenOn', { date });
    const first = referenceText(refs[0], store, locale).date;
    return t('timeline.main.writtenRefers', { date, refers: first + (refs.length > 1 ? ` +${refs.length - 1}` : '') });
@@ -37,7 +37,7 @@ export function ChapterHeader({ store, chapter, prophecies, params, pins, onUnpi
          <button type="button" className="main-mini" aria-label={t('timeline.main.prevChapter')} disabled={!onPrev} onClick={onPrev}>‹</button>
          <button type="button" className="main-mini" aria-label={t('timeline.main.nextChapter')} disabled={!onNext} onClick={onNext}>›</button>
       </div>}
-      {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: formatDated(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
+      {!narrow && <span>{chapter.written ? t('timeline.main.writtenOn', { date: rangeText(chapter.written, locale) }) : t('timeline.main.dateNotVerified')}</span>}
       {!narrow && chapter.refersTo?.map((r, i) => {
          const ref = referenceText(r, store, locale);
          return <span key={i} className="main-reference"><small>{ref.direction} {ref.mode}</small> {ref.name} <small>{ref.date}</small></span>;

@@ -30,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
 import { AXIS_FONT, axisCounts, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
-   flagExtent, laneOffsets, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
+   flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
@@ -389,7 +389,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const chapters = useMemo(() => store.chapters().filter(c => !props.book || c.book === props.book), [store, props.book]);
    const focused = store.chapters().find(c => c.id === focus);
    const focusProps = focused?.prophecies ?? [];
-   const detailRows = store.prophecies().filter(p => focusProps.includes(p.id)).reduce((n, p) => n + p.fulfilments.length, 0);
+   const detailRows = useMemo(() => {
+      const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
+      return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
+   }, [store]);
    const offsets = useMemo(() => laneOffsets(lanes, detailRows), [lanes, detailRows]);
    const { height, writingAxis, referredAxis } = offsets;
    const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, !!window), [chapters, scale, !!window]);

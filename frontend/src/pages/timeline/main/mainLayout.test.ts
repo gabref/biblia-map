@@ -5,7 +5,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, plateBox, rangeText, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, plateBox, rangeText, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -16,6 +16,14 @@ it('stacks only enabled lanes at the prototype offsets', () => {
    expect(laneOffsets(new Set([ 'writing', 'events', 'people', 'world', 'prophecies' ]), 2)).toEqual({
       writingAxis: 236, referredAxis: 430, names: 447, events: 484, people: 596, world: 762, fulfilments: 834, height: 902 });
    expect(laneOffsets(new Set([ 'people' ]), 0)).toMatchObject({ writingAxis: 30, referredAxis: 64, events: null, people: 118 });
+});
+it('reserves the Prophecies detail rows of the chapter that needs the most, whatever the focus', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
+   const rows = reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
+   const daniel = store.chapters().find(c => c.id === 'daniel-2')!;
+   expect(rows).toBeGreaterThanOrEqual((daniel.prophecies ?? []).reduce((n, id) => n + (counts.get(id) ?? 0), 0));
+   expect(rows).toBeGreaterThan(0);
 });
 it('numbers chapter squares only when there is room', () => {
    expect(chapterCell([100, 300, 500], false, 24).cell).toBe(5);

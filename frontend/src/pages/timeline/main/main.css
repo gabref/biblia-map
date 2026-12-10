@@ -1,5 +1,4 @@
-/* Hovering a chapter changes the focus and the height of the parts below the chart: keep the chart still under the pointer. */
-.main-timeline { min-width: 0; overflow-anchor: none; }
+.main-timeline { min-width: 0; }
 .main-timeline .eyebrow::before { background: var(--select); }
 .main-timeline .page-header { flex-wrap: wrap; }
 .main-timeline .page-header-actions { flex-shrink: 1; min-width: 0; }
@@ -39,7 +38,9 @@
 .main-legend { color: var(--ink-2); font-size: var(--text-sm); margin-block: 4px; }
 .main-gold { color: var(--ink); background: var(--gilt-soft); padding-inline: 5px; border-radius: 3px; }
 
+/* Hovering a chapter changes the focus: the header keeps one height so the chart never moves under the pointer (I-1). */
 .main-chapter-header { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.main-chapter-header:not([data-compact]) { min-height: 106px; align-content: start; }
 .main-chapter-heading { min-height: 40px; padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }
 .main-chapter-heading > .eyebrow { display: block; }
 .main-chapter-heading > strong, .main-detail h2, .main-detail h3 { font-family: var(--font-serif); }

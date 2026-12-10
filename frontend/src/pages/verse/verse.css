@@ -605,7 +605,7 @@
    stroke-width: 3px;
    stroke-linejoin: round;
    paint-order: stroke;
-   font-size: 11px;
+   font-size: var(--text-2xs);
    font-weight: 500;
    font-variant-numeric: tabular-nums lining-nums;
    transition:
@@ -615,12 +615,12 @@
 
 .vs-node--far .vs-node__label {
    fill: var(--ink-3);
-   font-size: 10px;
+   font-size: var(--text-2xs);
 }
 
 .vs-node--center .vs-node__label {
    fill: var(--ink);
-   font-size: 13px;
+   font-size: var(--text-sm);
    font-weight: 700;
 }
 

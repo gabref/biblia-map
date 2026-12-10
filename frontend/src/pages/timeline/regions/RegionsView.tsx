@@ -20,7 +20,7 @@ import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '..
 import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { useYearFlagCaption, YearFlag } from '../../../timeline/ui/YearFlag';
+import { useYearFlagCaption, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
 import { snapYear, yearMarkColors } from '../../../timeline/ui/yearLine';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -78,39 +78,81 @@ function ChapterSelection({ store, id, params, onWriter }: {
          <Button key={person.id} onClick={() => onWriter(person.id)}>{t('timeline.regions.writerRow', { name: txt(person.name, locale) })}</Button>)}</div>} />;
 }
 
-/** One cursor spans the lane stack, including placeholders for virtualized lanes. */
-function RegionsCursor({ scale, ticks: axisTicks, header, year: fallback, pinned, chartWidth, hasLanes, yearSource, yearKey }: {
-   scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; chartWidth: number; hasLanes: boolean; yearSource: RegionYearSource; yearKey: string;
+/** The year line spans the lane stack, including placeholders for virtualized lanes. The flag is in the axis above. */
+function RegionsCursor({ scale, year: fallback, pinned, chartWidth, yearSource, yearKey }: {
+   scale: TimeScale; year: number; pinned: boolean; chartWidth: number; yearSource: RegionYearSource; yearKey: string;
+}) {
+   const year = useRegionYear(yearSource, yearKey, fallback);
+   const x = scale.x(year);
+   const unit = chartWidth / VIEW_WIDTH;
+   const color = yearMarkColors(pinned).mark;
+   return <div className="regions-cursor" aria-hidden="true">
+      {x !== null && scale.inMain(x) && <div className="regions-cursor-line" style={{ left: `${100 * x / VIEW_WIDTH}%`, width: (pinned ? 1.8 : 1.2) * unit,
+         background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
+   </div>;
+}
+
+/**
+ * The year axis (tick labels and the year flag) over the lanes, sticky under the top bar (and, on phones, under the
+ * period strip) so the year stays readable however far the chart is scrolled (R2-3). It sits outside the chart's
+ * scroller, which clips on both axes, and lies over the first lane's header strip (negative margin). In scroll mode it
+ * follows the scroller sideways; a pan or a pinch of the drawing is mirrored onto it.
+ * On phones and touch screens the flag has no caption and can be dragged; the year is also read at the left edge (R2-4).
+ */
+function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag }: {
+   scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; hasLanes: boolean;
+   yearSource: RegionYearSource; yearKey: string; narrow: boolean; touch: boolean; chart: ReturnType<typeof useChartScroll>;
+   onDrag?(clientX: number): void;
 }) {
    const locale = useLocale();
    const caption = useYearFlagCaption(pinned);
    const year = useRegionYear(yearSource, yearKey, fallback);
+   const ref = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
+   const bare = narrow || touch;
    const x = scale.x(year);
    const showFlag = x !== null && scale.inMain(x);
    const flagWidth = textWidth(formatYear(year, locale), 12) + (pinned ? 27 : 14);
    const left = Math.max(0, Math.min(VIEW_WIDTH - flagWidth, (x ?? 0) - flagWidth / 2));
-   const captionWidth = textWidth(caption) + 5;
+   const captionWidth = bare ? 0 : textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
    const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null),
       [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd]);
-   const unit = chartWidth / VIEW_WIDTH;
-   const color = yearMarkColors(pinned).mark;
-   return <div className="regions-cursor" aria-hidden="true" data-caption-clash={clash || undefined}>
-      {showFlag && <div className="regions-cursor-line" style={{ left: `${100 * x / VIEW_WIDTH}%`, width: (pinned ? 1.8 : 1.2) * unit,
-         background: pinned ? color : `repeating-linear-gradient(${color} 0 ${4 * unit}px, transparent ${4 * unit}px ${7 * unit}px)` }} />}
-      <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
-         <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
-            {labels.map(tick => {
-               // Selected years are bold in the selection colour and never hidden; their later rows sit TICK_ROW_PX further
-               // from the axis. When one lies under the flag's caption, the caption gives way (CSS, data-caption-clash).
-               const selected = tick.kind === 'selected', row = tick.row ?? 0;
-               return <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
-                  className={selected ? 'regions-axis-selected' : undefined}>{tick.label}</text>;
-            })}
-         </WindowTrack>
-         {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} />}
-      </svg>
+   useEffect(() => {
+      const scroller = chart.api.current?.scroller, host = chart.host.current, axis = ref.current, inner = track.current;
+      if (!scroller || !host || !axis || !inner) return;
+      const follow = () => { inner.style.transform = narrow ? `translateX(${-scroller.scrollLeft}px)` : ''; };
+      const mirror = () => {
+         for (const name of [ 'data-window-drag', 'data-window-pinch' ]) axis.toggleAttribute(name, host.hasAttribute(name));
+         const shift = host.style.getPropertyValue('--window-shift');
+         if (shift) axis.style.setProperty('--window-shift', shift);
+         else axis.style.removeProperty('--window-shift');
+      };
+      follow();
+      mirror();
+      scroller.addEventListener('scroll', follow, { passive: true });
+      const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(mirror);
+      observer?.observe(host, { attributes: true, attributeFilter: [ 'data-window-drag', 'data-window-pinch', 'style' ] });
+      return () => { scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
+   }, [chart, narrow]);
+   const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
+   return <div ref={ref} className="regions-axis" aria-hidden="true" style={style}
+      data-caption-clash={clash || undefined} data-bare={bare || undefined}>
+      <div ref={track} className="regions-axis-track" style={narrow ? { width: VIEW_WIDTH } : undefined}>
+         <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
+            <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
+               {labels.map(tick => {
+                  // Selected years are bold in the selection colour and never hidden; their later rows sit TICK_ROW_PX further
+                  // from the axis. When one lies under the flag's caption, the caption gives way (CSS, data-caption-clash).
+                  const selected = tick.kind === 'selected', row = tick.row ?? 0;
+                  return <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
+                     className={selected ? 'regions-axis-selected' : 'regions-tick'}>{tick.label}</text>;
+               })}
+            </WindowTrack>
+            {showFlag && <YearFlag x={x} year={year} pinned={pinned} viewWidth={VIEW_WIDTH} height={0} onDrag={onDrag} />}
+         </svg>
+      </div>
+      {narrow && <YearReadout year={year} pinned={pinned} />}
    </div>;
 }
 
@@ -171,10 +213,10 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
    const pointerType = useRef<string | null>(null);
-   function pointerYear(e: MouseEvent) {
+   function pointerYear({ clientX }: { clientX: number }) {
       const rect = chart.host.current!.getBoundingClientRect();
       if (!rect.width) return null;
-      const x = (e.clientX - rect.left) / rect.width * VIEW_WIDTH;
+      const x = (clientX - rect.left) / rect.width * VIEW_WIDTH;
       const at = scale.invert(x);
       // The snap follows the local years per unit: the full view is era-weighted.
       return at === null ? null : Math.max(drawn[0], Math.min(drawn[1], snapYear(at, yearsPerUnit(scale, x))));
@@ -186,7 +228,22 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       return <RegionLane key={family.region.id} {...{ family, store, scale, span, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks }}
          selected={touchesSelection ? selectedId : null} />;
    }), [families, store, scale, span, selectedId, narrow, touch, onSelect, onToggle, onEvents, onChapter, ticks]);
-   return <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
+   // The flag can be dragged on phones, touch screens and when the year is pinned (R2-4); on desktop in follow mode its
+   // handle would sit under the pointer. A drag pins the year; the URL follows once the drag rests.
+   const dragCommit = useRef(0);
+   useEffect(() => () => window.clearTimeout(dragCommit.current), []);
+   const dragYear = (clientX: number) => {
+      const value = pointerYear({ clientX });
+      if (value === null) return;
+      if (!pinned) setPinned(true);
+      queueYear(value);
+      window.clearTimeout(dragCommit.current);
+      dragCommit.current = window.setTimeout(() => commitYear(), 200);
+   };
+   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart };
+   return <>
+   <RegionsAxis {...axisProps} hasLanes={families.length > 0} onDrag={narrow || touch || pinned ? dragYear : undefined} />
+   <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
       onVisible={onVisible} hostProps={{
          className: 'regions-chart',
          onPointerDownCapture: e => {
@@ -215,12 +272,15 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       }}>
       <div className="regions-layers">
          {lanesToDraw}
-         {!families.length && <svg className="regions-drawing" viewBox="0 0 1110 72" role="img" aria-label={t('timeline.regions.empty')}>
-            <text x={GUTTER} y={52}>{t('timeline.regions.empty')}</text>
+         {!families.length && <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header + 96}`} role="img" aria-label={t('timeline.regions.empty')}>
+            {/* Centred in the plot (R2-26); the axis lies over the top `header` units. */}
+            <text x={(GUTTER + scale.mainEnd) / 2} y={header + 42} textAnchor="middle" fontWeight={700}>{t('timeline.regions.empty')}</text>
+            <text x={(GUTTER + scale.mainEnd) / 2} y={header + 62} textAnchor="middle" className="regions-soft">{t('timeline.regions.emptyHint')}</text>
          </svg>}
-         <RegionsCursor {...{ scale, ticks, header, year, pinned, chartWidth, yearSource, yearKey }} hasLanes={families.length > 0} />
+         <RegionsCursor {...{ scale, year, pinned, chartWidth, yearSource, yearKey }} />
       </div>
-   </ChartScroll>;
+   </ChartScroll>
+   </>;
 }
 
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
@@ -319,6 +379,17 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       observer.observe(el);
       return () => observer.disconnect();
    }, [drawing]);
+   // The sticky axis sits under the period strip, which is sticky on phones (R2-3): publish the strip's height.
+   useLayoutEffect(() => {
+      const box = well.current, strip = box?.querySelector<HTMLElement>('.tl-period');
+      if (!box || !strip) return;
+      const measure = () => box.style.setProperty('--regions-strip-h', `${strip.getBoundingClientRect().height}px`);
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(strip);
+      return () => observer.disconnect();
+   }, []);
    const base = useMemo(() => chartLayout(committedContents, committedScale, collapsed, null, locale, geometry),
       [committedContents, committedScale, collapsed, locale, geometry]);
    const selectedId = selected?.id ?? null;

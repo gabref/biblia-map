@@ -1145,6 +1145,12 @@ export const it: Messages = {
    'timeline.regions.to': 'A',
    'timeline.regions.role': 'Ruolo',
    'timeline.regions.empty': 'Nessun dato registrato per questo periodo.',
+   'timeline.regions.emptyHint': 'La linea si riempie man mano che aggiungiamo ricerche: sposta o allarga la finestra.',
+   'timeline.regions.stripCell': '{people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}} · {chapters, plural, one {# capitolo scritto} other {# capitoli scritti}}',
+   'timeline.regions.stripExpand': 'clic = espandi',
+   'timeline.regions.minorToo': 'Anche i minori',
+   'timeline.regions.contemporariesIn': 'Contemporanei nel',
+   'timeline.regions.writtenBy': 'scritto {date} · {writer}',
    // ---- end timeline.regions.* ----
 
    // ---- timeline.map.* (Track T3) ----

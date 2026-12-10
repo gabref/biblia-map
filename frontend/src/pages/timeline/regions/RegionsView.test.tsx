@@ -444,7 +444,7 @@ it('narrow: a tap on a chapter dot opens the chapter in the sheet, with a row th
 it('puts the selected person’s exact year on the axis and lets the flag caption give way when they clash', async () => {
    renderView('?win=-660..-560&sel=jeremiah&year=-585');
    const strip = await waitFor(() => {
-      const el = document.querySelector('.regions-cursor');
+      const el = document.querySelector('.regions-axis');
       expect(el?.querySelector('text.regions-axis-selected')).toBeTruthy();
       return el!;
    });
@@ -525,10 +525,30 @@ it('shows a live pointer year and persists it once on leaving the chart', async 
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 623 });
    expect(window.location.search).toContain('year=-600');
    fireEvent.pointerMove(host, { pointerType: 'mouse', clientX: 860 });
-   await waitFor(() => expect(host.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
+   await waitFor(() => expect(document.querySelector('.regions-axis .tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
    expect(window.location.search).toContain('year=-600');
    fireEvent.pointerLeave(host, { pointerType: 'mouse' });
    expect(window.location.search).toContain('year=-500');
+});
+
+it('narrow: the flag has no caption, the year is read at the left edge, and dragging the flag pins a new year (R2-4)', async () => {
+   mockMedia([ NARROW, '(pointer: coarse)' ]);
+   try {
+      renderView('?year=-600&win=-800..-400');
+      const svg = await screen.findByRole('img', { name: /^Judah/ });
+      const host = svg.closest('.regions-chart')!;
+      vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 300));
+      const axis = document.querySelector('.regions-axis')!;
+      expect(axis).toHaveAttribute('data-bare');
+      expect(axis.querySelector('.tl-year-readout')).toHaveTextContent(`Year · ${formatYear(-600, 'en')}`);
+      const hit = axis.querySelector('.tl-year-flag-hit')!;
+      fireEvent.pointerDown(hit, { clientX: 623, button: 0, pointerId: 1 });
+      fireEvent.pointerMove(hit, { clientX: 860, pointerId: 1 });
+      fireEvent.pointerUp(hit, { clientX: 860, pointerId: 1 });
+      await waitFor(() => expect(axis.querySelector('.tl-year-flag')).toHaveTextContent(formatYear(-500, 'en')));
+      expect(screen.getByRole('button', { name: 'Release the year' })).toBeInTheDocument();
+      await waitFor(() => expect(window.location.search).toContain('year=-500'));
+   } finally { cleanup(); vi.unstubAllGlobals(); }
 });
 
 function touch(host: Element, type: string, xs: number[]) {

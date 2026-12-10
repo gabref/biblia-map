@@ -1151,6 +1151,12 @@ export const en = {
    'timeline.regions.to': 'To',
    'timeline.regions.role': 'Role',
    'timeline.regions.empty': 'No data recorded for this period.',
+   'timeline.regions.emptyHint': 'The chart fills in as we add research: move or widen the window.',
+   'timeline.regions.stripCell': '{people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}} · {chapters, plural, one {# chapter written} other {# chapters written}}',
+   'timeline.regions.stripExpand': 'click = expand',
+   'timeline.regions.minorToo': 'Minor people too',
+   'timeline.regions.contemporariesIn': 'Contemporaries in',
+   'timeline.regions.writtenBy': 'written {date} · {writer}',
    // ---- end timeline.regions.* ----
 
    // ---- timeline.map.* (Track T3) ----

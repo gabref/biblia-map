@@ -101,9 +101,34 @@
 .regions-layers { position: relative; }
 .regions-cursor { position: absolute; inset: 0; pointer-events: none; }
 .regions-cursor-line { position: absolute; inset-block: 0; transform: translateX(-50%); }
-.regions-cursor .regions-drawing { position: relative; }
 .regions-event-window { position: absolute; inset: 0; pointer-events: none; }
 .regions-event-window > button { pointer-events: auto; }
 .regions-writers { display: grid; gap: 8px; }
 .regions-drawing text.regions-axis-selected { font-weight: 700; fill: var(--select); paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 3px; }
-.regions-cursor[data-caption-clash] .tl-year-flag .tl-chart-label { display: none; }
+
+/*
+ * The year axis (R2-3): sticky under the top bar, and on phones under the sticky period strip (--regions-strip-h, measured
+ * in RegionsView). It lies over the first lane's header strip through a negative margin (inline style). Hits pass through
+ * to the chart under it, except the flag's drag handle.
+ */
+.regions-axis {
+   position: sticky; top: var(--topbar-h); z-index: 4; overflow: hidden; pointer-events: none;
+   background: var(--bg-sunken); border-bottom: 1px solid var(--line);
+}
+.regions-axis-track { position: relative; }
+.regions-axis .regions-drawing text.regions-tick { fill: var(--ink-3); }
+.regions-axis[data-caption-clash] .tl-year-flag .tl-chart-label,
+.regions-axis[data-bare] .tl-year-flag .tl-chart-label { display: none; }
+/* Phones (R2-4): the year at the left edge, whatever part of the drawing is in view. */
+.regions-axis > .tl-year-readout {
+   position: absolute; top: 2px; left: var(--space-2); font-size: var(--text-xs); font-weight: 700; color: var(--ink);
+   border: 1px solid var(--line); padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--bg-sunken);
+   font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.5;
+}
+.regions-axis > .tl-year-readout[data-pinned] { border-color: var(--select); }
+@media (width < 900px) {
+   .regions-axis { top: calc(var(--topbar-h) + var(--regions-strip-h, 0px)); }
+}
+@media (width < 900px) and (orientation: landscape) and (max-height: 500px) {
+   .regions-axis { top: var(--topbar-h); }
+}

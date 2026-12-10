@@ -73,6 +73,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
    if (short) {
+      // The era years follow the "Years" switch, as the full labels do (code re-review m-2).
+      if (!labels.has('years')) return placed;
       const bounds = [ ...new Set(layout.eras.flatMap(era => [ era.lo, era.hi ])) ].filter(year => year !== selected?.year);
       spiralYearLabels(bounds, locale, (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, { year }));
       return placed;

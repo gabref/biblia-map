@@ -479,3 +479,12 @@ it('labels the selected chapter\'s year first, exact and bold in the selection c
    expect(selected).toMatchObject({ text: '607 B.C.E.', fill: 'var(--select)', year: -606 });
    expect(labels.indexOf(selected)).toBe(0);
 });
+
+it('the phone\'s short label set follows the Years switch (code re-review m-2)', () => {
+   const eras = [ { lo: -2369, hi: -1512, event: { id: 'e', title: { en: 'Era' } } } ];
+   const layout = { positions: new Map(), time: (year: number) => 0.3 + (year + 4026) / 6000, books: [], events: [], eras } as never;
+   const years = chartLabels(layout, new Set([ 'years' ]), 'en', [], [], 12, true).map(l => l.text);
+   expect(years).toEqual(expect.arrayContaining([ '2370 B.C.E.', '1513' ]));
+   const none = chartLabels(layout, new Set(), 'en', [], [], 12, true).map(l => l.text);
+   expect(none.filter(text => /\d/.test(text))).toEqual([]);
+});

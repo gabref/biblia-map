@@ -2,7 +2,7 @@ import { BOOK_ALIASES } from '../../../data/bookAliases';
 import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { beeswarm, createLabelBoxes, createRowPacker, fitRowsAndField, groupedBeeswarm, textWidth } from '../../../timeline/scale/packing';
+import { beeswarm, createLabelBoxes, createRowPacker, groupedBeeswarm, textWidth } from '../../../timeline/scale/packing';
 import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, FILL_GAP, FILL_PITCH, HOLE_PX, labelBox, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type AxisFill, type FillYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
@@ -29,17 +29,30 @@ export function axisPlateY(axis: number, y: number, row: number): number {
 /** World history is 84px: its third row stays clear of the Fulfilments lane name below (design n-8). */
 export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: number, compactRoom?: number) {
    const top = lanes.has('writing') || lanes.has('prophecies');
-   const compact = compactRoom !== undefined;
-   // Reserve both full stacks even without any pins. The deepest writing plate ends before the highest landing plate.
-   const links = axisPlateY(0, 0, SELECTED_ROWS - 1) - axisPlateY(1, 0, SELECTED_ROWS - 1) + PLATE_HEIGHT + PLATE_GAP;
+   const compactPlateRows = 3;
+   // Reserve both full stacks even with no pins. Keep the 80-unit chapter field and the 4-unit plate clearance.
+   const links = axisPlateY(0, 0, compactPlateRows - 1) - axisPlateY(1, 0, compactPlateRows - 1) + PLATE_HEIGHT + PLATE_GAP;
    const minLanding = top ? 76 + MIN_FIELD + links : 64;
-   const other = 54 + (lanes.has('world') ? 84 : 0) + (lanes.has('prophecies') ? 26 + Math.max(1, detailFulfilments) * 15 : 0) + 12;
+   const world = lanes.has('world') ? 84 : 0;
+   const prophecies = lanes.has('prophecies');
+   const detail = 26 + Math.max(1, detailFulfilments) * 15;
    const pitch = (lanes.has('events') ? EVENT_PITCH : 0) + (lanes.has('people') ? PEOPLE_PITCH : 0);
-   const base = (lanes.has('events') ? 22 : 0) + (lanes.has('people') ? 28 : 0);
-   const { rows, field } = compact ? fitRowsAndField(compactRoom, minLanding + other + base - (top ? MIN_FIELD : 0), pitch, top ? MIN_FIELD : 0, top ? NATURAL_FIELD : 0)
-      : { rows: 6, field: NATURAL_FIELD };
-   const writingAxis = top ? compact ? 76 + field : 236 : 30;
-   const referredAxis = top ? compact ? writingAxis + links : 430 : 64;
+   // The final fulfilment centre is at 22 + (rows - 1) * 15. Compact leaves 12 units after it,
+   // enough for a glyph or text descender and the bottom inset, without reserving blank lane space.
+   const detailTrim = prophecies ? 19 : 0;
+   const base = 54 + world + (prophecies ? detail : 0) + 12
+      + (lanes.has('events') ? 22 : 0) + (lanes.has('people') ? 28 : 0);
+   const tallLanding = top ? 430 : 64;
+   const tall = tallLanding + base + 6 * pitch;
+   const min = minLanding + base + 3 * pitch - detailTrim;
+   const compact = compactRoom !== undefined && compactRoom < Math.max(tall, 480);
+   const fit = compact ? Math.min(1, Math.max(0, (compactRoom - min) / Math.max(1, tall - min))) : 1;
+   const interpolate = (short: number, full: number) => short + (full - short) * fit;
+   // Reserve fractional tracks so promoting a row never shrinks the chapter field or jumps the chart height.
+   const tracks = interpolate(3, 6), rows = Math.floor(tracks);
+   const field = interpolate(MIN_FIELD, NATURAL_FIELD);
+   const writingAxis = top ? interpolate(76 + MIN_FIELD, 236) : 30;
+   const referredAxis = interpolate(minLanding, tallLanding);
    let y = referredAxis + 54;
    function lane(id: MainLane, height: number) {
       if (!lanes.has(id)) return null;
@@ -47,10 +60,10 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
       y += height;
       return start;
    }
-   return { field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17,
-      events: lane('events', 22 + EVENT_PITCH * rows),
-      people: lane('people', compact ? 28 + PEOPLE_PITCH * rows : 166), world: lane('world', 84),
-      fulfilments: lane('prophecies', 26 + Math.max(1, detailFulfilments) * 15),
+   return { compact, plateRows: compact ? compactPlateRows : SELECTED_ROWS, field, rows, offsets: { writingAxis, referredAxis, names: referredAxis + 17,
+      events: lane('events', 22 + EVENT_PITCH * tracks),
+      people: lane('people', 28 + PEOPLE_PITCH * tracks), world: lane('world', 84),
+      fulfilments: lane('prophecies', interpolate(detail - detailTrim, detail)),
       height: Math.max(Math.round(y + 12), 480) } };
 }
 /**
@@ -532,13 +545,13 @@ function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWor
 }
 /**
  * One axis's selected labels (M-4, owner rule 2026-12-09, design I-2/I-3/I-5). The single years are the axis's selected
- * ticks, on the rows `ticks()` gave them. Spans and place labels then take the lowest of the same `SELECTED_ROWS` rows
+ * ticks, on the rows `ticks()` gave them. Spans and place labels then take the lowest of the same reserved rows
  * where they print over nothing; a single year of the same chapter inside a span gives its text up to the span (its
  * mark stays). A label with no free row is left out. Every label sits on a plate. The ordinary tick labels a row-0 plate
  * covers, and a round label on a span's end year, are blanked; the era passes to the next B.C.E. label if needed.
  */
-export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
-   ticks: readonly Tick[]; items: readonly AxisItem[]; scale: TimeScale; locale: Locale; words: SpanWords;
+export function layoutAxis({ ticks, items, scale, locale, words, fill, plateRows = SELECTED_ROWS }: {
+   ticks: readonly Tick[]; items: readonly AxisItem[]; scale: TimeScale; locale: Locale; words: SpanWords; plateRows?: number;
    /**
     * More years where the axis has room (owner 2026-12-10), from `axisFill` (once per zoom, not per hover); `every`:
     * scroll mode, the era every ERA_EVERY_PX.
@@ -546,7 +559,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    fill?: AxisFill & { every: boolean; preserveNotable?: boolean };
 }): AxisLayout {
    const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
-      Array.from({ length: SELECTED_ROWS }, () => []);
+      Array.from({ length: plateRows }, () => []);
    const marks: AxisMark[] = [], bars: AxisBar[] = [];
    const selectedTick = new Map(ticks.filter(tick => tick.kind === 'selected').map(tick => [ tick.year, tick ]));
    const seen = new Set<number>();
@@ -597,9 +610,9 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
       if (pieces.every(piece => printed.some(r => r.plate.text === piece.text && Math.abs(r.plate.x - piece.x) < 0.5))) continue;
       const boxes = pieces.map(plateBox);
       // A single year of the same chapter inside the span, under its label, gives its text up (its mark stays).
-      for (let row = 0; row < SELECTED_ROWS; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
+      for (let row = 0; row < plateRows; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
          && r.plate.year !== undefined && inside(r.plate.year) && boxes.some(b => boxesOverlap(b, r.box, 2))));
-      for (let row = 0; row < SELECTED_ROWS; row++) {
+      for (let row = 0; row < plateRows; row++) {
          if (rows[row].some(r => boxes.some(b => boxesOverlap(b, r.box, PLATE_GAP)))) continue;
          pieces.forEach((piece, i) => rows[row].push({ box: boxes[i], plate: { ...piece, key: 's' + item.key + '/' + i, row,
             color: item.color, weight: item.weight, chapter: item.chapter } }));

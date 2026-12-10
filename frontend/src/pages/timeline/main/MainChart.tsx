@@ -9,7 +9,7 @@ import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/forma
 import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
-import { blockNumberFonts, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { blockNumberFonts, markFaceRatio, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { axisFill, labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
@@ -334,10 +334,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const coarse = useMediaQuery('(pointer: coarse)');
    /** Touch or narrow (M-2): nothing to hover, so the year line is always set. */
    const touch = narrow || coarse;
-   const shortScreen = useMediaQuery('(max-height: 800px)');
+   const fine = useMediaQuery('(pointer: fine)');
    const zoomed = !!window && window[1] - window[0] < WINDOW_BOUNDS[1] - WINDOW_BOUNDS[0];
-   const compact = !touch && shortScreen && !zoomed;
-   const room = useChartRoom(chart.api, compact, W);
+   const canFit = !touch && fine && !zoomed;
+   const room = useChartRoom(chart.api, canFit, W);
+   const detailRows = useMemo(() => {
+      const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
+      return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
+   }, [store]);
+   const { compact, plateRows, offsets, field, rows: laneRows } = useMemo(
+      () => laneOffsets(lanes, detailRows, canFit ? room : undefined), [lanes, detailRows, canFit, room]);
    const mouseLine = useYearLine({ enabled: options.yearLine && !touch, yearAt: year => year });
    // Touch: the line follows the selected chapter's writing year until a tap, the slider or "Pin year" sets it by hand.
    const [ handYear, setHandYear ] = useState<number | null>(null);
@@ -496,14 +502,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const chapters = useMemo(() => store.chapters().filter(c => !props.book || c.book === props.book), [store, props.book]);
    const focused = store.chapters().find(c => c.id === focus);
    const focusProps = focused?.prophecies ?? [];
-   const detailRows = useMemo(() => {
-      const counts = new Map(store.prophecies().map(p => [p.id, p.fulfilments.length]));
-      return reservedDetailRows(store.chapters(), id => counts.get(id) ?? 0);
-   }, [store]);
-   const { offsets, field, rows: laneRows } = useMemo(() => laneOffsets(lanes, detailRows, compact ? room : undefined), [lanes, detailRows, compact, room]);
    const { height, writingAxis, referredAxis } = offsets;
    const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, zoomed, field), [chapters, scale, zoomed, field]);
-   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
+   const numberFonts = useMemo(() => blockNumberFonts(marks, fine && !touch), [marks, fine, touch]);
    // 'numbered' only when a square really shows its number: with the 10px floor a 13px block may have none (review n-9).
    const anyNumber = numbered && [...numberFonts.values()].some(font => font !== null);
    useEffect(() => { onMarksNote?.(enlarged ? anyNumber ? 'numbered' : 'enlarged' : null); }, [enlarged, anyNumber, onMarksNote]);
@@ -642,10 +643,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
-      const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words,
+      const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words, plateRows,
          fill: { ...fillYears[axis], every: touch, preserveNotable: deferEra } }));
       return { layouts, labels: [layouts[0].labels, layouts[1].labels] as const };
-   }, [axisTicks, selection, scale, locale, fillYears, touch, deferEra]);
+   }, [axisTicks, selection, scale, locale, fillYears, touch, deferEra, plateRows]);
    const ticks = useMemo(() => [...axisYears.labels[0], ...axisYears.labels[1]], [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
    const curveStart = useMemo(() => {
@@ -720,9 +721,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const markLayer = useMemo(() => lanes.has('writing') && <g ref={markRoot} data-main-pinch-marks="">
       {marks.map(mark => {
          const { chapter: ch, x, cell } = mark, numbered = cell >= 13;
-         const y = markY(mark, writingAxis), r = cell * 0.41, color = chapterColor(ch.book);
+         const y = markY(mark, writingAxis), color = chapterColor(ch.book);
          const opacity = ch.refersTo === null ? (numbered ? 0.5 : 0.2) : (numbered ? 0.82 : 0.36);
-         const font = numbered ? numberFonts.get(ch.id) ?? null : null;
+         const font = numberFonts.get(ch.id) ?? null;
+         const face = markFaceRatio(cell, fine && !touch && ch.writtenFrom !== 'book');
+         const r = cell * face / 2;
+         // Keep two digits inside the face even when the browser's real advances exceed the packing estimate.
+         const tightNumber = face > 0.82 && ch.chapter >= 10;
          return <g key={ch.id} data-chapter={ch.id} data-level="normal" className="main-hit"
             onPointerEnter={e => handlers.current.chapterHit(ch.id).onPointerEnter(e)}
             onPointerLeave={e => handlers.current.chapterHit(ch.id).onPointerLeave(e)}
@@ -734,10 +739,11 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                <rect data-main-pinch-dot="" x={x-r} y={y-r} width={r*2} height={r*2} fill={ch.writtenFrom === 'composed' ? 'none' : color}
                   stroke={color} strokeWidth={numbered ? 1.6 : 1} opacity={opacity} />}
             {font !== null && <text className="main-number" x={x} y={y} textAnchor="middle" dominantBaseline="central"
-               style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
+               textLength={tightNumber ? textWidth(String(ch.chapter), font) : undefined}
+               lengthAdjust={tightNumber ? 'spacingAndGlyphs' : undefined} style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
          </g>;
       })}
-   </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers]);
+   </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers, fine, touch]);
    const markMatches = useMemo(() => target ? marks.filter(({ chapter }) =>
       chapter.refersTo?.some(r => referenceMatches(r, target))).map(m => m.chapter.id) : [], [marks, target]);
    const activeMarks = useMemo(() => {

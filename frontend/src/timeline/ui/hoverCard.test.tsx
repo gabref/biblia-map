@@ -33,3 +33,24 @@ it('flips to the left of the pointer without depending on the viewport width', (
    expect(style.left).toBe('');
    expect(style.transform).toBe('');
 });
+
+it('prefers above, but flips below the mark before it can cross the sticky top bar', () => {
+   const host = { left: 100, top: 200 };
+   mockHost(host);
+   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(100);
+   const root = document.documentElement;
+   root.style.setProperty('--topbar-h', '64px');
+   try {
+      render(<HoverCard x={10} y={20} viewWidth={1000} viewHeight={500} above>Card</HoverCard>);
+      const tip = screen.getByRole('tooltip');
+      expect(tip.style.top).toBe('112px');
+      host.top = 70;
+      fireEvent.scroll(window);
+      expect(tip.style.top).toBe('98px');
+      host.top = 0;
+      fireEvent.scroll(window);
+      expect(tip.style.top).toBe('64px');
+   } finally {
+      root.style.removeProperty('--topbar-h');
+   }
+});

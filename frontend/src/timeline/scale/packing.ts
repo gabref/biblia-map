@@ -73,26 +73,28 @@ export function groupedBeeswarm(xs: readonly number[], groups: readonly number[]
  * The largest number size that fits inside a mark: from 11-12px down to MIN_NUMBER_FONT (design r4-2: about a 12px cell for
  * one digit, 14px for two, 21px for three), in half-pixel steps; null when even that does not fit.
  */
-export function chapterNumberFont(cell: number, chapter: number, book: boolean): number | null {
-   const inner = cell * 0.82 * (book ? 0.84 : 1);
+export function chapterNumberFont(cell: number, chapter: number, book: boolean, widerSquares = false): number | null {
+   const inner = cell * markFaceRatio(cell, widerSquares && !book) * (book ? 0.84 : 1);
    for (let size = Math.max(11, Math.min(12, cell * 0.58)); size >= MIN_NUMBER_FONT; size = size > 11 ? 11 : size - 0.5) {
       // Under 11px the digits may fill the square edge to edge (two digits at 10px in a 14px cell).
       if (size <= inner && textWidth(String(chapter), size) + (size >= 11 ? 2 : 0.4) <= inner) return size;
    }
    return null;
 }
+/** The numbered mouse square uses more of its existing cell, leaving a gap to its neighbours. */
+export function markFaceRatio(cell: number, widerSquares: boolean): number { return widerSquares && cell === 13 ? 0.875 : 0.82; }
 /** Design r4-2: under 10px the numbers can be made out, not read; a block that cannot hold its widest number at 10px has none. */
 export const MIN_NUMBER_FONT = 10;
 /**
  * One number size per block (the squares of one book in one cluster): the smallest that every number of the block fits
  * at, or no numbers in that block, so a block never mixes numbered and blank squares (design n-3).
  */
-export function blockNumberFonts(marks: ReadonlyArray<{ chapter: { id: string; book: number; chapter: number; writtenFrom?: string | null }; x: number; cell: number }>): Map<string, number | null> {
+export function blockNumberFonts(marks: ReadonlyArray<{ chapter: { id: string; book: number; chapter: number; writtenFrom?: string | null }; x: number; cell: number }>, widerSquares = false): Map<string, number | null> {
    const fonts = new Map<string, number | null>();
    const sorted = marks.filter(m => m.cell >= 13).sort((a, b) => a.chapter.book - b.chapter.book || a.cell - b.cell || a.x - b.x);
    let block: typeof sorted = [];
    const flush = () => {
-      const sizes = block.map(m => chapterNumberFont(m.cell, m.chapter.chapter, m.chapter.writtenFrom === 'book'));
+      const sizes = block.map(m => chapterNumberFont(m.cell, m.chapter.chapter, m.chapter.writtenFrom === 'book', widerSquares));
       const font = sizes.some(f => f === null) ? null : Math.min(...(sizes as number[]));
       for (const m of block) fonts.set(m.chapter.id, font);
       block = [];
@@ -104,11 +106,4 @@ export function blockNumberFonts(marks: ReadonlyArray<{ chapter: { id: string; b
    }
    flush();
    return fonts;
-}
-/** Use spare space for more rows first, then for a taller field above them. */
-export function fitRowsAndField(room: number, fixed: number, pitch: number, minField: number, maxField: number) {
-   const spare = room - fixed - minField;
-   const rows = pitch ? Math.max(3, Math.min(6, Math.floor(spare / pitch))) : 6;
-   const field = Math.max(minField, Math.min(maxField, minField + Math.floor(spare - rows * pitch)));
-   return { field, rows };
 }

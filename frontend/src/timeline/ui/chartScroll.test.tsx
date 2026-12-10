@@ -1,7 +1,8 @@
 import { createRef, useState } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
-import { ChartScroll, drawnWidth, useChartScroll, useDrawnWidth, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
+import { act, render, renderHook, screen } from '@testing-library/react';
+import { setLocale, useT } from '../../i18n';
+import { ChartScroll, useChartLaneLabel, drawnWidth, useChartScroll, useDrawnWidth, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
 
 import { usePinchWindow, useWindowGesture } from './useWindowGesture';
 
@@ -199,4 +200,25 @@ it('coalesces resize notifications in a frame and catches the last sub-step chan
    } finally {
       vi.useRealTimers();
    }
+});
+
+it.each([
+   ['en', 'Bible events · 18 of 29', 'People · 19 of 34'],
+   ['it', 'Eventi biblici · 18 di 29', 'Personaggi · 19 di 34'],
+] as const)('reports counts for trimmed Bible events and People in %s', (locale, events, people) => {
+   const { result } = renderHook(() => {
+      const t = useT(), label = useChartLaneLabel();
+      return {
+         events: label(t('timeline.main.pill.events'), 18, 29),
+         people: label(t('timeline.main.pill.people'), 19, 34),
+         untrimmed: label(t('timeline.main.pill.people'), 34, 34),
+      };
+   });
+   act(() => setLocale(locale));
+   expect(result.current.events.text).toBe(events);
+   expect(result.current.events.description).toContain(events);
+   expect(result.current.people.text).toBe(people);
+   expect(result.current.people.description).toContain(people);
+   expect(result.current.untrimmed).toEqual({ text: people.split(' · ')[0], description: '' });
+   act(() => setLocale('en'));
 });

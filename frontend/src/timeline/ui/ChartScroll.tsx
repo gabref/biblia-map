@@ -245,7 +245,8 @@ export function useChartRoom(chart: RefObject<ChartScrollApi | null>, enabled: b
       const read = () => {
          const { top, bottom } = chartViewport(el);
          const overhead = el.getBoundingClientRect().top - strip.getBoundingClientRect().top;
-         setRoom(Math.floor((bottom - top - overhead) / (chart.current?.unitPx() || 1)));
+         // Leave half a CSS pixel for the rounding of the page scroll when the strip is aligned to the top.
+         setRoom(Math.floor((bottom - top - overhead - 0.5) / (chart.current?.unitPx() || 1)));
       };
       read();
       let frame = 0;

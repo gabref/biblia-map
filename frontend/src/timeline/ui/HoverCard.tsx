@@ -24,11 +24,16 @@ export function HoverCard({ x, y, viewWidth, viewHeight, above, children }: {
    x: number; y: number; viewWidth: number; viewHeight: number; above?: boolean; children: React.ReactNode;
 }): React.ReactElement {
    const anchor = useRef<HTMLSpanElement>(null);
-   const [ origin, setOrigin ] = useState({ left: 0, top: 0 });
+   const tip = useRef<HTMLDivElement>(null);
+   const [ origin, setOrigin ] = useState({ left: 0, top: 0, floor: 0, height: 0 });
    const measure = useCallback(() => {
       const host = anchor.current?.offsetParent?.getBoundingClientRect();
-      if (host) setOrigin(o => o.left === host.left && o.top === host.top ? o : { left: host.left, top: host.top });
-   }, []);
+      if (!host) return;
+      const floor = above ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0 : 0;
+      const height = above ? tip.current?.offsetHeight ?? 0 : 0;
+      const { left, top } = host;
+      setOrigin(o => o.left === left && o.top === top && o.floor === floor && o.height === height ? o : { left, top, floor, height });
+   }, [above]);
    useLayoutEffect(measure);
    // A card opened from the keyboard stays while the page or a scroller moves: follow the host (capture catches scrollers).
    useEffect(() => {
@@ -44,12 +49,16 @@ export function HoverCard({ x, y, viewWidth, viewHeight, above, children }: {
    const flip = pointer > 0.72 * viewport;
    // A flipped card is anchored by its right edge: anchored by `left` and translated, its shrink-to-fit width would be
    // the strip between the pointer and the viewport's edge, one word per line near the edge.
+   let top = origin.top + Math.min(y + 8, viewHeight);
+   if (above) {
+      const preferred = origin.top + Math.min(y - 8, viewHeight) - origin.height;
+      top = preferred >= origin.floor ? preferred : Math.max(origin.floor, Math.min(top, window.innerHeight - origin.height));
+   }
    return <>
       <span ref={anchor} className="tl-pop-anchor" aria-hidden="true" />
-      <div role="tooltip" className="tl-pop" style={{
+      <div ref={tip} role="tooltip" className="tl-pop" style={{
          ...flip ? { right: viewport - pointer + 8 } : { left: pointer + 8 },
-         top: origin.top + Math.min(y + (above ? -8 : 8), viewHeight),
-         transform: above ? 'translateY(-100%)' : undefined,
+         top,
       }}>{children}</div>
    </>;
 }

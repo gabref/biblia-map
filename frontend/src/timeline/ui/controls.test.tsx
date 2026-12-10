@@ -251,6 +251,19 @@ it.each([ 'segment', 'overlay' ])('snaps a modern period through the %s button',
    expect(onWindow).toHaveBeenLastCalledWith([ 1838, 2050 ]);
 });
 
+it('covers allRange in the "All" state, and every segment without it (R2-14)', () => {
+   const all = [ ...segs, modern ];
+   const visibleNames = () => screen.getAllByRole('button').filter(b => b.classList.contains('tl-period-segment'))
+      .filter(b => b.dataset.visible === 'true').map(b => b.textContent);
+   const { rerender } = render(<PeriodStrip segments={all} window={null} onWindow={vi.fn()} />);
+   expect(visibleNames()).toHaveLength(all.length);
+   rerender(<PeriodStrip segments={all} window={null} onWindow={vi.fn()} allRange={[ segs[0].lo, segs.at(-1)!.hi ]} />);
+   expect(visibleNames()).toHaveLength(segs.length);
+   expect(visibleNames().some(name => /Modern/.test(name ?? ''))).toBe(false);
+   // A chosen window wins over allRange.
+   rerender(<PeriodStrip segments={all} window={[ 1850, 2050 ]} onWindow={vi.fn()} allRange={[ segs[0].lo, segs.at(-1)!.hi ]} />);
+   expect(visibleNames()).toEqual([ expect.stringMatching(/Modern/) ]);
+});
 it.each([ 'pointer', 'keyboard' ])('keeps the moved grip of a wide window visible for %s resizing', (input) => {
    const width = 120;
    const { resize } = observePeriodBox();

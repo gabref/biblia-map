@@ -50,7 +50,7 @@ type Sheet = { kind: 'person' } | { kind: 'chapter'; id: string } | { kind: 'eve
 /** The strip re-renders on its own as the chart scrolls, so the lanes do not re-render with it. */
 function RegionsStrip({ visible: register, yearSource, yearKey, yearMark, ...props }: {
    visible: RefObject<((range: WindowRange | null) => void) | null>;
-   segments: PeriodSegment[]; window: WindowRange | null; onWindow(next: WindowRange | null): void; yearMark: number; yearSource: RegionYearSource; yearKey: string;
+   segments: PeriodSegment[]; window: WindowRange | null; allRange: WindowRange; onWindow(next: WindowRange | null): void; yearMark: number; yearSource: RegionYearSource; yearKey: string;
 }): React.ReactElement {
    const [ visible, setVisible ] = useState<WindowRange | null>(null);
    useLayoutEffect(() => {
@@ -406,22 +406,21 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const hidden = useMemo(() => emptyLanes(committedContents), [committedContents]);
    const anyCollapsed = families.some(f => f.rows.some(row => row.strip));
    const noneInWindow = narrow && !manual && families.length > 0 && families.every(f => f.rows.every(row => row.strip));
-   const extendedStrip = win !== null;
    const segments = useMemo(() => {
       const segments = buildPeriodSegments(store.eras(), locale, [core.axis.start, core.axis.end]);
       if (!segments.length) {
          const label = formatRange(core.axis.start, core.axis.end, locale);
          segments.push({ lo: core.axis.start, hi: core.axis.end, label, title: label, gap: true });
       }
-      if (extendedStrip) {
-         for (const zone of core.axis.zones) {
-            if ((zone.id !== 'gap' && zone.id !== 'modern') || zone.from === null || zone.to === null) continue;
-            const label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(zone.from, zone.to, locale);
-            segments.push({ lo: zone.from, hi: zone.to, label, title: label, gap: zone.id === 'gap' });
-         }
+      // The later periods are always on the strip, so it keeps its layout when the window leaves "All" (R2-14).
+      for (const zone of core.axis.zones) {
+         if ((zone.id !== 'gap' && zone.id !== 'modern') || zone.from === null || zone.to === null) continue;
+         const label = zone.id === 'modern' ? t('timeline.zone.modern') : formatRange(zone.from, zone.to, locale);
+         segments.push({ lo: zone.from, hi: zone.to, label, title: label, gap: zone.id === 'gap' });
       }
       return segments;
-   }, [store, store.version, core, locale, t, extendedStrip]);
+   }, [store, store.version, core, locale, t]);
+   const allRange = useMemo<WindowRange>(() => [ core.axis.start, core.axis.end ], [core]);
    const roots = core.regions.filter(r => !r.parent);
    const rows = useMemo(() => committedContents.flatMap(l => [ ...l.kings, ...l.periods ].map(({ person, period }) => {
       const when = period.when;
@@ -486,7 +485,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <ErrorState key={i} title={t('timeline.error.title')} error={state.error} onRetry={state.retry} />)}
       <section className="regions-well" aria-label={t('timeline.regions.title')}>
          <div ref={well}>
-            <RegionsStrip visible={visible} segments={segments} window={win} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
+            <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, span, narrow, touch, chartWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }} />

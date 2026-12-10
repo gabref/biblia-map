@@ -148,6 +148,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
       return offices.flatMap(id => {
          if (id === 'kingdom-of-judah') return [ t('timeline.regions.kingsOfJudah') ];
          if (id === 'kingdom-of-israel') return [ t('timeline.regions.kingsOfIsrael') ];
+         // Italian elides "d’Israele" (design review M-8): a fixed key, like Judah and Israel.
+         if (id === 'united-kingdom-of-israel') return [ t('timeline.regions.kingsOfUnitedIsrael') ];
          const group = store.get(id);
          return group?.kind === 'group' ? [ t('timeline.regions.kingsOf', { name: txt(group.row.short ?? group.row.name, locale) }) ] : [];
       });
@@ -242,7 +244,10 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                </g>}
                {row.groups.map(({ group, x1, x2, y, label }) => {
                   const color = group.scope === 'world' ? 'var(--canon-revelation)' : 'var(--canon-history)';
-                  return <g key={group.id}><title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>
+                  const hint = <><strong>{txt(group.name, locale)}</strong><div>{regionDate(group.when, locale)}</div></>;
+                  return <g key={group.id} onPointerEnter={label ? undefined : e => actions.current.show(e, hint)}
+                     onPointerLeave={label ? undefined : () => actions.current.leave()}>
+                     {label && <title>{txt(group.name, locale)} · {regionDate(group.when, locale)}</title>}
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
                      {label && <text x={x1 + 4} y={y + 11} fill={`color-mix(in oklab, ${color} 68%, var(--ink))`}>{label}</text>}</g>;
                })}

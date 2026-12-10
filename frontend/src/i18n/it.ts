@@ -1113,6 +1113,7 @@ export const it: Messages = {
    'timeline.regions.after100': 'Oltre il 100 E.V. →',
    'timeline.regions.kingsOfJudah': 'Re di Giuda',
    'timeline.regions.kingsOfIsrael': 'Re d’Israele',
+   'timeline.regions.kingsOfUnitedIsrael': 'Re d’Israele unito',
    'timeline.regions.kingsOf': 'Re di {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# persona} other {# persone}} · {events, plural, one {# evento} other {# eventi}} in questo periodo',

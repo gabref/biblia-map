@@ -437,9 +437,13 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    for (const group of lane.groups) {
       const { x1, x2 } = pixelRange(scale, groupBounds(group.when)!);
       const slot = groupRows.place(x1, x2, lane.groups.length);
-      const name = txt(group.name, locale), full = name + ' · ' + regionDate(group.when, locale);
+      // The full name with its dates, the name, then the short name (design review M-7). A box under 24 units has no
+      // label; its hover card names it.
+      const name = txt(group.name, locale), date = regionDate(group.when, locale);
+      const short = group.short ? txt(group.short, locale) : null;
+      const candidates = [ name + ' · ' + date, name, ...short ? [ short + ' · ' + date, short ] : [] ];
       row.groups.push({ group, x1, x2, y: y + slot * 18,
-         label: [ full, name ].find(label => textWidth(label) + 8 <= x2 - x1) ?? '' });
+         label: x2 - x1 < 24 ? '' : candidates.find(label => textWidth(label) + 8 <= x2 - x1) ?? '' });
       used = Math.max(used, slot + 1);
    }
    y += used * 18;

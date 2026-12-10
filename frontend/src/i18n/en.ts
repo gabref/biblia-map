@@ -1119,6 +1119,7 @@ export const en = {
    'timeline.regions.after100': 'After 100 C.E. →',
    'timeline.regions.kingsOfJudah': 'Kings of Judah',
    'timeline.regions.kingsOfIsrael': 'Kings of Israel',
+   'timeline.regions.kingsOfUnitedIsrael': 'Kings of United Israel',
    'timeline.regions.kingsOf': 'Kings of {name}',
    'timeline.regions.stripSummary': '{people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}}',
    'timeline.regions.laneLabel': '{region} · {people, plural, one {# person} other {# people}} · {events, plural, one {# event} other {# events}} in this period',

@@ -456,3 +456,12 @@ describe('chapter dots and book labels (R2-2, R2-9)', () => {
       expect(row.chapters.slice(firstPlaced).some(d => d.overflow)).toBe(false);
    });
 });
+
+it('labels a narrow kingdom box with its short name when the full name does not fit (design M-7)', () => {
+   const scale = scaleFor([ -1900, -230 ]);
+   const lanes = laneContents(store, scale, { lanes: new Set(LANE_TYPES), regions: null });
+   const groups = chartLayout(lanes, scale, new Set(), null, 'en', desktop).flatMap(f => f.rows.flatMap(r => r.groups));
+   const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
+   expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
+   expect(babylon.label).toBe('Babylon');
+});

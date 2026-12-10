@@ -266,6 +266,15 @@ it('names the succession row for the kingdom a person reigned over, including in
    expect(await screen.findByText('Kings of Judah')).toBeInTheDocument();
 });
 
+it('names the united kingdom’s kings row with its own fixed label (design M-8)', async () => {
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const period = { ...king.periods[0], regions: [ 'judah' ], of: 'united-kingdom-of-israel' };
+   const united = { ...core.groups[0], id: 'united-kingdom-of-israel', name: { en: 'United kingdom of Israel', it: 'Regno unito d’Israele' } };
+   renderView('', undefined, { 'all/people.json': { people: [ { ...king, scope: 'bible', periods: [period] } ] },
+      'all/core.json': { ...core, groups: [ ...core.groups, united ] } });
+   expect(await screen.findByText('Kings of United Israel')).toBeInTheDocument();
+});
+
 it('labels a secular reign and its alternative in the king tooltip, period list and table', async () => {
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const when = { ...span(-624, -581), chronology: 'secular', alt: [span(-625, -582)] };

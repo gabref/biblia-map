@@ -139,6 +139,7 @@
 .main-year-chip > .tl-year-readout[data-pinned] { border-color: var(--select); }
 /* The flag's hint under the year chip is hidden, not half covered (design r4-4). */
 .main-drawing .tl-year-flag .tl-chart-label[data-covered] { visibility: hidden; }
+.main-drawing .tl-year-flag[data-covered] > :not(line) { visibility: hidden; }
 @media (width < 900px) {
    .main-period-head { display: block; position: sticky; top: var(--topbar-h); z-index: var(--z-sticky); }
    .main-period-head > :is(.tl-period, .main-year-row) { position: relative; top: auto; }

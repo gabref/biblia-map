@@ -321,17 +321,22 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    useEffect(() => () => chipDrag.current?.(), []);
    const chipRef = useRef<HTMLDivElement>(null);
    /**
-    * Touch (design r4-4): the flag's hint ("tap = pin") hides while the year chip, stuck to the top of the screen, would
-    * cover it. Measured on the page, after each render and on every scroll (the chip stays, the chart moves under it).
+    * Touch (design r4-4, r5-2): the flag's hint ("tap = pin"), and its head, hide while the year chip, stuck to the top
+    * of the screen, would cover them. Measured on the page, after each render and on every scroll (the chip stays, the chart moves under it).
     */
    const coverHint = useCallback(() => {
-      const hint = host.current?.querySelector<SVGTextElement>('.tl-year-flag .tl-chart-label'), chip = chipRef.current;
-      if (!hint) return;
-      if (!chip) { hint.removeAttribute('data-covered'); return; }
-      const a = hint.getBoundingClientRect(), b = chip.getBoundingClientRect();
-      const covered = b.width > 0 && a.right > b.left - 4 && a.left < b.right + 4 && a.bottom > b.top && a.top < b.bottom;
-      if (covered) hint.setAttribute('data-covered', '');
-      else hint.removeAttribute('data-covered');
+      const flag = host.current?.querySelector<SVGGElement>('.tl-year-flag'), chip = chipRef.current;
+      const hint = flag?.querySelector<SVGTextElement>('.tl-chart-label'), head = flag?.querySelector<SVGRectElement>('rect');
+      if (!flag) return;
+      const box = chip?.getBoundingClientRect();
+      const under = (el: Element | null | undefined) => {
+         if (!el || !box || box.width <= 0) return false;
+         const a = el.getBoundingClientRect();
+         return a.right > box.left - 4 && a.left < box.right + 4 && a.bottom > box.top && a.top < box.bottom;
+      };
+      // The flag's head under the chip goes whole, not as a sliver beside it (design r5-2); the line stays.
+      flag.toggleAttribute('data-covered', under(head));
+      hint?.toggleAttribute('data-covered', under(hint));
    }, [host]);
    useLayoutEffect(coverHint);
    useEffect(() => {

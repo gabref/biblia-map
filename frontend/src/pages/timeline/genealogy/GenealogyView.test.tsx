@@ -252,9 +252,15 @@ it('desktop: the hidden generations wait in a closed group under the level chips
    expect(group).toHaveAttribute('aria-expanded', 'false');
    expect(screen.queryByRole('button', { name: 'Abraham → Later · 1 hidden generation' })).toBeNull();
    fireEvent.click(group);
-   fireEvent.click(screen.getByRole('button', { name: 'Abraham → Later · 1 hidden generation' }));
+   const run = screen.getByRole('button', { name: 'Abraham → Later · 1 hidden generation' });
+   run.focus();
+   fireEvent.click(run);
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
+   // The opened run stays in the group as its "−1" entry, which keeps the keyboard: the group never empties under the
+   // focus (final review m-10, checked).
+   expect(screen.getByRole('button', { name: 'Hidden generations (1)' })).toBeInTheDocument();
+   expect(screen.getByRole('button', { name: 'Abraham → Later · −1' })).toHaveFocus();
 });
 
 it('keeps the gap marker clear of the hidden-generations pill when zooming a mixed run', async () => {

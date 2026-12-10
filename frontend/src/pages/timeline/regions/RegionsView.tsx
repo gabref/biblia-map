@@ -78,6 +78,8 @@ function ChapterSelection({ store, id, params, onWriter }: {
          <Button key={person.id} onClick={() => onWriter(person.id)}>{t('timeline.regions.writerRow', { name: txt(person.name, locale) })}</Button>)}</div>} />;
 }
 
+/** Width changes smaller than this (CSS px) keep the lanes' layout (final review m-13). */
+const CHART_WIDTH_STEP = 8;
 /** The year line spans the lane stack, including placeholders for virtualized lanes. The flag is in the axis above. */
 function RegionsCursor({ scale, year: fallback, pinned, chartWidth, yearSource, yearKey }: {
    scale: TimeScale; year: number; pinned: boolean; chartWidth: number; yearSource: RegionYearSource; yearKey: string;
@@ -508,12 +510,22 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const collapsed = manual ?? derived;
    useLayoutEffect(() => {
       const el = drawing.current!;
-      const measure = () => setChartWidth(el.clientWidth || VIEW_WIDTH);
-      measure();
+      const width = () => el.clientWidth || VIEW_WIDTH;
+      setChartWidth(width());
       if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(measure);
+      // A window resize: once per frame, and only past CHART_WIDTH_STEP, since a new width lays out every lane again
+      // (final review m-13); a few pixels change no row height or label size that matters.
+      let frame = 0;
+      const observer = new ResizeObserver(() => {
+         if (frame) return;
+         frame = requestAnimationFrame(() => {
+            frame = 0;
+            const next = width();
+            setChartWidth(previous => Math.abs(previous - next) < CHART_WIDTH_STEP ? previous : next);
+         });
+      });
       observer.observe(el);
-      return () => observer.disconnect();
+      return () => { observer.disconnect(); cancelAnimationFrame(frame); };
    }, [drawing]);
    // The sticky axis sits under the period strip, which is sticky on phones (R2-3): publish the strip's height.
    useLayoutEffect(() => {

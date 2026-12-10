@@ -345,7 +345,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       flag.toggleAttribute('data-covered', under(head));
       hint?.toggleAttribute('data-covered', under(hint));
    }, [host]);
-   useLayoutEffect(coverHint);
    useEffect(() => {
       let frame = 0;
       const later = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; coverHint(); }); };
@@ -442,8 +441,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     * whole drawing. Read at render; the flag renders again on every year step.
     */
    function flagViewWidth(x: number): number {
+      // With a mouse there is no screen edge to turn at: no layout read on each year step (final review m-12).
+      if (!touch) return W;
       const scroller = chart.api.current?.scroller, box = host.current?.getBoundingClientRect();
-      if (!touch || !scroller || !box?.width) return W;
+      if (!scroller || !box?.width) return W;
       const right = (scroller.getBoundingClientRect().right - box.left) * W / box.width;
       return right > x + 40 && right < W ? right : W;
    }
@@ -583,6 +584,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
    }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, peopleFile.status, eventsFile.status]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
+   // Measured again only when the flag or the chip can have moved, not on every render (final review m-12); scrolls and
+   // resizes measure on their own.
+   useLayoutEffect(coverHint, [ coverHint, touch, options.yearLine, year, yearX, line.pinned, scale ]);
    const alive = (lo: number | null, hi: number | null) => yearX !== null && year !== null && (lo ?? -Infinity) <= year && (hi ?? Infinity) >= year;
    // Only these flags follow the year: the lanes redraw when an entry starts or stops being live, not on every step.
    const livePeople = new Set(people.filter(p => { const life = lifeExtent(p.person)!; return alive(life.lo, life.hi); }).map(p => p.person.id));

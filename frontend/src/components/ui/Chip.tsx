@@ -50,7 +50,9 @@ export function Chip({
       <>
          {leading ? <span className="ui-chip__leading">{leading}</span> : null}
          <span className="ui-chip__label">{children}</span>
-         {count !== undefined ? <span className="ui-chip__count">{count}</span> : null}
+         {/* A bare space: the chip is a flex box, so it is not drawn, but it keeps the accessible
+            name "Chapters 206" rather than "Chapters206" (a space inside a hidden span is trimmed). */}
+         {count !== undefined ? <>{' '}<span className="ui-chip__count">{count}</span></> : null}
       </>
    );
 

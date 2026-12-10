@@ -146,6 +146,12 @@ describe('Chip', () => {
       expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
    });
 
+   it('keeps a space between the label and the count in the accessible name', () => {
+      render(<Chip count={206} onClick={() => undefined}>Chapters</Chip>);
+
+      expect(screen.getByRole('button', { name: 'Chapters 206' })).toBeInTheDocument();
+   });
+
    it('states reference direction in text, not colour alone', () => {
       render(<ReferenceChip reference="Hebrews 10:25" direction="incoming" />);
 

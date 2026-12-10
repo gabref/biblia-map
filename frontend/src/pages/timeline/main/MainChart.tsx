@@ -13,7 +13,7 @@ import { createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import { WINDOW_BOUNDS, windowLabel, zoomAnchor, zoomWindow, zoomWindowAt } from '../../../timeline/scale/windows';
+import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
@@ -424,12 +424,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     * The zoom buttons (final audit I-1): around the year line if it is on screen, else the selected chapter's year if it
     * is, else the middle of what is on screen; that year keeps its place (on a phone, its place on screen).
     */
-   function zoomBy(factor: number) {
-      const at = zoomAnchor(scale, chart.api.current?.view() ?? [ 0, W ], [ year, focusYear ]);
-      if (!at) return props.onWindow(zoomWindow(window, factor), 'zoom');
-      const from: Range = [ scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)! ];
-      gesture.zoomTo(zoomWindowAt(from, factor, at, WINDOW_BOUNDS), at);
-   }
+   const zoomBy = (factor: number) => gesture.zoomButton(factor, [ year, focusYear ]);
    const zoomSink = props.zoomSink;
    useLayoutEffect(() => { if (zoomSink) zoomSink.zoom = zoomBy; });
    useEffect(() => () => { if (zoomSink) zoomSink.zoom = null; }, [zoomSink]);

@@ -12,7 +12,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { TICK_FONT, TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
-import { clampWindow, panWindow, zoomAnchor, zoomWindow, zoomWindowAt, windowLabel } from '../../../timeline/scale/windows';
+import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
@@ -316,13 +316,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
     * The zoom buttons (final audit I-1): around the year flag if it is on screen, else the middle of what is on screen;
     * that year keeps its place (on a phone, its place on screen, so the flag does not scroll away).
     */
-   function zoomBy(factor: number, flagYear: number) {
-      if (!committed && factor < 1) return;
-      const at = zoomAnchor(committedScale, chart.api.current?.view() ?? [ 0, VIEW_WIDTH ], [ flagYear ]);
-      const from: WindowRange = [ committedScale.invert(committedScale.mainStart)!, committedScale.invert(committedScale.mainEnd)! ];
-      const next = at ? zoomWindowAt(from, factor, at, bounds) ?? bounds : zoomWindow(from, factor, flagYear, bounds) ?? bounds;
-      gesture.zoomTo(next, at);
-   }
+   const zoomBy = (factor: number, flagYear: number) => gesture.zoomButton(factor, [ flagYear ]);
    useLayoutEffect(() => { zoomSink.zoom = zoomBy; });
    useEffect(() => () => { zoomSink.zoom = null; }, [zoomSink]);
    const pointerType = useRef<string | null>(null);

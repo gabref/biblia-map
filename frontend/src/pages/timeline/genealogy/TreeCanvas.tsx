@@ -8,7 +8,7 @@ import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
-import { textWidth } from '../../../timeline/scale/packing';
+import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
@@ -173,10 +173,25 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const font = phone ? PHONE_FONT / k : Math.max(11, 8.5 / k);
    const declutter = phone && layout.rowH * k < PHONE_FONT * 1.2;
    const overview = !phone && k < OVERVIEW;
+   // The overview's names (design re-review m-9): the selected person, the first and last of the highlighted line,
+   // then every other highlighted name that does not print over one already placed.
+   const overviewNames = useMemo(() => {
+      const names = new Set<string>();
+      if (!overview) return names;
+      const lit = layout.nodes.filter(n => n.lit || n.id === selected);
+      const byRow = [ ...lit ].sort((a, b) => a.row - b.row);
+      const order = [ ...new Set([ lit.find(n => n.id === selected), byRow[0], byRow.at(-1), ...byRow ].filter(n => !!n)) ] as TreeNode[];
+      const boxes = createLabelBoxes();
+      for (const n of order) {
+         const w = textWidth(txt(n.person.name, locale), font);
+         if (boxes.fits(n.x + 10, n.y - font * 0.6, w, font * 1.2, 2 / k) || n.id === selected || n === byRow[0] || n === byRow.at(-1)) names.add(n.id);
+      }
+      return names;
+   }, [overview, layout, selected, locale, font, k]);
    /** A person's name as drawn: cut to the column, whole for a highlighted name in the overview; null when not drawn. */
    function nodeLabel(n: TreeNode): string | null {
       const name = txt(n.person.name, locale);
-      if (overview) return n.lit ? name : null;
+      if (overview) return overviewNames.has(n.id) ? name : null;
       // Leave room for the neighbour's dot even at the minimum readable font size.
       const capacity = Math.max(1, Math.floor((layout.colW - 25) / textWidth('M', font)));
       const label = name.length > capacity ? name.slice(0, capacity - 1) + '…' : name;
@@ -193,7 +208,7 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    // Pills of one line packed left to right 4px apart, clear of the names and dots on that line (review I-10).
    const nameBoxes = layout.nodes.filter(n => visible.has(n.id)).map(n => {
       const label = labels.get(n.id);
-      return { left: n.x - 7, right: n.x + (label ? 10 + textWidth(label, font) : 7), top: n.y - font * 0.6, bottom: n.y + font * 0.6 };
+      return { left: n.x - 7, right: n.x + (label ? 10 + textWidth(label, font) : 7), top: n.y - font * 0.45, bottom: n.y + font * 0.45 };
    });
    // A pill pushed more than 48px from its link is left out (the list and the link's title still have it): m-3.
    const packed = packPills(shown.map(({ p, w, left }) => ({ left, w, y: p.y })), nameBoxes, pillHeight, 4 / k, PILL_SHIFT / k);

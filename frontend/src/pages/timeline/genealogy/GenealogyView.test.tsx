@@ -405,3 +405,18 @@ it('works out the opening view once, not again on a re-render (review I-1)', () 
    rerender(<TreeCanvas {...props} select={vi.fn()} />);
    expect(vi.mocked(openView).mock.calls.length).toBe(calls);
 });
+
+it('the overview names the selected person, the line\'s ends and only the highlighted names that do not collide (design re-review m-9)', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
+   });
+   const node = (id: string, row: number, y: number) => ({ id, person: { ...people.people[0], name: { en: 'Name ' + id } }, row, lane: 0,
+      x: 100, y, onTimeline: true, lit: true });
+   const nodes = [ node('a', 0, 26), node('b', 1, 29), node('c', 2, 32), node('d', 3, 600) ];
+   render(<TreeCanvas layout={{ width: 800, height: 2000, colW: 150, rowH: 30, nodes, links: [], pills: [], spouses: [] }}
+      selected="d" name="Name d" summary="Overview" select={vi.fn()} toggleRun={vi.fn()} />);
+   for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+   expect(parseInt(document.querySelector('.gen-zoom')!.textContent!)).toBeLessThan(60);
+   const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
+   expect(names).toEqual([ 'Name a', 'Name d' ]);
+});

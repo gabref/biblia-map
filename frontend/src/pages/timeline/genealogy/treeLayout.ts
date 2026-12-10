@@ -243,15 +243,16 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const linePosition = new Map(line?.path.map((id, i) => [id, i]));
    for (const edge of edges) {
       const a = nodes.get(edge.from)!, b = nodes.get(edge.to)!;
-      const y = (a.y + b.y) / 2, x = (a.x + b.x) / 2;
       const position = linePosition.get(a.id);
       const onLine = position !== undefined && [...edge.run].reverse().concat(b.id)
          .every((id, i) => line!.path[position + i + 1] === id);
       links.push({ from: a.id, to: b.id, via: edge.via, kind: edge.kind, hiddenCount: edge.run.length,
          d: descentPath({ source: [a.x, a.y], target: [b.x, b.y] })!,
          dash: edge.kind === 'legal' ? '3 2' : 'none', lit: line ? onLine : a.lit && b.lit });
-      const hidden = edge.run.length ? pill(edge, 'hidden', x, y) : undefined;
-      if (edge.via === 'ancestor') pill(edge, 'gap', x, y, hidden);
+      // At the child's end of the link, half a row above them (design re-review N-4): a pill reads as belonging to
+      // the person below it, and pills into different children sit in different columns.
+      const hidden = edge.run.length ? pill(edge, 'hidden', b.x, b.y - rowH / 2) : undefined;
+      if (edge.via === 'ancestor') pill(edge, 'gap', b.x, b.y - rowH / 2, hidden);
    }
    if (open.size) {
       for (const edge of connections(people, basic, line)) {
@@ -359,6 +360,26 @@ export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: 
    const band = nodes.filter(node => node.x + view.x >= -OPEN_LABEL && node.x + view.x <= width).map(node => node.y);
    const extent = Math.max(...band, target.y) - Math.min(...band, target.y);
    return Math.max(MIN_BOX, Math.min(MAX_BOX, Math.ceil(extent + 3 * OPEN_TOP)));
+}
+
+/**
+ * What tells apart runs between the same two people in the Hidden generations list (design re-review m-8): the kind
+ * of descent when theirs differ, else the first person each one hides (the one under the upper person).
+ */
+export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child' | 'dash' | 'run'>[]):
+   Map<string, { kind: 'blood' | 'legal' } | { via: string }> {
+   const groups = new Map<string, typeof pills[number][]>();
+   for (const p of pills) groups.set(p.parent + '>' + p.child, [ ...groups.get(p.parent + '>' + p.child) ?? [], p ]);
+   const out = new Map<string, { kind: 'blood' | 'legal' } | { via: string }>();
+   for (const group of groups.values()) {
+      if (group.length < 2) continue;
+      const kinds = new Set(group.map(p => p.dash));
+      for (const p of group) {
+         if (kinds.size > 1) out.set(p.id, { kind: p.dash === 'none' ? 'blood' : 'legal' });
+         else if (p.run.length) out.set(p.id, { via: p.run.at(-1)! });
+      }
+   }
+   return out;
 }
 
 interface PillBox { left: number; w: number; y: number }

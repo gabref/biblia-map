@@ -477,6 +477,13 @@ it('starts a fulfilment row’s text after its own span bar (code m-5)', async (
    expect(text).toHaveTextContent('607–537 B.C.E.');
    expect(Number(text.getAttribute('x'))).toBeGreaterThanOrEqual(scale.x(-536)! + 9);
 });
+it('prints a world power’s short name in its band and keeps the full name for the card (M-10)', async () => {
+   const { container } = await renderChart({ window: [-660, -520] });
+   const band = container.querySelector('[data-group-band="babylonian-empire"]')!;
+   expect(band).toHaveTextContent(/^Babylon$/);
+   fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
+   expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
+});
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
    const svg = screen.getByRole('img', { name: /written/ });

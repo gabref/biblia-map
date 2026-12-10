@@ -732,11 +732,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          </g>;
       })}
       {powers.map(({ group, x1, x2 }) => {
-         const name = txt(group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
+         // The band prints the short name when the group has one (M-10); the card and the label keep the full name.
+         const name = txt(group.name, locale), label = txt(group.short ?? group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
          const max = Math.floor((x2-x1-4)/6);
          return <g key={group.id} {...lazyHit('group', group.id, name, formatDated(group.when,locale))}>
             <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
-               stroke={selected === group.id ? 'var(--select)' : color} /><text x={x1+2} y={y+12}>{name.length <= max ? name : max > 0 ? name.slice(0,max-1)+'…' : ''}</text>
+               stroke={selected === group.id ? 'var(--select)' : color} /><text data-group-band={group.id} x={x1+2} y={y+12}>{label.length <= max ? label : max > 0 ? label.slice(0,max-1)+'…' : ''}</text>
          </g>;
       })}
       {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}

@@ -343,6 +343,8 @@ function ClusterCard({ datasetId, books, cluster, locator, location, lang }: Clu
                      verse={{ ...verse, label: locator.labelOf(verse) }}
                      params={location.carry}
                      className={expanded ? 'ins-link t-ref' : 'ins-verse-chip t-ref'}
+                     // Collapsed chips print only the reference; expanded rows print the text below.
+                     preview={expanded ? undefined : { datasetId }}
                   />
                );
 
@@ -420,6 +422,7 @@ function IsolatedVerses({ datasetId, books, summary, locator, location }: Browse
                      <VerseLink
                         verse={{ ...verse, label: locator.labelOf(verse) }}
                         params={location.carry}
+                        preview={{ datasetId }}
                         className="ins-verse-chip t-ref"
                      />
                   </li>

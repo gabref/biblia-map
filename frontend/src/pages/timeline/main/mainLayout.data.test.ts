@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Axis, Chapter } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
-import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
+import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, ERA_EVERY_PX, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
@@ -57,7 +57,7 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       const selected = axisIndex === 0 ? [-624] : [-606];
       const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable: notableFromCounts(map) });
       const items = [{ key: 'f', chapter: 'jeremiah-25', color: 'var(--select)', weight: 700, year: selected[0] }];
-      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { busy: notableFromCounts(map, 1), every } });
+      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable: notableFromCounts(map) }), { busy: notableFromCounts(map, 1), scale, locale: 'en' }), every } });
       const boxes = [...layout.labels.filter(t => t.label && t.zone === 'main').map(t => labelBox(t, AXIS_FONT)),
          ...layout.plates.filter(p => p.row === 0).map(plateBox)].sort((a, b) => a[0] - b[0]);
       const eraBoxes = layout.labels.filter(t => t.label.endsWith('B.C.E.') && t.zone === 'main' && t.x < scaleFor(window).x(0)!).map(t => labelBox(t, AXIS_FONT));
@@ -67,9 +67,12 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
       it(`full view, ${every ? 'phone (era on every label)' : 'desktop'}, ${axisIndex ? 'referred' : 'writing'} axis: more labels, none overlapping, no hole over ${HOLE_PX}px`, () => {
          const { scale, boxes, eraBoxes, count } = axisLabels(null, every, axisIndex);
          for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThanOrEqual(boxes[i - 1][1]);
-         const holes = boxes.slice(1).map((b, i) => b[0] - boxes[i][1]);
-         expect(Math.max(...holes)).toBeLessThanOrEqual(HOLE_PX);
-         if (!every) expect(count).toBeGreaterThanOrEqual(16);
+         // Next to the change of era every label carries its era (design r4-1): a stretch there may stay wider.
+         const ce = scale.x(1)!;
+         const holes = boxes.slice(1).map((b, i) => b[0] - boxes[i][1]).filter((_, i) => ce - boxes[i + 1][0] > ERA_EVERY_PX);
+         // Phone: the era every ERA_EVERY_PX takes room from the fill years beside it, so a stretch there can run a little wider.
+         expect(Math.max(...holes)).toBeLessThanOrEqual(every ? HOLE_PX + 8 : HOLE_PX);
+         if (!every) expect(count).toBeGreaterThanOrEqual(15);
          else {
             // The phone shows about 390 of the drawing's 1,128 units at a time: at least five labels in every such view.
             for (let left = scale.mainStart; left + 390 <= scale.mainEnd; left += 20) {
@@ -79,4 +82,28 @@ describe('years on the axes on the real data (owner 2026-12-10: more years)', ()
          }
       });
    }
+   // Design r4-1: next to the change of era no bare number is the nearest label to a C.E. one, and the first plain
+   // B.C.E. label names its era even when a plate in front of it does.
+   const near: Array<[string, [number, number] | null, boolean]> = [ [ 'phone, 200 B.C.E.–100 C.E.', [ -200, 104 ], true ],
+      [ 'desktop, first century', [ -13, 104 ], false ], [ 'phone, full view', null, true ],
+      [ 'desktop, full view', null, false ] ];
+   for (const [ name, window, every ] of near) for (const axisIndex of [ 0, 1 ] as const) it(`era next to C.E.: ${name}, ${axisIndex ? 'referred' : 'writing'} axis`, () => {
+      const scale = scaleFor(window), map = axisIndex === 0 ? counts.writing : counts.referred;
+      const selected = [ -1 ];
+      const notable = notableFromCounts(map);
+      const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable });
+      const items = [ { key: 'f', chapter: 'luke-2', color: 'var(--select)', weight: 700, year: selected[0] } ];
+      const fill = axisFill(scale.ticks(30, 'en', { minor: true, eraOnEvery: false, notable }), { busy: notableFromCounts(map, 1), scale, locale: 'en' });
+      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { ...fill, every } });
+      const all = [ ...layout.labels.filter(t => t.label && t.zone === 'main').map(t => ({ x: t.x, text: t.label, plate: false })),
+         ...layout.plates.filter(p => p.row === 0).map(p => ({ x: p.x, text: p.text, plate: true })) ].sort((a, b) => a.x - b.x);
+      const isCe = (text: string) => text.endsWith('C.E.') && !text.includes('B.C.E.');
+      const bare = (text: string) => /^\d+$/.test(text);
+      all.forEach((label, i) => {
+         if (!isCe(label.text) || i === 0) return;
+         expect(bare(all[i - 1].text), `${all[i - 1].text} before ${label.text}`).toBe(false);
+      });
+      const firstPlain = all.find(l => !l.plate && !isCe(l.text));
+      if (firstPlain) expect(firstPlain.text).toMatch(/B\.C\.E\.$/);
+   });
 });

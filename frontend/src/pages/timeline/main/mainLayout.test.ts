@@ -5,7 +5,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, placeEra, placeFill, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -236,6 +236,29 @@ describe('selected years on the axes', () => {
       expect(backdropLabels(ticks, [], new Set(), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
       // A round label on a span's end year gives way to the span.
       expect(backdropLabels(ticks, [], new Set([-599]), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '', '550']);
+   });
+   it('labels a minor tick with a fill year without replacing its mark, and marks fill ticks explicitly (review n-5)', () => {
+      const minor = { x: 200, year: -599, label: '', zone: 'main' as const, minor: true };
+      const labelled = { x: 100, year: -699, label: '700 B.C.E.', zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const };
+      const out = placeFill([labelled, minor], [{ year: -599, x: 200, label: '600', kind: 'round' }, { year: -699, x: 100, label: '700', kind: 'round' }],
+         { boxes: [], skip: new Set() });
+      expect(out).toHaveLength(2);
+      expect(out[1]).toMatchObject({ year: -599, label: '600', minor: true, fill: true });
+      // A year that already has its label keeps it, and is no fill tick.
+      expect(out[0]).toEqual(labelled);
+      // Not on a selected year or a span's end, not under a row-0 plate.
+      expect(placeFill([minor], [{ year: -599, x: 200, label: '600', kind: 'round' }], { boxes: [], skip: new Set([-599]) })[0].label).toBe('');
+      expect(placeFill([minor], [{ year: -599, x: 200, label: '600', kind: 'round' }], { boxes: [[190, 230]], skip: new Set() })[0].label).toBe('');
+   });
+   it('puts the era on the B.C.E. labels next to the change of era, not only on the first (design r4-1)', () => {
+      const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
+      const ticks = [tick(100, -999, '1000 B.C.E.'), tick(400, -499, '500'), tick(740, -49, '50'), tick(800, -9, '10'), tick(900, 20, '20 C.E.')];
+      const labels = (every: boolean, ce = [900]) => placeEra(ticks, { every, locale: 'en', boxes: [], ce }).map(t => t.label);
+      expect(labels(false)).toEqual(['1000 B.C.E.', '500', '50 B.C.E.', '10 B.C.E.', '20 C.E.']);
+      // A plate is not the era's carrier: the first plain label still names it.
+      expect(placeEra(ticks, { every: false, locale: 'en', boxes: [[20, 60]], ce: [900] })[0].label).toBe('1000 B.C.E.');
+      // Scroll mode: again ERA_EVERY_PX past the last one.
+      expect(labels(true, [])).toEqual(['1000 B.C.E.', '500 B.C.E.', '50 B.C.E.', '10', '20 C.E.']);
    });
 });
 it('places era names, then zone names, without overlap; cuts a name to its band and drops the ones under the flag', () => {

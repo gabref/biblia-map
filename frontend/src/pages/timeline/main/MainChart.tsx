@@ -29,9 +29,9 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisCounts, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisCounts, axisFill, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
-   visible, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
+   visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
 import { formatTarget, fulfilmentMatches, referenceMatches, referenceText, type Target } from './whoSpeaks';
 import { mainPinchDrawing } from './mainPinch';
@@ -140,7 +140,7 @@ function Zigzag({ x, y }: { x: number; y: number }): React.ReactElement {
  * covers blanked (M-4). Minor ticks are 3px marks without a label or gridline.
  */
 const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths, names, hidden, fixed = false }: {
-   fixed?: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; labels: readonly [Tick[], Tick[]];
+   fixed?: boolean; store: TimelineStore; scale: TimeScale; offsets: LaneOffsets; labels: readonly [AxisTick[], AxisTick[]];
    widths: ZoneWidths; names: readonly BandName[]; hidden: string;
 }): React.ReactElement {
    const locale = useLocale(), t = useT();
@@ -163,7 +163,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths,
       {fixed && [1, 2, 3, 4, 5, 6, 7].filter(n => widths.future && (widths.future >= 110 || (widths.future >= 64 ? n % 2 : n === 1 || n === 7)))
          .map(n => <text key={n} x={scale.future(n)} y={35} textAnchor="middle">{n}°</text>)}
       {/* Gridlines at the referred axis's labelled round years, behind curves and marks (M-3); not at the data-driven ones. */}
-      {labels[1].filter(tick => (tick.zone !== 'main') === fixed && tick.label && !tick.minor && !('fill' in tick) && (tick.kind === 'round' || tick.kind === 'era')).map(tick =>
+      {labels[1].filter(tick => (tick.zone !== 'main') === fixed && tick.label && !tick.minor && !tick.fill && (tick.kind === 'round' || tick.kind === 'era')).map(tick =>
          <path key={'grid' + tick.year} className="main-grid" d={`M${tick.x} ${writingAxis}V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
       {today !== null && <g className="main-today">
          <path d={`M${today} 26V${height - 8}`} stroke="var(--select)" strokeDasharray="4 3" />
@@ -565,20 +565,25 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const modern = modernOpen ? MODERN : [];
       return [[...modern, ...notableFromCounts(counts.writing)], [...modern, ...notableFromCounts(counts.referred)]] as const;
    }, [counts, modernOpen]);
-   // Scroll mode: the first label scrolls away, so every label carries its era.
+   // The era is placed by placeEra (every ERA_EVERY_PX in scroll mode, and next to the change of era), so the labels are
+   // bare and more fit.
    const axisTicks = useMemo(() => ([0, 1] as const).map(axis => scale.ticks(30, locale,
-      // The era is placed by fillAxisLabels (every ERA_EVERY_PX in scroll mode), so the labels are bare and more fit.
       { minor: true, eraOnEvery: false, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
+   // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10). Worked
+   // out once per zoom and data, on the ticks without a selection: a hover only drops those its plates cover (review n-3).
+   const fillYears = useMemo(() => {
+      const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
+      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, eraOnEvery: false, notable: notable[axis] }),
+         { busy: busy[axis], scale, locale }));
+   }, [scale, locale, counts, notable]);
    // Selected years, spans and place labels on plates, on shared rows (I-1/I-3/I-5); the ordinary labels they cover give way.
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
-      // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10).
-      const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
       const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words,
-         fill: { busy: busy[axis], every: touch } }));
+         fill: { ...fillYears[axis], every: touch } }));
       return { layouts, labels: [layouts[0].labels, layouts[1].labels] as const };
-   }, [axisTicks, selection, scale, locale, counts, touch]);
+   }, [axisTicks, selection, scale, locale, fillYears, touch]);
    const ticks = useMemo(() => [...axisYears.labels[0], ...axisYears.labels[1]], [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
    const curveStart = useMemo(() => {

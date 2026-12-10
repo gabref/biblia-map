@@ -7,7 +7,14 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
-import { defaultWidths, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
+import * as layout from './mainLayout';
+import { defaultWidths, ERA_EVERY_PX, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
+
+// The axis fill is spied on to prove it runs once per zoom, not per hover (review n-3).
+vi.mock('./mainLayout', async original => {
+   const actual = await original<typeof import('./mainLayout')>();
+   return { ...actual, axisFill: vi.fn(actual.axisFill), layoutAxis: vi.fn(actual.layoutAxis) };
+});
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -534,6 +541,17 @@ it('keeps the hovered chapter while the pointer has not moved, even if the stack
    fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 130, clientY: 200 });
    expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
 });
+it('works out the axis fill once per zoom: a new focus (a hover) only lays the plates out again (review n-3)', async () => {
+   const { rerender, props } = await renderChart();
+   const fill = vi.mocked(layout.axisFill), axis = vi.mocked(layout.layoutAxis);
+   const before = fill.mock.calls.length, laid = axis.mock.calls.length;
+   expect(before).toBeGreaterThan(0);
+   for (const focus of ['genesis-12', 'daniel-2', 'jeremiah-25']) rerender(<MainChart {...props} focus={focus} />);
+   expect(axis.mock.calls.length).toBeGreaterThan(laid);
+   expect(fill.mock.calls.length).toBe(before);
+   rerender(<MainChart {...props} window={[-900, -500]} />);
+   expect(fill.mock.calls.length).toBeGreaterThan(before);
+});
 it('keeps the third row of world events clear of the Fulfilments lane name (design n-8)', async () => {
    const { props } = await renderChart();
    const offsets = laneOffsets(props.lanes, 1);
@@ -617,10 +635,15 @@ it('leaves no empty stretch wider than HOLE_PX between labels on the axes in the
    const { container, props } = await renderChart();
    const scale = mainScale(props.store, null, props.widths);
    for (const y of [236 + 15, 430 - 6]) {
-      const boxes = axisTexts(container).filter(t => t.y === y && t.box[1] <= scale.mainEnd + 20).map(t => t.box).sort((a, b) => a[0] - b[0]);
+      const texts = axisTexts(container).filter(t => t.y === y && t.box[1] <= scale.mainEnd + 20).sort((a, b) => a.box[0] - b.box[0]);
+      const boxes = texts.map(t => t.box);
       expect(boxes.length).toBeGreaterThan(8);
+      // Next to the change of era a label must carry its era (design r4-1), so a stretch there may stay wider.
+      const ce = axisTexts(container).filter(t => t.y === y && /(^|[^.])C\.E\.$/.test(t.text) && !t.text.includes('B.C.E.')).map(t => t.box[0]);
       // Text boxes: a plate is 4px wider on each side than its text.
-      for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] - boxes[i - 1][1]).toBeLessThanOrEqual(HOLE_PX + 8);
+      for (let i = 1; i < boxes.length; i++) if (!ce.some(x => x - boxes[i][0] < ERA_EVERY_PX && x >= boxes[i][0])) {
+         expect(boxes[i][0] - boxes[i - 1][1], `${texts[i - 1].text} → ${texts[i].text}`).toBeLessThanOrEqual(HOLE_PX + 8);
+      }
    }
 });
 it('puts the gap’s years away from the tick labels: above the writing axis, below the referred one (I-4)', async () => {

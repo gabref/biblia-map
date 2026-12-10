@@ -1142,9 +1142,16 @@
          -webkit-line-clamp: 2;
       }
 
-      /* On-screen keyboard: the fixed tab bar would float above it. Selects open a picker, not a keyboard. */
+      /* On-screen keyboard: the fixed tab bar would float above it. Selects open a picker, not a keyboard.
+         It hides at once and comes back a moment after the field loses focus: pressing a button where the bar
+         returns moves the focus on pointerdown, and a bar back at once would take the pointerup and the click. */
+      .nav-list {
+         transition: visibility 0s linear 400ms;
+      }
+
       .app-shell:has(:is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):focus-visible) .nav-list {
-         display: none;
+         visibility: hidden;
+         transition-delay: 0s;
       }
 
       .main-surface {

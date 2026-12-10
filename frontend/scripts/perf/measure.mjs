@@ -249,7 +249,7 @@ async function pinchChart(browser, base, url, selector) {
 
 const PAGES = { home: '/', read: '/read/john/3', verse: '/verse/john/3/16', study: '/study', insights: '/insights', research: '/research',
    'tl-main': '/timeline', 'tl-regions': '/timeline/regions', 'tl-map': '/timeline/map', 'tl-genealogy': '/timeline/genealogy',
-   'tl-spiral': '/timeline/spiral', 'tl-prophecies': '/timeline/prophecies', 'tl-review': '/timeline/review' };
+   'tl-spiral': '/timeline/spiral', 'tl-prophecies': '/timeline/prophecies' };
 
 const SCENARIOS = [
    ...Object.entries(PAGES).map(([ id, url ]) => ({ id, kind: 'load', run: (b, base) => loadMetrics(b, base, url) })),

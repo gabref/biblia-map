@@ -1,5 +1,5 @@
 import type {
-   ArticleBody, ArticleSummary, ChecklistsFile, FileRef, Lang, Passage, ResearchIndex, SetId,
+   ArticleBody, ArticleSummary, FileRef, Lang, Passage, ResearchIndex, SetId,
    TimelineChaptersFile, TimelineCore, TimelineEventsFile, TimelineJourneysFile, TimelineManifest,
    TimelinePassagesFile, TimelinePeopleFile, TimelinePropheciesFile, TimelineTerritoriesFile,
 } from '../contract';
@@ -66,9 +66,4 @@ export async function loadPassages(set: SetId, id: string): Promise<Passage[]> {
 export async function loadArticleBody(set: SetId, summary: ArticleSummary, lang: Lang): Promise<ArticleBody> {
    await loadTimelineManifest();
    return versionedFile(`${set}/research/${summary.id}.${lang}.json`, summary.bodies[lang]);
-}
-
-export async function loadChecklists(): Promise<ChecklistsFile> {
-   const manifest = await loadTimelineManifest();
-   return versionedFile('checklists.json', manifest.checklists);
 }

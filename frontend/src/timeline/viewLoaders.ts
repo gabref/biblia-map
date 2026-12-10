@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-import type { TimelinePageId } from './views';
+import type { TimelineViewId } from './views';
 
 /** Boot, navigation and React.lazy share the same imports. */
 const loaders = {
@@ -10,7 +10,6 @@ const loaders = {
    genealogy: () => import('../pages/timeline/genealogy/GenealogyView').then((m) => ({ default: m.GenealogyView })),
    spiral: () => import('../pages/timeline/spiral/SpiralView').then((m) => ({ default: m.SpiralView })),
    prophecies: () => import('../pages/timeline/prophecies/PropheciesView').then((m) => ({ default: m.PropheciesView })),
-   review: () => import('../pages/timeline/review/ReviewPage').then((m) => ({ default: m.ReviewPage })),
 };
 
 export const timelineViews = {
@@ -20,9 +19,8 @@ export const timelineViews = {
    genealogy: lazy(loaders.genealogy),
    spiral: lazy(loaders.spiral),
    prophecies: lazy(loaders.prophecies),
-   review: lazy(loaders.review),
 };
 
-export function preloadTimelineView(view: TimelinePageId): void {
+export function preloadTimelineView(view: TimelineViewId): void {
    void loaders[view]().catch(() => undefined);
 }

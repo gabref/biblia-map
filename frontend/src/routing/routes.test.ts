@@ -30,12 +30,18 @@ function parse(path: string): ReturnType<typeof parseLocation> {
 it('parses the timeline routes', () => {
    expect(parse('/timeline').route).toEqual({ name: 'timeline', view: 'main' });
    expect(parse('/timeline/map').route).toEqual({ name: 'timeline', view: 'map' });
-   expect(parse('/timeline/review').route).toEqual({ name: 'timeline', view: 'review' });
    expect(parse('/timeline/nope').route).toEqual({ name: 'notFound' });
    expect(parse('/research').route).toEqual({ name: 'research' });
    expect(parse('/research/why-607').route).toEqual({ name: 'research', articleId: 'why-607' });
    expect(parse('/research/Why_607').route).toEqual({ name: 'notFound' });
 });
+it('redirects the old review URL to the main timeline and keeps shared params', () => {
+   expect(parse('/timeline/review?set=checked&list=people')).toEqual({
+      route: { name: 'timeline', view: 'main' }, params: { set: 'checked' }, redirectTo: '/timeline?set=checked',
+   });
+   expect(parse('/timeline/review/other').route).toEqual({ name: 'notFound' });
+});
+
 it('parses the research pages before article ids', () => {
    const token = 'A'.repeat(43);
    expect(parse('/research/submit').route).toEqual({ name: 'researchSubmit' });

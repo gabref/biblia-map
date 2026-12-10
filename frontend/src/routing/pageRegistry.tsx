@@ -22,10 +22,10 @@ import { retryableLazy } from '../components/ChunkBoundary';
 
 import { loadMessages, type LazyMessagePart } from '../i18n';
 import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
-import { loadChecklists, loadSetFile } from '../timeline/data/loader';
+import { loadSetFile } from '../timeline/data/loader';
 import { parseSet } from '../timeline/data/sets';
 import { preloadTimelineView } from '../timeline/viewLoaders';
-import { FIRST_FILES, type TimelinePageId } from '../timeline/views';
+import { FIRST_FILES, type TimelineViewId } from '../timeline/views';
 import type { HomePageProps } from '../pages/HomePage';
 import type { NotFoundPageProps } from './NotFoundPage';
 import { resolveDatasetId } from './datasets';
@@ -70,7 +70,7 @@ export interface StudyPageProps extends BasePageProps {
 export type AboutPageProps = BasePageProps;
 
 export interface TimelinePageProps extends BasePageProps {
-   view: TimelinePageId;
+   view: TimelineViewId;
 }
 
 export interface ResearchPageProps extends BasePageProps {
@@ -258,9 +258,7 @@ function preloadPage(
       // loadSetFile starts the shared manifest request and uses its versioned URL. Warm
       // the JSON cache, not the live store, so hover can't change the current view's data.
       const set = parseSet(params?.set);
-      const requests = view === 'review'
-         ? [ loadChecklists() ]
-         : FIRST_FILES[view ?? 'research'].map((file) => loadSetFile(set, file));
+      const requests = FIRST_FILES[view ?? 'research'].map((file) => loadSetFile(set, file));
       for (const request of requests) void request.catch(() => undefined);
       return;
    }

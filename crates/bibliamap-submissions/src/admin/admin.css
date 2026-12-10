@@ -1,5 +1,5 @@
 /*
- * BibliaMap admin: the moderation pages. Server-rendered, no JavaScript, light and dark.
+ * BibliaMap admin: the moderation pages. Server-rendered, light and dark.
  *
  * The custom properties in the first :root block are copied verbatim from
  * frontend/src/styles/tokens.css (a unit test in html.rs keeps them identical: one
@@ -2018,4 +2018,131 @@ a .url {
    * {
       transition: none !important;
    }
+}
+
+/* ---------- 12. Research checklist ---------- */
+
+.research-summary {
+   width: 100%;
+   border-collapse: collapse;
+}
+
+.research-summary th,
+.research-summary td {
+   padding: var(--space-2);
+   border-bottom: 1px solid var(--line);
+   text-align: left;
+}
+
+.research-summary td {
+   font-variant-numeric: tabular-nums;
+}
+
+.research-todo {
+   display: block;
+   font-weight: normal;
+}
+
+.research-meter {
+   width: 35%;
+}
+
+.research-meter progress {
+   display: block;
+   width: 100%;
+   height: var(--space-2);
+   accent-color: var(--accent);
+}
+
+.research-controls {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: end;
+   gap: var(--space-3);
+   margin-block: var(--space-3);
+}
+
+.research-controls label {
+   min-width: 0;
+   font-weight: 550;
+}
+
+.research-controls select {
+   display: block;
+   max-width: 100%;
+   min-height: var(--tap-min);
+   border: 1px solid var(--line-strong);
+   border-radius: var(--radius-sm);
+   background: var(--surface-raised);
+   padding-inline: var(--space-2);
+}
+
+.research-check {
+   display: flex;
+   align-items: center;
+   gap: var(--space-2);
+   min-height: var(--tap-min);
+}
+
+.research-check:has(input:not(:disabled)) {
+   cursor: pointer;
+}
+
+.research-check input[aria-disabled="true"] {
+   opacity: .6;
+}
+
+.research-rows {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.research-row {
+   display: grid;
+   grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2fr);
+   align-items: center;
+   gap: var(--space-2) var(--space-3);
+   padding: var(--space-2);
+   border-bottom: 1px solid var(--line);
+   overflow-wrap: anywhere;
+}
+
+.research-row-detail,
+.research-row-meta {
+   display: flex;
+   flex-direction: column;
+   gap: var(--space-1);
+   font-size: var(--text-sm);
+}
+
+.research-status {
+   font-weight: 550;
+}
+
+.research-row > .research-error {
+   grid-column: 1 / -1;
+}
+
+.research-error {
+   color: var(--danger);
+}
+
+.research-error:empty {
+   margin: 0;
+}
+
+@media (max-width: 37rem) {
+   .research-row {
+      grid-template-columns: minmax(0, 1fr);
+   }
+
+   .research-row-detail,
+   .research-row-meta {
+      padding-inline-start: calc(1.375rem + var(--space-2));
+   }
+}
+
+#research [hidden] {
+   display: none;
 }

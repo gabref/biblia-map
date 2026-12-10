@@ -1,0 +1,44 @@
+<h1 id="main" tabindex="-1">Research checklist</h1>
+<p class="page-sub">Tick verified entries here, then download the ticks to apply them to the data.</p>
+<noscript><p>JavaScript is required to load the checklist and save ticks.</p></noscript>
+<p id="research-loading" role="status">Loading research checklist…</p>
+<p id="research-error" class="research-error" role="alert"></p>
+<div id="research-content" hidden>
+   <section aria-labelledby="research-progress">
+      <h2 id="research-progress">Verification progress</h2>
+      <table class="research-summary" aria-labelledby="research-progress">
+         <thead><tr><th scope="col">List</th><th scope="col">Verified</th><th scope="col">Progress</th></tr></thead>
+         <tbody id="research-summary"></tbody>
+         <tfoot id="research-total"></tfoot>
+      </table>
+      <form id="research-export" class="research-controls">
+         <label>Reviewer name <input id="research-by" type="text" required autocomplete="name"></label>
+         <button id="research-download" class="btn btn--primary" type="submit">Download ticks</button>
+         <p id="research-export-error" class="research-error" role="alert"></p>
+      </form>
+   </section>
+   <section aria-labelledby="research-entries">
+      <h2 id="research-entries">Entries</h2>
+      <div class="research-controls">
+         <label>List <select id="research-list"></select></label>
+         <label>Search by name or ID <input id="research-search" type="text"></label>
+         <label>Status
+            <select id="research-status">
+               <option value="">All statuses</option>
+               <option value="pending">To verify</option>
+               <option value="ticked">Ticked</option>
+               <option value="checked">Checked in data</option>
+               <option value="todo">To research</option>
+            </select>
+         </label>
+         <label class="research-check"><input id="research-needs-check" type="checkbox"> Needs check only</label>
+      </div>
+      <p id="research-range" role="status" tabindex="-1"></p>
+      <ul role="list" id="research-rows" class="research-rows" aria-labelledby="research-entries"></ul>
+      <div class="research-controls">
+         <button id="research-prev" class="btn" type="button" hidden>Previous</button>
+         <button id="research-next" class="btn" type="button" hidden>Show more</button>
+      </div>
+      <p id="research-tick-error" class="research-error" role="alert"></p>
+   </section>
+</div>

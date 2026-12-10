@@ -48,11 +48,12 @@ describe('destination preloading', () => {
       ]);
    });
 
-   it('warms the review file rather than the public Main files', async () => {
+   it('warms the main view for the old review URL', async () => {
       preloadPageHref('/timeline/review?set=checked');
-      expect(preloadTimelineView).toHaveBeenCalledExactlyOnceWith('review');
+      expect(preloadTimelineView).toHaveBeenCalledExactlyOnceWith('main');
       await vi.waitFor(() => expect(fetch.mock.calls.map(([ url ]) => url)).toEqual([
-         base + 'manifest.json', `${base}checklists.json?v=${manifest.checklists?.hash}`,
+         base + 'manifest.json',
+         ...FIRST_FILES.main.map(file => `${base}checked/${file}?v=${manifest.sets.checked.files[file].hash}`),
       ]));
    });
 

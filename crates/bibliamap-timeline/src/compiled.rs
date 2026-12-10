@@ -865,6 +865,8 @@ pub struct ChecklistCounts {
    pub todo: usize,
    pub pending: usize,
    pub checked: usize,
+   pub entries: usize,
+   pub entries_checked: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]

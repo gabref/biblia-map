@@ -11,6 +11,8 @@ import type { Locale } from '../../../i18n';
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
    FOLDED: 9, FOLDED_ONE: 14, Y_ORIGIN: 74, Y_LAND: 284, CHAIN_TOP: 46, CHAIN_ROW: 18 } as const;
 export const BAND = { W: 1100, H: 330, GUTTER: 150, BW: 880, BY: 26, BH: 26, FY: 86, FHT: 226 } as const;
+/** The band's width in a drawing `viewWidth` wide (font-aware layout): the book gutter keeps its 150 units. */
+export function bandWidth(viewWidth: number): number { return BAND.BW - (BAND.W - viewWidth); }
 export type Mode = 'fan' | 'conv';
 export type Hit = { prophecy: Prophecy; fulfilment: Fulfilment };
 export type ChartWindow = [number, number];
@@ -51,10 +53,10 @@ const styles = {
 } as const;
 export function fulfilmentStyle(kind: FulfilmentKind) { return styles[kind]; }
 
-export function bandPoint(index: number, written: When | null, window: ChartWindow, main: (year: number) => number): [number, number] | null {
+export function bandPoint(index: number, written: When | null, window: ChartWindow, main: (year: number) => number, bw: number = BAND.BW): [number, number] | null {
    const year = whenMid(written);
    if (year === null) return null;
-   return [BAND.GUTTER + (index - window[0]) / (window[1] - window[0]) * BAND.BW, BAND.FY + main(year) * BAND.FHT];
+   return [BAND.GUTTER + (index - window[0]) / (window[1] - window[0]) * bw, BAND.FY + main(year) * BAND.FHT];
 }
 
 export function landingX(f: Fulfilment, scale: TimeScale): number | null {
@@ -126,10 +128,10 @@ export function bandDateWindow(visible: readonly Chapter[], eras: readonly EraSp
    return start < end ? [start, end] : null;
 }
 
-export function bandLayout(visible: readonly Chapter[], window: ChartWindow, main: (year: number) => number) {
+export function bandLayout(visible: readonly Chapter[], window: ChartWindow, main: (year: number) => number, bw: number = BAND.BW) {
    const [start, end] = window;
    const span = end - start;
-   const step = BAND.BW / Math.max(1, span);
+   const step = bw / Math.max(1, span);
    const columns: { ch: Chapter; x: number; width: number }[] = [];
    const marks = visible.map((ch, i) => {
       const x = BAND.GUTTER + (start + i - start) * step;
@@ -137,7 +139,7 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
       const previous = columns.at(-1);
       if (previous?.ch.book === ch.book) previous.width += width;
       else columns.push({ ch, x, width });
-      return { ch, x, width, point: bandPoint(start + i, ch.written, window, main) };
+      return { ch, x, width, point: bandPoint(start + i, ch.written, window, main, bw) };
    });
    return { columns, marks };
 }

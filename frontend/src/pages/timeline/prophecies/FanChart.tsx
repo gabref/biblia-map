@@ -15,7 +15,7 @@ import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale
 import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
 import { tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
-import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
+import { ChartScroll, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
@@ -96,7 +96,15 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    }, [rawWindow, bounds]);
    const pinchPreview = usePinchWindow(committed), win = pinchPreview.window;
    const changeWindow = (w: ChartWindow | null) => setViewParams({ win: formatWindow(w && clampWindow(...w, bounds)) });
-   const { modern, future } = filters;
+   const chart = useChartScroll();
+   const drawing = chart.host;
+   /**
+    * The drawing's width in viewBox units: FAN.W, or the box's own width where that is narrower (font-aware layout), so
+    * the 11-unit text prints at 11 px or more and the labels are packed at that size. The zones keep their share of it.
+    */
+   const W = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W);
+   const { modern: modernWidth, future: futureWidth } = filters;
+   const modern = modernWidth * W / FAN.W, future = futureWidth * W / FAN.W;
    const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
    const eras = useMemo(() => store.eras().flatMap(era => {
       const { lo, hi } = whenBounds(era.when);
@@ -105,8 +113,8 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const futureSlots = Math.max(1, ...hits.map(h => h.fulfilment.order ?? 0));
    // One scale per drawn window: ChartScroll and the pinch anchor key their effects on it.
    const lo = win?.[0] ?? null, hi = win?.[1] ?? null;
-   const scale = useMemo(() => createTimeScale({ axis, x0: FAN.X0, width: FAN.AW, widths: fanWidths(modern, future),
-      window: lo === null || hi === null ? null : [lo, hi], eras, futureSlots }), [axis, modern, future, lo, hi, eras, futureSlots]);
+   const scale = useMemo(() => createTimeScale({ axis, x0: FAN.X0, width: W - (FAN.W - FAN.AW), widths,
+      window: lo === null || hi === null ? null : [lo, hi], eras, futureSlots }), [axis, W, widths, lo, hi, eras, futureSlots]);
    // The axis (P-1, P-2, owner rule 2026-12-09): the selected prophecy's landing years exact, on rows when they
    // collide; years many prophecies land on next; round years fill the gaps. Computed once per render.
    const selection = useMemo(() => fanAxisSelection(mode === 'fan' && prophecy ? hits : [], scale, { modern: modern > 0, future: future > 0 }),
@@ -118,8 +126,8 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
       const marks = fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
       // Scroll mode: every label already names its era. Otherwise the one era rule places it (next to C.E. too).
-      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, FAN.W / drawnWidth) };
-   }, [scale, locale, selection, notable, eraOnEvery, drawnWidth]);
+      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, W / drawnWidth) };
+   }, [scale, locale, selection, notable, eraOnEvery, drawnWidth, W]);
    const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
@@ -133,8 +141,6 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const marks = useMemo(() => fanMarks(hits, mode, scale, { ...widths, modern, future }, rowsExtra), [hits, mode, scale, widths, modern, future, rowsExtra]);
    const byId = useMemo(() => new Map(marks.map(m => [m.fulfilment.id, m])), [marks]);
    const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
-   const chart = useChartScroll();
-   const drawing = chart.host;
    const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
    useLayoutEffect(() => {
       const el = drawing.current;
@@ -150,11 +156,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    }, [drawing, eraOnEvery]);
    const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
-   const gesture = useWindowGesture(chart, { scale, width: FAN.W, window: committed, bounds,
+   const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds,
       pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current, onStart: hover.leave }, scroll);
    useTimeChartWheel(drawing, (factor, fraction) => {
       hover.leave();
-      const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * FAN.W));
+      const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * W));
       changeWindow(zoomWindow(win, factor, scale.invert(pixel) ?? undefined, bounds));
    });
    function enter(e: React.PointerEvent<SVGElement>, hit: HoverItem) {
@@ -174,7 +180,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
     */
    function landingsNear(e: React.MouseEvent, own: typeof marks[number]): Array<typeof marks[number]> {
       if (!narrow || !e.detail) return [ own ];
-      const box = drawing.current!.getBoundingClientRect(), unit = (box.width || FAN.W) / FAN.W;
+      const box = drawing.current!.getBoundingClientRect(), unit = (box.width || W) / W;
       const ranked = marks.flatMap(m => {
          if (m.glyphX === null) return [];
          const d = Math.hypot(box.left + m.glyphX * unit - e.clientX, box.top + m.y * unit - e.clientY);
@@ -242,7 +248,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       const show = (x: number, selected: boolean) => main ? x <= scale.mainEnd : x > scale.mainEnd && (selected || modern > 40);
       const ticks = axisMarks.ticks.filter(tick => !tick.minor && show(tick.x, tick.kind === 'selected'));
       const future = selection.future;
-      const futureWidth = textWidth(futureText, TICK_FONT) * 1.08;
+      const futureTextWidth = textWidth(futureText, TICK_FONT) * 1.08;
       return <g pointerEvents="none">
          {ticks.filter(tick => tick.label).map(tick =>
             <path key={tick.year} d={`M${tick.x} 28V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
@@ -261,7 +267,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             y={FAN.Y_LAND + 19 + range.row * TICK_ROW_PX} textAnchor={range.anchor} fontWeight={700}>{range.text}</text>)}
          {!main && future !== null && <g data-landing-year="">
             <path d={`M${future} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
-            <text x={future} y={FAN.Y_LAND + 19} textAnchor={tickAnchor(future, futureWidth, scale.mainStart, scale.end)} fontWeight={700}>{futureText}</text>
+            <text x={future} y={FAN.Y_LAND + 19} textAnchor={tickAnchor(future, futureTextWidth, scale.mainStart, scale.end)} fontWeight={700}>{futureText}</text>
          </g>}
       </g>;
    }
@@ -325,15 +331,15 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             {axisYear(y, locale)}</button>)}<small>{t('timeline.prophecies.convNote')}</small></div>}
       {!narrow && <>{zoomBar}<small>{t(coarse ? 'timeline.prophecies.hovNoteTouch' : 'timeline.prophecies.hovNote')}</small></>}
       <FanPeriodStrip sink={visible} segments={segments} window={win} onWindow={changeWindow} />
-      <ChartScroll ref={chart.api} width={FAN.W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
+      <ChartScroll ref={chart.api} width={W} label={title} scale={scale} window={win ?? bounds} onVisible={range => visible.current?.(range)} hostProps={{
          className: 'pf-drawing', onPointerLeave: hover.leave,
          onPointerDownCapture: e => { resizing.current = e.target instanceof Element && !!e.target.closest('.tl-zone-handle'); },
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
       }}>
-         <svg viewBox={`0 0 ${FAN.W} ${height}`} role="img" aria-label={summary}>
+         <svg viewBox={`0 0 ${W} ${height}`} role="img" aria-label={summary}>
             <defs><marker id={arrow} viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto">
                <path d="M0 0L6 3L0 6Z" fill="var(--ink-2)" /></marker></defs>
-            <WindowTrack width={FAN.W} start={scale.mainStart} end={scale.mainEnd}>
+            <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>
                {eras.map((era, i) => {
                   const a = Math.max(scale.mainStart, scale.x(era.lo)!), b = Math.min(scale.mainEnd, scale.x(era.hi)!);
                   return b > a && <g key={i}><rect x={a} width={b - a} height={height} fill={i % 2 ? 'var(--surface)' : 'var(--surface-hover)'} />
@@ -341,7 +347,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                })}
             </WindowTrack>
             {fixedLayer}
-            <WindowTrack width={FAN.W} start={scale.mainStart} end={scale.mainEnd} keepRight>
+            <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
                {axisLayer(true)}
                {staticLayer}
                {marks.map(m => {
@@ -375,7 +381,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                })}
                {targetX != null && <g>
                   <circle cx={targetX} cy={FAN.Y_LAND} r="6" fill="var(--bg-sunken)" stroke="var(--select)" strokeWidth="2" />
-                  <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > FAN.W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
+                  <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
                </g>}
             </WindowTrack>
             {mode === 'fan' && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) => {
@@ -384,9 +390,9 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                const xs = [ x, ...spanPieces(f, scale, { ...widths, modern, future }).flatMap(part => [ part.a, part.b ]) ]
                   .filter((v): v is number => v !== null);
                const width = textWidth(text, TICK_FONT), right = Math.max(...xs) + 8, left = Math.min(...xs) - 8;
-               const place: [ number, 'start' | 'end' ] = narrow || !xs.length ? (x !== null && x < FAN.W / 2 ? [ FAN.W - 14, 'end' ] : [ 14, 'start' ])
-                  : right + width <= FAN.W - 6 ? [ right, 'start' ] : left - width >= 6 ? [ left, 'end' ]
-                  : x !== null && x < FAN.W / 2 ? [ FAN.W - 14, 'end' ] : [ 14, 'start' ];
+               const place: [ number, 'start' | 'end' ] = narrow || !xs.length ? (x !== null && x < W / 2 ? [ W - 14, 'end' ] : [ 14, 'start' ])
+                  : right + width <= W - 6 ? [ right, 'start' ] : left - width >= 6 ? [ left, 'end' ]
+                  : x !== null && x < W / 2 ? [ W - 14, 'end' ] : [ 14, 'start' ];
                return <text key={f.id} x={place[0]} y={rowY + 4} opacity={isolated && isolated !== f.id ? 0.15 : 1} textAnchor={place[1]}>{text}</text>;
             })}</g>}
                {(['modern', 'future'] as const).map((zone, i) => {
@@ -395,10 +401,12 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                      y={FAN.Y_LAND - 44 - i * 16} textAnchor="end">
                      {t('timeline.prophecies.foldedHits', { zone: t(`timeline.prophecies.zone.${zone}`), count: counts[zone] })} →</text>;
                })}
-            <ZoneHandles viewWidth={FAN.W} height={height} top={32} bottom={FAN.Y_LAND - 16}
-               handles={[{ zone: 'modern', x: scale.gapEnd, width: modern, min: 0, max: 340, def: FAN.MODERN, snap: 26 },
-                  { zone: 'future', x: scale.modernEnd, width: future, min: 0, max: 260, def: FAN.FUTURE, snap: 26 }]}
-               onChange={(zone, n) => onFilters({ ...filters, [zone]: n })} />
+            {/* Handles work in the drawing's units; the filters keep FAN.W units. */}
+            <ZoneHandles viewWidth={W} height={height} top={32} bottom={FAN.Y_LAND - 16}
+               handles={[{ zone: 'modern' as const, x: scale.gapEnd, width: modern, min: 0, max: 340, def: FAN.MODERN, snap: 26 },
+                  { zone: 'future' as const, x: scale.modernEnd, width: future, min: 0, max: 260, def: FAN.FUTURE, snap: 26 }]
+                  .map(h => ({ ...h, max: h.max * W / FAN.W, def: h.def * W / FAN.W, snap: h.snap * W / FAN.W }))}
+               onChange={(zone, n) => onFilters({ ...filters, [zone]: Math.round(n * FAN.W / W) })} />
          </svg>
          {hover.card && hovered && <HoverCard {...hover.card} viewWidth={drawing.current!.clientWidth} viewHeight={drawing.current!.clientHeight}>
             {hoveredFulfilment ? <>

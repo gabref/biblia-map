@@ -66,6 +66,26 @@ it('collapses and expands a lane', async () => {
    expect(screen.getByRole('button', { name: 'Collapse Judah' })).toHaveAttribute('aria-expanded', 'true');
 });
 
+it('"Collapse all" collapses the top-level lanes only: opening one shows its child lanes open (R2-19)', async () => {
+   const daniel = people.people.find(p => p.id === 'daniel')!;
+   // A period in Benjamin, so the child lane is drawn.
+   renderView('?win=-700..-500', undefined, { 'all/people.json': { people: [ ...people.people.filter(p => p !== daniel),
+      { ...daniel, periods: [ ...daniel.periods, { ...daniel.periods[0], regions: [ 'benjamin' ] } ] } ] } });
+   await screen.findByRole('button', { name: 'Collapse Judah' });
+   fireEvent.click(screen.getByRole('button', { name: 'Collapse all' }));
+   fireEvent.click(screen.getByRole('button', { name: 'Expand Judah' }));
+   expect(screen.getByRole('button', { name: 'Collapse Benjamin' })).toHaveAttribute('aria-expanded', 'true');
+});
+
+it('a new window that leaves the year out moves it to the middle, not onto the edge (R2-20)', async () => {
+   renderView('?year=-1000');
+   const exile = await screen.findByRole('button', { name: /^Exile/ });
+   fireEvent.click(exile);
+   const params = new URLSearchParams(window.location.search);
+   const [ lo, hi ] = params.get('win')!.split('..').map(Number);
+   expect(Number(params.get('year'))).toBe(Math.round((lo + hi) / 2));
+});
+
 it('selects a person from the list and shows their passages and writings link', async () => {
    const requests = renderView();
    fireEvent.click(await screen.findByRole('button', { name: /^Jeremiah/ }));
@@ -271,7 +291,8 @@ it('keeps the modern year when resizing the grip to the full axis until All is p
    const strip = start.closest('[role="group"]') as HTMLElement;
    fireEvent.click(within(strip).getByRole('button', { name: 'All' }));
    expect(new URLSearchParams(location.search).has('win')).toBe(false);
-   expect(await screen.findByRole('heading', { name: 'Contemporaries in 100 C.E.' })).toBeVisible();
+   // 1914 is outside the biblical overview (4026 B.C.E.–100 C.E.): the year moves to its middle (R2-20).
+   expect(await screen.findByRole('heading', { name: 'Contemporaries in 1963 B.C.E.' })).toBeVisible();
 });
 
 it('shows unknown and approximate life dates alongside the activity sparkline', async () => {
@@ -529,6 +550,19 @@ it('shows a live pointer year and persists it once on leaving the chart', async 
    expect(window.location.search).toContain('year=-600');
    fireEvent.pointerLeave(host, { pointerType: 'mouse' });
    expect(window.location.search).toContain('year=-500');
+});
+
+it('a compressed lane answers anywhere on its strip with the cell’s years, short counts and "click = expand" (R2-11)', async () => {
+   renderView('?win=-700..-500');
+   fireEvent.click(await screen.findByRole('button', { name: 'Collapse Judah' }));
+   const lane = await screen.findByRole('img', { name: /^Judah/ });
+   vi.spyOn(lane, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 1110, 40));
+   const strip = lane.querySelector('g.regions-hit > rect[fill="transparent"]')!;
+   fireEvent.pointerMove(strip, { pointerType: 'mouse', clientX: 152, clientY: 20 });
+   const card = await screen.findByRole('tooltip');
+   expect(card).toHaveTextContent(/^Judah · 701–699 B\.C\.E\./);
+   expect(card).toHaveTextContent(/\d+ (person|people) · \d+ events? · \d+ chapters? written/);
+   expect(card).toHaveTextContent('click = expand');
 });
 
 it('narrow: the flag has no caption, the year is read at the left edge, and dragging the flag pins a new year (R2-4)', async () => {

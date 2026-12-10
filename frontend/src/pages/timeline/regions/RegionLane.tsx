@@ -6,6 +6,7 @@ import { useLocale, useT } from '../../../i18n';
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
+import { formatRange } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -17,7 +18,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
+import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout, type Row } from './regionsLayout';
 import type { RegionYearSource } from './regionYear';
 
 interface Props {
@@ -35,6 +36,8 @@ interface Props {
    /** The cursor year (live pointer samples through the source, else `year`): who is alive then lights up (R2-6). */
    yearSource: RegionYearSource; yearKey: string; year: number;
 }
+
+type Strip = NonNullable<Row['strip']>;
 
 /** Screen px around a tap that count as touching a diamond: half of a 44px target. */
 const TAP_RADIUS = 22;
@@ -70,9 +73,13 @@ function ChapterHint({ chapter, store }: { chapter: Chapter; store: TimelineStor
       const entry = store.get(id);
       return entry?.kind === 'person' ? [ txt(entry.row.name, locale) ] : [];
    });
+   const t = useT();
+   const date = regionDate(chapter.written, locale), writer = txt(chapter.writersLabel, locale) || writers.join(', ');
+   // "written <date> · <writer>", then the date's own label ("13th year of Josiah"); the lane names the region (R2-23).
+   const label = chapter.written?.label ? txt(chapter.written.label, locale) : '';
    return <><strong>{chapterName(chapter.id, store, locale)}</strong>
-      <div>{regionDate(chapter.written, locale)}</div>
-      <div>{txt(chapter.writersLabel, locale) || writers.join(', ')}</div>
+      <div>{writer ? t('timeline.regions.writtenBy', { date, writer }) : date}</div>
+      {label && <div>{label}</div>}
       <ReviewMark review={chapter.review} /><UnverifiedLinksNote count={chapter.unverifiedLinks} />
    </>;
 }
@@ -159,7 +166,27 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
       if (narrow || touch) { e.stopPropagation(); hover.click(); onChapter(chapterAt(e, chapter).id); }
       else pick(e, chapter.writers.includes(selected ?? '') ? selected! : chapter.writers[0]);
    }
-   const actions = useCommittedRef({ pick, tapChapter, show, onToggle, click: hover.click, leave: hover.leave });
+   /**
+    * The card of one cell of a compressed lane (R2-11, prototype): "<region> · <years>", the counts, the first event and
+    * up to four names ("…" when more), and "click = expand". Touch never sees it (a tap expands the lane).
+    */
+   const shownCell = useRef<unknown>(null);
+   function showCell(e: PointerEvent<SVGElement>, strip: Strip, name: string) {
+      const box = ref.current!.querySelector('svg')!.getBoundingClientRect();
+      const x = (e.clientX - box.left) / (box.width || VIEW_WIDTH) * VIEW_WIDTH;
+      const cell = strip.cells[Math.max(0, Math.min(strip.cells.length - 1, Math.floor((x - scale.mainStart) / 8)))];
+      if (!cell || shownCell.current === cell) return;
+      shownCell.current = cell;
+      const years = formatRange(Math.round(scale.invert(cell.x)!), Math.round(scale.invert(Math.min(scale.mainEnd, cell.x + 8))!), locale);
+      const names = [ ...cell.events.slice(0, 1).map(ev => txt(ev.title, locale)), ...cell.people.slice(0, 4).map(p => txt(p.name, locale)) ];
+      const more = cell.events.length > 1 || cell.people.length > 4;
+      show(e, <><strong>{name} · {years}</strong>
+         <div>{t('timeline.regions.stripCell', { people: cell.people.length, events: cell.events.length, chapters: cell.chapters })}</div>
+         {names.length > 0 && <div>{names.join(', ') + (more ? '…' : '')}</div>}
+         <div className="regions-card-hint">{t('timeline.regions.stripExpand')}</div></>);
+   }
+   function leaveCell() { shownCell.current = null; hover.leave(); }
+   const actions = useCommittedRef({ pick, tapChapter, show, showCell, leaveCell, onToggle, click: hover.click, leave: hover.leave });
    // Gridlines only where a major tick is labelled (R-1); the selected year's line is the selection colour.
    const ticks = useMemo(() => axisTicks.filter(tick => tick.label && !tick.minor), [axisTicks]);
    const drawing = useMemo(() =>
@@ -196,15 +223,13 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
             const { lane, strip } = row, name = txt(lane.region.name, locale);
             return <g key={lane.region.id}>
                {strip && <g onClick={e => { e.stopPropagation(); actions.current.click(); actions.current.onToggle(lane.region.id); }} className="regions-hit">
-                  <rect x={GUTTER} y={row.y + 6} width={scale.mainEnd - GUTTER} height={22} fill="transparent" />
+                  {/* The whole strip answers the pointer, empty cells too (R2-11): the cell comes from x. */}
+                  <rect x={GUTTER} y={row.y + 6} width={scale.mainEnd - GUTTER} height={22} fill="transparent"
+                     onPointerMove={e => actions.current.showCell(e, strip, name)} onPointerLeave={() => actions.current.leaveCell()} />
                   {strip.cells.map(cell => {
                      const intensity = stripIntensity(cell.people.length, cell.events.length, cell.chapters);
-                     return intensity !== null && <rect key={cell.x} x={cell.x} y={row.y + 6} height={22}
-                        width={Math.min(8, scale.mainEnd - cell.x) - 0.5} fill="var(--accent)" fillOpacity={intensity}
-                        onPointerEnter={e => actions.current.show(e, <><strong>{name}</strong><div>{t('timeline.regions.stripSummary', { people: cell.people.length, events: cell.events.length })}</div>
-                           {cell.chapters > 0 && <div>{t('timeline.regions.chaptersWritten')} · {cell.chapters}</div>}
-                           {cell.people.map(p => txt(p.name, locale)).concat(cell.events.map(ev => txt(ev.title, locale))).join(', ')}</>)}
-                        onPointerLeave={() => actions.current.leave()} />;
+                     return intensity !== null && <rect key={cell.x} x={cell.x} y={row.y + 6} height={22} pointerEvents="none"
+                        width={Math.min(8, scale.mainEnd - cell.x) - 0.5} fill="var(--accent)" fillOpacity={intensity} />;
                   })}
                   {strip.underlines.map(({ x1, x2 }, i) => <rect key={i} x={x1} y={row.y + 25} width={Math.max(2, x2 - x1)} height={3} fill="var(--select)" pointerEvents="none" />)}
                </g>}

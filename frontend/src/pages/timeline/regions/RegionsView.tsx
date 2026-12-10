@@ -433,7 +433,9 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          from: endpoint('from'), to: endpoint('to'), alternatives: alternativeDates(when, locale) };
    })), [committedContents, locale, t]);
    function changeWindow(next: WindowRange | null) {
-      const nextYear = clampYear(currentYear(), next ?? full);
+      // A year outside the new window moves to its middle, not onto its edge (R2-20, prototype snapTo).
+      const [ lo, hi ] = next ?? full, current = currentYear();
+      const nextYear = current < lo || current > hi ? Math.round((lo + hi) / 2) : current;
       setViewParams({ win: formatWindow(next), ...(nextYear === routeYearInView ? {} : { year: String(nextYear) }) });
    }
    function zoom(factor: number, at = currentYear()) {
@@ -474,7 +476,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       <TimelineFilters count={filterCount({ lanes, regions, roots, set: store.set })}>
          <RegionsControls lanes={lanes} toggleLane={type => setLanes(toggle(lanes, type))} regions={roots} selectedRegions={regions}
             toggleRegion={id => setRegions(toggle(regions ?? new Set(roots.map(r => r.id)), id))}
-            collapse={all => setCollapsed(all ? new Set(core.regions.map(r => r.id)) : NONE)} {...zoomProps} />
+            collapse={all => setCollapsed(all ? new Set(roots.map(r => r.id)) : NONE)} {...zoomProps} />
       </TimelineFilters>
       {[minorPeople, minorEvents, selection].map((state, i) => state.status === 'error' &&
          <ErrorState key={i} title={t('timeline.error.title')} error={state.error} onRetry={state.retry} />)}

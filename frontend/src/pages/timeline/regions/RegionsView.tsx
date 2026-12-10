@@ -121,8 +121,8 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
    const captionWidth = bare ? 0 : textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null, font),
-      [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd, font]);
+   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null, font,
+      { year, locale }), [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd, font, year, locale]);
    // Phones: the readout at the left edge hides the tick labels that slide under it, never half of one (design review M-1).
    const hideUnderReadout = useCallback(() => {
       const readout = ref.current?.querySelector(':scope > .tl-year-readout');

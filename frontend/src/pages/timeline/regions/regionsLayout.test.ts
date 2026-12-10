@@ -392,6 +392,18 @@ describe('stripLabels (selected years are never hidden)', () => {
       expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
       expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
    });
+   it('a C.E. flag over the era carrier: the bare B.C.E. label left of it takes the era, or gives way (design P-1)', () => {
+      // "100 B.C.E. | 50 | [2 B.C.E. under a 48 C.E. flag]".
+      const axis = [ { ...tick(-99, 100, 'round'), label: '100 B.C.E.' }, tick(-49, 200, 'round'), { ...tick(-1, 300, 'round'), label: '2 B.C.E.' } ];
+      const flag = { start: 270, end: 360 };
+      const dressed = stripLabels(axis, flag, 11, { year: 48, locale: 'en' }).labels;
+      expect(dressed.map(t => t.label)).toEqual([ '100 B.C.E.', '50 B.C.E.' ]);
+      // No room for the wider text: the bare label goes too.
+      const tight = stripLabels(axis, { start: 225, end: 360 }, 11, { year: 48, locale: 'en' }).labels;
+      expect(tight.map(t => t.label)).toEqual([ '100 B.C.E.' ]);
+      // A B.C.E. flag changes nothing.
+      expect(stripLabels(axis, flag, 11, { year: -20, locale: 'en' }).labels.map(t => t.label)).toEqual([ '100 B.C.E.', '50' ]);
+   });
 });
 
 describe('known years only (R2-1)', () => {

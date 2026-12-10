@@ -296,13 +296,25 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
 /**
  * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
  * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
+ * With `era` (the flag's year): when the flag names a C.E. year and the nearest label left of it is a bare B.C.E.
+ * number (the label that carried the era is under the flag), that label takes the era if its wider text fits, else it
+ * gives way too (design review P-1). Nothing changes while the flag is on a B.C.E. year.
  */
-export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT): { labels: Tick[]; clash: boolean } {
+export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT,
+   era?: { year: number; locale: Locale }): { labels: Tick[]; clash: boolean } {
    const labelled = ticks.filter(tick => tick.label && !tick.minor);
    if (!avoid) return { labels: labelled, clash: false };
    const under = (tick: Tick) => { const [ from, to ] = labelBox(tick, font); return !(to < avoid.start || from > avoid.end); };
-   return { labels: labelled.filter(tick => tick.kind === 'selected' || !under(tick)),
-      clash: labelled.some(tick => tick.kind === 'selected' && under(tick)) };
+   const labels = labelled.filter(tick => tick.kind === 'selected' || !under(tick)).sort((a, b) => a.x - b.x);
+   const clash = labelled.some(tick => tick.kind === 'selected' && under(tick));
+   if (!era || era.year <= 0) return { labels, clash };
+   const i = labels.map((tick, j) => (tick.row ?? 0) === 0 && labelBox(tick, font)[1] < avoid.start ? j : -1).reduce((a, b) => Math.max(a, b), -1);
+   const near = labels[i];
+   if (!near || near.year > 0 || near.kind === 'selected' || near.label !== tickLabel(near.year, era.locale, false)) return { labels, clash };
+   const dressed = { ...near, label: tickLabel(near.year, era.locale, true) }, box = labelBox(dressed, font);
+   const fits = box[1] + TICK_LABEL_GAP <= avoid.start && labels.every((tick, j) => j === i || (tick.row ?? 0) !== 0
+      || box[1] + TICK_LABEL_GAP <= labelBox(tick, font)[0] || box[0] >= labelBox(tick, font)[1] + TICK_LABEL_GAP);
+   return { labels: fits ? labels.map((tick, j) => j === i ? dressed : tick) : labels.filter((_, j) => j !== i), clash };
 }
 
 export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }

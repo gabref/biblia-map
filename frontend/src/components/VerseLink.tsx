@@ -1,12 +1,14 @@
-import { lazy, Suspense, type AnchorHTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref } from 'react';
+import { Component, Suspense, type AnchorHTMLAttributes, type MouseEvent, type ReactElement, type ReactNode, type Ref } from 'react';
 
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { bookName, getLocale, useLocale, type Locale } from '../i18n';
+import { bookName, getLocale, useLocale, useT, type Locale } from '../i18n';
 import { bookByNumber, navigate, verseHref, type RouteParams, type VerseLocation } from '../routing/routes';
+import { resetChunk, retryableLazy } from './ChunkBoundary';
 import { Skeleton } from './ui/Skeleton';
 import { Tooltip, type TooltipSide } from './ui/Tooltip';
+import { VerseCard } from './ui/VerseCard';
 
-const VerseLinkPreview = lazy(() => import('./VerseLinkPreview'));
+const VerseLinkPreview = retryableLazy(() => import('./VerseLinkPreview'));
 
 /**
  * The verse to link to. Any `VerseRef` from `types/generated` fits. A bare `jwpubVerseId`
@@ -110,12 +112,46 @@ function HoverPreview({ verse, options, children }: { verse: VerseLinkTarget; op
          variant="card"
          side={options.side}
          content={
-            <Suspense fallback={<div className="verse-link-preview"><Skeleton lines={3} /></div>}>
-               <VerseLinkPreview verse={verse} datasetId={options.datasetId} />
-            </Suspense>
+            <PreviewBoundary verse={verse}>
+               <Suspense fallback={<div className="verse-link-preview"><Skeleton lines={3} /></div>}>
+                  <VerseLinkPreview verse={verse} datasetId={options.datasetId} />
+               </Suspense>
+            </PreviewBoundary>
          }
       >
          {children}
       </Tooltip>
+   );
+}
+
+/**
+ * A preview whose code failed to download (offline, or a deploy removed the file) says so in the card, never takes the
+ * page down. The card is mounted only while open: closing it lets the next hover try the download again.
+ */
+class PreviewBoundary extends Component<{ verse: VerseLinkTarget; children: ReactNode }, { error: unknown }> {
+   state: { error: unknown } = { error: null };
+
+   static getDerivedStateFromError(error: unknown): { error: unknown } {
+      return { error: error ?? new Error('preview') };
+   }
+
+   componentWillUnmount(): void {
+      if (this.state.error) resetChunk(this.state.error);
+   }
+
+   render(): ReactNode {
+      return this.state.error ? <PreviewUnavailable verse={this.props.verse} /> : this.props.children;
+   }
+}
+
+function PreviewUnavailable({ verse }: { verse: VerseLinkTarget }): ReactElement {
+   const t = useT();
+   const locale = useLocale();
+
+   return (
+      <div className="verse-link-preview">
+         <VerseCard reference={verse.label ?? fallbackVerseLabel(verse, locale)} text={null}
+            unavailableText={t('shell.verse.loadError')} density="compact" />
+      </div>
    );
 }

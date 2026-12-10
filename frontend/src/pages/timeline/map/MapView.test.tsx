@@ -96,14 +96,14 @@ it.each([
 ])('shows the $q instant bounds in the scene table', async ({ from, to, ...instant }) => {
    const period = { ...ruler.periods[0], when: { ...instant, p: 'year' } };
    renderView('?year=-600', { 'all/people.json': { people: [{ ...ruler, periods: [period] }] } });
-   fireEvent.click((await screen.findAllByRole('button', { name: 'Show as a table' }))[0]);
+   fireEvent.click(await screen.findByRole('button', { name: 'On the scene, as a table' }));
    const table = screen.getByRole('table', { name: /On the scene/ });
    const row = within(table).getByRole('row', { name: /Nebuchadnezzar/ });
    expect(within(row).getAllByRole('cell').slice(2).map(cell => cell.textContent)).toEqual([ from, to ]);
 });
 it.each([
-   [ 'en', 'Show as a table', 'B.C.E.', 'secular chronology', 'JW chronology', 'alternative dating' ],
-   [ 'it', 'Mostra come tabella', 'a.E.V.', 'cronologia secolare', 'cronologia TdG', 'datazione alternativa' ],
+   [ 'en', 'On the scene, as a table', 'B.C.E.', 'secular chronology', 'JW chronology', 'alternative dating' ],
+   [ 'it', 'Sulla scena, in tabella', 'a.E.V.', 'cronologia secolare', 'cronologia TdG', 'datazione alternativa' ],
 ] as const)('labels the reign and its alternative in the selected route and scene table in %s', async (locale, show, era, secular, jw, altLabel) => {
    setLocale(locale);
    const when = { ...span(-624, -581), chronology: 'secular', alt: [span(-625, -582)] };
@@ -119,10 +119,10 @@ it.each([
    expect(row).toHaveTextContent(`626–583 ${era} · ${jw}`);
 });
 it.each([
-   { laterRegions: [], start: -580, moves: '0 recorded moves' },
-   { laterRegions: ['judah'], start: -580, moves: '0 recorded moves' },
-   { laterRegions: ['benjamin'], start: -580, moves: '0 recorded moves' },
-   { laterRegions: ['asia-minor'], start: -600, moves: '0 recorded moves' },
+   { laterRegions: [], start: -580, moves: 'No recorded moves' },
+   { laterRegions: ['judah'], start: -580, moves: 'No recorded moves' },
+   { laterRegions: ['benjamin'], start: -580, moves: 'No recorded moves' },
+   { laterRegions: ['asia-minor'], start: -600, moves: 'No recorded moves' },
    { laterRegions: ['asia-minor'], start: -580, moves: '1 recorded move' },
 ])('keeps associated regions together and counts $moves with later regions $laterRegions from $start', async ({ laterRegions, start, moves }) => {
    const period = { ...ruler.periods[0], regions: ['babylonia', 'judah'] };
@@ -212,7 +212,9 @@ it('restores a linked journey, saves its colour and renders the choice after reo
 });
 it('exposes scene and territory data in separate tables', async () => {
    renderView();
-   const [ people, territories ] = await screen.findAllByRole('button', { name: 'Show as a table' });
+   // Two disclosures in a row, each named for its table (final phone audit M-7).
+   const people = await screen.findByRole('button', { name: 'On the scene, as a table' });
+   const territories = screen.getByRole('button', { name: 'Territories, as a table' });
    fireEvent.click(people); fireEvent.click(territories);
    const personTable = screen.getByRole('table', { name: /On the scene/ });
    expect(within(personTable).getByRole('row', { name: /Daniel Babylon/ })).toHaveTextContent('618 B.C.E.');
@@ -266,16 +268,18 @@ it('narrow: a tap on a person opens the selection sheet with the route summary',
    mockNarrow();
    renderView('?year=-600');
    fireEvent.click(await screen.findByRole('button', { name: /^Daniel/ }));
-   const sheet = screen.getByRole('dialog', { name: 'Route of Daniel' });
+   // Daniel has no recorded move: the sheet is a "Person" sheet, not "Route of Daniel" (final phone audit M-8).
+   const sheet = screen.getByRole('dialog', { name: 'Person' });
+   expect(within(sheet).getByText('No recorded moves', { exact: false })).toBeVisible();
    expect(within(sheet).getByRole('heading', { name: 'Daniel' })).toBeVisible();
    expect(within(sheet).getByText(/^In 601 B\.C\.E\.:/)).toBeVisible();
    expect(location.search).toContain('sel=daniel');
    // A second tap keeps the person selected and reopens the sheet instead of clearing.
    fireEvent.click(within(sheet).getByRole('button', { name: 'Close' }));
-   expect(screen.queryByRole('dialog', { name: 'Route of Daniel' })).toBeNull();
+   expect(screen.queryByRole('dialog', { name: 'Person' })).toBeNull();
    fireEvent.click(screen.getByRole('button', { name: /^Daniel/ }));
    expect(location.search).toContain('sel=daniel');
-   expect(within(screen.getByRole('dialog', { name: 'Route of Daniel' })).getByRole('heading', { name: 'Daniel' })).toBeVisible();
+   expect(within(screen.getByRole('dialog', { name: 'Person' })).getByRole('heading', { name: 'Daniel' })).toBeVisible();
 });
 it('narrow: an empty scene says so and offers to show everyone', async () => {
    mockNarrow();

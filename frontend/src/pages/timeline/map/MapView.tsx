@@ -24,7 +24,7 @@ import { useBaseMap } from './baseMap';
 import { MAP_PHONE, MapCanvas } from './MapCanvas';
 import { combineContent, covers, entryYearCounts, LENS_CENTRE, mapLens, mapMain, type Lens, type MapLayer, type MapPick } from './mapData';
 import { formatAlternatives, formatMapDate } from './mapDates';
-import { journeyColor, journeyColors, JourneyRow, PickPanel, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
+import { journeyColor, journeyColors, JourneyRow, PickPanel, personMoves, PickSummary, RoutePanel, RouteSummary, ScenePanels, TerritoryPanel, type JourneyColor } from './MapSidePanels';
 import { isVisible, LevelButtons, levelChoice, PeoplePicker, readPeopleChoice, savePeopleChoice, type PeopleChoice } from './PeoplePicker';
 import { clampView, fitBounds, pxPerDegree, sameView, startView, type Bounds, type MapSize, type MapView as View } from './projection';
 import { boundYear, TimeScrubber } from './TimeScrubber';
@@ -248,8 +248,9 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
                   onChoice(levelChoice(2));
                   setLayers(current => new Set(current).add('people'));
                } : undefined} />
-            {!world && <ChartTable caption={t('timeline.map.onScene', { year: yearLabel })} columns={sceneColumns} rows={sceneRows} />}
-            <ChartTable caption={t('timeline.map.powers') + ' · ' + yearLabel}
+            {/* Two tables in a row: each disclosure says which (final phone audit M-7). */}
+            {!world && <ChartTable label={t('timeline.map.sceneTable')} caption={t('timeline.map.onScene', { year: yearLabel })} columns={sceneColumns} rows={sceneRows} />}
+            <ChartTable label={t('timeline.map.powersTable')} caption={t('timeline.map.powers') + ' · ' + yearLabel}
                columns={[ { key: 'name', label: t('timeline.kind.territory') }, { key: 'when', label: t('timeline.entry.when') } ]}
                rows={store.territories().filter(row => covers(row.when, year)).map(row => ({ name: txt(row.name, locale), when: formatMapDate(row.when, locale) }))} />
          </>}
@@ -285,7 +286,9 @@ function MapPage({ store, params, land }: { store: TimelineStore; params: Timeli
       </aside>}</div>
       {choosing && <PeoplePicker open onClose={() => setChoosing(false)} people={people} {...choice} onChange={onChoice} />}
       {narrow && <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={sheet?.fromMap ? mapSurface : undefined}
-         title={sheet?.kind === 'person' ? [ t('timeline.map.routeOf'), sheetPerson && txt(sheetPerson.name, locale) ].filter(Boolean).join(' ')
+         // "Route of …" only for a person who moves (final phone audit M-8); otherwise "Person", as a place sheet says "Place".
+         title={sheet?.kind === 'person' ? sheetPerson && !personMoves(store, sheetPerson) ? t('timeline.kind.person')
+            : [ t('timeline.map.routeOf'), sheetPerson && txt(sheetPerson.name, locale) ].filter(Boolean).join(' ')
             : t(`timeline.map.pick.${picked?.kind ?? (match?.[1] as MapPick['kind'] | undefined) ?? 'place'}`)}>
          {sheet?.kind === 'person' ? <EntrySelection store={store} params={params} entry={personEntry} id={sel ?? undefined}
             extra={sheetPerson && <RouteSummary store={store} year={year} person={sheetPerson} />} />

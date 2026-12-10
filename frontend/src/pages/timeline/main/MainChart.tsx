@@ -5,7 +5,7 @@ import { translate, useLocale, useT, type Locale } from '../../../i18n';
 import type { Chapter, Fulfilment, Prophecy } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor } from '../../../timeline/data/hooks';
-import { chapterColor, paletteVar } from '../../../timeline/format/colors';
+import { bookTextColor, chapterColor, paletteVar } from '../../../timeline/format/colors';
 import { formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { chapterName, entryName, refersState } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
@@ -763,7 +763,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       reserveMarks(marks, writingAxis, boxes);
       const books = bookLabels(marks, !!window, writingAxis, store, locale, boxes);
       return <g pointerEvents="none">
-         {books.map(b => <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: chapterColor(b.book),
+         {books.map(b => <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: bookTextColor(b.book),
             fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
          {chapterNames.map(n => <g key={n.id}>
             {/* A plate, so the name reads over the marks and curves it may cover (design m-2). */}

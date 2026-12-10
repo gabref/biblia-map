@@ -56,7 +56,15 @@
 .regions-key-event { transform: rotate(45deg); }
 .regions-legends .tl-legend .regions-key-intensity { height: 8px; background: linear-gradient(to right, transparent, var(--accent)); }
 .regions-panels { display: flex; flex-wrap: wrap; align-items: stretch; gap: 18px; }
-.regions-panel { flex: 2 1 300px; padding: 20px; overflow-wrap: anywhere; }
+.regions-panel { flex: 2 1 300px; padding: 20px; overflow-wrap: break-word; }
+/*
+ * The panel can be 320px wide (1440, three panels in a row): a long fact label wraps instead of squeezing its value to
+ * one letter per line, and a passage row stacks its reference, its kind and its links (design review I-3).
+ */
+.regions-panel .tl-entry dl { grid-template-columns: minmax(0, max-content) minmax(45%, 1fr); }
+.regions-panel .tl-vrow { grid-template-columns: minmax(0, 1fr); }
+.regions-panel .tl-vrow > :is(.tl-vrow-ref, .tl-vrow-links) { grid-column: auto; }
+.regions-panel .tl-badge { white-space: nowrap; }
 .regions-all { flex: 3 1 380px; }
 .regions-panel h2, .regions-panel p { margin: 0; }
 .regions-panel h2 { font-size: 18px; }

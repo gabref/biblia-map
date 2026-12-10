@@ -4,6 +4,7 @@ import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter } from '../../../timeline/contract';
+import { textWidth } from '../../../timeline/scale/packing';
 import { axisCounts, axisSelection, axisTickLabels, mergeAxisYears, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
@@ -177,9 +178,19 @@ it('puts a book name above every mark in its columns, also another book’s mark
    const store = await readyStore('all', FIRST_FILES.main);
    const base = store.chapters()[0];
    const { marks } = chapterMarks([...book(base, 24, 4, year(-607)), ...book(base, 25, 5, year(-607))], mainScale(store, [-660, -560], widths), true);
+   // Numbered: one block per book, side by side, each under its own name; no name covers a square.
+   expect(marks.every(m => m.cell >= 13)).toBe(true);
+   const extent = (b: number) => { const ms = marks.filter(m => m.chapter.book === b); return [Math.min(...ms.map(m => m.x - m.cell / 2)), Math.max(...ms.map(m => m.x + m.cell / 2))]; };
+   const [a, b] = [extent(24), extent(25)].sort((p, q) => p[0] - q[0]);
+   expect(b[0] - a[1]).toBeGreaterThanOrEqual(6);
    const labels = bookLabels(marks, true, 236, store, 'en');
-   const top = Math.min(...marks.map(m => 236 - 8 - (m.row + 1) * m.cell));
-   for (const label of labels) expect(label.y).toBeLessThanOrEqual(top);
+   expect(labels.map(l => l.book).sort()).toEqual([24, 25]);
+   for (const label of labels) {
+      const half = textWidth(label.label) / 2;
+      for (const m of marks) if (m.x + m.cell / 2 > label.x - half && m.x - m.cell / 2 < label.x + half) {
+         expect(label.y).toBeLessThanOrEqual(236 - 8 - (m.row + 1) * m.cell);
+      }
+   }
 });
 it('counts the chapters written and the landings on each year of the two axes', async () => {
    const store = await readyStore('all', FIRST_FILES.main);

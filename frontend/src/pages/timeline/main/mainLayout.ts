@@ -41,14 +41,44 @@ export function mainScale(store: TimelineStore, window: MainWindow, widths: Zone
 /** Chapter square sizes when zoomed (prototype), largest first; numbers from 13px. */
 export const CELL_LADDER = [24, 20, 16, 13, 10, 8, 6.5];
 export const BASE_CELL = 5;
+/** Space between the squares of two groups, and between the book blocks of one numbered group. */
+export const GROUP_GAP = 4, BLOCK_GAP = 6;
+/** How far a square may sit from its year: 5 cells (design m-6), at most 72px for the large cells (3 cells of 24px). */
+function maxShift(cell: number): number { return Math.min(5 * cell, Math.max(3 * cell, 72)); }
+type Placed = Array<{ x: number; row: number }>;
 /**
- * The largest cell whose beeswarm fits 132px of height, keeps every mark within 3 cells of its year and inside `room`
- * (`[left, right]` edges the squares may not cross). Not zoomed, or when nothing fits: the 5px overview cell.
+ * One beeswarm at `cell`; a numbered cell with several books stacks one block per book side by side (`BLOCK_GAP` apart,
+ * ordered by their years, then centred on the group), so a number always sits under its own book's name (design I-6).
  */
-export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number, room: readonly [number, number] = [-Infinity, Infinity]) {
+function swarm(xs: readonly number[], books: readonly number[], cell: number, maxRows: number): Placed {
+   const kinds = [...new Set(books)];
+   if (cell < 13 || kinds.length < 2) return beeswarm(xs, cell, maxRows);
+   const blocks = kinds.map(book => {
+      const indices = xs.map((_, i) => i).filter(i => books[i] === book);
+      return { indices, mean: indices.reduce((sum, i) => sum + xs[i], 0) / indices.length };
+   }).sort((a, b) => a.mean - b.mean);
+   const out: Placed = new Array(xs.length);
+   let right = -Infinity;
+   for (const { indices } of blocks) {
+      const rows = beeswarm(indices.map(i => xs[i]), cell, maxRows);
+      const left = Math.min(...rows.map(r => r.x)) - cell / 2;
+      const shift = Math.max(0, right + BLOCK_GAP - left);
+      rows.forEach((r, j) => { out[indices[j]] = { x: r.x + shift, row: r.row }; });
+      right = Math.max(...rows.map(r => r.x)) + shift + cell / 2;
+   }
+   const centre = (xs.reduce((sum, x) => sum + x, 0) - out.reduce((sum, r) => sum + r.x, 0)) / xs.length;
+   return out.map(r => ({ x: r.x + centre, row: r.row }));
+}
+/**
+ * The largest cell whose layout fits 132px of height, keeps every mark within `maxShift` of its year and inside `room`
+ * (`[left, right]` edges the squares may not cross). Not zoomed, or when nothing fits: the 5px overview cell, whose
+ * layout ignores `room` (the caller merges it with its neighbour when it crosses one).
+ */
+export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number, room: readonly [number, number] = [-Infinity, Infinity],
+   books: readonly number[] = xs.map(() => 0)) {
    if (zoomed) for (const cell of CELL_LADDER) {
-      const rows = beeswarm(xs, cell, Math.floor(132 / cell));
-      if (rows.every(({ x }, i) => Math.abs(x - xs[i]) <= 3 * cell && x >= minX + cell / 2 - 1
+      const rows = swarm(xs, books, cell, Math.floor(132 / cell));
+      if (rows.every(({ x }, i) => Math.abs(x - xs[i]) <= maxShift(cell) && x >= minX + cell / 2 - 1
          && x - cell / 2 >= room[0] && x + cell / 2 <= room[1])) {
          return { cell, numbered: cell >= 13, rows };
       }
@@ -56,8 +86,8 @@ export function chapterCell(xs: readonly number[], zoomed: boolean, minX: number
    return { cell: BASE_CELL, numbered: false, rows: beeswarm(xs, BASE_CELL, 24) };
 }
 /**
- * Groups of mark indices that share one cell size: the marks of one book within 36px form a cluster, and clusters whose
- * spans overlap (or come within 4px) share a group, so two books at the same years never draw over each other.
+ * Groups of mark indices that share one layout: the marks of one book within 36px form a cluster, and clusters whose
+ * spans overlap (or come within 4px) share a group. `chapterMarks` lays the groups out left to right.
  */
 export function markGroups(marks: ReadonlyArray<{ book: number; x: number }>): number[][] {
    const byBook = new Map<number, number[]>();
@@ -79,6 +109,11 @@ export function markGroups(marks: ReadonlyArray<{ book: number; x: number }>): n
       else groups.push({ ...c, items: [...c.items] });
    }
    return groups.map(g => g.items);
+}
+/** A chapter is drawn (and its curves start) only when the middle of its writing is inside the window (M-6, I-3). */
+export function markVisible(chapter: Pick<Chapter, 'written'>, scale: TimeScale): boolean {
+   const mid = whenMid(chapter.written);
+   return mid !== null && scale.visible(mid, mid) && scale.x(mid) !== null;
 }
 export function visible(when: When | null, scale: TimeScale): boolean {
    const { lo, hi } = whenBounds(when);
@@ -148,25 +183,42 @@ export function packPeople(people: readonly Person[], scale: TimeScale, options:
 export interface ChapterMark { chapter: Chapter; x: number; row: number; cell: number }
 /**
  * Chapter marks of the writing lane. A chapter is drawn only when the middle of its writing is inside the window (as the
- * prototype; no mark is pushed onto an edge). Zoomed, each group of marks (`markGroups`) takes its own cell size, as large
- * as fits and at least 4px clear of the neighbouring groups (half the space between them each).
+ * prototype; no mark is pushed onto an edge). Zoomed, the groups (`markGroups`) are laid out left to right: each takes
+ * the largest cell that keeps its squares `GROUP_GAP` clear of the squares already placed on its left and of half the
+ * room to the next group; a group that only fits the 5px cell and would cross its left neighbour is merged with it and
+ * laid out again, so no two squares ever overlap (C-1).
  */
 export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: boolean): { marks: ChapterMark[]; numbered: boolean; enlarged: boolean } {
    const drawn = chapters.flatMap(chapter => {
-      const year = whenMid(chapter.written);
-      const x = year !== null && scale.visible(year, year) ? scale.x(year) : null;
-      return x === null ? [] : [{ chapter, x, book: chapter.book }];
+      if (!markVisible(chapter, scale)) return [];
+      return [{ chapter, x: scale.x(whenMid(chapter.written)!)!, book: chapter.book }];
    });
    const marks: ChapterMark[] = drawn.map(({ chapter, x }) => ({ chapter, x, row: 0, cell: BASE_CELL }));
    const groups = zoomed ? markGroups(drawn) : [drawn.map((_, i) => i)];
-   const spans = groups.map(g => [Math.min(...g.map(i => drawn[i].x)), Math.max(...g.map(i => drawn[i].x))]);
-   groups.forEach((indices, k) => {
-      const room = [k ? (spans[k - 1][1] + spans[k][0]) / 2 + 2 : -Infinity,
-         k + 1 < groups.length ? (spans[k][1] + spans[k + 1][0]) / 2 - 2 : Infinity] as const;
-      const { cell, numbered, rows } = chapterCell(indices.map(i => drawn[i].x), zoomed, scale.mainStart, room);
-      indices.forEach((index, i) => { marks[index] = { ...marks[index], ...rows[i], cell }; });
-      if (!numbered) return;
-      // Numbered columns read top to bottom in chapter order.
+   const lo = (indices: readonly number[]) => Math.min(...indices.map(i => drawn[i].x));
+   const hi = (indices: readonly number[]) => Math.max(...indices.map(i => drawn[i].x));
+   const placed: Array<{ indices: number[]; right: number }> = [];
+   groups.forEach((group, k) => {
+      let indices = group;
+      for (;;) {
+         const previous = placed.at(-1);
+         const left = previous ? previous.right + GROUP_GAP : -Infinity;
+         const right = k + 1 < groups.length ? (hi(indices) + lo(groups[k + 1])) / 2 - GROUP_GAP / 2 : Infinity;
+         const { cell, numbered, rows } = chapterCell(indices.map(i => drawn[i].x), zoomed, scale.mainStart, [left, right],
+            indices.map(i => drawn[i].book));
+         if (previous && Math.min(...rows.map(r => r.x)) - cell / 2 < left) {
+            placed.pop();
+            indices = [...previous.indices, ...indices];
+            continue;
+         }
+         indices.forEach((index, i) => { marks[index] = { ...marks[index], ...rows[i], cell }; });
+         placed.push({ indices, right: Math.max(...rows.map(r => r.x)) + cell / 2 });
+         if (numbered) numberColumns(indices, cell);
+         return;
+      }
+   });
+   // Numbered columns read top to bottom in chapter order.
+   function numberColumns(indices: readonly number[], cell: number) {
       const columns = new Map<string, number[]>();
       for (const index of indices) {
          const key = drawn[index].book + '/' + Math.round(marks[index].x / cell);
@@ -178,7 +230,7 @@ export function chapterMarks(chapters: Chapter[], scale: TimeScale, zoomed: bool
          column.sort((a, b) => drawn[a].chapter.chapter - drawn[b].chapter.chapter)
             .forEach((index, i) => { marks[index] = { ...marks[index], ...slots[i] }; });
       }
-   });
+   }
    return { marks, numbered: marks.some(m => m.cell >= 13), enlarged: marks.some(m => m.cell > BASE_CELL) };
 }
 /** Centre of a chapter mark's square. */
@@ -224,24 +276,35 @@ export function chapterShortName(chapter: Pick<Chapter, 'book' | 'chapter'>, loc
 export const CHAPTER_LABEL_FONT = 12;
 export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
 /**
- * The short name beside every lit mark (focus first, then the pins in order): 12px at `x + r + 5`, baseline `y + 4`,
- * on the left when the mark is within 80px of the right edge or the right side is taken. A label that fits nowhere is left out.
+ * The short name beside every lit mark (focus first, then the pins in order): 12px at `x + r + 5`, baseline `y + 4`, on
+ * a plate. On the left when the mark is within 80px of the right edge, when another lit mark is within 60px on its right
+ * (design m-2), or when the right side is taken. A label that fits nowhere is left out.
  */
 export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
    viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes()) {
    return lit.flatMap(({ mark, focus }) => {
       const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT);
       const y = markY(mark, writingAxis), r = mark.cell * 0.41;
-      const sides = mark.x > viewWidth - 80 ? ['end', 'start'] as const : ['start', 'end'] as const;
+      const crowded = lit.some(o => o.mark !== mark && o.mark.x > mark.x && o.mark.x - mark.x <= 60
+         && Math.abs(markY(o.mark, writingAxis) - y) < 20);
+      const sides = mark.x > viewWidth - 80 || crowded ? ['end', 'start'] as const : ['start', 'end'] as const;
       for (const anchor of sides) {
          const x = anchor === 'start' ? mark.x + r + 5 : mark.x - r - 5;
-         if (boxes.fits(anchor === 'start' ? x : x - width, y - 8, width, 14, 1)) {
-            return [{ id: mark.chapter.id, label, x, y: y + 4, anchor, focus }];
+         if (boxes.fits(anchor === 'start' ? x - 3 : x - width - 3, y - 8, width + 6, 16, 1)) {
+            return [{ id: mark.chapter.id, label, x, y: y + 4, anchor, focus, width }];
          }
       }
       return [];
    });
 }
+/** Reserve every square in `boxes`, so a book name never prints over a mark (m-1). Call before placing book names. */
+export function reserveMarks(marks: readonly ChapterMark[], writingAxis: number, boxes: LabelBoxes): void {
+   for (const m of marks) boxes.fits(m.x - m.cell / 2, markY(m, writingAxis) - m.cell / 2, m.cell, m.cell);
+}
+/**
+ * Book names above their clusters (a numbered cluster stacks one block per book, so each block gets its own name). A name
+ * sits above every mark in its columns, then one row higher if the first place is taken, else it is left out.
+ */
 export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writingAxis: number, store: TimelineStore,
    locale: Locale, placed: LabelBoxes = createLabelBoxes()) {
    const clusters: Array<{ book: number; left: number; right: number; top: number; count: number }> = [];
@@ -259,9 +322,12 @@ export function bookLabels(marks: readonly ChapterMark[], zoomed: boolean, writi
    return clusters.sort((a, b) => b.count - a.count).flatMap(c => {
       if (!zoomed && c.count < 2) return [];
       const name = txt(store.book(c.book)?.name, locale), x = (c.left + c.right) / 2;
-      for (const label of [name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name]) {
+      for (const lift of [0, 14]) for (const label of [name, BOOK_ALIASES[c.book - 1]?.[locale][1] ?? name]) {
          const width = textWidth(label);
-         if (placed.fits(x - width / 2, c.top - 12, width, 13, 3)) return [{ book: c.book, label, x, y: c.top - 2 }];
+         // Above every square under the name's whole width, not only under its own cluster (m-1).
+         const top = marks.reduce((t, m) => m.x + m.cell / 2 > x - width / 2 - 2 && m.x - m.cell / 2 < x + width / 2 + 2
+            ? Math.min(t, writingAxis - 10 - (m.row + 1) * m.cell) : t, c.top);
+         if (placed.fits(x - width / 2, top - 12 - lift, width, 13, 3)) return [{ book: c.book, label, x, y: top - 2 - lift }];
       }
       return [];
    });

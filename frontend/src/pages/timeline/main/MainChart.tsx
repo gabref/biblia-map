@@ -29,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisCounts, axisSelection, bandNames, bookLabels, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisCounts, axisSelection, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, lifeExtent, mainScale, markY, mergeAxisYears, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    stackAxisYears, visible, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -586,12 +586,17 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          return mark ? [{ mark, focus: id === focus }] : [];
       });
       const chapterNames = chapterLabels(lit, writingAxis, W, locale, boxes);
+      reserveMarks(marks, writingAxis, boxes);
       const books = bookLabels(marks, !!window, writingAxis, store, locale, boxes);
       return <g pointerEvents="none">
          {books.map(b => <text key={b.book+'/'+b.x} className="main-book-label" x={b.x} y={b.y} textAnchor="middle" style={{ fill: chapterColor(b.book),
             fontSize: 'var(--text-2xs)', ...halo }}>{b.label}</text>)}
-         {chapterNames.map(n => <text key={n.id} className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
-            style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)', ...halo }}>{n.label}</text>)}
+         {chapterNames.map(n => <g key={n.id}>
+            {/* A plate, so the name reads over the marks and curves it may cover (design m-2). */}
+            <rect x={n.anchor === 'start' ? n.x - 3 : n.x - n.width - 3} y={n.y - 12} width={n.width + 6} height={16} rx={3}
+               fill="var(--bg-sunken)" fillOpacity={0.85} />
+            <text className="main-chapter-label" data-chapter-label={n.id} x={n.x} y={n.y} textAnchor={n.anchor}
+               style={{ fontSize: CHAPTER_LABEL_FONT, fontWeight: 650, fill: 'var(--ink)' }}>{n.label}</text></g>)}
       </g>;
    }, [lanes, marks, markById, focus, pins, !!window, writingAxis, store, locale]);
    const nameRows = createRowPacker(), modeRows = createRowPacker();

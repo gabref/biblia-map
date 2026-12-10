@@ -950,6 +950,10 @@
    border-radius: var(--radius-md);
 }
 
+/*
+ * Sizes below are viewBox units (560 wide). The diagram never renders under 480px, so the
+ * smallest text (13 units) stays at 11px or more on screen (mobile rule 1.3).
+ */
 .ins-flow {
    display: block;
    width: 100%;
@@ -958,7 +962,7 @@
 
 .ins-flow__axis {
    fill: var(--ink-3);
-   font-size: 10px;
+   font-size: 13px;
    font-weight: 650;
    letter-spacing: 0.08em;
    text-transform: uppercase;
@@ -966,13 +970,13 @@
 
 .ins-flow__label {
    fill: var(--ink);
-   font-size: 12px;
+   font-size: 14px;
    font-weight: 500;
 }
 
 .ins-flow__value {
    fill: var(--ink-3);
-   font-size: 10.5px;
+   font-size: 13px;
    font-variant-numeric: tabular-nums;
 }
 
@@ -1641,8 +1645,9 @@
 
 /*
  * Touch: every control is at least 44px tall. Text links keep their line height and get a larger
- * hit area instead. Dense chart marks (heatmap cells, chapter bars, flow lines) are exempt: each
- * has a list or a book link beside it that reaches the same place.
+ * hit area instead. Dense chart marks (heatmap cells, chapter bars, flow lines) leave the tab
+ * order here: a tap selects (heatmap, chapter bars) or the list beside them is the control (flows).
+ * Keep this query in sync with TOUCH_QUERY in shared.tsx.
  */
 @media (max-width: 760px), (pointer: coarse) {
    .ins-page .ui-tabs__tab,
@@ -1684,9 +1689,14 @@
       position: relative;
    }
 
+   /*
+    * Hit area at least 44px each way, centred on the link, whatever its line height or length
+    * ("Acts" is 31px wide). Insets in % resolve against the link's own box.
+    */
    .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip)::after {
       position: absolute;
-      inset: -13px -4px;
+      inset-block: min(-13px, calc((100% - var(--tap-min)) / 2));
+      inset-inline: min(-4px, calc((100% - var(--tap-min)) / 2));
       content: "";
    }
 }

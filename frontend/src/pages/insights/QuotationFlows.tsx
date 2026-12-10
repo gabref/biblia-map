@@ -6,6 +6,7 @@ import { Button, Card, CardHeader, Chip, EmptyState, Skeleton, Tabs } from '../.
 import { loadBookMatrix } from '../../data/generated';
 import { rankBookPairs, testamentFlows, type BookPair, type PairFlow } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
 import { navigate } from '../../routing/routes';
@@ -22,6 +23,7 @@ import {
    PanelError,
    PanelSkeleton,
    RouteLink,
+   TOUCH_QUERY,
    VizTooltip,
    insightsUrl,
    pairUrl,
@@ -226,9 +228,15 @@ const COLUMN_LEFT = 170;
 const COLUMN_RIGHT = DIAGRAM_WIDTH - 170;
 const BAR_WIDTH = 8;
 
+/**
+ * The strongest links as a two-column flow. On phones and touch screens the lines (a few px
+ * thick) stay tappable but leave the tab order and the accessibility tree: the ranked list under
+ * the diagram, with 44px rows, is the control there (mobile rules 1.2 and 1.6).
+ */
 function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramProps): React.ReactElement {
    const t = useT();
    const tooltip = useVizTooltip();
+   const touch = useMediaQuery(TOUCH_QUERY);
    const layout = useMemo(() => layoutFlows(pairs, { height: DIAGRAM_HEIGHT - 40, nodeGap: 13 }), [ pairs ]);
    const name = (bookNumber: number): string => books[bookNumber - 1]?.name ?? String(bookNumber);
    const offsetY = 30;
@@ -236,7 +244,7 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
    return (
       <figure className="ins-flow-figure">
          <figcaption className="t-caption">{t('insights.flows.diagram.caption', { count: pairs.length })}</figcaption>
-         <div className="ins-flow-scroll">
+         <div className="ins-flow-scroll" aria-hidden={touch ? true : undefined}>
             <svg
                className={cx('ins-flow', selectedKey && 'has-selection')}
                viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}
@@ -270,6 +278,7 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
                            href={href}
                            className={cx('ins-flow__link', key === selectedKey && 'is-selected')}
                            aria-label={label}
+                           tabIndex={touch ? -1 : undefined}
                            style={{ '--i': Math.min(index, 11) } as React.CSSProperties}
                            onClick={(event) => {
                               if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {

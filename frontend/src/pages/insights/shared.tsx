@@ -20,6 +20,12 @@ import { formatNumber } from '../../utils/format';
 import { isHebrewBook } from './canon';
 import { parsePairParam } from './flows';
 
+/**
+ * Phones and touch screens: the band where `insights.css` grows controls to 44px and dense chart
+ * marks hand over to a real control beside them (keep the two in sync).
+ */
+export const TOUCH_QUERY = '(max-width: 760px), (pointer: coarse)';
+
 export type InsightsTab = 'overview' | 'chord' | 'hubs' | 'heatmap' | 'flows' | 'clusters';
 
 export const INSIGHTS_TABS: readonly InsightsTab[] = [ 'overview', 'chord', 'hubs', 'heatmap', 'flows', 'clusters' ];

@@ -14,7 +14,7 @@ import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
-import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
+import { ChartScroll, laneLabelStyle, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../../timeline/ui/DotLegend';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
@@ -29,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisCounts, axisFill, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisCounts, drawnZoneWidths, MAIN_WIDTH, axisFill, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -63,7 +63,6 @@ export interface MainChartProps {
 /** The zoom bar's way into the chart, which knows what is on screen (as NoteSink, no re-render of the view). */
 export interface ZoomSink { zoom: ((factor: number) => void) | null }
 
-const W = 1128;
 /** Screen px around a tap that count as touching a chapter mark (design 1.2: half of a 44px target). */
 export const TAP_RADIUS = 22;
 /** Most marks a tap list offers (the nearest ones); a denser cluster asks for zoom. */
@@ -211,9 +210,9 @@ function fulfilmentYear(f: Fulfilment) {
    const { lo, hi } = whenBounds(f.when);
    return f.zoneEnd ? hi ?? lo : lo ?? hi;
 }
-function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailStart, target, allCurves, hideLow, marker }: {
+function ProphecyLines({ prop, chapter, store, x, scale, offsets, hot, detailStart, target, allCurves, hideLow, marker, viewWidth: W }: {
    prop: Prophecy; chapter: Chapter; store: TimelineStore; x: number; scale: TimeScale; offsets: LaneOffsets; hot: boolean;
-   detailStart: number | null; target: Target | null; allCurves: boolean; hideLow: boolean; marker: string;
+   detailStart: number | null; target: Target | null; allCurves: boolean; hideLow: boolean; marker: string; viewWidth: number;
 }): React.ReactElement | null {
    const t = useT(), locale = useLocale(), color = chapterColor(chapter.book);
    const written = whenMid(chapter.written);
@@ -313,12 +312,19 @@ function VisibleStrip({ sink, ...props }: Omit<PeriodStripProps, 'visible'> & { 
 }
 
 export function MainChart(props: MainChartProps): React.ReactElement {
-   const { store, lanes, window, widths, options, pins, target, focus, onYearNote, onMarksNote } = props;
+   const { store, lanes, window, options, pins, target, focus, onYearNote, onMarksNote } = props;
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
    /** The drawing scrolls sideways at its natural width: narrow, or a touch tablet (final audit I-5). */
    const scroll = useTimelineScroll();
    const chart = useChartScroll(), host = chart.host;
+   /**
+    * The drawing's width in viewBox units: MAIN_WIDTH, or the box's own width where that is narrower (font-aware layout),
+    * so the 11-unit text prints at 11 px or more and the labels are packed at the size they are drawn at. The zones keep
+    * their share of it.
+    */
+   const W = useDrawnWidth(() => chart.api.current?.scroller ?? null, MAIN_WIDTH);
+   const widths = useMemo(() => drawnZoneWidths(props.widths, W), [props.widths, W]);
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
    /** Where the pointer entered the hovered chapter, in chart coordinates (design n-6, review n-4). */
@@ -359,8 +365,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const id = useId(), marker = `url(#${id})`;
    const minor = !!window && window[1] - window[0] <= 300;
    const peopleFile = useEnsureMinor(store, 'people', minor), eventsFile = useEnsureMinor(store, 'events', minor);
-   const scale = useMemo(() => mainScale(store, window, widths),
-      [store, window?.[0], window?.[1], widths.gap, widths.modern, widths.future]);
+   const scale = useMemo(() => mainScale(store, window, widths, W),
+      [store, window?.[0], window?.[1], widths.gap, widths.modern, widths.future, W]);
    const coarse = useMediaQuery('(pointer: coarse)');
    /** Touch or narrow (M-2): nothing to hover, so the year line is always set. */
    const touch = narrow || coarse;
@@ -990,7 +996,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   const detailStart = focusProps.includes(p.id) ? nextDetail : null;
                   if (detailStart !== null) nextDetail += p.fulfilments.length * 15;
                   const match = p.fulfilments.some(f => fulfilmentMatches(f, target));
-                  return <Fragment key={p.id}><ProphecyLines store={store} prop={p} chapter={entry.row} hot={lit} {...{ x, scale, offsets, detailStart, target, marker }}
+                  return <Fragment key={p.id}><ProphecyLines store={store} prop={p} chapter={entry.row} hot={lit} viewWidth={W} {...{ x, scale, offsets, detailStart, target, marker }}
                      allCurves={options.allCurves} hideLow={options.hideLow} />
                      {mark && <g {...chapterHit(entry.row.id)}><rect x={x-6} y={56} width={12} height={12} fill="transparent" />
                         <path data-main-pinch-glyph="" d={diamond(x, 62, lit || match ? 5.5 : 4)} fill="var(--gilt)" opacity={lit || match ? 1 : 0.5} /></g>}</Fragment>;
@@ -1049,11 +1055,14 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                </g>
             </WindowTrack>
             <g onClick={e => e.stopPropagation()} onPointerDown={e => e.stopPropagation()}>
-               <ZoneHandles handles={[
+               {/* Handles work in the drawing's units; the reader's widths stay in MAIN_WIDTH units. */}
+               <ZoneHandles handles={([
                   ...(widths.modern ? [{ zone: 'gap' as const, x: scale.mainEnd, width: widths.gap, min: 20, max: 96, def: 52, snap: 12 }] : []),
-                  { zone: 'modern', x: scale.gapEnd, width: widths.modern, min: 44, max: 340, def: 160, snap: 26 },
-                  { zone: 'future', x: scale.modernEnd, width: widths.future, min: 44, max: 260, def: 140, snap: 26 },
-               ]} viewWidth={W} top={writingAxis === 30 ? 27 : writingAxis + 10} bottom={referredAxis - 16} height={height} onChange={props.onZone} />
+                  { zone: 'modern' as const, x: scale.gapEnd, width: widths.modern, min: 44, max: 340, def: 160, snap: 26 },
+                  { zone: 'future' as const, x: scale.modernEnd, width: widths.future, min: 44, max: 260, def: 140, snap: 26 },
+               ]).map(h => ({ ...h, min: h.min * W / MAIN_WIDTH, max: h.max * W / MAIN_WIDTH, def: h.def * W / MAIN_WIDTH, snap: h.snap * W / MAIN_WIDTH }))}
+                  viewWidth={W} top={writingAxis === 30 ? 27 : writingAxis + 10} bottom={referredAxis - 16} height={height}
+                  onChange={(zone, width) => props.onZone(zone, Math.round(width * MAIN_WIDTH / W))} />
             </g>
          </svg>
          <div className="tl-lane-labels">

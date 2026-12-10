@@ -40,12 +40,27 @@ export function laneOffsets(lanes: ReadonlySet<MainLane>, detailFulfilments: num
 export function reservedDetailRows(chapters: readonly Chapter[], fulfilments: (id: string) => number): number {
    return chapters.reduce((most, c) => Math.max(most, (c.prophecies ?? []).reduce((n, id) => n + fulfilments(id), 0)), 0);
 }
-export function mainScale(store: TimelineStore, window: MainWindow, widths: ZoneWidths): TimeScale {
+/** The drawing's natural width (viewBox units): phones scroll it at this width, wide screens scale it up. */
+export const MAIN_WIDTH = 1128;
+/**
+ * The time scale of a drawing `viewWidth` wide (font-aware layout: a box narrower than MAIN_WIDTH lays the drawing out
+ * at its own width, `useDrawnWidth`). `widths` are the zones' widths in that drawing (`drawnZoneWidths`).
+ */
+export function mainScale(store: TimelineStore, window: MainWindow, widths: ZoneWidths, viewWidth = MAIN_WIDTH): TimeScale {
    const eras = store.eras().flatMap(era => {
       const { lo, hi } = whenBounds(era.when);
       return lo === null || hi === null ? [] : [{ lo, hi }];
    });
-   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: 1092, eras });
+   return createTimeScale({ axis: store.core().axis, window, widths, x0: 24, width: viewWidth - 36, eras });
+}
+/**
+ * The zones' widths in a drawing `viewWidth` wide: the reader's widths are kept in MAIN_WIDTH units (the URL, the
+ * filters), so a narrower drawing keeps each zone's share of it.
+ */
+export function drawnZoneWidths(widths: ZoneWidths, viewWidth: number): ZoneWidths {
+   if (viewWidth === MAIN_WIDTH) return widths;
+   const r = viewWidth / MAIN_WIDTH;
+   return { gap: widths.gap * r, modern: widths.modern * r, future: widths.future * r };
 }
 /** Chapter square sizes when zoomed (prototype), largest first; numbers from 13px. */
 const CELL_LADDER = [24, 20, 16, 13, 10, 8, 6.5];

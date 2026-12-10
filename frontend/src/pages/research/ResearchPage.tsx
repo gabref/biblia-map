@@ -1,7 +1,8 @@
 import { ChevronLeft } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ErrorState } from '../../components/ErrorState';
 import { Button, buttonClassName } from '../../components/ui/Button';
+import { Chip } from '../../components/ui/Chip';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { useAsyncData } from '../../hooks/useAsyncData';
@@ -85,9 +86,9 @@ function ArticleList({ index, article, params }: { index: ResearchIndex; article
       <input type="search" aria-label={t('research.search')} placeholder={t('research.search')}
          value={query} onChange={event => setQuery(event.target.value)} />
       <div className="research-controls">
-         {kinds.map(k => <button key={k} type="button" aria-pressed={k === kind} onClick={() => setKind(k)}>
-            {t(`research.kind.${k}`)} <span>{counts[k]}</span>
-         </button>)}
+         {kinds.map(k => <Chip key={k} tone="select" selected={k === kind} count={counts[k]} onClick={() => setKind(k)}>
+            {t(`research.kind.${k}`)}
+         </Chip>)}
       </div>
       {shown.length > 200 ? <VirtualList items={shown} rowHeight={80} maxHeight={820} renderRow={renderRow} label={t('research.results')} />
          : <div className="research-rows">{shown.map(renderRow)}</div>}
@@ -109,8 +110,8 @@ function ResearchArticle({ article, params, set }: ArticleProps & { set: SetId }
       <div className="research-language">
          <span className="caption">{t('research.bodyIn', { lang: t(`research.lang.${lang}`) })}</span>
          {available.length > 1 && <div className="research-controls">
-            {available.map(language => <button type="button" key={language} aria-pressed={lang === language}
-               onClick={() => setViewParams({ body: language })}>{t(`research.lang.${language}`)}</button>)}
+            {available.map(language => <Chip key={language} tone="select" selected={lang === language}
+               onClick={() => setViewParams({ body: language })}>{t(`research.lang.${language}`)}</Chip>)}
          </div>}
       </div>
       {fallback && <p className="research-notice">{t('research.notInYourLanguage', {
@@ -157,18 +158,35 @@ function ArticleAside({ index, article, params }: ArticleProps & { index: Resear
       </section>}
       <section className="panel">
          <h2 className="eyebrow">{t('research.related')}</h2>
-         {related.length ? related.map(other => <button key={other.id} type="button"
-            onClick={() => navigate(researchHref(other.id, params))}>{txt(other.title, locale)}</button>)
+         {related.length ? related.map(other => <Button key={other.id} variant="ghost" className="research-related"
+            onClick={() => navigate(researchHref(other.id, params))}>{txt(other.title, locale)}</Button>)
             : <p className="caption">{t('research.noRelated')}</p>}
       </section>
    </aside>;
+}
+
+/** Names the open article in the tab title. Runs after the shell's own title effect, which would otherwise overwrite it. */
+function useArticleTitle(title: string | null): void {
+   const t = useT();
+   const page = t('research.title');
+   // A new location object on every href change (language chip, `?set=`, filters): the shell resets the title each time.
+   const location = useRoute();
+   useEffect(() => {
+      if (!title) return undefined;
+      let live = true;
+      queueMicrotask(() => { if (live) document.title = t('shell.title.page', { page: `${title} · ${page}` }); });
+      return () => { live = false; };
+   }, [ title, page, t, location ]);
 }
 
 export function ResearchPage({ articleId, params }: ResearchPageProps): React.ReactElement {
    const t = useT();
    // Design 5.7: under 761px the list and the article are two states of the page, not two columns.
    const phone = useMediaQuery('(max-width: 760px)');
+   const locale = useLocale();
    const state = useTimeline(FIRST_FILES.research);
+   const openArticle = articleId && state.status === 'ready' ? state.store.researchIndex()?.articles.find(a => a.id === articleId) : undefined;
+   useArticleTitle(openArticle ? txt(openArticle.title, locale) : null);
    // Load a fresh document for the analytics-free submission flow.
    return <TimelineLayout view="research" title={t('research.heroTitle')} description={t('research.description')}
       actions={!articleId && <>

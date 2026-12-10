@@ -1,4 +1,5 @@
 .submissions-page {
+   margin-inline: 0;
    max-width: 46rem;
    min-width: 0;
    overflow-wrap: anywhere;
@@ -69,7 +70,7 @@ form.submissions-box,
 }
 
 .submissions-page [aria-invalid="true"]:is(input:not([type="checkbox"]), select, textarea) {
-   border-color: var(--accent);
+   border-color: var(--danger);
 }
 
 .submissions-page :is(.ui-field__hint, .submissions-contact dt) {
@@ -88,7 +89,13 @@ form.submissions-box,
    text-decoration: underline;
 }
 
+.submissions-summary {
+   border-color: color-mix(in srgb, var(--danger) 30%, transparent);
+   background: var(--danger-soft);
+}
+
 .submissions-field-error {
+   color: var(--danger);
    font-size: var(--text-sm);
    font-weight: 650;
 }

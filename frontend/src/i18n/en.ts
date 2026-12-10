@@ -1536,6 +1536,7 @@ export const en = {
    'receipt.emailUnavailable': 'You can no longer save an email address for this submission.',
    'receipt.answerUnavailable': 'This submission is no longer waiting for an answer. Reload the page to see the current status.',
    'receipt.title': 'Research submission status',
+   'receipt.eyebrow': 'Your submission',
    'contrib.researchBy': 'Research by {names}',
    'privacy.title': 'Privacy notice',
    'privacy.version': 'Version of {version}.',

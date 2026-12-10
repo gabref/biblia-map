@@ -1,3 +1,4 @@
+import { PageHeader } from '../../components/PageHeader';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { useT } from '../../i18n';
 import type { BasePageProps } from '../../routing/pageRegistry';
@@ -13,12 +14,7 @@ export function PrivacyPage(_props: BasePageProps): React.ReactElement {
    const { data, error } = useAsyncData(fetchPrivacyContact, []);
 
    return <div className="page-stack submissions-page">
-      <header className="page-header">
-         <div>
-            <h1>{t('privacy.title')}</h1>
-            <p className="page-description">{t('privacy.version', { version: NOTICE_VERSION })}</p>
-         </div>
-      </header>
+      <PageHeader eyebrow={t('contribute.nav')} title={t('privacy.title')} description={t('privacy.version', { version: NOTICE_VERSION })} />
       <section className="panel submissions-box">
          <h2>{t('privacy.controller.title')}</h2>
          {data ? <dl className="submissions-contact">

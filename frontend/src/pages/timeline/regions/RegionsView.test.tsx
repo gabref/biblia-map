@@ -84,7 +84,7 @@ it('shows a region\'s short name in the gutter, the chips and the contemporaries
    expect(await screen.findByRole('img', { name: /^Judah ·/ })).toBeInTheDocument();
    const gutter = [ ...container.querySelectorAll('text.regions-lane-name') ].find(node => node.querySelector('title')?.textContent === 'Judah')!;
    expect(gutter.lastChild!.textContent).toBe('Jud');
-   const chip = screen.getByRole('button', { name: 'Judah', exact: true });
+   const chip = screen.getByRole('button', { name: 'Judah' });
    expect(chip).toHaveTextContent(/^Jud$/);
    expect(chip).toHaveAttribute('title', 'Judah');
    const heading = [ ...container.querySelectorAll('strong') ].find(node => node.textContent === 'Jud')!;

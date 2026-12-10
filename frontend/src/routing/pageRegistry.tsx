@@ -113,9 +113,14 @@ let loadingToRender = false;
  */
 function withMessages<T>(module: Promise<T>, ...parts: LazyMessagePart[]): Promise<T> {
    const use = loadingToRender;
+   // Idle warming of pages nobody asked for skips their dictionary parts when the reader saves data.
+   const fetched = warmingWhenIdle && prefersReducedData() ? [] : parts;
 
-   return Promise.all([ module, ...parts.map((part) => loadMessages(part, { use }).catch(() => undefined)) ]).then(([ loaded ]) => loaded);
+   return Promise.all([ module, ...fetched.map((part) => loadMessages(part, { use }).catch(() => undefined)) ]).then(([ loaded ]) => loaded);
 }
+
+/** True while `preloadPagesWhenIdle` warms every page (as opposed to the boot page or a hovered link). */
+let warmingWhenIdle = false;
 
 /** Runs a page loader to render the page: hover, focus and idle warming call `pageLoaders` directly. */
 function toRender<T>(loader: () => Promise<T>): () => Promise<T> {
@@ -297,12 +302,21 @@ export function pageNameFromPath(path: string): ShellPageName {
    return parseLocation(new URL(path, 'https://bibliamap.invalid')).route.name;
 }
 
-/** Fetch the remaining page chunks (JS only) once the main thread is idle. */
+/**
+ * Fetch the remaining page chunks once the main thread is idle, with their dictionary parts in the current
+ * language unless the reader saves data (Save-Data): then a part loads only when its page is opened or hovered.
+ */
 export function preloadPagesWhenIdle(): () => void {
    const run = (): void => {
-      (Object.keys(pageLoaders) as RegisteredPage[])
-         .filter((name) => name !== 'styleguide')
-         .forEach((name) => preloadPage(name));
+      warmingWhenIdle = true;
+
+      try {
+         (Object.keys(pageLoaders) as RegisteredPage[])
+            .filter((name) => name !== 'styleguide')
+            .forEach((name) => preloadPage(name));
+      } finally {
+         warmingWhenIdle = false;
+      }
    };
 
    if (typeof window.requestIdleCallback === 'function') {

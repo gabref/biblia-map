@@ -82,6 +82,15 @@
       overflow-wrap: anywhere;
    }
 
+   /* Footer link of the technical section: a 44 px target on phones and touch screens. */
+   @media (max-width: 760px), (pointer: coarse) {
+      .about-technical__body a[href^='https://github.com'] {
+         display: inline-flex;
+         align-items: center;
+         min-height: var(--tap-min);
+      }
+   }
+
    /* A link that leads on to another page (Contribute). */
    .about-more {
       display: inline-flex;

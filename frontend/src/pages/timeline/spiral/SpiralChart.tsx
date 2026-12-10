@@ -49,7 +49,7 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    /** `clearOfDots`: the label may not cover a chapter dot either (the gap's length, PM ruling). */
    function place(t: number, offset: number, text: string, fill = 'var(--ink-2)', clearOfDots = false, extra: { year?: number; bold?: boolean } = {}): boolean {
       // The short set's labels are large in drawing units: their distance from the spine grows with them.
-      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font) * (extra.bold ? 1.08 : 1);
+      const [x, y] = spiralPoint(t, short && offset < 0 ? offset * em : offset), width = textWidth(text, font, extra.bold ? 700 : 400);
       const left = x - width / 2, top = y - 11 * em, height = 15 * em;
       if (clearOfDots && dots.some(([ dx, dy ]) => dx > left - 4 && dx < left + width + 4 && dy > top - 4 && dy < top + height + 4)) return false;
       if (left > 28 && left + width < SPIRAL.W - 28 && y > 32 && y < SPIRAL.H - 32 && boxes.fits(left, top, width, height, 2)) {
@@ -66,7 +66,7 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       // Year labels that would sit under it inside the spine (607 beside 625): the selected one takes the first spot
       // clear of them, outside the spine if need be, so both show (design re-review N-3).
       const box = (at: number, offset: number, label: string, bold = false) => {
-         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font) * (bold ? 1.08 : 1);
+         const [ x, y ] = spiralPoint(at, short && offset < 0 ? offset * em : offset), w = textWidth(label, font, bold ? 700 : 400);
          return { left: x - w / 2 - 2, right: x + w / 2 + 2, top: y - 11 * em - 2, bottom: y + 4 * em + 2 };
       };
       const others = !labels.has('years') ? [] : (short ? layout.eras.flatMap(era => [ era.lo, era.hi ]) : spiralTickYears(ticks))
@@ -80,7 +80,8 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
       if (!spots.some(offset => place(t, offset, text, 'var(--select)', false, extra))) {
          const [ x, y ] = spiralPoint(t, short ? -9 * em : -9);
          placed.push({ x, y, text, fill: 'var(--select)', ...extra });
-         boxes.fits(x - textWidth(text, font) / 2, y - 11 * em, textWidth(text, font) * 1.08, 15 * em, 0);
+         const width = textWidth(text, font, 700);
+         boxes.fits(x - width / 2, y - 11 * em, width, 15 * em, 0);
       }
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.

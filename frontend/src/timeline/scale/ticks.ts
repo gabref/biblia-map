@@ -98,9 +98,12 @@ export function tickAnchor(x: number, width: number, start: number, end: number)
    return 'middle';
 }
 
+const tickWeight = (kind?: TickKind) => kind === 'selected' ? 700 : 400;
+
 /** Horizontal extent of a tick label as drawn with its anchor. */
-export function labelBox(tick: Pick<Tick, 'x' | 'label' | 'anchor'>, font = TICK_FONT): [ number, number ] {
-   const width = textWidth(tick.label, font);
+export function labelBox(tick: Pick<Tick, 'x' | 'label' | 'anchor'> & Partial<Pick<Tick, 'kind'>>,
+   font = TICK_FONT, weight = tickWeight(tick.kind)): [ number, number ] {
+   const width = textWidth(tick.label, font, weight);
    if (tick.anchor === 'start') return [ tick.x, tick.x + width ];
    if (tick.anchor === 'end') return [ tick.x - width, tick.x ];
    return [ tick.x - width / 2, tick.x + width / 2 ];
@@ -168,7 +171,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       if (pixel === null || !Number.isFinite(pixel)) return null;
       const label = tickLabel(year, locale, era || every);
       const tick: Tick = { x: pixel, year, zone: spec.zone, label, kind,
-         anchor: tickAnchor(pixel, textWidth(label, TICK_FONT), spec.start, spec.end) };
+         anchor: tickAnchor(pixel, textWidth(label, TICK_FONT, tickWeight(kind)), spec.start, spec.end) };
       if (era && !every && year <= 0) eraTicks.add(tick);
       return tick;
    }
@@ -231,7 +234,7 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       function place(carrier: Tick | undefined): Map<Tick, Tick> {
          const labelOf = (tick: Tick) => tickLabel(tick.year, locale, every || tick === carrier);
          const dress = (tick: Tick, label: string) => ({ ...tick, label,
-            anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT), spec.start, spec.end) });
+            anchor: tickAnchor(tick.x, textWidth(label, TICK_FONT, tickWeight(tick.kind)), spec.start, spec.end) });
          const rows: Array<Array<{ tick: Tick; box: [ number, number ]; lo: number; hi: number }>> =
             Array.from({ length: SELECTED_ROWS }, () => []);
          const labelled = new Map<Tick, Tick>();

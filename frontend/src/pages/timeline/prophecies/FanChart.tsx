@@ -238,7 +238,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       const show = (x: number, selected: boolean) => main ? x <= scale.mainEnd : x > scale.mainEnd && (selected || modern > 40);
       const ticks = axisMarks.ticks.filter(tick => !tick.minor && show(tick.x, tick.kind === 'selected'));
       const future = selection.future;
-      const futureTextWidth = textWidth(futureText, TICK_FONT) * 1.08;
+      const futureTextWidth = textWidth(futureText, TICK_FONT, 700);
       return <g pointerEvents="none">
          {ticks.filter(tick => tick.label).map(tick =>
             <path key={tick.year} d={`M${tick.x} 28V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}

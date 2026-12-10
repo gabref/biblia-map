@@ -142,8 +142,14 @@
 .regions-lane-label button[aria-expanded="true"] svg { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .regions-lane-label button svg { transition: none; } }
 
-/* Tap targets (1.2): 44px event hits centred on the mark, and a 44px chevron. */
+/* Tap targets (1.2): keep the sticky label's backing and icon in place, but make the button's
+   own box 44px tall from the row's top. Only its transparent part extends below the backing. */
 @media (max-width: 760px), (pointer: coarse) {
+   .regions-lane-label { height: 21.5px; } /* 20px button plus the original inline baseline descent. */
+   .regions-lane-label button {
+      top: -1px; min-height: var(--tap-min); padding-block: 1px calc(var(--tap-min) - 21px);
+   }
+   .regions-lane-label button::after { inset-block: 0; height: auto; }
    .regions-event-hit { min-width: var(--tap-min); min-height: var(--tap-min); }
    .regions-event-hit--centred { transform: translate(-50%, -50%); }
    .regions-chevron::after { content: ""; position: absolute; inset: -12px; }

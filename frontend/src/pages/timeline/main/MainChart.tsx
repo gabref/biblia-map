@@ -154,10 +154,9 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths,
       </g>)}
    </g>;
 });
-/** Uppercase 11px with .06em tracking runs about .75em a letter; textWidth's .54em estimate is for lowercase. */
 /** The text halo of chart labels over marks and curves (as the book labels). */
 const halo = { paintOrder: 'stroke', stroke: 'var(--bg-sunken)', strokeWidth: 3, strokeLinejoin: 'round' } as const;
-const pillWidth = (label: string) => Math.ceil(label.length * 11 * 0.75) + 10;
+const pillWidth = (label: string) => Math.ceil(textWidth(label.toUpperCase(), 11, 700) + label.length * 11 * 0.06) + 10;
 function Pill({ y, children }: { y: number; children: string }): React.ReactElement {
    return <g className="main-pill-mark" pointerEvents="none"><rect x={24} y={y-10} width={pillWidth(children)} height={15} rx={2} fill="var(--bg-sunken)" opacity={0.9} />
       <text className="main-pill" x={28} y={y}>{children}</text></g>;
@@ -826,7 +825,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
       return <g key={event.id} {...lazyHit('event', event.id, name, formatDated(event.when, locale))}>
-         <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name) + 3 : 0))} height={14}
+         <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name, 11, live || lit ? 700 : 500) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
          {x2 > x1 + 1 ? <rect x={x1} y={y-2.5} width={x2-x1} height={live ? 7 : 5} rx={2} fill={color} />
@@ -847,7 +846,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
          const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
          return <g key={p.person.id} {...lazyHit('person', p.person.id, name, formatDated({ from: p.person.born, to: p.person.died }, locale))}>
-            {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name)) + 8}
+            {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name, 11, live || lit ? 700 : 500)) + 8}
                height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
             <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
             <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={color} opacity={lit || live ? 1 : 0.62} />

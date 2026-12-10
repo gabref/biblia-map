@@ -253,7 +253,7 @@ describe('names of bars that run past the window (R-2)', () => {
       jeremiah.periods = [ first, { ...first, when: { from: { lo: -612, hi: -612, q: 'exact', p: 'year' }, to: null } } as typeof first ];
       for (const window of [ [ -625, -610 ], [ -660, -560 ] ] as Array<[ number, number ]>) {
          const { periods } = marks(window);
-         const boxes = periods.filter(p => p.label).map(p => ({ p, x1: p.labelX, x2: p.labelX + textWidth(p.label), y1: p.labelY - 9, y2: p.labelY + 2 }));
+         const boxes = periods.filter(p => p.label).map(p => ({ p, x1: p.labelX, x2: p.labelX + textWidth(p.label, 11, 500), y1: p.labelY - 9, y2: p.labelY + 2 }));
          for (const [ i, a ] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
             if (a.p.row !== b.p.row) continue;
             const apart = a.x2 <= b.x1 || b.x2 <= a.x1 || a.y2 <= b.y1 || b.y2 <= a.y1;
@@ -264,7 +264,7 @@ describe('names of bars that run past the window (R-2)', () => {
 
    it('keeps a start-anchored name inside the window', () => {
       const { scale, periods } = marks([ -625, -610 ]);
-      for (const p of periods.filter(p => p.label && p.labelX === p.x1 + 4)) expect(p.labelX + textWidth(p.label)).toBeLessThanOrEqual(scale.mainEnd);
+      for (const p of periods.filter(p => p.label && p.labelX === p.x1 + 4)) expect(p.labelX + textWidth(p.label, 11, 500)).toBeLessThanOrEqual(scale.mainEnd);
    });
 
    it('keeps 13-unit rows and the name after the bar when nothing runs past the window', () => {

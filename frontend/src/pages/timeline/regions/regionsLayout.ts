@@ -223,11 +223,11 @@ export const AXIS_WIDTH = VIEW_WIDTH - GUTTER - 14;
 export const HEADER = 32;
 
 /** A label cut with "…" to fit `max` viewBox units (the `textWidth` estimate); '' when not even one letter fits. */
-export function fitText(text: string, max: number, px = 11): string {
-   if (textWidth(text, px) <= max) return text;
+export function fitText(text: string, max: number, px = 11, weight = 400): string {
+   if (textWidth(text, px, weight) <= max) return text;
    for (let n = text.length - 1; n > 0; n--) {
       const cut = text.slice(0, n).trimEnd() + '…';
-      if (textWidth(cut, px) <= max) return cut;
+      if (textWidth(cut, px, weight) <= max) return cut;
    }
    return '';
 }
@@ -531,6 +531,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
 
    const labels = createRowPacker();
+   const kingLabelPitch = 15; // 11px names plus the two sides of the halo, including descenders.
    // The "Kings of …" gutter label sits on the kings row, never on the lane name's line (R2-10).
    if (lane.kings.length && y + 7 - row.y < 24) y += 14;
    used = 0;
@@ -541,19 +542,20 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       const inside = width + 6 < x2 - x1;
       // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
       const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
-      // 8 units apart: the estimate runs short on short names with wide capitals ("Menahem" prints about 10 wider),
-      // and centred names give up half of that on each side (drawn at 1:1, chart text size pass).
-      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 8);
-      row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * 12), inside });
+      // Leave four units between measured names so their 3px text halos stay clear.
+      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 4);
+      row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * kingLabelPitch), inside });
       if (!inside) used = Math.max(used, slot + 1);
    }
-   if (lane.kings.length) y += 22 + used * 12;
+   if (lane.kings.length) y += 22 + used * kingLabelPitch;
 
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
    const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || a.bounds.lo - b.bounds.lo);
    // Only a row that actually places a name above a bar needs the taller pitch.
    const peopleRows = createRowPacker();
+   const besidePitch = 13, abovePitch = 26;
    const pitches: number[] = [];
+   const besideLabels = new Set<number>();
    const placed: Array<{ mark: PeriodMark; slot: number; above: boolean }> = [];
    for (const item of ordered) {
       const { x1, x2 } = pixelRange(scale, item.bounds);
@@ -568,18 +570,26 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
          { label: '', labelX: after, above: false },
       ];
       for (const { label, labelX, above } of candidates) {
-         const end = labelX + textWidth(label);
+         const end = labelX + textWidth(label, 11, item.person.id === selected ? 700 : 500);
          if (label && end > scale.mainEnd) continue;
          const slot = peopleRows.place(left, Math.max(after, end), 10, 2);
          if (slot < 0) continue;
-         pitches[slot] = Math.max(pitches[slot] ?? 13, above ? 26 : 13);
+         pitches[slot] = Math.max(pitches[slot] ?? besidePitch, above ? abovePitch : besidePitch);
+         if (label && !above) besideLabels.add(slot);
          placed.push({ mark: { ...item, x1, x2, y: 0, label, labelX, labelY: 0 }, slot, above });
          break;
       }
    }
-   const tops = pitches.map(pitch => { const top = y; y += pitch; return top; });
+   const tops = pitches.map((pitch, i) => {
+      // A wrapped row's beside-label baseline is just 11 units from the next ordinary one.
+      // Keep that pair distinct without adding height to rows that already have clearance.
+      const close = pitch === abovePitch && pitches[i + 1] === besidePitch && besideLabels.has(i) && besideLabels.has(i + 1);
+      const top = y;
+      y += pitch + (close ? 4 : 0);
+      return top;
+   });
    for (const { mark, slot, above } of placed) {
-      mark.y = tops[slot] + (pitches[slot] === 26 ? 20 : 5);
+      mark.y = tops[slot] + (pitches[slot] === abovePitch ? 20 : 5);
       mark.labelY = mark.y + (above ? -8 : 4);
       row.periods.push(mark);
    }

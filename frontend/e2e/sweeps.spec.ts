@@ -122,6 +122,34 @@ test('Regions keeps at least its seven pre-CT axis years at 1130 with the cursor
    expect(clear).toBe(true);
 });
 
+test('Regions centred king names stay clear with the measured widths', async ({ page }, testInfo) => {
+   await page.unroute('**/generated/timeline/**');
+   const widths = isMobileProject(testInfo) ? [390] : [1130, 1440];
+   for (const width of widths) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await gotoReady(page, '/timeline/regions?win=-900..-580');
+      await page.evaluate(() => document.fonts.ready);
+      let count = 0;
+      for (const lane of await page.locator('.regions-lane').all()) {
+         await lane.scrollIntoViewIfNeeded();
+         await expect(lane.locator('svg').first()).toBeVisible();
+         const result = await lane.locator('.regions-king text[text-anchor="middle"]').evaluateAll(nodes => {
+            const boxes = nodes.map(node => {
+               const { x, y, width, height } = (node as SVGTextElement).getBBox();
+               return { x, y, right: x + width, bottom: y + height, name: node.textContent };
+            });
+            const overlaps = boxes.flatMap((a, i) => boxes.slice(i + 1).filter(b =>
+               Math.min(a.right, b.right) - Math.max(a.x, b.x) > 0.25
+               && Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 0.25).map(b => a.name + ' / ' + b.name));
+            return { count: boxes.length, overlaps };
+         });
+         count += result.count;
+         expect(result.overlaps, `${width}px`).toEqual([]);
+      }
+      expect(count).toBeGreaterThan(0);
+   }
+});
+
 for (const width of [900, 1000, 1130]) {
    test(`dense Main axes retain busy years on the shipped data at ${width}px`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));

@@ -154,7 +154,7 @@ it('sizes the lane pills to their 11px uppercase labels', async () => {
    const { container } = await renderChart();
    for (const pill of container.querySelectorAll('.main-pill-mark')) {
       const label = pill.textContent!.toUpperCase();
-      expect(Number(pill.querySelector('rect')!.getAttribute('width'))).toBeGreaterThanOrEqual(label.length * 11 * 0.75 + 8);
+      expect(Number(pill.querySelector('rect')!.getAttribute('width'))).toBeGreaterThanOrEqual(textWidth(label, 11, 700) + label.length * 11 * 0.06 + 8);
    }
 });
 it('scrolls on a plain wheel, zooms with Ctrl, and keeps a pinned year until released', async () => {
@@ -347,8 +347,9 @@ it('names a focused landing under the axis when only the event diamond fits', as
 it('draws chapter numbers at 10px or more (design r4-2), one size per block, and only where they fit inside the mark', async () => {
    expect(chapterNumberFont(13, 5, false)).toBe(10.5);
    expect(chapterNumberFont(16, 5, false)).toBe(11);
-   expect(chapterNumberFont(13, 12, false)).toBeNull();
-   expect(chapterNumberFont(14, 12, false)).toBe(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(13, 12, false)).toBe(10.5);
+   expect(chapterNumberFont(13, 88, false)).toBeNull();
+   expect(chapterNumberFont(14, 10, false)).toBe(MIN_NUMBER_FONT);
    // Psalm 137 in a 16px square (design r4-5): no number.
    expect(chapterNumberFont(16, 137, false)).toBeNull();
    expect(chapterNumberFont(20, 25, false)).toBe(11.6);

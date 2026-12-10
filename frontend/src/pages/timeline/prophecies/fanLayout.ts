@@ -146,11 +146,8 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
 
 /** Fan axis: ticks at least this far apart (P-1, as the prototype's `TL.ticks(ax, 30)`). */
 export const FAN_TICK_MIN_PX = 30;
-/** A bold label is a little wider than `textWidth` measures for regular text. */
-// Periods in era suffixes are appreciably narrower than a typical letter, even in bold.
 function rangeWidth(text: string): number {
-   const letters = text.replaceAll('.', '');
-   return textWidth(letters, TICK_FONT) * 1.08 + (text.length - letters.length) * TICK_FONT * 0.22;
+   return textWidth(text, TICK_FONT, 700);
 }
 /**
  * A range landing of the selected prophecy, as a bar on the axis between `a` and `b` (main zone only): a period
@@ -160,8 +157,8 @@ export interface AxisSpan { lo: number; hi: number; a: number; b: number; wide: 
 export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: number; uncertain?: boolean }
 /** Label rows under the axis (as Track A's `SELECTED_ROWS`). */
 const RANGE_ROWS = 4;
-// Leave extra room for the bold range. Its rendered width can exceed the text-width estimate.
-const RANGE_GAP = 10;
+// Clear the text halo and leave a little space between adjacent dates.
+const RANGE_GAP = 6;
 
 /** The exact year a fulfilment lands on: its single-year date, a period's single-year start (its end across zones). */
 export function exactLanding(f: Fulfilment): number | null {

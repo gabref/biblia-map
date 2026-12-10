@@ -32,7 +32,7 @@ export function YearFlag({ x, year, pinned, viewWidth, height, top, onDrag }: {
 }): React.ReactElement {
    const label = formatYear(year, useLocale());
    const caption = useYearFlagCaption(pinned);
-   const width = textWidth(label, 12) + (pinned ? 27 : 14);
+   const width = textWidth(label, 12, 700) + (pinned ? 27 : 14);
    const left = Math.max(0, Math.min(viewWidth - width, x - width / 2));
    const right = left + width + 5;
    const fits = right + textWidth(caption) < viewWidth;

@@ -107,6 +107,34 @@ test('the chart scrolls sideways at its natural width without scrolling the page
    expect(widths[0]).toBeLessThan(widths[1]);
 });
 
+test('390px phone: every lane toggle is 44px tall and the padded part toggles a child', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**'); // The small fixture has no child region lanes.
+   await page.setViewportSize({ width: 390, height: 844 });
+   await gotoReady(page, '/timeline/regions');
+   // The drawing mounts only near the viewport. Visit each family so we also check the lower lanes.
+   for (const lane of await page.locator('.regions-lane').all()) {
+      await lane.scrollIntoViewIfNeeded();
+      const toggles = lane.locator('.regions-lane-label button');
+      await expect(toggles.first()).toBeVisible();
+      for (const toggle of await toggles.all()) {
+         expect((await toggle.boundingBox())!.height, await toggle.getAttribute('aria-label') ?? '').toBeGreaterThanOrEqual(44);
+      }
+   }
+
+   const judah = page.locator('.regions-lane-child').getByRole('button', { name: /^Collapse Judah/ });
+   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+   await expect(judah).toHaveAttribute('aria-expanded', 'true');
+   // The visible glyph and name occupy the first 20px. A real tap well below them must still collapse the lane.
+   await judah.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   await judah.tap({ position: { x: 9, y: 35 } });
+   const collapsed = page.locator('.regions-lane-child').getByRole('button', { name: /^Expand Judah/ });
+   await expect(collapsed).toHaveAttribute('aria-expanded', 'false');
+   await collapsed.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+   await collapsed.tap({ position: { x: 9, y: 35 } });
+   await expect(judah).toHaveAttribute('aria-expanded', 'true');
+});
+
 test('phone: controls below the chart stay put when the lane drawings mount', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await page.addInitScript(() => {

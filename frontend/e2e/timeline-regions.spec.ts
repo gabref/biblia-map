@@ -34,6 +34,26 @@ test('clicking the chart background pins and releases the year', async ({ page }
    await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
    await page.mouse.click(x, y);
    await expect(page.getByRole('button', { name: 'Pin the year' })).toHaveAttribute('aria-pressed', 'false');
+   // A click on the chart background away from the flag releases a pinned year too.
+   await page.mouse.click(x, y);
+   await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
+   await page.mouse.click(x - 100, box.y + box.height - 4);
+   await expect(page.getByRole('button', { name: 'Pin the year' })).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('desktop: a pinned flag is dragged with the mouse through the real hit path (review M-6)', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await gotoReady(page, '/timeline/regions?win=-700..-500&year=-640');
+   await page.getByRole('button', { name: 'Pin the year' }).click();
+   const hit = page.locator('.regions-axis .tl-year-flag-hit');
+   const box = (await hit.boundingBox())!;
+   const x = box.x + box.width / 2, y = box.y + Math.min(box.height / 2, 10);
+   await page.mouse.move(x, y);
+   await page.mouse.down();
+   for (const dx of [ 10, 30, 60 ]) await page.mouse.move(x + dx, y);
+   await page.mouse.up();
+   await expect(page).toHaveURL(url => Number(url.searchParams.get('year')) > -640);
+   await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a tap on the chart pins the year where it lands; "Release the year" lets it go', async ({ page }, testInfo) => {
@@ -44,11 +64,12 @@ test('a tap on the chart pins the year where it lands; "Release the year" lets i
    // On touch the flag has no caption (R2-4: the wording is in "About this view"); the year is read at the left edge.
    await expect(page.getByText('tap = pin', { exact: true })).toBeHidden();
    await expect(page.locator('.regions-axis .tl-year-readout')).toBeVisible();
-   await page.touchscreen.tap(box.x + 300, box.y + 4);
+   // The chart opens with the year flag in the middle (design I-5): tap at points of the screen, not of the drawing.
+   await page.touchscreen.tap(300, box.y + 4);
    await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
    await expect(page.locator('.regions-axis .tl-year-readout')).toHaveAttribute('data-pinned', '');
    const first = new URL(page.url()).searchParams.get('year');
-   await page.touchscreen.tap(box.x + 200, box.y + 4);
+   await page.touchscreen.tap(200, box.y + 4);
    await expect(page).toHaveURL(url => url.searchParams.get('year') !== first);
    await expect(page.getByRole('button', { name: 'Release the year' })).toHaveAttribute('aria-pressed', 'true');
    await page.getByRole('button', { name: 'Release the year' }).click();
@@ -233,12 +254,15 @@ test('the year axis stays in view when the page scrolls past the first lanes (R2
    test.skip(isMobileProject(testInfo));
    await page.setViewportSize({ width: 1440, height: 500 });
    await gotoReady(page, '/timeline/regions?win=-700..-500&year=-600');
+   await expect(page.locator('.regions-axis')).not.toHaveAttribute('data-stuck');
    // The fixture has two lanes: room under the chart lets the page scroll the first lane out of view.
    await page.evaluate(() => { document.body.style.paddingBottom = '1500px'; });
    const last = page.getByRole('img', { name: /^Babylonia ·/ });
    await last.evaluate(svg => svg.scrollIntoView({ block: 'start', behavior: 'instant' }));
    const axis = page.locator('.regions-axis');
    await expect.poll(async () => (await axis.boundingBox())!.y).toBeLessThan(80);
+   // Stuck over the lanes, it takes the hits itself (review M-5).
+   await expect(axis).toHaveAttribute('data-stuck');
    const firstLane = (await page.getByRole('img', { name: /^Judah ·/ }).boundingBox())!;
    expect(firstLane.y).toBeLessThan(0);
    const inView = await axis.locator('text.regions-tick').evaluateAll(nodes => nodes.filter(node => {

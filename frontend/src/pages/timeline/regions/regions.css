@@ -153,13 +153,15 @@
 
 /*
  * The year axis (R2-3): sticky under the top bar, and on phones under the sticky period strip (--regions-strip-h, measured
- * in RegionsView). It lies over the first lane's header strip through a negative margin (inline style). Hits pass through
- * to the chart under it, except the flag's drag handle.
+ * in RegionsView). It lies over the first lane's header strip through a negative margin (inline style). At rest hits pass
+ * through to the chart under it (the strip is the chart's own), except the flag's drag handle; once stuck over the lanes
+ * it takes them and passes hover and clicks on to the chart's handlers (RegionsAxis `events`).
  */
 .regions-axis {
-   position: sticky; top: var(--topbar-h); z-index: 4; overflow: hidden; pointer-events: none;
+   position: sticky; top: var(--topbar-h); z-index: calc(var(--z-sticky) - 1); overflow: hidden; pointer-events: none;
    background: var(--bg-sunken); border-bottom: 1px solid var(--line);
 }
+.regions-axis[data-stuck] { pointer-events: auto; }
 .regions-axis-track { position: relative; }
 .regions-axis .regions-drawing text.regions-tick { fill: var(--regions-soft); }
 .regions-axis[data-caption-clash] .tl-year-flag .tl-chart-label,

@@ -103,8 +103,11 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
    scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; hasLanes: boolean;
    yearSource: RegionYearSource; yearKey: string; narrow: boolean; touch: boolean; chart: ReturnType<typeof useChartScroll>;
    onDrag?(clientX: number): void;
-   /** A tap or click on the flag's handle, which lies over the first lane, acts as one on the chart. */
-   events: Pick<React.HTMLAttributes<HTMLDivElement>, 'onPointerDownCapture' | 'onClick'>;
+   /**
+    * The chart's own handlers. A tap or click on the flag's handle, which lies over the first lane, acts as one on the
+    * chart; so do the hover, leave and click on the axis once it is stuck over the lanes (review M-5).
+    */
+   events: Pick<React.HTMLAttributes<HTMLDivElement>, 'onPointerDownCapture' | 'onClick' | 'onPointerMove' | 'onPointerLeave'>;
 }) {
    const locale = useLocale();
    const caption = useYearFlagCaption(pinned);
@@ -130,13 +133,18 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
          if (shift) axis.style.setProperty('--window-shift', shift);
          else axis.style.removeProperty('--window-shift');
       };
+      // Stuck: the chart has moved up under the axis, which now hides the top of a lane. Then the axis takes the hits
+      // itself (CSS), so nothing hidden under it answers a tap or opens a card.
+      const stick = () => axis.toggleAttribute('data-stuck', axis.getBoundingClientRect().top - scroller.getBoundingClientRect().top > 2);
       follow();
       mirror();
+      stick();
+      window.addEventListener('scroll', stick, { capture: true, passive: true });
       scroller.addEventListener('scroll', follow, { passive: true });
       const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(mirror);
       observer?.observe(host, { attributes: true, attributeFilter: [ 'data-window-drag', 'data-window-pinch', 'style' ] });
-      return () => { scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
-   }, [chart, narrow]);
+      return () => { window.removeEventListener('scroll', stick, { capture: true }); scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
+   }, [chart.api, chart.host, narrow]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
    return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events}
       data-caption-clash={clash || undefined} data-bare={bare || undefined}>
@@ -204,10 +212,17 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const onSelect = useCallback((id: string) => { picked.current = id; select(id); }, [select]);
    const revealX = useRef<number | null>(null);
    revealX.current = (revealId ? entryMarkX(committedFamilies, revealId) : null) ?? (revealId ? null : committedScale.x(year));
+   const revealed = useRef(false);
    useEffect(() => {
       const chosenHere = revealId !== null && picked.current === revealId;
       picked.current = null;
-      if (narrow && !chosenHere && revealX.current !== null) chart.api.current?.reveal(revealX.current);
+      const x = revealX.current, api = chart.api.current;
+      if (!narrow || chosenHere || x === null || !api) return;
+      // On load the chart opens there at once; a later selection glides to it.
+      const value = committedScale.invert(x);
+      if (!revealed.current && value !== null && api.scroller) api.anchor(value, api.scroller.clientWidth / 2);
+      else api.reveal(x);
+      revealed.current = true;
       // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to narrow) moves the chart
    }, [ revealId, narrow ]);
    const pinchPreview = usePinchWindow(committed);
@@ -272,19 +287,22 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       if (!pinned) commitYear(value);
       setPinned(!pinned);
    };
-   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart, events: { onPointerDownCapture, onClick } };
+   const onPointerMove = (e: React.PointerEvent) => {
+      if (pinned || e.buttons || e.pointerType === 'touch') return;
+      const value = pointerYear(e);
+      if (value !== null) queueYear(value);
+   };
+   const onPointerLeave = () => commitYear();
+   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart,
+      events: { onPointerDownCapture, onClick, onPointerMove, onPointerLeave } };
    return <>
    <RegionsAxis {...axisProps} hasLanes={families.length > 0} onDrag={narrow || touch || pinned ? dragYear : undefined} />
    <ChartScroll ref={chart.api} width={VIEW_WIDTH} label={t('timeline.regions.title')} scale={scale} window={drawn}
       onVisible={onVisible} hostProps={{
          className: 'regions-chart',
          onPointerDownCapture,
-         onPointerMove: e => {
-            if (pinned || e.buttons || e.pointerType === 'touch') return;
-            const value = pointerYear(e);
-            if (value !== null) queueYear(value);
-         },
-         onPointerLeave: () => commitYear(),
+         onPointerMove,
+         onPointerLeave,
          onClickCapture: e => { if (gesture.dragged()) e.stopPropagation(); },
          onClick,
       }}>

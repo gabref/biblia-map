@@ -130,9 +130,13 @@ export interface Curve {
    /** The landing is a biblical-era year outside the window: the curve stops at that edge (M-7). */
    outside: 'left' | 'right' | null;
 }
-export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { prophecyLane: boolean; hideLow: boolean; edgeX: number }): Curve[] {
+/**
+ * The reference curves of a chapter. Only a chapter with a mark (`markVisible`) has curves (I-3), except a lit one (the
+ * focus or a pin, `lit`): its curves start at the window's edge while its writing or a landing is in view.
+ */
+export function chapterCurves(chapter: Chapter, scale: TimeScale, options: { prophecyLane: boolean; hideLow: boolean; edgeX: number; lit?: boolean }): Curve[] {
    const written = whenMid(chapter.written);
-   if (written === null) return [];
+   if (written === null || (!options.lit && !markVisible(chapter, scale))) return [];
    const x1 = clippedX(written, scale);
    if (x1 === null) return [];
    return (chapter.refersTo ?? []).flatMap(item => {

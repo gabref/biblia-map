@@ -64,6 +64,16 @@ it('describes removed checked references without drawing a self-anchor', async (
    expect(screen.getByText('1 link not yet verified')).toBeVisible();
    expect(screen.getByRole('link', { name: 'Open the chapter in BibliaMap' })).toHaveAttribute('href', '/read/jeremiah/25?set=checked');
 });
+it('moves the window to a chapter whose writing overlaps it but whose middle is outside (no mark there)', async () => {
+   renderView('/timeline?pin=jeremiah-25&win=-630..-600');
+   await screen.findByRole('img', { name: /written/ });
+   fireEvent.click(screen.getByRole('button', { name: 'Previous chapter' }));
+   await waitFor(() => expect(new URLSearchParams(location.search).get('pin')).toBe('psalms-90'));
+   // Psalm 90 is dated 1512–459 B.C.E.: the span overlaps −630..−600, its middle (about 985 B.C.E.) does not.
+   const [lo, hi] = new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+   expect(lo).toBeLessThan(-985);
+   expect(hi).toBeGreaterThan(-985);
+});
 it('writes the visible period to the URL without adding history', async () => {
    renderView('/timeline');
    const n = history.length;

@@ -514,6 +514,14 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }, [curves]);
    const litCurves = useMemo(() => [...new Set([focus, ...pins].flatMap(ch => curvesByChapter.get(ch) ?? []))]
       .sort((a, b) => a - b), [curvesByChapter, focus, pins]);
+   // The focus or a pin without a mark (outside the window) keeps its lit curves, from the window's edge (I-3).
+   const unmarkedCurves = useMemo(() => !lanes.has('writing') ? [] : [...new Set([focus, ...pins])].flatMap(id => {
+      const ch = chapters.find(c => c.id === id);
+      if (!ch || markById.has(id)) return [];
+      return chapterCurves(ch, scale, { prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5, lit: true })
+         .map(c => ({ ...c, color: chapterColor(ch.book), d: c.hiddenZone ? null : curve(c.x1, writingAxis + 3, c.x2, referredAxis - 4) }));
+   }), [chapters, lanes, scale, options.hideLow, markById, writingAxis, referredAxis, focus, pins]);
+   const litList = useMemo(() => [...litCurves.map(i => curves[i]), ...unmarkedCurves], [litCurves, curves, unmarkedCurves]);
    const changedCurves = useRef(new Set<SVGPathElement>());
    useLayoutEffect(() => {
       const old = changedCurves.current, next = new Set<SVGPathElement>();
@@ -684,8 +692,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             <Backdrop {...{ store, scale, offsets, widths, names }} hidden={hiddenNames} labels={axisYears.labels} styles={axisYears.styles} fixed />
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
                {curveLayer}
-               {litCurves.map(i => {
-                  const c = curves[i], isFocus = c.chapter === focus;
+               {litList.map((c, i) => {
+                  const isFocus = c.chapter === focus;
                   const opacity = 0.95 * (c.lowConfidence ? 0.6 : 1);
                   const { name, date, mode, direction } = referenceText(c.item, store, locale);
                   const showLanding = c.hiddenZone || !!c.outside || c.item.target === 'future' || visible(c.item.at, scale);
@@ -716,11 +724,12 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   if (entry?.kind !== 'chapter' || !entry.row.written || (props.book && entry.row.book !== props.book)) return null;
                   const mark = markById.get(entry.row.id);
                   const written = whenMid(entry.row.written);
-                  const x = mark?.x ?? (written === null ? null : clippedX(written, scale));
+                  // Only a drawn chapter has prophecy curves, except the focus or a pin, from the window's edge (I-3).
+                  const lit = hot.has(p.id);
+                  const x = mark?.x ?? (written === null || !(lit && (entry.row.id === focus || pins.includes(entry.row.id))) ? null : clippedX(written, scale));
                   if (x === null) return null;
                   const detailStart = focusProps.includes(p.id) ? nextDetail : null;
                   if (detailStart !== null) nextDetail += p.fulfilments.length * 15;
-                  const lit = hot.has(p.id);
                   const match = p.fulfilments.some(f => fulfilmentMatches(f, target));
                   return <Fragment key={p.id}><ProphecyLines store={store} prop={p} chapter={entry.row} hot={lit} {...{ x, scale, offsets, detailStart, target, marker }}
                      allCurves={options.allCurves} hideLow={options.hideLow} />

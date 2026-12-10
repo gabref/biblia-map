@@ -10,7 +10,7 @@ import { txt } from '../../../timeline/format/text';
 import type { TimeScale } from '../../../timeline/scale/timeScale';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
-import { pinColors, visible } from './mainLayout';
+import { markVisible, pinColors } from './mainLayout';
 import { referenceText, whoSpeaks, type Target } from './whoSpeaks';
 
 export interface ChapterProps { store: TimelineStore; chapter: Chapter; prophecies: Prophecy[]; params: RouteParams }
@@ -62,7 +62,7 @@ export function WhoSpeaksBar({ store, target, scale, windowed, book, onClear, on
    const matches = whoSpeaks(store, target);
    function shown(id: string) {
       const entry = store.get(id);
-      return entry?.kind === 'chapter' && (!book || entry.row.book === book) && visible(entry.row.written, scale);
+      return entry?.kind === 'chapter' && (!book || entry.row.book === book) && markVisible(entry.row, scale);
    }
    const chapters = matches.chapters.filter(shown);
    const prophecies = store.prophecies().filter(p => matches.prophecies.includes(p.id) && shown(p.chapters[0]));

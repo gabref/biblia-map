@@ -22,12 +22,15 @@ it('numbers chapter squares only when there is room', () => {
    expect(chapterCell([100, 300, 500], true, 24)).toMatchObject({ cell: 24, numbered: true });
    expect(chapterCell(Array(200).fill(400), true, 24).cell).toBeLessThan(13);
 });
-it('keeps visible landings of offscreen chapters and respects prophecy and confidence filters', async () => {
+it('draws curves only from a drawn chapter, except a lit one (focus or pin), and respects prophecy and confidence filters', async () => {
    const store = await readyStore('all', FIRST_FILES.main);
    const chapter = store.chapters().find(ch => ch.id === 'jeremiah-25')!;
-   const options = { prophecyLane: false, hideLow: false, edgeX: 1111 };
+   const options = { prophecyLane: false, hideLow: false, edgeX: 1111, lit: true };
    const scale = mainScale(store, [-612, -590], widths);
-   expect(chapterCurves(chapter, scale, options)[0]).toMatchObject({ width: 1.2, dash: '5 3' });
+   // Written 625 B.C.E., outside the window: no mark, so no dim curves (I-3); lit, its curves start at the edge.
+   expect(chapterCurves(chapter, scale, { ...options, lit: false })).toEqual([]);
+   expect(chapterCurves(chapter, scale, options)[0]).toMatchObject({ width: 1.2, dash: '5 3', x1: scale.mainStart });
+   expect(chapterCurves(chapter, mainScale(store, [-640, -600], widths), { ...options, lit: false }).length).toBeGreaterThan(0);
    expect(chapterCurves(chapter, scale, { ...options, prophecyLane: true })).toEqual([]);
    expect(chapterCurves({ ...chapter, refersTo: [{ ...chapter.refersTo![0], confidence: 'low' }] }, scale,
       { ...options, hideLow: true })).toEqual([]);

@@ -22,7 +22,7 @@ import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { ChapterDetail } from './ChapterDetail';
 import { MainChart } from './MainChart';
 import { defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, type MainOptions } from './MainControls';
-import { defaultWidths, mainLanes, mainScale, visible, type MainLane, type MainWindow } from './mainLayout';
+import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
 function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
@@ -115,7 +115,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    const widths = useMemo(() => ({ gap, modern, future }), [gap, modern, future]);
    const scale = useMemo(() => mainScale(store, window, widths), [store, window, widths]);
    const chapters = useMemo(() => store.chapters().filter(c => !book || c.book === book), [store, book]);
-   const drawable = useMemo(() => chapters.filter(c => visible(c.written, scale)), [chapters, scale]);
+   const drawable = useMemo(() => chapters.filter(c => markVisible(c, scale)), [chapters, scale]);
    const focus = chapters.find(c => c.id === (hover ?? pins.at(-1))) ?? drawable.find(c => c.id === 'jeremiah-25')
       ?? drawable[0] ?? chapters.find(c => c.written) ?? chapters[0];
 
@@ -142,7 +142,7 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
       const next = pins.slice(0, -1).filter(p => p !== id);
       setHover(null);
       let range = window;
-      if (window && year !== null && !visible(entry.row.written, scale)) {
+      if (window && year !== null && !markVisible(entry.row, scale)) {
          const half = (window[1] - window[0]) / 2;
          range = clampWindow(year - half, year + half);
       }

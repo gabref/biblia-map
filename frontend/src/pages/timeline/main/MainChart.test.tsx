@@ -550,3 +550,18 @@ it('draws minor ticks as short unlabelled marks with no gridline, and keeps labe
       expect(hi).toBeLessThanOrEqual(1128);
    }
 });
+it('draws no curve from a chapter that has no mark: nothing starts at the window edge (I-3)', async () => {
+   const { container, props } = await renderChart({ window: [-630, -600] }, store => {
+      const psalm = store.chapters().find(c => c.id === 'psalms-90')!, jeremiah = store.chapters().find(c => c.id === 'jeremiah-25')!;
+      Object.assign(psalm, { refersTo: jeremiah.refersTo });
+   });
+   const scale = mainScale(props.store, props.window, props.widths);
+   expect(container.querySelectorAll('[data-main-curve]').length).toBeGreaterThan(0);
+   // Psalm 90's writing span overlaps the window, its middle does not: no mark, so no curve from the edge.
+   expect(container.querySelector('[data-chapter="psalms-90"]')).toBeNull();
+   for (const path of container.querySelectorAll('[data-main-curve]')) {
+      const start = /^M([-\d.]+)/.exec(path.getAttribute('d') ?? '')?.[1];
+      expect(Number(start)).not.toBeCloseTo(scale.mainStart, 3);
+      expect(Number(start)).not.toBeCloseTo(scale.mainEnd, 3);
+   }
+});

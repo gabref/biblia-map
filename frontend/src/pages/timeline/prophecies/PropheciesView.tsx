@@ -149,7 +149,7 @@ function Prophecies({ store, params }: { store: TimelineStore; params: RoutePara
          {mode === 'conv' ? <ConvergencePanel hits={hits} store={store} year={year} select={select} /> :
             prophecy && <ChainPanel store={store} prophecy={prophecy} params={params} isolated={active} onToggle={toggle} />}
       </div>
-      <CanonBand store={store} selected={prophecy?.id ?? null} onSelect={select} notable={notable} />
+      <CanonBand store={store} selected={prophecy?.id ?? null} onSelect={select} />
    </div>;
 }
 

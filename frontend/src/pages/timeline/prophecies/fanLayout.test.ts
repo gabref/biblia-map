@@ -2,8 +2,9 @@ import { expect, it } from 'vitest';
 import { core, span, year } from '../../../timeline/__fixtures__/all/core';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { axisRowsExtra, bandGutterLabels, spanPieces, bandPoint, convergenceYears, fanAxisSelection, fanHeight, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, landingYear } from './fanLayout';
+import { axisRowsExtra, bandGutterLabels, FAN, fanFocus, focusZoom, offWindow, spanPieces, bandPoint, convergenceYears, fanAxisSelection, fanHeight, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, landingYear } from './fanLayout';
 import type { Tick } from '../../../timeline/scale/timeScale';
+import { textWidth } from '../../../timeline/scale/packing';
 
 const rows = prophecies.prophecies;
 const ful = rows[0].fulfilments[0];
@@ -108,14 +109,21 @@ it('spaces the canon band\'s gutter years by line height, selected and era years
    // The whole axis on 226 px: about eight labels, 26 px apart.
    const lo = -4025, hi = 100, y = (year: number) => (year - lo) / (hi - lo) * 226;
    const labels = bandGutterLabels({ lo, hi, y, eras: [ -2369, -1512 ], selected: [ -606 ], notable: [ { year: -538, weight: 3 } ] });
-   // Two selected years less than a line apart join into one range; a "between" date is a range (review n-3, PM ruling).
+   // Two selected years less than a line apart are never joined with a dash: the second is printed a line down, with a
+   // leader to its own y (review n-3, PM; I-5). A "between" date is a range.
    const close = bandGutterLabels({ lo, hi, y, eras: [], selected: [ -606, -538 ], ranges: [ [ -3000, -2900 ] ] });
-   expect(close.filter(l => l.kind === 'range').map(l => l.range)).toEqual([ [ -3000, -2900 ], [ -606, -538 ] ]);
-   expect(close.some(l => l.kind === 'selected')).toBe(false);
+   expect(close.filter(l => l.kind === 'range').map(l => l.range)).toEqual([ [ -3000, -2900 ] ]);
+   const [ first, second ] = close.filter(l => l.kind === 'selected');
+   expect([ first.year, second.year ]).toEqual([ -606, -538 ]);
+   expect(first.labelY).toBeUndefined();
+   expect(second.labelY).toBe(first.y + 26);
+   // Round years only inside the span that has chapters (review m-12).
+   const content = bandGutterLabels({ lo, hi, y, eras: [], content: [ -1100, 100 ] });
+   expect(content.filter(l => l.kind === 'round').every(l => l.year >= -1100)).toBe(true);
    expect(labels.length).toBeGreaterThanOrEqual(7);
    expect(labels.length).toBeLessThanOrEqual(9);
    for (let i = 1; i < labels.length; i++) {
-      if (labels[i].kind !== 'selected' && labels[i - 1].kind !== 'selected') expect(labels[i].y - labels[i - 1].y).toBeGreaterThanOrEqual(26);
+      expect((labels[i].labelY ?? labels[i].y) - (labels[i - 1].labelY ?? labels[i - 1].y)).toBeGreaterThanOrEqual(26);
    }
    expect(labels[0]).toMatchObject({ year: lo, kind: 'end' });
    expect(labels.at(-1)).toMatchObject({ year: hi, kind: 'end' });
@@ -125,4 +133,44 @@ it('spaces the canon band\'s gutter years by line height, selected and era years
    const near = bandGutterLabels({ lo: -650, hi: -550, y: year => (year + 650) / 100 * 226, eras: [] });
    expect(near.map(l => l.year)).toEqual(expect.arrayContaining([ -650, -550, -599 ]));
    expect(near.length).toBeGreaterThanOrEqual(5);
+});
+
+it('keeps a range label off another selected year: seventy years, full view, width 1100 (review I-4)', () => {
+   const scale = createTimeScale({ axis: core.axis, x0: FAN.X0, width: FAN.AW, widths: fanWidths(0, 0), window: null, eras: [] });
+   const hit = (when: typeof ful.when) => ({ prophecy: rows[0], fulfilment: { ...ful, when } });
+   const selection = fanAxisSelection([ hit(span(-606, -536)), hit(year(-538)) ], scale, { modern: false, future: false });
+   const { ticks, ranges } = fanSpanLabels(scale.ticks(30, 'en', { selected: selection.years }), selection.spans,
+      (a, b) => `${1 - a}–${1 - b} B.C.E.`, scale.mainStart, scale.end);
+   const selected = ticks.filter(t => t.kind === 'selected' && t.label);
+   expect(selected.map(t => t.year)).toContain(-538);
+   expect(ranges.map(r => r.text)).toEqual([ '607–537 B.C.E.' ]);
+   // Every range label and every selected label on one row are clear of each other.
+   const box = (x: number, w: number, anchor: string) => anchor === 'start' ? [ x, x + w ] : anchor === 'end' ? [ x - w, x ] : [ x - w / 2, x + w / 2 ];
+   for (const range of ranges) {
+      const [ a, b ] = box(range.x, textWidth(range.text, 11) * 1.08, range.anchor);
+      for (const tick of selected.filter(t => (t.row ?? 0) === range.row)) {
+         const [ p, q ] = box(tick.x, textWidth(tick.label, 11) * 1.08, tick.anchor ?? 'middle');
+         expect(q <= a || p >= b).toBe(true);
+      }
+   }
+});
+
+it('zooms the fan around the selected prophecy and names landings outside the window (review I-6)', () => {
+   const seventy = rows.find(r => r.id === 'seventy-years')!;
+   const focus = fanFocus(seventy, 100)!;
+   expect(focus.landings).toEqual([ { lo: -606, hi: -606 }, { lo: -538, hi: -538 } ]);
+   expect(fanFocus(null, 100)).toBeNull();
+   const bounds: [ number, number ] = [ -4025, 100 ];
+   // From the whole axis, three "+" clicks keep the prophecy's years in the window.
+   let win: [ number, number ] | null = null;
+   for (let i = 0; i < 3; i++) win = focusZoom(win, 1.5, -572, bounds);
+   expect(win![0]).toBeLessThanOrEqual(-606);
+   expect(win![1]).toBeGreaterThanOrEqual(-538);
+   // A window away from it re-centres on it; no selection zooms on the middle.
+   const away = focusZoom([ -3000, -2000 ], 1.5, -572, bounds)!;
+   expect(away[0]).toBeLessThan(-572);
+   expect(away[1]).toBeGreaterThan(-572);
+   expect(focusZoom([ -3000, -2000 ], 1.5, null, bounds)).toEqual([ -2833, -2167 ]);
+   expect(offWindow(focus.landings, [ -600, -500 ])).toEqual({ before: [ { lo: -606, hi: -606 } ], after: [] });
+   expect(offWindow(focus.landings, null)).toEqual({ before: [], after: [] });
 });

@@ -55,14 +55,16 @@ it('labels round years on the fan axis with gridlines and puts the selected land
    expect(chart.querySelector('[data-landing-year] path')).toHaveAttribute('stroke', 'var(--select)');
 });
 
-it('spaces the canon band\'s years by line height, the selected prophecy\'s landing years in bold (P-1, item 7)', async () => {
+it('labels the canon band\'s writing years, the selected chapter\'s in bold, landings as unlabelled gilt lines (I-5)', async () => {
    renderView('?sel=seventy-years');
    const band = await screen.findByRole('img', { name: /chapters/i });
    const dates = [ ...band.querySelectorAll('.pf-band-date') ];
    expect(dates.length).toBeGreaterThanOrEqual(6);
    const bold = dates.filter(text => text.getAttribute('font-weight') === '700').map(text => text.textContent);
-   // 607 and 539 B.C.E. are less than a line apart on the whole axis: one range label, never printed over each other.
-   expect(bold).toEqual([ '607–539 B.C.E.' ]);
+   // The band's axis is when chapters were written: Jeremiah 25 in 625, never the landings 607 or 539.
+   expect(bold).toEqual([ '625 B.C.E.' ]);
+   expect(band.querySelectorAll('.pf-band-landing').length).toBeGreaterThanOrEqual(2);
+   expect(dates.some(text => /–/.test(text.textContent ?? '') && /607|539/.test(text.textContent ?? ''))).toBe(false);
 });
 
 it('folds the future zone without changing the list filter', async () => {

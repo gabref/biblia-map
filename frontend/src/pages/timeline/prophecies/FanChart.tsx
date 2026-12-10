@@ -12,7 +12,7 @@ import { chapterColor } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { createTimeScale, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
+import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
 import { tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
@@ -30,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
-import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
+import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -190,8 +190,14 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const event = useResolvedEntry(store, hoveredFulfilment?.event ?? null).entry;
    const targetX = mode === 'conv' ? marks.find(m => m.x !== null)?.x : null;
    const today = scale.x(new Date().getFullYear());
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(zoomWindow(win, 1.5, undefined, bounds))}
-      onZoomOut={() => changeWindow(zoomWindow(win, 1 / 1.5, undefined, bounds))} hint={t('timeline.prophecies.zoomHint')} />;
+   // The buttons zoom around the selected prophecy (its origin and landings), not the middle of the axis (I-6).
+   const focus = useMemo(() => mode === 'fan' ? fanFocus(prophecy, MAIN_BOUNDS[1]) : null, [mode, prophecy]);
+   const focusYear = focus ? Math.round((focus.lo + focus.hi) / 2) : null;
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(focusZoom(win, 1.5, focusYear, bounds))}
+      onZoomOut={() => changeWindow(focusZoom(win, 1 / 1.5, focusYear, bounds))} hint={t('timeline.prophecies.zoomHint')} />;
+   // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
+   const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
+   const edges = offWindow(focus?.landings ?? [], win);
    const futureText = t('timeline.year.future');
    /**
     * Gridlines at the labelled ticks (P-1, as M-3; review m-6), the ticks and their labels of one side of the gap: the
@@ -219,6 +225,10 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>}</g>)}
          {main && axisMarks.ranges.map(range => <text key={range.text} data-landing-year="" data-uncertain={range.uncertain ? '' : undefined} className="pf-axis-range" x={range.x}
             y={FAN.Y_LAND + 19 + range.row * TICK_ROW_PX} textAnchor={range.anchor} fontWeight={700}>{range.text}</text>)}
+         {main && edges.before.length > 0 && <text className="pf-axis-edge" x={scale.mainStart + 2} y={FAN.Y_LAND - 8} textAnchor="start"
+            fontWeight={700}>← {edges.before.map(landingText).join(' · ')}</text>}
+         {main && edges.after.length > 0 && <text className="pf-axis-edge" x={scale.mainEnd - 2} y={FAN.Y_LAND - 8} textAnchor="end"
+            fontWeight={700}>{edges.after.map(landingText).join(' · ')} →</text>}
          {!main && future !== null && <g data-landing-year="">
             <path d={`M${future} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
             <text x={future} y={FAN.Y_LAND + 19} textAnchor={tickAnchor(future, futureWidth, scale.mainStart, scale.end)} fontWeight={700}>{futureText}</text>
@@ -333,12 +343,17 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                   <text x={targetX} y={FAN.Y_LAND - 12} textAnchor={targetX > FAN.W - 60 ? 'end' : 'middle'}>{yearLabel}</text>
                </g>}
             </WindowTrack>
-            {mode === 'fan' && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) =>
-               <text key={f.id} x={x !== null && x < FAN.W / 2 ? FAN.W - 14 : 14} y={rowY + 4}
-                  opacity={isolated && isolated !== f.id ? 0.15 : 1}
-                  textAnchor={x !== null && x < FAN.W / 2 ? 'end' : 'start'}>
-                  {fulfilmentName(f, store, locale)} · {t(`timeline.fulfilment.${f.kind}`)} · {fulfilmentDate(f, locale)}
-               </text>)}</g>}
+            {mode === 'fan' && <g pointerEvents="none">{marks.map(({ fulfilment: f, x, rowY }) => {
+               const text = `${fulfilmentName(f, store, locale)} · ${t(`timeline.fulfilment.${f.kind}`)} · ${fulfilmentDate(f, locale)}`;
+               // Wide screens: 8 px after the row's mark or bar, else before it (review m-2); scroll mode keeps the edges.
+               const xs = [ x, ...spanPieces(f, scale, { ...widths, modern, future }).flatMap(part => [ part.a, part.b ]) ]
+                  .filter((v): v is number => v !== null);
+               const width = textWidth(text, TICK_FONT), right = Math.max(...xs) + 8, left = Math.min(...xs) - 8;
+               const place: [ number, 'start' | 'end' ] = narrow || !xs.length ? (x !== null && x < FAN.W / 2 ? [ FAN.W - 14, 'end' ] : [ 14, 'start' ])
+                  : right + width <= FAN.W - 6 ? [ right, 'start' ] : left - width >= 6 ? [ left, 'end' ]
+                  : x !== null && x < FAN.W / 2 ? [ FAN.W - 14, 'end' ] : [ 14, 'start' ];
+               return <text key={f.id} x={place[0]} y={rowY + 4} opacity={isolated && isolated !== f.id ? 0.15 : 1} textAnchor={place[1]}>{text}</text>;
+            })}</g>}
                {(['modern', 'future'] as const).map((zone, i) => {
                   if ((zone === 'modern' ? modern : future) || !counts[zone]) return null;
                   return <text key={zone} x={(zone === 'modern' ? scale.gapEnd : scale.modernEnd) - 5}

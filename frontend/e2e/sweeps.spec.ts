@@ -230,7 +230,7 @@ for (const route of ROUTES) {
 }
 
 for (const [width, height] of [[1130, 720], [1280, 720], [1366, 768]]) {
-   test(`Main fits the Period strip and both axes on one screen at ${width}×${height}`, async ({ page }, testInfo) => {
+   test(`Main fits both axes and all five lane headers below the Period strip at ${width}×${height}`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));
       await page.unroute('**/generated/timeline/**');
       await page.setViewportSize({ width, height });
@@ -239,14 +239,102 @@ for (const [width, height] of [[1130, 720], [1280, 720], [1366, 768]]) {
       const period = page.locator('.main-well .tl-period');
       await expect(chart.locator('.main-axis-year')).toHaveCount(2);
       await period.evaluate(el => el.scrollIntoView({ block: 'start' }));
-      await expect.poll(async () => chart.evaluate(svg => svg.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
+      await expect.poll(() => chart.locator('.main-pill-mark').last().evaluate(pill => pill.getBoundingClientRect().bottom))
+         .toBeLessThanOrEqual(height);
+      // The final rows may scroll at the minimum height, but the four-row stacks have room before any pins are added.
+      await expect.poll(() => chart.evaluate(svg => svg.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height + 56);
+      await expect(chart.getByText(/^Bible events · \d+ of \d+$/)).toBeAttached();
+      await expect(chart).toHaveAccessibleName(/Some entries are hidden.*picker or zoom in/);
       const text = await smallChartText(page, '.main-drawing text:not(.main-number)', 11);
       expect(text.small).toEqual([]);
+      if (width === 1280) {
+         const compactHeight = (await chart.boundingBox())!.height;
+         await page.setViewportSize({ width, height: 800 });
+         await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(compactHeight + 20);
+      }
       // Keep the taller layout on the same laptop when the window has room.
       await page.setViewportSize({ width, height: 900 });
       await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(900);
    });
 }
+
+test('Main restores natural chapter geometry on a short screen when zoomed', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1280, height: 720 });
+   const chart = page.locator('.main-drawing > svg');
+   await gotoReady(page, '/timeline?win=-1520..-1460');
+   await expect(chart.locator('[data-main-pinch-dot]')).toHaveCount(230);
+   await expect.poll(() => chart.evaluate(svg => {
+      const pills = [...svg.querySelectorAll('.main-pill-mark')].map(p => p.getBoundingClientRect());
+      return [...svg.querySelectorAll('.main-book-label')].filter(label => {
+         const box = label.getBoundingClientRect();
+         return pills.some(p => box.left < p.right && box.right > p.left && box.top < p.bottom && box.bottom > p.top);
+      }).length;
+   })).toBe(0);
+   const smallest = await chart.locator('[data-main-pinch-dot]').evaluateAll(squares =>
+      Math.min(...squares.map(square => square.getBoundingClientRect().width)));
+   expect(smallest).toBeGreaterThanOrEqual(6);
+   await gotoReady(page, '/timeline?win=-1100..-500');
+   await expect.poll(() => chart.locator('.main-number').count()).toBeGreaterThanOrEqual(8);
+   await expect(chart.getByText('Bible events', { exact: true })).toBeAttached();
+   await expect(chart).not.toHaveAccessibleName(/Some entries are hidden/);
+});
+
+test('Main keeps its selected event and stable plate clearance with pins after resizing to 720px', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**');
+   await page.setViewportSize({ width: 1280, height: 900 });
+   await gotoReady(page, '/timeline?sel=passover-instituted');
+   const chart = page.locator('.main-drawing > svg');
+   const mark = (id: string) => chart.locator(`[data-main-pinch-marks] [data-chapter="${id}"] > rect`).first();
+   await expect(chart.locator('g.main-hit > rect[stroke="var(--gilt)"]')).toHaveCount(1);
+   await expect.poll(async () => (await chart.boundingBox())!.height).toBeGreaterThan(900);
+   await page.setViewportSize({ width: 1280, height: 720 });
+   await expect.poll(async () => (await chart.boundingBox())!.height).toBeLessThan(750);
+   await expect(chart.locator('g.main-hit > rect[stroke="var(--gilt)"]')).toHaveCount(1);
+   const laneY = () => chart.getByText(/^Bible events/).evaluate(e => e.getAttribute('y'));
+   const before = await laneY();
+   const daniel = mark('daniel-2');
+   await daniel.hover({ force: true });
+   const card = page.getByRole('tooltip');
+   await expect(card).toContainText('Daniel 2');
+   await expect.poll(async () => {
+      const box = (await card.boundingBox())!;
+      const plates = await chart.locator('.main-axis-plate[data-axis="1"] rect').evaluateAll(rects =>
+         rects.map(rect => rect.getBoundingClientRect().top));
+      return plates.length > 1 && box.y + box.height < Math.min(...plates);
+   }).toBe(true);
+   for (const id of ['daniel-2', 'jeremiah-25', 'ezekiel-1', 'haggai-1']) await mark(id).click({ force: true });
+   await expect(page.locator('.main-pins button')).toHaveCount(4);
+   expect(await laneY()).toBe(before);
+   await expect(chart.locator('g.main-hit > rect[stroke="var(--gilt)"]')).toHaveCount(1);
+   await mark('jeremiah-21').hover({ force: true });
+   await expect(card).toContainText('Jeremiah 21');
+   const stacks = await chart.evaluate(svg => {
+      const rects = (axis: number) => [...svg.querySelectorAll(`.main-axis-plate[data-axis="${axis}"] rect`)].map(r => r.getBoundingClientRect());
+      const [writing, landing] = [rects(0), rects(1)];
+      return {
+         rows: [writing, landing].map(rects => new Set(rects.map(r => r.top)).size),
+         gap: Math.min(...landing.map(r => r.top)) - Math.max(...writing.map(r => r.bottom)),
+      };
+   });
+   expect(stacks.rows).toEqual([4, 4]);
+   expect(stacks.gap).toBeGreaterThanOrEqual(4);
+   const pinned = mark('haggai-1');
+   await pinned.scrollIntoViewIfNeeded();
+   await expect(pinned).toBeInViewport();
+   // Click without scrolling the controls back into view, to isolate the geometry change from button focus scrolling.
+   await page.getByRole('button', { name: 'Zoom in' }).first().evaluate(button => (button as HTMLButtonElement).click());
+   await expect(page).toHaveURL(url => url.searchParams.has('win'));
+   await expect(pinned).toBeInViewport();
+   await expect(page.locator('.main-pins button')).toHaveCount(4);
+   // Put the enlarged mark at the top edge before returning to the shorter writing field.
+   await pinned.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().top - 24, behavior: 'instant' }));
+   await page.getByRole('button', { name: 'All', exact: true }).first().evaluate(button => (button as HTMLButtonElement).click());
+   await expect.poll(async () => (await chart.boundingBox())!.height).toBeLessThan(750);
+   await expect(pinned).toBeInViewport();
+});
 
 test('Main does not repeat B.C.E. beside a named plate or on the opening tick’s neighbour', async ({ page }, testInfo) => {
    test.skip(isMobileProject(testInfo));
@@ -276,7 +364,10 @@ test('Fan fits selected ranges without reprinting their start years', async ({ p
       await gotoReady(page, '/timeline/prophecies?sel=image-of-world-powers');
       const fan = page.locator('.pf-fan .pf-drawing');
       await expect(fan.locator('.pf-axis-range')).toHaveText(['539–331 B.C.E.', '331–30 B.C.E.']);
-      await expect(fan.locator('[data-tick="-538"], [data-tick="-29"]')).toHaveCount(0);
+      for (const year of [-538, -29]) {
+         await expect(fan.locator(`[data-tick="${year}"] path`)).toBeAttached();
+         await expect(fan.locator(`[data-tick="${year}"] text`)).toHaveCount(0);
+      }
    }
 });
 
@@ -289,7 +380,8 @@ test('Fan leaves a readable gap between ticks and the selected range at 900px', 
    const fan = page.locator('.pf-fan .pf-drawing');
    await expect(fan.locator('.pf-axis-range')).toHaveText('624–582 B.C.E.');
    await expect(fan.locator('[data-tick="-996"] path')).toBeAttached();
-   await expect(fan.locator('[data-tick="-996"] text')).toHaveCount(0);
+   await expect(fan.locator('[data-tick="-996"] text')).toHaveText('997');
+   await expect(fan.locator('[data-tick="-1116"] text')).toHaveText('1117');
    const gap = await fan.locator('.pf-axis-range').evaluate(range => {
       const r = range.getBoundingClientRect();
       return Math.min(...[...range.closest('svg')!.querySelectorAll('[data-tick] text')]

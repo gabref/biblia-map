@@ -20,6 +20,11 @@ export function zoomWindow(window: Window | null, factor: number, centre?: numbe
    const half = (hi - lo) / (2 * factor);
    return clampWindow(Math.round(middle - half), Math.round(middle + half), bounds);
 }
+/** Slide a zoomed range just enough to retain a selected year when leaving the overview. */
+export function includeWindowYear(window: Window | null, year: number | null): Window | null {
+   if (!window || year === null || (year >= window[0] && year <= window[1])) return window;
+   return panWindow(window, (year - Math.max(window[0], Math.min(window[1], year))) / (window[1] - window[0]));
+}
 export function panWindow([ lo, hi ]: Window, fraction: number, bounds: Bounds = WINDOW_BOUNDS): Window {
    const dx = Math.round((hi - lo) * fraction);
    return clampWindow(lo + dx, hi + dx, bounds) ?? [ ...bounds ];

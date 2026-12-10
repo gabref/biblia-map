@@ -572,14 +572,14 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
          if (label && end > scale.mainEnd) continue;
          const slot = peopleRows.place(left, Math.max(after, end), 10, 2);
          if (slot < 0) continue;
-         pitches[slot] = Math.max(pitches[slot] ?? 13, above ? 24 : 13);
+         pitches[slot] = Math.max(pitches[slot] ?? 13, above ? 26 : 13);
          placed.push({ mark: { ...item, x1, x2, y: 0, label, labelX, labelY: 0 }, slot, above });
          break;
       }
    }
    const tops = pitches.map(pitch => { const top = y; y += pitch; return top; });
    for (const { mark, slot, above } of placed) {
-      mark.y = tops[slot] + (pitches[slot] === 24 ? 18 : 5);
+      mark.y = tops[slot] + (pitches[slot] === 26 ? 20 : 5);
       mark.labelY = mark.y + (above ? -8 : 4);
       row.periods.push(mark);
    }

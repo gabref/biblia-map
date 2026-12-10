@@ -3,9 +3,9 @@ import { span } from '../../../timeline/__fixtures__/all/core';
 import type { Axis, Chapter, Fulfilment, When } from '../../../timeline/contract';
 import { whenBounds } from '../../../timeline/format/dates';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
+import { axisFill, HOLE_PX, labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
 import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
-import { AXIS_FONT, axisCounts, axisFill, chapterMarks, defaultWidths, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
+import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');

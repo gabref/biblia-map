@@ -1,3 +1,4 @@
+import type { TimeScale } from './timeScale';
 import type { Locale } from '../../i18n';
 import type { ZoneId } from '../contract';
 import { formatRange, formatYear, formatYearNumber } from '../format/dates';
@@ -406,4 +407,80 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       out[i] = { ...blank(tick), row: last };
    });
    return out;
+}
+
+/** Fill labels sit at least this far apart, centre to centre, so the axis does not turn into a ruler. */
+export const FILL_PITCH = 32;
+/** No stretch of the main zone wider than this between two labels, where a round year fits (design m-4 follow-up). */
+export const HOLE_PX = 44;
+export const FILL_GAP = 8;
+const FILL_STEPS = [ 1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1 ];
+/** A year `axisFill` adds to an axis: a busy year, or a round one in a hole. */
+export interface FillYear { year: number; x: number; label: string; kind: 'notable' | 'round' }
+/**
+ * An axis's fill for one zoom: `years` placed on the ticks without a selection; `spare`, the busy and round years left
+ * over (busy first, then round years coarse to fine), for the holes a selection's plates open; `bounds`, the main zone.
+ */
+export interface AxisFill { years: FillYear[]; spare: FillYear[]; bounds: [ number, number ] }
+/**
+ * More years on the main zone of an axis (owner 2026-12-10: "più anni nella linea del tempo"), worked out once per zoom
+ * and data on the axis's ordinary ticks: the busy years go in by weight wherever their label has room (FILL_GAP from
+ * every other label, FILL_PITCH from every other label's year), then a round year fills any stretch wider than HOLE_PX.
+ * Labels are bare numbers; `placeEra` dresses them. `layoutAxis` then keeps those the plates leave room for (`placeFill`).
+ */
+export function axisFill(ticks: readonly Tick[], { busy, scale, locale }: {
+   busy: readonly NotableYear[]; scale: TimeScale; locale: Locale;
+}): AxisFill {
+   const inMain = (x: number | null): x is number => x !== null && x >= scale.mainStart && x <= scale.mainEnd;
+   const taken = ticks.filter(t => t.label && t.kind !== 'selected').map(t => ({ x: t.x, box: labelBox(t, TICK_FONT) }));
+   const has = new Set(ticks.filter(t => t.label).map(t => t.year));
+   const out: FillYear[] = [];
+   function tryAdd(year: number, kind: FillYear['kind']): boolean {
+      if (has.has(year)) return false;
+      const x = scale.x(year);
+      if (!inMain(x) || !scale.visible(year, year)) return false;
+      const label = tickLabel(year, locale, false), width = textWidth(label, TICK_FONT);
+      if (x - width / 2 < scale.mainStart || x + width / 2 > scale.mainEnd) return false;
+      const box = labelBox({ x, label, anchor: 'middle' }, TICK_FONT);
+      if (!taken.every(t => !boxesOverlap(box, t.box, FILL_GAP) && Math.abs(t.x - x) >= FILL_PITCH)) return false;
+      out.push({ year, x, label, kind });
+      taken.push({ x, box });
+      has.add(year);
+      return true;
+   }
+   for (const { year } of busy) tryAdd(year, 'notable');
+   // Holes: the widest stretch first, one round year near its middle, until none is wider than HOLE_PX or none fits.
+   // A hole that took nothing is not tried again (review n-3), and each step tries only the years nearest its middle.
+   const failed = new Set<string>();
+   for (let guard = 0; guard < 60; guard++) {
+      const xs = [ scale.mainStart, ...taken.flatMap(t => t.box).filter(x => x > scale.mainStart && x < scale.mainEnd), scale.mainEnd ].sort((a, b) => a - b);
+      const holes = xs.slice(1).map((x, i) => [ xs[i], x ] as const)
+         .filter(([ a, b ]) => b - a > HOLE_PX && !failed.has(a + ':' + b)).sort((a, b) => (b[1] - b[0]) - (a[1] - a[0]));
+      if (!holes.length) break;
+      const [ a, b ] = holes[0];
+      const ya = scale.invert(a), yb = scale.invert(b), middle = (a + b) / 2;
+      const added = ya !== null && yb !== null && FILL_STEPS.some(step => roundYears(Math.ceil(ya), Math.floor(yb), step)
+         .sort((p, q) => Math.abs(scale.x(p)! - middle) - Math.abs(scale.x(q)! - middle)).slice(0, 3).some(year => tryAdd(year, 'round')));
+      if (!added) failed.add(a + ':' + b);
+   }
+   // Spare years: the busy ones left out, then the round years of the steps at least FILL_PITCH / 2 apart here.
+   // A year the ticks label without a selection may lose its label to one (Track A gives way to selected years): it can be spare.
+   const spare: FillYear[] = [], used = new Set(out.map(y => y.year));
+   const spareAdd = (year: number, kind: FillYear['kind']) => {
+      const x = scale.x(year);
+      if (used.has(year) || !inMain(x) || !scale.visible(year, year)) return;
+      const label = tickLabel(year, locale, false), width = textWidth(label, TICK_FONT);
+      if (x - width / 2 < scale.mainStart || x + width / 2 > scale.mainEnd) return;
+      spare.push({ year, x, label, kind });
+      used.add(year);
+   };
+   for (const { year } of busy) spareAdd(year, 'notable');
+   const ya = scale.invert(scale.mainStart), yb = scale.invert(scale.mainEnd);
+   if (ya !== null && yb !== null) for (const step of FILL_STEPS) {
+      const years = roundYears(Math.ceil(ya), Math.floor(yb), step);
+      const pitch = years.length > 1 ? Math.min(...years.slice(1).map((year, i) => scale.x(year)! - scale.x(years[i])!)) : Infinity;
+      if (pitch < FILL_PITCH / 2) break;
+      for (const year of years) spareAdd(year, 'round');
+   }
+   return { years: out, spare, bounds: [ scale.mainStart, scale.mainEnd ] };
 }

@@ -234,7 +234,7 @@ describe('names of bars that run past the window (R-2)', () => {
       expect(own[1].y - own[0].y).toBe(13);
       jeremiah.periods.pop();
       const withoutWrap = marks([-700, -500]).periods.find(p => p.person === jeremiah)!;
-      expect(own[2].row.height - withoutWrap.row.height).toBeCloseTo(24);
+      expect(own[2].row.height - withoutWrap.row.height).toBeCloseTo(26);
    });
 
    it('never draws two bars on top of each other in a 100-year window', () => {

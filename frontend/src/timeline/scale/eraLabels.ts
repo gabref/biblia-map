@@ -106,6 +106,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    const carriers = new Set<number>();
    const yields = host.yields ?? ((tick: T, carrier: boolean) => isPlain(tick) && !carrier);
    const protectedYear = (i: number) => preserveNotable && (out[i]?.kind === 'notable' || out[i]?.kind === 'era');
+   const mayDrop = (i: number) => !protectedYear(i) && (!preserveNotable || carriers.size > 0);
    const row = (tick: Tick) => tick.row ?? 0;
    const leave = (i: number) => { out[i] = giveWay(out[i]!); };
    /** Put the era on label i if its wider text has room; the labels in the way that may give way do. */
@@ -114,7 +115,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
       const box = labelBox(dressed, font);
       if (obstacles.some(o => boxesOverlap(box, o, obstacleGap))) return false;
       const hits = order.filter(j => j !== i && shown(j) && row(out[j]!) === row(dressed) && boxesOverlap(box, labelBox(out[j]!, font), gap));
-      if (!hits.every(j => fallback ? plain(j) && !carriers.has(j) : !protectedYear(j) && yields(out[j]!, carriers.has(j)))) return false;
+      if (!hits.every(j => fallback ? plain(j) && !protectedYear(j) && !carriers.has(j) : !protectedYear(j) && yields(out[j]!, carriers.has(j)))) return false;
       for (const j of hits) leave(j);
       out[i] = dressed;
       return true;
@@ -137,7 +138,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
       }
       // A label that already names the era (as `ticks()` or an earlier pass placed it) keeps it where it is.
       if (named(i) || dress(i)) { carriers.add(i); lastEra = out[i]!.x; }
-      else if ((first || forced) && !protectedYear(i)) leave(i);
+      else if ((first || forced) && mayDrop(i)) leave(i);
    }
    // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the one before it
    // takes it, and so on (review n-7). A selected label or an obstacle between it and C.E. that names B.C.E. says it for
@@ -152,14 +153,14 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
          // An extra suffix on the immediate neighbour of the opening carrier adds no context.
          if (preferLate && k === 1 && named(beforeCe[0])) break;
          if (dress(i)) { carriers.add(i); break; }
-         if (!protectedYear(i)) leave(i);
+         if (mayDrop(i)) leave(i);
       }
    }
-   // Compact packing can leave every potential carrier hemmed in by busy years. Ambiguity is worse than losing
-   // a busy label: allow those in the way to yield as a last resort, but never a selected label or a C.E. label.
-   if (preserveNotable && !order.some(i => (plain(i) || selected(i)) && named(i)) && !bceAt.length) {
-      const remaining = order.filter(plain);
-      if (!remaining.reverse().some(i => dress(i, true))) for (const i of remaining) leave(i);
+   // Where C.E. is also visible, keep ordinary B.C.E. candidates until we know a carrier fits. A final
+   // attempt can trade ordinary labels for a suffix, but never a notable, era, selected or C.E. label.
+   if (preserveNotable && ce.length && !order.some(i => (plain(i) || selected(i)) && named(i)) && !bceAt.length) {
+      const remaining = order.filter(plain).reverse();
+      if (!remaining.some(i => dress(i, true))) for (const i of remaining) if (!protectedYear(i)) leave(i);
    }
    return out.filter((tick): tick is T => tick !== null);
 }

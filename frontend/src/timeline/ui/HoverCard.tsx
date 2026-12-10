@@ -20,8 +20,8 @@ export function useHoverCard<T>() {
  * x and y are relative to the host (the nearest positioned ancestor). The card is `position: fixed`, placed from the
  * host's viewport rect, so a scroll container around the chart (ChartScroll) cannot clip it.
  */
-export function HoverCard({ x, y, viewWidth, viewHeight, children }: {
-   x: number; y: number; viewWidth: number; viewHeight: number; children: React.ReactNode;
+export function HoverCard({ x, y, viewWidth, viewHeight, above, children }: {
+   x: number; y: number; viewWidth: number; viewHeight: number; above?: boolean; children: React.ReactNode;
 }): React.ReactElement {
    const anchor = useRef<HTMLSpanElement>(null);
    const [ origin, setOrigin ] = useState({ left: 0, top: 0 });
@@ -48,7 +48,8 @@ export function HoverCard({ x, y, viewWidth, viewHeight, children }: {
       <span ref={anchor} className="tl-pop-anchor" aria-hidden="true" />
       <div role="tooltip" className="tl-pop" style={{
          ...flip ? { right: viewport - pointer + 8 } : { left: pointer + 8 },
-         top: origin.top + Math.min(y + 8, viewHeight),
+         top: origin.top + Math.min(y + (above ? -8 : 8), viewHeight),
+         transform: above ? 'translateY(-100%)' : undefined,
       }}>{children}</div>
    </>;
 }

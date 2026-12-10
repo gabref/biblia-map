@@ -147,7 +147,11 @@ export function bandLayout(visible: readonly Chapter[], window: ChartWindow, mai
 /** Fan axis: ticks at least this far apart (P-1, as the prototype's `TL.ticks(ax, 30)`). */
 export const FAN_TICK_MIN_PX = 30;
 /** A bold label is a little wider than `textWidth` measures for regular text. */
-const BOLD = 1.08;
+// Periods in era suffixes are appreciably narrower than a typical letter, even in bold.
+function rangeWidth(text: string): number {
+   const letters = text.replaceAll('.', '');
+   return textWidth(letters, TICK_FONT) * 1.08 + (text.length - letters.length) * TICK_FONT * 0.22;
+}
 /**
  * A range landing of the selected prophecy, as a bar on the axis between `a` and `b` (main zone only): a period
  * (from/to) or, `uncertain`, a "between" date, which is never shown as one exact year (PM ruling).
@@ -157,7 +161,7 @@ export interface RangeLabel { x: number; text: string; anchor: TickAnchor; row: 
 /** Label rows under the axis (as Track A's `SELECTED_ROWS`). */
 const RANGE_ROWS = 4;
 // Leave extra room for the bold range. Its rendered width can exceed the text-width estimate.
-const RANGE_GAP = 12;
+const RANGE_GAP = 10;
 
 /** The exact year a fulfilment lands on: its single-year date, a period's single-year start (its end across zones). */
 export function exactLanding(f: Fulfilment): number | null {
@@ -234,7 +238,7 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
    for (const span of spans) {
       if (span.wide) continue;
       const text = range(span.lo, span.hi), x = (span.a + span.b) / 2;
-      const width = textWidth(text, TICK_FONT) * BOLD, anchor = tickAnchor(x, width, start, end);
+      const width = rangeWidth(text), anchor = tickAnchor(x, width, start, end);
       const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2, right = left + width;
       let row = 0;
       // An exact boundary named by the range need not occupy its own tick label. An uncertain range does not replace
@@ -252,9 +256,9 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
       if (row === 0) rangeBoxes.push([left, right]);
       ranges.push({ x, text, anchor, row, ...span.uncertain ? { uncertain: true } : {} });
    }
-   const out = ticks.filter(tick => !covered.has(tick.year) || tick.label.includes('–')).map(tick =>
-      tick.label && tick.kind !== 'selected' && (tick.row ?? 0) === 0
-         && rangeBoxes.some(box => boxesOverlap(labelBox(tick), box, RANGE_GAP)) ? { ...tick, label: '' } : tick);
+   const out = ticks.map(tick =>
+      (covered.has(tick.year) && !tick.label.includes('–')) || (tick.label && tick.kind !== 'selected' && (tick.row ?? 0) === 0
+         && rangeBoxes.some(box => boxesOverlap(labelBox(tick), box, RANGE_GAP))) ? { ...tick, label: '' } : tick);
    return { ticks: out, ranges };
 }
 
@@ -267,12 +271,13 @@ export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges
    /** Drawing units per screen px (the fan is drawn FAN.W wide and scaled to fit): "near C.E." is ERA_EVERY_PX on screen. */
    unitsPerPx = 1, preserveNotable = false): Tick[] {
    const box = ({ x, text, anchor }: RangeLabel): [ number, number ] => {
-      const width = textWidth(text, TICK_FONT) * BOLD, left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+      const width = rangeWidth(text), left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
       return [ left, left + width ];
    };
-   return placeEraLabels(ticks, { locale, preserveNotable, nearCe: ERA_EVERY_PX * unitsPerPx, obstacleGap: RANGE_GAP, obstacles: ranges.filter(r => r.row === 0).map(box),
+   const bceAt = ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x);
+   return placeEraLabels(ticks, { locale, preserveNotable, preferLate: bceAt.length > 0, nearCe: ERA_EVERY_PX * unitsPerPx, obstacleGap: RANGE_GAP, obstacles: ranges.filter(r => r.row === 0).map(box),
       ceAt: ranges.filter(r => namedEras(r.text, locale).ce).map(r => box(r)[0]),
-      bceAt: ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x) });
+      bceAt });
 }
 
 /**

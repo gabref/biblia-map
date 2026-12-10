@@ -200,7 +200,7 @@ it('drops a duplicate start year only when the range label prints, and leaves ro
    const span = { lo: -538, hi: -330, a: 290, b: 320, wide: false };
    const laid = fanSpanLabels(ticks, [span], () => '539–331 B.C.E.', 20, 1090);
    expect(laid.ranges[0].row).toBe(0);
-   expect(laid.ticks.map(t => [t.year, t.label])).toEqual([[-996, ''], [-1116, '1117']]);
+   expect(laid.ticks.map(t => [t.year, t.label])).toEqual([[-538, ''], [-996, ''], [-1116, '1117']]);
    const blocked: Tick[] = [0, 1, 2, 3].map(row => ({ ...ticks[0], row, year: -537, label: '538' }));
    const overflow = fanSpanLabels([...ticks, ...blocked], [span], () => '539–331 B.C.E.', 20, 1090);
    expect(overflow.ranges).toEqual([]);

@@ -130,7 +130,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       // Scroll mode: every label already names its era. Otherwise the one era rule places it (next to C.E. too).
       return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, W / box, deferEra) };
    }, [scale, locale, selection, compactNotable, eraOnEvery, deferEra, box, W]);
-   const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
+   const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected' && tick.label), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
       const segments = buildPeriodSegments(store.eras(), locale, bounds);

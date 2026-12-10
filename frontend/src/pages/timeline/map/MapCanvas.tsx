@@ -14,7 +14,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Box, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
@@ -282,19 +282,33 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    function moveLens(next: Position) { queueLens(clampLensCentre(next, lens)); }
    /** Moved by its frame: part of the frame stays on the map (review I-1). */
    const tools = useRef<HTMLDivElement>(null);
-   function moveFrame(next: Position, from = view): Position {
-      const kept = keepFrameOnStage(next, lens, from, size);
-      // Clear of the tool groups drawn over the map (review m-4), measured in stage units.
+   /** The tool groups' boxes in stage units, read once per layout (code re-review m-1), not on every pointer move. */
+   const toolBoxes = useRef<Box[] | null>(null);
+   useLayoutEffect(() => { toolBoxes.current = null; }, [ size, phone, props.enlarged, lens, divisions ]);
+   useEffect(() => {
+      const reset = () => { toolBoxes.current = null; };
+      window.addEventListener('resize', reset);
+      return () => window.removeEventListener('resize', reset);
+   }, []);
+   function readToolBoxes(): Box[] {
+      if (toolBoxes.current) return toolBoxes.current;
       const stage = surface.current?.getBoundingClientRect(), groups = tools.current?.querySelectorAll('.tl-seg, .map-crumb');
-      const centre = projection(kept);
-      if (!stage?.width || !groups?.length || !centre) return kept;
-      const k = size.w / stage.width, scale = lensScale(lens);
-      const halfX = width / scale.x / 2 * pxPerDegree(from), halfY = height / scale.y / 2 * KYW * from.zoom;
-      const boxes = [ ...groups ].map(group => {
+      if (!stage?.width || !groups?.length) return [];
+      const k = size.w / stage.width;
+      return toolBoxes.current = [ ...groups ].map(group => {
          const r = group.getBoundingClientRect();
          return { left: (r.left - stage.left) * k, right: (r.right - stage.left) * k, top: (r.top - stage.top) * k, bottom: (r.bottom - stage.top) * k };
       }).filter(box => box.right > box.left);
-      const [ dx, dy ] = clearOfBoxes({ left: centre[0] - halfX, right: centre[0] + halfX, top: centre[1] - halfY, bottom: centre[1] + halfY }, boxes);
+   }
+   function moveFrame(next: Position, from = view): Position {
+      const kept = keepFrameOnStage(next, lens, from, size);
+      // Clear of the tool groups drawn over the map (review m-4), any way out that stays on the stage (m-1).
+      const boxes = readToolBoxes(), centre = projection(kept);
+      if (!boxes.length || !centre) return kept;
+      const scale = lensScale(lens);
+      const halfX = width / scale.x / 2 * pxPerDegree(from), halfY = height / scale.y / 2 * KYW * from.zoom;
+      const [ dx, dy ] = clearOfBoxes({ left: centre[0] - halfX, right: centre[0] + halfX, top: centre[1] - halfY, bottom: centre[1] + halfY },
+         boxes, 4, { left: 0, top: 0, right: size.w, bottom: size.h });
       return dx || dy ? keepFrameOnStage([ kept[0] + dx / pxPerDegree(from), kept[1] - dy / (KYW * from.zoom) ], lens, from, size) : kept;
    }
    const lensPlace = lensRegion(lensCentre, store.core().regions);

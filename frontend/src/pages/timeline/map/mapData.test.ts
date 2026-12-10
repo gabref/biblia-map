@@ -116,10 +116,16 @@ describe('time bar years (owner rule 2026-12-09)', () => {
 });
 
 describe('frame clear of the map tools (review m-4)', () => {
-   it('moves the frame right or down, whichever is shorter', () => {
+   it('moves the frame the shortest way out that stays on the stage', () => {
       const tools = { left: 0, top: 0, right: 120, bottom: 30 };
       expect(clearOfBoxes({ left: 10, top: 10, right: 60, bottom: 60 }, [ tools ])).toEqual([ 0, 24 ]);
       expect(clearOfBoxes({ left: 100, top: 0, right: 150, bottom: 200 }, [ tools ])).toEqual([ 24, 0 ]);
       expect(clearOfBoxes({ left: 200, top: 0, right: 250, bottom: 50 }, [ tools ])).toEqual([ 0, 0 ]);
+      // Any way out (code re-review m-1): a phone's zoom stack at the bottom right pushes the frame left or up.
+      const stack = { left: 330, top: 300, right: 380, bottom: 500 }, stage = { left: 0, top: 0, right: 390, bottom: 520 };
+      expect(clearOfBoxes({ left: 340, top: 350, right: 380, bottom: 390 }, [ stack ], 4, stage)).toEqual([ -54, 0 ]);
+      expect(clearOfBoxes({ left: 300, top: 470, right: 340, bottom: 510 }, [ stack ], 4, stage)).toEqual([ -14, 0 ]);
+      // A way that would leave the stage is not taken.
+      expect(clearOfBoxes({ left: 335, top: 290, right: 375, bottom: 330 }, [ stack ], 4, stage)).toEqual([ 0, -34 ]);
    });
 });

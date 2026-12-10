@@ -159,16 +159,22 @@ export function barSelectedYears(person: Pick<Person, 'born' | 'died'> | null): 
 export const BIBLE_LANDS_BOX: Bounds = [ 8, 22, 56, 46 ];
 export interface Box { left: number; top: number; right: number; bottom: number }
 /**
- * How far to move a frame (right or down, the shorter way for each obstacle it overlaps) so it clears the map's tool
- * groups: the frame never hides under "− +" (review m-4). Stage units.
+ * How far to move a frame so it clears the map's tool groups: the frame never hides under "− +" (review m-4). For each
+ * group it overlaps, the shortest of the four ways out (right, left, down, up, code re-review m-1) that keeps the frame
+ * inside `stage` when one is given; else the shortest. Stage units.
  */
-export function clearOfBoxes(frame: Box, obstacles: readonly Box[], gap = 4): [ number, number ] {
+export function clearOfBoxes(frame: Box, obstacles: readonly Box[], gap = 4, stage?: Box): [ number, number ] {
    let dx = 0, dy = 0;
    for (const o of obstacles) {
       const f = { left: frame.left + dx, right: frame.right + dx, top: frame.top + dy, bottom: frame.bottom + dy };
       if (f.right <= o.left || f.left >= o.right || f.bottom <= o.top || f.top >= o.bottom) continue;
-      const right = o.right + gap - f.left, down = o.bottom + gap - f.top;
-      if (right <= down) dx += right; else dy += down;
+      const ways: Array<[ number, number ]> = [ [ o.right + gap - f.left, 0 ], [ o.left - gap - f.right, 0 ],
+         [ 0, o.bottom + gap - f.top ], [ 0, o.top - gap - f.bottom ] ];
+      ways.sort((a, b) => Math.abs(a[0] + a[1]) - Math.abs(b[0] + b[1]));
+      const inside = ([ x, y ]: [ number, number ]) => !stage || (f.left + x >= stage.left && f.right + x <= stage.right
+         && f.top + y >= stage.top && f.bottom + y <= stage.bottom);
+      const [ x, y ] = ways.find(inside) ?? ways[0];
+      dx += x; dy += y;
    }
    return [ dx, dy ];
 }

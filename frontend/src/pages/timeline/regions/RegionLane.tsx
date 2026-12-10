@@ -251,7 +251,9 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                      <rect x={x1} y={y} width={Math.max(1, x2 - x1)} height={15} fill={color} fillOpacity={0.16} stroke={color} strokeWidth={0.6} />
                      {label && <text x={x1 + 4} y={y + 11} fill={`color-mix(in oklab, ${color} 68%, var(--ink))`}>{label}</text>}</g>;
                })}
-               {row.books.map(b => <text key={b.book + ':' + b.x} x={b.x} y={b.y} textAnchor="middle" fill={chapterColor(b.book)}>{b.name}</text>)}
+               {/* Book names: the light theme mixes the colour half with ink, as the names (≥ 5:1, design review N-3). */}
+               {row.books.map(b => <text key={b.book + ':' + b.x} x={b.x} y={b.y} textAnchor="middle" className="regions-book"
+                  style={{ fill: `light-dark(color-mix(in oklab, ${chapterColor(b.book)} 50%, var(--ink)), ${chapterColor(b.book)})` }}>{b.name}</text>)}
                {row.chapters.map(({ chapter, x, y, overflow }) => {
                   const ringed = chapter.writers.includes(selected ?? '');
                   // Hover: a ring one unit out (R2-15), toggled on the node so the memoised drawing is not rebuilt.

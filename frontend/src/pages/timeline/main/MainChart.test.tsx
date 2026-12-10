@@ -598,6 +598,15 @@ it('touch: the year line starts on the focus chapter, shows a sticky readout, an
       fireEvent.pointerUp(handle, { pointerId: 1 });
       expect(container.querySelector('.tl-year-flag')).not.toHaveTextContent('625 B.C.E.');
       expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
+      // The readout is a row of its own above the chart (sticky, design I-4), and a sideways drag on it moves the year too.
+      const chip = container.querySelector<HTMLElement>('.main-year-row > [data-main-year-chip]')!;
+      expect(chip.closest('.main-drawing')).toBeNull();
+      const before = chip.textContent;
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 2, clientX: 200 });
+      fireEvent.pointerMove(chip, { pointerId: 2, clientX: 260 });
+      fireEvent.pointerUp(chip, { pointerId: 2 });
+      expect(chip.textContent).not.toBe(before);
+      expect(container.querySelector('.tl-year-readout')).toHaveAttribute('data-pinned');
    } finally {
       vi.unstubAllGlobals();
    }

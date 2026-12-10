@@ -121,6 +121,28 @@ test(`desktop: ${name} hovered for 1.5 s keeps its card and does not move (no fl
 });
 }
 
+test('phone: the year readout stays on screen with the lower axis in view, and a drag on it moves the year (I-4)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   await gotoReady(page, '/timeline');
+   const readout = page.locator('[data-main-year-chip] .tl-year-readout');
+   await expect(readout).toContainText('625 B.C.E.');
+   const svg = page.getByRole('img', { name: /written/ });
+   const top = (await svg.boundingBox())!;
+   // The referred axis is about 45% down the chart: bring it to the middle of the screen.
+   await page.evaluate(y => window.scrollBy(0, y), top.y + top.height * 0.45 - 300);
+   const box = (await readout.boundingBox())!;
+   expect(box.y).toBeGreaterThanOrEqual(0);
+   expect(box.y + box.height).toBeLessThan(page.viewportSize()!.height);
+   expect(await readout.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(13);
+   // Not under the app's top bar: the chip is what a finger at its centre touches.
+   expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-main-year-chip]'),
+      [box.x + box.width / 2, box.y + box.height / 2])).toBe(true);
+   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   await page.mouse.down();
+   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 5 });
+   await page.mouse.up();
+   await expect(readout).not.toContainText('625 B.C.E.');
+});
 test('phone: the year line is set on load at the selected chapter, and a tap on empty chart moves it', async ({ page }, testInfo) => {
    test.skip(!isMobileProject(testInfo));
    await gotoReady(page, '/timeline');

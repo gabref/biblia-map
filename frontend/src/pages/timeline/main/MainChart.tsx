@@ -725,7 +725,24 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    return <>
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
       {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }} />}
+      <div className="main-period-head">
       <VisibleStrip sink={visibleSink} segments={segments} window={window} onWindow={props.onWindow} yearMark={year} />
+      {/* Touch (design I-4): the year sticks to the top of the screen under the period strip, also with the lower axis
+          in view; a sideways drag on it moves the year as the flag does. */}
+      {touch && options.yearLine && <div className="main-year-row">
+         {yearX !== null && year !== null && <div className="main-year-chip" data-main-year-chip="" onPointerDown={e => {
+            if (e.button !== 0) return;
+            const box = host.current!.getBoundingClientRect(), from = box.left + yearX * (box.width || W) / W, start = e.clientX;
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            const target = e.currentTarget;
+            const move = (ev: PointerEvent) => { const value = pointerYear(from + ev.clientX - start); if (value !== null) line.pin(value); };
+            const end = () => { target.removeEventListener('pointermove', move); target.removeEventListener('pointerup', end); target.removeEventListener('pointercancel', end); };
+            target.addEventListener('pointermove', move);
+            target.addEventListener('pointerup', end);
+            target.addEventListener('pointercancel', end);
+         }}><YearReadout year={year} pinned={line.pinned} /></div>}
+      </div>}
+      </div>
       <ChartScroll ref={chart.api} width={W} label={t('timeline.view.main.title')} scale={scale} window={drawn}
          onVisible={range => visibleSink.current?.(range)} hostProps={{ className: 'main-drawing',
             // A zone handle or the year flag's handle drags itself, not the window.
@@ -862,8 +879,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             </g>
          </svg>
          <div className="tl-lane-labels">
-            {/* Touch: the year stays readable at the left edge while the drawing scrolls sideways (M-2). */}
-            {touch && <YearReadout year={yearX === null ? null : year} pinned={line.pinned} style={laneLabelStyle(2, W)} />}
             {pills.map(({ lane, y }) =>
             <span key={lane} className="tl-lane-label" aria-hidden="true" style={laneLabelStyle(y - 10, W)}>{t(`timeline.main.pill.${lane}`)}</span>)}</div>
          {hover.card && <HoverCard {...hover.card} viewWidth={host.current?.clientWidth || W} viewHeight={host.current?.clientHeight || height}>

@@ -68,7 +68,7 @@ export const en = {
    'shell.dataset.name.nwtsty': 'Study Bible',
    'shell.dataset.name.nwt': 'NWT',
    'shell.dataset.name.rbi8': 'Reference Bible',
-   'shell.shortcuts.goTo': 'Go to Home, Study, Read, Insights, Timeline, My study',
+   'shell.shortcuts.goTo': 'Go to a page: g, then h Home · s Study · r Read · i Insights · t Timeline · m My study',
    'shell.search.short': 'Search a verse',
    'shell.settings.open': 'Edition and display',
    'shell.settings.edition': 'Edition',
@@ -85,6 +85,7 @@ export const en = {
    'shell.direction.incoming': 'It points to this verse',
    'shell.direction.both': 'Linked both ways',
    'shell.verse.missingText': 'The text of this verse is not included in this edition.',
+   'shell.verse.loadError': 'The verse text could not be loaded. Try again later.',
 
    // ---- about.* (E-F) ----
    'about.eyebrow': 'About',

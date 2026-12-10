@@ -9,7 +9,8 @@ interface HotkeyOptions {
    enabled?: boolean;
 }
 
-function isTypingTarget(target: EventTarget | null): boolean {
+/** True when the key goes to a field (input, textarea, select, contenteditable). */
+export function isTypingTarget(target: EventTarget | null): boolean {
    if (!(target instanceof HTMLElement)) {
       return false;
    }

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 
 import { act } from '@testing-library/react';
 
@@ -114,20 +114,39 @@ describe('VerseLink preview', () => {
 
       const tooltip = await screen.findByRole('tooltip', {}, { timeout: 3_000 });
 
-      expect(await screen.findByText(/that he gave his only-begotten Son/)).toBeInTheDocument();
-      expect(tooltip.querySelector('[lang="en"]')).not.toBeNull();
+      const text = await screen.findByText(/that he gave his only-begotten Son/);
+
+      expect(text).toHaveAttribute('lang', 'en');
+      expect(within(tooltip).getByText('John 3:16')).toHaveAttribute('lang', 'en');
+      // The card's own padding replaces the bubble's (ui.css :has rule).
+      expect(tooltip).toHaveClass('ui-tooltip--card');
+      expect(tooltip.firstElementChild).toHaveClass('verse-link-preview');
       expect(loadVerseTextBook).toHaveBeenCalledWith('nwtsty', expect.objectContaining({ bookNumber: 43, slug: 'john' }));
       expect(screen.getByRole('link')).toHaveAttribute('aria-describedby', tooltip.id);
    });
 
-   it('says the text is missing when the edition has none', async () => {
+   it('says the edition has no text for the verse, in the UI language', async () => {
       stubHover(true);
-      loadVerseTextBook.mockRejectedValue(new Error('404'));
+      loadVerseTextBook.mockResolvedValue({ 1: { label: 'Giovanni 1:1', text: 'In principio era la Parola.' } });
+      render(<VerseLink verse={john316} preview={{ datasetId: 'nwtsty-i' }} />);
+      fireEvent.pointerEnter(screen.getByRole('link').parentElement!, { pointerType: 'mouse' });
+
+      const missing = await screen.findByText('The text of this verse is not included in this edition.');
+
+      // No edition `lang` around it: it inherits the page's (UI) language.
+      expect([ null, document.documentElement ]).toContain(missing.closest('[lang]'));
+      expect(within(screen.getByRole('tooltip')).getByText('Giovanni 3:16')).toHaveAttribute('lang', 'it');
+   });
+
+   it('says the text could not be loaded when the download fails', async () => {
+      stubHover(true);
+      loadVerseTextBook.mockRejectedValue(new Error('network'));
       render(<VerseLink verse={john316} preview={{ datasetId: 'nwtsty' }} />);
       fireEvent.pointerEnter(screen.getByRole('link').parentElement!, { pointerType: 'mouse' });
 
       expect(await screen.findByRole('tooltip', {}, { timeout: 3_000 })).toHaveTextContent('John 3:16');
-      expect(await screen.findByText('The text of this verse is not included in this edition.')).toBeInTheDocument();
+      expect(await screen.findByText('The verse text could not be loaded. Try again later.')).toBeInTheDocument();
+      expect(screen.queryByText('The text of this verse is not included in this edition.')).toBeNull();
    });
 
    it('is a plain link where the device cannot hover', () => {

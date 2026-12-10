@@ -113,7 +113,8 @@ export function Tooltip({
       observer.observe(bubble);
 
       return () => observer.disconnect();
-   }, [ open, side, content ]);
+      // Not keyed on `content`: callers rebuild it every render, and the observer handles size changes.
+   }, [ open, side ]);
 
    useEffect(() => {
       if (!open) {

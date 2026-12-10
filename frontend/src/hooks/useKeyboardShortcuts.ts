@@ -5,14 +5,14 @@
  *   ?                    shortcuts help
  *   [  /  ]              previous / next verse (verse route only; see routing/verseStep.ts)
  *   b                    save / unsave the current verse (verse route only)
- *   g then h s r i t m   go to Home, Study, Read, Insights, Timeline, My study (within 1 s)
+ *   g then h s r i t m   go to Home, Study, Read, Insights, Timeline, My study (within 1 s; not under a modal)
  *   Esc                  closes the top-most overlay (native <dialog> behaviour)
  *
  * Single-key shortcuts are ignored while typing in a field (useHotkey).
  */
 import { useEffect, useRef } from 'react';
 
-import { useHotkey } from './useHotkey';
+import { isTypingTarget, useHotkey } from './useHotkey';
 import { navigate, verseHref, type RouteParams, type VerseLocation } from '../routing/routes';
 import { loadStudyStore } from './useStudySummary';
 
@@ -52,7 +52,8 @@ export const SHORTCUTS: readonly ShortcutDefinition[] = [
    { keys: [ '[' ], description: 'home.shortcuts.prevVerse' },
    { keys: [ ']' ], description: 'home.shortcuts.nextVerse' },
    { keys: [ 'B' ], description: 'home.shortcuts.bookmark' },
-   { keys: [ 'g', 'h s r i t m' ], description: 'shell.shortcuts.goTo' },
+   // The description names each second letter: g, then h Home · s Study · …
+   { keys: [ 'g' ], description: 'shell.shortcuts.goTo' },
    { keys: [ '?' ], description: 'home.shortcuts.help' },
    { keys: [ 'Esc' ], description: 'home.shortcuts.close' },
 ];
@@ -78,8 +79,9 @@ export interface KeyboardShortcutsOptions {
    enabled?: boolean;
 }
 
-function isTypingTarget(target: EventTarget | null): boolean {
-   return target instanceof HTMLElement && (target.isContentEditable || [ 'INPUT', 'TEXTAREA', 'SELECT' ].includes(target.tagName));
+/** A modal (sheet, dialog, search palette) owns the keyboard: page jumps would happen behind it. */
+function modalOpen(): boolean {
+   return document.querySelector('dialog[open], [aria-modal="true"]') !== null;
 }
 
 export function useKeyboardShortcuts({
@@ -98,7 +100,7 @@ export function useKeyboardShortcuts({
       goToRef.current = goTo;
    });
 
-   // `g` then a letter within GO_TO_TIMEOUT_MS. Ignored while typing and with modifiers.
+   // `g` then a letter within GO_TO_TIMEOUT_MS. Ignored while typing, with modifiers and under a modal.
    useEffect(() => {
       if (!enabled) {
          return undefined;
@@ -107,7 +109,7 @@ export function useKeyboardShortcuts({
       let pendingSince: number | null = null;
 
       const handleKeyDown = (event: KeyboardEvent): void => {
-         if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented || isTypingTarget(event.target)) {
+         if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented || isTypingTarget(event.target) || modalOpen()) {
             pendingSince = null;
 
             return;
@@ -117,7 +119,7 @@ export function useKeyboardShortcuts({
 
          if (pendingSince !== null && Date.now() - pendingSince <= GO_TO_TIMEOUT_MS) {
             pendingSince = null;
-            const href = key in GO_TO_KEYS ? goToRef.current?.[GO_TO_KEYS[key]] : undefined;
+            const href = Object.hasOwn(GO_TO_KEYS, key) ? goToRef.current?.[GO_TO_KEYS[key]] : undefined;
 
             if (href) {
                event.preventDefault();

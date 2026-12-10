@@ -6,7 +6,7 @@
 import { loadVerseTextBook } from '../data/generated';
 import { displayVerseText } from '../data/chapterData';
 import { useAsyncData } from '../hooks/useAsyncData';
-import { datasetLocale, useLocale } from '../i18n';
+import { datasetLocale, useLocale, useT } from '../i18n';
 import { bookByNumber } from '../routing/routes';
 import type { Book, VerseText, VerseTextBook } from '../types/generated';
 import { VerseCard } from './ui/VerseCard';
@@ -35,6 +35,7 @@ export function findVerseText(file: VerseTextBook | null, verse: VerseLinkPrevie
 }
 
 export default function VerseLinkPreview({ verse, datasetId }: VerseLinkPreviewProps): React.ReactElement {
+   const t = useT();
    const uiLocale = useLocale();
    const editionLocale = datasetLocale(datasetId) ?? uiLocale;
    const { data, error, isLoading } = useAsyncData(
@@ -52,13 +53,17 @@ export default function VerseLinkPreview({ verse, datasetId }: VerseLinkPreviewP
       },
       [ datasetId, verse.bookNumber, verse.chapterNumber, verse.verseNumber, verse.jwpubVerseId ],
    );
-   const text = isLoading ? undefined : error || !data ? null : displayVerseText(data.text);
+   // undefined = loading (skeleton); null = the file loaded without this verse, or did not load.
+   const text = isLoading ? undefined : data ? displayVerseText(data.text) : null;
 
+   // `lang` goes on the reference and the text only: the "missing" / error line is in the UI language.
    return (
-      <div className="verse-link-preview" lang={editionLocale}>
+      <div className="verse-link-preview">
          <VerseCard
             reference={data?.label ?? verse.label ?? fallbackVerseLabel(verse, editionLocale)}
             text={text}
+            unavailableText={error ? t('shell.verse.loadError') : undefined}
+            lang={editionLocale}
             density="compact"
          />
       </div>

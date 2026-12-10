@@ -7,6 +7,10 @@ export interface VerseCardProps {
    reference: string;
    /** Verse text. `undefined` = still loading (skeleton); `null` = not available in this dataset. */
    text?: string | null;
+   /** Shown instead of the "not in this edition" line when `text` is `null` (e.g. a load error). */
+   unavailableText?: string;
+   /** Language of the reference and the verse text (the edition's), when it differs from the page's. */
+   lang?: string;
    /**
     * default  — a verse in a list.
     * selected — the verse being studied (select rule, gilt wash).
@@ -33,6 +37,8 @@ export interface VerseCardProps {
 export function VerseCard({
    reference,
    text,
+   unavailableText,
+   lang,
    tone = 'default',
    density = 'comfortable',
    meta,
@@ -53,15 +59,15 @@ export function VerseCard({
    const body = (
       <>
          <span className="ui-verse__head">
-            <span className="ui-verse__ref t-ref">{reference}</span>
+            <span className="ui-verse__ref t-ref" lang={lang}>{reference}</span>
             {meta ? <span className="ui-verse__meta">{meta}</span> : null}
          </span>
          {text === undefined ? (
             <Skeleton lines={density === 'compact' ? 2 : 3} />
          ) : text === null ? (
-            <span className="ui-verse__missing">{t('shell.verse.missingText')}</span>
+            <span className="ui-verse__missing">{unavailableText ?? t('shell.verse.missingText')}</span>
          ) : (
-            <span className="ui-verse__text">{text}</span>
+            <span className="ui-verse__text" lang={lang}>{text}</span>
          )}
       </>
    );

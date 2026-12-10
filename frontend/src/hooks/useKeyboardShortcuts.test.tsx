@@ -1,6 +1,7 @@
 import { fireEvent, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { translate } from '../i18n';
 import { onVerseStep } from '../routing/verseStep';
 import { __resetStudyStoreForTests, isBookmarked } from '../study/store';
 import { GO_TO_TIMEOUT_MS, SHORTCUTS, useKeyboardShortcuts, type KeyboardShortcutsOptions } from './useKeyboardShortcuts';
@@ -126,7 +127,6 @@ describe('useKeyboardShortcuts', () => {
             expect(window.location.pathname).toBe(path);
          }
 
-         expect(SHORTCUTS.some((shortcut) => shortcut.description === 'shell.shortcuts.goTo')).toBe(true);
       });
 
       it('needs "g" first, within a second, and not while typing or with modifiers', () => {
@@ -161,6 +161,40 @@ describe('useKeyboardShortcuts', () => {
          press('g');
          press('i');
          expect(window.location.pathname).toBe('/insights');
+      });
+
+      it('does nothing while a modal is open (the shortcuts sheet, settings, search)', () => {
+         setup({ goTo });
+         const dialog = document.createElement('dialog');
+
+         dialog.setAttribute('open', '');
+         document.body.append(dialog);
+         press('g');
+         press('h');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         dialog.remove();
+         const modal = document.createElement('div');
+
+         modal.setAttribute('aria-modal', 'true');
+         document.body.append(modal);
+         press('g');
+         press('h');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         modal.remove();
+         press('g');
+         press('h');
+         expect(window.location.pathname).toBe('/');
+      });
+
+      it('names each second letter in the help sheet, in both languages', () => {
+         const row = SHORTCUTS.find((shortcut) => shortcut.description === 'shell.shortcuts.goTo');
+
+         expect(row?.keys).toEqual([ 'g' ]);
+         expect(translate('en', 'shell.shortcuts.goTo')).toContain('r Read');
+         expect(translate('it', 'shell.shortcuts.goTo')).toContain('r Leggi');
+         expect(translate('it', 'shell.shortcuts.goTo')).toContain('m Il mio studio');
       });
 
       it('is off when disabled', () => {

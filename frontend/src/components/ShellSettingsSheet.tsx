@@ -1,12 +1,13 @@
 import { ArrowUpRight, CircleHelp, PenLine } from 'lucide-react';
 
 import type { ThemeState } from '../hooks/useTheme';
-import { useT } from '../i18n';
+import { useLocale, useT } from '../i18n';
 import { cx } from '../lib/cx';
 import { AppLink } from '../routing/AppLink';
-import { datasetDescriptionKey, datasetName } from '../routing/datasetNames';
+import { datasetDescriptionKey } from '../routing/datasetNames';
 import { SOURCE_REPO_URL } from '../routing/externalLinks';
 import type { DatasetRegistryEntry } from '../types/generated';
+import { datasetDisplayName } from './DatasetBadge';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Sheet } from './ui/Sheet';
 import { ThemeToggle } from './ui/ThemeToggle';
@@ -35,6 +36,7 @@ export function ShellSettingsSheet({
    contributeHref,
 }: ShellSettingsSheetProps): React.ReactElement {
    const t = useT();
+   const locale = useLocale();
 
    return (
       <Sheet open={open} onClose={onClose} side="bottom" title={t('shell.settings.open')} className="shell-settings">
@@ -57,7 +59,7 @@ export function ShellSettingsSheet({
                            onChange={() => onDatasetChange(dataset.datasetId)}
                         />
                         <span className="shell-settings__edition-body">
-                           <span className="shell-settings__edition-name">{datasetName(dataset)}</span>
+                           <span className="shell-settings__edition-name">{datasetDisplayName(dataset, locale)}</span>
                            <span className="shell-settings__edition-description">
                               {description ? t(description) : dataset.publicationTitle}
                            </span>

@@ -61,9 +61,9 @@ export const it: Messages = {
    'shell.dataset.option': '{name} ({code}) {year}',
    'shell.dataset.optionNoYear': '{name} ({code})',
    'shell.dataset.name.nwtsty': 'Bibbia per lo studio',
-   'shell.dataset.name.nwt': 'NWT',
+   'shell.dataset.name.nwt': 'TNM',
    'shell.dataset.name.rbi8': 'Bibbia con riferimenti',
-   'shell.shortcuts.goTo': 'Vai a Home, Studio, Leggi, Statistiche, Linea del tempo, Il mio studio',
+   'shell.shortcuts.goTo': 'Vai a una pagina: g, poi h Home · s Studio · r Leggi · i Statistiche · t Linea del tempo · m Il mio studio',
    'shell.search.short': 'Cerca un versetto',
    'shell.settings.open': 'Edizione e aspetto',
    'shell.settings.edition': 'Edizione',
@@ -80,6 +80,7 @@ export const it: Messages = {
    'shell.direction.incoming': 'L’altro versetto rimanda a questo',
    'shell.direction.both': 'Si rimandano a vicenda',
    'shell.verse.missingText': 'Il testo di questo versetto non è incluso in questa edizione.',
+   'shell.verse.loadError': 'Non è stato possibile caricare il testo del versetto. Riprova più tardi.',
 
    // ---- about.* ----
    'about.eyebrow': 'Informazioni',

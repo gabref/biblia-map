@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { LOCALE_STORAGE_KEY } from '../i18n';
+import { LOCALE_STORAGE_KEY, setLocale } from '../i18n';
 import { resetLocaleForTests } from '../i18n/locale';
 import type { DatasetRegistryEntry } from '../types/generated';
 import { DatasetBadge, datasetDisplayName } from './DatasetBadge';
@@ -50,6 +50,10 @@ describe('DatasetBadge', () => {
       expect(datasetDisplayName(datasets[1], 'it')).toBe('Bibbia per lo studio (IT) 2026');
       expect(datasetDisplayName(datasets[2], 'en')).toBe('Xyz (EN)');
       expect(datasetDisplayName({ ...datasets[2], language: 'Klingon' }, 'en')).toBe('Xyz (Klingon)');
+      const nwt = { datasetId: 'nwt', publicationSymbol: 'nwt', publicationTitle: 'NWT', publicationYear: 2013, language: 'English', hasVerseText: true };
+
+      expect(datasetDisplayName(nwt, 'en')).toBe('NWT (EN) 2013');
+      expect(datasetDisplayName(nwt, 'it')).toBe('TNM (EN) 2013');
 
       render(<DatasetBadge datasets={datasets} selectedDatasetId="nwtsty" onChange={() => undefined} />);
       expect(screen.getByLabelText('Bible edition')).toHaveValue('nwtsty');
@@ -118,6 +122,21 @@ describe('ShellSettingsSheet', () => {
       expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
       expect(screen.getByRole('link', { name: 'Contribute' })).toHaveAttribute('href', '/contribute');
       expect(screen.getByRole('link', { name: /Source code/ })).toHaveAttribute('target', '_blank');
+   });
+});
+
+describe('ShellSettingsSheet edition names', () => {
+   const theme = { preference: 'dark', resolved: 'dark', setPreference: () => undefined, toggle: () => undefined, cycle: () => undefined } as const;
+
+   it('names the editions as the sidebar does, in the UI language', () => {
+      act(() => setLocale('it'));
+      render(
+         <ShellSettingsSheet open onClose={() => undefined} datasets={datasets} selectedDatasetId="nwtsty-i"
+            onDatasetChange={() => undefined} theme={theme} aboutHref="/about" contributeHref="/contribute" />,
+      );
+
+      expect(screen.getByText('Bibbia per lo studio (IT) 2026')).toBeInTheDocument();
+      expect(screen.getByText('Bibbia per lo studio (EN) 2026')).toBeInTheDocument();
    });
 });
 

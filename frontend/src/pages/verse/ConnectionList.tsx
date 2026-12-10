@@ -50,6 +50,8 @@ export interface ConnectionListProps {
    /** Row that is morphing into the studied-verse header (View Transition). */
    morphKey: string | null;
    params: RouteParams;
+   /** Language tag of the dataset, set on the list so scripture text is read in its language. */
+   lang: string;
    bookName: (bookNumber: number) => string;
    requestText: (bookNumber: number) => void;
    onFilters: (patch: Partial<VerseFilters>) => void;
@@ -240,6 +242,7 @@ export function ConnectionList({
    hoveredKey,
    morphKey,
    params,
+   lang,
    bookName,
    requestText,
    onFilters,
@@ -391,7 +394,7 @@ export function ConnectionList({
             </label>
          </header>
 
-         <div ref={listRef} className={cx('vs-refs__body', stale && 'is-stale')} aria-busy={loading || stale}>
+         <div ref={listRef} lang={lang} className={cx('vs-refs__body', stale && 'is-stale')} aria-busy={loading || stale}>
             {loading ? (
                <div className="vs-refs__skeleton" aria-hidden="true">
                   {Array.from({ length: 6 }, (_, index) => (

@@ -80,6 +80,16 @@ describe('ReadPage', () => {
       expect(screen.getByRole('button', { name: 'Romans: 1 connections. Show its chapters' })).toBeInTheDocument();
    });
 
+   it('shows the pressed heatmap chip in the selection colour, not lapis', async () => {
+      render(<ReadPage datasetId="nwtsty" />);
+
+      const heat = await screen.findByRole('button', { name: /heatmap/i });
+
+      expect(heat).toHaveAttribute('aria-pressed', 'true');
+      expect(heat.closest('.ui-chip')).toHaveClass('ui-chip--select');
+      expect(heat.closest('.ui-chip')).not.toHaveClass('ui-chip--accent');
+   });
+
    it('opens a verse: connections with VerseLink, study notes, history, hash', async () => {
       render(<><ReadPage datasetId="nwtsty" /><HistoryProbe /></>);
       fireEvent.click(await screen.findByRole('button', { name: /^Verse 16, 1 connections:\s*For God loved/ }));

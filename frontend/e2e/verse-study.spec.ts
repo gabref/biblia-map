@@ -71,6 +71,7 @@ test.describe('verse study', () => {
       await expect(list.getByRole('status')).toHaveText(/\d+ connections/);
       await expect(list.getByRole('article').first()).toBeVisible();
       expect(await list.getByRole('article').count()).toBeGreaterThan(10);
+      await expect(list.locator('.vs-refs__body')).toHaveAttribute('lang', 'en');
 
       const jwLibrary = page.locator('.vs-studied__bar a[href^="https://www.jw.org/finder"]');
 

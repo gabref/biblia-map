@@ -312,7 +312,7 @@ export function ReadPage({ datasetId }: ReadPageProps): React.ReactElement {
          <div className="read-toolbar" role="group" aria-label={t('read.panel.label')}>
             <Tabs label={t('read.filter.kind')} items={kindTabs} value={kind} onChange={(value) => setFilter({ kind: value })} variant="pill" size="sm" />
             <Tabs label={t('read.filter.dir')} items={dirTabs} value={direction} onChange={(value) => setFilter({ dir: value })} variant="pill" size="sm" />
-            <Chip tone="accent" size="sm" selected={showHeat} onClick={toggleHeat} leading={<Flame size={12} />}>
+            <Chip tone="select" size="sm" selected={showHeat} onClick={toggleHeat} leading={<Flame size={12} />}>
                {t('read.heat.toggle')}
             </Chip>
             {showHeat ? (

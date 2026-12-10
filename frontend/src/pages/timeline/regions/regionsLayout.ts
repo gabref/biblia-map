@@ -214,9 +214,11 @@ export function contemporaries(store: TimelineStore, year: number, includeMinor 
    return store.core().regions.filter(r => groups.has(r.id)).map(region => ({ region, people: Array.from(groups.get(region.id)!.values()) }));
 }
 
+/** The drawing's natural width (viewBox units): phones scroll it at this width, wide screens scale it up. */
 export const VIEW_WIDTH = 1110;
 export const GUTTER = 150;
-export const AXIS_WIDTH = 946;
+/** The time axis runs from GUTTER to 14 units before the drawing's right edge. */
+export const AXIS_WIDTH = VIEW_WIDTH - GUTTER - 14;
 /** Height of the year strip over the first lane; selected years' extra label rows add to it. */
 export const HEADER = 32;
 
@@ -243,6 +245,7 @@ export function regionEras(store: TimelineStore): EraSpan[] {
  * which may run past 100 C.E. (extended). No gap, modern or future zones.
  */
 export function regionScale(axis: Axis, eras: readonly EraSpan[], window: [ number, number ] | null, x0 = GUTTER, width = AXIS_WIDTH): TimeScale {
+   // `width`: the axis of a drawing narrower than VIEW_WIDTH is `viewWidth − GUTTER − 14` (font-aware layout).
    return createTimeScale({ axis, x0, width, widths: { gap: 0, modern: 0, future: 0 }, extended: window !== null,
       eras: window ? [] : eras, window });
 }
@@ -402,11 +405,10 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
 }
 
 /**
- * Tick labels drawn at a larger size than the one they were spaced for (`MID_TICK_FONT` between 900 and 1199 px, where
- * the drawing is scaled down, design review M-10): place them again at `font`, selected first (never blanked), then the
- * era label, notable years, the rest by x; a label that now collides loses its text, its mark stays.
+ * Tick labels drawn at a larger size than the one they were spaced for (a `font` other than TICK_FONT): place them again
+ * at `font`, selected first (never blanked), then the era label, notable years, the rest by x; a label that now collides
+ * loses its text, its mark stays.
  */
-export const MID_TICK_FONT = 13;
 export function respaceTicks(ticks: readonly Tick[], font: number): Tick[] {
    const rank = (tick: Tick) => tick.kind === 'selected' ? 3 : tick.kind === 'era' ? 2 : tick.kind === 'notable' ? 1 : 0;
    const order = ticks.map((_, i) => i).filter(i => ticks[i].label && !ticks[i].minor)
@@ -540,7 +542,8 @@ export function bookLabels(points: ReadonlyArray<{ chapter: Chapter; x: number; 
 }
 
 const priority = { major: 0, normal: 1, minor: 2 };
-function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number) {
+function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Locale, dots: ReturnType<typeof chapterDotSize>, eventRowHeight: number,
+   viewWidth: number) {
    let y = row.y + 8;
    const lane = row.lane;
    const groupRows = createRowPacker();
@@ -583,7 +586,9 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       const inside = width + 6 < x2 - x1;
       // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
       const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));
-      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 4);
+      // 8 units apart: the estimate runs short on short names with wide capitals ("Menahem" prints about 10 wider),
+      // and centred names give up half of that on each side (drawn at 1:1, chart text size pass).
+      const slot = inside ? 0 : labels.place(labelX - width / 2, labelX + width / 2, 3, 8);
       row.kings.push({ ...king, x1, x2, y: y + 7, label: slot < 0 ? '' : name, labelX, labelY: y + (inside ? 11 : 26 + slot * 12), inside });
       if (!inside) used = Math.max(used, slot + 1);
    }
@@ -637,7 +642,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    for (const event of [...lane.events].sort((a, b) => priority[a.importance] - priority[b.importance])) {
       const x = markX(scale, event.when), name = txt(event.title, locale);
       const right = x + 7 + textWidth(name);
-      let slot = right < VIEW_WIDTH ? eventRows.place(x - 4, right, 3, 2) : -1;
+      let slot = right < viewWidth ? eventRows.place(x - 4, right, 3, 2) : -1;
       const label = slot >= 0 ? name : '';
       if (slot < 0) slot = eventRows.place(x - 4, x + 4, 3, 2);
       if (slot < 0) continue;
@@ -648,13 +653,16 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 }
 
 interface ChartGeometry {
+   /** The drawing's width on screen (CSS px). */
    chartWidth: number;
+   /** Its width in viewBox units (default VIEW_WIDTH): the box's own width where that is narrower (font-aware layout). */
+   viewWidth?: number;
    header?: number;
    touch: boolean;
 }
 
 export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed: ReadonlySet<string>, selected: string | null,
-   locale: Locale, { chartWidth, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
+   locale: Locale, { chartWidth, viewWidth = VIEW_WIDTH, touch, base, header = HEADER }: ChartGeometry & { base?: readonly FamilyLayout[] }): FamilyLayout[] {
    // A selected person gets first pick of the packed rows. Reuse geometry that cannot change.
    // The optional base is the unselected layout for the same data, window, collapse set, width and touch geometry.
    const baseFamilies = new Map(base?.map(family => [family.region.id, family]));
@@ -663,10 +671,10 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
    const families: FamilyLayout[] = [];
    const dots = chapterDotSize(scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)!);
    // Keep the 13-unit event rows at least 13 CSS pixels tall on narrow charts. In scroll mode the host is drawn at
-   // VIEW_WIDTH, so this is 13 there.
-   const eventRowHeight = 13 * Math.max(1, VIEW_WIDTH / chartWidth);
+   // VIEW_WIDTH, and a narrower box lays the drawing out at its own width (font-aware layout), so this is 13 there.
+   const eventRowHeight = 13 * Math.max(1, viewWidth / chartWidth);
    // 44 CSS px (the shared --tap-min), expressed in viewBox units for a scaled host.
-   const collapsedHeight = touch ? 44 * Math.max(1, VIEW_WIDTH / chartWidth) : 36;
+   const collapsedHeight = touch ? 44 * Math.max(1, viewWidth / chartWidth) : 36;
    const marks = new Map<Person, Map<number, { mark: PeriodMark; family: FamilyLayout; region: Region }>>();
    let top = 0;
    function descendants(lane: LaneContent): LaneContent[] {
@@ -687,7 +695,7 @@ export function chartLayout(contents: LaneContent[], scale: TimeScale, collapsed
          else {
             row = { lane, y: family.height, height: isCollapsed ? collapsedHeight : 36, groups: [], events: [], chapters: [], books: [], periods: [], kings: [] };
             if (isCollapsed) row.strip = compressed(subtree, scale, selected);
-            else openRow(row, scale, selected, locale, dots, eventRowHeight);
+            else openRow(row, scale, selected, locale, dots, eventRowHeight, viewWidth);
          }
          family.rows.push(row);
          family.height += row.height;

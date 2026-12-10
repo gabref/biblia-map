@@ -17,12 +17,17 @@ export interface ChartScrollApi {
    readonly scroller: HTMLDivElement | null;
    /** Centre viewBox x in the scroller (show this mark). Call it after the window change has rendered. */
    reveal(x: number): void;
-   /** Put `value` at `offset` px from the scroller's left edge (4.2 c). Call it after the new window has rendered. */
+   /**
+    * Put `value` at `offset` screen px from the scroller's left edge (4.2 c). Call it after the new window has rendered.
+    * Does nothing from 900px, where nothing scrolls.
+    */
    anchor(value: number, offset: number): void;
    /** The pinch anchor for a client x: the value under it (nearest main-zone edge where `invert` is null) and its offset. */
    anchorAt(clientX: number): { value: number; offset: number } | null;
    /** The viewBox x range on screen: the scrolled-to part when narrow, the whole drawing from 900px. */
    view(): [ number, number ];
+   /** Screen px per viewBox unit: 1 when the drawing scrolls at its natural width, its stretch or shrink factor from 900px. */
+   unitPx(): number;
 }
 export interface ChartScrollProps {
    /** Natural width of the drawing in CSS px when narrow: the SVG's viewBox width. */
@@ -147,6 +152,7 @@ export function ChartScroll({ width, label, scale, window: range, onVisible, cla
          }
          return value === null ? null : { value, offset: midX - el.scrollLeft };
       },
+      unitPx: ratio,
       view() {
          const el = scroller.current, w = latest.current.width;
          if (!el || !latest.current.narrow) return [ 0, w ];

@@ -30,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
-import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus,focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
+import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -112,12 +112,14 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const selection = useMemo(() => fanAxisSelection(mode === 'fan' && prophecy ? hits : [], scale, { modern: modern > 0, future: future > 0 }),
       [mode, prophecy, hits, scale, modern, future]);
    const eraOnEvery = narrow || coarse;
+   // The drawing's width on screen, in 8px steps, where it is scaled to fit: era distances are screen px (review w1-m4).
+   const [drawnWidth, setDrawnWidth] = useState<number>(FAN.W);
    const axisMarks = useMemo(() => {
       const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
       const marks = fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
       // Scroll mode: every label already names its era. Otherwise the one era rule places it (next to C.E. too).
-      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale) };
-   }, [scale, locale, selection, notable, eraOnEvery]);
+      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, FAN.W / drawnWidth) };
+   }, [scale, locale, selection, notable, eraOnEvery, drawnWidth]);
    const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
@@ -134,6 +136,18 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const chart = useChartScroll();
    const drawing = chart.host;
    const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
+   useLayoutEffect(() => {
+      const el = drawing.current;
+      if (eraOnEvery || !el || typeof ResizeObserver === 'undefined') return;
+      const measure = () => {
+         const width = Math.round(el.getBoundingClientRect().width / 8) * 8;
+         if (width > 0) setDrawnWidth(width);
+      };
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      return () => observer.disconnect();
+   }, [drawing, eraOnEvery]);
    const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: FAN.W, window: committed, bounds,
@@ -214,7 +228,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       zoomedByButton.current = true;
       changeWindow(next);
    }
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t('timeline.prophecies.zoomHint')} />;
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.prophecies.zoomHint')} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
    const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
    const edges = offWindow(focus?.landings ?? [], win);

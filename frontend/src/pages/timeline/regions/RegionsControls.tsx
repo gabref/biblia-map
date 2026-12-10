@@ -1,3 +1,4 @@
+import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
 import type { Region, SetId } from '../../../timeline/contract';
 import { txt } from '../../../timeline/format/text';
@@ -22,9 +23,10 @@ export interface RegionsZoomProps {
    window: [number, number] | null; zoom(factor: number): void; pan(fraction: number): void; reset(): void;
 }
 export function RegionsZoomBar(props: RegionsZoomProps): React.ReactElement {
-   const t = useT(), locale = useLocale();
+   const t = useT(), locale = useLocale(), coarse = useMediaQuery('(pointer: coarse)');
    return <ZoomBar label={windowLabel(props.window, locale)} onZoomIn={() => props.zoom(1.5)} onZoomOut={() => props.zoom(1 / 1.5)}
-      onBack={() => props.pan(-0.25)} onForward={() => props.pan(0.25)} onAll={props.reset} allPressed={!props.window} hint={t('timeline.regions.zoomHint')} />;
+      onBack={() => props.pan(-0.25)} onForward={() => props.pan(0.25)} onAll={props.reset} allPressed={!props.window}
+      hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.regions.zoomHint')} />;
 }
 
 interface Props extends RegionsZoomProps {

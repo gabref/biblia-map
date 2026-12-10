@@ -113,6 +113,8 @@
       min-height: var(--tap-min); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); border-radius: var(--radius-sm);
    }
    .main-mini { min-width: var(--tap-min); }
+   /* The year-line slider (final phone audit M-19): a 44px tall track to grab. */
+   .main-yearline input[type="range"] { min-height: var(--tap-min); margin-block: 0; }
    .main-actions select, .main-picker select, .main-picker input { font-size: var(--text-md); }
    .main-actions label:has(input[type="checkbox"]) { min-height: var(--tap-min); }
    .main-row, .main-actions { gap: var(--space-2); }

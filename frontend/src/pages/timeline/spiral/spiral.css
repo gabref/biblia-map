@@ -15,7 +15,8 @@
 .spiral-legend i, .spiral-swatch { display: inline-block; background: currentColor; border-radius: 1px; }
 .spiral-legend [data-mark="book"] { border-radius: 50%; }
 .spiral-legend [data-mark="composed"] { background: transparent; border: 1.5px solid currentColor; }
-.spiral-swatch { width: 8px; height: 8px; }
+/* A book chip: the swatch centred on the name's line, not at its top-left (final phone audit M-9). */
+.spiral-swatch { width: 8px; height: 8px; vertical-align: middle; margin-inline-end: 5px; }
 .spiral-side { flex: 1 1 270px; max-width: 330px; min-width: 0; display: grid; gap: 16px; }
 .spiral-panel {
    display: flex; flex-direction: column; min-width: 0; gap: 10px; padding: 18px; border: 1px solid var(--line);

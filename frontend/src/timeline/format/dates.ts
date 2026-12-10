@@ -20,9 +20,12 @@ export function whenMid(when: When | null): number | null {
    return lo !== null && hi !== null ? (lo + hi) / 2 : lo ?? hi;
 }
 /**
- * Busy years (owner rule 2026-12-09), the one count of every view: how many of these years fall on each whole year,
- * unknown ones left out. A date adds weight to its middle (`whenMid`), or with exact years only to its `singleYear`.
- * `into`: add to these counts.
+ * Busy years (owner rule 2026-12-09), the one count of every view: how many of these years fall on each whole year
+ * (rounded), unknown ones (null, undefined, not finite) left out. `into`: add to these counts.
+ *
+ * The caller picks the year each date counts at: most views pass the middle of a date (`whenMid`, so a "between 60 and
+ * 65" weighs on 63); a view that labels busy years as exact years passes `singleYear` (Prophecies, the canon band); Main
+ * counts a referred span at both ends and the Map an event period at its start.
  */
 export function countYears(years: Iterable<number | null | undefined>, into = new Map<number, number>()): Map<number, number> {
    for (const year of years) {

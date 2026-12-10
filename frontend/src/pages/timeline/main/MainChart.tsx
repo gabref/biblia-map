@@ -426,8 +426,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     */
    const zoomBy = (factor: number) => gesture.zoomButton(factor, [ year, focusYear ]);
    const zoomSink = props.zoomSink;
-   useLayoutEffect(() => { if (zoomSink) zoomSink.zoom = zoomBy; });
-   useEffect(() => () => { if (zoomSink) zoomSink.zoom = null; }, [zoomSink]);
+   // One effect sets and clears the sink, and a cleanup clears only its own function: a StrictMode remount or a new
+   // chart never leaves the sink empty while a chart is mounted (W2 review m-3).
+   useLayoutEffect(() => {
+      if (!zoomSink) return;
+      zoomSink.zoom = zoomBy;
+      return () => { if (zoomSink.zoom === zoomBy) zoomSink.zoom = null; };
+   });
    const hover = useHoverCard<{ name: string; date: string; lines?: string[]; hint?: string }>();
    // Removing a hovered SVG node during zoom does not dispatch mouseleave.
    useEffect(() => { hover.leave(); }, [scale, lanes, props.book, store]);
@@ -579,9 +584,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
    }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, peopleFile.status, eventsFile.status]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
-   // Measured again only when the flag or the chip can have moved, not on every render (final review m-12); scrolls and
+   // Measured again only when the flag or the chip can have moved, not on every render (final review m-12): the year,
+   // the scale, and the focus and lanes, which move the lane rows the flag head sits over (W2 review n-5). Scrolls and
    // resizes measure on their own.
-   useLayoutEffect(coverHint, [ coverHint, touch, options.yearLine, year, yearX, line.pinned, scale ]);
+   useLayoutEffect(coverHint, [ coverHint, touch, options.yearLine, year, yearX, line.pinned, scale, focus, lanes ]);
    const alive = (lo: number | null, hi: number | null) => yearX !== null && year !== null && (lo ?? -Infinity) <= year && (hi ?? Infinity) >= year;
    // Only these flags follow the year: the lanes redraw when an entry starts or stops being live, not on every step.
    const livePeople = new Set(people.filter(p => { const life = lifeExtent(p.person)!; return alive(life.lo, life.hi); }).map(p => p.person.id));

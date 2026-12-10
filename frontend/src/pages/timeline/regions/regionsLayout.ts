@@ -4,7 +4,7 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { countYears, edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import { labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
@@ -268,25 +268,23 @@ export function selectedYears(entry: EntryRef | null | undefined): number[] {
    return [ ...new Set(years.filter((year): year is number => year !== null)) ].sort((a, b) => a - b);
 }
 
-/** How many things sit on each year in the lanes: births, deaths, events, chapters written. */
+/**
+ * How many things sit on each year in the lanes (`countYears`): births, deaths, events, chapters written, each at the
+ * middle of its date, as on the other views (a "between" birth weighs on its middle year, not its first).
+ */
 export function yearCounts(contents: readonly LaneContent[]): Map<number, number> {
-   const counts = new Map<number, number>();
-   const add = (year: number | null | undefined) => {
-      if (year === null || year === undefined || !Number.isFinite(year)) return;
-      counts.set(Math.round(year), (counts.get(Math.round(year)) ?? 0) + 1);
-   };
+   const years: Array<number | null> = [];
    const people = new Set<Person>();
    for (const lane of contents) {
       for (const { person } of [ ...lane.kings, ...lane.periods ]) {
          if (people.has(person)) continue;
          people.add(person);
-         add(person.born?.lo);
-         add(person.died?.lo);
+         years.push(whenMid(person.born), whenMid(person.died));
       }
-      lane.events.forEach(event => add(whenMid(event.when)));
-      lane.chapters.forEach(chapter => add(whenMid(chapter.written)));
+      lane.events.forEach(event => years.push(whenMid(event.when)));
+      lane.chapters.forEach(chapter => years.push(whenMid(chapter.written)));
    }
-   return counts;
+   return countYears(years);
 }
 
 export function notableYears(contents: readonly LaneContent[]): NotableYear[] {

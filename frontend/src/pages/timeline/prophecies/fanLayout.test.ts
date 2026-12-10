@@ -2,9 +2,12 @@ import { expect, it } from 'vitest';
 import { core, span, year } from '../../../timeline/__fixtures__/all/core';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { axisRowsExtra, bandGutterLabels, FAN, fanFocus, focusZoom, offWindow, spanPieces, bandPoint, convergenceYears, fanAxisSelection, fanHeight, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, landingYear } from './fanLayout';
+import { axisRowsExtra, bandGutterLabels, FAN, fanFocus, focusZoom, offWindow, spanPieces, bandPoint, convergenceYears, fanAxisSelection, fanEraLabels, fanHeight, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, landingYear } from './fanLayout';
 import type { Tick } from '../../../timeline/scale/timeScale';
 import { textWidth } from '../../../timeline/scale/packing';
+import { tickLabel } from '../../../timeline/scale/ticks';
+
+const tickLabelOf = (year: number, era: boolean) => tickLabel(year, 'en', era);
 
 const rows = prophecies.prophecies;
 const ful = rows[0].fulfilments[0];
@@ -173,4 +176,17 @@ it('zooms the fan around the selected prophecy and names landings outside the wi
    expect(focusZoom([ -3000, -2000 ], 1.5, null, bounds)).toEqual([ -2833, -2167 ]);
    expect(offWindow(focus.landings, [ -600, -500 ])).toEqual({ before: [ { lo: -606, hi: -606 } ], after: [] });
    expect(offWindow(focus.landings, null)).toEqual({ before: [], after: [] });
+});
+
+it('fanEraLabels: "near C.E." is 180 screen px, whatever the scale of the drawing (review w1-m4)', () => {
+   const tick = (year: number, x: number, era = false): Tick =>
+      ({ year, x, zone: 'main', kind: 'round', anchor: 'middle', label: tickLabelOf(year, era || year > 0) });
+   // 1000 lands at 0 with the era, 800 is 170 units from 61 C.E., 600 is the last B.C.E. label (always named).
+   const ticks = [ tick(-999, 0, true), tick(-799, 230), tick(-599, 330), tick(61, 400) ];
+   const named = (unitsPerPx: number) => fanEraLabels({ ticks, ranges: [] }, 'en', unitsPerPx)
+      .filter(t => t.label.endsWith('B.C.E.')).map(t => t.year);
+   // Drawn at its natural width (1 unit = 1px): 800 is within 180px of C.E.
+   expect(named(1)).toEqual([ -999, -799, -599 ]);
+   // Drawn 1375px wide (0.8 units per px): 170 units are 212px on screen, so 800 stays bare.
+   expect(named(FAN.W / 1375)).toEqual([ -999, -599 ]);
 });

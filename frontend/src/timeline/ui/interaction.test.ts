@@ -192,7 +192,7 @@ it('previews time chart pan and pinch without committing intermediate windows', 
    vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 400, 200));
    const anchor = vi.fn();
    const api: ChartScrollApi = {
-      host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => ({ value: -600, offset: 140 }), view: () => [ 0, 1128 ],
+      host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => ({ value: -600, offset: 140 }), view: () => [ 0, 1128 ], unitPx: () => 1,
    };
    const chart = { host: { current: host }, api: { current: api } };
    const onWindow = vi.fn();
@@ -235,7 +235,7 @@ it('previews time chart pan and pinch without committing intermediate windows', 
 it('a zoom button commits its window and keeps its anchor in place on screen once that window renders (final audit I-1)', () => {
    const host = document.createElement('div');
    const anchor = vi.fn();
-   const api: ChartScrollApi = { host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => null, view: () => [ 0, 400 ] };
+   const api: ChartScrollApi = { host, scroller: host, anchor, reveal: vi.fn(), anchorAt: () => null, view: () => [ 0, 400 ], unitPx: () => 1 };
    const chart = { host: { current: host }, api: { current: api } };
    const onWindow = vi.fn();
    const scale = (lo: number) => ({ mainStart: 0, mainEnd: 400, x: (y: number) => y - lo, invert: (x: number) => x + lo });

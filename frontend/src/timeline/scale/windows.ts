@@ -30,15 +30,18 @@ export function windowLabel(window: Window | null, locale: Locale): string {
 
 /** The part of a time scale a zoom button needs: viewBox x of a year and back, and the main zone's edges. */
 export interface AnchorScale { x(year: number): number | null; invert(x: number): number | null; readonly mainStart: number; readonly mainEnd: number }
-/** The year a zoom button keeps in place: where it is in the drawing (`fraction` of the main zone) and on screen (`offset`). */
+/**
+ * The year a zoom button keeps in place: where it is in the drawing (`fraction` of the main zone) and on screen
+ * (`offset`, screen px from the left edge of what is on screen, as `ChartScrollApi.anchor` takes it).
+ */
 export interface ZoomAnchor { value: number; fraction: number; offset: number }
 /**
  * Where a zoom button zooms (final audit I-1): the first year of `prefer` that is on screen (the year line, then the
  * selected chapter), else the year in the middle of what is on screen. `view` is the viewBox x range on screen (the
- * scrolled-to part of a phone's drawing); `offset` is the anchor's distance from its left edge. Null when no year can
- * be read there.
+ * scrolled-to part of a phone's drawing), `unitPx` the screen px per viewBox unit (`ChartScrollApi.unitPx`); `offset`
+ * is the anchor's distance from the left edge of `view`, in screen px. Null when no year can be read there.
  */
-export function zoomAnchor(scale: AnchorScale, view: readonly [ number, number ], prefer: ReadonlyArray<number | null>): ZoomAnchor | null {
+export function zoomAnchor(scale: AnchorScale, view: readonly [ number, number ], prefer: ReadonlyArray<number | null>, unitPx = 1): ZoomAnchor | null {
    const span = scale.mainEnd - scale.mainStart;
    if (!(span > 0)) return null;
    let lo = Math.max(view[0], scale.mainStart), hi = Math.min(view[1], scale.mainEnd);
@@ -53,7 +56,7 @@ export function zoomAnchor(scale: AnchorScale, view: readonly [ number, number ]
       value = scale.invert(x);
    }
    if (value === null || x === null) return null;
-   return { value, fraction: (x - scale.mainStart) / span, offset: x - view[0] };
+   return { value, fraction: (x - scale.mainStart) / span, offset: (x - view[0]) * unitPx };
 }
 /**
  * The window `factor` times narrower (wider under 1) than `from` that keeps the anchor where it is in the drawing,

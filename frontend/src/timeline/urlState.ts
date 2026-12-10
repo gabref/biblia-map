@@ -10,6 +10,9 @@ export function setViewParams(patch: Partial<Record<ViewParam, string | null>>):
       if (value == null) url.searchParams.delete(key);
       else url.searchParams.set(key, value);
    }
+   // Unchanged (a scrub or a drag within one year): no history call. Safari throws after 100 replaceState calls in
+   // 10s (final review, pre-existing note on the Map time bar).
+   if (url.href === window.location.href) return;
    navigate(url.pathname + url.search + url.hash, { replace: true });
 }
 export function parseWindow(value: string | null): [ number, number ] | null {

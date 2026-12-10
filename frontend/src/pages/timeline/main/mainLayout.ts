@@ -3,7 +3,7 @@ import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '
 import type { TimelineStore } from '../../../timeline/data/store';
 import { countYears, edgeKnown, formatDated, formatYear, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
+import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels, type EraHost } from '../../../timeline/scale/eraLabels';
 import { boxesOverlap, labelBox, roundYears, SELECTED_ROWS, SPAN_ENDS_PX, tickLabel, type NotableYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
@@ -745,11 +745,17 @@ export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   return placeEraLabels(sorted, { locale, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined, keepNamed: true,
-      obstacles: boxes, ceAt: ce, bceAt: bcePlates, scope: tick => tick.zone === 'main' && !(tick.fill && tick.year > 0), yields: tick => !!tick.fill,
-      // A label that gives way: a tick the fill made goes with it (review n-8); any other keeps its mark, unlabelled.
-      giveWay: tick => tick.added ? null : { ...tick, label: '', anchor: undefined, fill: undefined } });
+   return placeEraLabels(sorted, { locale, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
+      obstacles: boxes, ceAt: ce, bceAt: bcePlates, host: MAIN_ERA_HOST });
 }
+/** Main's hooks on the shared era rule: only main-zone ticks, only the years the fill added give way, ticks() kept the era. */
+const MAIN_ERA_HOST: EraHost<AxisTick> = {
+   keepNamed: true,
+   scope: tick => tick.zone === 'main' && !(tick.fill && tick.year > 0),
+   yields: tick => !!tick.fill,
+   // A label that gives way: a tick the fill made goes with it (review n-8); any other keeps its mark, unlabelled.
+   giveWay: tick => tick.added ? null : { ...tick, label: '', anchor: undefined, fill: undefined },
+};
 /**
  * The selected years of one axis for `ticks({ selected })`, focus first, and the colour and weight of each (the first
  * chapter that has the year wins).

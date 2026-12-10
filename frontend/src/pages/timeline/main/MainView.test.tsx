@@ -110,6 +110,18 @@ it('a zoom keeps the selected chapter even when it leaves the window; a new peri
    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Patriarchs/ })); });
    expect(header()).not.toHaveTextContent('Jeremiah 25');
 });
+it('a new book filter drops the chapter a zoom kept (W2 review m-2)', async () => {
+   const { container } = renderView('/timeline?win=-700..-500');
+   const svg = await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   for (let i = 0; i < 6; i++) await act(async () => { fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 0 }); });
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   const books = await screen.findByRole('combobox', { name: 'Books' });
+   await act(async () => { fireEvent.change(books, { target: { value: '27' } }); });
+   expect(header()).toHaveTextContent('Daniel 2');
+   await act(async () => { fireEvent.change(books, { target: { value: '' } }); });
+   expect(header()).not.toHaveTextContent('Jeremiah 25');
+});
 it('keeps a full-axis grip range selected until All clears it', async () => {
    renderView('/timeline?win=-4025..100');
    const end = await screen.findByRole('slider', { name: 'End of the window' });

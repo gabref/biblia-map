@@ -165,13 +165,19 @@ export function JourneyRow({ route, ...props }: JourneyProps & { route: Journey 
    </div>;
 }
 /** Life, recorded moves and where the person is in the year: the route summary of the panel and of the phone's selection sheet. */
+/** A person's recorded moves: the journey legs they travel, else the region changes between their periods. */
+export function personMoves(store: Context['store'], person: Person): number {
+   const journeyMoves = store.journeys().reduce((total, route) => total + route.legs.filter(leg => leg.people.includes(person.id)).length, 0);
+   return journeyMoves || countPeriodMoves(person.periods, store.core().regions);
+}
 export function RouteSummary({ store, year, person }: Pick<Context, 'store' | 'year'> & { person: Person }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const at = whereIs(person, year, store.core());
-   const journeyMoves = store.journeys().reduce((total, route) => total + route.legs.filter(leg => leg.people.includes(person.id)).length, 0);
-   const moves = journeyMoves || countPeriodMoves(person.periods, store.core().regions);
+   const moves = personMoves(store, person);
+   // An unknown life is left out rather than shown as "?" (final phone audit M-8).
+   const life = person.born || person.died ? formatMapDate({ from: person.born, to: person.died }, locale) : null;
    return <>
-      <p>{formatMapDate({ from: person.born, to: person.died }, locale)} · {t('timeline.map.moves', { count: moves })}</p>
+      <p>{[ life, t('timeline.map.moves', { count: moves }) ].filter(Boolean).join(' · ')}</p>
       <p className="map-status">{t('timeline.map.status.person', { year: formatYear(year, locale),
          status: at ? t(`timeline.periodRole.${at.period.role}`) + ' · ' + txt(at.location.name, locale) : t('timeline.map.status.unknown') })}</p>
    </>;

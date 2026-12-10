@@ -143,10 +143,11 @@ describe('placeEraLabels', () => {
       expect(placeEraLabels(ticks, { ...tight, bceAt: [ 300 ] }).map(t => t.label)).toEqual([ full(-999), bare(-499), '' ]);
    });
 
-   it('`scope`, `yields`, `giveWay` and `keepNamed` (the Main view\'s fill labels)', () => {
+   it('`host`: `scope`, `yields`, `giveWay` and `keepNamed` (the Main view\'s fill labels)', () => {
       type Fill = Tick & { fill?: boolean };
       const ticks: Fill[] = [ tick(-1009, 0), { ...tick(-999, 30), fill: true }, tick(-899, 120), { ...tick(-599, 400), zone: 'gap' } ];
-      const main = { locale: 'en' as const, scope: (t: Fill) => t.zone === 'main', yields: (t: Fill) => !!t.fill, giveWay: (t: Fill) => t.fill ? null : { ...t, label: '' } };
+      const host = { scope: (t: Fill) => t.zone === 'main', yields: (t: Fill) => !!t.fill, giveWay: (t: Fill) => t.fill ? null : { ...t, label: '' } };
+      const main = { locale: 'en' as const, host };
       // "1010 B.C.E." touches the fill year 1000: the fill year goes, with its tick; the other zone keeps its label.
       const out = placeEraLabels(ticks, main);
       expect(out.map(t => t.label)).toEqual([ full(-1009), bare(-899), bare(-599) ]);
@@ -155,7 +156,7 @@ describe('placeEraLabels', () => {
       expect(plainInWay.map(t => t.label)).toEqual([ '', full(-999), bare(-899) ]);
       // keepNamed: a label that names its era keeps it and its room until its turn.
       const named = [ { ...tick(-1009, 0), fill: true }, { ...tick(-999, 60), label: full(-999) } ];
-      expect(placeEraLabels(named, { ...main, keepNamed: true }).map(t => t.label)).toEqual([ full(-999) ]);
+      expect(placeEraLabels(named, { ...main, host: { ...host, keepNamed: true } }).map(t => t.label)).toEqual([ full(-999) ]);
       expect(placeEraLabels(named, main).map(t => t.label)).toEqual([ full(-1009), bare(-999) ]);
    });
 });

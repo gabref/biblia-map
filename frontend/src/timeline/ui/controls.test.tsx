@@ -385,7 +385,7 @@ it('draws the chart\'s visible range inside the window and names it', () => {
    }
 });
 
-it('widens the zone handle hit rect only for coarse pointers', () => {
+it('widens the zone handle hit rect only for coarse pointers and phones', () => {
    const spec = { zone: 'modern' as const, x: 764, width: 160, min: 44, max: 340, def: 160, snap: 26 };
    const handles = <svg><ZoneHandles handles={[ spec ]} viewWidth={1128} top={0} bottom={100} height={100} onChange={vi.fn()} /></svg>;
    pointerQuery(false);
@@ -393,10 +393,16 @@ it('widens the zone handle hit rect only for coarse pointers', () => {
    expect(screen.getByRole('separator').querySelector('rect')).toHaveAttribute('width', '14');
    unmount();
    pointerQuery(true);
-   render(handles);
+   const { unmount: unmount2 } = render(handles);
    const hit = screen.getByRole('separator').querySelector('rect')!;
    expect(hit).toHaveAttribute('width', '44');
    expect(hit).toHaveAttribute('x', String(764 - 22));
+   unmount2();
+   // A phone (final phone audit M-2): the drawing is at its natural width, so 44 units are 44px.
+   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)', media: query,
+      addEventListener: () => undefined, removeEventListener: () => undefined }));
+   render(handles);
+   expect(screen.getByRole('separator').querySelector('rect')).toHaveAttribute('width', '44');
 });
 
 it('draws a pinned year with the selection colour and a passing year with the accent', () => {

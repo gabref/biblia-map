@@ -228,7 +228,8 @@ export function CanonBand({ store, selected, onSelect }: {
          </HoverCard>}
       </ChartScroll>
       {narrow && zoomBar}
-      <p className="caption">{t('timeline.prophecies.bandCaption')}</p>
+      {/* The gilt lines are landings, not writing years: said once a prophecy draws them (design re-review N-2). */}
+      <p className="caption">{t('timeline.prophecies.bandCaption')}{landings.length > 0 && ' ' + t('timeline.prophecies.bandLandings')}</p>
       <ChartTable caption={summary} columns={[{ key: 'chapter', label: t('timeline.prophecies.chapter') },
          { key: 'written', label: t('timeline.entry.written') }]} rows={tableRows} />
    </section>;

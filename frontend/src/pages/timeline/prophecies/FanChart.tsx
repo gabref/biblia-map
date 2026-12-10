@@ -177,6 +177,15 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    useEffect(() => {
       if (revealX.current !== null) chart.api.current?.reveal(revealX.current);
    }, [prophecy?.id, mode, year, chart.api]);
+   // After "+" or "−" the scroller starts again at the left edge (a new window): on a phone, scroll the selected
+   // prophecy back into view, the middle of its origin and landings (design re-review N-1). Pinch keeps its own anchor.
+   const zoomedByButton = useRef(false), focusAt = useRef<number | null>(null);
+   useEffect(() => {
+      if (!zoomedByButton.current) return;
+      zoomedByButton.current = false;
+      const api = chart.api.current, width = api?.scroller?.clientWidth;
+      if (focusAt.current !== null && width) api!.anchor(focusAt.current, width / 2);
+   }, [lo, hi, chart.api]);
 
    const arrow = useId();
    const counts = { main: 0, modern: 0, future: 0, gap: 0 };
@@ -193,8 +202,12 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    // The buttons zoom around the selected prophecy (its origin and landings), not the middle of the axis (I-6).
    const focus = useMemo(() => mode === 'fan' ? fanFocus(prophecy, MAIN_BOUNDS[1]) : null, [mode, prophecy]);
    const focusYear = focus ? Math.round((focus.lo + focus.hi) / 2) : null;
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => changeWindow(focusZoom(win, 1.5, focusYear, bounds))}
-      onZoomOut={() => changeWindow(focusZoom(win, 1 / 1.5, focusYear, bounds))} hint={t('timeline.prophecies.zoomHint')} />;
+   focusAt.current = focusYear;
+   function zoomBy(factor: number) {
+      zoomedByButton.current = true;
+      changeWindow(focusZoom(win, factor, focusYear, bounds));
+   }
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t('timeline.prophecies.zoomHint')} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
    const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
    const edges = offWindow(focus?.landings ?? [], win);
@@ -225,10 +238,6 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             {tick.label && <text x={tick.x} y={FAN.Y_LAND + 19} textAnchor={tick.anchor ?? 'middle'}>{tick.label}</text>}</g>)}
          {main && axisMarks.ranges.map(range => <text key={range.text} data-landing-year="" data-uncertain={range.uncertain ? '' : undefined} className="pf-axis-range" x={range.x}
             y={FAN.Y_LAND + 19 + range.row * TICK_ROW_PX} textAnchor={range.anchor} fontWeight={700}>{range.text}</text>)}
-         {main && edges.before.length > 0 && <text className="pf-axis-edge" x={scale.mainStart + 2} y={FAN.Y_LAND - 8} textAnchor="start"
-            fontWeight={700}>← {edges.before.map(landingText).join(' · ')}</text>}
-         {main && edges.after.length > 0 && <text className="pf-axis-edge" x={scale.mainEnd - 2} y={FAN.Y_LAND - 8} textAnchor="end"
-            fontWeight={700}>{edges.after.map(landingText).join(' · ')} →</text>}
          {!main && future !== null && <g data-landing-year="">
             <path d={`M${future} ${FAN.Y_LAND + 2}v8`} stroke="var(--select)" strokeWidth={1.6} />
             <text x={future} y={FAN.Y_LAND + 19} textAnchor={tickAnchor(future, futureWidth, scale.mainStart, scale.end)} fontWeight={700}>{futureText}</text>
@@ -270,6 +279,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
          </g>}
          <path d={`M${FAN.X0} ${FAN.Y_LAND}H${scale.end}`} stroke="var(--line-strong)" />
       {axisLayer(false)}
+      {/* Selected landings outside the window: pinned to the axis edges, they do not move with a drag (code re-review m-5). */}
+         {edges.before.length > 0 && <text className="pf-axis-edge" x={scale.mainStart + 2} y={FAN.Y_LAND - 8} textAnchor="start"
+            fontWeight={700}>← {edges.before.map(landingText).join(' · ')}</text>}
+         {edges.after.length > 0 && <text className="pf-axis-edge" x={scale.mainEnd - 2} y={FAN.Y_LAND - 8} textAnchor="end"
+            fontWeight={700}>{edges.after.map(landingText).join(' · ')} →</text>}
    </g>;
    return <section className="pf-well pf-fan" aria-label={t('timeline.prophecies.modeFan')}>
       <div className="pf-toolbar">

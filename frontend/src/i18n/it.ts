@@ -1424,6 +1424,7 @@ export const it: Messages = {
    'timeline.prophecies.bandNote': 'Passa su un capitolo per vedere quando fu scritto e da chi.',
    'timeline.prophecies.bandNoteTouch': 'Tocca un capitolo con l’anello dorato per aprire la sua prima profezia; tocca di nuovo per la successiva.',
    'timeline.prophecies.bandCaption': 'Un anello dorato indica un capitolo che contiene una profezia.',
+   'timeline.prophecies.bandLandings': 'Linee dorate: gli anni in cui si è adempiuta.',
    'timeline.prophecies.bandAlt': 'Date di stesura di {count} capitoli in ordine canonico',
    'timeline.prophecies.bandHover': 'Fai clic per aprire la prima profezia. Fai di nuovo clic per la successiva.',
    'timeline.prophecies.takeaway': '{name} · Tempi biblici {bible}, intervallo {gap}, epoca moderna {modern}, futuro {future}',

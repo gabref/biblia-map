@@ -1430,6 +1430,7 @@ export const en = {
    'timeline.prophecies.bandNote': 'Hover over a chapter to see its writing date and writers.',
    'timeline.prophecies.bandNoteTouch': 'Tap a chapter with a gold ring to open its first prophecy; tap again for the next.',
    'timeline.prophecies.bandCaption': 'A gold ring marks a chapter containing a prophecy.',
+   'timeline.prophecies.bandLandings': 'Gold lines: the years it was fulfilled.',
    'timeline.prophecies.bandAlt': 'Writing dates of {count} chapters in canonical order',
    'timeline.prophecies.bandHover': 'Click to open the first prophecy. Click again for the next.',
    'timeline.prophecies.takeaway': '{name} · Bible times {bible}, gap {gap}, modern era {modern}, future {future}',

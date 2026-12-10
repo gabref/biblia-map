@@ -9,6 +9,8 @@
  * │    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })), │
  * │ Your component receives the props type named next to the line (extra props are fine │
  * │ to ignore). Don't edit App.tsx; ask E-A if you need a new prop.                      │
+ * │ A page whose keys ship in an on-demand dictionary part (i18n/parts.ts) wraps its     │
+ * │ import: withMessages(import('../pages/X'), 'timeline').then(...)                     │
  * └──────────────────────────────────────────────────────────────────────────────────────┘
  *
  * Shell guarantees for every page: one dataset id that exists in the registry; scroll reset
@@ -17,6 +19,7 @@
  */
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
+import { loadMessages, type LazyMessagePart } from '../i18n';
 import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
 import { loadChecklists, loadSetFile } from '../timeline/data/loader';
 import { parseSet } from '../timeline/data/sets';
@@ -100,6 +103,33 @@ export type RegisteredPage = keyof PagePropsByRoute;
 type Loader<P> = () => Promise<{ default: ComponentType<P> }>;
 type Loaders = { [K in RegisteredPage]: Loader<PagePropsByRoute[K]> };
 
+/** True while a loader runs to render its page (not to warm it): its parts are then in use (`loadMessages`). */
+let loadingToRender = false;
+
+/**
+ * A page module together with the dictionary parts it renders with (see `i18n/parts.ts`). Both downloads start
+ * at once and the page waits for both, so it does not show raw keys. A part that cannot be fetched never blocks
+ * the page: it renders with what is loaded (English, at worst keys) and the next navigation retries the part.
+ */
+function withMessages<T>(module: Promise<T>, ...parts: LazyMessagePart[]): Promise<T> {
+   const use = loadingToRender;
+
+   return Promise.all([ module, ...parts.map((part) => loadMessages(part, { use }).catch(() => undefined)) ]).then(([ loaded ]) => loaded);
+}
+
+/** Runs a page loader to render the page: hover, focus and idle warming call `pageLoaders` directly. */
+function toRender<T>(loader: () => Promise<T>): () => Promise<T> {
+   return () => {
+      loadingToRender = true;
+
+      try {
+         return loader();
+      } finally {
+         loadingToRender = false;
+      }
+   };
+}
+
 export const pageLoaders: Loaders = {
    home: () => import('../pages/HomePage').then((m) => ({ default: m.HomePage })),
    notFound: () => import('./NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
@@ -112,12 +142,12 @@ export const pageLoaders: Loaders = {
    book: () => import('../pages/insights/BookProfilePage').then((m) => ({ default: m.BookProfilePage })),
    // E-C (reads collectionId / print from useRoute() itself).
    study: () => import('../pages/StudyPage').then((m) => ({ default: m.StudyPage })),
-   timeline: () => import('../pages/timeline/TimelinePage').then((m) => ({ default: m.TimelinePage })),
-   research: () => import('../pages/research/ResearchPage').then((m) => ({ default: m.ResearchPage })),
-   researchSubmit: () => import('../pages/submissions/SubmitPage').then((m) => ({ default: m.SubmitPage })),
-   researchStatus: () => import('../pages/submissions/ReceiptPage').then((m) => ({ default: m.ReceiptPage })),
-   researchPrivacy: () => import('../pages/submissions/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
-   contribute: () => import('../pages/submissions/ContributePage').then((m) => ({ default: m.ContributePage })),
+   timeline: () => withMessages(import('../pages/timeline/TimelinePage'), 'timeline').then((m) => ({ default: m.TimelinePage })),
+   research: () => withMessages(import('../pages/research/ResearchPage'), 'timeline').then((m) => ({ default: m.ResearchPage })),
+   researchSubmit: () => withMessages(import('../pages/submissions/SubmitPage'), 'submissions').then((m) => ({ default: m.SubmitPage })),
+   researchStatus: () => withMessages(import('../pages/submissions/ReceiptPage'), 'submissions').then((m) => ({ default: m.ReceiptPage })),
+   researchPrivacy: () => withMessages(import('../pages/submissions/PrivacyPage'), 'submissions').then((m) => ({ default: m.PrivacyPage })),
+   contribute: () => withMessages(import('../pages/submissions/ContributePage'), 'submissions').then((m) => ({ default: m.ContributePage })),
    about: () => import('../pages/AboutPage').then((m) => ({ default: m.AboutPage })),
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
@@ -125,22 +155,34 @@ export const pageLoaders: Loaders = {
 type LazyPages = { [K in RegisteredPage]: LazyExoticComponent<ComponentType<PagePropsByRoute[K]>> };
 
 export const pages: LazyPages = {
-   home: lazy(pageLoaders.home),
-   notFound: lazy(pageLoaders.notFound),
-   verse: lazy(pageLoaders.verse),
-   read: lazy(pageLoaders.read),
-   insights: lazy(pageLoaders.insights),
-   book: lazy(pageLoaders.book),
-   study: lazy(pageLoaders.study),
-   timeline: lazy(pageLoaders.timeline),
-   research: lazy(pageLoaders.research),
-   researchSubmit: lazy(pageLoaders.researchSubmit),
-   researchStatus: lazy(pageLoaders.researchStatus),
-   researchPrivacy: lazy(pageLoaders.researchPrivacy),
-   contribute: lazy(pageLoaders.contribute),
-   about: lazy(pageLoaders.about),
-   styleguide: lazy(pageLoaders.styleguide),
+   home: lazy(toRender(pageLoaders.home)),
+   notFound: lazy(toRender(pageLoaders.notFound)),
+   verse: lazy(toRender(pageLoaders.verse)),
+   read: lazy(toRender(pageLoaders.read)),
+   insights: lazy(toRender(pageLoaders.insights)),
+   book: lazy(toRender(pageLoaders.book)),
+   study: lazy(toRender(pageLoaders.study)),
+   timeline: lazy(toRender(pageLoaders.timeline)),
+   research: lazy(toRender(pageLoaders.research)),
+   researchSubmit: lazy(toRender(pageLoaders.researchSubmit)),
+   researchStatus: lazy(toRender(pageLoaders.researchStatus)),
+   researchPrivacy: lazy(toRender(pageLoaders.researchPrivacy)),
+   contribute: lazy(toRender(pageLoaders.contribute)),
+   about: lazy(toRender(pageLoaders.about)),
+   styleguide: lazy(toRender(pageLoaders.styleguide)),
 };
+
+/**
+ * Call on every navigation (React.lazy runs a loader only once): the page's dictionary parts are in use, and a
+ * part that failed before is fetched again. When it arrives, `useT` re-renders the texts it covers.
+ */
+export function loadPageMessages(name: ShellPageName): Promise<void> {
+   if (!isRegisteredPage(name)) return Promise.resolve();
+
+   const loader: () => Promise<unknown> = pageLoaders[name];
+
+   return toRender(loader)().then(() => undefined, () => undefined);
+}
 
 export function isRegisteredPage(name: AppRoute['name'] | 'styleguide'): name is RegisteredPage {
    return name in pageLoaders;

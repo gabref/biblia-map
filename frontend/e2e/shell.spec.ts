@@ -246,6 +246,35 @@ test.describe('collapsible left menu: focus', () => {
 });
 
 test.describe('rail: timeline views flyout', () => {
+   test('is there on the first paint of a menu stored folded, even when its chunk is slow', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      // Slower than everything else at boot: the first render must wait for it rather than race it.
+      await page.route(/\/assets\/RailViewsFlyout-[^/]+\.js$/, async route => {
+         await new Promise(resolve => setTimeout(resolve, 1500));
+         await route.continue();
+      });
+      await page.addInitScript(() => {
+         localStorage.setItem('biblia-map:navRail', '1');
+         const target = window as Window & { flyoutWithSidebar?: boolean };
+         new MutationObserver((_, observer) => {
+            if (!document.querySelector('.sidebar')) return;
+            target.flyoutWithSidebar = document.querySelector('.sidebar .rail-views__button') !== null;
+            observer.disconnect();
+         }).observe(document, { subtree: true, childList: true });
+      });
+      await gotoReady(page, '/timeline/map');
+      // Recorded once, by the observer, at the commit that first put the menu on the page.
+      await expect.poll(() => page.evaluate(() => (window as Window & { flyoutWithSidebar?: boolean }).flyoutWithSidebar)).toBe(true);
+   });
+
+   test('folding the menu by hand shows the flyout at once', async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo), 'desktop layout');
+      await gotoReady(page, '/timeline/map');
+      await page.getByRole('button', { name: 'Collapse the menu to icons' }).click();
+      await page.getByRole('button', { name: 'Timeline views' }).click();
+      await expect(page.getByRole('group', { name: 'Timeline views' })).toBeVisible();
+   });
+
    test('reaches another view from the folded menu with the keyboard', async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo), 'desktop layout');
       await page.addInitScript(() => localStorage.setItem('biblia-map:navRail', '1'));

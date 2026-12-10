@@ -20,7 +20,8 @@ export interface NavRailApi {
 
 const NavRailContext = createContext<NavRailApi>({ collapsed: false, setCollapsed: () => undefined, pushRail: () => () => undefined });
 
-function readRail(): boolean {
+/** The user's stored choice: the menu starts folded (readable before React renders, for boot preloads). */
+export function storedRailCollapsed(): boolean {
    try {
       return localStorage.getItem(RAIL_KEY) === '1';
    } catch {
@@ -30,7 +31,7 @@ function readRail(): boolean {
 
 /** Owns the rail state and remembers the user's choice. Call once, in the shell, and hand the result to `NavRailProvider`. */
 export function useNavRailState(): NavRailApi {
-   const [ stored, setStored ] = useState(readRail);
+   const [ stored, setStored ] = useState(storedRailCollapsed);
    const [ requests, setRequests ] = useState<ReadonlySet<symbol>>(() => new Set());
    const collapsed = stored || requests.size > 0;
 

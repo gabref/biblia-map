@@ -3,9 +3,8 @@ import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useS
 
 import { DatasetBadge } from './components/DatasetBadge';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { RailViewsFlyout } from './components/RailViewsFlyout';
 import { LoadingShimmer } from './components/LoadingShimmer';
-import { ShellSettingsSheet } from './components/ShellSettingsSheet';
+import { WIDE_SIDEBAR, railViewsFlyout, shellSettingsSheet, useDeferred } from './components/shellExtras';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
@@ -23,7 +22,7 @@ import type { HomePageProps } from './pages/HomePage';
 import { AppLink } from './routing/AppLink';
 import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
 import { SOURCE_REPO_URL } from './routing/externalLinks';
-import { pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
+import { loadPageMessages, pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
 import {
    DEFAULT_VERSE,
    NAVIGATE_EVENT,
@@ -210,8 +209,13 @@ export function App(): React.ReactElement {
    const phone = useMediaQuery('(max-width: 760px)');
    const rail = useNavRailState();
    // The rail exists only where the menu is a left column; below 1101 px it is a top bar + tab bar.
-   const sidebarWide = useMediaQuery('(min-width: 1101px)');
+   const sidebarWide = useMediaQuery(WIDE_SIDEBAR);
    const railOn = sidebarWide && rail.collapsed;
+   // Fetched as soon as the menu can fold (or the phone sheet can open), well before the first click.
+   const RailViewsFlyout = useDeferred(railViewsFlyout, sidebarWide);
+   // Each tap on the settings button retries a sheet chunk that failed to load.
+   const [ settingsTaps, setSettingsTaps ] = useState(0);
+   const ShellSettingsSheet = useDeferred(shellSettingsSheet, phone, settingsTaps);
    // Keep keyboard focus when the control that has it disappears (a cross-tab collapse, or the 1101 px breakpoint).
    const sidebarHadFocus = useRef(false);
    useEffect(() => {
@@ -239,6 +243,10 @@ export function App(): React.ReactElement {
    const [ settingsOpen, setSettingsOpen ] = useState(false);
    // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
    useEffect(preloadPagesWhenIdle, []);
+   // Each navigation keeps the page's dictionary parts in use and retries one that failed before.
+   useEffect(() => {
+      void loadPageMessages(pageName);
+   }, [ pageName ]);
    const mainRef = useRef<HTMLElement | null>(null);
    const topbar = useMediaQuery('(max-width: 1100px)');
    // The sidebar mounts after the dataset registry loads, so bind to the element's lifecycle.
@@ -505,7 +513,10 @@ export function App(): React.ReactElement {
                className="shell-settings-button"
                aria-label={t('shell.settings.open')}
                aria-haspopup="dialog"
-               onClick={() => setSettingsOpen(true)}
+               onClick={() => {
+                  setSettingsOpen(true);
+                  setSettingsTaps((taps) => taps + 1);
+               }}
             >
                <SlidersHorizontal size={20} aria-hidden="true" />
             </button>
@@ -541,7 +552,7 @@ export function App(): React.ReactElement {
                         {item.id === 'timeline' && route.name === 'timeline' && route.view !== 'review' && (
                            <>
                               <TimelineSubnav active={route.view} params={linkParams} />
-                              {railOn ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
+                              {railOn && RailViewsFlyout ? <RailViewsFlyout active={route.view} params={linkParams} /> : null}
                            </>
                         )}
                      </Fragment>
@@ -586,7 +597,8 @@ export function App(): React.ReactElement {
             </button>
          </CreditLinks>
 
-         {phone ? (
+         {/* A tap before the chunk is in keeps `settingsOpen`: the sheet opens as it mounts. */}
+         {phone && ShellSettingsSheet ? (
             <ShellSettingsSheet
                open={settingsOpen}
                onClose={() => setSettingsOpen(false)}

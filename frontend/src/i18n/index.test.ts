@@ -307,10 +307,146 @@ describe('lazy dictionaries', () => {
 
    it('shares one request between concurrent loads', async () => {
       const i18n = await freshI18n();
-      const first = i18n.loadLocale('it');
+      const first = i18n.loadPart('it', 'core');
 
-      expect(i18n.loadLocale('it')).toBe(first);
+      expect(i18n.loadPart('it', 'core')).toBe(first);
       await first;
       expect(i18n.translate('it', 'shell.loading')).toBe('Caricamento…');
+   });
+});
+
+describe('dictionary parts', () => {
+   async function freshI18n(): Promise<typeof import('./index')> {
+      vi.resetModules();
+
+      return import('./index');
+   }
+
+   afterEach(() => {
+      vi.doUnmock('virtual:i18n/it-timeline');
+      vi.doUnmock('virtual:i18n/en-timeline');
+   });
+
+   it('warming a part does not make a language switch wait for it', async () => {
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline', { use: false });
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(true);
+
+      i18n.setLocale('it');
+      await waitFor(() => expect(i18n.getRenderedLocale()).toBe('it'));
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+   });
+
+   it('switches to a language whose part keeps failing, with the English part standing in', async () => {
+      vi.doMock('virtual:i18n/it-timeline', () => {
+         throw new Error('offline');
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline');
+      const { result, unmount } = renderHook(() => ({ locale: i18n.useLocale(), t: i18n.useT() }));
+
+      act(() => i18n.setLocale('it'));
+      await waitFor(() => expect(result.current.locale).toBe('it'));
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+      expect(result.current.t('shell.nav.read')).toBe('Leggi');
+      expect(result.current.t('timeline.set.checked')).toBe('Verified only');
+
+      // And back and forth again: never stuck.
+      act(() => i18n.setLocale('en'));
+      expect(result.current.locale).toBe('en');
+      act(() => i18n.setLocale('it'));
+      await waitFor(() => expect(result.current.locale).toBe('it'));
+      unmount();
+   });
+
+   it('re-renders translations when a part that failed arrives on a retry', async () => {
+      let fail = true;
+      vi.doMock('virtual:i18n/en-timeline', async (importOriginal) => {
+         if (fail) throw new Error('offline');
+
+         return importOriginal();
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      // The text as rendered: it only changes if the hook re-renders.
+      const { result, unmount } = renderHook(() => i18n.useT()('timeline.set.checked'));
+
+      await expect(i18n.loadMessages('timeline')).rejects.toThrow();
+      expect(result.current).toBe('timeline.set.checked');
+
+      fail = false;
+      await i18n.loadMessages('timeline');
+      await waitFor(() => expect(result.current).toBe('Verified only'));
+      unmount();
+   });
+
+   it('boots with core only; a page part loads on demand', async () => {
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      expect(i18n.isPartLoaded('en', 'core')).toBe(true);
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(false);
+      expect(i18n.isPartLoaded('en', 'submissions')).toBe(false);
+      // Shell keys of the on-demand namespaces ship in core (parts.ts CORE_KEEP).
+      expect(i18n.t('timeline.view.map.title')).toBe(en['timeline.view.map.title']);
+      expect(i18n.t('timeline.set.checked')).toBe('timeline.set.checked');
+
+      await i18n.loadMessages('timeline');
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(true);
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+      expect(i18n.t('timeline.set.checked')).toBe('Verified only');
+   });
+
+   it('a language switch waits for every part in use (no raw keys in between)', async () => {
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('submissions');
+      const { result, unmount } = renderHook(() => ({ locale: i18n.useLocale(), t: i18n.useT() }));
+
+      act(() => i18n.setLocale('it'));
+      expect(result.current.locale).toBe('en');
+      expect(result.current.t('submit.instructions.title')).toBe(en['submit.instructions.title']);
+
+      await waitFor(() => expect(result.current.locale).toBe('it'));
+      expect(i18n.isPartLoaded('it', 'core')).toBe(true);
+      expect(i18n.isPartLoaded('it', 'submissions')).toBe(true);
+      // Not in use: not fetched.
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+      expect(result.current.t('submit.instructions.title')).toBe(itMessages['submit.instructions.title']);
+      unmount();
+   });
+
+   it('a part asked for during a switch loads in both languages', async () => {
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      i18n.setLocale('it');
+      await i18n.loadMessages('timeline');
+      // The UI may still be English: both have the part.
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(true);
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(true);
+      await waitFor(() => expect(i18n.getRenderedLocale()).toBe('it'));
+      expect(i18n.t('timeline.set.checked')).toBe('Solo verificata');
+   });
+
+   it('falls back to the English part when the Italian one cannot be fetched', async () => {
+      window.history.replaceState({}, '', '/timeline?lang=it');
+      const i18n = await freshI18n();
+
+      vi.doMock('virtual:i18n/it-timeline', () => {
+         throw new Error('offline');
+      });
+      await expect(i18n.initI18n()).resolves.toBe('it');
+      await expect(i18n.loadMessages('timeline')).resolves.toBeUndefined();
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(true);
+      expect(i18n.t('timeline.set.checked')).toBe('Verified only');
+      expect(i18n.t('shell.nav.read')).toBe('Leggi');
    });
 });

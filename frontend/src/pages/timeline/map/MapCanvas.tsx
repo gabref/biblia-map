@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { geoPath, type GeoProjection } from 'd3-geo';
-import { Globe, House, Maximize2, Minimize2, X } from 'lucide-react';
+import { Globe, House, Maximize2, Minimize2, RotateCcw, X } from 'lucide-react';
 import type { MultiLineString } from 'geojson';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
@@ -14,7 +14,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { inside, isUncertain, legStyle, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Box, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
@@ -23,7 +23,10 @@ export interface MapCanvasProps {
    base: 'old' | 'new'; onBase(base: 'old' | 'new'): void; layers: ReadonlySet<MapLayer>;
    selected: Person | null; journey: Journey | null; legSel: number | null;
    pick: MapPick | null; onPick(pick: MapPick | null): void; onSelect(id: string): void;
-   lens: Lens; onLens(lens: Lens): void; visiblePeople: ReadonlySet<string>; colorOf(id: string): string;
+   lens: Lens; onLens(lens: Lens): void;
+   /** Where the lens looks (MAP-1); `onLensCentre` lets the user move it by its frame, inside it, or with the arrow keys. */
+   lensCentre?: Position; onLensCentre?(centre: Position): void;
+   visiblePeople: ReadonlySet<string>; colorOf(id: string): string;
    allJourneys?: boolean; divisions?: Territory | null; onBack?(): void;
    enlarged?: boolean; onEnlarge?(): void;
    content?: ReturnType<typeof mapContent>;
@@ -71,12 +74,20 @@ interface PlaceLabel { name: string; extra: string; x?: number; y: number }
  * Where each place's label goes, claimed in `boxes` in drawing order. The main map passes the same box set on to the
  * people labels, so a person's name never covers a place's.
  */
+/** At world zoom only these places keep a name, so the Bible lands box does not fill with labels (review m-6). */
+const WORLD_NAMES = new Set([ 'rome', 'jerusalem' ]);
 function layoutPlaceLabels(places: ReturnType<typeof mapContent>['main']['places'], projection: GeoProjection,
-   props: Pick<MapCanvasProps, 'base' | 'layers'>, locale: Locale, boxes: LabelBoxes, scale = 1): Map<string, PlaceLabel> {
+   props: Pick<MapCanvasProps, 'base' | 'layers'>, locale: Locale, boxes: LabelBoxes, scale = 1, world = false): Map<string, PlaceLabel> {
    const [ halfWidth, halfHeight ] = projection.translate();
    const modern = props.base === 'new';
    const labels = new Map<string, PlaceLabel>();
+   // The dots first: a name never prints over a place's dot (review m-7).
    for (const { place } of places) {
+      const [ x, y ] = projection([ place.lon!, place.lat! ])!;
+      boxes.fits(x - 4 * scale, y - 4 * scale, 8 * scale, 8 * scale, 0);
+   }
+   for (const { place } of places) {
+      if (world && !WORLD_NAMES.has(place.id)) { labels.set(place.id, { name: '', extra: '', x: undefined, y: 0 }); continue; }
       const [ x, y ] = projection([ place.lon!, place.lat! ])!;
       const showAncient = !modern && props.layers.has('places');
       const today = modern || props.layers.has('mcity') ? txt(place.today?.name, locale) : '';
@@ -184,7 +195,8 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const ownLand = useBaseMap('land', !props.landMap);
    const land = props.landMap ?? ownLand, borders = useBaseMap('borders', base === 'new' || layers.has('mbord'));
    const container = useRef<HTMLDivElement>(null), surface = useRef<HTMLDivElement | null>(null);
-   const drag = useRef<{ x: number; y: number; view: MapView; moved: boolean } | null>(null);
+   // A press on the map; `frame` (the lens centre then) when it started on the lens frame: past 4 px it moves the lens.
+   const drag = useRef<{ x: number; y: number; view: MapView; moved: boolean; frame?: Position } | null>(null);
    // Pointers down on the map: two of them pinch (zoom around their midpoint, pan by its movement).
    const pointers = useRef(new Map<number, Position>());
    const pinch = useRef<{ d: number; mid: Position; view: MapView } | null>(null);
@@ -229,7 +241,78 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const lensSvg = useRef<SVGSVGElement>(null);
    const lensShown = useStageSize(lensSvg, !!detail, true);
    const lensLabelScale = lensShown ? Math.max(1, width / lensShown.w) : labelScale;
-   const lensProjection = useMemo(() => mapProjection(lensView, width, height), [ max ]);
+   const lensProjection = useMemo(() => mapProjection(lensView, width, height), [ max, lensView.lon, lensView.lat ]);
+   // The lens centre as drawn (clamped to the world); dragging its frame or inside it moves it (MAP-1).
+   const lensCentre: Position = [ lensView.lon, lensView.lat ];
+   const lensDrag = useRef<{ id: number; x: number; y: number; centre: Position; moved: boolean } | null>(null);
+   const lensDragged = useRef(false);
+   // The lens's box on the stage in SVG units, measured (its CSS place differs on phones), for the connector line.
+   const lensBoxRef = useRef<HTMLDivElement>(null);
+   const [ lensBox, setLensBox ] = useState<{ left: number; top: number; right: number; bottom: number } | null>(null);
+   useLayoutEffect(() => {
+      const element = lensBoxRef.current, stage = surface.current;
+      if (!element || !stage) { setLensBox(null); return; }
+      function measure() {
+         const a = element!.getBoundingClientRect(), b = stage!.getBoundingClientRect();
+         if (!b.width || !a.width) return;
+         const k = size.w / b.width;
+         const next = { left: (a.left - b.left) * k, top: (a.top - b.top) * k, right: (a.right - b.left) * k, bottom: (a.bottom - b.top) * k };
+         setLensBox(previous => previous && [ 'left', 'top', 'right', 'bottom' ].every(key =>
+            Math.abs(previous[key as keyof typeof next] - next[key as keyof typeof next]) < 0.5) ? previous : next);
+      }
+      measure();
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(element); observer.observe(stage);
+      return () => observer.disconnect();
+   }, [ size.w, size.h, max, !!detail ]);
+   // Lens moves while dragging go out once per frame (review m-3); `flushLens` sends the last one at once.
+   const pendingLens = useRef<Position | null>(null), lensFrame = useRef<number | null>(null);
+   function flushLens() {
+      if (lensFrame.current !== null) { cancelAnimationFrame(lensFrame.current); lensFrame.current = null; }
+      const next = pendingLens.current;
+      pendingLens.current = null;
+      if (next) props.onLensCentre?.(next);
+   }
+   function queueLens(next: Position) {
+      pendingLens.current = next;
+      lensFrame.current ??= requestAnimationFrame(() => { lensFrame.current = null; flushLens(); });
+   }
+   useEffect(() => () => { if (lensFrame.current !== null) cancelAnimationFrame(lensFrame.current); }, []);
+   function moveLens(next: Position) { queueLens(clampLensCentre(next, lens)); }
+   /** Moved by its frame: part of the frame stays on the map (review I-1). */
+   const tools = useRef<HTMLDivElement>(null);
+   /** The tool groups' boxes in stage units, read once per layout (code re-review m-1), not on every pointer move. */
+   const toolBoxes = useRef<Box[] | null>(null);
+   useLayoutEffect(() => { toolBoxes.current = null; }, [ size, phone, props.enlarged, lens, divisions ]);
+   useEffect(() => {
+      const reset = () => { toolBoxes.current = null; };
+      window.addEventListener('resize', reset);
+      return () => window.removeEventListener('resize', reset);
+   }, []);
+   function readToolBoxes(): Box[] {
+      if (toolBoxes.current) return toolBoxes.current;
+      const stage = surface.current?.getBoundingClientRect(), groups = tools.current?.querySelectorAll('.tl-seg, .map-crumb');
+      if (!stage?.width || !groups?.length) return [];
+      const k = size.w / stage.width;
+      return toolBoxes.current = [ ...groups ].map(group => {
+         const r = group.getBoundingClientRect();
+         return { left: (r.left - stage.left) * k, right: (r.right - stage.left) * k, top: (r.top - stage.top) * k, bottom: (r.bottom - stage.top) * k };
+      }).filter(box => box.right > box.left);
+   }
+   function moveFrame(next: Position, from = view): Position {
+      const kept = keepFrameOnStage(next, lens, from, size);
+      // Clear of the tool groups drawn over the map (review m-4), any way out that stays on the stage (m-1).
+      const boxes = readToolBoxes(), centre = projection(kept);
+      if (!boxes.length || !centre) return kept;
+      const scale = lensScale(lens);
+      const halfX = width / scale.x / 2 * pxPerDegree(from), halfY = height / scale.y / 2 * KYW * from.zoom;
+      const [ dx, dy ] = clearOfBoxes({ left: centre[0] - halfX, right: centre[0] + halfX, top: centre[1] - halfY, bottom: centre[1] + halfY },
+         boxes, 4, { left: 0, top: 0, right: size.w, bottom: size.h });
+      return dx || dy ? keepFrameOnStage([ kept[0] + dx / pxPerDegree(from), kept[1] - dy / (KYW * from.zoom) ], lens, from, size) : kept;
+   }
+   const lensPlace = lensRegion(lensCentre, store.core().regions);
+   const lensTitle = lensPlace === 'home' ? t('timeline.map.lens.title') : lensPlace ? txt(lensPlace.name, locale) : t('timeline.map.lens.name');
    const [ w, s, e, n ] = viewBounds(lensView, width, height);
    const [ left, top ] = projection([ w, n ])!, [ right, bottom ] = projection([ e, s ])!;
    const start = startView(measured);
@@ -248,7 +331,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const atlasError = land.error ? land : borders;
    // One box set for the main map: place labels claim theirs first, then people labels fit around them.
    const peopleLabels = createLabelBoxes();
-   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale);
+   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale, world);
    function endPointer(id: number) {
       pointers.current.delete(id);
       if (pinch.current && pointers.current.size < 2) {
@@ -265,10 +348,14 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const iconSize = phone ? 18 : 14;
    // A short measured stage (a phone held sideways) shrinks the lens so it stays inside the map.
    const lensFit = measured ? Math.min(1, (measured.h - 16) / height) : 1;
+   const frameShown = showLens && right >= 0 && left <= size.w && bottom >= 0 && top <= size.h;
+   // The frame's handle: the part of the frame on the stage, at least a 44px target (CSS), in stage percentages.
+   const frameBox = { left: Math.max(0, left), right: Math.min(size.w, right), top: Math.max(0, top), bottom: Math.min(size.h, bottom) };
+   const arrows: Record<string, Position> = { ArrowLeft: [ -LENS_STEP, 0 ], ArrowRight: [ LENS_STEP, 0 ], ArrowUp: [ 0, LENS_STEP ], ArrowDown: [ 0, -LENS_STEP ] };
    return <section className="map-well">
       <div className="map-well-head"><span className="caption">{home ? t('timeline.map.view.start') : view.zoom === zoomMin(size)
          ? t('timeline.map.view.world') : t('timeline.map.view.zoom', { percent: Math.round(view.zoom / start.zoom * 100) })}
-         {props.enlarged && ' · ' + t('timeline.map.view.enlarged')}</span>
+         {props.enlarged && ' · ' + t('timeline.map.view.enlarged') + ' · ' + formatYear(year, locale)}</span>
          {/* On a phone the stage already takes the screen: "Enlarge" would only hide the panels below. */}
          {props.onEnlarge && !phone && <button onClick={props.onEnlarge}>{t(props.enlarged ? 'timeline.map.reduce' : 'timeline.map.enlarge')}</button>}</div>
       <div className="map-stage" ref={container} style={labelScale > 1 ? { '--map-label-scale': labelScale } as React.CSSProperties : undefined}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
@@ -293,7 +380,14 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
                return;
             }
             if (pointers.current.size > 2) return;
-            drag.current = { x: event.clientX, y: event.clientY, view, moved: false };
+            // On the lens frame (grown to a 44 px target): a click still picks what is under it, a drag moves the lens.
+            const [ px, py ] = pointInMap(event.currentTarget, event.clientX, event.clientY, size);
+            const rect = event.currentTarget.getBoundingClientRect(), grow = 22 * size.w / (rect.width || size.w);
+            const midX = (frameBox.left + frameBox.right) / 2, midY = (frameBox.top + frameBox.bottom) / 2;
+            const onFrame = frameShown && !!props.onLensCentre
+               && Math.abs(px - midX) <= Math.max((frameBox.right - frameBox.left) / 2, grow)
+               && Math.abs(py - midY) <= Math.max((frameBox.bottom - frameBox.top) / 2, grow);
+            drag.current = { x: event.clientX, y: event.clientY, view, moved: false, frame: onFrame ? lensCentre : undefined };
             suppressClick.current = false;
          }}
          onPointerMove={event => {
@@ -325,10 +419,15 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             const start = drag.current;
             if (!start || !event.buttons) return;
             const dx = event.clientX - start.x, dy = event.clientY - start.y;
-            if (!start.moved && Math.hypot(dx, dy) < 3) return;
+            if (!start.moved && Math.hypot(dx, dy) < (start.frame ? 4 : 3)) return;
             start.moved = true;
             event.currentTarget.setPointerCapture?.(event.pointerId);
             const rect = event.currentTarget.getBoundingClientRect();
+            if (start.frame) {
+               const ux = dx * size.w / (rect.width || size.w), uy = dy * size.h / (rect.height || size.h);
+               queueLens(moveFrame([ start.frame[0] + ux / pxPerDegree(start.view), start.frame[1] - uy / (KYW * start.view.zoom) ], start.view));
+               return;
+            }
             onView(clampView({ ...start.view, lon: start.view.lon - dx * size.w / (rect.width || size.w) / pxPerDegree(start.view),
                lat: start.view.lat + dy * size.h / (rect.height || size.h) / (KYW * start.view.zoom) }, size));
          }}
@@ -336,6 +435,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             if (endPointer(event.pointerId)) return;
             const current = drag.current;
             if (!current) return;
+            if (current.frame) flushLens();
             suppressClick.current = current.moved; drag.current = null;
             if (current.moved || event.pointerType !== 'touch') return;
             // A second tap close in time and place zooms in there. Its click must not pick what it lands on.
@@ -345,7 +445,8 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
                onView(zoomAt(view, DOUBLE_TAP_ZOOM, pointInMap(event.currentTarget, event.clientX, event.clientY, size), size));
             } else lastTap.current = { at: now, x: event.clientX, y: event.clientY };
          }}
-         onPointerCancel={event => { endPointer(event.pointerId); drag.current = null; lastTap.current = null; }}
+         onPointerCancel={event => { endPointer(event.pointerId); if (drag.current?.frame) flushLens(); drag.current = null; lastTap.current = null; }}
+         onLostPointerCapture={() => { if (drag.current?.frame) flushLens(); }}
          onClickCapture={event => { if (suppressClick.current) { event.stopPropagation(); suppressClick.current = false; } }}
          onClick={() => props.onPick(null)}>
          <svg viewBox={`0 0 ${size.w} ${size.h}`} role="img" aria-label={t('timeline.map.takeaway', { year: formatYear(year, locale),
@@ -370,11 +471,35 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
                const [ x, y ] = projection([ lon, lat ])!;
                return <text key={key} x={x} y={y} textAnchor="middle" className="map-label" fill="var(--ink-2)">{t(`timeline.map.world.${key}`)}</text>;
             })}
-            {showLens && right >= 0 && left <= size.w && bottom >= 0 && top <= size.h && <rect x={left} y={top} width={right-left} height={bottom-top}
-               fill="none" stroke="var(--ink-2)" strokeDasharray="4 3" pointerEvents="none" />}
+            {frameShown && lensBox && (() => {
+               const d = lensConnector({ left, top, right, bottom }, lensBox);
+               return d && <path d={d} className="map-lens-connector" fill="none" stroke="var(--ink-3)" strokeDasharray="2 3" pointerEvents="none" />;
+            })()}
+            {world && (() => {
+               // Where the Bible lands are, at world zoom (prototype): a dashed box with its name.
+               const [ w, s, e, n ] = BIBLE_LANDS_BOX;
+               const [ x1, y1 ] = projection([ w, n ])!, [ x2, y2 ] = projection([ e, s ])!;
+               return <g className="map-bible-lands" pointerEvents="none">
+                  <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} fill="none" stroke="var(--ink-2)" strokeDasharray="3 3" opacity={0.9} />
+                  <text x={x1 + 2} y={y2 + 13 * labelScale} className="map-label" fill="var(--ink-2)">{t('timeline.map.lens.title')}</text>
+               </g>;
+            })()}
+            {frameShown && <rect x={left} y={top} width={right - left} height={bottom - top} className="map-lens-frame-mark"
+               fill="color-mix(in oklab, var(--ink) 7%, transparent)" stroke="var(--ink-2)" strokeWidth={1.2} pointerEvents="none" />}
          </svg>
       </div>
-      <div className="map-tools">
+      {/* The frame's keyboard handle (arrow keys): pointers pass through to the map, which drags the frame (review C-1). */}
+      {frameShown && props.onLensCentre && <div className="map-lens-frame" tabIndex={0} role="group" aria-label={t('timeline.map.lens.frame')}
+         aria-description={lensTitle}
+         style={{ left: (frameBox.left + frameBox.right) / 2 / size.w * 100 + '%', top: (frameBox.top + frameBox.bottom) / 2 / size.h * 100 + '%',
+            width: (frameBox.right - frameBox.left) / size.w * 100 + '%', height: (frameBox.bottom - frameBox.top) / size.h * 100 + '%' }}
+         onKeyDown={event => {
+            const step = arrows[event.key];
+            if (!step) return;
+            event.preventDefault();
+            props.onLensCentre!(moveFrame([ lensCentre[0] + step[0], lensCentre[1] + step[1] ]));
+         }} />}
+      <div className="map-tools" ref={tools}>
          {/* Phones: a vertical stack at the bottom right (thumb side), "+" on top. */}
          <div role="group" aria-label={t('timeline.map.zoom')} className="tl-seg map-zoom-tools">
             {phone ? zoomButtons : [ ...zoomButtons ].reverse()}
@@ -385,22 +510,53 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             <button key={b} aria-pressed={base === b} onClick={() => props.onBase(b)}>{t(`timeline.map.base.${b}`)}</button>)}</div>
          {divisions && <div className="map-crumb"><button onClick={props.onBack}>‹ {t('timeline.map.crumb.back')}</button> · {txt(divisions.name, locale)} › {t('timeline.map.crumb.count', { count: divisions.divisions.length })}</div>}
       </div>
-      {detail ? <div className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
+      {detail ? <div ref={lensBoxRef} className="map-lens" style={{ width: width * lensFit / size.w * 100 + '%' }}>
          <svg ref={lensSvg} viewBox={`0 0 ${width} ${height}`} aria-hidden="true"
-            style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties} onClick={() => props.onPick(null)}>
+            style={{ '--map-label-scale': lensLabelScale } as React.CSSProperties}
+            onPointerDown={event => {
+               if (event.button !== 0 || !props.onLensCentre) return;
+               // A second finger cancels: the lens only pans with one. A primary pointer always starts afresh (a lost
+               // pointerup must not turn the next drag into a "second finger", review m-2).
+               lensDrag.current = !event.isPrimary && lensDrag.current && lensDrag.current.id !== event.pointerId ? null
+                  : { id: event.pointerId, x: event.clientX, y: event.clientY, centre: lensCentre, moved: false };
+               lensDragged.current = false;
+            }}
+            onPointerMove={event => {
+               const start = lensDrag.current;
+               if (start?.id !== event.pointerId) return;
+               const dx = event.clientX - start.x, dy = event.clientY - start.y;
+               if (!start.moved && Math.hypot(dx, dy) < 3) return;
+               if (!start.moved) { start.moved = true; event.currentTarget.setPointerCapture?.(event.pointerId); }
+               const rect = event.currentTarget.getBoundingClientRect(), k = lensScale(lens);
+               moveLens([ start.centre[0] - dx * width / (rect.width || width) / k.x, start.centre[1] + dy * height / (rect.height || height) / k.y ]);
+            }}
+            onPointerUp={event => {
+               const start = lensDrag.current;
+               if (start?.id !== event.pointerId) return;
+               lensDragged.current = start.moved; lensDrag.current = null;
+               flushLens();
+            }}
+            onPointerCancel={() => { lensDrag.current = null; flushLens(); }}
+            onLostPointerCapture={() => { lensDrag.current = null; flushLens(); }}
+            onClickCapture={event => { if (lensDragged.current) { event.stopPropagation(); lensDragged.current = false; } }}
+            onClick={() => props.onPick(null)}>
             <Coastline path={fineLand ?? land.land} view={lensView} size={{ w: width, h: height }} />
             <Geography {...geography} inset projection={lensProjection} features={detail} labelScale={lensLabelScale} />
          </svg>
          <div className="map-lens-head">
+            {/* Only the place is announced when the lens moves; zooming changes the magnification, which stays quiet (n-1). */}
             <div className="map-lens-title">
-               <span>{t('timeline.map.lens.title')}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
+               <span aria-live="polite">{lensTitle}</span>{' '}<span className="map-lens-zoom">×{(magnification / pxPerDegree(view)).toFixed(1)}</span>
             </div>
             <div className="map-lens-actions">
                <button aria-label={t(max ? 'timeline.map.lens.restore' : 'timeline.map.lens.max')} onClick={() => props.onLens(max ? 'on' : 'max')}>
                   {max ? <Minimize2 size={12} /> : <Maximize2 size={12} />}</button>
                <button aria-label={t('timeline.map.lens.close')} onClick={() => props.onLens('off')}><X size={12} /></button>
             </div>
-         </div></div> : <button className="map-lens-show" onClick={() => {
+         </div>
+         {/* Back to the Bible lands, in the lens's corner so the head keeps room for its title (review I-3). */}
+         {props.onLensCentre && !lensAtHome(lensCentre) && <button className="map-lens-reset" aria-label={t('timeline.map.lens.reset')}
+            onClick={() => props.onLensCentre!(LENS_CENTRE)}><RotateCcw size={12} /></button>}</div> : <button className="map-lens-show" onClick={() => {
             if (!lensFits) onView(start);
             props.onLens('on');
          }}>{t('timeline.map.lens.show')}</button>}

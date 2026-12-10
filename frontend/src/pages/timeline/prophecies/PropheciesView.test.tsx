@@ -37,6 +37,37 @@ it('shows hits for the chosen convergence year and opens their prophecy', async 
    expect(location.search).not.toContain('mode=conv');
 });
 
+it('labels round years on the fan axis with gridlines and puts the selected landing years on it in bold (P-1, P-2)', async () => {
+   renderView('?sel=seventy-years');
+   const chart = await screen.findByRole('img', { name: /Seventy years/ });
+   const labels = [ ...chart.querySelectorAll('[data-tick] text') ].sort((a, b) => Number(a.getAttribute('x')) - Number(b.getAttribute('x')));
+   const years = labels.map(text => text.textContent!);
+   expect(years.length).toBeGreaterThan(6);
+   expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
+   expect(labels[0]).toHaveAttribute('text-anchor', 'start');
+   expect(years.filter(text => text.endsWith('B.C.E.'))).toHaveLength(1);
+   // A gridline for each labelled tick, behind the curves.
+   expect(chart.querySelectorAll('path[stroke="var(--line)"][opacity="0.5"]').length).toBeGreaterThanOrEqual(years.length);
+   const landing = [ ...chart.querySelectorAll('[data-landing-year] text') ];
+   // Exact years (owner rule 2026-12-09), never blanked; the era stays on the first B.C.E. label only.
+   expect(landing.map(text => text.textContent!.replace(' B.C.E.', ''))).toEqual(expect.arrayContaining([ '607', '539' ]));
+   for (const text of landing) expect(text).toHaveAttribute('font-weight', '700');
+   expect(chart.querySelector('[data-landing-year] path')).toHaveAttribute('stroke', 'var(--select)');
+});
+
+it('labels the canon band\'s writing years, the selected chapter\'s in bold, landings as unlabelled gilt lines (I-5)', async () => {
+   renderView('?sel=seventy-years');
+   const band = await screen.findByRole('img', { name: /chapters/i });
+   const dates = [ ...band.querySelectorAll('.pf-band-date') ];
+   expect(dates.length).toBeGreaterThanOrEqual(6);
+   const bold = dates.filter(text => text.getAttribute('font-weight') === '700').map(text => text.textContent);
+   // The band's axis is when chapters were written: Jeremiah 25 in 625, never the landings 607 or 539.
+   expect(bold).toEqual([ '625 B.C.E.' ]);
+   expect(band.querySelectorAll('.pf-band-landing').length).toBeGreaterThanOrEqual(2);
+   expect(screen.getByText(/Gold lines: the years it was fulfilled/)).toBeInTheDocument();
+   expect(dates.some(text => /–/.test(text.textContent ?? '') && /607|539/.test(text.textContent ?? ''))).toBe(false);
+});
+
 it('folds the future zone without changing the list filter', async () => {
    renderView('?sel=statue-dream');
    const toggles = await screen.findByRole('group', { name: 'Show' });
@@ -397,4 +428,12 @@ it.each([1, 0.5])('narrow: landings within 22 screen px open a list (host scale 
       fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Back to the list' }));
       expect(await screen.findByRole('dialog', { name: /entries here/ })).toBeVisible();
    } finally { vi.unstubAllGlobals(); }
+});
+
+it('names a selected landing outside the window at the axis edge, outside the layer a drag moves (code re-review m-5)', async () => {
+   renderView('?sel=seventy-years&win=-1500..-1000');
+   const chart = await screen.findByRole('img', { name: /Seventy years/ });
+   const edge = await waitFor(() => { const el = chart.querySelector('.pf-axis-edge'); expect(el).not.toBeNull(); return el!; });
+   expect(edge.textContent).toMatch(/607.*539.*→|→/);
+   expect(edge.closest('[data-window-track]')).toBeNull();
 });

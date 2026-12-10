@@ -94,7 +94,8 @@ function FamilyTree({ store }: { store: TimelineStore }): React.ReactElement {
             <span>{line ? t('timeline.genealogy.lineNote.line', { title: txt(line.title, locale) }) : t(`timeline.genealogy.lineNote.${highlight}`)}</span>
             {line && <><ReviewMark review={line.review} /><UnverifiedLinksNote count={line.unverifiedLinks} /></>}
          </div>
-         <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport} />
+         <TreeCanvas layout={layout} selected={selected} name={name} summary={summary} select={pick} toggleRun={toggleRun} viewportRef={viewport}
+            highlight={line ? 'both' : highlight} />
       </div>
       <GenealogyPanels store={store} people={people} person={person} params={params} counts={counts} select={select} />
       </div>

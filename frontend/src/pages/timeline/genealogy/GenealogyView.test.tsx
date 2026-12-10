@@ -6,7 +6,13 @@ import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
 import { TreeCanvas } from './TreeCanvas';
-import { treeLayout } from './treeLayout';
+import { openView, treeLayout } from './treeLayout';
+
+// openView passes through, counted: the opening view must not be worked out again on every render (review I-1).
+vi.mock('./treeLayout', async importOriginal => {
+   const actual = await importOriginal<typeof import('./treeLayout')>();
+   return { ...actual, openView: vi.fn(actual.openView) };
+});
 
 beforeEach(clearTimelineCache);
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -82,7 +88,7 @@ it('phone: a tap on a person opens the selection sheet, which closes the generat
    expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeVisible();
 
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
-   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
+   fireEvent.click(within(chart).getByText('+1', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    expect(screen.getByRole('button', { name: 'Filters, 2 active' })).toBeVisible();
    fireEvent.click(within(chart).getByText('Later', { selector: 'text' }));
@@ -109,10 +115,18 @@ it('phone: the hidden generations in the filters sheet have a search field when 
    fireEvent.click(within(filters).getByRole('button', { name: 'Hidden generations (13)' }));
    const search = within(filters).getByRole('searchbox', { name: 'Search a name' });
    fireEvent.change(search, { target: { value: 'heir 12' } });
-   expect(within(filters).getByRole('button', { name: 'Heir 12 · 1 hidden generation' })).toBeVisible();
+   expect(within(filters).getByRole('button', { name: 'Root → Heir 12 · 1 hidden generation' })).toBeVisible();
    expect(within(filters).queryByRole('button', { name: /Heir 1 ·/ })).toBeNull();
+   // The count is announced; the status region is always there (review m-8).
+   expect(within(filters).getByRole('status')).toHaveTextContent('1 name matches');
    fireEvent.change(search, { target: { value: 'nobody' } });
    expect(within(filters).getByText('No name matches.')).toBeVisible();
+   // Showing a run keeps the keyboard in the list: on the next run.
+   fireEvent.change(search, { target: { value: 'heir 1' } });
+   const runs = within(filters).getAllByRole('button', { name: /^Root → Heir 1/ });
+   expect(runs.length).toBeGreaterThan(1);
+   fireEvent.click(runs[0]);
+   expect(document.activeElement).toHaveAccessibleName(/^Root → Heir 1/);
 });
 
 function renderView(query: string) {
@@ -219,12 +233,28 @@ it('opens a filtered run from the chart and closes it from the name below', asyn
    renderView('sel=later');
    fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
    const chart = screen.getByRole('img', { name: /Family tree for Later/ });
-   fireEvent.click(within(chart).getByText('1 hidden generation', { selector: 'text' }));
+   fireEvent.click(within(chart).getByText('+1', { selector: 'text' }));
    expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
    expect(within(chart).getByText('−1', { selector: 'text' })).toBeVisible();
    fireEvent.doubleClick(within(chart).getByText('Later', { selector: 'text' }));
    expect(within(chart).queryByText('Isaac', { selector: 'text' })).toBeNull();
-   expect(within(chart).getByText('1 hidden generation', { selector: 'text' })).toBeVisible();
+   expect(within(chart).getByText('+1', { selector: 'text' })).toBeVisible();
+});
+
+it('desktop: the hidden generations wait in a closed group under the level chips (G-1)', async () => {
+   const [abraham, isaac] = people.people;
+   const together = { ...abraham, id: 'later', importance: 'major', name: { en: 'Later' },
+      parents: [{ ...abraham.parents[0], person: 'isaac' }], children: [], descendants: [] };
+   mockTimelineFetch({ override: { 'all/people.json': { people: [abraham, isaac, together] } } });
+   renderView('sel=later');
+   fireEvent.click(await screen.findByRole('button', { name: 'Main only' }));
+   const group = screen.getByRole('button', { name: 'Hidden generations (1)' });
+   expect(group).toHaveAttribute('aria-expanded', 'false');
+   expect(screen.queryByRole('button', { name: 'Abraham → Later · 1 hidden generation' })).toBeNull();
+   fireEvent.click(group);
+   fireEvent.click(screen.getByRole('button', { name: 'Abraham → Later · 1 hidden generation' }));
+   const chart = screen.getByRole('img', { name: /Family tree for Later/ });
+   expect(within(chart).getByText('Isaac', { selector: 'text' })).toBeVisible();
 });
 
 it('keeps the gap marker clear of the hidden-generations pill when zooming a mixed run', async () => {
@@ -243,7 +273,12 @@ it('keeps the gap marker clear of the hidden-generations pill when zooming a mix
       return { left, right: left + Number(rect.getAttribute('width')) };
    }
    function checkPills() {
-      const hidden = bounds('1 hidden generation'), gap = bounds('⋯');
+      // Under 60% the tree is an overview without pills (review m-9).
+      if (parseInt(document.querySelector('.gen-zoom')!.textContent!) < 60) {
+         expect(within(chart).queryByText('+1', { selector: 'text' })).toBeNull();
+         return;
+      }
+      const hidden = bounds('+1'), gap = bounds('⋯');
       expect(hidden.right).toBeLessThan(gap.left);
    }
    checkPills();
@@ -353,4 +388,35 @@ it('draws the live transform and mounts newly exposed nodes before the drag ends
    const preview = layer.getAttribute('transform');
    fireEvent.pointerUp(window, { pointerId: 1, clientX: -590, clientY: 120 });
    expect(layer.getAttribute('transform')).toBe(preview);
+});
+
+it('works out the opening view once, not again on a re-render (review I-1)', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 320, 240) : new DOMRect();
+   });
+   const nodes = [ 100, 400 ].map((x, i) => ({
+      id: 'once-' + i, person: { ...people.people[0], name: { en: 'Once ' + i } }, row: i, lane: i, x, y: 26 + i * 30, onTimeline: true, lit: true,
+   }));
+   const layout = { width: 800, height: 120, colW: 150, rowH: 30, nodes, links: [], pills: [], spouses: [] };
+   const props = { layout, selected: 'once-1', name: 'Once 1', summary: 'Once', toggleRun: vi.fn() };
+   const { rerender } = render(<TreeCanvas {...props} select={vi.fn()} />);
+   const calls = vi.mocked(openView).mock.calls.length;
+   rerender(<TreeCanvas {...props} select={vi.fn()} />);
+   rerender(<TreeCanvas {...props} select={vi.fn()} />);
+   expect(vi.mocked(openView).mock.calls.length).toBe(calls);
+});
+
+it('the overview names the selected person, the line\'s ends and only the highlighted names that do not collide (design re-review m-9)', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 700, 500) : new DOMRect();
+   });
+   const node = (id: string, row: number, y: number) => ({ id, person: { ...people.people[0], name: { en: 'Name ' + id } }, row, lane: 0,
+      x: 100, y, onTimeline: true, lit: true });
+   const nodes = [ node('a', 0, 26), node('b', 1, 29), node('c', 2, 32), node('d', 3, 600) ];
+   render(<TreeCanvas layout={{ width: 800, height: 2000, colW: 150, rowH: 30, nodes, links: [], pills: [], spouses: [] }}
+      selected="d" name="Name d" summary="Overview" select={vi.fn()} toggleRun={vi.fn()} />);
+   for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
+   expect(parseInt(document.querySelector('.gen-zoom')!.textContent!)).toBeLessThan(60);
+   const names = [ ...document.querySelectorAll('.gen-person text') ].map(text => text.textContent);
+   expect(names).toEqual([ 'Name a', 'Name d' ]);
 });

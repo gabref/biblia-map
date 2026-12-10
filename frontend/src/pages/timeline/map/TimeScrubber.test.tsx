@@ -6,13 +6,16 @@ import { TimeScrubber } from './TimeScrubber';
 
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-async function renderScrubber({ phone = false, width = 900 } = {}) {
+async function renderScrubber({ phone = false, width = 900, person = false } = {}) {
    const store = await readyStore('all', FIRST_FILES.map);
    if (phone) vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(width < 900px)', media: query,
       addEventListener: () => undefined, removeEventListener: () => undefined }));
    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, width, 64));
    const onYear = vi.fn();
-   const view = render(<TimeScrubber year={-600} onYear={onYear} powers={store.core().groups} eras={store.eras()} selected={null} axis={store.core().axis} />);
+   // A person born in an exact year (647 B.C.E.) who died "between" 591 and 571 B.C.E.
+   const selected = person ? { ...store.people()[0], born: { lo: -646, hi: -646, q: 'exact' as const, p: 'year' as const },
+      died: { lo: -590, hi: -570, q: 'between' as const, p: 'year' as const } } : null;
+   const view = render(<TimeScrubber year={-600} onYear={onYear} powers={store.core().groups} eras={store.eras()} selected={selected} axis={store.core().axis} />);
    return { ...view, onYear, slider: screen.getByRole('slider', { name: 'Year' }) };
 }
 
@@ -53,4 +56,28 @@ it('plays at the same pace on a 360px phone bar as on the 900px desktop bar', as
    const phone = await yearsAfterTicks({ phone: true, width: 360 });
    expect(desktop.length).toBe(5);
    expect(phone).toEqual(desktop);
+});
+
+it('labels round years on the bar, the first one inside the left edge, and the selected life exactly (MAP-3, owner rule)', async () => {
+   for (const options of [ {}, { phone: true, width: 360 } ]) {
+      const { slider, unmount } = await renderScrubber(options);
+      const labels = [ ...slider.querySelectorAll('[data-tick] text') ];
+      const years = labels.map(text => text.textContent!);
+      expect(years.length).toBeGreaterThan(options.phone ? 2 : 5);
+      // Nothing selected: round years only; the flag shows the current year, the axis does not repeat it (PM ruling).
+      expect(years.filter(text => /\d01( |$)/.test(text))).toEqual([]);
+      expect(slider.querySelector('[data-kind="selected"]')).toBeNull();
+      // The first label starts at the bar's left end instead of being cut there.
+      expect(labels[0]).toHaveAttribute('text-anchor', 'start');
+      expect(years[0]).toMatch(/B\.C\.E\.$/);
+      // Desktop: the era on the first B.C.E. label only; phones scroll, so every label has it.
+      const bce = years.filter(text => !text.endsWith(' C.E.') || text.endsWith('B.C.E.'));
+      if (options.phone) expect(bce.every(text => text.endsWith('B.C.E.'))).toBe(true);
+      else expect(years.slice(1).filter(text => text.endsWith('B.C.E.'))).toEqual([]);
+      unmount(); vi.restoreAllMocks(); vi.unstubAllGlobals();
+   }
+   // A selected person: the exact birth year in bold; the "between" death is never shown as one year.
+   const { slider } = await renderScrubber({ person: true });
+   const selected = [ ...slider.querySelectorAll('[data-kind="selected"] text') ].map(text => text.textContent!.replace(' B.C.E.', ''));
+   expect(selected).toEqual([ '647' ]);
 });

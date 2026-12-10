@@ -146,9 +146,97 @@ it('shows the lens at the start and world names at world scale', async () => {
    const { props, rerender, container } = await renderCanvas();
    expect(screen.getByText('Bible lands')).toBeVisible();
    rerender(<MapCanvas {...props} view={{ lon: 0, lat: 12, zoom: ZOOM_MIN }} />);
-   expect(screen.queryByText('Bible lands')).toBeNull();
+   expect(container.querySelector('.map-lens')).toBeNull();
    expect(screen.getByText('Africa')).toBeVisible();
+   // Where to zoom in: the Bible lands framed, with their name.
+   expect(container.querySelector('.map-bible-lands rect')).toHaveAttribute('stroke-dasharray', '3 3');
+   expect(container.querySelector('.map-bible-lands')).toHaveTextContent('Bible lands');
+   // Only Rome and Jerusalem keep a name at world zoom (review m-6).
+   const named = [ ...container.querySelectorAll('[data-place] text') ].map(text => text.closest('[data-place]')!.getAttribute('data-place'));
+   expect(named.every(id => id === 'rome' || id === 'jerusalem')).toBe(true);
    expect(container.querySelector('[data-person]')).toBeNull();
+});
+function frameCentre(container: HTMLElement): [ number, number ] {
+   const mark = container.querySelector('.map-lens-frame-mark')!, n = (name: string) => Number(mark.getAttribute(name));
+   return [ n('x') + n('width') / 2, n('y') + n('height') / 2 ];
+}
+it('moves the lens by its frame on the map, inside the lens and with the arrow keys, and resets it (MAP-1)', async () => {
+   const onLensCentre = vi.fn();
+   const { props, rerender, container } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre });
+   const frame = screen.getByRole('group', { name: /Lens frame/ });
+   expect(container.querySelector('.map-lens-frame-mark')).not.toBeNull();
+   // The map drags the frame: a press on it past 4 px (review C-1). 18.75 px per degree of longitude, 23.33 per degree
+   // of latitude at the start view (jsdom: 1 CSS px = 1 unit).
+   const [ x, y ] = frameCentre(container), map = surface();
+   fireEvent.pointerDown(map, { button: 0, pointerId: 1, isPrimary: true, clientX: x, clientY: y });
+   fireEvent.pointerMove(map, { pointerId: 1, buttons: 1, clientX: x + 37.5, clientY: y - 70 });
+   fireEvent.pointerUp(map, { pointerId: 1, clientX: x + 37.5, clientY: y - 70 });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 37.3, 35.1 ]);
+   // The map itself did not pan, and the click that ends the drag picks nothing.
+   expect(props.onView).not.toHaveBeenCalled();
+   fireEvent.click(map);
+   expect(props.onPick).not.toHaveBeenCalled();
+   fireEvent.keyDown(frame, { key: 'ArrowLeft' });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 34.8, 32.1 ]);
+   fireEvent.keyDown(frame, { key: 'ArrowUp' });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 35.3, 32.6 ]);
+   // Inside the lens the drawing follows the pointer: dragging right looks further west. 67.5 px per degree.
+   const lens = container.querySelector('.map-lens svg')!;
+   fireEvent.pointerDown(lens, { button: 0, pointerId: 2, isPrimary: true, clientX: 100, clientY: 100 });
+   fireEvent.pointerMove(lens, { pointerId: 2, clientX: 167.5, clientY: 100 });
+   fireEvent.pointerUp(lens, { pointerId: 2, clientX: 167.5, clientY: 100 });
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 34.3, 32.1 ]);
+   // The click that ends a drag does not clear the picked place.
+   fireEvent.click(lens);
+   expect(props.onPick).not.toHaveBeenCalled();
+   expect(screen.queryByRole('button', { name: 'Bring the lens back to the Bible lands' })).toBeNull();
+   // A jitter of a tenth of a degree is still home: no reset, still "Bible lands" (review I-2).
+   rerender(<MapCanvas {...props} lensCentre={[ 35.4, 32.05 ]} onLensCentre={onLensCentre} />);
+   expect(screen.queryByRole('button', { name: 'Bring the lens back to the Bible lands' })).toBeNull();
+   rerender(<MapCanvas {...props} lensCentre={[ 44.4, 32.5 ]} onLensCentre={onLensCentre} />);
+   // Moved: named after the nearest region, with a button that brings it back. Only the name is announced (n-1).
+   expect(screen.getByText('Babylonia')).toBeVisible();
+   expect(screen.getByText('Babylonia').closest('[aria-live]')).toHaveTextContent(/^Babylonia$/);
+   expect(container.querySelector('.map-lens-zoom')!.closest('[aria-live]')).toBeNull();
+   fireEvent.click(screen.getByRole('button', { name: 'Bring the lens back to the Bible lands' }));
+   expect(onLensCentre).toHaveBeenLastCalledWith([ 35.3, 32.1 ]);
+});
+it('lets a click on the frame pick what is under it, and a small jitter does not move the lens (review C-1, I-2)', async () => {
+   const onLensCentre = vi.fn();
+   const { props, container } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre, visiblePeople: new Set([ 'jeremiah' ]) });
+   const [ x, y ] = frameCentre(container), map = surface();
+   const person = container.querySelector('[data-person="jeremiah"]')!;
+   const [ , px, py ] = /translate\(([-\d.e]+)px, ([-\d.e]+)px\)/.exec((person as SVGGElement).style.transform)!.map(Number);
+   const mark = container.querySelector('.map-lens-frame-mark')!, n = (name: string) => Number(mark.getAttribute(name));
+   // Jeremiah is in Jerusalem, under the frame.
+   expect(px).toBeGreaterThan(n('x')); expect(px).toBeLessThan(n('x') + n('width'));
+   expect(py).toBeGreaterThan(n('y')); expect(py).toBeLessThan(n('y') + n('height'));
+   fireEvent.pointerDown(map, { button: 0, pointerId: 1, isPrimary: true, clientX: px, clientY: py });
+   fireEvent.pointerMove(map, { pointerId: 1, buttons: 1, clientX: px + 2, clientY: py + 1 });
+   fireEvent.pointerUp(map, { pointerId: 1, clientX: px + 2, clientY: py + 1 });
+   fireEvent.click(person);
+   expect(props.onSelect).toHaveBeenCalledWith('jeremiah');
+   expect(onLensCentre).not.toHaveBeenCalled();
+   // Two fingers on the frame pinch the map; the lens stays (review I-5).
+   touch('pointerDown', map, 1, x, y);
+   touch('pointerDown', map, 2, x + 40, y);
+   touch('pointerMove', map, 2, x + 80, y);
+   touch('pointerUp', map, 2, x + 80, y);
+   touch('pointerUp', map, 1, x, y);
+   expect(onLensCentre).not.toHaveBeenCalled();
+});
+it('keeps part of the frame on the map when the arrow keys push it out (review I-1)', async () => {
+   const onLensCentre = vi.fn();
+   const { props, rerender } = await renderCanvas({ lensCentre: [ 35.3, 32.1 ], onLensCentre });
+   let centre: [ number, number ] = [ 35.3, 32.1 ];
+   for (let i = 0; i < 80; i++) {
+      fireEvent.keyDown(screen.getByRole('group', { name: /Lens frame/ }), { key: 'ArrowRight' });
+      centre = onLensCentre.mock.lastCall![0];
+      rerender(<MapCanvas {...props} lensCentre={centre} onLensCentre={onLensCentre} />);
+   }
+   // The frame stopped at the right edge with its focus handle still there.
+   expect(screen.getByRole('group', { name: /Lens frame/ })).toBeInTheDocument();
+   expect(centre[0]).toBeLessThan(35.3 + 40 * 0.5);
 });
 it('places people labels in the same collision set as the place labels, so they never cover a place name', async () => {
    const { container } = await renderCanvas({ visiblePeople: new Set([ 'daniel', 'jeremiah', 'nebuchadnezzar', 'ezekiel' ]) });

@@ -1155,6 +1155,9 @@ export const it: Messages = {
    'timeline.map.lens.restore': 'Ripristina la lente',
    'timeline.map.lens.close': 'Riduci a icona la lente',
    'timeline.map.lens.show': 'Mostra la lente',
+   'timeline.map.lens.name': 'Lente',
+   'timeline.map.lens.frame': 'Riquadro della lente: trascinalo, o usa le frecce, per spostare la lente',
+   'timeline.map.lens.reset': 'Riporta la lente sulle terre bibliche',
    'timeline.map.crumb.back': 'Tutta la mappa',
    'timeline.map.crumb.count': '{count, plural, one {# divisione} other {# divisioni}}',
    'timeline.map.legend.land': 'Via terra',
@@ -1280,6 +1283,8 @@ export const it: Messages = {
    'timeline.genealogy.title': 'Albero genealogico',
    'timeline.genealogy.hidden': '{count, plural, one {# generazione nascosta} other {# generazioni nascoste}}',
    'timeline.genealogy.closeRun': '−{count}',
+   'timeline.genealogy.hiddenShort': '+{count}',
+   'timeline.genealogy.via': 'tramite {name}',
    'timeline.genealogy.show': 'Mostra',
    'timeline.genealogy.level.main': 'Solo i principali',
    'timeline.genealogy.level.secondary': 'Principali e secondari',
@@ -1288,6 +1293,7 @@ export const it: Messages = {
    'timeline.genealogy.hiddenGroup': 'Generazioni nascoste ({count})',
    'timeline.genealogy.hiddenSearch': 'Cerca un nome',
    'timeline.genealogy.hiddenNoMatch': 'Nessun nome corrisponde.',
+   'timeline.genealogy.hiddenMatches': '{count, plural, one {# nome corrisponde} other {# nomi corrispondono}}',
    'timeline.genealogy.closeGenerations': 'Chiudi le generazioni',
    'timeline.genealogy.lightUp': 'Accendi',
    'timeline.genealogy.hl.anc': 'Antenati',
@@ -1343,6 +1349,7 @@ export const it: Messages = {
    // ---- end timeline.genealogy.* ----
 
    // ---- timeline.spiral.* (Track T5) ----
+   'timeline.spiral.gapYears': '⋯ 1.770 anni',
    'timeline.spiral.title': 'Spirale del tempo',
    'timeline.spiral.labels': 'Scritte sulla spirale',
    'timeline.spiral.label.books': 'Libri',
@@ -1428,6 +1435,7 @@ export const it: Messages = {
    'timeline.prophecies.bandNote': 'Passa su un capitolo per vedere quando fu scritto e da chi.',
    'timeline.prophecies.bandNoteTouch': 'Tocca un capitolo con l’anello dorato per aprire la sua prima profezia; tocca di nuovo per la successiva.',
    'timeline.prophecies.bandCaption': 'Un anello dorato indica un capitolo che contiene una profezia.',
+   'timeline.prophecies.bandLandings': 'Linee dorate: gli anni in cui si è adempiuta.',
    'timeline.prophecies.bandAlt': 'Date di stesura di {count} capitoli in ordine canonico',
    'timeline.prophecies.bandHover': 'Fai clic per aprire la prima profezia. Fai di nuovo clic per la successiva.',
    'timeline.prophecies.takeaway': '{name} · Tempi biblici {bible}, intervallo {gap}, epoca moderna {modern}, futuro {future}',

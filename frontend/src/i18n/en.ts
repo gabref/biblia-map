@@ -1161,6 +1161,9 @@ export const en = {
    'timeline.map.lens.restore': 'Restore the lens',
    'timeline.map.lens.close': 'Close the lens',
    'timeline.map.lens.show': 'Show the lens',
+   'timeline.map.lens.name': 'Lens',
+   'timeline.map.lens.frame': 'Lens frame: drag it, or use the arrow keys, to move the lens',
+   'timeline.map.lens.reset': 'Bring the lens back to the Bible lands',
    'timeline.map.crumb.back': 'Whole map',
    'timeline.map.crumb.count': '{count, plural, one {# division} other {# divisions}}',
    'timeline.map.legend.land': 'Land',
@@ -1286,6 +1289,8 @@ export const en = {
    'timeline.genealogy.title': 'Family tree',
    'timeline.genealogy.hidden': '{count, plural, one {# hidden generation} other {# hidden generations}}',
    'timeline.genealogy.closeRun': '−{count}',
+   'timeline.genealogy.hiddenShort': '+{count}',
+   'timeline.genealogy.via': 'via {name}',
    'timeline.genealogy.show': 'Show',
    'timeline.genealogy.level.main': 'Main only',
    'timeline.genealogy.level.secondary': 'Main and secondary',
@@ -1294,6 +1299,7 @@ export const en = {
    'timeline.genealogy.hiddenGroup': 'Hidden generations ({count})',
    'timeline.genealogy.hiddenSearch': 'Search a name',
    'timeline.genealogy.hiddenNoMatch': 'No name matches.',
+   'timeline.genealogy.hiddenMatches': '{count, plural, one {# name matches} other {# names match}}',
    'timeline.genealogy.closeGenerations': 'Close generations',
    'timeline.genealogy.lightUp': 'Light up',
    'timeline.genealogy.hl.anc': 'Ancestors',
@@ -1349,6 +1355,7 @@ export const en = {
    // ---- end timeline.genealogy.* ----
 
    // ---- timeline.spiral.* (Track T5) ----
+   'timeline.spiral.gapYears': '⋯ 1,770 years',
    'timeline.spiral.title': 'Time spiral',
    'timeline.spiral.labels': 'Labels on the spiral',
    'timeline.spiral.label.books': 'Books',
@@ -1434,6 +1441,7 @@ export const en = {
    'timeline.prophecies.bandNote': 'Hover over a chapter to see its writing date and writers.',
    'timeline.prophecies.bandNoteTouch': 'Tap a chapter with a gold ring to open its first prophecy; tap again for the next.',
    'timeline.prophecies.bandCaption': 'A gold ring marks a chapter containing a prophecy.',
+   'timeline.prophecies.bandLandings': 'Gold lines: the years it was fulfilled.',
    'timeline.prophecies.bandAlt': 'Writing dates of {count} chapters in canonical order',
    'timeline.prophecies.bandHover': 'Click to open the first prophecy. Click again for the next.',
    'timeline.prophecies.takeaway': '{name} · Bible times {bible}, gap {gap}, modern era {modern}, future {future}',

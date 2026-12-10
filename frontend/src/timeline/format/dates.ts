@@ -6,6 +6,15 @@ export function whenBounds(when: When | null): { lo: number | null; hi: number |
    if (!when) return { lo: null, hi: null };
    return isSpan(when) ? { lo: when.from?.lo ?? null, hi: when.to?.hi ?? null } : { lo: when.lo, hi: when.hi };
 }
+/**
+ * The year of a date that names one year (exact or circa), else null: a "between" range, before/after and spans are
+ * never shown as one exact year (owner rule 2026-12-09, PM ruling).
+ */
+export function singleYear(when: When | Instant | null | undefined): number | null {
+   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
+   const year = when.lo ?? when.hi;
+   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
+}
 export function whenMid(when: When | null): number | null {
    const { lo, hi } = whenBounds(when);
    return lo !== null && hi !== null ? (lo + hi) / 2 : lo ?? hi;

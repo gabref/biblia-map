@@ -32,7 +32,7 @@ export function coastlineTransform({ lon, lat, zoom }: MapView, { w, h }: MapSiz
 }
 export function pxPerDegree(view: MapView): number { return KXW * view.zoom; }
 /** The latitudes the map can show: from the Southern Ocean to the Arctic coasts. */
-const LAT_MIN = -60, LAT_MAX = 84;
+export const LAT_MIN = -60, LAT_MAX = 84;
 /** The zoom at which the whole world fits the stage: its longitude across, its latitude down, whichever is tighter. */
 export function zoomMin(size: MapSize = MAP_SIZE): number {
    return Math.min(size.w / (360 * KXW), size.h / ((LAT_MAX - LAT_MIN) * KYW));

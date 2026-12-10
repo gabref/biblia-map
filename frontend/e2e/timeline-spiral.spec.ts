@@ -39,13 +39,15 @@ test('on a phone, the spiral zooms with its tools, shows labels from 2x and keep
    const chart = page.getByRole('img', { name: /Time spiral/ });
    const drawing = page.getByRole('region', { name: 'Time spiral' });
    await expect(drawing).toHaveCSS('touch-action', 'pan-y');
-   await expect(chart.locator('text')).toHaveCount(0);
+   // At 1x only the short set (review I-8): Today, the selected year and era years; the full labels wait for zoom.
+   await expect(chart.locator('text[data-short]', { hasText: 'Today' })).toHaveCount(1);
+   await expect(chart.locator('text:not([data-short])')).toHaveCount(0);
    const zoomIn = page.getByRole('button', { name: 'Zoom in' });
    for (let i = 0; i < 4; i++) await zoomIn.click();
    await expect(drawing).toHaveCSS('touch-action', 'none');
-   await expect.poll(() => chart.locator('text').count()).toBeGreaterThan(0);
+   await expect.poll(() => chart.locator('text:not([data-short])').count()).toBeGreaterThan(0);
    await page.getByRole('button', { name: 'Reset the view' }).click();
-   await expect(chart.locator('text')).toHaveCount(0);
+   await expect(chart.locator('text:not([data-short])')).toHaveCount(0);
    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 

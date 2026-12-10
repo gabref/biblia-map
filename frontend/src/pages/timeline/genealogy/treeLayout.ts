@@ -12,7 +12,10 @@ export interface TreeLink {
 }
 export interface TreePill {
    id: string; x: number; y: number; w: number; label: string; kind: 'gap' | 'hidden' | 'close'; run: string[];
-   child: string; dash: string; after?: TreePill;
+   /** The pill's full name for its tooltip and screen readers ("18 hidden generations"); `label` is the short "+18". */
+   title: string;
+   /** The people the run lies between: `parent` above it, `child` below. */
+   child: string; parent: string; dash: string; after?: TreePill;
 }
 export interface TreeLayout {
    width: number; height: number; rowH: number; colW: number; nodes: TreeNode[]; links: TreeLink[]; pills: TreePill[];
@@ -228,9 +231,11 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const links: TreeLink[] = [], pills: TreePill[] = [];
    function pill(edge: Edge, kind: TreePill['kind'], x: number, y: number, after?: TreePill) {
       const count = edge.run.length;
-      const label = kind === 'gap' ? '⋯' : translate(locale, kind === 'hidden' ? 'timeline.genealogy.hidden' : 'timeline.genealogy.closeRun', { count });
+      // On the canvas "+18", the full "18 hidden generations" in its title and in the Hidden generations list (I-10).
+      const label = kind === 'gap' ? '⋯' : translate(locale, kind === 'hidden' ? 'timeline.genealogy.hiddenShort' : 'timeline.genealogy.closeRun', { count });
+      const title = kind === 'hidden' ? translate(locale, 'timeline.genealogy.hidden', { count }) : label;
       const w = kind === 'hidden' ? 32 : 24;
-      const marker = { kind, run: edge.run, child: edge.to, label, w, x, y, after,
+      const marker = { kind, run: edge.run, child: edge.to, parent: edge.from, label, title, w, x, y, after,
          id: [kind, edge.from, edge.to, pills.length].join('/'), dash: edge.kind === 'legal' ? '3 2' : 'none' };
       pills.push(marker);
       return marker;
@@ -238,15 +243,16 @@ export function treeLayout(people: People, options: Options): TreeLayout {
    const linePosition = new Map(line?.path.map((id, i) => [id, i]));
    for (const edge of edges) {
       const a = nodes.get(edge.from)!, b = nodes.get(edge.to)!;
-      const y = (a.y + b.y) / 2, x = (a.x + b.x) / 2;
       const position = linePosition.get(a.id);
       const onLine = position !== undefined && [...edge.run].reverse().concat(b.id)
          .every((id, i) => line!.path[position + i + 1] === id);
       links.push({ from: a.id, to: b.id, via: edge.via, kind: edge.kind, hiddenCount: edge.run.length,
          d: descentPath({ source: [a.x, a.y], target: [b.x, b.y] })!,
          dash: edge.kind === 'legal' ? '3 2' : 'none', lit: line ? onLine : a.lit && b.lit });
-      const hidden = edge.run.length ? pill(edge, 'hidden', x, y) : undefined;
-      if (edge.via === 'ancestor') pill(edge, 'gap', x, y, hidden);
+      // At the child's end of the link, half a row above them (design re-review N-4): a pill reads as belonging to
+      // the person below it, and pills into different children sit in different columns.
+      const hidden = edge.run.length ? pill(edge, 'hidden', b.x, b.y - rowH / 2) : undefined;
+      if (edge.via === 'ancestor') pill(edge, 'gap', b.x, b.y - rowH / 2, hidden);
    }
    if (open.size) {
       for (const edge of connections(people, basic, line)) {
@@ -277,14 +283,130 @@ export function fitZoom(layout: TreeLayout, viewport: { w: number; h: number }):
    return { fit, min: Math.max(0.08, fit * 0.35), max: 3 };
 }
 
+/** Room above the topmost person when the tree opens: a pill or a gap marker can sit above a name. */
+export const OPEN_TOP = 48;
+/** Screen width of a name beside its dot, for `openView`'s band. */
+const OPEN_LABEL = 140;
+/**
+ * The view the tree opens on. With other people highlighted (design review I-9) it frames as many of them as the box
+ * holds, the person always in its middle third: each highlighted person is tried at each edge of the box, and the
+ * view holding the most wins; on a tie the one nearest to the person at 65% across when the highlighted people lie to
+ * their left (35% to the right) and 60% down for ancestors (30% for descendants, then pulled into the middle third).
+ * Nothing else highlighted: the person centred, and when the people in that vertical band would then start lower
+ * than `OPEN_TOP` (a short family in a tall box leaves the top half empty), the view moves up until they start there;
+ * the person stays in view because they are part of the band.
+ */
+export function openView(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, size: { w: number; h: number },
+   k: number, highlight: Highlight = 'anc'): { x: number; y: number; k: number } {
+   const lit = nodes.filter(node => (node as Partial<TreeNode>).lit);
+   if (lit.length > 1) {
+      const margin = 16, right = size.w - OPEN_LABEL, bottom = size.h - OPEN_TOP;
+      const meanX = lit.reduce((sum, node) => sum + node.x, 0) / lit.length;
+      const ax = (meanX < target.x ? 0.65 : 0.35) * size.w, ay = (highlight === 'desc' ? 0.3 : highlight === 'anc' ? 0.6 : 0.5) * size.h;
+      // Where the person may sit on screen: the middle third. Offsets that put a highlighted person on an edge.
+      const fit = (v: number, length: number) => Math.min(length * 2 / 3, Math.max(length / 3, v));
+      const xs = [ ...new Set([ ax, ...lit.flatMap(n => [ margin, right ].map(edge => edge + (target.x - n.x) * k)) ].map(v => fit(v, size.w))) ];
+      const ys = [ ...new Set([ ay, ...lit.flatMap(n => [ OPEN_TOP, bottom ].map(edge => edge + (target.y - n.y) * k)) ].map(v => fit(v, size.h))) ];
+      const inside = (set: readonly Pick<TreeNode, 'x' | 'y'>[], x: number, y: number) => {
+         let count = 0;
+         for (const n of set) {
+            const px = n.x * k + x, py = n.y * k + y;
+            if (px >= margin - 0.5 && px <= right + 0.5 && py >= OPEN_TOP - 0.5 && py <= bottom + 0.5) count++;
+         }
+         return count;
+      };
+      // Most highlighted people; then most people of any kind (the box is not left empty); then nearest the anchor.
+      let best = { count: -1, all: -1, miss: Infinity, x: 0, y: 0 };
+      for (const sx of xs) for (const sy of ys) {
+         const x = sx - target.x * k, y = sy - target.y * k, count = inside(lit, x, y);
+         if (count < best.count) continue;
+         const all = inside(nodes, x, y), miss = Math.abs(sx - ax) + Math.abs(sy - ay);
+         if (count > best.count || all > best.all || (all === best.all && miss < best.miss)) best = { count, all, miss, x, y };
+      }
+      return { x: best.x, y: best.y, k };
+   }
+   const x = size.w / 2 - target.x * k;
+   // A name is drawn to the right of its dot: a person just off the left edge still shows theirs.
+   const band = nodes.filter(node => node.x * k + x >= -OPEN_LABEL && node.x * k + x <= size.w);
+   const top = Math.min(target.y, ...band.map(node => node.y));
+   const y = Math.min(size.h / 2 - target.y * k, OPEN_TOP - top * k);
+   return { x, y, k };
+}
+
 /**
  * Offset of the tree on one axis. A tree smaller than the viewport is centred. A larger one may
  * move until its edge reaches the middle of the viewport, so a person at the edge of the tree can
- * still be centred (design §5.11).
+ * still be centred (design §5.11). `reach` lets its far edge come closer than the middle: the tree's
+ * last generation can rise to the top of a tall box when the generations above it lie off to the side.
  */
-export function limitOffset(value: number, available: number, scaled: number): number {
+export function limitOffset(value: number, available: number, scaled: number, reach = available / 2): number {
    const extra = available - scaled;
-   return extra >= 0 ? extra / 2 : Math.max(extra - available / 2, Math.min(available / 2, value));
+   return extra >= 0 ? extra / 2 : Math.max(Math.min(reach, available / 2) - scaled, Math.min(available / 2, value));
+}
+/** Vertical `reach` of `limitOffset`: the last generation may rise to this far from the top of the box. */
+export const OPEN_REACH = 2 * OPEN_TOP;
+/** The tree's box never shorter than this when it shrinks to a short tree (design review I-9, prototype `hv`). */
+export const MIN_BOX = 420;
+/** The tallest the box gets (the CSS clamp's top): the opening view is worked out for it before the box shrinks. */
+export const MAX_BOX = 960;
+/**
+ * How tall the box needs to be for the view the tree opens on (design review I-9): the people across the box's width
+ * at that view, top to bottom, with `OPEN_TOP` above and below; never under `MIN_BOX` nor over `MAX_BOX`. A line that
+ * runs across rather than down then fills a short box instead of leaving most of a tall one empty.
+ */
+export function openHeight(nodes: readonly Pick<TreeNode, 'x' | 'y'>[], target: Pick<TreeNode, 'x' | 'y'>, width: number,
+   highlight: Highlight = 'anc'): number {
+   const view = openView(nodes, target, { w: width, h: MAX_BOX }, 1, highlight);
+   const band = nodes.filter(node => node.x + view.x >= -OPEN_LABEL && node.x + view.x <= width).map(node => node.y);
+   const extent = Math.max(...band, target.y) - Math.min(...band, target.y);
+   return Math.max(MIN_BOX, Math.min(MAX_BOX, Math.ceil(extent + 3 * OPEN_TOP)));
+}
+
+/**
+ * What tells apart runs between the same two people in the Hidden generations list (design re-review m-8): the kind
+ * of descent when theirs differ, else the first person each one hides (the one under the upper person).
+ */
+export function twinRuns(pills: readonly Pick<TreePill, 'id' | 'parent' | 'child' | 'dash' | 'run'>[]):
+   Map<string, { kind: 'blood' | 'legal' } | { via: string }> {
+   const groups = new Map<string, typeof pills[number][]>();
+   for (const p of pills) groups.set(p.parent + '>' + p.child, [ ...groups.get(p.parent + '>' + p.child) ?? [], p ]);
+   const out = new Map<string, { kind: 'blood' | 'legal' } | { via: string }>();
+   for (const group of groups.values()) {
+      if (group.length < 2) continue;
+      const kinds = new Set(group.map(p => p.dash));
+      for (const p of group) {
+         if (kinds.size > 1) out.set(p.id, { kind: p.dash === 'none' ? 'blood' : 'legal' });
+         else if (p.run.length) out.set(p.id, { via: p.run.at(-1)! });
+      }
+   }
+   return out;
+}
+
+interface PillBox { left: number; w: number; y: number }
+/**
+ * Pills that would print over each other or over a name (design review I-10): each pill, in order across, moves right
+ * until it is `gap` clear of the pills already placed and of every name box on its line. A pill that would move more
+ * than `maxShift` from its link is dropped (null): it would read as another link's; it stays in its title's place, the
+ * Hidden generations list (code re-review m-3). Returns the new lefts.
+ */
+export function packPills(pills: readonly PillBox[], names: ReadonlyArray<{ left: number; right: number; top: number; bottom: number }>,
+   height: number, gap = 4, maxShift = Infinity): Array<number | null> {
+   const order = pills.map((_, i) => i).sort((a, b) => pills[a].left - pills[b].left);
+   const placed: Array<{ left: number; right: number; top: number; bottom: number }> = [];
+   const lefts: Array<number | null> = pills.map(p => p.left);
+   for (const i of order) {
+      const { w, y } = pills[i], top = y - height / 2, bottom = y + height / 2;
+      const obstacles = [ ...placed, ...names ].filter(box => box.bottom > top && box.top < bottom);
+      let left = pills[i].left;
+      for (let moved = true, guard = 0; moved && guard < 50; guard++) {
+         moved = false;
+         for (const box of obstacles) if (box.right + gap > left && box.left - gap < left + w) { left = box.right + gap; moved = true; }
+      }
+      if (left - pills[i].left > maxShift) { lefts[i] = null; continue; }
+      lefts[i] = left;
+      placed.push({ left, right: left + w, top, bottom });
+   }
+   return lefts;
 }
 
 /**

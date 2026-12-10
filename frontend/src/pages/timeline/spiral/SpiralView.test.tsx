@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { getTimelineStore } from '../../../timeline/data/store';
+import { chartLabels } from './SpiralChart';
+import { spiralPoint } from './spiralGeometry';
 import { clearTimelineCache, loadTimelineManifest } from '../../../timeline/data/loader';
 import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { chapters } from '../../../timeline/__fixtures__/all/chapters';
@@ -11,7 +13,6 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import type { Label } from './SpiralChart';
 import { DEFAULT_LABELS, SpiralView, filterCount } from './SpiralView';
-import { spiralPoint } from './spiralGeometry';
 
 beforeEach(clearTimelineCache);
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
@@ -187,10 +188,23 @@ it('fits orders eight and nine inside the future band and leaves the final slot 
    expect(paths).toEqual(expected);
 });
 
-it('places intermediate year labels where the main spiral has room', async () => {
+it('places round year labels where the main spiral has room, the era on the first only (S-1)', async () => {
    renderView();
    const svg = await screen.findByRole('img');
-   expect(within(svg).getAllByText(/B\.C\.E\.$/).length).toBeGreaterThan(3);
+   const years = [ ...svg.querySelectorAll('text') ].map(text => text.textContent!).filter(text => /^\d+( B\.C\.E\.| C\.E\.)?$/.test(text));
+   // The era on the first B.C.E. label, and on one-digit years ("2 B.C.E.", never a bare "2" by a chord number, m-7).
+   expect(years.filter(text => text.endsWith('B.C.E.') && !/^\d B\.C\.E\.$/.test(text))).toHaveLength(1);
+   expect(years.filter(text => /^\d$/.test(text))).toEqual([]);
+   expect(years.length).toBeGreaterThan(4);
+   // Round years (era boundaries and years with many chapters or events first), never the old "1201", "901".
+   expect(years).toContain('3000');
+   expect(years.filter(text => /^\d+01$/.test(text))).toEqual([]);
+   // A tick across the spine at each year label, today in the selection colour with its label, the gap's length.
+   // Only where a year label is drawn (review n-2).
+   expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBe(years.length);
+   expect(svg.querySelector('.spiral-today')).toHaveAttribute('stroke', 'var(--select)');
+   expect(within(svg).getByText('Today')).toHaveAttribute('fill', 'var(--select)');
+   expect(within(svg).getByText('⋯ 1,770 years')).toBeInTheDocument();
 });
 
 it('keeps reference numbers distinct when several rows land on the same future slot', async () => {
@@ -198,8 +212,10 @@ it('keeps reference numbers distinct when several rows land on the same future s
    const target = sample.refersTo![0];
    renderView('?pin=daniel-2', { 'all/chapters.json': { chapters: [{ ...sample, refersTo: [target, target] }] } });
    const svg = await screen.findByRole('img');
+   // The chord numbers sit on their circles; a bare year label can read "2" too.
+   const numbers = [ ...svg.querySelectorAll('circle[r="7"] + text') ];
    const points = ['1', '2'].map(n => {
-      const label = within(svg).getByText(n);
+      const label = numbers.find(text => text.textContent === n)!;
       return [label.getAttribute('x'), label.getAttribute('y')];
    });
    expect(points[0]).not.toEqual(points[1]);
@@ -243,7 +259,11 @@ it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it
       const [ , tx, ty, k ] = layer.getAttribute('transform')!.match(/translate\((\S+) (\S+)\) scale\((\S+)\)/)!.map(Number);
       return { k, clientX: 80 + (tx + k * cx) / 2, clientY: 120 + (ty + k * cy) / 2 };
    }
-   expect(svg.querySelectorAll('text')).toHaveLength(0);
+   // At 1x only the short set (review I-8): Today, the selected year and era boundary years, never a book name.
+   const short = [ ...svg.querySelectorAll('text[data-short]') ].map(text => text.textContent);
+   expect(short).toContain('Today');
+   expect(short.length).toBeGreaterThanOrEqual(4);
+   expect(svg.querySelectorAll('text:not([data-short])')).toHaveLength(0);
    const start = onScreen();
    expect(start.k).toBe(1);
    fireEvent.click(screen.getByRole('button', { name: /Unpin Matthew 24/ }));
@@ -269,7 +289,7 @@ it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it
    const zoomed = onScreen();
    expect(zoomed.k).toBe(2);
    expect(drawing).toHaveStyle({ touchAction: 'none' });
-   expect(svg.querySelectorAll('text').length).toBeGreaterThan(0);
+   expect(svg.querySelectorAll('text:not([data-short])').length).toBeGreaterThan(0);
    expect(zoomed.clientX).not.toBeCloseTo(start.clientX);
    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000);
    fireEvent.pointerDown(svg, { pointerType: 'mouse' });
@@ -376,9 +396,15 @@ it('on a landscape phone the labels are sized from the measured drawing: none un
    const k = () => Number(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')!.match(/scale\((\S+)\)/)![1]);
    const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
    for (let i = 0; i < 6; i++) {
-      const shown = svg.querySelectorAll('text').length > 0;
+      const shown = svg.querySelectorAll('text:not([data-short])').length > 0;
       expect(shown).toBe(font() * 260 / 860 * k() >= 11 - 1e-6 && k() >= 2);
       if (k() >= 2.5) expect(shown).toBe(true);
+      // Below that, the short set, 11px on screen at this zoom (review I-8).
+      const short = [ ...svg.querySelectorAll<SVGTextElement>('text[data-short]') ];
+      if (!shown) {
+         expect(short.length).toBeGreaterThan(0);
+         expect(parseFloat(short[0].style.fontSize) * 260 / 860 * k()).toBeGreaterThanOrEqual(11 - 1e-6);
+      }
       fireEvent.click(zoomIn);
    }
    expect(k()).toBe(3);
@@ -429,4 +455,50 @@ it('starts with the era folded on a landscape phone, then shows two rows with ac
       fireEvent.click(alive.getByRole('button', { name: 'Show all (11)' }));
       expect(alive.getAllByRole('listitem')).toHaveLength(11);
    } finally { vi.unstubAllGlobals(); }
+});
+
+it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', () => {
+   const gap = '⋯ 1,770 years';
+   const layout = (dots: Array<[ number, number ]>) => ({ positions: new Map(dots.map((d, i) => [ 'c' + i, d ])),
+      time: () => 0.5, books: [], events: [], eras: [] }) as never;
+   const free = chartLabels(layout([]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   expect([ free.x, free.y ]).toEqual(spiralPoint(1.015, 28));
+   // A dot under the prototype's spot: the label goes elsewhere, clear of it.
+   const dot = spiralPoint(1.015, 28);
+   const moved = chartLabels(layout([ dot ]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;
+   expect([ moved.x, moved.y ]).not.toEqual(dot);
+   const width = gap.length * 12 * 0.54;
+   expect(Math.abs(dot[0] - moved.x) > width / 2 + 4 || dot[1] < moved.y - 15 || dot[1] > moved.y + 8).toBe(true);
+});
+
+it('labels the selected chapter\'s year first, exact and bold in the selection colour (review I-1)', () => {
+   const layout = { positions: new Map(), time: () => 0.5, books: [ { book: 1, t: 0.5 } ], events: [], eras: [] } as never;
+   const tick = { x: 0, year: -606, label: '607', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
+   const labels = chartLabels(layout, new Set([ 'books', 'years' ]), 'en', [], [ tick ], 12);
+   const selected = labels.find(l => l.bold)!;
+   expect(selected).toMatchObject({ text: '607 B.C.E.', fill: 'var(--select)', year: -606 });
+   expect(labels.indexOf(selected)).toBe(0);
+});
+
+it('the phone\'s short label set follows the Years switch (code re-review m-2)', () => {
+   const eras = [ { lo: -2369, hi: -1512, event: { id: 'e', title: { en: 'Era' } } } ];
+   const layout = { positions: new Map(), time: (year: number) => 0.3 + (year + 4026) / 6000, books: [], events: [], eras } as never;
+   const years = chartLabels(layout, new Set([ 'years' ]), 'en', [], [], 12, true).map(l => l.text);
+   expect(years).toEqual(expect.arrayContaining([ '2370 B.C.E.', '1513' ]));
+   const none = chartLabels(layout, new Set(), 'en', [], [], 12, true).map(l => l.text);
+   expect(none.filter(text => /\d/.test(text))).toEqual([]);
+});
+
+it('moves the selected year outside the spine when a year label sits under it, so both show (design re-review N-3)', () => {
+   // A point of the spine where it runs across (the labels inside and outside it are above each other).
+   let t0 = 0.4;
+   for (let t = 0.4; t <= 0.7; t += 0.005) {
+      const gap = (at: number) => Math.abs(spiralPoint(at, 9)[1] - spiralPoint(at, -9)[1]);
+      if (gap(t) > gap(t0)) t0 = t;
+   }
+   const layout = { positions: new Map(), time: (year: number) => t0 + (year + 624) / 200000, books: [], events: [], eras: [] } as never;
+   const selected = { x: 0, year: -624, label: '625', zone: 'main', kind: 'selected', anchor: 'middle' } as const;
+   const busy = { x: 0, year: -606, label: '607', zone: 'main', kind: 'notable', anchor: 'middle' } as const;
+   const texts = chartLabels(layout, new Set([ 'years' ]), 'en', [], [ selected, busy ], 12).map(l => l.text);
+   expect(texts).toEqual(expect.arrayContaining([ '625 B.C.E.', expect.stringMatching(/^607/) ]));
 });

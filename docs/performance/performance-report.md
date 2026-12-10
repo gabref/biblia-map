@@ -172,10 +172,10 @@ and fails the build when one is over budget.
 
 | Budget | Limit | Current |
 | --- | --- | --- |
-| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.0 KB (2026-12-10) |
-| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 105 KB** (new 2026-12-10) | 103.7 KB (Italian core 12.7 KB) |
+| Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.3 KB (2026-12-10) |
+| First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 105 KB** (new 2026-12-10) | 104.0 KB (Italian core 12.7 KB) |
 | Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 6.4–12.7 KB (2026-12-10) |
-| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 395.0 KB (2026-12-10, before the design-pass tracks merge) |
+| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 395.2 KB (2026-12-10, before the design-pass tracks merge) |
 | Initial CSS, gz | **≤ 20 KB** | 18.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
@@ -215,7 +215,7 @@ What changed:
    as soon as the control can appear (wide screen, phone). When the menu is stored folded on a wide
    screen, `main.tsx` fetches the flyout with the boot downloads and the first render waits for it
    (under 1 KB), so the button is there on the first paint. A settings chunk that failed is tried again
-   on the next tap. The entry went from 17.4 to 16.2 KB gz.
+   on the next tap. The entry went from 17.4 to 16.3 KB gz.
 2. **Dictionary split at build time.** `scripts/vite-plugin-i18n-parts.mjs` cuts the unchanged
    `en.ts` / `it.ts` into three chunks per language: `core` (what the shell and Bible pages use, awaited
    before the first render), `timeline` (Timeline and Research pages) and `submissions` (the submission
@@ -235,14 +235,14 @@ What changed:
 
 | KB gz | Before (2026-12-10) | After |
 | --- | --- | --- |
-| initialJs | 92.0 | **91.0** |
-| entry chunk | 17.4 | 16.2 |
+| initialJs | 92.0 | **91.3** |
+| entry chunk | 17.4 | 16.3 |
 | core dictionary on the first paint (en / it) | 27.0 / 29.2 (whole dictionary) | **11.8 / 12.7** |
-| firstRenderJs (en / it) | 119.0 / 121.2 | **102.8 / 103.7** |
+| firstRenderJs (en / it) | 119.0 / 121.2 | **103.1 / 104.0** |
 | timeline part (en / it) | in the dictionary | 9.7 / 10.6 |
 | submissions part (en / it) | in the dictionary | 6.4 / 7.1 |
 | largest lazy chunk | 29.2 (it dictionary, over) | 17.7 (Main view) |
-| totalJs | 389.7 | 395.0 |
+| totalJs | 389.7 | 395.2 |
 
 totalJs grows by about 5 KB because three smaller chunks compress less well than one, and the two
 shell extras became chunks of their own. A reader downloads at most one language's parts, which is

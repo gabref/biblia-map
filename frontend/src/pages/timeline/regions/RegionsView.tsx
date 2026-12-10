@@ -123,10 +123,26 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
    const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null),
       [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd]);
+   // Phones: the readout at the left edge hides the tick labels that slide under it, never half of one (design review M-1).
+   const hideUnderReadout = useCallback(() => {
+      const readout = ref.current?.querySelector(':scope > .tl-year-readout');
+      if (!readout) {
+         for (const label of ref.current?.querySelectorAll('[data-under-readout]') ?? []) label.removeAttribute('data-under-readout');
+         return;
+      }
+      const edge = readout.getBoundingClientRect().right + 4;
+      for (const label of ref.current?.querySelectorAll('text.regions-tick') ?? []) {
+         label.toggleAttribute('data-under-readout', label.getBoundingClientRect().left < edge);
+      }
+   }, []);
+   useLayoutEffect(hideUnderReadout);
    useEffect(() => {
       const scroller = chart.api.current?.scroller, host = chart.host.current, axis = ref.current, inner = track.current;
       if (!scroller || !host || !axis || !inner) return;
-      const follow = () => { inner.style.transform = narrow ? `translateX(${-scroller.scrollLeft}px)` : ''; };
+      const follow = () => {
+         inner.style.transform = narrow ? `translateX(${-scroller.scrollLeft}px)` : '';
+         if (narrow) hideUnderReadout();
+      };
       const mirror = () => {
          for (const name of [ 'data-window-drag', 'data-window-pinch' ]) axis.toggleAttribute(name, host.hasAttribute(name));
          const shift = host.style.getPropertyValue('--window-shift');
@@ -144,7 +160,7 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
       const observer = typeof MutationObserver === 'undefined' ? null : new MutationObserver(mirror);
       observer?.observe(host, { attributes: true, attributeFilter: [ 'data-window-drag', 'data-window-pinch', 'style' ] });
       return () => { window.removeEventListener('scroll', stick, { capture: true }); scroller.removeEventListener('scroll', follow); observer?.disconnect(); };
-   }, [chart.api, chart.host, narrow]);
+   }, [chart.api, chart.host, narrow, hideUnderReadout]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
    return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events}
       data-caption-clash={clash || undefined} data-bare={bare || undefined}>
@@ -237,7 +253,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const ticks = useMemo(() => {
       if (scale === committedScale) return committedTicks;
       const rows = Math.round((header - HEADER) / TICK_ROW_PX);
-      return regionTicks(scale, locale, { ...axis, eraOnEvery: narrow || touch })
+      return regionTicks(scale, locale, { ...axis, eraOnEvery: touch && !narrow })
          .map(tick => tick.row && tick.row > rows ? { ...tick, row: rows } : tick);
    }, [scale, committedScale, committedTicks, locale, axis, narrow, touch, header]);
    const canPan = useRef(false);
@@ -387,7 +403,9 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const axisSelected = useMemo(() => selectedYears(axisEntry), [axisEntry]);
    const axisNotable = useMemo(() => notableYears(committedContents), [committedContents]);
    const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
-   const eraOnEvery = narrow || touch;
+   // Phones read the era in the readout at the left edge, so labels drop it and more of them fit (design review M-2);
+   // a wide touch screen has no readout and keeps the era on every label.
+   const eraOnEvery = touch && !narrow;
    const committedTicks = useMemo(() => regionTicks(committedScale, locale, { ...axis, eraOnEvery }), [committedScale, locale, axis, eraOnEvery]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
    const header = HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0);

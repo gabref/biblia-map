@@ -335,7 +335,8 @@ export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?
 export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
    const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
    const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
-   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined };
+   // Where the era repeats (phones, touch), a selected year names it too: it may be the only label in view (final review I-2).
+   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
    const dressed = placeEraLabels(spaced, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
    return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;

@@ -119,4 +119,43 @@ describe('placeEraLabels', () => {
       const ce = [ tick(100, 0), tick(200, 100) ];
       expect(placeEraLabels(ce, { locale: 'en' })).toEqual(ce);
    });
+
+   it('`selectedEra`: a selected year names its era, the plain labels in its way give way', () => {
+      const ticks = [ tick(-999, 0), tick(-899, 100), { ...tick(-624, 160, 'selected'), label: bare(-624) }, tick(-599, 220) ];
+      expect(placeEraLabels(ticks, { locale: 'en' })[2].label).toBe(bare(-624));
+      const out = placeEraLabels(ticks, { locale: 'en', selectedEra: true });
+      expect(out[2].label).toBe(full(-624));
+      expect(out[0].label).toBe(full(-999));
+      expectClear(out);
+   });
+
+   it('obstacles, C.E. and B.C.E. named elsewhere (the Main view\'s plates)', () => {
+      const ticks = [ tick(-999, 0), tick(-499, 100), tick(-199, 200) ];
+      // A plate over the first label's era: the first label is left out, the next one names the era.
+      const blocked = placeEraLabels(ticks, { locale: 'en', obstacles: [ [ 20, 60 ] ] });
+      expect(blocked.map(t => t.label)).toEqual([ '', full(-499), bare(-199) ]);
+      // A plate naming C.E. at 260: 200 is the last B.C.E. label before it.
+      expect(placeEraLabels(ticks, { locale: 'en', ceAt: [ 260 ] })[2].label).toBe(full(-199));
+      // 200 has no room for its era (a plate at 219): it is left out and 500 before it takes the era, unless a plate
+      // naming B.C.E. between them and C.E. already says it.
+      const tight = { locale: 'en' as const, ceAt: [ 400 ], nearCe: 100, obstacles: [ [ 219, 240 ] as const ] };
+      expect(placeEraLabels(ticks, tight).map(t => t.label)).toEqual([ full(-999), full(-499), '' ]);
+      expect(placeEraLabels(ticks, { ...tight, bceAt: [ 300 ] }).map(t => t.label)).toEqual([ full(-999), bare(-499), '' ]);
+   });
+
+   it('`scope`, `yields`, `giveWay` and `keepNamed` (the Main view\'s fill labels)', () => {
+      type Fill = Tick & { fill?: boolean };
+      const ticks: Fill[] = [ tick(-1009, 0), { ...tick(-999, 30), fill: true }, tick(-899, 120), { ...tick(-599, 400), zone: 'gap' } ];
+      const main = { locale: 'en' as const, scope: (t: Fill) => t.zone === 'main', yields: (t: Fill) => !!t.fill, giveWay: (t: Fill) => t.fill ? null : { ...t, label: '' } };
+      // "1010 B.C.E." touches the fill year 1000: the fill year goes, with its tick; the other zone keeps its label.
+      const out = placeEraLabels(ticks, main);
+      expect(out.map(t => t.label)).toEqual([ full(-1009), bare(-899), bare(-599) ]);
+      // A plain label in the way does not give way: the first label is left out and the next one names the era.
+      const plainInWay = placeEraLabels([ tick(-1009, 0), tick(-999, 30), tick(-899, 120) ], main);
+      expect(plainInWay.map(t => t.label)).toEqual([ '', full(-999), bare(-899) ]);
+      // keepNamed: a label that names its era keeps it and its room until its turn.
+      const named = [ { ...tick(-1009, 0), fill: true }, { ...tick(-999, 60), label: full(-999) } ];
+      expect(placeEraLabels(named, { ...main, keepNamed: true }).map(t => t.label)).toEqual([ full(-999) ]);
+      expect(placeEraLabels(named, main).map(t => t.label)).toEqual([ full(-1009), bare(-999) ]);
+   });
 });

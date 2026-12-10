@@ -30,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
-import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
+import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus,focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -112,7 +112,9 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const eraOnEvery = narrow || coarse;
    const axisMarks = useMemo(() => {
       const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
-      return fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
+      const marks = fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
+      // Scroll mode: every label already names its era. Otherwise the one era rule places it (next to C.E. too).
+      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale) };
    }, [scale, locale, selection, notable, eraOnEvery]);
    const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);

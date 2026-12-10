@@ -40,7 +40,7 @@ it('finds the nearest mark across cell boundaries within the hit circle', () => 
    expect(grid.nearest(34, 34, 5)).toBeNull();
 });
 
-it('labels round years: the first B.C.E. label drawn carries the era, the later ones are bare (S-1)', () => {
+it('labels round years: the first B.C.E. label drawn and the one nearest C.E. carry the era, the others are bare (S-1, I-2)', () => {
    const drawn: string[] = [];
    // The first tick has no room: the era moves to the next label that is drawn.
    spiralYearLabels([ -4025, -2999, -1999, -599, 1, 100, 1914, 2000 ], 'en', (year, text) => {
@@ -48,14 +48,15 @@ it('labels round years: the first B.C.E. label drawn carries the era, the later 
       drawn.push(text);
       return true;
    });
-   expect(drawn).toEqual([ '3000 B.C.E.', '2000', '600', '1 C.E.', '100 C.E.', '1914 C.E.', '2000 C.E.' ]);
+   // The label nearest C.E. is placed first, with its era (review n-7).
+   expect(drawn).toEqual([ '600 B.C.E.', '3000 B.C.E.', '2000', '1 C.E.', '100 C.E.', '1914 C.E.', '2000 C.E.' ]);
    const italian: string[] = [];
    spiralYearLabels([ -599, -549, 1914, 2000 ], 'it', (_, text) => { italian.push(text); return true; });
-   expect(italian).toEqual([ '600 a.E.V.', '550', '1914 E.V.', '2000 E.V.' ]);
+   expect(italian).toEqual([ '550 a.E.V.', '600 a.E.V.', '1914 E.V.', '2000 E.V.' ]);
    // A one-digit B.C.E. year keeps its era (review m-7).
    const small: string[] = [];
    spiralYearLabels([ -599, -1, 1914 ], 'en', (_, text) => { small.push(text); return true; });
-   expect(small).toEqual([ '600 B.C.E.', '2 B.C.E.', '1914 C.E.' ]);
+   expect(small).toEqual([ '2 B.C.E.', '600 B.C.E.', '1914 C.E.' ]);
    expect([ ...spiralYearCounts([ -606.4, -606, 33 ]) ]).toEqual([ [ -606, 2 ], [ 33, 1 ] ]);
 });
 

@@ -3,7 +3,7 @@ import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '
 import type { TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
+import { ERA_EVERY_PX, eraNeeded, namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import { labelBox, roundYears, SELECTED_ROWS, tickLabel, type NotableYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
@@ -605,18 +605,15 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    const labels = backdropLabels(ticks, row0, spanEnds);
    const skip = new Set([ ...spanEnds, ...selectedTick.keys() ]);
    // C.E. labels and plates: a plate counts where its text names C.E. ("2 B.C.E.–33 C.E."), from its left edge.
-   const bceWord = tickLabel(0, locale, true).replace(/^1\s*/, ''), ceWord = tickLabel(1, locale, true).replace(/^1\s*/, '');
    const ce = [ ...labels.filter(t => t.zone === 'main' && t.year > 0 && t.label).map(t => t.x),
-      ...plates.filter(p => p.text.split(bceWord).join('').includes(ceWord)).map(p => plateBox(p)[0]) ];
-   const bcePlates = plates.filter(p => p.text.includes(bceWord)).map(p => p.x);
+      ...plates.filter(p => namedEras(p.text, locale).ce).map(p => plateBox(p)[0]) ];
+   const bcePlates = plates.filter(p => namedEras(p.text, locale).bce).map(p => p.x);
    if (!fill) return { plates, marks, bars, labels: placeEra(labels, { every: false, locale, boxes: row0, ce, bcePlates }) };
    // The zoom's fill and the busy years left over, then the era (it may drop a label next to the change of era), then
    // round years in the holes the plates and the era opened, with the era where a label there must name it.
    const filled = placeFill(labels, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'notable') ], { boxes: row0, skip });
    const dressed = placeEra(filled, { every: fill.every, locale, boxes: row0, ce, bcePlates });
-   const carriers = dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label === tickLabel(t.year, locale, true)).map(t => t.x);
-   const firstCe = Math.min(...ce), lastBce = Math.max(-Infinity, ...dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label).map(t => t.x));
-   const era = (x: number) => x < Math.min(...carriers) || ce.some(c => Math.abs(c - x) < ERA_EVERY_PX) || (ce.length > 0 && x > lastBce && x < firstCe);
+   const era = eraNeeded(dressed.filter(t => t.zone === 'main'), { locale, ce });
    return { plates, marks, bars, labels: placeFill(dressed, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'round') ],
       { boxes: row0, skip, hole: fill.bounds, era, locale }) };
 }
@@ -633,8 +630,6 @@ export function backdropLabels(ticks: readonly Tick[], boxes: ReadonlyArray<[ nu
 export const FILL_PITCH = 32;
 /** No stretch of the main zone wider than this between two labels, where a round year fits (design m-4 follow-up). */
 export const HOLE_PX = 44;
-/** Scroll mode (phone): the era is printed again on the first label this far from the last one that has it. */
-export { ERA_EVERY_PX };
 const FILL_GAP = 8, FILL_STEPS = [ 1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1 ];
 /** A year `axisFill` adds to an axis: a busy year, or a round one in a hole. */
 export interface FillYear { year: number; x: number; label: string; kind: 'notable' | 'round' }
@@ -749,60 +744,19 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
    return out.sort((a, b) => a.x - b.x);
 }
 /**
- * The era on an axis's B.C.E. labels (C.E. labels always carry it): on the first one, and in scroll mode (`every`) again
- * on the first label ERA_EVERY_PX or more past the last one that has it; the others are bare numbers. Next to the change
- * of era (design r4-1) the last B.C.E. label before the first C.E. one, and any within ERA_EVERY_PX of a C.E. label or
- * plate (`ce`), carry it too. A plate is not the carrier for the plain labels. Fill years in the way of an era are left
- * out; a label that must carry the era and still has no room for it is left out, and the next one takes it.
+ * The era on a Main axis's labels: the one rule, `placeEraLabels`, on the main zone. On the first B.C.E. label, in
+ * scroll mode (`every`) again ERA_EVERY_PX past the last one that has it, and next to a C.E. label or plate (`ce`). The
+ * row-0 plates (`boxes`) are in the way and are never the carrier; only the years the fill added give way to an era.
  */
 export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce, bcePlates = [] }: {
    every: boolean; locale: Locale; boxes: ReadonlyArray<[ number, number ]>; ce: readonly number[];
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   const out: Array<AxisTick | null> = [ ...sorted ];
-   const bce = (t: AxisTick | null): t is AxisTick => !!t && t.zone === 'main' && t.year <= 0 && !!t.label
-      && (t.label === tickLabel(t.year, locale, false) || t.label === tickLabel(t.year, locale, true));
-   // A label that gives way: a tick the fill made goes with it (review n-8); any other keeps its mark, unlabelled.
-   const unlabel = (i: number) => {
-      const t = out[i]!;
-      out[i] = t.added ? null : { ...t, label: '', anchor: undefined, fill: undefined };
-   };
-   /** The era on label i, if it fits once the fill years in its way give their place (refilled after). */
-   const dress = (i: number) => {
-      const dressed = { ...out[i]!, label: tickLabel(out[i]!.year, locale, true) }, box = labelBox(dressed, AXIS_FONT);
-      const blocking = out.flatMap((o, j) => j !== i && o?.label && overlaps(box, labelBox(o, AXIS_FONT), 4) ? [ j ] : []);
-      if (!boxes.every(b => !overlaps(box, b, 4)) || !blocking.every(j => out[j]!.fill)) return false;
-      for (const j of blocking) unlabel(j);
-      out[i] = dressed;
-      return true;
-   };
-   const firstCe = Math.min(...ce);
-   const lastBefore = () => {
-      for (let i = out.length - 1; ce.length && i >= 0; i--) if (bce(out[i]) && out[i]!.x < firstCe) return i;
-      return -1;
-   };
-   const last = lastBefore();
-   let lastEra = -Infinity;
-   out.forEach((tick, i) => {
-      if (!bce(tick)) return;
-      const bare = tickLabel(tick.year, locale, false), full = tickLabel(tick.year, locale, true);
-      const first = lastEra === -Infinity, forced = i === last || ce.some(x => Math.abs(x - tick.x) < ERA_EVERY_PX);
-      if (!first && !forced && !(every && tick.x - lastEra >= ERA_EVERY_PX)) {
-         if (tick.label !== bare) out[i] = { ...tick, label: bare };
-         return;
-      }
-      if (tick.label === full || dress(i)) lastEra = tick.x;
-      else if (first || forced) unlabel(i);
-   });
-   // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the next one
-   // back takes it (review n-7: "986 · [460] · 61 C.E." read as if 460 could be C.E.).
-   for (let i = lastBefore(), guard = 0; i >= 0 && guard < 8; i = lastBefore(), guard++) {
-      if (bcePlates.some(x => x > out[i]!.x && x < firstCe)) break;
-      if (out[i]!.label === tickLabel(out[i]!.year, locale, true) || dress(i)) break;
-      unlabel(i);
-   }
-   return out.filter((t): t is AxisTick => t !== null);
+   return placeEraLabels(sorted, { locale, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined, keepNamed: true,
+      obstacles: boxes, ceAt: ce, bceAt: bcePlates, scope: tick => tick.zone === 'main' && !(tick.fill && tick.year > 0), yields: tick => !!tick.fill,
+      // A label that gives way: a tick the fill made goes with it (review n-8); any other keeps its mark, unlabelled.
+      giveWay: tick => tick.added ? null : { ...tick, label: '', anchor: undefined, fill: undefined } });
 }
 /**
  * The selected years of one axis for `ticks({ selected })`, focus first, and the colour and weight of each (the first

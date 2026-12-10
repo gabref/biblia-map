@@ -35,6 +35,15 @@ export interface EraOptions<T extends Tick = Tick> {
    ceAt?: readonly number[];
    /** Where labels drawn elsewhere name B.C.E.: one between the last B.C.E. label and the first C.E. one says it for them. */
    bceAt?: readonly number[];
+   /**
+    * Hooks for an axis whose labels the rule shares with others (only the Main view's, whose fill labels and plates
+    * come from elsewhere). Every other axis leaves this out.
+    */
+   host?: EraHost<T>;
+}
+
+/** See `EraOptions.host`: how the rule shares a label row with a host's own labels. */
+export interface EraHost<T extends Tick = Tick> {
    /** The ticks this rule places the era on (default: all). The others keep their text, stand in the way and are not C.E. */
    scope?: (tick: T) => boolean;
    /**
@@ -71,12 +80,13 @@ function blank<T extends Tick>(tick: T): T { return { ...tick, label: '', anchor
  */
 export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: EraOptions<T>): T[] {
    const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, font = TICK_FONT, gap = TICK_LABEL_GAP, selectedEra = false,
-      obstacles = [], ceAt = [], bceAt = [], scope = () => true, giveWay = blank } = options;
+      obstacles = [], ceAt = [], bceAt = [], host = {} } = options;
+   const { scope = () => true, giveWay = blank } = host;
    const bare = (tick: Tick) => tickLabel(tick.year, locale, false), full = (tick: Tick) => tickLabel(tick.year, locale, true);
    /** A plain B.C.E. label: in scope, not selected, its text the year bare or with the era (not a range or a word). */
    const isPlain = (tick: T) => scope(tick) && tick.year <= 0 && tick.kind !== 'selected'
       && (!tick.label || tick.label === bare(tick) || tick.label === full(tick));
-   const out: Array<T | null> = options.keepNamed ? [ ...ticks ]
+   const out: Array<T | null> = host.keepNamed ? [ ...ticks ]
       : ticks.map(tick => tick.label && isPlain(tick) ? { ...tick, label: bare(tick) } : tick);
    const order = out.map((_, i) => i).filter(i => out[i]!.label).sort((a, b) => out[a]!.x - out[b]!.x);
    const ce = [ ...order.filter(i => scope(out[i]!) && out[i]!.year > 0).map(i => out[i]!.x), ...ceAt ];
@@ -88,7 +98,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    const near = (x: number) => ce.some(c => Math.abs(c - x) < nearCe);
    const lastBefore = ce.length ? order.filter(i => plain(i) && out[i]!.x < firstCe).at(-1) : undefined;
    const carriers = new Set<number>();
-   const yields = options.yields ?? ((tick: T, carrier: boolean) => isPlain(tick) && !carrier);
+   const yields = host.yields ?? ((tick: T, carrier: boolean) => isPlain(tick) && !carrier);
    const row = (tick: Tick) => tick.row ?? 0;
    const leave = (i: number) => { out[i] = giveWay(out[i]!); };
    /** Put the era on label i if its wider text has room; the labels in the way that may give way do. */

@@ -5,7 +5,7 @@ import { textWidth } from '../../../timeline/scale/packing';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import type { EraSpan, Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
 import { labelBox, roundYears, SPAN_ENDS_PX, TICK_FONT, tickAnchor, type TickAnchor } from '../../../timeline/scale/ticks';
-import { namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
+import { ERA_EVERY_PX, namedEras, placeEraLabels } from '../../../timeline/scale/eraLabels';
 import type { Locale } from '../../../i18n';
 
 export const FAN = { W: 1100, X0: 20, AW: 1070, GAP: 40, MODERN: 200, FUTURE: 140,
@@ -248,12 +248,14 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
  * `placeEraLabels`, so the B.C.E. label next to C.E. names its era. The range labels of the tick row are in the way; a
  * range that names C.E. counts as a C.E. label (from its left edge), one that names B.C.E. says it for the labels before.
  */
-export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges: readonly RangeLabel[] }, locale: Locale): Tick[] {
+export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges: readonly RangeLabel[] }, locale: Locale,
+   /** Drawing units per screen px (the fan is drawn FAN.W wide and scaled to fit): "near C.E." is ERA_EVERY_PX on screen. */
+   unitsPerPx = 1): Tick[] {
    const box = ({ x, text, anchor }: RangeLabel): [ number, number ] => {
       const width = textWidth(text, TICK_FONT) * BOLD, left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
       return [ left, left + width ];
    };
-   return placeEraLabels(ticks, { locale, obstacles: ranges.filter(r => r.row === 0).map(box),
+   return placeEraLabels(ticks, { locale, nearCe: ERA_EVERY_PX * unitsPerPx, obstacles: ranges.filter(r => r.row === 0).map(box),
       ceAt: ranges.filter(r => namedEras(r.text, locale).ce).map(r => box(r)[0]),
       bceAt: ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x) });
 }

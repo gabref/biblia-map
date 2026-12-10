@@ -184,8 +184,8 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
             }}
             onReselect={narrow ? id => setSheet(single(id)) : undefined}
             onClear={() => { setHover(null); setViewParams({ pin: null, sel: null }); }} />
-         <Disclosure label={t('timeline.main.pick')}>
-            <ChunkBoundary inline><Suspense fallback={null}>
+         <Disclosure label={t('timeline.main.pick')} onIntent={Picker.preload}>
+            <ChunkBoundary inline><Suspense fallback={<p className="main-picker-loading" role="status">{t('shell.loading')}</p>}>
                <Picker store={store} onPin={togglePin} onTarget={changeTarget} minor={!!window && window[1] - window[0] <= 300} />
             </Suspense></ChunkBoundary>
          </Disclosure>

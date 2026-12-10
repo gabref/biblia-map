@@ -175,7 +175,7 @@ and fails the build when one is over budget.
 | Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.6 KB (2026-12-10, after the per-route split) |
 | First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 100 KB** (new 2026-12-10 at 105, lowered to 100 after the per-route split) | 94.8 KB (Italian core 3.2 KB) |
 | Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 2.1–10.6 KB (2026-12-10) |
-| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 401.2 KB (2026-12-10, part of the design-pass tracks merged) |
+| Total JS, gz | **≤ 440 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 to 425 KB and, on 2026-12-10 (PM ruling), to 440 KB for the Timeline design pass, about 428 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened, and `initialJs`, `firstRenderJs` and `routeChunk` still guard the downloads) | 428.3 KB (2026-12-10, Main and Regions design-pass tracks merged) |
 | Initial CSS, gz | **≤ 20 KB** | 17.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
@@ -232,7 +232,9 @@ What changed:
    `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary; 100 KB since the per-route split below), so the dictionary on the
    critical path can no longer grow unseen. `routeChunk` stays 25 KB. `totalJs` 400 → 425 KB: the
    Timeline design pass adds about 19 KB of view code, all in lazy view chunks that a reader loads only
-   for the views opened, never on the first render.
+   for the views opened, never on the first render. Then 425 → 440 KB (PM ruling, 2026-12-10): with the
+   Main view's follow-up and the Regions track merged the total is about 428 KB, again only lazy view
+   chunks; `initialJs`, `firstRenderJs` and `routeChunk` still guard what a reader downloads.
 
 | KB gz | Before (2026-12-10) | After |
 | --- | --- | --- |

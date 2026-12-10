@@ -10,7 +10,7 @@ import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { TICK_ROW_PX } from '../../../timeline/scale/ticks';
+import { TICK_FONT, TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, MID_TICK_FONT, respaceTicks, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, MID_TICK_FONT, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type RegionAxisDrawing, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -99,8 +99,8 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, yearSource, 
  * follows the scroller sideways; a pan or a pinch of the drawing is mirrored onto it.
  * On phones and touch screens the flag has no caption and can be dragged; the year is also read at the left edge (R2-4).
  */
-function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag, events }: {
-   scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; hasLanes: boolean;
+function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag, events }: {
+   scale: TimeScale; ticks: readonly Tick[]; font?: number; header: number; year: number; pinned: boolean; hasLanes: boolean;
    yearSource: RegionYearSource; yearKey: string; narrow: boolean; touch: boolean; chart: ReturnType<typeof useChartScroll>;
    onDrag?(clientX: number): void;
    /**
@@ -121,8 +121,8 @@ function RegionsAxis({ scale, ticks: axisTicks, header, year: fallback, pinned, 
    const captionWidth = bare ? 0 : textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null),
-      [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd]);
+   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null, font),
+      [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd, font]);
    // Phones: the readout at the left edge hides the tick labels that slide under it, never half of one (design review M-1).
    const hideUnderReadout = useCallback(() => {
       const readout = ref.current?.querySelector(':scope > .tl-year-readout');
@@ -212,7 +212,9 @@ interface DrawingProps {
    onToggle(id: string): void;
    onEvents(ids: string[]): void;
    onChapter(id: string): void;
-   axis: Pick<RegionAxis, 'selected' | 'notable'>;
+   axis: RegionAxis;
+   /** The label size and drawing units per pixel the axis is laid out for (`regionTicks`). */
+   axisDrawing: RegionAxisDrawing;
    committedTicks: readonly Tick[];
    header: number;
 }
@@ -220,7 +222,7 @@ interface DrawingProps {
 /** A sampled pinch redraws only the drawing, not the surrounding controls, table or panels. */
 function RegionsDrawing({ chart, window: committed, scale: committedScale, makeScale, layoutPreview,
    families: committedFamilies, bounds, store, span, narrow, touch, chartWidth, year, pinned, yearSource, yearKey,
-   selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, committedTicks, header }: DrawingProps) {
+   selectedId, revealId, changeWindow, zoomRange, queueYear, commitYear, setPinned, onVisible, onSelect: select, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header }: DrawingProps) {
    const t = useT(), locale = useLocale();
    // A phone shows a part of the drawing: on load and when the selection changes from outside the chart (a list, the
    // URL), it scrolls the selected mark, else the year flag, into the middle. A mark tapped in the chart stays put.
@@ -253,9 +255,9 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    const ticks = useMemo(() => {
       if (scale === committedScale) return committedTicks;
       const rows = Math.round((header - HEADER) / TICK_ROW_PX);
-      return regionTicks(scale, locale, { ...axis, eraOnEvery: touch && !narrow })
+      return regionTicks(scale, locale, axis, axisDrawing)
          .map(tick => tick.row && tick.row > rows ? { ...tick, row: rows } : tick);
-   }, [scale, committedScale, committedTicks, locale, axis, narrow, touch, header]);
+   }, [scale, committedScale, committedTicks, locale, axis, axisDrawing, header]);
    const canPan = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: VIEW_WIDTH, window: committed, bounds, pinchPreview,
       onWindow: changeWindow, canPan: () => canPan.current, fullWindow: bounds, zoomFromFull: false, zoomRange }, narrow);
@@ -309,7 +311,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       if (value !== null) queueYear(value);
    };
    const onPointerLeave = () => commitYear();
-   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart,
+   const axisProps = { scale, ticks, font: axisDrawing.font, header, year, pinned, yearSource, yearKey, narrow, touch, chart,
       events: { onPointerDownCapture, onClick, onPointerMove, onPointerLeave } };
    return <>
    <RegionsAxis {...axisProps} hasLanes={families.length > 0} onDrag={narrow || touch || pinned ? dragYear : undefined} />
@@ -405,13 +407,12 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const axisSelected = useMemo(() => selectedYears(axisEntry), [axisEntry]);
    const axisNotable = useMemo(() => notableYears(committedContents), [committedContents]);
    const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
-   // Phones read the era in the readout at the left edge, so labels drop it and more of them fit (design review M-2);
-   // a wide touch screen has no readout and keeps the era on every label.
-   const eraOnEvery = touch && !narrow;
-   const committedTicks = useMemo(() => {
-      const ticks = regionTicks(committedScale, locale, { ...axis, eraOnEvery });
-      return midWidth ? respaceTicks(ticks, MID_TICK_FONT) : ticks;
-   }, [committedScale, locale, axis, eraOnEvery, midWidth]);
+   // One era rule at every width and pointer, the Main view's (design review N-1); 900-1199 px draws larger labels (M-10).
+   const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
+   const axisDrawing = useMemo(() => ({ font: midWidth ? MID_TICK_FONT : TICK_FONT, unitsPerPx: VIEW_WIDTH / chartWidth, scroll: narrow }),
+      [midWidth, chartWidth, narrow]);
+   const committedTicks = useMemo(() => regionTicks(committedScale, locale, axis, axisDrawing),
+      [committedScale, locale, axis, axisDrawing]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
    const header = HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0);
 
@@ -427,7 +428,6 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
 
    const chart = useChartScroll();
    const drawing = chart.host, well = useRef<HTMLDivElement>(null);
-   const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
    const geometry = useMemo(() => ({ chartWidth, touch, header }), [chartWidth, touch, header]);
    // Phones open the busiest lanes within a height budget; recomputed only when the window, the data or the filters change.
    const derived = useMemo(() => narrow ? budgetCollapsed(committedContents, committedScale, locale, geometry) : NONE, [narrow, committedContents, committedScale, locale, geometry]);
@@ -546,7 +546,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
             <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
                {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow, touch, chartWidth, year,
-                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, committedTicks, header }} />
+                  pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header }} />
          </div>
          {narrow && <div className="regions-under">
             <RegionsZoomBar {...zoomProps} />

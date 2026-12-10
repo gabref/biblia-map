@@ -5,7 +5,8 @@ import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../..
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { labelBox, notableFromCounts, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
+import { ERA_EVERY_PX, placeEraLabels } from '../../../timeline/scale/eraLabels';
+import { labelBox, MAIN_STEPS, notableFromCounts, roundYears, tickAnchor, tickLabel, TICK_FONT, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
@@ -296,19 +297,92 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
  * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
  * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
  */
-export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null): { labels: Tick[]; clash: boolean } {
+export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT): { labels: Tick[]; clash: boolean } {
    const labelled = ticks.filter(tick => tick.label && !tick.minor);
    if (!avoid) return { labels: labelled, clash: false };
-   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick); return !(to < avoid.start || from > avoid.end); };
+   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick, font); return !(to < avoid.start || from > avoid.end); };
    return { labels: labelled.filter(tick => tick.kind === 'selected' || !under(tick)),
       clash: labelled.some(tick => tick.kind === 'selected' && under(tick)) };
 }
 
-export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[]; eraOnEvery: boolean }
+export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }
+/**
+ * How the axis is drawn: `font`, the label size in drawing units; `unitsPerPx`, drawing units per screen pixel;
+ * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
+ * (`fillAxisHoles`).
+ */
+export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean }
 
-/** The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first. */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis): Tick[] {
-   return scale.ticks(36, locale, axis);
+/**
+ * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
+ * again at `font` when it is not the default (`respaceTicks`), with the era by the Main view's rule at every width
+ * (`placeEraLabels`, design review N-1): bare numbers, the era again every ERA_EVERY_PX on screen and next to C.E.
+ */
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false }: RegionAxisDrawing = {}): Tick[] {
+   const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
+   const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
+   const era = { locale, font, every: ERA_EVERY_PX * unitsPerPx };
+   const dressed = placeEraLabels(spaced, era);
+   // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
+   return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;
+}
+
+/** Tick marks of the region axis are at least this far apart (drawing units). */
+const TICK_MIN_PX = 36;
+/** Phones: no stretch of the scrolled axis wider than this without a label, so a 390 px screen holds four or more. */
+export const SCROLL_HOLE = 64;
+/**
+ * Round years in the holes of an axis (design review M-2): between two labels (or a label and an end of the main zone)
+ * more than `hole` apart, round years go in, coarse steps first, wherever their labels fit, until the hole is closed;
+ * each keeps TICK_MIN_PX from the marks and TICK_LABEL_GAP from the labels beside it. A blanked tick on such a year gets its label
+ * back. Labels are bare B.C.E. numbers (`placeEraLabels` dresses them after) and C.E. years with the era.
+ */
+export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: Locale,
+   { hole = SCROLL_HOLE, font = TICK_FONT }: { hole?: number; font?: number } = {}): Tick[] {
+   const out = [ ...ticks ];
+   const at = new Map(out.map((tick, i) => [ tick.year, i ]));
+   const labelled = out.filter(tick => tick.label && !tick.minor && tick.zone === 'main' && !tick.row).sort((a, b) => a.x - b.x);
+   const start = scale.mainStart, end = scale.mainEnd;
+   const first = scale.invert(start), last = scale.invert(end);
+   if (first === null || last === null) return out;
+   // The ends of the main zone are edges too: a hole there is filled, with no spacing asked against them.
+   type Edge = { x: number; year: number; box: [ number, number ]; end?: boolean };
+   const edges: Edge[] = [ { x: start, year: first, box: [ start, start ], end: true },
+      ...labelled.map(tick => ({ x: tick.x, year: tick.year, box: labelBox(tick, font) })), { x: end, year: last, box: [ end, end ], end: true } ];
+   const apart = (a: Edge, b: Edge) => !!(a.end || b.end) || (b.x - a.x >= TICK_MIN_PX && b.box[0] - a.box[1] >= TICK_LABEL_GAP);
+   const make = (year: number): Tick | null => {
+      const x = scale.x(year);
+      if (x === null || !Number.isFinite(x) || x < start || x > end) return null;
+      const label = tickLabel(year, locale, year > 0);
+      return { x, year, zone: 'main', kind: 'round', label, anchor: tickAnchor(x, textWidth(label, font), start, end) };
+   };
+   for (let e = 1; e < edges.length; e++) {
+      const left = edges[e - 1], right = edges[e];
+      if (right.x - left.x <= hole) continue;
+      // Coarse steps first; each year goes in where it keeps its room from both neighbours, until no gap is left wider
+      // than `hole`.
+      const chain: Edge[] = [ left, right ], added: Tick[] = [];
+      // Only steps whose years could stand side by side here: no stray 266 between 300 and 250.
+      const perYear = (right.x - left.x) / (right.year - left.year);
+      for (const step of MAIN_STEPS.filter(step => step < right.year - left.year && step * perYear >= TICK_MIN_PX / 2).reverse()) {
+         for (const year of roundYears(Math.ceil(left.year) + 1, Math.floor(right.year) - 1, step)) {
+            const tick = make(year);
+            if (!tick) continue;
+            const edge = { x: tick.x, year, box: labelBox(tick, font) };
+            const after = chain.findIndex(c => c.x > tick.x);
+            if (after <= 0 || chain[after - 1].x === tick.x || !apart(chain[after - 1], edge) || !apart(edge, chain[after])) continue;
+            chain.splice(after, 0, edge);
+            added.push(tick);
+         }
+         if (chain.every((edge, i) => !i || edge.x - chain[i - 1].x <= hole)) break;
+      }
+      for (const tick of added) {
+         const i = at.get(tick.year);
+         if (i === undefined) out.push(tick);
+         else if (!out[i].label) out[i] = { ...out[i], label: tick.label, anchor: tick.anchor };
+      }
+   }
+   return out.sort((a, b) => a.x - b.x);
 }
 
 /**

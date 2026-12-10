@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -274,6 +274,46 @@ describe('regionTicks (R-1)', () => {
    });
 });
 
+describe('regionTicks: the era by the Main view’s rule at every width (design review N-1, M-2)', () => {
+   const era = (t: { label: string; year: number }) => t.year > 0 || /B\.C\.E\./.test(t.label);
+   const phone = (window: [ number, number ]) => regionTicks(regionScale(store.core().axis, [], window), 'en',
+      { selected: [], notable: [] }, { scroll: true }).filter(t => t.label);
+   const slices = (ticks: ReturnType<typeof phone>) => {
+      const out: Array<typeof ticks> = [];
+      // From the end of the lane-name gutter (150 units, one px each on a phone) to the right edge.
+      for (let left = 150; left + 390 <= VIEW_WIDTH; left += 15) out.push(ticks.filter(t => t.x >= left && t.x <= left + 390));
+      return out;
+   };
+   it('phone, 301 B.C.E. to 100 C.E.: a B.C.E. label within 180 px of a C.E. one carries the era', () => {
+      const ticks = phone([ -300, 100 ]);
+      const ce = ticks.filter(t => t.year > 0).map(t => t.x);
+      expect(ce.length).toBeGreaterThan(0);
+      for (const t of ticks.filter(t => t.year <= 0 && ce.some(x => Math.abs(x - t.x) < 180))) expect(t.label).toMatch(/B\.C\.E\./);
+      const lastBce = ticks.filter(t => t.year <= 0).at(-1)!;
+      expect(lastBce.label).toMatch(/B\.C\.E\./);
+   });
+   it('phone, 1012 to 427 B.C.E.: every 390 px slice has a label with the era and four or more labels', () => {
+      for (const slice of slices(phone([ -1011, -426 ]))) {
+         expect(slice.some(era)).toBe(true);
+         expect(slice.length).toBeGreaterThanOrEqual(4);
+      }
+   });
+   it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
+      for (const [ font, scroll ] of [ [ 11, true ], [ 11, false ], [ 13, false ] ] as const) {
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll });
+         const shown = ticks.filter(t => t.label);
+         expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
+         shown.forEach((t, i) => { if (i) expect(labelBox(t, font)[0] - labelBox(shown[i - 1], font)[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
+      }
+   });
+   it('a wider drawing than the screen asks the era more often in drawing units', () => {
+      const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
+      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx })
+         .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
+      expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
+   });
+});
+
 describe('axis years (round 2)', () => {
    const lane = (over: Partial<LaneContent>): LaneContent => ({ region: { id: 'r' } as LaneContent['region'], children: [], periods: [], kings: [],
       events: [], chapters: [], groups: [], ...over });
@@ -311,7 +351,7 @@ describe('axis years (round 2)', () => {
       expect(selectedYears(null)).toEqual([]);
    });
    it('a selected year is labelled exactly on the axis, a round one gives way', () => {
-      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [], eraOnEvery: false });
+      const ticks = regionTicks(scaleFor([ -660, -560 ]), 'en', { selected: [ -600 ], notable: [] });
       const mark = ticks.find(t => t.year === -600)!;
       expect(mark).toMatchObject({ kind: 'selected', label: '601' });
    });

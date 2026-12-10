@@ -20,7 +20,7 @@ type TestamentFilter = 'all' | Testament;
  * Hub verses: the 100 most cited / most citing verses, filterable by testament and book.
  * Only one page of rows is in the DOM at a time, and verse text is fetched for that page only.
  */
-export function HubVerses({ datasetId, books, kind, hasStudyNotes, location }: InsightsPanelProps): React.ReactElement {
+export function HubVerses({ datasetId, books, kind, hasStudyNotes, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
    const [ metricChoice, setMetric ] = useState<HubMetric>('referenced');
    const [ testament, setTestament ] = useState<TestamentFilter>('all');
@@ -168,7 +168,7 @@ export function HubVerses({ datasetId, books, kind, hasStudyNotes, location }: I
                               text === undefined
                                  ? <Skeleton lines={1} />
                                  : text
-                                    ? <span className="ins-verse-preview">{text}</span>
+                                    ? <span className="ins-verse-preview" lang={lang}>{text}</span>
                                     : null
                            }
                            value={row.value}

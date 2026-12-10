@@ -40,9 +40,11 @@ import type { InsightsPanelProps } from './InsightsPage';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    Finding,
    HeatLegend,
    Legend,
+   PairName,
    PanelError,
    PanelSkeleton,
    RouteLink,
@@ -283,10 +285,7 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
                )}
 
                <div className="ins-chord-footer">
-                  <Legend
-                     label={t('insights.canon.legend')}
-                     items={CANON_SECTIONS.map((section) => ({ label: t(section.labelKey), color: section.color }))}
-                  />
+                  <CanonLegend />
                   {selectedBook && view === 'chord' ? (
                      <Legend
                         label={t('insights.chord.direction.legend')}
@@ -355,15 +354,14 @@ export function ChordPanel({ datasetId, books, kind, location }: InsightsPanelPr
                                     className="ins-link"
                                     href={pairUrl(pair.sourceBookNumber, pair.targetBookNumber, location)}
                                  >
-                                    {t('insights.pair.label', {
-                                       source: books[pair.sourceBookNumber - 1]?.name ?? '',
-                                       target: books[pair.targetBookNumber - 1]?.name ?? '',
-                                    })}
+                                    <PairName
+                                       source={{ bookNumber: pair.sourceBookNumber, name: books[pair.sourceBookNumber - 1]?.name ?? '' }}
+                                       target={{ bookNumber: pair.targetBookNumber, name: books[pair.targetBookNumber - 1]?.name ?? '' }}
+                                    />
                                  </RouteLink>
                               }
                               value={pair.weight}
                               max={topPairs[0]?.weight ?? 0}
-                              color={canonColor(pair.sourceBookNumber)}
                               unit={t('insights.unit.references')}
                            />
                         ))}

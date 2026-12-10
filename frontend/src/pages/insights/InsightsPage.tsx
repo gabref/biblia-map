@@ -1,10 +1,12 @@
 import { BarChart3, Boxes, Flame, GitCompareArrows, Grid3x3, Network } from 'lucide-react';
 import { lazy, Suspense } from 'react';
 
+import { datasetDisplayName } from '../../components/DatasetBadge';
 import { TabPanel, Tabs, type TabItem } from '../../components/ui';
 import { loadBooks, loadManifest } from '../../data/generated';
 import { useAsyncData } from '../../hooks/useAsyncData';
-import { useT } from '../../i18n';
+import { useLocale, useT } from '../../i18n';
+import { datasetLang } from '../../routing/datasets';
 import { navigate } from '../../routing/routes';
 import type { Book, EdgeKindFilter } from '../../types/generated';
 import './insights.css';
@@ -30,6 +32,8 @@ export interface InsightsPanelProps {
    kind: EdgeKindFilter;
    hasStudyNotes: boolean;
    location: InsightsLocation;
+   /** Language of the edition's text (`lang` on verse text containers), when known. */
+   lang?: string;
 }
 
 const TAB_IDS = 'insights';
@@ -47,6 +51,7 @@ const ClustersPanel = lazy(() => import('./ClustersPanel').then((module) => ({ d
  */
 export function InsightsPage({ datasetId }: InsightsPageProps): React.ReactElement {
    const t = useT();
+   const locale = useLocale();
    const location = useInsightsLocation();
    const { data, error, showLoading } = useAsyncData(
       async () => {
@@ -72,7 +77,7 @@ export function InsightsPage({ datasetId }: InsightsPageProps): React.ReactEleme
       { value: 'study-notes', label: t('insights.kind.studyNotes') },
    ];
    const panelProps: InsightsPanelProps | null = data
-      ? { datasetId, books: data.books, kind, hasStudyNotes, location: { ...location, kind } }
+      ? { datasetId, books: data.books, kind, hasStudyNotes, location: { ...location, kind }, lang: datasetLang(data.manifest) }
       : null;
 
    return (
@@ -80,7 +85,7 @@ export function InsightsPage({ datasetId }: InsightsPageProps): React.ReactEleme
          <header className="page-header ins-header">
             <div>
                <p className="eyebrow">
-                  {data ? t('insights.eyebrow', { edition: data.manifest.publicationSymbol }) : t('insights.title')}
+                  {data ? t('insights.eyebrow', { edition: datasetDisplayName(data.manifest, locale) }) : t('insights.title')}
                </p>
                <h1>{t('insights.title')}</h1>
                <p className="page-description">{t('insights.description')}</p>

@@ -40,6 +40,15 @@ test.describe('insights', () => {
       });
    }
 
+   test('names the edition in plain words and marks verse text with its language', async ({ page }) => {
+      await gotoReady(page, '/insights');
+      await expect(page.locator('.ins-header .eyebrow')).toHaveText(/^References in the Study Bible\b/);
+      await expect(page.locator('.ins-verse-grid .ui-verse__text').first()).toHaveAttribute('lang', 'en');
+
+      await gotoReady(page, '/insights?tab=hubs');
+      await expect(page.locator('.ins-verse-preview').first()).toHaveAttribute('lang', 'en');
+   });
+
    test('a hub verse row opens the verse study', async ({ page }) => {
       await gotoReady(page, '/insights?tab=hubs');
 
@@ -53,14 +62,48 @@ test.describe('insights', () => {
       await expect(page.locator('main h1')).toContainText('verse study');
    });
 
-   test('a heatmap chapter cell opens read mode', async ({ page }) => {
+   test('a heatmap chapter cell opens read mode (on phones through the read-out)', async ({ page }, testInfo) => {
       await gotoReady(page, '/insights?tab=heatmap');
 
-      const cell = page.getByRole('tabpanel', { name: 'Chapter heatmap' }).getByRole('link', { name: /^Genesis 3: \d+ references/ });
+      const panel = page.getByRole('tabpanel', { name: 'Chapter heatmap' });
+      const cell = panel.getByRole('link', { name: /^Genesis 3: \d+ references/ });
 
       await cell.click();
+
+      if (isMobileProject(testInfo)) {
+         // A tap selects the 18px cell; the read-out under Genesis holds the 44px link.
+         await expect(page).toHaveURL(/[?&]tab=heatmap/);
+         await expect(cell).toHaveAttribute('aria-current', 'true');
+
+         const read = panel.locator('.ins-hm__readout').getByRole('link', { name: 'Read Genesis 3' });
+
+         expect((await read.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+         await expect(panel.locator('.ins-hm__readout').getByRole('link', { name: 'Genesis profile' })).toBeVisible();
+         await read.click();
+      }
+
       await expect(page).toHaveURL(/\/read\/genesis\/3(\?|#|$)/);
       await expect(page.locator('main h1')).toHaveText('Genesis 3');
+   });
+
+   test('on phones a tap on a heatmap book name selects the book; the read-out opens its profile', async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo), 'phone layout');
+
+      await gotoReady(page, '/insights?tab=heatmap');
+
+      const panel = page.getByRole('tabpanel', { name: 'Chapter heatmap' });
+      const name = panel.getByRole('link', { name: 'Genesis', exact: true });
+
+      await name.tap();
+      await expect(page).toHaveURL(/[?&]tab=heatmap/);
+      await expect(name).toHaveAttribute('aria-current', 'true');
+
+      const links = panel.locator('.ins-hm__readout').getByRole('link');
+
+      await expect(links).toHaveText([ 'Genesis profile' ]);
+      expect((await links.first().boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      await links.first().tap();
+      await expect(page).toHaveURL(/\/book\/genesis/);
    });
 
    test('the books graph defaults to the matrix on phones', async ({ page }, testInfo) => {

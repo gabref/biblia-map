@@ -6,6 +6,8 @@ import { Button, Card, CardHeader, Chip, EmptyState, Skeleton, Tabs } from '../.
 import { loadBookMatrix } from '../../data/generated';
 import { rankBookPairs, testamentFlows, type BookPair, type PairFlow } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
+import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { useOverflowEdges } from '../../hooks/useOverflowEdges';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
 import { navigate } from '../../routing/routes';
@@ -18,10 +20,12 @@ import type { InsightsPanelProps } from './InsightsPage';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    Finding,
    PanelError,
    PanelSkeleton,
    RouteLink,
+   TOUCH_QUERY,
    VizTooltip,
    insightsUrl,
    pairUrl,
@@ -42,7 +46,7 @@ const PAIR_PAGE = 12;
  * and a ranked list. Selecting a pair (here, in the chord, or on a book profile) lists the verse
  * pairs behind it; the selection lives in the URL (`?tab=flows&pair=40-23`).
  */
-export function QuotationFlows({ datasetId, books, kind, location }: InsightsPanelProps): React.ReactElement {
+export function QuotationFlows({ datasetId, books, kind, location, lang }: InsightsPanelProps): React.ReactElement {
    const t = useT();
    const drilldownRef = useRef<HTMLDivElement | null>(null);
    const flow: FlowChoice = (FLOW_CHOICES as readonly string[]).includes(location.flow ?? '')
@@ -168,7 +172,7 @@ export function QuotationFlows({ datasetId, books, kind, location }: InsightsPan
                                  }
                                  value={item.weight}
                                  max={top?.weight ?? 0}
-                                 color={canonColor(item.sourceBookNumber)}
+                                 identityBook={item.sourceBookNumber}
                                  unit={t('insights.unit.references')}
                               />
                            );
@@ -181,6 +185,7 @@ export function QuotationFlows({ datasetId, books, kind, location }: InsightsPan
                      ) : null}
                   </>
                )}
+               <CanonLegend />
             </Card>
 
             <div ref={drilldownRef} className="ins-flows-drilldown">
@@ -194,6 +199,7 @@ export function QuotationFlows({ datasetId, books, kind, location }: InsightsPan
                      forward={matrix[pair.source - 1]?.[pair.target - 1] ?? 0}
                      backward={matrix[pair.target - 1]?.[pair.source - 1] ?? 0}
                      kind={kind}
+                     lang={lang}
                      location={{ ...location, flow }}
                   />
                ) : (
@@ -225,10 +231,23 @@ const DIAGRAM_HEIGHT = 400;
 const COLUMN_LEFT = 170;
 const COLUMN_RIGHT = DIAGRAM_WIDTH - 170;
 const BAR_WIDTH = 8;
+/** Axis title baseline: 14-unit caps with 4 units of air above them, clear of the rounded canvas edge. */
+const AXIS_Y = 18;
 
+/**
+ * The strongest links as a two-column flow. On phones and touch screens the lines (a few px
+ * thick) stay tappable but leave the tab order and the accessibility tree: the ranked list under
+ * the diagram, with 44px rows, is the control there (mobile rules 1.2 and 1.6).
+ */
 function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramProps): React.ReactElement {
    const t = useT();
    const tooltip = useVizTooltip();
+   const touch = useMediaQuery(TOUCH_QUERY);
+   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+   // Phones: the diagram is wider than the card; fade the edge that has more behind it.
+   useOverflowEdges(scrollRef, pairs);
+
    const layout = useMemo(() => layoutFlows(pairs, { height: DIAGRAM_HEIGHT - 40, nodeGap: 13 }), [ pairs ]);
    const name = (bookNumber: number): string => books[bookNumber - 1]?.name ?? String(bookNumber);
    const offsetY = 30;
@@ -236,17 +255,17 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
    return (
       <figure className="ins-flow-figure">
          <figcaption className="t-caption">{t('insights.flows.diagram.caption', { count: pairs.length })}</figcaption>
-         <div className="ins-flow-scroll">
+         <div ref={scrollRef} className="ins-flow-scroll" aria-hidden={touch ? true : undefined}>
             <svg
                className={cx('ins-flow', selectedKey && 'has-selection')}
                viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}
                role="group"
                aria-label={t('insights.flows.diagram.label')}
             >
-               <text className="ins-flow__axis" x={COLUMN_LEFT} y={14} textAnchor="end">
+               <text className="ins-flow__axis" x={COLUMN_LEFT} y={AXIS_Y} textAnchor="end">
                   {t('insights.flows.axis.citing')}
                </text>
-               <text className="ins-flow__axis" x={COLUMN_RIGHT} y={14} textAnchor="start">
+               <text className="ins-flow__axis" x={COLUMN_RIGHT} y={AXIS_Y} textAnchor="start">
                   {t('insights.flows.axis.cited')}
                </text>
                <g transform={`translate(0 ${offsetY})`}>
@@ -270,6 +289,7 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
                            href={href}
                            className={cx('ins-flow__link', key === selectedKey && 'is-selected')}
                            aria-label={label}
+                           tabIndex={touch ? -1 : undefined}
                            style={{ '--i': Math.min(index, 11) } as React.CSSProperties}
                            onClick={(event) => {
                               if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -329,6 +349,7 @@ interface PairDrilldownProps {
    backward: number;
    kind: InsightsPanelProps['kind'];
    location: InsightsPanelProps['location'];
+   lang?: string;
 }
 
 /** The verse pairs behind one book-to-book link, with text, a page at a time. */
@@ -341,6 +362,7 @@ function PairDrilldown({
    backward,
    kind,
    location,
+   lang,
 }: PairDrilldownProps): React.ReactElement {
    const t = useT();
    const { data, error, showLoading } = useAsyncData(
@@ -430,7 +452,7 @@ function PairDrilldown({
                                  params={location.carry}
                                  className="ins-link t-ref"
                               />
-                              <VerseText text={sourceText} />
+                              <VerseText text={sourceText} lang={lang} />
                            </div>
                            <ArrowRight className="ins-pair-row__arrow" size={16} aria-label={t('insights.pair.cites')} />
                            <div className="ins-pair-row__side">
@@ -450,7 +472,7 @@ function PairDrilldown({
                                     <Chip size="sm">{t('insights.kind.crossref')}</Chip>
                                  ) : null}
                               </span>
-                              <VerseText text={targetText} continued={edge.targetEnd > edge.targetStart} />
+                              <VerseText text={targetText} lang={lang} continued={edge.targetEnd > edge.targetStart} />
                            </div>
                         </li>
                      );
@@ -474,7 +496,15 @@ function PairDrilldown({
    );
 }
 
-function VerseText({ text, continued }: { text: string | null | undefined; continued?: boolean }): React.ReactElement | null {
+function VerseText({
+   text,
+   continued,
+   lang,
+}: {
+   text: string | null | undefined;
+   continued?: boolean;
+   lang?: string;
+}): React.ReactElement | null {
    if (text === undefined) {
       return <Skeleton lines={2} />;
    }
@@ -484,7 +514,7 @@ function VerseText({ text, continued }: { text: string | null | undefined; conti
    }
 
    return (
-      <p className="ins-pair-row__text">
+      <p className="ins-pair-row__text" lang={lang}>
          {text}
          {continued ? ' …' : ''}
       </p>

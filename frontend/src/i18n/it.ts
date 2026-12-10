@@ -493,7 +493,7 @@ export const it: Messages = {
 
    // ---- insights.* (E-D) ----
    'insights.title': 'Statistiche',
-   'insights.eyebrow': 'Grafo dei riferimenti · {edition}',
+   'insights.eyebrow': 'Riferimenti: {edition}',
    'insights.description': 'Dove la Bibbia è più collegata: i versetti, i capitoli e i libri a cui i riferimenti tornano più spesso. Ogni elemento apre un versetto, un capitolo o un libro.',
    'insights.tabs.label': 'Viste delle statistiche',
    'insights.tab.overview': 'Panoramica',
@@ -637,6 +637,7 @@ export const it: Messages = {
    'insights.heatmap.cell.count': '{chapter}: {value} riferimenti (citato {incoming}, cita {outgoing})',
    'insights.heatmap.cell.perVerse': '{chapter}: {value} riferimenti per versetto (citato {incoming}, cita {outgoing})',
    'insights.heatmap.hint': 'Un quadrato per capitolo, in ordine; ogni decimo capitolo ha un segno. Seleziona un quadrato per leggere il capitolo, o il nome di un libro per vederne il profilo.',
+   'insights.heatmap.hintTouch': 'Un quadrato per capitolo, in ordine; ogni decimo capitolo ha un segno. Tocca un quadrato o il nome di un libro: i pulsanti sotto il libro aprono il capitolo o il profilo del libro.',
    'insights.flows.title': 'Quali libri citano quali',
    'insights.flows.description': 'I libri a sinistra citano i libri a destra. La larghezza della fascia indica il numero di riferimenti.',
    'insights.flows.direction.label': 'Direzione',

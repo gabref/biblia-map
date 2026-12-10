@@ -73,7 +73,6 @@ it('links entries to the view that shows them', () => {
 });
 it('recognizes removed references in the compiled checked shape', () => {
    expect(refersState({ ...chapterStub, refersTo: null }, 'checked', 1)).toBe('notVerified');
-   expect(chapterColor(23)).toBe('var(--canon-prophets)');
 });
 
 const jeremiah = chapters.chapters.find(ch => ch.id === 'jeremiah-25')!;

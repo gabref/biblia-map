@@ -181,7 +181,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                <ul className="home-continue">
                   {recent.map((ref) => (
                      <li key={`${ref.bookNumber}.${ref.chapterNumber}.${ref.verseNumber}`}>
-                        <VerseLink verse={ref} params={params} className="home-continue__link" label={labelFor(data, ref)} />
+                        <VerseLink verse={ref} params={params} preview={{ datasetId }} className="home-continue__link" label={labelFor(data, ref)} />
                      </li>
                   ))}
                </ul>

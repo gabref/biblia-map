@@ -1,8 +1,9 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { setLocale } from '../i18n';
 import { resetLocaleForTests } from '../i18n/locale';
+import { __resetStudyStoreForTests, recordVisit } from '../study/store';
 import type { DatasetRegistryEntry } from '../types/generated';
 import { HomePage } from './HomePage';
 
@@ -46,5 +47,43 @@ describe('HomePage edition picker', () => {
          'Bibbia con riferimenti (EN) 1984',
       ]);
       expect(document.body.textContent).not.toMatch(/\bNWT\b/);
+   });
+});
+
+describe('HomePage continue list', () => {
+   beforeEach(() => {
+      window.localStorage.clear();
+      __resetStudyStoreForTests();
+      vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+   });
+
+   afterEach(() => {
+      vi.unstubAllGlobals();
+      act(() => resetLocaleForTests());
+   });
+
+   it('previews the verse text on hover in the active edition (the rows print only the reference)', async () => {
+      act(() => setLocale('en'));
+      vi.stubGlobal('matchMedia', (query: string) => ({
+         matches: query === '(hover: hover)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+      }));
+      const fetchMock = vi.fn((_url: RequestInfo | URL) => Promise.resolve(new Response(JSON.stringify({
+         26304: { label: 'John 3:16', text: 'For God loved the world so much that he gave his only-begotten Son.' },
+      }), { headers: { 'content-type': 'application/json' } })));
+
+      vi.stubGlobal('fetch', fetchMock);
+      // Read in another edition: the link opens (and previews) the active one.
+      recordVisit({ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }, { datasetId: 'rbi8' });
+      render(<HomePage datasetId="nwtsty" datasets={datasets} onDatasetChange={() => undefined} params={{}} />);
+
+      const link = document.querySelector<HTMLAnchorElement>('a.home-continue__link')!;
+
+      expect(link.parentElement).toHaveClass('ui-tooltip-anchor');
+      fireEvent.pointerEnter(link.parentElement!, { pointerType: 'mouse' });
+
+      const tooltip = await screen.findByRole('tooltip', {}, { timeout: 3_000 });
+
+      expect(await within(tooltip).findByText(/only-begotten Son/)).toBeInTheDocument();
+      expect(fetchMock.mock.calls.some(([ url ]) => /nwtsty\/verse-text/.test(String(url)))).toBe(true);
    });
 });

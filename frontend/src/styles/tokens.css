@@ -75,7 +75,7 @@
    --tl-c4: var(--canon-gospels);
    --tl-c5: var(--canon-letters);
    --tl-c6: var(--canon-poetry);
-   /* Orchid: apart from --canon-prophets (ΔE OKLab ≥ 0.087) and --canon-revelation (≥ 0.089), both on the Main chart. */
+   /* Orchid: apart from --canon-prophets (ΔE OKLab 0.087 dark) and --canon-revelation (0.089), both on the Main chart; floor 0.08 in timeline/tokens.test.ts. */
    --tl-c7: light-dark(#a23db8, #e68afa);
    --tl-c8: light-dark(#4f6475, #9fb3c4);
    --tl-c9: light-dark(#3d7a2a, #8fcf72);

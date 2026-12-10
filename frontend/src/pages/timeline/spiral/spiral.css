@@ -7,6 +7,8 @@
 .spiral-drawing { position: relative; }
 .spiral-drawing svg { display: block; width: 100%; height: auto; }
 .spiral-drawing svg text { font-size: var(--spiral-font, 12px); }
+/* A page-colour halo: a book name never reads as its own dots (review m-10). */
+.spiral-drawing svg .spiral-label { paint-order: stroke; stroke: var(--bg-sunken); stroke-width: 3px; stroke-linejoin: round; }
 .spiral-drawing :is([data-era], [data-person]) { cursor: pointer; }
 .spiral-legend { padding: 6px 8px; color: var(--ink-2); }
 .spiral-legend i, .spiral-swatch { display: inline-block; background: currentColor; border-radius: 1px; }

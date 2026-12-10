@@ -1337,7 +1337,7 @@ export const it: Messages = {
    // ---- end timeline.genealogy.* ----
 
    // ---- timeline.spiral.* (Track T5) ----
-   'timeline.spiral.gapYears': '⋯ 1.770 anni ⋯',
+   'timeline.spiral.gapYears': '⋯ 1.770 anni',
    'timeline.spiral.title': 'Spirale del tempo',
    'timeline.spiral.labels': 'Scritte sulla spirale',
    'timeline.spiral.label.books': 'Libri',

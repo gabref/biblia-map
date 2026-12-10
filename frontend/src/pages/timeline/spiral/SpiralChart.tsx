@@ -35,8 +35,12 @@ const zones = [
 /** Where the gap's length may go, nearest the prototype's spot (t 1.015, 28 out) first. */
 const GAP_LABEL_SPOTS: ReadonlyArray<[ number, number ]> = [ 1.015, 1.02, 1.01, 1.025, 1.005 ]
    .flatMap(t => [ 28, 40, 52, -14, -26 ].map(offset => [ t, offset ] as [ number, number ]));
-/** `font` is the label size in viewBox units: 12, or more where the drawing is scaled down (a tablet, design 1.3). */
-export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12) {
+/**
+ * `font` is the label size in viewBox units: 12, or more where the drawing is scaled down (a tablet, design 1.3).
+ * `short`: a phone below the zoom where every label fits (review I-8): only "Today", the selected year and the era
+ * boundary years that fit, so the spiral has years from the first view.
+ */
+export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Locale, chords: ReturnType<typeof referenceChords>, ticks: readonly Tick[], font = 12, short = false) {
    const boxes = createLabelBoxes();
    for (const { label: [x, y] } of chords) boxes.fits(x - 9, y - 9, 18, 18);
    /** `year`: a year label on the spine (it gets a tick across the spine, review n-2); `bold`: the selected chapter's year. */
@@ -67,6 +71,11 @@ export function chartLabels(layout: SpiralLayout, labels: Set<Label>, locale: Lo
    }
    // Today, in the selection colour (prototype "oggi"): placed first so it is always there.
    place(layout.time(new Date().getFullYear()), 22, translate(locale, 'timeline.entry.today'), 'var(--select)');
+   if (short) {
+      const bounds = [ ...new Set(layout.eras.flatMap(era => [ era.lo, era.hi ])) ].filter(year => year !== selected?.year);
+      spiralYearLabels(bounds, locale, (year, text) => place(layout.time(year), -9, text, 'var(--ink-2)', false, { year }));
+      return placed;
+   }
    // The zones after the Bible's time, with the gap's length (prototype): before the other labels, so they always show.
    // The gap's length: the prototype's spot, else the nearest free one along the gap, never over chapter dots.
    const gap = translate(locale, 'timeline.spiral.gapYears');
@@ -193,7 +202,13 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const selectedYears = useMemo(() => chapterYear === null ? undefined : [ chapterYear ], [chapterYear]);
    const ticks = useMemo(() => layout.scale.ticks(12, locale, { notable: layout.notable, selected: selectedYears }), [layout, locale, selectedYears]);
    const todayTick = useMemo(() => spineTicks([ layout.time(new Date().getFullYear()) ], 6), [layout]);
-   const labelsToDraw = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
+   const fullLabels = useMemo(() => chartLabels(layout, labels, locale, chords, ticks, font), [layout, labels, locale, chords, ticks, font]);
+   // On a phone below the full labels' zoom: a short set at 11px on screen for this zoom (review I-8).
+   const shortFont = phone && box.w ? Math.ceil(11 * SPIRAL.W / (box.w * view.k)) : 0;
+   const shortLabels = useMemo(() => shortFont ? chartLabels(layout, labels, locale, [], ticks, shortFont, true) : [],
+      [layout, labels, locale, ticks, shortFont]);
+   const showText = !phone || (view.k >= LABELS_FROM && !!box.w && font * box.w / SPIRAL.W * view.k >= 11 - 1e-6);
+   const labelsToDraw = showText ? fullLabels : shortLabels;
    // A tick across the spine only where a year label is drawn (review n-2); the selected year's in the selection colour.
    const yearTicks = useMemo(() => spineTicks(labelsToDraw.filter(l => l.year !== undefined && !l.bold).map(l => layout.time(l.year!))), [labelsToDraw, layout]);
    const selectedTick = useMemo(() => spineTicks(labelsToDraw.filter(l => l.bold).map(l => layout.time(l.year!)), 6), [labelsToDraw, layout]);
@@ -235,8 +250,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       return entry && entry.kind === 'person' ? entry.row : null;
    }
    const visibleCard = card && ('chapter' in card.item || labels.has('people')) ? card : null;
-   // On a phone the labels wait for 2x and for 11px on screen (design 1.3); until then the table carries them.
-   const showText = !phone || (view.k >= LABELS_FROM && !!box.w && font * box.w / SPIRAL.W * view.k >= 11 - 1e-6);
+   // On a phone the full labels wait for 2x and for 11px on screen (design 1.3); until then the short set and the table.
    // usePanZoom works in element pixels; the layer's transform is in viewBox units.
    const unit = box.w ? SPIRAL.W / box.w : 1;
    const actions = useCommittedRef({ hover });
@@ -295,6 +309,13 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
       };
    }, [pinnedPerson, visiblePerson, peopleLayer, card?.item]);
    const focusable = !!regionLabel;
+   /** The zoom buttons keep the selected chapter where it is on screen (review I-8); none selected: the middle. */
+   function zoomAnchor(): [ number, number ] | undefined {
+      if (!position || !box.w) return undefined;
+      const v = pan.live.current, unit = SPIRAL.W / box.w;
+      const x = v.x + v.k * (SPIRAL.CX + (position[0] - SPIRAL.CX) * zoom) / unit, y = v.y + v.k * (SPIRAL.CY + (position[1] - SPIRAL.CY) * zoom) / unit;
+      return [ Math.max(0, Math.min(box.w, x)), Math.max(0, Math.min(box.h, y)) ];
+   }
    return <div className="spiral-well">
       <div className="spiral-drawing" ref={setDrawing} data-zoomed={layer && view.k > 1 ? '' : undefined}
          style={layer ? { touchAction: view.k > 1 ? 'none' : 'pan-y' } : undefined}
@@ -336,7 +357,8 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
                      {eventLayer}
                      {[...fulfilments].map(time => <path key={time} data-fulfilment-mark="" d={`M${spiralPoint(time, -6)}L${spiralPoint(time, 6)}`} stroke="var(--gilt)" strokeWidth={3} />)}
                      {chapterLayer}
-                     {showText && labelsToDraw.map(({ x, y, text, fill, bold }, i) => <text key={i} x={x} y={y} textAnchor="middle" fill={fill}
+                     {labelsToDraw.map(({ x, y, text, fill, bold }, i) => <text key={i} className="spiral-label" x={x} y={y} textAnchor="middle" fill={fill}
+                        style={showText ? undefined : { fontSize: shortFont }} data-short={showText ? undefined : ''}
                         fontWeight={bold ? 700 : undefined} data-selected-year={bold ? '' : undefined}>{text}</text>)}
                      {position && <circle cx={position[0]} cy={position[1]} r={6} fill="none" stroke="var(--select)" strokeWidth={2} />}
                      {chords.map(({ n, path, forward, end, label }) => <g key={n}>
@@ -351,9 +373,9 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
          </svg>
          {layer && <div className="spiral-tools">
             <IconButton size="lg" variant="secondary" label={t('verse.graph.zoomIn')} disabled={view.k >= PAN_MAX}
-               onClick={() => pan.zoomBy(1.25)}><Plus size={20} aria-hidden="true" /></IconButton>
+               onClick={() => pan.zoomBy(1.25, zoomAnchor())}><Plus size={20} aria-hidden="true" /></IconButton>
             <IconButton size="lg" variant="secondary" label={t('verse.graph.zoomOut')} disabled={view.k <= PAN_MIN}
-               onClick={() => pan.zoomBy(0.8)}><Minus size={20} aria-hidden="true" /></IconButton>
+               onClick={() => pan.zoomBy(0.8, zoomAnchor())}><Minus size={20} aria-hidden="true" /></IconButton>
             <IconButton size="lg" variant="secondary" label={t('timeline.spiral.reset')}
                disabled={view.k === 1 && view.x === 0 && view.y === 0 && zoom === 1}
                onClick={() => { pan.setView(START); setZoom(1); }}><RotateCcw size={20} aria-hidden="true" /></IconButton>

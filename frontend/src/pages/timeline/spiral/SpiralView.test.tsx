@@ -204,7 +204,7 @@ it('places round year labels where the main spiral has room, the era on the firs
    expect(svg.querySelector('.spiral-year-ticks')!.getAttribute('d')!.match(/M/g)!.length).toBe(years.length);
    expect(svg.querySelector('.spiral-today')).toHaveAttribute('stroke', 'var(--select)');
    expect(within(svg).getByText('Today')).toHaveAttribute('fill', 'var(--select)');
-   expect(within(svg).getByText('⋯ 1,770 years ⋯')).toBeInTheDocument();
+   expect(within(svg).getByText('⋯ 1,770 years')).toBeInTheDocument();
 });
 
 it('keeps reference numbers distinct when several rows land on the same future slot', async () => {
@@ -259,7 +259,11 @@ it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it
       const [ , tx, ty, k ] = layer.getAttribute('transform')!.match(/translate\((\S+) (\S+)\) scale\((\S+)\)/)!.map(Number);
       return { k, clientX: 80 + (tx + k * cx) / 2, clientY: 120 + (ty + k * cy) / 2 };
    }
-   expect(svg.querySelectorAll('text')).toHaveLength(0);
+   // At 1x only the short set (review I-8): Today, the selected year and era boundary years, never a book name.
+   const short = [ ...svg.querySelectorAll('text[data-short]') ].map(text => text.textContent);
+   expect(short).toContain('Today');
+   expect(short.length).toBeGreaterThanOrEqual(4);
+   expect(svg.querySelectorAll('text:not([data-short])')).toHaveLength(0);
    const start = onScreen();
    expect(start.k).toBe(1);
    fireEvent.click(screen.getByRole('button', { name: /Unpin Matthew 24/ }));
@@ -285,7 +289,7 @@ it('on a phone, finds the same chapter at 1x and at 2x after a pan, and opens it
    const zoomed = onScreen();
    expect(zoomed.k).toBe(2);
    expect(drawing).toHaveStyle({ touchAction: 'none' });
-   expect(svg.querySelectorAll('text').length).toBeGreaterThan(0);
+   expect(svg.querySelectorAll('text:not([data-short])').length).toBeGreaterThan(0);
    expect(zoomed.clientX).not.toBeCloseTo(start.clientX);
    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 1000);
    fireEvent.pointerDown(svg, { pointerType: 'mouse' });
@@ -392,9 +396,15 @@ it('on a landscape phone the labels are sized from the measured drawing: none un
    const k = () => Number(svg.querySelector('[data-pan-zoom]')!.getAttribute('transform')!.match(/scale\((\S+)\)/)![1]);
    const zoomIn = screen.getByRole('button', { name: 'Zoom in' });
    for (let i = 0; i < 6; i++) {
-      const shown = svg.querySelectorAll('text').length > 0;
+      const shown = svg.querySelectorAll('text:not([data-short])').length > 0;
       expect(shown).toBe(font() * 260 / 860 * k() >= 11 - 1e-6 && k() >= 2);
       if (k() >= 2.5) expect(shown).toBe(true);
+      // Below that, the short set, 11px on screen at this zoom (review I-8).
+      const short = [ ...svg.querySelectorAll<SVGTextElement>('text[data-short]') ];
+      if (!shown) {
+         expect(short.length).toBeGreaterThan(0);
+         expect(parseFloat(short[0].style.fontSize) * 260 / 860 * k()).toBeGreaterThanOrEqual(11 - 1e-6);
+      }
       fireEvent.click(zoomIn);
    }
    expect(k()).toBe(3);
@@ -448,7 +458,7 @@ it('starts with the era folded on a landscape phone, then shows two rows with ac
 });
 
 it('moves the gap\'s length off the chapter dots, along the gap (PM ruling)', () => {
-   const gap = '⋯ 1,770 years ⋯';
+   const gap = '⋯ 1,770 years';
    const layout = (dots: Array<[ number, number ]>) => ({ positions: new Map(dots.map((d, i) => [ 'c' + i, d ])),
       time: () => 0.5, books: [], events: [], eras: [] }) as never;
    const free = chartLabels(layout([]), new Set(), 'en', [], [], 12).find(l => l.text === gap)!;

@@ -66,7 +66,7 @@ export const en = {
    'shell.dataset.option': '{name} ({code}) {year}',
    'shell.dataset.optionNoYear': '{name} ({code})',
    'shell.dataset.name.nwtsty': 'Study Bible',
-   'shell.dataset.name.nwt': 'New World Translation',
+   'shell.dataset.name.nwt': 'NWT',
    'shell.dataset.name.rbi8': 'Reference Bible',
    'shell.shortcuts.goTo': 'Go to Home, Study, Read, Insights, Timeline, My study',
    'shell.search.short': 'Search a verse',

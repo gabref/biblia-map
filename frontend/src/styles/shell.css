@@ -606,7 +606,8 @@
       }
 
       .dataset-badge select {
-         max-width: 9.5rem;
+         /* Room for the short edition name: "Bibbia per lo studio (IT) 2026". */
+         max-width: 15rem;
       }
 
       .nav-sublist {
@@ -948,6 +949,12 @@
 
       .sidebar-tools .dataset-badge {
          flex-basis: 100%;
+      }
+
+      /* Quiet footer register, and room for "Bibbia con riferimenti (EN) 1984" in 216px. */
+      .sidebar-tools .dataset-badge select {
+         padding-right: var(--space-6);
+         font-size: var(--text-xs);
       }
 
       .sidebar-tools .language-switcher {

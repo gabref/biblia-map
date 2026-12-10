@@ -889,18 +889,12 @@
    max-width: calc(50 * 18px - 2px);
 }
 
+/* Cells carry no text: the count is in the label, the tooltip and (touch) the read-out. */
 .ins-hm__cell {
-   display: grid;
-   place-items: center;
+   display: block;
    width: 16px;
    height: 16px;
-   color: var(--ink-2);
    border-radius: 3px;
-   font-size: 8px;
-   font-weight: 600;
-   line-height: 1;
-   text-decoration: none;
-   font-variant-numeric: tabular-nums;
    transition:
       scale var(--dur-instant) var(--ease-standard),
       box-shadow var(--dur-instant) var(--ease-standard);
@@ -918,6 +912,37 @@
    outline: none;
    box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--select);
    scale: 1.25;
+}
+
+/* Touch: the tapped cell, described in the read-out under its book. */
+.ins-hm__cell.is-selected {
+   position: relative;
+   z-index: 1;
+   box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--select);
+}
+
+.ins-hm__cell--tenth.is-selected {
+   box-shadow: inset 0 -3px 0 var(--ink), 0 0 0 2px var(--surface), 0 0 0 4px var(--select);
+}
+
+.ins-hm__readout {
+   display: flex;
+   flex-wrap: wrap;
+   grid-column: 2;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--space-2) var(--space-3);
+   margin-top: var(--space-2);
+   padding: var(--space-2) var(--space-3);
+   background: var(--select-soft);
+   border-radius: var(--radius-sm);
+}
+
+.ins-hm__readout p {
+   flex: 1 1 12rem;
+   margin: 0;
+   color: var(--ink);
+   font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Flows ---------- */
@@ -1519,6 +1544,10 @@
       height: 18px;
    }
 
+   .ins-hm__readout {
+      grid-column: 1;
+   }
+
    .ins-hub-meta {
       display: none;
    }
@@ -1685,7 +1714,7 @@
       padding-block: calc(var(--space-3) / 2);
    }
 
-   .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip) {
+   .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip, .ins-hm__book) {
       position: relative;
    }
 
@@ -1693,11 +1722,35 @@
     * Hit area at least 44px each way, centred on the link, whatever its line height or length
     * ("Acts" is 31px wide). Insets in % resolve against the link's own box.
     */
-   .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip)::after {
+   .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip, .ins-hm__book)::after {
       position: absolute;
       inset-block: min(-13px, calc((100% - var(--tap-min)) / 2));
       inset-inline: min(-4px, calc((100% - var(--tap-min)) / 2));
       content: "";
+   }
+
+   /*
+    * Heatmap book names: a real 44px box (an ::after would be clipped by the ellipsis overflow and
+    * would cover the first line of cells). The cells are out of the tab order here, so the name
+    * is the keyboard path into a book.
+    */
+   .ins-hm__book {
+      min-width: var(--tap-min);
+      min-height: var(--tap-min);
+      line-height: var(--tap-min);
+   }
+}
+
+/* Phones: the name sits on its own line above the cells, its text at the bottom of the box. */
+@media (max-width: 760px) {
+   .ins-hm__row {
+      margin-bottom: 0;
+   }
+
+   .ins-hm__book {
+      justify-self: start;
+      padding-top: calc(var(--tap-min) - 1rem);
+      line-height: 1rem;
    }
 }
 

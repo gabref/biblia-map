@@ -53,12 +53,25 @@ test.describe('insights', () => {
       await expect(page.locator('main h1')).toContainText('verse study');
    });
 
-   test('a heatmap chapter cell opens read mode', async ({ page }) => {
+   test('a heatmap chapter cell opens read mode (on phones through the read-out)', async ({ page }, testInfo) => {
       await gotoReady(page, '/insights?tab=heatmap');
 
-      const cell = page.getByRole('tabpanel', { name: 'Chapter heatmap' }).getByRole('link', { name: /^Genesis 3: \d+ references/ });
+      const panel = page.getByRole('tabpanel', { name: 'Chapter heatmap' });
+      const cell = panel.getByRole('link', { name: /^Genesis 3: \d+ references/ });
 
       await cell.click();
+
+      if (isMobileProject(testInfo)) {
+         // A tap selects the 18px cell; the read-out under Genesis holds the 44px link.
+         await expect(page).toHaveURL(/[?&]tab=heatmap/);
+         await expect(cell).toHaveAttribute('aria-current', 'true');
+
+         const read = panel.locator('.ins-hm__readout').getByRole('link', { name: 'Read Genesis 3' });
+
+         expect((await read.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+         await read.click();
+      }
+
       await expect(page).toHaveURL(/\/read\/genesis\/3(\?|#|$)/);
       await expect(page.locator('main h1')).toHaveText('Genesis 3');
    });

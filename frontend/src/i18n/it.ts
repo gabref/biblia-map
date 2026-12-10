@@ -637,6 +637,7 @@ export const it: Messages = {
    'insights.heatmap.cell.count': '{chapter}: {value} riferimenti (citato {incoming}, cita {outgoing})',
    'insights.heatmap.cell.perVerse': '{chapter}: {value} riferimenti per versetto (citato {incoming}, cita {outgoing})',
    'insights.heatmap.hint': 'Un quadrato per capitolo, in ordine; ogni decimo capitolo ha un segno. Seleziona un quadrato per leggere il capitolo, o il nome di un libro per vederne il profilo.',
+   'insights.heatmap.hintTouch': 'Un quadrato per capitolo, in ordine; ogni decimo capitolo ha un segno. Tocca un quadrato per vederne i riferimenti e aprire il capitolo, o il nome di un libro per vederne il profilo.',
    'insights.flows.title': 'Quali libri citano quali',
    'insights.flows.description': 'I libri a sinistra citano i libri a destra. La larghezza della fascia indica il numero di riferimenti.',
    'insights.flows.direction.label': 'Direzione',

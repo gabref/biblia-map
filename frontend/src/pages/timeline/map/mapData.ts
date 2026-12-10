@@ -159,6 +159,20 @@ export function barSelectedYears(person: Pick<Person, 'born' | 'died'> | null): 
 export const BIBLE_LANDS_BOX: Bounds = [ 8, 22, 56, 46 ];
 export interface Box { left: number; top: number; right: number; bottom: number }
 /**
+ * How far to move a frame (right or down, the shorter way for each obstacle it overlaps) so it clears the map's tool
+ * groups: the frame never hides under "− +" (review m-4). Stage units.
+ */
+export function clearOfBoxes(frame: Box, obstacles: readonly Box[], gap = 4): [ number, number ] {
+   let dx = 0, dy = 0;
+   for (const o of obstacles) {
+      const f = { left: frame.left + dx, right: frame.right + dx, top: frame.top + dy, bottom: frame.bottom + dy };
+      if (f.right <= o.left || f.left >= o.right || f.bottom <= o.top || f.top >= o.bottom) continue;
+      const right = o.right + gap - f.left, down = o.bottom + gap - f.top;
+      if (right <= down) dx += right; else dy += down;
+   }
+   return [ dx, dy ];
+}
+/**
  * The dashed line from the lens frame on the map to the lens (prototype): only when they are apart, from the frame's
  * top right corner to the lens's bottom left corner, or straight up to the lens's bottom when the frame is under it.
  */

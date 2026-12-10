@@ -14,7 +14,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { COAST_DETAIL_ZOOM, useBaseMap, useDetailedCoastline } from './baseMap';
-import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
+import { BIBLE_LANDS_BOX, clampLensCentre, inside, keepFrameOnStage, lensAtHome, lensConnector, clearOfBoxes, isUncertain, legStyle, LENS_CENTRE, LENS_STEP, lensRegion, lensScale, mapContent, type Lens, type MapLayer, type MapPick } from './mapData';
 import { clampView, coastlineTransform, KYW, MAP_SIZE, mapProjection, pxPerDegree, sameView, startView, viewBounds, worldView, zoomAt, zoomMin, type MapSize, type MapView } from './projection';
 import './map.css';
 
@@ -74,12 +74,20 @@ interface PlaceLabel { name: string; extra: string; x?: number; y: number }
  * Where each place's label goes, claimed in `boxes` in drawing order. The main map passes the same box set on to the
  * people labels, so a person's name never covers a place's.
  */
+/** At world zoom only these places keep a name, so the Bible lands box does not fill with labels (review m-6). */
+const WORLD_NAMES = new Set([ 'rome', 'jerusalem' ]);
 function layoutPlaceLabels(places: ReturnType<typeof mapContent>['main']['places'], projection: GeoProjection,
-   props: Pick<MapCanvasProps, 'base' | 'layers'>, locale: Locale, boxes: LabelBoxes, scale = 1): Map<string, PlaceLabel> {
+   props: Pick<MapCanvasProps, 'base' | 'layers'>, locale: Locale, boxes: LabelBoxes, scale = 1, world = false): Map<string, PlaceLabel> {
    const [ halfWidth, halfHeight ] = projection.translate();
    const modern = props.base === 'new';
    const labels = new Map<string, PlaceLabel>();
+   // The dots first: a name never prints over a place's dot (review m-7).
    for (const { place } of places) {
+      const [ x, y ] = projection([ place.lon!, place.lat! ])!;
+      boxes.fits(x - 4 * scale, y - 4 * scale, 8 * scale, 8 * scale, 0);
+   }
+   for (const { place } of places) {
+      if (world && !WORLD_NAMES.has(place.id)) { labels.set(place.id, { name: '', extra: '', x: undefined, y: 0 }); continue; }
       const [ x, y ] = projection([ place.lon!, place.lat! ])!;
       const showAncient = !modern && props.layers.has('places');
       const today = modern || props.layers.has('mcity') ? txt(place.today?.name, locale) : '';
@@ -273,7 +281,22 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    useEffect(() => () => { if (lensFrame.current !== null) cancelAnimationFrame(lensFrame.current); }, []);
    function moveLens(next: Position) { queueLens(clampLensCentre(next, lens)); }
    /** Moved by its frame: part of the frame stays on the map (review I-1). */
-   function moveFrame(next: Position, from = view) { return keepFrameOnStage(next, lens, from, size); }
+   const tools = useRef<HTMLDivElement>(null);
+   function moveFrame(next: Position, from = view): Position {
+      const kept = keepFrameOnStage(next, lens, from, size);
+      // Clear of the tool groups drawn over the map (review m-4), measured in stage units.
+      const stage = surface.current?.getBoundingClientRect(), groups = tools.current?.querySelectorAll('.tl-seg, .map-crumb');
+      const centre = projection(kept);
+      if (!stage?.width || !groups?.length || !centre) return kept;
+      const k = size.w / stage.width, scale = lensScale(lens);
+      const halfX = width / scale.x / 2 * pxPerDegree(from), halfY = height / scale.y / 2 * KYW * from.zoom;
+      const boxes = [ ...groups ].map(group => {
+         const r = group.getBoundingClientRect();
+         return { left: (r.left - stage.left) * k, right: (r.right - stage.left) * k, top: (r.top - stage.top) * k, bottom: (r.bottom - stage.top) * k };
+      }).filter(box => box.right > box.left);
+      const [ dx, dy ] = clearOfBoxes({ left: centre[0] - halfX, right: centre[0] + halfX, top: centre[1] - halfY, bottom: centre[1] + halfY }, boxes);
+      return dx || dy ? keepFrameOnStage([ kept[0] + dx / pxPerDegree(from), kept[1] - dy / (KYW * from.zoom) ], lens, from, size) : kept;
+   }
    const lensPlace = lensRegion(lensCentre, store.core().regions);
    const lensTitle = lensPlace === 'home' ? t('timeline.map.lens.title') : lensPlace ? txt(lensPlace.name, locale) : t('timeline.map.lens.name');
    const [ w, s, e, n ] = viewBounds(lensView, width, height);
@@ -294,7 +317,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    const atlasError = land.error ? land : borders;
    // One box set for the main map: place labels claim theirs first, then people labels fit around them.
    const peopleLabels = createLabelBoxes();
-   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale);
+   const placeLabels = layoutPlaceLabels(main.places, projection, props, locale, peopleLabels, labelScale, world);
    function endPointer(id: number) {
       pointers.current.delete(id);
       if (pinch.current && pointers.current.size < 2) {
@@ -318,7 +341,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
    return <section className="map-well">
       <div className="map-well-head"><span className="caption">{home ? t('timeline.map.view.start') : view.zoom === zoomMin(size)
          ? t('timeline.map.view.world') : t('timeline.map.view.zoom', { percent: Math.round(view.zoom / start.zoom * 100) })}
-         {props.enlarged && ' · ' + t('timeline.map.view.enlarged')}</span>
+         {props.enlarged && ' · ' + t('timeline.map.view.enlarged') + ' · ' + formatYear(year, locale)}</span>
          {/* On a phone the stage already takes the screen: "Enlarge" would only hide the panels below. */}
          {props.onEnlarge && !phone && <button onClick={props.onEnlarge}>{t(props.enlarged ? 'timeline.map.reduce' : 'timeline.map.enlarge')}</button>}</div>
       <div className="map-stage" ref={container} style={labelScale > 1 ? { '--map-label-scale': labelScale } as React.CSSProperties : undefined}><div className="map-interaction" tabIndex={0} role="group" aria-label={t('timeline.map.canvasLabel')}
@@ -462,7 +485,7 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
             event.preventDefault();
             props.onLensCentre!(moveFrame([ lensCentre[0] + step[0], lensCentre[1] + step[1] ]));
          }} />}
-      <div className="map-tools">
+      <div className="map-tools" ref={tools}>
          {/* Phones: a vertical stack at the bottom right (thumb side), "+" on top. */}
          <div role="group" aria-label={t('timeline.map.zoom')} className="tl-seg map-zoom-tools">
             {phone ? zoomButtons : [ ...zoomButtons ].reverse()}

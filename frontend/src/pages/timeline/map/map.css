@@ -29,7 +29,10 @@
 .map-lens svg { cursor: grab; touch-action: none; user-select: none; }
 .map-lens svg:active { cursor: grabbing; }
 .map-lens-head { position: absolute; inset: 0 0 auto; padding: 3px; background: var(--surface); color: var(--ink); font-size: 11px; }
-.map-lens-title { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-lens-title { display: flex; gap: 0.3em; min-width: 0; margin-right: auto; white-space: nowrap; }
+/* The name gives way (ellipsis); the magnification never does (review m-3). */
+.map-lens-title > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.map-lens-zoom { flex: none; }
 .map-lens-head button { padding: 2px; }
 /* Back to the Bible lands: the lens's bottom left corner (review I-3), clear of the title. */
 .map-lens-reset {
@@ -63,7 +66,7 @@
 .map-year { font-family: var(--font-serif); font-size: 26px; }
 /* pan-y: a touch scrubs only after a horizontal move (TimeScrubber); vertical drags scroll the page. */
 .map-slider { display: block; width: 100%; touch-action: pan-y; user-select: none; cursor: ew-resize; }
-.map-slider text { font-size: 10px; }
+.map-slider text { font-size: 11px; }
 /* The year on its flag needs no halo: the flag is its background. */
 .tl-layout .map-slider .map-flag-text { stroke: none; }
 .map-panel small { color: var(--ink-2); }

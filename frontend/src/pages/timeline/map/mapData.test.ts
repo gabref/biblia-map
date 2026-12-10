@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { barSelectedYears, clampLensCentre, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { barSelectedYears, clampLensCentre, clearOfBoxes, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -112,5 +112,14 @@ describe('time bar years (owner rule 2026-12-09)', () => {
       expect(barSelectedYears({ born: y(-650), died: y(-570) } as never)).toEqual([ -650, -570 ]);
       // A "between" date is never an exact year; circa is.
       expect(barSelectedYears({ born: { ...y(-660, -640), q: 'between' }, died: { ...y(-570), q: 'circa' } } as never)).toEqual([ -570 ]);
+   });
+});
+
+describe('frame clear of the map tools (review m-4)', () => {
+   it('moves the frame right or down, whichever is shorter', () => {
+      const tools = { left: 0, top: 0, right: 120, bottom: 30 };
+      expect(clearOfBoxes({ left: 10, top: 10, right: 60, bottom: 60 }, [ tools ])).toEqual([ 0, 24 ]);
+      expect(clearOfBoxes({ left: 100, top: 0, right: 150, bottom: 200 }, [ tools ])).toEqual([ 24, 0 ]);
+      expect(clearOfBoxes({ left: 200, top: 0, right: 250, bottom: 50 }, [ tools ])).toEqual([ 0, 0 ]);
    });
 });

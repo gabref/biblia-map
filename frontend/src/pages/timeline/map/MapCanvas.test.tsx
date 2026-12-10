@@ -151,6 +151,9 @@ it('shows the lens at the start and world names at world scale', async () => {
    // Where to zoom in: the Bible lands framed, with their name.
    expect(container.querySelector('.map-bible-lands rect')).toHaveAttribute('stroke-dasharray', '3 3');
    expect(container.querySelector('.map-bible-lands')).toHaveTextContent('Bible lands');
+   // Only Rome and Jerusalem keep a name at world zoom (review m-6).
+   const named = [ ...container.querySelectorAll('[data-place] text') ].map(text => text.closest('[data-place]')!.getAttribute('data-place'));
+   expect(named.every(id => id === 'rome' || id === 'jerusalem')).toBe(true);
    expect(container.querySelector('[data-person]')).toBeNull();
 });
 function frameCentre(container: HTMLElement): [ number, number ] {

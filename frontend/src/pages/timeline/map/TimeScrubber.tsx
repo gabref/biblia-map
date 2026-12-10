@@ -63,7 +63,8 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    // The 1:1 bar on phones (the map's MAP_PHONE, so a phone held sideways too) and whenever the timeline is narrow:
    // a 900-wide bar scaled to a tablet would draw its labels under 11px (1.3).
    const narrow = useTimelineNarrow(), phone = useMediaQuery(MAP_PHONE) || narrow, coarse = useMediaQuery('(pointer: coarse)');
-   const W = useBarWidth(slider, phone), Y = phone ? ROWS.phone : ROWS.wide;
+   // Drawn at its measured width on every screen, so the labels are 11px on screen (review I-2), not 10 units scaled down.
+   const W = useBarWidth(slider, true), Y = phone ? ROWS.phone : ROWS.wide;
    // A touch waits for a horizontal move (then scrubs) or a lift (a tap); a vertical drag is left to the page.
    const touch = useRef<{ id: number; x: number; scrubbing: boolean } | null>(null);
    // Fingers down on the bar. A second one cancels the pending touch, and nothing scrubs again until all have lifted.
@@ -169,7 +170,7 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
          {eras.map((era, i) => {
             const band = range(era.when), name = txt(era.short ?? era.title, locale);
             return band && <g key={era.id}><rect {...band} y={Y.era[0]} height={Y.era[1]} fill="var(--viz-grid)" opacity={i % 2 ? 0.35 : 0.7} />
-               {!phone && textWidth(name, 10) < band.width && <text x={band.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
+               {!phone && textWidth(name, 11) < band.width && <text x={band.x + 2} y={Y.era[2]} fill={activeEra?.id === era.id ? 'var(--ink)' : 'var(--ink-2)'}>{name}</text>}</g>;
          })}
          {powers.map(power => {
             if (power.scope === 'bible' ? power.kind !== 'kingdom' : !['kingdom', 'empire'].includes(power.kind)) return null;

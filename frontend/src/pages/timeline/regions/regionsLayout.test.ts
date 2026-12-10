@@ -11,6 +11,8 @@ import { createTimeScale } from '../../../timeline/scale/timeScale';
 import { barShape, bookLabels, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
+// Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
+// so the tests below that rewrite a person or a chapter in place change only their own copy (review M-8).
 beforeEach(async () => {
    clearTimelineCache();
    store = await readyStore('all', FIRST_FILES.regions);

@@ -182,20 +182,33 @@ export function defaultCollapsed(contents: readonly LaneContent[]): Set<string> 
    return new Set(contents.filter(lane => !busy(lane)).map(lane => lane.region.id));
 }
 
-export function contemporaries(store: TimelineStore, year: number, includeMinor = true) {
-   const groups = new Map<string, Map<string, { person: Person; role: Role }>>();
+/** Every drawn period with its bounds and top region, in people order: built once per store version (review M-7). */
+interface PeriodSpan { person: Person; role: Role; lo: number; hi: number; top: string; minor: boolean }
+const periodSpans = new WeakMap<TimelineStore, { version: number; spans: PeriodSpan[] }>();
+function spansOf(store: TimelineStore): PeriodSpan[] {
+   const cached = periodSpans.get(store);
+   if (cached?.version === store.version) return cached.spans;
+   const spans: PeriodSpan[] = [];
    for (const person of store.people()) {
-      if (!includeMinor && person.importance === 'minor') continue;
       for (const [ index, period ] of person.periods.entries()) {
          const bounds = periodBounds(person, index);
-         if (!bounds || year < bounds.lo || year > bounds.hi) continue;
-         const region = store.get(period.regions[0] ?? person.region ?? '');
-         if (region?.kind !== 'region') continue;
-         const top = region.row.top;
-         const group = groups.get(top) ?? new Map();
-         if (!group.has(person.id)) group.set(person.id, { person, role: period.role });
-         groups.set(top, group);
+         const region = bounds && store.get(period.regions[0] ?? person.region ?? '');
+         if (!bounds || region?.kind !== 'region') continue;
+         spans.push({ person, role: period.role, lo: bounds.lo, hi: bounds.hi, top: region.row.top, minor: person.importance === 'minor' });
       }
+   }
+   periodSpans.set(store, { version: store.version, spans });
+   return spans;
+}
+
+/** Who lives in each top region at `year`; the pointer year changes it every frame, so it only filters a cached list. */
+export function contemporaries(store: TimelineStore, year: number, includeMinor = true) {
+   const groups = new Map<string, Map<string, { person: Person; role: Role }>>();
+   for (const span of spansOf(store)) {
+      if ((!includeMinor && span.minor) || year < span.lo || year > span.hi) continue;
+      const group = groups.get(span.top) ?? new Map();
+      if (!group.has(span.person.id)) group.set(span.person.id, { person: span.person, role: span.role });
+      groups.set(span.top, group);
    }
    return store.core().regions.filter(r => groups.has(r.id)).map(region => ({ region, people: Array.from(groups.get(region.id)!.values()) }));
 }

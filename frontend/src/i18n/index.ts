@@ -26,7 +26,7 @@
  */
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-import { dictionaryFor, getRenderedLocale, subscribeRenderedLocale } from './dictionaries';
+import { dictionaryFor, getMessagesVersion, getRenderedLocale, subscribeRenderedLocale } from './dictionaries';
 import type { MessageKey } from './en';
 import { formatDateIn, formatDateTimeIn, formatNumberIn, formatPercentIn, pluralRules } from './format';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from './locale';
@@ -194,11 +194,20 @@ export function useLocale(): Locale {
    return useSyncExternalStore(subscribeRenderedLocale, getRenderedLocale, getServerLocale);
 }
 
-/** `t` bound to the current locale; a new function identity per locale (safe in deps). */
+function getServerVersion(): number {
+   return 0;
+}
+
+/**
+ * `t` bound to the current locale; a new function identity per locale (safe in deps), and when a part in use
+ * arrives late (a retried or English stand-in part), so the texts it covers replace their keys.
+ */
 export function useT(): TranslateFn {
    const locale = useLocale();
+   const version = useSyncExternalStore(subscribeRenderedLocale, getMessagesVersion, getServerVersion);
 
-   return useCallback((key: MessageKey, vars?: TranslateVars) => translate(locale, key, vars), [ locale ]);
+   // `version` is not read in the body: it only renews the identity.
+   return useCallback((key: MessageKey, vars?: TranslateVars) => translate(locale, key, vars), [ locale, version ]);
 }
 
 export interface FormatApi {

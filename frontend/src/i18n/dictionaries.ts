@@ -40,11 +40,22 @@ const loaders: Record<Locale, Record<MessagePart, () => Promise<PartModule>>> = 
 const dictionaries: Partial<Record<Locale, Dictionary>> = {};
 const loadedParts = new Map<Locale, Set<MessagePart>>();
 const pending = new Map<string, Promise<void>>();
-/** Parts the app has asked for. The rendered locale has all of them: a switch waits until the new one does. */
+/**
+ * Parts in use: core, plus the parts of every page that has rendered. The rendered locale has all of them (or an
+ * English stand-in, see `standIns`): a switch waits until the new locale does. Warming a page does not count.
+ */
 const wanted = new Set<MessagePart>([ 'core' ]);
+/** Parts a locale could not fetch, for which the English part stands in (`translate` falls back key by key). */
+const standIns = new Map<Locale, Set<MessagePart>>();
 const listeners = new Set<() => void>();
 let rendered: Locale | null = null;
 let storeReady = false;
+/** Bumped when a part in use arrives after the first render (a retried or stand-in part): `useT` re-renders. */
+let version = 0;
+
+export function getMessagesVersion(): number {
+   return version;
+}
 
 /** The loaded dictionary for `locale` (the parts loaded so far), if any. */
 export function dictionaryFor(locale: Locale): Dictionary | undefined {
@@ -60,9 +71,20 @@ export function isLocaleLoaded(locale: Locale): boolean {
    return isPartLoaded(locale, 'core');
 }
 
-/** Every part the app has asked for is loaded in `locale`. */
+function hasStandIn(locale: Locale, part: MessagePart): boolean {
+   return standIns.get(locale)?.has(part) === true && isPartLoaded(DEFAULT_LOCALE, part);
+}
+
+/** Every part in use is loaded in `locale`, or stood in for by English. */
 function isComplete(locale: Locale): boolean {
-   return [ ...wanted ].every((part) => isPartLoaded(locale, part));
+   return [ ...wanted ].every((part) => isPartLoaded(locale, part) || hasStandIn(locale, part));
+}
+
+/** Loads the English part for `locale` (a non-English locale whose own part failed); rejects if English fails. */
+function standIn(locale: Locale, part: MessagePart): Promise<void> {
+   return loadPart(DEFAULT_LOCALE, part).then(() => {
+      if (!isPartLoaded(locale, part)) standIns.set(locale, new Set(standIns.get(locale)).add(part));
+   });
 }
 
 /** Fetches one part of a locale's dictionary once (concurrent calls share the request). */
@@ -79,7 +101,14 @@ export function loadPart(locale: Locale, part: MessagePart): Promise<void> {
          (module) => {
             dictionaries[locale] = { ...dictionaries[locale], ...module.default };
             loadedParts.set(locale, new Set(loadedParts.get(locale)).add(part));
+            standIns.get(locale)?.delete(part);
             pending.delete(id);
+
+            if (rendered !== null && wanted.has(part)) {
+               version += 1;
+               notify();
+            }
+
             syncRendered();
          },
          (error: unknown) => {
@@ -98,23 +127,36 @@ export function loadLocale(locale: Locale, parts: Iterable<MessagePart> = wanted
    return Promise.all([ ...parts ].map((part) => loadPart(locale, part))).then(() => undefined);
 }
 
+export interface LoadMessagesOptions {
+   /**
+    * `true` (default): a page is about to render with this part, so it stays in use: loaded in the rendered and
+    * the requested locale (they differ during a switch) and in every later switch. `false`: only warm it in the
+    * requested locale (hover, focus, idle), without making language switches wait for it.
+    */
+   use?: boolean;
+}
+
 /**
- * Loads an on-demand part for the page about to render, in the rendered locale and in the requested one (they
- * differ during a switch), and keeps it loaded across later switches. If a locale's part cannot be fetched,
- * English stands in (`translate` falls back key by key); rejects only when English fails too.
+ * Loads an on-demand part (see `LoadMessagesOptions`). If a locale's part cannot be fetched, English stands in
+ * (`translate` falls back key by key); rejects only when English fails too. Calling it again retries a failure.
  */
-export function loadMessages(part: LazyMessagePart): Promise<void> {
+export function loadMessages(part: LazyMessagePart, { use = true }: LoadMessagesOptions = {}): Promise<void> {
    ensureStore();
-   wanted.add(part);
-   const locales = new Set([ getRenderedLocale(), getLocale() ]);
+
+   if (use) wanted.add(part);
+
+   const locales = use ? new Set([ getRenderedLocale(), getLocale() ]) : new Set([ getLocale() ]);
 
    return Promise.all(
       [ ...locales ].map((locale) => loadPart(locale, part).catch((error: unknown) => {
          if (locale === DEFAULT_LOCALE) throw error;
 
-         return loadPart(DEFAULT_LOCALE, part);
+         return standIn(locale, part);
       })),
-   ).then(() => undefined);
+   ).then(() => {
+      // A stand-in may have completed the requested locale.
+      if (use) syncRendered();
+   });
 }
 
 function notify(): void {
@@ -134,8 +176,15 @@ function syncRendered(): void {
       return;
    }
 
-   // Keep showing the previous language; a failed load (offline) leaves it in place.
-   loadLocale(target).catch(() => undefined);
+   // Keep showing the previous language while the parts load. If one fails but the target's core is in, English
+   // stands in for it and the switch goes ahead; a failed core (offline) leaves the old language in place.
+   loadLocale(target).catch(() => {
+      if (target === DEFAULT_LOCALE || !isLocaleLoaded(target)) return;
+
+      const missing = [ ...wanted ].filter((part) => !isPartLoaded(target, part) && !hasStandIn(target, part));
+
+      Promise.all(missing.map((part) => standIn(target, part))).then(syncRendered, () => undefined);
+   });
 }
 
 function ensureStore(): void {

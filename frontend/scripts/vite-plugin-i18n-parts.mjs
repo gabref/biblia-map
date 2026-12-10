@@ -66,7 +66,8 @@ export function i18nParts() {
       },
       // Dev: an edit to en.ts / it.ts reloads the page with fresh parts (no module imports those files at runtime).
       handleHotUpdate({ file, server }) {
-         if (path.dirname(file) !== dir || !/^(\w+)\.ts$/.test(path.basename(file))) return undefined;
+         // Only the dictionaries the parts were cut from (en.ts, it.ts), not the other src/i18n modules.
+         if (!cache.has(path.normalize(file))) return undefined;
 
          const parts = [ ...server.moduleGraph.idToModuleMap.entries() ].filter(([ id ]) => id.startsWith(RESOLVED));
 

@@ -324,6 +324,65 @@ describe('dictionary parts', () => {
 
    afterEach(() => {
       vi.doUnmock('virtual:i18n/it-timeline');
+      vi.doUnmock('virtual:i18n/en-timeline');
+   });
+
+   it('warming a part does not make a language switch wait for it', async () => {
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline', { use: false });
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(true);
+
+      i18n.setLocale('it');
+      await waitFor(() => expect(i18n.getRenderedLocale()).toBe('it'));
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+   });
+
+   it('switches to a language whose part keeps failing, with the English part standing in', async () => {
+      vi.doMock('virtual:i18n/it-timeline', () => {
+         throw new Error('offline');
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline');
+      const { result, unmount } = renderHook(() => ({ locale: i18n.useLocale(), t: i18n.useT() }));
+
+      act(() => i18n.setLocale('it'));
+      await waitFor(() => expect(result.current.locale).toBe('it'));
+      expect(i18n.isPartLoaded('it', 'timeline')).toBe(false);
+      expect(result.current.t('shell.nav.read')).toBe('Leggi');
+      expect(result.current.t('timeline.set.checked')).toBe('Verified only');
+
+      // And back and forth again: never stuck.
+      act(() => i18n.setLocale('en'));
+      expect(result.current.locale).toBe('en');
+      act(() => i18n.setLocale('it'));
+      await waitFor(() => expect(result.current.locale).toBe('it'));
+      unmount();
+   });
+
+   it('re-renders translations when a part that failed arrives on a retry', async () => {
+      let fail = true;
+      vi.doMock('virtual:i18n/en-timeline', async (importOriginal) => {
+         if (fail) throw new Error('offline');
+
+         return importOriginal();
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      // The text as rendered: it only changes if the hook re-renders.
+      const { result, unmount } = renderHook(() => i18n.useT()('timeline.set.checked'));
+
+      await expect(i18n.loadMessages('timeline')).rejects.toThrow();
+      expect(result.current).toBe('timeline.set.checked');
+
+      fail = false;
+      await i18n.loadMessages('timeline');
+      await waitFor(() => expect(result.current).toBe('Verified only'));
+      unmount();
    });
 
    it('boots with core only; a page part loads on demand', async () => {

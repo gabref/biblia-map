@@ -44,6 +44,7 @@ vi.mock('./routing/pageRegistry', () => {
       pages: Object.fromEntries(names.map((name) => [ name, stub(name) ])),
       preloadPageHref: () => undefined,
       preloadPagesWhenIdle: () => undefined,
+      loadPageMessages: () => Promise.resolve(),
    };
 });
 

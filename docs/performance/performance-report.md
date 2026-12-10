@@ -175,7 +175,7 @@ and fails the build when one is over budget.
 | Initial JS (entry + React vendor), gz | **≤ 95 KB** (raised from 90 KB on 2026-12-10, see below) | 91.0 KB (2026-12-10) |
 | First-render JS (initial JS + the larger core dictionary, which `main.tsx` awaits), gz | **≤ 105 KB** (new 2026-12-10) | 103.7 KB (Italian core 12.7 KB) |
 | Any single lazy chunk, gz | **≤ 25 KB** | 17.7 KB (Timeline Main view); dictionary parts 6.4–12.7 KB (2026-12-10) |
-| Total JS, gz | **≤ 400 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; a reader loads only the views opened) | 395.0 KB (2026-12-10) |
+| Total JS, gz | **≤ 425 KB** (raised from 160 KB for the Timeline: seven views, research and review pages, each its own chunk; then from 400 KB on 2026-12-10 for the Timeline design pass, about 414 KB once merged: lazy view chunks, never on the first render; a reader loads only the views opened) | 395.0 KB (2026-12-10, before the design-pass tracks merge) |
 | Initial CSS, gz | **≤ 20 KB** | 18.2 KB (2026-12-10) |
 | Web fonts on first view (latin subsets) | **≤ 120 KB** | about 100 KB |
 | Mobile LCP (slow 4G, 4× CPU), Overview / About | **≤ 2.5 s** | 1.7–1.9 s |
@@ -203,25 +203,35 @@ Rules for page streams:
 Before the change, `initialJs` was over its budget (92.0 KB against 90) and both dictionary chunks
 were over the 25 KB chunk budget (en 27.0, it 29.2). `main.tsx` awaits the active dictionary before
 the first render, so the JS that the first paint really waited for was **119.0 KB (en) and 121.2 KB
-(it)**, and the budget did not see the dictionary at all. The details are in
-`.superpowers/sdd/2026-12-09-timeline-design-pass/size-analysis.md`.
+(it)**, and the budget did not see the dictionary at all. The initial JS was `react-vendor` 65.7 KB
+(React 19, fixed), the entry 17.4 KB (App.tsx, page registry, the folding-menu extras, icons) and the
+i18n and routing runtime 5.8 KB. The dictionaries were one flat object per language (1,683 keys), of
+which the Timeline namespaces were about 10 KB gz and the submission pages about 6.5 KB gz.
 
 What changed:
 
 1. **Lazy shell extras.** `RailViewsFlyout` (folded-menu Timeline list) and `ShellSettingsSheet`
-   (phone settings) left the entry chunk. App.tsx starts their download as soon as the control can
-   appear (wide screen, phone), and `main.tsx` fetches the flyout at boot when the menu is stored
-   folded, so the button is there on the first paint. The entry went from 17.4 to 16.2 KB gz.
+   (phone settings) left the entry chunk (`components/shellExtras.ts`). App.tsx starts their download
+   as soon as the control can appear (wide screen, phone). When the menu is stored folded on a wide
+   screen, `main.tsx` fetches the flyout with the boot downloads and the first render waits for it
+   (under 1 KB), so the button is there on the first paint. A settings chunk that failed is tried again
+   on the next tap. The entry went from 17.4 to 16.2 KB gz.
 2. **Dictionary split at build time.** `scripts/vite-plugin-i18n-parts.mjs` cuts the unchanged
    `en.ts` / `it.ts` into three chunks per language: `core` (what the shell and Bible pages use, awaited
    before the first render), `timeline` (Timeline and Research pages) and `submissions` (the submission
-   pages). Pages wait for their part with their own chunk (`withMessages` in `pageRegistry.tsx`), and a
-   language switch keeps the old language until every part in use has loaded, so no raw key is ever
-   shown. `npm run i18n:check` still reads the two source files.
+   pages). `npm run i18n:check` still reads the two source files.
+   - A page waits for its part together with its own chunk (`withMessages` in `pageRegistry.tsx`), so it
+     shows no raw keys. A part that cannot be fetched never blocks the page: it renders with English (at
+     worst keys) and every navigation retries the part; the texts update when it arrives.
+   - A language switch keeps the old language until the parts of the pages rendered so far have loaded
+     (warming a page on hover or idle does not count). If one of them keeps failing, the English part
+     stands in for it and the switch goes ahead.
 3. **Budgets.** `initialJs` 90 → 95 KB: React 19 alone is 65.7 KB and fixed, and the shell grew with
    owner-requested features (folding menu, Contribute and Research links). The raise comes with a new
    `firstRenderJs` budget of 105 KB (initial JS plus the larger core dictionary), so the dictionary on the
-   critical path can no longer grow unseen. `routeChunk` stays 25 KB.
+   critical path can no longer grow unseen. `routeChunk` stays 25 KB. `totalJs` 400 → 425 KB: the
+   Timeline design pass adds about 19 KB of view code, all in lazy view chunks that a reader loads only
+   for the views opened, never on the first render.
 
 | KB gz | Before (2026-12-10) | After |
 | --- | --- | --- |

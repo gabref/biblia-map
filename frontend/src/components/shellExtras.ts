@@ -16,7 +16,7 @@ export interface Deferred<P> {
    loaded: () => ComponentType<P> | null;
 }
 
-function deferred<P>(load: () => Promise<ComponentType<P>>): Deferred<P> {
+export function deferred<P>(load: () => Promise<ComponentType<P>>): Deferred<P> {
    let component: ComponentType<P> | null = null;
    let request: Promise<ComponentType<P>> | null = null;
 
@@ -42,9 +42,10 @@ export const shellSettingsSheet = deferred(() => import('./ShellSettingsSheet').
 /**
  * The component once its chunk is in, else null. Unlike React.lazy there is no Suspense fallback and, once
  * there, it stays the same element type, so its state and focus survive. `wanted` starts the download: callers
- * ask early (when the control could appear), so people do not see the gap.
+ * ask early (when the control could appear), so people do not see the gap. A failed download is tried again when
+ * `retry` changes (e.g. a tap counter on the control that opens it).
  */
-export function useDeferred<P>(module: Deferred<P>, wanted: boolean): ComponentType<P> | null {
+export function useDeferred<P>(module: Deferred<P>, wanted: boolean, retry: unknown = null): ComponentType<P> | null {
    const [ component, setComponent ] = useState(() => module.loaded());
 
    useEffect(() => {
@@ -59,15 +60,18 @@ export function useDeferred<P>(module: Deferred<P>, wanted: boolean): ComponentT
       return () => {
          live = false;
       };
-   }, [ module, wanted, component ]);
+   }, [ module, wanted, component, retry ]);
 
    return component ?? module.loaded();
 }
 
 /**
- * Boot (main.tsx): a wide screen that starts with the menu folded shows the flyout button on its first paint,
- * so fetch it together with the other boot downloads.
+ * Boot (main.tsx awaits it with the core dictionary): a wide screen that starts with the menu folded shows the
+ * flyout button on its first paint, so its chunk (under 1 KB) is fetched with the other boot downloads and the
+ * first render waits for it. Never rejects: without the chunk the button just comes later.
  */
-export function preloadShellExtras(): void {
-   if (storedRailCollapsed() && window.matchMedia?.(WIDE_SIDEBAR).matches) void railViewsFlyout.preload().catch(() => undefined);
+export function preloadShellExtras(): Promise<void> {
+   if (!storedRailCollapsed() || !window.matchMedia?.(WIDE_SIDEBAR).matches) return Promise.resolve();
+
+   return railViewsFlyout.preload().then(() => undefined, () => undefined);
 }

@@ -246,8 +246,13 @@ test.describe('collapsible left menu: focus', () => {
 });
 
 test.describe('rail: timeline views flyout', () => {
-   test('is there on the first paint of a menu stored folded (its chunk loads at boot)', async ({ page }, testInfo) => {
+   test('is there on the first paint of a menu stored folded, even when its chunk is slow', async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo), 'desktop layout');
+      // Slower than everything else at boot: the first render must wait for it rather than race it.
+      await page.route(/\/assets\/RailViewsFlyout-[^/]+\.js$/, async route => {
+         await new Promise(resolve => setTimeout(resolve, 1500));
+         await route.continue();
+      });
       await page.addInitScript(() => {
          localStorage.setItem('biblia-map:navRail', '1');
          const target = window as Window & { flyoutWithSidebar?: boolean };
@@ -258,7 +263,8 @@ test.describe('rail: timeline views flyout', () => {
          }).observe(document, { subtree: true, childList: true });
       });
       await gotoReady(page, '/timeline/map');
-      expect(await page.evaluate(() => (window as Window & { flyoutWithSidebar?: boolean }).flyoutWithSidebar)).toBe(true);
+      // Recorded once, by the observer, at the commit that first put the menu on the page.
+      await expect.poll(() => page.evaluate(() => (window as Window & { flyoutWithSidebar?: boolean }).flyoutWithSidebar)).toBe(true);
    });
 
    test('folding the menu by hand shows the flyout at once', async ({ page }, testInfo) => {

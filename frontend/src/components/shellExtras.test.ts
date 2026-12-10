@@ -2,7 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import type { ComponentType } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { railViewsFlyout, useDeferred, type Deferred } from './shellExtras';
+import { deferred, railViewsFlyout, useDeferred, type Deferred } from './shellExtras';
 
 function fake(): Deferred<object> & { resolve: () => void; component: ComponentType<object> } {
    const component: ComponentType<object> = () => null;
@@ -44,6 +44,22 @@ describe('useDeferred', () => {
       const { result } = renderHook(() => useDeferred(module, true));
 
       expect(result.current).toBe(module.component);
+   });
+
+   it('tries a failed chunk again when `retry` changes (the next tap)', async () => {
+      const component: ComponentType<object> = () => null;
+      const load = vi.fn<() => Promise<ComponentType<object>>>()
+         .mockRejectedValueOnce(new Error('offline'))
+         .mockResolvedValueOnce(component);
+      const module = deferred(load);
+      const { result, rerender } = renderHook(({ taps }) => useDeferred(module, true, taps), { initialProps: { taps: 0 } });
+
+      await waitFor(() => expect(load).toHaveBeenCalledOnce());
+      expect(result.current).toBeNull();
+
+      rerender({ taps: 1 });
+      await waitFor(() => expect(result.current).toBe(component));
+      expect(load).toHaveBeenCalledTimes(2);
    });
 
    it('loads the real flyout chunk', async () => {

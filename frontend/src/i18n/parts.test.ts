@@ -6,8 +6,11 @@
  * core, or in a part that every page reaching that file (through static or dynamic imports) loads. A file the
  * shell reaches, or two pages with different parts, gets core only.
  *
- * Keys are found as string literals equal to a key, string literals ending in '.' that start keys (`'ns.' + x`),
+ * Keys are found as string (or plain backtick) literals equal to a key; literals of a namespace that are not a
+ * key count as a prefix (`'ns.' + x`, or a plural base such as `plural('study.x', n)` -> `study.x.one|other`);
  * and template literals that start with a namespace (`` `timeline.view.${view}.title` `` matches all its keys).
+ * Keys built from data or other runtime strings (`t(value as MessageKey)`) are out of reach by design: keep
+ * such keys in core, or their namespace in the page that uses them.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -104,11 +107,18 @@ function reachable(entry: string): Set<string> {
 function keysUsedIn(source: string): string[] {
    const used = new Set<string>();
 
-   for (const match of source.matchAll(/'([\w.-]+)'|"([\w.-]+)"/g)) {
-      const literal = match[1] ?? match[2];
+   // Quoted literals, and backtick literals without `${}`.
+   for (const match of source.matchAll(/'([\w.-]+)'|"([\w.-]+)"|`([\w.-]+)`/g)) {
+      const literal = match[1] ?? match[2] ?? match[3];
 
-      if (literal.endsWith('.')) KEYS.filter((key) => key.startsWith(literal)).forEach((key) => used.add(key));
-      else if (literal in en) used.add(literal);
+      if (literal in en) {
+         used.add(literal);
+      } else if (NAMESPACES.has(literal.slice(0, literal.indexOf('.')))) {
+         // `'ns.'` + x, or a base such as plural('study.collections.verseCount', n) -> `${base}.one|other`.
+         const prefix = literal.endsWith('.') ? literal : `${literal}.`;
+
+         KEYS.filter((key) => key.startsWith(prefix)).forEach((key) => used.add(key));
+      }
    }
 
    for (const match of source.matchAll(/`([a-z]\w*)\.((?:[^`\\]|\\.)*)`/g)) {
@@ -180,6 +190,15 @@ describe('dictionary parts', () => {
       }
 
       expect(problems, 'Load the part in that page (pageRegistry withMessages) or add the key to CORE_KEEP in parts.ts').toEqual([]);
+   });
+
+   it('finds keys in plain literals, plural bases, prefixes and templates', () => {
+      expect(keysUsedIn(`t('shell.nav.home'); t(\`timeline.set.checked\`)`)).toEqual([ 'shell.nav.home', 'timeline.set.checked' ]);
+      expect(keysUsedIn(`plural('study.collections.verseCount', n)`)).toEqual([ 'study.collections.verseCount.one', 'study.collections.verseCount.other' ]);
+      expect(keysUsedIn(`t(\`timeline.view.\${view}.title\`)`)).toContain('timeline.view.map.title');
+      expect(keysUsedIn(`'timeline.view.' + view`)).toContain('timeline.view.map.description');
+      // Not message keys: route names, file names.
+      expect(keysUsedIn(`'timeline'; 'research'; 'people.json'; 'timeline.json'`)).toEqual([]);
    });
 
    it('reaches the shell, the pages and the timeline views', () => {

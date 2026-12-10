@@ -17,6 +17,15 @@
    padding-bottom: var(--space-4);
 }
 
+/* Long eyebrows (the edition name) wrap on phones: the diamond stays on the first line. */
+.ins-header .eyebrow {
+   align-items: flex-start;
+}
+
+.ins-header .eyebrow::before {
+   margin-top: calc(0.5lh - 3px);
+}
+
 .ins-header__filter {
    flex-direction: column;
    align-items: flex-start;
@@ -1761,8 +1770,8 @@
 
 /*
  * Touch: every control is at least 44px tall. Text links keep their line height and get a larger
- * hit area instead. Dense chart marks (heatmap cells, chapter bars, flow lines) leave the tab
- * order here: a tap selects (heatmap, chapter bars) or the list beside them is the control (flows).
+ * hit area instead. Dense chart marks hand over to a real control: heatmap cells select and a
+ * read-out holds the links (TAP_QUERY), chapter bars feed a select, flow lines defer to their list.
  * Keep this query in sync with TOUCH_QUERY in shared.tsx.
  */
 @media (max-width: 760px), (pointer: coarse) {

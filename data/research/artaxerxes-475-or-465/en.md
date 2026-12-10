@@ -1,6 +1,6 @@
 ## The two dates
 
-The publications of Jehovah's Witnesses put the accession of Artaxerxes I in 475 B.C.E., and so place his 20th year, the one in which Nehemiah received permission to rebuild Jerusalem (Nehemiah 2:1), in 455 B.C.E.. Historians date Artaxerxes' accession to 465 B.C.E. and his 20th year to 445 (the date "Chronology" calls the popular one; counted from his first regnal year, 464). The gap is ten years. The timeline shows it in [[artaxerxes-i-becomes-king]].
+The publications of Jehovah's Witnesses put the accession of Artaxerxes I in 475 B.C.E., and so place his 20th year, the one in which Nehemiah received permission to rebuild Jerusalem (Nehemiah 2:1), in 455 B.C.E. Historians date Artaxerxes' accession to 465 B.C.E. and his 20th year to 445 (the date "Chronology" calls the popular one; counted from his first regnal year, 464). The gap is ten years. The timeline shows it in [[artaxerxes-i-becomes-king]].
 
 ## What the historians' date rests on
 
@@ -20,7 +20,7 @@ According to *Insight* (it-2 "Persia, Persians"), Xerxes died in 475, not 465. T
 - **The Persian evidence.** Herodotus (VII, 3) relates that Darius approved Xerxes' claim to the throne. At Persepolis several reliefs show Xerxes behind his father's throne, wearing the same clothes as Darius and with his head at the same height; Ernst Herzfeld, studying the inscriptions and buildings of the site, sees in them signs of a coregency.
 - **The Babylonian evidence.** Two tablets carry the date "accession year of Xerxes" in months (the first and the fifth) that precede the seventh, when Darius died: they would therefore point to an accession that took place during the coregency. For Artaxerxes the article brings tablets of the 41st and 50th year and one dated "51st year, accession year" of Darius II; since Darius II's first year begins in the spring of 423, that 51st year of Artaxerxes is 424 and his first year is 474.
 
-From 475 the 20th year follows in 455. The article "Seventy Weeks" links 455 to Daniel 9:24-25: from the 20th year of Artaxerxes, when Nehemiah received permission, 483 years would run to the autumn of 29 C.E., and the last week would reach 36 C.E.. "Seventy Weeks" adds that Nehemiah's regnal years seem to be counted from Tishri, because the same 20th year includes Chislev (Nehemiah 1:1) and then Nisan (2:1). The article "Chronology" states a preference for 455 over 445, which it calls the popular date and refers to "Persia, Persians" for the reasons.
+From 475 the 20th year follows in 455. The article "Seventy Weeks" links 455 to Daniel 9:24-25: from the 20th year of Artaxerxes, when Nehemiah received permission, 483 years would run to the autumn of 29 C.E., and the last week would reach 36 C.E. "Seventy Weeks" adds that Nehemiah's regnal years seem to be counted from Tishri, because the same 20th year includes Chislev (Nehemiah 1:1) and then Nisan (2:1). The article "Chronology" states a preference for 455 over 445, which it calls the popular date and refers to "Persia, Persians" for the reasons.
 
 ## How the timeline shows it
 

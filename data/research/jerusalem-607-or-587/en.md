@@ -1,12 +1,12 @@
 ## The two dates
 
-The publications of Jehovah's Witnesses place the destruction of Jerusalem and its temple by Babylon in 607 B.C.E.. Most historians date it to 587 B.C.E., and sometimes to 586. The gap is twenty years, the same gap that runs through the whole Neo-Babylonian period. The timeline shows it in the event [[fall-of-jerusalem]].
+The publications of Jehovah's Witnesses place the destruction of Jerusalem and its temple by Babylon in 607 B.C.E. Most historians date it to 587 B.C.E., and sometimes to 586. The gap is twenty years, the same gap that runs through the whole Neo-Babylonian period. The timeline shows it in the event [[fall-of-jerusalem]].
 
 ## What the historians' date rests on
 
 Historians rebuild the succession of Babylonian kings from Babylonian chronicles, king lists, business documents, astronomical diaries and Ptolemy's Canon. According to Livius.org, Nebuchadnezzar II reigned from 605 to 562 B.C.E., and his father Nabopolassar was recognized as king on 23 November 626. Also according to Livius.org, the Babylonian chronicle ABC 5 dates the attack on Jerusalem and the deportation of its king Jehoiachin to the month of Addaru in Nebuchadnezzar's seventh year (February or March 597 B.C.E.); the same page notes that Jeremiah 52:28 gives the same regnal year, while 2 Kings 24:12 speaks of the eighth. That page recalls that Jerusalem was taken again ten years later, and the page on Nebuchadnezzar II puts the second capture in 587 (or 586).
 
-Livius.org regards Ptolemy's Canon as the most precise source for regnal years and says that the Uruk King List and the astronomical diaries confirm it. As an example it gives the second day of Addaru in Nebuchadnezzar's seventh year, which corresponds roughly to 16 March 597 B.C.E..
+Livius.org regards Ptolemy's Canon as the most precise source for regnal years and says that the Uruk King List and the astronomical diaries confirm it. As an example it gives the second day of Addaru in Nebuchadnezzar's seventh year, which corresponds roughly to 16 March 597 B.C.E.
 
 ## What the publications' date rests on
 

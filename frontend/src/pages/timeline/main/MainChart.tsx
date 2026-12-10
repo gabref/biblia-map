@@ -497,7 +497,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const offsets = useMemo(() => laneOffsets(lanes, detailRows), [lanes, detailRows]);
    const { height, writingAxis, referredAxis } = offsets;
    const { marks, numbered, enlarged } = useMemo(() => chapterMarks(chapters, scale, !!window), [chapters, scale, !!window]);
-   useEffect(() => { onMarksNote?.(enlarged ? numbered ? 'numbered' : 'enlarged' : null); }, [enlarged, numbered, onMarksNote]);
+   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
+   // 'numbered' only when a square really shows its number: with the 10px floor a 13px block may have none (review n-9).
+   const anyNumber = numbered && [...numberFonts.values()].some(font => font !== null);
+   useEffect(() => { onMarksNote?.(enlarged ? anyNumber ? 'numbered' : 'enlarged' : null); }, [enlarged, anyNumber, onMarksNote]);
    const markById = useMemo(() => new Map(marks.map(m => [m.chapter.id, m])), [marks]);
    const hasRightMarks = useMemo(() => marks.some(m => m.x > scale.mainEnd), [marks, scale.mainEnd]);
    /** Narrow: the selection sheet (or the one chapter); a coarse pointer on a wide screen pins the nearest. */
@@ -696,7 +699,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       changedCurves.current = next;
    }, [curveLayer, curves, curveMatches, litCurves]);
 
-   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
    const markLayer = useMemo(() => lanes.has('writing') && <g ref={markRoot} data-main-pinch-marks="">
       {marks.map(mark => {
          const { chapter: ch, x, cell } = mark, numbered = cell >= 13;

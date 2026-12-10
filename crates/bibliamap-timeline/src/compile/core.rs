@@ -44,6 +44,7 @@ pub(super) fn groups(ctx: &Context) -> Vec<Group> {
          groups.push(Group {
             id: id.clone(),
             name: ctx.text(&group.name),
+            short: group.short.as_ref().map(|text| ctx.text(text)),
             aliases: group.aliases.0.clone(),
             kind: group.kind,
             scope: group.scope.or(defaults.scope).unwrap_or_default(),

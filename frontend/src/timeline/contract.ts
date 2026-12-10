@@ -183,6 +183,8 @@ export type GroupKind = 'nation' | 'kingdom' | 'empire' | 'tribe' | 'dynasty' | 
 export interface Group extends EntryMeta {
    id: string;
    name: LangText;
+   /** Shorter name for narrow views (a world power's band); `null` when the data gives none. */
+   short: LangText | null;
    aliases: string[];
    kind: GroupKind;
    scope: Scope;

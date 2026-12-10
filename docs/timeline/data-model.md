@@ -575,6 +575,7 @@ are groups with `scope = "world"`; their rulers are people whose reign is `of` t
 | --- | --- | --- | --- |
 | `id` | yes | id | `"kingdom-of-judah"`, `"babylonian-empire"`, `"tribe-of-levi"`, `"pharisees"` |
 | `name` | yes | text | |
+| `short` | | text | A shorter display form of `name` for narrow views, such as a world power's band on the timeline: `{ en = "Medo-Persia", it = "Medo-Persia" }` for the Medo-Persian Empire. It abbreviates the name, so it needs no source of its own. In every language it must be shorter than the name. |
 | `aliases` | | list | |
 | `kind` | | `"nation"` (default) \| `"kingdom"` \| `"empire"` \| `"tribe"` \| `"dynasty"` \| `"sect"` \| `"congregation"` \| `"other"` | |
 | `color` | | palette key | Used by its territories and world events. See [Colour](#colour). |
@@ -1271,6 +1272,7 @@ error: peoples: does not belong here: timeline data is `.toml` files under regio
 | A `passages` item without refs, or `mode = "speaks"` on an event | Overlapping verses in `passages` and an effective `refersTo` for the same entry and mode (including whole chapters, excluding `speaks`) |
 | `today` with neither `name` nor `state` | Place with explicit `importance` and missing coordinates |
 | Unknown `color` on a region, group or journey (anything outside `c1`…`c12`), or `short` on an event other than an era | |
+| A group's `short` that is not shorter than its `name` in some language (each compared as the reader sees it, falling back to English) | |
 | Journey without a person or without a leg | A leg starts somewhere other than the previous leg's end |
 | A leg goes from a place to itself, or `days` is less than 1 | A leg endpoint or `via` place has no coordinates |
 | A `route` without at least one intermediate point | A leg starts before or ends after its journey, where those bounds are known |

@@ -1,5 +1,5 @@
 import { AlertCircle, RotateCw, X } from 'lucide-react';
-import { Component, createContext, createRef, Fragment, lazy, useContext, useEffect, useState, type ComponentProps,
+import { Component, createContext, createRef, Fragment, lazy, useContext, useEffect, useRef, useState, type ComponentProps,
    type ComponentType, type ReactNode } from 'react';
 
 import { useT } from '../i18n';
@@ -20,11 +20,21 @@ function chunkOf(error: unknown): ChunkRecord | undefined {
    return typeof error === 'object' && error !== null ? chunkErrors.get(error) : undefined;
 }
 
-/** After a failed download, asks for the file once more: a 404 or an HTML page means a deploy removed it. */
+/**
+ * After a failed download, asks for the file once more: a 404 or an HTML page means a deploy removed it. Only a file of
+ * this site: a URL on another host in the message is not ours to request.
+ */
 function probe(error: Error, chunk: ChunkRecord): void {
-   const url = /(https?:\/\/[^\s'"]+\.(?:js|css))/.exec(error.message)?.[1];
-   if (!url || typeof fetch !== 'function' || offline()) return;
-   fetch(url, { method: 'HEAD', cache: 'no-store' }).then(response => {
+   const named = /(https?:\/\/[^\s'"]+\.(?:js|css))/.exec(error.message)?.[1];
+   if (!named || typeof fetch !== 'function' || offline()) return;
+   let url: URL;
+   try {
+      url = new URL(named, location.href);
+   } catch {
+      return;
+   }
+   if (url.origin !== location.origin) return;
+   fetch(url.href, { method: 'HEAD', cache: 'no-store' }).then(response => {
       if (!response.ok || (response.headers.get('content-type') ?? '').includes('html')) chunk.gone = true;
    }, () => undefined);
 }
@@ -77,9 +87,18 @@ const Restored = createContext<(() => void) | null>(null);
 const RELOAD_KEY = 'biblia-map:chunk-reload';
 const RELOAD_GUARD_MS = 30_000;
 
-function reloadPage(): boolean {
+/** A reload happened just now (the mark): another one would loop, the Retry tries in place instead. */
+function reloadedJustNow(): boolean {
    try {
-      if (Date.now() - Number(window.sessionStorage.getItem(RELOAD_KEY)) < RELOAD_GUARD_MS) return false;
+      return Date.now() - Number(window.sessionStorage.getItem(RELOAD_KEY)) < RELOAD_GUARD_MS;
+   } catch {
+      return false;
+   }
+}
+
+function reloadPage(): boolean {
+   if (reloadedJustNow()) return false;
+   try {
       window.sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
    } catch {
       // No storage: still reload, it is the reader's own click.
@@ -126,6 +145,7 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
 
    componentDidUpdate(prev: ChunkBoundaryProps): void {
       if (!this.state.failed) return;
+      this.focusPending = false;
       const reopened = this.props.overlay?.open && !prev.overlay?.open;
       if (reopened || !Object.is(prev.resetKey, this.props.resetKey)) this.clear({ retried: null });
    }
@@ -136,8 +156,8 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
 
    private plan(): 'retry' | 'reload' {
       const chunk = chunkOf(this.state.error);
+      if (reloadedJustNow() || (chunk && offline())) return 'retry';
       if (!chunk) return 'reload';
-      if (offline()) return 'retry';
       return chunk.gone || this.state.retried === chunk ? 'reload' : 'retry';
    }
 
@@ -152,9 +172,12 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
       this.clear({ retried: chunkOf(this.state.error) ?? null });
    };
 
-   /** After a Retry: focus on the restored part's heading (or the part), not lost on the page. */
+   /**
+    * After a Retry: focus on the restored part's heading (or the part), not lost on the page. A dialog (overlay) moves
+    * focus itself once open: not here, before it is.
+    */
    restored = (): void => {
-      if (!this.focusPending) return;
+      if (!this.focusPending || this.props.overlay) return;
       this.focusPending = false;
       const parts: Element[] = [];
       for (let el = this.start.current?.nextElementSibling; el; el = el.nextElementSibling) parts.push(el);
@@ -169,8 +192,10 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
       const { inline, overlay, children } = this.props;
       if (this.state.failed) {
          if (overlay && !overlay.open) return null;
+         // Focus on the note when a Retry failed (the button it was on is gone) and on an overlay's note (in place of
+         // the dialog the reader opened).
          return <ChunkError variant={overlay ? 'floating' : inline ? 'inline' : 'route'} reload={this.plan() === 'reload'}
-            onRetry={this.retry} onClose={overlay?.onClose} />;
+            focus={this.focusPending || !!overlay} onRetry={this.retry} onClose={overlay?.onClose} />;
       }
       return <Restored.Provider value={this.restored}>
          <Fragment key={this.state.attempt}>
@@ -181,11 +206,14 @@ export class ChunkBoundary extends Component<ChunkBoundaryProps, ChunkBoundarySt
    }
 }
 
-function ChunkError({ variant, reload, onRetry, onClose }: {
-   variant: 'route' | 'inline' | 'floating'; reload: boolean; onRetry(): void; onClose?(): void;
+function ChunkError({ variant, reload, focus, onRetry, onClose }: {
+   variant: 'route' | 'inline' | 'floating'; reload: boolean; focus: boolean; onRetry(): void; onClose?(): void;
 }): React.ReactElement {
    const t = useT();
-   return <div className={variant === 'route' ? 'chunk-error' : `chunk-error chunk-error--${variant}`} role="alert">
+   const note = useRef<HTMLDivElement>(null);
+   useEffect(() => { if (focus) note.current?.focus(); }, [ focus ]);
+   return <div ref={note} className={variant === 'route' ? 'chunk-error' : `chunk-error chunk-error--${variant}`} role="alert"
+      tabIndex={-1} onKeyDown={onClose ? event => { if (event.key === 'Escape') onClose(); } : undefined}>
       <AlertCircle size={16} aria-hidden="true" />
       <p>{t('shell.error.chunk')}</p>
       <Button size="sm" leading={<RotateCw size={14} />} onClick={onRetry}>

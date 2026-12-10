@@ -98,13 +98,42 @@ it('retries a dead chunk once, then reloads; a second reload within the guard re
 it('reloads at the first Retry when the chunk file answers 404 or HTML (a deploy removed it)', async () => {
    const head = vi.fn(() => Promise.resolve(new Response('<!doctype html>', { status: 200, headers: { 'content-type': 'text/html' } })));
    vi.stubGlobal('fetch', head);
-   const { Chunk } = chunk(Infinity, fetchError('https://example.test/assets/Panel-abc123.js'));
+   const url = `${location.origin}/assets/Panel-abc123.js`;
+   const { Chunk } = chunk(Infinity, fetchError(url));
    render(<ChunkBoundary><Suspense fallback={null}><Chunk name="Old" /></Suspense></ChunkBoundary>);
    await screen.findByRole('alert');
    await act(async () => { await Promise.resolve(); await Promise.resolve(); });
-   expect(head).toHaveBeenCalledWith('https://example.test/assets/Panel-abc123.js', expect.objectContaining({ method: 'HEAD' }));
+   expect(head).toHaveBeenCalledWith(url, expect.objectContaining({ method: 'HEAD' }));
    retryIn(screen.getByRole('alert'));
    expect(reload).toHaveBeenCalledTimes(1);
+});
+
+it('probes only a file of this site, not a URL on another host named in the error (R-m1)', async () => {
+   const head = vi.fn(() => Promise.resolve(new Response('', { status: 404 })));
+   vi.stubGlobal('fetch', head);
+   const { Chunk } = chunk(Infinity, fetchError('https://elsewhere.example/assets/x.js'));
+   render(<ChunkBoundary><Suspense fallback={null}><Chunk name="Far" /></Suspense></ChunkBoundary>);
+   await screen.findByRole('alert');
+   await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+   expect(head).not.toHaveBeenCalled();
+   expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+});
+
+it('right after a reload, the button says Try again: it retries in place (R-m2)', async () => {
+   window.sessionStorage.setItem('biblia-map:chunk-reload', String(Date.now()));
+   function Broken(): React.ReactElement {
+      throw new Error('render bug');
+   }
+   render(<ChunkBoundary><Broken /></ChunkBoundary>);
+   fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+   expect(reload).not.toHaveBeenCalled();
+});
+
+it('after a Retry that fails, focus is on the new note, not lost (R-m3)', async () => {
+   const { Chunk } = chunk(2);
+   render(<ChunkBoundary inline><Suspense fallback={null}><Chunk name="Twice" /></Suspense></ChunkBoundary>);
+   retryIn(await screen.findByRole('alert'));
+   await vi.waitFor(() => expect(screen.getByRole('alert')).toHaveFocus());
 });
 
 it('offline, keeps retrying the chunk instead of reloading into the browser’s offline page', async () => {
@@ -177,8 +206,11 @@ it('an overlay’s note floats with a close; hidden while closed, it tries again
    const { rerender } = render(view(true));
    const alert = await screen.findByRole('alert');
    expect(alert).toHaveClass('chunk-error--floating');
+   await vi.waitFor(() => expect(alert).toHaveFocus());
+   fireEvent.keyDown(alert, { key: 'Escape' });
+   expect(onClose).toHaveBeenCalledTimes(1);
    fireEvent.click(within(alert).getByRole('button', { name: 'Close' }));
-   expect(onClose).toHaveBeenCalled();
+   expect(onClose).toHaveBeenCalledTimes(2);
    rerender(view(false));
    expect(screen.queryByRole('alert')).toBeNull();
    rerender(view(true));

@@ -61,7 +61,8 @@ export function CanonBand({ store, selected, onSelect }: {
     * The drawing's width in viewBox units: BAND.W, or the box's own width where that is narrower (font-aware layout), so
     * the 11-unit text prints at 11 px or more; the band (`bw`) gives up the difference, the gutter keeps its width.
     */
-   const W = useDrawnWidth(() => chart.api.current?.scroller ?? null, BAND.W), bw = bandWidth(W);
+   const { width: W } = useDrawnWidth(() => chart.api.current?.scroller ?? null, BAND.W);
+   const bw = bandWidth(W);
    const lastClick = useRef<{ chapter: string; prophecy: string } | null>(null);
    function move(a: number, size: number) {
       hover.leave();

@@ -42,6 +42,7 @@ export function reservedDetailRows(chapters: readonly Chapter[], fulfilments: (i
 }
 /** The drawing's natural width (viewBox units): phones scroll it at this width, wide screens scale it up. */
 export const MAIN_WIDTH = 1128;
+export function mainZoneFactor(viewWidth: number): number { return viewWidth / MAIN_WIDTH; }
 /**
  * The time scale of a drawing `viewWidth` wide (font-aware layout: a box narrower than MAIN_WIDTH lays the drawing out
  * at its own width, `useDrawnWidth`). `widths` are the zones' widths in that drawing (`drawnZoneWidths`).
@@ -59,7 +60,7 @@ export function mainScale(store: TimelineStore, window: MainWindow, widths: Zone
  */
 export function drawnZoneWidths(widths: ZoneWidths, viewWidth: number): ZoneWidths {
    if (viewWidth === MAIN_WIDTH) return widths;
-   const r = viewWidth / MAIN_WIDTH;
+   const r = mainZoneFactor(viewWidth);
    return { gap: widths.gap * r, modern: widths.modern * r, future: widths.future * r };
 }
 /** Chapter square sizes when zoomed (prototype), largest first; numbers from 13px. */
@@ -544,7 +545,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
     * More years where the axis has room (owner 2026-12-10), from `axisFill` (once per zoom, not per hover); `every`:
     * scroll mode, the era every ERA_EVERY_PX.
     */
-   fill?: AxisFill & { every: boolean };
+   fill?: AxisFill & { every: boolean; preserveNotable?: boolean };
 }): AxisLayout {
    const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
       Array.from({ length: SELECTED_ROWS }, () => []);
@@ -618,10 +619,14 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    if (!fill) return { plates, marks, bars, labels: placeEra(labels, { every: false, locale, boxes: row0, ce, bcePlates }) };
    // The zoom's fill and the busy years left over, then the era (it may drop a label next to the change of era), then
    // round years in the holes the plates and the era opened, with the era where a label there must name it.
-   const filled = placeFill(labels, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'notable') ], { boxes: row0, skip });
-   const dressed = placeEra(filled, { every: fill.every, locale, boxes: row0, ce, bcePlates });
+   const busy = [...fill.years, ...fill.spare.filter(y => y.kind === 'notable')];
+   const yieldsToBusy = (t: Tick) => t.zone === 'main' && t.kind === 'round' && t.year <= 0 && t.label;
+   // At compact widths, give every busy year a chance before ordinary round ticks claim their space.
+   const backdrop = fill.preserveNotable ? labels.map(t => yieldsToBusy(t) ? { ...t, label: '' } : t) : labels;
+   const filled = placeFill(backdrop, fill.preserveNotable ? busy.filter(y => y.kind === 'notable') : busy, { boxes: row0, skip });
+   const dressed = placeEra(filled, { every: fill.every, preserveNotable: fill.preserveNotable, locale, boxes: row0, ce, bcePlates });
    const era = eraNeeded(dressed.filter(t => t.zone === 'main'), { locale, ce });
-   return { plates, marks, bars, labels: placeFill(dressed, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'round') ],
+   return { plates, marks, bars, labels: placeFill(dressed, [...fill.years, ...fill.spare.filter(y => y.kind === 'round')],
       { boxes: row0, skip, hole: fill.bounds, era, locale }) };
 }
 /**
@@ -755,12 +760,12 @@ export function placeFill(labels: readonly AxisTick[], years: readonly FillYear[
  * scroll mode (`every`) again ERA_EVERY_PX past the last one that has it, and next to a C.E. label or plate (`ce`). The
  * row-0 plates (`boxes`) are in the way and are never the carrier; only the years the fill added give way to an era.
  */
-export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce, bcePlates = [] }: {
-   every: boolean; locale: Locale; boxes: ReadonlyArray<[ number, number ]>; ce: readonly number[];
+export function placeEra(sorted: readonly AxisTick[], { every, locale, boxes, ce, bcePlates = [], preserveNotable = false }: {
+   every: boolean; preserveNotable?: boolean; locale: Locale; boxes: ReadonlyArray<[ number, number ]>; ce: readonly number[];
    /** Where plates name B.C.E.: one between the last label and the first C.E. one already says it. */
    bcePlates?: readonly number[];
 }): AxisTick[] {
-   return placeEraLabels(sorted, { locale, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
+   return placeEraLabels(sorted, { locale, preserveNotable, font: AXIS_FONT, gap: 4, repeat: every ? ERA_EVERY_PX : undefined,
       obstacles: boxes, ceAt: ce, bceAt: bcePlates, host: MAIN_ERA_HOST });
 }
 /** Main's hooks on the shared era rule: only main-zone ticks, only the years the fill added give way, ticks() kept the era. */

@@ -26,6 +26,8 @@ export interface EraOptions<T extends Tick = Tick> {
     * the plain labels in its way give way, as they do to any era label.
     */
    selectedEra?: boolean;
+   /** Compact non-scrolling axes: keep notable years and era boundaries and try a different carrier if a suffix will not fit. */
+   preserveNotable?: boolean;
    /**
     * Labels drawn elsewhere on the label row (the Main view's plates): an era label may not touch one, and they never
     * carry the era for the plain labels.
@@ -79,7 +81,7 @@ function blank<T extends Tick>(tick: T): T { return { ...tick, label: '', anchor
  * the ticks `giveWay` removes); pure.
  */
 export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: EraOptions<T>): T[] {
-   const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, font = TICK_FONT, gap = TICK_LABEL_GAP, selectedEra = false,
+   const { locale, repeat = Infinity, nearCe = ERA_EVERY_PX, preserveNotable = false, font = TICK_FONT, gap = TICK_LABEL_GAP, selectedEra = false,
       obstacles = [], ceAt = [], bceAt = [], host = {} } = options;
    const { scope = () => true, giveWay = blank } = host;
    const bare = (tick: Tick) => tickLabel(tick.year, locale, false), full = (tick: Tick) => tickLabel(tick.year, locale, true);
@@ -99,6 +101,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
    const lastBefore = ce.length ? order.filter(i => plain(i) && out[i]!.x < firstCe).at(-1) : undefined;
    const carriers = new Set<number>();
    const yields = host.yields ?? ((tick: T, carrier: boolean) => isPlain(tick) && !carrier);
+   const protectedYear = (i: number) => preserveNotable && (out[i]?.kind === 'notable' || out[i]?.kind === 'era');
    const row = (tick: Tick) => tick.row ?? 0;
    const leave = (i: number) => { out[i] = giveWay(out[i]!); };
    /** Put the era on label i if its wider text has room; the labels in the way that may give way do. */
@@ -107,7 +110,7 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
       const box = labelBox(dressed, font);
       if (obstacles.some(o => boxesOverlap(box, o, gap))) return false;
       const hits = order.filter(j => j !== i && shown(j) && row(out[j]!) === row(dressed) && boxesOverlap(box, labelBox(out[j]!, font), gap));
-      if (!hits.every(j => yields(out[j]!, carriers.has(j)))) return false;
+      if (!hits.every(j => !protectedYear(j) && yields(out[j]!, carriers.has(j)))) return false;
       for (const j of hits) leave(j);
       out[i] = dressed;
       return true;
@@ -130,19 +133,21 @@ export function placeEraLabels<T extends Tick>(ticks: readonly T[], options: Era
       }
       // A label that already names the era (as `ticks()` or an earlier pass placed it) keeps it where it is.
       if (named(i) || dress(i)) { carriers.add(i); lastEra = out[i]!.x; }
-      else if (first || forced) leave(i);
+      else if ((first || forced) && !protectedYear(i)) leave(i);
    }
    // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the one before it
    // takes it, and so on (review n-7). A selected label or an obstacle between it and C.E. that names B.C.E. says it for
    // them.
+   let before = firstCe;
    for (let guard = 0; ce.length && guard < 8; guard++) {
-      const i = order.filter(j => plain(j) && out[j]!.x < firstCe).at(-1);
+      const i = order.filter(j => plain(j) && out[j]!.x < before).at(-1);
       if (i === undefined || named(i)) break;
       const x = out[i]!.x;
       if (bceAt.some(at => at > x && at < firstCe)) break;
       if (order.some(j => selected(j) && named(j) && out[j]!.x > x && out[j]!.x < firstCe)) break;
       if (dress(i)) { carriers.add(i); break; }
-      leave(i);
+      if (protectedYear(i)) before = x;
+      else leave(i);
    }
    return out.filter((tick): tick is T => tick !== null);
 }

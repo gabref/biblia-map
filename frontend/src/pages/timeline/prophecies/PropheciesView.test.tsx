@@ -5,6 +5,7 @@ import { chapters } from '../../../timeline/__fixtures__/all/chapters';
 import { prophecies } from '../../../timeline/__fixtures__/all/prophecies';
 import { mockTimelineFetch, readyStore, waitForNativeListener, watchNativeListeners } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
+import { FanChart } from './FanChart';
 import { PropheciesView } from './PropheciesView';
 import { DEFAULT_FILTERS, filterCount } from './prophecyFilters';
 
@@ -453,4 +454,26 @@ it('names a selected landing outside the window at the axis edge, outside the la
    const edge = await waitFor(() => { const el = chart.querySelector('.pf-axis-edge'); expect(el).not.toBeNull(); return el!; });
    expect(edge.textContent).toMatch(/607.*539.*→|→/);
    expect(edge.closest('[data-window-track]')).toBeNull();
+});
+
+it('changes Fan zone filters in natural units below the natural drawing width', async () => {
+   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+   const store = await readyStore('all', ['core.json', 'chapters.json', 'prophecies.json']);
+   const onFilters = vi.fn();
+   const props = { store, params: {}, prophecy: null, mode: 'fan' as const, year: null, years: [], hits: [],
+      isolated: null, onHit: vi.fn(), onSelect: vi.fn(), onFilters };
+   const { container, rerender } = render(<FanChart {...props} filters={DEFAULT_FILTERS} />);
+   expect(container.querySelector('.pf-drawing svg')?.getAttribute('viewBox')).toMatch(/^0 0 1000 /);
+   const modern = screen.getByRole('separator', { name: /narrow or close: Modern/i });
+   expect(modern).toHaveAttribute('aria-valuenow', '182');
+   expect(modern).toHaveAttribute('aria-valuemax', '309');
+   fireEvent.keyDown(modern, { key: 'ArrowLeft' });
+   expect(onFilters).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, modern: 209 });
+   fireEvent.keyDown(modern, { key: 'ArrowRight' });
+   expect(onFilters).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, modern: 191 });
+   fireEvent.keyDown(modern, { key: 'Enter' });
+   expect(onFilters).toHaveBeenLastCalledWith({ ...DEFAULT_FILTERS, modern: 0 });
+   rerender(<FanChart {...props} filters={{ ...DEFAULT_FILTERS, modern: 0 }} />);
+   fireEvent.keyDown(screen.getByRole('separator', { name: /Modern.*closed/i }), { key: 'Enter' });
+   expect(onFilters).toHaveBeenLastCalledWith(DEFAULT_FILTERS);
 });

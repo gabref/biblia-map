@@ -294,53 +294,28 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
    return notableFromCounts(yearCounts(contents));
 }
 
-/**
- * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
- * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
- * With `era` (the flag's year): when the flag names a C.E. year and the nearest label left of it is a bare B.C.E.
- * number (the label that carried the era is under the flag), that label takes the era if its wider text fits, else it
- * gives way too (design review P-1). Nothing changes while the flag is on a B.C.E. year.
- */
-export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT,
-   era?: { year: number; locale: Locale }): { labels: Tick[]; clash: boolean } {
-   const labelled = ticks.filter(tick => tick.label && !tick.minor);
-   if (!avoid) return { labels: labelled, clash: false };
-   const under = (tick: Tick) => { const [ from, to ] = labelBox(tick, font); return !(to < avoid.start || from > avoid.end); };
-   const labels = labelled.filter(tick => tick.kind === 'selected' || !under(tick)).sort((a, b) => a.x - b.x);
-   const clash = labelled.some(tick => tick.kind === 'selected' && under(tick));
-   if (!era || era.year <= 0) return { labels, clash };
-   const i = labels.map((tick, j) => (tick.row ?? 0) === 0 && labelBox(tick, font)[1] < avoid.start ? j : -1).reduce((a, b) => Math.max(a, b), -1);
-   const near = labels[i];
-   if (!near || near.year > 0 || near.kind === 'selected' || near.label !== tickLabel(near.year, era.locale, false)) return { labels, clash };
-   const dressed = { ...near, label: tickLabel(near.year, era.locale, true) }, box = labelBox(dressed, font);
-   const fits = box[1] + TICK_LABEL_GAP <= avoid.start && labels.every((tick, j) => j === i || (tick.row ?? 0) !== 0
-      || box[1] + TICK_LABEL_GAP <= labelBox(tick, font)[0] || box[0] >= labelBox(tick, font)[1] + TICK_LABEL_GAP);
-   return { labels: fits ? labels.map((tick, j) => j === i ? dressed : tick) : labels.filter((_, j) => j !== i), clash };
-}
-
 export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }
 /**
- * How the axis is drawn: `font`, the label size in drawing units; `unitsPerPx`, drawing units per screen pixel;
+ * How the axis is drawn: `unitsPerPx`, drawing units per screen pixel;
  * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
  * (`fillAxisHoles`); `repeat`, the era comes back every ERA_EVERY_PX (phones and touch screens, as Main's `every:
  * touch`; a wide mouse screen has it on the first label and next to C.E. only).
  */
-export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
+export interface RegionAxisDrawing { unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
 
 /**
  * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
- * again at `font` when it is not the default (`respaceTicks`), with the era placed as on the Main view at every width
+ * with the era placed as on the Main view at every width
  * (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the first label, next to C.E., and with `repeat`
  * again every ERA_EVERY_PX on screen.
  */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
    const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
-   const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
    // Where the era repeats (phones, touch), a selected year names it too: it may be the only label in view (final review I-2).
-   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
-   const dressed = placeEraLabels(spaced, era);
+   const era = { locale, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined, selectedEra: repeat };
+   const dressed = placeEraLabels(ticks, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
-   return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;
+   return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale), era) : dressed;
 }
 
 /** Tick marks of the region axis are at least this far apart (drawing units). */
@@ -402,26 +377,6 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
       }
    }
    return out.sort((a, b) => a.x - b.x);
-}
-
-/**
- * Tick labels drawn at a larger size than the one they were spaced for (a `font` other than TICK_FONT): place them again
- * at `font`, selected first (never blanked), then the era label, notable years, the rest by x; a label that now collides
- * loses its text, its mark stays.
- */
-export function respaceTicks(ticks: readonly Tick[], font: number): Tick[] {
-   const rank = (tick: Tick) => tick.kind === 'selected' ? 3 : tick.kind === 'era' ? 2 : tick.kind === 'notable' ? 1 : 0;
-   const order = ticks.map((_, i) => i).filter(i => ticks[i].label && !ticks[i].minor)
-      .sort((a, b) => rank(ticks[b]) - rank(ticks[a]) || ticks[a].x - ticks[b].x);
-   const kept: Array<[ number, number ]> = [], keep = new Set<number>();
-   for (const i of order) {
-      const [ a, b ] = labelBox(ticks[i], font);
-      if (rank(ticks[i]) === 3 || kept.every(([ lo, hi ]) => b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP)) {
-         kept.push([ a, b ]);
-         keep.add(i);
-      }
-   }
-   return ticks.map((tick, i) => keep.has(i) || !tick.label || tick.minor ? tick : { ...tick, label: '' });
 }
 
 /** The x of a year, clamped to the drawn window (an era-weighted full view has no x past 100 C.E.). */

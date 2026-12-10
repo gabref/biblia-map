@@ -1,7 +1,7 @@
 import { createRef, useState } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { ChartScroll, drawnWidth, useChartScroll, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
+import { ChartScroll, drawnWidth, useChartScroll, useDrawnWidth, type ChartScrollApi, type ChartScrollScale } from './ChartScroll';
 
 import { usePinchWindow, useWindowGesture } from './useWindowGesture';
 
@@ -147,4 +147,56 @@ it('draws at the box\'s width (in 8px steps) where the box is narrower than the 
    expect(drawnWidth(1400, 1128, false)).toBe(1128);
    expect(drawnWidth(700, 1128, true)).toBe(1128);
    expect(drawnWidth(0, 1128, false)).toBe(1128);
+});
+
+it('enforces a safe layout floor for fixed chart gutters in tiny boxes', () => {
+   for (const natural of [1100, 1110, 1128]) {
+      expect(drawnWidth(1, natural, false)).toBeGreaterThanOrEqual(natural * 0.6);
+      expect(drawnWidth(1, natural, true)).toBe(natural);
+   }
+});
+
+it('coalesces resize notifications in a frame and catches the last sub-step change after settling', () => {
+   mediaQuery(false);
+   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+   try {
+      let clientWidth = 1000;
+      let notify: () => void = () => undefined;
+      let frame: FrameRequestCallback | undefined;
+      const raf = vi.fn((cb: FrameRequestCallback) => { frame = cb; return 1; });
+      const disconnect = vi.fn();
+      vi.stubGlobal('requestAnimationFrame', raf);
+      vi.stubGlobal('cancelAnimationFrame', vi.fn());
+      vi.stubGlobal('ResizeObserver', class {
+         constructor(callback: () => void) { notify = callback; }
+         observe() {}
+         disconnect = disconnect;
+      });
+      const box = { get clientWidth() { return clientWidth; } } as HTMLElement;
+      function Drawing() {
+         const { width, box: measured } = useDrawnWidth(() => box, 1128);
+         return <output>{width}/{measured}</output>;
+      }
+      const { unmount } = render(<Drawing />);
+      const readout = screen.getByRole('status');
+      expect(readout).toHaveTextContent('1000/1000');
+      clientWidth = 990;
+      notify();
+      clientWidth = 980;
+      notify();
+      expect(raf).toHaveBeenCalledTimes(1);
+      expect(readout).toHaveTextContent('1000/1000');
+      act(() => frame?.(0));
+      expect(readout).toHaveTextContent('976/980');
+      clientWidth = 984;
+      notify();
+      act(() => frame?.(16));
+      expect(readout).toHaveTextContent('976/980');
+      act(() => vi.advanceTimersByTime(150));
+      expect(readout).toHaveTextContent('984/984');
+      unmount();
+      expect(disconnect).toHaveBeenCalledOnce();
+   } finally {
+      vi.useRealTimers();
+   }
 });

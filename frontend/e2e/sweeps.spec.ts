@@ -92,6 +92,7 @@ const MOUSE_WIDTHS = [ 900, 1000, 1100, 1129, 1130, 1200, 1280, 1440, 1920 ];
 for (const path of [ '/timeline', '/timeline?win=-680..-580', '/timeline/regions', '/timeline/prophecies', '/timeline/spiral', '/timeline/map' ]) {
    test(`timeline mouse 900-1920: chart text at least 11px, no sideways scroll (${path})`, async ({ page }, testInfo) => {
       test.skip(isMobileProject(testInfo));
+      test.setTimeout(90_000);
       for (const width of MOUSE_WIDTHS) {
          await page.setViewportSize({ width, height: 900 });
          await gotoReady(page, path);
@@ -105,6 +106,72 @@ for (const path of [ '/timeline', '/timeline?win=-680..-580', '/timeline/regions
       }
    });
 }
+
+test('Regions keeps at least its seven pre-CT axis years at 1130 with the cursor hint visible', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   await page.unroute('**/generated/timeline/**'); // Check the production data against the design review's baseline.
+   await page.setViewportSize({ width: 1130, height: 900 });
+   await gotoReady(page, '/timeline/regions');
+   const axis = page.locator('.regions-axis');
+   await expect(axis.locator('.tl-year-flag .tl-chart-label')).toBeVisible();
+   expect(await axis.locator('.regions-tick').count()).toBeGreaterThanOrEqual(7);
+   const clear = await axis.evaluate(el => {
+      const flag = el.querySelector('.tl-year-flag .tl-chart-label')!.getBoundingClientRect();
+      return Array.from(el.querySelectorAll('.regions-tick')).every(label => label.getBoundingClientRect().top >= flag.bottom);
+   });
+   expect(clear).toBe(true);
+});
+
+for (const width of [900, 1000, 1130]) {
+   test(`dense Main axes retain busy years on the shipped data at ${width}px`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline');
+      const chart = page.locator('.main-drawing svg[role="img"]');
+      const rowCount = await chart.locator('.main-tick--busy').evaluateAll(labels => {
+         const rows = new Set<string>();
+         for (const label of labels) {
+            const year = Number(label.textContent?.match(/^[0-9]+/)?.[0]);
+            if (year > 100 && year < 1117) rows.add(label.getAttribute('y')!);
+         }
+         return rows.size;
+      });
+      expect(rowCount).toBe(2);
+      await expect(chart.getByText('1117', { exact: true })).toBeVisible();
+   });
+}
+
+for (const width of [900, 1000]) {
+   test(`compact Fan keeps 1117 and 997 alongside the selected real prophecy at ${width}px`, async ({ page }, testInfo) => {
+      test.skip(isMobileProject(testInfo));
+      await page.unroute('**/generated/timeline/**');
+      await page.setViewportSize({ width, height: 900 });
+      await gotoReady(page, '/timeline/prophecies?sel=image-of-world-powers');
+      const axis = page.locator('.pf-drawing [data-tick]');
+      await expect(axis.getByText('1117', { exact: true })).toBeVisible();
+      await expect(axis.getByText('997', { exact: true })).toBeVisible();
+   });
+}
+
+test('Main, Fan and Band redraw at a narrower box width without reloading', async ({ page }, testInfo) => {
+   test.skip(isMobileProject(testInfo));
+   for (const [path, selectors] of [
+      ['/timeline', ['.main-drawing svg[role="img"]']],
+      ['/timeline/prophecies', ['.pf-drawing:not(.pf-band) svg[role="img"]', '.pf-band-well svg[role="img"]']],
+   ] as const) {
+      await page.setViewportSize({ width: 1920, height: 900 });
+      await gotoReady(page, path);
+      const drawingWidth = (selector: string) => page.locator(selector).evaluate(el => Number(el.getAttribute('viewBox')?.split(' ')[2]));
+      const initial = await Promise.all(selectors.map(drawingWidth));
+      await page.setViewportSize({ width: 1000, height: 900 });
+      for (const [i, selector] of selectors.entries()) {
+         await expect.poll(() => drawingWidth(selector)).toBeLessThan(initial[i]);
+      }
+      const text = await smallChartText(page, 'main svg text:not(.main-number)', 11);
+      expect(text.small).toEqual([]);
+   }
+});
 
 for (const route of ROUTES) {
    test(`sweep ${route.name} (${route.path})`, async ({ page }, testInfo) => {

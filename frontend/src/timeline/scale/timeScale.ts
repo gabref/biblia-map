@@ -89,7 +89,7 @@ export function createTimeScale({ axis, x0, width, widths, window, eras, extende
    }
    const tickCache = new Map<string, Tick[]>();
    function ticks(minPx: number, locale: Locale, options: TickOptions = {}): Tick[] {
-      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}|${options.eraOnEvery ? 1 : 0}|${yearsKey(options)}`;
+      const key = `${minPx}|${locale}|${options.minor ? 1 : 0}|${options.eraOnEvery ? 1 : 0}|${options.deferEra ? 1 : 0}|${yearsKey(options)}`;
       let cached = tickCache.get(key);
       if (!cached) {
          const weighted = !window && !extended && years.length > 2;

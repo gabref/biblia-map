@@ -252,12 +252,12 @@ export function fanSpanLabels(ticks: readonly Tick[], spans: readonly AxisSpan[]
  */
 export function fanEraLabels({ ticks, ranges }: { ticks: readonly Tick[]; ranges: readonly RangeLabel[] }, locale: Locale,
    /** Drawing units per screen px (the fan is drawn FAN.W wide and scaled to fit): "near C.E." is ERA_EVERY_PX on screen. */
-   unitsPerPx = 1): Tick[] {
+   unitsPerPx = 1, preserveNotable = false): Tick[] {
    const box = ({ x, text, anchor }: RangeLabel): [ number, number ] => {
       const width = textWidth(text, TICK_FONT) * BOLD, left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
       return [ left, left + width ];
    };
-   return placeEraLabels(ticks, { locale, nearCe: ERA_EVERY_PX * unitsPerPx, obstacles: ranges.filter(r => r.row === 0).map(box),
+   return placeEraLabels(ticks, { locale, preserveNotable, nearCe: ERA_EVERY_PX * unitsPerPx, obstacles: ranges.filter(r => r.row === 0).map(box),
       ceAt: ranges.filter(r => namedEras(r.text, locale).ce).map(r => box(r)[0]),
       bceAt: ranges.filter(r => namedEras(r.text, locale).bce).map(r => r.x) });
 }

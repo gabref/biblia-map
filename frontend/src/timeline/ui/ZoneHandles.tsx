@@ -44,8 +44,8 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
    onChange(zone: keyof ZoneWidths, width: number): void;
 }): React.ReactElement {
    const t = useT();
-   // A wide hit rect only for touch and phones (final phone audit M-2), where the drawing is at its natural width: on
-   // desktop the chart is scaled down and it would catch clicks meant for marks.
+   // A wide hit rect only for touch and phones (final phone audit M-2). On mouse screens it would catch clicks meant
+   // for the marks beneath it.
    const coarse = useMediaQuery('(pointer: coarse)'), narrow = useTimelineNarrow();
    const hit = coarse || narrow ? 44 : 14;
    const drag = useRef<{ zone: keyof ZoneWidths; x: number; width: number; ratio: number } | null>(null);
@@ -58,7 +58,7 @@ export function ZoneHandles({ handles, viewWidth, top, bottom, height, onChange 
       const toggle = () => onChange(h.zone, h.width ? 0 : Math.min(h.max, h.def));
       function resize(width: number) { onChange(h.zone, width < h.snap ? 0 : Math.min(h.max, Math.max(h.min, Math.round(width)))); }
       return <g key={h.zone} className="tl-zone-handle" tabIndex={0} role="separator" aria-orientation="vertical"
-         aria-valuemin={0} aria-valuemax={h.max} aria-valuenow={h.width}
+         aria-valuemin={0} aria-valuemax={Math.round(h.max)} aria-valuenow={Math.round(h.width)}
          aria-label={t(h.width ? 'timeline.zone.handleOpen' : 'timeline.zone.handleClosed', { zone: t(`timeline.zone.${h.zone}`) })}
          onDoubleClick={toggle} onKeyDown={e => {
             if (e.key === 'Enter') toggle();

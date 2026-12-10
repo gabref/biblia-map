@@ -29,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisCounts, drawnZoneWidths, MAIN_WIDTH, axisFill, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisCounts, drawnZoneWidths, mainZoneFactor, MAIN_WIDTH, axisFill, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type AxisTick, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -323,7 +323,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     * so the 11-unit text prints at 11 px or more and the labels are packed at the size they are drawn at. The zones keep
     * their share of it.
     */
-   const W = useDrawnWidth(() => chart.api.current?.scroller ?? null, MAIN_WIDTH);
+   const { width: W } = useDrawnWidth(() => chart.api.current?.scroller ?? null, MAIN_WIDTH);
+   const zoneFactor = mainZoneFactor(W);
    const widths = useMemo(() => drawnZoneWidths(props.widths, W), [props.widths, W]);
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
@@ -648,23 +649,24 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }, [counts, modernOpen]);
    // The era is placed by placeEra (every ERA_EVERY_PX in scroll mode, and next to the change of era), so the labels are
    // bare and more fit.
+   const deferEra = !touch && !window && W < MAIN_WIDTH;
    const axisTicks = useMemo(() => ([0, 1] as const).map(axis => scale.ticks(30, locale,
-      { minor: true, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
+      { minor: true, selected: selection.picked[axis].years, notable: notable[axis], deferEra })), [scale, locale, selection, notable, deferEra]);
    // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10). Worked
    // out once per zoom and data, on the ticks without a selection: a hover only drops those its plates cover (review n-3).
    const fillYears = useMemo(() => {
       const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
-      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, notable: notable[axis] }),
+      return ([0, 1] as const).map(axis => axisFill(scale.ticks(30, locale, { minor: true, notable: notable[axis], deferEra }),
          { busy: busy[axis], scale, locale }));
-   }, [scale, locale, counts, notable]);
+   }, [scale, locale, counts, notable, deferEra]);
    // Selected years, spans and place labels on plates, on shared rows (I-1/I-3/I-5); the ordinary labels they cover give way.
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
       const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words,
-         fill: { ...fillYears[axis], every: touch } }));
+         fill: { ...fillYears[axis], every: touch, preserveNotable: deferEra } }));
       return { layouts, labels: [layouts[0].labels, layouts[1].labels] as const };
-   }, [axisTicks, selection, scale, locale, fillYears, touch]);
+   }, [axisTicks, selection, scale, locale, fillYears, touch, deferEra]);
    const ticks = useMemo(() => [...axisYears.labels[0], ...axisYears.labels[1]], [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
    const curveStart = useMemo(() => {
@@ -1060,9 +1062,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   ...(widths.modern ? [{ zone: 'gap' as const, x: scale.mainEnd, width: widths.gap, min: 20, max: 96, def: 52, snap: 12 }] : []),
                   { zone: 'modern' as const, x: scale.gapEnd, width: widths.modern, min: 44, max: 340, def: 160, snap: 26 },
                   { zone: 'future' as const, x: scale.modernEnd, width: widths.future, min: 44, max: 260, def: 140, snap: 26 },
-               ]).map(h => ({ ...h, min: h.min * W / MAIN_WIDTH, max: h.max * W / MAIN_WIDTH, def: h.def * W / MAIN_WIDTH, snap: h.snap * W / MAIN_WIDTH }))}
+               ]).map(h => ({ ...h, min: h.min * zoneFactor, max: h.max * zoneFactor, def: h.def * zoneFactor, snap: h.snap * zoneFactor }))}
                   viewWidth={W} top={writingAxis === 30 ? 27 : writingAxis + 10} bottom={referredAxis - 16} height={height}
-                  onChange={(zone, width) => props.onZone(zone, Math.round(width * MAIN_WIDTH / W))} />
+                  onChange={(zone, width) => props.onZone(zone, Math.round(width / zoneFactor))} />
             </g>
          </svg>
          <div className="tl-lane-labels">

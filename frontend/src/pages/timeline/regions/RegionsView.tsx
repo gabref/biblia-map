@@ -6,11 +6,10 @@ import { useLocale, useT } from '../../../i18n';
 import type { RouteParams } from '../../../routing/routes';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { useEnsureMinor, useResolvedEntry, useTimeline } from '../../../timeline/data/hooks';
-import { formatDated, formatRange, formatYear, isSpan } from '../../../timeline/format/dates';
+import { formatDated, formatRange, isSpan } from '../../../timeline/format/dates';
 import { txt } from '../../../timeline/format/text';
-import { textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
-import { TICK_FONT, TICK_ROW_PX } from '../../../timeline/scale/ticks';
+import { TICK_ROW_PX } from '../../../timeline/scale/ticks';
 import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
 import { clampWindow, panWindow, zoomWindow, windowLabel } from '../../../timeline/scale/windows';
 import { ChartScroll, drawnWidth, useChartScroll } from '../../../timeline/ui/ChartScroll';
@@ -20,7 +19,7 @@ import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '..
 import { TimelineFilters, useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
-import { useYearFlagCaption, YEAR_FLAG_HIT, YEAR_FLAG_SLOP, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
+import { YEAR_FLAG_HIT, YEAR_FLAG_SLOP, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
 import { snapYear, yearMarkColors } from '../../../timeline/ui/yearLine';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -33,7 +32,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type RegionAxisDrawing, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, type RegionAxis, type RegionAxisDrawing, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -103,8 +102,8 @@ function RegionsCursor({ scale, year: fallback, pinned, chartWidth, viewWidth, y
  * follows the scroller sideways; a pan or a pinch of the drawing is mirrored onto it.
  * On phones and touch screens the flag has no caption and can be dragged; the year is also read at the left edge (R2-4).
  */
-function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag, events, viewWidth }: {
-   scale: TimeScale; ticks: readonly Tick[]; font?: number; header: number; year: number; pinned: boolean; hasLanes: boolean; viewWidth: number;
+function RegionsAxis({ scale, ticks, header, year: fallback, pinned, hasLanes, yearSource, yearKey, narrow, touch, chart, onDrag, events, viewWidth }: {
+   scale: TimeScale; ticks: readonly Tick[]; header: number; year: number; pinned: boolean; hasLanes: boolean; viewWidth: number;
    yearSource: RegionYearSource; yearKey: string; narrow: boolean; touch: boolean; chart: ReturnType<typeof useChartScroll>;
    onDrag?(clientX: number): void;
    /**
@@ -113,23 +112,12 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
     */
    events: Pick<React.HTMLAttributes<HTMLDivElement>, 'onPointerDownCapture' | 'onClick' | 'onPointerMove' | 'onPointerLeave'>;
 }) {
-   const locale = useLocale();
-   const caption = useYearFlagCaption(pinned);
    const year = useRegionYear(yearSource, yearKey, fallback);
    const ref = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
    const bare = narrow || touch;
    const x = scale.x(year);
    const showFlag = x !== null && scale.inMain(x);
-   const flagWidth = textWidth(formatYear(year, locale), 12) + (pinned ? 27 : 14);
-   const left = Math.max(0, Math.min(viewWidth - flagWidth, (x ?? 0) - flagWidth / 2));
-   const captionWidth = bare ? 0 : textWidth(caption) + 5;
-   const captionRight = left + flagWidth + captionWidth < viewWidth;
-   const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   // Phones and touch (`bare`): the axis is as tall as the flag's handle, and the flag's head and the readout sit on a
-   // row of their own above the tick labels, so no label gives way to them (final audit I-7). With a mouse the head lies
-   // on the labels' row and the labels under it give way.
-   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag && !bare ? { start: avoidStart, end: avoidEnd } : null, font,
-      { year, locale }), [hasLanes, axisTicks, showFlag, bare, avoidStart, avoidEnd, font, year, locale]);
+   const labels = useMemo(() => hasLanes ? ticks.filter(tick => tick.label && !tick.minor) : [], [hasLanes, ticks]);
    // Phones: the readout at the left edge hides a tick label that slides under it, never half of one (design review M-1):
    // only one it really covers, not every label left of it on the row below (final audit I-7).
    const hideUnderReadout = useCallback(() => {
@@ -214,13 +202,13 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
    }, [chart.api, chart.host, narrow, hideUnderReadout]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / viewWidth * 100}% - 1px)` };
    return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events} onClick={onAxisClick}
-      data-caption-clash={clash || undefined} data-bare={bare || undefined}>
+      data-bare={bare || undefined}>
       <div ref={track} className="regions-axis-track" style={narrow ? { width: viewWidth } : undefined}>
          <svg className="regions-drawing" viewBox={`0 0 ${viewWidth} ${header}`}>
             <WindowTrack width={viewWidth} start={scale.mainStart} end={scale.mainEnd}>
                {labels.map(tick => {
                   // Selected years are bold in the selection colour and never hidden; their later rows sit TICK_ROW_PX further
-                  // from the axis. When one lies under the flag's caption, the caption gives way (CSS, data-caption-clash).
+                  // from the axis. The flag and its caption have their own row above all of them.
                   const selected = tick.kind === 'selected', row = tick.row ?? 0;
                   return <text key={tick.zone + tick.year} x={tick.x} y={header - 10 - row * TICK_ROW_PX} textAnchor={tick.anchor ?? 'middle'}
                      className={selected ? 'regions-axis-selected' : 'regions-tick'}>{tick.label}</text>;
@@ -309,7 +297,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
    // A pinch preview keeps its selected label rows inside the strip the committed layout reserved (`header`).
    const ticks = useMemo(() => {
       if (scale === committedScale) return committedTicks;
-      const rows = Math.round((header - HEADER) / TICK_ROW_PX);
+      const rows = Math.floor((header - HEADER) / TICK_ROW_PX);
       return regionTicks(scale, locale, axis, axisDrawing)
          .map(tick => tick.row && tick.row > rows ? { ...tick, row: rows } : tick);
    }, [scale, committedScale, committedTicks, locale, axis, axisDrawing, header]);
@@ -382,7 +370,7 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
       if (to instanceof Element && (chart.host.current?.contains(to) || to.closest('.regions-axis'))) return;
       commitYear();
    };
-   const axisProps = { scale, ticks, font: axisDrawing.font, header, year, pinned, yearSource, yearKey, narrow, touch, chart, viewWidth,
+   const axisProps = { scale, ticks, header, year, pinned, yearSource, yearKey, narrow, touch, chart, viewWidth,
       events: { onPointerDownCapture, onClick, onPointerMove, onPointerLeave } };
    return <>
    <RegionsAxis {...axisProps} hasLanes={families.length > 0} onDrag={narrow || touch || pinned ? dragYear : undefined} />
@@ -484,16 +472,17 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const axisNotable = useMemo(() => notableYears(committedContents), [committedContents]);
    const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
    // One era rule at every width and pointer, the Main view's (design review N-1). The labels are drawn at TICK_FONT on
-   // screen at every width: the drawing is never scaled down (the 13px mid-width font of M-10 is no longer needed).
-   const axisDrawing = useMemo(() => ({ font: TICK_FONT, unitsPerPx: viewWidth / chartWidth, scroll,
+   // screen at supported widths (the 13px mid-width font of M-10 is no longer needed).
+   const axisDrawing = useMemo(() => ({ unitsPerPx: viewWidth / chartWidth, scroll,
       repeat: narrow || touch }), [viewWidth, chartWidth, scroll, narrow, touch]);
    const committedTicks = useMemo(() => regionTicks(committedScale, locale, axis, axisDrawing),
       [committedScale, locale, axis, axisDrawing]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
    // Where the flag can be dragged by touch it is at least as tall as the flag's handle, which then ends on the axis's
    // edge instead of hanging over the lane under it (code review N-3).
-   const header = Math.max(HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0),
-      narrow || touch ? YEAR_FLAG_HIT : 0);
+   // On mouse screens reserve a separate row for the flag and caption, even while the cursor moves.
+   const header = Math.max(HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0)
+      + (narrow || touch ? 0 : 8), narrow || touch ? YEAR_FLAG_HIT : 0);
 
    // Collapsed lanes stay local (5.9). When narrow they follow the window until a lane is toggled by hand;
    // a new window derives them again. From 900px only the hand-made set counts, as before.

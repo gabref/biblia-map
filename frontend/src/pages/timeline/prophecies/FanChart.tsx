@@ -13,7 +13,7 @@ import { txt } from '../../../timeline/format/text';
 import { verseRangeLabel } from '../../../timeline/format/verses';
 import { buildPeriodSegments, type PeriodSegment } from '../../../timeline/scale/periods';
 import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/timeScale';
-import { tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
+import { notableFromCounts, tickAnchor, TICK_FONT } from '../../../timeline/scale/ticks';
 import { clampWindow, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, useChartScroll, useDrawnWidth } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -30,7 +30,7 @@ import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { ZoomBar } from '../../../timeline/ui/ZoomBar';
 import { formatWindow, parseWindow, setViewParams, useViewParam } from '../../../timeline/urlState';
-import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
+import { axisRowsExtra, FAN, FAN_TICK_MIN_PX, fanAxisSelection, fanEraLabels, fanFocus, focusZoom, offWindow, fanHeight, fanMarks, fanSpanLabels, fanWidths, fulfilmentStyle, landingCounts, spanPieces, type ChartWindow, type Hit, type Mode } from './fanLayout';
 import { Glyph } from './ProphecyList';
 import type { ProphecyFilters } from './prophecyFilters';
 import { axisYear, dateText, fulfilmentDate, fulfilmentName, zoneName } from './prophecyText';
@@ -102,7 +102,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
     * The drawing's width in viewBox units: FAN.W, or the box's own width where that is narrower (font-aware layout), so
     * the 11-unit text prints at 11 px or more and the labels are packed at that size. The zones keep their share of it.
     */
-   const W = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W);
+   const { width: W, box } = useDrawnWidth(() => chart.api.current?.scroller ?? null, FAN.W);
    const { modern: modernWidth, future: futureWidth } = filters;
    const modern = modernWidth * W / FAN.W, future = futureWidth * W / FAN.W;
    const widths = useMemo(() => fanWidths(modern, future), [modern, future]);
@@ -120,14 +120,15 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const selection = useMemo(() => fanAxisSelection(mode === 'fan' && prophecy ? hits : [], scale, { modern: modern > 0, future: future > 0 }),
       [mode, prophecy, hits, scale, modern, future]);
    const eraOnEvery = narrow || coarse;
-   // The drawing's width on screen, in 8px steps, where it is scaled to fit: era distances are screen px (review w1-m4).
-   const [drawnWidth, setDrawnWidth] = useState<number>(FAN.W);
+   const deferEra = !eraOnEvery && !win && W < FAN.W;
+   const compactNotable = useMemo(() => deferEra ? notableFromCounts(landingCounts(store.prophecies(), true), 1) : notable,
+      [deferEra, store, store.version, notable]);
    const axisMarks = useMemo(() => {
-      const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable, eraOnEvery });
+      const ticks = scale.ticks(FAN_TICK_MIN_PX, locale, { selected: selection.years, notable: compactNotable, eraOnEvery, deferEra });
       const marks = fanSpanLabels(ticks, selection.spans, (a, b) => formatRange(a, b, locale), scale.mainStart, scale.end);
       // Scroll mode: every label already names its era. Otherwise the one era rule places it (next to C.E. too).
-      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, W / drawnWidth) };
-   }, [scale, locale, selection, notable, eraOnEvery, drawnWidth, W]);
+      return eraOnEvery ? marks : { ...marks, ticks: fanEraLabels(marks, locale, W / box, deferEra) };
+   }, [scale, locale, selection, compactNotable, eraOnEvery, deferEra, box, W]);
    const rowsExtra = axisRowsExtra([ ...axisMarks.ticks.filter(tick => tick.kind === 'selected'), ...axisMarks.ranges ], TICK_ROW_PX);
    const height = fanHeight(mode, hits.length, rowsExtra);
    const segments = useMemo(() => {
@@ -142,18 +143,6 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const byId = useMemo(() => new Map(marks.map(m => [m.fulfilment.id, m])), [marks]);
    const origins = useMemo(() => new Set(mode === 'fan' && prophecy ? [prophecy] : hits.map(h => h.prophecy)), [mode, prophecy, hits]);
    const visible = useRef<((range: ChartWindow | null) => void) | null>(null);
-   useLayoutEffect(() => {
-      const el = drawing.current;
-      if (eraOnEvery || !el || typeof ResizeObserver === 'undefined') return;
-      const measure = () => {
-         const width = Math.round(el.getBoundingClientRect().width / 8) * 8;
-         if (width > 0) setDrawnWidth(width);
-      };
-      measure();
-      const observer = new ResizeObserver(measure);
-      observer.observe(el);
-      return () => observer.disconnect();
-   }, [drawing, eraOnEvery]);
    const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: W, window: committed, bounds,

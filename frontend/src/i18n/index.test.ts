@@ -363,6 +363,18 @@ describe('dictionary parts', () => {
       unmount();
    });
 
+   it('a part that arrives on time re-renders nothing', async () => {
+      const i18n = await freshI18n();
+      const { getMessagesVersion } = await import('./dictionaries');
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline');
+      await i18n.loadMessages('bible', { use: false });
+      i18n.setLocale('it');
+      await waitFor(() => expect(i18n.getRenderedLocale()).toBe('it'));
+      expect(getMessagesVersion()).toBe(0);
+   });
+
    it('re-renders translations when a part that failed arrives on a retry', async () => {
       let fail = true;
       vi.doMock('virtual:i18n/en-timeline', async (importOriginal) => {

@@ -26,11 +26,17 @@ type PartModule = { default: Dictionary };
 const loaders: Record<Locale, Record<MessagePart, () => Promise<PartModule>>> = {
    en: {
       core: () => import('virtual:i18n/en-core'),
+      bible: () => import('virtual:i18n/en-bible'),
+      insights: () => import('virtual:i18n/en-insights'),
+      about: () => import('virtual:i18n/en-about'),
       timeline: () => import('virtual:i18n/en-timeline'),
       submissions: () => import('virtual:i18n/en-submissions'),
    },
    it: {
       core: () => import('virtual:i18n/it-core'),
+      bible: () => import('virtual:i18n/it-bible'),
+      insights: () => import('virtual:i18n/it-insights'),
+      about: () => import('virtual:i18n/it-about'),
       timeline: () => import('virtual:i18n/it-timeline'),
       submissions: () => import('virtual:i18n/it-submissions'),
    },
@@ -50,7 +56,12 @@ const standIns = new Map<Locale, Set<MessagePart>>();
 const listeners = new Set<() => void>();
 let rendered: Locale | null = null;
 let storeReady = false;
-/** Bumped when a part in use arrives after the first render (a retried or stand-in part): `useT` re-renders. */
+/**
+ * Parts a page may have rendered without: its own fetch failed (English stood in, or keys showed). When such a
+ * part arrives later (a retry), `version` is bumped so `useT` re-renders the texts it covers. Parts that arrive
+ * on time re-render nothing.
+ */
+const late = new Set<MessagePart>();
 let version = 0;
 
 export function getMessagesVersion(): number {
@@ -104,7 +115,9 @@ export function loadPart(locale: Locale, part: MessagePart): Promise<void> {
             standIns.get(locale)?.delete(part);
             pending.delete(id);
 
-            if (rendered !== null && wanted.has(part)) {
+            if (rendered !== null && late.has(part)) {
+               if (isPartLoaded(rendered, part)) late.delete(part);
+
                version += 1;
                notify();
             }
@@ -149,6 +162,8 @@ export function loadMessages(part: LazyMessagePart, { use = true }: LoadMessages
 
    return Promise.all(
       [ ...locales ].map((locale) => loadPart(locale, part).catch((error: unknown) => {
+         if (use) late.add(part);
+
          if (locale === DEFAULT_LOCALE) throw error;
 
          return standIn(locale, part);
@@ -182,6 +197,8 @@ function syncRendered(): void {
       if (target === DEFAULT_LOCALE || !isLocaleLoaded(target)) return;
 
       const missing = [ ...wanted ].filter((part) => !isPartLoaded(target, part) && !hasStandIn(target, part));
+
+      missing.forEach((part) => late.add(part));
 
       Promise.all(missing.map((part) => standIn(target, part))).then(syncRendered, () => undefined);
    });

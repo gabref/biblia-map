@@ -65,13 +65,19 @@ export function useDeferred<P>(module: Deferred<P>, wanted: boolean, retry: unkn
    return component ?? module.loaded();
 }
 
+const FLYOUT_WAIT_MS = 2000;
+
 /**
  * Boot (main.tsx awaits it with the core dictionary): a wide screen that starts with the menu folded shows the
  * flyout button on its first paint, so its chunk (under 1 KB) is fetched with the other boot downloads and the
- * first render waits for it. Never rejects: without the chunk the button just comes later.
+ * first render waits for it, at most FLYOUT_WAIT_MS. Never rejects: without the chunk the button comes later.
  */
 export function preloadShellExtras(): Promise<void> {
    if (!storedRailCollapsed() || !window.matchMedia?.(WIDE_SIDEBAR).matches) return Promise.resolve();
 
-   return railViewsFlyout.preload().then(() => undefined, () => undefined);
+   // A stalled request must not hold the first paint: after FLYOUT_WAIT_MS the button just comes later.
+   return Promise.race([
+      railViewsFlyout.preload().then(() => undefined, () => undefined),
+      new Promise<void>((resolve) => setTimeout(resolve, FLYOUT_WAIT_MS)),
+   ]);
 }

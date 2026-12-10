@@ -70,5 +70,5 @@ test('Home waits for idle to fetch example text and keeps only the active dictio
    await page.evaluate(() => (window as StartupWindow).runStartupIdle());
    await expect.poll(() => texts.length).toBe(4);
    // Idle page warming fetches the other pages' parts, still only in Italian.
-   await expect.poll(() => [ ...dictionaries ].sort()).toEqual([ 'it-core', 'it-submissions', 'it-timeline' ]);
+   await expect.poll(() => [ ...dictionaries ].sort()).toEqual([ 'it-about', 'it-bible', 'it-core', 'it-insights', 'it-submissions', 'it-timeline' ]);
 });

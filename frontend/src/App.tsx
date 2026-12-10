@@ -243,7 +243,7 @@ export function App(): React.ReactElement {
    const [ settingsOpen, setSettingsOpen ] = useState(false);
    // Before the shell mounts, idle time can just mean we're waiting for startup downloads.
    useEffect(preloadPagesWhenIdle, []);
-   // Each navigation keeps the page's dictionary parts in use and retries one that failed before.
+   // Entering a page keeps the page's dictionary parts in use and retries one that failed before.
    useEffect(() => {
       void loadPageMessages(pageName);
    }, [ pageName ]);

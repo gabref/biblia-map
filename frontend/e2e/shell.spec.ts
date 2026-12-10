@@ -250,7 +250,7 @@ test.describe('rail: timeline views flyout', () => {
       test.skip(isMobileProject(testInfo), 'desktop layout');
       // Slower than everything else at boot: the first render must wait for it rather than race it.
       await page.route(/\/assets\/RailViewsFlyout-[^/]+\.js$/, async route => {
-         await new Promise(resolve => setTimeout(resolve, 1500));
+         await new Promise(resolve => setTimeout(resolve, 1000));
          await route.continue();
       });
       await page.addInitScript(() => {

@@ -21,7 +21,7 @@ function expectClear(ticks: Tick[]) {
 
 describe('placeEraLabels', () => {
    it('puts the era on the first B.C.E. label and again every 180 px, the others bare', () => {
-      const out = placeEraLabels(axis(-999, -499, 20, 50), { locale: 'en' });
+      const out = placeEraLabels(axis(-999, -499, 20, 50), { locale: 'en', repeat: ERA_EVERY_PX });
       const carriers = withEra(out).map(t => t.x);
       expect(carriers[0]).toBe(0);
       carriers.slice(1).forEach((x, i) => expect(x - carriers[i]).toBeGreaterThanOrEqual(ERA_EVERY_PX));
@@ -32,7 +32,7 @@ describe('placeEraLabels', () => {
    });
 
    it('every 390 px slice of a long B.C.E. axis has a label with the era', () => {
-      const out = placeEraLabels(axis(-1010, -425, 10, 36), { locale: 'en' });
+      const out = placeEraLabels(axis(-1010, -425, 10, 36), { locale: 'en', repeat: ERA_EVERY_PX });
       const end = Math.max(...out.map(t => t.x));
       for (let left = 0; left + 390 <= end; left += 10) {
          expect(withEra(out).some(t => t.x >= left && t.x <= left + 390), `slice at ${left}`).toBe(true);
@@ -88,10 +88,20 @@ describe('placeEraLabels', () => {
       expectClear(out);
    });
 
-   it('takes `every`, the font and selected label rows into account', () => {
+   it('without `repeat` the era is on the first label and next to C.E. only (an axis that does not scroll)', () => {
+      const out = placeEraLabels([ ...axis(-999, -199, 50, 60), tick(1, 1000), tick(50, 1060) ], { locale: 'en' });
+      const carriers = withEra(out).map(t => t.x);
+      expect(carriers[0]).toBe(0);
+      expect(carriers.slice(1).every(x => x > 1000 - ERA_EVERY_PX)).toBe(true);
+      // The C.E. radius is its own distance.
+      const wide = placeEraLabels([ ...axis(-999, -199, 50, 60), tick(1, 1000) ], { locale: 'en', nearCe: 400 });
+      expect(withEra(wide).length).toBeGreaterThan(withEra(out).length);
+   });
+
+   it('takes `repeat`, the font and selected label rows into account', () => {
       const ticks = axis(-999, -599, 50, 40);
-      const units = placeEraLabels(ticks, { locale: 'en', every: 90 });
-      const px = placeEraLabels(ticks, { locale: 'en' });
+      const units = placeEraLabels(ticks, { locale: 'en', repeat: 90 });
+      const px = placeEraLabels(ticks, { locale: 'en', repeat: ERA_EVERY_PX });
       expect(withEra(units).length).toBeGreaterThan(withEra(px).length);
       const big = placeEraLabels(ticks, { locale: 'en', font: 13 });
       expectClear(big);

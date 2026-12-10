@@ -274,10 +274,10 @@ describe('regionTicks (R-1)', () => {
    });
 });
 
-describe('regionTicks: the era by the Main view’s rule at every width (design review N-1, M-2)', () => {
+describe('regionTicks: the era placed as on the Main view at every width (design review N-1, M-2, R5-2)', () => {
    const era = (t: { label: string; year: number }) => t.year > 0 || /B\.C\.E\./.test(t.label);
    const phone = (window: [ number, number ]) => regionTicks(regionScale(store.core().axis, [], window), 'en',
-      { selected: [], notable: [] }, { scroll: true }).filter(t => t.label);
+      { selected: [], notable: [] }, { scroll: true, repeat: true }).filter(t => t.label);
    const slices = (ticks: ReturnType<typeof phone>) => {
       const out: Array<typeof ticks> = [];
       // From the end of the lane-name gutter (150 units, one px each on a phone) to the right edge.
@@ -300,7 +300,7 @@ describe('regionTicks: the era by the Main view’s rule at every width (design 
    });
    it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
       for (const [ font, scroll ] of [ [ 11, true ], [ 11, false ], [ 13, false ] ] as const) {
-         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll });
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll, repeat: scroll });
          const shown = ticks.filter(t => t.label);
          expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
          shown.forEach((t, i) => { if (i) expect(labelBox(t, font)[0] - labelBox(shown[i - 1], font)[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
@@ -308,9 +308,19 @@ describe('regionTicks: the era by the Main view’s rule at every width (design 
    });
    it('a wider drawing than the screen asks the era more often in drawing units', () => {
       const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
-      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx })
+      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx, repeat: true })
          .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
       expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
+   });
+   it('a wide mouse screen does not repeat the era: the first label and next to C.E. only, as Main (R5-2)', () => {
+      const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
+      const era = regionTicks(scale, 'en', { selected: [], notable: [] }).filter(t => t.label && /B\.C\.E\./.test(t.label));
+      expect(era).toHaveLength(1);
+      const toCe = regionTicks(regionScale(store.core().axis, [], [ -300, 100 ]), 'en', { selected: [], notable: [] }).filter(t => t.label);
+      const ce = toCe.filter(t => t.year > 0).map(t => t.x);
+      const far = toCe.filter(t => t.year <= 0 && t !== toCe[0] && !ce.some(x => Math.abs(x - t.x) < 180));
+      expect(far.length).toBeGreaterThan(0);
+      for (const t of far) expect(t.label).not.toMatch(/B\.C\.E\./);
    });
 });
 

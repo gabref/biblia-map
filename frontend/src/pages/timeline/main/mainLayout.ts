@@ -3,6 +3,7 @@ import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '
 import type { TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
+import { ERA_EVERY_PX } from '../../../timeline/scale/eraLabels';
 import { labelBox, roundYears, SELECTED_ROWS, tickLabel, type NotableYear, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
@@ -633,7 +634,7 @@ export const FILL_PITCH = 32;
 /** No stretch of the main zone wider than this between two labels, where a round year fits (design m-4 follow-up). */
 export const HOLE_PX = 44;
 /** Scroll mode (phone): the era is printed again on the first label this far from the last one that has it. */
-export const ERA_EVERY_PX = 180;
+export { ERA_EVERY_PX };
 const FILL_GAP = 8, FILL_STEPS = [ 1000, 500, 250, 200, 100, 50, 25, 20, 10, 5, 2, 1 ];
 /** A year `axisFill` adds to an axis: a busy year, or a round one in a hole. */
 export interface FillYear { year: number; x: number; label: string; kind: 'notable' | 'round' }

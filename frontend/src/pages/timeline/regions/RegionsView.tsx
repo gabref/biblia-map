@@ -457,8 +457,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
    // One era rule at every width and pointer, the Main view's (design review N-1); 900-1199 px draws larger labels (M-10).
    const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
-   const axisDrawing = useMemo(() => ({ font: midWidth ? MID_TICK_FONT : TICK_FONT, unitsPerPx: VIEW_WIDTH / chartWidth, scroll: narrow }),
-      [midWidth, chartWidth, narrow]);
+   const axisDrawing = useMemo(() => ({ font: midWidth ? MID_TICK_FONT : TICK_FONT, unitsPerPx: VIEW_WIDTH / chartWidth, scroll: narrow,
+      repeat: narrow || touch }), [midWidth, chartWidth, narrow, touch]);
    const committedTicks = useMemo(() => regionTicks(committedScale, locale, axis, axisDrawing),
       [committedScale, locale, axis, axisDrawing]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).

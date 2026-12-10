@@ -309,19 +309,21 @@ export interface RegionAxis { selected: readonly number[]; notable: readonly Not
 /**
  * How the axis is drawn: `font`, the label size in drawing units; `unitsPerPx`, drawing units per screen pixel;
  * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
- * (`fillAxisHoles`).
+ * (`fillAxisHoles`); `repeat`, the era comes back every ERA_EVERY_PX (phones and touch screens, as Main's `every:
+ * touch`; a wide mouse screen has it on the first label and next to C.E. only).
  */
-export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean }
+export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
 
 /**
  * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
- * again at `font` when it is not the default (`respaceTicks`), with the era by the Main view's rule at every width
- * (`placeEraLabels`, design review N-1): bare numbers, the era again every ERA_EVERY_PX on screen and next to C.E.
+ * again at `font` when it is not the default (`respaceTicks`), with the era placed as on the Main view at every width
+ * (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the first label, next to C.E., and with `repeat`
+ * again every ERA_EVERY_PX on screen.
  */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false }: RegionAxisDrawing = {}): Tick[] {
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
    const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
    const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
-   const era = { locale, font, every: ERA_EVERY_PX * unitsPerPx };
+   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined };
    const dressed = placeEraLabels(spaced, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
    return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;

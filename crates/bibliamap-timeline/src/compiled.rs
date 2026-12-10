@@ -390,6 +390,7 @@ pub struct Region {
 pub struct Group {
    pub id: String,
    pub name: LangText,
+   pub short: Option<LangText>,
    pub aliases: Vec<String>,
    pub kind: GroupKind,
    pub scope: Scope,

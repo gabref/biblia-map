@@ -364,7 +364,9 @@ constants of [the extended axis](data-model.md#the-extended-axis-modern-era-and-
 
 | Key | Type | Notes |
 | --- | --- | --- |
-| `id`, `name`, `aliases` | | |
+| `id`, `name` | | |
+| `short` | `LangText \| null` | Shorter name for narrow views (a world power's band). The page shows `short ?? name`. |
+| `aliases` | | |
 | `kind` | `nation` \| `kingdom` \| `empire` \| `tribe` \| `dynasty` \| `sect` \| `congregation` \| `other` | |
 | `scope`, `importance` | | Effective. |
 | `parent` | `string \| null` | |
@@ -1139,6 +1141,10 @@ Missing or blank English is an error. With English present, missing or blank Ita
 The source schema and validator also support `review`/`reviewedBy`, Portuguese (`pt`) in text
 tables and `{ cite, url }` sources. Chapter ids in a research article's `about` are a separate
 planned addition.
+
+`Group.short` (`LangText | null`, right after `name`) is an additive key; the contract version stays 3. It comes from the optional
+`short` text on a `[[groups]]` entry ([data model](data-model.md#groups)), and the validator rejects one that is not shorter
+than the name.
 
 `contributedBy` is an additive optional key on every entry, on a section (only when it differs from its chapter's) and on article metadata; the contract version stays 3. It lists the ids of the people whose submission produced the entry, and is omitted when empty.
 

@@ -489,6 +489,8 @@ pub struct Group {
    #[serde(default)]
    pub former_ids: ScalarList,
    pub name: Text,
+   /// Shorter name for narrow views (a world power's band), e.g. "Medo-Persia".
+   pub short: Option<Text>,
    #[serde(default)]
    pub aliases: ScalarList,
    #[serde(default)]

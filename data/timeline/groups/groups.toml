@@ -37,6 +37,7 @@ refs = ["1 Ki 12:20", "2 Ki 17:6"]
 [[groups]]
 id = "babylonian-empire"
 name = { en = "Babylonian Empire", it = "Impero babilonese" }
+short = { en = "Babylon", it = "Babilonia" }
 kind = "empire"
 scope = "world"
 importance = "major"
@@ -49,6 +50,7 @@ notes = "Start left open until checked; Nebuchadnezzar's accession is in 625 BCE
 [[groups]]
 id = "medo-persian-empire"
 name = { en = "Medo-Persian Empire", it = "Impero medo-persiano" }
+short = { en = "Medo-Persia", it = "Medo-Persia" }
 kind = "empire"
 scope = "world"
 importance = "major"
@@ -64,6 +66,7 @@ notes = "End 331 BCE is the year of the event alexander-defeats-persia (Gaugamel
 [[groups]]
 id = "kingdom-of-egypt"
 name = { en = "Egypt (pharaohs)", it = "Egitto (faraoni)" }
+short = { en = "Egypt", it = "Egitto" }
 kind = "kingdom"
 scope = "world"
 importance = "major"
@@ -76,6 +79,7 @@ notes = "No dates: Egypt is older than the timeline's start and the Insight arti
 [[groups]]
 id = "assyrian-empire"
 name = { en = "Assyrian Empire", it = "Impero assiro" }
+short = { en = "Assyria", it = "Assiria" }
 kind = "empire"
 scope = "world"
 importance = "major"
@@ -89,6 +93,7 @@ notes = "Start and end left open. It ends with the fall of Nineveh, which the JW
 [[groups]]
 id = "greek-empire"
 name = { en = "Greek (Macedonian) Empire", it = "Impero greco (macedone)" }
+short = { en = "Greece", it = "Grecia" }
 kind = "empire"
 scope = "world"
 importance = "major"
@@ -102,6 +107,7 @@ notes = "From Alexander's accession (336 BCE, Livius) to the settlement after Ip
 [[groups]]
 id = "roman-empire"
 name = { en = "Roman Empire", it = "Impero romano" }
+short = { en = "Rome", it = "Roma" }
 kind = "empire"
 scope = "world"
 importance = "major"

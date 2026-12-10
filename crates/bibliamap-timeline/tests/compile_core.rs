@@ -21,6 +21,7 @@ scope = "world"
 [[groups]]
 id = "royal-house"
 name = "Royal house"
+short = { en = "House", it = "Casa" }
 kind = "dynasty"
 aliases = "House"
 parent = "kingdom-of-judah"
@@ -135,6 +136,14 @@ fn group_lists_its_territories_by_start_year() {
    assert_eq!(group["refs"], json!([[24025001, 24025001]]));
    assert_eq!(group["tags"], json!(["royal"]));
    assert_eq!(group["unverifiedLinks"], 0);
+}
+
+#[test]
+fn group_short_name_is_emitted_or_null() {
+   let groups = &CORES[0]["groups"];
+   assert_eq!(groups[0]["short"], json!({"en": "House", "it": "Casa"}));
+   assert_eq!(groups[1]["id"], "kingdom-of-judah");
+   assert_eq!(groups[1]["short"], Value::Null);
 }
 
 #[test]

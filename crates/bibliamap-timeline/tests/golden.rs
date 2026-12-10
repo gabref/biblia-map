@@ -54,6 +54,7 @@ id = "valley-tribe"
 review = "checked"
 reviewedBy = "Owner"
 name = { en = "Valley Tribe", it = "Tribù della valle" }
+short = { en = "Valley", it = "Valle" }
 kind = "tribe"
 when = "990-800 BCE"
 color = "c2"

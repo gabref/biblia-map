@@ -357,7 +357,8 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                pressed.current = null;
                // A tap selects (4.5): the sheet, with a list when the tap holds several events. A mouse click keeps the card.
                if (narrow || touch) { hover.leave(); onEvents(eventsAt(e, event.id)); }
-               else open();
+               // From 900px a click also selects the event: its passages and research open in the first panel (R2-24).
+               else { open(); onSelect(event.id); }
             }} onKeyDown={e => { if (e.key === 'Escape') hover.leave(); }} />;
       }))}
       </div></div>

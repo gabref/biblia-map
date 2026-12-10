@@ -507,7 +507,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
                { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
                { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
-      <PersonPanels store={store} params={params} person={selected} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} select={select} step={step}
+      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
       <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
          title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person') : sheet.kind === 'chapter' ? t('timeline.kind.chapter')
@@ -529,7 +529,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
 export function RegionsView({ params }: TimelineViewProps): React.ReactElement {
    const t = useT();
    const coarse = useMediaQuery('(pointer: coarse)');
-   const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json' ] });
+   // "All people" lists everyone (R2-12): the minor people come in when the page is idle.
+   const state = useTimeline(FIRST_FILES.regions, { idle: [ 'research/index.json', 'people-minor.json' ] });
    return <TimelineLayout view="regions" title={t('timeline.view.regions.title')} description={t(coarse ? 'timeline.view.regions.descriptionTouch' : 'timeline.view.regions.description')}
       about={coarse ? <><p>{t('timeline.zoom.hintTouch')}</p><p>{t('timeline.regions.pinTouch')}</p></> : t('timeline.regions.zoomHint')}>
       <TimelineGate state={state} isEmpty={s => !s.people().length && !s.events().length &&

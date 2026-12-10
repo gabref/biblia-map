@@ -295,6 +295,48 @@ it('keeps the modern year when resizing the grip to the full axis until All is p
    expect(await screen.findByRole('heading', { name: 'Contemporaries in 1963 B.C.E.' })).toBeVisible();
 });
 
+it('lists every person whatever the window, loading the minor people when idle (R2-12)', async () => {
+   const requests = renderView();
+   expect(await screen.findByRole('heading', { name: 'All people (6)' })).toBeVisible();
+   await waitFor(() => expect(idle.scheduled).toBe(true));
+   await act(async () => { idle.flush(); });
+   expect(await screen.findByRole('heading', { name: 'All people (10)' })).toBeVisible();
+   expect(requests.some(url => url.includes('people-minor.json'))).toBe(true);
+   const list = screen.getByRole('list', { name: /All people/ });
+   expect(within(list).getByRole('button', { name: /^Boaz/ })).toBeInTheDocument();
+   // The contemporaries keep to the main people in a wide window; the chip adds the minor ones.
+   const chip = screen.getByRole('button', { name: 'Minor people too' });
+   expect(chip).toHaveAttribute('aria-pressed', 'false');
+   fireEvent.click(chip);
+   expect(chip).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('writes the contemporaries header on one row, the year apart, the heading named by the whole sentence (R2-21)', async () => {
+   renderView('?year=-600&win=-700..-500');
+   const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
+   expect(heading).toHaveTextContent('Contemporaries in · Year follows the pointer');
+   expect(heading.parentElement!.querySelector('.regions-year')).toHaveTextContent('601 B.C.E.');
+   // A window of 300 years or less shows the minor people too, by default.
+   expect(screen.getByRole('button', { name: 'Minor people too' })).toHaveAttribute('aria-pressed', 'true');
+});
+
+it('gives each person row two roles at most, "World history" for a world figure, and regions in period order (R2-22)', async () => {
+   renderView();
+   const list = await screen.findByRole('list', { name: /All people/ });
+   expect(within(list).getByRole('button', { name: /^Nebuchadnezzar/ })).toHaveTextContent('Nebuchadnezzar World history');
+   expect(within(list).getByRole('button', { name: /^Paul/ })).toHaveTextContent(/· Judah$/);
+});
+
+it('desktop: a click on an event selects it and opens its passages in the first panel, with Close (R2-24)', async () => {
+   renderView('?win=-700..-500');
+   const marker = await screen.findByRole('button', { name: 'Fall of Babylon' });
+   fireEvent.click(marker);
+   expect(window.location.search).toContain('sel=fall-of-babylon');
+   expect(await screen.findByRole('heading', { name: /Fall of Babylon/, level: 2 })).toBeVisible();
+   fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+   expect(window.location.search).not.toContain('sel=');
+});
+
 it('shows unknown and approximate life dates alongside the activity sparkline', async () => {
    renderView();
    const list = await screen.findByRole('list', { name: /All people/ });

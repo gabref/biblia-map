@@ -60,7 +60,11 @@
 .regions-all { flex: 3 1 380px; }
 .regions-panel h2, .regions-panel p { margin: 0; }
 .regions-panel h2 { font-size: 18px; }
-.regions-panel .regions-year { font-family: var(--font-serif); font-size: 28px; font-weight: 500; }
+.regions-panel .regions-year { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
+/* Contemporaries (R2-21): the eyebrow and the year on one row. */
+.regions-contemporaries-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.regions-panel .regions-contemporaries-head h2.eyebrow { margin: 0; font-size: var(--text-xs); }
+.regions-pin-state { color: var(--ink-3); font-weight: 500; text-transform: none; letter-spacing: normal; }
 .regions-panel .tl-badge[data-known="false"] { border-style: dashed; background: linear-gradient(to right, var(--surface-hover), transparent); }
 .regions-periods { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .regions-periods li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 2px 10px; padding: 8px 10px; background: var(--surface-hover); border-radius: 8px; }

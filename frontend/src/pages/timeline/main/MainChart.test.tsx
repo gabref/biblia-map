@@ -440,6 +440,27 @@ it('names the focus and pinned marks beside them and opens a chapter hover card 
    expect(screen.queryByRole('tooltip')).toBeNull();
 });
 
+it('coarse pointer at 1,200px: a tap beside a chapter mark pins the nearest chapter (code I-6)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   vi.stubGlobal('innerWidth', 1200);
+   try {
+      const onClear = vi.fn();
+      const { container, props } = await renderChart({ onClear });
+      const svg = screen.getByRole('img', { name: /written/ });
+      const [x, y] = markCentre(container, 'genesis-12');
+      fireEvent.click(svg, { detail: 1, clientX: x + TAP_RADIUS - 6, clientY: y });
+      expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
+      expect(onClear).not.toHaveBeenCalled();
+      // Far from every mark the tap clears.
+      fireEvent.click(svg, { detail: 1, clientX: x + 300, clientY: y + 150 });
+      expect(onClear).toHaveBeenCalledTimes(1);
+      expect(props.onPin).toHaveBeenCalledTimes(1);
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
    const svg = screen.getByRole('img', { name: /written/ });

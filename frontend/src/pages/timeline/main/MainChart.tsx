@@ -382,7 +382,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             hover.click();
             if (dragged()) return;
             const near = resolve ? chaptersNear(e) : null;
-            if (near?.length) props.onChapters!(near);
+            if (near?.length) tapChapters(near);
             else props.onPin(key);
          } };
    }
@@ -399,12 +399,18 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    useEffect(() => { onMarksNote?.(enlarged ? numbered ? 'numbered' : 'enlarged' : null); }, [enlarged, numbered, onMarksNote]);
    const markById = useMemo(() => new Map(marks.map(m => [m.chapter.id, m])), [marks]);
    const hasRightMarks = useMemo(() => marks.some(m => m.x > scale.mainEnd), [marks, scale.mainEnd]);
+   /** Narrow: the selection sheet (or the one chapter); a coarse pointer on a wide screen pins the nearest. */
+   function tapChapters(near: string[]) {
+      if (props.onChapters) props.onChapters(near);
+      else props.onPin(near[0]);
+   }
    /**
     * The chapter marks a tap touches (narrow, design 1.2): those whose glyph is within TAP_RADIUS screen px, nearest
     * first; a tap inside a numbered mark is that mark alone. Null for a keyboard or synthetic click (no position).
     */
    function chaptersNear(e: React.MouseEvent): string[] | null {
-      if (!props.onChapters || !e.detail || !lanes.has('writing')) return null;
+      // A coarse pointer on a wide screen (a tablet in landscape, code I-6) gets the same tap radius.
+      if (!(props.onChapters || (touch && !narrow)) || !e.detail || !lanes.has('writing')) return null;
       const box = host.current!.getBoundingClientRect(), unit = (box.width || W) / W;
       const px = (e.clientX - box.left) / unit, py = (e.clientY - box.top) / unit;
       const near = marks.flatMap(mark => {
@@ -738,7 +744,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                // Narrow: a tap that misses every mark by a little still reaches the nearest chapter (1.2).
                // A tap near a chapter selects it even with the year line on (M-2); any other tap moves the line.
                const near = chaptersNear(e);
-               if (near?.length) props.onChapters!(near);
+               if (near?.length) tapChapters(near);
                else if (options.yearLine) {
                   const year = pointerYear(e.clientX);
                   if (year === null) line.release();

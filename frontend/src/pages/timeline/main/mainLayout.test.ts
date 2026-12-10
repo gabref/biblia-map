@@ -5,7 +5,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, plateBox, rangeText, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -186,6 +186,38 @@ describe('selected years on the axes', () => {
       // Its mark stays; the ordinary label it covers is blanked, the selected ticks are not in the backdrop list.
       expect(layout.marks.map(m => m.key)).toContain('y-538');
       expect(layout.labels.every(t => t.kind !== 'selected')).toBe(true);
+   });
+   it('prints a span’s two ends only when both plates fit with a gap, and keeps 4px between plates in a row (code n-1, design n-2)', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const scale = mainScale(store, [-1780, -1660], widths);
+      const base = { color: 'var(--select)', weight: 700, chapter: 'gen' };
+      // A span a little over SPAN_ENDS_PX: too narrow for "1750 B.C.E." and "1737 B.C.E." on two plates.
+      let lo = -1749;
+      let hi = lo + 1;
+      while (scale.x(hi)! - scale.x(lo)! <= SPAN_ENDS_PX) hi++;
+      const narrow = layoutAxis({ ticks: [], items: [{ ...base, key: 'a', when: span(lo, hi) }], scale, locale: 'en', words });
+      expect(narrow.plates).toHaveLength(1);
+      expect(narrow.plates[0].anchor).toBe('middle');
+      // Selected single years close together go to different rows, 4px apart within a row.
+      const tick = (year: number) => ({ x: scale.x(year)!, year, label: String(1 - year), zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const, row: 0 });
+      const years = [-1750, -1748, -1700, -1699];
+      const layout = layoutAxis({ ticks: years.map(tick), items: years.map(year => ({ ...base, key: 'y' + year, year })), scale, locale: 'en', words });
+      for (const [i, a] of layout.plates.entries()) for (const b of layout.plates.slice(i + 1)) {
+         if (a.row !== b.row) continue;
+         const [a0, a1] = plateBox(a), [b0, b1] = plateBox(b);
+         expect(a1 + PLATE_GAP <= b0 || b1 + PLATE_GAP <= a0).toBe(true);
+      }
+      expect(new Set(layout.plates.map(p => p.row)).size).toBeGreaterThan(1);
+   });
+   it('draws an open span as a short bar fading from its known end, and words it "until"/"from" everywhere (design n-1, n-5)', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const scale = mainScale(store, null, widths);
+      const open = { from: null, to: year(-538) } as unknown as When;
+      expect(rangeText(open, 'en')).toBe('until 539 B.C.E.');
+      expect(rangeText({ from: year(-29), to: null } as unknown as When, 'it')).toBe('dal 30 a.E.V.');
+      const layout = layoutAxis({ ticks: [], items: [{ key: 'o', chapter: 'dan', color: 'var(--select)', weight: 700, when: open }], scale, locale: 'en', words });
+      expect(layout.bars).toEqual([expect.objectContaining({ fade: 'left', x2: scale.x(-538) })]);
+      expect(layout.bars[0].x2 - layout.bars[0].x1).toBeLessThanOrEqual(OPEN_BAR_PX);
    });
    it('hands the B.C.E. era to the next label when a plate covers the one that carried it', () => {
       const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });

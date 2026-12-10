@@ -12,7 +12,7 @@ import { txt } from '../../../timeline/format/text';
 import { createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { buildPeriodSegments } from '../../../timeline/scale/periods';
 import type { Tick, TimeScale, ZoneWidths } from '../../../timeline/scale/timeScale';
-import { labelBox, notableFromCounts, TICK_ROW_PX, type NotableYear } from '../../../timeline/scale/ticks';
+import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import { WINDOW_BOUNDS, windowLabel, zoomWindow } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
@@ -29,7 +29,7 @@ import { useWindowGesture } from '../../../timeline/ui/useWindowGesture';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { snapYear, useYearLine } from '../../../timeline/ui/yearLine';
-import { AXIS_FONT, axisCounts, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
+import { AXIS_FONT, axisCounts, axisSelection, layoutAxis, plateBox, PLATE_HEIGHT, PLATE_ROW_PX, rangeText, bandNames, bookLabels, reserveMarks, CHAPTER_LABEL_FONT, chapterCurves, chapterLabels, chapterMarks, clippedX, eventRows,
    flagExtent, laneOffsets, reservedDetailRows, lifeExtent, mainScale, markY, namesUnderFlag, packPeople, pinColors, pixels, selectedAxisYears, splitCurve,
    visible, type BandName, type MainLane, type MainWindow, type LaneOffsets } from './mainLayout';
 import type { MainOptions } from './MainControls';
@@ -534,7 +534,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const curveStart = useMemo(() => {
       const starts = new Map<string, { box: [number, number]; y: number }>();
       for (const p of axisYears.layouts[0].plates) if (p.chapter && !starts.has(p.chapter)) {
-         starts.set(p.chapter, { box: plateBox(p), y: writingAxis + 22 + p.row * TICK_ROW_PX });
+         starts.set(p.chapter, { box: plateBox(p), y: writingAxis + 22 + p.row * PLATE_ROW_PX });
       }
       return (chapter: string, x: number) => {
          const start = starts.get(chapter);
@@ -792,7 +792,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                else { pins.forEach(props.onPin); props.onTarget(null); props.onHover(null); }
             }}>
             <defs><marker id={id} viewBox="0 0 8 8" refX={7} refY={4} markerWidth={6} markerHeight={6} orient="auto">
-               <path d="M0 0L8 4L0 8Z" fill="context-stroke" /></marker></defs>
+               <path d="M0 0L8 4L0 8Z" fill="context-stroke" /></marker>
+               {(['left', 'right'] as const).map(side => <linearGradient key={side} id={`${id}-fade-${side}`} x1={side === 'left' ? 0 : 1} x2={side === 'left' ? 1 : 0}>
+                  <stop offset="0" style={{ stopColor: 'var(--gilt)', stopOpacity: 0 }} /><stop offset="1" style={{ stopColor: 'var(--gilt)' }} /></linearGradient>)}</defs>
             <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd}>
                <Backdrop {...{ store, scale, offsets, widths, names }} hidden={hiddenNames} labels={axisYears.labels} />
             </WindowTrack>
@@ -880,10 +882,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                   {axisYears.layouts.map((layout, axis) => {
                      const y = axis === 0 ? writingAxis : referredAxis;
                      return <g key={axis}>
-                        {layout.bars.map(b => <path key={b.key} className="main-axis-bar" d={`M${b.x1} ${y}H${b.x2}`} stroke="var(--gilt)" strokeWidth={4} />)}
+                        {layout.bars.map(b => b.fade
+                           // An open span: a short bar fading out on its open side, not the whole axis (design n-1).
+                           ? <rect key={b.key} className="main-axis-bar" data-fade={b.fade} x={b.x1} y={y - 2} width={b.x2 - b.x1} height={4} fill={`url(#${id}-fade-${b.fade})`} />
+                           : <path key={b.key} className="main-axis-bar" d={`M${b.x1} ${y}H${b.x2}`} stroke="var(--gilt)" strokeWidth={4} />)}
                         {layout.marks.map(m => <path key={m.key} d={`M${m.x} ${y - 5}v10`} stroke={m.color} strokeWidth={1.6} />)}
                         {layout.plates.map(p => {
-                           const ty = axis === 0 ? y + 15 + p.row * TICK_ROW_PX : y - 6 - p.row * TICK_ROW_PX, [a, b] = plateBox(p);
+                           const ty = axis === 0 ? y + 15 + p.row * PLATE_ROW_PX : y - 6 - p.row * PLATE_ROW_PX, [a, b] = plateBox(p);
                            return <g key={p.key} className="main-axis-plate" data-axis={axis} data-year={p.year}>
                               <rect x={a} y={ty - 12} width={b - a} height={PLATE_HEIGHT} rx={3} fill="var(--bg-sunken)" stroke={p.color} />
                               <text className="main-axis-year" x={p.x} y={ty} textAnchor={p.anchor}

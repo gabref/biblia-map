@@ -435,8 +435,8 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
 
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
-/** A selected label sits on a plate: 4px each side, 16px tall (design I-2). */
-export const PLATE_PAD = 4, PLATE_HEIGHT = 16;
+/** A selected label sits on a plate: 4px each side, 16px tall (design I-2), 4px between plates, rows 18px apart (n-2). */
+export const PLATE_PAD = 4, PLATE_HEIGHT = 16, PLATE_GAP = 4, PLATE_ROW_PX = 18;
 /**
  * What the focus or a pinned chapter puts on an axis. `year`: a single exact year, which becomes a selected tick of the
  * axis. `when`: a span landing, drawn as a bar with its own label. `x` + `text`: a label at a place (a writing window
@@ -453,13 +453,21 @@ export interface Plate {
    chapter?: string; year?: number;
 }
 export interface AxisMark { key: string; x: number; color: string }
-export interface AxisBar { key: string; x1: number; x2: number; color: string }
+/** `fade`: an open span, drawn only 28px from its known end, fading out on the open side (design n-1). */
+export interface AxisBar { key: string; x1: number; x2: number; color: string; fade?: 'left' | 'right' }
+/** How far an open span's bar runs from its known end. */
+export const OPEN_BAR_PX = 28;
 export interface AxisLayout { plates: Plate[]; marks: AxisMark[]; bars: AxisBar[]; labels: Tick[] }
 /** The words of an open span: "until 539 B.C.E.", "from 30 B.C.E.". */
 export interface SpanWords { until(date: string): string; from(date: string): string }
 
-/** A span's dates with the era once: "618–c. 536 B.C.E." rather than "618 B.C.E.–c. 536 B.C.E." (design I-5). */
+/**
+ * A span's dates with the era once: "618–c. 536 B.C.E." rather than "618 B.C.E.–c. 536 B.C.E." (design I-5). An open span
+ * reads "until 539 B.C.E." / "from 30 B.C.E." everywhere (design n-5).
+ */
 export function rangeText(when: When | null, locale: Locale): string {
+   if (when && isSpan(when) && !when.from && when.to) return translate(locale, 'timeline.main.until', { date: formatDated(when.to, locale) });
+   if (when && isSpan(when) && when.from && !when.to) return translate(locale, 'timeline.main.from', { date: formatDated(when.from, locale) });
    if (!when || !isSpan(when) || !when.from || !when.to) return formatDated(when, locale);
    const from = formatDated(when.from, locale), to = formatDated(when.to, locale);
    for (const key of [ 'timeline.year.bce', 'timeline.year.ce' ] as const) {
@@ -486,9 +494,11 @@ function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWor
    }
    const text = rangeText(when, locale);
    if (x1 !== null && x2 !== null) {
-      if (x2 - x1 <= SPAN_ENDS_PX) return [ { x: (x1 + x2) / 2, anchor: 'middle', text } ];
       const from = isSpan(when) && when.from ? formatDated(when.from, locale) : formatYear(lo, locale);
       const to = isSpan(when) && when.to ? formatDated(when.to, locale) : formatYear(hi, locale);
+      // Its two ends at its two ends only when both plates fit with a gap between them (code n-1).
+      const room = textWidth(from, AXIS_FONT) + textWidth(to, AXIS_FONT) + 12 + 4 * PLATE_PAD + PLATE_GAP;
+      if (x2 - x1 <= SPAN_ENDS_PX || x2 - x1 < room) return [ { x: (x1 + x2) / 2, anchor: 'middle', text } ];
       return [ { x: x1 + 6, anchor: 'start', text: from }, { x: x2 - 6, anchor: 'end', text: to } ];
    }
    // One end outside the window: one label at the end in view, with an arrow to the other.
@@ -513,16 +523,22 @@ export function layoutAxis({ ticks, items, scale, locale, words }: {
    const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
       Array.from({ length: SELECTED_ROWS }, () => []);
    const marks: AxisMark[] = [], bars: AxisBar[] = [];
-   const byYear = new Map<number, AxisItem>();
-   for (const item of items) if (item.year !== undefined && !byYear.has(item.year)) byYear.set(item.year, item);
-   for (const tick of ticks) {
-      const item = tick.kind === 'selected' ? byYear.get(tick.year) : undefined;
-      if (!item) continue;
+   const selectedTick = new Map(ticks.filter(tick => tick.kind === 'selected').map(tick => [ tick.year, tick ]));
+   const seen = new Set<number>();
+   // Single years in the items' order (focus first), each on the lowest row where its plate keeps PLATE_GAP to the others.
+   for (const item of items) {
+      if (item.year === undefined || seen.has(item.year)) continue;
+      const tick = selectedTick.get(item.year);
+      if (!tick) continue;
+      seen.add(item.year);
       marks.push({ key: 'y' + tick.year, x: tick.x, color: item.color });
       if (!tick.label) continue;
-      const plate = { key: 'y' + tick.year, x: tick.x, anchor: tick.anchor ?? 'middle', text: tick.label, row: tick.row ?? 0,
+      const plate: Plate = { key: 'y' + tick.year, x: tick.x, anchor: tick.anchor ?? 'middle', text: tick.label, row: 0,
          color: item.color, weight: item.weight, year: tick.year, chapter: item.chapter };
-      rows[Math.min(plate.row, SELECTED_ROWS - 1)].push({ box: plateBox(plate), plate });
+      const box = plateBox(plate);
+      const row = rows.findIndex(r => !r.some(other => overlaps(box, other.box, PLATE_GAP)));
+      if (row < 0) continue;
+      rows[row].push({ box, plate: { ...plate, row } });
    }
    const spanEnds = new Set<number>();
    for (const item of items) {
@@ -532,8 +548,12 @@ export function layoutAxis({ ticks, items, scale, locale, words }: {
       if (item.when) {
          const bar = pixels(item.when, scale);
          if (!bar) continue;
-         bars.push({ key: item.key, x1: bar.x1, x2: bar.x2, color: item.color });
          const { lo, hi } = whenBounds(item.when);
+         const known = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
+         const end = lo === null ? known(hi) : null, start = hi === null ? known(lo) : null;
+         if (end !== null && end !== undefined) bars.push({ key: item.key, x1: Math.max(bar.x1, end - OPEN_BAR_PX), x2: end, color: item.color, fade: 'left' });
+         else if (start !== null && start !== undefined) bars.push({ key: item.key, x1: start, x2: Math.min(bar.x2, start + OPEN_BAR_PX), color: item.color, fade: 'right' });
+         else if (lo !== null && hi !== null) bars.push({ key: item.key, x1: bar.x1, x2: bar.x2, color: item.color });
          for (const year of [ lo, hi ]) if (year !== null && scale.visible(year, year)) {
             marks.push({ key: item.key + '@' + year, x: scale.x(year)!, color: item.color });
             spanEnds.add(Math.round(year));
@@ -553,7 +573,7 @@ export function layoutAxis({ ticks, items, scale, locale, words }: {
       for (let row = 0; row < SELECTED_ROWS; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
          && r.plate.year !== undefined && inside(r.plate.year) && boxes.some(b => overlaps(b, r.box))));
       for (let row = 0; row < SELECTED_ROWS; row++) {
-         if (rows[row].some(r => boxes.some(b => overlaps(b, r.box)))) continue;
+         if (rows[row].some(r => boxes.some(b => overlaps(b, r.box, PLATE_GAP)))) continue;
          pieces.forEach((piece, i) => rows[row].push({ box: boxes[i], plate: { ...piece, key: 's' + item.key + '/' + i, row,
             color: item.color, weight: item.weight, chapter: item.chapter } }));
          break;

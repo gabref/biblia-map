@@ -13,7 +13,7 @@ import { jwFinderDocHref } from '../../routing/externalLinks';
 import { bookHref, bookSlug, navigate, useRoute, type RouteParams } from '../../routing/routes';
 import type { Book, BookMatrix, EdgeKindFilter } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
-import { canonColor, canonSection } from './canon';
+import { canonSection } from './canon';
 import { loadChapterMatrix, loadChapterStats, loadVerseDegrees, loadVerseLocator } from './data';
 import { nearestBarIndex, type ChapterStat } from './heatmap';
 import { rankHubs, type HubMetric } from './hubs';
@@ -21,6 +21,7 @@ import './insights.css';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    ChapterLink,
    Legend,
    PanelError,
@@ -235,6 +236,7 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                partners={cites.slice(0, 8)}
                direction="outgoing"
                context={context}
+               legend
             />
             <PartnerCard
                id="ins-book-cited"
@@ -341,7 +343,7 @@ function PartnerList({ partners, direction, context, location }: PartnerListProp
                   label={<BookLink book={other} params={location.kind === 'combined' ? location.carry : { ...location.carry, kind: location.kind }} />}
                   value={partner.weight}
                   max={partners[0]?.weight ?? 0}
-                  identity={canonColor(partner.bookNumber)}
+                  identityBook={partner.bookNumber}
                   unit={t('insights.unit.references')}
                   trailing={
                      <RouteLink
@@ -368,9 +370,11 @@ interface PartnerCardProps extends Omit<PartnerListProps, 'location'> {
    id: string;
    title: string;
    description: string;
+   /** Show the key to the canon dots (once per page). */
+   legend?: boolean;
 }
 
-function PartnerCard({ id, title, description, partners, direction, context }: PartnerCardProps): React.ReactElement {
+function PartnerCard({ id, title, description, partners, direction, context, legend }: PartnerCardProps): React.ReactElement {
    return (
       <Card as="section" aria-labelledby={id}>
          <CardHeader title={<span id={id}>{title}</span>} description={description} />
@@ -380,6 +384,7 @@ function PartnerCard({ id, title, description, partners, direction, context }: P
             context={context}
             location={{ carry: context.carry, kind: context.kind }}
          />
+         {legend ? <CanonLegend /> : null}
       </Card>
    );
 }
@@ -618,6 +623,7 @@ function ChapterDensity({ context }: { context: ProfileContext }): React.ReactEl
                                        <BarRow
                                           key={partner.bookNumber}
                                           label={<BookLink book={other} params={carry} />}
+                                          identityBook={partner.bookNumber}
                                           value={partner.weight}
                                           max={partners[0]?.weight ?? 0}
                                           color={side === 'outgoing' ? 'var(--outgoing)' : 'var(--incoming)'}

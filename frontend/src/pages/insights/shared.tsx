@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 
 import { ErrorState } from '../../components/ErrorState';
@@ -17,7 +17,7 @@ import {
 } from '../../routing/routes';
 import type { Book, EdgeKindFilter, VerseTextBook } from '../../types/generated';
 import { formatNumber } from '../../utils/format';
-import { isHebrewBook } from './canon';
+import { CANON_SECTIONS, canonSection, isHebrewBook } from './canon';
 import { parsePairParam } from './flows';
 
 /**
@@ -201,8 +201,8 @@ export interface BarRowProps {
     * book's identity: one list, one hue (spec 3.1, 8.1).
     */
    color?: string;
-   /** Book identity (a canon section colour): drawn as a dot before the label, not on the bar. */
-   identity?: string;
+   /** Book whose identity (canon section) is drawn as a dot before the label, not on the bar. */
+   identityBook?: number;
    /** Second, lighter segment stacked after the main one (same scale). */
    secondary?: { value: number; color: string };
    /** Text after the number, e.g. "references". Read by screen readers. */
@@ -222,7 +222,7 @@ export function BarRow({
    value,
    max,
    color,
-   identity,
+   identityBook,
    secondary,
    unit,
    trailing,
@@ -237,7 +237,7 @@ export function BarRow({
          <div className="ins-bar-row__body">
             <div className="ins-bar-row__head">
                <span className="ins-bar-row__label">
-                  {identity ? <span className="ins-dot" style={{ background: identity }} aria-hidden="true" /> : null}
+                  {identityBook ? <BookDot bookNumber={identityBook} /> : null}
                   {label}
                </span>
                <span className="ins-bar-row__value tabular">
@@ -274,6 +274,60 @@ export interface LegendItem {
    color: string;
    /** `line` for strokes/ribbons, `square` for fills. */
    shape?: 'square' | 'line';
+}
+
+/**
+ * A book's canon-section dot. The colour is named for screen readers ("Prophets: ") unless
+ * `decorative` (inside a link whose name should stay the book names, e.g. a pair).
+ */
+export function BookDot({ bookNumber, decorative = false }: { bookNumber: number; decorative?: boolean }): React.ReactElement {
+   const t = useT();
+   const section = canonSection(bookNumber);
+
+   return (
+      <>
+         <span className="ins-dot" style={{ background: section.color }} aria-hidden="true" />
+         {decorative ? null : <span className="visually-hidden">{t(section.labelKey)}: </span>}
+      </>
+   );
+}
+
+/**
+ * "Luke → Matthew" with each name after its own canon dot (one dot before a pair would read as
+ * the pair's colour). The order and arrow come from `insights.pair.label`.
+ */
+export function PairName({ source, target }: { source: Pick<Book, 'bookNumber' | 'name'>; target: Pick<Book, 'bookNumber' | 'name'> }): React.ReactElement {
+   const t = useT();
+   const parts = t('insights.pair.label', { source: '\u0001', target: '\u0002' }).split(/(\u0001|\u0002)/);
+
+   return (
+      <>
+         {parts.map((part, index) => {
+            const book = part === '\u0001' ? source : part === '\u0002' ? target : null;
+
+            return book ? (
+               <Fragment key={index}>
+                  <BookDot bookNumber={book.bookNumber} decorative />
+                  {book.name}
+               </Fragment>
+            ) : (
+               part
+            );
+         })}
+      </>
+   );
+}
+
+/** Key to the canon dots: once per page that shows them. */
+export function CanonLegend(): React.ReactElement {
+   const t = useT();
+
+   return (
+      <Legend
+         label={t('insights.canon.legend')}
+         items={CANON_SECTIONS.map((section) => ({ label: t(section.labelKey), color: section.color }))}
+      />
+   );
 }
 
 export function Legend({ items, label }: { items: LegendItem[]; label: string }): React.ReactElement {

@@ -156,13 +156,14 @@
    box-shadow: var(--focus-ring);
 }
 
+/* Book identity marks are round on purpose (a dot, not a heat square). */
 .ins-dot {
    display: inline-block;
    flex-shrink: 0;
    width: 0.6em;
    height: 0.6em;
    margin-right: 0.45em;
-   border-radius: var(--radius-xs);
+   border-radius: var(--radius-full);
 }
 
 /* The title mark is a diamond like the eyebrow's: square corners, or --radius-xs rounds it to a dot. */
@@ -380,6 +381,13 @@
    list-style: none;
 }
 
+/* The canon key closes a card of ranked books (Overview, book profile). */
+.ui-card > .ins-legend {
+   margin-top: var(--space-4);
+   padding-top: var(--space-3);
+   border-top: 1px solid var(--line);
+}
+
 .ins-legend li {
    display: inline-flex;
    align-items: center;
@@ -391,7 +399,7 @@
    flex-shrink: 0;
    width: 10px;
    height: 10px;
-   border-radius: var(--radius-xs);
+   border-radius: var(--radius-full);
 }
 
 .ins-legend__swatch--line {

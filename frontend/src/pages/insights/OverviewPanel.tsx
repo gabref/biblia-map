@@ -9,15 +9,16 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { useT } from '../../i18n';
 import type { Book, VerseStat } from '../../types/generated';
 import { formatNumber, formatPercent } from '../../utils/format';
-import { canonColor } from './canon';
 import { loadBookStats, type BookStat } from './data';
 import type { InsightsPanelProps } from './InsightsPage';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    ChapterLink,
    Finding,
    PanelError,
+   PairName,
    PanelSkeleton,
    RouteLink,
    insightsUrl,
@@ -215,7 +216,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                            }
                            value={row.value}
                            max={rankingMax}
-                           identity={canonColor(row.stat.bookNumber)}
+                           identityBook={row.stat.bookNumber}
                            unit={t('insights.unit.references')}
                         />
                      );
@@ -233,6 +234,7 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                         : t('insights.overview.books.showAll', { count: ranking.length })}
                   </Button>
                ) : null}
+               <CanonLegend />
             </Card>
 
             <div className="ins-stack">
@@ -319,15 +321,14 @@ export function OverviewPanel({ datasetId, books, kind, location, lang }: Insigh
                                  className="ins-link"
                                  href={pairUrl(pair.sourceBookNumber, pair.targetBookNumber, location)}
                               >
-                                 {t('insights.pair.label', {
-                                    source: bookByNumber(pair.sourceBookNumber)?.name ?? pair.sourceBookNumber,
-                                    target: bookByNumber(pair.targetBookNumber)?.name ?? pair.targetBookNumber,
-                                 })}
+                                 <PairName
+                                    source={{ bookNumber: pair.sourceBookNumber, name: bookByNumber(pair.sourceBookNumber)?.name ?? String(pair.sourceBookNumber) }}
+                                    target={{ bookNumber: pair.targetBookNumber, name: bookByNumber(pair.targetBookNumber)?.name ?? String(pair.targetBookNumber) }}
+                                 />
                               </RouteLink>
                            }
                            value={pair.weight}
                            max={pairs[0]?.weight ?? 0}
-                           identity={canonColor(pair.sourceBookNumber)}
                            unit={t('insights.unit.references')}
                         />
                      ))}

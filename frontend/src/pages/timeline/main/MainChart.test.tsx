@@ -7,7 +7,7 @@ import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
-import { defaultWidths, laneOffsets, mainLanes, mainScale } from './mainLayout';
+import { defaultWidths, HOLE_PX, laneOffsets, mainLanes, mainScale } from './mainLayout';
 
 beforeEach(clearTimelineCache);
 afterEach(() => vi.restoreAllMocks());
@@ -613,13 +613,14 @@ it('phone (every label with its era): Jeremiah 25 in the full view has no two ax
       vi.unstubAllGlobals();
    }
 });
-it('leaves no empty stretch wider than 80px between labels on the axes in the full view (design m-4)', async () => {
+it('leaves no empty stretch wider than HOLE_PX between labels on the axes in the full view (design m-4, owner: more years)', async () => {
    const { container, props } = await renderChart();
    const scale = mainScale(props.store, null, props.widths);
    for (const y of [236 + 15, 430 - 6]) {
       const boxes = axisTexts(container).filter(t => t.y === y && t.box[1] <= scale.mainEnd + 20).map(t => t.box).sort((a, b) => a[0] - b[0]);
       expect(boxes.length).toBeGreaterThan(8);
-      for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] - boxes[i - 1][1]).toBeLessThanOrEqual(80);
+      // Text boxes: a plate is 4px wider on each side than its text.
+      for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] - boxes[i - 1][1]).toBeLessThanOrEqual(HOLE_PX + 8);
    }
 });
 it('puts the gap’s years away from the tick labels: above the writing axis, below the referred one (I-4)', async () => {

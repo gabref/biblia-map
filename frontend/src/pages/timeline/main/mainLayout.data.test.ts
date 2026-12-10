@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Axis, Chapter } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { chapterMarks, defaultWidths, markY, type ChapterMark } from './mainLayout';
+import { labelBox, notableFromCounts } from '../../../timeline/scale/ticks';
+import { AXIS_FONT, axisCounts, chapterMarks, defaultWidths, HOLE_PX, layoutAxis, markY, plateBox, type ChapterMark } from './mainLayout';
 
 // The compiled data the app ships (1,189 chapters): layout rules checked on the real density, not a fixture.
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string, encoding: 'utf8'): string }>('node:fs');
@@ -46,4 +47,36 @@ describe('chapter squares on the real data', () => {
          for (const books of columns.values()) expect(books.size).toBe(1);
       }
    });
+});
+
+describe('years on the axes on the real data (owner 2026-12-10: more years)', () => {
+   const words = { until: (date: string) => `until ${date}`, from: (date: string) => `from ${date}` };
+   const counts = axisCounts(chapters, [], { prophecyLane: true });
+   function axisLabels(window: [number, number] | null, every: boolean, axisIndex: 0 | 1) {
+      const scale = scaleFor(window), map = axisIndex === 0 ? counts.writing : counts.referred;
+      const selected = axisIndex === 0 ? [-624] : [-606];
+      const ticks = scale.ticks(30, 'en', { minor: true, eraOnEvery: false, selected, notable: notableFromCounts(map) });
+      const items = [{ key: 'f', chapter: 'jeremiah-25', color: 'var(--select)', weight: 700, year: selected[0] }];
+      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words, fill: { busy: notableFromCounts(map, 1), every } });
+      const boxes = [...layout.labels.filter(t => t.label && t.zone === 'main').map(t => labelBox(t, AXIS_FONT)),
+         ...layout.plates.filter(p => p.row === 0).map(plateBox)].sort((a, b) => a[0] - b[0]);
+      const eraBoxes = layout.labels.filter(t => t.label.endsWith('B.C.E.') && t.zone === 'main' && t.x < scaleFor(window).x(0)!).map(t => labelBox(t, AXIS_FONT));
+      return { scale, boxes, eraBoxes, count: layout.labels.filter(t => t.label && t.zone === 'main').length + layout.plates.filter(p => p.row === 0).length };
+   }
+   for (const every of [false, true]) for (const axisIndex of [0, 1] as const) {
+      it(`full view, ${every ? 'phone (era on every label)' : 'desktop'}, ${axisIndex ? 'referred' : 'writing'} axis: more labels, none overlapping, no hole over ${HOLE_PX}px`, () => {
+         const { scale, boxes, eraBoxes, count } = axisLabels(null, every, axisIndex);
+         for (let i = 1; i < boxes.length; i++) expect(boxes[i][0]).toBeGreaterThanOrEqual(boxes[i - 1][1]);
+         const holes = boxes.slice(1).map((b, i) => b[0] - boxes[i][1]);
+         expect(Math.max(...holes)).toBeLessThanOrEqual(HOLE_PX);
+         if (!every) expect(count).toBeGreaterThanOrEqual(16);
+         else {
+            // The phone shows about 390 of the drawing's 1,128 units at a time: at least five labels in every such view.
+            for (let left = scale.mainStart; left + 390 <= scale.mainEnd; left += 20) {
+               expect(boxes.filter(b => b[0] >= left && b[1] <= left + 390).length, `view at ${left}`).toBeGreaterThanOrEqual(5);
+               expect(eraBoxes.some(b => b[0] >= left && b[1] <= left + 390), `era at ${left}`).toBe(true);
+            }
+         }
+      });
+   }
 });

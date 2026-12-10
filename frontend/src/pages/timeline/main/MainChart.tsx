@@ -163,7 +163,7 @@ const Backdrop = memo(function Backdrop({ store, scale, offsets, labels, widths,
       {fixed && [1, 2, 3, 4, 5, 6, 7].filter(n => widths.future && (widths.future >= 110 || (widths.future >= 64 ? n % 2 : n === 1 || n === 7)))
          .map(n => <text key={n} x={scale.future(n)} y={35} textAnchor="middle">{n}°</text>)}
       {/* Gridlines at the referred axis's labelled round years, behind curves and marks (M-3); not at the data-driven ones. */}
-      {labels[1].filter(tick => (tick.zone !== 'main') === fixed && tick.label && !tick.minor && (tick.kind === 'round' || tick.kind === 'era')).map(tick =>
+      {labels[1].filter(tick => (tick.zone !== 'main') === fixed && tick.label && !tick.minor && !('fill' in tick) && (tick.kind === 'round' || tick.kind === 'era')).map(tick =>
          <path key={'grid' + tick.year} className="main-grid" d={`M${tick.x} ${writingAxis}V${height - 8}`} stroke="var(--line)" opacity={0.5} />)}
       {today !== null && <g className="main-today">
          <path d={`M${today} 26V${height - 8}`} stroke="var(--select)" strokeDasharray="4 3" />
@@ -567,14 +567,18 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }, [counts, modernOpen]);
    // Scroll mode: the first label scrolls away, so every label carries its era.
    const axisTicks = useMemo(() => ([0, 1] as const).map(axis => scale.ticks(30, locale,
-      { minor: true, eraOnEvery: touch, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, touch, selection, notable]);
+      // The era is placed by fillAxisLabels (every ERA_EVERY_PX in scroll mode), so the labels are bare and more fit.
+      { minor: true, eraOnEvery: false, selected: selection.picked[axis].years, notable: notable[axis] })), [scale, locale, selection, notable]);
    // Selected years, spans and place labels on plates, on shared rows (I-1/I-3/I-5); the ordinary labels they cover give way.
    const axisYears = useMemo(() => {
       const words = { until: (date: string) => translate(locale, 'timeline.main.until', { date }),
          from: (date: string) => translate(locale, 'timeline.main.from', { date }) };
-      const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words }));
+      // More years where there is room: every busy year by weight, then round years in the holes (owner 2026-12-10).
+      const busy = [notableFromCounts(counts.writing, 1), notableFromCounts(counts.referred, 1)] as const;
+      const layouts = ([0, 1] as const).map(axis => layoutAxis({ ticks: axisTicks[axis], items: selection.items[axis], scale, locale, words,
+         fill: { busy: busy[axis], every: touch } }));
       return { layouts, labels: [layouts[0].labels, layouts[1].labels] as const };
-   }, [axisTicks, selection, scale, locale]);
+   }, [axisTicks, selection, scale, locale, counts, touch]);
    const ticks = useMemo(() => [...axisYears.labels[0], ...axisYears.labels[1]], [axisYears]);
    /** Lit curves start under their chapter's writing-year plate (design I-2), not through it. */
    const curveStart = useMemo(() => {

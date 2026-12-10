@@ -7,6 +7,7 @@ import { loadBookMatrix } from '../../data/generated';
 import { rankBookPairs, testamentFlows, type BookPair, type PairFlow } from '../../graph/matrix';
 import { useAsyncData } from '../../hooks/useAsyncData';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { useOverflowEdges } from '../../hooks/useOverflowEdges';
 import { useT } from '../../i18n';
 import { cx } from '../../lib/cx';
 import { navigate } from '../../routing/routes';
@@ -228,6 +229,8 @@ const DIAGRAM_HEIGHT = 400;
 const COLUMN_LEFT = 170;
 const COLUMN_RIGHT = DIAGRAM_WIDTH - 170;
 const BAR_WIDTH = 8;
+/** Axis title baseline: 14-unit caps with 4 units of air above them, clear of the rounded canvas edge. */
+const AXIS_Y = 18;
 
 /**
  * The strongest links as a two-column flow. On phones and touch screens the lines (a few px
@@ -238,6 +241,11 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
    const t = useT();
    const tooltip = useVizTooltip();
    const touch = useMediaQuery(TOUCH_QUERY);
+   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+   // Phones: the diagram is wider than the card; fade the edge that has more behind it.
+   useOverflowEdges(scrollRef, pairs);
+
    const layout = useMemo(() => layoutFlows(pairs, { height: DIAGRAM_HEIGHT - 40, nodeGap: 13 }), [ pairs ]);
    const name = (bookNumber: number): string => books[bookNumber - 1]?.name ?? String(bookNumber);
    const offsetY = 30;
@@ -245,17 +253,17 @@ function FlowDiagram({ pairs, books, selectedKey, location, flow }: FlowDiagramP
    return (
       <figure className="ins-flow-figure">
          <figcaption className="t-caption">{t('insights.flows.diagram.caption', { count: pairs.length })}</figcaption>
-         <div className="ins-flow-scroll" aria-hidden={touch ? true : undefined}>
+         <div ref={scrollRef} className="ins-flow-scroll" aria-hidden={touch ? true : undefined}>
             <svg
                className={cx('ins-flow', selectedKey && 'has-selection')}
                viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}
                role="group"
                aria-label={t('insights.flows.diagram.label')}
             >
-               <text className="ins-flow__axis" x={COLUMN_LEFT} y={14} textAnchor="end">
+               <text className="ins-flow__axis" x={COLUMN_LEFT} y={AXIS_Y} textAnchor="end">
                   {t('insights.flows.axis.citing')}
                </text>
-               <text className="ins-flow__axis" x={COLUMN_RIGHT} y={14} textAnchor="start">
+               <text className="ins-flow__axis" x={COLUMN_RIGHT} y={AXIS_Y} textAnchor="start">
                   {t('insights.flows.axis.cited')}
                </text>
                <g transform={`translate(0 ${offsetY})`}>

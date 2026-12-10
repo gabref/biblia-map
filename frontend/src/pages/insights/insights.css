@@ -993,18 +993,48 @@
 
 .ins-flow-scroll {
    overflow-x: auto;
+   overscroll-behavior-x: contain;
    background: var(--viz-canvas);
    border-radius: var(--radius-md);
 }
 
+/* Fade the edge that has more diagram behind it (useOverflowEdges, as on the tab strip). */
+.ins-flow-scroll:is([data-overflow-start="true"], [data-overflow-end="true"]) {
+   mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--fade-start, 0px),
+      #000 calc(100% - var(--fade-end, 0px)),
+      transparent 100%
+   );
+}
+
+.ins-flow-scroll[data-overflow-start="true"] {
+   --fade-start: var(--space-6);
+}
+
+.ins-flow-scroll[data-overflow-end="true"] {
+   --fade-end: var(--space-6);
+}
+
 /*
- * Text is --text-sm (14 viewBox units, 560 wide). The diagram never renders under 480px, so it
- * stays at 12px or more on screen (mobile rule 1.3: nothing under 11px).
+ * Text is --text-sm (14 viewBox units, 560 wide), so the diagram may shrink to 440px (11px text,
+ * mobile rule 1.3) and no further: in a narrower card it keeps 480px and scrolls sideways.
  */
+.ins-flow-figure {
+   container: ins-flow / inline-size;
+}
+
 .ins-flow {
    display: block;
    width: 100%;
    min-width: 480px;
+}
+
+@container ins-flow (min-width: 440px) {
+   .ins-flow {
+      min-width: 0;
+   }
 }
 
 .ins-flow__axis {

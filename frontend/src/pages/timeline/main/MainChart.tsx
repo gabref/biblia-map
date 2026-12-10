@@ -802,15 +802,16 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                {litList.map((c, i) => {
                   const isFocus = c.chapter === focus;
                   const opacity = 0.95 * (c.lowConfidence ? 0.6 : 1);
-                  const { name, date, mode, direction } = referenceText(c.item, store, locale);
+                  const { name, named, date, mode, direction } = referenceText(c.item, store, locale);
                   const showLanding = c.hiddenZone || !!c.outside || c.item.target === 'future' || visible(c.item.at, scale);
                   const y1 = curveStart(c.chapter, c.x1);
                   const eventY = c.item.target === 'event' ? targetEvents.get(c.item.event) : undefined;
                   // The landing year is on the axis (M-4); a hidden or outside landing says where it went.
-                  const nameLabel = c.hiddenZone ? '→ ' + name + ' ' + t('timeline.main.hidden')
-                     : c.outside ? (c.outside === 'left' ? '← ' : '→ ') + name + ' · ' + date + ' ' + t('timeline.main.outside') : name;
+                  // A target with no name ("Period") prints no name, only where it went when that is off the axis (m-7).
+                  const nameLabel = c.hiddenZone ? '→ ' + (named ? name : date) + ' ' + t('timeline.main.hidden')
+                     : c.outside ? (c.outside === 'left' ? '← ' : '→ ') + (named ? name + ' · ' : '') + date + ' ' + t('timeline.main.outside') : named ? name : '';
                   const dx = c.outside === 'left' ? scale.mainStart + 2 : Math.max(34, Math.min(W - textWidth(nameLabel) - 5, c.x2 + 5));
-                  const nameRow = showLanding && !eventY ? nameRows.place(dx, dx + textWidth(nameLabel), 2, 3) : -1;
+                  const nameRow = showLanding && !eventY && nameLabel ? nameRows.place(dx, dx + textWidth(nameLabel), 2, 3) : -1;
                   const middle = (c.x1 + c.x2)/2, modeWidth = textWidth(mode) + 12;
                   const [head, tail] = c.outside ? splitCurve(c.x1, y1, c.x2, referredAxis - 4, 12) : [null, null];
                   return <g key={c.chapter + '/' + i} pointerEvents="none">

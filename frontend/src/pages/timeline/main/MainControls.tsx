@@ -30,8 +30,9 @@ export function MainActions({ books, book, onBook, options, onOptions }: OptionP
 
 /** The zoom bar of the main chart: inside the controls from 900px, under the chart when narrow (design 4.6). */
 export function MainZoomBar({ window, onWindow, onZoom }: { window: MainWindow; onWindow(window: MainWindow): void; onZoom(factor: number): void }): React.ReactElement {
-   const t = useT(), locale = useLocale();
-   return <ZoomBar label={windowLabel(window, locale)} hint={t('timeline.zoom.hint')}
+   const t = useT(), locale = useLocale(), coarse = useMediaQuery('(pointer: coarse)');
+   // A touch screen gets the touch help, not "Ctrl + wheel" (final phone audit M-12).
+   return <ZoomBar label={windowLabel(window, locale)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.zoom.hint')}
       onZoomIn={() => onZoom(1.5)} onZoomOut={() => onZoom(1 / 1.5)}
       onBack={() => window && onWindow(panWindow(window, -0.3))} onForward={() => window && onWindow(panWindow(window, 0.3))}
       onAll={() => onWindow(null)} allPressed={!window} />;

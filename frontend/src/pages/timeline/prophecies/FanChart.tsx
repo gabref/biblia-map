@@ -228,7 +228,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
       zoomedByButton.current = true;
       changeWindow(next);
    }
-   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t('timeline.prophecies.zoomHint')} />;
+   const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t(coarse ? 'timeline.zoom.hintTouch' : 'timeline.prophecies.zoomHint')} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.
    const landingText = (l: { lo: number; hi: number }) => l.lo === l.hi ? axisYear(l.lo, locale) : formatRange(l.lo, l.hi, locale);
    const edges = offWindow(focus?.landings ?? [], win);

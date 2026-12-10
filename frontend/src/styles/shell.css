@@ -550,6 +550,37 @@
       justify-self: start;
    }
 
+   /* A part that failed to load: a quiet note with a retry (the icon alone is --danger). */
+   .chunk-error {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      max-width: 640px;
+      margin: var(--space-8) auto;
+      padding: var(--space-3) var(--space-4);
+      color: var(--ink-2);
+      background: var(--bg-sunken);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+   }
+
+   .chunk-error--inline {
+      max-width: none;
+      margin: var(--space-4) 0;
+   }
+
+   .chunk-error > svg {
+      flex-shrink: 0;
+      color: var(--danger);
+   }
+
+   .chunk-error p {
+      flex: 1;
+      margin: 0;
+      font-size: var(--text-sm);
+   }
+
    /* ---------- Narrow layouts: top bar + bottom tab bar ---------- */
    @media (max-width: 1100px) {
       .app-shell {

@@ -45,6 +45,7 @@ export const en = {
    'shell.error.reload': 'Reload page',
    'shell.error.registry': 'The list of Bible editions could not be loaded',
    'shell.error.generic': 'Something went wrong',
+   'shell.error.chunk': 'Couldn’t load this part.',
    'shell.credit.builtBy': 'Built by',
    'shell.credit.source': 'Source code',
    'shell.close': 'Close',

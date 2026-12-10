@@ -23,6 +23,7 @@ import { AppLink } from './routing/AppLink';
 import { DEFAULT_DATASET_ID, datasetLang, readStoredDatasetId, resolveDatasetId, storeDatasetId } from './routing/datasets';
 import { SOURCE_REPO_URL } from './routing/externalLinks';
 import { loadPageMessages, pages, preloadPageHref, preloadPagesWhenIdle, type ShellPageName } from './routing/pageRegistry';
+import { ChunkBoundary } from './components/ChunkBoundary';
 import {
    DEFAULT_VERSE,
    NAVIGATE_EVENT,
@@ -583,9 +584,12 @@ export function App(): React.ReactElement {
          <main ref={mainRef} id="main-content" className="main-surface" tabIndex={-1}>
             <NavRailProvider value={rail}>
                <div key={`${pageName}:${datasetId}`} className="route-view">
-                  <Suspense fallback={<LoadingShimmer rows={6} />}>
-                     {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
-                  </Suspense>
+                  {/* A page chunk that fails to load shows "Couldn't load this part · Try again", not a blank app. */}
+                  <ChunkBoundary>
+                     <Suspense fallback={<LoadingShimmer rows={6} />}>
+                        {renderPage({ route, pageName, datasetId, params: linkParams, lang, datasets, onDatasetChange: handleDatasetChange, pathname })}
+                     </Suspense>
+                  </ChunkBoundary>
                </div>
             </NavRailProvider>
          </main>

@@ -17,7 +17,8 @@
  * and focus moved to the page's first <h1> after client-side navigation (render one <h1>);
  * a default `document.title` per route (a page may set a more specific one after mount).
  */
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
+import type { ComponentType } from 'react';
+import { retryableLazy } from '../components/ChunkBoundary';
 
 import { loadMessages, type LazyMessagePart } from '../i18n';
 import { loadBookMatrix, loadBooks, loadChapters, loadDatasets, loadManifest, loadStatsSummary } from '../data/generated';
@@ -157,24 +158,25 @@ export const pageLoaders: Loaders = {
    styleguide: () => import('../pages/StyleguidePage').then((m) => ({ default: m.StyleguidePage })),
 };
 
-type LazyPages = { [K in RegisteredPage]: LazyExoticComponent<ComponentType<PagePropsByRoute[K]>> };
+/** Each page in its own chunk; a failed download loads again on Retry (ChunkBoundary). */
+type LazyPages = { [K in RegisteredPage]: ComponentType<PagePropsByRoute[K]> };
 
 export const pages: LazyPages = {
-   home: lazy(toRender(pageLoaders.home)),
-   notFound: lazy(toRender(pageLoaders.notFound)),
-   verse: lazy(toRender(pageLoaders.verse)),
-   read: lazy(toRender(pageLoaders.read)),
-   insights: lazy(toRender(pageLoaders.insights)),
-   book: lazy(toRender(pageLoaders.book)),
-   study: lazy(toRender(pageLoaders.study)),
-   timeline: lazy(toRender(pageLoaders.timeline)),
-   research: lazy(toRender(pageLoaders.research)),
-   researchSubmit: lazy(toRender(pageLoaders.researchSubmit)),
-   researchStatus: lazy(toRender(pageLoaders.researchStatus)),
-   researchPrivacy: lazy(toRender(pageLoaders.researchPrivacy)),
-   contribute: lazy(toRender(pageLoaders.contribute)),
-   about: lazy(toRender(pageLoaders.about)),
-   styleguide: lazy(toRender(pageLoaders.styleguide)),
+   home: retryableLazy(toRender(pageLoaders.home)),
+   notFound: retryableLazy(toRender(pageLoaders.notFound)),
+   verse: retryableLazy(toRender(pageLoaders.verse)),
+   read: retryableLazy(toRender(pageLoaders.read)),
+   insights: retryableLazy(toRender(pageLoaders.insights)),
+   book: retryableLazy(toRender(pageLoaders.book)),
+   study: retryableLazy(toRender(pageLoaders.study)),
+   timeline: retryableLazy(toRender(pageLoaders.timeline)),
+   research: retryableLazy(toRender(pageLoaders.research)),
+   researchSubmit: retryableLazy(toRender(pageLoaders.researchSubmit)),
+   researchStatus: retryableLazy(toRender(pageLoaders.researchStatus)),
+   researchPrivacy: retryableLazy(toRender(pageLoaders.researchPrivacy)),
+   contribute: retryableLazy(toRender(pageLoaders.contribute)),
+   about: retryableLazy(toRender(pageLoaders.about)),
+   styleguide: retryableLazy(toRender(pageLoaders.styleguide)),
 };
 
 /**

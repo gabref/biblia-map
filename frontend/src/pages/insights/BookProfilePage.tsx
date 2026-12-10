@@ -236,7 +236,6 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                partners={cites.slice(0, 8)}
                direction="outgoing"
                context={context}
-               legend
             />
             <PartnerCard
                id="ins-book-cited"
@@ -246,6 +245,8 @@ export function BookProfilePage({ datasetId, book: bookNumberProp }: BookProfile
                direction="incoming"
                context={context}
             />
+            {/* Under both cards, so the two lists keep the same height side by side. */}
+            <CanonLegend />
          </div>
 
          <ChapterDensity key={`chapters:${bookNumber}`} context={context} />
@@ -370,11 +371,9 @@ interface PartnerCardProps extends Omit<PartnerListProps, 'location'> {
    id: string;
    title: string;
    description: string;
-   /** Show the key to the canon dots (once per page). */
-   legend?: boolean;
 }
 
-function PartnerCard({ id, title, description, partners, direction, context, legend }: PartnerCardProps): React.ReactElement {
+function PartnerCard({ id, title, description, partners, direction, context }: PartnerCardProps): React.ReactElement {
    return (
       <Card as="section" aria-labelledby={id}>
          <CardHeader title={<span id={id}>{title}</span>} description={description} />
@@ -384,7 +383,6 @@ function PartnerCard({ id, title, description, partners, direction, context, leg
             context={context}
             location={{ carry: context.carry, kind: context.kind }}
          />
-         {legend ? <CanonLegend /> : null}
       </Card>
    );
 }

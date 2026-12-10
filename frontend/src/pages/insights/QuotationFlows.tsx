@@ -20,6 +20,7 @@ import type { InsightsPanelProps } from './InsightsPage';
 import {
    BarRow,
    BookLink,
+   CanonLegend,
    Finding,
    PanelError,
    PanelSkeleton,
@@ -184,6 +185,7 @@ export function QuotationFlows({ datasetId, books, kind, location, lang }: Insig
                      ) : null}
                   </>
                )}
+               <CanonLegend />
             </Card>
 
             <div ref={drilldownRef} className="ins-flows-drilldown">

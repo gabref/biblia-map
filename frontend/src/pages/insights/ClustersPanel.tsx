@@ -17,7 +17,7 @@ import { canonColor } from './canon';
 import { loadClusterHeadline, loadClusterSummary, loadVerseLocator } from './data';
 import type { InsightsPanelProps } from './InsightsPage';
 import type { VerseLocator } from './locator';
-import { BookLink, Finding, PanelError, PanelSkeleton, usePagedList, useVerseTexts } from './shared';
+import { BookLink, CanonLegend, Finding, PanelError, PanelSkeleton, usePagedList, useVerseTexts } from './shared';
 
 type ClusterView = 'clusters' | 'isolated';
 type SizeFilter = 'groups' | 'pairs';
@@ -123,6 +123,7 @@ export function ClustersPanel({ datasetId, books, location, lang }: InsightsPane
                            ) : null;
                         })}
                      </ul>
+                     <CanonLegend />
                   </div>
                ) : null}
             </Card>

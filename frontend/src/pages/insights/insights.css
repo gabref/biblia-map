@@ -175,6 +175,15 @@
    border-radius: var(--radius-full);
 }
 
+/* Pair names (PairName): each dot stays with its book, and the dot after the arrow gets air. */
+.ins-pair-book {
+   white-space: nowrap;
+}
+
+.ins-pair-book ~ .ins-pair-book {
+   margin-inline-start: 0.3em;
+}
+
 /* The title mark is a diamond like the eyebrow's: square corners, or --radius-xs rounds it to a dot. */
 .ins-dot--lg {
    width: 0.42em;
@@ -390,11 +399,18 @@
    list-style: none;
 }
 
-/* The canon key closes a card of ranked books (Overview, book profile). */
-.ui-card > .ins-legend {
+/* The canon key closes a card of ranked books (Overview, Flows, Clusters, book profile). */
+.ui-card > .ins-legend,
+.ins-giant > .ins-legend {
    margin-top: var(--space-4);
    padding-top: var(--space-3);
    border-top: 1px solid var(--line);
+}
+
+/* Book profile: the key spans the pair of partner cards it explains. */
+.ins-grid > .ins-legend {
+   grid-column: 1 / -1;
+   margin-top: calc(var(--space-2) * -1);
 }
 
 .ins-legend li {
@@ -1015,13 +1031,14 @@
    border-radius: var(--radius-md);
 }
 
-/* Fade the edge that has more diagram behind it (useOverflowEdges, as on the tab strip). */
+/* Fade the edge that has more diagram behind it (useOverflowEdges, as on the tab strip). A mask
+   reads only alpha: the keyword is not a colour of the palette. */
 .ins-flow-scroll:is([data-overflow-start="true"], [data-overflow-end="true"]) {
    mask-image: linear-gradient(
       to right,
       transparent 0,
-      #000 var(--fade-start, 0px),
-      #000 calc(100% - var(--fade-end, 0px)),
+      black var(--fade-start, 0px),
+      black calc(100% - var(--fade-end, 0px)),
       transparent 100%
    );
 }

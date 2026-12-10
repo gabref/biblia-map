@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 
 import { ErrorState } from '../../components/ErrorState';
@@ -27,11 +27,12 @@ import { parsePairParam } from './flows';
 export const TOUCH_QUERY = '(max-width: 760px), (pointer: coarse)';
 
 /**
- * Screens without hover (phones, touch tablets): a tap on a small chart mark selects it and a
- * read-out holds the real 44px controls. Width alone does not switch this on: a narrow desktop
- * window keeps hover tooltips and links that navigate.
+ * Screens without hover or with a coarse pointer (phones, touch tablets, hybrids): a tap on a
+ * small chart mark selects it and a read-out holds the real 44px controls. Cells stay tabbable
+ * (Enter selects). Width alone does not switch this on: a narrow desktop window keeps hover
+ * tooltips and links that navigate.
  */
-export const TAP_QUERY = '(hover: none)';
+export const TAP_QUERY = '(hover: none), (pointer: coarse)';
 
 export type InsightsTab = 'overview' | 'chord' | 'hubs' | 'heatmap' | 'flows' | 'clusters';
 
@@ -306,10 +307,10 @@ export function PairName({ source, target }: { source: Pick<Book, 'bookNumber' |
             const book = part === '\u0001' ? source : part === '\u0002' ? target : null;
 
             return book ? (
-               <Fragment key={index}>
+               <span key={index} className="ins-pair-book">
                   <BookDot bookNumber={book.bookNumber} decorative />
                   {book.name}
-               </Fragment>
+               </span>
             ) : (
                part
             );

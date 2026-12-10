@@ -4,7 +4,7 @@ import { txt } from '../../../timeline/format/text';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
-import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
+import { edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
@@ -239,21 +239,16 @@ export function yearsPerUnit(scale: TimeScale, x: number): number {
    return scale.invert(Math.max(scale.mainStart, Math.min(scale.mainEnd - 1, x)) + 1)! - a;
 }
 
-/** The year of a date that names a single year (exact or circa), else null: ranges, before/after and spans are not ticks. */
-function singleYear(when: When | Instant | null): number | null {
-   if (!when || isSpan(when) || (when.q !== 'exact' && when.q !== 'circa')) return null;
-   const year = when.lo ?? when.hi;
-   return year !== null && Number.isFinite(year) ? Math.round(year) : null;
-}
-
 /**
- * The exact years of what is selected, for the axis ("601", not "600"): a person's birth and death, an event's date, the
- * year a chapter was written, each only when the date is one year (exact or circa). The bars already show the ranges.
+ * The exact years of what is selected, for the axis ("601", not "600"): a person's birth and death and the start and end
+ * of each period (a king's reign), an event's date, the year a chapter was written; each only when that date is one year
+ * (exact or circa). A side the bar only borrows (R2-1 fallback) is not a date of the period, so it is never one of them.
  * Rounded, ascending, no duplicates.
  */
 export function selectedYears(entry: EntryRef | null | undefined): number[] {
    if (!entry) return [];
-   const years = entry.kind === 'person' ? [ singleYear(entry.row.born), singleYear(entry.row.died) ]
+   const years = entry.kind === 'person' ? [ singleYear(entry.row.born), singleYear(entry.row.died),
+      ...entry.row.periods.flatMap(({ when }) => !when ? [] : isSpan(when) ? [ singleYear(when.from), singleYear(when.to) ] : [ singleYear(when) ]) ]
       : entry.kind === 'event' ? [ singleYear(entry.row.when) ]
       : entry.kind === 'chapter' ? [ singleYear(entry.row.written) ] : [];
    return [ ...new Set(years.filter((year): year is number => year !== null)) ].sort((a, b) => a - b);

@@ -297,6 +297,14 @@ describe('axis years (round 2)', () => {
       const span = { kind: 'event', row: { when: { from: instant(-600), to: instant(-590) } } } as unknown as EntryRef;
       expect(selectedYears(span)).toEqual([]);
       expect(selectedYears({ kind: 'event', row: { when: instant(-587) } } as unknown as EntryRef)).toEqual([ -587 ]);
+      // A king: no birth or death, the reign's exact start and end (Josiah, 659-629 B.C.E.). An open side or a vague bound adds nothing.
+      const josiah = { kind: 'person', row: { born: null, died: null, periods: [
+         { when: { from: instant(-658), to: instant(-628) } },
+         { when: { from: instant(-620, 'circa'), to: null } },
+         { when: { from: instant(-610, 'between'), to: instant(-600, 'after') } },
+         { when: instant(-605) },
+      ] } } as unknown as EntryRef;
+      expect(selectedYears(josiah)).toEqual([ -658, -628, -620, -605 ]);
       expect(selectedYears({ kind: 'chapter', row: { written: instant(-580, 'circa') } } as unknown as EntryRef)).toEqual([ -580 ]);
       expect(selectedYears(null)).toEqual([]);
    });

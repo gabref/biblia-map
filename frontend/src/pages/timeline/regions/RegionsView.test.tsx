@@ -537,7 +537,8 @@ it('puts the selected person’s exact year on the axis and lets the flag captio
       expect(el?.querySelector('text.regions-axis-selected')).toBeTruthy();
       return el!;
    });
-   expect(strip.querySelector('text.regions-axis-selected')).toHaveTextContent(/^581/);
+   // Death 581 B.C.E., and the exact start of his work as a prophet, 647.
+   expect([ ...strip.querySelectorAll('text.regions-axis-selected') ].map(node => node.textContent)).toEqual([ '647', '581' ]);
    expect(strip).toHaveAttribute('data-caption-clash');
 });
 

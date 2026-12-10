@@ -544,6 +544,8 @@
       box-shadow: var(--shadow-3);
       font-size: var(--text-sm);
       font-weight: 400;
+      /* Hoverable (WCAG 1.4.13): the pointer can move onto the card to read or select its text. */
+      pointer-events: auto;
    }
 
    /* VerseLink preview: one compact verse card, whose own padding replaces the bubble's. */

@@ -65,18 +65,19 @@ export const TAP_RADIUS = 22;
 const TAP_LIST_MAX = 12;
 /** Chapter numbers draw at 11px or more (design 1.3), only where they fit inside the mark. */
 /**
- * The largest number size that fits inside a mark: from 11-12px down to 8.5px (design n-3, two-digit numbers in a 13px
- * cell), in half-pixel steps; null when even 8.5px does not fit.
+ * The largest number size that fits inside a mark: from 11-12px down to MIN_NUMBER_FONT (design r4-2: about a 12px cell for
+ * one digit, 14px for two, 21px for three), in half-pixel steps; null when even that does not fit.
  */
 export function chapterNumberFont(cell: number, chapter: number, book: boolean): number | null {
    const inner = cell * 0.82 * (book ? 0.84 : 1);
    for (let size = Math.max(11, Math.min(12, cell * 0.58)); size >= MIN_NUMBER_FONT; size = size > 11 ? 11 : size - 0.5) {
-      // Under 11px the digits may fill the square edge to edge (two digits at 8.5px in a 13px cell).
+      // Under 11px the digits may fill the square edge to edge (two digits at 10px in a 14px cell).
       if (size <= inner && textWidth(String(chapter), size) + (size >= 11 ? 2 : 0.4) <= inner) return size;
    }
    return null;
 }
-export const MIN_NUMBER_FONT = 8.5;
+/** Design r4-2: under 10px the numbers can be made out, not read; a block that cannot hold its widest number at 10px has none. */
+export const MIN_NUMBER_FONT = 10;
 /**
  * One number size per block (the squares of one book in one cluster): the smallest that every number of the block fits
  * at, or no numbers in that block, so a block never mixes numbered and blank squares (design n-3).

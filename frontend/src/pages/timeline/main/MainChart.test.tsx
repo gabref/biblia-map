@@ -338,10 +338,13 @@ it('names a focused landing under the axis when only the event diamond fits', as
    expect(label.closest('.main-hit')).toBeNull();
 });
 
-it('draws chapter numbers at 8.5px or more, one size per block, and only where they fit inside the mark', async () => {
+it('draws chapter numbers at 10px or more (design r4-2), one size per block, and only where they fit inside the mark', async () => {
    expect(chapterNumberFont(13, 5, false)).toBe(10.5);
    expect(chapterNumberFont(16, 5, false)).toBe(11);
-   expect(chapterNumberFont(13, 12, false)).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
+   expect(chapterNumberFont(13, 12, false)).toBeNull();
+   expect(chapterNumberFont(14, 12, false)).toBe(MIN_NUMBER_FONT);
+   // Psalm 137 in a 16px square (design r4-5): no number.
+   expect(chapterNumberFont(16, 137, false)).toBeNull();
    expect(chapterNumberFont(20, 25, false)).toBe(11.6);
    expect(chapterNumberFont(16, 150, false)).toBeNull();
    // Daniel 1-12 in one 16px block (design n-3): all numbered, at one size; a block with a number that cannot fit has none.

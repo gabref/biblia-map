@@ -488,7 +488,8 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    used = 0;
    for (const king of [...lane.kings].sort((a, b) => a.bounds.lo - b.bounds.lo)) {
       const { x1, x2 } = pixelRange(scale, king.bounds);
-      const name = txt(king.person.name, locale), width = textWidth(name);
+      // In its kingdom's row a king needs no "(king of Judah)": the short name, full in the title (design review M-11).
+      const name = txt(king.person.short ?? king.person.name, locale), width = textWidth(name);
       const inside = width + 6 < x2 - x1;
       // A name inside its bar starts at the bar; one below is centred under it (labelX is then the centre, R2-16).
       const labelX = inside ? x1 + 3 : Math.max(scale.mainStart + width / 2, Math.min(scale.mainEnd - width / 2, (x1 + x2) / 2));

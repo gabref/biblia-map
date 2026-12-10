@@ -266,6 +266,16 @@ it('names the succession row for the kingdom a person reigned over, including in
    expect(await screen.findByText('Kings of Judah')).toBeInTheDocument();
 });
 
+it('writes a king’s short name in his kingdom’s row, the full name in the title (design M-11)', async () => {
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const period = { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah' };
+   renderView('', undefined, { 'all/people.json': { people: [ { ...king, short: { en: 'Nebby', it: 'Nebby' }, scope: 'bible', periods: [period] } ] } });
+   const lane = await screen.findByRole('img', { name: /^Judah ·/ });
+   const mark = lane.querySelector('g.regions-king')!;
+   expect(mark.querySelector('text')).toHaveTextContent(/^Nebby$/);
+   expect(mark.querySelector('title')).toHaveTextContent(/^Nebuchadnezzar/);
+});
+
 it('names the united kingdom’s kings row with its own fixed label (design M-8)', async () => {
    const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
    const period = { ...king.periods[0], regions: [ 'judah' ], of: 'united-kingdom-of-israel' };

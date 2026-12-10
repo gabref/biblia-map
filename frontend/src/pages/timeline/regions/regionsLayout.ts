@@ -5,7 +5,7 @@ import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../..
 import type { Axis, Chapter, Group, Instant, Period, Person, Region, Role, TimelineEvent, When } from '../../../timeline/contract';
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, isSpan, singleYear, whenBounds, whenMid } from '../../../timeline/format/dates';
-import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
+import { labelBox, notableFromCounts, TICK_LABEL_GAP, type NotableYear } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type EraSpan, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
@@ -309,6 +309,27 @@ export interface RegionAxis { selected: readonly number[]; notable: readonly Not
 /** The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first. */
 export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis): Tick[] {
    return scale.ticks(36, locale, axis);
+}
+
+/**
+ * Tick labels drawn at a larger size than the one they were spaced for (`MID_TICK_FONT` between 900 and 1199 px, where
+ * the drawing is scaled down, design review M-10): place them again at `font`, selected first (never blanked), then the
+ * era label, notable years, the rest by x; a label that now collides loses its text, its mark stays.
+ */
+export const MID_TICK_FONT = 13;
+export function respaceTicks(ticks: readonly Tick[], font: number): Tick[] {
+   const rank = (tick: Tick) => tick.kind === 'selected' ? 3 : tick.kind === 'era' ? 2 : tick.kind === 'notable' ? 1 : 0;
+   const order = ticks.map((_, i) => i).filter(i => ticks[i].label && !ticks[i].minor)
+      .sort((a, b) => rank(ticks[b]) - rank(ticks[a]) || ticks[a].x - ticks[b].x);
+   const kept: Array<[ number, number ]> = [], keep = new Set<number>();
+   for (const i of order) {
+      const [ a, b ] = labelBox(ticks[i], font);
+      if (rank(ticks[i]) === 3 || kept.every(([ lo, hi ]) => b + TICK_LABEL_GAP <= lo || a >= hi + TICK_LABEL_GAP)) {
+         kept.push([ a, b ]);
+         keep.add(i);
+      }
+   }
+   return ticks.map((tick, i) => keep.has(i) || !tick.label || tick.minor ? tick : { ...tick, label: '' });
 }
 
 /** The x of a year, clamped to the drawn window (an era-weighted full view has no x past 100 C.E.). */

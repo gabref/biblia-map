@@ -33,7 +33,7 @@ import { alternativeDates, regionDate } from './regionDates';
 import { PersonPanels } from './PersonPanels';
 import { RegionLane } from './RegionLane';
 import { filterCount, RegionsControls, RegionsLegends, RegionsZoomBar } from './RegionsControls';
-import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
+import { budgetCollapsed, chartLayout, emptyLanes, entryMarkX, MID_TICK_FONT, respaceTicks, GUTTER, HEADER, laneContents, LANE_TYPES, notableYears, regionEras, regionScale, regionTicks, yearsPerUnit, selectedYears, stripLabels, type RegionAxis, type FamilyLayout, type LaneType, VIEW_WIDTH } from './regionsLayout';
 import './regions.css';
 
 type WindowRange = [number, number];
@@ -339,6 +339,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
    const touch = useMediaQuery('(max-width: 760px), (pointer: coarse)');
+   // Between 900 and 1199 px the drawing is scaled down: the axis labels are drawn larger and spaced for it (M-10).
+   const midWidth = useMediaQuery('(900px <= width < 1200px)');
    const core = store.core();
    const bounds: WindowRange = [ core.axis.start, core.axis.zones.find(z => z.id === 'modern')!.to! ];
    const full: WindowRange = [core.axis.start, core.axis.end];
@@ -406,7 +408,10 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    // Phones read the era in the readout at the left edge, so labels drop it and more of them fit (design review M-2);
    // a wide touch screen has no readout and keeps the era on every label.
    const eraOnEvery = touch && !narrow;
-   const committedTicks = useMemo(() => regionTicks(committedScale, locale, { ...axis, eraOnEvery }), [committedScale, locale, axis, eraOnEvery]);
+   const committedTicks = useMemo(() => {
+      const ticks = regionTicks(committedScale, locale, { ...axis, eraOnEvery });
+      return midWidth ? respaceTicks(ticks, MID_TICK_FONT) : ticks;
+   }, [committedScale, locale, axis, eraOnEvery, midWidth]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
    const header = HEADER + TICK_ROW_PX * committedTicks.reduce((rows, tick) => Math.max(rows, tick.row ?? 0), 0);
 

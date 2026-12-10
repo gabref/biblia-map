@@ -172,6 +172,8 @@
 .regions-axis-track { position: relative; }
 .regions-axis .regions-drawing text.regions-tick { fill: var(--regions-soft); }
 .regions-axis .regions-drawing text.regions-tick[data-under-readout] { visibility: hidden; }
+/* 900-1199 px: the scaled-down drawing would print the labels at about 9 px (design review M-10, MID_TICK_FONT). */
+@media (900px <= width < 1200px) { .regions-axis .regions-drawing { font-size: 13px; } }
 .regions-axis[data-caption-clash] .tl-year-flag .tl-chart-label,
 .regions-axis[data-bare] .tl-year-flag .tl-chart-label { display: none; }
 /* Phones (R2-4): the year at the left edge, whatever part of the drawing is in view. */

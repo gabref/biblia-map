@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -464,4 +464,14 @@ it('labels a narrow kingdom box with its short name when the full name does not 
    const babylon = groups.find(g => g.group.id === 'babylonian-empire')!;
    expect(babylon.x2 - babylon.x1).toBeLessThan(textWidth('Babylonian Empire') + 8);
    expect(babylon.label).toBe('Babylon');
+});
+
+it('places the labels again for a larger font: selected kept, the rest blanked when they collide (design M-10)', () => {
+   const tick = (year: number, x: number, kind: 'selected' | 'round' | 'notable') =>
+      ({ x, year, label: String(1 - year), zone: 'main' as const, kind, anchor: 'middle' as const });
+   // 30 units apart: clear at 11 px, too close at 13 px for three-digit labels.
+   const ticks = [ tick(-600, 100, 'round'), tick(-580, 128, 'selected'), tick(-560, 300, 'notable'), tick(-540, 326, 'round') ];
+   const spaced = respaceTicks(ticks, 13);
+   expect(spaced.map(t => t.label)).toEqual([ '', '581', '561', '' ]);
+   expect(respaceTicks(ticks, 4).map(t => t.label)).toEqual(ticks.map(t => t.label));
 });

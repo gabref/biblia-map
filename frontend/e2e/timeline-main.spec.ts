@@ -134,12 +134,15 @@ test('phone: the year readout stays on screen with the lower axis in view, and a
    expect(box.y).toBeGreaterThanOrEqual(0);
    expect(box.y + box.height).toBeLessThan(page.viewportSize()!.height);
    expect(await readout.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBe(13);
-   // Not under the app's top bar: the chip is what a finger at its centre touches.
-   expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-main-year-chip]'),
-      [box.x + box.width / 2, box.y + box.height / 2])).toBe(true);
-   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+   // Not under the app's top bar: once the bar has settled after the scroll, the chip is what a finger at its centre touches.
+   await expect.poll(async () => {
+      const now = (await readout.boundingBox())!;
+      return page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-main-year-chip]'), [now.x + now.width / 2, now.y + now.height / 2]);
+   }).toBe(true);
+   const chip = (await readout.boundingBox())!;
+   await page.mouse.move(chip.x + chip.width / 2, chip.y + chip.height / 2);
    await page.mouse.down();
-   await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 5 });
+   await page.mouse.move(chip.x + chip.width / 2 + 60, chip.y + chip.height / 2, { steps: 5 });
    await page.mouse.up();
    await expect(readout).not.toContainText('625 B.C.E.');
 });

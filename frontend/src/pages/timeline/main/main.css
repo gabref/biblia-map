@@ -53,6 +53,7 @@
 .main-pins i, .main-section i { width: 9px; height: 9px; border-radius: 2px; }
 .main-who { padding: 8px 0; display: grid; gap: 6px; }
 .main-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); gap: 14px; }
+.main-detail--skeleton { min-height: 370px; }
 .main-detail { min-width: 0; padding: 18px; overflow-wrap: anywhere; }
 .main-detail :is(h2,h3,p) { margin: 0 0 6px; }
 .main-detail-title { padding-inline-start: 10px; border-inline-start: 4px solid var(--select); }

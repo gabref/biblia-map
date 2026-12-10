@@ -396,9 +396,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
    const pinchDrawing = useRef<ReturnType<typeof mainPinchDrawing>>(null);
-   // The pinch drawing loads right after the chart (route chunk budget); a pinch comes later than that.
+   // The pinch drawing loads right after the chart (route chunk budget); a pinch comes later than that. Without it (a
+   // failed download) a pinch just has no live preview.
    const pinchModule = useRef<typeof import('./mainPinch') | null>(null);
-   useEffect(() => { void import('./mainPinch').then(m => { pinchModule.current = m; }); }, []);
+   useEffect(() => { import('./mainPinch').then(m => { pinchModule.current = m; }, () => undefined); }, []);
    // Keep the laid-out chart in place during the pinch. Only release builds the exact window.
    const gesture = useWindowGesture(chart, { scale, width: W, window, bounds: WINDOW_BOUNDS,
       onStart: () => { pinchDrawing.current = null; },

@@ -1,4 +1,6 @@
-import { lazy, Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
+import { ChunkBoundary, retryableLazy } from '../../../components/ChunkBoundary';
+import { Skeleton } from '../../../components/ui/Skeleton';
 import { ErrorState } from '../../../components/ErrorState';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useLocale, useT } from '../../../i18n';
@@ -24,8 +26,18 @@ import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls,
 import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
-/** The panels under the chart load after it (route chunk budget, design pass round 5). */
-const ChapterDetail = lazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })));
+/**
+ * The panels under the chart are their own chunk (route chunk budget, design pass round 5), requested as soon as this
+ * view loads, in parallel with its data (design r5-3); a failed download shows a Retry in their place.
+ */
+const ChapterDetail = retryableLazy(() => import('./ChapterDetail').then(m => ({ default: m.ChapterDetail })), { eager: true });
+/** Where the panels will be, while their chunk loads: the page does not grow under the reader (design r5-3). */
+function DetailsSkeleton(): React.ReactElement {
+   return <div className="main-details" data-main-details-skeleton="" aria-hidden="true">
+      <section className="panel main-detail main-detail--skeleton"><Skeleton lines={9} /></section>
+      <section className="panel main-detail main-detail--skeleton"><Skeleton lines={6} /></section>
+   </div>;
+}
 
 function writePins(ids: string[]) { return ids.slice(-4).join(',') || null; }
 function Picker({ store, onPin, onTarget, minor }: {
@@ -196,7 +208,9 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
          </Disclosure>
       </section>
       {entry && <SelectionPanel store={store} entry={entry} params={params} onClose={() => changeTarget(null)} onShowInChart={focusChapter} />}
-      <Suspense fallback={null}><ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} /></Suspense>
+      <ChunkBoundary inline><Suspense fallback={<DetailsSkeleton />}>
+         <ChapterDetail chapter={focus} {...{ store, prophecies, params, datasetId }} onPrev={prev} onNext={next} />
+      </Suspense></ChunkBoundary>
       {narrow && <MainSelectionSheet store={store} sheet={sheet} params={params} returnFocus={region} onClose={() => setSheet(null)}
          onPick={id => pickChapter(id, sheet?.ids)} onBack={() => sheet && setSheet({ ...sheet, picked: null })}
          onShowInChart={id => { setSheet(null); focusChapter(id); }} />}

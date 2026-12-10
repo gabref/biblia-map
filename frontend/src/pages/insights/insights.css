@@ -1833,9 +1833,14 @@
     * centred on the link, whatever its line height or length ("Acts" is 31px wide). Heatmap
     * names are excluded: in tap mode the whole book row is their target (ChapterHeatmap.tsx).
     */
+   /*
+    * Inline-block keeps the hit area to the link's own box. No .ins-link sits in running text
+    * (checked at 360, en and it); max-width keeps a long pair name wrapping inside its row.
+    */
    .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip, .ins-hm__book) {
       position: relative;
       display: inline-block;
+      max-width: 100%;
    }
 
    .ins-link:not(.ins-more, .ins-book-chip, .ins-verse-chip, .ins-hm__book)::after {

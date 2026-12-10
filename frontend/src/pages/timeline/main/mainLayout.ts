@@ -545,6 +545,9 @@ export function layoutAxis({ ticks, items, scale, locale, words }: {
          pieces = [ { x: item.x, anchor: 'middle', text: item.text } ];
       }
       if (!pieces.length) continue;
+      // The same range at the same place (a reference and a fulfilment of one chapter) prints once.
+      const printed = rows.flat();
+      if (pieces.every(piece => printed.some(r => r.plate.text === piece.text && Math.abs(r.plate.x - piece.x) < 0.5))) continue;
       const boxes = pieces.map(plateBox);
       // A single year of the same chapter inside the span, under its label, gives its text up (its mark stays).
       for (let row = 0; row < SELECTED_ROWS; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter

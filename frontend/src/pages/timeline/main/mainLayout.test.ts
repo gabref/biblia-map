@@ -178,7 +178,10 @@ describe('selected years on the axes', () => {
       for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
          if (a.row === b.row) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0]).toBe(true);
       }
-      expect(layout.plates.map(p => p.text)).toContain('607–537 B.C.E.');
+      expect(layout.plates.filter(p => p.text === '607–537 B.C.E.')).toHaveLength(1);
+      // The same range again (a fulfilment of the same chapter) is not printed twice.
+      const twice = layoutAxis({ ticks, items: [...items, { ...base, key: 's2', chapter: 'jer', when: span(-606, -536) }], scale, locale: 'en', words });
+      expect(twice.plates.filter(p => p.text === '607–537 B.C.E.')).toHaveLength(1);
       expect(layout.plates.map(p => p.text)).not.toContain('539');
       // Its mark stays; the ordinary label it covers is blanked, the selected ticks are not in the backdrop list.
       expect(layout.marks.map(m => m.key)).toContain('y-538');

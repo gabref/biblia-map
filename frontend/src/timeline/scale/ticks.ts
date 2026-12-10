@@ -189,7 +189,10 @@ export function buildTicks(zones: readonly TickZone[], x: (year: number) => numb
       for (const { year, weight: w } of notableYears) {
          if (eras.some(tick => tick.year === year)) continue;
          const tick = make(year, spec, false, 'notable');
-         if (!tick || !placed.every(p => Math.abs(p.x - tick.x) >= pitch && (p.x < tick.x ? clear(p, tick) : clear(tick, p)))) continue;
+         // Beside a selected year only minPx and clear labels are asked: the zone's pitch would drop 607 next to a selected
+         // 625 that it does not overlap (round 5 re-review m-r5-3).
+         if (!tick || !placed.every(p => Math.abs(p.x - tick.x) >= (p.kind === 'selected' ? minPx : pitch)
+            && (p.x < tick.x ? clear(p, tick) : clear(tick, p)))) continue;
          placed.push(tick); notable.push(tick); weight.set(year, w);
       }
       const rounds = majors.filter(tick => tick.kind === 'round');

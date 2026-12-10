@@ -168,6 +168,20 @@ describe('spaceTickLabels', () => {
 
 describe('selected and notable years', () => {
    const shownLabels = (ticks: Tick[]) => labelled(main(ticks)).map(t => t.label);
+   it('keeps a notable year beside a selected one when their labels clear, the pitch only between other ticks (m-r5-3)', () => {
+      // 625 selected, 607 notable on a 960px axis from 800 to 400 B.C.E.: 18 years apart, about 43px.
+      const axis = { ...fixtureAxis, start: -799, end: -399 };
+      const at = (width: number) => main(createTimeScale({ axis, x0: 0, width, widths: { gap: 0, modern: 0, future: 0 }, window: null, eras: [] })
+         .ticks(30, 'en', { selected: [ -624 ], notable: [ { year: -606, weight: 5 } ] }));
+      const wide = at(960);
+      expect(wide.find(t => t.year === -624)).toMatchObject({ kind: 'selected' });
+      expect(wide.find(t => t.year === -606)).toMatchObject({ kind: 'notable', label: '607' });
+      expectRowsClear(wide);
+      // Squeezed so the two labels would print over each other: 607 is dropped, 625 stays.
+      const narrow = at(400);
+      expect(narrow.find(t => t.year === -624)).toMatchObject({ kind: 'selected' });
+      expect(narrow.some(t => t.year === -606 && t.label)).toBe(false);
+   });
    it('labels a selected year exactly and lets the round label beside it give way', () => {
       const s = createTimeScale({ ...zones, window: [ -660, -560 ] });
       const selected = [ -600 ];   // 601 B.C.E.

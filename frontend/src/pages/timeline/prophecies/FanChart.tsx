@@ -204,8 +204,11 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const focusYear = focus ? Math.round((focus.lo + focus.hi) / 2) : null;
    focusAt.current = focusYear;
    function zoomBy(factor: number) {
+      const next = focusZoom(win, factor, focusYear, bounds), clamped = next && clampWindow(...next, bounds);
+      // Only a window that changes re-centres: at a zoom limit the flag would wait and fire on a later pan (m-r5-1).
+      if (clamped?.[0] === win?.[0] && clamped?.[1] === win?.[1]) return;
       zoomedByButton.current = true;
-      changeWindow(focusZoom(win, factor, focusYear, bounds));
+      changeWindow(next);
    }
    const zoomBar = <ZoomBar label={windowLabel} onZoomIn={() => zoomBy(1.5)} onZoomOut={() => zoomBy(1 / 1.5)} hint={t('timeline.prophecies.zoomHint')} />;
    // A selected landing outside the window: named at that edge of the axis with an arrow, so it is never hidden.

@@ -8,7 +8,7 @@ import { useLocale, useT } from '../../../i18n';
 import { cx } from '../../../lib/cx';
 import { paletteVar } from '../../../timeline/format/colors';
 import { txt } from '../../../timeline/format/text';
-import { createLabelBoxes, textWidth } from '../../../timeline/scale/packing';
+import { textWidth } from '../../../timeline/scale/packing';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { LegendDisclosure } from '../../../timeline/ui/DotLegend';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
@@ -181,10 +181,17 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
       const lit = layout.nodes.filter(n => n.lit || n.id === selected);
       const byRow = [ ...lit ].sort((a, b) => a.row - b.row);
       const order = [ ...new Set([ lit.find(n => n.id === selected), byRow[0], byRow.at(-1), ...byRow ].filter(n => !!n)) ] as TreeNode[];
-      const boxes = createLabelBoxes();
+      // A forced name's box is always kept, even when it overlaps another forced one, so later names keep clear of
+      // it (round 5 re-review m-r5-2).
+      const placed: Array<{ x: number; y: number; w: number; h: number }> = [], pad = 2 / k;
+      const clear = (b: typeof placed[number]) => placed.every(o => b.x + b.w + pad <= o.x || b.x >= o.x + o.w + pad
+         || b.y + b.h + pad <= o.y || b.y >= o.y + o.h + pad);
       for (const n of order) {
-         const w = textWidth(txt(n.person.name, locale), font);
-         if (boxes.fits(n.x + 10, n.y - font * 0.6, w, font * 1.2, 2 / k) || n.id === selected || n === byRow[0] || n === byRow.at(-1)) names.add(n.id);
+         const box = { x: n.x + 10, y: n.y - font * 0.6, w: textWidth(txt(n.person.name, locale), font), h: font * 1.2 };
+         const forced = n.id === selected || n === byRow[0] || n === byRow.at(-1);
+         if (!forced && !clear(box)) continue;
+         placed.push(box);
+         names.add(n.id);
       }
       return names;
    }, [overview, layout, selected, locale, font, k]);

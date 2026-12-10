@@ -117,7 +117,10 @@ function TreeView({ layout, selected, summary, select, toggleRun, viewportRef, h
    const layer = useRef<SVGGElement>(null);
    const [expanded, setExpanded] = useState<{ from: PanZoomView; coverage: TreeCoverage } | null>(null);
    const coverageRef = useRef<TreeCoverage>(treeCoverage(centred(1), size, 1));
-   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial: clamp(opened(1)), clamp,
+   // The opening view is worked out once, on mount (review I-1): usePanZoom reads `initial` only then, and openView
+   // tries many windows. Later openings go through the layout effect below.
+   const [ initial ] = useState(() => clamp(opened(1)));
+   const pan = usePanZoom({ min, programmaticMin: Math.min(min, fit), max, initial, clamp,
       draw(v) {
          const next = treeCoverage(v, size, 0), current = coverageRef.current;
          if (next.left < current.left || next.right > current.right || next.top < current.top || next.bottom > current.bottom) {

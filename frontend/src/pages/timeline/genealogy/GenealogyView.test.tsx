@@ -6,7 +6,13 @@ import { mockTimelineFetch, waitForNativeListener, watchNativeListeners } from '
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { GenealogyView } from './GenealogyView';
 import { TreeCanvas } from './TreeCanvas';
-import { treeLayout } from './treeLayout';
+import { openView, treeLayout } from './treeLayout';
+
+// openView passes through, counted: the opening view must not be worked out again on every render (review I-1).
+vi.mock('./treeLayout', async importOriginal => {
+   const actual = await importOriginal<typeof import('./treeLayout')>();
+   return { ...actual, openView: vi.fn(actual.openView) };
+});
 
 beforeEach(clearTimelineCache);
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -382,4 +388,20 @@ it('draws the live transform and mounts newly exposed nodes before the drag ends
    const preview = layer.getAttribute('transform');
    fireEvent.pointerUp(window, { pointerId: 1, clientX: -590, clientY: 120 });
    expect(layer.getAttribute('transform')).toBe(preview);
+});
+
+it('works out the opening view once, not again on a re-render (review I-1)', () => {
+   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
+      return this.classList.contains('gen-viewport') ? new DOMRect(0, 0, 320, 240) : new DOMRect();
+   });
+   const nodes = [ 100, 400 ].map((x, i) => ({
+      id: 'once-' + i, person: { ...people.people[0], name: { en: 'Once ' + i } }, row: i, lane: i, x, y: 26 + i * 30, onTimeline: true, lit: true,
+   }));
+   const layout = { width: 800, height: 120, colW: 150, rowH: 30, nodes, links: [], pills: [], spouses: [] };
+   const props = { layout, selected: 'once-1', name: 'Once 1', summary: 'Once', toggleRun: vi.fn() };
+   const { rerender } = render(<TreeCanvas {...props} select={vi.fn()} />);
+   const calls = vi.mocked(openView).mock.calls.length;
+   rerender(<TreeCanvas {...props} select={vi.fn()} />);
+   rerender(<TreeCanvas {...props} select={vi.fn()} />);
+   expect(vi.mocked(openView).mock.calls.length).toBe(calls);
 });

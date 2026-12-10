@@ -402,6 +402,15 @@ function mockMedia(queries: string[]): void {
 }
 const NARROW = '(width < 900px)';
 
+it('on touch the contemporaries header says how to set the year, not that it follows the pointer (design M-5)', async () => {
+   mockMedia([ '(max-width: 760px), (pointer: coarse)' ]);
+   try {
+      renderView('?year=-600&win=-700..-500');
+      const heading = await screen.findByRole('heading', { name: 'Contemporaries in 601 B.C.E.' });
+      expect(heading).toHaveTextContent('Contemporaries in · Tap the chart to set the year');
+   } finally { cleanup(); vi.unstubAllGlobals(); }
+});
+
 it('counts the filters that differ from their defaults', () => {
    const roots = checkedCore.regions.filter(r => !r.parent);
    const lanes = new Set(LANE_TYPES);

@@ -1138,6 +1138,7 @@ export const en = {
    'timeline.regions.contemporaries': 'Contemporaries in {year}',
    'timeline.regions.yearPinned': 'Year pinned',
    'timeline.regions.yearFollows': 'Year follows the pointer',
+   'timeline.regions.yearTap': 'Tap the chart to set the year',
    'timeline.regions.back10': 'Back 10 years',
    'timeline.regions.forward10': 'Forward 10 years',
    'timeline.regions.allPeople': 'All people ({count})',

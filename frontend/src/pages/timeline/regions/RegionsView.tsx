@@ -563,7 +563,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
                { key: 'region', label: t('timeline.kind.region') }, { key: 'from', label: t('timeline.regions.from') }, { key: 'to', label: t('timeline.regions.to') },
                { key: 'alternatives', label: t('timeline.entry.altDating') } ]} />
       </section>
-      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} select={select} step={step}
+      <PersonPanels store={store} params={params} person={selected} event={selection.entry?.kind === 'event' ? selection.entry : null} minor={minor} year={year} {...{ yearSource, yearKey }} pinned={pinned} touch={touch} select={select} step={step}
          message={t(!id ? 'timeline.regions.pickPerson' : selection.status === 'loading' ? 'timeline.loading' : 'timeline.notShown')} />
       <SelectionSheet open={!!sheet} onClose={() => setSheet(null)} returnFocus={returnFocus}
          title={!sheet || sheet.kind === 'person' ? t('timeline.kind.person') : sheet.kind === 'chapter' ? t('timeline.kind.chapter')

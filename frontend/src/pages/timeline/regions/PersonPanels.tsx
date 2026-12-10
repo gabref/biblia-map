@@ -25,6 +25,8 @@ interface Props {
    /** A selected event (from 900px a click on an event selects it, R2-24): shown in the first panel instead of a person. */
    event: EntryRef | null;
    yearSource: RegionYearSource; yearKey: string; year: number; pinned: boolean; step(years: number): void; select(id: string | null): void;
+   /** Touch: no pointer to follow, so the header says how to set the year (design review M-5). */
+   touch: boolean;
 }
 
 function regionNames(ids: string[], store: TimelineStore, locale: ReturnType<typeof useLocale>, join = ', ') {
@@ -143,10 +145,11 @@ function ContemporariesPanel(props: Props): React.ReactElement {
    // A choice holds until the window crosses the 300-year line again.
    const withMinor = minorChoice?.minor === props.minor ? minorChoice.on : props.minor;
    const label = formatYear(year, locale);
-   return <section className="regions-panel">
+   const state = props.pinned ? 'timeline.regions.yearPinned' : props.touch ? 'timeline.regions.yearTap' : 'timeline.regions.yearFollows';
+   return <section className="regions-panel regions-contemporaries">
          <div className="regions-contemporaries-head">
             <h2 className="eyebrow" aria-label={t('timeline.regions.contemporaries', { year: label })}>
-               {t('timeline.regions.contemporariesIn')} <span className="regions-pin-state">· {t(props.pinned ? 'timeline.regions.yearPinned' : 'timeline.regions.yearFollows')}</span>
+               {t('timeline.regions.contemporariesIn')} <span className="regions-pin-state">· {t(state)}</span>
             </h2>
             <span className="regions-year" aria-hidden="true">{label}</span>
          </div>

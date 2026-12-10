@@ -1132,6 +1132,7 @@ export const it: Messages = {
    'timeline.regions.contemporaries': 'Contemporanei nel {year}',
    'timeline.regions.yearPinned': 'Anno fissato',
    'timeline.regions.yearFollows': 'L’anno segue il mouse',
+   'timeline.regions.yearTap': 'Tocca il grafico per scegliere l’anno',
    'timeline.regions.back10': 'Indietro di 10 anni',
    'timeline.regions.forward10': 'Avanti di 10 anni',
    'timeline.regions.allPeople': 'Tutti i personaggi ({count})',

@@ -83,8 +83,12 @@
 .regions-panel h2 { font-size: 18px; }
 .regions-panel .regions-year { font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
 /* Contemporaries (R2-21): the eyebrow and the year on one row. */
-.regions-contemporaries-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.regions-panel .regions-contemporaries-head h2.eyebrow { margin: 0; font-size: var(--text-xs); }
+/* One row (R2-21, design review M-4): the eyebrow wraps in its own column, the year stays on its right. */
+.regions-contemporaries { container-type: inline-size; }
+.regions-contemporaries-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: nowrap; }
+.regions-panel .regions-contemporaries-head h2.eyebrow { flex: 1 1 0; min-width: 0; margin: 0; font-size: var(--text-xs); }
+.regions-contemporaries-head .regions-year { flex: none; }
+@container (width < 360px) { .regions-panel .regions-contemporaries-head .regions-year { font-size: 24px; } }
 .regions-pin-state { color: var(--ink-3); font-weight: 500; text-transform: none; letter-spacing: normal; }
 .regions-panel .tl-badge[data-known="false"] { border-style: dashed; background: linear-gradient(to right, var(--surface-hover), transparent); }
 .regions-periods { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }

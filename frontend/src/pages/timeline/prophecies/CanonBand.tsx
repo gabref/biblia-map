@@ -10,6 +10,7 @@ import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
+import { zoomAnchor, type AnchorScale } from '../../../timeline/scale/windows';
 import { ChartScroll, laneLabelStyle, useChartScroll, type ChartScrollScale } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
@@ -32,7 +33,7 @@ function WriterName({ id, store }: { id: string; store: TimelineStore }) {
 }
 
 /** The band's window is a range of chapter indices, drawn across the BW units after the book gutter. */
-export function bandScale(start: number, end: number): ChartScrollScale {
+export function bandScale(start: number, end: number): ChartScrollScale & AnchorScale {
    const span = Math.max(1, end - start), mainEnd = BAND.GUTTER + BAND.BW;
    return {
       mainStart: BAND.GUTTER, mainEnd,
@@ -139,7 +140,22 @@ export function CanonBand({ store, selected, onSelect }: {
    const tableRows = useMemo(() => visible.map(ch => ({
       chapter: chapterName(ch.id, store, locale), written: dateText(ch.written, locale),
    })), [visible, store, locale]);
-   const zoomBar = <ZoomBar label={label} onZoomOut={() => zoom(1 / 1.6)} onZoomIn={() => zoom(1.6)}
+   /**
+    * The zoom buttons (as Main's, final audit I-1): around the selected prophecy's first chapter on screen, else the
+    * chapter in the middle of what is on screen (on a phone, the scrolled-to part), which keeps its place. The selection
+    * is never touched.
+    */
+   function zoomButton(factor: number) {
+      hover.leave();
+      const api = chart.api.current;
+      const prefer = selected ? visible.flatMap((ch, i) => ch.prophecies.includes(selected) ? [ start + i + 0.5 ] : []) : [];
+      const at = zoomAnchor(scale, api?.view() ?? [ 0, BAND.W ], prefer, api?.unitPx() ?? 1);
+      if (!at) return zoom(factor);
+      const size = Math.min(count, Math.max(1, Math.round(span / factor)));
+      const left = Math.max(0, Math.min(count - size, Math.round(at.value - at.fraction * size)));
+      gesture.zoomTo(size >= count ? null : [ left, left + size ], at);
+   }
+   const zoomBar = <ZoomBar label={label} onZoomOut={() => zoomButton(1 / 1.6)} onZoomIn={() => zoomButton(1.6)}
       onBack={() => move(start - Math.max(1, span / 2), span)} onForward={() => move(start + Math.max(1, span / 2), span)}
       onAll={() => move(0, count)} allPressed={full} hint={t(coarse ? 'timeline.prophecies.bandHintTouch' : 'timeline.prophecies.bandHint')} keepAll />;
    const actions = useCommittedRef({ selectChapter, enter: hover.enter, leave: hover.leave });

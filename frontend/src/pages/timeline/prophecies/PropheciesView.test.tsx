@@ -169,6 +169,20 @@ it('keeps undated chapters in the table and culls dates outside the band window'
    expect(within(band).queryByRole('row', { name: /Genesis 12/ })).toBeNull();
 });
 
+it('the band\'s "+" zooms around the selected prophecy\'s chapter and keeps the selection (W2 follow-up, as final audit I-1)', async () => {
+   renderView('?sel=seventy-years');
+   const band = await screen.findByRole('region', { name: 'When each chapter was written' });
+   const count = chapters.chapters.length;
+   // Two taps around the middle of the band would leave Jeremiah 25 (the third chapter of seven) out.
+   for (let tap = 0; tap < 2; tap++) {
+      await act(async () => { fireEvent.click(within(band).getByRole('button', { name: 'Zoom in' })); });
+      expect(band.querySelector('[data-chapter="jeremiah-25"]')).not.toBeNull();
+      expect(band.querySelectorAll('[data-chapter]').length).toBeLessThan(count);
+   }
+   expect(location.search).toContain('sel=seventy-years');
+   expect(screen.getByRole('heading', { name: 'Seventy years' })).toBeVisible();
+});
+
 it('preserves the full window on plain wheel and writes a new fan window on Ctrl + wheel', async () => {
    renderView();
    const chart = await screen.findByRole('img', { name: /Seventy years/ });
@@ -286,7 +300,8 @@ it('pans a zoomed fan without selecting the dragged fulfilment', async () => {
 });
 
 it('fits the writing-date axis to the eras of the visible chapters on zoom', async () => {
-   renderView('', { 'all/chapters.json': { chapters: chapters.chapters.map((ch, index) =>
+   // Daniel 2 (the statue dream) is the fifth of seven chapters: "+" around it shows the third to the sixth.
+   renderView('?sel=statue-dream', { 'all/chapters.json': { chapters: chapters.chapters.map((ch, index) =>
       index >= 2 && index < 6 ? { ...ch, written: year(-606 + (index - 2) * 20) } : ch) } });
    const band = await screen.findByRole('region', { name: 'When each chapter was written' });
    const y = (id: string) => Number(band.querySelector(`[data-chapter="${id}"] g[transform]`)!

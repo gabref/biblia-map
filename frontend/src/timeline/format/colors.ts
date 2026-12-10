@@ -14,11 +14,12 @@ export function chapterColor(book: number): string {
 }
 /**
  * A book's colour for text (design N-3, final review I-4): in the light theme mixed half with ink, so the lighter shades
- * keep 4.5:1 on the chart backgrounds (the Regions book names); the dark theme keeps the colour itself.
+ * keep 4.5:1 on the chart backgrounds (the Regions book names); in the dark theme a fifth of ink lifts the darker shades
+ * (Luke, Hosea) over 4.5:1 too.
  */
 export function bookTextColor(book: number): string {
    const color = chapterColor(book);
-   return `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), ${color})`;
+   return `light-dark(color-mix(in oklab, ${color} 50%, var(--ink)), color-mix(in oklab, ${color} 80%, var(--ink)))`;
 }
 export const ROLE_GROUPS: ReadonlyArray<{ roles: PersonRole[]; key: PaletteKey | 'neutral'; label: MessageKey }> = [
    { roles: [ 'patriarch' ], key: 'c1', label: 'timeline.role.patriarch' },

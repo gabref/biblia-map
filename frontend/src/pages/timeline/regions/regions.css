@@ -115,14 +115,14 @@
       border-inline: 0; border-radius: 0;
    }
    .regions-well > :not(:first-child), .regions-well .tl-period { padding-inline: var(--gutter-start) var(--gutter-end); }
-   /* Inside the scroller: one finger scrolls the chart sideways or the page up and down (4.4). */
-   .regions-chart { touch-action: pan-x pan-y; }
    .regions-under { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
    .regions-show-all { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
    .regions-show-all p { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
    .regions-panel { padding: var(--space-4); border-radius: var(--radius-lg); }
    .regions-all .tl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
+/* Inside the scroller: one finger scrolls the chart sideways or the page up and down (4.4). */
+.tl-chart-scroll[data-scroll] > .regions-chart { touch-action: pan-x pan-y; }
 /* In scroll mode the sticky HTML label shows the name; the SVG copy under it would peek out beside it. */
 .tl-chart-scroll[data-scroll] .regions-lane-name { opacity: 0; }
 /* In the filters sheet the controls are the sheet's content, not a card inside it. */
@@ -175,8 +175,8 @@
 .regions-axis-track { position: relative; }
 .regions-axis .regions-drawing text.regions-tick { fill: var(--regions-soft); }
 .regions-axis .regions-drawing text.regions-tick[data-under-readout] { visibility: hidden; }
-/* 900-1199 px: the scaled-down drawing would print the labels at about 9 px (design review M-10, MID_TICK_FONT). */
-@media (900px <= width < 1200px) { .regions-axis .regions-drawing { font-size: 13px; } }
+/* 900-1199 px, unless it scrolls: the scaled-down drawing would print the labels at about 9 px (design review M-10, MID_TICK_FONT). */
+.regions-axis[data-mid] .regions-drawing { font-size: 13px; }
 .regions-axis[data-caption-clash] .tl-year-flag .tl-chart-label,
 .regions-axis[data-bare] .tl-year-flag .tl-chart-label { display: none; }
 /* Phones (R2-4): the year at the left edge, whatever part of the drawing is in view. */

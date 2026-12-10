@@ -17,7 +17,6 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { useTimeChartWheel } from '../../../timeline/ui/wheel';
 import { setViewParams } from '../../../timeline/urlState';
 import { LegendDisclosure, sectionLegend } from '../../../timeline/ui/DotLegend';
-import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { chapterWriter, personDates, prophecyName, writtenDate } from './SpiralPanels';
 import { formatYear, singleYear } from '../../../timeline/format/dates';
 import { tickLabel, type Tick } from '../../../timeline/scale/ticks';
@@ -164,7 +163,7 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const container = useRef<HTMLDivElement>(null);
-   const phone = useMediaQuery(SPIRAL_PHONE), narrow = useTimelineNarrow();
+   const phone = useMediaQuery(SPIRAL_PHONE);
    // The pan-and-zoom layer: phones and touch tablets. Desktop keeps the Ctrl/⌘ + wheel spiral scale.
    const layer = useMediaQuery(SPIRAL_TOUCH) || phone;
    const [zoom, setZoom] = useState(1);
@@ -211,10 +210,11 @@ export function SpiralChart({ store, layout, labels, era, chapter, summary, onHo
    const dismissed = useRef<Hit | null>(null);
    const chords = useMemo(() => referenceChords(layout, chapter), [layout, chapter]);
    const fulfilments = useMemo(() => chapterFulfilments(layout, store, chapter), [layout, store, chapter]);
-   // A tablet draws the 860-wide spiral smaller than 860px: the labels grow so they stay 11px on screen (1.3). A phone
-   // sizes them from the measured drawing so they reach 11px by LABELS_AT, whatever the height cap left.
+   // A tablet or a desktop column draws the 860-wide spiral smaller than 860px: the labels grow so they stay 11px on
+   // screen (1.3; final audit I-5, M-17: 9.2px at 1024, 10.4px at 1440). A phone sizes them from the measured drawing
+   // so they reach 11px by LABELS_AT, whatever the height cap left.
    const font = !box.w ? 12 : phone ? Math.max(12, Math.ceil(11 * SPIRAL.W / (box.w * LABELS_AT)))
-      : narrow ? Math.max(12, Math.ceil(11 * SPIRAL.W / box.w)) : 12;
+      : Math.max(12, Math.ceil(11 * SPIRAL.W / box.w));
    // Ticks across the spine at the year labels (prototype), and today's in the selection colour.
    // The spine's year ticks, once per render: round years, years with many chapters or events first, the selected
    // chapter's year exact (owner rule 2026-12-09).

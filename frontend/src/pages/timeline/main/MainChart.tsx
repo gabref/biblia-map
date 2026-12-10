@@ -20,7 +20,7 @@ import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../..
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
-import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
@@ -316,6 +316,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const { store, lanes, window, widths, options, pins, target, focus, onYearNote, onMarksNote } = props;
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
+   /** The drawing scrolls sideways at its natural width: narrow, or a touch tablet (final audit I-5). */
+   const scroll = useTimelineScroll();
    const chart = useChartScroll(), host = chart.host;
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
@@ -418,7 +420,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          pinchDrawing.current?.clear();
          pinchDrawing.current = null;
       },
-      onWindow: props.onWindow, canPan: () => !resizing.current }, narrow);
+      onWindow: props.onWindow, canPan: () => !resizing.current }, scroll);
    /**
     * The zoom buttons (final audit I-1): around the year line if it is on screen, else the selected chapter's year if it
     * is, else the middle of what is on screen; that year keeps its place (on a phone, its place on screen).
@@ -809,9 +811,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const revealX = markById.get(revealed)?.x ?? null;
    const revealKey = pins.at(-1) ?? null;
    useEffect(() => {
-      if (narrow && revealX !== null) chart.api.current?.reveal(revealX);
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to narrow) moves the chart
-   }, [ revealKey, narrow ]);
+      if (scroll && revealX !== null) chart.api.current?.reveal(revealX);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to scroll mode) moves the chart
+   }, [ revealKey, scroll ]);
    useLayoutEffect(() => {
       if (props.regionRef) props.regionRef.current = chart.api.current?.scroller ?? null;
    });

@@ -14,7 +14,7 @@ import { ChartScroll, laneLabelStyle, useChartScroll, type ChartScrollScale } fr
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
-import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -45,7 +45,7 @@ export function CanonBand({ store, selected, onSelect }: {
    store: TimelineStore; selected: string | null; onSelect(p: Prophecy): void;
 }): React.ReactElement {
    const t = useT(), locale = useLocale();
-   const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
+   const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)'), scroll = useTimelineScroll();
    const chapters = store.chapters(), count = chapters.length;
    const [position, setPosition] = useState<ChartWindow>([0, count]);
    const committed = position[1] - position[0] >= count ? null : position;
@@ -79,7 +79,7 @@ export function CanonBand({ store, selected, onSelect }: {
          const size = Math.min(count, Math.max(1, Math.round(oldSpan / factor)));
          const left = Math.max(0, Math.min(count - size, Math.round(lo + (oldSpan - size) * (value - lo) / oldSpan)));
          return size === count ? null : [left, left + size];
-      } }, narrow);
+      } }, scroll);
    const { visible, columns, marks, dateLabels, yOf, landings } = useMemo(() => {
       const eras = store.eras().flatMap(e => {
          const { lo, hi } = whenBounds(e.when);

@@ -17,7 +17,7 @@ import { ChartScroll, useChartScroll } from '../../../timeline/ui/ChartScroll';
 import { ChartTable } from '../../../timeline/ui/ChartTable';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet } from '../../../timeline/ui/SelectionSheet';
-import { TimelineFilters, useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { TimelineFilters, useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { TimelineGate } from '../../../timeline/ui/TimelineGate';
 import { TimelineLayout } from '../../../timeline/ui/TimelineLayout';
 import { useYearFlagCaption, YEAR_FLAG_HIT, YEAR_FLAG_SLOP, YearFlag, YearReadout } from '../../../timeline/ui/YearFlag';
@@ -210,7 +210,7 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
    }, [chart.api, chart.host, narrow, hideUnderReadout]);
    const style = { marginBottom: narrow ? -header - 1 : `calc(${-header / VIEW_WIDTH * 100}% - 1px)` };
    return <div ref={ref} className="regions-axis" aria-hidden="true" style={style} {...events} onClick={onAxisClick}
-      data-caption-clash={clash || undefined} data-bare={bare || undefined}>
+      data-caption-clash={clash || undefined} data-bare={bare || undefined} data-mid={font === MID_TICK_FONT || undefined}>
       <div ref={track} className="regions-axis-track" style={narrow ? { width: VIEW_WIDTH } : undefined}>
          <svg className="regions-drawing" viewBox={`0 0 ${VIEW_WIDTH} ${header}`}>
             <WindowTrack width={VIEW_WIDTH} start={scale.mainStart} end={scale.mainEnd}>
@@ -408,9 +408,12 @@ function RegionsDrawing({ chart, window: committed, scale: committedScale, makeS
 function Regions({ store, params }: { store: TimelineStore; params: TimelineViewProps['params'] }): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
+   /** The drawing scrolls sideways at its natural width (narrow, or a touch tablet, final audit I-5); `narrow` is the page frame. */
+   const scroll = useTimelineScroll();
    const touch = useMediaQuery('(max-width: 760px), (pointer: coarse)');
    // Between 900 and 1199 px the drawing is scaled down: the axis labels are drawn larger and spaced for it (M-10).
-   const midWidth = useMediaQuery('(900px <= width < 1200px)');
+   // Not in scroll mode, where it is drawn at its natural width.
+   const midWidth = useMediaQuery('(900px <= width < 1200px)') && !scroll;
    const core = store.core();
    const bounds: WindowRange = [ core.axis.start, core.axis.zones.find(z => z.id === 'modern')!.to! ];
    const full: WindowRange = [core.axis.start, core.axis.end];
@@ -477,8 +480,8 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
    const axis = useMemo(() => ({ selected: axisSelected, notable: axisNotable }), [axisSelected, axisNotable]);
    // One era rule at every width and pointer, the Main view's (design review N-1); 900-1199 px draws larger labels (M-10).
    const [chartWidth, setChartWidth] = useState(VIEW_WIDTH);
-   const axisDrawing = useMemo(() => ({ font: midWidth ? MID_TICK_FONT : TICK_FONT, unitsPerPx: VIEW_WIDTH / chartWidth, scroll: narrow,
-      repeat: narrow || touch }), [midWidth, chartWidth, narrow, touch]);
+   const axisDrawing = useMemo(() => ({ font: midWidth ? MID_TICK_FONT : TICK_FONT, unitsPerPx: VIEW_WIDTH / chartWidth, scroll,
+      repeat: narrow || touch }), [midWidth, chartWidth, scroll, narrow, touch]);
    const committedTicks = useMemo(() => regionTicks(committedScale, locale, axis, axisDrawing),
       [committedScale, locale, axis, axisDrawing]);
    // The strip over the first lane has room for the selected years' label rows, TICK_ROW_PX each (up to 3 more rows).
@@ -585,10 +588,10 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
       setPinned(true);
       setViewParams({ year: String(next), ...(shift ? { win: formatWindow(clampWindow(range[0] + shift, range[1] + shift, bounds)) } : {}) });
    }
-   // Ctrl + wheel: on the well (strip + chart) from 900px, as before; on the chart's host when narrow (4.2).
+   // Ctrl + wheel: on the well (strip + chart) from 900px, as before; on the chart's host in scroll mode (4.2).
    const wheelTarget = useMemo<RefObject<HTMLElement | null>>(() => ({
-      get current() { return narrow ? drawing.current : well.current; },
-   }), [narrow, drawing]);
+      get current() { return scroll ? drawing.current : well.current; },
+   }), [scroll, drawing]);
    useTimeChartWheel(wheelTarget, (factor, fraction) => zoom(factor,
       committedScale.invert(Math.max(GUTTER, Math.min(committedScale.mainEnd, fraction * VIEW_WIDTH)))!));
    const zoomRange: DrawingProps['zoomRange'] = (from, factor, value) =>
@@ -620,7 +623,7 @@ function Regions({ store, params }: { store: TimelineStore; params: TimelineView
          <div ref={well}>
             <RegionsStrip visible={visible} segments={segments} window={win} allRange={allRange} onWindow={changeWindow} yearMark={year} {...{ yearSource, yearKey }} />
             <RegionsDrawing window={win} scale={committedScale} onVisible={range => visible.current?.(range)}
-               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow, touch, chartWidth, year,
+               {...{ chart, bounds, makeScale, layoutPreview, families, store, selectedId, revealId: id, span, narrow: scroll, touch, chartWidth, year,
                   pinned, yearSource, yearKey, changeWindow, zoomRange, queueYear, commitYear, setPinned, onSelect, onToggle, onEvents, onChapter, axis, axisDrawing, committedTicks, header, zoomSink }} />
          </div>
          {narrow && <div className="regions-under">

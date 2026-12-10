@@ -292,13 +292,20 @@ export type LabelBoxes = ReturnType<typeof createLabelBoxes>;
  * (design m-2), or when the right side is taken. A label that fits nowhere is left out.
  */
 export function chapterLabels(lit: ReadonlyArray<{ mark: ChapterMark; focus: boolean }>, writingAxis: number,
-   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes()) {
+   viewWidth: number, locale: Locale, boxes: LabelBoxes = createLabelBoxes(), all: readonly ChapterMark[] = []) {
    return lit.flatMap(({ mark, focus }) => {
       const label = chapterShortName(mark.chapter, locale), width = textWidth(label, CHAPTER_LABEL_FONT);
       const y = markY(mark, writingAxis), r = mark.cell * 0.41;
       const crowded = lit.some(o => o.mark !== mark && o.mark.x > mark.x && o.mark.x - mark.x <= 60
          && Math.abs(markY(o.mark, writingAxis) - y) < 20);
-      const sides = mark.x > viewWidth - 80 || crowded ? ['end', 'start'] as const : ['start', 'end'] as const;
+      const preferred = mark.x > viewWidth - 80 || crowded ? ['end', 'start'] as const : ['start', 'end'] as const;
+      // Any other square under the label's plate (not only a lit one) sends it to the other side first (design n-3).
+      const covers = (anchor: 'start' | 'end') => {
+         const x0 = anchor === 'start' ? mark.x + r + 2 : mark.x - r - 8 - width, x1 = x0 + width + 6;
+         return all.some(o => o !== mark && o.chapter.id !== mark.chapter.id && o.x + o.cell / 2 > x0 && o.x - o.cell / 2 < x1
+            && Math.abs(markY(o, writingAxis) - y) < (o.cell + 16) / 2);
+      };
+      const sides = [...preferred].sort((a, b) => Number(covers(a)) - Number(covers(b)));
       for (const anchor of sides) {
          const x = anchor === 'start' ? mark.x + r + 5 : mark.x - r - 5;
          if (boxes.fits(anchor === 'start' ? x - 3 : x - width - 3, y - 8, width + 6, 16, 1)) {

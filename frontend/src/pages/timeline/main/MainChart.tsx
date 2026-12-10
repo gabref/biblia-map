@@ -64,9 +64,40 @@ export const TAP_RADIUS = 22;
 /** Most marks a tap list offers (the nearest ones); a denser cluster asks for zoom. */
 const TAP_LIST_MAX = 12;
 /** Chapter numbers draw at 11px or more (design 1.3), only where they fit inside the mark. */
+/**
+ * The largest number size that fits inside a mark: from 11-12px down to 8.5px (design n-3, two-digit numbers in a 13px
+ * cell), in half-pixel steps; null when even 8.5px does not fit.
+ */
 export function chapterNumberFont(cell: number, chapter: number, book: boolean): number | null {
-   const size = Math.max(11, Math.min(12, cell * 0.58)), inner = cell * 0.82 * (book ? 0.84 : 1);
-   return size <= inner && textWidth(String(chapter), size) + 2 <= inner ? size : null;
+   const inner = cell * 0.82 * (book ? 0.84 : 1);
+   for (let size = Math.max(11, Math.min(12, cell * 0.58)); size >= MIN_NUMBER_FONT; size = size > 11 ? 11 : size - 0.5) {
+      // Under 11px the digits may fill the square edge to edge (two digits at 8.5px in a 13px cell).
+      if (size <= inner && textWidth(String(chapter), size) + (size >= 11 ? 2 : 0.4) <= inner) return size;
+   }
+   return null;
+}
+export const MIN_NUMBER_FONT = 8.5;
+/**
+ * One number size per block (the squares of one book in one cluster): the smallest that every number of the block fits
+ * at, or no numbers in that block, so a block never mixes numbered and blank squares (design n-3).
+ */
+export function blockNumberFonts(marks: ReadonlyArray<{ chapter: { id: string; book: number; chapter: number; writtenFrom?: string | null }; x: number; cell: number }>): Map<string, number | null> {
+   const fonts = new Map<string, number | null>();
+   const sorted = marks.filter(m => m.cell >= 13).sort((a, b) => a.chapter.book - b.chapter.book || a.cell - b.cell || a.x - b.x);
+   let block: typeof sorted = [];
+   const flush = () => {
+      const sizes = block.map(m => chapterNumberFont(m.cell, m.chapter.chapter, m.chapter.writtenFrom === 'book'));
+      const font = sizes.some(f => f === null) ? null : Math.min(...(sizes as number[]));
+      for (const m of block) fonts.set(m.chapter.id, font);
+      block = [];
+   };
+   for (const m of sorted) {
+      const last = block.at(-1);
+      if (last && (last.chapter.book !== m.chapter.book || last.cell !== m.cell || m.x - last.x > 2 * m.cell)) flush();
+      block.push(m);
+   }
+   flush();
+   return fonts;
 }
 const braid = linkVertical();
 function curve(x1: number, y1: number, x2: number, y2: number) {
@@ -603,12 +634,13 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       changedCurves.current = next;
    }, [curveLayer, curves, curveMatches, litCurves]);
 
+   const numberFonts = useMemo(() => blockNumberFonts(marks), [marks]);
    const markLayer = useMemo(() => lanes.has('writing') && <g ref={markRoot} data-main-pinch-marks="">
       {marks.map(mark => {
          const { chapter: ch, x, cell } = mark, numbered = cell >= 13;
          const y = markY(mark, writingAxis), r = cell * 0.41, color = chapterColor(ch.book);
          const opacity = ch.refersTo === null ? (numbered ? 0.5 : 0.2) : (numbered ? 0.82 : 0.36);
-         const font = numbered ? chapterNumberFont(cell, ch.chapter, ch.writtenFrom === 'book') : null;
+         const font = numbered ? numberFonts.get(ch.id) ?? null : null;
          return <g key={ch.id} data-chapter={ch.id} data-level="normal" className="main-hit"
             onPointerEnter={e => handlers.current.chapterHit(ch.id).onPointerEnter(e)}
             onPointerLeave={e => handlers.current.chapterHit(ch.id).onPointerLeave(e)}
@@ -623,7 +655,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                style={{ fontSize: font, fill: ch.writtenFrom === 'composed' ? 'var(--ink)' : 'var(--bg)' }}>{ch.chapter}</text>}
          </g>;
       })}
-   </g>, [marks, lanes, writingAxis, referredAxis, store, handlers]);
+   </g>, [marks, numberFonts, lanes, writingAxis, referredAxis, store, handlers]);
    const markMatches = useMemo(() => target ? marks.filter(({ chapter }) =>
       chapter.refersTo?.some(r => referenceMatches(r, target))).map(m => m.chapter.id) : [], [marks, target]);
    const activeMarks = useMemo(() => {
@@ -657,7 +689,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          const mark = markById.get(id);
          return mark ? [{ mark, focus: id === focus }] : [];
       });
-      const chapterNames = chapterLabels(lit, writingAxis, W, locale, boxes);
+      const chapterNames = chapterLabels(lit, writingAxis, W, locale, boxes, marks);
       reserveMarks(marks, writingAxis, boxes);
       const books = bookLabels(marks, !!window, writingAxis, store, locale, boxes);
       return <g pointerEvents="none">

@@ -6,7 +6,7 @@ import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
-import { chapterNumberFont, MainChart, TAP_RADIUS, type MainChartProps } from './MainChart';
+import { blockNumberFonts, chapterNumberFont, MainChart, MIN_NUMBER_FONT, TAP_RADIUS, type MainChartProps } from './MainChart';
 import { defaultWidths, mainLanes, mainScale } from './mainLayout';
 
 beforeEach(clearTimelineCache);
@@ -331,15 +331,22 @@ it('names a focused landing under the axis when only the event diamond fits', as
    expect(label.closest('.main-hit')).toBeNull();
 });
 
-it('draws chapter numbers at 11px or more, and only where they fit inside the mark', async () => {
-   expect(chapterNumberFont(13, 5, false)).toBeNull();
+it('draws chapter numbers at 8.5px or more, one size per block, and only where they fit inside the mark', async () => {
+   expect(chapterNumberFont(13, 5, false)).toBe(10.5);
    expect(chapterNumberFont(16, 5, false)).toBe(11);
-   expect(chapterNumberFont(16, 25, false)).toBeNull();
+   expect(chapterNumberFont(13, 12, false)).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
    expect(chapterNumberFont(20, 25, false)).toBe(11.6);
-   expect(chapterNumberFont(24, 150, false)).toBeNull();
+   expect(chapterNumberFont(16, 150, false)).toBeNull();
+   // Daniel 1-12 in one 16px block (design n-3): all numbered, at one size; a block with a number that cannot fit has none.
+   const block = (n: number, cell = 16) => Array.from({ length: n }, (_, i) => ({ chapter: { id: 'dan-' + (i + 1), book: 27, chapter: i + 1 }, x: 100 + Math.floor(i / 3) * cell, cell }));
+   const fonts = blockNumberFonts(block(12));
+   expect(new Set(fonts.values()).size).toBe(1);
+   expect([...fonts.values()][0]).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
+   const wide = blockNumberFonts([...block(3, 13), { chapter: { id: 'x', book: 27, chapter: 150 }, x: 113, cell: 13 }]);
+   expect([...wide.values()].every(f => f === null)).toBe(true);
    for (const window of [[-700, -500], [-620, -560], [-610, -600]] as const) {
       const { container, unmount } = await renderChart({ window: [...window] });
-      for (const n of container.querySelectorAll<SVGTextElement>('.main-number')) expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(11);
+      for (const n of container.querySelectorAll<SVGTextElement>('.main-number')) expect(parseFloat(n.style.fontSize)).toBeGreaterThanOrEqual(MIN_NUMBER_FONT);
       unmount();
    }
 });

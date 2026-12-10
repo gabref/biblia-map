@@ -5,7 +5,7 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
 import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
+import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, OPEN_BAR_PX, PLATE_GAP, plateBox, rangeText, SPAN_ENDS_PX, chapterCell, chapterCurves, chapterLabels, chapterMarks, flagExtent, laneOffsets, reservedDetailRows, mainScale, namesUnderFlag, packPeople,
    selectedAxisYears, splitCurve } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
@@ -115,6 +115,16 @@ it('keeps the small overview cell and no numbers when not zoomed', async () => {
    expect(result).toMatchObject({ numbered: false, enlarged: false });
 });
 
+it('puts a chapter name on the side where it covers no other square, lit or not (design n-3)', async () => {
+   const store = await readyStore('all', FIRST_FILES.main);
+   const [dan, other] = store.chapters();
+   const mark = { chapter: { ...dan, id: 'daniel-2', book: 27, chapter: 2 }, x: 300, row: 0, cell: 16 };
+   const next = { chapter: { ...other, id: 'daniel-8', book: 27, chapter: 8 }, x: 320, row: 0, cell: 16 };
+   const [alone] = chapterLabels([{ mark, focus: true }], 236, 1128, 'en');
+   expect(alone.anchor).toBe('start');
+   const [flipped] = chapterLabels([{ mark, focus: true }], 236, 1128, 'en', undefined, [mark, next]);
+   expect(flipped.anchor).toBe('end');
+});
 describe('selected years on the axes', () => {
    const words = { until: (date: string) => `until ${date}`, from: (date: string) => `from ${date}` };
    it('gives the focus chapter’s writing year and every landing, also those of the Prophecies lane', async () => {

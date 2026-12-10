@@ -194,6 +194,21 @@ it('labels chapter, reference and fulfilment dates and lists each alternative be
    expect(fulfilment).toHaveTextContent('alternative dating · 538 B.C.E. · secular chronology');
 });
 
+it('prints open fulfilment ranges in the prophecies panel as until and from, not with a question mark (design r4-3)', async () => {
+   history.replaceState(null, '', '/timeline?pin=jeremiah-25');
+   const p = prophecies.prophecies.find(p => p.id === 'seventy-years')!;
+   mockTimelineFetch({ override: {
+      'all/prophecies.json': { prophecies: [{ ...p, fulfilments: [{ ...p.fulfilments[0], id: 'open-end', when: { from: null, to: year(-538) } },
+         { ...p.fulfilments[0], id: 'open-start', when: { from: year(-29), to: null } }] }] },
+   } });
+   const { container } = render(<MainView params={{}} datasetId="nwt" />);
+   await screen.findByText('Selected chapter');
+   const rows = [...container.querySelectorAll('.main-fulfilments li')].map(li => li.textContent ?? '');
+   expect(rows[0]).toContain('until 539 B.C.E.');
+   expect(rows[1]).toContain('from 30 B.C.E.');
+   expect(rows.join(' ')).not.toContain('?');
+});
+
 it('filterCount is 0 for the default state and counts each changed control', () => {
    const base = { set: 'all', lanes: new Set(mainLanes), widths: defaultWidths, options: defaultOptions, book: null };
    expect(filterCount(base)).toBe(0);

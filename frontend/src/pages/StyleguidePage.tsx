@@ -2,6 +2,8 @@ import { BookOpen, Copy, Search, SearchX } from 'lucide-react';
 import { useState } from 'react';
 
 import { PageHeader } from '../components/PageHeader';
+import { VerseLink } from '../components/VerseLink';
+import { DEFAULT_DATASET_ID } from '../routing/datasets';
 import {
    Button,
    Card,
@@ -156,6 +158,7 @@ export function StyleguidePage(): React.ReactElement {
                <ReferenceChip reference="1 Thessalonians 5:11" direction="outgoing" onClick={() => undefined} />
                <ReferenceChip reference="Romans 12:8" direction="both" onClick={() => undefined} />
                <ReferenceChip reference="Acts 28:15" size="sm" />
+               <VerseLink verse={{ bookNumber: 43, chapterNumber: 3, verseNumber: 16 }} preview={{ datasetId: DEFAULT_DATASET_ID }} />
             </div>
          </Card>
 

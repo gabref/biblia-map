@@ -133,7 +133,7 @@ against the canvas in both themes.
 | `--selected` (= select) | The studied verse / the selected mark |
 | `--viz-bar`, `--viz-bar-track` | Single-series magnitude bars (always one hue, never a gradient) |
 | `--viz-canvas`, `--viz-grid`, `--viz-label`, `--viz-node-ring` | Graph surface, dot grid, labels, node outline |
-| `--canon-law`, `-history`, `-poetry`, `-prophets` | Hebrew-Aramaic Scriptures — warm family |
+| `--canon-law`, `-history`, `-poetry`, `-prophets` | Hebrew-Aramaic Scriptures — warm family (Prophets is rose-plum, not red: red is for danger only) |
 | `--canon-gospels`, `-letters`, `-revelation` | Christian Greek Scriptures — cool family |
 
 Rules: direction is never encoded by colour alone (pair with an arrow, a label or position).
@@ -313,7 +313,8 @@ Anywhere a citation appears (`ReferenceChip`, list row, graph node, chord toolti
 
 - Hover 350ms or keyboard focus → `Tooltip variant="card"` containing a compact `VerseCard`
   (citation + two clamped lines + direction/type meta). Text loads lazily; show the skeleton state
-  (`text={undefined}`) meanwhile and cache per verse.
+  (`text={undefined}`) meanwhile and cache per verse. For a plain verse link use
+  `<VerseLink preview={{ datasetId }}>`; leave it off in lists that already print the verse text.
 - Click / Enter → make that verse the studied verse (7.2).
 - Touch has no hover: first tap selects and shows the same card in the detail panel / bottom
   sheet, with an explicit "Study this verse" button.
@@ -365,7 +366,7 @@ Selecting a book (arc click, legend click, or keyboard):
 
 ### 7.6 Keyboard
 
-`⌘K` or `/` search · `g o / g b / g v / g k` go to Overview / Book graph / Verse / Blocks ·
+`⌘K` or `/` search · `g` then `h s r i t m` (within 1 s) go to Home / Study / Read / Insights / Timeline / My study ·
 `[` `]` previous / next verse · `←→↑↓` move between graph neighbours · `Enter` study focused verse ·
 `Esc` clear selection, close overlay · `+ − 0` zoom. Show them in a `?` sheet using `<Kbd>`.
 

@@ -9,6 +9,7 @@ import { ShellSettingsSheet } from './components/ShellSettingsSheet';
 import { ThemeToggle } from './components/ui/ThemeToggle';
 import { useToast } from './components/ui/Toast';
 import { VerseSearchTrigger } from './components/VerseSearchTrigger';
+import { orderNavItems, SIDEBAR_SECTION_START } from './components/navOrder';
 import { loadDatasets } from './data/generated';
 import { useAsyncData } from './hooks/useAsyncData';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
@@ -377,23 +378,6 @@ export function App(): React.ReactElement {
       [ verseCounts, datasetId ],
    );
 
-   useKeyboardShortcuts({
-      onOpenSearch: () => {
-         setHelpOpen(false);
-         setPaletteOpen(true);
-      },
-      onOpenHelp: () => {
-         if (!paletteOpen) setHelpOpen(true);
-      },
-      verse: currentVerse,
-      params: linkParams,
-      verseCount,
-      onBookmarkToggled: (verse, saved) => {
-         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
-      },
-      enabled: !paletteOpen,
-   });
-
    const handleDatasetChange = (nextId: string): void => {
       storeDatasetId(nextId);
       setStoredDatasetId(nextId);
@@ -422,6 +406,24 @@ export function App(): React.ReactElement {
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [ linkParams, lastVisited, currentVerse?.bookNumber, currentVerse?.chapterNumber, currentVerse?.verseNumber, route ]);
 
+   useKeyboardShortcuts({
+      onOpenSearch: () => {
+         setHelpOpen(false);
+         setPaletteOpen(true);
+      },
+      onOpenHelp: () => {
+         if (!paletteOpen) setHelpOpen(true);
+      },
+      verse: currentVerse,
+      params: linkParams,
+      verseCount,
+      onBookmarkToggled: (verse, saved) => {
+         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
+      },
+      goTo: Object.fromEntries(navItems.map((item) => [ item.id, item.href ])),
+      enabled: !paletteOpen,
+   });
+
    const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'
          || route.name === 'research' || route.name === 'contribute' || (route.name === 'timeline' && route.view !== 'review'))
@@ -433,7 +435,7 @@ export function App(): React.ReactElement {
                : null;
    // On a phone Research and Contribute have no tab: they are parts of the Timeline section (design 2.2).
    const activeNav: NavId | null = phone && (routeNav === 'research' || routeNav === 'contribute') ? 'timeline' : routeNav;
-   const tabItems = phone ? navItems.filter((item) => item.id !== 'research' && item.id !== 'contribute') : navItems;
+   const tabItems = orderNavItems(navItems, phone ? 'phone' : sidebarWide ? 'sidebar' : 'tablet');
    const navRef = useSlidingIndicator<HTMLElement>(activeNav ?? 'none');
 
    if (datasetsState.error) {
@@ -514,6 +516,7 @@ export function App(): React.ReactElement {
 
                   return (
                      <Fragment key={item.id}>
+                        {sidebarWide && item.id === SIDEBAR_SECTION_START ? <span className="nav-sep" aria-hidden="true" /> : null}
                         <AppLink
                            data-nav={item.id}
                            href={item.href}

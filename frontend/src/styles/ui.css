@@ -546,6 +546,15 @@
       font-weight: 400;
    }
 
+   /* VerseLink preview: one compact verse card, whose own padding replaces the bubble's. */
+   .ui-tooltip--card:has(> .verse-link-preview) {
+      padding: 0;
+   }
+
+   .verse-link-preview {
+      width: min(320px, calc(100vw - 32px));
+   }
+
    /* ================= Sheet / Drawer / Dialog ================= */
    .ui-sheet {
       --sheet-w: 420px;

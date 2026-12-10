@@ -178,6 +178,7 @@ export function OverviewPanel({ datasetId, books, kind, location }: InsightsPane
          <div className="ins-grid ins-grid--2">
             <Card as="section" aria-labelledby="ins-books-title">
                <CardHeader
+                  className="ins-head--tabs"
                   title={<span id="ins-books-title">{t('insights.overview.books.title')}</span>}
                   description={
                      side === 'cited'

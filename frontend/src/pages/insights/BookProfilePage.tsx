@@ -656,7 +656,7 @@ function BookHubs({ context, hasStudyNotes }: { context: ProfileContext; hasStud
    return (
       <Card as="section" aria-labelledby="ins-book-hubs">
          <CardHeader
-            className="ins-book-hubs__head"
+            className="ins-head--tabs"
             title={<span id="ins-book-hubs">{t('insights.book.hubs.title', { book: book.name })}</span>}
             description={t('insights.book.hubs.description')}
             action={

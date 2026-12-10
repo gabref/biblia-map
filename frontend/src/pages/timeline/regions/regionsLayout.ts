@@ -5,7 +5,7 @@ import type { Chapter, Group, Instant, Period, Person, Region, Role, TimelineEve
 import type { EntryRef, TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { labelBox, notableFromCounts, type NotableYear } from '../../../timeline/scale/ticks';
-import type { Tick, TimeScale } from '../../../timeline/scale/timeScale';
+import { MAIN_BOUNDS, type Tick, type TimeScale } from '../../../timeline/scale/timeScale';
 import { regionDate } from './regionDates';
 
 export const LANE_TYPES = [ 'people', 'writing', 'events', 'world' ] as const;
@@ -33,7 +33,74 @@ export function stripIntensity(people: number, events: number, chapters: number)
    return value <= 0 ? null : 0.1 + 0.82 * Math.min(1, (value / 9) ** 0.75);
 }
 
-export interface LanePeriod { person: Person; period: Period; index: number; first: boolean; last: boolean }
+/**
+ * The years a period's bar covers (R2-1): only known years, never "for ever". `openStart` / `openEnd` say the side fell
+ * back to the known bound itself (a zero-length bar that fades toward the unknown side).
+ */
+export interface Bounds { lo: number; hi: number; openStart: boolean; openEnd: boolean }
+
+/** The known start of a date: a span's `from` (its earliest bound), or an instant's bound. */
+function startOf(when: When | null): number | null {
+   if (!when) return null;
+   if (isSpan(when)) return when.from ? when.from.lo ?? when.from.hi : null;
+   return when.lo ?? when.hi;
+}
+/** The known end of a date: a span's `to` (its latest bound), or an instant's bound (one bound serves both sides). */
+function endOf(when: When | null): number | null {
+   if (!when) return null;
+   if (isSpan(when)) return when.to ? when.to.hi ?? when.to.lo : null;
+   return when.hi ?? when.lo;
+}
+
+/**
+ * The bounds of one period of a person (R2-1). A known side is the date's own bound. An open end takes the person's
+ * death or the start of the next period, whichever is nearer (each only when it lies after the known start); an open
+ * start the birth or the end of the previous period, the nearer one; else the known bound itself. Both sides unknown:
+ * null (not drawn).
+ * Only numbers already in the data are compared; nothing is invented.
+ */
+export function periodBounds(person: Person, index: number): Bounds | null {
+   const when = person.periods[index]?.when ?? null;
+   let lo = startOf(when), hi = endOf(when);
+   if (lo === null && hi === null) return null;
+   let openStart = false, openEnd = false;
+   if (hi === null) {
+      const from = lo!;
+      const died = person.died ? person.died.hi ?? person.died.lo : null;
+      const next = startOf(person.periods[index + 1]?.when ?? null);
+      // The nearer of the two wins: a period does not run on past the start of the next one.
+      const ends = [ died, next ].filter((year): year is number => year !== null && year >= from);
+      if (ends.length) hi = Math.min(...ends);
+      else { hi = from; openEnd = true; }
+   }
+   if (lo === null) {
+      const to = hi;
+      const born = person.born ? person.born.lo ?? person.born.hi : null;
+      const previous = endOf(person.periods[index - 1]?.when ?? null);
+      const starts = [ born, previous ].filter((year): year is number => year !== null && year <= to);
+      if (starts.length) lo = Math.max(...starts);
+      else { lo = to; openStart = true; }
+   }
+   return { lo, hi, openStart, openEnd };
+}
+
+/** Group bars (kingdoms, empires) keep the prototype rule: an open start is the axis start, an open end 100 C.E. */
+export function groupBounds(when: When | null): { lo: number; hi: number } | null {
+   const { lo, hi } = whenBounds(when);
+   if (lo === null && hi === null) return null;
+   return { lo: lo ?? MAIN_BOUNDS[0], hi: hi ?? MAIN_BOUNDS[1] };
+}
+
+/** The years the scale draws in its main zone. */
+export function drawnYears(scale: TimeScale): [ number, number ] {
+   return [ scale.invert(scale.mainStart)!, scale.invert(scale.mainEnd)! ];
+}
+
+export interface LanePeriod { person: Person; period: Period; index: number; first: boolean; last: boolean; bounds: Bounds }
+
+/** The bar fades on its start: the first period of a person whose birth is not known, or a start that fell back (R2-1). */
+export function fadesStart(p: LanePeriod): boolean { return p.bounds.openStart || (p.first && !edgeKnown(p.person.born)); }
+export function fadesEnd(p: LanePeriod): boolean { return p.bounds.openEnd || (p.last && !edgeKnown(p.person.died)); }
 export interface LaneContent {
    region: Region; children: Region[]; periods: LanePeriod[]; kings: LanePeriod[];
    events: TimelineEvent[]; chapters: Chapter[]; groups: Group[];
@@ -52,36 +119,37 @@ export function laneContents(store: TimelineStore, scale: TimeScale, options: {
    for (const { region } of byId.values()) {
       if (region.parent) byId.get(region.parent)?.children.push(region);
    }
-   function visible(when: When | null) {
-      const { lo, hi } = whenBounds(when);
-      return scale.visible(lo, hi);
-   }
-   const minor = scale.invert(scale.mainEnd)! - scale.invert(scale.mainStart)! <= 300;
+   const [ from, to ] = drawnYears(scale);
+   /** Chapters and events: only when their known year (the middle of the date) is inside the window (R2-1). */
+   const inside = (when: When | null) => { const mid = whenMid(when); return mid !== null && mid >= from && mid <= to; };
+   const minor = to - from <= 300;
    const world = options.lanes.has('world');
    for (const person of store.people()) {
       if ((person.scope === 'world' ? !world : !options.lanes.has('people')) || (!minor && person.importance === 'minor')) continue;
       person.periods.forEach((period, index) => {
          const lane = byId.get(period.regions[0] ?? person.region ?? '');
-         if (!lane || !visible(period.when)) return;
+         const bounds = lane ? periodBounds(person, index) : null;
+         if (!lane || !bounds || !(bounds.lo <= to && bounds.hi >= from)) return;
          const of = period.of && store.get(period.of);
          const king = period.role === 'reigned' && of && of.kind === 'group' && of.row.kind === 'kingdom' && of.row.scope === 'bible';
-         (king ? lane.kings : lane.periods).push({ person, period, index, first: index === 0, last: index === person.periods.length - 1 });
+         (king ? lane.kings : lane.periods).push({ person, period, index, first: index === 0, last: index === person.periods.length - 1, bounds });
       });
    }
    if (options.lanes.has('events')) {
       for (const event of store.events()) {
-         if (event.kind === 'event' && (world || event.scope === 'bible') && (minor || event.importance !== 'minor') && visible(event.when)) {
+         if (event.kind === 'event' && (world || event.scope === 'bible') && (minor || event.importance !== 'minor') && inside(event.when)) {
             byId.get(event.regions[0])?.events.push(event);
          }
       }
    }
    if (options.lanes.has('writing')) {
       for (const chapter of store.chapters()) {
-         if (visible(chapter.written)) byId.get(chapter.regions[0])?.chapters.push(chapter);
+         if (inside(chapter.written)) byId.get(chapter.regions[0])?.chapters.push(chapter);
       }
    }
    for (const group of groups) {
-      if ((group.kind === 'kingdom' || group.kind === 'empire') && (world || group.scope === 'bible') && visible(group.when)) {
+      const range = groupBounds(group.when);
+      if ((group.kind === 'kingdom' || group.kind === 'empire') && (world || group.scope === 'bible') && range && range.lo <= to && range.hi >= from) {
          const seat = group.places.length ? store.get(group.places[0]) : null;
          byId.get(seat?.kind === 'place' ? seat.row.region : group.regions[0])?.groups.push(group);
       }
@@ -117,9 +185,9 @@ export function contemporaries(store: TimelineStore, year: number, includeMinor 
    const groups = new Map<string, Map<string, { person: Person; role: Role }>>();
    for (const person of store.people()) {
       if (!includeMinor && person.importance === 'minor') continue;
-      for (const period of person.periods) {
-         const { lo, hi } = whenBounds(period.when);
-         if ((lo === null && hi === null) || year < (lo ?? -Infinity) || year > (hi ?? Infinity)) continue;
+      for (const [ index, period ] of person.periods.entries()) {
+         const bounds = periodBounds(person, index);
+         if (!bounds || year < bounds.lo || year > bounds.hi) continue;
          const region = store.get(period.regions[0] ?? person.region ?? '');
          if (region?.kind !== 'region') continue;
          const top = region.row.top;
@@ -201,16 +269,20 @@ export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis)
    return scale.ticks(36, locale, axis);
 }
 
-export function pixelRange(scale: TimeScale, when: When | null) {
-   const { lo, hi } = whenBounds(when);
-   return {
-      x1: Math.max(scale.mainStart, scale.x(lo ?? -Infinity)!),
-      x2: Math.min(scale.mainEnd, scale.x(hi ?? Infinity)!),
-   };
+/** The x of a year, clamped to the drawn window (an era-weighted full view has no x past 100 C.E.). */
+export function yearX(scale: TimeScale, year: number): number {
+   const [ from, to ] = drawnYears(scale);
+   return scale.x(Math.max(from, Math.min(to, year)))!;
 }
 
-function markX(scale: TimeScale, year: number) {
-   return Math.min(scale.mainEnd, Math.max(scale.mainStart, scale.x(year)!));
+/** The pixels of a pair of known bounds, clamped to the window. */
+export function pixelRange(scale: TimeScale, range: { lo: number; hi: number }) {
+   return { x1: yearX(scale, range.lo), x2: yearX(scale, range.hi) };
+}
+
+/** A chapter or an event sits on its known year (the middle of its date); laneContents keeps only those inside. */
+function markX(scale: TimeScale, when: When | null) {
+   return yearX(scale, whenMid(when)!);
 }
 
 function summary(members: LaneContent[]) {
@@ -225,15 +297,15 @@ function compressed(members: LaneContent[], scale: TimeScale, selected: string |
    const bin = (x: number) => Math.min(cells.length - 1, Math.max(0, Math.floor((x - scale.mainStart) / 8)));
    const underlines: Array<{ x1: number; x2: number }> = [];
    for (const lane of members) {
-      for (const { person, period } of [ ...lane.kings, ...lane.periods ]) {
-         const range = pixelRange(scale, period.when);
+      for (const { person, bounds } of [ ...lane.kings, ...lane.periods ]) {
+         const range = pixelRange(scale, bounds);
          if (person.id === selected) underlines.push(range);
          for (let i = bin(range.x1); i <= bin(range.x2); i++) {
             if (!cells[i].people.includes(person)) cells[i].people.push(person);
          }
       }
-      for (const event of lane.events) cells[bin(pixelRange(scale, event.when).x1)].events.push(event);
-      for (const ch of lane.chapters) cells[bin(markX(scale, whenMid(ch.written)!))].chapters++;
+      for (const event of lane.events) cells[bin(markX(scale, event.when))].events.push(event);
+      for (const ch of lane.chapters) cells[bin(markX(scale, ch.written))].chapters++;
    }
    return { cells, underlines, ...summary(members) };
 }
@@ -263,7 +335,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    const groupRows = createRowPacker();
    let used = 0;
    for (const group of lane.groups) {
-      const { x1, x2 } = pixelRange(scale, group.when);
+      const { x1, x2 } = pixelRange(scale, groupBounds(group.when)!);
       const slot = groupRows.place(x1, x2, lane.groups.length);
       const name = txt(group.name, locale), full = name + ' · ' + regionDate(group.when, locale);
       row.groups.push({ group, x1, x2, y: y + slot * 18,
@@ -272,7 +344,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    }
    y += used * 18;
    if (lane.chapters.length) {
-      const swarm = beeswarm(lane.chapters.map(ch => markX(scale, whenMid(ch.written)!)), dots.cell, dots.cap);
+      const swarm = beeswarm(lane.chapters.map(ch => markX(scale, ch.written)), dots.cell, dots.cap);
       const bookXs = new Map<number, number[]>();
       const boxes = createLabelBoxes();
       lane.chapters.forEach((chapter, i) => {
@@ -292,8 +364,8 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
 
    const labels = createRowPacker();
    used = 0;
-   for (const king of [...lane.kings].sort((a, b) => pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1)) {
-      const { x1, x2 } = pixelRange(scale, king.period.when);
+   for (const king of [...lane.kings].sort((a, b) => a.bounds.lo - b.bounds.lo)) {
+      const { x1, x2 } = pixelRange(scale, king.bounds);
       const name = txt(king.person.name, locale), width = textWidth(name);
       const inside = width + 6 < x2 - x1;
       const labelX = inside ? x1 + 3 : Math.max(scale.mainStart, Math.min(scale.mainEnd - width, (x1 + x2 - width) / 2));
@@ -304,7 +376,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    if (lane.kings.length) y += 22 + used * 12;
 
    const rank = (p: Person) => p.id === selected ? -1 : priority[p.importance];
-   const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || pixelRange(scale, a.period.when).x1 - pixelRange(scale, b.period.when).x1);
+   const ordered = [...lane.periods].sort((a, b) => rank(a.person) - rank(b.person) || a.bounds.lo - b.bounds.lo);
    // A bar that runs past the window has no room for its name after the end: the name sits on its visible start, above
    // the bar (R-2). Such a row is 20 units tall instead of 13; the lane takes the taller pitch when any bar needs it.
    let pitch = 13;
@@ -314,11 +386,11 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
       let wrapped = false;
       used = 0;
       for (const item of ordered) {
-         const { x1, x2 } = pixelRange(scale, item.period.when);
+         const { x1, x2 } = pixelRange(scale, item.bounds);
          const name = txt(item.person.name, locale), suffix = txt(item.period.label, locale);
          const full = suffix ? name + ' · ' + suffix : name;
-         const left = x1 - (item.first && !edgeKnown(item.person.born) ? 20 : 0);
-         const after = x2 + (item.last && !edgeKnown(item.person.died) ? 25 : 5);
+         const left = x1 - (fadesStart(item) ? 20 : 0);
+         const after = Math.max(x2, x1 + 3) + (fadesEnd(item) ? 25 : 5);
          const [ off, above ] = pitch === 20 ? [ 16, true ] : [ 5, false ];
          const candidates = [ ...[ full, name ].map(label => ({ label, labelX: after, atStart: false })),
             ...(above ? [ full, name ].map(label => ({ label, labelX: x1 + 4, atStart: true })) : []) ];
@@ -347,7 +419,7 @@ function openRow(row: Row, scale: TimeScale, selected: string | null, locale: Lo
    const eventRows = createRowPacker();
    used = 0;
    for (const event of [...lane.events].sort((a, b) => priority[a.importance] - priority[b.importance])) {
-      const x = pixelRange(scale, event.when).x1, name = txt(event.title, locale);
+      const x = markX(scale, event.when), name = txt(event.title, locale);
       const right = x + 7 + textWidth(name);
       let slot = right < VIEW_WIDTH ? eventRows.place(x - 4, right, 3, 2) : -1;
       const label = slot >= 0 ? name : '';

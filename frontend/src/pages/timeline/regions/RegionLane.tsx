@@ -6,7 +6,6 @@ import { useLocale, useT } from '../../../i18n';
 import type { Chapter, TimelineEvent } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { chapterColor, paletteVar } from '../../../timeline/format/colors';
-import { edgeKnown } from '../../../timeline/format/dates';
 import { chapterName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import { textWidth } from '../../../timeline/scale/packing';
@@ -18,7 +17,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
+import { barShape, chapterDotSize, fadesEnd, fadesStart, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout } from './regionsLayout';
 
 interface Props {
    family: FamilyLayout; scale: TimeScale; store: TimelineStore; span: number;
@@ -224,7 +223,7 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                   return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id)} className="regions-hit">
                      <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>
                      <LifeBar x1={p.x1} x2={Math.max(p.x1 + 3, p.x2)} y={p.y} height={shape === 'solid' ? (active ? 7 : 6) : shape === 'hollow' ? 4.8 : 1.8}
-                        color={color} hollow={shape === 'hollow'} bornKnown={!p.first || edgeKnown(p.person.born)} diedKnown={!p.last || edgeKnown(p.person.died)} />
+                        color={color} hollow={shape === 'hollow'} bornKnown={!fadesStart(p)} diedKnown={!fadesEnd(p)} />
                      <rect x={p.x1 - 2} y={p.y - 6} width={Math.max(6, p.x2 - p.x1 + 4)} height={12} fill="transparent" />
                      {p.label && <text x={p.labelX} y={p.labelY} fontWeight={active ? 700 : 500}>{p.label}</text>}
                   </g>;

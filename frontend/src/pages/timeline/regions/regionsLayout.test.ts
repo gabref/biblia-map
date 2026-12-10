@@ -6,9 +6,9 @@ import { FIRST_FILES } from '../../../timeline/views';
 import { textWidth } from '../../../timeline/scale/packing';
 import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
-import type { Chapter, Person, TimelineEvent, When } from '../../../timeline/contract';
+import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, type LaneContent, budgetCollapsed, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
+import { barShape, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES } from './regionsLayout';
 
 let store: TimelineStore;
 beforeEach(async () => {
@@ -304,5 +304,72 @@ describe('stripLabels (selected years are never hidden)', () => {
    it('has no clash when the selected year is clear of the flag', () => {
       expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
       expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
+   });
+});
+
+describe('known years only (R2-1)', () => {
+   const at = (lo: number | null, hi: number | null = lo, q = 'exact') => ({ lo, hi, q, p: 'year' }) as unknown as Instant;
+   const span = (from: Instant | null, to: Instant | null) => ({ from, to }) as unknown as When;
+   function joseph(): Person {
+      const person = store.people().find(p => p.id === 'jeremiah')!;
+      const [ original ] = person.periods;
+      // Like Joseph: three periods, the last "governed 1737 B.C.E.–?", his death (1657 B.C.E.) in the data.
+      person.born = at(-1766, -1766, 'circa');
+      person.died = at(-1656);
+      person.periods = [ { ...original, when: span(at(-1766), at(-1749)) }, { ...original, when: span(at(-1749), at(-1736)) },
+         { ...original, role: 'governed', when: span(at(-1736), null) } ];
+      return person;
+   }
+
+   it('ends an open period at the known death', () => {
+      expect(periodBounds(joseph(), 2)).toEqual({ lo: -1736, hi: -1656, openStart: false, openEnd: false });
+   });
+   it('falls back to the next period, then to the known bound itself (a zero-length bar that fades)', () => {
+      const person = joseph();
+      person.died = null;
+      person.periods[1] = { ...person.periods[1], when: span(at(-1749), null) };
+      expect(periodBounds(person, 1)).toMatchObject({ lo: -1749, hi: -1736, openEnd: false });
+      expect(periodBounds(person, 2)).toEqual({ lo: -1736, hi: -1736, openStart: false, openEnd: true });
+   });
+   it('starts an open period at the birth, else the end of the previous one, else its own end', () => {
+      const person = joseph();
+      person.periods[0] = { ...person.periods[0], when: span(null, at(-1749)) };
+      expect(periodBounds(person, 0)).toMatchObject({ lo: -1766, openStart: false });
+      person.periods[1] = { ...person.periods[1], when: span(null, at(-1736)) };
+      expect(periodBounds(person, 1)).toMatchObject({ lo: -1749, openStart: false });
+      person.born = null;
+      expect(periodBounds(person, 0)).toEqual({ lo: -1749, hi: -1749, openStart: true, openEnd: false });
+   });
+   it('uses the one bound of an "after" or "before" edge for its side, and draws nothing when both sides are unknown', () => {
+      const person = joseph();
+      person.periods[2] = { ...person.periods[2], when: span(at(-1736), at(-1013, null, 'after')) };
+      expect(periodBounds(person, 2)).toMatchObject({ lo: -1736, hi: -1013 });
+      person.periods[2] = { ...person.periods[2], when: at(-1014, null, 'after') as unknown as When };
+      expect(periodBounds(person, 2)).toMatchObject({ lo: -1014, hi: -1014 });
+      person.periods[2] = { ...person.periods[2], when: span(null, null) };
+      expect(periodBounds(person, 2)).toBeNull();
+   });
+   it('leaves a person out of a later window and out of the contemporaries once the known years are over', () => {
+      const person = joseph();
+      const lanes = laneContents(store, scaleFor([ -630, -590 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(lanes.flatMap(l => l.periods).some(p => p.person === person)).toBe(false);
+      expect(contemporaries(store, -620).flatMap(g => g.people).some(p => p.person === person)).toBe(false);
+      expect(contemporaries(store, -1700).flatMap(g => g.people).some(p => p.person === person)).toBe(true);
+   });
+   it('keeps a chapter dated "after" a year out of a window that does not hold that year (no clamp to the edge)', () => {
+      const chapter = store.chapters().find(c => c.id === 'jeremiah-25')!;
+      chapter.written = at(-732, null, 'after') as unknown as When;
+      const lanes = laneContents(store, scaleFor([ -660, -560 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(lanes.flatMap(l => l.chapters)).not.toContain(chapter);
+      const wide = laneContents(store, scaleFor([ -760, -560 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      expect(wide.flatMap(l => l.chapters)).toContain(chapter);
+   });
+   it('draws the fade on the side that fell back', () => {
+      const person = joseph();
+      person.died = null;
+      const lanes = laneContents(store, scaleFor([ -1800, -1700 ]), { lanes: new Set(LANE_TYPES), regions: null });
+      const periods = lanes.flatMap(l => l.periods).filter(p => p.person === person);
+      expect(fadesEnd(periods.find(p => p.index === 2)!)).toBe(true);
+      expect(fadesStart(periods.find(p => p.index === 1)!)).toBe(false);
    });
 });

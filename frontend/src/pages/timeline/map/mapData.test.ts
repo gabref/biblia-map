@@ -5,7 +5,7 @@ import { people } from '../../../timeline/__fixtures__/all/people';
 import { territories } from '../../../timeline/__fixtures__/all/territories';
 import { events } from '../../../timeline/__fixtures__/all/events';
 import { clampView, fitBounds, mapProjection, START_VIEW, viewBounds, worldView, ZOOM_MIN, zoomAt } from './projection';
-import { barSelectedYears, clampLensCentre, clearOfBoxes, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
+import { barSelectedYears, clampLensCentre, clearOfBoxes, clearOfCursor, entryYearCounts, eventsNear, lensConnector, legStyle, LENS_CENTRE, lensGeometry, lensRegion, placesAt, placeState, territoriesAt, whereIs } from './mapData';
 
 describe('map geometry', () => {
    it('projects the start view and anchors a zoom at the pointer', () => {
@@ -128,4 +128,10 @@ describe('frame clear of the map tools (review m-4)', () => {
       // A way that would leave the stage is not taken.
       expect(clearOfBoxes({ left: 335, top: 290, right: 375, bottom: 330 }, [ stack ], 4, stage)).toEqual([ 0, -34 ]);
    });
+});
+
+it('blanks an ordinary bar label beside the cursor, keeps selected ones (design re-review N-5)', () => {
+   const tick = (x: number, label: string, kind?: 'selected') => ({ x, label, anchor: 'middle' as const, kind });
+   const out = clearOfCursor([ tick(300, '607'), tick(400, '537'), tick(310, '601', 'selected') ], 303);
+   expect(out.map(t => t.label)).toEqual([ '', '537', '601' ]);
 });

@@ -10,7 +10,7 @@ import { createTimeScale, MAIN_BOUNDS, TICK_ROW_PX, type NotableYear } from '../
 import { createRowPacker, textWidth } from '../../../timeline/scale/packing';
 import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
 import { MAP_PHONE } from './MapCanvas';
-import { barSelectedYears, covers } from './mapData';
+import { barSelectedYears, covers, clearOfCursor } from './mapData';
 import { usePlayback, type Speed } from './usePlayback';
 
 /** A touch on the bar scrubs only after this much horizontal movement; less is a tap (or a page scroll). */
@@ -110,10 +110,12 @@ export function TimeScrubber({ year, onYear, powers, selected, eras, axis, notab
    // they collide (the flag shows the current year); years many entries share next; round years fill the gaps. Every
    // label has its era in scroll mode.
    const selectedYears = useMemo(() => barSelectedYears(selected), [ selected ]);
-   const ticks = useMemo(() => scale.ticks(TICK_MIN_PX, locale, { selected: selectedYears, notable, eraOnEvery: phone || coarse }),
+   const axisTicks = useMemo(() => scale.ticks(TICK_MIN_PX, locale, { selected: selectedYears, notable, eraOnEvery: phone || coarse }),
       [ scale, locale, selectedYears, notable, phone, coarse ]);
-   const extra = Math.max(0, ...ticks.map(tick => tick.row ?? 0)) * TICK_ROW_PX;
+   const extra = Math.max(0, ...axisTicks.map(tick => tick.row ?? 0)) * TICK_ROW_PX;
    const rows = createRowPacker(), x = scale.x(year)!;
+   // The flag is the year at the cursor: an ordinary label beside the cursor line would read as another (N-5).
+   const ticks = clearOfCursor(axisTicks, x);
    const flagW = 76, flagX = Math.max(0, Math.min(W - flagW, x - flagW / 2));
    const yearText = formatYear(year, locale);
    const yearRow = <><strong className="map-year">{yearText}</strong>{activeEra && <span>{txt(activeEra.title, locale)}</span>}</>;

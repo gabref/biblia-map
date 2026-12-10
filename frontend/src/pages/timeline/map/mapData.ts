@@ -1,4 +1,5 @@
 import type { Confidence, Leg, Period, Person, Place, Position, Region, Territory, TimelineCore, TimelineEvent, When } from '../../../timeline/contract';
+import { labelBox, type Tick } from '../../../timeline/scale/ticks';
 import { singleYear, whenBounds } from '../../../timeline/format/dates';
 import type { TimelineStore } from '../../../timeline/data/store';
 import { KXW, KYW, LAT_MAX, LAT_MIN, MAP_W, MAP_H, pxPerDegree, viewBounds, type Bounds, type MapSize, type MapView } from './projection';
@@ -243,4 +244,17 @@ export function combineContent({ main, scene }: ReturnType<typeof mapMain>, { in
 /** `size` is the stage in SVG units (the measured stage on phones); the default is the 900x560 desktop stage. */
 export function mapContent(props: ContentOptions) {
    return combineContent(mapMain(props), mapLens(props));
+}
+
+/**
+ * The time bar's ticks with the ordinary labels near the cursor blanked (design re-review N-5): the flag over the cursor
+ * is the year there, so a tick label "607" 3 px from a "601 B.C.E." flag reads as the wrong year. Selected labels (the
+ * picked person's birth and death) stay. `gap` px either side of the cursor line.
+ */
+export function clearOfCursor<T extends Pick<Tick, 'x' | 'label' | 'anchor' | 'kind' | 'row'>>(ticks: readonly T[], cursor: number, gap = 12): T[] {
+   return ticks.map(tick => {
+      if (!tick.label || tick.kind === 'selected' || (tick.row ?? 0) !== 0) return tick;
+      const [ left, right ] = labelBox(tick);
+      return left - gap < cursor && right + gap > cursor ? { ...tick, label: '' } : tick;
+   });
 }

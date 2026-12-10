@@ -22,7 +22,8 @@ export interface EraOptions {
  * Labels must already be spaced (bare B.C.E. or with the era, either). A label that has to carry the era takes the
  * place of plain bare labels its wider text would touch; when a selected or C.E. label or an earlier carrier is in the
  * way, a label that had to carry it is left out (its mark stays) and the next one takes it, one that only could stays
- * bare. Ticks in, ticks out, in the same order; pure.
+ * bare. Before C.E. the next one is the one before it (Main's review n-7), back to a selected label that names B.C.E.
+ * Ticks in, ticks out, in the same order; pure.
  */
 export function placeEraLabels(ticks: readonly Tick[], { locale, every = ERA_EVERY_PX, font = TICK_FONT, gap = TICK_LABEL_GAP }: EraOptions): Tick[] {
    const out = ticks.map(tick => tick.label && !tick.minor && tick.year <= 0 && tick.kind !== 'selected'
@@ -59,6 +60,17 @@ export function placeEraLabels(ticks: readonly Tick[], { locale, every = ERA_EVE
       if (!first && !forced && out[i].x - lastEra < every) continue;
       if (dress(i)) { carriers.add(i); lastEra = out[i].x; }
       else if (first || forced) out[i] = { ...out[i], label: '', anchor: undefined };
+   }
+   // The B.C.E. label nearest the first C.E. one names its era: when the one that had to was left out, the one before it
+   // takes it, and so on (Main's review n-7: "986 · [460] · 61 C.E." read as if 460 could be C.E.). A selected label
+   // between it and C.E. that already names B.C.E. says it for them.
+   const full = (i: number) => out[i].label === tickLabel(out[i].year, locale, true);
+   for (let guard = 0; ce.length && guard < 8; guard++) {
+      const i = order.filter(j => out[j].label && plain(j) && out[j].x < firstCe).at(-1);
+      if (i === undefined || full(i)) break;
+      if (order.some(j => out[j].label && out[j].year <= 0 && !plain(j) && full(j) && out[j].x > out[i].x && out[j].x < firstCe)) break;
+      if (dress(i)) { carriers.add(i); break; }
+      out[i] = { ...out[i], label: '', anchor: undefined };
    }
    return out;
 }

@@ -54,6 +54,22 @@ describe('placeEraLabels', () => {
       expectClear(out);
    });
 
+   it('when the last B.C.E. label cannot carry the era, it gives up its text and the one before it takes it (n-7)', () => {
+      // "50 B.C.E." at 200 would touch "1 C.E." at 240: 50 is left out, 100 (bare before) names its era.
+      const ticks = [ tick(-299, 0), tick(-199, 70), tick(-99, 140), tick(-49, 200), tick(1, 240), tick(50, 300) ];
+      const out = placeEraLabels(ticks, { locale: 'en' });
+      expect(out[3].label).toBe('');
+      expect(out[2].label).toBe(full(-99));
+      expectClear(out);
+   });
+
+   it('stops at a selected label that already names B.C.E. between them and C.E.', () => {
+      const ticks = [ tick(-299, 0), tick(-199, 70), { ...tick(-99, 140, 'selected'), label: full(-99) }, tick(-49, 260), tick(1, 300) ];
+      const out = placeEraLabels(ticks, { locale: 'en' });
+      expect(out[3].label).toBe('');
+      expect(out[1].label).toBe(bare(-199));
+   });
+
    it('a selected year is never the carrier for the plain labels', () => {
       const ticks = [ { ...tick(-658, 0, 'selected'), label: full(-658) }, tick(-649, 80), tick(-639, 140), tick(-629, 200) ];
       const out = placeEraLabels(ticks, { locale: 'en' });

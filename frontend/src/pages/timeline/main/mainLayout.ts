@@ -3,10 +3,10 @@ import type { Chapter, Fulfilment, Person, RefersToMode, RefersTo, When } from '
 import type { TimelineStore } from '../../../timeline/data/store';
 import { edgeKnown, formatDated, formatYear, isSpan, whenBounds, whenMid } from '../../../timeline/format/dates';
 import { beeswarm, createLabelBoxes, createRowPacker, textWidth } from '../../../timeline/scale/packing';
-import { labelBox } from '../../../timeline/scale/ticks';
+import { labelBox, SELECTED_ROWS, type TickAnchor } from '../../../timeline/scale/ticks';
 import { createTimeScale, MAIN_BOUNDS, type Tick, type TimeScale, type ZoneWidths } from '../../../timeline/scale/timeScale';
 import { txt } from '../../../timeline/format/text';
-import type { Locale } from '../../../i18n';
+import { translate, type Locale } from '../../../i18n';
 
 export const mainLanes = [ 'writing', 'events', 'people', 'world', 'prophecies' ] as const;
 export type MainLane = typeof mainLanes[number];
@@ -419,122 +419,195 @@ export function axisCounts(chapters: readonly Chapter[], fulfilments: readonly F
 
 // ---------- Selected years on the two axes (M-4) ----------
 export const AXIS_FONT = 11;
+/** A selected label sits on a plate: 4px each side, 16px tall (design I-2). */
+export const PLATE_PAD = 4, PLATE_HEIGHT = 16;
 /**
- * A year printed on an axis for the focus or a pinned chapter. `x2` > `x1` for a span; `ends` prints its two ends.
- * `year` is set for a single year (not a span, not the future slot): that one becomes a selected tick of the axis.
+ * What the focus or a pinned chapter puts on an axis. `year`: a single exact year, which becomes a selected tick of the
+ * axis. `when`: a span landing, drawn as a bar with its own label. `x` + `text`: a label at a place (a writing window
+ * under its mark, the future slot).
  */
-export interface AxisYear {
-   key: string; x1: number; x2: number; text: string; ends: [ string, string ] | null; weight: number; color: string; year?: number;
+export interface AxisItem {
+   key: string; chapter: string; color: string; weight: number;
+   year?: number; when?: When; x?: number; text?: string;
 }
-export interface PlacedAxisYear extends AxisYear { row: number; boxes: Array<[ number, number ]> }
+/** A label on a plate: a selected year (from the axis ticks) or a span's or a place's own text. */
+export interface Plate {
+   key: string; x: number; anchor: TickAnchor; text: string; row: number; color: string; weight: number;
+   /** The chapter it belongs to; `year` only on a selected single year. */
+   chapter?: string; year?: number;
+}
+export interface AxisMark { key: string; x: number; color: string }
+export interface AxisBar { key: string; x1: number; x2: number; color: string }
+export interface AxisLayout { plates: Plate[]; marks: AxisMark[]; bars: AxisBar[]; labels: Tick[] }
+/** The words of an open span: "until 539 B.C.E.", "from 30 B.C.E.". */
+export interface SpanWords { until(date: string): string; from(date: string): string }
+
+/** A span's dates with the era once: "618–c. 536 B.C.E." rather than "618 B.C.E.–c. 536 B.C.E." (design I-5). */
+export function rangeText(when: When | null, locale: Locale): string {
+   if (!when || !isSpan(when) || !when.from || !when.to) return formatDated(when, locale);
+   const from = formatDated(when.from, locale), to = formatDated(when.to, locale);
+   for (const key of [ 'timeline.year.bce', 'timeline.year.ce' ] as const) {
+      const era = ' ' + translate(locale, key, { year: '' }).trim();
+      if (from.endsWith(era) && to.endsWith(era)) return from.slice(0, -era.length) + '–' + to;
+   }
+   return from + '–' + to;
+}
+/** Box of a plate: the label's box with its anchor, widened by the plate's padding. */
+export function plateBox(plate: Pick<Plate, 'x' | 'anchor' | 'text'>): [ number, number ] {
+   const [ lo, hi ] = labelBox({ x: plate.x, anchor: plate.anchor, label: plate.text }, AXIS_FONT);
+   return [ lo - PLATE_PAD, hi + PLATE_PAD ];
+}
+/** The span's label pieces, anchored at its landing (design I-5). */
+function spanPieces(when: When, scale: TimeScale, locale: Locale, words: SpanWords): Array<Pick<Plate, 'x' | 'anchor' | 'text'>> {
+   const { lo, hi } = whenBounds(when);
+   const at = (year: number | null) => year !== null && scale.visible(year, year) ? scale.x(year) : null;
+   const x1 = at(lo), x2 = at(hi);
+   // An open end is anchored at its known end: "until 539 B.C.E." ends at 539, "from 30 B.C.E." starts at 30.
+   if (lo === null || hi === null) {
+      if (lo === null && x2 !== null && isSpan(when) && when.to) return [ { x: x2 - 6, anchor: 'end', text: words.until(formatDated(when.to, locale)) } ];
+      if (hi === null && x1 !== null && isSpan(when) && when.from) return [ { x: x1 + 6, anchor: 'start', text: words.from(formatDated(when.from, locale)) } ];
+      return [];
+   }
+   const text = rangeText(when, locale);
+   if (x1 !== null && x2 !== null) {
+      if (x2 - x1 <= SPAN_ENDS_PX) return [ { x: (x1 + x2) / 2, anchor: 'middle', text } ];
+      const from = isSpan(when) && when.from ? formatDated(when.from, locale) : formatYear(lo, locale);
+      const to = isSpan(when) && when.to ? formatDated(when.to, locale) : formatYear(hi, locale);
+      return [ { x: x1 + 6, anchor: 'start', text: from }, { x: x2 - 6, anchor: 'end', text: to } ];
+   }
+   // One end outside the window: one label at the end in view, with an arrow to the other.
+   if (x1 !== null) return [ { x: x1 + 6, anchor: 'start', text: text + ' →' } ];
+   if (x2 !== null) return [ { x: x2 - 6, anchor: 'end', text: '← ' + text } ];
+   const bar = pixels(when, scale);
+   return bar ? [ { x: (bar.x1 + bar.x2) / 2, anchor: 'middle', text: '← ' + text + ' →' } ] : [];
+}
 /** A span bar wider than this prints its two ends at its two ends instead of one centred label. */
 export const SPAN_ENDS_PX = 140;
-function axisBoxes(item: AxisYear): Array<[ number, number ]> {
-   if (item.ends) return [ [ item.x1, item.x1 + textWidth(item.ends[0], AXIS_FONT) ], [ item.x2 - textWidth(item.ends[1], AXIS_FONT), item.x2 ] ];
-   const x = (item.x1 + item.x2) / 2, half = textWidth(item.text, AXIS_FONT) / 2;
-   return [ [ x - half, x + half ] ];
-}
-/** Stack the selected years in up to 4 rows (14px apart, as the prototype); a year with no free row is left out. */
-export function stackAxisYears(items: readonly AxisYear[], rows = 4): PlacedAxisYear[] {
-   const packer = createRowPacker(), seen = new Set<string>();
-   return items.flatMap(item => {
-      const id = item.text + '@' + Math.round(item.x1) + '-' + Math.round(item.x2);
-      if (seen.has(id)) return [];
-      seen.add(id);
-      const boxes = axisBoxes(item);
-      const row = packer.place(Math.min(...boxes.map(b => b[0])), Math.max(...boxes.map(b => b[1])), rows, 3);
-      return row < 0 ? [] : [ { ...item, row, boxes } ];
-   });
-}
-/** Ordinary tick labels that collide with a selected year on the tick row (row 0): the selected year wins. */
-export function blankedTicks(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], gap = 4): Set<number> {
-   const boxes = placed.filter(p => p.row === 0).flatMap(p => p.boxes);
-   return new Set(ticks.filter(tick => {
-      if (!tick.label || tick.kind === 'selected') return false;
-      const [ lo, hi ] = labelBox(tick, AXIS_FONT);
-      return boxes.some(([ a, b ]) => hi + gap > a && lo - gap < b);
-   }).map(tick => tick.year));
+const overlaps = (a: [ number, number ], b: [ number, number ], gap = 2) => a[1] + gap > b[0] && a[0] < b[1] + gap;
+/**
+ * One axis's selected labels (M-4, owner rule 2026-12-09, design I-2/I-3/I-5). The single years are the axis's selected
+ * ticks, on the rows `ticks()` gave them. Spans and place labels then take the lowest of the same `SELECTED_ROWS` rows
+ * where they print over nothing; a single year of the same chapter inside a span gives its text up to the span (its
+ * mark stays). A label with no free row is left out. Every label sits on a plate. The ordinary tick labels a row-0 plate
+ * covers, and a round label on a span's end year, are blanked; the era passes to the next B.C.E. label if needed.
+ */
+export function layoutAxis({ ticks, items, scale, locale, words }: {
+   ticks: readonly Tick[]; items: readonly AxisItem[]; scale: TimeScale; locale: Locale; words: SpanWords;
+}): AxisLayout {
+   const rows: Array<Array<{ box: [ number, number ]; plate: Plate }>> =
+      Array.from({ length: SELECTED_ROWS }, () => []);
+   const marks: AxisMark[] = [], bars: AxisBar[] = [];
+   const byYear = new Map<number, AxisItem>();
+   for (const item of items) if (item.year !== undefined && !byYear.has(item.year)) byYear.set(item.year, item);
+   for (const tick of ticks) {
+      const item = tick.kind === 'selected' ? byYear.get(tick.year) : undefined;
+      if (!item) continue;
+      marks.push({ key: 'y' + tick.year, x: tick.x, color: item.color });
+      if (!tick.label) continue;
+      const plate = { key: 'y' + tick.year, x: tick.x, anchor: tick.anchor ?? 'middle', text: tick.label, row: tick.row ?? 0,
+         color: item.color, weight: item.weight, year: tick.year, chapter: item.chapter };
+      rows[Math.min(plate.row, SELECTED_ROWS - 1)].push({ box: plateBox(plate), plate });
+   }
+   const spanEnds = new Set<number>();
+   for (const item of items) {
+      if (item.year !== undefined) continue;
+      let pieces: Array<Pick<Plate, 'x' | 'anchor' | 'text'>> = [];
+      let inside: (year: number) => boolean = () => false;
+      if (item.when) {
+         const bar = pixels(item.when, scale);
+         if (!bar) continue;
+         bars.push({ key: item.key, x1: bar.x1, x2: bar.x2, color: item.color });
+         const { lo, hi } = whenBounds(item.when);
+         for (const year of [ lo, hi ]) if (year !== null && scale.visible(year, year)) {
+            marks.push({ key: item.key + '@' + year, x: scale.x(year)!, color: item.color });
+            spanEnds.add(Math.round(year));
+         }
+         pieces = spanPieces(item.when, scale, locale, words);
+         inside = year => (lo === null || year >= Math.round(lo)) && (hi === null || year <= Math.round(hi));
+      } else if (item.x !== undefined && item.text) {
+         marks.push({ key: item.key, x: item.x, color: item.color });
+         pieces = [ { x: item.x, anchor: 'middle', text: item.text } ];
+      }
+      if (!pieces.length) continue;
+      const boxes = pieces.map(plateBox);
+      // A single year of the same chapter inside the span, under its label, gives its text up (its mark stays).
+      for (let row = 0; row < SELECTED_ROWS; row++) rows[row] = rows[row].filter(r => !(r.plate.chapter === item.chapter
+         && r.plate.year !== undefined && inside(r.plate.year) && boxes.some(b => overlaps(b, r.box))));
+      for (let row = 0; row < SELECTED_ROWS; row++) {
+         if (rows[row].some(r => boxes.some(b => overlaps(b, r.box)))) continue;
+         pieces.forEach((piece, i) => rows[row].push({ box: boxes[i], plate: { ...piece, key: 's' + item.key + '/' + i, row,
+            color: item.color, weight: item.weight, chapter: item.chapter } }));
+         break;
+      }
+   }
+   const plates = rows.flatMap(row => row.map(r => r.plate));
+   return { plates, marks, bars, labels: backdropLabels(ticks, rows[0].map(r => r.box), spanEnds, locale) };
 }
 /**
- * One axis's tick labels with the selected years on it: labels they cover are blanked. Only the first B.C.E. label
- * carries the era (bare numbers follow it); when that one is blanked the next B.C.E. label takes the era, if it fits.
+ * The ordinary tick labels of an axis under its selected labels: the selected ticks are drawn by the selected layer, a
+ * label a row-0 plate covers or on a span's end year is blanked. Only the first B.C.E. label carries the era (bare
+ * numbers follow it); when that one is blanked the next B.C.E. label takes the era, if it fits.
  */
-export function axisTickLabels(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], locale: Locale, gap = 4): Tick[] {
-   const blanked = blankedTicks(ticks, placed, gap);
-   if (!blanked.size) return [ ...ticks ];
-   const out = ticks.map(tick => blanked.has(tick.year) && tick.label ? { ...tick, label: '', anchor: undefined } : tick);
-   const carrier = ticks.find(tick => tick.zone === 'main' && tick.year <= 0 && tick.label === formatYear(tick.year, locale));
+export function backdropLabels(ticks: readonly Tick[], boxes: ReadonlyArray<[ number, number ]>, spanEnds: ReadonlySet<number>,
+   locale: Locale, gap = 4): Tick[] {
+   const plain = ticks.filter(tick => tick.kind !== 'selected');
+   const blanked = new Set(plain.filter(tick => tick.label && (spanEnds.has(tick.year)
+      || boxes.some(b => overlaps(labelBox(tick, AXIS_FONT), b, gap)))).map(tick => tick.year));
+   const out = plain.map(tick => blanked.has(tick.year) && tick.label ? { ...tick, label: '', anchor: undefined } : tick);
+   const carrier = plain.find(tick => tick.zone === 'main' && tick.year <= 0 && tick.label === formatYear(tick.year, locale));
    if (!carrier || !blanked.has(carrier.year)) return out;
    const next = out.findIndex(tick => tick.zone === 'main' && tick.year <= 0 && tick.label && tick.x > carrier.x);
    if (next < 0) return out;
-   const label = formatYear(out[next].year, locale), candidate = { ...out[next], label };
-   const [ lo, hi ] = labelBox(candidate, AXIS_FONT);
-   const others = [ ...out.filter((tick, i) => i !== next && tick.label).map(tick => labelBox(tick, AXIS_FONT)),
-      ...placed.filter(p => p.row === 0).flatMap(p => p.boxes) ];
-   if (others.every(([ a, b ]) => hi + gap <= a || lo - gap >= b)) out[next] = candidate;
+   const candidate = { ...out[next], label: formatYear(out[next].year, locale) };
+   const box = labelBox(candidate, AXIS_FONT);
+   const others = [ ...out.filter((tick, i) => i !== next && tick.label).map(tick => labelBox(tick, AXIS_FONT)), ...boxes ];
+   if (others.every(b => !overlaps(box, b, gap))) out[next] = candidate;
    return out;
 }
 /**
  * The selected years of one axis for `ticks({ selected })`, focus first, and the colour and weight of each (the first
- * chapter that has the year wins). Spans and the future slot are not years a tick can carry.
+ * chapter that has the year wins).
  */
-export function axisSelection(items: readonly AxisYear[]): { years: number[]; style: Map<number, { color: string; weight: number }> } {
+export function axisSelection(items: readonly AxisItem[]): { years: number[]; style: Map<number, { color: string; weight: number }> } {
    const style = new Map<number, { color: string; weight: number }>();
    for (const item of items) if (item.year !== undefined && !style.has(item.year)) style.set(item.year, { color: item.color, weight: item.weight });
    return { years: [ ...style.keys() ], style };
 }
-/**
- * Merge the selected ticks with the selected-years layer (owner rule 2026-12-09): a year the axis already labels as a
- * selected tick is not printed again; spans, the future slot and any year left without a label keep their own text,
- * and the round labels that text covers are blanked.
- */
-export function mergeAxisYears(ticks: readonly Tick[], placed: readonly PlacedAxisYear[], locale: Locale): { labels: Tick[]; text: PlacedAxisYear[] } {
-   const ticked = new Set(ticks.filter(tick => tick.kind === 'selected' && (tick.label || tick.row !== undefined)).map(tick => tick.year));
-   const text = placed.filter(item => item.year === undefined || !ticked.has(item.year));
-   return { labels: axisTickLabels(ticks, text, locale), text };
-}
-function landingYear(when: When | null, scale: TimeScale, base: Pick<AxisYear, 'key' | 'weight' | 'color'>, locale: Locale): AxisYear | null {
+function landing(when: When | null, scale: TimeScale, base: Omit<AxisItem, 'year' | 'when' | 'x' | 'text'>, locale: Locale): AxisItem | null {
    if (!when) return null;
-   if (isSpan(when)) {
-      const span = pixels(when, scale);
-      if (!span) return null;
-      const { lo, hi } = whenBounds(when);
-      // The two ends print at the two ends only when both are in view (a clipped end is not that year).
-      const whole = lo !== null && hi !== null && scale.visible(lo, lo) && scale.visible(hi, hi);
-      const ends: [ string, string ] | null = whole && span.x2 - span.x1 > SPAN_ENDS_PX
-         ? [ formatDated(when.from, locale), formatDated(when.to, locale) ] : null;
-      return { ...base, x1: span.x1, x2: span.x2, text: formatDated(when, locale), ends };
-   }
-   const mid = whenMid(when);
-   const x = mid !== null && scale.visible(mid, mid) ? scale.x(mid) : null;
-   return x === null || mid === null ? null : { ...base, x1: x, x2: x, text: formatDated(when, locale), ends: null, year: Math.round(mid) };
+   if (isSpan(when)) return pixels(when, scale) ? { ...base, when } : null;
+   const mid = whenMid(when), x = mid !== null && scale.visible(mid, mid) ? scale.x(mid) : null;
+   if (x === null || mid === null) return null;
+   // Only an exact or circa year is a selected tick; "before 607", "between 1512 and 459" keep their own words.
+   return when.q === 'exact' || when.q === 'circa' ? { ...base, year: Math.round(mid) } : { ...base, x, text: formatDated(when, locale) };
 }
 /**
- * The selected chapters' years (M-4): the writing year under each lit mark on the upper axis, and on the lower axis
- * every reference (also those the Prophecies lane draws) and every fulfilment of the focus chapter's prophecies.
- * A year in a closed zone or outside the window is not printed (the curve's edge label says where it went).
+ * The selected chapters' years (M-4): on the upper axis the writing year under each lit mark (a single year, or the
+ * writing window as text), and on the lower axis every reference (also those the Prophecies lane draws) and every
+ * fulfilment of the focus chapter's prophecies. A year in a closed zone or outside the window is not printed (the
+ * curve's edge label says where it went).
  */
 export function selectedAxisYears({ lit, scale, locale, hideLow, fulfilments, futureLabel }: {
    lit: ReadonlyArray<{ chapter: Chapter; mark: { x: number } | null; color: string; focus: boolean }>; scale: TimeScale; locale: Locale;
    hideLow: boolean; fulfilments(prophecy: string): readonly Fulfilment[]; futureLabel: string;
-}): { writing: AxisYear[]; referred: AxisYear[] } {
-   const writing: AxisYear[] = [], referred: AxisYear[] = [];
+}): { writing: AxisItem[]; referred: AxisItem[] } {
+   const writing: AxisItem[] = [], referred: AxisItem[] = [];
    const low = (c: string) => hideLow && (c === 'low' || c === 'unverified');
    for (const { chapter, mark, color, focus } of lit) {
-      const base = { weight: focus ? 700 : 600, color };
-      const written = chapter.written && !isSpan(chapter.written) ? whenMid(chapter.written) : null;
-      if (mark && chapter.written) writing.push({ ...base, key: chapter.id, x1: mark.x, x2: mark.x, text: formatDated(chapter.written, locale), ends: null,
-         ...(written === null ? {} : { year: Math.round(written) }) });
+      const base = { chapter: chapter.id, weight: focus ? 700 : 600, color };
+      if (mark && chapter.written) {
+         const single = !isSpan(chapter.written) && (chapter.written.q === 'exact' || chapter.written.q === 'circa') ? whenMid(chapter.written) : null;
+         writing.push(single !== null ? { ...base, key: chapter.id, year: Math.round(single) }
+            : { ...base, key: chapter.id, x: mark.x, text: rangeText(chapter.written, locale) });
+      }
       const future = (key: string, order: number | null) => {
-         if (!scale.zoneOpen('future')) return;
-         const x = scale.future(order);
-         referred.push({ ...base, key, x1: x, x2: x, text: futureLabel, ends: null });
+         if (scale.zoneOpen('future')) referred.push({ ...base, key, x: scale.future(order), text: futureLabel });
       };
       (chapter.refersTo ?? []).forEach((item, i) => {
          if (low(item.confidence)) return;
          const key = chapter.id + '/r' + i;
          if (item.target === 'future') return future(key, null);
-         const year = landingYear(item.at, scale, { ...base, key }, locale);
+         const year = landing(item.at, scale, { ...base, key }, locale);
          if (year) referred.push(year);
       });
       if (!focus) continue;
@@ -542,7 +615,7 @@ export function selectedAxisYears({ lit, scale, locale, hideLow, fulfilments, fu
          if (low(f.confidence) || !scale.zoneOpen(f.zoneEnd ?? f.zone)) continue;
          const key = chapter.id + '/' + f.id;
          if (f.future) { future(key, f.order); continue; }
-         const year = landingYear(f.when, scale, { ...base, key }, locale);
+         const year = landing(f.when, scale, { ...base, key }, locale);
          if (year) referred.push(year);
       }
    }

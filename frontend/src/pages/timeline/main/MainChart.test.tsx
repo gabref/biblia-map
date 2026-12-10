@@ -285,13 +285,15 @@ it('preserves the flag label and axis tick fills', async () => {
    const chartCss = readFileSync('src/pages/timeline/main/main.css', 'utf8');
    const style = document.createElement('style');
    // jsdom needs the SVG presentation attribute supplied at zero specificity.
-   style.textContent = `:root { --ink: #123; --ink-2: #456; --on-accent: #fff; }
+   style.textContent = `:root { --ink: #123; --ink-2: #456; --ink-3: #789; --on-accent: #fff; }
       :where(text[fill="var(--on-accent)"]) { fill: var(--on-accent); }` + chartCss;
    container.append(style);
    fireEvent.mouseMove(screen.getByRole('img', { name: /written/ }), { clientX: 350 });
    const label = container.querySelector('.tl-year-flag text')!;
    expect(getComputedStyle(label).fill).toBe('rgb(255, 255, 255)');
-   expect(getComputedStyle(container.querySelector('.main-tick')!).fill).toBe('rgb(68, 85, 102)');
+   expect(getComputedStyle(container.querySelector('.main-tick:not(.main-tick--busy)')!).fill).toBe('rgb(119, 136, 153)');
+   const busy = container.querySelector('.main-tick--busy');
+   if (busy) expect(getComputedStyle(busy).fill).toBe('rgb(68, 85, 102)');
 });
 
 it('shows a single chapter’s book label in a zoomed, unnumbered cluster', async () => {
@@ -461,42 +463,82 @@ it('narrow: with the year line on, a tap near a chapter still selects it and any
    expect(container.querySelector('.tl-year-flag')).toBeInTheDocument();
 });
 
-it('prints the selected chapter’s exact years on both axes, once, bold in its colour, and blanks the labels under them', async () => {
+/** Every text on an axis row with its box, as drawn with its anchor. */
+function axisTexts(container: HTMLElement) {
+   return [...container.querySelectorAll<SVGTextElement>('.main-tick, .main-axis-year')].filter(el => el.textContent).map(el => {
+      const x = Number(el.getAttribute('x')), w = textWidth(el.textContent!, 11), anchor = el.getAttribute('text-anchor');
+      return { el, text: el.textContent!, y: Number(el.getAttribute('y')),
+         box: anchor === 'start' ? [x, x + w] : anchor === 'end' ? [x - w, x] : [x - w / 2, x + w / 2] };
+   });
+}
+it('prints the selected chapter’s exact years on both axes, once, on plates, last, and nothing overlaps them', async () => {
    const { container, props } = await renderChart();
    const offsets = { writing: 236, referred: 430 };
-   const years = [...container.querySelectorAll<SVGTextElement>('.main-tick--selected, .main-axis-year')];
-   const at = (year: string) => years.filter(el => el.textContent?.replace(/ B\.C\.E\.$/, '') === year).map(el => Number(el.getAttribute('y')));
-   // A single year is a selected tick of the axis; each is printed once.
+   const plates = [...container.querySelectorAll<SVGGElement>('.main-axis-plate')];
+   const at = (year: string) => plates.filter(g => g.textContent?.replace(/ B\.C\.E\.$/, '') === year).map(g => Number(g.querySelector('text')!.getAttribute('y')));
    expect(at('625')).toEqual([offsets.writing + 15]);
-   expect(at('607')).toEqual([offsets.referred - 6]);
-   expect(years.some(el => /539/.test(el.textContent ?? ''))).toBe(true);
-   const label = years.find(el => el.textContent?.startsWith('625'))!;
-   expect(label).toHaveClass('main-tick--selected');
-   expect(label.style.fontWeight).toBe('700');
-   expect(label.style.fill).toBe('var(--select)');
-   // No ordinary tick label prints over a selected year on the same row.
-   const box = (el: Element) => {
-      const x = Number(el.getAttribute('x')), w = textWidth(el.textContent ?? '', 11), anchor = el.getAttribute('text-anchor');
-      return anchor === 'start' ? [x, x + w] : anchor === 'end' ? [x - w, x] : [x - w / 2, x + w / 2];
-   };
-   const [lo, hi] = box(label);
-   for (const tick of container.querySelectorAll('.main-tick:not(.main-tick--selected)')) {
-      if (Number(tick.getAttribute('y')) !== offsets.writing + 15) continue;
-      const [a, b] = box(tick);
-      expect(b <= lo || a >= hi, tick.textContent ?? '').toBe(true);
+   expect(at('607–537')).toHaveLength(0);
+   const label = plates.find(g => g.textContent?.startsWith('625'))!;
+   expect(label.querySelector('text')!.style.fontWeight).toBe('700');
+   expect(label.querySelector('rect')).toHaveAttribute('stroke', 'var(--select)');
+   expect(label.querySelector('rect')).toHaveAttribute('fill', 'var(--bg-sunken)');
+   // Drawn last: after the curves and the year line.
+   const layer = container.querySelector('[data-main-axis-years]')!;
+   for (const other of container.querySelectorAll('[data-main-curve], .tl-year-flag')) {
+      expect(other.compareDocumentPosition(layer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+   }
+   // Jeremiah 25 in the full view (I-1/I-3): no two texts on the same row overlap, plates or ticks.
+   const texts = axisTexts(container);
+   for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+      if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
    }
    // A pinned chapter: its writing year in weight 600, in its pin colour.
    const { container: pinned } = await renderChart({ ...props, pins: ['genesis-12'] });
-   const genesis = [...pinned.querySelectorAll<SVGTextElement>('.main-tick--selected, .main-axis-year')].find(el => el.textContent?.startsWith('1513'));
-   expect(genesis?.style.fontWeight).toBe('600');
+   const genesis = [...pinned.querySelectorAll<SVGGElement>('.main-axis-plate')].find(g => g.textContent?.startsWith('1513'))!;
+   expect(genesis.querySelector('text')!.style.fontWeight).toBe('600');
+   expect(genesis.querySelector('rect')).toHaveAttribute('stroke', 'var(--accent)');
+});
+it('phone (every label with its era): Jeremiah 25 in the full view has no two axis texts overlapping', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container } = await renderChart();
+      const texts = axisTexts(container);
+      expect(texts.filter(t => / B\.C\.E\./.test(t.text)).length).toBeGreaterThan(3);
+      for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+         if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
+      }
+   } finally {
+      vi.unstubAllGlobals();
+   }
+});
+it('leaves no empty stretch wider than 80px between labels on the axes in the full view (design m-4)', async () => {
+   const { container, props } = await renderChart();
+   const scale = mainScale(props.store, null, props.widths);
+   for (const y of [236 + 15, 430 - 6]) {
+      const boxes = axisTexts(container).filter(t => t.y === y && t.box[1] <= scale.mainEnd + 20).map(t => t.box).sort((a, b) => a[0] - b[0]);
+      expect(boxes.length).toBeGreaterThan(8);
+      for (let i = 1; i < boxes.length; i++) expect(boxes[i][0] - boxes[i - 1][1]).toBeLessThanOrEqual(80);
+   }
+});
+it('puts the gap’s years away from the tick labels: above the writing axis, below the referred one (I-4)', async () => {
+   const { container } = await renderChart();
+   const gaps = [...container.querySelectorAll('.main-gap-years')].map(el => Number(el.getAttribute('y')));
+   expect(gaps).toEqual([236 - 13, 430 + 12]);
 });
 it('labels exact selected years (601 stays 601) and busy years as the zoom gives room', async () => {
    const { container } = await renderChart({ window: [-660, -560] });
-   const labels = [...container.querySelectorAll('.main-tick')].map(el => el.textContent ?? '');
+   const plates = [...container.querySelectorAll('.main-axis-plate')].map(el => el.textContent ?? '');
    // Rounded mid of 625 B.C.E.: an exact year, not a round 620/630.
-   expect(labels.some(l => /^625( B\.C\.E\.)?$/.test(l))).toBe(true);
-   // 607 B.C.E. is where several references land: a busy year on the referred axis.
-   expect(labels.filter(l => /^607( B\.C\.E\.)?$/.test(l)).length).toBeGreaterThan(0);
+   expect(plates.some(l => /^625( B\.C\.E\.)?$/.test(l))).toBe(true);
+   // 607 B.C.E. is where several references land: on the referred axis, as the span's start or a busy year.
+   const labels = [...container.querySelectorAll('.main-tick, .main-axis-year')].map(el => el.textContent ?? '');
+   expect(labels.some(l => /^607( B\.C\.E\.)?/.test(l))).toBe(true);
+   const texts = axisTexts(container);
+   for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) {
+      if (a.y === b.y) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0], `${a.text} × ${b.text}`).toBe(true);
+   }
 });
 it('draws gridlines at the round labelled years of the referred axis, the today line, the gap’s years and a dashed future axis', async () => {
    const { container } = await renderChart();

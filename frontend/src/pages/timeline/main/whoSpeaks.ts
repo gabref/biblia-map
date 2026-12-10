@@ -3,7 +3,8 @@ import { entryName } from '../../../timeline/format/entries';
 import { txt } from '../../../timeline/format/text';
 import type { RefersTo, Fulfilment, When } from '../../../timeline/contract';
 import type { TimelineStore } from '../../../timeline/data/store';
-import { formatDated, whenBounds } from '../../../timeline/format/dates';
+import { whenBounds } from '../../../timeline/format/dates';
+import { rangeText } from './mainLayout';
 
 export type Target = { kind: 'event' | 'person' | 'group'; id: string }
    | { kind: 'years'; lo: number; hi: number } | { kind: 'future' };
@@ -60,8 +61,9 @@ export function whoSpeaks(store: TimelineStore, target: Target): { chapters: str
 export function referenceText(item: RefersTo, store: TimelineStore, locale: Locale) {
    const id = item.target === 'event' ? item.event : item.target === 'person' ? item.person : null;
    const entry = id && store.get(id);
-   const name = txt(item.label, locale) || (entry ? entryName(entry, store, locale) : id
-      ?? translate(locale, item.target === 'future' ? 'timeline.main.stillFuture' : 'timeline.main.period'));
-   return { name, date: item.target === 'future' ? translate(locale, 'timeline.year.future') : formatDated(item.at, locale),
+   const label = txt(item.label, locale) || (entry ? entryName(entry, store, locale) : id);
+   const name = label || translate(locale, item.target === 'future' ? 'timeline.main.stillFuture' : 'timeline.main.period');
+   // `named`: false when the target is only a kind ("Period"); a card then prints only the dates (design m-7).
+   return { name, named: !!label, date: item.target === 'future' ? translate(locale, 'timeline.year.future') : rangeText(item.at, locale),
       mode: translate(locale, `timeline.mode.${item.mode ?? 'about'}`), direction: item.forward === null ? '' : item.forward ? '→' : '←' };
 }

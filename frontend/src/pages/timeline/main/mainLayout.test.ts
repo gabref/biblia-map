@@ -3,10 +3,10 @@ import { readyStore } from '../../../timeline/__fixtures__/testing';
 import { clearTimelineCache } from '../../../timeline/data/loader';
 import { FIRST_FILES } from '../../../timeline/views';
 import { span, year } from '../../../timeline/__fixtures__/all/core';
-import type { Chapter } from '../../../timeline/contract';
+import type { Chapter, When } from '../../../timeline/contract';
 import { textWidth } from '../../../timeline/scale/packing';
-import { axisCounts, axisSelection, axisTickLabels, mergeAxisYears, bandNames, blankedTicks, bookLabels, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
-   selectedAxisYears, splitCurve, stackAxisYears, type AxisYear } from './mainLayout';
+import { axisCounts, axisSelection, backdropLabels, bandNames, bookLabels, layoutAxis, plateBox, rangeText, chapterCell, chapterCurves, chapterMarks, flagExtent, laneOffsets, mainScale, namesUnderFlag, packPeople,
+   selectedAxisYears, splitCurve } from './mainLayout';
 import { formatTarget, parseTarget, whoSpeaks } from './whoSpeaks';
 
 beforeEach(clearTimelineCache);
@@ -108,45 +108,81 @@ it('keeps the small overview cell and no numbers when not zoomed', async () => {
 });
 
 describe('selected years on the axes', () => {
-   const item = (x1: number, x2 = x1, text = '607 B.C.E.'): AxisYear =>
-      ({ key: text + x1, x1, x2, text, ends: null, weight: 700, color: 'var(--select)' });
-   it('prints the focus chapter’s writing year and every landing, also those of the Prophecies lane', async () => {
+   const words = { until: (date: string) => `until ${date}`, from: (date: string) => `from ${date}` };
+   it('gives the focus chapter’s writing year and every landing, also those of the Prophecies lane', async () => {
       const store = await readyStore('all', FIRST_FILES.main);
       const chapter = store.chapters().find(c => c.id === 'jeremiah-25')!;
       const scale = mainScale(store, null, widths);
       const fulfilments = (id: string) => store.prophecies().find(p => p.id === id)?.fulfilments ?? [];
       const years = selectedAxisYears({ lit: [{ chapter, mark: { x: 500 }, color: 'var(--select)', focus: true }], scale,
          locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
-      expect(years.writing).toEqual([expect.objectContaining({ x1: 500, text: '625 B.C.E.', weight: 700 })]);
-      expect(years.referred.map(y => y.text)).toEqual(['607 B.C.E.', '607 B.C.E.', '539 B.C.E.']);
-      // The same year at the same place prints once.
-      expect(stackAxisYears(years.referred).map(y => y.text)).toEqual(['607 B.C.E.', '539 B.C.E.']);
+      expect(years.writing).toEqual([expect.objectContaining({ year: -624, weight: 700, chapter: 'jeremiah-25' })]);
+      expect(years.referred.map(y => y.year)).toEqual([-606, -606, -538]);
+      expect(axisSelection(years.referred).years).toEqual([-606, -538]);
       // A pinned chapter: its references, not its prophecies; weight 600.
       const pinned = selectedAxisYears({ lit: [{ chapter, mark: { x: 500 }, color: 'var(--both)', focus: false }], scale,
          locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
-      expect(pinned.referred.map(y => [y.text, y.weight])).toEqual([['607 B.C.E.', 600]]);
+      expect(pinned.referred.map(y => [y.year, y.weight])).toEqual([[-606, 600]]);
       // Outside the window: no year on the axis.
       const outside = selectedAxisYears({ lit: [{ chapter, mark: null, color: 'var(--select)', focus: true }],
          scale: mainScale(store, [-700, -650], widths), locale: 'en', hideLow: false, fulfilments, futureLabel: 'future' });
       expect(outside).toEqual({ writing: [], referred: [] });
    });
-   it('prints a future landing at its slot and a wide span at its two ends', async () => {
+   it('keeps a span and the future slot as their own labels; a wide span prints its two ends at its two ends', async () => {
       const store = await readyStore('all', FIRST_FILES.main);
-      const daniel = store.chapters().find(c => c.id === 'matthew-24')!;
-      const years = selectedAxisYears({ lit: [{ chapter: daniel, mark: { x: 900 }, color: 'var(--select)', focus: true }],
-         scale: mainScale(store, null, widths), locale: 'it', hideLow: false, fulfilments: () => [], futureLabel: 'futuro' });
-      expect(years.referred.map(y => y.text)).toEqual(['2 a.E.V.–70 E.V.', 'futuro']);
-      const wide = selectedAxisYears({ lit: [{ chapter: daniel, mark: { x: 900 }, color: 'var(--select)', focus: true }],
-         scale: mainScale(store, [-20, 80], widths), locale: 'en', hideLow: false, fulfilments: () => [], futureLabel: 'future' });
-      expect(wide.referred[0].ends).toEqual(['2 B.C.E.', '70 C.E.']);
+      const matthew = store.chapters().find(c => c.id === 'matthew-24')!;
+      const lit = [{ chapter: matthew, mark: { x: 900 }, color: 'var(--select)', focus: true }];
+      const scale = mainScale(store, null, widths);
+      const years = selectedAxisYears({ lit, scale, locale: 'it', hideLow: false, fulfilments: () => [], futureLabel: 'futuro' });
+      expect(years.referred.map(y => y.when ? 'span' : y.text)).toEqual(['span', 'futuro']);
+      const wideScale = mainScale(store, [-20, 80], widths);
+      const wide = selectedAxisYears({ lit, scale: wideScale, locale: 'en', hideLow: false, fulfilments: () => [], futureLabel: 'future' });
+      const layout = layoutAxis({ ticks: [], items: wide.referred, scale: wideScale, locale: 'en', words });
+      expect(layout.plates.filter(p => p.text !== 'future').map(p => [p.text, p.anchor])).toEqual([['2 B.C.E.', 'start'], ['70 C.E.', 'end']]);
+      expect(layout.bars).toHaveLength(1);
    });
-   it('stacks colliding years in up to four rows and blanks the ordinary tick labels they cover', () => {
-      const placed = stackAxisYears([item(100), item(110, 110, '600 B.C.E.'), item(300, 300, '500 B.C.E.'),
-         ...[1, 2, 3].map(i => item(105 + i, 105 + i, `60${i} B.C.E.`))]);
-      expect(placed.map(p => p.row)).toEqual([0, 1, 0, 2, 3]);
-      const ticks = [{ x: 104, year: -599, label: '600 B.C.E.', zone: 'main' as const },
-         { x: 200, year: -549, label: '550 B.C.E.', zone: 'main' as const }, { x: 120, year: -589, label: '', zone: 'main' as const }];
-      expect([...blankedTicks(ticks, placed)]).toEqual([-599]);
+   it('prints a range with its era once, and anchors an open or clipped span at the end in view', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const circa = { from: year(-617), to: { ...year(-535), q: 'circa' as const } };
+      expect(rangeText(circa, 'en')).toBe('618–c. 536 B.C.E.');
+      expect(rangeText(circa, 'it')).toBe('618–ca. 536 a.E.V.');
+      const scale = mainScale(store, [-700, -500], widths);
+      const item = (key: string, when: When) => ({ key, chapter: 'x', color: 'var(--select)', weight: 700, when });
+      const plates = (when: When) => layoutAxis({ ticks: [], items: [item('a', when)], scale, locale: 'en', words }).plates;
+      // Open start: "until 539 B.C.E.", ending at 539.
+      const open = plates({ from: null, to: year(-538) } as unknown as When);
+      expect(open).toEqual([expect.objectContaining({ text: 'until 539 B.C.E.', anchor: 'end', x: scale.x(-538)! - 6 })]);
+      // The end is outside the window: one label at the start with an arrow.
+      expect(plates(span(-606, -400))).toEqual([expect.objectContaining({ text: '607–401 B.C.E. →', anchor: 'start', x: scale.x(-606)! + 6 })]);
+   });
+   it('puts spans and selected years on shared rows: no two plates overlap, a year inside its own span gives way', async () => {
+      const store = await readyStore('all', FIRST_FILES.main);
+      const scale = mainScale(store, null, widths);
+      const x = (y: number) => scale.x(y)!;
+      const tick = (year: number, label: string) => ({ x: x(year), year, label, zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const, row: 0 });
+      const base = { color: 'var(--select)', weight: 700 };
+      // Jeremiah 25 in the full view: 607–537 and 539 of the same chapter, 625 of another.
+      const items = [{ ...base, key: 's', chapter: 'jer', when: span(-606, -536) }, { ...base, key: '539', chapter: 'jer', year: -538 },
+         { ...base, key: '625', chapter: 'other', year: -624 }];
+      const ticks = [tick(-624, '625'), tick(-538, '539'), { x: x(-599), year: -599, label: '600', zone: 'main' as const, kind: 'round' as const, anchor: 'middle' as const }];
+      const layout = layoutAxis({ ticks, items, scale, locale: 'en', words });
+      const boxes = layout.plates.map(p => ({ row: p.row, box: plateBox(p) }));
+      for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) {
+         if (a.row === b.row) expect(a.box[1] <= b.box[0] || b.box[1] <= a.box[0]).toBe(true);
+      }
+      expect(layout.plates.map(p => p.text)).toContain('607–537 B.C.E.');
+      expect(layout.plates.map(p => p.text)).not.toContain('539');
+      // Its mark stays; the ordinary label it covers is blanked, the selected ticks are not in the backdrop list.
+      expect(layout.marks.map(m => m.key)).toContain('y-538');
+      expect(layout.labels.every(t => t.kind !== 'selected')).toBe(true);
+   });
+   it('hands the B.C.E. era to the next label when a plate covers the one that carried it', () => {
+      const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const, kind: 'round' as const });
+      const ticks = [tick(100, -649, '650 B.C.E.'), tick(200, -599, '600'), tick(300, -549, '550')];
+      expect(backdropLabels(ticks, [[80, 130]], new Set(), 'en').map(t => t.label)).toEqual(['', '600 B.C.E.', '550']);
+      expect(backdropLabels(ticks, [], new Set(), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
+      // A round label on a span's end year gives way to the span.
+      expect(backdropLabels(ticks, [], new Set([-599]), 'en').map(t => t.label)).toEqual(['650 B.C.E.', '', '550']);
    });
 });
 it('places era names, then zone names, without overlap; cuts a name to its band and drops the ones under the flag', () => {
@@ -202,31 +238,4 @@ it('counts the chapters written and the landings on each year of the two axes', 
    // Jeremiah 25 and 52 refer to 607 B.C.E., and two fulfilments land there.
    expect(counts.referred.get(-606)).toBe(4);
    expect(counts.referred.get(70)).toBe(1);
-});
-it('hands the B.C.E. era to the next label when a selected year covers the one that carried it', () => {
-   const tick = (x: number, year: number, label: string) => ({ x, year, label, zone: 'main' as const, anchor: 'middle' as const });
-   const ticks = [tick(100, -649, '650 B.C.E.'), tick(200, -599, '600'), tick(300, -549, '550')];
-   const placed = stackAxisYears([{ key: 'w', x1: 104, x2: 104, text: '651 B.C.E.', ends: null, weight: 700, color: 'var(--select)' }]);
-   expect(axisTickLabels(ticks, placed, 'en').map(t => t.label)).toEqual(['', '600 B.C.E.', '550']);
-   expect(axisTickLabels(ticks, [], 'en').map(t => t.label)).toEqual(['650 B.C.E.', '600', '550']);
-});
-it('turns single selected years into selected ticks, focus first, and prints only what the ticks do not', () => {
-   const item = (key: string, x: number, text: string, year: number | undefined, color = 'var(--select)', weight = 700) =>
-      ({ key, x1: x, x2: x, text, ends: null, weight, color, ...(year === undefined ? {} : { year }) });
-   const items = [item('a', 100, '601 B.C.E.', -600), item('b', 300, 'future', undefined), item('c', 100, '601 B.C.E.', -600, 'pin', 600)];
-   const picked = axisSelection(items);
-   expect(picked.years).toEqual([-600]);
-   expect(picked.style.get(-600)).toEqual({ color: 'var(--select)', weight: 700 });
-   const ticks = [
-      { x: 100, year: -600, label: '601', zone: 'main' as const, kind: 'selected' as const, anchor: 'middle' as const },
-      { x: 300, year: -549, label: '550 B.C.E.', zone: 'main' as const, kind: 'round' as const, anchor: 'middle' as const },
-   ];
-   const merged = mergeAxisYears(ticks, stackAxisYears(items), 'en');
-   expect(merged.text.map(p => p.key)).toEqual(['b']);
-   // The round label under the future text gives way; the selected one never does.
-   expect(merged.labels.map(t => t.label)).toEqual(['601', '']);
-   // A selected year merged into a range label on the last row ("601–600") keeps its mark and is not printed again.
-   const ranged = mergeAxisYears([{ ...ticks[0], label: '601–600', row: 3 }, { x: 102, year: -599, label: '', zone: 'main', kind: 'selected', row: 3 }],
-      stackAxisYears([item('a', 100, '601 B.C.E.', -600), item('d', 102, '600 B.C.E.', -599)]), 'en');
-   expect(ranged.text).toEqual([]);
 });

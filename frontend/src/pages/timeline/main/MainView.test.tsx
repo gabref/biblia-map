@@ -328,10 +328,15 @@ it('renders one pin chip when an alias and a canonical ID name the same chapter'
    expect(pin).toBeVisible();
    expect(screen.getAllByRole('button', { name: /Remove Jeremiah 25/ })).toHaveLength(1);
 });
-it('prints only the dates of a reference with no name in the header chip (design n-4)', async () => {
+it('prints only the dates of a reference with no name in the header chip and the panel (design n-4)', async () => {
    const { container } = await act(async () => renderView('/timeline?pin=matthew-24'));
    await waitFor(() => expect(container.querySelector('.main-chapter-header')).toHaveTextContent('Matthew 24'));
    const chips = [...container.querySelectorAll('.main-chapter-header .main-reference')].map(el => el.textContent ?? '');
    expect(chips.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
    expect(chips.join(' ')).not.toMatch(/Period/);
+   // The panel under the chart too.
+   await waitFor(() => expect(container.querySelector('.main-detail-ref')).not.toBeNull());
+   const refs = [...container.querySelectorAll('.main-detail-ref')].map(el => el.textContent ?? '');
+   expect(refs.some(text => /2 B\.C\.E\.–70 C\.E\./.test(text))).toBe(true);
+   expect(refs.join(' ')).not.toMatch(/Period/);
 });

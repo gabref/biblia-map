@@ -43,7 +43,7 @@ function ChapterFacts({ chapter, store, params }: Pick<ChapterProps, 'chapter' |
       <p className="eyebrow">{t('timeline.main.refersTo')}</p>
       {state !== 'items' ? <p>{t(`timeline.refers.${state}`)}</p> : chapter.refersTo!.map((item, i) => {
          const ref = referenceText(item, store, locale);
-         return <div key={i} className="main-row main-detail-ref"><span>{ref.direction} {ref.mode}</span> <strong>{ref.name}</strong>
+         return <div key={i} className="main-row main-detail-ref"><span>{ref.direction} {ref.mode}</span> {ref.named && <strong>{ref.name}</strong>}
             <span>{ref.date}<AlternativeDates when={item.at} /></span><small className="tl-badge">{t(`timeline.confidence.${item.confidence}`)}</small></div>;
       })}
    </>;

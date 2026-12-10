@@ -612,7 +612,7 @@ export function layoutAxis({ ticks, items, scale, locale, words, fill }: {
    const carriers = dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label === tickLabel(t.year, locale, true)).map(t => t.x);
    const firstCe = Math.min(...ce), lastBce = Math.max(-Infinity, ...dressed.filter(t => t.zone === 'main' && t.year <= 0 && t.label).map(t => t.x));
    const era = (x: number) => x < Math.min(...carriers) || ce.some(c => Math.abs(c - x) < ERA_EVERY_PX) || (ce.length > 0 && x > lastBce && x < firstCe);
-   return { plates, marks, bars, labels: placeFill(dressed, fill.spare.filter(y => y.kind === 'round'),
+   return { plates, marks, bars, labels: placeFill(dressed, [ ...fill.years, ...fill.spare.filter(y => y.kind === 'round') ],
       { boxes: row0, skip, hole: fill.bounds, era, locale }) };
 }
 /**

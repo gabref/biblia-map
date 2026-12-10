@@ -163,20 +163,6 @@
    --z-overlay: 60;
    --z-tooltip: 80;
    --z-toast: 90;
-
-   /* ---------- Legacy aliases (pre-Sprint-1 names; do not use in new code) ---------- */
-   --surface-2: var(--surface-raised);
-   --panel: var(--surface);
-   --panel-2: var(--bg-sunken);
-   --paper-ink: var(--ink);
-   --muted: var(--ink-3);
-   --paper-muted: var(--ink-3);
-   --paper-line: var(--line);
-   --brass: var(--gilt);
-   --sage: var(--both);
-   --teal: var(--both);
-   --blue: var(--incoming);
-   --clay: var(--select);
 }
 
 :root[data-theme="light"] {

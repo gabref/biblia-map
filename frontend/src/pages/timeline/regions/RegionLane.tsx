@@ -18,7 +18,7 @@ import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { regionDate } from './regionDates';
-import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout, type Row } from './regionsLayout';
+import { barShape, chapterDotSize, fadesEnd, fadesStart, fitText, GUTTER, stripIntensity, VIEW_WIDTH, type FamilyLayout, type PeriodMark, type Row } from './regionsLayout';
 import type { RegionYearSource } from './regionYear';
 
 interface Props {
@@ -65,6 +65,13 @@ function useLaneVisibility() {
       return () => observer.disconnect();
    }, [visible]);
    return { ref, visible, lastHeight };
+}
+
+/** The card of a bar whose name did not fit (design review M-6): name, role, years. */
+function BarHint({ mark }: { mark: PeriodMark }): React.ReactElement {
+   const t = useT(), locale = useLocale();
+   return <><strong>{txt(mark.person.name, locale)}</strong>
+      <div>{t(`timeline.periodRole.${mark.period.role}`)} · {regionDate(mark.period.when, locale)}</div></>;
 }
 
 function ChapterHint({ chapter, store }: { chapter: Chapter; store: TimelineStore }): React.ReactElement {
@@ -257,8 +264,11 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                {row.kings.map((king, i) => {
                   const active = selected === king.person.id, mid = (king.x1 + king.x2) / 2;
                   return <g key={king.person.id + ':' + king.index} className="regions-hit regions-king" data-lo={king.bounds.lo} data-hi={king.bounds.hi}
-                     data-selected={active || undefined} onClick={e => actions.current.pick(e, king.person.id)}>
-                     <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>
+                     data-selected={active || undefined} onClick={e => actions.current.pick(e, king.person.id)}
+                     onPointerEnter={king.label ? undefined : e => actions.current.show(e, <BarHint mark={king} />)}
+                     onPointerLeave={king.label ? undefined : () => actions.current.leave()}>
+                     {/* A bar without its name answers the pointer with the app's card; the native title would double it. */}
+                     {king.label && <title>{txt(king.person.name, locale)} · {regionDate(king.period.when, locale)}</title>}
                      <rect className="regions-bar" x={king.x1} y={king.y - 7} width={Math.max(1.5, king.x2 - king.x1 - 1)} height={14}
                         fill={active ? 'var(--select)' : i % 2 ? 'color-mix(in oklab, var(--canon-history) 62%, var(--bg-sunken))' : 'var(--canon-history)'}
                         stroke={active ? 'var(--ink)' : undefined} strokeWidth={active ? 1.2 : undefined} />
@@ -277,8 +287,10 @@ function LaneDrawing({ family, scale, store, span, selected, onSelect, onToggle,
                   const labelEnd = p.label ? p.labelX + textWidth(p.label) : x2;
                   const hitTop = above ? p.labelY - 10 : p.y - 6;
                   return <g key={p.person.id + ':' + p.index} onClick={e => actions.current.pick(e, p.person.id)} className="regions-hit regions-period"
-                     data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}>
-                     <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>
+                     data-lo={p.bounds.lo} data-hi={p.bounds.hi} data-selected={active || undefined} style={{ '--bar': color } as React.CSSProperties}
+                     onPointerEnter={p.label ? undefined : e => actions.current.show(e, <BarHint mark={p} />)}
+                     onPointerLeave={p.label ? undefined : () => actions.current.leave()}>
+                     {p.label && <title>{txt(p.person.name, locale)} · {regionDate(p.period.when, locale)}</title>}
                      <g className="regions-bar"><LifeBar x1={p.x1} x2={x2} y={p.y} height={height}
                         color={color} hollow={shape === 'hollow' && !active} bornKnown={!fadesStart(p)} diedKnown={!fadesEnd(p)} /></g>
                      {/* The hit box covers the bar and its name, and washes on hover (R2-18). */}

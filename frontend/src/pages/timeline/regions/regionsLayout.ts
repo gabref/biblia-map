@@ -352,7 +352,7 @@ function compressed(members: LaneContent[], scale: TimeScale, selected: string |
    return { cells, underlines, ...summary(members) };
 }
 
-interface PeriodMark extends LanePeriod {
+export interface PeriodMark extends LanePeriod {
    x1: number; x2: number; y: number; label: string; labelX: number; labelY: number; inside?: boolean;
 }
 export interface Row {

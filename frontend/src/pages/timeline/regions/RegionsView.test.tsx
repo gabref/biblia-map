@@ -402,6 +402,23 @@ function mockMedia(queries: string[]): void {
 }
 const NARROW = '(width < 900px)';
 
+it('a bar whose name did not fit opens the card on hover, without a native title (design M-6)', async () => {
+   // Six short reigns in a row: their names cannot all fit under the bars.
+   const king = people.people.find(p => p.id === 'nebuchadnezzar')!;
+   const kings = [ 0, 1, 2, 3, 4, 5 ].map(i => ({ ...king, id: `king-${i}`, name: { en: `King Number ${i}`, it: `Re numero ${i}` }, scope: 'bible',
+      periods: [ { ...king.periods[0], regions: [ 'judah' ], of: 'kingdom-of-judah', when: span(-700 + i * 4, -697 + i * 4) } ] }));
+   renderView('', undefined, { 'all/people.json': { people: kings } });
+   await screen.findByRole('img', { name: /^Judah ·/ });
+   const bars = [ ...document.querySelectorAll('g.regions-period, g.regions-king') ];
+   const bare = bars.find(bar => !bar.querySelector(':scope > text'))!;
+   expect(bare).toBeTruthy();
+   expect(bare.querySelector(':scope > title')).toBeNull();
+   fireEvent.pointerEnter(bare, { pointerType: 'mouse' });
+   const card = await screen.findByRole('tooltip');
+   expect(card.querySelector('strong')!.textContent).not.toBe('');
+   expect(card).toHaveTextContent(/B\.C\.E\.|C\.E\./);
+});
+
 it('on touch the contemporaries header says how to set the year, not that it follows the pointer (design M-5)', async () => {
    mockMedia([ '(max-width: 760px), (pointer: coarse)' ]);
    try {

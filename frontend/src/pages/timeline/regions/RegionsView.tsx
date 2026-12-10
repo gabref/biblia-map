@@ -121,18 +121,23 @@ function RegionsAxis({ scale, ticks: axisTicks, font, header, year: fallback, pi
    const captionWidth = bare ? 0 : textWidth(caption) + 5;
    const captionRight = left + flagWidth + captionWidth < VIEW_WIDTH;
    const avoidStart = left - (captionRight ? 0 : captionWidth), avoidEnd = left + flagWidth + (captionRight ? captionWidth : 0);
-   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag ? { start: avoidStart, end: avoidEnd } : null, font,
-      { year, locale }), [hasLanes, axisTicks, showFlag, avoidStart, avoidEnd, font, year, locale]);
-   // Phones: the readout at the left edge hides the tick labels that slide under it, never half of one (design review M-1).
+   // Phones and touch (`bare`): the axis is as tall as the flag's handle, and the flag's head and the readout sit on a
+   // row of their own above the tick labels, so no label gives way to them (final audit I-7). With a mouse the head lies
+   // on the labels' row and the labels under it give way.
+   const { labels, clash } = useMemo(() => stripLabels(hasLanes ? axisTicks : [], showFlag && !bare ? { start: avoidStart, end: avoidEnd } : null, font,
+      { year, locale }), [hasLanes, axisTicks, showFlag, bare, avoidStart, avoidEnd, font, year, locale]);
+   // Phones: the readout at the left edge hides a tick label that slides under it, never half of one (design review M-1):
+   // only one it really covers, not every label left of it on the row below (final audit I-7).
    const hideUnderReadout = useCallback(() => {
       const readout = ref.current?.querySelector(':scope > .tl-year-readout');
       if (!readout) {
          for (const label of ref.current?.querySelectorAll('[data-under-readout]') ?? []) label.removeAttribute('data-under-readout');
          return;
       }
-      const edge = readout.getBoundingClientRect().right + 4;
+      const box = readout.getBoundingClientRect();
       for (const label of ref.current?.querySelectorAll('text.regions-tick') ?? []) {
-         label.toggleAttribute('data-under-readout', label.getBoundingClientRect().left < edge);
+         const at = label.getBoundingClientRect();
+         label.toggleAttribute('data-under-readout', at.left < box.right + 4 && at.top < box.bottom && at.bottom > box.top);
       }
    }, []);
    // Only when the drawn labels or the mode change (scrolls are handled by `follow`): a flag drag re-renders every frame,

@@ -3979,7 +3979,8 @@ importance = "major"
       };
       let (errors, _) = region("{ en = \"Samaria\", it = \"Samaria\" }");
       assert!(errors.is_empty(), "{errors:?}");
-      let (errors, _) = region("{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria\" }");
+      let (errors, _) =
+         region("{ en = \"Samaria (northern kingdom of Israel)\", it = \"Samaria\" }");
       assert!(
          has(
             &errors,

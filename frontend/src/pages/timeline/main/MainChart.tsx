@@ -281,6 +281,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const narrow = useTimelineNarrow();
    const chart = useChartScroll(), host = chart.host;
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
+   /** The readout chip's drag, removed on unmount mid-drag (code n-2). */
+   const chipDrag = useRef<(() => void) | null>(null);
+   useEffect(() => () => chipDrag.current?.(), []);
    const id = useId(), marker = `url(#${id})`;
    const minor = !!window && window[1] - window[0] <= 300;
    const peopleFile = useEnsureMinor(store, 'people', minor), eventsFile = useEnsureMinor(store, 'events', minor);
@@ -757,11 +760,31 @@ export function MainChart(props: MainChartProps): React.ReactElement {
             const box = host.current!.getBoundingClientRect(), from = box.left + yearX * (box.width || W) / W, start = e.clientX;
             e.currentTarget.setPointerCapture?.(e.pointerId);
             const target = e.currentTarget;
-            const move = (ev: PointerEvent) => { const value = pointerYear(from + ev.clientX - start); if (value !== null) line.pin(value); };
-            const end = () => { target.removeEventListener('pointermove', move); target.removeEventListener('pointerup', end); target.removeEventListener('pointercancel', end); };
+            let moved = false;
+            const move = (ev: PointerEvent) => {
+               if (!moved && Math.abs(ev.clientX - start) < 4) return;
+               moved = true;
+               const value = pointerYear(from + ev.clientX - start);
+               if (value !== null) line.pin(value);
+            };
+            const stop = () => {
+               target.removeEventListener('pointermove', move); target.removeEventListener('pointerup', up); target.removeEventListener('pointercancel', stop);
+               chipDrag.current = null;
+            };
+            // A tap that does not drag goes to what is under the chip, e.g. a chapter mark (code n-2).
+            const up = (ev: PointerEvent) => {
+               stop();
+               if (moved) return;
+               target.style.pointerEvents = 'none';
+               const under = document.elementFromPoint?.(ev.clientX, ev.clientY);
+               target.style.pointerEvents = '';
+               under?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX: ev.clientX, clientY: ev.clientY, detail: 1 }));
+            };
+            chipDrag.current?.();
+            chipDrag.current = stop;
             target.addEventListener('pointermove', move);
-            target.addEventListener('pointerup', end);
-            target.addEventListener('pointercancel', end);
+            target.addEventListener('pointerup', up);
+            target.addEventListener('pointercancel', stop);
          }}><YearReadout year={year} pinned={line.pinned} /></div>}
       </div>}
       </div>

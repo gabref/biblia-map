@@ -484,6 +484,36 @@ it('prints a world power’s short name in its band and keeps the full name for 
    fireEvent.pointerEnter(band.closest('g')!, { pointerType: 'mouse' });
    expect(screen.getByRole('tooltip')).toHaveTextContent(/Babylonian Empire/);
 });
+it('touch: a tap on the year chip goes to the chapter mark under it, and an unmount mid-drag removes its listeners (code n-2)', async () => {
+   vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === '(pointer: coarse)', media: query, addEventListener: () => undefined, removeEventListener: () => undefined,
+   }));
+   try {
+      const { container, props, unmount } = await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
+      const chip = container.querySelector<HTMLElement>('[data-main-year-chip]')!;
+      const mark = container.querySelector('[data-chapter="genesis-12"]')!;
+      const [x, y] = markCentre(container, 'genesis-12');
+      const under = vi.fn(() => mark);
+      Object.defineProperty(document, 'elementFromPoint', { value: under, configurable: true });
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 3, clientX: x, clientY: y });
+      fireEvent.pointerUp(chip, { pointerId: 3, clientX: x, clientY: y });
+      expect(under).toHaveBeenCalled();
+      expect(props.onPin).toHaveBeenLastCalledWith('genesis-12');
+      // A drag does not tap through.
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 4, clientX: x, clientY: y });
+      fireEvent.pointerMove(chip, { pointerId: 4, clientX: x + 40, clientY: y });
+      fireEvent.pointerUp(chip, { pointerId: 4, clientX: x + 40, clientY: y });
+      expect(props.onPin).toHaveBeenCalledTimes(1);
+      // Unmounted mid-drag: the listeners go too.
+      const removed = vi.spyOn(chip, 'removeEventListener');
+      fireEvent.pointerDown(chip, { button: 0, pointerId: 5, clientX: x, clientY: y });
+      unmount();
+      expect(removed.mock.calls.map(c => c[0])).toEqual(expect.arrayContaining(['pointermove', 'pointerup', 'pointercancel']));
+   } finally {
+      delete (document as { elementFromPoint?: unknown }).elementFromPoint;
+      vi.unstubAllGlobals();
+   }
+});
 it('releases a pinned year with Escape', async () => {
    await renderChart({ options: { allCurves: false, hideLow: false, arrowLabels: true, yearLine: true } });
    const svg = screen.getByRole('img', { name: /written/ });

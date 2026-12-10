@@ -5,7 +5,8 @@
    background: var(--bg-sunken);
 }
 .spiral-drawing { position: relative; }
-.spiral-drawing svg { display: block; width: 100%; height: auto; }
+/* The chart only: the zoom tools' icons inside the drawing keep their 20px (final audit I-3). */
+.spiral-drawing > svg { display: block; width: 100%; height: auto; }
 .spiral-drawing svg text { font-size: var(--spiral-font, 12px); }
 /* A page-colour halo: a book name never reads as its own dots (review m-10). */
 .spiral-drawing svg .spiral-label { paint-order: stroke; stroke: var(--bg-sunken); stroke-width: .25em; stroke-linejoin: round; }
@@ -96,7 +97,7 @@
       width: min(100%, calc(var(--spiral-h) * 860 / 800)); margin-inline: auto; aspect-ratio: 860 / 800;
       user-select: none; -webkit-user-select: none;
    }
-   .spiral-drawing svg { height: 100%; }
+   .spiral-drawing > svg { height: 100%; }
 }
 /* Tap targets (design 1.2): the chapter's ‹ › and × are 44px wide too. */
 @media (max-width: 760px), (pointer: coarse) {

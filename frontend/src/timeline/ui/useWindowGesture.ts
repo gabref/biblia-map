@@ -1,5 +1,5 @@
 import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
-import { MIN_WINDOW, panWindow, zoomWindow } from '../scale/windows';
+import { MIN_WINDOW, panWindow, zoomAnchor, zoomWindow, zoomWindowAt, type AnchorScale } from '../scale/windows';
 import { useDragPan, usePinchZoom } from './wheel';
 import type { ChartScrollApi, ChartScrollScale } from './ChartScroll';
 
@@ -120,7 +120,8 @@ export function useWindowGesture(
       pinchPreview?: Pick<ReturnType<typeof usePinchWindow>, 'show' | 'clear'>;
       onPinchFrame?(ratio: number, shift: number): void;
       onPinchEnd?(): void;
-      onWindow(next: Range | null): void;
+      /** A new window: by a drag ('pan'), or by a pinch or `zoomTo` ('zoom'). */
+      onWindow(next: Range | null, kind: 'pan' | 'zoom'): void;
       canPan?(): boolean;
       onStart?(): void;
       /** Regions represents an extended overview by an explicit window rather than null. */
@@ -196,7 +197,25 @@ export function useWindowGesture(
       pinchNodes.current = null;
       if (next === undefined || sameRange(next, window)) return;
       anchor.current = at ? { ...at, window: next } : null;
-      onWindow(next);
+      onWindow(next, at ? 'zoom' : 'pan');
+   }
+   /**
+    * A zoom button (final audit I-1): commit `next` and, on a phone, scroll so `at.value` stays `at.offset` px from the
+    * scroller's left edge once the new window has rendered.
+    */
+   function zoomTo(next: Range | null, at: { value: number; offset: number } | null) {
+      if (sameRange(next, window)) return;
+      anchor.current = at ? { ...at, window: next } : null;
+      onWindow(next, 'zoom');
+   }
+   /**
+    * A zoom button: `factor` times in (out under 1) around the first year of `prefer` on screen, else the middle of
+    * what is on screen, which keeps its place (`zoomAnchor`, final audit I-1).
+    */
+   function zoomButton(factor: number, prefer: ReadonlyArray<number | null>) {
+      if (!window && !zoomFromFull && factor < 1) return;
+      const at = zoomAnchor(scale as AnchorScale, chart.api.current?.view() ?? [ 0, width ], prefer);
+      if (at) zoomTo(zoomWindowAt(drawn, factor, at, bounds) ?? fullWindow ?? null, at);
    }
    useLayoutEffect(() => {
       const requested = anchor.current;
@@ -250,5 +269,5 @@ export function useWindowGesture(
          onPinchEnd?.();
       },
    });
-   return { dragged: () => pan.dragged() || pinch.pinched(), dragging: () => pan.dragging() || pinch.pinched() };
+   return { dragged: () => pan.dragged() || pinch.pinched(), dragging: () => pan.dragging() || pinch.pinched(), zoomTo, zoomButton };
 }

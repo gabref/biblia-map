@@ -101,6 +101,19 @@ it('a new window that leaves the year out moves it to the middle, not onto the e
    expect(Number(params.get('year'))).toBe(Math.round((lo + hi) / 2));
 });
 
+it('zooms “+” around the year flag, which stays in the window and keeps its year (final audit I-1)', async () => {
+   renderView();
+   const zoomIn = await screen.findByRole('button', { name: 'Zoom in' });
+   for (let tap = 0; tap < 3; tap++) {
+      await act(async () => { fireEvent.click(zoomIn); });
+      const params = new URLSearchParams(window.location.search);
+      const [ lo, hi ] = params.get('win')!.split('..').map(Number);
+      expect(lo).toBeLessThan(-1000);
+      expect(hi).toBeGreaterThan(-1000);
+      expect(params.get('year') ?? '-1000').toBe('-1000');
+   }
+});
+
 it('selects a person from the list and shows their passages and writings link', async () => {
    const requests = renderView();
    fireEvent.click(await screen.findByRole('button', { name: /^Jeremiah/ }));

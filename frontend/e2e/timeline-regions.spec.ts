@@ -360,3 +360,76 @@ test('the period strip keeps a short window after 100 C.E. whole in view (design
    expect(win[0]).toBeGreaterThanOrEqual(box[0]);
    expect(win[1]).toBeLessThanOrEqual(box[1] + 0.5);
 });
+
+test('phone: near the end of the chart the period strip passes under the top bar, not over it (final audit I-2)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   // Scroll so the end of the strip's sticky container pushes the strip up through the bar, a step at a time.
+   const covered = await page.evaluate(async () => {
+      const strip = document.querySelector('.tl-period')!, box = strip.parentElement!;
+      const bar = document.querySelector('.sidebar')!.getBoundingClientRect();
+      const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const steps: number[] = [];
+      for (let push = 0; push <= strip.getBoundingClientRect().height + bar.height; push += 8) {
+         const end = box.getBoundingClientRect().bottom + window.scrollY;
+         window.scrollTo({ top: end - bar.bottom - strip.getBoundingClientRect().height + push, behavior: 'instant' });
+         await frame();
+         if (document.elementFromPoint(bar.width / 2, bar.bottom - 8)?.closest('.tl-period')) steps.push(push);
+      }
+      return steps;
+   });
+   expect(covered).toEqual([]);
+});
+
+test('phone: the year readout and the flag sit above the tick labels, which all stay readable (final audit I-7)', async ({ page }, testInfo) => {
+   test.skip(!isMobileProject(testInfo));
+   for (const query of [ '', '?win=-1100..-900&year=-1000' ]) {
+      if (query) await gotoReady(page, '/timeline/regions' + query);
+      const axis = page.locator('.regions-axis');
+      await expect(axis.locator('.tl-year-readout')).toBeVisible();
+      const geometry = await axis.evaluate(el => {
+         const box = (node: Element | null) => node?.getBoundingClientRect() ?? null;
+         const readout = box(el.querySelector('.tl-year-readout'))!, head = box(el.querySelector('.tl-year-flag rect'));
+         const width = document.documentElement.clientWidth;
+         const shown = [ ...el.querySelectorAll('text.regions-tick') ].filter(text => getComputedStyle(text).visibility !== 'hidden')
+            .map(text => text.getBoundingClientRect()).filter(r => r.right > 0 && r.left < width);
+         return { readout: [ readout.top, readout.bottom ], head: head && [ head.left, head.top, head.bottom ],
+            labels: shown.map(r => [ r.left, r.top, r.bottom ]) };
+      });
+      // Every shown label lies below the readout's and the flag head's row.
+      for (const [ , top ] of geometry.labels) {
+         expect(top).toBeGreaterThanOrEqual(geometry.readout[1] - 1);
+         if (geometry.head) expect(top).toBeGreaterThanOrEqual(geometry.head[2] - 1);
+      }
+      // Years on the left half of the screen too, not only right of the flag.
+      expect(geometry.labels.filter(([ left ]) => left < 195).length, query || 'full view').toBeGreaterThanOrEqual(2);
+   }
+});
+
+test('“+” zooms around the year flag, which stays on screen at its year (final audit I-1)', async ({ page }, testInfo) => {
+   const phone = isMobileProject(testInfo);
+   const region = page.getByRole('region', { name: /scroll sideways/ });
+   const flag = page.locator('.regions-axis .tl-year-flag rect').first();
+   const still = () => expect.poll(async () => {
+      const a = await region.evaluate(el => el.scrollLeft);
+      await page.waitForTimeout(150);
+      return a === await region.evaluate(el => el.scrollLeft);
+   }).toBe(true);
+   if (phone) await still();
+   const zoomIn = page.getByRole('button', { name: 'Zoom in' }).first();
+   for (let tap = 0; tap < 2; tap++) {
+      const before = phone ? (await flag.boundingBox())!.x : 0;
+      if (phone) await zoomIn.tap();
+      else await zoomIn.click();
+      await expect(page).toHaveURL(url => {
+         const [ lo, hi ] = (url.searchParams.get('win') ?? '').split('..').map(Number);
+         return lo < -1000 && hi > -1000 && (url.searchParams.get('year') ?? '-1000') === '-1000';
+      });
+      if (!phone) continue;
+      await still();
+      // Where it was on screen, not scrolled off with the start of the new window.
+      await expect.poll(async () => Math.abs((await flag.boundingBox())!.x - before)).toBeLessThan(24);
+      const box = (await region.boundingBox())!, at = (await flag.boundingBox())!;
+      expect(at.x).toBeGreaterThanOrEqual(box.x);
+      expect(at.x + at.width).toBeLessThanOrEqual(box.x + box.width);
+   }
+});

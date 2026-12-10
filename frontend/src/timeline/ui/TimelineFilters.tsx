@@ -13,6 +13,16 @@ export const TIMELINE_NARROW = '(width < 900px)';
 export function useTimelineNarrow(): boolean {
    return useMediaQuery(TIMELINE_NARROW);
 }
+/**
+ * Scroll mode for the time charts (design 4.2): narrow, and also a touch screen up to a tablet held sideways. There
+ * a chart scaled to fit would print its text under 11px and its flag's handle under 44px (final audit I-5), so it is
+ * drawn at its natural width and scrolls sideways, in the wide page frame.
+ */
+export const TIMELINE_TOUCH_SCROLL = '(pointer: coarse) and (width < 1130px)';
+export function useTimelineScroll(): boolean {
+   const narrow = useTimelineNarrow(), tablet = useMediaQuery(TIMELINE_TOUCH_SCROLL);
+   return narrow || tablet;
+}
 
 /**
  * Provided by `TimelineLayout`: the element its control row keeps for the "Filters" button

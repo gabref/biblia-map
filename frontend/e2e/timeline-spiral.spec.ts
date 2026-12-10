@@ -43,6 +43,12 @@ test('on a phone, the spiral zooms with its tools, shows labels from 2x and keep
    await expect(chart.locator('text[data-short]', { hasText: 'Today' })).toHaveCount(1);
    await expect(chart.locator('text:not([data-short])')).toHaveCount(0);
    const zoomIn = page.getByRole('button', { name: 'Zoom in' });
+   // 20px icons in 44px buttons, as the family tree's tools (final audit I-3).
+   for (const name of [ 'Zoom in', 'Zoom out', 'Reset the view' ]) {
+      const button = page.getByRole('button', { name });
+      expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect((await button.locator('svg').boundingBox())!.width).toBe(20);
+   }
    for (let i = 0; i < 4; i++) await zoomIn.click();
    await expect(drawing).toHaveCSS('touch-action', 'none');
    await expect.poll(() => chart.locator('text:not([data-short])').count()).toBeGreaterThan(0);

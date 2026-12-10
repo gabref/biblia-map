@@ -81,6 +81,35 @@ it('writes the visible period to the URL without adding history', async () => {
    expect(location.search).toMatch(/win=-1\d{3}\.\.-\d{3}/);
    expect(history.length).toBe(n);
 });
+const urlWindow = () => new URLSearchParams(location.search).get('win')!.split('..').map(Number);
+it('zooms “+” around the selected chapter, not the middle of the range, and keeps it selected (final audit I-1)', async () => {
+   const { container } = renderView('/timeline');
+   await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   for (let tap = 0; tap < 3; tap++) {
+      await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: 'Zoom in' })[0]); });
+      const [ lo, hi ] = urlWindow();
+      expect(lo).toBeLessThan(-624);
+      expect(hi).toBeGreaterThan(-624);
+      expect(header()).toHaveTextContent('Jeremiah 25');
+   }
+   await act(async () => { fireEvent.click(screen.getAllByRole('button', { name: 'Zoom out' })[0]); });
+   expect(header()).toHaveTextContent('Jeremiah 25');
+});
+it('a zoom keeps the selected chapter even when it leaves the window; a new period moves it (final audit I-1, M-20)', async () => {
+   const { container } = renderView('/timeline?win=-700..-500');
+   const svg = await screen.findByRole('img', { name: /written/ });
+   const header = () => container.querySelector('.main-chapter-header');
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   // Ctrl + wheel at the left edge: the window closes in on 700 B.C.E., away from 624.
+   for (let i = 0; i < 6; i++) await act(async () => { fireEvent.wheel(svg, { cancelable: true, ctrlKey: true, deltaY: -120, clientX: 0 }); });
+   const [ , hi ] = urlWindow();
+   expect(hi).toBeLessThan(-624);
+   expect(header()).toHaveTextContent('Jeremiah 25');
+   await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Patriarchs/ })); });
+   expect(header()).not.toHaveTextContent('Jeremiah 25');
+});
 it('keeps a full-axis grip range selected until All clears it', async () => {
    renderView('/timeline?win=-4025..100');
    const end = await screen.findByRole('slider', { name: 'End of the window' });

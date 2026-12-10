@@ -20,7 +20,7 @@ import { DotLegend, LegendDisclosure, landLegend, sectionLegend } from '../../..
 import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { LifeBar } from '../../../timeline/ui/LifeBar';
 import { PeriodStrip, type PeriodStripProps } from '../../../timeline/ui/PeriodStrip';
-import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { YEAR_FLAG_HIT_CLASS, YearFlag, YearReadout, useYearFlagCaption } from '../../../timeline/ui/YearFlag';
 import { ZoneHandles } from '../../../timeline/ui/ZoneHandles';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
@@ -41,7 +41,8 @@ export interface MainChartProps {
    store: TimelineStore; lanes: ReadonlySet<MainLane>; window: MainWindow; widths: ZoneWidths; options: MainOptions;
    pins: readonly string[]; focus: string; target: Target | null; book?: number | null;
    onHover(chapterId: string | null): void; onPin(chapterId: string): void; onTarget(target: Target | null): void;
-   onWindow(window: MainWindow): void; onZone(zone: keyof ZoneWidths, width: number): void;
+   /** A new window; `kind` 'zoom' for the zoom buttons, Ctrl + wheel and a pinch, which keep the chapter (final audit I-1). */
+   onWindow(window: MainWindow, kind?: 'pan' | 'zoom'): void; onZone(zone: keyof ZoneWidths, width: number): void;
    onClear?(): void; onYearNote?(note: string): void;
    /** Zoomed chapter squares: 'enlarged', 'numbered' (enlarged with numbers) or null (the overview size). */
    onMarksNote?(note: 'enlarged' | 'numbered' | null): void;
@@ -56,7 +57,11 @@ export interface MainChartProps {
    below?: React.ReactNode;
    /** Set to the chart's scroll region, where focus returns when a selection sheet closes (1.9). */
    regionRef?: RefObject<HTMLElement | null>;
+   /** Filled in with the zoom buttons' action: zoom around what is on screen (final audit I-1). */
+   zoomSink?: ZoomSink;
 }
+/** The zoom bar's way into the chart, which knows what is on screen (as NoteSink, no re-render of the view). */
+export interface ZoomSink { zoom: ((factor: number) => void) | null }
 
 const W = 1128;
 /** Screen px around a tap that count as touching a chapter mark (design 1.2: half of a 44px target). */
@@ -311,6 +316,8 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const { store, lanes, window, widths, options, pins, target, focus, onYearNote, onMarksNote } = props;
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow();
+   /** The drawing scrolls sideways at its natural width: narrow, or a touch tablet (final audit I-5). */
+   const scroll = useTimelineScroll();
    const chart = useChartScroll(), host = chart.host;
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
@@ -338,7 +345,6 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       flag.toggleAttribute('data-covered', under(head));
       hint?.toggleAttribute('data-covered', under(hint));
    }, [host]);
-   useLayoutEffect(coverHint);
    useEffect(() => {
       let frame = 0;
       const later = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; coverHint(); }); };
@@ -391,7 +397,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    }
    const year = line.year;
    useTimeChartWheel(host, (factor, fraction) => props.onWindow(zoomWindow(window, factor,
-      scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined)));
+      scale.invert(Math.min(scale.mainEnd, Math.max(scale.mainStart, fraction * W))) ?? undefined), 'zoom'));
    const resizing = useRef(false);
    const markRoot = useRef<SVGGElement>(null), curveRoot = useRef<SVGGElement>(null);
    const pinchCanvas = useRef<HTMLCanvasElement>(null);
@@ -413,7 +419,15 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          pinchDrawing.current?.clear();
          pinchDrawing.current = null;
       },
-      onWindow: props.onWindow, canPan: () => !resizing.current }, narrow);
+      onWindow: props.onWindow, canPan: () => !resizing.current }, scroll);
+   /**
+    * The zoom buttons (final audit I-1): around the year line if it is on screen, else the selected chapter's year if it
+    * is, else the middle of what is on screen; that year keeps its place (on a phone, its place on screen).
+    */
+   const zoomBy = (factor: number) => gesture.zoomButton(factor, [ year, focusYear ]);
+   const zoomSink = props.zoomSink;
+   useLayoutEffect(() => { if (zoomSink) zoomSink.zoom = zoomBy; });
+   useEffect(() => () => { if (zoomSink) zoomSink.zoom = null; }, [zoomSink]);
    const hover = useHoverCard<{ name: string; date: string; lines?: string[]; hint?: string }>();
    // Removing a hovered SVG node during zoom does not dispatch mouseleave.
    useEffect(() => { hover.leave(); }, [scale, lanes, props.book, store]);
@@ -422,8 +436,10 @@ export function MainChart(props: MainChartProps): React.ReactElement {
     * whole drawing. Read at render; the flag renders again on every year step.
     */
    function flagViewWidth(x: number): number {
+      // With a mouse there is no screen edge to turn at: no layout read on each year step (final review m-12).
+      if (!touch) return W;
       const scroller = chart.api.current?.scroller, box = host.current?.getBoundingClientRect();
-      if (!touch || !scroller || !box?.width) return W;
+      if (!scroller || !box?.width) return W;
       const right = (scroller.getBoundingClientRect().right - box.left) * W / box.width;
       return right > x + 40 && right < W ? right : W;
    }
@@ -563,6 +579,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
    }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, peopleFile.status, eventsFile.status]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
+   // Measured again only when the flag or the chip can have moved, not on every render (final review m-12); scrolls and
+   // resizes measure on their own.
+   useLayoutEffect(coverHint, [ coverHint, touch, options.yearLine, year, yearX, line.pinned, scale ]);
    const alive = (lo: number | null, hi: number | null) => yearX !== null && year !== null && (lo ?? -Infinity) <= year && (hi ?? Infinity) >= year;
    // Only these flags follow the year: the lanes redraw when an entry starts or stops being live, not on every step.
    const livePeople = new Set(people.filter(p => { const life = lifeExtent(p.person)!; return alive(life.lo, life.hi); }).map(p => p.person.id));
@@ -791,9 +810,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const revealX = markById.get(revealed)?.x ?? null;
    const revealKey = pins.at(-1) ?? null;
    useEffect(() => {
-      if (narrow && revealX !== null) chart.api.current?.reveal(revealX);
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to narrow) moves the chart
-   }, [ revealKey, narrow ]);
+      if (scroll && revealX !== null) chart.api.current?.reveal(revealX);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new selection (or the switch to scroll mode) moves the chart
+   }, [ revealKey, scroll ]);
    useLayoutEffect(() => {
       if (props.regionRef) props.regionRef.current = chart.api.current?.scroller ?? null;
    });

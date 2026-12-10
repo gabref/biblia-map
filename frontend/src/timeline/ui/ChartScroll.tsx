@@ -1,8 +1,7 @@
 import { useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useMemo, useRef, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref, type RefObject } from 'react';
-import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useT } from '../../i18n';
 import { prefersReducedMotion } from '../../lib/motion';
-import { TIMELINE_NARROW } from './TimelineFilters';
+import { useTimelineScroll } from './TimelineFilters';
 import './chartScroll.css';
 
 /** The part of a time chart's scale ChartScroll needs: viewBox x for a window value (a year, or a chapter index). */
@@ -22,6 +21,8 @@ export interface ChartScrollApi {
    anchor(value: number, offset: number): void;
    /** The pinch anchor for a client x: the value under it (nearest main-zone edge where `invert` is null) and its offset. */
    anchorAt(clientX: number): { value: number; offset: number } | null;
+   /** The viewBox x range on screen: the scrolled-to part when narrow, the whole drawing from 900px. */
+   view(): [ number, number ];
 }
 export interface ChartScrollProps {
    /** Natural width of the drawing in CSS px when narrow: the SVG's viewBox width. */
@@ -41,12 +42,13 @@ export interface ChartScrollProps {
 }
 
 /**
- * Scroll mode for time charts (design 4.2). Under 900px the drawing is laid out at its natural width inside a
- * native horizontal scroller; from 900px the same two elements render, but nothing scrolls.
+ * Scroll mode for time charts (design 4.2). Under 900px, and on a touch screen up to a tablet held sideways
+ * (`useTimelineScroll`, final audit I-5), the drawing is laid out at its natural width inside a native horizontal
+ * scroller; otherwise the same two elements render, but nothing scrolls.
  */
 export function ChartScroll({ width, label, scale, window: range, onVisible, className, hostProps, children, ref }: ChartScrollProps): React.ReactElement {
    const t = useT();
-   const narrow = useMediaQuery(TIMELINE_NARROW);
+   const narrow = useTimelineScroll();
    const scroller = useRef<HTMLDivElement>(null);
    const host = useRef<HTMLDivElement>(null);
    const latest = useRef({ scale, range, width, narrow });
@@ -144,6 +146,12 @@ export function ChartScroll({ width, label, scale, window: range, onVisible, cla
             value = s.invert(Math.max(0, Math.min(w, x)));
          }
          return value === null ? null : { value, offset: midX - el.scrollLeft };
+      },
+      view() {
+         const el = scroller.current, w = latest.current.width;
+         if (!el || !latest.current.narrow) return [ 0, w ];
+         const r = ratio();
+         return [ Math.max(0, el.scrollLeft / r), Math.min(w, (el.scrollLeft + el.clientWidth) / r) ];
       },
    }), []);
 

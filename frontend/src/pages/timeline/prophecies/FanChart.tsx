@@ -21,7 +21,7 @@ import { HoverCard, useHoverCard } from '../../../timeline/ui/HoverCard';
 import { PeriodStrip } from '../../../timeline/ui/PeriodStrip';
 import { ReviewMark } from '../../../timeline/ui/ReviewMark';
 import { EntrySelection, SelectionBack, SelectionList, SelectionSheet, SheetOpenLink } from '../../../timeline/ui/SelectionSheet';
-import { useTimelineNarrow } from '../../../timeline/ui/TimelineFilters';
+import { useTimelineNarrow, useTimelineScroll } from '../../../timeline/ui/TimelineFilters';
 import { UnverifiedLinksNote } from '../../../timeline/ui/UnverifiedLinksNote';
 import { useCommittedRef } from '../../../timeline/ui/useCommittedRef';
 import { WindowTrack } from '../../../timeline/ui/WindowTrack';
@@ -85,6 +85,8 @@ function FanPeriodStrip({ sink, segments, window, onWindow }: {
 export function FanChart({ store, params, prophecy, mode, year, years, hits, isolated, onHit, onSelect, filters, onFilters, controls, notable }: Props): React.ReactElement {
    const t = useT(), locale = useLocale();
    const narrow = useTimelineNarrow(), coarse = useMediaQuery('(pointer: coarse)');
+   // The drawing scrolls sideways at its natural width (final audit I-5); touch hit areas are 44px at any width.
+   const scroll = useTimelineScroll(), tapHit = narrow || coarse;
    const axis = store.core().axis;
    const bounds = useMemo<ChartWindow>(() => [axis.start, axis.end], [axis]);
    const rawWindow = useViewParam('win');
@@ -135,7 +137,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
    const hover = useHoverCard<HoverItem>();
    const resizing = useRef(false);
    const gesture = useWindowGesture(chart, { scale, width: FAN.W, window: committed, bounds,
-      pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current, onStart: hover.leave }, narrow);
+      pinchPreview, onWindow: changeWindow, canPan: () => !resizing.current, onStart: hover.leave }, scroll);
    useTimeChartWheel(drawing, (factor, fraction) => {
       hover.leave();
       const pixel = Math.max(scale.mainStart, Math.min(scale.mainEnd, fraction * FAN.W));
@@ -262,14 +264,14 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
             return <g key={p.id} data-origin={p.id} transform={`translate(${x} ${FAN.Y_ORIGIN})`}
                onPointerEnter={e => actions.current.enter(e, { prophecy: p, fulfilment: null })} onPointerLeave={() => actions.current.leave()}
                onClick={() => { actions.current.selectOrigin(p); }}>
-               {narrow && <circle r="22" fill="transparent" />}
+               {tapHit && <circle r="22" fill="transparent" />}
                <path d="M0 -7L7 0 0 7 -7 0Z" fill="var(--gilt)" />
                {label && originLabels.fits(x + 9, FAN.Y_ORIGIN - 16, textWidth(label), 14) &&
                   <text x={9} y={-7}>{label}</text>}
                </g>;
             })}
       </g>;
-   }, [origins, scale, locale, narrow, store, actions]);
+   }, [origins, scale, locale, tapHit, store, actions]);
    const fixedLayer = <g pointerEvents="none">
          {([
             ['gap', scale.mainEnd, scale.gapEnd, 'var(--zone-gap)', '⋯'],
@@ -342,7 +344,7 @@ export function FanChart({ store, params, prophecy, mode, year, years, hits, iso
                            if (near.length === 1) pickLanding(near[0]);
                            else setSheet({ ids: near.map(n => n.fulfilment.id), picked: null });
                         }}>
-                        <circle cx={m.glyphX} cy={m.y} r={narrow ? 22 : 9} fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
+                        <circle cx={m.glyphX} cy={m.y} r={tapHit ? 22 : 9} fill="transparent" /><Glyph kind={f.kind} x={m.glyphX} y={m.y} />
                         {f.beforeWriting && mode === 'fan' && <text x={m.glyphX} y={m.y - 12} textAnchor={m.glyphX < 140 ? 'start' : 'end'}>{t('timeline.prophecies.beforeWriting')}</text>}
                         {mode === 'fan' && (f.zoneEnd ?? f.zone) === 'gap' && <text x={m.glyphX} y={m.y - 10} textAnchor="middle">{fulfilmentDate(f, locale)}</text>}
                      </g>}

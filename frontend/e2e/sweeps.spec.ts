@@ -46,6 +46,36 @@ async function seriousViolations(page: Page): Promise<unknown[]> {
       }));
 }
 
+/**
+ * A touch tablet held sideways (1024 px, final audit I-5): the time charts scroll at their natural width instead of
+ * being scaled down, the map and the spiral size their labels for the screen. Chart text is at least 11 px on screen
+ * (chapter numbers in their squares have their own 10 px floor), the year flag's handle at least 44 px tall.
+ */
+for (const path of [ '/timeline', '/timeline/regions', '/timeline/prophecies', '/timeline/spiral', '/timeline/map' ]) {
+   test(`timeline 1024 touch: chart text at least 11px, flag handle 44px (${path})`, async ({ page }, testInfo) => {
+      test.skip(!isMobileProject(testInfo));
+      await page.setViewportSize({ width: 1024, height: 768 });
+      await gotoReady(page, path);
+      await page.waitForTimeout(400);
+      const measured = await page.evaluate(() => {
+         const small: string[] = [];
+         for (const text of document.querySelectorAll<SVGTextElement>('main svg text:not(.main-number)')) {
+            const style = getComputedStyle(text), ctm = text.getScreenCTM();
+            if (!ctm || style.visibility === 'hidden' || style.display === 'none' || !text.textContent?.trim()) continue;
+            if (text.closest('[visibility="hidden"], [display="none"]') || text.getBBox().width === 0) continue;
+            const px = parseFloat(style.fontSize) * Math.hypot(ctm.a, ctm.b);
+            if (px < 11 - 0.05) small.push(`${text.textContent.trim().slice(0, 30)} ${px.toFixed(1)}px`);
+         }
+         const flags = [ ...document.querySelectorAll('main .tl-year-flag-hit') ].map(hit => hit.getBoundingClientRect().height);
+         return { small: small.slice(0, 10), count: small.length, flags };
+      });
+      expect(measured.small, `${measured.count} labels under 11px`).toEqual([]);
+      for (const height of measured.flags) expect(height).toBeGreaterThanOrEqual(44 - 0.5);
+      // No sideways overflow of the page itself: the chart scrolls inside its own region.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+   });
+}
+
 for (const route of ROUTES) {
    test(`sweep ${route.name} (${route.path})`, async ({ page }, testInfo) => {
       // axe on the largest pages (the verse map, 1,189 heatmap cells) takes several seconds per theme.

@@ -223,8 +223,9 @@ export function MapCanvas(props: MapCanvasProps): React.ReactElement {
       cancelPinch();
    }, [ view ]);
    useLayoutEffect(() => cancelPinch, []);
-   // A tablet draws the 900:560 stage smaller than 900px: labels grow in viewBox units to stay 11px on screen (1.3).
-   const shown = useStageSize(surface, narrow, true);
+   // A stage drawn smaller than 900px (a tablet, a narrow desktop column): labels grow in viewBox units to stay 11px on
+   // screen (1.3), at every width (final audit I-5: 7.6px at 1024).
+   const shown = useStageSize(surface, true, true);
    const labelScale = shown ? Math.max(1, size.w / shown.w) : 1;
    const onSize = useRef(props.onSize);
    useLayoutEffect(() => { onSize.current = props.onSize; }, [ props.onSize ]);

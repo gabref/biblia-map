@@ -325,6 +325,74 @@ describe('dictionary parts', () => {
    afterEach(() => {
       vi.doUnmock('virtual:i18n/it-timeline');
       vi.doUnmock('virtual:i18n/en-timeline');
+      vi.doUnmock('virtual:i18n/it-core');
+      vi.useRealTimers();
+   });
+
+   it('switches to English although an English part in use fails, and fills it in when back online (m-5, m-6)', async () => {
+      window.history.replaceState({}, '', '/timeline?lang=it');
+      let fail = true;
+      vi.doMock('virtual:i18n/en-timeline', async (importOriginal) => {
+         if (fail) throw new Error('offline');
+
+         return importOriginal();
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      await i18n.loadMessages('timeline');
+      const { result, unmount } = renderHook(() => ({ locale: i18n.useLocale(), t: i18n.useT() }));
+
+      expect(result.current.t('timeline.set.checked')).toBe('Solo verificata');
+      act(() => i18n.setLocale('en'));
+      // English, as asked: not stuck in Italian with <html lang="en">.
+      await waitFor(() => expect(result.current.locale).toBe('en'));
+      expect(result.current.t('shell.nav.read')).toBe('Read');
+      expect(i18n.isPartLoaded('en', 'timeline')).toBe(false);
+
+      fail = false;
+      act(() => {
+         window.dispatchEvent(new Event('online'));
+      });
+      await waitFor(() => expect(result.current.t('timeline.set.checked')).toBe('Verified only'));
+      unmount();
+   });
+
+   it('fetches a failed page part again after a wait, without leaving the page (m-6)', async () => {
+      let fail = true;
+      vi.doMock('virtual:i18n/en-timeline', async (importOriginal) => {
+         if (fail) throw new Error('offline');
+
+         return importOriginal();
+      });
+      const i18n = await freshI18n();
+
+      await i18n.initI18n();
+      const { result, unmount } = renderHook(() => i18n.useT()('timeline.set.checked'));
+
+      vi.useFakeTimers({ toFake: [ 'setTimeout', 'clearTimeout' ] });
+      await expect(i18n.loadMessages('timeline')).rejects.toThrow();
+      expect(result.current).toBe('timeline.set.checked');
+
+      fail = false;
+      await act(async () => {
+         await vi.advanceTimersByTimeAsync(4_000);
+      });
+      vi.useRealTimers();
+      await waitFor(() => expect(result.current).toBe('Verified only'));
+      unmount();
+   });
+
+   it('renders English (and says so) when the Italian core cannot be fetched at boot (m-8)', async () => {
+      window.history.replaceState({}, '', '/?lang=it');
+      vi.doMock('virtual:i18n/it-core', () => {
+         throw new Error('offline');
+      });
+      const i18n = await freshI18n();
+
+      await expect(i18n.initI18n()).resolves.toBe('en');
+      expect(i18n.getRenderedLocale()).toBe('en');
+      expect(i18n.t('shell.nav.read')).toBe('Read');
    });
 
    it('warming a part does not make a language switch wait for it', async () => {

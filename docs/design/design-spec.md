@@ -133,7 +133,7 @@ against the canvas in both themes.
 | `--selected` (= select) | The studied verse / the selected mark |
 | `--viz-bar`, `--viz-bar-track` | Single-series magnitude bars (always one hue, never a gradient) |
 | `--viz-canvas`, `--viz-grid`, `--viz-label`, `--viz-node-ring` | Graph surface, dot grid, labels, node outline |
-| `--canon-law`, `-history`, `-poetry`, `-prophets` | Hebrew-Aramaic Scriptures — warm family |
+| `--canon-law`, `-history`, `-poetry`, `-prophets` | Hebrew-Aramaic Scriptures — warm family (Prophets is rose-plum, not red: red is for danger only) |
 | `--canon-gospels`, `-letters`, `-revelation` | Christian Greek Scriptures — cool family |
 
 Rules: direction is never encoded by colour alone (pair with an arrow, a label or position).

@@ -8,7 +8,7 @@ import { labelBox } from '../../../timeline/scale/ticks';
 import type { EntryRef } from '../../../timeline/data/store';
 import type { Chapter, Instant, Person, TimelineEvent, When } from '../../../timeline/contract';
 import { createTimeScale } from '../../../timeline/scale/timeScale';
-import { barShape, bookLabels, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
+import { barShape, bookLabels, fillAxisHoles, respaceTicks, regionEras, regionScale, yearsPerUnit, yearX, type LaneContent, budgetCollapsed, fadesEnd, fadesStart, periodBounds, chartLayout, chapterDotSize, contemporaries, defaultCollapsed, PHONE_OPEN_BUDGET, emptyLanes, laneContents, regionTicks, selectedYears, stripIntensity, stripLabels, notableYears, yearCounts, LANE_TYPES, VIEW_WIDTH } from './regionsLayout';
 
 let store: TimelineStore;
 // Every test gets its own store: clearTimelineCache() drops the cached stores, and the fetch mock answers with fresh JSON,
@@ -274,10 +274,10 @@ describe('regionTicks (R-1)', () => {
    });
 });
 
-describe('regionTicks: the era by the Main view’s rule at every width (design review N-1, M-2)', () => {
+describe('regionTicks: the era placed as on the Main view at every width (design review N-1, M-2, R5-2)', () => {
    const era = (t: { label: string; year: number }) => t.year > 0 || /B\.C\.E\./.test(t.label);
    const phone = (window: [ number, number ]) => regionTicks(regionScale(store.core().axis, [], window), 'en',
-      { selected: [], notable: [] }, { scroll: true }).filter(t => t.label);
+      { selected: [], notable: [] }, { scroll: true, repeat: true }).filter(t => t.label);
    const slices = (ticks: ReturnType<typeof phone>) => {
       const out: Array<typeof ticks> = [];
       // From the end of the lane-name gutter (150 units, one px each on a phone) to the right edge.
@@ -300,7 +300,7 @@ describe('regionTicks: the era by the Main view’s rule at every width (design 
    });
    it('labels are bare between the carriers, and never overlap at the size they are drawn', () => {
       for (const [ font, scroll ] of [ [ 11, true ], [ 11, false ], [ 13, false ] ] as const) {
-         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll });
+         const ticks = regionTicks(regionScale(store.core().axis, [], [ -1011, -426 ]), 'en', { selected: [], notable: [] }, { font, scroll, repeat: scroll });
          const shown = ticks.filter(t => t.label);
          expect(shown.filter(t => !era(t)).length).toBeGreaterThan(0);
          shown.forEach((t, i) => { if (i) expect(labelBox(t, font)[0] - labelBox(shown[i - 1], font)[1]).toBeGreaterThanOrEqual(8 - 1e-9); });
@@ -308,9 +308,31 @@ describe('regionTicks: the era by the Main view’s rule at every width (design 
    });
    it('a wider drawing than the screen asks the era more often in drawing units', () => {
       const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
-      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx })
+      const carriers = (unitsPerPx: number) => regionTicks(scale, 'en', { selected: [], notable: [] }, { unitsPerPx, repeat: true })
          .filter(t => t.label && /B\.C\.E\./.test(t.label)).length;
       expect(carriers(0.5)).toBeGreaterThan(carriers(1.5));
+   });
+   it('a year the phone fill adds keeps 36 units from every tick mark, labelled or not (R5-3)', () => {
+      let total = 0;
+      for (const window of [ [ -1011, -426 ], [ -300, 100 ], [ -700, -500 ] ] as Array<[ number, number ]>) {
+         const scale = regionScale(store.core().axis, [], window);
+         const raw = scale.ticks(36, 'en', { selected: [ -600 ], notable: [] });
+         const filled = fillAxisHoles(raw, scale, 'en');
+         const old = new Set(raw.map(t => t.year)), added = filled.filter(t => !old.has(t.year));
+         for (const t of added) for (const o of filled) if (o !== t) expect(Math.abs(o.x - t.x)).toBeGreaterThanOrEqual(36);
+         total += added.length;
+      }
+      expect(total).toBeGreaterThan(0);
+   });
+   it('a wide mouse screen does not repeat the era: the first label and next to C.E. only, as Main (R5-2)', () => {
+      const scale = regionScale(store.core().axis, [], [ -1011, -426 ]);
+      const era = regionTicks(scale, 'en', { selected: [], notable: [] }).filter(t => t.label && /B\.C\.E\./.test(t.label));
+      expect(era).toHaveLength(1);
+      const toCe = regionTicks(regionScale(store.core().axis, [], [ -300, 100 ]), 'en', { selected: [], notable: [] }).filter(t => t.label);
+      const ce = toCe.filter(t => t.year > 0).map(t => t.x);
+      const far = toCe.filter(t => t.year <= 0 && t !== toCe[0] && !ce.some(x => Math.abs(x - t.x) < 180));
+      expect(far.length).toBeGreaterThan(0);
+      for (const t of far) expect(t.label).not.toMatch(/B\.C\.E\./);
    });
 });
 
@@ -369,6 +391,18 @@ describe('stripLabels (selected years are never hidden)', () => {
    it('has no clash when the selected year is clear of the flag', () => {
       expect(stripLabels([ tick(-646, 500, 'selected') ], { start: 60, end: 300 }).clash).toBe(false);
       expect(stripLabels([ tick(-646, 100, 'selected') ], null).labels).toHaveLength(1);
+   });
+   it('a C.E. flag over the era carrier: the bare B.C.E. label left of it takes the era, or gives way (design P-1)', () => {
+      // "100 B.C.E. | 50 | [2 B.C.E. under a 48 C.E. flag]".
+      const axis = [ { ...tick(-99, 100, 'round'), label: '100 B.C.E.' }, tick(-49, 200, 'round'), { ...tick(-1, 300, 'round'), label: '2 B.C.E.' } ];
+      const flag = { start: 270, end: 360 };
+      const dressed = stripLabels(axis, flag, 11, { year: 48, locale: 'en' }).labels;
+      expect(dressed.map(t => t.label)).toEqual([ '100 B.C.E.', '50 B.C.E.' ]);
+      // No room for the wider text: the bare label goes too.
+      const tight = stripLabels(axis, { start: 225, end: 360 }, 11, { year: 48, locale: 'en' }).labels;
+      expect(tight.map(t => t.label)).toEqual([ '100 B.C.E.' ]);
+      // A B.C.E. flag changes nothing.
+      expect(stripLabels(axis, flag, 11, { year: -20, locale: 'en' }).labels.map(t => t.label)).toEqual([ '100 B.C.E.', '50' ]);
    });
 });
 

@@ -296,32 +296,46 @@ export function notableYears(contents: readonly LaneContent[]): NotableYear[] {
 /**
  * The labelled ticks the cursor strip draws. Labels under the year flag (and its caption) give way, except the
  * selected years: those are never hidden (owner rule), so `clash` says the caption must give way instead.
+ * With `era` (the flag's year): when the flag names a C.E. year and the nearest label left of it is a bare B.C.E.
+ * number (the label that carried the era is under the flag), that label takes the era if its wider text fits, else it
+ * gives way too (design review P-1). Nothing changes while the flag is on a B.C.E. year.
  */
-export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT): { labels: Tick[]; clash: boolean } {
+export function stripLabels(ticks: readonly Tick[], avoid: { start: number; end: number } | null, font = TICK_FONT,
+   era?: { year: number; locale: Locale }): { labels: Tick[]; clash: boolean } {
    const labelled = ticks.filter(tick => tick.label && !tick.minor);
    if (!avoid) return { labels: labelled, clash: false };
    const under = (tick: Tick) => { const [ from, to ] = labelBox(tick, font); return !(to < avoid.start || from > avoid.end); };
-   return { labels: labelled.filter(tick => tick.kind === 'selected' || !under(tick)),
-      clash: labelled.some(tick => tick.kind === 'selected' && under(tick)) };
+   const labels = labelled.filter(tick => tick.kind === 'selected' || !under(tick)).sort((a, b) => a.x - b.x);
+   const clash = labelled.some(tick => tick.kind === 'selected' && under(tick));
+   if (!era || era.year <= 0) return { labels, clash };
+   const i = labels.map((tick, j) => (tick.row ?? 0) === 0 && labelBox(tick, font)[1] < avoid.start ? j : -1).reduce((a, b) => Math.max(a, b), -1);
+   const near = labels[i];
+   if (!near || near.year > 0 || near.kind === 'selected' || near.label !== tickLabel(near.year, era.locale, false)) return { labels, clash };
+   const dressed = { ...near, label: tickLabel(near.year, era.locale, true) }, box = labelBox(dressed, font);
+   const fits = box[1] + TICK_LABEL_GAP <= avoid.start && labels.every((tick, j) => j === i || (tick.row ?? 0) !== 0
+      || box[1] + TICK_LABEL_GAP <= labelBox(tick, font)[0] || box[0] >= labelBox(tick, font)[1] + TICK_LABEL_GAP);
+   return { labels: fits ? labels.map((tick, j) => j === i ? dressed : tick) : labels.filter((_, j) => j !== i), clash };
 }
 
 export interface RegionAxis { selected: readonly number[]; notable: readonly NotableYear[] }
 /**
  * How the axis is drawn: `font`, the label size in drawing units; `unitsPerPx`, drawing units per screen pixel;
  * `scroll`, the chart scrolls inside a narrower screen (phones), where the holes between labels are filled
- * (`fillAxisHoles`).
+ * (`fillAxisHoles`); `repeat`, the era comes back every ERA_EVERY_PX (phones and touch screens, as Main's `every:
+ * touch`; a wide mouse screen has it on the first label and next to C.E. only).
  */
-export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean }
+export interface RegionAxisDrawing { font?: number; unitsPerPx?: number; scroll?: boolean; repeat?: boolean }
 
 /**
  * The year axis of the lanes and of the cursor strip (R-1): the shared ticks, selected and busy years first, spaced
- * again at `font` when it is not the default (`respaceTicks`), with the era by the Main view's rule at every width
- * (`placeEraLabels`, design review N-1): bare numbers, the era again every ERA_EVERY_PX on screen and next to C.E.
+ * again at `font` when it is not the default (`respaceTicks`), with the era placed as on the Main view at every width
+ * (`placeEraLabels`, design review N-1, R5-2): bare numbers, the era on the first label, next to C.E., and with `repeat`
+ * again every ERA_EVERY_PX on screen.
  */
-export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false }: RegionAxisDrawing = {}): Tick[] {
+export function regionTicks(scale: TimeScale, locale: Locale, axis?: RegionAxis, { font = TICK_FONT, unitsPerPx = 1, scroll = false, repeat = false }: RegionAxisDrawing = {}): Tick[] {
    const ticks = scale.ticks(TICK_MIN_PX, locale, axis);
    const spaced = font === TICK_FONT ? ticks : respaceTicks(ticks, font);
-   const era = { locale, font, every: ERA_EVERY_PX * unitsPerPx };
+   const era = { locale, font, nearCe: ERA_EVERY_PX * unitsPerPx, repeat: repeat ? ERA_EVERY_PX * unitsPerPx : undefined };
    const dressed = placeEraLabels(spaced, era);
    // The holes are filled around the labels as they are drawn (with their era), then the era is placed again.
    return scroll ? placeEraLabels(fillAxisHoles(dressed, scale, locale, { font }), era) : dressed;
@@ -334,8 +348,8 @@ export const SCROLL_HOLE = 64;
 /**
  * Round years in the holes of an axis (design review M-2): between two labels (or a label and an end of the main zone)
  * more than `hole` apart, round years go in, coarse steps first, wherever their labels fit, until the hole is closed;
- * each keeps TICK_MIN_PX from the marks and TICK_LABEL_GAP from the labels beside it. A blanked tick on such a year gets its label
- * back. Labels are bare B.C.E. numbers (`placeEraLabels` dresses them after) and C.E. years with the era.
+ * each keeps TICK_MIN_PX from every tick mark of the main zone (the lanes draw a gridline for each, labelled or not) and
+ * TICK_LABEL_GAP from the labels beside it. A blanked tick on such a year gets its label back. Labels are bare B.C.E. numbers (`placeEraLabels` dresses them after) and C.E. years with the era.
  */
 export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: Locale,
    { hole = SCROLL_HOLE, font = TICK_FONT }: { hole?: number; font?: number } = {}): Tick[] {
@@ -350,6 +364,9 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
    const edges: Edge[] = [ { x: start, year: first, box: [ start, start ], end: true },
       ...labelled.map(tick => ({ x: tick.x, year: tick.year, box: labelBox(tick, font) })), { x: end, year: last, box: [ end, end ], end: true } ];
    const apart = (a: Edge, b: Edge) => !!(a.end || b.end) || (b.x - a.x >= TICK_MIN_PX && b.box[0] - a.box[1] >= TICK_LABEL_GAP);
+   // Unlabelled marks count too (review R5-3); a blanked tick on the same year is the one that gets its label back.
+   const marks = out.filter(tick => tick.zone === 'main' && !tick.minor && !tick.label);
+   const clearOfMarks = (year: number, x: number) => marks.every(m => m.year === year || Math.abs(m.x - x) >= TICK_MIN_PX);
    const make = (year: number): Tick | null => {
       const x = scale.x(year);
       if (x === null || !Number.isFinite(x) || x < start || x > end) return null;
@@ -367,7 +384,7 @@ export function fillAxisHoles(ticks: readonly Tick[], scale: TimeScale, locale: 
       for (const step of MAIN_STEPS.filter(step => step < right.year - left.year && step * perYear >= TICK_MIN_PX / 2).reverse()) {
          for (const year of roundYears(Math.ceil(left.year) + 1, Math.floor(right.year) - 1, step)) {
             const tick = make(year);
-            if (!tick) continue;
+            if (!tick || !clearOfMarks(year, tick.x)) continue;
             const edge = { x: tick.x, year, box: labelBox(tick, font) };
             const after = chain.findIndex(c => c.x > tick.x);
             if (after <= 0 || chain[after - 1].x === tick.x || !apart(chain[after - 1], edge) || !apart(edge, chain[after])) continue;

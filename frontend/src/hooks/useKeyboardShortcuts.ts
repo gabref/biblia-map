@@ -5,10 +5,13 @@
  *   ?                    shortcuts help
  *   [  /  ]              previous / next verse (verse route only; see routing/verseStep.ts)
  *   b                    save / unsave the current verse (verse route only)
+ *   g then h s r i t m   go to Home, Study, Read, Insights, Timeline, My study (within 1 s)
  *   Esc                  closes the top-most overlay (native <dialog> behaviour)
  *
  * Single-key shortcuts are ignored while typing in a field (useHotkey).
  */
+import { useEffect, useRef } from 'react';
+
 import { useHotkey } from './useHotkey';
 import { navigate, verseHref, type RouteParams, type VerseLocation } from '../routing/routes';
 import { loadStudyStore } from './useStudySummary';
@@ -22,8 +25,25 @@ export interface ShortcutDefinition {
       | 'home.shortcuts.prevVerse'
       | 'home.shortcuts.nextVerse'
       | 'home.shortcuts.bookmark'
-      | 'home.shortcuts.close';
+      | 'home.shortcuts.close'
+      | 'shell.shortcuts.goTo';
 }
+
+/** Pages reachable with `g` then a letter. */
+export type GoToTarget = 'home' | 'verse' | 'read' | 'insights' | 'timeline' | 'study';
+
+/** Second key of a "go to" sequence → page. */
+export const GO_TO_KEYS: Readonly<Record<string, GoToTarget>> = {
+   h: 'home',
+   s: 'verse',
+   r: 'read',
+   i: 'insights',
+   t: 'timeline',
+   m: 'study',
+};
+
+/** How long `g` waits for its second key. */
+export const GO_TO_TIMEOUT_MS = 1000;
 
 /** For the `?` help sheet. `mod` renders as ⌘ on Apple platforms, Ctrl elsewhere. */
 export const SHORTCUTS: readonly ShortcutDefinition[] = [
@@ -32,6 +52,7 @@ export const SHORTCUTS: readonly ShortcutDefinition[] = [
    { keys: [ '[' ], description: 'home.shortcuts.prevVerse' },
    { keys: [ ']' ], description: 'home.shortcuts.nextVerse' },
    { keys: [ 'B' ], description: 'home.shortcuts.bookmark' },
+   { keys: [ 'g', 'h s r i t m' ], description: 'shell.shortcuts.goTo' },
    { keys: [ '?' ], description: 'home.shortcuts.help' },
    { keys: [ 'Esc' ], description: 'home.shortcuts.close' },
 ];
@@ -51,8 +72,14 @@ export interface KeyboardShortcutsOptions {
    verseCount?: (bookNumber: number, chapterNumber: number) => number | undefined;
    /** Called after `b` toggles the bookmark; `saved` is the new state. */
    onBookmarkToggled?: (verse: VerseLocation, saved: boolean) => void;
+   /** Where each "go to" page is (the shell's nav hrefs, which keep the dataset and last verse). */
+   goTo?: Partial<Record<GoToTarget, string>>;
    /** Disable everything (e.g. while a modal owns the keyboard). */
    enabled?: boolean;
+}
+
+function isTypingTarget(target: EventTarget | null): boolean {
+   return target instanceof HTMLElement && (target.isContentEditable || [ 'INPUT', 'TEXTAREA', 'SELECT' ].includes(target.tagName));
 }
 
 export function useKeyboardShortcuts({
@@ -62,8 +89,52 @@ export function useKeyboardShortcuts({
    params,
    verseCount,
    onBookmarkToggled,
+   goTo,
    enabled = true,
 }: KeyboardShortcutsOptions): void {
+   const goToRef = useRef(goTo);
+
+   useEffect(() => {
+      goToRef.current = goTo;
+   });
+
+   // `g` then a letter within GO_TO_TIMEOUT_MS. Ignored while typing and with modifiers.
+   useEffect(() => {
+      if (!enabled) {
+         return undefined;
+      }
+
+      let pendingSince: number | null = null;
+
+      const handleKeyDown = (event: KeyboardEvent): void => {
+         if (event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented || isTypingTarget(event.target)) {
+            pendingSince = null;
+
+            return;
+         }
+
+         const key = event.key.toLowerCase();
+
+         if (pendingSince !== null && Date.now() - pendingSince <= GO_TO_TIMEOUT_MS) {
+            pendingSince = null;
+            const href = key in GO_TO_KEYS ? goToRef.current?.[GO_TO_KEYS[key]] : undefined;
+
+            if (href) {
+               event.preventDefault();
+               navigate(href);
+
+               return;
+            }
+         }
+
+         pendingSince = key === 'g' && !event.shiftKey ? Date.now() : null;
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+
+      return () => window.removeEventListener('keydown', handleKeyDown);
+   }, [ enabled ]);
+
    useHotkey('/', () => onOpenSearch(), { enabled });
    useHotkey('k', () => onOpenSearch(), { mod: true, enabled });
    useHotkey('?', () => onOpenHelp(), { enabled });

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { onVerseStep } from '../routing/verseStep';
 import { __resetStudyStoreForTests, isBookmarked } from '../study/store';
-import { useKeyboardShortcuts, type KeyboardShortcutsOptions } from './useKeyboardShortcuts';
+import { GO_TO_TIMEOUT_MS, SHORTCUTS, useKeyboardShortcuts, type KeyboardShortcutsOptions } from './useKeyboardShortcuts';
 
 const verse = { bookNumber: 43, chapterNumber: 3, verseNumber: 16 };
 
@@ -110,5 +110,64 @@ describe('useKeyboardShortcuts', () => {
 
       press('/');
       expect(disabled.onOpenSearch).not.toHaveBeenCalled();
+   });
+
+   describe('"g" then a letter', () => {
+      const goTo = { home: '/', verse: '/verse/john/3/16', read: '/read/john/3', insights: '/insights', timeline: '/timeline', study: '/study' };
+
+      afterEach(() => vi.useRealTimers());
+
+      it('goes to each page and lists the shortcut in the help sheet', () => {
+         setup({ goTo });
+
+         for (const [ letter, path ] of [ [ 'h', '/' ], [ 'r', '/read/john/3' ], [ 'i', '/insights' ], [ 't', '/timeline' ], [ 'm', '/study' ], [ 's', '/verse/john/3/16' ] ]) {
+            press('g');
+            press(letter);
+            expect(window.location.pathname).toBe(path);
+         }
+
+         expect(SHORTCUTS.some((shortcut) => shortcut.description === 'shell.shortcuts.goTo')).toBe(true);
+      });
+
+      it('needs "g" first, within a second, and not while typing or with modifiers', () => {
+         vi.useFakeTimers({ toFake: [ 'Date' ] });
+         setup({ goTo });
+         const input = document.createElement('input');
+
+         document.body.append(input);
+
+         press('i');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         press('g', {}, input);
+         press('i', {}, input);
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         press('g', { ctrlKey: true });
+         press('i');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         press('g');
+         vi.advanceTimersByTime(GO_TO_TIMEOUT_MS + 1);
+         press('i');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         press('g');
+         press('x');
+         press('i');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+
+         press('g');
+         press('g');
+         press('i');
+         expect(window.location.pathname).toBe('/insights');
+      });
+
+      it('is off when disabled', () => {
+         setup({ goTo, enabled: false });
+         press('g');
+         press('m');
+         expect(window.location.pathname).toBe('/verse/john/3/16');
+      });
    });
 });

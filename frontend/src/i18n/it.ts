@@ -63,6 +63,7 @@ export const it: Messages = {
    'shell.dataset.name.nwtsty': 'Bibbia per lo studio',
    'shell.dataset.name.nwt': 'Traduzione del Nuovo Mondo',
    'shell.dataset.name.rbi8': 'Bibbia con riferimenti',
+   'shell.shortcuts.goTo': 'Vai a Home, Studio, Leggi, Statistiche, Linea del tempo, Il mio studio',
    'shell.search.short': 'Cerca un versetto',
    'shell.settings.open': 'Edizione e aspetto',
    'shell.settings.edition': 'Edizione',

@@ -68,6 +68,7 @@ export const en = {
    'shell.dataset.name.nwtsty': 'Study Bible',
    'shell.dataset.name.nwt': 'New World Translation',
    'shell.dataset.name.rbi8': 'Reference Bible',
+   'shell.shortcuts.goTo': 'Go to Home, Study, Read, Insights, Timeline, My study',
    'shell.search.short': 'Search a verse',
    'shell.settings.open': 'Edition and display',
    'shell.settings.edition': 'Edition',

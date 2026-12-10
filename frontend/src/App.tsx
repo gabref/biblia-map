@@ -378,23 +378,6 @@ export function App(): React.ReactElement {
       [ verseCounts, datasetId ],
    );
 
-   useKeyboardShortcuts({
-      onOpenSearch: () => {
-         setHelpOpen(false);
-         setPaletteOpen(true);
-      },
-      onOpenHelp: () => {
-         if (!paletteOpen) setHelpOpen(true);
-      },
-      verse: currentVerse,
-      params: linkParams,
-      verseCount,
-      onBookmarkToggled: (verse, saved) => {
-         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
-      },
-      enabled: !paletteOpen,
-   });
-
    const handleDatasetChange = (nextId: string): void => {
       storeDatasetId(nextId);
       setStoredDatasetId(nextId);
@@ -422,6 +405,24 @@ export function App(): React.ReactElement {
       ];
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [ linkParams, lastVisited, currentVerse?.bookNumber, currentVerse?.chapterNumber, currentVerse?.verseNumber, route ]);
+
+   useKeyboardShortcuts({
+      onOpenSearch: () => {
+         setHelpOpen(false);
+         setPaletteOpen(true);
+      },
+      onOpenHelp: () => {
+         if (!paletteOpen) setHelpOpen(true);
+      },
+      verse: currentVerse,
+      params: linkParams,
+      verseCount,
+      onBookmarkToggled: (verse, saved) => {
+         toast({ title: t(saved ? 'home.shortcuts.saved' : 'home.shortcuts.unsaved', { ref: verseLabel(verse, locale) }), tone: saved ? 'success' : 'neutral' });
+      },
+      goTo: Object.fromEntries(navItems.map((item) => [ item.id, item.href ])),
+      enabled: !paletteOpen,
+   });
 
    const routeNav: NavId | null =
       !isStyleguide && (route.name === 'home' || route.name === 'verse' || route.name === 'read' || route.name === 'insights' || route.name === 'study'

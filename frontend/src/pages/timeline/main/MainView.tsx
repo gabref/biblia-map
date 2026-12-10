@@ -21,7 +21,7 @@ import { FIRST_FILES, type TimelineViewProps } from '../../../timeline/views';
 import { ChapterHeader, WhoSpeaksBar } from './ChapterHeader';
 import { ChapterDetail } from './ChapterDetail';
 import { MainChart } from './MainChart';
-import { defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, type MainOptions } from './MainControls';
+import { createNoteSink, defaultOptions, filterCount, MainActions, MainControls, MainZoomBar, useNoteSink, type MainOptions } from './MainControls';
 import { defaultWidths, mainLanes, mainScale, markVisible, type MainLane, type MainWindow } from './mainLayout';
 import { formatTarget, parseTarget, type Target } from './whoSpeaks';
 
@@ -108,7 +108,8 @@ function MainContent({ store, params, datasetId, book, onBook, books, options, o
    }, [rawWindow]);
    const [hover, setHover] = useState<string | null>(null);
    const [lanes, setLanes] = useState<Set<MainLane>>(() => new Set(mainLanes));
-   const [yearNote, setYearNote] = useState('');
+   const [yearNote] = useState(createNoteSink);
+   const setYearNote = useNoteSink(yearNote);
    const [marksNote, setMarksNote] = useState<'enlarged' | 'numbered' | null>(null);
    const zones = useZoneWidths(defaultWidths, { total: 1092, mainMin: 520 });
    const { gap, modern, future } = zones.widths;

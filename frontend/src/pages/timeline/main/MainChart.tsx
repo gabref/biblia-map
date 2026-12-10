@@ -416,29 +416,47 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       const direct = near.find(m => m.inside && markById.get(m.id)!.cell >= 13);
       return direct ? [direct.id] : near.slice(0, TAP_LIST_MAX).map(m => m.id);
    }
-   const hot = new Set<string>();
-   const selected = target && 'id' in target ? target.id : null;
-   for (const c of store.chapters()) if (c.id === focus || pins.includes(c.id)) {
-      [...c.writers, ...c.prophecies].forEach(id => hot.add(id));
-      for (const r of c.refersTo ?? []) {
-         if (r.target === 'person') hot.add(r.person);
-         if (r.target === 'event') hot.add(r.event);
+   // Perf (I-5): what is lit and the lanes' packing depend on the selection and the window, never on the year line.
+   const pinKey = pins.join(' ');
+   const { hot, peopleHot } = useMemo(() => {
+      const hot = new Set<string>();
+      for (const c of store.chapters()) if (c.id === focus || pins.includes(c.id)) {
+         [...c.writers, ...c.prophecies].forEach(id => hot.add(id));
+         for (const r of c.refersTo ?? []) {
+            if (r.target === 'person') hot.add(r.person);
+            if (r.target === 'event') hot.add(r.event);
+         }
       }
-   }
-   const peopleHot = new Set(hot);
-   if (target?.kind === 'person') peopleHot.add(target.id);
-   const events = store.events().filter(e => e.kind === 'event' && (minor || e.importance !== 'minor'));
-   const bible = lanes.has('events') ? eventRows(events.filter(e => e.scope === 'bible'), scale, locale, hot, selected, 6) : [];
-   const world = lanes.has('world') ? eventRows(events.filter(e => e.scope === 'world'), scale, locale, hot, selected, 3) : [];
-   const people = lanes.has('people') ? packPeople(store.people().filter(p => minor || p.importance !== 'minor'), scale, { hot: peopleHot, maxRows: 6, locale }) : [];
-   const powers = lanes.has('world') ? store.core().groups.flatMap(group => {
-      const span = group.scope === 'world' && pixels(group.when, scale);
-      if (!span) return [];
-      return [{ group, ...span }];
-   }) : [];
+      const peopleHot = new Set(hot);
+      if (target?.kind === 'person') peopleHot.add(target.id);
+      return { hot, peopleHot };
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- pins by content
+   }, [store, store.version, focus, pinKey, target]);
+   const selected = target && 'id' in target ? target.id : null;
+   const { bible, world, people, powers } = useMemo(() => {
+      const events = store.events().filter(e => e.kind === 'event' && (minor || e.importance !== 'minor'));
+      return {
+         bible: lanes.has('events') ? eventRows(events.filter(e => e.scope === 'bible'), scale, locale, hot, selected, 6) : [],
+         world: lanes.has('world') ? eventRows(events.filter(e => e.scope === 'world'), scale, locale, hot, selected, 3) : [],
+         people: lanes.has('people') ? packPeople(store.people().filter(p => minor || p.importance !== 'minor'), scale, { hot: peopleHot, maxRows: 6, locale }) : [],
+         powers: lanes.has('world') ? store.core().groups.flatMap(group => {
+            const span = group.scope === 'world' && pixels(group.when, scale);
+            return span ? [{ group, ...span }] : [];
+         }) : [],
+      };
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- the store's files load in place (version)
+   }, [store, store.version, lanes, scale, locale, hot, peopleHot, selected, minor, peopleFile.status, eventsFile.status]);
    const yearX = year !== null && scale.visible(year, year) ? scale.x(year) : null;
    const alive = (lo: number | null, hi: number | null) => yearX !== null && year !== null && (lo ?? -Infinity) <= year && (hi ?? Infinity) >= year;
+   // Only these flags follow the year: the lanes redraw when an entry starts or stops being live, not on every step.
    const livePeople = new Set(people.filter(p => { const life = lifeExtent(p.person)!; return alive(life.lo, life.hi); }).map(p => p.person.id));
+   const tolerance = yearX === null || year === null ? 0 : Math.max(0.5,
+      Math.abs((scale.invert(yearX + 2) ?? year) - (scale.invert(yearX - 2) ?? year)) / 2);
+   const liveEvents = new Set([...bible, ...world].filter(({ event }) => {
+      const { lo, hi } = whenBounds(event.when);
+      return alive(lo === null ? null : lo - tolerance, hi === null ? null : hi + tolerance);
+   }).map(e => e.event.id));
+   const liveKey = [...liveEvents, '|', ...livePeople].join(' ');
    const yearNote = yearX === null || year === null ? '' : t('timeline.main.yearLineNote', { year: formatYear(year, locale), count: livePeople.size });
    useEffect(() => { onYearNote?.(yearNote); }, [yearNote, onYearNote]);
 
@@ -506,7 +524,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
       }
       pick(axisTarget(x, scale, notable));
    }
-   const handlers = useCommittedRef({ chapterHit });
+   const handlers = useCommittedRef({ chapterHit, entryHit });
    const curves = useMemo(() => lanes.has('writing') ? chapters.flatMap(ch => chapterCurves(ch, scale, {
       prophecyLane: lanes.has('prophecies'), hideLow: options.hideLow, edgeX: scale.end - 5,
    }).map(c => {
@@ -656,12 +674,9 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const drawn: Range = window ?? [ axis.start, axis.end ];
    function renderEvent(item: typeof bible[number], y: number) {
       const { event, x1, x2, name, label } = item, color = paletteVar(event.color);
-      const { lo, hi } = whenBounds(event.when);
-      const tolerance = yearX === null || year === null ? 0 : Math.max(0.5,
-         Math.abs((scale.invert(yearX + 2) ?? year) - (scale.invert(yearX - 2) ?? year)) / 2);
-      const live = alive(lo === null ? null : lo - tolerance, hi === null ? null : hi + tolerance), lit = hot.has(event.id), isSelected = selected === event.id;
+      const live = liveEvents.has(event.id), lit = hot.has(event.id), isSelected = selected === event.id;
       const r = lit || live ? 4.2 : event.importance === 'major' ? 3.9 : 3.3;
-      return <g key={event.id} {...entryHit('event', event.id, name, formatDated(event.when, locale))}>
+      return <g key={event.id} {...lazyHit('event', event.id, name, formatDated(event.when, locale))}>
          <rect x={x1 - 6} y={y-7} width={Math.max(14, x2-x1 + 12 + (label ? textWidth(name) + 3 : 0))} height={14}
             fill={isSelected ? 'var(--select-soft)' : 'transparent'} stroke={isSelected ? 'var(--gilt)' : 'none'} rx={3} />
          {lit && <path data-main-pinch-glyph="" d={diamond(x1, y, r+2.6)} stroke="var(--gilt)" fill="none" />}
@@ -670,6 +685,37 @@ export function MainChart(props: MainChartProps): React.ReactElement {
          {label && <text x={x2+8} y={y+4} style={{ fill: `color-mix(in oklab, ${color} 48%, var(--ink))`, fontWeight: live || lit ? 700 : 500 }}>{name}</text>}
       </g>;
    }
+   /** entryHit for a memoised layer: the handlers of the latest render, looked up when the event happens. */
+   function lazyHit(...args: Parameters<typeof entryHit>) {
+      return { className: 'main-hit', onPointerEnter: (e: React.PointerEvent) => handlers.current.entryHit(...args).onPointerEnter(e),
+         onPointerLeave: () => handlers.current.entryHit(...args).onPointerLeave(),
+         onClick: (e: React.MouseEvent) => handlers.current.entryHit(...args).onClick(e) };
+   }
+   // Lanes memoised on what is live (I-5): a year step that changes no live entry draws nothing new here.
+   const laneLayer = useMemo(() => <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
+      {bible.map(e => renderEvent(e, offsets.events! + 22 + e.row*15))}
+      {people.map(p => {
+         const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
+         const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
+         return <g key={p.person.id} {...lazyHit('person', p.person.id, name, formatDated({ from: p.person.born, to: p.person.died }, locale))}>
+            {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name)) + 8}
+               height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
+            <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
+            <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={color} opacity={lit || live ? 1 : 0.62} />
+         </g>;
+      })}
+      {powers.map(({ group, x1, x2 }) => {
+         const name = txt(group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
+         const max = Math.floor((x2-x1-4)/6);
+         return <g key={group.id} {...lazyHit('group', group.id, name, formatDated(group.when,locale))}>
+            <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
+               stroke={selected === group.id ? 'var(--select)' : color} /><text x={x1+2} y={y+12}>{name.length <= max ? name : max > 0 ? name.slice(0,max-1)+'…' : ''}</text>
+         </g>;
+      })}
+      {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}
+   </WindowTrack>,
+   // eslint-disable-next-line react-hooks/exhaustive-deps -- renderEvent and the live sets follow liveKey
+   [bible, world, people, powers, offsets, scale, hot, peopleHot, selected, locale, liveKey, handlers]);
    return <>
       {[peopleFile, eventsFile].map((file, i) => file.status === 'error' && <ErrorState key={i} title={t('timeline.error.title')} error={file.error} onRetry={file.retry} />)}
       {options.yearLine && <YearLineControls {...{ line, scale, store, window, touch }} />}
@@ -777,28 +823,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
                <rect data-axis-hit="" className="main-hit" x={scale.mainStart} y={referredAxis-12} width={scale.end-scale.mainStart}
                   height={26} fill="transparent" onClick={e => { e.stopPropagation(); selectAxis(localX(e.clientX)); }} />
             </WindowTrack>
-            <WindowTrack width={W} start={scale.mainStart} end={scale.mainEnd} keepRight>
-               {bible.map(e => renderEvent(e, offsets.events! + 22 + e.row*15))}
-               {people.map(p => {
-                  const y = offsets.people! + 30 + p.row*23, lit = peopleHot.has(p.person.id), live = livePeople.has(p.person.id);
-                  const color = lit ? 'var(--gilt)' : paletteVar(p.person.color), name = txt(p.person.name, locale);
-                  return <g key={p.person.id} {...entryHit('person', p.person.id, name, formatDated({ from: p.person.born, to: p.person.died }, locale))}>
-                     {selected === p.person.id && <rect x={p.x1 - 4} y={y - 18} width={Math.max(p.x2 - p.x1, textWidth(name)) + 8}
-                        height={24} rx={3} fill="var(--select-soft)" stroke="var(--select)" />}
-                     <text x={p.x1} y={y-6} style={{ fontWeight: live || lit ? 700 : 500 }}>{name}</text>
-                     <LifeBar {...p} x2={Math.max(p.x1+3,p.x2)} y={y} height={live ? 6 : 4} color={color} opacity={lit || live ? 1 : 0.62} />
-                  </g>;
-               })}
-               {powers.map(({ group, x1, x2 }) => {
-                  const name = txt(group.name, locale), color = paletteVar(group.color), y = offsets.world! + 12;
-                  const max = Math.floor((x2-x1-4)/6);
-                  return <g key={group.id} {...entryHit('group', group.id, name, formatDated(group.when,locale))}>
-                     <rect x={x1} y={y} width={Math.max(2,x2-x1)} height={16} fill={color} fillOpacity={0.26}
-                        stroke={selected === group.id ? 'var(--select)' : color} /><text x={x1+2} y={y+12}>{name.length <= max ? name : max > 0 ? name.slice(0,max-1)+'…' : ''}</text>
-                  </g>;
-               })}
-               {world.map(e => renderEvent(e, offsets.world! + 40 + e.row*13))}
-            </WindowTrack>
+            {laneLayer}
             {lanes.has('writing') && <Pill y={40}>{t('timeline.main.pill.writing')}</Pill>}
             {lanes.has('prophecies') && <Pill y={58}>{t('timeline.main.pill.prophecies')}</Pill>}
             {(['events','people','world','fulfilments'] as const).map(lane => offsets[lane] !== null &&

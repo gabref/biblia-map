@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { DatasetRegistryEntry } from '../types/generated';
-import { datasetName } from './datasetNames';
+import { datasetDescriptionKey } from './datasetNames';
 import { DEFAULT_DATASET_ID, datasetLang, resolveDatasetId } from './datasets';
 
 const available = [ { datasetId: 'nwtsty' }, { datasetId: 'nwtsty-i' }, { datasetId: 'rbi8' } ];
@@ -32,16 +31,9 @@ describe('resolveDatasetId', () => {
 });
 
 describe('dataset names', () => {
-   const entry = (overrides: Partial<DatasetRegistryEntry>): DatasetRegistryEntry =>
-      ({ datasetId: 'x', publicationSymbol: 'abc', publicationYear: 2001, language: 'English', ...overrides }) as DatasetRegistryEntry;
-
-   it('uses friendly names for known editions', () => {
-      expect(datasetName(entry({ datasetId: 'nwtsty-i' }))).toBe('Bibbia per lo studio (IT) 2026');
-   });
-
-   it('builds symbol + year (+ language) for unknown ones', () => {
-      expect(datasetName(entry({}))).toBe('abc 2001');
-      expect(datasetName(entry({ language: 'Spanish', publicationYear: undefined }))).toBe('abc (Spanish)');
+   it('has a one-line description for the known editions only', () => {
+      expect(datasetDescriptionKey('nwtsty-i')).toBe('home.dataset.nwtsty-i');
+      expect(datasetDescriptionKey('abc')).toBeUndefined();
    });
 
    it('maps languages to BCP-47', () => {

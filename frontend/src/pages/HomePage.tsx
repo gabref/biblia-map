@@ -6,6 +6,7 @@
 import { ArrowRight, BarChart3, BookmarkPlus, Network, Search, X } from 'lucide-react';
 import { useState } from 'react';
 
+import { datasetDisplayName } from '../components/DatasetBadge';
 import { Card, IconButton } from '../components/ui';
 import { VerseCard } from '../components/ui/VerseCard';
 import { VerseLink } from '../components/VerseLink';
@@ -13,10 +14,10 @@ import { VerseSearchPanel } from '../components/VerseSearch';
 import { useIdleReady } from '../hooks/useIdleReady';
 import { useInView } from '../hooks/useInView';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { useT, type MessageKey } from '../i18n';
+import { useLocale, useT, type MessageKey } from '../i18n';
 import { cx } from '../lib/cx';
 import { AppLink } from '../routing/AppLink';
-import { datasetDescriptionKey, datasetName } from '../routing/datasetNames';
+import { datasetDescriptionKey } from '../routing/datasetNames';
 import { contributeHref, insightsHref, researchHref, type RouteParams, type VerseLocation } from '../routing/routes';
 import { bookDisplayName, resultHref, searchCitations, useSearchData, useVersePreview, type SearchData } from '../search';
 import { parseVerseKey, useHistory } from '../study/store';
@@ -96,6 +97,7 @@ function ExampleCard({
 
 export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }: HomePageProps): React.ReactElement {
    const t = useT();
+   const locale = useLocale();
    const data = useSearchData(datasetId);
    const history = useHistory();
    const touch = useMediaQuery('(hover: none) and (pointer: coarse)');
@@ -226,7 +228,7 @@ export function HomePage({ datasetId, datasets, onDatasetChange, params, lang }:
                               onChange={() => onDatasetChange(dataset.datasetId)}
                            />
                            <span className="home-edition__body">
-                              <span className="home-edition__name">{datasetName(dataset)}</span>
+                              <span className="home-edition__name">{datasetDisplayName(dataset, locale)}</span>
                               <span className="home-edition__description">
                                  {description ? t(description) : dataset.publicationTitle}
                               </span>

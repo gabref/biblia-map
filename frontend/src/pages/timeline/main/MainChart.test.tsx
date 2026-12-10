@@ -541,6 +541,21 @@ it('keeps the hovered chapter while the pointer has not moved, even if the stack
    fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 130, clientY: 200 });
    expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
 });
+it('lets a scroll under a still pointer end the hover: the chart moved under it (review n-4)', async () => {
+   const { container, props } = await renderChart();
+   const [a, b] = [...container.querySelectorAll('[data-chapter]')];
+   const svg = (a as SVGElement).ownerSVGElement!;
+   const rect = (top: number) => ({ left: 0, top, right: 1128, bottom: top + 900, width: 1128, height: 900, x: 0, y: top, toJSON: () => ({}) });
+   const box = vi.spyOn(svg, 'getBoundingClientRect').mockReturnValue(rect(0));
+   fireEvent.pointerEnter(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(a.getAttribute('data-chapter'));
+   // The wheel scrolled the page by 120px: same point on the screen, another place on the chart.
+   box.mockReturnValue(rect(-120));
+   fireEvent.pointerLeave(a, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(null);
+   fireEvent.pointerEnter(b, { pointerType: 'mouse', clientX: 100, clientY: 200 });
+   expect(props.onHover).toHaveBeenLastCalledWith(b.getAttribute('data-chapter'));
+});
 it('works out the axis fill once per zoom: a new focus (a hover) only lays the plates out again (review n-3)', async () => {
    const { rerender, props } = await renderChart();
    const fill = vi.mocked(layout.axisFill), axis = vi.mocked(layout.layoutAxis);

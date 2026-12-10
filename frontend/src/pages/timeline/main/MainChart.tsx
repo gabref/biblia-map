@@ -313,6 +313,7 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    const chart = useChartScroll(), host = chart.host;
    const visibleSink = useRef<((range: Range | null) => void) | null>(null);
    /** Where the pointer was when the hovered chapter was entered (design n-6). */
+   /** Where the pointer entered the hovered chapter, in chart coordinates (design n-6, review n-4). */
    const hoverAt = useRef<{ key: string; x: number; y: number } | null>(null);
    /** The readout chip's drag, removed on unmount mid-drag (code n-2). */
    const chipDrag = useRef<(() => void) | null>(null);
@@ -423,13 +424,21 @@ export function MainChart(props: MainChartProps): React.ReactElement {
    function chapterHit(key: string, resolve = false) {
       // A touch "hover" would move the focus to the chapter before the tap pins it: only mouse and pen hover.
       // A pointer that has not moved keeps its chapter: lighting a mark can reshuffle a dense stack under a still pointer,
-      // which must not swap the hover (design n-6).
-      const still = (e: React.PointerEvent) => hoverAt.current !== null
-         && Math.abs(e.clientX - hoverAt.current.x) < 1 && Math.abs(e.clientY - hoverAt.current.y) < 1;
+      // which must not swap the hover (design n-6). "Not moved" is over the chart, not on the screen: a scroll under a
+      // still pointer moves it to another place on the chart, so its leave and enter count (review n-4).
+      const at = (e: React.PointerEvent) => {
+         const box = (e.currentTarget as SVGElement).ownerSVGElement?.getBoundingClientRect();
+         return { x: e.clientX - (box?.left ?? 0), y: e.clientY - (box?.top ?? 0) };
+      };
+      const still = (e: React.PointerEvent) => {
+         if (hoverAt.current === null) return false;
+         const p = at(e);
+         return Math.abs(p.x - hoverAt.current.x) < 1 && Math.abs(p.y - hoverAt.current.y) < 1;
+      };
       return { className: 'main-hit', onPointerEnter: (e: React.PointerEvent) => {
             if (e.pointerType === 'touch' || e.buttons || dragging()) return;
             if (still(e) && hoverAt.current!.key !== key) return;
-            hoverAt.current = { key, x: e.clientX, y: e.clientY };
+            hoverAt.current = { key, ...at(e) };
             props.onHover(key);
             const box = host.current!.getBoundingClientRect();
             hover.enter(chapterCard(key), e.clientX - box.left, e.clientY - box.top, e.pointerType);

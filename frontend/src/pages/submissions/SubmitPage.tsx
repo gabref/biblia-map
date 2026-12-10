@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 
+import { PageHeader } from '../../components/PageHeader';
 import { Button, Field, Select } from '../../components/ui';
 import { useLocale, useT, type MessageKey } from '../../i18n';
 import { AppLink } from '../../routing/AppLink';
@@ -331,7 +332,7 @@ export function SubmitPage({ params }: BasePageProps): React.ReactElement {
    }
 
    return <div className="page-stack submissions-page">
-      <header className="page-header"><h1>{t('submit.title')}</h1></header>
+      <PageHeader eyebrow={t('contribute.nav')} title={t('submit.title')} />
       {result ? <ReceiptConfirmation result={result} /> : <>
          <section className="panel submissions-box">
             <h2>{t('submit.instructions.title')}</h2>

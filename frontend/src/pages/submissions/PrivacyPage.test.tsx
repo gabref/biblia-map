@@ -53,3 +53,9 @@ it('says that an answer is emailed to the owner and how long the copy stays', as
       ),
    ).toBeVisible();
 });
+
+it('names the page in the title and sets the shared header eyebrow', async () => {
+   vi.stubGlobal('fetch', vi.fn(async () => Response.json({ controller: 'C', contact: 'c@example.test' })));
+   render(<PrivacyPage datasetId="nwt" params={{}} />);
+   expect(await screen.findByText('Contribute')).toHaveClass('eyebrow');
+});

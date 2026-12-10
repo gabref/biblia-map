@@ -79,7 +79,9 @@
    text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
 }
 .tl-suggest:hover { color: var(--ink); text-decoration-color: currentColor; }
-.tl-sources { margin: 0; padding-inline-start: 18px; font-family: var(--font-mono); }
+.tl-sources { margin: 0; padding-inline-start: var(--space-4); }
+.tl-sources li { overflow-wrap: anywhere; line-height: var(--leading-normal); }
+.tl-sources li + li { margin-top: var(--space-1); }
 .tl-badge { display: inline-block; justify-self: start; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; }
 .tl-passage-list { list-style: none; margin: 0; padding: 0; }
 .tl-vrow { display: grid; grid-template-columns: minmax(0, 158px) minmax(0, 1fr) auto; align-items: center; gap: 8px; padding-block: 6px; border-bottom: 1px solid var(--line); }

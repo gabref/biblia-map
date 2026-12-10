@@ -158,7 +158,6 @@
       height: 6px;
       content: "";
       background: var(--select);
-      border-radius: 1px;
       rotate: 45deg;
    }
 
